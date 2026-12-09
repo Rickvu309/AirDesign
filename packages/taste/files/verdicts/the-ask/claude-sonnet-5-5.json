@@ -1,0 +1,73 @@
+{
+  "block": "the-ask",
+  "definition": "sha256:9f66894cf9215a4cfd986e556e52a874110181bf7785d6398ad7448d5c4537be",
+  "checklist": "sha256:255f5e44436c857a5d17aa6ef0b064ed9366ad90c193153758f959462d3afb93",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ddb96ebe623278a84e0c428797c1eca53abbd8b2eaf1781ad70c661d518af6eb"
+  },
+  "answers": {
+    "house": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "States $14M, to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "Only the $14M amount, its 18-month use and the $8.4M, $3.6M and $2.0M splits are shown, so deal terms are left out."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "A single ask, the large '$14M' figure with one sentence beneath."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "'$14M' is the largest text; the three $8.4M, $3.6M and $2.0M items are smaller beneath."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three uses: fit-out, stock and wages, marketing."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black '$14M' and bold subtitle on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark figures $8.4M, $3.6M and $2.0M on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets start with verbs: Fit out, Fund, Launch."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the three uses under $14M use round bullets, e.g. 'Launch marketing in three countries'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each use has a round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet follows its bold dollar figure, under the ask headline."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end on 'each', 'months' and 'countries' with no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: the Fit out, Fund and Launch lines each carry the same small dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bullet text on white."
+      }
+    }
+  }
+}

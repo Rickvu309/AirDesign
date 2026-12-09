@@ -1,0 +1,53 @@
+{
+  "block": "maturity-assessment",
+  "definition": "sha256:f392a7f6e1bdbe3fbacd7df541517c13acdf7dce35be43d322522eb8b0e60cf5",
+  "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1ecec7f34f3e2292e412fa449be68cc4126b02d33555f27872953b9cc467fdec"
+  },
+  "answers": {
+    "house": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "Each area row carries a grey 'Current' tag and a blue 'Target' tag in level columns, e.g. Release checks: Current at 1, Target at 4."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "One ladder heads all rows once, left to right: 1 Ad hoc, 2 Repeatable, 3 Standardized, 4 Monitored, 5 Adaptive."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "Tags carry the words 'Current' and 'Target'; Service ownership, where they coincide, shows a 'Both' tag explained in the footnote."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "Levels appear only as tag positions in named columns; there are no bars, gap lengths or level differences computed as numbers."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Header names 'Platform operations maturity model' and footnote gives 'Q3 2026 assessment · Q1 2027 targets'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each tag sits in its area's row under its level column, so 'Target' in the Recovery drills row clearly means level 4 for that area."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row label 'Release checks' repeats the title's term 'Release checks'; tags use plain words Current, Target, Both."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: positions are shown by word tags in a level grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Target' text on saturated blue and dark grey 'Current' text on a pale grey tag both read clearly; area names are black on white."
+      }
+    }
+  }
+}

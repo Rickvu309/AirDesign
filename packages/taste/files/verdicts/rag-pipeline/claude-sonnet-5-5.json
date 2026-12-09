@@ -1,0 +1,85 @@
+{
+  "block": "rag-pipeline",
+  "definition": "sha256:06d74a0a33e47cd581a9ad828338c5accdcace7e2177fc6927163d10167d4aed",
+  "checklist": "sha256:08d1ec192252667f9e54f38b9cbe7adc46b50070eaed3613caeab354ffba9694",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4f7d86844e526e99b7b7945cc282e1ab8b2eb93496036f9324f1ec82d29cf27b"
+  },
+  "answers": {
+    "house": {
+      "rag-pipeline-indexing-path": {
+        "answer": "yes",
+        "evidence": "Index row: 'CORPUS · AMAZON S3 Policies' then 'Policy files S3' to 'JOB · BEDROCK Indexing job', then 'Policy vectors Aurora' into 'STORE · AURORA Policy index'."
+      },
+      "rag-pipeline-shared-store": {
+        "answer": "yes",
+        "evidence": "The Policy index card has a blue highlight; the indexing arrow writes policy vectors into it and the Query service line 'Fetches chunks Aurora' reads from it."
+      },
+      "rag-pipeline-grounded-generation": {
+        "answer": "yes",
+        "evidence": "Chunks fetched from the index reach 'Query service Builds prompt', then 'Query and chunks prompt' goes to 'MODEL · CLAUDE Answer model', then 'Cited answer web' returns to the Chat app."
+      },
+      "rag-pipeline-title": {
+        "answer": "yes",
+        "evidence": "Title 'Chat app answers only from indexed policies' names the question-answer use."
+      },
+      "rag-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows Shared store (blue box), Part (grey card), Stage (dashed box) and a link arrow with 'what moves, protocol in bold'; icons are not repeated and the Index and Query lane names are in place."
+      },
+      "rag-pipeline-focus": {
+        "answer": "yes",
+        "evidence": "Only six cards across two rows (Policies, Indexing job, Policy index, Chat app, Query service, Answer model) with no unrelated components."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold name: Policies, Indexing job, Policy index, Chat app, Query service, Answer model."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey cards and on the pale blue Policy index card has strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Arrow labels such as 'Policy files S3' and 'Policy query web' sit inline on their own connector lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use the same nouns as the cards: 'Policy vectors', 'chunks', 'prompt', 'Cited answer'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: it is a box-and-arrow architecture diagram with Index and Query row labels."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only service names (S3, Aurora) and protocol words in bold are used, no abbreviation invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on white between boxes reads clearly."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart: the key holds four unrelated swatches in one row."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key runs along the bottom with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatches differ in shape and border (blue-outlined box, plain grey box, dashed box, arrow) and match the cards and stages on the diagram."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words such as 'Shared store' and 'Stage' are dark on white."
+      }
+    }
+  }
+}

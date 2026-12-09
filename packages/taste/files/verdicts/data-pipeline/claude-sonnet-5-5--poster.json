@@ -1,0 +1,82 @@
+{
+  "block": "data-pipeline",
+  "variant": "poster",
+  "definition": "sha256:c72efc8f711015ef8cd0dccbcf860978f7a8a276a24ba523d4e52875ab618010",
+  "checklist": "sha256:d26c9fdae9524182162961524fe833326da32939110ea8424ab99d38ee772a25",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57fba22efbfbe1a8ab5e61d90344ea1c5e1b588031865e8490bdc1e4ae484429"
+  },
+  "answers": {
+    "house": {
+      "data-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Title 'Daily sales and daily stock both trace back to clean orders' names the outcome datasets and their shared source."
+      },
+      "data-pipeline-stage-semantics": {
+        "answer": "yes",
+        "evidence": "Five columns Bronze intake, Quality checks, Silver storage, Business rules, Gold storage run left to right in story order."
+      },
+      "data-pipeline-lineage": {
+        "answer": "yes",
+        "evidence": "Blue dataset cards (clicks_raw … stock_daily) alternate with grey job cards (Click filter, Sales join, Stock balance) along numbered arrows 1 to 13."
+      },
+      "data-pipeline-fan-in-out": {
+        "answer": "yes",
+        "evidence": "Sales join takes clicks_unique and orders_clean and writes two outputs; orders_clean also feeds Stock balance with stock_clean, showing joins and branches."
+      },
+      "data-pipeline-transform-purpose": {
+        "answer": "yes",
+        "evidence": "Jobs say 'Drops repeat clicks', 'Checks columns', 'Drops unknown IDs' and 'Drops stock below 0', each naming a quality or schema operation."
+      },
+      "data-pipeline-one-level": {
+        "answer": "yes",
+        "evidence": "Every part is a dataset on Amazon S3 or a Glue job; no sub-steps or lower-level parts appear."
+      },
+      "data-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key shows the dashed 'Stage' and the arrow 'Lineage step, numbered as in Steps', and the Steps list explains each numbered badge."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered circles sit on each arrow and the Steps list (e.g. 8 Reads clean orders) says which hand-off each one is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step text 'Writes clean orders' matches the card 'orders_clean · Clean orders'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is a five-column card lineage."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; only service names S3 and GLUE as on every card, and IDs is written in the plain phrase 'unknown IDs'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White digits on near-black step circles and dark text on white in the Steps list."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key shows a dashed stage swatch and an arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits unframed at right above the Steps list columns."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed rectangle and arrow glyphs plus text labels identify the marks without relying on colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The 'Stage' and 'Lineage step, numbered as in Steps' key text is dark slate on white at the right above the Steps columns, well over 4.5:1."
+      }
+    }
+  }
+}

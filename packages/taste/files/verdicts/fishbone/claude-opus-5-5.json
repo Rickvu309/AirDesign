@@ -1,0 +1,93 @@
+{
+  "block": "fishbone",
+  "definition": "sha256:e10764b2fe8ed4f0477fb10749e54496012cac7d2bed5fbf2de0b0f16d2450c0",
+  "checklist": "sha256:21ff42e88c1f050a4ecc1b67e58203c5761ab6c6b0c2e61b646203be41a7e051",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1ba577757c6b453ea0052e8b146e3126f5ba7d72bb797958fccd903ddd11addb"
+  },
+  "answers": {
+    "house": {
+      "fish-one-effect-at-head": {
+        "answer": "yes",
+        "evidence": "The spine ends in an arrowhead at one lavender head box 'Why did 18% of online orders ship late in Q3?', and all four bones join that spine."
+      },
+      "fish-effect-with-data": {
+        "answer": "yes",
+        "evidence": "The effect gives a rate and period: '18% of online orders ship late in Q3'."
+      },
+      "fish-categories-on-spine": {
+        "answer": "yes",
+        "evidence": "Four grey category headers, People, Process, Systems, Carriers, each connect to the spine by a slanted bone."
+      },
+      "fish-cause-on-one-bone": {
+        "answer": "yes",
+        "evidence": "Each cause appears once under one category, e.g. 'Label printer outages' only under Systems, 'Full rural routes' only under Carriers; no finer sub-causes are drawn."
+      },
+      "fish-category-count": {
+        "answer": "yes",
+        "evidence": "Four categories: People, Process, Systems, Carriers."
+      },
+      "fish-possible-not-proven": {
+        "answer": "yes",
+        "evidence": "A note under the head reads 'Possible causes, untested'."
+      },
+      "fish-one-direction": {
+        "answer": "yes",
+        "evidence": "The spine runs straight left to right into the head, and all four bones slant rightward toward the head from above and below."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All eight causes are noun phrases naming a condition: 'Too few night-shift pickers', 'Four-hour lag in stock counts', 'Missed collection slots'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the eight causes are unranked alternatives grouped under four category headers with bullets, so no sequence applies."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each category lists its two causes with round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet pair is introduced by a bold category header such as 'Process' or 'Carriers'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet ends on its final noun, e.g. 'Untrained new starters', 'Next-day wait after 6 pm', 'Label printer outages'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every cause uses the same plain round bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is near-black on white."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark category names on light grey bands and dark head text on pale lavender exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each category header sits at the end of its own bone, with its causes listed directly below it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Category labels are plain words (People, Process, Systems, Carriers) and the head reuses everyday terms like 'ship late'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a fishbone of four slanted bones on one spine."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category labels are bold near-black on light grey; the grey note 'Possible causes, untested' is still readable on white."
+      }
+    }
+  }
+}

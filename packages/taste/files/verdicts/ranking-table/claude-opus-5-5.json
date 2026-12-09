@@ -1,0 +1,81 @@
+{
+  "block": "ranking-table",
+  "definition": "sha256:04222336ddf030c80b52a32c513007d221d2acf494253bed20784ba1d9edb250",
+  "checklist": "sha256:ed86bdf87b0bd5a9fe4713440a71414c9e5d22b863dce71e80bdac24ad411138",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:82088d198c8c9303c0e9016fe4a169fe0818de9e67a236b6935388c30b3e33d6"
+  },
+  "answers": {
+    "house": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Rows run from rank 1 Leeds Briggate (48.2) down to rank 8 Edinburgh Princes (27.1) by net sales."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "A bold 'Rank' column opens every row with 1 to 8."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Each row prints its value under 'Net sales 2025, £M', e.g. Glasgow Buchanan 38.7."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Black triangles and numbers show change: ▲ 2 for Leeds, ▼ 2 for Birmingham, ▶ 0 for Manchester."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "The change column heading reads 'Places since 2024'."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Manchester Arndale and Cardiff Queen Street show '▶ 0' rather than a blank."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot at rank 5 is marked with bold 'New' instead of a change figure."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No estimated measure in the header: the rank rests on recorded 'Net sales 2025, £M', not a survey score or rate."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headings Rank, Store, Net sales and Places since 2024 sit over their own aligned columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Net sales' and 'Places' echo the title's 'store sales' and 'climbs two places'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a text ranking table with arrow marks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Header labels are bold slate grey on white and store names black on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Eight rows divided by hairline rules; no empty spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Store names and values are black on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Sales figures such as 45.9 and change numbers are black on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy title on white; column headers are dark slate grey."
+      }
+    }
+  }
+}

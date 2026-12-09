@@ -1,0 +1,45 @@
+{
+  "block": "screenshot",
+  "definition": "sha256:cdd9c54ad05a3a72bbe1d7cb63741b14b8611efa0b0dff5c183b4cb07793253f",
+  "checklist": "sha256:3a3752b9a684d9e817f64a6ab80da6db84719bc09ea131d15a3243b56d3bf346",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9473325b1b57da1917e5eb39ec738294ecb2a448d134e25c06dd40b885d74bb1"
+  },
+  "answers": {
+    "house": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "It is cropped to the editor's slide-2 panel with its status bar, not a whole app window shrunk down."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The point rests on the large 'Agent at work' badge and 'Planning agent is editing slide 3' text, which read easily, though the small chart axis labels do not matter to it."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption below says 'While you review slide 2, the editor shows that an agent is changing slide 3.'"
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The content is fictional sample data, 'Revenue by market' for Germany, France and others, with no real person's data."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The screen is flat and square on, with no tilt, 3D or device frame."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "One callout only: the solid blue 'Agent at work' label with a leader line and dot."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, in one consistent editor style and scale."
+      }
+    }
+  }
+}

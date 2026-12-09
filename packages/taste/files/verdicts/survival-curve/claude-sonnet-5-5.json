@@ -1,0 +1,97 @@
+{
+  "block": "survival-curve",
+  "definition": "sha256:ea3567ae89031ec1056632f45a9e723a699c6711b7567e8d8ccbfb60cdbd3a80",
+  "checklist": "sha256:fbe6b0a5e9e536c8b52940af477de44459ad1d971185ff346e2ddf02bf023b9a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0d91f192ca2d909328046a0f969669842a9a8d31a28622860afa9c52c37814e1"
+  },
+  "answers": {
+    "house": {
+      "survival-curve-steps": {
+        "answer": "yes",
+        "evidence": "Both curves, solid blue and dashed dark, drop in steps from 100% on a 0–100% survival axis against days since randomization (0–90)."
+      },
+      "survival-curve-risk-rows": {
+        "answer": "yes",
+        "evidence": "Under the axis 'Number at risk' has one row for Standard therapy (69, 58, 50, 46, 40, 38, 37) and one for Test therapy (68, 60, 47, 41, 33, 31, 25), each count under the 0, 15, ... 90 tick."
+      },
+      "survival-curve-scale": {
+        "answer": "yes",
+        "evidence": "The vertical axis runs from 0% to 100% and the falling curves start at 100%, so the gap is not exaggerated."
+      },
+      "survival-curve-uncertainty": {
+        "answer": "n/a",
+        "evidence": "No confidence bands or error bars are drawn; just two plain step curves."
+      },
+      "survival-curve-group-identity": {
+        "answer": "yes",
+        "evidence": "Standard therapy is a solid blue line and Test therapy a dashed dark line, each named at its right end, and the risk rows repeat those names."
+      },
+      "survival-curve-censor-key": {
+        "answer": "yes",
+        "evidence": "A note under the risk table reads 'Vertical ticks mark censoring.' and small ticks appear on the curves."
+      },
+      "survival-curve-tail": {
+        "answer": "yes",
+        "evidence": "The plot stops at 90 days while 37 and 25 people are still at risk, not a tiny tail."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "End labels 'Standard therapy' and 'Test therapy', the axis title 'Days since randomization' and the 'Number at risk' heading name each element."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Standard therapy' and 'Test therapy' match the headline and the risk-table row names."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, axis numbers and risk counts are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only categories are the two therapy arms, named 'Standard therapy' and 'Test therapy' at the line ends and again in the risk-table rows, each two short words that fit on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two step curves, one solid blue and one dashed, run across 0 to 90 days with risk counts in rows below."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviation is invented; labels spell out 'Standard therapy', 'Days since randomization' and 'Number at risk'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and grey axis numbers on white, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Estimated 90-day survival was 55% with standard therapy and 38% with test therapy'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "At day 90 the blue curve ends near 55% and the dashed curve near 38–39%, as the title states."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Kaplan–Meier overall survival, US Veterans’ Administration lung cancer trial, first 90 days (%)' names method, population, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 'Estimated 90-day survival was 55%' headline and the grey Kaplan–Meier subtitle both stay clear on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Veterans’ Administration Lung Cancer Study, veteran dataset in the R survival package' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line beneath the 'Vertical ticks mark censoring' note reads about 6:1 on white."
+      }
+    }
+  }
+}

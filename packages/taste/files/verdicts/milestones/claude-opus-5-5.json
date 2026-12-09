@@ -1,0 +1,61 @@
+{
+  "block": "milestones",
+  "definition": "sha256:450a140667f1f92d58ec22e4552eac70dd247762f1cc177e9af791bf8f4c9044",
+  "checklist": "sha256:a4b010d76a3fa2923c611efca5325f7c26e7af68f18e78db3b43fccce5fb1e31",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f7ac46bca543f100a44f373291c35478347abfcbad7670975645d2ba3e89df89"
+  },
+  "answers": {
+    "house": {
+      "milestones-one-track": {
+        "answer": "yes",
+        "evidence": "Six circles sit on one grey horizontal line from Nov 2026 at the left to Jun 2028 at the right, in date order."
+      },
+      "milestones-key-dates-only": {
+        "answer": "yes",
+        "evidence": "Only six key dates are shown, e.g. 'Pilot review', 'Board decides on Germany', with no task bars or durations."
+      },
+      "milestones-point-markers": {
+        "answer": "yes",
+        "evidence": "Every milestone is a small circle on the track; none is a bar."
+      },
+      "milestones-date-at-marker": {
+        "answer": "yes",
+        "evidence": "Each circle has its date directly above or below it, e.g. 'Sep 2027' under the fourth marker and 'Dec 2027' above the fifth."
+      },
+      "milestones-to-scale": {
+        "answer": "yes",
+        "evidence": "Spacing is proportional: three-month gaps (Jun–Sep–Dec 2027) are equal and the six-month gap to Jun 2028 is about twice as long."
+      },
+      "milestones-now": {
+        "answer": "yes",
+        "evidence": "The past 'Plan approved' (Nov 2026) marker is a filled dark circle while all planned milestones are hollow rings."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black title 'The board decides on Germany after the Benelux rollout' sits on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels alternate above and below the track, each centred on its own circle, so 'First Nordic store opens' clearly belongs to the Mar 2027 marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Board decides on Germany' repeats the title's own wording, and labels like 'First German store opens' are plain."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block is a single line with circular point markers."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black event names and mid-grey dates like 'Jun 2027' both read clearly on white."
+      }
+    }
+  }
+}

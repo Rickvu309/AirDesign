@@ -1,0 +1,105 @@
+{
+  "block": "forest-plot",
+  "definition": "sha256:68ebc02136924219b2335c7a626f846242e4e8832e5b2d66c2cc93ebccb35b8e",
+  "checklist": "sha256:8f281ae8a5245fb5a07a975ce2bfe0bff31f368ee42c1bda492fbc8b245e1445",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:88ac8e9822fe8a1ecf102170052aff20a42004d2736b3dd2c6c4e5d4829ea0cf"
+  },
+  "answers": {
+    "house": {
+      "forest-plot-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each study name at the left (Aspen 2021 ... Spruce 2025) shares a row with its square and whiskers and its hazard ratio with interval at the right."
+      },
+      "forest-plot-effect-scale": {
+        "answer": "yes",
+        "evidence": "One horizontal axis with ticks 0.5, 1 and 2 at equal spacing (about 167 px each), a log scale labelled with original hazard ratio values."
+      },
+      "forest-plot-null": {
+        "answer": "yes",
+        "evidence": "A vertical reference line at 1 runs through all rows, marking no effect."
+      },
+      "forest-plot-coverage": {
+        "answer": "yes",
+        "evidence": "Note reads 'Whiskers show 95% confidence intervals', with no rows at another level."
+      },
+      "forest-plot-directions": {
+        "answer": "yes",
+        "evidence": "Beneath the axis 'Favours treatment' sits on the left of 1 and 'Favours control' on the right."
+      },
+      "forest-plot-weight": {
+        "answer": "yes",
+        "evidence": "Squares differ in size (Maple largest, Spruce smallest) and the note says 'Square area shows weight'."
+      },
+      "forest-plot-order": {
+        "answer": "yes",
+        "evidence": "Studies run by enrolment year 2021, 2022, 2023, 2024, 2025, as the note states."
+      },
+      "forest-plot-pooled": {
+        "answer": "yes",
+        "evidence": "The pooled result is a bold-labelled blue diamond below a rule, and the note gives 'Pooled: random-effects, inverse-variance'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Study names with years and a 'Hazard ratio' column sit on the same row as each estimate."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hazard ratio' column heading matches the title's 'Pooled hazard ratio of 0.84'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Study names, estimates and axis text are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels such as 'Aspen - 2021', 'Spruce - 2025' and 'Pooled estimate' are short and show in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; rows are square-and-whisker marks with left-aligned study names."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "'95% confidence intervals', 'random-effects' and 'inverse-variance' are spelled out, with no invented abbreviation such as CI."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Study names and axis labels are near-black on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Estimates like '0.74 (0.55-0.99)' are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Pooled hazard ratio of 0.84 favours treatment'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The pooled diamond at 0.84 (0.74-0.96) sits left of 1, on the 'Favours treatment' side."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Time to relapse, Northlake trial programme, Canada, 2021-2025' gives outcome, programme, place and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Pooled hazard ratio of 0.84 favours treatment' on white is about 17:1; the grey Northlake subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: Northlake relapse hazard ratios and pooled analysis (simulated)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey Northlake source line beneath the whisker and weight note is about 6:1 on white."
+      }
+    }
+  }
+}

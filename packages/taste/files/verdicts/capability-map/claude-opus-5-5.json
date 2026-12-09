@@ -1,0 +1,85 @@
+{
+  "block": "capability-map",
+  "definition": "sha256:f51715b79d5897f222531a0abf8626fe3dab5962c15b0d48fcd4de39c43456e9",
+  "checklist": "sha256:f46862825918cfb65de29e22d9b94774ead2d8740bd7ab235726c0d04f09993b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bed8d7cc1636cffe6a5c6102d1400b298537dbeb6e79412f22b43edcae21eed9"
+  },
+  "answers": {
+    "house": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Tiles are verb–object business abilities like 'Assess borrowers', 'Verify identity', 'Keep audit trails', with no systems named."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Domain columns (Customer, Products, Risk, Operations) contain capability panels (e.g. Lend money) that hold white subcapability tiles."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Each subcapability tile sits inside exactly one capability panel, e.g. 'Price loans' under Lend money."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Retail bank capabilities in four domains'."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "One dimension, 'Investment priority', marked by the same icons everywhere: green plus for Invest in Products and Risk alike."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "Key 'Investment priority' explains the four icons Invest, Maintain, Retire and Unassessed; nothing else needs decoding."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Lending, capital and fraud abilities need investment' is bold near-black on white; the 'Retail bank capabilities…(illustrative)' subtitle is large grey text."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every tile carries its own name, and status icons sit beside capability names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'Lending, capital and fraud' maps to 'Lend money', 'Manage capital', 'Fight fraud'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the map is four domain columns (Customer, Products, Risk, Operations) of nested capability tiles with status icons."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear in any tile."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white and pale grey tiles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Tile labels are dark on white/light grey."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a status icon key for a tile map."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "'Investment priority' key runs along the bottom with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each status has a distinct glyph: plus, equals, minus bar, exclamation."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Bold 'Investment priority' and the entries Invest, Maintain, Retire, Unassessed are dark text on white beneath the four domain columns."
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "block": "git-graph",
+  "definition": "sha256:ec788141be9ee5c41380a14647e6103d97351729b59687b82e1d8cc1be6b6f9a",
+  "checklist": "sha256:f4719542ec5df90304308470c3ad234e8f073d1638a022dddf30aea0ae285aef",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:55da65913d6bcac74802c5bdf125f6411fedc308393d1cc6a8ca86caaebda0e5"
+  },
+  "answers": {
+    "house": {
+      "git-graph-commit-identities": {
+        "answer": "yes",
+        "evidence": "Every rounded commit box has its own short hash such as 3f9a2c1, a8c1b26, c41e9b0, none repeated."
+      },
+      "git-graph-branch-tips": {
+        "answer": "yes",
+        "evidence": "Blue branch tags sit above their tip commits: feature/carts on 7c18e05, main on 9b3d6f2, release/26.12 on e2b7a19, hotfix/refunds on c41e9b0."
+      },
+      "git-graph-forks-and-merges": {
+        "answer": "yes",
+        "evidence": "Forks leave 3f9a2c1, a8c1b26 and 5d07e44; e2b7a19 merges b7f3c92 and c41e9b0, and 9b3d6f2 merges 8d2e5a7 and e2b7a19."
+      },
+      "git-graph-parent-order": {
+        "answer": "yes",
+        "evidence": "Merge commits e2b7a19 and 9b3d6f2 show ^1 on the first-parent line and ^2 on the second."
+      },
+      "git-graph-persistent-tracks": {
+        "answer": "yes",
+        "evidence": "Each branch keeps its own row (feature/carts, main, release/26.12, hotfix/refunds), named where it starts, and lines link parent to child."
+      },
+      "git-graph-release-tag": {
+        "answer": "yes",
+        "evidence": "Pentagon tags v26.12.0 on 5d07e44 and v26.12.1 on e2b7a19 are outlined white arrows, unlike the solid blue branch tips."
+      },
+      "git-graph-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains the branch tip tag, release tag, rounded commit box, branch rows, parent line direction and ^1/^2; none duplicates in-place labels."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Branch and tag labels sit directly above the commit they mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title terms hotfix/refunds, v26.12.1, main and feature/carts match the labels in the graph."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the picture is commit nodes on branch rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Hashes are the real short IDs and ^1, ^2 are explained in the key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black labels on white; white text on solid blue branch tags is about 5.9:1."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are short names like 'main', 'v26.12.0' and 'hotfix/refunds', under 20 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Every tag renders on a single line."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: the blue boxes name branches (feature/carts, main, release/26.12, hotfix/refunds) and the outlined arrows name releases (v26.12.0, v26.12.1), with no wording like Open or Merged."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "Branch tips and release tags read from their text and shape (blue box vs outlined arrow), not colour alone."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; the four blue labels are distinct branch names rather than one repeated status."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White on blue branch tags and black on white release tags."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white."
+      }
+    }
+  }
+}

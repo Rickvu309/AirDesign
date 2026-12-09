@@ -1,0 +1,45 @@
+{
+  "block": "picture-grid",
+  "definition": "sha256:cb882ee1007edb827ee41590f6d4125c98810dc3bb9ea85ceabca343b75ee64c",
+  "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c5eeffd56ddaf0e093324339ea145cb94c98bf3cc8597810b4e8f808f936b3cd"
+  },
+  "answers": {
+    "house": {
+      "picture-grid-equal-tiles": {
+        "answer": "yes",
+        "evidence": "The four photos are equal-size landscape tiles in one row, all from y≈349 to y≈650."
+      },
+      "picture-grid-one-treatment": {
+        "answer": "yes",
+        "evidence": "All four tiles are full-colour, square-cornered rectangles with no border or filter on any single tile."
+      },
+      "picture-grid-each-example": {
+        "answer": "yes",
+        "evidence": "Each tile shows one of the machines the header names: a ship-to-shore crane, a straddle carrier, a reach stacker and a yard tractor."
+      },
+      "picture-grid-order": {
+        "answer": "yes",
+        "evidence": "Left to right, the tiles follow a box from ship to gate: quay crane, straddle carrier, reach stacker, then yard tractor."
+      },
+      "picture-grid-captions-parallel": {
+        "answer": "yes",
+        "evidence": "Every tile has a bold noun-phrase caption under it, left-aligned: \"Ship-to-shore crane\", \"Straddle carrier\", \"Reach stacker\", \"Yard tractor\"."
+      },
+      "picture-grid-name-people": {
+        "answer": "n/a",
+        "evidence": "No people in the tiles: each one shows port machinery, such as the yellow Terberg yard tractor."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header \"Four machines move a box from ship to gate\" is near-black on white."
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "block": "variance-chart",
+  "definition": "sha256:9a71d18424f624f13c11f48d60e56dbae75580421d0e879fadd5cdcfb915a5c7",
+  "checklist": "sha256:906391cd33087e6eef9075716e9e7b74407ba6d71a3c53b8f7008cfa25088358",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0c1af280ee3e6c94bd7ae98abb5e8e5be3108553909f64becb58fd74b628e102"
+  },
+  "answers": {
+    "house": {
+      "variance-reference-named": {
+        "answer": "yes",
+        "evidence": "Reference is named in title ('above the median') and subtitle ('above or below the median state rate')."
+      },
+      "variance-one-zero-line": {
+        "answer": "yes",
+        "evidence": "All seven bars grow from one grey vertical line, red ones right, green ones left."
+      },
+      "variance-labels-outside": {
+        "answer": "yes",
+        "evidence": "+178 etc. sit right of red bar ends; −103, −44, −39 sit left of green bar ends."
+      },
+      "variance-plus-sign": {
+        "answer": "yes",
+        "evidence": "Positives read +178, +176, +141, +117; negatives read −103, −44, −39."
+      },
+      "variance-impact-colour": {
+        "answer": "yes",
+        "evidence": "Above-median assault arrests (bad) are red, below-median (good) are dark green."
+      },
+      "variance-percent-pins": {
+        "answer": "n/a",
+        "evidence": "No percentage variances: values are absolute differences per 100,000 drawn as full bars."
+      },
+      "variance-order": {
+        "answer": "yes",
+        "evidence": "Rows fall by absolute gap: 178, 176, 141, 117, 103, 44, 39."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names sit level with their bars and each value hugs its bar end."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'median' is used consistently in the title, subtitle and source."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "State names and values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: the longest is 'North Carolina'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State names are right-aligned to a shared edge at the left of the plot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "State names North Carolina to Ohio are set in near-black regular type on the white area left of the zero line, easily above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive labels are right of red bars, negative labels left of green bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: all marks are horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Each variance label sits past the bar end in its direction, e.g. −103 left of Iowa's bar."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: seven horizontal variance bars, four red to the right and three dark green to the left of one zero line."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All three negatives use a leading minus: −103, −44, −39."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: the signed labels run from +178 down to −39, at most three digits each."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title 'North Carolina and Florida were furthest above the median'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline matches the two longest red bars, +178 and +176."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (assault arrests per 100,000), coverage (selected US states) and period (1973)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Unit (selected US states), measure with unit (per 100,000 residents), period 1973 and comparison (vs median) are all named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: AirDesign analysis of USArrests (R datasets), against the median of all 50 states."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source line on white, readable."
+      }
+    }
+  }
+}

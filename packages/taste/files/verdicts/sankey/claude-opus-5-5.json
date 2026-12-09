@@ -1,0 +1,93 @@
+{
+  "block": "sankey",
+  "definition": "sha256:1989c53ed3c5b80a035240201060d9433aa4113e7d809b7cfadcae1a4f11645f",
+  "checklist": "sha256:b5de12192e87811cb3b4eb6a44e7f2de3b1ec99ca6346f1a7b874812990aeb48",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:25bf89d0f9d84617066bcc6e80de63c852383ddf8f18ec21bfa217d471f24e46"
+  },
+  "answers": {
+    "house": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "People flow from 'Passengers 1,316' and 'Crew 885' to four named survival outcomes; the subtitle gives the unit 'people'."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "The 817 'Passengers who died' ribbon is clearly wider than the 499 survived ribbon, and crew's 673 died ribbon wider than its 212."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Outflows add up to their sources: 499 + 817 = 1,316 passengers and 212 + 673 = 885 crew, with no unexplained loss."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Stages run left to right from 'People aboard' to 'Survival outcome'; no ribbon flows backwards."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "The light-blue passenger ribbons and dark-navy crew ribbons never cross, so each can be followed to its outcome."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Node names such as 'Crew 885' and 'Crew who died 673' are dark text on white beside the nodes."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black counts (1,316, 885, 499, 817, 212, 673) sit on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Every node is named beside it and column heads say 'People aboard' and 'Survival outcome'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Node names use 'Passengers', 'Crew', 'survived', 'died', the same words as title and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All node names, counts and stage headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest is 'Passengers who survived'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: ribbons between nodes in a sankey."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Labels sit on white, not on the ribbons, in near-black type above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Most passengers and crew died in the Titanic sinking'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "817 of 1,316 passengers and 673 of 885 crew died, majorities in both, as stated."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Survival by passenger or crew status aboard the Titanic, April 1912, people' gives measure, coverage, date and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and grey subtitle on white, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites the British Board of Trade inquiry (1912) and the Titanic table in R datasets."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text at the bottom on white is above 4.5:1."
+      }
+    }
+  }
+}

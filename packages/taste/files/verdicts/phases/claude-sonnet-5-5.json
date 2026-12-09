@@ -1,0 +1,69 @@
+{
+  "block": "phases",
+  "definition": "sha256:17aa37907808ed90a8470ea2f333452e0b6cada903a74fc07087f9188e256a64",
+  "checklist": "sha256:8fa978371109774897d46b5cb831c1f3066fd45cd7a5df84f7dddac5ec64aaed",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:78d712d74e82253c5774d4942d49eca25edfd29efbc2eb691ec98797f30bee8e"
+  },
+  "answers": {
+    "house": {
+      "phases-one-direction": {
+        "answer": "yes",
+        "evidence": "Three chevrons point right in order Pilot in the Nordics, Open in Benelux, Enter Germany with no loop back."
+      },
+      "phases-count": {
+        "answer": "yes",
+        "evidence": "Three phases are shown."
+      },
+      "phases-short-names": {
+        "answer": "yes",
+        "evidence": "Names are short phrases: 'Pilot in the Nordics', 'Open in Benelux', 'Enter Germany'."
+      },
+      "phases-activities-under": {
+        "answer": "yes",
+        "evidence": "Each numbered activity list sits directly beneath its own chevron and stays within the chevron's width, e.g. the Benelux list starts at the chevron's left edge."
+      },
+      "phases-current-marked": {
+        "answer": "yes",
+        "evidence": "'Open in Benelux' (Now) is the saturated blue chevron with white text, the Done phase is a pale blue chevron and the Later phase a light grey chevron with still-readable dark text."
+      },
+      "phases-durations": {
+        "answer": "yes",
+        "evidence": "Each phase carries its period right under its chevron: 'Done · Q1–Q2 2027', 'Now · Q3 2027', 'Later · Q4 2027–Q2 2028'."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All nine items are imperative verb + object, e.g. 'Open 40 stores in two regions', 'Hire 120 roles in two hubs'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Each phase's list is numbered 1., 2., 3. to show order."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Lists are numbered 1–3 in each phase, not unordered bullet lists."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by its chevron heading and a status/period line like 'Now · Q3 2027'."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: each phase lists numbered steps such as '1. Open 40 stores in two regions'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons; only numerals 1–3 beside each item."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black item text on white; grey bold period lines are still above 4.5:1."
+      }
+    }
+  }
+}

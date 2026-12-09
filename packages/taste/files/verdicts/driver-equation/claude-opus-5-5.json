@@ -1,0 +1,69 @@
+{
+  "block": "driver-equation",
+  "definition": "sha256:1a88df5e78e2ad6d0b11c14a60680e11a193740d42ccd932fe3ff6d4c4854955",
+  "checklist": "sha256:33d7c07e7369c65ca264b4032140d69470222418311d17850a063b70d3aeea02",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57806de7bdcf07301276401f848b56ef291e3126e06c3e7275d2a3b61532bfe4"
+  },
+  "answers": {
+    "house": {
+      "de-single-result": {
+        "answer": "yes",
+        "evidence": "One '=' sign sits between the Spend card and the single result card 'Revenue $96M, up 15%'."
+      },
+      "de-arithmetic-signs": {
+        "answer": "yes",
+        "evidence": "Stores, Visits and Spend are joined by two grey '×' signs, no arrows or chevrons."
+      },
+      "de-sign-in-band": {
+        "answer": "yes",
+        "evidence": "Both '×' signs and the '=' sit at mid-height of the equal-height cards, on the same horizontal line as the terms."
+      },
+      "de-result-after": {
+        "answer": "yes",
+        "evidence": "Revenue is the rightmost card, immediately to the right of the '=' on the same row."
+      },
+      "de-term-same-form": {
+        "answer": "yes",
+        "evidence": "Each input card has a bold name (Stores, Visits, Spend) above a same-size grey value line ('120, nine opened this year', '40K a store each year, flat', '$20 a visit, up 6%')."
+      },
+      "de-term-named": {
+        "answer": "yes",
+        "evidence": "Every number carries its driver name: Stores 120, Visits 40K a store, Spend $20 a visit."
+      },
+      "de-rounding-stated": {
+        "answer": "n/a",
+        "evidence": "No rounding gap: 120 × 40K × $20 equals exactly $96M, the shown Revenue."
+      },
+      "de-computes": {
+        "answer": "yes",
+        "evidence": "120 stores × 40,000 visits × $20 = $96,000,000, matching 'Revenue $96M'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold term name sits at the top of its own card directly above the value it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names and values use the same plain words: 'Visits' then '40K a store', 'Spend' then '$20 a visit'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four grey cards joined by ×, × and = signs form the equation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold names are near-black on light grey, the Revenue name is strong blue, and the mid-grey value lines remain dark enough on the pale fill."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text such as '$96M, up 15%' is grey on very light grey at body size and reads clearly; headings are near-black."
+      }
+    }
+  }
+}

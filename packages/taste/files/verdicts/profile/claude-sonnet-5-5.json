@@ -1,0 +1,143 @@
+{
+  "block": "profile",
+  "definition": "sha256:2e8998cf113db7b84e0c7a377d8da82b6ee3f73995d4ef211e2018be3b70427c",
+  "checklist": "sha256:7178d3410a277815dbcd0f3d78fb6d57470be72e0ebc4016edf3655f6ca7677a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f19658688e9a69f4e41c07af271a8ba4ca44d6558a1f2a5c5aa74fa6328937dd"
+  },
+  "answers": {
+    "house": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "Only Christina Koch, Mission specialist, Artemis II, with all facts about her career."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "Five rows such as 'Longest single flight: 328 days' and 'Selected by NASA: 2013' each pair a label and a value."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "Flight length, spacewalks, time in space, distance record and selection year all show astronaut experience; none is filler."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Values carry days, h/min, miles and year; changing totals say 'as of 2026'."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "A person is shown in a circular portrait at left."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "The circle holds a photographic portrait of a woman in an orange flight suit, apparently the real person."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Labels are grey regular weight while values are bold near-black, so weight as well as colour separates them."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy name and bold values on white, and mid-grey labels that still exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label such as 'Farthest from Earth' clearly names the value that follows it."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording like 'Longest single flight' and 'Selected by NASA' is used consistently."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the slide is a portrait plus five text rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey label text on white is readable, with bold dark values beside it."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:633b7a16112fe284e828f5138776a72502a532fcb9c70d78196a29f904c97708",
+      "checklist": "sha256:7178d3410a277815dbcd0f3d78fb6d57470be72e0ebc4016edf3655f6ca7677a",
+      "images": {
+        "house": "sha256:95d4705a57f9baad79fb36a82b266f37dabd580008329816dd75bac4343fafe2"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "profile-units": {
+            "answer": "yes",
+            "evidence": "Figures carry units (days, h, min, miles), the total is scoped as 'over two flights' and the selection year is 2013, though no 'as of' date is given."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:633b7a16112fe284e828f5138776a72502a532fcb9c70d78196a29f904c97708",
+      "checklist": "sha256:7178d3410a277815dbcd0f3d78fb6d57470be72e0ebc4016edf3655f6ca7677a",
+      "images": {
+        "house": "sha256:95d4705a57f9baad79fb36a82b266f37dabd580008329816dd75bac4343fafe2"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "profile-one-subject": {
+            "answer": "yes",
+            "evidence": "Every fact is about one person, Christina Koch, mission specialist on Artemis II."
+          },
+          "profile-key-and-value": {
+            "answer": "yes",
+            "evidence": "Five lines each pair a label and a value: 'Longest single flight: 328 days', 'Spacewalks: 6, for 42 h 15 min in all', and so on."
+          },
+          "profile-facts-earn-place": {
+            "answer": "yes",
+            "evidence": "Flight length, spacewalks, time in space, distance from Earth and NASA selection year all support her record and no filler fact appears."
+          },
+          "profile-picture-shape": {
+            "answer": "yes",
+            "evidence": "The person's portrait is cropped to a circle."
+          },
+          "profile-real-picture": {
+            "answer": "yes",
+            "evidence": "It is a real studio portrait of the astronaut in an orange suit, not a stock image."
+          },
+          "profile-label-apart": {
+            "answer": "yes",
+            "evidence": "Labels are regular-weight grey and values are bold near-black, so weight as well as colour separates them."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The name 'Christina Koch' is bold near-black on white and the grey role line is about 6:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label, such as 'Spacewalks:' or 'Selected by NASA:', names the figure next to it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels use everyday words like 'Time in space' and 'Farthest from Earth', with no jargon."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the slide is a portrait with five label-and-value lines."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The grey labels, about #5a6573, on white come to roughly 6:1."
+          },
+          "profile-units": {
+            "answer": "no",
+            "evidence": "Units are given (328 days, 42 h 15 min, 252,756 miles) but 'Selected by NASA: 2013' is fine while the cumulative figures (338 days in space, 6 spacewalks) have no 'as of' date even though they change over time."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "block": "financial-table",
+  "definition": "sha256:daf9a553ebe941aa7f0510ab8bb9979dceb630df2b7e4b7a3c514aea333e19e8",
+  "checklist": "sha256:e0cd1557102b0ad61ea5b5c3cfd2d9fe81d33016adc419ed7dc6b2e752cc588b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4e8327266e2d7814bf137b42d6852a8e496aa71a558b14f0535c4250559bfa6a"
+  },
+  "answers": {
+    "house": {
+      "financial-table-order": {
+        "answer": "yes",
+        "evidence": "Income-statement order: Net sales, Cost of sales, Gross profit, SG&A and R&D, Operating profit, Income tax, Net income; each subtotal follows its lines."
+      },
+      "financial-table-subtotals": {
+        "answer": "yes",
+        "evidence": "Gross profit, Operating profit and Net income are bold; Net income also has a heavy rule above it."
+      },
+      "financial-table-periods": {
+        "answer": "yes",
+        "evidence": "Three parallel columns headed FY23, FY24, FY25."
+      },
+      "financial-table-units": {
+        "answer": "yes",
+        "evidence": "'USD millions' is stated once at the top of the label column; no exceptions in the rows."
+      },
+      "financial-table-hierarchy": {
+        "answer": "yes",
+        "evidence": "Detail lines (Cost of sales, Selling and administration, R&D, Income tax) are indented under flush-left totals."
+      },
+      "financial-table-negatives": {
+        "answer": "yes",
+        "evidence": "Every deduction is in parentheses, e.g. (24.6), (7.2), (1.0)."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each row label sits on the same line as its three values, separated by thin row rules."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row 'Operating profit' uses the same words as the title 'Operating profit nearly doubled'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a text income-statement table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row labels are near-black on white."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the Northwind figures are plain right-aligned numbers in FY23, FY24 and FY25 table columns, with no graphic marks."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: values sit in a statement table."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the table shows FY23-FY25 actuals only, no delta column."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: eight income-statement rows of text figures, from Net sales 51.5 down to bold Net income 5.8, with no plotted line."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "All negative amounts use parentheses consistently, from (26.8) to (1.0)."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value longer than three digits: figures scaled to USD millions such as 61.2."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Figures are near-black on white; subtotals bold."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header names Northwind Tools plc, income statement in USD millions, actual, fiscal years FY23-FY25 to 31 March."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Operating profit nearly doubled in two years' is bold near-black on white; the Northwind Tools plc subtitle is dark grey, above 4.5:1."
+      },
+      "cell-text-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels in the text column are left-aligned (detail lines indented from the same left edge)."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin rules with no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "All cell text is near-black on plain white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'AirDesign worked example: Northwind Tools income statement (simulated)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The Northwind income-statement source just below the Net income rule is dark grey on white, at AA contrast."
+      }
+    }
+  }
+}

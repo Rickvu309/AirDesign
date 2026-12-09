@@ -1,0 +1,49 @@
+{
+  "block": "glossary",
+  "definition": "sha256:10372146c96c9e2fae3282c3503b4597ca51fd740433277f2ffeb2c1fe0f4fe9",
+  "checklist": "sha256:ffba28fb3a8165edc1c6c5c8db605a2099a6132beef1343723ca068ed85a42f1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ff3c7da60ab5af94f65950c85610a8a42ffe76436258bbb8475e50885fb74646"
+  },
+  "answers": {
+    "house": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "Each row pairs one bold term with its own definition, e.g. \"Handoff\" — \"A load transfer between carriers.\""
+      },
+      "glossary-02": {
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms listed: each of the eight rows is one term and one definition, such as \"Cutoff time\"."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "The terms run A to Z: Arrival scan, Booking window, Cutoff time, Delivery exception, ETA, Grace period, Handoff, Missed slot."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "The acronym ETA is expanded in its definition: \"Estimated time of arrival at the destination.\""
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "Each term has one meaning in its own row; no term is listed with more than one sense."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header \"Trucks miss their slot after the grace period\" is near-black on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The rows are separated by thin grey rules with padding; there are no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "The terms are bold near-black and the definitions regular near-black, both on white."
+      }
+    }
+  }
+}

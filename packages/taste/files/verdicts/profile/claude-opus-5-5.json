@@ -1,0 +1,143 @@
+{
+  "block": "profile",
+  "definition": "sha256:2e8998cf113db7b84e0c7a377d8da82b6ee3f73995d4ef211e2018be3b70427c",
+  "checklist": "sha256:7178d3410a277815dbcd0f3d78fb6d57470be72e0ebc4016edf3655f6ca7677a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f19658688e9a69f4e41c07af271a8ba4ca44d6558a1f2a5c5aa74fa6328937dd"
+  },
+  "answers": {
+    "house": {
+      "profile-one-subject": {
+        "answer": "yes",
+        "evidence": "The block introduces only astronaut Christina Koch, and all five facts concern her flights and selection."
+      },
+      "profile-key-and-value": {
+        "answer": "yes",
+        "evidence": "Each line is a label with a colon and a bold value, e.g. 'Selected by NASA: 2013'; none is left without a value."
+      },
+      "profile-facts-earn-place": {
+        "answer": "yes",
+        "evidence": "Longest flight, spacewalks, time in space, farthest distance and NASA selection year all speak to her experience as an Artemis II mission specialist."
+      },
+      "profile-units": {
+        "answer": "yes",
+        "evidence": "Figures carry units (328 days, 42 h 15 min, 252,756 miles), and the cumulative counts are dated 'as of 2026'."
+      },
+      "profile-picture-shape": {
+        "answer": "yes",
+        "evidence": "The person is shown in a circular crop at top left."
+      },
+      "profile-real-picture": {
+        "answer": "yes",
+        "evidence": "The circle shows a portrait of a curly-haired woman in an orange flight suit against a dark backdrop, consistent with an official astronaut portrait rather than stock."
+      },
+      "profile-label-apart": {
+        "answer": "yes",
+        "evidence": "Labels are regular weight grey while values are bold near-black, so weight separates them, not colour alone."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Name 'Christina Koch' is bold near-black on white and the subtitle 'Mission specialist, Artemis II' is mid-grey on white, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label directly precedes its value on the same line, e.g. 'Farthest from Earth:' then '252,756 miles, on Artemis II'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Artemis II' in the fact line matches the subtitle's 'Artemis II', and labels use everyday words like 'Time in space'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the profile is a stacked text list of five label-value facts beside a round photo."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey labels such as 'Spacewalks as of 2026:' on the white background read at roughly 5:1 or better."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:633b7a16112fe284e828f5138776a72502a532fcb9c70d78196a29f904c97708",
+      "checklist": "sha256:7178d3410a277815dbcd0f3d78fb6d57470be72e0ebc4016edf3655f6ca7677a",
+      "images": {
+        "house": "sha256:95d4705a57f9baad79fb36a82b266f37dabd580008329816dd75bac4343fafe2"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "profile-units": {
+            "answer": "no",
+            "evidence": "Units are given (days, h/min, miles), but the cumulative \"Spacewalks: 6\" and \"Time in space: 338 days\" have no year or \"as of\" date."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:633b7a16112fe284e828f5138776a72502a532fcb9c70d78196a29f904c97708",
+      "checklist": "sha256:7178d3410a277815dbcd0f3d78fb6d57470be72e0ebc4016edf3655f6ca7677a",
+      "images": {
+        "house": "sha256:95d4705a57f9baad79fb36a82b266f37dabd580008329816dd75bac4343fafe2"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "profile-one-subject": {
+            "answer": "yes",
+            "evidence": "The block covers only Christina Koch: her name, role and five facts about her spaceflight record."
+          },
+          "profile-key-and-value": {
+            "answer": "yes",
+            "evidence": "Each fact is a label and a value, e.g. \"Selected by NASA: 2013\" and \"Longest single flight: 328 days\", and every label has a value."
+          },
+          "profile-facts-earn-place": {
+            "answer": "yes",
+            "evidence": "All five facts measure her spaceflight experience (flight length, spacewalks, time in space, distance from Earth, selection year), with no filler."
+          },
+          "profile-picture-shape": {
+            "answer": "yes",
+            "evidence": "As a person, Koch is shown in a circular portrait crop."
+          },
+          "profile-real-picture": {
+            "answer": "yes",
+            "evidence": "The circle holds her official-style portrait in an orange flight suit on a dark backdrop, not a stock image."
+          },
+          "profile-label-apart": {
+            "answer": "yes",
+            "evidence": "The labels are regular-weight grey and the values are bold near-black, so weight sets them apart as well as colour."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The name \"Christina Koch\" is large bold near-black text on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label ends in a colon and leads straight into its own bold value on the same line, e.g. \"Farthest from Earth: 252,756 miles\"."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The labels are plain wording such as \"Time in space\" and \"Spacewalks\", in line with the role line \"Mission specialist, Artemis II\"."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the labels lead five lines of text facts beside a round portrait."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The grey labels, such as \"Longest single flight:\", are a medium-dark grey on white, readable at body size."
+          },
+          "profile-units": {
+            "answer": "no",
+            "evidence": "Most figures carry units (328 days, 42 h 15 min, 252,756 miles, 2013), but the career count 'Spacewalks: 6' has no 'as of' year even though it can grow, so a changing figure lacks its date."
+          }
+        }
+      }
+    }
+  ]
+}

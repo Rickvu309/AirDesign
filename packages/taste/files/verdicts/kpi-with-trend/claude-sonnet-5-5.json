@@ -1,0 +1,93 @@
+{
+  "block": "kpi-with-trend",
+  "definition": "sha256:dcf6c9d5448eb417696c42e82b443db150bc6f399f29e95962b869bc303ce749",
+  "checklist": "sha256:8bf3720fea74c811c11a26d80c2d6682d3bbc14293ec5d694a04ff63afdd3de8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:261ed022d3009ae2320f6fa43da910f4b2ccdbf011b12021d5fb100056772158"
+  },
+  "answers": {
+    "house": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each of the three regions has a blue line running through about ten quarterly points from Q1 2023 to Q2 2025."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "Big figures 96.1%, 90.2% and 91.0% match the line ends, each marked with a solid blue dot at the right end of its line."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The three sparklines sit at the same heights against a 95% target line in each; Europe at −4.8 sits lower than Asia-Pacific at −4.0 and North America above the line, consistent with one shared scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "Text under each number reads '+1.1 pts vs 95% target', '−4.8 pts vs 95% target' and '−4.0 pts vs 95% target', with signs."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A thin grey horizontal line at the 95% target runs across each sparkline."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "Labels beneath read 'Steady rise since Q1 2023', 'No significant change since Q1 2023' and 'Steady rise since Q4 2023', describing the run, not just the last point."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "'Q1 2023' sits under the left end and 'Q2 2025' under the right end of every sparkline."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "Levels appear as large numbers with a sparkline; no dial, gauge or traffic-light dot, though delta text is coloured green and red."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold headline at top: 'Only North America delivers on target; Asia-Pacific is closing its gap, Europe is not'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding: only North America (96.1%, +1.1 vs target) is on target, Asia-Pacific rising, Europe flat, as the tiles show."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' names the measure, the regional split, the period and the unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The title plus subtitle identify what is measured (orders delivered on the promised day), unit (%), regions and period (Q1 2023 to Q2 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and mid-grey subtitle on white, both above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Region names 'North America', 'Europe', 'Asia-Pacific' sit above their own big numbers, and comparison text names the 95% target."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Target', 'pts' and 'Steady rise' are plain words, and the headline uses the same region names as the tiles."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including Q1 2023 / Q2 2025 labels, is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names; labels are short region names like 'Europe' and 'Asia-Pacific'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars, only big numbers with sparklines."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark region names, grey period labels and green or red deltas on white, all above 4.5:1."
+      }
+    }
+  }
+}

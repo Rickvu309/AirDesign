@@ -1,0 +1,125 @@
+{
+  "block": "target-against-actual",
+  "definition": "sha256:ac02cd4549a3164339fd6d51775507a17036e76c009d24f468d6e308c4fa5f46",
+  "checklist": "sha256:0efdd39eb5fa999be704c581958b7a013941c3238a0cf89f9159348982d8bac3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:79d72452067bce03aedf46443e8f12a05821850dd2eeaef2bec94e6f4270ac5f"
+  },
+  "answers": {
+    "house": {
+      "target-marker-form": {
+        "answer": "yes",
+        "evidence": "Each benchmark is a short dark vertical tick crossing its own row (50.0 on the Women bar, 2.6 on First Nations, 19.0 on the language row), much thinner than the tall grey/blue actual bars."
+      },
+      "target-same-position": {
+        "answer": "yes",
+        "evidence": "The tick for each group sits on the same row as that group's actual bar, e.g. the 2.6 tick cuts through the 3.6 First Nations bar."
+      },
+      "target-named": {
+        "answer": "yes",
+        "evidence": "The Women tick is labelled 'Benchmark 50.0' and the title speaks of 'staff representation benchmarks'."
+      },
+      "target-zero": {
+        "answer": "yes",
+        "evidence": "All three actual bars start at the shared vertical baseline at zero on the left."
+      },
+      "target-miss-readable": {
+        "answer": "yes",
+        "evidence": "The blue 'First language other than English' bar stops at 3.8, far short of its 19.0 tick, so the miss shows by length, not just the blue fill."
+      },
+      "target-bands": {
+        "answer": "n/a",
+        "evidence": "No shaded qualitative bands: bars sit on plain white with only black benchmark ticks."
+      },
+      "target-order": {
+        "answer": "yes",
+        "evidence": "Rows run by gap to benchmark: Women +4.5, First Nations +1.0, then the language row at -15.2 at the bottom."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Values 54.5/3.6/3.8 sit at bar ends and 50.0/2.6/19.0 sit directly over their ticks, so each number is tied to a mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Benchmark' on the tick label matches 'benchmarks' in the headline; group names like 'Women' and 'First Nations staff' are plain."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Category names, value labels and benchmark labels are all set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: the longest, 'First language other than English', is five words wrapped onto two lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "'Women', 'First Nations staff' and the two-line language label are right-aligned to a common edge just left of the baseline."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Category and value labels are near-black on white background."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "All values are positive and printed just right of their bar ends: 54.5, 3.6 and bold 3.8."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart uses three horizontal bars."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the chart shows grey actual bars for Women and First Nations staff, one blue bar at 3.8, and black benchmark ticks at 50.0, 2.6 and 19.0, with no delta bars."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: this is a horizontal bar chart with target ticks."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all labels are positive shares from 2.6 to 54.5."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: labels are short percentages such as 54.5, 3.6, 3.8 and benchmarks 50.0, 2.6, 19.0."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels such as 54.5 and 3.8 are dark text on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Two of three staff representation benchmarks were met' tops the chart."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states two of three benchmarks met, which matches Women and First Nations bars passing their ticks and the language bar missing."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the authority (Central West Catchment Management Authority), the measure (share of staff, %) and the period (2011)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit, measure with unit '(%)' and period 2011 are all in the subtitle under the title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is bold near-black on white; subtitle is mid-grey on white at large size."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source cites the authority's '2010–11 Annual Report, p. 25'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source line is medium-dark grey on white, legible at normal size."
+      }
+    }
+  }
+}

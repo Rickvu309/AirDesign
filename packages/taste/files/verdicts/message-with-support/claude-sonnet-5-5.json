@@ -1,0 +1,61 @@
+{
+  "block": "message-with-support",
+  "definition": "sha256:6a082030e75e24c48774a7948633b5c68e22b1fdc04b24c8acee600e9be0c0f1",
+  "checklist": "sha256:4c9a6e8de43c337ec711e781452c7a1b55cb3748a5f71a20c8473e0735d78e9e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0e574008e44b68a064e7439c8509aa90000efbf76af8f361cdd97bfa351de2aa"
+  },
+  "answers": {
+    "house": {
+      "message-support-claim": {
+        "answer": "yes",
+        "evidence": "One sentence, 'Benelux is the right market for our next 40 stores', which the three cards support."
+      },
+      "message-support-relevant": {
+        "answer": "yes",
+        "evidence": "Demand, costs and supply cards each back the Benelux claim; nothing extra."
+      },
+      "message-support-equal": {
+        "answer": "yes",
+        "evidence": "Three grey cards of identical width and height, each with a bold title then a two-line body."
+      },
+      "message-support-ordered": {
+        "answer": "yes",
+        "evidence": "Reads demand, then costs, then supply, a logical left to right order."
+      },
+      "message-support-icons-all": {
+        "answer": "n/a",
+        "evidence": "No icons; the cards use bold text titles Strong demand, Similar costs, Ready supply."
+      },
+      "message-support-message-first": {
+        "answer": "yes",
+        "evidence": "The message sits above the cards and is larger than the card headings."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black headings on white and on light grey cards; grey body on pale grey is about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide holds three grey cards titled Strong demand, Similar costs and Ready supply, and no chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: there is no chart or diagram, only card paragraphs such as 'Rents and wages come within 5%'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; three side by side cards."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the three cards carry only titles and body text, with no chart or axis labels to test."
+      }
+    }
+  }
+}

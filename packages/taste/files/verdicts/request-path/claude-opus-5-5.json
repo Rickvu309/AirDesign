@@ -1,0 +1,65 @@
+{
+  "block": "request-path",
+  "definition": "sha256:55b1538f88e0f74b0dc10b9fee1295d399ec2189dea7ec97329a04cfc4621bb0",
+  "checklist": "sha256:a46728588fba06756527c205324c15fef8a146086c1ba106c21c412f592763a2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:37ceedb5dba2220fd7e50401c052089658f407c4c2fc6430f23e6e9b976e53b8"
+  },
+  "answers": {
+    "house": {
+      "request-path-request-scope": {
+        "answer": "yes",
+        "evidence": "The title concerns the checkout budget, and all four hops serve that checkout call: Edge 'Receives checkout', Load balancer 'Routes checkout', Checkout API 'Prices the cart' and Orders store 'Reads order data'."
+      },
+      "request-path-request-order": {
+        "answer": "yes",
+        "evidence": "The hops run left to right in request order: CloudFront Edge, then (HTTPS) Load balancer, then (HTTPS) Checkout API on Fargate, then (SQL) Aurora Orders store. The edge hop is part of this checkout request."
+      },
+      "request-path-hop-allocation": {
+        "answer": "yes",
+        "evidence": "A bold allocation sits under each card (20 ms, 20 ms, 80 ms, 150 ms), and a full-width strip labelled 'Checkout budget (99th percentile) · 300 ms' spans the whole chain below."
+      },
+      "request-path-end-to-end-budget": {
+        "answer": "yes",
+        "evidence": "One named budget, 'Checkout budget (99th percentile) · 300 ms', covers the chain. A separately named blue 'Network transit · 30 ms' segment reserves time for transit, and 20+20+80+150+30 = 300."
+      },
+      "request-path-timing-meaning": {
+        "answer": "n/a",
+        "evidence": "No measured timings are shown: the figures under the hops and in the strip are planned allocations only, with no observed spans."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each millisecond figure sits directly under its own hop card, and the strip key names each segment by hop, for example 'Checkout API · 80 ms'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key reuses the card names (Edge, Load balancer, Checkout API, Orders store), and 'Checkout budget' and 'orders store' match the title wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no category labels beside separate horizontal bars. The one budget strip is a single stacked bar with a swatch key underneath."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only short forms are the standard ms, HTTPS and SQL. Card names such as 'Load balancer' and 'Orders store' are spelled out."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black '150 ms'-style allocations and the dark key text sit on white, all high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each hop card has a bold name: Edge, Load balancer, Checkout API and Orders store."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The card text, such as 'AWS FARGATE / Checkout API', is near-black on light grey fills."
+      }
+    }
+  }
+}

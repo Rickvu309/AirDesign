@@ -1,0 +1,93 @@
+{
+  "block": "cost-benefit",
+  "definition": "sha256:bea84810cfb71a01d2e15f47cd837b619b4d370e763cd99d77e944cbe7ae5910",
+  "checklist": "sha256:9c038c48d2386165758bb94503e0eba4eaba1bea7438bce91afd99bac88a9485",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:556d1c34a88c4b5555b867363e685518581e3d36e46dfa509272bcfeaaf3c01f"
+  },
+  "answers": {
+    "house": {
+      "cb-one-basis": {
+        "answer": "yes",
+        "evidence": "All four bars are £m present value in 2025 prices at 3.5% discount, drawn on one scale (£12.4m is 320px, £5.9m is 152px)."
+      },
+      "cb-net-shown": {
+        "answer": "yes",
+        "evidence": "Net benefit £4.1m is a separate dark navy bar after an equals sign, with bold figure and label."
+      },
+      "cb-adds-up": {
+        "answer": "yes",
+        "evidence": "12.4 minus 5.9 minus 2.4 equals 4.1, and no ratio is shown."
+      },
+      "cb-sides-apart": {
+        "answer": "yes",
+        "evidence": "Benefits and costs are named in headings and the cost bars are joined by minus signs and the net by an equals sign, readable without colour."
+      },
+      "cb-timing": {
+        "answer": "yes",
+        "evidence": "Title and note say 'over ten years' present value, and costs split into 'Build and rollout' (one-off) and 'Running costs' (recurring)."
+      },
+      "cb-basis-stated": {
+        "answer": "yes",
+        "evidence": "Note reads 'Present value over ten years, in 2025 prices, discounted at 3.5% a year. Central estimates, with low and high cases beneath.'"
+      },
+      "cb-range-shown": {
+        "answer": "yes",
+        "evidence": "Each bar has a low-to-high range under its label, e.g. '£10.1m to £14.6m' and '£0.7m to £7.0m'."
+      },
+      "cb-unvalued-named": {
+        "answer": "yes",
+        "evidence": "A line at the foot reads 'Not valued in money: Staff wellbeing'."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Estimated benefits exceed costs by £4.1m over ten years' is at the top."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding, net benefit of £4.1m, which matches the final bar."
+      },
+      "header-statistical-context": {
+        "answer": "n/a",
+        "evidence": "No subtitle under the title; the bars begin directly below it, with the basis given in a note at the foot."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Figures £12.4m, £5.9m, £2.4m and £4.1m sit above the bars in dark text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold labels under each bar (Benefits, Build and rollout, Running costs, Net benefit) name what each bar is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Net benefit' label matches the title's 'benefits exceed costs' wording and 'Running costs' uses plain terms."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All category labels and values are set horizontally under or above the bars."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "Category names are short (Benefits, Running costs, Build and rollout); none needed shortening."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Bars are vertical columns with labels centred beneath, not horizontal bars with category labels beside them."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark labels and mid-grey range lines on white, the grey well above 4.5:1."
+      }
+    }
+  }
+}

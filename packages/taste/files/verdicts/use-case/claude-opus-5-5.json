@@ -1,0 +1,69 @@
+{
+  "block": "use-case",
+  "definition": "sha256:2711ea7b38911832c9cbaab3fb543993c703ca4459e67d97dd4496afb324ff61",
+  "checklist": "sha256:6a2b4a6adcb6fe4d573d1f1666751c2e87612b95f996699c718ddc69bf0ffeaf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9421b0cf0b556137140d72b24f3648f5d15a7418d147736f998a407b5836f973"
+  },
+  "answers": {
+    "house": {
+      "use-case-subject": {
+        "answer": "yes",
+        "evidence": "All six ellipses sit inside one rectangle named 'Returns portal' at its top left. Shopper and Carrier stand outside on the left and Support agent outside on the right."
+      },
+      "use-case-actor-goals": {
+        "answer": "yes",
+        "evidence": "The actors are roles tied to goals: Shopper to 'Start a return', Carrier to 'Ship a return' and Support agent to 'Refund a return'."
+      },
+      "use-case-include": {
+        "answer": "yes",
+        "evidence": "The dashed «include» arrow runs from the base 'Start a return' with its open head on 'Check eligibility'."
+      },
+      "use-case-extend": {
+        "answer": "yes",
+        "evidence": "The «extend» arrows run from 'Book a pickup' to 'Ship a return' and from 'Text a receipt' to 'Refund a return', with the heads on the base cases, which stand on their own."
+      },
+      "use-case-both-relations": {
+        "answer": "yes",
+        "evidence": "Included behaviour is 'Check eligibility' (via «include»), and extensions are 'Book a pickup' and 'Text a receipt' (via «extend»)."
+      },
+      "use-case-level": {
+        "answer": "yes",
+        "evidence": "The ellipses are linked only by association, «include» and «extend». No arrows order them into a step sequence."
+      },
+      "use-case-notation-key": {
+        "answer": "yes",
+        "evidence": "The key below the diagram explains the subject rectangle, actor figure, goal ellipse, solid association and open dashed arrow, with «include» meaning required and «extend» optional."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each «include» or «extend» stereotype is set inline on its own dashed arrow, and each actor's name sits under its stick figure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'check eligibility', 'pickup' and 'text receipts' match the ellipses 'Check eligibility', 'Book a pickup' and 'Text a receipt'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: the slide is a UML use-case diagram of ellipses and actors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All labels are full words, such as 'Support agent' and 'Refund a return'. No abbreviations appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The ellipse and actor labels are dark on white. The key text is medium grey on white and still readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title 'Returns check eligibility, with pickup and text receipts optional' is on white."
+      }
+    }
+  }
+}

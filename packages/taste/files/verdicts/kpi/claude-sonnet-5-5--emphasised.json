@@ -1,0 +1,62 @@
+{
+  "block": "kpi",
+  "variant": "emphasised",
+  "definition": "sha256:139e19784ba396d69f55ab6fc17a1f28e06a40d102b0807f0ccd674aa9b14577",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:aab188ca55d8b0b1de991977bcefae2995f340ba1d35ccabfa293f00e5765838"
+  },
+  "answers": {
+    "house": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Grey line '+6 pts vs 35% target, +12 pts vs FY25' gives target and prior-year comparisons, each with a plus sign for direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The bright blue 41% has a % sign and the label 'Gross margin in the Nordics' names the measure; delta in pts."
+      },
+      "kpi-consistent": {
+        "answer": "n/a",
+        "evidence": "Only one figure appears, a single blue 41% over its label, so no second figure exists to compare styles."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "41% is the largest text and is coloured bright blue, while the label is dark navy and the delta line grey, so the number stands out most."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "The label 'Gross margin in the Nordics' is placed immediately below the blue 41%, with the delta line beneath that."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "The figure is a typeset number in blue; there is no gauge, dial or traffic-light mark."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "A single figure, 41%, is shown."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Gross margin in the Nordics' tells the reader both the measure and the region the blue 41% describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain words 'Gross margin', 'target' and 'FY25' are used; the label and delta line do not rename the same thing."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no bars; the slide has one blue number, a label and a grey delta line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue 41% is large text on white (above 3:1), the navy label and grey delta line are well above 4.5:1."
+      }
+    }
+  }
+}

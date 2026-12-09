@@ -1,0 +1,50 @@
+{
+  "block": "process-flow",
+  "variant": "chevron",
+  "definition": "sha256:b748dfa0a982f63ebdb557f2a7facb3857c4629f2d5d9831a983482f5d0c8025",
+  "checklist": "sha256:88424c42c5fafa988bfd58919bc2b3c68975efc450e33d2828fd105184dfeeac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:90921a051a6fb1edf7e3b335fab3535ea58528aa24e81b4806eccf97b20b643c"
+  },
+  "answers": {
+    "house": {
+      "process-step-count": {
+        "answer": "yes",
+        "evidence": "Five chevrons: Collect samples, Log samples, Run tests, Verify results, Release report."
+      },
+      "process-fixed-order": {
+        "answer": "yes",
+        "evidence": "Samples must be collected and logged before tests, verification and release; chevrons point the sequence."
+      },
+      "process-one-direction": {
+        "answer": "yes",
+        "evidence": "Chevrons run in a single row pointing right."
+      },
+      "process-parallel-headings": {
+        "answer": "yes",
+        "evidence": "Verb-plus-noun names: Collect samples, Log samples, Run tests, Verify results, Release report, each on one line."
+      },
+      "process-current-step": {
+        "answer": "yes",
+        "evidence": "'Run tests' is solid saturated blue with white text, the two earlier chevrons are lighter blue, and the last two are light grey but with still-legible dark text."
+      },
+      "process-link-key": {
+        "answer": "n/a",
+        "evidence": "No separate links: the chevron shapes themselves abut and point to the next step, one style only."
+      },
+      "process-shared-row": {
+        "answer": "yes",
+        "evidence": "All five chevrons share the same height on one row, each nesting into the next."
+      },
+      "process-detail-column": {
+        "answer": "yes",
+        "evidence": "Grey notes such as 'Measure lead and copper' sit under their own chevron and stay within its width."
+      }
+    }
+  }
+}

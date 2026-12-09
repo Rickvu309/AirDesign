@@ -1,0 +1,65 @@
+{
+  "block": "state-machine",
+  "definition": "sha256:ad1d8b7bb8fa739e092bd6c5dca6be73686548b3ecabad375bf54d096de7befc",
+  "checklist": "sha256:635549edb7de419a201a43efa8bfcaa0bbe03a5e3c65320f9719d77b4534a9a0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:154ab19b3ec2767f891023091c709c19ecd10f5247a1eb4ccc85c5aa3f843b1b"
+  },
+  "answers": {
+    "house": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "The subtitle names one object, 'Stripe card payment', and its rounded states run Awaiting card, Authorized, Captured, Refund pending, Refunded."
+      },
+      "state-machine-state-ids": {
+        "answer": "yes",
+        "evidence": "Each state shows a grey ID above its bold name, for example requires_payment_method, requires_capture, succeeded, refund.pending and refund.succeeded, all different."
+      },
+      "state-machine-transition-syntax": {
+        "answer": "yes",
+        "evidence": "The self-loop reads 'Decline [can retry] / Request card' (event, bracketed guard, slash effect). The other guards use the same bracket form, such as 'Capture [hold valid]'."
+      },
+      "state-machine-markers": {
+        "answer": "yes",
+        "evidence": "A small filled dot at the left enters Awaiting card. Refunded leads to a bullseye at bottom left, and nothing leaves the bullseye."
+      },
+      "state-machine-self-transition": {
+        "answer": "yes",
+        "evidence": "The 'Decline [can retry] / Request card' loop leaves the top edge of Awaiting card and its arrowhead comes back down into the same box."
+      },
+      "state-machine-notation-key": {
+        "answer": "yes",
+        "evidence": "The bottom key shows a blue rounded 'State', a filled-dot 'Entry', a bullseye 'Completion' and an open-headed 'Transition', covering every connector, marker and border used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each transition label sits right by its arrow. For example, 'Request refund [balance too low]' is beside the vertical drop from Captured to Refund pending."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'refunds start after capture' matches the Captured state and the 'Request refund' transition out of it, and the subtitle's 'pending refund' matches 'Refund pending'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: this is a state diagram of rounded boxes and transitions."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels are full words, such as 'Authorize [issuer approves]'. The IDs are Stripe's own status strings, not invented abbreviations."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The transition labels are dark grey on white. The state names are bold black on light grey, and the grey IDs are still readable on that fill."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title 'Stripe card refunds start after capture' is on white."
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "block": "box-plot",
+  "definition": "sha256:3b7e50bc58d41ba240a03a45f420d249d6886e12f866b03a554fd3d7bd93cf17",
+  "checklist": "sha256:ddae3f8361f15cf545dff97a448132eb0675b76950750151a8128d97cf9c8464",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f7aa18281f1f268496d3653db42d3a6299f96db062c879d35fb650be517130e3"
+  },
+  "answers": {
+    "house": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Blue boxes mark the middle half with a white median line inside each; the note says 'Boxes show the middle half and lines mark medians'."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four process boxes share one vertical seconds axis from 0 to 60 with gridlines at 20, 40, 60."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Note below the chart says whiskers reach the farthest values within 1.5 box heights of the box edges."
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Outliers are open blue dots above Ultrasonic, Resistance and Tungsten arc, separate from the whisker caps."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four boxes are the same width (about 240 px), with no stated sample-size meaning."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Laser, Ultrasonic, Resistance and Tungsten arc sit centred under their own boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Process names match the subtitle's 'Weld cycle time by process' and the title's 'Laser weld'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Category names and axis numbers are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name; the longest is 'Tungsten arc'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; vertical boxes with names centred underneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Process names are near-black on white; grey axis numbers are dark enough on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Laser weld cycle times vary the least'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Laser box is by far the thinnest and its whiskers shortest, matching the title."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Weld cycle time by process, Dayton plant, April to June 2025, seconds' gives measure, place, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Laser weld cycle times vary the least' on white is about 17:1; the grey Dayton subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, Dayton weld cycle-time summaries, April-June 2025 (illustrative)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line sits under the whisker note, both about 6:1 on white."
+      }
+    }
+  }
+}

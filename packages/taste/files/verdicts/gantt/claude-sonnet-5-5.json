@@ -1,0 +1,65 @@
+{
+  "block": "gantt",
+  "definition": "sha256:c884c2f99b32c280fee2b5aa426202dae57a7caec56bf005ad8b1772dfb6a118",
+  "checklist": "sha256:1648057b71320ac32744efd472c89f28a8ba7daf08d732648a6ab551feab8ba0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:319145490372d13e83a5bcbe90e9ed4599690b1427f21f803e1284443f5be4e0"
+  },
+  "answers": {
+    "house": {
+      "gantt-one-task-per-row": {
+        "answer": "yes",
+        "evidence": "Each of nine rows has one right-aligned task name at left and one bar or diamond on that row, e.g. 'Hire store crews' with a single bar in Feb–Mar."
+      },
+      "gantt-task-names": {
+        "answer": "yes",
+        "evidence": "Tasks are verb-plus-noun phrases such as 'Map current order flow', 'Train store crews', 'Measure delivery times', each clear without its group heading."
+      },
+      "gantt-milestones-points": {
+        "answer": "yes",
+        "evidence": "'Pilot plan approved' (15 Mar) and 'Go/no-go decision made' (30 Jun) are dark diamonds with dates, named as events, not bars."
+      },
+      "gantt-even-calendar": {
+        "answer": "yes",
+        "evidence": "Axis runs Jan to Jun 2027 as six equal-width months with vertical gridlines spaced evenly and no gaps."
+      },
+      "gantt-grouped": {
+        "answer": "yes",
+        "evidence": "Nine tasks are split under bold headings 'Prepare the pilot' and 'Run the pilot' with a rule between groups."
+      },
+      "gantt-status-date": {
+        "answer": "yes",
+        "evidence": "One blue vertical line labelled 'Today, 14 Apr' runs through every row; all bars share one pale-blue fill, none drawn as finished."
+      },
+      "gantt-row-limit": {
+        "answer": "yes",
+        "evidence": "Nine task rows, below the 15 limit."
+      },
+      "gantt-not-roadmap": {
+        "answer": "yes",
+        "evidence": "Each bar is a single task with its own start and end, such as 'Launch two-day delivery' in May, not a theme or lane."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Task names sit directly left of their bars on the same row, and 15 Mar and 30 Jun labels touch their diamonds."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain task words such as 'Choose pilot stores' and the group headings use the same plain wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Task labels are right-aligned and share one right edge at about x=776 beside the bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy task names on white; grey date labels and the blue 'Today, 14 Apr' text remain above 4.5:1."
+      }
+    }
+  }
+}

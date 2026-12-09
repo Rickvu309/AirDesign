@@ -1,0 +1,94 @@
+{
+  "block": "multi-region-failover",
+  "variant": "poster",
+  "definition": "sha256:38576fd976f0dce9e56e81b5569317c6279b4824decca760be6f6bd00d119cbc",
+  "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:90ad06ab0d85a9d17b012a123816816a28a318d1553d0563d92fd1ada5e2b3f9"
+  },
+  "answers": {
+    "house": {
+      "multi-region-failover-regional-roles": {
+        "answer": "yes",
+        "evidence": "East US 2 frame says 'Active until 3 failed probes'; West US 2 frame says 'Passive standby', with Shop West 'Takes over'."
+      },
+      "multi-region-failover-replication": {
+        "answer": "yes",
+        "evidence": "'Copies writes delayed' arrow runs from Orders East ('Takes writes') to Orders West ('Holds a copy'), separate from the HTTPS traffic lines."
+      },
+      "multi-region-failover-trigger": {
+        "answer": "yes",
+        "evidence": "The East US 2 region states the switch condition 'Active until 3 failed probes', matching the title 'when East US 2 fails'."
+      },
+      "multi-region-failover-traffic-paths": {
+        "answer": "yes",
+        "evidence": "Grey 'Shop traffic HTTPS' goes Front Door -> Shop East; blue 'Sends shop traffic west HTTPS' goes to Shop West, which 'Promotes the copy SQL' on Orders West; key names both routes."
+      },
+      "multi-region-failover-objectives": {
+        "answer": "yes",
+        "evidence": "Subtitle gives 'Recovery time objective (RTO) 5 min · Recovery point objective (RPO) 5 s'."
+      },
+      "multi-region-failover-scope": {
+        "answer": "yes",
+        "evidence": "Each region shows the same three service cards (Shop, Orders, Backups) under one Front Door, so the steering and failover route dominate."
+      },
+      "multi-region-failover-key": {
+        "answer": "yes",
+        "evidence": "Key defines the grey normal arrow (with bold protocol or delay), the blue failover arrow and the dashed Region frame used in the drawing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'nightly' labels sit on the short arrows to Backups East and Backups West, and 'Promotes the copy SQL' on the blue arrow in West US 2."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'shop traffic' in the title recurs in 'Shop traffic HTTPS' and 'Sends shop traffic west'; region names match the frames."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two region frames of stacked service cards under a balancer."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "RTO and RPO are expanded in the subtitle; SQL and HTTPS are standard protocols."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue labels like 'Promotes the copy' are a strong blue on white, and grey-route labels are near-black."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All seven cards are named: Front Door, Shop East, Shop West, Orders East, Orders West, Backups East, Backups West."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text such as 'Holds a copy' is near-black on light grey."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is bold near-black on white; 'East US 2' and 'West US 2' headings are dark grey bold on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key holds two arrow styles and a region frame."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits under the regions with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The failover arrow is heavier than the normal arrow and the Region entry is a dashed box, each with words."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words 'Normal route or link' and 'Region' are dark on white."
+      }
+    }
+  }
+}

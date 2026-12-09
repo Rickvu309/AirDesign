@@ -1,0 +1,69 @@
+{
+  "block": "picture-and-text",
+  "definition": "sha256:bb69ec066427ffd1f1cdb50bfa9283b6a2dc875882493d02b2ac418b8941f8a7",
+  "checklist": "sha256:afe57bd7d06d91b7cd1fc40dc9fe0743930a64ad2905ab97afa148cb7f89353c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:8d7c1d1bd408fba3e8bb92296e5e0c162dc5296bca6167e4104a3c1af9c731d9"
+  },
+  "answers": {
+    "house": {
+      "picture-text-relevant": {
+        "answer": "yes",
+        "evidence": "The photo shows a container ship with a tug, which is the subject of the points."
+      },
+      "picture-text-few-points": {
+        "answer": "yes",
+        "evidence": "Three bullets, each a single short sentence."
+      },
+      "picture-text-points-about-picture": {
+        "answer": "yes",
+        "evidence": "The tug, the deck stacked to the bridge and no ship behind it can all be seen in the photo."
+      },
+      "picture-text-aligned": {
+        "answer": "yes",
+        "evidence": "The picture's top edge is at about y=280 and the heading starts at about the same level."
+      },
+      "picture-text-sharp": {
+        "answer": "yes",
+        "evidence": "The ship, containers and water ripples look clean at the roughly 790 px drawn width, with no visible pixelation."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline 'Koper had no queue' is near-black on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three are short complete present-tense sentences: 'One ship comes in...', 'Its deck is stacked...', 'No other ship waits...'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the three Koper bullets are plain round-bulleted sentences that can be read in any order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The points use plain round bullets, not numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The headline 'Koper had no queue' sits directly above the bullets as their lead-in."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet ends with a full stop, with no trailing comma, semicolon or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "The list uses plain bullet dots, not icons."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet text is near-black on white."
+      }
+    }
+  }
+}

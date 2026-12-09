@@ -1,0 +1,41 @@
+{
+  "block": "document-excerpt",
+  "definition": "sha256:a03a04cb3de8caf6b1a70e5678c1074cc1f220783d317b6a4b0ac8ef711764f6",
+  "checklist": "sha256:703c12413437763e984467f21e597d99bbd2ab273fdea41bd29a4492ca09628a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ef52a0062422c35cf874cce05f00c5e5ae2b5e06da2b0f7999a6c71f8be311a5"
+  },
+  "answers": {
+    "house": {
+      "document-excerpt-01": {
+        "answer": "yes",
+        "evidence": "Two blue rectangles outline the Section 1 sentence and the phrase 'have attained to the Age of twenty five Years' on the page scan."
+      },
+      "document-excerpt-02": {
+        "answer": "yes",
+        "evidence": "The two enlarged quotes in grey boxes each have a blue leader line running to the matching blue box on the page."
+      },
+      "document-excerpt-03": {
+        "answer": "yes",
+        "evidence": "The whole Senate Manual page 569 is shown, with the heading, Article I and the footnotes around the marked passages."
+      },
+      "document-excerpt-04": {
+        "answer": "yes",
+        "evidence": "The line under the headline reads 'U.S. Constitution · Senate Manual p. 569', and the page number 569 is visible on the scan."
+      },
+      "document-excerpt-05": {
+        "answer": "yes",
+        "evidence": "The headline and source line are separate from the quotes, and the quotes are in curly quotation marks on grey cards, so no author comment reads as document text."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline is near-black on white and the grey source line is darker than 4.5:1."
+      }
+    }
+  }
+}

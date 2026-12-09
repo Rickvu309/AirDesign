@@ -1,0 +1,118 @@
+{
+  "block": "pie",
+  "variant": "donut",
+  "definition": "sha256:096778e9de1c16bc9bfdde8d5e47bd564e63417cca39b4e93446ccdb46498585",
+  "checklist": "sha256:c2d7e1d618723d075f15d865cad85e9a20be92254b526c829739ec15ffda7ae6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:42551cc8279cb77b0b5d02c28f95b85277f12b6b89c4529baa1a316b83920a41"
+  },
+  "answers": {
+    "house": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Slices 40.2% + 32.1% + 14.8% + 12.9% sum to 100% of the 2,201 people aboard."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Four slices: Crew, Third class, First class, Second class."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "The blue Crew slice at 40.2% is clearly largest, about three times First and Second class (14.8%, 12.9%)."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "The blue Crew slice starts at 12 o'clock and slices run clockwise 40.2%, 32.1%, 14.8%, 12.9%, largest to smallest."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Each slice is named beside it with a leader line ('40.2% Crew', '32.1% Third class', etc.); there is no colour key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Every slice's bold percentage is printed next to its name."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "The donut centre reads '2,201 people aboard, April 1912'."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "The block shows a single donut."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leader lines tie each name such as 'Second class' to its slice."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Slice names 'Crew' and 'First/Second/Third class' match the subtitle's 'ticket class or crew status'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All slice labels and centre text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name on this donut: the longest slice name is the two-word 'Second class' beside 12.9%, and 'Crew' at 40.2% is a single word, all printed in full on leader lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a donut with outside leader-line labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Slice labels are black on white beside the donut, not on the grey or blue fills."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold percentages like '32.1%' are black on white; the centre '2,201' is black on the white hole."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Crew were the largest group aboard the Titanic'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The Crew slice is the largest at 40.2%, as the headline says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has eight words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with the key subject and finding, 'Crew were the largest group'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of all people aboard the Titanic by ticket class or crew status, April 1912' gives measure, coverage and date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and grey subtitle on white, both above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits immediately beneath the donut."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source text starts at the same left margin as the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white reads above 4.5:1."
+      }
+    }
+  }
+}

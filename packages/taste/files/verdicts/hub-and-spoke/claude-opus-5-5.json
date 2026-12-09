@@ -1,0 +1,100 @@
+{
+  "block": "hub-and-spoke",
+  "definition": "sha256:c75117ce7f9f2b5935365a8c74bdd635d3c507739edaa4bfa44fd79e245d612f",
+  "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b14421a16ed8465abff4c6b44c261d2ff42c216b2b50ad238b4d1cb31619a9dc"
+  },
+  "answers": {
+    "house": {
+      "hub-one-hub": {
+        "answer": "yes",
+        "evidence": "A single large pale-blue circle 'Customer data platform' sits in the centre, far bigger than the six grey item boxes, each joined to it by a line."
+      },
+      "hub-names-the-subject": {
+        "answer": "yes",
+        "evidence": "The hub is 'Customer data platform – One record for every customer', the shared thing all six teams draw on, not one of the teams."
+      },
+      "hub-no-sequence": {
+        "answer": "yes",
+        "evidence": "The six boxes carry no numbers or letters, and only plain undirected lines link them to the hub; none link item to item."
+      },
+      "hub-equal-items": {
+        "answer": "yes",
+        "evidence": "Marketing, Sales, Service, Finance, Stores and Logistics are identical light-grey rectangles of the same size, three per side."
+      },
+      "hub-item-count": {
+        "answer": "yes",
+        "evidence": "Six items are shown, within the 3–8 range."
+      },
+      "hub-direction-explained": {
+        "answer": "n/a",
+        "evidence": "No arrowheads: the spokes are plain grey lines from each box edge to the circle."
+      },
+      "hub-parallel-names": {
+        "answer": "yes",
+        "evidence": "All six names are single-word business functions (Marketing, Sales, Service, Finance, Stores, Logistics), each with a present-tense verb line such as 'Bills one account each'."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold names and dark body text on the light grey boxes, and dark text on the pale-blue hub, are high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a circle hub with six boxes on lines."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each of six grey cards (Marketing, Sales, Service, Finance, Stores, Logistics) is joined by its own spoke line to the 'Customer data platform' circle, so every label clearly names its own card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words matching the hub's description: 'Customer data platform' with 'One record for every customer', and spokes say 'Bills one account each', 'Ships to verified sites'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy names and dark descriptions sit on very light grey card fills, and the hub title is navy on a pale lavender circle, all high contrast."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c75117ce7f9f2b5935365a8c74bdd635d3c507739edaa4bfa44fd79e245d612f",
+      "checklist": "sha256:91e7ff6b52d044b19f1ef6fb5bca741251bf3b749698ae0adcce4d241d63752e",
+      "images": {
+        "house": "sha256:b14421a16ed8465abff4c6b44c261d2ff42c216b2b50ad238b4d1cb31619a9dc"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits inside its own box, e.g. 'Logistics – Ships to verified sites', so the item it names is unambiguous."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The hub's subtitle 'One record for every customer' uses the same 'customer' term as the hub name 'Customer data platform'; item names are everyday department words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Item text such as 'Spots members at the till' is dark on near-white grey, well over 4.5:1."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:aff38b8566364f9e3ce10ae76fb1e21fe6d8e3d8f3687943b40fe91224833b70",
+      "freshHash": "sha256:b14421a16ed8465abff4c6b44c261d2ff42c216b2b50ad238b4d1cb31619a9dc",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00009645061728395061,
+      "maxChannelDelta": 14
+    }
+  }
+}

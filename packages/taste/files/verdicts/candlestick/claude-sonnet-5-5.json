@@ -1,0 +1,65 @@
+{
+  "block": "candlestick",
+  "definition": "sha256:5fcf62f7661914467e83a63d12d78243edf6eef34ea1435d898e7b6c084c14ee",
+  "checklist": "sha256:eb63b7d5e763a65cbdec37391f903da9a7b1a331e96ba95a3b575c2001c52c87",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f02a2c39bbe7b278c4ab2897fe0a198ebdc901e2b122f43ddce0b41112c054f9"
+  },
+  "answers": {
+    "house": {
+      "candlestick-periods": {
+        "answer": "yes",
+        "evidence": "One candle per trading day, about twenty candles in time order from 2 Jun to 27 Jun on the x axis."
+      },
+      "candlestick-price-range": {
+        "answer": "yes",
+        "evidence": "Each candle has a thin wick for high and low and a wider body for open and close, all on one $48 to $58 axis."
+      },
+      "candlestick-direction": {
+        "answer": "yes",
+        "evidence": "Hollow bodies mean closed above open and solid blue bodies closed below open, used consistently across the chart."
+      },
+      "candlestick-direction-key": {
+        "answer": "yes",
+        "evidence": "Fill versus hollow gives the cue, and a note reads 'Hollow: closed above open. Filled: closed below open.'; no reliance on hue."
+      },
+      "candlestick-series": {
+        "answer": "yes",
+        "evidence": "Title and subtitle name one instrument, Northbank Grid share price, and the axis note says 'Daily, 2-27 June 2025'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Dollar ticks mark the price scale and the dated ticks 2 Jun, 10 Jun, 18 Jun, 27 Jun mark the time axis."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Daily, 2-27 June 2025' and the dollar axis agree with the subtitle's 'share price ... June 2025, US dollars'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; vertical candles with date labels under the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis labels are dark grey or near-black on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Northbank Grid rebounded after mid-June' on white is about 17:1; the grey share-price subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: Northbank Grid daily OHLC prices, June 2025 (simulated)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line sits under the 'Hollow: closed above open' note, both about 6:1 on white."
+      }
+    }
+  }
+}

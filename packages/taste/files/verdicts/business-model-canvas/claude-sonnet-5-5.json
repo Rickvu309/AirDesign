@@ -1,0 +1,89 @@
+{
+  "block": "business-model-canvas",
+  "definition": "sha256:ced93cc0594e2e3eb06105bb7dce3c159ae3c5b51ec83a14f9bc098f26e4873d",
+  "checklist": "sha256:55bd31102fa3c421a8a27af948e0838687ef0c00606eb23d8bfa69f228aa1e07",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:babe2767c7ef0b349ff7f20f5556c0ba57f5309123e9b7d17fe7542f5f2c25a6"
+  },
+  "answers": {
+    "house": {
+      "business-model-canvas-structure": {
+        "answer": "yes",
+        "evidence": "Nine named cells appear once each: Value Propositions in the centre with a blue outline, Customer Relationships, Channels and Customer Segments on the right, Key Partners, Activities and Resources on the left, and Cost Structure and Revenue Streams across the bottom."
+      },
+      "business-model-canvas-value-customer": {
+        "answer": "yes",
+        "evidence": "Propositions 'Repairs at work' and 'Less downtime' sit beside segments 'Office employers' and 'Campus operators', and the title says employers pay."
+      },
+      "business-model-canvas-customer-side": {
+        "answer": "yes",
+        "evidence": "Channels (Direct sales, HR referrals) is a separate cell from Customer Relationships (Account manager, Service reminders)."
+      },
+      "business-model-canvas-operating-side": {
+        "answer": "yes",
+        "evidence": "Key Resources (Mechanics, Vans), Key Activities (Repairs, Inspections) and Key Partners (Parts dealers, Bike shops) are three separate cells."
+      },
+      "business-model-canvas-financials": {
+        "answer": "yes",
+        "evidence": "Revenue Streams (Annual contracts, Parts sales) and Cost Structure (Wages, Van leases, Spare parts) sit side by side in separate bottom cells."
+      },
+      "business-model-canvas-scope": {
+        "answer": "yes",
+        "evidence": "One bike-servicing model; each entry is two or three words such as 'Less downtime', and no area is empty."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title 'Employers pay for on-site bike servicing' on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each cell begins with a bold area name that its bullets belong to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'Employers' and 'bike servicing' match the segment and proposition wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the exhibit is a grid of cells."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey cells."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each list uses matching short noun phrases, e.g. 'Wages', 'Van leases', 'Spare parts' and 'Annual contracts', 'Parts sales'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: every cell holds two or three round-bulleted items like 'Wages' and 'Van leases' with no sequence implied."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Entries use small round bullets because order does not matter."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Every list sits under its bold cell heading such as Key Partners or Channels."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Items such as 'Parts dealers', 'Bike shops' and 'Annual contracts' end cleanly with no semicolon, comma or trailing 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items; only round bullet dots are used."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bullet text on pale grey."
+      }
+    }
+  }
+}

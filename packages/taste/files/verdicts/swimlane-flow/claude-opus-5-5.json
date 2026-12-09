@@ -1,0 +1,53 @@
+{
+  "block": "swimlane-flow",
+  "definition": "sha256:73f5b806a391665a8b1e63a3250281765edfb5915d67c9779a0633293253459e",
+  "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d99e437f6ce83bd6b36f1037bd5668c342b6be6e5c02c2db47e2fa482d31879d"
+  },
+  "answers": {
+    "house": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "There are three horizontal lanes, each named once at its left end: Customer, Store team and Finance."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "All three lanes run from the same left name band to the same right edge at about x=1800, with ruled dividers spanning the full width."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "Every step box (Returns the item, Checks the item, Logs the return, Refunds the card, Sees the refund) sits wholly inside one lane."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "The lane names sit together in a light grey column at the left, separated from the steps."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "The flow moves left to right. Elbow arrows drop from Customer into Store team, then into Finance, then rise back into Customer for 'Sees the refund'."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "A 'Start' oval begins the Customer lane, and the single path ends at an 'End' oval at the far right."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "There are no decision steps: the flow has five plain action boxes and no diamonds or branches."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No steps are marked: all five step boxes share the same light grey fill with bold black text, and none is highlighted."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The step text, such as 'Refunds the card', is bold near-black on light grey boxes, well above 4.5:1."
+      }
+    }
+  }
+}

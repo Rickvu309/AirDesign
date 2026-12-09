@@ -1,0 +1,146 @@
+{
+  "block": "stacked-column",
+  "variant": "100%",
+  "definition": "sha256:09930c05ab66a92deab2c3cd135271d24fef325daf3dd927c28343a9a560ad1c",
+  "checklist": "sha256:73b9bffc355c00ce49f14467fca9e29b431823d3fef15c9931759dc06479c10f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9c4f4f81d123d597385270b2b08c75554418ffd762739fa26c43dac0408bcb75"
+  },
+  "answers": {
+    "house": {
+      "stack-parts": {
+        "answer": "yes",
+        "evidence": "Each column splits applicants into Admitted (blue) and Rejected (grey), two distinct parts that sum to the whole."
+      },
+      "stack-several-totals": {
+        "answer": "yes",
+        "evidence": "Six columns, departments A to F, are compared."
+      },
+      "stack-segments": {
+        "answer": "yes",
+        "evidence": "Only two segments per column."
+      },
+      "stack-key-on-base": {
+        "answer": "yes",
+        "evidence": "Admitted (blue) sits on the baseline in every column, with Rejected grey above in the same order."
+      },
+      "stack-totals-above": {
+        "answer": "n/a",
+        "evidence": "Totals do not vary: every column is 100%, and a '100%' label sits above each."
+      },
+      "stack-part-names": {
+        "answer": "yes",
+        "evidence": "'Rejected' and 'Admitted' are written right of the last column, level with its grey and blue segments, with no separate key."
+      },
+      "stack-negative": {
+        "answer": "n/a",
+        "evidence": "No negative segments; all parts are positive shares."
+      },
+      "stack-hundred": {
+        "answer": "yes",
+        "evidence": "Every column reaches the same full height labelled 100%, e.g. A is 64% + 36% and F is 6% + 94%."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Department letters A–F sit under the columns and 'Admitted' and 'Rejected' name the segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Admitted' matches the subtitle's 'admissions' and the title's 'admitted'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the six columns are named with the single letters A to F, and the segments 'Admitted' and 'Rejected'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: six upright columns have their department letters beneath and 'Rejected' and 'Admitted' to the right of the last column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white and grey letters, above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the six 100% columns are upright, with '100%' printed above each of them."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "The '100%' labels sit above the top of each column, outside it, and all values are positive."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: the segments are shares such as 64% admitted or 94% rejected, not changes between two values."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is six stacked columns, admitted in blue at the base and rejected in grey above."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: every label is a positive share, from 25% to 94%, plus the 100% totals."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "Labels are at most three characters like 64% or 100%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages on saturated blue and dark ones on mid-grey, both above 4.5:1; the 6% admitted slice in F is left unlabelled."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Only two departments admitted a majority of applicants'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only A (64%) and B (63%) have Admitted over half, the other four are 35% or lower."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The title has 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It leads with 'Only two departments', the key result, then what they did."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'UC Berkeley graduate admissions by department, autumn 1973, % of applicants' gives measure, place, time and unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle give the subject (UC Berkeley graduate admissions by department), unit (% of applicants) and period (autumn 1973)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 'Only two departments admitted a majority' headline and the grey UC Berkeley subtitle both read sharply on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Bickel, Hammel and O’Connell (1975), UCBAdmissions (R datasets)' names the dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line is the first line directly under the chart, followed by a rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source and the rounding note below the department letters both start flush at the left margin used by the headline."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source and note text on white, about 6:1."
+      }
+    }
+  }
+}

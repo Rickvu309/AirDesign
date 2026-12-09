@@ -1,0 +1,103 @@
+{
+  "block": "service-mesh",
+  "definition": "sha256:995bf6586ac0e1258ff2ef48caf3d33d66fa0741db1c6f62c5e012565962612b",
+  "checklist": "sha256:2549bd14a64ffe530ff3644d22d7e0617d991aa09d6ff2a953e943aed4d50200",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e5e74ca6e7e2feacbda7284db5ddfd557e23294bce1e9e6828ec4e9261190102"
+  },
+  "answers": {
+    "house": {
+      "service-mesh-sidecar-pair": {
+        "answer": "yes",
+        "evidence": "Each dashed pod pairs one workload with its own Envoy proxy: the Go Checkout service with the Checkout sidecar, and the Java Payments service with the Payments sidecar."
+      },
+      "service-mesh-proxy-to-proxy": {
+        "answer": "yes",
+        "evidence": "The thick blue call runs Checkout service, then 'localhost' to the Checkout sidecar, then 'mTLS' down to the Payments sidecar, then 'localhost' to the Payments service."
+      },
+      "service-mesh-policy-path": {
+        "answer": "yes",
+        "evidence": "Istiod reaches both sidecars over thin grey dotted lines labelled 'xDS', clearly different from the thick solid blue traced call."
+      },
+      "service-mesh-mtls-on-hop": {
+        "answer": "yes",
+        "evidence": "The 'mTLS' label sits on the vertical blue arrow between the two sidecar proxies, the only proxy-to-proxy hop."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node has a bold name: Checkout service, Checkout sidecar, Payments sidecar, Payments service and Istiod."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The node text is near-black on light grey card fills inside blue borders, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each link label sits on its own line: 'localhost' on each short horizontal hop, 'mTLS' on the vertical proxy hop and 'xDS' on each dotted config line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The labels 'mTLS' and 'xDS' match the subtitle's definitions, and 'sidecar' matches the title's 'two sidecar proxies'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: the slide shows pods, proxies and a controller joined by arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out mTLS (Mutual Transport Layer Security) and xDS (discovery service) before the diagram uses them, and no other short forms appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The 'localhost', 'mTLS' and 'xDS' labels are dark text on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title 'Checkout reaches Payments only through the two sidecar proxies' is on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack: the key holds three notation entries for line styles and the call border."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key line under the pods has no frame around it. Its blue-bordered square is a swatch, not an enclosure."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The entries differ by line pattern and weight: a dotted line for configuration and a thick arrow for the traced call, as well as colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Dotted: configuration', 'Thick: traced call' and 'Part on the call' are dark text on white."
+      },
+      "service-mesh-key": {
+        "answer": "no",
+        "evidence": "Key covers dotted configuration, thick blue traced call and blue-bordered 'Part on the call', but the grey dashed borders of Checkout pod and Payments pod are not explained."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:995bf6586ac0e1258ff2ef48caf3d33d66fa0741db1c6f62c5e012565962612b",
+      "checklist": "sha256:2549bd14a64ffe530ff3644d22d7e0617d991aa09d6ff2a953e943aed4d50200",
+      "images": {
+        "house": "sha256:e5e74ca6e7e2feacbda7284db5ddfd557e23294bce1e9e6828ec4e9261190102"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "service-mesh-key": {
+            "answer": "no",
+            "evidence": "The key explains dotted configuration lines, the thick traced call and the blue-bordered 'Part on the call', but not the grey dashed borders around 'Checkout pod' and 'Payments pod'."
+          }
+        }
+      }
+    }
+  ]
+}

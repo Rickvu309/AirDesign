@@ -1,0 +1,73 @@
+{
+  "block": "learning-objectives",
+  "definition": "sha256:93407740098284fc2e6ab8548e434a1788e1e10f556bdd759fb7dab529d1c17f",
+  "checklist": "sha256:a7bafde36d3b6a29e042e33ca6adfb41aa7d1929b41cb7b79d2c98808c175fe5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d152b4848920048f5d0415c1ebcfedde1f111005ee18f0c628ca8d4797339199"
+  },
+  "answers": {
+    "house": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "Heading names the learner: 'By the end of this workshop, new analysts will be able to'."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "Heading gives the endpoint 'By the end of this workshop'."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "Objectives start with observable verbs 'Find', 'Calculate' and 'Explain', not 'understand' or 'know'."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "Conditions are stated: 'in the sales file', 'of the ledger total', 'using the sales file'."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "Criteria are given: 'every duplicate invoice', 'within 5% of the ledger total', 'two causes'."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "The three outcomes differ: finding duplicates, calculating net sales, and explaining variance causes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black navy heading on a white background, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three items are imperative verb phrases: Find..., Calculate..., Explain...."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the three skills have no ranking or sequence and are shown with round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unordered objectives use small round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold lead-in 'By the end of this workshop, new analysts will be able to' introduces the items."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each objective ends cleanly on its final noun: 'sales file', 'ledger total', 'sales file'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each objective has the same plain round bullet dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "List text is dark navy regular weight on white, high contrast."
+      }
+    }
+  }
+}

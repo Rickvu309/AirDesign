@@ -1,0 +1,57 @@
+{
+  "block": "venn",
+  "definition": "sha256:ca5b5b1bfd8e5f663dd8f27111800c83f72999c4a1b45b0a66d93c8df311a37d",
+  "checklist": "sha256:5c64b20c1a2eace1beee9a3e40fb644ce91b1fcd79b60e42f106b4313e53998e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:653a07c24b0a8aec170ec1952c9fbfe478ef7e109958294f4b0f8eb8624fc8e4"
+  },
+  "answers": {
+    "house": {
+      "venn-two-or-three-sets": {
+        "answer": "yes",
+        "evidence": "Two overlapping circles are drawn, Buy online and Buy in store."
+      },
+      "venn-every-zone-real": {
+        "answer": "yes",
+        "evidence": "The three zones (online only, in-store only, and both) each describe real shopper groups, and the overlap is quantified as 41%."
+      },
+      "venn-sets-named": {
+        "answer": "yes",
+        "evidence": "The left circle is labelled 'Buy online' and the right 'Buy in store', each inside its circle."
+      },
+      "venn-overlap-is-the-point": {
+        "answer": "yes",
+        "evidence": "The lens is labelled in larger bold type, '41% buy both', which makes the overlap the message."
+      },
+      "venn-equal-circles": {
+        "answer": "yes",
+        "evidence": "Both circles have the same radius (about 290 px), and nothing says size encodes quantity."
+      },
+      "venn-fill-explained": {
+        "answer": "yes",
+        "evidence": "The darker lavender overlap carries its own label, '41% buy both', and the paler side zones are labelled 'Buy online' and 'Buy in store'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits centred inside the zone it names: two outer labels and one in the lens."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The overlap label 'buy both' reuses the verb of the set names 'Buy online' and 'Buy in store'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "There are no horizontal bars: the exhibit is a two-circle Venn diagram."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The labels are bold near-black on very pale lavender fills, well above 4.5:1."
+      }
+    }
+  }
+}

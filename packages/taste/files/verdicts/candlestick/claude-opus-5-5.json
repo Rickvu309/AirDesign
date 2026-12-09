@@ -1,0 +1,65 @@
+{
+  "block": "candlestick",
+  "definition": "sha256:5fcf62f7661914467e83a63d12d78243edf6eef34ea1435d898e7b6c084c14ee",
+  "checklist": "sha256:eb63b7d5e763a65cbdec37391f903da9a7b1a331e96ba95a3b575c2001c52c87",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f02a2c39bbe7b278c4ab2897fe0a198ebdc901e2b122f43ddce0b41112c054f9"
+  },
+  "answers": {
+    "house": {
+      "candlestick-periods": {
+        "answer": "yes",
+        "evidence": "Nineteen candles, one per trading day, run left to right from 2 Jun to 27 Jun."
+      },
+      "candlestick-price-range": {
+        "answer": "yes",
+        "evidence": "Thin blue wicks show high/low and wider bodies show open/close on one $48-$58 price axis."
+      },
+      "candlestick-direction": {
+        "answer": "yes",
+        "evidence": "Throughout, hollow outlined bodies mean up days and solid blue bodies mean down days."
+      },
+      "candlestick-direction-key": {
+        "answer": "yes",
+        "evidence": "Note 'Hollow: closed above open. Filled: closed below open.' ties direction to fill, not hue."
+      },
+      "candlestick-series": {
+        "answer": "yes",
+        "evidence": "Header names one instrument, Northbank Grid share price; axis title reads 'Daily, 2-27 June 2025'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Date ticks 2 Jun, 10 Jun, 18 Jun, 27 Jun sit under their candles; dollar ticks label gridlines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis title 'Daily, 2-27 June 2025' echoes the subtitle's 'June 2025'; dollar ticks match 'US dollars'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical candles over a date axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Date and price tick labels are dark on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title 'Northbank Grid rebounded after mid-June' and grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'AirDesign worked example: Northbank Grid daily OHLC prices, June 2025 (simulated)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The OHLC source line under the hollow/filled note is dark grey on white with contrast above 4.5:1."
+      }
+    }
+  }
+}

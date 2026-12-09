@@ -1,0 +1,109 @@
+{
+  "block": "persona",
+  "definition": "sha256:72705877a38b2ff34fc9d73e5fd1965e0410b9cedbb1aa03b74126e5e52fac72",
+  "checklist": "sha256:bcbf9b994e7f889cacab3ed26f734b90340eb447fab2daf16f595a648e39d041",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c050e485b82a880d72eb63724bb3ceac7bab35f3d4b9fd30918a5275cb31aa0e"
+  },
+  "answers": {
+    "house": {
+      "persona-01": {
+        "answer": "yes",
+        "evidence": "The card describes one person, \"Mara Ortiz\", with a circular photo and the role line \"Warehouse dispatcher\"."
+      },
+      "persona-02": {
+        "answer": "yes",
+        "evidence": "It says she uses the tool because of her job: \"Mara uses the dock scheduler on every shift as part of her job.\""
+      },
+      "persona-03": {
+        "answer": "yes",
+        "evidence": "The goals and frustrations are concrete to dock work: \"See which bays are free\" and \"Finding a free bay by radio\"."
+      },
+      "persona-04": {
+        "answer": "yes",
+        "evidence": "Beyond her name and role, every line is about bays, drivers and relaying changes; there is no age, hobby or family detail."
+      },
+      "persona-05": {
+        "answer": "yes",
+        "evidence": "A grey kicker above the name reads \"Illustrative persona\", marking the profile as illustrative."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags: \"Illustrative persona\" is plain grey text with no pill or fill, and the rest is headings and bullets."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: the card holds a photo, name, bold role line, and Goals and Frustrations bullet lists."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: the only marker is the unfilled grey kicker text \"Illustrative persona\"."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: the only marker, \"Illustrative persona\", is plain grey text above the name Mara Ortiz with no fill behind it, and the rest is headings and bullets."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the card has only headings \"Goals\" and \"Frustrations\" over plain bullets."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: text sits directly on the light grey card, with no tag fills."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The name \"Mara Ortiz\" is large bold near-black text on the light grey card."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the card is a persona profile of name, role, description and two bullet lists."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: there is no chart or diagram, just the persona text beside the round photo."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the card shows a portrait and bulleted goals and frustrations."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the text is the dark name, role and bullets on the pale grey card."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Both goals start with an imperative verb (\"See…\", \"Send…\") and both frustrations with a gerund (\"Finding…\", \"Relaying…\")."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the two goals and two frustrations are unranked items marked with round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked goals and frustrations are each set with round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list has a bold heading above it: \"Goals\" and \"Frustrations\"."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each of the four bullets ends cleanly on its last word, e.g. \"See which bays are free\" and \"Relaying the same change to two teams\"."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: all four items use the same small black round bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet text is near-black regular type on the very light grey card."
+      }
+    }
+  }
+}

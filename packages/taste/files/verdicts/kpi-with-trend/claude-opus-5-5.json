@@ -1,0 +1,93 @@
+{
+  "block": "kpi-with-trend",
+  "definition": "sha256:dcf6c9d5448eb417696c42e82b443db150bc6f399f29e95962b869bc303ce749",
+  "checklist": "sha256:8bf3720fea74c811c11a26d80c2d6682d3bbc14293ec5d694a04ff63afdd3de8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:261ed022d3009ae2320f6fa43da910f4b2ccdbf011b12021d5fb100056772158"
+  },
+  "answers": {
+    "house": {
+      "kpit-history": {
+        "answer": "yes",
+        "evidence": "Each blue trend runs through about ten quarterly points from Q1 2023 to Q2 2025, not just two."
+      },
+      "kpit-latest": {
+        "answer": "yes",
+        "evidence": "The large figures (96.1%, 90.2%, 91.0%) are the Q2 2025 values, each marked by a blue dot at the right end of its line."
+      },
+      "kpit-scale": {
+        "answer": "yes",
+        "evidence": "The grey 95% target rule sits at the same height in all three regional panels and the end dots sit at heights consistent with their gaps to target, indicating one shared scale."
+      },
+      "kpit-comparison": {
+        "answer": "yes",
+        "evidence": "Each figure has a signed text comparison: '+1.1 pts vs 95% target', '-4.8 pts vs 95% target', '-4.0 pts vs 95% target'."
+      },
+      "kpit-target": {
+        "answer": "yes",
+        "evidence": "A grey horizontal rule at the 95% target crosses each trend; North America's line climbs to it while Europe stays well below."
+      },
+      "kpit-narrative": {
+        "answer": "yes",
+        "evidence": "Captions describe the run: 'Steady rise since Q1 2023', 'No significant change since Q1 2023', 'Steady rise since Q4 2023'."
+      },
+      "kpit-span": {
+        "answer": "yes",
+        "evidence": "Under every trend the ends are labelled 'Q1 2023' at left and 'Q2 2025' at right."
+      },
+      "kpit-no-gauge": {
+        "answer": "yes",
+        "evidence": "Levels are large numerals with blue trend lines; no dials or traffic lights."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Only North America delivers on target; Asia-Pacific is closing its gap, Europe is not' heads the slide."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding visible below: only North America is above the 95% target, Asia-Pacific rising, Europe flat."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Orders delivered on the promised day, by region, Q1 2023 to Q2 2025, %' gives measure, regional coverage and period."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting units (regions), measure with unit (orders on promised day, %) and period (Q1 2023 to Q2 2025) are all identifiable from title and subtitle."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy title on white and mid-grey subtitle on white both exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each panel is headed by its region name in bold ('North America', 'Europe', 'Asia-Pacific') above its figure and trend."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels say '95% target' throughout, matching the headline's 'on target' wording; region names match the title."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All text, including the Q1 2023 / Q2 2025 end labels, is set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the categories are short region names such as 'Europe' and 'Asia-Pacific'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three figure-and-sparkline panels side by side."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region names are bold near-black, period labels mid-grey, and the green and red deltas are dark shades, all readable above 4.5:1 on white."
+      }
+    }
+  }
+}

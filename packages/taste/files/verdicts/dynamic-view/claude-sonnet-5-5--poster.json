@@ -1,0 +1,76 @@
+{
+  "block": "dynamic-view",
+  "variant": "poster",
+  "definition": "sha256:18711f2eddeb7128547460caf750af53dd7ef68c48c39ad3d74c1c12b80c6690",
+  "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:cce37172d4f363a10cf8202edd43b91fea4bc4cde8973a4fd3e4439317133de7"
+  },
+  "answers": {
+    "house": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Open the web app · Serverless web application dynamic view (containers)' names the scenario and system; the title narrates sign-in then serving."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Numbered arrows 1 to 6 sit on the links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB, each box appearing once."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "One person (Client) plus AWS service containers; no inner components shown."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Numbers run 1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke the handler, 6 Read and write data, matching the title's order."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered circles sit on each arrow and the matching step text names it, e.g. 3 Fetch static files · HTTPS."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title names Cognito, CloudFront, S3 and API, matching the card names Amazon Cognito, Amazon CloudFront, Amazon S3 and Amazon API Gateway."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the picture shows seven grey icon cards (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) joined by six numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTPS, SDK and S3 are standard terms or service names; nothing invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey cards and white digits on near-black circles."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "Every link here is a numbered scenario arrow with no background links or zone boundaries drawn; the numbered list below (1 Sign in HTTPS through 6 Read and write data SDK) explains each badge, so the key covers all link styles used."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:18711f2eddeb7128547460caf750af53dd7ef68c48c39ad3d74c1c12b80c6690",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:cce37172d4f363a10cf8202edd43b91fea4bc4cde8973a4fd3e4439317133de7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-activity-key": {
+            "answer": "yes",
+            "evidence": "Only one link style is used (numbered arrows) and the Steps list under the diagram explains each number; there are no boundaries or background links."
+          }
+        }
+      }
+    }
+  ]
+}

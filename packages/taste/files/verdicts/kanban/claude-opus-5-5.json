@@ -1,0 +1,111 @@
+{
+  "block": "kanban",
+  "definition": "sha256:de795b5b1e60f9d3c1b28cce01a25e387e426098154b340f44f87032be563c2c",
+  "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:321c926e9c7fd92c38f2fc65316d42d5bcf8d94b46901a55c61ee80b934e52fa"
+  },
+  "answers": {
+    "house": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "Columns read To do, In progress, In review, Done from left to right, each a workflow state."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "The first column is 'To do' and the last is 'Done'."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "All six cards are tasks phrased as verb + object, e.g. 'Set up the help desk', 'Lease the delivery vans', 'Size demand by city'."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "The limited column header reads 'In progress: 2 of 3'."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Cards hold only a name and an owner (Lea, Ana, Jonas), with one card adding a single 'Blocked' tag."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "Four columns with at most two cards in any column."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "The board shows where each task currently sits in the workflow, with no dates or time horizons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the board is four columns of grey task cards."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag reads 'Blocked', one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Blocked' sits on one line inside its blue box next to 'Jonas'."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' is a descriptive status adjective."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Blocked' states the status regardless of its blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: 'Blocked' appears once, on the 'Lease the delivery vans' card."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white 'Blocked' on bright blue reads with strong contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headers 'To do', 'In progress: 2 of 3', 'In review', 'Done' sit above their cards, and the blue 'Blocked' tag sits on the 'Lease the delivery vans' card beside Jonas."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column and status labels are plain workflow words, and the 'In progress: 2 of 3' count matches the two cards shown under it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark card titles on light grey cards, mid-grey owner names on grey, and white bold 'Blocked' on a solid blue tag remain legible."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:de795b5b1e60f9d3c1b28cce01a25e387e426098154b340f44f87032be563c2c",
+      "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
+      "images": {
+        "house": "sha256:321c926e9c7fd92c38f2fc65316d42d5bcf8d94b46901a55c61ee80b934e52fa"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Owner names sit inside each card directly under its task name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Column labels and owners use plain words: 'In review', 'Done', 'Jonas'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Owner names in mid-grey and column headers in bold near-black both read clearly on light grey fills."
+          }
+        }
+      }
+    }
+  ]
+}

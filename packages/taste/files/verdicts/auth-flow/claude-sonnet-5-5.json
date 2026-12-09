@@ -1,0 +1,97 @@
+{
+  "block": "auth-flow",
+  "definition": "sha256:d82b536881713b53348a8f1e69e072dc9d5440ce29ec7816d8a537248507311b",
+  "checklist": "sha256:d3cf7b2ea313d380b31edbea09ed4883ff30b18f6b801c516b74f299706a16c5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d5cbcd970386ef478cbc3735d29bf2ee5d222b0749854e6a099166d34b429d38"
+  },
+  "answers": {
+    "house": {
+      "auth-flow-trust-boundaries": {
+        "answer": "yes",
+        "evidence": "Cards are tagged ISSUER (Cognito), CLIENT (Web shop) and RECIPIENT (Orders API) inside dashed boundaries named Identity, Storefront and Orders, and the numbered arrows cross those boundaries."
+      },
+      "auth-flow-token-actions": {
+        "answer": "yes",
+        "evidence": "Six numbered steps read 'Issue access token', 'Issue refresh token', 'Present access token', 'Validate access token', 'Refresh with refresh token', and the key names JWT access token and Refresh token."
+      },
+      "auth-flow-lifecycle-order": {
+        "answer": "yes",
+        "evidence": "Steps run issue (1, 2), present (3), validate (4, its own step with a badge under Orders API), then refresh (5) and reissue (6)."
+      },
+      "auth-flow-jwt-verifier": {
+        "answer": "yes",
+        "evidence": "Step 4 'Check issuer and audience' sits under the Orders API card, and the key line 'JWT access token · Cognito → Orders API · JWKS' names the issuer, the audience and JWKS as verification material."
+      },
+      "auth-flow-oidc-verifier": {
+        "answer": "n/a",
+        "evidence": "No OpenID Connect ID token appears; the flow carries only an OAuth access token and refresh token."
+      },
+      "auth-flow-saml-verifier": {
+        "answer": "n/a",
+        "evidence": "No SAML assertion is shown; the tokens are a JWT access token and a refresh token."
+      },
+      "auth-flow-refresh-endpoint": {
+        "answer": "yes",
+        "evidence": "Step 5 points left to Cognito carrying the refresh token and step 6 returns the replacement access token to Web shop, while the only arrow into Orders API (step 3) carries the access token."
+      },
+      "auth-flow-token-key": {
+        "answer": "yes",
+        "evidence": "The key explains the blue numbered route arrow, the badge under a card meaning a check, the dashed trust boundary and the two token paths, without repeating card labels."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name: Cognito, Web shop, Orders API."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Cognito, Web shop and Orders API cards carry dark bold names on pale grey backgrounds beside coloured icons."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Step text pairs with numbered badges on the routes, e.g. 5 on the arrow back to Cognito reads 'Refresh with refresh token, Send it to Cognito'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'refresh token' and 'Cognito' match the step wording and card names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is three trust-zone cards joined by numbered blue arrows with a step list underneath."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard terms appear (OAuth 2.0, JWT, JWKS, HTTPS); none is invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white and pale grey; white numerals on saturated blue badges."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and dark subtitle on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key shows an arrow, a badge note and a dashed boundary."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key lines sit open under the steps with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key marks match by shape: blue arrow, numbered badge and dashed outline, the same shapes used in the diagram."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key items 'Numbered route', 'Badge under a card means a check' and 'Trust boundary' are dark text on white at the bottom."
+      }
+    }
+  }
+}

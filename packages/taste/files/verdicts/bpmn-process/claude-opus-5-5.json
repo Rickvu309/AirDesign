@@ -1,0 +1,77 @@
+{
+  "block": "bpmn-process",
+  "definition": "sha256:eb1a74b457db23fb18fefb1bfecdbef43aa55ab73fa0b5be9342ef0cf43da984",
+  "checklist": "sha256:1a8ca0966dc6ba2e459b4d6cd6e5d5f529b633c10e237537af393a706992a293",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e1ee1528e19263cf8d332777396554ac26dfd8a3f31b75552f182e220022b534"
+  },
+  "answers": {
+    "house": {
+      "bpmn-process-participants": {
+        "answer": "yes",
+        "evidence": "Two named pools, Store and Bank, joined by dashed 'Payment request' and 'Card decision' message flows."
+      },
+      "bpmn-process-flow-types": {
+        "answer": "yes",
+        "evidence": "Solid filled-tip arrows link tasks inside each pool; dashed lines with hollow source circles and open tips cross between pools."
+      },
+      "bpmn-process-tasks": {
+        "answer": "yes",
+        "evidence": "Tasks like 'Request payment' and 'Settle funds' are rounded rectangles with one thin grey border."
+      },
+      "bpmn-process-event-stage": {
+        "answer": "yes",
+        "evidence": "Thin-ring 'Order placed' starts, double-ring 'Day end' is intermediate, thick rings 'Shipped', 'Cancelled', 'Settled' end."
+      },
+      "bpmn-process-event-trigger": {
+        "answer": "yes",
+        "evidence": "'Day end' shows a clock in a double ring (catching timer); 'Received' shows an outline envelope (catch)."
+      },
+      "bpmn-process-gateway": {
+        "answer": "yes",
+        "evidence": "X diamond 'Approved?' sends the token to either Yes → Ship order or No → Cancel order."
+      },
+      "bpmn-process-distinct": {
+        "answer": "yes",
+        "evidence": "Exclusive X gateway plus a typed timer intermediate event at Day end."
+      },
+      "bpmn-process-order": {
+        "answer": "yes",
+        "evidence": "Both pools read left to right; hand-offs are the two vertical dashed message flows."
+      },
+      "bpmn-process-notation-key": {
+        "answer": "yes",
+        "evidence": "Key lists pool, task, sequence flow, message flow, event rings, clock, outline envelope and X diamond, covering every mark used."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Event names sit under their circles and message names beside their dashed lines."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Ship', 'approval' and 'day end' in the title match 'Ship order', 'Approved?' and 'Day end'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: a two-pool process diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations; all labels are plain words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white; key text mid-grey on white remains readable."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Orders ship only on approval; the bank settles at day end' is bold near-black text on the white strip above the Store pool."
+      }
+    }
+  }
+}

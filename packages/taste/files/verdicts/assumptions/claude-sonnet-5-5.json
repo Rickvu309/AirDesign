@@ -1,0 +1,119 @@
+{
+  "block": "assumptions",
+  "definition": "sha256:4e0beda9eba7d24d989fd490139b8d0edf0fb681383fa2b12c1574499f94b9b0",
+  "checklist": "sha256:d966945480c8de312efa1269962238d74e5f5fb72e2c7fa685058334bf6c8701",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:7187994931acc89a32c164d5d1d0e40515ab69c266d46e6b42e4ae89941fb546"
+  },
+  "answers": {
+    "house": {
+      "as-marked": {
+        "answer": "yes",
+        "evidence": "The first column is headed 'Assumption', so the rows read as assumptions and not findings."
+      },
+      "as-stated": {
+        "answer": "yes",
+        "evidence": "Each row is a statement with a value and unit, such as 'Online orders grow at this year's rate' with '25% a year' and 'Fitting out a store as a hub costs' with '€1.2-1.5M'."
+      },
+      "as-confidence": {
+        "answer": "yes",
+        "evidence": "Each row has a High, Medium or Low confidence tag, with a key below: 'High, tested; Medium, partly tested; Low, untested'."
+      },
+      "as-confidence-few-levels": {
+        "answer": "yes",
+        "evidence": "The scale has three levels: High, Medium, Low."
+      },
+      "as-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The words Medium, High and Low are written in each tag next to the coloured icons."
+      },
+      "as-basis": {
+        "answer": "yes",
+        "evidence": "The note under the table reads 'Set by Finance from FY26 actuals and the Lyon pilot'."
+      },
+      "as-short": {
+        "answer": "yes",
+        "evidence": "Each assumption is a single line of about five to eight words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the slide is a table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "The five rows are separated by thin rules and padding, with no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Rows are dark text on white, the header is grey #5a6573 on white and the tag words are dark on pale grey."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tags are single words: Medium, High, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each tag fits on one line beside its icon."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "The tags are adjectives of level: High, Medium, Low."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The text alone says the level; the pale grey fill is the same for every tag and the icons differ."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "Both Medium tags have the same amber icon and both Low tags have the same red icon, on the same pale grey fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black tag text sits on a very light grey fill, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headers Assumption, Value and Confidence sit directly over their columns, and each Medium/High/Low chip sits beside its own row's icon, so each label clearly names its column or row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The note under the table reads 'High, tested; Medium, partly tested; Low, untested', which uses the same plain words as the chips in the Confidence column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold row text and mid-grey headers and footnote on white are all well above 4.5:1; chip text is dark on a very pale grey tint."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4e0beda9eba7d24d989fd490139b8d0edf0fb681383fa2b12c1574499f94b9b0",
+      "checklist": "sha256:d966945480c8de312efa1269962238d74e5f5fb72e2c7fa685058334bf6c8701",
+      "images": {
+        "house": "sha256:7187994931acc89a32c164d5d1d0e40515ab69c266d46e6b42e4ae89941fb546"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; the exhibit is a table with column headings Assumption, Value and Confidence."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate exhibit labels: the table has only the headers Assumption, Value and Confidence over five rows."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown: the slide is a five-row table with grey column headers Assumption, Value and Confidence."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "block": "agent-architecture",
+  "definition": "sha256:6537e9c30dec1b3903b7028944731343b9ba1e39f55dad3a58ee8362674407b1",
+  "checklist": "sha256:a42ac12d0e55b3bd720f72a607a270b652ae83684f9007d21c6654b26f79d82d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:baaa27c4481b8ce3d910f739d5360c3e5d17f96cf3cbeade9f287f60cbf72f94"
+  },
+  "answers": {
+    "house": {
+      "agent-architecture-one-decider": {
+        "answer": "yes",
+        "evidence": "Only the 'Support agent' card (AGENTCORE, 'Decides next step') in the Agent stage decides; the Claude 'Reasoning model', 'Session memory' and 'Order lookup' tool cards are other stages it calls."
+      },
+      "agent-architecture-typed-access": {
+        "answer": "yes",
+        "evidence": "Tool traffic is labelled 'Order ID call Lambda' and 'Order status result Lambda' while memory traffic is 'Gets order history DynamoDB' and 'Saves order history DynamoDB', so each purpose is readable."
+      },
+      "agent-architecture-result-loop": {
+        "answer": "yes",
+        "evidence": "The 'Order status result' line from the Order lookup card runs back up into the bottom of the Support agent card, the same card that sent the 'Order ID call'."
+      },
+      "agent-architecture-guardrail-checkpoint": {
+        "answer": "yes",
+        "evidence": "The 'Content filter' (GUARDRAIL BEDROCK, 'Screens prompts') card sits on the path between Support chat and the agent, on the 'Chat prompt' and 'Screened prompt' exchange."
+      },
+      "agent-architecture-focus": {
+        "answer": "yes",
+        "evidence": "Only seven cards are shown: channel, guardrail, memory, agent, model and a single Order lookup tool, matching the title's 'model, memory and tool'."
+      },
+      "agent-architecture-notation-key": {
+        "answer": "yes",
+        "evidence": "The key explains the grey 'Part' fill, the dashed 'Stage' border and the arrow 'Link: what moves, protocol in bold'; icons are labelled by their cards."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold name: Support chat, Content filter, Session memory, Support agent, Reasoning model, Order lookup."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on pale grey cards, high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each link label states what moves and the protocol, e.g. 'Plan request Bedrock', beside its own arrow."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'Support agent', 'model', 'memory' and 'tool' match the card names Support agent, Reasoning model, Session memory, Order lookup."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the exhibit is a node-and-arrow diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established product and protocol names appear (HTTPS, AgentCore, Bedrock, DynamoDB, Lambda); none is invented to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Link labels are dark on white and stage names are mid grey on white, both legible."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key lists a part swatch, a stage outline and an arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key runs as a plain row at the bottom with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries are matched by shape: a filled grey square, a dashed outline and an arrow, mirroring the cards, stages and links."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text is dark on white."
+      }
+    }
+  }
+}

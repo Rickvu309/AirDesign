@@ -1,0 +1,91 @@
+{
+  "block": "conversation",
+  "definition": "sha256:315a6e8006b30e8a02216efd13d483f1e5d9f9d8665c93ee51f311e5a6e143fe",
+  "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:a20274dc3f23edaca0a20d79a624cb40b60f8a937365022ca9d8e5acb9e829cd"
+  },
+  "answers": {
+    "house": {
+      "conversation-speaker-each-turn": {
+        "answer": "yes",
+        "evidence": "Each of the three grey turn boxes opens with a bold speaker name: Commander, Capsule communicator, Commander."
+      },
+      "conversation-order": {
+        "answer": "yes",
+        "evidence": "The turns stack top to bottom as 'I believe we've had a problem here.', 'This is Houston. Say again, please.', then 'Houston, we've had a problem.'"
+      },
+      "conversation-focus": {
+        "answer": "yes",
+        "evidence": "Only the third turn has a blue top rule, matching the headline about reporting the problem twice; the other two are plain grey."
+      },
+      "conversation-editor-marks": {
+        "answer": "yes",
+        "evidence": "The omitted stretch is set in smaller grey text inside double parentheses: '((Then reports a main B bus undervolt))'."
+      },
+      "conversation-provenance": {
+        "answer": "yes",
+        "evidence": "The line under the headline says 'Source: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160', marking it as a real excerpt."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold two-line headline is near-black on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "It names the NASA Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, page 160, GET 02 07 55 20-35."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey, roughly #5a6573, on white, about 6:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the slide is stacked speech boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each grey bubble opens with a bold speaker label (Commander, Capsule communicator, Commander) directly above its own quote, so it is clear which speaker each line belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "no",
+        "evidence": "The reply bubble is labelled 'Capsule communicator' while its own text says 'This is Houston', so the label uses jargon rather than the term the exhibit text uses for the same speaker."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black speaker labels sit on pale grey bubbles (#f2f3f5-ish), well above 4.5:1; the greyer bracketed note in the last bubble is still dark enough on the light grey."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:315a6e8006b30e8a02216efd13d483f1e5d9f9d8665c93ee51f311e5a6e143fe",
+      "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+      "images": {
+        "house": "sha256:a20274dc3f23edaca0a20d79a624cb40b60f8a937365022ca9d8e5acb9e829cd"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; the slide is a three-turn transcript with speaker names as part of the dialogue."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are present: the slide shows three grey speech boxes of Apollo 13 transcript under a two-line headline."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown; the text is speaker names and transcript lines."
+          }
+        }
+      }
+    }
+  ]
+}

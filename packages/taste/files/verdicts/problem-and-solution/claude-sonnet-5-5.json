@@ -1,0 +1,57 @@
+{
+  "block": "problem-and-solution",
+  "definition": "sha256:801db34927f4f4d5a5e61f48c037c9996e77c235487bd5bf3ad0aa957ecbaa77",
+  "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4a5f071d385aeba4ecfb1ad499c3b68deb5c05e2e6c831db40eb469e38c51c87"
+  },
+  "answers": {
+    "house": {
+      "problem-solution-order": {
+        "answer": "yes",
+        "evidence": "'The problem' is the left column and 'Our solution' the right column."
+      },
+      "problem-solution-matching": {
+        "answer": "yes",
+        "evidence": "Three arrows link each problem to the solution beside it, e.g. 14 minute wait to call-backs, in the same row order."
+      },
+      "problem-solution-sides": {
+        "answer": "yes",
+        "evidence": "Both columns are the same width, about 776 px, under the short headings 'The problem' and 'Our solution'."
+      },
+      "problem-solution-specific": {
+        "answer": "yes",
+        "evidence": "Problems carry figures: 'Callers wait 14 minutes at peak hours', '31% of calls repeat a question on a bill'."
+      },
+      "problem-solution-accent": {
+        "answer": "yes",
+        "evidence": "Only the solution boxes carry the blue top rule; problem boxes are plain grey."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings on white; body text near-black on pale grey."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart labels; two columns of text boxes joined by arrows."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide has grey problem boxes and blue-ruled solution boxes, with no chart or axis to name."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide has stacked text boxes joined by three arrows."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: only the headings The problem and Our solution and the box text appear, none of them chart labels."
+      }
+    }
+  }
+}

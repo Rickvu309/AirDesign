@@ -1,0 +1,62 @@
+{
+  "block": "kpi",
+  "variant": "row",
+  "definition": "sha256:fd19b8eb2aace89aee7e7ca41ffbb594129553d2425ecf073dff294d4ced4468",
+  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4364e2068bfc2195fa5c54bab02d664d775367305c211d8006fea7e1418ae0e7"
+  },
+  "answers": {
+    "house": {
+      "kpi-comparison": {
+        "answer": "yes",
+        "evidence": "Each tile has a delta line: '+6 pts vs plan', '+$2M vs plan' and '−3 pts vs plan', each with a sign showing direction."
+      },
+      "kpi-unit": {
+        "answer": "yes",
+        "evidence": "The figures read 41%, $18M and 92%, each with its % or $ and M unit, and labels name gross margin, quarterly revenue, renewal rate."
+      },
+      "kpi-consistent": {
+        "answer": "yes",
+        "evidence": "All three tiles use the same large navy numerals, the same dark label size and the same grey delta line, over matching thin rules."
+      },
+      "kpi-focal": {
+        "answer": "yes",
+        "evidence": "In every tile the big navy number (41%, $18M, 92%) is far larger than its label and grey delta."
+      },
+      "kpi-pairing": {
+        "answer": "yes",
+        "evidence": "Each label ('Nordics gross margin', 'Nordics quarterly revenue', 'Nordics renewal rate') sits directly under its own number, with wide gaps between the columns."
+      },
+      "kpi-no-gauge": {
+        "answer": "yes",
+        "evidence": "All three are printed numbers; no gauge, dial or coloured status dot appears, and the −3 pts delta is plain grey text."
+      },
+      "kpi-count": {
+        "answer": "yes",
+        "evidence": "One row group with three figures, within the maximum of four."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels 'Nordics gross margin', 'Nordics quarterly revenue' and 'Nordics renewal rate' name both region and measure."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words (gross margin, quarterly revenue, renewal rate) and every delta uses the same 'vs plan' wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; three number tiles side by side."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy numbers and labels and mid-grey delta lines on white all exceed 4.5:1."
+      }
+    }
+  }
+}

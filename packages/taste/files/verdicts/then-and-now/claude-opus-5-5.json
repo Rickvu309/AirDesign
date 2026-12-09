@@ -1,0 +1,97 @@
+{
+  "block": "then-and-now",
+  "definition": "sha256:02c600995da35c1bbf1d706d593ec3ff5198a72f190d1a3558fa72cd60d543d1",
+  "checklist": "sha256:378b797f9c960bdbffd7e4a19d19faf1f5419c79a2c8a40b65ed9f88c66cb0a7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:35806a8bb03369ffa9f40ecbf2b7e72a99622113b8d01b4bd64afc121a72e229"
+  },
+  "answers": {
+    "house": {
+      "thennow-same-subject": {
+        "answer": "yes",
+        "evidence": "All three cards are generations of the same glucose sensor: Sensor 1, Sensor 2, Sensor 3."
+      },
+      "thennow-time-order": {
+        "answer": "yes",
+        "evidence": "Launched 2015, 2019 and 2024 run left to right, joined by arrows."
+      },
+      "thennow-ends-now": {
+        "answer": "yes",
+        "evidence": "The last card, Sensor 3 (2024), is tagged 'Current'; no planned or future model is shown."
+      },
+      "thennow-named-and-dated": {
+        "answer": "yes",
+        "evidence": "Each card has a name and date: 'Sensor 1 · Launched 2015' etc."
+      },
+      "thennow-same-aspects": {
+        "answer": "yes",
+        "evidence": "Every card lists wear days, calibration, reader device and warm-up time in the same order."
+      },
+      "thennow-change-marked": {
+        "answer": "yes",
+        "evidence": "Arrows join cards and 'What changed' lines state 'Finger pricks ended' and 'Days of wear rose by half'."
+      },
+      "thennow-two-or-three": {
+        "answer": "yes",
+        "evidence": "Three generations are shown."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Card headings 'Sensor 1' etc. are bold black on light grey; there is no separate slide title."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'Current' tag sits beside 'Sensor 3' and each 'What changed' label heads its own line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'What changed' text repeats aspect terms, e.g. 'Days of wear' matches '15 days of wear'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three text cards joined by arrows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey 'Launched 2019' and 'What changed' labels on light grey cards are bold and legible."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The one tag reads 'Current', 7 characters."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Current' sits on one line next to the Sensor 3 heading."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Current' is an adjective stating status."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word itself says 'Current', independent of its blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: the blue 'Current' tag appears only beside the Sensor 3 heading on the right-hand card."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on a saturated blue tag."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Cards are separated by gutters holding arrows; no empty spacer rows or columns are inserted."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Attribute text like 'Factory calibration' is black on light grey."
+      }
+    }
+  }
+}

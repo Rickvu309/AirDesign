@@ -1,0 +1,53 @@
+{
+  "block": "swimlane-flow",
+  "definition": "sha256:73f5b806a391665a8b1e63a3250281765edfb5915d67c9779a0633293253459e",
+  "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d99e437f6ce83bd6b36f1037bd5668c342b6be6e5c02c2db47e2fa482d31879d"
+  },
+  "answers": {
+    "house": {
+      "swim-lane-per-owner": {
+        "answer": "yes",
+        "evidence": "Three lanes, Customer, Store team and Finance, each named once in the left band."
+      },
+      "swim-lane-full-length": {
+        "answer": "yes",
+        "evidence": "Each lane's divider line runs across the whole width to the same right edge, with Start in the first column and End at the far right."
+      },
+      "swim-step-in-one-lane": {
+        "answer": "yes",
+        "evidence": "Every step box sits entirely within its lane, e.g. 'Refunds the card' wholly in Finance."
+      },
+      "swim-names-in-a-band": {
+        "answer": "yes",
+        "evidence": "Lane names sit in a grey column at the left, apart from the steps."
+      },
+      "swim-one-direction": {
+        "answer": "yes",
+        "evidence": "The flow runs left to right and each hand-off is an elbow arrow dropping to or rising into the receiving lane, such as from 'Refunds the card' up to 'Sees the refund'."
+      },
+      "swim-start-and-end": {
+        "answer": "yes",
+        "evidence": "One oval 'Start' at the left of the Customer lane and one oval 'End' at its far right; the single path reaches it."
+      },
+      "swim-decision-exits": {
+        "answer": "n/a",
+        "evidence": "No decision steps: the path is one linear chain from Start through Returns the item, Checks the item, Logs the return, Refunds the card and Sees the refund to End, with every box having a single outgoing arrow."
+      },
+      "swim-marks-explained": {
+        "answer": "n/a",
+        "evidence": "No marked steps: every step is the same plain grey box and only Start and End are ovals."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black step text on pale grey boxes is far above 4.5:1."
+      }
+    }
+  }
+}

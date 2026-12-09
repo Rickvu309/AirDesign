@@ -1,0 +1,99 @@
+{
+  "block": "references",
+  "definition": "sha256:535f259759ed2195a6593d22cff0731104fc9e09ca509ad4fe8200315f9d8d1a",
+  "checklist": "sha256:ab27c0c9e9734d1df95294bdd451609607dc7f656efdb890e656e5d6dc4328e6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5662c340365c427cc739f86eeea87028f87aba47154dd4266e81fd76e2e4489d"
+  },
+  "answers": {
+    "house": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Entries run 1 to 7 in consecutive order."
+      },
+      "references-02": {
+        "answer": "n/a",
+        "evidence": "No citations on the slide; only the References list with numbers 1 to 7 appears."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Each entry gives author, title, journal, year and pages, e.g. 'Hoare CAR. Quicksort. Comput J. 1962;5(1):10-6.'."
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "All seven are journal articles in the same Vancouver order: author, title, journal, year;volume(issue):pages."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Each entry starts with a grey numeral and continuation lines are indented under the text, with extra space between entries."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide is a numbered list of seven journal citations under a small References heading."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: there is no chart, only entries like 'Tukey JW. The future of data analysis.'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide shows seven two-line citation entries."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide shows a small bold References heading above seven dark numbered citation entries, which are body text rather than chart labels."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All seven entries follow the same author, title, journal pattern."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered list: the seven citations carry keys 1. to 7. instead of bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Small bold heading 'References' sits above the entries."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items; numbered entries ending in full stops."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on entries: each begins with a grey numeral such as '5.' before 'Harel D.'."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; the grey numerals are about 6:1."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The seven references are numbered 1. to 7. in grey in running order, with wrapped citation lines indented under the text, so the numbers serve as the citation keys."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:535f259759ed2195a6593d22cff0731104fc9e09ca509ad4fe8200315f9d8d1a",
+      "checklist": "sha256:ab27c0c9e9734d1df95294bdd451609607dc7f656efdb890e656e5d6dc4328e6",
+      "images": {
+        "house": "sha256:5662c340365c427cc739f86eeea87028f87aba47154dd4266e81fd76e2e4489d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Citation keys 1. to 7. are shown, matching Vancouver order."
+          }
+        }
+      }
+    }
+  ]
+}

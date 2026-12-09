@@ -1,0 +1,105 @@
+{
+  "block": "bubble-map",
+  "definition": "sha256:3bf4d6c4abaa35be316bbd26c4a4f0a25fe796ac46dc763409b8119c515e90c2",
+  "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:30ca57230bcda55dc44864dd22f16d282de110c72fafc92d830179a56743b6a8"
+  },
+  "answers": {
+    "house": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "Key 'Parcels, millions' shows three sample circles labelled 80, 20 and 5."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "Each circle sits on its hub location and a leader line ties it to its name: Glasgow, Belfast, Hull, Bristol, London."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "Title 'Hull handles the most parcels' is about where the largest circle sits on the UK map."
+      },
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "No overlapping circles: the five hub circles on the UK map are well separated."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no second measure: all five circles use the same mid-blue fill with dark outline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Leader lines run from each city name to its circle, e.g. 'Hull' to the large circle on the east coast."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Hull' label matches the title; key 'Parcels, millions' matches subtitle 'Parcels handled... millions'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "City names, key values and source text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: hub names are single words such as Glasgow, Bristol."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: circles on a UK map with leader-line labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "City names are near-black on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Hubs are named directly; the only key is the size key, which direct labels cannot replace."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a size key of three reference circles beside a map."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The 'Parcels, millions' key sits on plain white with no border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries differ by circle size with printed values 80, 20, 5, not by colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key heading and values are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Hull handles the most parcels'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Hull has the biggest circle on the map, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (parcels handled, millions), geography (United Kingdom hubs) and year 2025."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Short bold title 'Hull handles the most parcels' is near-black on the white slide, with the parcels-by-UK-hubs subtitle in legible dark grey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'AirDesign worked example: UK parcel hub throughput, 2025 (simulated)' plus ONS boundaries."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source block to the right of the map on white, above 4.5:1."
+      }
+    }
+  }
+}

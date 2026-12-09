@@ -1,0 +1,93 @@
+{
+  "block": "competitor-grid",
+  "definition": "sha256:7e0a76075c5e1e1677d11fa83f2650021623545e39f12e7c28071cbfeee72050",
+  "checklist": "sha256:47ef2be01aeac40e00ff48aa1c0cf4c3ba329472fa7ef7ebd33cf9f74ceb1cc9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:99688ad6bfc858429327209346e278f2be30004140418e68bd7be5770d4e0359"
+  },
+  "answers": {
+    "house": {
+      "cg-competitor-rows": {
+        "answer": "yes",
+        "evidence": "Five rows, each named by bold company name at left (Ours, Northwind, Contoso, Fabrikam, Tailspin), with Customers, Pricing, Self-serve, Regions as columns."
+      },
+      "cg-own-company-same-terms": {
+        "answer": "yes",
+        "evidence": "The 'Ours' row has all four attributes like the rivals and is the only row with a light grey band."
+      },
+      "cg-few-attributes": {
+        "answer": "yes",
+        "evidence": "Four attribute columns: Customers, Pricing, Self-serve and Regions, within two to six."
+      },
+      "cg-every-answer-shown": {
+        "answer": "yes",
+        "evidence": "Every cell is filled; Tailspin's unknown customer count shows a dash which the key defines as 'Not known', distinct from 'No' (empty circle)."
+      },
+      "cg-order": {
+        "answer": "yes",
+        "evidence": "Our row comes first, then rivals by customers descending 48,000, 31,000, 9,500, with the unknown Tailspin last."
+      },
+      "cg-marks-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Self-serve uses a filled circle, half-filled circle, outline circle and a dash, all distinct by shape and listed with words in the key."
+      },
+      "cg-maps-not-ranks": {
+        "answer": "yes",
+        "evidence": "Each competitor carries four attributes (customers, pricing model, self-serve, regions), so the grid maps the field."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Company names at row starts and column headers (Customers, Pricing, Self-serve, Regions) clearly say what each cell describes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title says 'self-serve' and the column is headed 'Self-serve'; key terms Yes/Partly/No match plain language."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the grid uses text cells and circle marks only."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Company names are bold near-black on white or light grey; column headings are slate grey on white, above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by hairline rules and padding; there are no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text such as '12,000', 'Per seat' and 'EU, US' is dark navy on white or pale grey band."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey column headers on white with a heavy dark rule below; title is near-black bold."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key (Yes, Partly, No, Not known) is needed because the circle symbols cannot be labelled in the cells; it is one compact line above the table."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked bars or stacks; the key explains circle marks in a table."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a single line of symbol-plus-word entries sitting on the white background with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries pair each shape (filled, half, outline, dash) with a word, and the cell marks reuse the same shapes."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are slate grey on white at readable size, above 4.5:1."
+      }
+    }
+  }
+}

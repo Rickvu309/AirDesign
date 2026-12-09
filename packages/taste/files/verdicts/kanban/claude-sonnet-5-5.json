@@ -1,0 +1,111 @@
+{
+  "block": "kanban",
+  "definition": "sha256:de795b5b1e60f9d3c1b28cce01a25e387e426098154b340f44f87032be563c2c",
+  "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:321c926e9c7fd92c38f2fc65316d42d5bcf8d94b46901a55c61ee80b934e52fa"
+  },
+  "answers": {
+    "house": {
+      "kanban-states": {
+        "answer": "yes",
+        "evidence": "Columns read To do, In progress, In review, Done, each one workflow state in left-to-right order."
+      },
+      "kanban-start-finish": {
+        "answer": "yes",
+        "evidence": "First column is 'To do' and last is 'Done'."
+      },
+      "kanban-work-items": {
+        "answer": "yes",
+        "evidence": "All cards are tasks in verb-first form, e.g. 'Train the store crews', 'Lease the delivery vans', 'Size demand by city'."
+      },
+      "kanban-wip-limit": {
+        "answer": "yes",
+        "evidence": "The limited column header reads 'In progress: 2 of 3'."
+      },
+      "kanban-card-content": {
+        "answer": "yes",
+        "evidence": "Each card has a task name and an owner name (Lea, Ana, Jonas), and only 'Lease the delivery vans' adds one tag, 'Blocked'."
+      },
+      "kanban-size": {
+        "answer": "yes",
+        "evidence": "Four columns with at most two cards in any column."
+      },
+      "kanban-not-roadmap": {
+        "answer": "yes",
+        "evidence": "The board shows current state of tasks by workflow column, with no dates or time horizons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; cards in four vertical columns."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The only tag is the single word 'Blocked'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Blocked' sits on one line next to the owner 'Jonas'."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Blocked' is an adjective-like status word."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Blocked' states the status without depending on the blue fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: a single blue 'Blocked' tag sits on the 'Lease the delivery vans' card, and the other cards show only an owner name."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold 'Blocked' on saturated blue, about 5:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Four column headers (To do, In progress: 2 of 3, In review, Done) each head their own cards, every card shows a task title and an owner name, and 'Blocked' chip sits on the 'Lease the delivery vans' card only."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Card wording like 'Choose the pilot stores' and 'Set the pilot budget' uses plain task phrases, and the status words To do / In progress / In review / Done / Blocked are ordinary terms; '2 of 3' matches the two cards shown in that column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy card titles on light-grey cards, mid-slate owner names on the same grey, and white bold 'Blocked' on solid blue chip; all clear 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:de795b5b1e60f9d3c1b28cce01a25e387e426098154b340f44f87032be563c2c",
+      "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
+      "images": {
+        "house": "sha256:321c926e9c7fd92c38f2fc65316d42d5bcf8d94b46901a55c61ee80b934e52fa"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; the board consists of column headers and cards."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the board shows four column headers (To do, In progress: 2 of 3, In review, Done) with grey task cards."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate label elements; card text is covered by tag and text contrast."
+          }
+        }
+      }
+    }
+  ]
+}

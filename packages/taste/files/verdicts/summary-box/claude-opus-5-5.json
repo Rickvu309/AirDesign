@@ -1,0 +1,65 @@
+{
+  "block": "summary-box",
+  "definition": "sha256:41452a4252be76deb4b1ba85b38106c8c33f877526e7dd2fb1452e6b3f2f95a3",
+  "checklist": "sha256:ff1211181d9d0c8e1ecdcf839cdbd7072bcbbf3b06e0f338832d5f3b4cbffcf3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c3c0d6a2ca20f55e1bc2cad4f43479842dcb298a12fa129dbcc27d09b0ce47c6"
+  },
+  "answers": {
+    "house": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "Box headed 'Approvals delay stock transfers' gives the wait (five days), the cause (sign-off stalled 18 of 25) and the ask, readable on its own."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "Two bullets carry the finding and the third the action; background is limited to the five-day wait figure."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "Three plain sentences with no footnotes, source notes or 'see page' references."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "Three bullets, each about 9-12 words."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "Third bullet states the ask: 'We need approval to trial one approver per depot for two weeks.'"
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three bullets are full declarative sentences with subject-verb form ending in a full stop."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the three points are unranked and marked with round bullets inside the bordered box."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The points use round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Grey header band 'Approvals delay stock transfers' introduces the bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end with full stops, not semicolons, commas or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each bullet is a plain dot in the white box body."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bullet text on the white box body, high contrast."
+      }
+    }
+  }
+}

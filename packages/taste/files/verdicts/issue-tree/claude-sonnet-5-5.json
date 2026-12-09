@@ -1,0 +1,65 @@
+{
+  "block": "issue-tree",
+  "definition": "sha256:bda2fdfb2c9e041395f58e68cdd6ddd19e035d6692510fd314e611f73fa0edba",
+  "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:09f86c7e84369df0434388069ece9f6c00ff9690ac9fe222c75dc29f172dbdcd"
+  },
+  "answers": {
+    "house": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "One blue-outlined root box on the left: 'Why did operating profit fall 12% in Q3?'."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell versus Costs rose differ; under Revenue, price, volume and mix are distinct, and fewer customers differs from smaller baskets."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit falls through revenue or costs; revenue through price, volume or mix; costs through goods or operating costs."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Root → Revenue fell → Volume fell → 'Fewer customers: active accounts down 9%' gets more specific each step."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each node has one connector back to its parent, up to the root at left."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Revenue fell and Costs rose stand in one column, to the right of the root which is alone in its column."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Bracket connectors run in the gutters between columns and do not cut through another node's text."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black text on grey boxes; faded grey leaf text on white is still about 5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Right-hand status words (Disproven, Proven, Open) line up on the same row as the leaf they judge."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Statuses use one vocabulary, Proven, Disproven and Open, and the leaf text uses the same words as the parents."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: a left-to-right tree with a status column."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Blue 'Proven' and grey 'Disproven' on white both exceed 4.5:1."
+      }
+    }
+  }
+}

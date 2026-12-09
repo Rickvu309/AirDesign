@@ -1,0 +1,101 @@
+{
+  "block": "value-map",
+  "definition": "sha256:a9c4b97524d04557938d9174c7d6ae844a15bf8a97a9805d3a5641699c8d691b",
+  "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b28005bf6a383609d1e1449518f70d599815237d8aab9aa36c0a8e562728069d"
+  },
+  "answers": {
+    "house": {
+      "value-map-place": {
+        "answer": "yes",
+        "evidence": "Title 'Working from home peaks in South East England' names where values run high, and a callout 'Highest · 36.4% South East (England)' points at the dark navy region on the map."
+      },
+      "value-map-rate": {
+        "answer": "yes",
+        "evidence": "The key title 'Employees, %' and subtitle 'Employees mainly working from home by United Kingdom region, 2025, %' show a percentage share, not a raw count."
+      },
+      "value-map-bands": {
+        "answer": "yes",
+        "evidence": "The key lists five ordered bands (15.0 to 19.9%, 20.0 to 24.9%, 25.0 to 29.9%, 30.0 to 34.9%, 35.0 to 40.0%) from light to dark blue, plus a separate dashed 'No data' swatch."
+      },
+      "value-map-midpoint": {
+        "answer": "n/a",
+        "evidence": "The scale is sequential, light blue to dark navy, with no diverging neutral middle."
+      },
+      "value-map-one-period-change": {
+        "answer": "n/a",
+        "evidence": "The map shows a single year (2025) of share values, not a comparison of two periods."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Working from home peaks in South East England' above the map."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding visible on the map: the South East is the darkest region at 36.4%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 8 words, well under the 15-word limit."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "It opens with the topic and the finding, 'Working from home peaks', before naming the place."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Employees mainly working from home by United Kingdom region, 2025, %' gives measure, coverage, year and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark headline on South East England and the grey regional-employees subtitle are both crisp on the white slide above the map."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The legend title 'Employees, %' and the leader-line callout naming 'South East (England)' with '36.4%' make clear what is labelled."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Employees' and '%' in the key match the subtitle's 'Employees mainly working from home ... %'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Legend entries and the callout text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names; the longest label is 'South East (England)'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is a choropleth map with a colour key."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for key bands and callout."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'AirDesign worked example: employees working from home by UK region (simulated)' and credits ONS boundaries under the Open Government Licence v.3.0."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The three-line source and boundary credit sits directly under the map at the bottom."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "All source lines start at the same left margin as the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Three grey credit lines under the map (AirDesign source, ONS boundaries, Crown copyright) are medium grey on white and remain readable."
+      }
+    }
+  }
+}

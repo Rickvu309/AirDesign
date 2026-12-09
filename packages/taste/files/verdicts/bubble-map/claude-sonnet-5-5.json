@@ -1,0 +1,105 @@
+{
+  "block": "bubble-map",
+  "definition": "sha256:3bf4d6c4abaa35be316bbd26c4a4f0a25fe796ac46dc763409b8119c515e90c2",
+  "checklist": "sha256:8608abafc1667d934f66b0e5b69708dcfef8381825ba0e1e31c89b2a1fc118d3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:30ca57230bcda55dc44864dd22f16d282de110c72fafc92d830179a56743b6a8"
+  },
+  "answers": {
+    "house": {
+      "bubble-map-size": {
+        "answer": "yes",
+        "evidence": "A 'Parcels, millions' key shows three sample circles labelled 80, 20 and 5 beside the map."
+      },
+      "bubble-map-anchor": {
+        "answer": "yes",
+        "evidence": "Five circles sit on the UK outline at Glasgow, Belfast, Hull, Bristol and London, joined to name labels by thin leader lines."
+      },
+      "bubble-map-map-job": {
+        "answer": "yes",
+        "evidence": "The finding 'Hull handles the most parcels' points to where the largest circle sits, on the east coast of England."
+      },
+      "bubble-map-overlap": {
+        "answer": "n/a",
+        "evidence": "No circles overlap each other; the five hubs are spread apart across the map."
+      },
+      "bubble-map-secondary": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no second measure; every circle is the same blue."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each city name is connected by a leader line to its own circle."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Parcels, millions' in the key matches the subtitle 'Parcels handled by United Kingdom hubs, 2025, millions'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "City names and key text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long place name: the five hub labels Glasgow, Belfast, Hull, Bristol and London are single short words beside leader lines."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; this is a bubble map with leader-line labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "City names are near-black on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Cities are labelled directly; the only key is the size key, which direct labels could not replace."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack; the key is three nested sample circles of 80, 20 and 5."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The size key stands free on the white background with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key circles carry numeric values 80, 20, 5 beside them, so matching does not rely on colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key title is bold near-black and the numbers are dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Hull handles the most parcels'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Hull has the largest circle, about the 80-million size in the key."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Parcels handled by United Kingdom hubs, 2025, millions' gives measure, geography, year and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Hull handles the most parcels' on white is about 17:1; the grey United Kingdom subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: UK parcel hub throughput, 2025 (simulated)' plus an ONS boundaries credit."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source and Crown copyright paragraph beside the size key is about 6:1 on white."
+      }
+    }
+  }
+}

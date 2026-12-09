@@ -1,0 +1,73 @@
+{
+  "block": "the-ask",
+  "definition": "sha256:9f66894cf9215a4cfd986e556e52a874110181bf7785d6398ad7448d5c4537be",
+  "checklist": "sha256:255f5e44436c857a5d17aa6ef0b064ed9366ad90c193153758f959462d3afb93",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ddb96ebe623278a84e0c428797c1eca53abbd8b2eaf1781ad70c661d518af6eb"
+  },
+  "answers": {
+    "house": {
+      "ask-amount-and-use": {
+        "answer": "yes",
+        "evidence": "'$14M to open 40 stores in Belgium, the Netherlands and Luxembourg over 18 months' gives amount, use and period."
+      },
+      "ask-no-terms": {
+        "answer": "yes",
+        "evidence": "The block shows only the $14M amount, its 40-store purpose and the three spending lines ($8.4M, $3.6M, $2.0M)."
+      },
+      "ask-one": {
+        "answer": "yes",
+        "evidence": "One ask: the $14M figure with a single bold line saying what it opens and over how long."
+      },
+      "ask-set-apart": {
+        "answer": "yes",
+        "evidence": "'$14M' is the largest element; the $8.4M, $3.6M and $2.0M uses sit smaller beneath, below grey rules."
+      },
+      "ask-few-items": {
+        "answer": "yes",
+        "evidence": "Three uses: fit-out $8.4M, stock and wages $3.6M, launch marketing $2.0M."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The large '$14M' and bold subline are dark navy on white, high contrast."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold navy value labels '$8.4M', '$3.6M', '$2.0M' on white, high contrast."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each use is an imperative verb phrase: 'Fit out...', 'Fund...', 'Launch...'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the three uses sit side by side under amounts, each with a round bullet."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each unranked use carries a round bullet dot under its dollar amount."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet is introduced by its bold amount ($8.4M etc.), under the overall '$14M to open 40 stores...' line."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end cleanly, e.g. '...in three countries', with no trailing punctuation or conjunctions."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each use has a plain bullet dot below a bold amount."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Use lines such as 'Fund stock and wages for three months' sit in dark navy on white under each bold amount, clearly above 4.5:1."
+      }
+    }
+  }
+}

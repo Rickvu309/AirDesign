@@ -1,0 +1,101 @@
+{
+  "block": "heat-map",
+  "definition": "sha256:1e287794d6dc637f92aaca2e1386acaa45a9333d87f8005fdc1439af1f50bd5f",
+  "checklist": "sha256:1e122af1beb0a4136666dafc6112029a5081da561c36ea6cc797746e3308ac3e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:96b8d61156d5075a727e688ab84cc1a8aafc6a090680dbae457fb758474ef025"
+  },
+  "answers": {
+    "house": {
+      "heat-pattern-job": {
+        "answer": "yes",
+        "evidence": "A 5-by-6 grid of vaccine uptake by age and region, asking the reader to see colour darken with age and lighten towards London."
+      },
+      "heat-one-scale": {
+        "answer": "yes",
+        "evidence": "One five-step key (0-19% to 80-100%) colours every cell, so 70% looks the same in the 65 to 74 row (South East) and the 75 and over row (London)."
+      },
+      "heat-midpoint": {
+        "answer": "n/a",
+        "evidence": "The scale is a single-hue sequential ramp from pale to dark blue, not diverging from a middle."
+      },
+      "heat-values-readable": {
+        "answer": "yes",
+        "evidence": "Each cell prints its percentage (16%, 24%, 46%, 83% and so on) and a labelled five-step key sits above."
+      },
+      "heat-order": {
+        "answer": "yes",
+        "evidence": "Age bands run in natural order 18 to 34 up to 75 and over, and regions are ordered South West to London from highest to lowest uptake."
+      },
+      "heat-totals-apart": {
+        "answer": "yes",
+        "evidence": "The 'Overall' column (13%, 20%, 40%, 66%, 79%) is bold, uncoloured and set off by a gap to the right of the shaded grid."
+      },
+      "heat-focus": {
+        "answer": "n/a",
+        "evidence": "The title says uptake rises with age in every region and names no particular rows, columns or cells; nothing is outlined."
+      },
+      "heat-size-limit": {
+        "answer": "yes",
+        "evidence": "The grid holds 5 rows and 6 named region columns plus an Overall column, well within the limit."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Age bands label rows, region names label columns, and 'Overall' labels the total column."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Age' and region names match the subtitle's 'by age and region' and the title's 'with age in every region'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row labels, column labels and cell values are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category names; '75 and over' and 'South West' are the longest."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; a grid with left-aligned age labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row and column labels are near-black on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on the three pale blue steps and white numbers on the two darkest steps, all readable."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Flu vaccine uptake rises with age in every region'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "In every column the percentage climbs from the 18 to 34 row down to 75 and over."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Adults in England vaccinated against flu, by age and region, winter 2025-26, %' gives measure, geography, period and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Flu vaccine uptake rises with age in every region' on white is about 17:1; the grey England subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: flu vaccine uptake by English region and age (simulated)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey flu vaccine source line under the grid and Overall column is about 6:1 on white."
+      }
+    }
+  }
+}

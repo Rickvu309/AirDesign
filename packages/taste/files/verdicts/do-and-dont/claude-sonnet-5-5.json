@@ -1,0 +1,57 @@
+{
+  "block": "do-and-dont",
+  "definition": "sha256:890a63bdc38950a96092526b99a933c14c6f9391ea65d3266d6fc0387cb608ab",
+  "checklist": "sha256:4a4abc42e9741bbc302d0f8cd0f8ca87dd7e725fc83052ccca53f1345c50d8a7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:02edc4dfb13b8169a368be5ed5c9ccdb7a4e53322039f132ff7e4375600be51f"
+  },
+  "answers": {
+    "house": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "Each row pairs the same topic: finding vs topic title, rounding $4.2M vs every digit, zero-based bars vs cut axis, named source vs unsourced numbers."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "Two columns headed with bold words 'Do' and 'Don't' above a heavy rule."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "The sides are carried by the column headings Do and Don't; there are no check or cross marks on items."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Everything is dark text on white; the sides differ only by the written headings Do / Don't and by position, not colour."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "Each don't states its fault, e.g. 'leaves out what changed', 'hides the size behind its precision', 'a 3% change looks like 30%', 'the board cannot check them'."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "The Do column sits on the left and Don't column on the right of every row."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "Each item is a full sentence with its own guidance and example; there are no pictures or marks needed to understand it."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Four rows are split by thin hairlines with padding; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy body text on a plain white background in every cell."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black 'Do' and 'Don't' headings and title on white."
+      }
+    }
+  }
+}

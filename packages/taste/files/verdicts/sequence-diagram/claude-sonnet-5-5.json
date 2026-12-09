@@ -1,0 +1,107 @@
+{
+  "block": "sequence-diagram",
+  "definition": "sha256:62eabdc4c2ac7208ddea4f76c1e243fad913d6415d32d7ff66e6dee44ff5ee69",
+  "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3cbecb1876233fb668bcaa5b32a2c4c0eeb6451d4bd0da298edc831fb1a62e73"
+  },
+  "answers": {
+    "house": {
+      "sequence-diagram-lifelines": {
+        "answer": "yes",
+        "evidence": "Resident, Portal and Card service each have a grey head box at the top with one dashed vertical lifeline below, all above the first message."
+      },
+      "sequence-diagram-time-order": {
+        "answer": "yes",
+        "evidence": "Four messages read top to bottom: Pay permit fee, Charge card, Payment cleared, Email receipt; no durations are shown."
+      },
+      "sequence-diagram-message-ends": {
+        "answer": "yes",
+        "evidence": "Every arrow is horizontal and runs from one lifeline to another, e.g. Charge card from Portal to Card service."
+      },
+      "sequence-diagram-message-types": {
+        "answer": "yes",
+        "evidence": "Pay permit fee and Charge card use solid lines with filled heads, Payment cleared is dashed with an open head, Email receipt is solid with an open head."
+      },
+      "sequence-diagram-fragments": {
+        "answer": "n/a",
+        "evidence": "No alt, opt or loop frames: the interaction is a straight run of four messages between three lifelines."
+      },
+      "sequence-diagram-scope": {
+        "answer": "yes",
+        "evidence": "Title 'The portal emails the receipt once payment clears' with subtitle 'Online permit payment', three participants and four messages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each message label sits above its own arrow, e.g. 'Email receipt' over the Portal to Resident line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Message names such as 'Payment cleared' and 'Email receipt' reuse words from the title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels: the horizontal lines are three message arrows and a dashed reply between the Resident, Portal and Card service lifelines, each labelled above its own line."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "All names are written in full: Resident, Portal, Card service, Pay permit fee."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark message text on white is legible."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white, with a mid-grey subtitle that is still above 4.5:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark participant names on pale grey head boxes."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists three arrow styles in a row."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits unframed under the lifelines on the white page."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key samples differ by arrowhead shape and line style (filled head, open head, dashed), matching the arrows drawn."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Synchronous call', 'Asynchronous message' and 'Reply' are slate-coloured words beside their arrow samples, clearly readable on the white page."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A key row under the lifelines lists Synchronous call, Asynchronous message and Reply, although participants are named in the header boxes and every message already has its own label (Pay permit fee, Charge card, Payment cleared, Email receipt)."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:62eabdc4c2ac7208ddea4f76c1e243fad913d6415d32d7ff66e6dee44ff5ee69",
+      "checklist": "sha256:594ae865f612f76624afcef91bcd9f93db96739701e839eec1ad38a418c50c4e",
+      "images": {
+        "house": "sha256:3cbecb1876233fb668bcaa5b32a2c4c0eeb6451d4bd0da298edc831fb1a62e73"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A key row at the bottom explains Synchronous call, Asynchronous message and Reply, though the message labels already name each step."
+          }
+        }
+      }
+    }
+  ]
+}

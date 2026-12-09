@@ -1,0 +1,89 @@
+{
+  "block": "observability-pipeline",
+  "definition": "sha256:7432fe8894f6f87b92c2b2367593a643fe4e392d4bc2df175e65cdc70263b2f6",
+  "checklist": "sha256:d492bbf9a14d46630e30a67398749aff9f50596db981734b0b25a7c59032abc0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b18946ef95c1ab163c7720971131bc57cb6ed3894f58981044da2e67db2dcda6"
+  },
+  "answers": {
+    "house": {
+      "observability-pipeline-titled-path": {
+        "answer": "yes",
+        "evidence": "Title 'Checkout latency pages on-call; traces show why' names the checkout workload and its latency question."
+      },
+      "observability-pipeline-signal-lanes": {
+        "answer": "yes",
+        "evidence": "Rows labelled Metrics, Logs and Traces each run from a Kubernetes source to its collector: Scraper, Log agent, Trace agent."
+      },
+      "observability-pipeline-typed-collection": {
+        "answer": "yes",
+        "evidence": "Metrics are pulled by Prometheus Scraper into Prometheus, logs pushed to CloudWatch Log agent then CloudWatch, spans pushed to X-Ray Trace agent then X-Ray."
+      },
+      "observability-pipeline-dashboard-path": {
+        "answer": "yes",
+        "evidence": "DASHBOARD 'Grafana Trace view' reads X-Ray via the 'Slow traces query' arrow."
+      },
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "ALERT RULE 'Slow checkout' queries Prometheus 'Tail latency' and 'Pages on-call page' to EventBridge 'oncall-pages'."
+      },
+      "observability-pipeline-scope": {
+        "answer": "yes",
+        "evidence": "Boxes are services and surfaces (Checkout, Scraper, Prometheus, Slow checkout, Trace view) running Source -> Collect -> Store -> Read for checkout latency."
+      },
+      "observability-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key defines the dashed Stage frame and the Signal delivery arrow with bold delivery word; row and stage names are labelled in place."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name, e.g. Checkout, Web pods, Payments, Scraper, CloudWatch, Trace view."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text like 'Keeps 15 days' is near-black on light grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each arrow carries its own label between columns, e.g. 'Sampled traces write' between Trace agent and X-Ray."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'pages on-call' and 'traces' recur in 'Pages on-call page', 'Slow traces query' and 'Keeps traces'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four stage columns crossed by three signal rows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No shortened terms are coined; labels use product names (Prometheus, CloudWatch, X-Ray, EventBridge) and plain words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Arrow labels are dark text on white with bold verbs like 'pull' and 'query'."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key shows only a Stage frame and a Signal delivery arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The two-item key sits loose at bottom-left with no border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The two entries differ by shape, a dashed rectangle and an arrow, each named in text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Stage' and 'Signal delivery' are dark on white."
+      }
+    }
+  }
+}

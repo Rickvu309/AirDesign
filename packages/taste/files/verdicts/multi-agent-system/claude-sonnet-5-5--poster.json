@@ -1,0 +1,82 @@
+{
+  "block": "multi-agent-system",
+  "variant": "poster",
+  "definition": "sha256:081ad47e80c1f655a447c19226616cc48f07f772cd1ff7a8cbe2f2e9c8d4311a",
+  "checklist": "sha256:84ab6c6d837e5023052d866daf9fb4480c2d0cd41de9f64e3b2afb8ae6857a6f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:50b2c6001f7166d270932956c8e40b326306167edd4097313509c80c7c3da0a3"
+  },
+  "answers": {
+    "house": {
+      "multi-agent-system-roles-and-lanes": {
+        "answer": "yes",
+        "evidence": "Planning lead ORCHESTRATOR above four lanes: Demand, Stock, Supply, Pricing, each with its specialist agent."
+      },
+      "multi-agent-system-delegated-work": {
+        "answer": "yes",
+        "evidence": "Steps 1, 4, 7, 10 read 'Requests forecast', 'Requests gaps', 'Requests quotes', 'Requests margins', and the cards state each task."
+      },
+      "multi-agent-system-returned-results": {
+        "answer": "yes",
+        "evidence": "Dashed arrows 3, 6, 9, 12 return from each lane to Planning lead."
+      },
+      "multi-agent-system-shared-memory": {
+        "answer": "yes",
+        "evidence": "One Task ledger SHARED MEMORY receives write arrows 2, 5, 8 and 11 from all four agents."
+      },
+      "multi-agent-system-focus": {
+        "answer": "yes",
+        "evidence": "Only roles, requests, results and writes at agent level."
+      },
+      "multi-agent-system-notation-key": {
+        "answer": "yes",
+        "evidence": "Key covers Lane, request or write arrow, dashed returned result, and icons for Vertex AI agent and Firestore task ledger."
+      },
+      "multi-agent-system-step-order": {
+        "answer": "yes",
+        "evidence": "Numbers 1 to 12 run in threes (request, write, return) from Demand on the left to Pricing on the right."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Number badges sit directly on each lane's arrows and map to the Steps list."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Steps use 'Requests', 'Writes', 'Returns' with the same noun as each card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: grey Planning lead and Task ledger bands enclose four dashed lanes joined by numbered arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations coined; only product names appear."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on dark circles and dark Steps text on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key is a row of samples plus Steps."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key row and Steps list sit with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Solid arrow versus dashed arrow samples plus differently shaped icons."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key row and the twelve Steps lines such as 'Writes margins' are dark navy on white."
+      }
+    }
+  }
+}

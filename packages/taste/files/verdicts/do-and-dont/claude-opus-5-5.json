@@ -1,0 +1,57 @@
+{
+  "block": "do-and-dont",
+  "definition": "sha256:890a63bdc38950a96092526b99a933c14c6f9391ea65d3266d6fc0387cb608ab",
+  "checklist": "sha256:4a4abc42e9741bbc302d0f8cd0f8ca87dd7e725fc83052ccca53f1345c50d8a7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:02edc4dfb13b8169a368be5ed5c9ccdb7a4e53322039f132ff7e4375600be51f"
+  },
+  "answers": {
+    "house": {
+      "do-and-dont-paired-subject": {
+        "answer": "yes",
+        "evidence": "Each row pairs one subject, e.g. 'Start bars at zero...' faces 'Cut the axis to stretch a gap'."
+      },
+      "do-and-dont-sides-named": {
+        "answer": "yes",
+        "evidence": "Column headings 'Do' and 'Don't' name the two sides above a heavy rule."
+      },
+      "do-and-dont-mark-pair": {
+        "answer": "n/a",
+        "evidence": "No marks carrying the sides: bold text headings 'Do' and 'Don't' above a heavy black rule name the two columns."
+      },
+      "do-and-dont-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "The sides are told apart by the words 'Do' and 'Don't'; the slide uses no colour coding at all."
+      },
+      "do-and-dont-names-the-fault": {
+        "answer": "yes",
+        "evidence": "Each don't states its fault, e.g. '$4,213,587.62 hides the size behind its precision', 'the board cannot check them'."
+      },
+      "do-and-dont-do-first": {
+        "answer": "yes",
+        "evidence": "The Do column is on the left, Don't on the right."
+      },
+      "do-and-dont-text-stands-alone": {
+        "answer": "yes",
+        "evidence": "Guidance is entirely in the sentences, e.g. 'Name the source and its date under each chart'; there are no pictures or marks."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin grey rules and padding; no blank spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Row text is black on white throughout."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title 'Make the finding clear...' and headings 'Do'/'Don't' are bold navy on white."
+      }
+    }
+  }
+}

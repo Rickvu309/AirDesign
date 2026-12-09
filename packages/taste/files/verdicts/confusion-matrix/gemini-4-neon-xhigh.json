@@ -1,0 +1,28 @@
+{
+  "block": "confusion-matrix",
+  "definition": "sha256:9f3750eda11bbf5cb51058a174985f4a8d65273562b072591da26a6a5d8d065d",
+  "checklist": "sha256:77a9b85923c7754839c00d9517fac506415c80200d6ff051fd8a35c3aae40230",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f73129462c8473f74abce690c77a957e3d4e3a1112f0e2cd3ebb965cbcf137c2"
+  },
+  "answers": {
+    "house": {
+      "confusion-matrix-single-scale": {
+        "answer": "no",
+        "evidence": "Fill uses only two flat shades instead of a single value scale: all three diagonal cells (780, 720, 650) share the same vivid royal blue and all six off-diagonal cells (20, 0, 12, 68, 9, and bold black-outlined 141) share the same pale periwinkle blue, so 0 and 141 match and 650 matches 780."
+      }
+    }
+  },
+  "decisions": {
+    "confusion-matrix-single-scale": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "block": "concept-map",
+  "definition": "sha256:bef18a5f18177fa579e65ad69024180671ba9f3af2cd3faf8c07a714b86892ab",
+  "checklist": "sha256:a3ec6ecdf19134749825ec1503391eea1e61d14fdeb1c2d104166ccbdb813202",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b75ada3ae1ca9186d6ffbafcf11756cde57d4df0c3551e60249988a5b6af778c"
+  },
+  "answers": {
+    "house": {
+      "concept-map-focus": {
+        "answer": "yes",
+        "evidence": "The focus question 'How does a town lower flood risk?' is the title, the root concept 'Flood risk' is highlighted, and each of three branches (Flood storage, Site defences, Flood warnings) answers it."
+      },
+      "concept-map-propositions": {
+        "answer": "yes",
+        "evidence": "Every link carries linking words: 'is reduced by' (three times), 'uses', 'include', 'prompt', 'absorb', 'protect', and the cross-link 'slow flow to'."
+      },
+      "concept-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "General ideas sit above specific ones: Flood risk, then Flood storage, then Wetlands, then Storm runoff."
+      },
+      "concept-map-cross-links": {
+        "answer": "yes",
+        "evidence": "A horizontal link 'Wetlands slow flow to Flood barriers' joins the storage and defences branches with a specific relation."
+      },
+      "concept-map-examples": {
+        "answer": "yes",
+        "evidence": "The example 'e.g. car parks' is plain grey text with no box under Storm runoff, so it reads as an instance rather than a concept."
+      },
+      "concept-map-short-labels": {
+        "answer": "yes",
+        "evidence": "Every box holds one to two words, such as 'Evacuation' or 'Critical sites'."
+      },
+      "concept-map-single-view": {
+        "answer": "yes",
+        "evidence": "Nine concept boxes in one map, under the limit of twelve."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale grey or pale blue boxes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each linking phrase sits on its own line between the two concepts it joins."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain verbs such as 'absorb' and 'protect' use the same flood vocabulary as the title."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; this is a tree of boxes."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark link words on white and grey 'e.g. car parks' at about 5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black question title on white."
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "block": "timeline",
+  "definition": "sha256:a2574bbe7ea62c4eeee0df47d82ef8d2f4553f38570cafa89c59c3b177f66d0a",
+  "checklist": "sha256:bf3dd248988cc4edb266b020cb9f2e3abe3632ea65b7f2c183cc4e456a677ca2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:54fdaf4141fcffd0a1a052a6e408c783ad8e725642df3e2cdbf5ce23cbd4ad70"
+  },
+  "answers": {
+    "house": {
+      "timeline-one-axis": {
+        "answer": "yes",
+        "evidence": "Six dark dots sit on one straight grey horizontal line."
+      },
+      "timeline-date-order": {
+        "answer": "yes",
+        "evidence": "Events run Q1 2027 at left to Q2 2028 at right in quarter order."
+      },
+      "timeline-date-readable": {
+        "answer": "yes",
+        "evidence": "Each dot has its quarter, e.g. 'Q3 2027', printed directly below it."
+      },
+      "timeline-label-marker": {
+        "answer": "yes",
+        "evidence": "Each label stack (date, bold event, detail) is left-aligned directly under its own dot, with wide gaps between stacks."
+      },
+      "timeline-parallel-axes": {
+        "answer": "yes",
+        "evidence": "Only one sequence of six market events is shown, and it has a single axis without merging another series."
+      },
+      "timeline-events-not-workstreams": {
+        "answer": "yes",
+        "evidence": "Each event is a point marker per quarter, such as 'Decide on Germany' Q4 2027, with no duration bars."
+      },
+      "timeline-marker-key": {
+        "answer": "yes",
+        "evidence": "All six markers are identical dark filled dots, so no difference needs a key."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold event name such as 'Hire in Germany' sits under the dot and date it belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain phrases like 'Review the pilot' and 'Board vote in December'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the timeline is a line of dots with text stacks below."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black event names and mid-grey details such as 'First 30 stores' read clearly on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold slate-grey quarter headings such as 'Q1 2028' and near-black event headings sit on white with clear contrast."
+      }
+    }
+  }
+}

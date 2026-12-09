@@ -1,0 +1,117 @@
+{
+  "block": "bubble",
+  "definition": "sha256:b10f26bed415a3bbaa0405aac4d76cc8c1260e926f2930096ac32703a8fa3e3c",
+  "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2e24cc37c10ff75ac73f6098325728878942888bb774c3866c11bc133f8cb6da"
+  },
+  "answers": {
+    "house": {
+      "bubble-area": {
+        "answer": "yes",
+        "evidence": "Cloud (420) is drawn about 75 px wide and Devices (380) about 71 px, a ratio near 1.05, matching the square root of 420/380, so area follows revenue."
+      },
+      "bubble-third-measure-matters": {
+        "answer": "yes",
+        "evidence": "Title 'Cloud leads in revenue' refers to size, and the key says bubble area shows revenue."
+      },
+      "bubble-size-key": {
+        "answer": "yes",
+        "evidence": "Text above the plot reads 'Bubble area shows revenue, $M; the largest, Cloud, is 420', giving measure, unit and a reference value."
+      },
+      "bubble-overlap-visible": {
+        "answer": "n/a",
+        "evidence": "No bubbles overlap; the nine bubbles are well separated across the plot."
+      },
+      "bubble-labels": {
+        "answer": "yes",
+        "evidence": "Every bubble is named beside it (Licences, Payments, Cloud 420, Devices 380 and so on), with the two focus bubbles carrying values."
+      },
+      "bubble-colour-groups": {
+        "answer": "n/a",
+        "evidence": "Colour encodes no fourth measure; two blue bubbles are highlighted and the other seven are plain grey."
+      },
+      "bubble-positive-size": {
+        "answer": "yes",
+        "evidence": "All bubbles are sized by revenue, which is positive; none is zero or negative."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Cloud 420 and Devices 380 are near-black on white, and the grey names and axis numbers are dark enough on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No colour legend; bubbles are named directly and only a one-line size note is given."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the exhibit is a scatter of nine separate bubbles, with only a one-line size note instead of a key of stacked entries."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The size note is plain text above the plot with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Matching relies on direct name labels beside each bubble and on written size text, not on colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The size note is mid-dark grey text on white, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name sits directly above or below its own bubble, so Analytics, Security and the rest are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles 'Operating margin, %' and 'Revenue growth, % a year' match the subtitle's margin and revenue growth wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Bubble names and axis titles are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: bubble names such as Licences, Payments and Marketplace are single short words shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the marks are round bubbles on a growth-versus-margin scatter, each named by a label above or below it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey bubble names and axis numbers are dark enough on white; focus labels are near-black."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Cloud leads in revenue and outgrows Devices'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Cloud is the biggest bubble (420) at about 14% growth versus Devices at about 2%."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Product lines by revenue growth, margin and revenue, FY25' names the measures and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Cloud leads in revenue and outgrows Devices' on white is about 17:1; the grey product-line subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, product-line revenue and margins dataset, FY25 (illustrative)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey product-line source line under the x-axis title is about 6:1 on white."
+      }
+    }
+  }
+}

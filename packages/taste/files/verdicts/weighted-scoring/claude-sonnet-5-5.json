@@ -1,0 +1,131 @@
+{
+  "block": "weighted-scoring",
+  "definition": "sha256:e8bfbf3950969b2dfcfcbce9e3f343ce14118cdc5afa182615096135aece5813",
+  "checklist": "sha256:347ad8b091a031fb7d5a0f9e52e171800112dcabc0e11df43de868d75a7851b2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:7c286e402cde05681f8c6957446ce3fa8a9a4b028c7ce871ddeab48e619002d9"
+  },
+  "answers": {
+    "house": {
+      "ws-weights-shown": {
+        "answer": "yes",
+        "evidence": "Each criterion header prints its weight under the name: 35%, 25%, 20%, 20%, which add to 100%."
+      },
+      "ws-one-scale": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Scored 0, worst, to 100, best', and all cells are 30-90 numbers on that one scale."
+      },
+      "ws-total-per-option": {
+        "answer": "yes",
+        "evidence": "Last column 'Weighted total' gives each option one bold figure (74, 67, 63, 60) after the criterion scores, right-aligned."
+      },
+      "ws-order": {
+        "answer": "yes",
+        "evidence": "Rows run Shared service 74, Hybrid model 67, Outsource 63, Keep in-house 60, so best total first."
+      },
+      "ws-choice-explained": {
+        "answer": "yes",
+        "evidence": "Shared service carries a blue 'Chosen' tag and a shaded bold row, and it is also the highest total (74), so no extra reason is needed."
+      },
+      "ws-cost-apart": {
+        "answer": "yes",
+        "evidence": "The four criteria are Service quality, Room to grow, Ease of delivery and Staff support; no cost criterion is scored."
+      },
+      "ws-criteria-grouped": {
+        "answer": "n/a",
+        "evidence": "Only four criteria (Service quality, Room to grow, Ease of delivery, Staff support), well under seven, so no grouping is needed."
+      },
+      "ws-baseline-scored": {
+        "answer": "yes",
+        "evidence": "'Keep in-house' has a grey 'Current' tag and is scored 50/30/90/85 with total 60 like the other options."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the exhibit is a four-row table of numbers."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title and mid-grey column headers on white; the grey headers are well above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin hairlines and padding only; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black numbers and option names on white or very light grey shaded row; high contrast."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Tags are the single words 'Chosen' and 'Current'."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Both 'Chosen' and 'Current' sit on one line inside their boxes."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Chosen' and 'Current' are descriptive status words (participle and adjective)."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The words 'Chosen' and 'Current' carry the meaning without needing the blue or grey fill."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated tag: 'Chosen' (blue) appears once and 'Current' (light grey) appears once."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on saturated blue for 'Chosen' (about 5:1 or better) and dark text on light grey for 'Current'."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Score numbers and bold totals are near-black on white or pale grey."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Chosen' chip sits directly beside the Shared service row name and 'Current' beside Keep in-house, in the same row, so each names its option; column headers sit above their score columns."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words 'Chosen' and 'Current', and headers such as Service quality, Room to grow and Weighted total match the plain subtitle wording about scores 0 to 100."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'Chosen' is white bold text on a saturated royal blue chip (roughly 6:1); 'Current' is dark bold text on a pale grey chip; grey column headers are on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:e8bfbf3950969b2dfcfcbce9e3f343ce14118cdc5afa182615096135aece5813",
+      "checklist": "sha256:347ad8b091a031fb7d5a0f9e52e171800112dcabc0e11df43de868d75a7851b2",
+      "images": {
+        "house": "sha256:7c286e402cde05681f8c6957446ce3fa8a9a4b028c7ce871ddeab48e619002d9"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; this is a plain table whose column headers and row names are its only text, with no callouts or direct labels."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate labels on marks; a table with column headers only, no labelled graphic."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No label elements beyond table headers and cells; contrast is covered under header and cell rules."
+          }
+        }
+      }
+    }
+  ]
+}

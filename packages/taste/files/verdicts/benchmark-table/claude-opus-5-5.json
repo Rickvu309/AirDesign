@@ -1,0 +1,77 @@
+{
+  "block": "benchmark-table",
+  "definition": "sha256:a1e5c5f87d9d11370aadbaafca00f579907b7b3e6f7429ffb4e927dc40fd5e5a",
+  "checklist": "sha256:2cf5ea89ea08c4b1195149627e2aeacf075491e08b15c8da2df27e6fc5685d7f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3f6cf1f0feb2ccadb23c919457af81f8f1a92d46e3f7adb7bbc442b8d4ba6698"
+  },
+  "answers": {
+    "house": {
+      "bench-reference-drawn": {
+        "answer": "yes",
+        "evidence": "Each measure has a thin dark vertical line at its England average (4.6 visits; £34) that every region's bar is read against."
+      },
+      "bench-reference-named": {
+        "answer": "yes",
+        "evidence": "Under each column header a label reads 'England average 4.6' and 'England average 34', tied to the line by a short tick."
+      },
+      "bench-reference-spans": {
+        "answer": "yes",
+        "evidence": "Both average lines run from the header rule down past the London row, crossing all seven region rows."
+      },
+      "bench-one-scale": {
+        "answer": "yes",
+        "evidence": "Bars start at a common left edge per column and scale proportionally (London 3.9 bar about 72% of North East 5.4); none are clipped or broken."
+      },
+      "bench-bars-in-rows": {
+        "answer": "yes",
+        "evidence": "Each region's two bars sit level with its name and its printed figures, e.g. Yorkshire row shows 4.9 bar and 33 bar."
+      },
+      "bench-order": {
+        "answer": "yes",
+        "evidence": "Rows descend by GP visits per person, the title's measure: 5.4, 5.1, 4.9, 4.6, 4.4, 4.2, 3.9."
+      },
+      "bench-focus": {
+        "answer": "yes",
+        "evidence": "Only North East, the region in the title, has bright blue bars and a bold name; all other regions use one grey."
+      },
+      "bench-reference-row-apart": {
+        "answer": "n/a",
+        "evidence": "No standard row: the England average is drawn as a vertical line through the bars and named in the header, not as a table row."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Value labels such as 5.1 and 35 sit immediately left of their own bars in the North West row, so each figure clearly belongs to one bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Column labels 'GP visits per person, 2025' reuse the title's wording 'GP visits per person'; regions use plain names like South West."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Region names are near-black on white and the mid-grey figures (4.9, 33) are dark enough to read clearly against white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title on white; grey column headers 'Region' and 'Cost per visit, £' are a dark slate grey that reads well on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin hairline rules and padding; there are no blank spacer rows or columns between regions."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text such as 'Midlands' and '4.6' is black or dark grey on plain white cells."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels sit on white outside the bars, e.g. '36' and '5.4' in near-black, '4.2' in dark grey, all clearly legible."
+      }
+    }
+  }
+}

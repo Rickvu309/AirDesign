@@ -1,0 +1,89 @@
+{
+  "block": "gauge",
+  "definition": "sha256:0c8e86f71db852dd9067da6b6ca76557bdf832d9a02916523c72156f437fee86",
+  "checklist": "sha256:cef506f7154a747b94952cac1daf771c55cb8533d1cbdfdbdfc5c566ef4afb96",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:35516ec74484b62b377be8d7b66b10d1cbc91170d085eea04732744f7c0692e6"
+  },
+  "answers": {
+    "house": {
+      "gauge-one-measure": {
+        "answer": "yes",
+        "evidence": "One measure, the household recycling rate, on a single semicircle running from 0.0% to 100.0%."
+      },
+      "gauge-value-printed": {
+        "answer": "yes",
+        "evidence": "'48.2%' is printed large inside the arc, with its percent unit."
+      },
+      "gauge-limits-labelled": {
+        "answer": "yes",
+        "evidence": "'0.0%' sits under the left end and '100.0%' under the right end of the arc."
+      },
+      "gauge-context": {
+        "answer": "yes",
+        "evidence": "A dark tick marks the target on the arc and the caption 'Target 50.9%' sits under the value."
+      },
+      "gauge-bands": {
+        "answer": "n/a",
+        "evidence": "No poor, fair and good bands; the arc is a blue fill on a pale grey track with one target tick."
+      },
+      "gauge-flat": {
+        "answer": "yes",
+        "evidence": "Flat semicircle in solid colours, with no bevel, shadow, hub or needle ornament."
+      },
+      "gauge-filled-arc": {
+        "answer": "yes",
+        "evidence": "A bright blue arc fills from 0% to 48.2%, with the rest shown on a quiet pale grey track."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The large 48.2% is near-black on white and the small target caption is dark on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Target 50.9%' names the tick and 0.0% and 100.0% name the arc ends."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Target' matches the title's 'short of target' and 48.2% matches 'Recycling reached 48.2%'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels (48.2%, Target 50.9%, 0.0%, 100.0%) are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No category names; the gauge has only numeric labels and 'Target'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is one semicircular arc, blue from 0.0% to 48.2% on a pale grey track, with only min, max and target labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey 0.0% and 100.0% labels and the dark target caption are legible on white, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Recycling reached 48.2%, 2.7 points short of target'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The fill ends at 48.2% just before the target tick at 50.9%, a 2.7-point gap."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Household waste recycling rate, Buckinghamshire, year to June 2025' gives measure, place and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Recycling reached 48.2%, 2.7 points short of target' on white is about 17:1; the grey Buckinghamshire subtitle is about 6:1."
+      }
+    }
+  }
+}

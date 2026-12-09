@@ -1,0 +1,83 @@
+{
+  "block": "findings-and-implications",
+  "definition": "sha256:546056dafc2b792c03babaa76964cc7a73428d65be4b124e8586be90b6e57899",
+  "checklist": "sha256:4853b7e1b1f3ed141e7b28b1995743be2aa45598bc788e727e6b0459666eda78",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f4a32f73b6e07320a7182c7833e97ba7459fd44d45ec24a6d809bed8a92ff956"
+  },
+  "answers": {
+    "house": {
+      "fi-columns-named": {
+        "answer": "yes",
+        "evidence": "Findings are on the left under 'What we found' and implications on the right under 'What it means for us'."
+      },
+      "fi-level": {
+        "answer": "yes",
+        "evidence": "Three rows line up across the columns, each implication box beside its finding in the same order."
+      },
+      "fi-so-what": {
+        "answer": "yes",
+        "evidence": "Implications are actions, such as 'Send live tracking by text...', 'Staff the Monday morning peak first...' and 'Move routine questions to chat...'."
+      },
+      "fi-specific": {
+        "answer": "yes",
+        "evidence": "Findings carry numbers: 'Two in three support calls', 'over 4 minutes on hold are three times as likely to cancel' and '82% ... against 61%'."
+      },
+      "fi-parallel": {
+        "answer": "yes",
+        "evidence": "All three implications begin with an imperative verb: Send, Staff, Move."
+      },
+      "fi-direction": {
+        "answer": "yes",
+        "evidence": "A rightward arrow sits between each finding and its implication box."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide has three rows joined by right-pointing arrows."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold column heads 'What we found' (left) and 'What it means for us' (right) sit over their columns, and the arrows pair each finding with its implication row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The heads use everyday wording ('What we found', 'What it means for us') and the rows echo it in plain terms like 'support calls', 'hold' and 'chat'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold headings and dark body text on white or on pale grey implication panels, well above 4.5:1; the arrows are mid-grey graphics."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:546056dafc2b792c03babaa76964cc7a73428d65be4b124e8586be90b6e57899",
+      "checklist": "sha256:4853b7e1b1f3ed141e7b28b1995743be2aa45598bc788e727e6b0459666eda78",
+      "images": {
+        "house": "sha256:f4a32f73b6e07320a7182c7833e97ba7459fd44d45ec24a6d809bed8a92ff956"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; the slide has two column headings and three finding-implication rows."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No chart or diagram labels: the slide has two column headings and three rows of finding and implication text."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the text is the headings 'What we found' and 'What it means for us' plus row sentences."
+          }
+        }
+      }
+    }
+  ]
+}

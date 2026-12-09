@@ -1,0 +1,89 @@
+{
+  "block": "tornado",
+  "definition": "sha256:c99e4ed9ee5f1958ebf3fbc0ce0f21d9c59ec8cd4928be3ff0073123772ad889",
+  "checklist": "sha256:a472dadbfb488ee814c2aa69af6f1a0f9a0b206e636ee174ae541c97fbfab043",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57853b3a3c4623f61a3bf7e43896cc92d2ae11baff658d89a1fab04919e76f77"
+  },
+  "answers": {
+    "house": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'one input at 80% or 120% of base', and each row is a single input (e.g. Mean age) with its own 80% and 120% ends."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Each bar end is labelled 80% or 120% and the top row spells out 'Higher input 120%' on the left and 'Lower input 80%' on the right, with dark navy for 120% and bright blue for 80%, so the direction is explicit rather than assumed."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "A vertical blue line at 0 on the axis is labelled 'Base case: 0' above the plot."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Rows run Mean log cancer incidence (about 1,650 span), Effect of age on risk, Mean age, Log incidence uncertainty, Lung cancer risk coefficient, with spans shrinking down the list."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "The subtitle frames the bars as the change when one input is set to 80% or 120% of base, not as an interval, and no confidence or probability wording appears."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 80%, 120% and Higher/Lower input labels are black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold row names such as 'Mean age' sit beside their bars, and bar ends carry 80%/120% labels."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Higher input' and 'Lower input' with 80%/120% echo the subtitle's 'one input at 80% or 120% of base'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row and value labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five bold row names such as 'Lung cancer risk coefficient' each fit on a single line left of the plot."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five bold row labels are right-aligned at the same x, just left of the plot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black row labels on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Lung cancer incidence drives the largest swing in screening benefit' sits at top left."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states that lung cancer incidence has the largest swing, which matches the top bar reaching about 1,570."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'UK model, net monetary benefit change per person (£), one input at 80% or 120% of base' gives the place, measure and unit; no period applies."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black title about lung cancer incidence and the grey sensitivity subtitle both stand out clearly on the white slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'UK National Screening Committee, Cost-effectiveness of LDCT screening for lung cancer, Figure 6'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line citing the UK National Screening Committee is slate grey on white, a little lighter than the title but still easy to read."
+      }
+    }
+  }
+}

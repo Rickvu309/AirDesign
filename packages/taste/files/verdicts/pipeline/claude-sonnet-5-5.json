@@ -1,0 +1,49 @@
+{
+  "block": "pipeline",
+  "definition": "sha256:ad41772f856849da1214cf8eb3f44a7f08d60642ae4215f6b5bd1dfcc1146f83",
+  "checklist": "sha256:e720bcc2d8c0b5f1bc0ddf48deef1efc4421c64b6f3558ea849d60db55a0d0b9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:43d88eeae77c8d8d2a1e39dd4efdc5d792a1a8cef1d0f1eed5608a21be639c60"
+  },
+  "answers": {
+    "house": {
+      "pipeline-endpoints": {
+        "answer": "yes",
+        "evidence": "Grey 'Source: Claims portal' box on the left, 'Sort claims' next, two processing boxes, 'Post decisions', and 'Destination: Claims ledger' at the right end, all joined by arrows."
+      },
+      "pipeline-parallel": {
+        "answer": "n/a",
+        "evidence": "No region or copy lanes: the two middle lanes are different workloads (Routine claims and Flagged claims), not duplicates serving regions."
+      },
+      "pipeline-branch-meaning": {
+        "answer": "yes",
+        "evidence": "Sort claims splits into a top box headed 'Routine claims / Check receipts' and a bottom box headed 'Flagged claims / Review exceptions'; both arrows rejoin at 'Post decisions'."
+      },
+      "pipeline-read-order": {
+        "answer": "yes",
+        "evidence": "All arrows advance rightwards from Source to Destination; the branch elbows step up or down but still end moving right into the next box."
+      },
+      "pipeline-single-level": {
+        "answer": "yes",
+        "evidence": "Each route has at most five boxes (Source, Sort, Check receipts or Review exceptions, Post decisions, Destination), each one step handing to the next."
+      },
+      "pipeline-focus": {
+        "answer": "yes",
+        "evidence": "The 'Check receipts' box has a blue outline and tint, and carries the annotation 'Match receipts to policy' saying what happens there."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title 'One ledger records routine and flagged claims' is large near-black text on white, well above 4.5:1."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text in the grey boxes and on the pale blue highlighted box has high contrast, far above 4.5:1."
+      }
+    }
+  }
+}

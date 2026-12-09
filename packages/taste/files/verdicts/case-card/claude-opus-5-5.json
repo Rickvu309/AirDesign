@@ -1,0 +1,87 @@
+{
+  "block": "case-card",
+  "definition": "sha256:99d7f770fb76ec831ef97150c0eb347d820e31020d297a3006d2a615d540074f",
+  "checklist": "sha256:fd57a6dd29d0e0a91f42c33b4e47f0838c3277d9e8eded72952ab1c186b50191",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c24584ea9da428523702ef487e81a923460801f5ef922dc9471e67ae6a0ac56b"
+  },
+  "answers": {
+    "house": {
+      "case-card-order": {
+        "answer": "yes",
+        "evidence": "Each card reads client line ('A North Sea container terminal…'), then what was done, then the big result figure."
+      },
+      "case-card-figure-first": {
+        "answer": "yes",
+        "evidence": "Results '−38%' and '+24%' are the largest text on each card, in large blue, with short bold labels beneath."
+      },
+      "case-card-comparison": {
+        "answer": "yes",
+        "evidence": "Labels say what changed against what and when: 'truck time per visit, six months on the year before'; 'same berths before and after… over four months'."
+      },
+      "case-card-client": {
+        "answer": "yes",
+        "evidence": "Clients are described by sector, region and size: 'A North Sea container terminal, 2.1M boxes a year', 'A Baltic freight port, 900 ship calls a year'."
+      },
+      "case-card-marked-estimates": {
+        "answer": "yes",
+        "evidence": "The Baltic card's note says 'Pilot result on three of nine berths over four months'."
+      },
+      "case-card-equal": {
+        "answer": "yes",
+        "evidence": "The two grey cards are the same size with client line, action text, figure, label and note in the same places."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Two ports move trucks and boxes faster after our work' on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block is two text cards with large figures."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold metric label ('truck time per visit, six months on the year before', 'boxes per crane hour, same berths before and after') sits directly under its blue figure (−38%, +24%) inside its own grey port card, so the measured thing is unambiguous."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse the card wording: the North Sea card text speaks of 'trucks' and the label says 'truck time per visit'; the Baltic card heading counts 'boxes' and its label says 'boxes per crane hour', no switch to jargon like TEU or turnaround."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Metric labels are near-black bold on the pale grey card, the large blue percentages are bright royal blue on that grey, and the smaller grey source lines ('Measured from gate logs over 41,000 truck visits') are a mid-dark grey that still reads clearly against the light fill."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:99d7f770fb76ec831ef97150c0eb347d820e31020d297a3006d2a615d540074f",
+      "checklist": "sha256:fd57a6dd29d0e0a91f42c33b4e47f0838c3277d9e8eded72952ab1c186b50191",
+      "images": {
+        "house": "sha256:c24584ea9da428523702ef487e81a923460801f5ef922dc9471e67ae6a0ac56b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each bold result label sits directly under its own blue figure within the same card."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain phrases like 'truck time per visit' and 'boxes per crane hour', echoing the title's 'trucks and boxes'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black labels and grey notes on the pale grey card fill read clearly; the big blue figures are large text."
+          }
+        }
+      }
+    }
+  ]
+}

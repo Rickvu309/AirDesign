@@ -1,0 +1,69 @@
+{
+  "block": "before-and-after",
+  "definition": "sha256:80458a29d3cfa95d8592f06a9307eae57b194ea08871a0485647e198046f9c03",
+  "checklist": "sha256:6e7c8d9762f3c71c67d3c3211b75f17b6fb9b20df23670d8937648c47edba45b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:82b74de3eba9d2ae8f46ce9ec9efd7fa6b788c094bf586e4f39f816b222f45e8"
+  },
+  "answers": {
+    "house": {
+      "before-after-same-subject": {
+        "answer": "yes",
+        "evidence": "Both columns describe the same field service operation: 'Field service today' and 'Field service, target 2028'."
+      },
+      "before-after-state-order": {
+        "answer": "yes",
+        "evidence": "'Field service today' is the left column and 'Field service, target 2028' the right, each heading naming its state and the date for the later one."
+      },
+      "before-after-even-treatment": {
+        "answer": "yes",
+        "evidence": "Both columns use the same grey cells, size and text weight, with no emphasis on one side."
+      },
+      "before-after-states-separated": {
+        "answer": "yes",
+        "evidence": "Two separate grey cell columns with their own headings sit apart with an arrow gutter between them, so they cannot be read as one list."
+      },
+      "before-after-matching-aspects": {
+        "answer": "yes",
+        "evidence": "Both columns cover Dispatch, First visits, Van stock and Jobs a day in the same order, each with a counterpart."
+      },
+      "before-after-paired-rows": {
+        "answer": "yes",
+        "evidence": "Each aspect is its own row with its before cell, an arrow and its after cell on one line, e.g. '61% of jobs close on the first visit' to '85%'."
+      },
+      "before-after-change-named": {
+        "answer": "yes",
+        "evidence": "A right-hand 'Change' column gives 'Same day', '+24 pts', '−18% of stock' and '+1.5 jobs'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold row names at the left (Dispatch, First visits, Van stock, Jobs a day) sit on the same line as their cells."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row names such as 'First visits' recur as 'close on the first visit' in both columns."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a table with text cells and row names at the left."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black row names on white are far above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows and columns are separated by gaps only; the middle gutter holds arrows and there are no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy cell text on light grey fills has high contrast."
+      }
+    }
+  }
+}

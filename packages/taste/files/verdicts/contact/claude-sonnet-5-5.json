@@ -1,0 +1,61 @@
+{
+  "block": "contact",
+  "definition": "sha256:47b875427cca4b9818a5f677163158edda65f142685ba5d26be83b87da5c3beb",
+  "checklist": "sha256:a602d6d86a8dd24e7c3940dd41e47a1061e22b4d22dbe103a4eeda7c570589f1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:09dad3717ed707456f43f4787625fe4fc2d2a463b13d140e090b742c501bb4a0"
+  },
+  "answers": {
+    "house": {
+      "contact-reachable": {
+        "answer": "yes",
+        "evidence": "Maya Chen, Sam Okafor and Lena Berg each list a +44 20 7946 phone number and an @fathom.example address as live text."
+      },
+      "contact-same-order": {
+        "answer": "yes",
+        "evidence": "All three cards run name, role, phone, email from top to bottom."
+      },
+      "contact-phone-style": {
+        "answer": "yes",
+        "evidence": "All three numbers use '+44 20 7946 xxxx' with the same spacing, and no postal address is given."
+      },
+      "contact-real-portrait": {
+        "answer": "n/a",
+        "evidence": "No photos are shown; each card has a grey circle holding initials (MC, SO, LB)."
+      },
+      "contact-name-first": {
+        "answer": "yes",
+        "evidence": "The bold name is the largest text on each card, then the grey role, then phone and email beneath."
+      },
+      "contact-equal-cards": {
+        "answer": "yes",
+        "evidence": "Three columns of equal width, each with a top rule, an initials circle and the same four text lines."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The heading 'Contact the team' is near-black on white, well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No chart or diagram labels; the slide has only contact cards with names, roles and details."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present: the three cards hold only initials circles, names, roles, phone numbers and emails."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; the slide is three contact cards."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist; the only text is the heading and the card text."
+      }
+    }
+  }
+}

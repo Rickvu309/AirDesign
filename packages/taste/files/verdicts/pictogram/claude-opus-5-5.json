@@ -1,0 +1,85 @@
+{
+  "block": "pictogram",
+  "definition": "sha256:a5b7a45d15cf5260d371fbd10b4301c253c79404dde060ce3db01ec93b236242",
+  "checklist": "sha256:652485f7e9eaf6757f569a79386ad7e16f9fe21d61c663aeef488465287da894",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d714823f3f7bae8af1962c1bb763796bd033ee9690eaee0da3d4a171c72ce4c2"
+  },
+  "answers": {
+    "house": {
+      "pictogram-denominator": {
+        "answer": "yes",
+        "evidence": "Under each array the text states '23 in 100 Missed follow-up / 77 Attended' and '12 in 100 Missed / 88 Attended'; footnote says each mark is one of 100 patients."
+      },
+      "pictogram-same-size": {
+        "answer": "yes",
+        "evidence": "All 200 marks are identical small circles on the same 10 x 10 spacing, each one patient."
+      },
+      "pictogram-whole-icons": {
+        "answer": "yes",
+        "evidence": "Every circle is complete, either solid blue or an empty outline; none is partly filled."
+      },
+      "pictogram-full-whole": {
+        "answer": "yes",
+        "evidence": "Both arrays show all 100 patients: blue filled dots for missed and grey outline circles for attended."
+      },
+      "pictogram-comparison": {
+        "answer": "yes",
+        "evidence": "Riverside and Hilltop arrays both use the same 100-patient denominator, stated as 'in 100' for each."
+      },
+      "pictogram-count-order": {
+        "answer": "yes",
+        "evidence": "Blue dots fill from top-left row by row (two full rows plus 3 for Riverside, one row plus 2 for Hilltop) as one contiguous block."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black counts '23 in 100', '77', '12 in 100', '88' sit on white with high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each array is captioned in bold with its clinic ('Riverside Clinic', 'Hilltop Clinic') and the counts say which state they count."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels say 'Missed follow-up' and 'Attended follow-up', echoing the headline's 'missed follow-up' and subtitle 'Follow-up attendance'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Clinic names, counts and the footnote are horizontal text."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the categories are the two short clinic names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: two 10 x 10 dot arrays with captions beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Clinic names are bold near-black on white; the grey footnote is dark enough for 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Riverside patients missed follow-up nearly twice as often'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "23 in 100 vs 12 in 100 is about 1.9 times, matching 'nearly twice as often'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Follow-up attendance, East Wharf clinics, spring 2025, per 100 patients' gives measure, place, period and base."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and grey subtitle on white exceed 4.5:1."
+      }
+    }
+  }
+}

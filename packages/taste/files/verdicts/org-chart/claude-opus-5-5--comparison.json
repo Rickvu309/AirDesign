@@ -1,0 +1,62 @@
+{
+  "block": "org-chart",
+  "variant": "comparison",
+  "definition": "sha256:f0a848a0f22177557cab8188e1c745f466ffc7e4147740420e299685d12dad47",
+  "checklist": "sha256:672ec0ac6cbc069d8cfedbd2310d3e8696f083b61a6291f51b410bee7b19f55a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e31cf5f682976a48744eb2e142898c59964d4e9926ecaea9a91b5186a7bfddc6"
+  },
+  "answers": {
+    "house": {
+      "org-one-head": {
+        "answer": "yes",
+        "evidence": "Both the Current and Proposed charts have a single 'Finance' box at the top that every other box reports up to."
+      },
+      "org-rank-by-level": {
+        "answer": "yes",
+        "evidence": "In Current, Planning is alone on rank 2 and Budget/Forecast share rank 3; in Proposed, Budget and Forecast share the rank under Finance."
+      },
+      "org-single-reporting-line": {
+        "answer": "yes",
+        "evidence": "Each box has one solid line upward: Budget -> Planning -> Finance in Current, Budget -> Finance in Proposed."
+      },
+      "org-vacant-marked": {
+        "answer": "n/a",
+        "evidence": "No vacant posts: all boxes are filled grey unit boxes (Finance, Planning, Budget, Forecast) with no dashed outline."
+      },
+      "org-consistent-box-content": {
+        "answer": "yes",
+        "evidence": "Every box carries only a bold unit name, and no person names appear on any box."
+      },
+      "org-staff-to-the-side": {
+        "answer": "n/a",
+        "evidence": "No staff or advisory posts: every box is a line unit in a straight Finance–Planning–Budget/Forecast hierarchy."
+      },
+      "org-dated-and-sourced": {
+        "answer": "yes",
+        "evidence": "Title names 'Halden Foods finance function, proposed for January 2027' and the source line cites the 'finance restructure proposal, November 2026'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title and the 'Current structure' / 'Proposed structure' headings are bold near-black on white."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Unit names such as 'Forecast' are bold black on light grey boxes."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Halden Foods finance restructure proposal, November 2026' identifies the particular document."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey on white, still readable at the 4.5:1 level."
+      }
+    }
+  }
+}

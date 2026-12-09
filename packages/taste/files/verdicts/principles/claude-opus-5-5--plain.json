@@ -1,0 +1,46 @@
+{
+  "block": "principles",
+  "variant": "plain",
+  "definition": "sha256:343c9c5298f20b9f9f2d360fc789412abbaabec8c0db95bf9bc6c80a9f8bcc2c",
+  "checklist": "sha256:9dadf5e83685b5b33f55f591bf6804aa2122364bd4adf80eecf623dd62a89cac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:941218db0dd78156b3e8307cebd1ce99d4fe84e7fd4bce82b8bb76ff731275da"
+  },
+  "answers": {
+    "house": {
+      "pr-few": {
+        "answer": "yes",
+        "evidence": "Four unnumbered principle rows, each a bold name in the left column with an explanation on the right."
+      },
+      "pr-one-idea": {
+        "answer": "yes",
+        "evidence": "Each name carries a single rule, e.g. 'Let managers set their own rotas'; none links two separate rules with 'and'."
+      },
+      "pr-name-short": {
+        "answer": "yes",
+        "evidence": "Names fit on one line each at five to six words, e.g. 'Put delivery ahead of floor space', set in bold against regular-weight explanation text."
+      },
+      "pr-why": {
+        "answer": "yes",
+        "evidence": "Explanations give the reason, e.g. 'Sales targets pushed managers to discount, which cost us 2 points of margin last year'."
+      },
+      "pr-take-a-stand": {
+        "answer": "yes",
+        "evidence": "Choices are contestable, e.g. closing a store before opening one rather than running both, and paying bonuses on profit rather than sales."
+      },
+      "pr-parallel": {
+        "answer": "yes",
+        "evidence": "Every name opens with an imperative verb: Close, Put, Let, Pay."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "One-line bold navy principle names on plain white, with no number markers, clearly high contrast."
+      }
+    }
+  }
+}

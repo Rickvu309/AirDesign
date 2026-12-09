@@ -1,0 +1,89 @@
+{
+  "block": "kpi-dashboard",
+  "definition": "sha256:9f050a8d0f6b5f80dd7e08636e77614619405c486fc476e545de2b77e27fff04",
+  "checklist": "sha256:693b0f792a2f09faee22ae02a068b50d04d65ac37bf558b8ae587cc75ada0651",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:92559c54cc39264e51a03f1351097fc7fe6e0427616a9349ff6307e8bdff59f0"
+  },
+  "answers": {
+    "house": {
+      "dash-one-anatomy": {
+        "answer": "yes",
+        "evidence": "All six light-grey tiles put the bold name top left, the figure below it, the 'vs target' change line under that, and a blue sparkline with end dot at the bottom."
+      },
+      "dash-one-grid": {
+        "answer": "yes",
+        "evidence": "The six tiles form a 2 x 3 grid with equal white gutters; tile edges align across both rows and all three columns."
+      },
+      "dash-comparison-count": {
+        "answer": "yes",
+        "evidence": "Every tile carries exactly one comparison, against target (e.g. '-2.9 pts vs target', '+64 vs target'), echoed by the grey target line in its sparkline."
+      },
+      "dash-current-first": {
+        "answer": "yes",
+        "evidence": "Each tile's bold figure (87.1%, 214, 8.5 days...) is large dark type, while the history is a thin blue sparkline below it."
+      },
+      "dash-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Only the first-visit and overdue-repairs tiles carry the amber '!' mark and red delta text; the other four tiles have plain grey deltas and no status mark."
+      },
+      "dash-status-symbol": {
+        "answer": "yes",
+        "evidence": "The status is an exclamation-mark symbol, explained by the key under the grid: '! Misses its target'."
+      },
+      "dash-priority-order": {
+        "answer": "yes",
+        "evidence": "The top row groups the three core repair-delivery measures (first-visit fixes, overdue repairs, time to finish), with the headline first-visit rate at top left; service measures sit together in the second row."
+      },
+      "dash-period": {
+        "answer": "yes",
+        "evidence": "A single footnote states 'Figures for Oct 2025, as of 7 Nov 2025; trends since Nov 2024'."
+      },
+      "dash-tile-limit": {
+        "answer": "yes",
+        "evidence": "The dashboard holds six tiles."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tile names spell out each measure, e.g. 'Calls answered within two minutes' and 'Emergencies made safe in a day'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names use plain language ('Tenants satisfied with their repair') and the key and footnote use the same word 'target' as the tiles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: tiles hold figures with sparklines, not category bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black tile names and figures sit on a very light grey tile fill; the grey 'vs target' text is dark enough to remain above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The only key explains the amber '!' status symbol, which cannot be labelled directly; sparklines need no series key since each tile is named."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacks: the tiles use single-series sparklines with a grey target line, not stacked segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The '! Misses its target' key sits as free text below the grid, without a box around it."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key entry uses the same exclamation-mark shape that appears on the two flagged tiles, so it matches by shape, not just amber colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key text 'Misses its target' is near-black on white, and the grey footnote text is a dark grey well above 4.5:1."
+      }
+    }
+  }
+}

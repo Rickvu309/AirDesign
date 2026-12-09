@@ -1,0 +1,85 @@
+{
+  "block": "table",
+  "definition": "sha256:f599b997cf75ea5fe315d7ace7cc4b9274256a0b1f1f6c0555c954ac14c05728",
+  "checklist": "sha256:400e60b319620918c0ce54b0625a2299f20517409d83cdeb6c5b07ee4cdfa7ba",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c443bfc692b3406a1e605d000171ff336e7805d182db10b6e556ad2646a4df20"
+  },
+  "answers": {
+    "house": {
+      "table-exact": {
+        "answer": "yes",
+        "evidence": "The table gives exact revenue ($M), share and growth values for six segments, for example Enterprise 18.6, 37, 18, rather than a trend."
+      },
+      "table-compare-down": {
+        "answer": "yes",
+        "evidence": "Values to compare (revenue, share, growth) run down the three numeric columns, with segments in rows."
+      },
+      "table-order": {
+        "answer": "yes",
+        "evidence": "Rows are ranked by FY26 revenue from Enterprise 18.6 down to Online 2.6, which is the measure the headline is about."
+      },
+      "table-totals": {
+        "answer": "yes",
+        "evidence": "The Total row (49.9, 100, 13) comes last, set apart by a heavy rule above it and bold type."
+      },
+      "table-no-vertical-rules": {
+        "answer": "yes",
+        "evidence": "Columns are separated by whitespace only; only thin horizontal rules appear."
+      },
+      "table-equal-widths": {
+        "answer": "yes",
+        "evidence": "The three numeric columns are right-aligned at evenly spaced positions, about 383 px apart, despite different header lengths."
+      },
+      "table-units": {
+        "answer": "yes",
+        "evidence": "Headers state units: 'FY26 revenue, $M', 'Share, %' and 'Growth, %'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey column headers and a near-black title on white, both above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names (Enterprise, Mid-market, Small business, Partners, Public sector, Online) and column headers identify every value."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Enterprise' and 'FY26 revenue' in the title match the row name and column header."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: the exhibit is a six-row table with a Total row, and its numbers are plain figures such as 18.6, 37 and 18."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black row labels on white, well above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by thin rules and spacing with no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark numbers on white in every cell."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values including the negative −6 and the bold totals are near-black on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: FY26 revenue and growth by segment (simulated)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line directly under the Total row reads around 6:1 against white."
+      }
+    }
+  }
+}

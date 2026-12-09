@@ -1,0 +1,61 @@
+{
+  "block": "number-with-picture",
+  "definition": "sha256:54ac1817e66ab77ac72825756c1d3c954433cc245b9c54a168c5b6060bd01a17",
+  "checklist": "sha256:cb9cfdab6b47ae65aec051a67261f3c0f26b1f0eff810efb29eb558c2b9e4191",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3ce0f661aa633ec99a735bb88c2d47caa0d86cc6ece9102cdfebf813d0ca6c22"
+  },
+  "answers": {
+    "house": {
+      "npic-real-subject": {
+        "answer": "yes",
+        "evidence": "The photo shows a yellow straddle carrier lifting a container at a quay, which is exactly the equipment the text says moves 62% of the boxes."
+      },
+      "npic-figure-first": {
+        "answer": "yes",
+        "evidence": "'62%' is set in very large thin navy type, much bigger than the two lines of description below it."
+      },
+      "npic-label": {
+        "answer": "yes",
+        "evidence": "Directly under 62% the text reads 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', saying what is counted and its unit."
+      },
+      "npic-contrast": {
+        "answer": "n/a",
+        "evidence": "No text sits over the picture; the figure and label are on plain white to the right of the photo."
+      },
+      "npic-live-text": {
+        "answer": "yes",
+        "evidence": "The 62% and its label are crisp typeset text on white, separate from the photograph."
+      },
+      "npic-clear-subject": {
+        "answer": "yes",
+        "evidence": "The figure sits in the white area to the right of the photo, nowhere near the carrier or its cab."
+      },
+      "npic-credit": {
+        "answer": "yes",
+        "evidence": "A grey line at the lower right reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The label says the 62% is the share of boxes in the Antwerp yard that move by straddle carrier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Boxes' and 'straddle carrier' are used once each in the label, and the photo shows that machine."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the slide is a photo with a large number beside it."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy label text on white, far above 4.5:1; the grey credit line is also above 4.5:1."
+      }
+    }
+  }
+}

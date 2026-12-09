@@ -1,0 +1,69 @@
+{
+  "block": "tenancy-model",
+  "definition": "sha256:76fdbb6ab0ffc3b43018d49292c364169aabad9d7867992ab9e24e0436f1aa97",
+  "checklist": "sha256:10496b973b7ce36e9206c42e1c021d2207474fd015e4a3734978db55e347d60b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e02c3b567d3e4954206fbe4b9e62a73995995e673d8aaad026447a250e6e3043"
+  },
+  "answers": {
+    "house": {
+      "tenancy-model-assignment": {
+        "answer": "yes",
+        "evidence": "Acme, Birch and Cobalt each have HTTPS arrows into Shop app; PostgreSQL arrows lead to a 'Acme, Birch' frame with Shared orders and a 'Cobalt only' frame with Cobalt orders."
+      },
+      "tenancy-model-tier-model": {
+        "answer": "yes",
+        "evidence": "Tier headings read 'App tier · pooled' and 'Storage tier · bridged', and a key line defines Bridged as pooled and siloed in one tier."
+      },
+      "tenancy-model-silo-owner": {
+        "answer": "yes",
+        "evidence": "The Cobalt orders database sits alone in a frame titled 'Cobalt only', naming its single tenant."
+      },
+      "tenancy-model-shared-zone": {
+        "answer": "yes",
+        "evidence": "The shared Shop app sits in the App tier · pooled frame fed by all three tenants, and Shared orders sits in a frame titled 'Acme, Birch'."
+      },
+      "tenancy-model-bridge-mapping": {
+        "answer": "yes",
+        "evidence": "The bridged storage tier shows both the shared Aurora database (Acme, Birch) and the tenant-specific Aurora database (Cobalt only)."
+      },
+      "tenancy-model-sharing-key": {
+        "answer": "yes",
+        "evidence": "Key explains the dashed frame as the tenants it serves or every tenant for a tier, and defines Bridged; arrows are labelled in place as HTTPS and PostgreSQL."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each node shows a name: tenant cards Acme, Birch, Cobalt; Shop app; Shared orders; Cobalt orders."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey node cards."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and slate-grey tier headings on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked segments; the key explains the dashed frame and the word Bridged."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is two plain text lines below the diagram with a small dashed sample, no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key's dashed sample is the same shape as the frames and its wording matches the frame headings."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white background, high contrast."
+      }
+    }
+  }
+}

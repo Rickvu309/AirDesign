@@ -1,0 +1,146 @@
+{
+  "block": "bar",
+  "variant": "grouped",
+  "definition": "sha256:0055a0a4b9e8db52e2444af77b4e79521254e5b6eb75c7be2c60f23732019675",
+  "checklist": "sha256:4c15f8997062a5fa21090431b4bbab41c6de6bdcdee811adf61e18db6436ce6c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:125b56b3f20883a6427c7f94f0fe5723f39f626dec8e8d77331b74d9761ba1b6"
+  },
+  "answers": {
+    "house": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "States run Nevada 46.0, California 40.6, Florida 31.9, North Carolina 16.1, largest to smallest by rape rate."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat horizontal bars with square ends in dark and light blue, no shadows or 3D."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bar is singled out; colour only separates the two series, dark blue Rape and light blue Murder, in every state."
+      },
+      "bar-grouped-comparison": {
+        "answer": "yes",
+        "evidence": "Rape and Murder bars for the same state sit together in one cluster, as the headline compares them."
+      },
+      "bar-grouped-spacing": {
+        "answer": "yes",
+        "evidence": "Gap between clusters (about 44 px, e.g. between Nevada and California) is wider than a single bar (about 38 px tall)."
+      },
+      "bar-stack-meaning": {
+        "answer": "n/a",
+        "evidence": "No stacked bars: each measure has its own separate bar in a cluster."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "n/a",
+        "evidence": "No stacked bars; bars in each cluster are side by side."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stacked chart; bar lengths vary from 9.0 to 46.0."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Values 46.0, 12.2, 40.6, 9.0 and the rest sit just right of each positive bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the four state clusters are horizontal navy and sky bars, with values to the right of the bar ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks; the bars are the two arrest rates themselves."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is four clusters of two horizontal bars each, Rape in navy and Murder in sky blue."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: all eight labels are positive rates, from 9.0 for California murder to 46.0 for Nevada rape."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: the longest are 46.0 and 40.6, one decimal each in per-100,000 units."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels are near-black text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "State names sit beside each cluster and the first cluster's bars are labelled directly 'Rape 46.0' and 'Murder 12.2'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Direct labels 'Rape' and 'Murder' use the same words as the headline and subtitle."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "State names and series labels are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name; 'North Carolina' is the longest and is shown in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "State names are right-aligned, ending at the same x next to the axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "State names are mid-dark grey on white, above 4.5:1; series labels are near-black."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Rape arrest rates exceeded murder arrest rates in all four states'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "In every cluster the dark Rape bar is longer than the light Murder bar, as the title states."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 11 words, within 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the key comparison 'Rape arrest rates exceeded murder arrest rates'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Murder and rape arrests in four US states, 1973, per 100,000 residents' gives measure, geography and year."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle identifies the four states, the measures (murder and rape arrests per 100,000 residents) and the year 1973."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Rape arrest rates exceeded murder arrest rates in all four states' on white is about 17:1 and the mid-grey subtitle about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: R datasets, USArrests (1973 state arrest rates)' names the dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line is placed directly below the bottom cluster."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text begins at the left margin in line with the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white background, above 4.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "block": "case-card",
+  "definition": "sha256:99d7f770fb76ec831ef97150c0eb347d820e31020d297a3006d2a615d540074f",
+  "checklist": "sha256:fd57a6dd29d0e0a91f42c33b4e47f0838c3277d9e8eded72952ab1c186b50191",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c24584ea9da428523702ef487e81a923460801f5ef922dc9471e67ae6a0ac56b"
+  },
+  "answers": {
+    "house": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bold dark metric label sits directly beneath its large blue figure inside its own light-gray card ('truck time per visit, six months on the year before' under '−38%' for the North Sea terminal, and 'boxes per crane hour, same berths before and after' under '+24%' for the Baltic port), leaving no ambiguity about which metric or port it names."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The metric labels use the same plain-language terms as the slide headline, card copy, and measurement notes ('truck' matching 'trucks' and 'truck visits', 'boxes' matching 'trucks and boxes' and '2.1M boxes a year', and 'berths' matching 'three of nine berths'), avoiding port jargon."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy slide title on white and the dark navy card titles, body copy, and bold metric labels on the pale cool-gray cards show high contrast well above 4.5:1; the large royal-blue '−38%' and '+24%' numerals clearly exceed 3:1; and the medium-dark slate provenance notes stay legible against the pale gray card fill."
+      }
+    }
+  },
+  "decisions": {
+    "label-identifies-target": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    },
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    },
+    "label-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

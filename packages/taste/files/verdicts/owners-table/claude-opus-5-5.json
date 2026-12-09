@@ -1,0 +1,108 @@
+{
+  "block": "owners-table",
+  "definition": "sha256:92ff44a4ddc356508d0fe8ee77941c580e18b7ba6e1a3ba24add5a26939d785b",
+  "checklist": "sha256:c8a89319fa99493d37e673e3659436be298516ea66a315b1b56376208de776b3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2011cdf0d8ee2e61a67004fe9991e5ae046c49ed9c325022d7cb08e1ac74d217"
+  },
+  "answers": {
+    "house": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "Each row has exactly one blue A: Finance for the budget, Operations (R/A) for pilot stores, Operations for crews, Technology (R/A) for the app, Operations for weekly results."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Every row has an R: Operations, Operations R/A, People, Technology R/A, Finance."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "A key above the table spells out R Responsible, A Accountable, C Consulted, I Informed."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Cells use only R, A, C, I (and R/A combined), with blank cells such as People on 'Choose the pilot stores' where a role takes no part."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "Tasks start with verbs: Set, Choose, Hire and train, Set up, Report."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "Columns name teams: Operations, Finance, People, Technology."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Five tasks across four roles."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "Each task shows how three or four teams share it via R/A/C/I letters, with no dates."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin grey rules; no blank spacer rows or columns appear."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black R/C/I and bold blue A letters on white read strongly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a RACI letter grid."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "R/A/C/I letters sit at the intersection of a task row and a team column (Operations, Finance, People, Technology), and the key above spells out each letter."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The key 'R Responsible, A Accountable, C Consulted, I Informed' spells out each letter used in the cells in plain words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black R/C/I letters and blue A and R/A letters on white are bold and high contrast."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:92ff44a4ddc356508d0fe8ee77941c580e18b7ba6e1a3ba24add5a26939d785b",
+      "checklist": "sha256:c8a89319fa99493d37e673e3659436be298516ea66a315b1b56376208de776b3",
+      "images": {
+        "house": "sha256:2011cdf0d8ee2e61a67004fe9991e5ae046c49ed9c325022d7cb08e1ac74d217"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Team headers sit directly above their centred letter columns and task names head each row."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers use plain team names and the key spells each letter in full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Grey bold column headers and dark key text sit on white at readable contrast."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:fe88cdddc6e62d051d881e9b7c7df85b96e9fcc7f5625ed272ac187dcbcdf5ca",
+      "freshHash": "sha256:2011cdf0d8ee2e61a67004fe9991e5ae046c49ed9c325022d7cb08e1ac74d217",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

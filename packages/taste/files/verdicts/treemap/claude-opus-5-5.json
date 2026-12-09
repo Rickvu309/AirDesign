@@ -1,0 +1,105 @@
+{
+  "block": "treemap",
+  "definition": "sha256:e7baf6812bad584af88bbddd022033995d95bd090021d0eff43f049b03d629f2",
+  "checklist": "sha256:52dde7b24deb74a2807c2070b2611067dfbd7af7780ad387dff3d44762005bdf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2e9bcfecfefeb07b1efaf979033536dcf14057e9a2e5c643178ab299ef17d639"
+  },
+  "answers": {
+    "house": {
+      "tm-part-of-whole": {
+        "answer": "yes",
+        "evidence": "Whole is 'the seven largest US states' land area, with 'Total 1,475' stated below; all values positive."
+      },
+      "tm-rough-shares": {
+        "answer": "yes",
+        "evidence": "The point is Alaska's 38% share, shown by its blue box filling about half the top row."
+      },
+      "tm-largest-first": {
+        "answer": "yes",
+        "evidence": "Alaska 566 top-left, then Texas 262 and California 156 across the top, then Montana 146 to Nevada 110 along the bottom."
+      },
+      "tm-near-square": {
+        "answer": "yes",
+        "evidence": "The longest boxes, Alaska and Montana, are about 3:1 wide; none exceeds about four times its height."
+      },
+      "tm-labelled-inside": {
+        "answer": "yes",
+        "evidence": "Every box shows its state name and value at the top-left inside it; no slivers need an Other box."
+      },
+      "tm-two-levels": {
+        "answer": "yes",
+        "evidence": "Single level of seven states with no nested groups."
+      },
+      "tm-colour-one-job": {
+        "answer": "yes",
+        "evidence": "Only Alaska, which the title names, is bright blue; the other six boxes are uniform pale grey."
+      },
+      "tm-no-natural-order": {
+        "answer": "yes",
+        "evidence": "Parts are states, which have no inherent sequence."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name/value pair sits inside its own box's top-left corner."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Alaska' and 'land area' match the headline wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All box labels run horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category: the longest name is 'New Mexico'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: labels sit inside treemap rectangles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White text on the saturated blue Alaska box, and dark text on pale grey boxes."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values like 566 (white on blue) and 262 (dark on light grey) are clearly legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title 'Alaska accounts for 38% of the seven largest states' land area'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline states Alaska's 38% share, which the large blue box shows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measure (land area, thousands of square miles) and coverage (seven largest US states); land area has no meaningful period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The 'Alaska accounts for 38%…' headline is heavy near-black type on white, and the land-area subtitle is large mid-grey text, both clearly legible."
+      },
+      "source-line-present": {
+        "answer": "yes",
+        "evidence": "A 'Source:' line sits under the total note."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Names Statistical Abstract of the United States (state.x77 in R)."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source text on white at a readable contrast."
+      }
+    }
+  }
+}

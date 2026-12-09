@@ -1,0 +1,118 @@
+{
+  "block": "pie",
+  "variant": "donut",
+  "definition": "sha256:096778e9de1c16bc9bfdde8d5e47bd564e63417cca39b4e93446ccdb46498585",
+  "checklist": "sha256:c2d7e1d618723d075f15d865cad85e9a20be92254b526c829739ec15ffda7ae6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:42551cc8279cb77b0b5d02c28f95b85277f12b6b89c4529baa1a316b83920a41"
+  },
+  "answers": {
+    "house": {
+      "pie-one-total": {
+        "answer": "yes",
+        "evidence": "Four slices of one donut, 40.2% Crew, 32.1% Third class, 14.8% First class and 12.9% Second class, add to 100% of the 2,201 people aboard."
+      },
+      "pie-slice-count": {
+        "answer": "yes",
+        "evidence": "Only four slices, and nothing is dropped, so no 'Other' slice is needed."
+      },
+      "pie-dominant": {
+        "answer": "yes",
+        "evidence": "The blue Crew slice at 40.2% clearly outweighs the others and is the only coloured slice; Third class at 32.1% is next, against 14.8% and 12.9% for the small ones."
+      },
+      "pie-order": {
+        "answer": "yes",
+        "evidence": "Crew starts at 12 o'clock and the slices run clockwise from largest to smallest: Crew 40.2, Third 32.1, First 14.8, Second 12.9."
+      },
+      "pie-direct-names": {
+        "answer": "yes",
+        "evidence": "Each slice has a leader line to a label beside it ('40.2% Crew', '32.1% Third class'); there is no colour key."
+      },
+      "pie-values": {
+        "answer": "yes",
+        "evidence": "Every slice has its percentage printed in bold in its label: 40.2%, 32.1%, 14.8% and 12.9%."
+      },
+      "pie-names-whole": {
+        "answer": "yes",
+        "evidence": "The donut centre reads '2,201 people aboard, April 1912', and the subtitle says 'Share of all people aboard the Titanic'."
+      },
+      "pie-single": {
+        "answer": "yes",
+        "evidence": "One donut chart only."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels name the slices directly: Crew, Third class, First class, Second class, each with a leader line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Crew' and the class names match the headline's 'Crew' and the subtitle's 'ticket class or crew status'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All slice labels and the centre text are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four slice names are 'Crew', 'First class', 'Second class' and 'Third class', all short."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a four-slice donut whose labels hang off leader lines at the sides."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white for every label, well above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark percentages sit on white beside the slices, not over the fills."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Crew were the largest group aboard the Titanic'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title states what the chart shows: Crew is the biggest slice at 40.2%."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "'Crew were the largest group aboard the Titanic' is 8 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "The title opens with its key subject, 'Crew', and the finding follows."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Share of all people aboard the Titanic by ticket class or crew status, April 1912' gives measure, groups and date."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 'Crew were the largest group' headline and the soft grey ticket-class subtitle both stand out against white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets' names a specific inquiry and dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "The source line sits directly under the donut."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The source text starts at the same left margin as the title, flush left."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line below the donut is about 6:1 against white."
+      }
+    }
+  }
+}

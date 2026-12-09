@@ -1,0 +1,61 @@
+{
+  "block": "progress-tracker",
+  "definition": "sha256:2348ad1093a6303d0c8385121c62b91d0da06135597f1301e55f2a682a865049",
+  "checklist": "sha256:02a911d389dc89ad2d4250ccbb78efacaa3e7c84d6a140e0ea704627f4145b21",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e2861a58bb71bb860ba7dede36ff62ec5f85d49bcd4bad2b703f62c4ccdb2adb"
+  },
+  "answers": {
+    "house": {
+      "progress-tracker-fixed-order": {
+        "answer": "yes",
+        "evidence": "Four stages Diagnose, Design, Build, Roll out sit on one horizontal track joined by lines, left to right."
+      },
+      "progress-tracker-count": {
+        "answer": "yes",
+        "evidence": "Four steps, within 3 to 7."
+      },
+      "progress-tracker-current": {
+        "answer": "yes",
+        "evidence": "Build is a filled blue numbered circle with bold name, done steps are dark ticked circles, and Roll out is a hollow ring with dark readable text, not faded."
+      },
+      "progress-tracker-done-mark": {
+        "answer": "yes",
+        "evidence": "Diagnose and Design carry a white tick in a dark circle and the word 'Done' beneath."
+      },
+      "progress-tracker-step-names": {
+        "answer": "yes",
+        "evidence": "Step names are one or two words in the same form: Diagnose, Design, Build, Roll out."
+      },
+      "progress-tracker-position-in-words": {
+        "answer": "yes",
+        "evidence": "Text 'Step 3 of 4' is printed above the track, and 'In progress' under Build."
+      },
+      "progress-tracker-status-only": {
+        "answer": "yes",
+        "evidence": "Each step has only its name and a status word (Done, In progress, Not started), with no activity lists, dates or percentages."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each step name and status sits directly under its own circle on the track, e.g. 'Build · In progress' under the blue 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step names and status words are plain, and 'Step 3 of 4' matches the numbered circles."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; circles on a connecting line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black step names and mid-grey bold status words on white, above 4.5:1."
+      }
+    }
+  }
+}

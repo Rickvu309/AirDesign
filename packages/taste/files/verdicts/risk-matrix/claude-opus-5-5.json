@@ -1,0 +1,123 @@
+{
+  "block": "risk-matrix",
+  "definition": "sha256:0d27acb257e3d310df58c9d50d072f3e6a3371b3ff03b4ff66e40af7435bff34",
+  "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:aa7948422fb3834ce369989d23e8f2f5e95e673f6e216e32fec57cb05eb8b01c"
+  },
+  "answers": {
+    "house": {
+      "risk-matrix-01": {
+        "answer": "yes",
+        "evidence": "Each risk code sits in one cell, e.g. R1 at likelihood 3 / impact 5, R6 at likelihood 2 / impact 1."
+      },
+      "risk-matrix-02": {
+        "answer": "yes",
+        "evidence": "Axis titles read 'Likelihood (1 lowest, 5 highest)' along the bottom and 'Impact (1 lowest, 5 highest)' with Minor 1 at bottom to Catastrophic 5 at top."
+      },
+      "risk-matrix-03": {
+        "answer": "yes",
+        "evidence": "Key 'Priority by likelihood × impact' defines Monitor <8, Review 8–14, Act ≥15 shades."
+      },
+      "risk-matrix-04": {
+        "answer": "yes",
+        "evidence": "Subtitle states 'at least one event in the next 12 months'."
+      },
+      "risk-matrix-05": {
+        "answer": "yes",
+        "evidence": "The shared cell (likelihood 4, impact 4) prints 'R2 · R3' side by side, separated by a dot, with no overlap."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Risk codes sit inside cells and the 'Risks' list maps each code, e.g. R4 Depot congestion."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Risk names like 'Supplier shortfall' and 'Carrier capacity loss' are plain supply terms matching 'grocery supply risks'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a 5x5 shaded cell grid."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White codes on navy cells (R1) and dark codes on pale/mid blue cells (R6, R5) are readable."
+      },
+      "axis-same-scale": {
+        "answer": "n/a",
+        "evidence": "No comparable panels: the slide holds one 5x5 likelihood-by-impact grid beside a text key."
+      },
+      "axis-time-direction": {
+        "answer": "n/a",
+        "evidence": "No time axis: the horizontal axis shows likelihood scores 1 to 5 and the vertical axis shows impact from Minor 1 to Catastrophic 5."
+      },
+      "axis-horizontal": {
+        "answer": "yes",
+        "evidence": "Tick labels 1–5 and 'Moderate 3' etc. are set horizontally."
+      },
+      "axis-contrast": {
+        "answer": "yes",
+        "evidence": "Axis titles and tick labels are black on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Cells are separated by thin white gutters, not by empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text contrasts with its fill: white on dark navy, navy on light lavender."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is needed: cells only hold short codes, and the priority shades cannot be labelled in each of 25 cells."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key explains risk codes and three priority shades."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Risk list and priority key sit as free text to the right of the grid, with no border."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Codes match by direct text (R1–R6), and priority entries give score thresholds (<8, 8–14, ≥15) checkable from each cell's position."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key entries such as 'R3 Supplier shortfall' and 'Act ≥15' are black text on white beside the grid."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title 'Three grocery supply risks need action' is bold navy on white; the 12-month subtitle is large grey text."
+      },
+      "axis-round-ticks": {
+        "answer": "n/a",
+        "evidence": "No linear numeric scale: both axes are 5x5 grid bands of ordinal ratings, Likelihood columns 1-5 and Impact rows Minor 1 to Catastrophic 5, with risks R1-R6 placed in cells."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0d27acb257e3d310df58c9d50d072f3e6a3371b3ff03b4ff66e40af7435bff34",
+      "checklist": "sha256:27894f85b76f2242ddd84f9b1ff5fc5f39a95213a93b6909a76cf70c9325bc9c",
+      "images": {
+        "house": "sha256:aa7948422fb3834ce369989d23e8f2f5e95e673f6e216e32fec57cb05eb8b01c"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "axis-round-ticks": {
+            "answer": "n/a",
+            "evidence": "No linear numeric scale: axes are ordinal 1–5 ratings with words like Minor and Catastrophic."
+          }
+        }
+      }
+    }
+  ]
+}

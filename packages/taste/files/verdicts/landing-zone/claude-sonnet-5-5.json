@@ -1,0 +1,81 @@
+{
+  "block": "landing-zone",
+  "definition": "sha256:75fc8fe3540c882769a47c35df9799903e293550ebfe155bf2164360f1622e1e",
+  "checklist": "sha256:3d71cf33467b80773dc7ab077e1866c4968f36dc76ef84d9854d6034d7a372f9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:fd08d18ffc1a5f1f40bcb92f268563bab6ca9f69993db8aae359f5d546511b52"
+  },
+  "answers": {
+    "house": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "Organization root 'Halden Foods organization root', OUs Security, Infrastructure, Workloads, and typed leaf accounts Log Archive, Audit, Network, Live shop, Test shop."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Filled blue badges mark assignment: 1 at the root, 2 at Security, 3 at Workloads, 4 at Live shop."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Outlined badges in account strips show inheritance: Test shop carries 1 and 3, Log Archive 1 and 2, traced to the filled badges above."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Log Archive, Audit and Network have solid blue headers and say 'Shared service'; Live shop and Test shop have grey headers and say 'Workload'."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Every account has a row of numbered badges at its bottom edge, such as 1, 3, 4 on Live shop."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "Key covers the parent-above-child line, filled 'Assigned here' badge and outlined 'Inherited from above' badge."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold names on blue account headers and dark names on grey OU headers; subtitle grey on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each guardrail text sits next to its badge on the unit that owns it, e.g. 'Region allow-list' by badge 3 on Workloads."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Subtitle defines guardrail as a service control policy, and the badge texts are the guardrails."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: nested boxes with a parent line."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "SCP is expanded in the subtitle as service control policy (SCP); no other short forms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark guardrail text on white or light grey."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is one row of three samples."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row at the bottom has no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Filled versus outlined circles with the number, plus a plain line sample, each named in text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels 'Parent above child', 'Assigned here' and 'Inherited from above' are dark navy on white beside the blue and outlined number circles."
+      }
+    }
+  }
+}

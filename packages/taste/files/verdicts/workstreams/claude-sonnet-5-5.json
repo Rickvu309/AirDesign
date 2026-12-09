@@ -1,0 +1,65 @@
+{
+  "block": "workstreams",
+  "definition": "sha256:51933b90c62dd15ca4e06457d36ec0db6bc427872b4fb094aad12aeaca8c1bbd",
+  "checklist": "sha256:b8cb3cb2799bc1a61da9f203b97947a40013f8969df2b6aa50e8cd449b8ba571",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:887216219f10fd2f1f693a5e078b3bc9636eec4a677c4a1a7edb795079ab7082"
+  },
+  "answers": {
+    "house": {
+      "workstreams-lane-per-team": {
+        "answer": "yes",
+        "evidence": "Lanes are named Store team, Logistics team, Tech team, Finance team."
+      },
+      "workstreams-lane-full-width": {
+        "answer": "yes",
+        "evidence": "Each lane band runs from x=120 to 1800 with its bold name in a shaded cell at the left."
+      },
+      "workstreams-shared-axis": {
+        "answer": "yes",
+        "evidence": "One header of four equal quarters (Q1 2027, Q2, Q3, Q4) serves all lanes, and bars such as Hire crews, Lease vans and Set budget start at the same x."
+      },
+      "workstreams-bar-in-one-lane": {
+        "answer": "yes",
+        "evidence": "Every bar sits inside a single lane, e.g. 'Plan routes' wholly in Logistics team."
+      },
+      "workstreams-parallel-rows": {
+        "answer": "yes",
+        "evidence": "Tech team's overlapping 'Build order app' and 'Set up help desk' are on two separate rows inside the lane."
+      },
+      "workstreams-handoffs": {
+        "answer": "yes",
+        "evidence": "A named diamond 'Order app ready' marks the hand-off at the end of Build order app, just as Run pilot stores begins in the Store team lane."
+      },
+      "workstreams-lane-count": {
+        "answer": "yes",
+        "evidence": "Four lanes."
+      },
+      "workstreams-not-gantt-roadmap": {
+        "answer": "yes",
+        "evidence": "Each lane shows one team's several pieces of work over time, with multiple bars per lane rather than one task per row or delivered themes."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bar names are written inside their bars and the diamond label 'Order app ready' sits right next to its marker."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain verb-noun labels such as 'Train crews' and 'Track pilot costs' use the same words a reader would use."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The lane name cells are boxes sharing a common right edge at about x=424."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on pale blue bars and on light grey lane cells."
+      }
+    }
+  }
+}

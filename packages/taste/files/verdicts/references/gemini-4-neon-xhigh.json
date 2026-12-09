@@ -1,0 +1,28 @@
+{
+  "block": "references",
+  "definition": "sha256:535f259759ed2195a6593d22cff0731104fc9e09ca509ad4fe8200315f9d8d1a",
+  "checklist": "sha256:ab27c0c9e9734d1df95294bdd451609607dc7f656efdb890e656e5d6dc4328e6",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5662c340365c427cc739f86eeea87028f87aba47154dd4266e81fd76e2e4489d"
+  },
+  "answers": {
+    "house": {
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: seven Vancouver-style bibliographic entries under a bold 'References' heading (Knuth DE 1984 through Hoare CAR 1971, unsorted by year or author) use muted gray 1. to 7. numerals as citation lookup keys with hanging-indent dark sans-serif text on a white slide rather than showing sequence or rank."
+      }
+    }
+  },
+  "decisions": {
+    "list-item-numbering": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

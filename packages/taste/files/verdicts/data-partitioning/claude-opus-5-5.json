@@ -1,0 +1,85 @@
+{
+  "block": "data-partitioning",
+  "definition": "sha256:ff1e62d7186a9630d45657ac5992f43d5ce8e7f4e0126769b4b437b1b04e9bc1",
+  "checklist": "sha256:adcd7d38eecad607ef8dca7e853ebf64322279491a610009ff76e4b34c6fbb3a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:99de3cc2d472fc485699f202cab4f182ccfd34226b5bc5bf6bfb901b48df0d85"
+  },
+  "answers": {
+    "house": {
+      "data-partitioning-key-axis": {
+        "answer": "yes",
+        "evidence": "Subtitle states 'Partition key customerId · Strategy Hash', and a strip runs from 000 to 079 with four ordered buckets 000–019, 020–039, 040–059, 060–079."
+      },
+      "data-partitioning-assignment": {
+        "answer": "yes",
+        "evidence": "Blue elbow arrows run from each bucket down to a shard: 000–019 to Shard 1, 020–039 and 040–059 both to Shard 2, 060–079 to Shard 3; zones A–C appear as letters inside the shard boxes, separate from the shards."
+      },
+      "data-partitioning-replica-roles": {
+        "answer": "yes",
+        "evidence": "Each dashed shard box lists its copies with roles, e.g. Shard 2: 'Leader · B', 'Follower · A', 'Follower · C'."
+      },
+      "data-partitioning-hotspot": {
+        "answer": "yes",
+        "evidence": "The hotspot is the blue-outlined cell 'Bucket 020–039 / 34% of writes' sitting inside the key-space strip itself."
+      },
+      "data-partitioning-mapping-key": {
+        "answer": "yes",
+        "evidence": "Key separates blue arrow 'Key-to-shard assignment' from dashed box 'Shard and its replicas' and shows the blue outline 'Hot spot'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bucket labels sit in their own strip cells, axis ends 000/079 sit under the strip ends, and replica roles sit inside each shard box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'hash bucket' and '34% of writes' reappear verbatim in the strip cell 'Bucket 020–039 / 34% of writes'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bar chart: the exhibit is a key-space strip of four bucket cells feeding three dashed shard boxes."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use full words such as 'Leader · A', 'Follower · B', 'Shard 2' and 'Partition key customerId'; 'Cosmos DB' is the product's own name."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark bucket and role labels on light grey or white backgrounds are high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every shard box is headed 'Shard 1', 'Shard 2', 'Shard 3' and every bucket cell names its range."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Shard headers and 'Leader · A' style lines are near-black on white inside dashed boxes."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "The key is kept only for the three styles that cannot be named in place: blue arrows, dashed shard boxes and the blue hot-spot outline."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart: the key describes arrow, dashed-box and outline styles of a partition diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key items run along one line under the shards with no surrounding frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries are told apart by shape and line style: an arrow, a dashed square and a solid-outline square, each with text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Key-to-shard assignment', 'Hot spot' is dark grey on white."
+      }
+    }
+  }
+}

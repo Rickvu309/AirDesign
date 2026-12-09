@@ -1,0 +1,65 @@
+{
+  "block": "journey-map",
+  "definition": "sha256:8cc9146663f304cedfbcacd7e8e907e291f3a95056e305402b4bd6f8e771daa6",
+  "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9846e04b6962c3e933821636fefbc4bdb503e39b4904e6d57bf95c9dfded6cc0"
+  },
+  "answers": {
+    "house": {
+      "journey-map-lens": {
+        "answer": "yes",
+        "evidence": "Title 'The file list stalls applicants' with subtitle 'Small-business owner applying for a grant' above the column heads."
+      },
+      "journey-map-phases": {
+        "answer": "yes",
+        "evidence": "Columns run Find grants, Qualify, Get files, Apply online, See award."
+      },
+      "journey-map-aligned-lanes": {
+        "answer": "yes",
+        "evidence": "Actions, Thoughts and Feeling rows are all the grant applicant's and sit under their own phase column."
+      },
+      "journey-map-feeling": {
+        "answer": "yes",
+        "evidence": "Blue line falls to its lowest dot under Get files, and the Why row says 'Low point · File list is unclear'."
+      },
+      "journey-map-opportunity": {
+        "answer": "yes",
+        "evidence": "Improve row 'Add a sales example' sits under Qualify (threshold unclear) and 'Name the files' under Get files (file list unclear)."
+      },
+      "journey-map-known-gap": {
+        "answer": "yes",
+        "evidence": "Apply online shows the grey words 'Not yet researched' in the Feeling lane; the blue curve stops at the Get files dot and See award has its own separate dot."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels Actions, Thoughts, Feeling, Why, Improve sit at the left of their rows, with Better and Worse marking the feeling axis."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The 'Low point' wording in the Why row matches the lowest dot; Better/Worse match the feeling lane."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a table with a dot-and-line feeling curve."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey row labels and Better/Worse text on white remain above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin hairlines only, with no blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell text is near-black on white; 'Not yet researched' is darker grey on white."
+      }
+    }
+  }
+}

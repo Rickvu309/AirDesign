@@ -1,0 +1,81 @@
+{
+  "block": "ranking-table",
+  "definition": "sha256:04222336ddf030c80b52a32c513007d221d2acf494253bed20784ba1d9edb250",
+  "checklist": "sha256:ed86bdf87b0bd5a9fe4713440a71414c9e5d22b863dce71e80bdac24ad411138",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:82088d198c8c9303c0e9016fe4a169fe0818de9e67a236b6935388c30b3e33d6"
+  },
+  "answers": {
+    "house": {
+      "rt-rank-order": {
+        "answer": "yes",
+        "evidence": "Rows run 1 to 8 with net sales falling from 48.2 to 27.1, first place at the top."
+      },
+      "rt-rank-number": {
+        "answer": "yes",
+        "evidence": "Every row opens with a bold rank number in its own 'Rank' column."
+      },
+      "rt-value-shown": {
+        "answer": "yes",
+        "evidence": "Each row prints net sales in £M, matching the header 'Net sales 2025, £M'."
+      },
+      "rt-change-direction": {
+        "answer": "yes",
+        "evidence": "Change column uses up triangle, down triangle or right triangle with a number, e.g. '▲ 2', '▼ 2', '▶ 0'."
+      },
+      "rt-change-base": {
+        "answer": "yes",
+        "evidence": "The column heading reads 'Places since 2024', naming the base year."
+      },
+      "rt-no-change-marked": {
+        "answer": "yes",
+        "evidence": "Manchester Arndale and Cardiff Queen Street show a right-pointing triangle and '0', not a blank."
+      },
+      "rt-new-entry": {
+        "answer": "yes",
+        "evidence": "Bristol Cabot shows bold 'New' in the change column rather than a number."
+      },
+      "rt-uncertainty": {
+        "answer": "n/a",
+        "evidence": "The ranked measure is reported net sales in £M, not an estimate such as a survey score, so no rank range is needed."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column heads Rank, Store, Net sales 2025 £M and Places since 2024 say what each cell is."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'store sales' and 'climbs two places' match the 'Net sales' and 'Places' column wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the exhibit is a text table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Store names are near-black on white and headers dark slate on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Eight rows divided by thin rules, with no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black cell text and arrows on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Sales figures 48.2 to 27.1 are dark on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Grey bold column headings above a dark rule and a near-black bold title, all on white."
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "block": "shared-responsibility",
+  "definition": "sha256:473644e50197fb0a85e63b08664ac57576359cab29b0791a56fdb1db03bcfe9d",
+  "checklist": "sha256:1cbd51a03002c931f007c8a927515a85f7021435246f1cc0420b0cc90d99544f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b8c994d98430ee05872b28b61d2d4636dc906834eaa82c6cc643ae2461ae862a"
+  },
+  "answers": {
+    "house": {
+      "shared-responsibility-same-layers": {
+        "answer": "yes",
+        "evidence": "The IaaS, PaaS and SaaS columns all read across the same eight rows, from Customer data down to Physical infrastructure, in one shared order."
+      },
+      "shared-responsibility-owner-key": {
+        "answer": "yes",
+        "evidence": "The only unlabelled mark, the blue stepped line, is keyed as 'Below the line: Microsoft only'. Owner fills are named in each cell (Customer, Shared, Microsoft), so nothing needs repeating."
+      },
+      "shared-responsibility-boundary": {
+        "answer": "yes",
+        "evidence": "A blue stepped line sits above Physical infrastructure under IaaS, rises above Operating system under PaaS and above Network controls under SaaS, tracing the provider boundary across models."
+      },
+      "shared-responsibility-shared-duties": {
+        "answer": "yes",
+        "evidence": "Periwinkle cells reading 'Shared' sit at PaaS Applications and Network controls, and at SaaS Client devices and Applications."
+      },
+      "shared-responsibility-reported-scope": {
+        "answer": "yes",
+        "evidence": "The subtitle begins 'Azure:', and the cells name Microsoft as the provider."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold black title 'Customers always own their data and identities' and the column heads IaaS, PaaS and SaaS are on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every layer row is named in bold (for example 'Identities and users'), and every cell names its owner."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "'Microsoft' is white on royal blue, 'Shared' is dark on periwinkle, and 'Customer' is mid-grey on white, all readable at AA."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate category key: owner fills are named inside each cell (Customer, Shared, Microsoft), and the only key entry is the blue 'Below the line: Microsoft only' line."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The single key entry sits unframed above the layer labels, beside the IaaS heading."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key swatch is a short horizontal line, the same shape as the stepped boundary line in the grid, so it matches by form."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Below the line: Microsoft only' is dark text on white."
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "block": "swot",
+  "definition": "sha256:cc639010482b1017d1207413ba428fbeb840594756d0ca49b012a7d67afdeed9",
+  "checklist": "sha256:cc430cd272a032d91192a90f3d1c44f30b99fe39e8e60945685b0cd7668873ac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e77349f3a326d543ea170005c76458e408da0e1bce2ddda33fc195c492bb4f5c"
+  },
+  "answers": {
+    "house": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "There are four headed panels: Strengths, Weaknesses, Opportunities and Threats, each with three bullets."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Strengths and weaknesses are within the firm's control (cost per mile, own fleet, tracking, driver turnover). Opportunities and threats are outside it (port volume growth, rivals for sale, diesel price, a national driver shortage)."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Strengths is top left, Weaknesses top right, Opportunities bottom left and Threats bottom right, so it reads S, W, O, T."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "The internal pair, Strengths and Weaknesses, shares the top row, and the external pair, Opportunities and Threats, shares the bottom row."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "n/a",
+        "evidence": "No mark or axis separates helpful from harmful: the four panels are plain grey-headed boxes with no arrow, axis label or colour coding."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Each group holds just three specific points, such as 'One client, 34% of sales' and 'A 7,000-driver shortage', rather than a long brainstorm."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Every bullet states a fact about the position (for example 'Driver turnover at 28%'). None proposes an action."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The title names the subject once: 'Westport Haulage, FY26'."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet is a short noun phrase with a figure or qualifier, for example 'Own fleet of 240 trucks', 'No tracking after pickup' and 'A national rival nearby'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: each SWOT panel holds three unranked bullet points, such as 'Two rivals for sale' and 'Grants for new trucks', with no sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unranked points in all four panels use round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by its bold panel heading on a grey band: Strengths, Weaknesses, Opportunities or Threats."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Every bullet ends cleanly on its final word or figure: 'Lowest cost per mile', 'Driver turnover at 28%' and 'A 7,000-driver shortage' each stop at the noun or number."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "There are no icons on the list items: all twelve use identical plain black bullet dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The bullet text is dark near-black on white panel bodies."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title 'Westport Haulage, FY26' is bold near-black on white, and the panel headings are bold black on light grey bands."
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "block": "how-it-works",
+  "definition": "sha256:5855d528e5a4b01ab757b3396bddc3bbece4542ce9cf6ea7f9b22f9fec52c516",
+  "checklist": "sha256:24716b0fb0b2eeeec70c15dcee20358f4326fd90ae62ce4420e80ff200193269",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:725584ed05335b8ea95c168b1521891b315b4200eb8ff10a4d411f37ef2339ac"
+  },
+  "answers": {
+    "house": {
+      "how-it-works-three-steps-minimum": {
+        "answer": "yes",
+        "evidence": "Four steps: Pay by card, Earn cashback, Watch it add up, Get paid monthly."
+      },
+      "how-it-works-step-ceiling": {
+        "answer": "yes",
+        "evidence": "Only four numbered steps are shown, within the five-step limit."
+      },
+      "how-it-works-numbers-mean-order": {
+        "answer": "yes",
+        "evidence": "Black circles 1, 2, 3, 4 run left to right along one connecting line, with no gaps, following the real sequence from paying to getting paid."
+      },
+      "how-it-works-parallel-labels": {
+        "answer": "yes",
+        "evidence": "Each label is a short imperative verb phrase on one line: 'Pay by card', 'Earn cashback', 'Watch it add up', 'Get paid monthly'."
+      },
+      "how-it-works-equal-steps": {
+        "answer": "yes",
+        "evidence": "Number circles sit at evenly spaced x positions (about 423 px apart) and all four bold labels share one top line at the same height."
+      },
+      "how-it-works-one-move-per-step": {
+        "answer": "yes",
+        "evidence": "Each step has one bold action and one grey detail line of similar length, e.g. 'Earn cashback / 2% back on every purchase'."
+      },
+      "how-it-works-icon-inside-its-step": {
+        "answer": "n/a",
+        "evidence": "No icons on the steps: each step shows only a numbered black circle, a bold label and a grey detail line."
+      },
+      "how-it-works-nothing-extra": {
+        "answer": "yes",
+        "evidence": "The only marks are the numbered circles, the thin line linking them and the text; there is no decorative image or background shape."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits directly under its own numbered circle, e.g. 'Watch it add up' under circle 3."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Wording is consistent and plain: 'Earn cashback' is explained as '2% back on every purchase', and 'Get paid monthly' as 'Sent to your bank on the 1st'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is four numbered steps on a single connecting line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold step labels are near-black on white; grey detail lines like 'Anywhere that takes Visa' are mid-grey on white and legible."
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "block": "cycle",
+  "definition": "sha256:8dd315743d91066d74effcd6b4f680ea1b569203a450f9a79639d127f35f468f",
+  "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:63f7502bf9d1f18787034b82e798047565f5fa8284c1af27e1e424cd5872380f"
+  },
+  "answers": {
+    "house": {
+      "cycle-closed-loop": {
+        "answer": "yes",
+        "evidence": "Four boxes ring an oval; the arrow out of 'Sales per seller rise' curves up into 'More sellers join', so no free start or end."
+      },
+      "cycle-really-repeats": {
+        "answer": "yes",
+        "evidence": "Hub reads 'Growth flywheel' and the steps (sellers join, choice widens, buyers come, sales rise) feed the next turn, so it keeps running."
+      },
+      "cycle-step-count": {
+        "answer": "yes",
+        "evidence": "I count four step boxes: More sellers join, Choice widens, More buyers come, Sales per seller rise, within the 3 to 10 range."
+      },
+      "cycle-parallel-names": {
+        "answer": "yes",
+        "evidence": "All four are short subject-plus-verb clauses about a growing quantity (More sellers join, Choice widens, More buyers come, Sales per seller rise)."
+      },
+      "cycle-colour-key": {
+        "answer": "yes",
+        "evidence": "All four step boxes are the same pale grey and every arrow is the same grey line; only the hub oval is blue, and its text names it in place, so no key is needed."
+      },
+      "cycle-one-direction": {
+        "answer": "yes",
+        "evidence": "Arrowheads run clockwise: top to right (head down at Choice widens), right to bottom (head left), bottom to left (head up), left to top (head right); none reversed."
+      },
+      "cycle-equal-steps": {
+        "answer": "yes",
+        "evidence": "The four steps are identical grey rectangles of the same size with the same bold text; only the central hub oval differs, as the loop's subject."
+      },
+      "cycle-hub-names-the-loop": {
+        "answer": "yes",
+        "evidence": "The centre blue-outlined oval says 'Growth flywheel', naming the loop itself rather than repeating one of the four steps."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold text on pale grey boxes and on the light blue oval gives far above 4.5:1."
+      }
+    }
+  }
+}

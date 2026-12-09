@@ -1,0 +1,69 @@
+{
+  "block": "hybrid-connectivity",
+  "definition": "sha256:04187b71f95d75e9bea8d20950cbb316cae7953908a85470bd64f4c76fd28d03",
+  "checklist": "sha256:c179c9b45ccb11cd2a02d68268e3ed07f2049aa079e6c6df8306b366c12e12e8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:56cc819d1d7a7adfdf9739e76d0813f61546fa0835c5daf7e3195039827f6229"
+  },
+  "answers": {
+    "house": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "Separate dashed frames named 'On-premises' and 'AWS Cloud', with the two links crossing the frame edges; the key calls the dashed frame 'Estate edge'."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "Core router (Cisco ASR) → Transit gateway, and VPN device (Fortigate) → VPN gateway, with Equinix DC2 named on the Direct Connect link."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "Links read 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel'."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "Top link is 'Normal traffic', lower link 'Takes over on failure', and the title says VPN takes over if Direct Connect fails."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "Only the two transport paths and four endpoints appear; no routing protocol detail."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "Key explains arrow (Transport, capacity), blue outline (Normal route), grey fill (Backup) and dashed frame (Estate edge)."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Four bold names: Core router, VPN device, Transit gateway, VPN gateway."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on the grey Core router, VPN device, Transit gateway and VPN gateway tiles, including the blue-outlined ones."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title and the grey frame headings 'On-premises' and 'AWS Cloud' are readable on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is four samples in a row."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row beneath the diagram has no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Samples differ by form (arrow, blue-outlined box, plain grey box, dashed frame) and each carries a text name; the cards also repeat Normal/Backup by link text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key labels 'Transport, capacity', 'Normal route', 'Backup' and 'Estate edge' are dark navy on the white slide background."
+      }
+    }
+  }
+}

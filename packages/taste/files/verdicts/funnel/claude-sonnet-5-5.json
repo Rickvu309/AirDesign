@@ -1,0 +1,69 @@
+{
+  "block": "funnel",
+  "definition": "sha256:a324872646e8cc692e178759b23740107623c1c7e7e983c0d8ff2163fec7675a",
+  "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:efe7ba1401bbaf24913578699e4f55c7b31a544a9d6bc54244f64d824fdb1c63"
+  },
+  "answers": {
+    "house": {
+      "funnel-subset-order": {
+        "answer": "yes",
+        "evidence": "Leads 12,400, Qualified leads 3,720, Proposals sent 890, Deals won 214 fall in order, widest at top."
+      },
+      "funnel-count-each-stage": {
+        "answer": "yes",
+        "evidence": "Every tier shows its own white count: 12,400, 3,720, 890, 214."
+      },
+      "funnel-loss-stated": {
+        "answer": "yes",
+        "evidence": "Beside each step is a loss and reason: −8,680 No fit with the target segment, −2,830 No budget this year, −676 No agreement on price or timing, which match the differences."
+      },
+      "funnel-colour-key": {
+        "answer": "yes",
+        "evidence": "All four tiers use one solid blue, so there are no colour differences that need a key."
+      },
+      "funnel-width-is-shape": {
+        "answer": "yes",
+        "evidence": "Tiers narrow by a steady slope from about 690 px to 220 px while values fall from 12,400 to 214; counts are read from the labels."
+      },
+      "funnel-three-stages": {
+        "answer": "yes",
+        "evidence": "Four stages are shown."
+      },
+      "funnel-equal-depth": {
+        "answer": "yes",
+        "evidence": "All four tiers are about the same height, roughly 165 px each."
+      },
+      "funnel-neck-keeps-its-label": {
+        "answer": "yes",
+        "evidence": "The narrow bottom tier prints '214' at the same size as the others and its name 'Deals won' sits outside at the same size."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Stage names at left have leader lines running to their own tier."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Names Leads, Qualified leads, Proposals sent and Deals won are used consistently with the loss reasons."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The shape is a stacked funnel of trapezoids, not horizontal bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black stage names on white; slate loss text on white is about 6:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold values on saturated blue are about 5.9:1."
+      }
+    }
+  }
+}

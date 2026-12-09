@@ -1,0 +1,85 @@
+{
+  "block": "capability-map",
+  "definition": "sha256:f51715b79d5897f222531a0abf8626fe3dab5962c15b0d48fcd4de39c43456e9",
+  "checklist": "sha256:f46862825918cfb65de29e22d9b94774ead2d8740bd7ab235726c0d04f09993b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bed8d7cc1636cffe6a5c6102d1400b298537dbeb6e79412f22b43edcae21eed9"
+  },
+  "answers": {
+    "house": {
+      "capability-map-abilities": {
+        "answer": "yes",
+        "evidence": "Tiles are business abilities in plain verbs such as 'Lend money', 'Fight fraud' and 'Verify identity', with no system or supplier names."
+      },
+      "capability-map-three-levels": {
+        "answer": "yes",
+        "evidence": "Four named domain columns (Customer, Products, Risk, Operations) enclose two capability headers each, which in turn enclose two white subcapability tiles."
+      },
+      "capability-map-unique-parent": {
+        "answer": "yes",
+        "evidence": "Each subcapability sits inside exactly one capability box, e.g. 'Open accounts' under Run accounts and 'Assess borrowers' under Lend money."
+      },
+      "capability-map-scoped-selection": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Retail bank capabilities in four domains, by investment priority (illustrative)' names the scope."
+      },
+      "capability-map-single-status": {
+        "answer": "yes",
+        "evidence": "One dimension, 'Investment priority', is stated in the key and each category keeps one icon: plus for Invest on Lend money, Manage capital and Fight fraud, bars for Maintain on three capabilities."
+      },
+      "capability-map-status-key": {
+        "answer": "yes",
+        "evidence": "The key 'Investment priority' explains each mark: Invest (plus), Maintain (bars), Retire (minus), Unassessed (exclamation), none of which is labelled elsewhere."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black bold title and mid-grey subtitle on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each domain, capability and subcapability carries its own name text inside its box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'Lending, capital and fraud' matches the Lend money, Manage capital and Fight fraud capabilities."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; the exhibit is a nested tile map."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No abbreviations appear; all labels are full words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey or white tiles."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on light grey capability headers and white subcapability tiles."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key is a horizontal row of four icon-and-word entries."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row beneath the map has no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each status has its own glyph shape (plus, bars, minus, exclamation) as well as a colour, and the word is beside it."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white; the icons are saturated green, red and amber."
+      }
+    }
+  }
+}

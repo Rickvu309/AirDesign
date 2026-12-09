@@ -1,0 +1,71 @@
+{
+  "block": "statement",
+  "definition": "sha256:d23c0e4d347410d5b4be9965246ddea4cf91d25105f2adb5484488d19424bcf0",
+  "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:480e2c08bf21696e9c433298d2e530ec2519243645a02c7e40c74521f755af31"
+  },
+  "answers": {
+    "house": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only the lead, one big sentence and a support line; no chart, list or table."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is one declarative sentence."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "Roughly fourteen words in two large lines, taken in at a glance."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "The statement is by far the largest and darkest text, with white space around it."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "Short blue bold caps 'THE ASK' sits before the statement."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "Grey line 'Payback in 26 months at today's Nordic store margins' sits directly below and is much smaller."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Both statement lines start at the same left edge, x of about 120."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black statement on white, blue lead and grey support above 4.5:1."
+      },
+      "statement-legible-weight": {
+        "answer": "no",
+        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is large but set in a light regular weight with thin strokes, not heavy type; the blue 'THE ASK' kicker is the only bold item."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d23c0e4d347410d5b4be9965246ddea4cf91d25105f2adb5484488d19424bcf0",
+      "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
+      "images": {
+        "house": "sha256:480e2c08bf21696e9c433298d2e530ec2519243645a02c7e40c74521f755af31"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "statement-legible-weight": {
+            "answer": "no",
+            "evidence": "The large statement is set in thin light-weight strokes rather than heavy type."
+          }
+        }
+      }
+    }
+  ]
+}

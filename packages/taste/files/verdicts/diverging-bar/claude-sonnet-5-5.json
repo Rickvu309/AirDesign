@@ -1,0 +1,113 @@
+{
+  "block": "diverging-bar",
+  "definition": "sha256:c0368ce6902629be38613a79e6d43c1cf36ef7fd4c22a00c722ced10d954de40",
+  "checklist": "sha256:4454847f7f342b0fc985ee476f818204e22d6d31ad607c5fa8c4d8948bdda826",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:30ba415da6b0a46eec970bbd454c9634d7af488cd4a953b53dd771f313650633"
+  },
+  "answers": {
+    "house": {
+      "diverging-one-ordered-scale": {
+        "answer": "yes",
+        "evidence": "Each row splits into Disagree (dark red, left), Neither (grey, middle) and Agree (blue, right), one ordered agreement scale with the negative answer left of the middle line."
+      },
+      "diverging-colour-ramp": {
+        "answer": "yes",
+        "evidence": "Each side has one solid colour, red for Disagree and blue for Agree, in different hues, with grey Neither in the middle."
+      },
+      "diverging-neutral-shown": {
+        "answer": "yes",
+        "evidence": "Neither is shown in light grey, centred on the middle line, with 28%, 22%, 25%, 31%, 36% printed."
+      },
+      "diverging-middle-named": {
+        "answer": "yes",
+        "evidence": "A thin vertical middle line runs through the Neither segments and column captions Disagree, Neither, Agree name what sits on each side."
+      },
+      "diverging-answer-limit": {
+        "answer": "yes",
+        "evidence": "Only three answer groups: Disagree, Neither, Agree."
+      },
+      "diverging-row-order": {
+        "answer": "yes",
+        "evidence": "Age bands keep their fixed order 16-29, 30-49, 50-69, 70 and over, and the 'All adults' total row is bold at the top, set apart by a rule."
+      },
+      "diverging-key-order": {
+        "answer": "yes",
+        "evidence": "Captions across the top read Disagree, Neither, Agree, the same left-to-right order as the segments in the bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row labels All adults, 16-29, 30-49, 50-69, 70 and over sit left of their own bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Disagree and Agree match the subtitle's 'Agreement that children will have a better future'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row labels, captions and percentages are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five row labels All adults, 16-29, 30-49, 50-69 and 70 and over are short and show in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Row labels are right-aligned to a shared edge at about x=247."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row labels are near-black on white and the bold All adults is clearly legible."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages on dark red and dark blue segments and dark percentages on light grey are legible."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Adults under 50 were more pessimistic about children's future'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Disagree is 65% and 64% for 16-29 and 30-49 versus 57% and 52% for 50-69 and 70 and over."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 9 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with the group and finding, 'Adults under 50 were more pessimistic'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Agreement that children will have a better future than today's adults, Great Britain, 7 January-1 February 2026' gives measure, geography and dates."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Adults under 50 were more pessimistic about children's future' on white is about 17:1; the grey Great Britain subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: Office for National Statistics, Opinions and Lifestyle Survey, January 2026 bulletin, Figure 4' names the survey and publication."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line is directly below the bars, followed by a rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text starts at the left margin in line with the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey ONS source line and the 'Figures may not sum to 100%' note under the bars are about 6:1 on white."
+      }
+    }
+  }
+}

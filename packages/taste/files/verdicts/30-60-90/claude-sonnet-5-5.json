@@ -1,0 +1,115 @@
+{
+  "block": "30-60-90",
+  "definition": "sha256:4048b24ad214b51f7b1f0dd8ae63ef5e03f7d0db004cb11a25ef696a90fcdaad",
+  "checklist": "sha256:7ac223159310dde85c24b49cd5102a8a5155a5a18a2787cb21d2c60708d41b7e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ae08a185e7dc8eb7168bbc272cc62a2451a5a56d35e4fb658170f4afc8327058"
+  },
+  "answers": {
+    "house": {
+      "30-60-90-windows": {
+        "answer": "yes",
+        "evidence": "Three cards side by side headed Days 1–30, Days 31–60, Days 61–90 with no gap or overlap."
+      },
+      "30-60-90-focus": {
+        "answer": "yes",
+        "evidence": "Headers name one verb each: Learn, Decide, Deliver."
+      },
+      "30-60-90-actions": {
+        "answer": "yes",
+        "evidence": "Every item opens with a verb: Meet, Review, Join, Map; Set, Choose, Agree, Name; Train, Launch, Track, Report."
+      },
+      "30-60-90-result": {
+        "answer": "yes",
+        "evidence": "Each card ends with a 'Result' line: Cost and delivery baseline agreed; Priorities and pilot agreed; Two-day delivery live in three stores."
+      },
+      "30-60-90-count": {
+        "answer": "yes",
+        "evidence": "Each window lists exactly four actions."
+      },
+      "30-60-90-not-phases": {
+        "answer": "yes",
+        "evidence": "Title says the new operations lead brings delivery to three stores by day 90, and windows are equal 30-day blocks."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black window headings on a light grey band and a dark title on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All twelve items are imperative verb plus object phrases, e.g. 'Review store costs', 'Choose three pilot stores'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The third window's steps (Train, Launch, Track, Report) are numbered 1–4 to show their order."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Windows 1 and 2 use plain bullets for items that have no fixed order."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a heading such as 'Days 1–30: Learn' and the slide has a lead title."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as 'Meet all store managers' and 'Map the order flow' each end on their final noun phrase."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items; only plain round bullets in windows 1 and 2 and digits in window 3."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy item text on white cards."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; three side-by-side text cards."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each column header (Days 1–30: Learn, 31–60: Decide, 61–90: Deliver) names its phase and each grey 'Result' label sits directly above its own outcome line in the same card."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline says 'two-day delivery to three stores by day 90' and the Deliver column result repeats 'Two-day delivery live in three stores'; 'pilot stores' and 'store crews' recur in the bullets."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy headings and body text on white and on the pale grey header bands; the grey 'Result' captions are a mid slate on white, still clearly above 4.5:1."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4048b24ad214b51f7b1f0dd8ae63ef5e03f7d0db004cb11a25ef696a90fcdaad",
+      "checklist": "sha256:7ac223159310dde85c24b49cd5102a8a5155a5a18a2787cb21d2c60708d41b7e",
+      "images": {
+        "house": "sha256:ae08a185e7dc8eb7168bbc272cc62a2451a5a56d35e4fb658170f4afc8327058"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; the exhibit is three text cards with headings and lists."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the exhibit shows three text cards headed Days 1–30: Learn, Days 31–60: Decide and Days 61–90: Deliver."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate labels; text contrast covered by header and list rules."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "block": "architecture",
+  "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
+  "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:13b4191924cab240eb3b7a51beec05b29c8de6db2f4be04608d98575c4b203a5"
+  },
+  "answers": {
+    "house": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "Key explains the arrow ('Call or data flow: what [how]'), the blue border ('Highlighted path') and the dashed outline ('Layer')."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Each of the four lines has one arrowhead from caller to dependency, e.g. Orders API down to Ledger."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Lines read 'Places orders [HTTPS]', 'Reads and writes orders [SQL]', 'Records payments [SQL]'."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "Every container-to-container line names HTTPS or SQL in brackets."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "All five nodes are containers (web app, mobile app, API, two databases)."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Three dashed bands are named Clients, Services and Data."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "All four relationships use the same thin grey elbow line with a small filled arrowhead."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Web shop and Mobile app sit inside the Clients band; Orders DB and Ledger inside the Data band."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Bold names: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bracketed tech lines such as '[Database: PostgreSQL]' and duty lines like 'Records each payment once' are black on light grey fills, including inside the blue-outlined cards."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key lists flow, highlight and layer notation for three bands."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key entries run along the bottom with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Arrow glyph, outlined swatch and dashed swatch match the marks by shape."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The three key phrases 'Call or data flow: what [how]', 'Highlighted path' and 'Layer' are dark grey-black on white below the Data band."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A bottom key repeats what is already named in place: its 'Layer' dashed swatch duplicates the Clients/Services/Data band labels and its arrow entry duplicates labels like 'Places orders [HTTPS]' written on every link."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
+      "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+      "images": {
+        "house": "sha256:13b4191924cab240eb3b7a51beec05b29c8de6db2f4be04608d98575c4b203a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "Key is needed: the blue 'Highlighted path' border is not explained anywhere else."
+          }
+        }
+      }
+    }
+  ]
+}

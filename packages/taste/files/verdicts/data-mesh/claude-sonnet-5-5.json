@@ -1,0 +1,73 @@
+{
+  "block": "data-mesh",
+  "definition": "sha256:2d4d2eac1e0a366c055cfc398b92d4428f2fb966eccf76cdb7cea74b1a0348ac",
+  "checklist": "sha256:4e240793ba38d6906c68a41267a0b3ac33ec1698037136a634e6e18d684eb42b",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ae75ac63ecdad20ee4945d0f3199f058b415ba30fddfeb97a347ee26e98979f0"
+  },
+  "answers": {
+    "house": {
+      "data-mesh-titled-path": {
+        "answer": "yes",
+        "evidence": "Title 'Marketing reads Orders only through the product's Athena table' names the Marketing and Orders domains and the sharing path."
+      },
+      "data-mesh-ownership": {
+        "answer": "yes",
+        "evidence": "Orders (Owner: Order team), Profiles (Owner: Customer team) and Marketing analytics (Owner: Marketing team) each sit in their own domain frame."
+      },
+      "data-mesh-product-ports": {
+        "answer": "yes",
+        "evidence": "Orders shows source 'SOURCE · AURORA Order log', owner Order team and a shaded 'Port: Athena table'; Profiles shows 'Port: Kinesis stream'."
+      },
+      "data-mesh-platform-governance": {
+        "answer": "yes",
+        "evidence": "A 'Data platform' band with S3 Storage and Glue Pipelines sits under the domains, and a Governance zone with IAM Access rules sits beside them while domains keep their own frames."
+      },
+      "data-mesh-catalogue-registration": {
+        "answer": "yes",
+        "evidence": "A Glue 'Catalogue' card in the Governance frame receives dashed arrows from the Orders and Customers domains labelled 'Registers in the catalogue' in the key."
+      },
+      "data-mesh-consumption": {
+        "answer": "yes",
+        "evidence": "A solid blue arrow runs from the 'Port: Athena table' row to the Marketing analytics consumer card, separate from the dashed catalogue arrows."
+      },
+      "data-mesh-notation-key": {
+        "answer": "yes",
+        "evidence": "Key lists solid blue arrow 'Reads through a port', dashed arrow 'Registers in the catalogue' and dashed box 'Domain or shared zone', covering all three line styles used."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Black bold title and slate subtitle sit on white with high contrast."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card has a bold name: Order log, Orders, Accounts, Profiles, Access rules, Catalogue, Marketing analytics, Storage, Pipelines."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on pale grey cards and on the light blue port rows is well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key has three entries for a line, a dashed arrow and a dashed box."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a free row of three swatches and labels under the platform band with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by shape and line style (solid arrow, dashed arrow, dashed rectangle) and carry text, so colour is not the only cue."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text on white background has high contrast."
+      }
+    }
+  }
+}

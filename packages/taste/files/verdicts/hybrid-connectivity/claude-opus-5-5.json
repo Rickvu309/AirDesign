@@ -1,0 +1,69 @@
+{
+  "block": "hybrid-connectivity",
+  "definition": "sha256:04187b71f95d75e9bea8d20950cbb316cae7953908a85470bd64f4c76fd28d03",
+  "checklist": "sha256:c179c9b45ccb11cd2a02d68268e3ed07f2049aa079e6c6df8306b366c12e12e8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:56cc819d1d7a7adfdf9739e76d0813f61546fa0835c5daf7e3195039827f6229"
+  },
+  "answers": {
+    "house": {
+      "hybrid-connectivity-demarcation": {
+        "answer": "yes",
+        "evidence": "Separate dashed frames are titled 'On-premises' and 'AWS Cloud', with the Direct Connect handoff named at 'Equinix DC2' on the link between them; key calls the dashes 'Estate edge'."
+      },
+      "hybrid-connectivity-termination": {
+        "answer": "yes",
+        "evidence": "Core router (Cisco ASR) runs to Transit gateway via Direct Connect at Equinix DC2, and VPN device (Fortigate) runs to the AWS VPN gateway."
+      },
+      "hybrid-connectivity-capacity": {
+        "answer": "yes",
+        "evidence": "Links read 'Direct Connect, Equinix DC2, 10 Gbps' and 'IPsec VPN, 1.25 Gbps/tunnel', the latter with per-tunnel scope."
+      },
+      "hybrid-connectivity-path-role": {
+        "answer": "yes",
+        "evidence": "Top link says 'Normal traffic' with blue-bordered end cards; lower link says 'Takes over on failure', matching the title 'VPN takes over if Direct Connect fails'."
+      },
+      "hybrid-connectivity-scope": {
+        "answer": "yes",
+        "evidence": "Only the four terminating devices and two cross-estate links are drawn; no internal routing tables or subnets appear."
+      },
+      "hybrid-connectivity-key": {
+        "answer": "yes",
+        "evidence": "Key covers the arrow (Transport, capacity), blue border (Normal route), plain grey fill (Backup) and dashed frame (Estate edge), every mark in the drawing."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "All four cards have bold names: Core router, VPN device, Transit gateway, VPN gateway."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card text such as 'ROUTER · CISCO ASR Core router' is near-black on light grey, high contrast."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title 'VPN takes over if Direct Connect fails' is bold near-black on white; frame headings 'On-premises' and 'AWS Cloud' are dark grey on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key is a row of four notation swatches for a two-link network diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row sits loose below the two frames with no surrounding box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by form: an arrow, a bordered box, an unbordered grey box and a dashed box, each with a word label."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words 'Normal route', 'Backup', 'Estate edge' are dark grey on white, above 4.5:1."
+      }
+    }
+  }
+}

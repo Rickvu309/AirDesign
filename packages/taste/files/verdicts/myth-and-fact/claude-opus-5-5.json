@@ -1,0 +1,73 @@
+{
+  "block": "myth-and-fact",
+  "definition": "sha256:d06a452e5a41aba6b5d9bb52edafe517538e3ea31aa0f7f58b169df8eb654dea",
+  "checklist": "sha256:4e2ec181f38629456994213e39f3cf9b7711126395a2c0dbcb5199814fe7562f",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:949293465581277948407b47d17c6e1e03be5c5f977d058ea10069f3e28949a5"
+  },
+  "answers": {
+    "house": {
+      "myth-fact-paired": {
+        "answer": "yes",
+        "evidence": "Each myth and its fact share one ruled row, e.g. 'Antibiotics clear up flu' beside 'Antibiotics do nothing for flu'."
+      },
+      "myth-fact-myth-flagged": {
+        "answer": "yes",
+        "evidence": "The left column is headed 'Myth' above all four myth statements."
+      },
+      "myth-fact-myth-then-fact": {
+        "answer": "yes",
+        "evidence": "In every row the myth is stated once on the left and the fact follows on the right, read last."
+      },
+      "myth-fact-states-the-truth": {
+        "answer": "yes",
+        "evidence": "Facts state the truth, e.g. 'You need a new jab each autumn', 'Flu can be a serious illness', not merely 'Wrong'."
+      },
+      "myth-fact-gives-the-reason": {
+        "answer": "yes",
+        "evidence": "Each fact has a reason line, e.g. 'The injected vaccine holds no live virus', 'Flu is a virus, and antibiotics only kill bacteria'."
+      },
+      "myth-fact-fact-as-prominent": {
+        "answer": "yes",
+        "evidence": "Fact headlines are bold black at the same size as the regular-weight myths, so facts are more prominent."
+      },
+      "myth-fact-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Column headings 'Myth' and 'Fact' separate the sides; the table is monochrome."
+      },
+      "myth-fact-beliefs-only": {
+        "answer": "yes",
+        "evidence": "All left entries are beliefs about what is true, e.g. 'Flu is just a heavy cold', 'Last year's jab still protects you'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The 'Myth' and 'Fact' headings sit directly above their columns under a heavy rule."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Text uses the title's plain terms 'flu' and 'jab/vaccination', e.g. 'The flu jab can give you flu'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a two-column text table of myths and facts."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Headings 'Myth' and 'Fact' are bold dark navy on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Four rows separated by thin grey rules; no empty spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "All cell text, myth and fact, is black on white."
+      }
+    }
+  }
+}

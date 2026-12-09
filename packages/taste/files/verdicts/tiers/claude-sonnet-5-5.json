@@ -1,0 +1,121 @@
+{
+  "block": "tiers",
+  "definition": "sha256:396494696112da76ad4665e100c6122817ebe84f4df81942edea0aa7bce75ed5",
+  "checklist": "sha256:e212d62cf33fe953fd62e49d7a5130a39ee1c6c34f369f68798ce674d71b15f1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:536c818c1177d188ededc151794f997e5b0110d4f890e99f0b4eeec08597732c"
+  },
+  "answers": {
+    "house": {
+      "tiers-levels-of-one-offer": {
+        "answer": "yes",
+        "evidence": "Team says 'Everything in Starter, plus' and Enterprise 'Everything in Team, plus', so each tier builds on the one below."
+      },
+      "tiers-at-most-five": {
+        "answer": "yes",
+        "evidence": "Three tiers (Starter, Team, Enterprise) sit side by side."
+      },
+      "tiers-price-order": {
+        "answer": "yes",
+        "evidence": "Prices ascend left to right: $0, $8, $16."
+      },
+      "tiers-same-price-unit": {
+        "answer": "yes",
+        "evidence": "Each price is followed by 'per user a month, billed yearly'."
+      },
+      "tiers-differences-visible": {
+        "answer": "yes",
+        "evidence": "The 'Everything in … plus' lead-ins list only the additions, such as Timeline view and Single sign-on."
+      },
+      "tiers-who-it-is-for": {
+        "answer": "yes",
+        "evidence": "Under each name is a one-line audience, e.g. 'Small teams trying it out' and 'Companies with security and audit needs'."
+      },
+      "tiers-price-row": {
+        "answer": "yes",
+        "evidence": "The three prices $0, $8, $16 sit on one baseline at y about 510."
+      },
+      "tiers-one-recommended": {
+        "answer": "yes",
+        "evidence": "Only Team has the blue 'Recommended' tag and blue outline."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag 'Recommended' is one word."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "'Recommended' renders on a single line in its blue box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive status wording for the Team tier."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The tag's word carries the meaning, not just the blue fill, and the card also has an outline."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: 'Recommended' appears once over the Team card, while Starter and Enterprise have blank space there."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "The 'Recommended' tag over Team is white bold text on a saturated blue box, comfortably above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black tier names on pale grey card fill."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Tier names, audience lines and price units identify what each figure and list belongs to."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain terms like 'per user a month, billed yearly' repeat identically in all three tiers."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars; the exhibit is three pricing cards."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey audience and unit lines are slate on pale grey, about 5:1, with near-black prices."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Features are noun phrases such as 'Boards and lists', 'Timeline view', 'Audit log'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the bullets under Includes and 'Everything in Team, plus' are unnumbered dots such as 'Timeline view' and 'Audit log'; order comes from the $0, $8, $16 prices."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Each tier's three features are bullets with no order."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Lists are introduced by 'Includes', 'Everything in Starter, plus' and 'Everything in Team, plus'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Feature bullets stop on their last word, e.g. 'Community support' and 'Phone support around the clock'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: all nine features across the three tiers start with the same round bullet dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bullet text on pale grey card fill."
+      }
+    }
+  }
+}

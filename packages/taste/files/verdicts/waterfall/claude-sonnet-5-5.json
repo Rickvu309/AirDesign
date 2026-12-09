@@ -1,0 +1,129 @@
+{
+  "block": "waterfall",
+  "definition": "sha256:67a6355450f86c96a36a790438884ed566b9c0d6b8118cfd422777ae65bca626",
+  "checklist": "sha256:15be4f2ca5de5c14c77905b1f78d1652ec31b734f8a051c3c3b5832af6561666",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c68117091d44c1ea861b83c8931d0e3d56afe3fe29440f42a625877a34499646"
+  },
+  "answers": {
+    "house": {
+      "wf-ends": {
+        "answer": "yes",
+        "evidence": "A slate-grey base bar 'Dec 1959' (405) at the left and a total bar 'Sep 1960' (508) at the right both rise from the zero axis."
+      },
+      "wf-chain": {
+        "answer": "yes",
+        "evidence": "Each step starts where the previous ended, e.g. Jan +12 starts at 405 and ends at 417, Feb falls from 417 to 391; the sums reach 622 in July and finish at 508."
+      },
+      "wf-assisting-lines": {
+        "answer": "yes",
+        "evidence": "Thin grey connector lines run from the end of each bar to the start of the next, including to the Sep 1960 total."
+      },
+      "wf-order": {
+        "answer": "yes",
+        "evidence": "Contributions run by month Jan to Sep between December 1959 and September 1960, in time order."
+      },
+      "wf-subtotals": {
+        "answer": "n/a",
+        "evidence": "No subtotal bars: between the 405 base and the 508 total there are only nine green or red monthly steps from Jan to Sep."
+      },
+      "wf-direction": {
+        "answer": "yes",
+        "evidence": "Increases carry '+' labels and sit above their start while decreases carry '−' labels and hang downward (Feb −26, Aug −16, Sep −98), readable without colour."
+      },
+      "wf-variance-colour": {
+        "answer": "yes",
+        "evidence": "Month-on-month rises are dark green and falls are red, while the base and total bars are neutral slate grey."
+      },
+      "wf-count": {
+        "answer": "yes",
+        "evidence": "The chart has 11 bars (base, nine steps, total), under the limit of fifteen."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "The bars are vertical columns, not horizontal bars."
+      },
+      "value-label-exterior-column": {
+        "answer": "yes",
+        "evidence": "Positive labels (+12, +87) sit above their columns and negative labels (−26, −16, −98) sit below theirs."
+      },
+      "value-label-variance": {
+        "answer": "yes",
+        "evidence": "Variance labels sit outside the step in the direction of change, +63 above the June bar and −98 below the September bar."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart; the exhibit is a waterfall of columns."
+      },
+      "value-label-negative-format": {
+        "answer": "yes",
+        "evidence": "Negatives all use a leading minus: −26, −16, −98."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits on this chart: the longest labels are the bold base 405 and total 508, and the steps run from +11 to +87 and −98."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white; the bold 405 and 508 totals are near-black."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names under each column (Dec 1959, Jan ... Sep, Sep 1960) identify each bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Month labels match the subtitle's December 1959 to September 1960 range."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All axis labels are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long names; the longest is 'Dec 1959'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; categories run along the bottom axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey month labels on white are legible at above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Airline traffic rose to 622,000 in July before falling to 508,000'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The title matches the chart: the cumulative level climbs to 622 in July then ends at 508 after Aug and Sep declines."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'International airline passengers, December 1959 to September 1960, thousands' gives measure, period and unit."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "The subtitle identifies the measure (international airline passengers), the unit (thousands) and the period (December 1959 to September 1960)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark headline on 622,000 and 508,000 and the grey passengers subtitle are clear on the white slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'Box, Jenkins and Reinsel, AirPassengers series (R datasets)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The Box, Jenkins and Reinsel source line below the month axis is grey on white and remains legible."
+      }
+    }
+  }
+}

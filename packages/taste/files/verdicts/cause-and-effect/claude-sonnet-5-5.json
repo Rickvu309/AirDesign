@@ -1,0 +1,57 @@
+{
+  "block": "cause-and-effect",
+  "definition": "sha256:04ecbd7474f0ff3d1358da15f64f1365f13adddbaf25bbde004b6e1826899b54",
+  "checklist": "sha256:e2930b7a7046c120bf313650a838fb1a431a74001b61b936ed60085c8179dd8d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:639836cadcb8b35522eca949e7e143bb47224f0ba743a55f8f1a47569070a2aa"
+  },
+  "answers": {
+    "house": {
+      "cause-one-effect": {
+        "answer": "yes",
+        "evidence": "The only effect box is 'Late deliveries rose from 4% to 11% in Q3 2026', and all arrows end there."
+      },
+      "cause-effect-marked": {
+        "answer": "yes",
+        "evidence": "The effect has a pale blue fill and a bright blue outline with larger bold text, unlike the grey cause cards."
+      },
+      "cause-effect-stated-with-data": {
+        "answer": "yes",
+        "evidence": "The effect states figures and a date: 4% to 11% in Q3 2026."
+      },
+      "cause-arrows-one-way": {
+        "answer": "yes",
+        "evidence": "Five connectors join a bracket that feeds a single arrowhead running left to right into the effect; none runs back."
+      },
+      "cause-secondary-less-bold": {
+        "answer": "yes",
+        "evidence": "Driver turnover rose (top) and Storms closed roads (bottom) are set in lighter grey text above and below the three darker, bolder central causes."
+      },
+      "cause-evidence": {
+        "answer": "yes",
+        "evidence": "Each cause names its evidence, e.g. 'HR records: 31% of drivers left in Q3' and 'Order logs: 14,200 orders a day in August for 11,000 of capacity'."
+      },
+      "cause-presumed-marked": {
+        "answer": "n/a",
+        "evidence": "No assumed cause is present; all five cards cite a record such as scanner logs or the contract register."
+      },
+      "cause-grouped-above-five": {
+        "answer": "n/a",
+        "evidence": "Only five causes are shown, as a flat list, so grouping is not required."
+      },
+      "cause-not-a-missing-thing": {
+        "answer": "yes",
+        "evidence": "Every card is a cause like 'Two carriers left the north', not a fix, and the effect is a real condition, late deliveries rising."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on pale grey for the main causes, mid-grey text on pale grey for the two secondary ones at roughly 5:1, and dark text on pale blue for the effect."
+      }
+    }
+  }
+}

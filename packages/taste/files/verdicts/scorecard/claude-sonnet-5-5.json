@@ -1,0 +1,97 @@
+{
+  "block": "scorecard",
+  "definition": "sha256:4ffa999bc346a92d841b79f0489a5fbbb80d858f1b7d397c908e9af9e8e59216",
+  "checklist": "sha256:cf8f4491f9734e3b59464978cca56aacce7ab724071f1ab0b1b6645801cb6b46",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b8b1cb0f4600b5b4c086f58dcf3855c077d0b1026ee304221bd8c35380665d0e"
+  },
+  "answers": {
+    "house": {
+      "scorecard-complete-ratings": {
+        "answer": "yes",
+        "evidence": "All 21 cells carry a mark; Store format trial's Strategic fit reads 'Not assessed' rather than blank."
+      },
+      "scorecard-rating-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Ratings are fill levels of a circle (full, three-quarter, half, quarter, empty) with words in the key, all one blue."
+      },
+      "scorecard-one-scale": {
+        "answer": "yes",
+        "evidence": "Value, Ease of delivery and Strategic fit all use the same five-step Very high to Very low circle family."
+      },
+      "scorecard-item-order": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'ranked by value' and rows run from three Very high down to two Moderate in Value."
+      },
+      "scorecard-shading-not-the-message": {
+        "answer": "n/a",
+        "evidence": "No rows or cells are shaded; the table is on plain white with hairline rules."
+      },
+      "scorecard-rating-key": {
+        "answer": "yes",
+        "evidence": "A key line above the table pairs each fill level with Very high, High, Moderate, Low, Very low."
+      },
+      "scorecard-marks-on-one-centre": {
+        "answer": "yes",
+        "evidence": "Marks in each column share one vertical centre (x about 867, 1240, 1613) and the same diameter."
+      },
+      "scorecard-grouped-items": {
+        "answer": "n/a",
+        "evidence": "No more than ten items: only seven initiatives are listed, from Dynamic pricing to Store format trial, in one ungrouped table."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Initiative names at left and Value, Ease of delivery, Strategic fit column heads identify every mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'strategic fit' matches the column head, and 'ranked by value' matches the Value column."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; marks are circles in a table."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Initiative names near-black on white; grey column headers dark enough for AA."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "Circle fill levels cannot be labelled in each cell, so one compact key line is used and nothing else."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack; the key lists five circle levels."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key sits as a plain row above the table with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries show the same circle shapes used in the cells next to words, and fill level ascends in order."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key words are slate grey on white, above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title, grey subtitle and grey column headings on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows divided by hairlines and padding only; no blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Names are near-black and 'Not assessed' is mid-grey on white, still above 4.5:1; blue marks contrast strongly."
+      }
+    }
+  }
+}

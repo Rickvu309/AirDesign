@@ -1,0 +1,73 @@
+{
+  "block": "learning-objectives",
+  "definition": "sha256:93407740098284fc2e6ab8548e434a1788e1e10f556bdd759fb7dab529d1c17f",
+  "checklist": "sha256:a7bafde36d3b6a29e042e33ca6adfb41aa7d1929b41cb7b79d2c98808c175fe5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d152b4848920048f5d0415c1ebcfedde1f111005ee18f0c628ca8d4797339199"
+  },
+  "answers": {
+    "house": {
+      "learning-objectives-learner": {
+        "answer": "yes",
+        "evidence": "Heading names the learner: 'By the end of this workshop, new analysts will be able to'."
+      },
+      "learning-objectives-endpoint": {
+        "answer": "yes",
+        "evidence": "The heading opens with 'By the end of this workshop', giving the endpoint."
+      },
+      "learning-objectives-observable": {
+        "answer": "yes",
+        "evidence": "Bullets start with Find, Calculate and Explain, all behaviours an observer can assess."
+      },
+      "learning-objectives-conditions": {
+        "answer": "yes",
+        "evidence": "Conditions are given: 'in the sales file', 'of the ledger total', 'using the sales file'."
+      },
+      "learning-objectives-degree": {
+        "answer": "yes",
+        "evidence": "Standards stated: 'every duplicate invoice', net sales 'within 5% of the ledger total', 'two causes'."
+      },
+      "learning-objectives-distinct": {
+        "answer": "yes",
+        "evidence": "Finding duplicates, calculating net sales and explaining variance are three different outcomes."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black heading on a white background, far above 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All three begin with an imperative verb followed by an object: Find, Calculate, Explain."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: three objectives with plain round bullets, no sequence or ranking."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Order is immaterial and the three objectives use small round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold sentence 'By the end of this workshop, new analysts will be able to' introduces the bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets end cleanly with 'sales file', 'ledger total', 'sales file', with no semicolons, commas or 'and'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items; each uses the same plain dot bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy regular text on white, well above 4.5:1."
+      }
+    }
+  }
+}

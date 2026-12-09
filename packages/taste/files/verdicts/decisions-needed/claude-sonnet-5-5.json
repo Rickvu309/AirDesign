@@ -1,0 +1,119 @@
+{
+  "block": "decisions-needed",
+  "definition": "sha256:b1b6544c63bc2e4e177ddef643b24d98884b42d865960065d8d16d0c2c237a2d",
+  "checklist": "sha256:088206a8e59e36238b8975671955bff197845c6583c9cb64d34764df75924af2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:988c26b0a21ff8dc8420a8a30e4a57e4b0f290eb93f6754e59e11d7fe9a9fb29"
+  },
+  "answers": {
+    "house": {
+      "decisions-ask-explicit": {
+        "answer": "yes",
+        "evidence": "Each decision is a clear imperative ask: 'Fund the Benelux launch', 'Set the margin that opens Germany', 'Choose the Benelux delivery model'."
+      },
+      "decisions-options-shown": {
+        "answer": "yes",
+        "evidence": "Each decision lists three options, e.g. $14M for 40 stores / $9M for 25 stores / No launch before 2028, with a blue 'Recommended' tag on one."
+      },
+      "decisions-only": {
+        "answer": "yes",
+        "evidence": "All three rows are decisions with options; no status updates or notes."
+      },
+      "decisions-who": {
+        "answer": "yes",
+        "evidence": "'Decides' column names Board, Board and Jonas, COO."
+      },
+      "decisions-when": {
+        "answer": "yes",
+        "evidence": "'Needed by' column gives 26 Feb 2027, 26 Feb 2027 and 12 Mar 2027."
+      },
+      "decisions-stand-alone": {
+        "answer": "yes",
+        "evidence": "Each decision names its subject in full, e.g. 'Choose the Benelux delivery model', with no 'above' references."
+      },
+      "decisions-count": {
+        "answer": "yes",
+        "evidence": "Three decisions in the table."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by thin hairlines; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text and blue recommended-option text (about 5.9:1) on white; grey headers readable."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: options are lines of text, with blue 'Recommended' tags on three of them."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "The tag is the single word 'Recommended' (11 characters)."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each 'Recommended' tag renders on one line."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "'Recommended' is a descriptive participle status word."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The word 'Recommended' states the meaning without relying on the blue fill; the option text is also blue."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "All three 'Recommended' tags have the same saturated blue fill."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on saturated blue fill, about 5:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headers Decision, Options, Decides, Needed by line up with the rows, and the 'Recommended' tag sits directly left of the one option it applies to in each decision (e.g. $14M for 40 stores)."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Decision names like 'Fund the Benelux launch' pair with options such as '$14M for 40 stores', and the 'Decides' column names Board or 'Jonas, COO' in plain words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold 'Recommended' on solid bright blue chips is above 4.5:1; blue option text on white is about 5:1; the dark navy body text and grey headers on white are strong."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b1b6544c63bc2e4e177ddef643b24d98884b42d865960065d8d16d0c2c237a2d",
+      "checklist": "sha256:088206a8e59e36238b8975671955bff197845c6583c9cb64d34764df75924af2",
+      "images": {
+        "house": "sha256:988c26b0a21ff8dc8420a8a30e4a57e4b0f290eb93f6754e59e11d7fe9a9fb29"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the exhibit is a table with column headers Decision, Options, Decides and Needed by."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows three decision rows with option lists such as '$9M for 25 stores'."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No label elements on a graphic: only table cells of near-black text, blue recommended options and white-on-blue tags."
+          }
+        }
+      }
+    }
+  ]
+}

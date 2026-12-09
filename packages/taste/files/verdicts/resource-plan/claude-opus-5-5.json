@@ -1,0 +1,104 @@
+{
+  "block": "resource-plan",
+  "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+  "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+  },
+  "answers": {
+    "house": {
+      "resource-plan-periods": {
+        "answer": "yes",
+        "evidence": "Columns are monthly periods Apr ’27, May ’27, Jun ’27, Jul ’27 with a value per resource per month."
+      },
+      "resource-plan-units": {
+        "answer": "yes",
+        "evidence": "The header 'Resource · staff hours' names the single measure used in every row."
+      },
+      "resource-plan-capacity": {
+        "answer": "yes",
+        "evidence": "A Capacity row (160, 176, 192, 144) sits under Total demand, and June's 216 is flagged with a blue ↑ meaning over capacity."
+      },
+      "resource-plan-totals": {
+        "answer": "yes",
+        "evidence": "A bold 'Total demand' row sums the resources in staff hours, e.g. 48 + 16 + 0 = 64 for April."
+      },
+      "resource-plan-missing": {
+        "answer": "yes",
+        "evidence": "Training's July value is '—', explained in the note '— = not yet known', and that month's total is also '—'; April shows a real 0."
+      },
+      "resource-plan-limits": {
+        "answer": "yes",
+        "evidence": "Four periods and three resource categories are shown."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the plan is a numeric table by month."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are split by thin rules and heavier rules around Total demand; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black figures on white cells, with the blue 216 still strongly contrasting."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Values such as 112, bold 136 and blue ↑ 216 read clearly on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names Site surveys, Installation, Training, Total demand and Capacity sit left of their monthly hours under Apr '27–Jul '27, and the blue '↑ 216' in June is explained as over capacity in the footnote."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title 'June needs 24 more staff hours' uses the same 'staff hours' unit as the header, matching 216 demand minus 192 capacity in Jun '27."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black figures on white, bold totals, and a blue '↑ 216' on white all read clearly; the grey footnote is still legible."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b6b5e05548286e34df22b386fb2b3b096d775e1ba506937c5396d72fb110d810",
+      "checklist": "sha256:8f7fefcd67e2bd0e61ef701d6d99184ab2981e6495a15e5020505237bf862ea2",
+      "images": {
+        "house": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Month headers sit above right-aligned value columns, and the ↑ sits immediately beside the 216 it flags."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words 'Total demand', 'Capacity', 'staff hours', matching the title's 'staff hours'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey header labels and the grey footnote remain readable on white above 4.5:1."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:ea31fdf93907eb354f20ea498387ed72fe33333a657d8c1a4cbed9c2614d2ff0",
+      "freshHash": "sha256:bf05b4e96bd42cc4c02b7bcbf8170e39487ea6e8cf021cb82aaf0768db61d4db",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

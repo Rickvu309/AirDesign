@@ -1,0 +1,76 @@
+{
+  "block": "dynamic-view",
+  "variant": "poster",
+  "definition": "sha256:18711f2eddeb7128547460caf750af53dd7ef68c48c39ad3d74c1c12b80c6690",
+  "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:cce37172d4f363a10cf8202edd43b91fea4bc4cde8973a4fd3e4439317133de7"
+  },
+  "answers": {
+    "house": {
+      "dynamic-view-scenario": {
+        "answer": "yes",
+        "evidence": "Caption 'Open the web app · Serverless web application dynamic view (containers)' names one scenario and the system it runs through."
+      },
+      "dynamic-view-static-topology": {
+        "answer": "yes",
+        "evidence": "Black numbered badges 1–6 sit on the arrows between the seven cards; each participant (Client, Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB) appears exactly once and none is idle."
+      },
+      "dynamic-view-level": {
+        "answer": "yes",
+        "evidence": "Participants are one PERSON (Client) and service-level containers such as Amazon CloudFront and AWS Lambda; nothing is broken down into components or code."
+      },
+      "dynamic-view-story-order": {
+        "answer": "yes",
+        "evidence": "Numbers follow the request: 1 Client to Cognito sign in, 2 Client to CloudFront, 3 CloudFront to S3, 4 CloudFront to API Gateway, 5 to Lambda, 6 Lambda to DynamoDB."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each badge sits on its own arrow and the list repeats the number, e.g. badge 3 on the elbow from CloudFront up to S3 matches '3 Fetch static files · HTTPS'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Step wording matches the cards: '2 Request the app' to CloudFront 'Serves the app', '4 Forward API calls' to API Gateway 'Routes API calls'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: seven icon cards linked by six numbered arrows form the exhibit."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only established terms are used: HTTPS, SDK, API, S3; no new shortening is coined."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Step text is dark on white and badge numerals are white on near-black circles."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The only link style is the dark arrow with a black numbered disc, and the key lists discs 1–6 with each step ('Sign in · HTTPS' ... 'Read and write data · SDK'); no background links or zone boundaries are drawn to need entries."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:18711f2eddeb7128547460caf750af53dd7ef68c48c39ad3d74c1c12b80c6690",
+      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
+      "images": {
+        "house": "sha256:cce37172d4f363a10cf8202edd43b91fea4bc4cde8973a4fd3e4439317133de7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "dynamic-view-activity-key": {
+            "answer": "no",
+            "evidence": "There is no key for link styles: the dark arrows with black badges are only decoded step by step in the numbered list, and no entry says what the arrow style or the missing system boundary means."
+          }
+        }
+      }
+    }
+  ]
+}

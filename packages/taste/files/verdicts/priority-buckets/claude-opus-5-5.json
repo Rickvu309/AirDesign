@@ -1,0 +1,89 @@
+{
+  "block": "priority-buckets",
+  "definition": "sha256:609b1febc15a0b8006b1ab2b5b9f00d2871ac4fbe1d38e34833dcf6bb8070b96",
+  "checklist": "sha256:56109682f5bf01edcf0be241e7f8e15843bc823dc59e125be508237c4de784f2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:38b904bccfd4e0cb8fc60fbb2dddb93a7dcae6fe032c4eb17851c4e7c42c27c1"
+  },
+  "answers": {
+    "house": {
+      "priority-buckets-named-for-the-promise": {
+        "answer": "yes",
+        "evidence": "Buckets are headed 'Must have', 'Should have', 'Could have', 'Won't have'."
+      },
+      "priority-buckets-wont-shown": {
+        "answer": "yes",
+        "evidence": "The Won't have bucket lists 'Mobile app' and 'Pricing in euros'."
+      },
+      "priority-buckets-timeframe": {
+        "answer": "yes",
+        "evidence": "A line above the buckets reads 'Priorities for the first release of online booking'."
+      },
+      "priority-buckets-not-all-must": {
+        "answer": "yes",
+        "evidence": "Should have holds Text reminders and Staff calendar sync; Could have holds Gift vouchers and Loyalty points."
+      },
+      "priority-buckets-one-bucket-each": {
+        "answer": "yes",
+        "evidence": "All nine items are distinct; none, e.g. 'Card payments', appears in more than one bucket."
+      },
+      "priority-buckets-order": {
+        "answer": "yes",
+        "evidence": "Buckets run left to right Must, Should, Could, Won't, with Won't have last."
+      },
+      "priority-buckets-priority-not-time": {
+        "answer": "yes",
+        "evidence": "Items are sorted by MoSCoW priority for one release, not by Now/Next/Later or work state."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each bucket heading sits in the band directly atop its own box of bullets."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Items use plain terms like 'Online booking', which repeats the lead line's 'online booking'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four boxed lists side by side."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'Must have' is white on strong blue; other headings are black on light grey."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All items are short noun phrases: 'Email receipts', 'Gift vouchers', 'Pricing in euros'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered within buckets: items in each box are unranked, shown with bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items within each bucket carry round bullet dots."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by its bucket heading, e.g. 'Could have'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each item stops at its final word, e.g. 'Staff calendar sync' and 'Mobile app' end on a bare noun."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: plain black bullet dots in every bucket."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Item text is black on white box interiors."
+      }
+    }
+  }
+}

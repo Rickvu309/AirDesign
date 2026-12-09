@@ -1,0 +1,53 @@
+{
+  "block": "peer-strip",
+  "definition": "sha256:c5a191653c1c9ed7e59b20b22b63e48253a09d18c66aeb765b94968cdd4160dc",
+  "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4b3dc1200a1475c9095b7969dbab85ab93f0c17ffd694695de9c7480f6f7e19d"
+  },
+  "answers": {
+    "house": {
+      "peer-strip-01": {
+        "answer": "yes",
+        "evidence": "North hub is a large blue dot with bold blue label 'North hub · 96'; peers are small grey dots with grey labels."
+      },
+      "peer-strip-02": {
+        "answer": "yes",
+        "evidence": "Every peer is labelled at its dot: West hub · 81, South hub · 87, East hub · 90."
+      },
+      "peer-strip-03": {
+        "answer": "yes",
+        "evidence": "All hubs are on one track of 'On-time dispatch (%) · Q3 2026' from 80 to 100."
+      },
+      "peer-strip-04": {
+        "answer": "n/a",
+        "evidence": "No tied values: hubs sit at distinct values 81, 87, 90 and 96."
+      },
+      "peer-strip-05": {
+        "answer": "yes",
+        "evidence": "The target is a dark vertical tick labelled 'Service target · 92', unlike the round peer dots."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label is centred directly above or below its dot, staggered (South hub below) so none collide."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use 'hub' and the subtitle's 'On-time dispatch', matching the title's wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a single dot strip with labels above and below the track."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey peer labels and the black target label read on white; the focal label is bold blue."
+      }
+    }
+  }
+}

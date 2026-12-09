@@ -1,0 +1,61 @@
+{
+  "block": "concentric-circles",
+  "definition": "sha256:5b2acba68e435bb5edb93ee2d315dba5a7662de1f53f046183eca43be297a1d8",
+  "checklist": "sha256:1723c0774b2d56a820eb4acbe80880cd1f7f0b42cd24777afbf7473eabb26b01",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d1cfad636f04bee725ce5e605167380629253006bd9733268d26143f87c68965"
+  },
+  "answers": {
+    "house": {
+      "conc-each-inside-next": {
+        "answer": "yes",
+        "evidence": "Small fleets lies wholly inside Fleet leasing, which lies wholly inside UK van market; all three touch at the bottom but none crosses."
+      },
+      "conc-order-core-out": {
+        "answer": "yes",
+        "evidence": "From the core outward the rings read Small fleets, Fleet leasing, UK van market, with values 0.9, 3.1, 9.6 growing."
+      },
+      "conc-every-ring-named": {
+        "answer": "yes",
+        "evidence": "Each ring has a bold name in its own band: UK van market, Fleet leasing, Small fleets."
+      },
+      "conc-values-printed": {
+        "answer": "yes",
+        "evidence": "Values £9.6bn, £3.1bn and £0.9bn are printed under their names and the note 'Circles not to scale' says how they are drawn."
+      },
+      "conc-ring-count": {
+        "answer": "yes",
+        "evidence": "Three rings are shown, within the two to five allowed."
+      },
+      "conc-focus-set-apart": {
+        "answer": "yes",
+        "evidence": "The Small fleets ring has a heavier outline, the deepest blue fill and the words 'Our focus', not colour alone."
+      },
+      "conc-influence-stated": {
+        "answer": "n/a",
+        "evidence": "The rings are nested market subsets (UK van market contains Fleet leasing contains Small fleets), not levels that influence each other."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each name and value sits inside its own band, so the ring it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Ring names and the 'Our focus' tag are plain business terms with £bn values."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars with category labels; labels sit centred inside circles."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on light and mid blue fills, comfortably above 4.5:1."
+      }
+    }
+  }
+}

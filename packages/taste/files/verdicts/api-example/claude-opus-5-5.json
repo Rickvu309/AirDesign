@@ -1,0 +1,69 @@
+{
+  "block": "api-example",
+  "definition": "sha256:14da944a56bfa4284ff4e823cee27a91e026ee75f38c7d4601142e6607147889",
+  "checklist": "sha256:e45666de948d0da0df09b9453a6db1a4d3a5a21ee6c14c296f18ad329c735c6e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d5d6ab33a58685e1f448cd2090700d319dd61347c3bbf81f8bec6f1423a09d30"
+  },
+  "answers": {
+    "house": {
+      "api-example-one-operation": {
+        "answer": "yes",
+        "evidence": "One operation is shown, headed 'Request POST /v1/shipping-quotes'."
+      },
+      "api-example-request-input": {
+        "answer": "yes",
+        "evidence": "The request body gives concrete values: \"weightGrams\": 750 and \"service\": \"standard\"."
+      },
+      "api-example-matched-response": {
+        "answer": "yes",
+        "evidence": "The JSON response echoes weightGrams 750 and service \"standard\" and adds priceCents 650, matching the title's $6.50."
+      },
+      "api-example-field-context": {
+        "answer": "yes",
+        "evidence": "Grey notes beside fields explain 'Optional. Use standard or express. Defaults to standard.' and 'Counts business days'."
+      },
+      "api-example-status": {
+        "answer": "yes",
+        "evidence": "The response panel is headed 'Response 200 OK'."
+      },
+      "api-example-error-case": {
+        "answer": "n/a",
+        "evidence": "No error response: the only response shown is a successful 200 OK quote body."
+      },
+      "api-example-pair-order": {
+        "answer": "yes",
+        "evidence": "The request panel sits on the left and its response panel on the right, side by side under one title."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large bold near-black title 'A 750 g parcel costs $6.50 to ship' on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each note sits on the same line as the field it explains, e.g. 'Counts business days' right of deliveryDays."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Notes use plain words 'standard or express', 'business days', matching field values in the code."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is two grey code panels of JSON."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels use only standard terms such as POST, OK and the path's v1; no new abbreviation is coined."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey annotation text on the light grey panels and near-black panel headings remain readable."
+      }
+    }
+  }
+}

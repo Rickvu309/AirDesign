@@ -1,0 +1,41 @@
+{
+  "block": "code-block",
+  "definition": "sha256:bed7780f7378460ece0447527e81d1acf881607e37cbecc6461033ee76202758",
+  "checklist": "sha256:4f201df206fe383ca4fdbd91c8cabdcc3b8f8e7a459a69f08ff3e923b8c8689e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3b5cfbd9017a6b466a3588bb2b05cdcd79198d3da016d7afdefd5a83264006ca"
+  },
+  "answers": {
+    "house": {
+      "code-block-01": {
+        "answer": "yes",
+        "evidence": "Lines 2 and 9 sit two spaces in, and the return lines 3 and 8 sit four spaces in, so the nesting of the filter and sort callbacks shows."
+      },
+      "code-block-02": {
+        "answer": "yes",
+        "evidence": "Line 5 reads '// Input validation omitted.', a JavaScript line comment, not a bare '...'."
+      },
+      "code-block-03": {
+        "answer": "yes",
+        "evidence": "The bold sentence above the panel, 'In queue.js, the function returns ready jobs in ascending priority order.', says what the two highlighted lines do."
+      },
+      "code-block-04": {
+        "answer": "yes",
+        "evidence": "Blue bars mark lines 3 and 8, and the notes '[3] Keep ready jobs.' and '[8] Low numbers first.' sit on those same rows with matching numbers."
+      },
+      "code-block-05": {
+        "answer": "yes",
+        "evidence": "The whole 10-line function is shown, including the filter and the sort comparator, so nothing the point needs is missing."
+      },
+      "code-block-line-length": {
+        "answer": "yes",
+        "evidence": "The longest line, 'const ready = queue.filter(job => {', is about 40 characters, with no wrapping or overflow."
+      }
+    }
+  }
+}

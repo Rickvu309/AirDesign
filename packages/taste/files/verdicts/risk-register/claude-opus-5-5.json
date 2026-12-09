@@ -1,0 +1,123 @@
+{
+  "block": "risk-register",
+  "definition": "sha256:113949801a84be553c2e582d0cd17db7c2ba1518bd949572b865433f99bec5ec",
+  "checklist": "sha256:9b44054651af4e02c9839096331382c12695fba0dec6622b64fdd3647eed48c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:75877fe9b0980cdb89592bedd7f83c4e46268e4b984f02c7d35d33ae4e8ff897"
+  },
+  "answers": {
+    "house": {
+      "risk-register-statement": {
+        "answer": "yes",
+        "evidence": "Risks are cause-and-consequence statements, e.g. 'Supplier misses dates, so two stores open late'."
+      },
+      "risk-register-rating": {
+        "answer": "yes",
+        "evidence": "Each risk carries a worded rating: High, Medium, Medium, Low."
+      },
+      "risk-register-owner": {
+        "answer": "yes",
+        "evidence": "Owners are teams: Operations, People, Technology, Finance."
+      },
+      "risk-register-response": {
+        "answer": "yes",
+        "evidence": "Responses are concrete actions, e.g. 'Order shelving from a second supplier', 'Test the app in two stores for a month first'."
+      },
+      "risk-register-column-order": {
+        "answer": "yes",
+        "evidence": "Columns run Risk, Rating, Owner, Response from left to right."
+      },
+      "risk-register-order": {
+        "answer": "yes",
+        "evidence": "Rows are ordered High, Medium, Medium, Low."
+      },
+      "risk-register-count": {
+        "answer": "yes",
+        "evidence": "Four risks are listed."
+      },
+      "risk-register-not-matrix": {
+        "answer": "yes",
+        "evidence": "The table centres on owner and response for each risk, not a likelihood–impact grid."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Thin grey rules separate the rows; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Risk and response text is near-black on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the register is a four-column text table with rating tags."
+      },
+      "tag-short": {
+        "answer": "yes",
+        "evidence": "Rating tags are single words: High, Medium, Low."
+      },
+      "tag-one-line": {
+        "answer": "yes",
+        "evidence": "Each rating tag sits on one line in its box."
+      },
+      "tag-status-phrase": {
+        "answer": "yes",
+        "evidence": "Tags use descriptive level adjectives High, Medium, Low."
+      },
+      "tag-visible-meaning": {
+        "answer": "yes",
+        "evidence": "The level is written in the tag text, so the blue versus grey fill is not needed."
+      },
+      "tag-consistent-colour": {
+        "answer": "yes",
+        "evidence": "'Medium' appears twice, both times with the same light grey fill and dark text."
+      },
+      "tag-contrast": {
+        "answer": "yes",
+        "evidence": "White 'High' on blue and dark 'Medium' on pale grey are strong; grey 'Low' on pale grey is muted but still legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each rating tag (High, Medium, Medium, Low) sits in the Rating column on the same row as its risk, owner and response."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headers 'Risk', 'Rating', 'Owner', 'Response' and the ratings High/Medium/Low are plain words used consistently."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'High' on solid blue and dark 'Medium' on light grey are strong; the grey 'Low' tag text on pale grey is lighter but still readable, and body text is black on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:113949801a84be553c2e582d0cd17db7c2ba1518bd949572b865433f99bec5ec",
+      "checklist": "sha256:9b44054651af4e02c9839096331382c12695fba0dec6622b64fdd3647eed48c8",
+      "images": {
+        "house": "sha256:75877fe9b0980cdb89592bedd7f83c4e46268e4b984f02c7d35d33ae4e8ff897"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headers Risk, Rating, Owner, Response sit directly above their columns."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headers are plain words such as 'Response' and 'Owner'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Slate-grey bold column headers on white are readable."
+          }
+        }
+      }
+    }
+  ]
+}

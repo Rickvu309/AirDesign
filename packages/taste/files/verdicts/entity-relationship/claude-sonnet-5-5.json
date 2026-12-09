@@ -1,0 +1,69 @@
+{
+  "block": "entity-relationship",
+  "definition": "sha256:de8f3ea33af6054f3e5b87ea2c6da895527856b2685c9556734ad0991834e1d5",
+  "checklist": "sha256:d9daba07f84f648bc8889f124826a3b63b75fe4712aad65548eee9b814624fc0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c22397163450c62548f225f87cdba1a43cd5edbc682cac85ef5616aacb5be140"
+  },
+  "answers": {
+    "house": {
+      "entity-relationship-entity-scope": {
+        "answer": "yes",
+        "evidence": "Customer, Order and Order line are each one box with a grey name bar and attribute rows inside."
+      },
+      "entity-relationship-cardinality": {
+        "answer": "yes",
+        "evidence": "places: two bars at Customer end (exactly one) and circle plus fork at Order end (zero or many); contains: two bars at Order end and bar plus fork at Order line end (one or many)."
+      },
+      "entity-relationship-identity": {
+        "answer": "yes",
+        "evidence": "The Customer-Order line is dashed (non-identifying) and the Order-Order line line is solid (identifying, as order_id is PK, FK there)."
+      },
+      "entity-relationship-label": {
+        "answer": "yes",
+        "evidence": "Lines read 'places' and 'contains', giving 'Customer places Order' and 'Order contains Order line'."
+      },
+      "entity-relationship-key-roles": {
+        "answer": "yes",
+        "evidence": "Fields carry PK, FK or UK marks and order_id in Order line shows both 'PK, FK'."
+      },
+      "entity-relationship-subset": {
+        "answer": "n/a",
+        "evidence": "Field lists include every foreign key (customer_id in Order, order_id in Order line); nothing is left out."
+      },
+      "entity-relationship-trace": {
+        "answer": "yes",
+        "evidence": "The two short horizontal lines run directly between adjacent boxes without crossing any other entity."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title on white and dark entity names on light grey bars."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'places' and 'contains' are centred on their own lines in the gaps between the boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title says 'Customers place orders made up of order lines', matching the entity names and verbs."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; three tables joined by lines."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "PK, FK and UK are spelled out in the key line beneath the diagram."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark verbs on white; the slate key text on white is about 6:1."
+      }
+    }
+  }
+}

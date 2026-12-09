@@ -1,0 +1,115 @@
+{
+  "block": "critical-path",
+  "definition": "sha256:1b3dfb734d1901b9ab5de4f6541c9c800d9b93565ff9a8981d4f0c974adffe75",
+  "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9542b5c3abc9f90c2f775a71b978d2024917bbb77f1df5eb7e5deacdb0237713"
+  },
+  "answers": {
+    "house": {
+      "critical-path-continuous": {
+        "answer": "yes",
+        "evidence": "Blue arrows run unbroken A1 Survey site → B1 Order switchgear → D1 Fit switchgear → F1 Commission plant → Finish 'Plant ready for service'."
+      },
+      "critical-path-durations": {
+        "answer": "yes",
+        "evidence": "Each task has a unique ID (A1, B1, C1, D1, E1, F1) and a duration in days, with 'Working days (Mon–Fri)' stated bottom right."
+      },
+      "critical-path-drivers": {
+        "answer": "yes",
+        "evidence": "The marked path 4 + 8 + 7 + 5 = 24 days matches the 24-day finish; the unmarked C1–E1 branch totals only 20 days."
+      },
+      "critical-path-schedule-basis": {
+        "answer": "n/a",
+        "evidence": "No lags or differing work calendars: all tasks use one Mon–Fri working-day calendar and arrows link finish to start directly."
+      },
+      "critical-path-visible-focus": {
+        "answer": "yes",
+        "evidence": "Critical tasks have a heavy blue outline and pale blue fill, unlike the borderless grey C1 and E1, and the key names this 'Critical path'."
+      },
+      "critical-path-scope": {
+        "answer": "yes",
+        "evidence": "Six task boxes lead to the one finish milestone, and both the upper and lower branches feed F1 and then the finish."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Large bold near-black title 'Switchgear sets the 24-day finish' sits on white."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text such as 'Order switchgear 8 days' reads strongly on the pale blue and pale grey node fills."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a separate key: the exhibit is a task network with one key swatch for the critical path."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key at bottom left is just a small outlined swatch and the words 'Critical path', with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key swatch repeats the heavy blue border shape of the critical boxes, a border cue absent from the grey off-path boxes."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Critical path' is dark grey on white."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: labels sit inside rectangular network nodes linked by arrows."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A separate bottom-left key with a blue box reads 'Critical path', although the blue chain A1→B1→D1→F1 could be labelled directly on the diagram."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each box carries its own code, task and duration, e.g. 'B1 Order switchgear 8 days', and the end node reads 'Finish Plant ready for service 24 days'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title 'Switchgear sets the 24-day finish' matches the boxes 'Order switchgear'/'Fit switchgear' and the 'Finish … 24 days' node with the same words."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Black task text sits on pale blue fills for critical boxes and on light grey for C1/E1; the footnote 'From start · Working days (Mon–Fri)' is dark on white."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:1b3dfb734d1901b9ab5de4f6541c9c800d9b93565ff9a8981d4f0c974adffe75",
+      "checklist": "sha256:05ee28833fe70e9015e77e48117c146ae071fa660c1612e07167618c2ec40ce4",
+      "images": {
+        "house": "sha256:9542b5c3abc9f90c2f775a71b978d2024917bbb77f1df5eb7e5deacdb0237713"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The single 'Critical path' key entry is needed because the path's boxes are spread across the network and are not labelled individually."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each task's ID, name and duration sit inside its own box, and 'Finish' sits inside the end milestone box."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words like 'Commission plant', 'Working days', matching the title's 'finish' and '24-day'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Footer 'From start · Working days (Mon–Fri)' and node labels are dark grey on white or pale fills."
+          }
+        }
+      }
+    }
+  ]
+}

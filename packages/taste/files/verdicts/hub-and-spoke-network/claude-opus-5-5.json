@@ -1,0 +1,89 @@
+{
+  "block": "hub-and-spoke-network",
+  "definition": "sha256:47b0c06e510f6a6e0730f4812c690a4eeebd2b9d947d96bb14494f5c3dce83df",
+  "checklist": "sha256:ff3d0469b4e1708da5a9840fa8b5615b56ee517eb34a27529e9083f41c3a912d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:0610da2f7885a005040a7b962d6458d6bd04be7a2ce880a9a5c34a8386bff858"
+  },
+  "answers": {
+    "house": {
+      "hub-and-spoke-network-peer-networks": {
+        "answer": "yes",
+        "evidence": "Four spoke VNets (Web, Admin, Shop, Data) each reach Hub 10.0.0.0/16 by lines labelled 'VNet peering'."
+      },
+      "hub-and-spoke-network-transit-policy": {
+        "answer": "yes",
+        "evidence": "Subtitle reads 'Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall', giving the Shop destination prefix and the firewall next hop."
+      },
+      "hub-and-spoke-network-traced-path": {
+        "answer": "yes",
+        "evidence": "Thick blue arrows run Web app -> Azure Firewall (in Hub) -> Shop API, matching the title 'Web reaches Shop only through Azure Firewall'."
+      },
+      "hub-and-spoke-network-data-versus-attachment": {
+        "answer": "yes",
+        "evidence": "The route is thick blue while Admin and Data hub links are thin grey; Azure Firewall carries the blue 'Part on the route' border, showing it forwards the packets."
+      },
+      "hub-and-spoke-network-steps": {
+        "answer": "n/a",
+        "evidence": "No numbered hops: the route is shown only by thick blue arrows and blue-bordered cards."
+      },
+      "hub-and-spoke-network-key": {
+        "answer": "yes",
+        "evidence": "Bottom key covers all four notations used: grey 'Hub link' arrow, thick blue 'the route', blue-bordered 'Part on the route' and dashed 'Virtual network (VNet)'."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every card is named: Web app, Admin portal, Azure Firewall, Shop API, Azure SQL, each inside a named VNet."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Card names are bold near-black on light grey, e.g. 'Azure Firewall', clearly above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title is bold near-black on white; column headings 'Front end', 'Hub', 'Back end' are mid-dark grey on white, readable above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each 'VNet peering' label sits on its own connector, and VNet names like 'Shop 10.2.0.0/16' head their dashed boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The subtitle's 'Web 10.1.0.0/16', '10.2.0.0/16' and 'Azure Firewall' match the box labels exactly."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: VNet boxes in three columns joined by connectors."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "VNet is defined in the key as 'Virtual network (VNet)'; SQL and the CIDR prefixes are standard notation."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Connector labels 'VNet peering' are dark grey on white, above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists four line and border notations for a network diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a single free row of swatches and text under the diagram with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by shape as well as colour: thin vs thick arrow, solid-bordered box vs dashed box, each with text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text such as 'Thick line: the route' is dark grey on white, above 4.5:1."
+      }
+    }
+  }
+}

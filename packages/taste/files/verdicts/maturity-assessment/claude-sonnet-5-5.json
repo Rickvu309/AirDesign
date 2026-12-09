@@ -1,0 +1,53 @@
+{
+  "block": "maturity-assessment",
+  "definition": "sha256:f392a7f6e1bdbe3fbacd7df541517c13acdf7dce35be43d322522eb8b0e60cf5",
+  "checklist": "sha256:cfecc6ba8305ae850958b5676a3e8234ff92693639c417326721329a9bfbd518",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1ecec7f34f3e2292e412fa449be68cc4126b02d33555f27872953b9cc467fdec"
+  },
+  "answers": {
+    "house": {
+      "maturity-assessment-01": {
+        "answer": "yes",
+        "evidence": "Each of seven rows carries a grey Current tag and a blue Target tag on the same row (e.g. Release checks Current at 1, Target at 4)."
+      },
+      "maturity-assessment-02": {
+        "answer": "yes",
+        "evidence": "One five-step ladder 1 Ad hoc to 5 Adaptive is named once in the header and every row places tags in those columns."
+      },
+      "maturity-assessment-03": {
+        "answer": "yes",
+        "evidence": "Words and fills distinguish them: grey 'Current', blue 'Target', and a single blue 'Both' tag for Service ownership where they coincide."
+      },
+      "maturity-assessment-04": {
+        "answer": "yes",
+        "evidence": "Levels are placed as labelled tags in columns with no bar lengths or numeric gap figures, so ordinal steps are not shown as measured quantities."
+      },
+      "maturity-assessment-05": {
+        "answer": "yes",
+        "evidence": "Header names the 'Platform operations maturity model' and the footnote reads 'Q3 2026 assessment · Q1 2027 targets'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold area names at left and level names above columns make each tag's area and level clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Tags use the words Current and Target, matching the footnote's 'current and target'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; positions are shown as tags in ladder columns."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White bold text on saturated blue Target tags, dark grey on light grey Current tags, and black row names on white."
+      }
+    }
+  }
+}

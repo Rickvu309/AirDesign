@@ -1,0 +1,146 @@
+{
+  "block": "bar",
+  "variant": "100%",
+  "definition": "sha256:e39c15a5a10f1c4a1cfecbbceead384dbed4960cb5fe281004e98a12b87b865e",
+  "checklist": "sha256:c6592675e6c3c09c579b3372e4e729cf08ac38fc77beecf0dd208cf4b09014df",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:87c8ea92d02015ccca9c707fdbabe4c57f2bae874cc25709be5775cfc76b8655"
+  },
+  "answers": {
+    "house": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Rows keep the natural ticket-class order First class, Second class, Third class, Crew, with Crew last."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat horizontal bars with square ends and thin white dividers, no shadow or perspective."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bar is picked out by colour; dark navy is Survived and light blue is Died in all four rows."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars; each class has one 100% stacked bar."
+      },
+      "bar-grouped-spacing": {
+        "answer": "n/a",
+        "evidence": "No grouped clusters; four single stacked bars evenly spaced down the page."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Survived and Died are two distinct shares of each group, labelled 62%/38%, 41%/59%, 25%/75%, 24%/76% and totalling 100%."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Survived, the share the headline is about, is the navy segment at the common left baseline in every row."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "yes",
+        "evidence": "All four bars end at the same right edge (x about 637) and each carries a 100% label."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Class names sit left of each bar and 'Survived' and 'Died' column captions above the first bar name the two colours."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Survived and Died match the title's 'survived' and the subtitle's 'Titanic survival'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Class names, captions, percentages are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category names; 'Second class' is the longest and fits in full."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "Class labels share a right edge at about x=260, beside the axis line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Class names are dark grey on white; captions are near-black."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "The '100%' total labels sit to the right of each bar end, none to the left."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the four Titanic rows are horizontal stacked bars, with the 100% totals at their right ends."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks; the segments are shares of each group."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "No line chart: the exhibit is four horizontal 100% stacked bars split into navy Survived and sky-blue Died."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values; all shares are positive percentages."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value label longer than three digits: the longest is '100%' and the segments are two-digit shares like 62% and 24%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White percentages on dark navy and dark percentages on light blue are clearly legible; 100% labels are dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Most first-class passengers survived the Titanic sinking'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "First class shows 62% survived, a majority, as the title says."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "The headline has 8 words, under 15."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Starts with the key information 'Most first-class passengers survived'."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Titanic survival by ticket class or crew, April 1912, % of each group' gives measure, unit and date."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Subtitle identifies the Titanic groups, the measure in percent of each group and the period April 1912."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Most first-class passengers survived the Titanic sinking' on white is about 17:1; the grey '% of each group' subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets' names the inquiry and dataset."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line sits directly under the bars, followed by a rounding note."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "Source text is left-aligned at the same margin as the title."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line and the 'Shares are rounded' note under the bars are both about 6:1 on white."
+      }
+    }
+  }
+}

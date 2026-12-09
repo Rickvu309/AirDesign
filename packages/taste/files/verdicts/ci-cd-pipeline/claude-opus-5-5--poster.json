@@ -1,0 +1,78 @@
+{
+  "block": "ci-cd-pipeline",
+  "variant": "poster",
+  "definition": "sha256:2e0d8af0acee44b30821277a220a1e61fc88f25ff877048d537b53afc375967d",
+  "checklist": "sha256:a0f4caa6f07ffc4263004d95d6821f6b4c2bebf02e367001cf25fad21f800252",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:40edb070deadc7267d7fef47aa40fadc93652798ad322833712dd54abf04c323"
+  },
+  "answers": {
+    "house": {
+      "ci-cd-pipeline-release-stages": {
+        "answer": "yes",
+        "evidence": "Source GitLab 'cart' commit → Jenkins Image build → Jenkins Unit tests and Docker Image scan → Kubernetes Staging, Argo canary, Kubernetes Production."
+      },
+      "ci-cd-pipeline-versioned-artifact": {
+        "answer": "yes",
+        "evidence": "Image build 'Tags cart:2.4'; steps 2–7 all name cart:2.4 and Staging/Production 'Runs cart:2.4'."
+      },
+      "ci-cd-pipeline-test-gates": {
+        "answer": "yes",
+        "evidence": "Gates state 'All 1,240 pass', 'Finds 0 flaws' and canary 'Errors under 0.1%'; steps 5 'Clears' and 7 'Promotes' show where passing advances."
+      },
+      "ci-cd-pipeline-environment-lanes": {
+        "answer": "yes",
+        "evidence": "Columns Source, Build, Test gates, Deploy run left to right; lanes Staging, Canary, Production are named at left, with steps 6 and 7 moving down them."
+      },
+      "ci-cd-pipeline-release-focus": {
+        "answer": "yes",
+        "evidence": "Route stays at tools, checks and environments and follows cart:2.4 named in the title."
+      },
+      "ci-cd-pipeline-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains the dashed Stage box and the arrow 'Release step, numbered as in Steps'; the Steps list decodes badges 1–7."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Black numbered badges on each arrow map to the Steps list, e.g. 6 = 'Sends 5% to cart:2.4'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's '5% canary' and 'errors under 0.1%' match step 6 and the Argo canary card."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: a numbered pipeline with stage columns."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "No invented abbreviations; terms are spelled out (Unit tests, Image scan)."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White numerals on black badges and dark text on white."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: key covers a stage box and a numbered step arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key and Steps list sit unframed along the bottom."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Dashed box and arrow glyph match by shape; steps match by number."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "'Release step, numbered as in Steps' and the seven step lines like 'Sends 5% to cart:2.4' are near-black on white, with white numerals in black circles."
+      }
+    }
+  }
+}

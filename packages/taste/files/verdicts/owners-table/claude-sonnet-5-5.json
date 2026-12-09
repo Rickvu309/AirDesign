@@ -1,0 +1,108 @@
+{
+  "block": "owners-table",
+  "definition": "sha256:92ff44a4ddc356508d0fe8ee77941c580e18b7ba6e1a3ba24add5a26939d785b",
+  "checklist": "sha256:c8a89319fa99493d37e673e3659436be298516ea66a315b1b56376208de776b3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2011cdf0d8ee2e61a67004fe9991e5ae046c49ed9c325022d7cb08e1ac74d217"
+  },
+  "answers": {
+    "house": {
+      "owners-table-one-accountable": {
+        "answer": "yes",
+        "evidence": "Each row has exactly one A: Finance, Operations (R/A), Operations, Technology (R/A), Operations."
+      },
+      "owners-table-someone-does-it": {
+        "answer": "yes",
+        "evidence": "Each row has an R: Operations, R/A Operations, People, R/A Technology, Finance."
+      },
+      "owners-table-key": {
+        "answer": "yes",
+        "evidence": "A key above the table spells out R Responsible, A Accountable, C Consulted, I Informed."
+      },
+      "owners-table-letters-only": {
+        "answer": "yes",
+        "evidence": "Cells use only R, A, C, I (and R/A), with blank cells where a role takes no part, e.g. People on 'Choose the pilot stores'."
+      },
+      "owners-table-task-wording": {
+        "answer": "yes",
+        "evidence": "Tasks start with verbs: Set, Choose, Hire and train, Set up, Report."
+      },
+      "owners-table-roles": {
+        "answer": "yes",
+        "evidence": "Columns are teams: Operations, Finance, People, Technology."
+      },
+      "owners-table-limits": {
+        "answer": "yes",
+        "evidence": "Five tasks and four roles."
+      },
+      "owners-table-not-plan-table": {
+        "answer": "yes",
+        "evidence": "The grid shows how four teams share each task with R/A/C/I letters, with no single owner or date columns."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows divided by thin hairlines; no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black letters and blue A letters on white; blue is about 5.9:1."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: responsibilities are single bold letters such as R/A in grid cells."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Column headers Operations, Finance, People, Technology sit over single-letter codes, task names are at the left, and the key at top spells out R Responsible, A Accountable, C Consulted, I Informed."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The top key words Responsible, Accountable, Consulted, Informed match the letters R, A, C, I used in cells, and 'R/A' combos are shown; task names such as 'Set the pilot budget' are plain."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black letters on white, blue bold 'A' and 'R/A' on white about 5:1, slate grey column headers on white; no text sits on a coloured fill."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:92ff44a4ddc356508d0fe8ee77941c580e18b7ba6e1a3ba24add5a26939d785b",
+      "checklist": "sha256:c8a89319fa99493d37e673e3659436be298516ea66a315b1b56376208de776b3",
+      "images": {
+        "house": "sha256:2011cdf0d8ee2e61a67004fe9991e5ae046c49ed9c325022d7cb08e1ac74d217"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; a RACI grid with column headers and a key."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows a key line (R, A, C, I) and a grid of letters under Operations, Finance, People and Technology."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No label elements on a graphic: only table text, with bold near-black letters and blue A letters on white."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:fe88cdddc6e62d051d881e9b7c7df85b96e9fcc7f5625ed272ac187dcbcdf5ca",
+      "freshHash": "sha256:2011cdf0d8ee2e61a67004fe9991e5ae046c49ed9c325022d7cb08e1ac74d217",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

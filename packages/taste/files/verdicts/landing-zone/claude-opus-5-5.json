@@ -1,0 +1,81 @@
+{
+  "block": "landing-zone",
+  "definition": "sha256:75fc8fe3540c882769a47c35df9799903e293550ebfe155bf2164360f1622e1e",
+  "checklist": "sha256:3d71cf33467b80773dc7ab077e1866c4968f36dc76ef84d9854d6034d7a372f9",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:fd08d18ffc1a5f1f40bcb92f268563bab6ca9f69993db8aae359f5d546511b52"
+  },
+  "answers": {
+    "house": {
+      "landing-zone-resource-hierarchy": {
+        "answer": "yes",
+        "evidence": "Halden Foods organization root branches to Security, Infrastructure and Workloads, whose accounts are typed 'Shared service' or 'Workload'."
+      },
+      "landing-zone-policy-scope": {
+        "answer": "yes",
+        "evidence": "Filled blue badges mark assignment points: 1 at the root, 2 on Security, 3 on Workloads, 4 on the Live shop account."
+      },
+      "landing-zone-inheritance": {
+        "answer": "yes",
+        "evidence": "Guardrail 3 'Region allow-list: eu-west-1, eu-central-1' is assigned at Workloads and reappears as outlined 3 on Live shop and Test shop."
+      },
+      "landing-zone-shared-platform": {
+        "answer": "yes",
+        "evidence": "Log Archive, Audit and Network have solid blue header bars and blue borders marked 'Shared service', unlike grey-headed Live shop and Test shop 'Workload'."
+      },
+      "landing-zone-account-control-strip": {
+        "answer": "yes",
+        "evidence": "Every account carries a row of numbered badges at its foot, e.g. Live shop shows 1 3 4 and Audit shows 1 2."
+      },
+      "landing-zone-key": {
+        "answer": "yes",
+        "evidence": "Key explains the connector ('Parent above child'), filled badge ('Assigned here') and outlined badge ('Inherited from above'); account types are labelled in place."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Account headers use white bold text on strong blue (Log Archive, Audit, Network) or black on light grey (Live shop), both high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each guardrail text sits next to its filled badge inside the node it is assigned to, e.g. '2 Keep AWS CloudTrail on' under Security."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'region allow-list' matches guardrail 3 'Region allow-list'; 'workload accounts' matches the 'Workload' type on Live shop and Test shop."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: an organization tree of grouped account cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The subtitle spells out 'service control policy (SCP)'; region codes like eu-west-1 are AWS names, not invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Guardrail text is near-black on white; the grey 'Shared service' and 'Workload' type text stays readable above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists a connector and two badge styles."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three key entries sit in a free row under the tree, with no frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Assigned vs inherited differ by solid fill versus outline ring as well as colour, and both carry the guardrail number."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Inherited from above' is dark on white."
+      }
+    }
+  }
+}

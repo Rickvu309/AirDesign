@@ -1,0 +1,85 @@
+{
+  "block": "pros-and-cons",
+  "definition": "sha256:2cb355d51bbaad4833f829ff5ff1feb7b0ec466e29a8d65d04905c3c83b4d55f",
+  "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e7d4423e23f6ad320b53026c3c465edf7514f2f02472fc9d36435867f2b962d1"
+  },
+  "answers": {
+    "house": {
+      "pros-and-cons-one-subject": {
+        "answer": "yes",
+        "evidence": "Both lists weigh one subject, named once in the title 'Moving every service to one cloud provider', and items don't repeat it."
+      },
+      "pros-and-cons-subjects-become-rows": {
+        "answer": "yes",
+        "evidence": "Only one subject is weighed, so a single pair of lists (Advantages and Disadvantages) is the right layout."
+      },
+      "pros-and-cons-both-sides-present": {
+        "answer": "yes",
+        "evidence": "Advantages lists four items and Disadvantages lists three; neither is blank."
+      },
+      "pros-and-cons-sides-named": {
+        "answer": "yes",
+        "evidence": "Each panel has its own grey header band: 'Advantages' and 'Disadvantages'."
+      },
+      "pros-and-cons-mark-pair": {
+        "answer": "n/a",
+        "evidence": "Sides are carried by headings; items all use identical round bullets rather than plus and minus marks."
+      },
+      "pros-and-cons-not-colour-alone": {
+        "answer": "yes",
+        "evidence": "Both panels share the same grey header and black text; sides differ by words Advantages and Disadvantages and by position."
+      },
+      "pros-and-cons-parallel-headings": {
+        "answer": "yes",
+        "evidence": "'Advantages' and 'Disadvantages' are a matched opposite pair."
+      },
+      "pros-and-cons-for-first": {
+        "answer": "yes",
+        "evidence": "Advantages is the left panel and Disadvantages the right."
+      },
+      "pros-and-cons-items-carry-the-point": {
+        "answer": "yes",
+        "evidence": "Items state concrete points such as 'A $1.4M cut in yearly hosting cost' and 'Nine months of migration and two release freezes'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings on pale grey bands and white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every bullet is a noun phrase, e.g. 'An 18% volume discount from year two' and 'Two legacy systems to rework first'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: Advantages and Disadvantages hold dot-bulleted points such as 'Fewer platform skills to hire', not a ranked sequence."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Both lists are unordered and use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list is introduced by its panel heading, with a title above both."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets stop on their final word, e.g. 'Two legacy systems to rework first' and 'A $1.4M cut in yearly hosting cost'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icon-led list: every point in both panels carries the same small round bullet dot."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white in both panels."
+      }
+    }
+  }
+}

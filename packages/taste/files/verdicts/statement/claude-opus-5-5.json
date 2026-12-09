@@ -1,0 +1,71 @@
+{
+  "block": "statement",
+  "definition": "sha256:d23c0e4d347410d5b4be9965246ddea4cf91d25105f2adb5484488d19424bcf0",
+  "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:480e2c08bf21696e9c433298d2e530ec2519243645a02c7e40c74521f755af31"
+  },
+  "answers": {
+    "house": {
+      "statement-one-idea": {
+        "answer": "yes",
+        "evidence": "Only the funding statement with a small kicker and one grey support line; no list, chart or table."
+      },
+      "statement-declarative": {
+        "answer": "yes",
+        "evidence": "Single declarative sentence: 'We need $14M to open 40 stores in Benelux by the end of Q3 2027'."
+      },
+      "statement-glance": {
+        "answer": "yes",
+        "evidence": "One plain 15-word sentence with a clear amount, use and deadline."
+      },
+      "statement-set-apart": {
+        "answer": "yes",
+        "evidence": "The statement is the largest text by far, with ample empty white space below and to the right."
+      },
+      "statement-lead": {
+        "answer": "yes",
+        "evidence": "Short lead 'THE ASK' sits above in small bold blue capitals, set apart by colour, case and size."
+      },
+      "statement-support-below": {
+        "answer": "yes",
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly beneath in smaller grey type."
+      },
+      "statement-left-aligned": {
+        "answer": "yes",
+        "evidence": "Lead, both statement lines and support line share one left edge."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy statement on white is high contrast; the bold blue 'THE ASK' lead is a saturated blue that reads clearly on white."
+      },
+      "statement-legible-weight": {
+        "answer": "no",
+        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is large and simple sans, but in a regular, fairly thin weight rather than heavy type, unlike the bold blue 'THE ASK' kicker above it."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:d23c0e4d347410d5b4be9965246ddea4cf91d25105f2adb5484488d19424bcf0",
+      "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
+      "images": {
+        "house": "sha256:480e2c08bf21696e9c433298d2e530ec2519243645a02c7e40c74521f755af31"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "statement-legible-weight": {
+            "answer": "no",
+            "evidence": "The statement is large but set in a light/regular weight with thin strokes, not a heavy weight."
+          }
+        }
+      }
+    }
+  ]
+}

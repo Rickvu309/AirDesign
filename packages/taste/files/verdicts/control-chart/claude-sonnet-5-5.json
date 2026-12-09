@@ -1,0 +1,111 @@
+{
+  "block": "control-chart",
+  "definition": "sha256:b7235f306a7144d129967926b0dd109d1e708232d55ffdd2a500a965a64f9ee6",
+  "checklist": "sha256:45253a55aa6eb839083fdc6c03db9bba174478d67e35d0576e10e798e515dec2",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:cd9d1f48dd90ce78028a825a740f3282b757ed0bfff24a2b724854f06e350210"
+  },
+  "answers": {
+    "house": {
+      "control-chart-time": {
+        "answer": "yes",
+        "evidence": "Twelve points run in week order W1 to W12 along the x axis against a named measure, weekly median check-in wait in minutes."
+      },
+      "control-chart-centre": {
+        "answer": "yes",
+        "evidence": "A dotted centre line and solid upper and lower control limit lines are drawn and named at the right: 'Upper control limit', 'Centre line', 'Lower control limit'."
+      },
+      "control-chart-limits": {
+        "answer": "n/a",
+        "evidence": "Only one pair of 3 sigma control limits is drawn; no separate warning limits appear."
+      },
+      "control-chart-signal": {
+        "answer": "yes",
+        "evidence": "The W4 point is a larger red dot above the upper limit with the callout 'W4: 45 min, above limit', and the note says large dots are outside limits."
+      },
+      "control-chart-method": {
+        "answer": "yes",
+        "evidence": "A vertical divider between W7 and W8 marks the new desk, with separate centre and limit segments before (limits near 39 and 19) and after (near 33 and 15), and a note 'New check-in desk opened in W8'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Limit lines are named at the right end, W4 has its own callout, and weeks W1 to W12 label the x axis."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Control limit' and 'Centre line' match the title's 'control limit' and the note's 'Individuals chart with 3 sigma limits'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Week labels, axis numbers and line names are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category names; the x labels are W1 to W12."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; a line chart with week labels under the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Limit names and the W4 callout are near-black on white; grey week labels are dark enough on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold 'W4: 45 min, above limit' and the axis numbers are dark on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'One wait-time spike exceeded the control limit'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Only W4, at 45 minutes, lies above the upper limit, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Weekly median check-in wait (min), Riverside clinic, Aug-Oct 2026' gives measure, unit, place and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'One wait-time spike exceeded the control limit' on white is about 17:1; the grey clinic subtitle is about 6:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, Riverside clinic weekly check-in waits, August-October 2026 (illustrative)' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey clinic source line under the sigma-limits note is about 6:1 on white."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Labels are spelled out in full (Upper control limit, Centre line, Lower control limit); the only short forms are W1 to W12 on the axis, which the subtitle 'Weekly median' and the note 'opened in W8' make clear, and 'min' for minutes. No invented abbreviation."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:b7235f306a7144d129967926b0dd109d1e708232d55ffdd2a500a965a64f9ee6",
+      "checklist": "sha256:45253a55aa6eb839083fdc6c03db9bba174478d67e35d0576e10e798e515dec2",
+      "images": {
+        "house": "sha256:cd9d1f48dd90ce78028a825a740f3282b757ed0bfff24a2b724854f06e350210"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only W1 to W12 for weeks, set up by the subtitle's 'Weekly', and the note spells out 'Individuals chart with 3 sigma limits'; no invented abbreviations."
+          }
+        }
+      }
+    }
+  ]
+}

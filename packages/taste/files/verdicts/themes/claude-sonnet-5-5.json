@@ -1,0 +1,73 @@
+{
+  "block": "themes",
+  "definition": "sha256:24a92e72bf56c103a137ea91922aed3bdd57fcbc1b98f38d0b856744659cd10e",
+  "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:8978fe15aec4f646f3d62494e118a9a96118710a041c42b086113c8632312d7a"
+  },
+  "answers": {
+    "house": {
+      "th-finding": {
+        "answer": "yes",
+        "evidence": "Themes are findings, e.g. 'Managers need the rota two weeks ahead'."
+      },
+      "th-quote": {
+        "answer": "yes",
+        "evidence": "Each theme has a quote on the right, such as 'Nobody uses the app to swap...'."
+      },
+      "th-attributed": {
+        "answer": "yes",
+        "evidence": "Quotes credited to 'Store manager, Lyon', 'Lille' and 'Nantes', and counts say 12, 9 and 7 of 18 managers."
+      },
+      "th-quote-brief": {
+        "answer": "yes",
+        "evidence": "Each quote runs 22 to 29 words."
+      },
+      "th-quote-set-apart": {
+        "answer": "yes",
+        "evidence": "Quotes sit in their own column with curly quotation marks and a grey vertical rule."
+      },
+      "th-same-shape": {
+        "answer": "yes",
+        "evidence": "Three rows share a theme and count on the left and a quote and attribution on the right."
+      },
+      "th-supported": {
+        "answer": "yes",
+        "evidence": "Counts '12 of 18 managers', '9 of 18 managers', '7 of 18 managers' show several people raised each."
+      },
+      "tag-short": {
+        "answer": "n/a",
+        "evidence": "No tags; counts like '12 of 18 managers' are plain grey text under each theme."
+      },
+      "tag-one-line": {
+        "answer": "n/a",
+        "evidence": "No tags: the counts '12 of 18 managers' and '9 of 18 managers' are plain grey text lines under each theme, not pills."
+      },
+      "tag-status-phrase": {
+        "answer": "n/a",
+        "evidence": "No status tags: under 'Staff swap shifts by text, outside the app' sits only the grey caption '9 of 18 managers'."
+      },
+      "tag-visible-meaning": {
+        "answer": "n/a",
+        "evidence": "No tags: the themes have no filled pills, only grey captions such as '7 of 18 managers'."
+      },
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag; each theme has a different count line."
+      },
+      "tag-contrast": {
+        "answer": "n/a",
+        "evidence": "No tags: the only small text is grey counts and attributions like 'Store manager, Lille', with no filled label."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black theme headings on white; grey counts about 5:1."
+      }
+    }
+  }
+}

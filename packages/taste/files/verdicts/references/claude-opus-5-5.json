@@ -1,0 +1,99 @@
+{
+  "block": "references",
+  "definition": "sha256:535f259759ed2195a6593d22cff0731104fc9e09ca509ad4fe8200315f9d8d1a",
+  "checklist": "sha256:ab27c0c9e9734d1df95294bdd451609607dc7f656efdb890e656e5d6dc4328e6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5662c340365c427cc739f86eeea87028f87aba47154dd4266e81fd76e2e4489d"
+  },
+  "answers": {
+    "house": {
+      "references-01": {
+        "answer": "yes",
+        "evidence": "Entries run consecutively 1. to 7. (Knuth 1984 through Hoare 1971); no in-text citations are visible to check order against."
+      },
+      "references-02": {
+        "answer": "n/a",
+        "evidence": "No citations on the slide: it shows only the 'References' heading and the seven numbered entries."
+      },
+      "references-03": {
+        "answer": "yes",
+        "evidence": "Each entry gives author, title, journal, year, volume(issue) and pages, e.g. 'Tukey JW. The future of data analysis. Ann Math Stat. 1962;33(1):1-67.'"
+      },
+      "references-04": {
+        "answer": "yes",
+        "evidence": "All seven are journal articles in one Vancouver order: Author. Title. Journal abbrev. Year;Vol(Issue):Pages."
+      },
+      "references-05": {
+        "answer": "yes",
+        "evidence": "Each entry starts at a grey number with its second line indented under the title, and a gap separates entries."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: a plain numbered reference list under the heading 'References'."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide lists seven two-line journal citations, Knuth 1984 to Hoare 1971, under a small 'References' heading."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: seven two-line citation entries."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: dark citation text with grey numerals 1. to 7. fills the left third of a white slide."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Every entry uses the same citation structure of author, title, then journal locator line."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "Not a bulleted unordered list: entries are keyed with citation numbers 1. to 7."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Small bold heading 'References' introduces the list."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: entries are numbered citations ending in page ranges with a full stop, as Vancouver style requires."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: each entry has a grey numeral key only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy citation text on white; grey numerals are mid grey and legible."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the grey numbers 1. to 7. are Vancouver citation keys, and the entries run 1984, 1962, 1962, 2001, 1988, 1977, 1971 with no ranking or sequence."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:535f259759ed2195a6593d22cff0731104fc9e09ca509ad4fe8200315f9d8d1a",
+      "checklist": "sha256:ab27c0c9e9734d1df95294bdd451609607dc7f656efdb890e656e5d6dc4328e6",
+      "images": {
+        "house": "sha256:5662c340365c427cc739f86eeea87028f87aba47154dd4266e81fd76e2e4489d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: the grey numbers 1. to 7. act as Vancouver citation keys identifying each work, e.g. 5. Harel D."
+          }
+        }
+      }
+    }
+  ]
+}

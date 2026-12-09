@@ -1,0 +1,45 @@
+{
+  "block": "screenshot",
+  "definition": "sha256:cdd9c54ad05a3a72bbe1d7cb63741b14b8611efa0b0dff5c183b4cb07793253f",
+  "checklist": "sha256:3a3752b9a684d9e817f64a6ab80da6db84719bc09ea131d15a3243b56d3bf346",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:9473325b1b57da1917e5eb39ec738294ecb2a448d134e25c06dd40b885d74bb1"
+  },
+  "answers": {
+    "house": {
+      "screenshot-cropped": {
+        "answer": "yes",
+        "evidence": "The capture is cropped to one slide card in the editor (slide number 2, the agent status bar and the chart slide), not the whole app window."
+      },
+      "screenshot-legible": {
+        "answer": "yes",
+        "evidence": "The words the point depends on, \"Agent at work\" and \"Planning agent is editing slide 3\", are large and easy to read at the top of the capture."
+      },
+      "screenshot-introduced": {
+        "answer": "yes",
+        "evidence": "The caption below says what the screen shows: \"While you review slide 2, the editor shows that an agent is changing slide 3.\""
+      },
+      "screenshot-private-data": {
+        "answer": "yes",
+        "evidence": "The screen shows only a company revenue chart by market and an agent status, with no personal data and nothing blurred."
+      },
+      "screenshot-straight-on": {
+        "answer": "yes",
+        "evidence": "The capture is a flat, front-on rectangle with no tilt, perspective or device frame."
+      },
+      "screenshot-few-callouts": {
+        "answer": "yes",
+        "evidence": "There is one callout, the short \"Agent at work\" in white on a solid blue box, linked by a leader to its status text."
+      },
+      "screenshot-one-style": {
+        "answer": "yes",
+        "evidence": "Only one screen is shown, a single editor slide card, so there is one look and one scale."
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "block": "picture-with-caption",
+  "definition": "sha256:4bc5fc56cf366d88f4cc091985baf3ec8e440a0499f4778c9d2fb4cdcda37880",
+  "checklist": "sha256:352da12e4906f1630ce14d5c76b7431a999eb901058654981ef44eb6f0b89125",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:bd0dac2d678e9eca11d1f33fcebc014785a687f664b94babb2e5fec53d1d2d0d"
+  },
+  "answers": {
+    "house": {
+      "picture-caption-evidence": {
+        "answer": "yes",
+        "evidence": "The photo shows the CMA CGM-branded ship under lit cranes against a dusk sky, which is exactly what the header and caption name."
+      },
+      "picture-caption-sentence": {
+        "answer": "yes",
+        "evidence": "The caption is a full sentence: \"The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.\""
+      },
+      "picture-caption-outside": {
+        "answer": "yes",
+        "evidence": "The caption is grey text under the photo's bottom edge, on white, not laid over the image."
+      },
+      "picture-caption-sharp": {
+        "answer": "yes",
+        "evidence": "The crane girders, stacked containers and the \"CMA CGM\" hull lettering are distinct at the drawn width, with no pixelation."
+      },
+      "picture-caption-credit": {
+        "answer": "yes",
+        "evidence": "The second caption line gives the credit: \"Photo: Alf van Beem, Wikimedia Commons, CC0.\""
+      },
+      "picture-caption-short": {
+        "answer": "yes",
+        "evidence": "The caption runs two lines: the descriptive sentence and the photo credit."
+      },
+      "picture-caption-no-text-image": {
+        "answer": "yes",
+        "evidence": "The header and caption are live text; the only words in the photo are the ship's hull markings, which the reader doesn't need to read."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header \"The CMA CGM Tosca at dusk\" is near-black on white."
+      }
+    }
+  }
+}

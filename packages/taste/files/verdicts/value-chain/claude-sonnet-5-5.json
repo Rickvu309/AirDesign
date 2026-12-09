@@ -1,0 +1,107 @@
+{
+  "block": "value-chain",
+  "definition": "sha256:dd3e735038d09ea3ab6db6ee3315e0977014a1fc6ddb70aeceb353875bb704dc",
+  "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:1225b3f6821ea2cda250aa064df63b0f9abcc83dbb428ace91dc47ccf2fda81a"
+  },
+  "answers": {
+    "house": {
+      "vc-input-to-end-user": {
+        "answer": "yes",
+        "evidence": "Chevrons read left to right 1 Growing, 2 Exporting, 3 Roasting, 4 Retailing, ending with the end consumer's cup."
+      },
+      "vc-stage-count": {
+        "answer": "yes",
+        "evidence": "Four stages are shown."
+      },
+      "vc-one-row": {
+        "answer": "yes",
+        "evidence": "All four chevrons sit in one row at the same height and each nests into the next."
+      },
+      "vc-detail-under-stage": {
+        "answer": "yes",
+        "evidence": "Each chevron has its '% of the price' headline and bullets directly below within its own column, e.g. 'Traders sell via brokers' under Exporting."
+      },
+      "vc-cross-cutting-apart": {
+        "answer": "yes",
+        "evidence": "A grey band spanning the full width above the chevrons reads 'Across every stage: fair-trade certification and bean tracing'."
+      },
+      "vc-values-where-the-point": {
+        "answer": "yes",
+        "evidence": "Each stage has a bold share label: 10%, 6%, 24% and 60% of the price."
+      },
+      "vc-parallel-names": {
+        "answer": "yes",
+        "evidence": "Stage names are all gerunds: Growing, Exporting, Roasting, Retailing."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each '% of the price' label is directly under its own chevron, so it names that stage's share."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Value labels use the plain phrase 'of the price' consistently, and bullets use stage words such as roast and brew."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: chevrons with text columns beneath."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "White 'Retailing' on strong blue and dark text on pale blue chevrons are legible."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets are subject-verb-object lines in each stage: 'Smallholders grow on family farms' and 'Estates grow on larger farms', 'Traders sell via brokers' and 'Co-ops sell direct to roasters'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items inside each stage have no priority or sequence and use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet group is introduced by a bold lead line such as '60% of the price' under its chevron."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as 'Cafés brew and serve each cup' and 'Specialists roast single origins' stop at the last word of the line, with no closing mark."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: plain round bullet dots only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Eight bullets under the chevrons are drawn in dark navy over the white page, including the wrapped line 'Commercial roasters blend at scale'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The chevrons are numbered '1 Growing', '2 Exporting', '3 Roasting', '4 Retailing' left to right, showing the sequence order of the chain."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:dd3e735038d09ea3ab6db6ee3315e0977014a1fc6ddb70aeceb353875bb704dc",
+      "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
+      "images": {
+        "house": "sha256:1225b3f6821ea2cda250aa064df63b0f9abcc83dbb428ace91dc47ccf2fda81a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: the bullets under each chevron, like 'Traders sell via brokers' and 'Co-ops sell direct to roasters', have round dots, and numerals 1 to 4 appear only inside the chevron headings."
+          }
+        }
+      }
+    }
+  ]
+}

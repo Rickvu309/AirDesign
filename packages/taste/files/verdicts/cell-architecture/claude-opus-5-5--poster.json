@@ -1,0 +1,96 @@
+{
+  "block": "cell-architecture",
+  "variant": "poster",
+  "definition": "sha256:a2f8d90ce1336943b792bbc42b044e28bdf86cc0d80209a12dd93cdcffe869bb",
+  "checklist": "sha256:e90caae0b73b6a05068b1968dbd96147096f703f68c68ea2c026743904236aae",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:849005e1eaa7b7fe122663244ec33bc2c777de35523c14ca080804f8dd1a6132"
+  },
+  "answers": {
+    "house": {
+      "cell-architecture-assignment": {
+        "answer": "yes",
+        "evidence": "Route 53 'Key: customer name' feeds three cells labelled Names A–H, I–Q and R–Z."
+      },
+      "cell-architecture-replica": {
+        "answer": "yes",
+        "evidence": "Each of the three named cells contains Orders API, Order workers and its own Orders table."
+      },
+      "cell-architecture-shared-routing": {
+        "answer": "yes",
+        "evidence": "The CELL ROUTER card sits left of and outside all three cell outlines."
+      },
+      "cell-architecture-failure": {
+        "answer": "yes",
+        "evidence": "Cell 2's three cards are blue-shaded and the header reads 'Names I–Q · failed: database down, 33% of customers'."
+      },
+      "cell-architecture-unaffected": {
+        "answer": "yes",
+        "evidence": "HTTPS routes to Cell 1 (A–H) and Cell 3 (R–Z) reach unshaded stacks."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "HTTPS, Events and SQL labels sit above the specific arrows they name."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title's 'a third of customers' matches the cell label '33% of customers'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: three cell rows of cards."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Only standard HTTPS and SQL appear; none invented."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels on white and pale grey."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: a single-entry shading key."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "Key sits bare at the bottom-left."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Swatch shows the blue outline the failed cards carry, and the cell header says 'failed'."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The lone key entry 'Shaded: part of the failed cell' is near-black on white at the far bottom-left of the poster."
+      },
+      "cell-architecture-key": {
+        "answer": "no",
+        "evidence": "Bottom-left key has one swatch, 'Shaded: part of the failed cell', echoing the 'Cell 2 · Names I–Q · failed' header; the dotted borders around three cells and the HTTPS/Events/SQL arrows are not explained."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:a2f8d90ce1336943b792bbc42b044e28bdf86cc0d80209a12dd93cdcffe869bb",
+      "checklist": "sha256:e90caae0b73b6a05068b1968dbd96147096f703f68c68ea2c026743904236aae",
+      "images": {
+        "house": "sha256:849005e1eaa7b7fe122663244ec33bc2c777de35523c14ca080804f8dd1a6132"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cell-architecture-key": {
+            "answer": "no",
+            "evidence": "Key explains only the shaded failed-cell swatch; the arrow lines and dotted cell outlines are left unexplained."
+          }
+        }
+      }
+    }
+  ]
+}

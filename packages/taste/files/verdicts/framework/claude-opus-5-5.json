@@ -1,0 +1,77 @@
+{
+  "block": "framework",
+  "definition": "sha256:c4af73a38e90756b77c27849c6b13a1e817d47db5b85579a7c8aba5a256361bb",
+  "checklist": "sha256:5294f00a80272255c45d424b971f6739e574765422a66ed103ed73d5ea5725f4",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57ea80e25849b791ee5d159914ae97401feb958a92cc50894a27d47af3de04d0"
+  },
+  "answers": {
+    "house": {
+      "framework-named": {
+        "answer": "yes",
+        "evidence": "Title opens with the model name: 'PESTLE: what drives UK heat pump demand to 2028'."
+      },
+      "framework-all-elements": {
+        "answer": "yes",
+        "evidence": "All six PESTLE elements have their own box: Political, Economic, Social, Technological, Legal, Environmental."
+      },
+      "framework-model-order": {
+        "answer": "yes",
+        "evidence": "Boxes read in P-E-S-T-L-E order across two rows: Political, Economic, Social, then Technological, Legal, Environmental."
+      },
+      "framework-one-box-per-element": {
+        "answer": "yes",
+        "evidence": "Six boxes for six elements; no element appears twice and no finding is repeated between boxes."
+      },
+      "framework-applied": {
+        "answer": "yes",
+        "evidence": "Every box states findings for UK heat pumps, e.g. Political 'A £7,500 grant covers each install until 2028', Legal 'New homes must use low-carbon heat'."
+      },
+      "framework-cross-cutting-apart": {
+        "answer": "n/a",
+        "evidence": "No spanning element: PESTLE's six factors are peers, drawn as six equal boxes in a 3×2 grid."
+      },
+      "framework-parallel-content": {
+        "answer": "yes",
+        "evidence": "Every box holds exactly two bulleted factual findings in the same sentence style, so they read across the grid."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white and bold dark box headers on light grey bands exceed 4.5:1."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet is a full declarative clause: 'Installers are booked eight weeks ahead', 'Grid carbon falls each year', 'Most homes keep their radiators'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: the two findings in each PESTLE box are unranked facts shown with round bullets."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "All twelve findings use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet pair is introduced by its element header, e.g. 'Technological' or 'Environmental'."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet closes on its last word, e.g. 'Running costs match gas at 2026 prices', 'Most installs need no planning permission', 'One install saves 2 tonnes of CO2 a year'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every finding uses the same small round bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is dark grey on white inside each box."
+      }
+    }
+  }
+}

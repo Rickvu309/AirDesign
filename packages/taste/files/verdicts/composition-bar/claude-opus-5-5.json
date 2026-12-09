@@ -1,0 +1,129 @@
+{
+  "block": "composition-bar",
+  "definition": "sha256:c59a5defa21467b156a288cad57083bdba06899f2b3d5f72906c037fb2c07e15",
+  "checklist": "sha256:b47ee9ac14a23d48ed1f457751f3f8c94f4937c0c262e5b3ae2ca62fe740fd3d",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:183d97ecfa6abc4e2764cce5d7874ab8903a6ed7c34458e9a8b0b3c5ca3428f3"
+  },
+  "answers": {
+    "house": {
+      "comp-one-total": {
+        "answer": "yes",
+        "evidence": "Checkout, Stocking shelves, Helping customers and Other are exclusive shares of 1.2M staff hours (34+27+21+18=100)."
+      },
+      "comp-full-bar": {
+        "answer": "yes",
+        "evidence": "The bar spans the full width and segment widths track 34%, 27%, 21%, 18% with nothing left out."
+      },
+      "comp-part-count": {
+        "answer": "yes",
+        "evidence": "Exactly four segments."
+      },
+      "comp-order": {
+        "answer": "yes",
+        "evidence": "Segments run largest to smallest (34, 27, 21) with 'Other' last."
+      },
+      "comp-direct-names": {
+        "answer": "yes",
+        "evidence": "Each name is printed directly under its own segment; no key."
+      },
+      "comp-values": {
+        "answer": "yes",
+        "evidence": "Every segment prints its share inside: 34%, 27%, 21%, 18%."
+      },
+      "comp-single": {
+        "answer": "yes",
+        "evidence": "One breakdown: a single bar of staff hours."
+      },
+      "comp-neighbours": {
+        "answer": "yes",
+        "evidence": "Thin white gaps divide each segment, and names sit under each one, so colour is not the only cue."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No outside labels on bars: all four percentages sit inside their segments."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: one full-width horizontal bar split into a blue Checkout segment and three grey segments, values printed inside."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: segments are shares of hours."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: the staff-hours split is a single bar of four filled segments, each with its share inside."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: the four segment shares are 34%, 27%, 21% and 18%, all positive parts of 1.2M hours."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No labels longer than three digits: each segment shows a two-digit share like 27% for Stocking shelves."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold white 34% on bright blue and dark text on the grey segments are readable."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each segment name sits centred beneath that segment, e.g. bold 'Checkout' under the blue 34%."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Checkout' label matches the title 'Checkout takes a third'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Segment names and percentages are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: segment names under the bar are brief, with 'Helping customers' the longest under the 21% grey segment."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: names are centred below segments of one bar."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Segment names are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Checkout takes a third of store staff hours'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Checkout's blue segment reads 34%, about a third, as the title says."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle: Harbor Home, all stores, 2026, share of 1.2M staff hours."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Reporting unit (Harbor Home, all stores), measure (share of 1.2M staff hours) and period 2026 are named."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'Checkout takes a third of store staff hours' is bold near-black on white; the Harbor Home subtitle is dark grey and passes AA."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'AirDesign worked example: Harbor Home store rotas, 2026 (simulated)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The store-rotas source just under the segment names is dark grey on white, over 4.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "block": "queue-workers",
+  "definition": "sha256:e3121daabbd6fb8611a55fd9990b20ed566b5f30f927dad7f1f5543d48948431",
+  "checklist": "sha256:eb86fbe36f773928809242045b449199e60a1c46c88e3e320533aec8ab5eebf7",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5dd5cea048463a2213198de87e5db107c13a25ed8f0adccdbf4173509a661540"
+  },
+  "answers": {
+    "house": {
+      "queue-workers-one-work-queue": {
+        "answer": "yes",
+        "evidence": "A single 'invoice-jobs' Service Bus queue in the dashed 'Work queue' stage feeds a dashed 'Workers' group holding Worker 1 and Worker 2."
+      },
+      "queue-workers-one-message": {
+        "answer": "yes",
+        "evidence": "Two separate arrows from invoice-jobs, each labelled 'One job HTTPS', go to Worker 1 and Worker 2, showing each delivery goes to a single worker."
+      },
+      "queue-workers-retry-same-queue": {
+        "answer": "yes",
+        "evidence": "A bottom return line labelled 'Failed job visible again after 30 s HTTPS' runs from the Workers group back up into the invoice-jobs queue."
+      },
+      "queue-workers-dead-letter": {
+        "answer": "yes",
+        "evidence": "A separate 'Dead letter' stage holds 'invoice-dead-letter', reached by an arrow labelled 'Failed on 5th receive HTTPS'; the title repeats 'dead letter on 5th receive'."
+      },
+      "queue-workers-failure-branches": {
+        "answer": "yes",
+        "evidence": "Three arrow groups are distinguished by their text: 'One job' for delivery, 'Failed job visible again after 30 s' for retry, and 'Failed on 5th receive' for the dead-letter exit."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node shows a bold name: invoice-jobs, Worker 1, Worker 2, invoice-dead-letter, with a small type line above each."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy and near-black text on pale grey node cards is well above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label sits on its own arrow line, e.g. 'Failed on 5th receive' on the line to the dead-letter queue, so the connection it names is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels reuse the title's plain words 'visible again after 30 s' and 'dead letter on 5th receive', and the stage names Work queue, Workers, Dead letter."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a box-and-arrow queue diagram."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The labels spell out 'Failed job visible again after 30 s' and 'Failed on 5th receive'; HTTPS is the only protocol short form and Service Bus and App Service are product names."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark label text on the white background of the connectors has strong contrast."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key at bottom left only shows a dashed Stage box and a 'Job moves protocol' arrow."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key row at the bottom left sits directly on the white page with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries are a dashed-outline swatch for Stage and a drawn arrow for links, matching the dashed stage frames and arrows in shape, not just colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Stage' and 'Job moves protocol' is dark on white."
+      }
+    }
+  }
+}

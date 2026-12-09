@@ -1,0 +1,85 @@
+{
+  "block": "table",
+  "definition": "sha256:f599b997cf75ea5fe315d7ace7cc4b9274256a0b1f1f6c0555c954ac14c05728",
+  "checklist": "sha256:400e60b319620918c0ce54b0625a2299f20517409d83cdeb6c5b07ee4cdfa7ba",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c443bfc692b3406a1e605d000171ff336e7805d182db10b6e556ad2646a4df20"
+  },
+  "answers": {
+    "house": {
+      "table-exact": {
+        "answer": "yes",
+        "evidence": "The table gives exact revenue, share and growth figures for six segments plus a total."
+      },
+      "table-compare-down": {
+        "answer": "yes",
+        "evidence": "Segments run down the rows, so each measure (e.g. revenue 18.6, 14.9, 7.9...) is compared down a column."
+      },
+      "table-order": {
+        "answer": "yes",
+        "evidence": "Rows are ranked by FY26 revenue, from Enterprise 18.6 down to Online 2.6."
+      },
+      "table-totals": {
+        "answer": "yes",
+        "evidence": "The bold Total row (49.9, 100, 13) sits after the detail rows below a heavy rule."
+      },
+      "table-no-vertical-rules": {
+        "answer": "yes",
+        "evidence": "Columns are separated by white space only; only horizontal rules are drawn."
+      },
+      "table-equal-widths": {
+        "answer": "yes",
+        "evidence": "The three numeric columns (revenue, share, growth) are evenly spaced with equal widths, right-aligned."
+      },
+      "table-units": {
+        "answer": "yes",
+        "evidence": "Headers state units: 'FY26 revenue, $M', 'Share, %', 'Growth, %'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title and dark grey column headers on white exceed 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bold segment names (Enterprise, Mid-market, Partners...) head each row."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The row label 'Enterprise' and header 'FY26 revenue' match the title 'Enterprise accounts for 37% of FY26 revenue'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a numeric table with segment rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black segment names on white are well above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin rules and padding, with no blank spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Cell numbers like 14.9 and -6 are near-black on white."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "All values, including the bold totals 49.9 and 100, are dark on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign worked example: FY26 revenue and growth by segment (simulated)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source line on white exceeds 4.5:1."
+      }
+    }
+  }
+}

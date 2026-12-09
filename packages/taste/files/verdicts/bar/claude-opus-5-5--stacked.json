@@ -1,0 +1,142 @@
+{
+  "block": "bar",
+  "variant": "stacked",
+  "definition": "sha256:7b6a6e6ee136eaea7adc38f2984c9d92c3541b3db89e3b2126ed8c3c5cb1cbe2",
+  "checklist": "sha256:b52b451b7ceb092954cdd21e62f6218983fb0420fe6438b0346783e63b1ab4a8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:835e81afef018ad5c9324c1f1d9d8f1d274e049e7358ec8da6c3562a8cd45514"
+  },
+  "answers": {
+    "house": {
+      "bar-category-order": {
+        "answer": "yes",
+        "evidence": "Rows follow the natural order First class, Second class, Third class, then Crew."
+      },
+      "bar-flat-marks": {
+        "answer": "yes",
+        "evidence": "Flat navy Died and light-blue Survived segments with visible right ends, no 3D or shadow."
+      },
+      "bar-focus": {
+        "answer": "n/a",
+        "evidence": "No bar singled out by colour: every row uses the same navy Died and light-blue Survived segments."
+      },
+      "bar-grouped-comparison": {
+        "answer": "n/a",
+        "evidence": "No grouped bars: one stacked bar per class/crew row."
+      },
+      "bar-stack-meaning": {
+        "answer": "yes",
+        "evidence": "Died + Survived make each row's total, e.g. Crew 673 + 212 = 885 printed at the end."
+      },
+      "bar-stack-shared-edge": {
+        "answer": "yes",
+        "evidence": "Died, the component the title compares, sits on the common left baseline in every row."
+      },
+      "bar-stack-normalised-extent": {
+        "answer": "n/a",
+        "evidence": "Not a 100% stack: bars show counts with totals 325, 285, 706, 885 of differing length."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names sit beside their bars and 'Died'/'Survived' names sit beneath the matching Crew segments."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Crew' and 'Died' match the title 'More crew members died'; class names match subtitle 'ticket class'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row names, segment values and Died/Survived keys are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: row labels are two words at most ('Second class', 'Third class') beside the navy Died and light-blue Survived count stacks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "First class, Second class, Third class and Crew are right-aligned to one edge by the axis."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Row names are mid-dark grey on white and Died/Survived black on white, above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "yes",
+        "evidence": "Positive totals 325, 285, 706, 885 are printed just right of each bar end."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: four horizontal Titanic stacks, with row totals 325, 285, 706 and 885 printed to the right of each bar."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: segments are counts of people."
+      },
+      "value-label-selective-line": {
+        "answer": "n/a",
+        "evidence": "Not a line chart: stacked horizontal bars of passenger counts."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: counts from 118 to 885."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label longer than three digits: the biggest figure is the Crew total 885, and segment counts like 673 and 528 are whole people."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "White numbers on navy segments and dark numbers on light-blue segments both read clearly."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'More crew members died than passengers in any single class'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title says more crew died than any class, shown by Crew Died 673 vs Third class 528."
+      },
+      "header-length": {
+        "answer": "yes",
+        "evidence": "Headline has 10 words."
+      },
+      "header-front-loaded": {
+        "answer": "yes",
+        "evidence": "Opens with 'More crew members died', the key finding first."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives measure (people by class and survival outcome), coverage (aboard the Titanic) and period (April 1912)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Header names the unit (Titanic aboard), measure (people, counts by survival outcome) and period April 1912."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "'More crew members died than passengers in any single class' is bold near-black on white; the Titanic subtitle below is a readable dark grey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+      },
+      "source-line-below": {
+        "answer": "yes",
+        "evidence": "Source line sits directly under the Died/Survived labels at the chart foot."
+      },
+      "source-line-left-aligned": {
+        "answer": "yes",
+        "evidence": "The 'Source: British Board of Trade inquiry' line is flush left at x=120, lining up with the 'More crew members died' title, not centred under the stacks."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The Board of Trade source line under the Died/Survived labels is medium-dark grey on white, legible at above 4.5:1."
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "block": "roadmap",
+  "definition": "sha256:3fd0d2f5fcedfa9084c25750d67c63d404ae75f57549ac706738dc1390374090",
+  "checklist": "sha256:a95ec22b031f03ae3d118b8b9e64e81f66fa3587fa284931a05609abc756c963",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:437ca0400fb3dedefbe6b8ac7693e7cd1c116217ac9a269f85bc88078996dcd5"
+  },
+  "answers": {
+    "house": {
+      "roadmap-common-time": {
+        "answer": "yes",
+        "evidence": "One header row Q1 2027 through Q2 2028 serves all lanes, with faint vertical quarter boundaries running down the rows."
+      },
+      "roadmap-workstream-membership": {
+        "answer": "yes",
+        "evidence": "Bold right-aligned workstream names (Open new markets, Grow online sales, Cut delivery times, Lower store costs) align with their bars on shaded bands."
+      },
+      "roadmap-parallel-work": {
+        "answer": "yes",
+        "evidence": "Overlapping bars sit in separate subrows, e.g. 'Click and collect' under 'Rebuild the app' and 'Loyalty programme', and 'Self-checkout' under 'Energy retrofit'."
+      },
+      "roadmap-milestone-timing": {
+        "answer": "yes",
+        "evidence": "A Milestones row has dark dots for Pilot review, Board decides on Germany and First German store, placed at the end of the matching quarters and distinct from the bars."
+      },
+      "roadmap-period-grouping": {
+        "answer": "n/a",
+        "evidence": "Only one header row of quarters (Q1 2027, Q2, Q3, Q4, Q1 2028, Q2); no broader period row sits above it."
+      },
+      "roadmap-strategic-ux-scope": {
+        "answer": "n/a",
+        "evidence": "Not a UX roadmap; the themes are business workstreams such as Open new markets and Cut delivery times."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Bar names sit inside each bar and milestone names sit directly below their dots, so each label is tied to its mark."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use plain words like 'Open in Benelux' and 'Pilot review', matching the wording on the other slides."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The workstream labels are right-aligned and share one right edge at about x=456 beside the bars."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black labels on pale blue bars and on light grey bands, well above 4.5:1."
+      }
+    }
+  }
+}

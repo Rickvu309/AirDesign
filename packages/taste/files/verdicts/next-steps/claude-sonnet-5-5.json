@@ -1,0 +1,128 @@
+{
+  "block": "next-steps",
+  "definition": "sha256:4676fdd75a9a8a69be48f84959eeafb7ea44ac3c4ce0e93bde94310e6d782de5",
+  "checklist": "sha256:a9bb17ff72503c5b0420a521195ebe86bf033d64c3376f29bd0cc8dd9c648ea0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87"
+  },
+  "answers": {
+    "house": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "Steps start with verbs: Sign, Size, Price, Bring, Appoint."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Five numbered steps, within 3 to 7."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Steps 1–4 give owner and date (Jonas 15 Jan 2027, Ana 29 Jan 2027, Lea 12 Feb 2027, Ana 26 Feb 2027) and step 5 says 'Owner to be agreed' with 12 Mar 2027."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "Steps are concrete start-up actions such as signing agencies and pricing leases, not restated recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, one bullet 'Use the Nordic pilot's basket data'."
+      },
+      "next-steps-groups": {
+        "answer": "n/a",
+        "evidence": "Owners are individuals (Jonas, Ana, Lea) rather than separate organisations, and the steps form one ungrouped list."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: steps are dark numbered circles followed by text, with owner and date columns."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five steps are imperative verb + object phrases, e.g. 'Price the first ten store leases'."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "Steps carry dark numbered circles 1 to 5 showing the order."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headline 'Five steps set up the Benelux launch by March' introduces the list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The sub-point bullet 'Use the Nordic pilot's basket data' closes on its final noun."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons that vary; only identical dark numbered circles 1–5 and one plain bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black step text on white; grey dates and sub-bullet remain well above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark navy headline 'Five steps set up the Benelux launch by March' on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Numbered dark circles 1–5 sit beside each step, with the owner (Jonas, Ana, Lea, Ana, 'Owner to be agreed') and due date at the right on the same row; the indented bullet belongs under step 2."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline 'Five steps set up the Benelux launch by March' matches five numbered steps about Benelux and last date 12 Mar 2027; step 4 'Bring the launch plan to the board' echoes 'launch'."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text on white, white numerals on solid dark navy circles, and grey dates on white that are a dark slate above 4.5:1; the grey sub-bullet text is similar."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The main steps are numbered 1–5 because they run in date order, while the one unordered sub-point under step 2 ('Use the Nordic pilot's basket data') uses a plain bullet."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:4676fdd75a9a8a69be48f84959eeafb7ea44ac3c4ce0e93bde94310e6d782de5",
+      "checklist": "sha256:a9bb17ff72503c5b0420a521195ebe86bf033d64c3376f29bd0cc8dd9c648ea0",
+      "images": {
+        "house": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; a numbered list with owner and date text in columns."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on marks: the slide shows five numbered steps with an owner name and a date at the right of each."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No separate label elements; list text contrast covered under list rule."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is sequential with numbered circles, so it is not an unordered list; only the one sub-point uses a bullet."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:29bba9d8fbeb1cc4ea4c73b19f03951c5c213a46f17ca9ec7e314f7b1bdca567",
+      "freshHash": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 8
+    }
+  }
+}

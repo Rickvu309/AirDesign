@@ -1,0 +1,103 @@
+{
+  "block": "goals-and-measures",
+  "definition": "sha256:c150f4cfcc4ce1176fd43ad98c49bc8645ac87757f5f17840397a3539c5c7570",
+  "checklist": "sha256:f5ded39057ca131e696b4834cff34ffa2a150781541b0cbaedcf919ae09fffbf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ec39692a45fd93262da0ea278e13dc64ed918b3d5b8f8423fd77c7ee768a328d"
+  },
+  "answers": {
+    "house": {
+      "goals-and-measures-measure-per-goal": {
+        "answer": "yes",
+        "evidence": "All three goals have measures, and each row shows a Baseline (38%, 4.2, 12%, 6.1, 58%) and a Target 2027."
+      },
+      "goals-and-measures-target-date": {
+        "answer": "yes",
+        "evidence": "The target column header reads 'Target 2027'."
+      },
+      "goals-and-measures-status-words": {
+        "answer": "yes",
+        "evidence": "Status column writes 'On track', 'At risk', 'Behind' beside distinct icons (plus, exclamation, minus), not colour alone."
+      },
+      "goals-and-measures-progress-value": {
+        "answer": "yes",
+        "evidence": "Each blue progress bar has its value printed to the right of the track: 55%, 41%, 22%, 64%, 35%."
+      },
+      "goals-and-measures-wording": {
+        "answer": "yes",
+        "evidence": "Goals are outcomes (Faster delivery, Lower costs, Happier crews) and measures are quantities with units, e.g. 'Orders delivered in two days, %' and 'Crew rating, out of 10'."
+      },
+      "goals-and-measures-count": {
+        "answer": "yes",
+        "evidence": "Three goals, with two measures for Faster delivery and Happier crews and one for Lower costs."
+      },
+      "goals-and-measures-not-kpi": {
+        "answer": "yes",
+        "evidence": "Table pairs each goal with its measures, baseline and 2027 target rather than showing headline numbers or shared-criteria ratings."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark title '3 of 5 measures need attention' and mid-grey column headers on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by hairlines and padding; no empty spacer rows or columns, with the second row of a goal simply leaving the goal cell blank."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black text on white; status words are dark with coloured icons beside them."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "The small progress bars sit in a table column and are named by the row's measure far to their left, not by labels beside the bars."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Percent values beside the bars (55%, 41%, 22%, 64%, 35%) are near-black on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Goal names (Faster delivery, Lower costs, Happier crews) are bold at the left with their measures beside them; each progress bar has a % at its right end and a status icon plus word (On track, At risk, Behind)."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Headline '3 of 5 measures need attention' matches the three non-green rows (two 'At risk', one 'Behind'); the 'Measure', 'Baseline', 'Target 2027' headers use the same plain words in the rows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Navy text on white throughout; status words are dark text next to dark-green, amber and red icons; the grey column headers are a dark slate on white; blue progress bars on a light track."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c150f4cfcc4ce1176fd43ad98c49bc8645ac87757f5f17840397a3539c5c7570",
+      "checklist": "sha256:f5ded39057ca131e696b4834cff34ffa2a150781541b0cbaedcf919ae09fffbf",
+      "images": {
+        "house": "sha256:ec39692a45fd93262da0ea278e13dc64ed918b3d5b8f8423fd77c7ee768a328d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No separate chart labels; a table where column headers and measure names identify each cell."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No separate labels; the table text itself is the only wording."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No label elements on a graphic: the slide shows a Goal/Measure/Baseline/Target 2027 table with small blue progress bars and status words."
+          }
+        }
+      }
+    }
+  ]
+}

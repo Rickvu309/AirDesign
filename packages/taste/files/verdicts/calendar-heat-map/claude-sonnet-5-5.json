@@ -1,0 +1,101 @@
+{
+  "block": "calendar-heat-map",
+  "definition": "sha256:f8403e9acf94df6a15ec5451f1d4419eb84a7b10b792492b556df75e8eb81564",
+  "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:2847017f3248cf989ff76107865550654f5cf4a303e441e5b80fa2d99579a84b"
+  },
+  "answers": {
+    "house": {
+      "calendar-heat-map-dates": {
+        "answer": "yes",
+        "evidence": "Each small square is one day in rows Sun to Sat, with consecutive weeks as columns across 2024 and 2025."
+      },
+      "calendar-heat-map-year": {
+        "answer": "yes",
+        "evidence": "Bold '2024' and '2025' strip labels, plus Jan to Dec month names above each strip, so no counting columns."
+      },
+      "calendar-heat-map-missing": {
+        "answer": "yes",
+        "evidence": "A few days in early May 2024 are white outlined squares, matching the 'No record' key swatch, distinct from the palest blue low end."
+      },
+      "calendar-heat-map-consistent": {
+        "answer": "yes",
+        "evidence": "Both year strips share one 0 to 100 rentals-a-day key, so the same value has the same blue in 2024 and 2025."
+      },
+      "calendar-heat-map-purpose": {
+        "answer": "yes",
+        "evidence": "Title 'Bike rentals peak on summer weekends' asks for a seasonal and weekday pattern, seen as dark Sat and Sun cells in June to August."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Month names sit above their weeks and Sun, Wed, Sat label rows; low and high markers carry arrows with dates."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Key says 'rentals a day', matching the subtitle's 'Daily bike rentals'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Month, weekday, year and key text are all horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No long category names; labels are three-letter months and weekdays."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; this is a grid of day squares with weekday labels at the left."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Month and weekday labels are grey-to-dark text on white, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign simulation: Riverside bike rental counts, 2024-2025' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line below the two year strips, next to the low and high note, is about 6:1 on white."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No series-name legend; the only key is a five-step 0 to 100 colour scale plus a No record swatch, which the squares cannot show themselves."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked categories; the key is a single light-to-dark ramp from 0 to 100."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The ramp and No record swatch sit bottom right with no enclosing box."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key numbers '0' and '100' and 'rentals a day' are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Bike rentals peak on summer weekends'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The darkest squares cluster in the Sat and Sun rows of June to August in both years."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Daily bike rentals, Riverside station, 2024 and 2025' gives measure, place and years."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title 'Bike rentals peak on summer weekends' on white is about 17:1; the grey Riverside station subtitle is about 6:1."
+      }
+    }
+  }
+}

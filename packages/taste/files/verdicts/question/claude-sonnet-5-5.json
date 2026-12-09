@@ -1,0 +1,87 @@
+{
+  "block": "question",
+  "definition": "sha256:5571f1e8a0dcce483c8bbff6d3f1e441ae7f8be20d03f4657e30753cfe4047f5",
+  "checklist": "sha256:0809c25bf0d2b80db10fd0bf86021b6632e86b5f93286161e51f136e877408b5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:dff83214f49bef9367d34fe5dd77d354daf0a71b6709a1847d05d096e9fef19d"
+  },
+  "answers": {
+    "house": {
+      "q-one": {
+        "answer": "yes",
+        "evidence": "One large question, 'What would double our exports by 2030?', plus one smaller grey follow-up line, and no chart or list."
+      },
+      "q-mark": {
+        "answer": "yes",
+        "evidence": "Starts with 'What' and ends with '?'."
+      },
+      "q-dominant": {
+        "answer": "yes",
+        "evidence": "The question is set in far larger type than the follow-up, with a wide white space around it."
+      },
+      "q-glance": {
+        "answer": "yes",
+        "evidence": "Seven words."
+      },
+      "q-open": {
+        "answer": "yes",
+        "evidence": "Opens with 'What', so it cannot be answered yes or no."
+      },
+      "q-plain": {
+        "answer": "yes",
+        "evidence": "Everyday words, with no acronyms or jargon."
+      },
+      "q-follow-up-below": {
+        "answer": "yes",
+        "evidence": "'We asked 40 exporters what stands in their way' sits directly beneath in much smaller grey type."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black question on white and mid-grey follow-up on white at about 6:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide holds only the large question and the grey follow-up line about 40 exporters."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: there is no chart, only the sentence 'What would double our exports by 2030?' and a caption."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is two lines of type on a white field."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the only text is the question and the follow-up caption, neither a chart label."
+      },
+      "q-legible": {
+        "answer": "no",
+        "evidence": "'What would double our exports by 2030?' is large, but set in a light regular-weight face with thin strokes, not heavy type; only the small grey subline is lighter still."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:5571f1e8a0dcce483c8bbff6d3f1e441ae7f8be20d03f4657e30753cfe4047f5",
+      "checklist": "sha256:0809c25bf0d2b80db10fd0bf86021b6632e86b5f93286161e51f136e877408b5",
+      "images": {
+        "house": "sha256:dff83214f49bef9367d34fe5dd77d354daf0a71b6709a1847d05d096e9fef19d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "q-legible": {
+            "answer": "no",
+            "evidence": "The question is large but set in thin light-weight strokes, not heavy type."
+          }
+        }
+      }
+    }
+  ]
+}

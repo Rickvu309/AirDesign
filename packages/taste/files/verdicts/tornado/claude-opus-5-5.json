@@ -1,0 +1,89 @@
+{
+  "block": "tornado",
+  "definition": "sha256:c99e4ed9ee5f1958ebf3fbc0ce0f21d9c59ec8cd4928be3ff0073123772ad889",
+  "checklist": "sha256:a472dadbfb488ee814c2aa69af6f1a0f9a0b206e636ee174ae541c97fbfab043",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57853b3a3c4623f61a3bf7e43896cc92d2ae11baff658d89a1fab04919e76f77"
+  },
+  "answers": {
+    "house": {
+      "tornado-one-at-time": {
+        "answer": "yes",
+        "evidence": "Subtitle says 'one input at 80% or 120% of base', so each row varies a single input."
+      },
+      "tornado-scenarios": {
+        "answer": "yes",
+        "evidence": "Each bar end carries '80%' or '120%', and the top row adds 'Higher input' and 'Lower input', showing the higher input lowers benefit there."
+      },
+      "tornado-baseline": {
+        "answer": "yes",
+        "evidence": "A blue vertical line at 0 is labelled 'Base case: 0' over the £ axis running −500 to 2000."
+      },
+      "tornado-order": {
+        "answer": "yes",
+        "evidence": "Spans fall from about 1,640 for Mean log cancer incidence to about 520, 330, then the two near-zero rows at the bottom."
+      },
+      "tornado-no-confidence": {
+        "answer": "yes",
+        "evidence": "Bars are framed as 80%/120% input changes against a base case, not as confidence or probability intervals."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The 80%/120% end labels and axis numbers are dark on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each 80%/120% label sits at the end of the bar segment it describes, and the row names sit level with their bars."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Higher input 120%' and 'Lower input 80%' reuse the subtitle's '80% or 120% of base' wording."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All row names, end labels and axis ticks are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the five bold input names, from 'Mean age' to 'Lung cancer risk coefficient', each fit on one short line left of the bars."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The five bold input names are right-aligned to a shared edge left of the plot."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black row names on white background."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Title 'Lung cancer incidence drives the largest swing in screening benefit'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Headline names incidence as the biggest swing, matching the long top bar for Mean log cancer incidence."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle gives the measure (net monetary benefit change per person, £) and coverage (UK model); a model sensitivity has no time period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black title on white; grey subtitle is large text."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source names UK National Screening Committee, Cost-effectiveness of LDCT screening for lung cancer, Figure 6."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Source text is dark grey on white."
+      }
+    }
+  }
+}

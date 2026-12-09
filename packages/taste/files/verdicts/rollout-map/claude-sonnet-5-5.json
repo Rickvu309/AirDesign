@@ -1,0 +1,116 @@
+{
+  "block": "rollout-map",
+  "definition": "sha256:9c023e7dd1acd1147c9792a5645b8673e5fc4117013afd0d95a3f54ad0777934",
+  "checklist": "sha256:9bd99f703df32be445bf379748d6e4cf0aea7731f612f50ee208d88eb9f06916",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e7ba5aeebdcc994031c4a465ccb6e77ba3cb6bfc0d8ed4dcdfe99f7876d5305a"
+  },
+  "answers": {
+    "house": {
+      "rollout-map-scope": {
+        "answer": "yes",
+        "evidence": "Title 'London and the South East launch first' and subtitle 'Digital outpatient letters by UK region, 2027' state the place and period."
+      },
+      "rollout-map-phase-decoding": {
+        "answer": "yes",
+        "evidence": "Each region has a leader label with its phase number (Scotland · 4, London · 1) in addition to fill, and Northern Ireland uses a dashed outline plus '–'."
+      },
+      "rollout-map-hierarchy": {
+        "answer": "yes",
+        "evidence": "Regions are filled in saturated blues while the only context is the UK outline and thin leader lines; no other basemap detail."
+      },
+      "rollout-map-context": {
+        "answer": "yes",
+        "evidence": "The UK is the named geography and a source block cites 'UK outpatient letters rollout schedule (AirDesign demo, 2027)' and ONS boundaries."
+      },
+      "rollout-map-release-order": {
+        "answer": "yes",
+        "evidence": "Phases 1 to 4 run from pale blue to the darkest blue, while undated Northern Ireland is a white dashed shape outside the sequence."
+      },
+      "rollout-map-phase-cap": {
+        "answer": "yes",
+        "evidence": "The key lists four phases, Phase 1 Mar 2027 to Phase 4 Dec 2027, in launch order, plus the date-to-confirm and launch-site entries."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each region name is connected by a leader line ending at a dot in that region, e.g. 'Wales · 4' and 'South East · 1'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Labels use region names with phase numbers that match the key's 'Phase 1 … Phase 4' wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; labels are leader-line callouts around a map."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy region labels on white."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy bold title and grey subtitle on white, plus the dark 'Launch schedule' key heading."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stacked chart; the key is a list of map colour swatches."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is free-standing swatches and text at left with no enclosing frame."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Key entries carry the phase number and month in text, which matches the numbers in region labels, and the unconfirmed entry uses a dashed outline."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text for each key entry on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source line names 'UK outpatient letters rollout schedule (AirDesign demo, 2027)' and the ONS boundary licence."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Mid-grey source text on white, above 4.5:1."
+      },
+      "legend-only-if-needed": {
+        "answer": "no",
+        "evidence": "A separate 'Launch schedule' key at left lists Phase 1 to Phase 4 swatches, a dashed 'Date to confirm' box and a pin for 'Launch site', while the map's region labels give only a region and a phase number such as 'Scotland · 4'."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:9c023e7dd1acd1147c9792a5645b8673e5fc4117013afd0d95a3f54ad0777934",
+      "checklist": "sha256:9bd99f703df32be445bf379748d6e4cf0aea7731f612f50ee208d88eb9f06916",
+      "images": {
+        "house": "sha256:e7ba5aeebdcc994031c4a465ccb6e77ba3cb6bfc0d8ed4dcdfe99f7876d5305a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A separate 'Launch schedule' key decodes phase numbers into dates, though the region labels could name the month directly."
+          }
+        }
+      }
+    }
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:53bc6f3cef083245e0cc242cf1f94e324ff1c3cf55f01b1486a3a511eb315bc0",
+      "freshHash": "sha256:e7ba5aeebdcc994031c4a465ccb6e77ba3cb6bfc0d8ed4dcdfe99f7876d5305a",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 5
+    }
+  }
+}

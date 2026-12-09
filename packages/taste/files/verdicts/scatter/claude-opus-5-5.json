@@ -1,0 +1,97 @@
+{
+  "block": "scatter",
+  "definition": "sha256:0a74be2c92c92f3eed9e654ec005683fd1e02f58d75ef78b1a5e3a7b32d573bb",
+  "checklist": "sha256:952f3b6e573dcb190c4f74141c20461034078973ef53db0d923d39cf91b9928c",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:b5600399af906c0e2e662c4191d7457cd7294e059d088a7ab1c36caa92924a01"
+  },
+  "answers": {
+    "house": {
+      "scatter-relation": {
+        "answer": "yes",
+        "evidence": "Store size (thousand m²) is on the x axis and sales per m² (£ thousand) on the y axis; the message is the downward relation and the Bath exception."
+      },
+      "scatter-no-causal-claim": {
+        "answer": "yes",
+        "evidence": "Title 'Smaller stores sell more per square metre, except Bath' describes an association, not that size causes sales."
+      },
+      "scatter-named-points": {
+        "answer": "yes",
+        "evidence": "Only Bath, the outlier the title names, is labelled, beside its blue dot; the other 17 grey dots are unlabelled."
+      },
+      "scatter-groups": {
+        "answer": "n/a",
+        "evidence": "No groups marked by colour or shape: 17 grey dots plus a single blue highlight for the Bath store."
+      },
+      "scatter-reference-lines": {
+        "answer": "yes",
+        "evidence": "Two thin light-grey rules, horizontal and vertical, are each labelled 'Average' and are lighter than the dots."
+      },
+      "scatter-enough-points": {
+        "answer": "yes",
+        "evidence": "Eighteen stores are plotted, as the subtitle '18 UK stores' states."
+      },
+      "scatter-no-clipped-outlier": {
+        "answer": "yes",
+        "evidence": "All points, including the top-left dot near 13.5 and Bath at about 5, fall inside the 0-8 by 0-15 axes."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "The point label 'Bath' is near-black on white, and axis numbers are mid-grey above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Bath' sits right beside the blue dot it names, and each axis has its own title."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Axis titles 'Sales per m²' and 'Store size' match the subtitle's 'Sales per square metre against store size'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "The y-axis title is set horizontally above the axis, not rotated; all other text is horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the only named point is 'Bath'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: dots on a two-axis scatter."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Axis titles and 'Average' labels are mid-grey on white with sufficient contrast; 'Bath' is near-black."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Smaller stores sell more per square metre, except Bath'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The grey dots fall from upper left to lower right while Bath sits low at small size, exactly the stated finding."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Sales per square metre against store size, 18 UK stores, FY25' gives measures, coverage and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The 'except Bath' headline is bold near-black on white and the '18 UK stores, FY25' subtitle is a medium grey above 4.5:1; the y-axis unit line beneath is the same readable grey."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign, UK store footprint and sales productivity dataset, FY25 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-grey on white, above 4.5:1."
+      }
+    }
+  }
+}

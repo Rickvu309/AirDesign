@@ -1,0 +1,105 @@
+{
+  "block": "sparkline-table",
+  "definition": "sha256:4d7aa1457c4733766392b06d0d2333de505dccdd1bc365ef8e8985999ea0a869",
+  "checklist": "sha256:5997622d198af2a2b885f423ebb3e53c0342e72084e68dcb1525ed6e3c88cee5",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:72855a6e9646f6ab02b675db9a12a320750820f7021c81c365ecd4351bf14351"
+  },
+  "answers": {
+    "house": {
+      "sparkt-row-anatomy": {
+        "answer": "yes",
+        "evidence": "Each row puts the measure name, target, Oct 2025 value, change and a trend line on one line, e.g. 'Calls answered within a minute ≥ 80.0% 83.4% +0.7 pts'."
+      },
+      "sparkt-one-geometry": {
+        "answer": "yes",
+        "evidence": "All six sparklines sit in one 'Trend' column with the same width and height, spanning Nov 2024 to Oct 2025."
+      },
+      "sparkt-scaling-stated": {
+        "answer": "yes",
+        "evidence": "A note under the table says 'Trend lines run from Nov 2024 to Oct 2025, each on its own scale'."
+      },
+      "sparkt-change-direct": {
+        "answer": "yes",
+        "evidence": "A 'vs Sep 2025' column gives signed changes such as +0.7 pts, −0.1 min and −0.8 pts."
+      },
+      "sparkt-exceptions-only": {
+        "answer": "yes",
+        "evidence": "Only the two missing rows (67.9% and 88.3%) carry an amber '!' and a blue trend line; the other four rows have grey lines and no mark."
+      },
+      "sparkt-row-order": {
+        "answer": "yes",
+        "evidence": "Rows are set under two named group headings, 'Speed' and 'Quality'."
+      },
+      "sparkt-period-once": {
+        "answer": "yes",
+        "evidence": "The column header 'Oct 2025' and 'vs Sep 2025' give the latest month, and the note gives the line span Nov 2024 to Oct 2025, once each."
+      },
+      "sparkt-no-frames": {
+        "answer": "yes",
+        "evidence": "The lines sit directly in their rows with no box or border around any sparkline."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names like 'Complaints closed within ten days' and column headings Target, Oct 2025, vs Sep 2025, Trend are clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Plain wording ('Calls answered within a minute', 'Misses its target'); 'target' is used the same way in the column and key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a table whose six rows each end in a small grey or blue trend line."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark row names and grey column headings on white, above 4.5:1."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are separated by thin rules and spacing; the 'Speed' and 'Quality' rows are heading rows with text, not empty spacer rows."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Dark values and grey bold changes on white, above 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold dark Oct 2025 values on white, and amber icon beside the two misses."
+      },
+      "legend-only-if-needed": {
+        "answer": "yes",
+        "evidence": "No key for the lines, which sit by their measure; the only key explains the amber '!' status mark."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the only key is the amber '!' with 'Misses its target', and the rows end in single-line sparklines."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key 'Misses its target' sits as plain text below the table with no box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The '!' symbol appears in the table and in the key with the words 'Misses its target', so it reads without colour."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Dark key text and an amber-brown icon on white, above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: AirDesign simulation: contact centre service levels, Nov 2024–Oct 2025' names the dataset."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line at the very bottom, under the key, reads around 6:1 on white."
+      }
+    }
+  }
+}

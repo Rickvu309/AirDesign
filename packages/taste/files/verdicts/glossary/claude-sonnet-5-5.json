@@ -1,0 +1,49 @@
+{
+  "block": "glossary",
+  "definition": "sha256:10372146c96c9e2fae3282c3503b4597ca51fd740433277f2ffeb2c1fe0f4fe9",
+  "checklist": "sha256:ffba28fb3a8165edc1c6c5c8db605a2099a6132beef1343723ca068ed85a42f1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:ff3c7da60ab5af94f65950c85610a8a42ffe76436258bbb8475e50885fb74646"
+  },
+  "answers": {
+    "house": {
+      "glossary-01": {
+        "answer": "yes",
+        "evidence": "Each row pairs a bold term, such as 'Grace period', with its own one-line definition."
+      },
+      "glossary-02": {
+        "answer": "n/a",
+        "evidence": "No synonyms or related terms are listed; the eight entries are distinct terms, from Arrival scan to Missed slot."
+      },
+      "glossary-03": {
+        "answer": "yes",
+        "evidence": "Terms run alphabetically from Arrival scan, Booking window, Cutoff time, Delivery exception, ETA, Grace period, Handoff to Missed slot."
+      },
+      "glossary-04": {
+        "answer": "yes",
+        "evidence": "The acronym entry 'ETA' is defined as 'Estimated time of arrival at the destination.', which gives the expansion."
+      },
+      "glossary-05": {
+        "answer": "yes",
+        "evidence": "Each of the eight terms, from Arrival scan to Missed slot, appears once on its own row with its own meaning."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold headline and the grey column headers Term and Definition are above 4.5:1 on white."
+      },
+      "cell-spacers": {
+        "answer": "yes",
+        "evidence": "Rows are divided by thin rules and padding, with no empty spacer rows or columns."
+      },
+      "cell-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black terms and near-black definitions sit on white."
+      }
+    }
+  }
+}

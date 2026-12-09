@@ -1,0 +1,89 @@
+{
+  "block": "control-data-plane",
+  "definition": "sha256:2c44b56692124c026ef6a0bf436cf5b8db4e224a778e79b95e2e68c6e1846e40",
+  "checklist": "sha256:67810093d96c38fb45505c4a2bb9d5bae04b4dc53fda1ebce4859500cee1748a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:eeb3e9c270563a7bca163c2d99abebae8ac9337794beb3d83d01b85b1ad415ce"
+  },
+  "answers": {
+    "house": {
+      "control-data-plane-two-planes": {
+        "answer": "yes",
+        "evidence": "A dashed 'Control plane' frame sits above a 'Data plane' frame; the upper holds 'Desired state interface Envoy Gateway' and the lower holds 'Serving interface Envoy proxy'."
+      },
+      "control-data-plane-reconciliation": {
+        "answer": "yes",
+        "evidence": "A dashed line labelled 'New routes HTTP/2' runs down from Envoy Gateway to Envoy proxy, which applies them."
+      },
+      "control-data-plane-telemetry": {
+        "answer": "yes",
+        "evidence": "A dotted line labelled 'Error rates HTTP' runs up from the Shop service to the Metrics store Prometheus in the control plane."
+      },
+      "control-data-plane-serving-dependency": {
+        "answer": "yes",
+        "evidence": "Shoppers send 'HTTPS' to the Envoy proxy, which sends 'HTTP' on to the Shop service backend."
+      },
+      "control-data-plane-separate-channels": {
+        "answer": "yes",
+        "evidence": "Requests are thick blue arrows along the bottom row, configuration is a dashed vertical line, and telemetry is a dotted line, so the paths differ."
+      },
+      "control-data-plane-channel-key": {
+        "answer": "yes",
+        "evidence": "The key explains thick requests, dashed configuration, dotted telemetry sent up, the dashed plane frame and the label pattern with protocol in bold."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name: Platform team, Envoy Gateway, Prometheus, Shoppers, Envoy proxy, Shop service."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Platform team, Envoy Gateway, Prometheus, Shoppers, Envoy proxy and Shop service cards use dark text with bold names on light grey fills."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each arrow has a payload label such as 'New routes HTTP/2' beside its line."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Title 'New routes' and 'request path' match the 'New routes' configuration label and the 'Thick: requests' key."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit has two dashed plane frames with cards in three columns named People, Interfaces and Back end."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "HTTP, HTTPS and HTTP/2 are standard and the key explains them as web protocols."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on white; grey column and plane names are about 5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold dark title 'New routes never travel on the request path' is sharp on the white slide."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack with a key: the key lists line samples for thick requests, dashed configuration and dotted telemetry plus a dashed frame."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key lines sit open beneath the diagram with no enclosing box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Entries differ by line pattern (thick solid, dashed, dotted) and a dashed frame, not colour alone."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key entries 'Thick: requests', 'Dashed: configuration' and 'Dotted: telemetry, sent up' are dark text on white."
+      }
+    }
+  }
+}

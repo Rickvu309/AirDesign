@@ -1,0 +1,45 @@
+{
+  "block": "icon-grid",
+  "definition": "sha256:1feade61531c2ae57c9f6a205dc720ee6c7b0eb8d27c2665e078dbc0c15b4a7e",
+  "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:4577de8e1dbbee0f1474b09c9bf27db44438ed9bec4b35b209c1580088c91c48"
+  },
+  "answers": {
+    "house": {
+      "icon-grid-labelled": {
+        "answer": "yes",
+        "evidence": "Every icon has a bold text label under it, such as \"Book a gate slot\" under the calendar-clock and \"Get delay alerts\" under the bell."
+      },
+      "icon-grid-one-set": {
+        "answer": "yes",
+        "evidence": "All six are thin-line dark icons of one weight, each centred in a same-size light grey circle."
+      },
+      "icon-grid-fitting": {
+        "answer": "yes",
+        "evidence": "Each icon matches its job (calendar for booking, hourglass for queue, checked box for release, document for papers, map pin for bay, bell for alerts), and none is reused."
+      },
+      "icon-grid-parallel": {
+        "answer": "yes",
+        "evidence": "All six labels are imperative verb phrases of 3–4 words: Book, See, Check, File, Find, Get."
+      },
+      "icon-grid-equal-items": {
+        "answer": "yes",
+        "evidence": "The six columns are of equal width, with icon circles on one line and description text starting on a shared baseline, even where \"File customs papers\" wraps."
+      },
+      "icon-grid-short": {
+        "answer": "yes",
+        "evidence": "Labels run 3–4 words, and each line beneath is a single sentence, e.g. \"A message arrives when a crane falls behind.\""
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header \"Drivers do six gate jobs in the app, not on the phone\" is near-black on white."
+      }
+    }
+  }
+}

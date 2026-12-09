@@ -1,0 +1,85 @@
+{
+  "block": "box-plot",
+  "definition": "sha256:3b7e50bc58d41ba240a03a45f420d249d6886e12f866b03a554fd3d7bd93cf17",
+  "checklist": "sha256:ddae3f8361f15cf545dff97a448132eb0675b76950750151a8128d97cf9c8464",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f7aa18281f1f268496d3653db42d3a6299f96db062c879d35fb650be517130e3"
+  },
+  "answers": {
+    "house": {
+      "box-plot-quartiles": {
+        "answer": "yes",
+        "evidence": "Solid blue boxes show the middle half with a white median line across each; note says 'lines mark medians'."
+      },
+      "box-plot-shared-scale": {
+        "answer": "yes",
+        "evidence": "All four processes sit against one 0-60 seconds axis with shared gridlines."
+      },
+      "box-plot-whisker": {
+        "answer": "yes",
+        "evidence": "Caption: 'Whiskers reach the farthest values within 1.5 box heights of the box edges.'"
+      },
+      "box-plot-outliers": {
+        "answer": "yes",
+        "evidence": "Hollow blue circles above the Ultrasonic, Resistance and Tungsten arc whiskers mark outliers separately."
+      },
+      "box-plot-width": {
+        "answer": "yes",
+        "evidence": "All four boxes are drawn the same width."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Process names Laser, Ultrasonic, Resistance, Tungsten arc are centred under their boxes."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Laser' label matches the title 'Laser weld cycle times'; subtitle says 'by process'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Process names and axis numbers are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the four process names under the blue boxes are one or two words, the longest being 'Tungsten arc' at the right."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: vertical box plots with names under each box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Process names are near-black on white."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Laser weld cycle times vary the least'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Title claims Laser varies least, matching its very thin box and short whiskers."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle: measure (weld cycle time, seconds), site (Dayton plant), period (April to June 2025)."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black title and dark grey subtitle on white."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "Source: 'AirDesign, Dayton weld cycle-time summaries, April-June 2025 (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "Grey source and note text on white, above 4.5:1."
+      }
+    }
+  }
+}

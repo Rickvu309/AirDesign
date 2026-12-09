@@ -1,0 +1,28 @@
+{
+  "block": "service-mesh",
+  "definition": "sha256:995bf6586ac0e1258ff2ef48caf3d33d66fa0741db1c6f62c5e012565962612b",
+  "checklist": "sha256:2549bd14a64ffe530ff3644d22d7e0617d991aa09d6ff2a953e943aed4d50200",
+  "judge": {
+    "vendor": "google",
+    "model": "gemini-4-neon-xhigh"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e5e74ca6e7e2feacbda7284db5ddfd557e23294bce1e9e6828ec4e9261190102"
+  },
+  "answers": {
+    "house": {
+      "service-mesh-key": {
+        "answer": "yes",
+        "evidence": "The three-item bottom key defines every unlabelled encoding—dotted dark-grey xDS arrows ('Dotted: configuration'), thick solid blue localhost and mTLS arrows ('Thick: traced call'), and the blue-bordered, light-blue-filled cards for the Checkout and Payments workloads and sidecars ('Part on the call')—without repeating the directly titled dashed pod frames ('Checkout pod', 'Payments pod'), the unbordered grey Istiod control-plane card, or the Go, Envoy, Java, and Istio icons inside their named cards."
+      }
+    }
+  },
+  "decisions": {
+    "service-mesh-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+    }
+  }
+}

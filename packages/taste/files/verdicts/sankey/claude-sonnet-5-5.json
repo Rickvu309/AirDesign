@@ -1,0 +1,93 @@
+{
+  "block": "sankey",
+  "definition": "sha256:1989c53ed3c5b80a035240201060d9433aa4113e7d809b7cfadcae1a4f11645f",
+  "checklist": "sha256:b5de12192e87811cb3b4eb6a44e7f2de3b1ec99ca6346f1a7b874812990aeb48",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:25bf89d0f9d84617066bcc6e80de63c852383ddf8f18ec21bfa217d471f24e46"
+  },
+  "answers": {
+    "house": {
+      "sankey-applicability": {
+        "answer": "yes",
+        "evidence": "One additive quantity, people, flows from named origins (Passengers 1,316, Crew 885) to named outcomes (survived or died), with the unit 'people' in the subtitle."
+      },
+      "sankey-width": {
+        "answer": "yes",
+        "evidence": "Ribbon thickness scales with the counts: Passengers who died (817) is thicker than who survived (499), and Crew who died (673) is much thicker than survived (212)."
+      },
+      "sankey-balance": {
+        "answer": "yes",
+        "evidence": "Outflows add to the source: 499 + 817 = 1,316 for Passengers and 212 + 673 = 885 for Crew, so nothing is lost."
+      },
+      "sankey-progression": {
+        "answer": "yes",
+        "evidence": "Sources are on the left ('People aboard') and outcomes on the right ('Survival outcome'); all four ribbons run left to right."
+      },
+      "sankey-trace": {
+        "answer": "yes",
+        "evidence": "Blue ribbons come from Passengers and navy ribbons from Crew, and none cross, so each can be followed to its outcome."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Node labels such as 'Passengers 1,316' and 'Crew 885' are dark text on white, not over the ribbons."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold values 499, 817, 212, 673 are dark on white, above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Labels like 'Passengers who survived 499' and 'Crew who died 673' name both the group and the outcome."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "'Survived' and 'died' in the labels match the headline's 'died' and the column heading 'Survival outcome'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels and column headings are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest node label, 'Passengers who survived 499', is a short phrase on one line."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "Flows are ribbons between nodes, not horizontal bars with category labels."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Dark labels and grey column headings on white, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Most passengers and crew died in the Titanic sinking'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "Died ribbons (817 of 1,316 and 673 of 885) are the thicker ribbons for both groups."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Survival by passenger or crew status aboard the Titanic, April 1912, people' gives measure, group, date and unit."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The dark 'Most passengers and crew died' headline and the grey Survival-by-status subtitle both read clearly on the white slide."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "'Source: British Board of Trade inquiry (1912), Titanic table in R datasets' names the inquiry and table."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The grey source line at the foot of the sankey, well below the ribbons, is around 6:1 on white."
+      }
+    }
+  }
+}

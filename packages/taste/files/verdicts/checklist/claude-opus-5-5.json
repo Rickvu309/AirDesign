@@ -1,0 +1,119 @@
+{
+  "block": "checklist",
+  "definition": "sha256:c98771cee4fe159f978ac8b5efd8abc4bccc96c5b4d2e5088ba455da967ae4b7",
+  "checklist": "sha256:aecb611adfdf10ed81b91676e95c29a3afe49a48591ce15039e8754fd24ec689",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:999ea719b1eb75231586166e833ee3a875c002038eadc41476f5e2aa000a1b01"
+  },
+  "answers": {
+    "house": {
+      "checklist-mark-each": {
+        "answer": "yes",
+        "evidence": "Every item starts with its own small box in one aligned left column: ticked, empty or minus."
+      },
+      "checklist-groups": {
+        "answer": "yes",
+        "evidence": "Items sit under two bold stage headings, 'Before opening' and 'During opening week'."
+      },
+      "checklist-group-size": {
+        "answer": "yes",
+        "evidence": "The groups hold four and three items."
+      },
+      "checklist-item-wording": {
+        "answer": "yes",
+        "evidence": "Every item opens with a verb: Sign, Agree, Train, Fit out, Staff, Check, Book."
+      },
+      "checklist-few-states": {
+        "answer": "yes",
+        "evidence": "Three states are used and shown by shape: ticked box for done, empty box for to do, minus box plus the words 'Not applicable'."
+      },
+      "checklist-remaining-stand-out": {
+        "answer": "yes",
+        "evidence": "Done items 'Sign two staffing agencies' and 'Agree the opening range' are muted grey while open items like 'Train the store managers' are near-black."
+      },
+      "checklist-not-applicable": {
+        "answer": "yes",
+        "evidence": "'Book the regional TV spots' has a minus box and a bold 'Not applicable' line rather than being left unticked."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All seven items are imperative verb + object phrases, e.g. 'Check stock every morning'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not ordered: items are grouped by stage with tick boxes, not ranked or numbered steps."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unordered items are each led by a box marker serving as the bullet rather than numbers."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Headings 'Before opening' and 'During opening week' introduce each list."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each item ends cleanly on its last word, e.g. 'Fit out the first ten stores' ends on 'stores' and 'Check stock every morning' on 'morning'."
+      },
+      "list-item-icon-consistency": {
+        "answer": "yes",
+        "evidence": "The marker changes only to show state: tick for done, empty for open, minus for not applicable."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Open items are near-black on white and muted done items are mid-grey that still reads at about 4.5:1 or better."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black group headings on white are high contrast."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the block is two tick-box lists under headings."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each checkbox sits to the left of its own task line under the section headings 'Before opening' and 'During opening week'; 'Not applicable' sits directly under 'Book the regional TV spots' with its minus box."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Section headings and the status note 'Not applicable' are plain words; task wording such as 'Train the store managers' and 'Staff every till at peak' uses everyday terms."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Open tasks are near-black on white; the two ticked items and the n/a item are greyed but the mid-grey text remains readable on white, and bold headings are black."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:c98771cee4fe159f978ac8b5efd8abc4bccc96c5b4d2e5088ba455da967ae4b7",
+      "checklist": "sha256:aecb611adfdf10ed81b91676e95c29a3afe49a48591ce15039e8754fd24ec689",
+      "images": {
+        "house": "sha256:999ea719b1eb75231586166e833ee3a875c002038eadc41476f5e2aa000a1b01"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The 'Not applicable' label sits directly under 'Book the regional TV spots', the only item it qualifies."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label uses the plain phrase 'Not applicable' rather than an abbreviation like N/A."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold slate-grey 'Not applicable' on white reads clearly."
+          }
+        }
+      }
+    }
+  ]
+}

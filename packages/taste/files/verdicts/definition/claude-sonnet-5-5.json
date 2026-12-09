@@ -1,0 +1,83 @@
+{
+  "block": "definition",
+  "definition": "sha256:0eef2ad5d1f9ae7bceb83313837bfeeb69dfed2461866b6fae4474066e0b91c6",
+  "checklist": "sha256:5ae906c2fb929b1e7bd676a3a611ade79a2beb0fbf5eaefd4223c1c710357736",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:639c683ee48b42b3334aa2f406995850b4bedc5ce30078e5094c259cb2c217d7"
+  },
+  "answers": {
+    "house": {
+      "def-term-first": {
+        "answer": "yes",
+        "evidence": "'NRR' appears at left in large bold, with 'Net revenue retention' beneath, apart from the meaning in the right column."
+      },
+      "def-plain": {
+        "answer": "yes",
+        "evidence": "It says 'how much of last year's recurring revenue the same customers still pay a year later' without repeating the term or using another jargon term."
+      },
+      "def-sentence": {
+        "answer": "yes",
+        "evidence": "Two full sentences, each beginning with a capital and ending with a full stop: 'It measures...cancellations.' and 'Above 100%, the base grows with no new customers.'"
+      },
+      "def-source": {
+        "answer": "n/a",
+        "evidence": "The small line 'Our working definition' shows the meaning is the author's own, not borrowed from an outside body."
+      },
+      "def-alone": {
+        "answer": "yes",
+        "evidence": "The grey panel holds only the term and its meaning, with no chart, table or list."
+      },
+      "def-glance": {
+        "answer": "yes",
+        "evidence": "The meaning is about 30 words over three lines, beside a short term."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black 'NRR' on light grey and the grey expansion line are both above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; the slide is a term and meaning panel."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No chart or diagram labels: the slide shows the term NRR, its expansion and a three-line meaning in one grey panel."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the slide is a single grey definition panel."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the panel text is the term, its expansion, the meaning and 'Our working definition'."
+      },
+      "def-class-and-difference": {
+        "answer": "yes",
+        "evidence": "NRR is defined as a measure (the class) of how much of last year's recurring revenue the same customers still pay a year later, after upgrades, downgrades and cancellations (the difference)."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:0eef2ad5d1f9ae7bceb83313837bfeeb69dfed2461866b6fae4474066e0b91c6",
+      "checklist": "sha256:5ae906c2fb929b1e7bd676a3a611ade79a2beb0fbf5eaefd4223c1c710357736",
+      "images": {
+        "house": "sha256:639c683ee48b42b3334aa2f406995850b4bedc5ce30078e5094c259cb2c217d7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "def-class-and-difference": {
+            "answer": "no",
+            "evidence": "It opens 'It measures how much...' and never says what kind of thing NRR is, such as a ratio or a metric, only what it measures."
+          }
+        }
+      }
+    }
+  ]
+}

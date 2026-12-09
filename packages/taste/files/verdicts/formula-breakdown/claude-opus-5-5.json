@@ -1,0 +1,87 @@
+{
+  "block": "formula-breakdown",
+  "definition": "sha256:09089d8a9d8ea548dab72907e44491eff72efe3577133665481ed0ad244ae302",
+  "checklist": "sha256:0fd1bd07ab44e0d9a980f6553152eb8e055b8e94c128f539503e3f5f4f049946",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:dffabc6e826a7ff7c5107f4ad04de742fca76cdb1cfc79ccb8590987c39be95d"
+  },
+  "answers": {
+    "house": {
+      "formula-breakdown-terms": {
+        "answer": "yes",
+        "evidence": "The 'where' grid defines all four symbols with units: R Net fee revenue (USD), n Permits paid (permits), p Fee per permit (USD per permit), c Refunds issued (USD)."
+      },
+      "formula-breakdown-one-relation": {
+        "answer": "yes",
+        "evidence": "The equation 'R = n × p − c' sits intact on one line with the result R on the left of the equals sign."
+      },
+      "formula-breakdown-basis": {
+        "answer": "yes",
+        "evidence": "The unit basis is written on the equation line itself: 'R = n × p − c (amounts in USD)'."
+      },
+      "formula-breakdown-traceable": {
+        "answer": "yes",
+        "evidence": "Each definition is led by the same bold italic symbol used in the equation (R, n, p, c), tying it to exactly one term."
+      },
+      "formula-breakdown-type": {
+        "answer": "yes",
+        "evidence": "R, n, p and c are italic, '(amounts in USD)' is upright, and multiplication uses the '×' sign."
+      },
+      "formula-breakdown-limit": {
+        "answer": "yes",
+        "evidence": "Only three inputs feed the result: n, p and c."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Title 'Fee revenue is what remains after refunds' is bold near-black on white; subtitle is mid-grey and legible."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each definition label sits directly right of its symbol, e.g. 'c' then 'Refunds issued / USD'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Definitions use the title's plain words: title 'Fee revenue ... after refunds' matches 'Net fee revenue' and 'Refunds issued'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a one-line equation with a two-column definitions grid."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "The only abbreviation is USD, a standard currency code; no shortening is coined to fit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black definition names on white; grey unit lines like 'USD per permit' remain readable."
+      },
+      "formula-breakdown-assumptions": {
+        "answer": "yes",
+        "evidence": "Directly beneath the R = n × p − c variable list sits the condition 'Use one fee rate and include only refunds for the same permits.', keeping the usage limits next to the formula."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:09089d8a9d8ea548dab72907e44491eff72efe3577133665481ed0ad244ae302",
+      "checklist": "sha256:0fd1bd07ab44e0d9a980f6553152eb8e055b8e94c128f539503e3f5f4f049946",
+      "images": {
+        "house": "sha256:dffabc6e826a7ff7c5107f4ad04de742fca76cdb1cfc79ccb8590987c39be95d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "formula-breakdown-assumptions": {
+            "answer": "no",
+            "evidence": "The usage condition 'Use one fee rate and include only refunds for the same permits.' sits at the very bottom, below the whole definitions grid, not beside the equation."
+          }
+        }
+      }
+    }
+  ]
+}

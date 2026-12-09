@@ -1,0 +1,89 @@
+{
+  "block": "progress-bars",
+  "definition": "sha256:7106131dde6d9fd724ce03a5b321420cab9c7f887a51a807d12a4bbfa2bf9725",
+  "checklist": "sha256:88c78d66d632c7b3c0610b700ccecb0550f7a294278b17290ecae4f1493ca193",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:8c9a8b2973ee8fde7d1078e7a8c47d3637f22a59114a5bdabf5c03b5bcc460a4"
+  },
+  "answers": {
+    "house": {
+      "prog-track-whole": {
+        "answer": "yes",
+        "evidence": "Each pale grey track is headed 'Share of target'; blue fills start at the left and match actual/target, e.g. the materials bar fills about a quarter (14% of 60%) and renewable power about four-fifths (72% of 90%)."
+      },
+      "prog-label-near": {
+        "answer": "yes",
+        "evidence": "Each goal name sits immediately left of its own track on the same line, e.g. 'Packaging reusable or recyclable' beside the third bar."
+      },
+      "prog-value": {
+        "answer": "yes",
+        "evidence": "The Actual column prints each value and target as text: '14% / 60% target by 2030', '68% / 100% target by 2028', etc."
+      },
+      "prog-one-scale": {
+        "answer": "yes",
+        "evidence": "All four grey tracks have the same length and start and end at the same x positions under 'Share of target'."
+      },
+      "prog-straight": {
+        "answer": "yes",
+        "evidence": "Progress is drawn as flat horizontal blue bars in grey tracks, not rings or dials."
+      },
+      "prog-status-text": {
+        "answer": "yes",
+        "evidence": "All four fills use the same blue, so no status rides on colour; how each goal stands is given in text by the actual and target figures and the headline."
+      },
+      "prog-goal-named": {
+        "answer": "yes",
+        "evidence": "Each row names its goal and deadline in its own text, e.g. 'Suppliers audited on labour standards ... 100% target by 2028'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Row names describe each goal, such as 'Own operations on renewable power', next to its bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Row names use the headline's terms: 'renewable power' and 'Sustainable materials' match 'Renewable power' and 'materials'."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "Row names, column heads and values are horizontal."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the longest, 'Sustainable materials in net merchandise value', is six words and fits on one line beside its bar."
+      },
+      "label-bar-category-alignment": {
+        "answer": "yes",
+        "evidence": "The four goal names are right-aligned to a common edge just left of the tracks."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Goal names are near-black on white; column heads 'Share of target' and 'Actual' are dark grey bold, above 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "Bold title 'Renewable power is close to target; materials are far behind'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The renewable bar is nearly full and the materials bar shortest, as the headline states."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "Subtitle 'Progress against the group's published targets, group-wide, end of FY26' gives measure, coverage and period."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The progress headline about renewable power and materials is heavy near-black type on white, and the FY26 subtitle beneath is a medium grey that still clears 4.5:1."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black actuals (14%, 68%, 41%, 72%) and grey target lines are on white with adequate contrast."
+      }
+    }
+  }
+}

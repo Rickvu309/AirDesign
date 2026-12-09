@@ -1,0 +1,89 @@
+{
+  "block": "iot-edge",
+  "definition": "sha256:dd731992f854c99ea02918df24a4143100fd8ee071d4607d3ded307396e2ee21",
+  "checklist": "sha256:be536982cea0689df677df8f92eafdcba8a3e3a53ca51e69ef2c129ab0a4e62e",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f8cd1c0ea625fbd77a71fecfecaeeac116b806dc11a061ed5880b5b492182796"
+  },
+  "answers": {
+    "house": {
+      "iot-edge-device-fan-in": {
+        "answer": "yes",
+        "evidence": "Vibration sensors (on 12 pumps) and Temperature sensors (on 8 motors) each send an arrow into the single Line 3 gateway."
+      },
+      "iot-edge-edge-cloud-zones": {
+        "answer": "yes",
+        "evidence": "Three dashed stages left to right are titled Devices, Plant edge and AWS Cloud, with the gateway in Plant edge and AWS IoT Core in AWS Cloud."
+      },
+      "iot-edge-buffer-location": {
+        "answer": "yes",
+        "evidence": "The blue-outlined Line 3 gateway card reads 'Buffers 24 hours' and sits before the 'Reading batches MQTT' uplink, holding the incoming vibration and temperature readings."
+      },
+      "iot-edge-link-protocol-roles": {
+        "answer": "yes",
+        "evidence": "Both device links are labelled 'Modbus' in bold, and the gateway-to-IoT Core uplink is 'Reading batches MQTT', echoed in the subtitle 'Uplink: MQTT'."
+      },
+      "iot-edge-focus": {
+        "answer": "yes",
+        "evidence": "The only path drawn is sensor readings -> Line 3 gateway -> AWS IoT Core; no management or control links appear."
+      },
+      "iot-edge-notation-key": {
+        "answer": "yes",
+        "evidence": "Key explains the heavy blue outline (edge gateway), grey Part fill, dashed Stage frame and the link arrow with protocol in bold, covering every mark used."
+      },
+      "iot-edge-step-order": {
+        "answer": "n/a",
+        "evidence": "No numbered steps: the links are labelled only with what moves and the bold protocol."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Each card has a bold name: Vibration sensors, Temperature sensors, Line 3 gateway, AWS IoT Core."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Dark text on grey cards and on the pale-blue gateway card ('Buffers 24 hours') is high contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Vibration readings Modbus' sits on the upper arrow and 'Temperature readings Modbus' beside the elbowed lower arrow into the gateway."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'Line 3 gateway', 'buffers 24 hours' and 'AWS IoT Core' match the card text word for word."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: three staged frames with cards and arrows."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "MQTT is glossed in the subtitle as 'a lightweight publish-and-subscribe protocol'; Modbus and AWS IoT Core are product names, not invented shortenings."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Link labels such as 'Reading batches MQTT' are dark on white, well above 4.5:1."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "No stack: the key lists four notations (gateway outline, part, stage, link)."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The key is a bare row of swatches and words beneath the Devices frame, not enclosed in a box."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "Each key entry pairs a distinct form (heavy outline, plain fill, dashed frame, arrow) with descriptive text."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Key text 'Edge gateway, heavy outline' and 'Link: what moves, protocol in bold' is dark on white."
+      }
+    }
+  }
+}

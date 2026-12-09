@@ -1,0 +1,89 @@
+{
+  "block": "logic-model",
+  "definition": "sha256:fdb109610ff2e0638fc5165595fe67563f905787b6f7a05a4d5084c465eab093",
+  "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d03aec28d9999dd813bf64776a39f9e2bed9c251245b3e99371a3d54d8d9d6b0"
+  },
+  "answers": {
+    "house": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "Left to right: Inputs, Activities, Outputs, Outcomes, Impact."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "'Planned work' grey group heading over Inputs and Activities (grey cards); 'Intended results' blue group heading over blue Outputs, Outcomes, Impact."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "Outputs list Home energy plans and Insulated homes; Outcomes list Less heat loss and Lower heating bills."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "Small arrows between neighbouring columns support if–then reading across the chain."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "A separate full-width Assumptions box below the five columns: 'Landlords agree to the work and grant funding covers the upfront costs.'"
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "Every stage has two or fewer short entries; Impact has one."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "White bold on blue for the result stages and black on grey for Inputs/Activities/Assumptions."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Activities are two verb phrases (Advise owners, Fund insulation); Outcomes are parallel (Less heat loss, Lower heating bills)."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered lists: each stage has plain dot bullets and order comes from the arrows between columns."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Items use round bullets because order inside a stage does not matter."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under its stage heading (Inputs, Activities, Outputs, Outcomes, Impact)."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Bullets such as 'Energy advisers', 'Advise owners' and 'Home energy plans' end plainly on their last word."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: every entry has the same small dot bullet."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Black bullet text on white."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The group labels 'Planned work' and 'Intended results' sit directly above the stage columns they cover."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Group labels use the same ideas as the stage names; the title 'Retrofit grants aim to cut fuel poverty' matches Impact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No bars: column boxes joined by arrows."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Grey 'Planned work' and blue 'Intended results' on white, both above 4.5:1."
+      }
+    }
+  }
+}

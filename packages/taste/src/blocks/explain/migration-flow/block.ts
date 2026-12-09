@@ -123,10 +123,12 @@ const spec: StageBlock = {
   cardStyle: (part) => (live(part) ? highlighted : quiet),
   key: [
     { part: "swatch", props: { mark: "group" }, words: "Role" },
+    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: live after cutover" },
     { part: "arrow", words: linkKey("Move: data or action", "transport") },
   ],
   posterKey: [
     { part: "swatch", props: { mark: "group" }, words: "Role" },
+    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: live after cutover" },
     { part: "arrow", words: "Move, numbered in Steps" },
   ],
   minimum: { w: "{sizing.migrationFlow.minimum.w}", h: "{sizing.migrationFlow.minimum.h}" },

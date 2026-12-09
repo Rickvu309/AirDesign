@@ -1,0 +1,81 @@
+{
+  "block": "swot",
+  "definition": "sha256:cc639010482b1017d1207413ba428fbeb840594756d0ca49b012a7d67afdeed9",
+  "checklist": "sha256:cc430cd272a032d91192a90f3d1c44f30b99fe39e8e60945685b0cd7668873ac",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:e77349f3a326d543ea170005c76458e408da0e1bce2ddda33fc195c492bb4f5c"
+  },
+  "answers": {
+    "house": {
+      "swot-four-groups": {
+        "answer": "yes",
+        "evidence": "Four boxed groups are shown: Strengths, Weaknesses, Opportunities and Threats, with three bullets each."
+      },
+      "swot-internal-external": {
+        "answer": "yes",
+        "evidence": "Strengths and Weaknesses list the firm's own traits (own fleet of 240 trucks, driver turnover at 28%), while Opportunities and Threats list outside forces (port growth, 18% diesel price rise, a national rival)."
+      },
+      "swot-order": {
+        "answer": "yes",
+        "evidence": "Grid reads Strengths, Weaknesses on the top row and Opportunities, Threats on the bottom row."
+      },
+      "swot-pairs-stay-together": {
+        "answer": "yes",
+        "evidence": "Internal pair Strengths and Weaknesses share the top row; external pair Opportunities and Threats share the bottom row."
+      },
+      "swot-helpful-and-harmful-sides": {
+        "answer": "n/a",
+        "evidence": "No mark or axis separates helpful from harmful: only four plain grey-headed boxes in a 2 by 2 grid."
+      },
+      "swot-refined-not-raw": {
+        "answer": "yes",
+        "evidence": "Each quadrant holds only three short, quantified points such as 'On-time delivery at 92%' rather than a full brainstorm."
+      },
+      "swot-position-not-plan": {
+        "answer": "yes",
+        "evidence": "Bullets only state facts (e.g. 'A 7,000-driver shortage'); no actions or recommendations appear."
+      },
+      "swot-subject-named": {
+        "answer": "yes",
+        "evidence": "The title 'Westport Haulage, FY26' names the subject once at the top."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Bullets in each box are noun phrases of similar shape, e.g. 'Lowest cost per mile', 'Own fleet of 240 trucks', 'Driver turnover at 28%'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "Not an ordered list: the Strengths, Weaknesses, Opportunities and Threats boxes each hold three round-dotted lines with no numerals or ranking, such as 'Two rivals for sale'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Priority is immaterial and every entry uses a round bullet."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each list sits under a bold grey-banded heading: Strengths, Weaknesses, Opportunities or Threats."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet stops on its final word, for example 'Driver turnover at 28%' and 'A 7,000-driver shortage', with nothing after the last character."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: only plain round bullet dots."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The twelve bullet lines, such as 'Lowest cost per mile' and 'Grants for new trucks', are set in a dark charcoal over the white body of each box."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black group headings on light grey bands and a dark title on white."
+      }
+    }
+  }
+}

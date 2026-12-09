@@ -1,0 +1,65 @@
+{
+  "block": "issue-tree",
+  "definition": "sha256:bda2fdfb2c9e041395f58e68cdd6ddd19e035d6692510fd314e611f73fa0edba",
+  "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:09f86c7e84369df0434388069ece9f6c00ff9690ac9fe222c75dc29f172dbdcd"
+  },
+  "answers": {
+    "house": {
+      "issue-root": {
+        "answer": "yes",
+        "evidence": "A single blue-outlined box at far left asks 'Why did operating profit fall 12% in Q3?' and all branches grow from it."
+      },
+      "issue-sibling-separation": {
+        "answer": "yes",
+        "evidence": "Revenue fell vs Costs rose; under revenue, Prices fell / Volume fell / Mix shifted; under volume, Fewer customers / Each customer ordered less – each sibling a distinct driver."
+      },
+      "issue-sibling-coverage": {
+        "answer": "yes",
+        "evidence": "Profit splits into revenue and costs, revenue into price, volume and mix, costs into cost of goods and operating costs, which together cover each parent."
+      },
+      "issue-decomposition": {
+        "answer": "yes",
+        "evidence": "Following Revenue fell -> Volume fell -> 'Fewer customers: active accounts down 9%' moves to an ever more specific, testable factor."
+      },
+      "issue-single-parent": {
+        "answer": "yes",
+        "evidence": "Each leaf hangs off one bracket: Prices/Volume/Mix from Revenue fell, the two customer leaves from Volume fell, the two cost leaves from Costs rose."
+      },
+      "issue-rank": {
+        "answer": "yes",
+        "evidence": "Root sits alone in the left column; Revenue fell and Costs rose share the next column as the first split."
+      },
+      "issue-routing": {
+        "answer": "yes",
+        "evidence": "Thin elbow connectors run in the gaps between columns; the revenue spine passes left of Volume fell and does not touch the Costs rose bracket."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Node text is black on light grey boxes; the disproven leaves are a mid-grey on white that still reads clearly above 4.5:1."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each status word (Disproven, Proven, Open) sits in a right-hand column on the same row as the leaf it grades, e.g. 'Proven' level with 'Fewer customers'."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Leaf wording reuses the parents' terms: 'Cost of goods rose' and 'Operating costs rose' under 'Costs rose'; 'Prices fell' under 'Revenue fell'."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: a left-to-right issue tree with status words at the right."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'Proven' is bold blue on white and 'Open' bold black; the grey 'Disproven' labels are dark enough on white for 4.5:1."
+      }
+    }
+  }
+}

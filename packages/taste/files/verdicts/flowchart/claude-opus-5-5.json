@@ -1,0 +1,57 @@
+{
+  "block": "flowchart",
+  "definition": "sha256:f71dbbaf0259d96f5075044024a46d214642136f63af8ae88f9d25193aba3a34",
+  "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:3e5f54606478bfbb843280ac13ea8509ef907124105d6e5953afd010e14d4202"
+  },
+  "answers": {
+    "house": {
+      "flowchart-decision-splits": {
+        "answer": "yes",
+        "evidence": "The single diamond 'Receipts in order?' has two exits: Yes right to 'Pay the claim' and No down to 'Ask the employee to fix them'."
+      },
+      "flowchart-decision-is-a-question": {
+        "answer": "yes",
+        "evidence": "The decision reads 'Receipts in order?', a yes/no question."
+      },
+      "flowchart-exit-labels": {
+        "answer": "yes",
+        "evidence": "Both exits are labelled, 'Yes' on the right arrow and 'No' on the downward arrow, covering both answers."
+      },
+      "flowchart-start-and-end": {
+        "answer": "yes",
+        "evidence": "Flow starts at the oval 'Claim filed' and its only exit path reaches the oval 'Claim paid'; the No branch loops back into 'Check the receipts'."
+      },
+      "flowchart-one-direction": {
+        "answer": "yes",
+        "evidence": "Main flow runs left to right; the rework path drops below and returns as an elbow link up into 'Check the receipts'."
+      },
+      "flowchart-consistent-symbols": {
+        "answer": "yes",
+        "evidence": "All three steps are grey rectangles, the one decision is a diamond, and only start/end use ovals."
+      },
+      "flowchart-link-key": {
+        "answer": "n/a",
+        "evidence": "Only one link style: every connector is the same thin slate line with a solid arrowhead, including the return loop."
+      },
+      "flowchart-routing": {
+        "answer": "yes",
+        "evidence": "Links run in the gaps between shapes; the return elbow goes under the diamond and up into the step without crossing any node, and 'Yes'/'No' labels sit clear."
+      },
+      "flowchart-primary-line": {
+        "answer": "yes",
+        "evidence": "Claim filed, Check the receipts, Receipts in order?, Pay the claim and Claim paid share one horizontal centre line; the fix step sits below it."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black labels on light grey rectangles, diamond and ovals exceed 4.5:1."
+      }
+    }
+  }
+}

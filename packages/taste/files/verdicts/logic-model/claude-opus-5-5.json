@@ -1,0 +1,89 @@
+{
+  "block": "logic-model",
+  "definition": "sha256:fdb109610ff2e0638fc5165595fe67563f905787b6f7a05a4d5084c465eab093",
+  "checklist": "sha256:ca9a33d2fbfe460f74b645a538a0a5a751d707ce9fc5dfcd9cd3e8dfec1711c8",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:d03aec28d9999dd813bf64776a39f9e2bed9c251245b3e99371a3d54d8d9d6b0"
+  },
+  "answers": {
+    "house": {
+      "logic-model-chain": {
+        "answer": "yes",
+        "evidence": "Columns run Inputs -> Activities -> Outputs -> Outcomes -> Impact, with Impact 'Less fuel poverty' last."
+      },
+      "logic-model-planned-results": {
+        "answer": "yes",
+        "evidence": "Inputs and Activities sit under grey 'Planned work' with grey headers; Outputs, Outcomes and Impact sit under blue 'Intended results' with blue headers."
+      },
+      "logic-model-output-outcome": {
+        "answer": "yes",
+        "evidence": "Outputs list products ('Home energy plans', 'Insulated homes'); Outcomes list changes for households ('Less heat loss', 'Lower heating bills')."
+      },
+      "logic-model-connections": {
+        "answer": "yes",
+        "evidence": "Small arrows join each header to the next, so the chain reads left to right as if inputs then activities then outputs and so on."
+      },
+      "logic-model-assumptions": {
+        "answer": "yes",
+        "evidence": "A separate full-width 'Assumptions' box below the columns reads 'Landlords agree to the work and grant funding covers the upfront costs.'"
+      },
+      "logic-model-capacity": {
+        "answer": "yes",
+        "evidence": "Each stage has one or two short bullets, e.g. Activities: 'Advise owners', 'Fund insulation'."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Stage headers are white bold on strong blue or black bold on light grey; 'Intended results' is bold blue on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Within each column items share a form: noun phrases in Inputs/Outputs, verb–object in Activities ('Advise owners', 'Fund insulation'), comparative noun phrases in Outcomes."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the bullets inside each stage, e.g. 'Energy advisers' and 'Retrofit grants', have no sequence or rank."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "The unordered entries in every stage use round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Each bullet list is introduced by its stage header (Inputs, Activities, Outputs, Outcomes, Impact)."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each bullet is a bare phrase ending on its last word, e.g. 'Retrofit grants', 'Fund insulation', 'Lower heating bills', with the only full stop kept to the Assumptions sentence."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: entries use plain round bullets only."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Bullet text is near-black on white in every column."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'Planned work' sits above Inputs and Activities and 'Intended results' above the three blue columns, each starting at its group's left edge."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The title's 'Retrofit grants' and 'fuel poverty' recur verbatim in Inputs and Impact."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: five stage boxes in a row with an assumptions box."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "'Planned work' is bold dark grey on white and 'Intended results' bold blue on white, both above 4.5:1."
+      }
+    }
+  }
+}

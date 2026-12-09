@@ -1,0 +1,99 @@
+{
+  "block": "quiz-question",
+  "definition": "sha256:efad3b90123b22959a21c7dba141163c9be74b136d18f960411f2129085a60f6",
+  "checklist": "sha256:76f1bacffce5ed6c9f21d109a8f805c9919a1cc89b4826f063c897ae8d47d2a6",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:5a2d974cdade6a747d56becea4d029690c11a77daf1fc046fe9bce6902c082bd"
+  },
+  "answers": {
+    "house": {
+      "quiz-question-one-task": {
+        "answer": "yes",
+        "evidence": "Stem 'After a 20% discount, a jacket costs $80. What was its original price?' can be answered before seeing the choices."
+      },
+      "quiz-question-answer-set": {
+        "answer": "yes",
+        "evidence": "Four choices, A to D."
+      },
+      "quiz-question-independent": {
+        "answer": "yes",
+        "evidence": "No 'all of the above' or 'none of the above'; choices are $64, $96, $100, $120."
+      },
+      "quiz-question-grammar": {
+        "answer": "yes",
+        "evidence": "Each choice is a dollar amount that answers 'What was its original price?'."
+      },
+      "quiz-question-choice-order": {
+        "answer": "yes",
+        "evidence": "Amounts ascend: $64, $96, $100, $120."
+      },
+      "quiz-question-negative": {
+        "answer": "n/a",
+        "evidence": "The stem has no NOT or EXCEPT; it asks for the original price of a discounted jacket."
+      },
+      "quiz-question-prompt-state": {
+        "answer": "yes",
+        "evidence": "All four choices share the same weight, colour and short length, so none stands out."
+      },
+      "quiz-question-vertical": {
+        "answer": "yes",
+        "evidence": "Choices stack one under another down the left side."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black stem on white."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All four choices are bare dollar figures."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the letters A. to D. only key the four prices, and the $64 to $120 sequence is not a ranking."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold question stem introduces the four choices."
+      },
+      "list-item-terminators": {
+        "answer": "n/a",
+        "evidence": "No bullet items: the choices are letter-keyed lines like 'C. $100' with no trailing punctuation."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons; only grey letters A to D."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy amounts on white; grey letter keys are still above 4.5:1."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "The list is not unordered bullets: the four choices carry keyed letters A. $64, B. $96, C. $100, D. $120 that name each choice for answering, so the unordered condition is absent."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:efad3b90123b22959a21c7dba141163c9be74b136d18f960411f2129085a60f6",
+      "checklist": "sha256:76f1bacffce5ed6c9f21d109a8f805c9919a1cc89b4826f063c897ae8d47d2a6",
+      "images": {
+        "house": "sha256:5a2d974cdade6a747d56becea4d029690c11a77daf1fc046fe9bce6902c082bd"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "Choice order is immaterial to meaning; the keyed letters A to D name each choice instead of bullets."
+          }
+        }
+      }
+    }
+  ]
+}

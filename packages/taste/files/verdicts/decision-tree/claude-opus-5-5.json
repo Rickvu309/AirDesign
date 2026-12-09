@@ -1,0 +1,49 @@
+{
+  "block": "decision-tree",
+  "definition": "sha256:91b85e7901697a3735528ca448f58a664ec2d0159f9c26640a93e18c1fb2a4de",
+  "checklist": "sha256:1d5fb70951b9f2f46937c76e51ff5a5f6e8ec626e28f28cb7cd9ea7d7c7150c1",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:f32f9173175bc062234a830b12e2dcd3248a2becffc3dd76435161fb4816ec25"
+  },
+  "answers": {
+    "house": {
+      "dtree-one-root": {
+        "answer": "yes",
+        "evidence": "Single root box 'Will it hold customer data?' at the far left; every path traces back to it."
+      },
+      "dtree-only-splits": {
+        "answer": "yes",
+        "evidence": "Each question splits into Yes and No bracket lines that run right to separate outcomes; no branches merge or loop back."
+      },
+      "dtree-branches-labelled": {
+        "answer": "yes",
+        "evidence": "Every branch carries 'Yes' or 'No', e.g. 'Over €10k a year?' splits into Yes to 'Approved tool fits?' and No to 'Manager approval'."
+      },
+      "dtree-questions-answerable": {
+        "answer": "yes",
+        "evidence": "Every split is a yes/no question: 'Vendor has ISO 27001?', 'Data kept in the EU?', 'ISO 27001 within 90 days?', 'Approved tool fits?'."
+      },
+      "dtree-every-path-ends": {
+        "answer": "yes",
+        "evidence": "All ten paths end in lavender outcome boxes such as Board approval, Legal review, Refusal, Self-install, Purchase order."
+      },
+      "dtree-outcomes-explained": {
+        "answer": "n/a",
+        "evidence": "Outcomes do not differ: all ten end boxes share the same lavender fill and rectangle shape, so there is no outcome coding to key."
+      },
+      "dtree-one-direction": {
+        "answer": "yes",
+        "evidence": "The tree grows left to right with question ranks in fixed columns (root, then Vendor/On approved list, then EU/90 days/€10k, then €50k/Approved tool fits) and outcomes aligned at the right edge."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black text on light grey question boxes and on pale lavender outcome boxes is well above 4.5:1."
+      }
+    }
+  }
+}

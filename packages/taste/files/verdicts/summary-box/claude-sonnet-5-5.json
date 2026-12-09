@@ -1,0 +1,65 @@
+{
+  "block": "summary-box",
+  "definition": "sha256:41452a4252be76deb4b1ba85b38106c8c33f877526e7dd2fb1452e6b3f2f95a3",
+  "checklist": "sha256:ff1211181d9d0c8e1ecdcf839cdbd7072bcbbf3b06e0f338832d5f3b4cbffcf3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:c3c0d6a2ca20f55e1bc2cad4f43479842dcb298a12fa129dbcc27d09b0ce47c6"
+  },
+  "answers": {
+    "house": {
+      "summary-box-01": {
+        "answer": "yes",
+        "evidence": "The box title 'Approvals delay stock transfers' and three bullets give enough context to stand alone."
+      },
+      "summary-box-02": {
+        "answer": "yes",
+        "evidence": "Bullets carry the finding (five days, 18 of 25 stalled) and the ask, with little background."
+      },
+      "summary-box-03": {
+        "answer": "yes",
+        "evidence": "No footnotes, references or pointers to other slides."
+      },
+      "summary-box-04": {
+        "answer": "yes",
+        "evidence": "Three bullets, each under 15 words."
+      },
+      "summary-box-05": {
+        "answer": "yes",
+        "evidence": "Last bullet asks: 'We need approval to trial one approver per depot for two weeks'."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "Each bullet is a full subject-verb sentence: 'Stores now wait', 'Manager sign-off stalled', 'We need approval'."
+      },
+      "list-item-numbering": {
+        "answer": "n/a",
+        "evidence": "No ordered list: the three summary points use round bullets, e.g. 'Manager sign-off stalled 18 of the last 25 late transfers'."
+      },
+      "list-item-unordered": {
+        "answer": "yes",
+        "evidence": "Three round bullets."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "Bold title 'Approvals delay stock transfers' on a grey band heads the bullets."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "Each ends with a full stop, not a semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on items: the three transfer-delay bullets each carry the same small dot inside the box."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "Dark navy text on white inside the box."
+      }
+    }
+  }
+}

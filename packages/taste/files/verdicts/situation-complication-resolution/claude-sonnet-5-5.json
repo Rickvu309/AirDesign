@@ -1,0 +1,49 @@
+{
+  "block": "situation-complication-resolution",
+  "definition": "sha256:7247adf70448b2c3d25a432f3f19fdf1aa19a09775d551f200ad7929fb310afa",
+  "checklist": "sha256:0872006a36722089b9226a74c255e8b34bcf4e9c38bceeaaf85aac3449516941",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:adb5f64b334170c17596aeeeac46bdb75449c1b43584405fb7b25176128bbdb6"
+  },
+  "answers": {
+    "house": {
+      "scr-order": {
+        "answer": "yes",
+        "evidence": "Left to right: 'Today', 'What has changed', 'What we propose', joined by arrows."
+      },
+      "scr-situation-facts": {
+        "answer": "yes",
+        "evidence": "'Our 40 stores earn 70% of group profit' states accepted facts, with no recommendation."
+      },
+      "scr-complication-reason": {
+        "answer": "yes",
+        "evidence": "Online orders up 38%, rivals delivering same day and store visits down 6% give the reason to act."
+      },
+      "scr-resolution-action": {
+        "answer": "yes",
+        "evidence": "'Turn 12 city stores into delivery hubs by the end of 2027' is an action someone can take."
+      },
+      "scr-resolution-weight": {
+        "answer": "yes",
+        "evidence": "The third box has a blue outline and the longest text, five lines against three."
+      },
+      "scr-plain-labels": {
+        "answer": "yes",
+        "evidence": "Labels are plain: Today, What has changed, What we propose, with no Situation, Complication or Resolution."
+      },
+      "scr-short-setup": {
+        "answer": "yes",
+        "evidence": "The first box has two sentences and the second has two."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "Bold near-black headings on pale grey boxes."
+      }
+    }
+  }
+}
