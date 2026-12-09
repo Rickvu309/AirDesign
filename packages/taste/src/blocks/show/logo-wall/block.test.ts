@@ -61,11 +61,12 @@ describe("the logo wall", () => {
         expect(drawn(sampleOf("logo-wall"), { theme, size: format.size, w: least }).problems).toEqual([])
       })
 
-  it("gives a wide wordmark and a square mark the same area in equal slots, at most six a row", () => {
+  it("gives a wide wordmark a little more area than a square mark in equal slots, at most six a row", () => {
     const { layers } = drawn({ logos: logos(13) })
     const wide = layers.get("Logo: Firm 1 logo mark")!.box
     const square = layers.get("Logo: Firm 2 logo mark")!.box
-    expect(wide.w * wide.h).toBeCloseTo(square.w * square.h, 0)
+    expect(wide.w * wide.h).toBeGreaterThan(square.w * square.h * 1.2)
+    expect(wide.w * wide.h).toBeLessThan(square.w * square.h * 1.6)
     expect(layers.get("Logo: Firm 1")!.box.w).toBe(layers.get("Logo: Firm 2")!.box.w)
     const rows = new Set(Array.from({ length: 13 }, (_, at) => layers.get(`Logo: Firm ${String(at + 1)}`)!.box.y))
     expect(rows.size).toBe(3)

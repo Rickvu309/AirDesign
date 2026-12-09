@@ -10,7 +10,7 @@ export const header = definePart({
     name: text("Header"),
     text: text(""),
     emphasis,
-    size: choice(["eyebrow", "minor", "smaller", "small", "regular", "large"], "regular"),
+    size: choice(["eyebrow", "minor", "smaller", "small", "regular", "large", "feature"], "regular"),
     lastWords: choice(["apart", "together"], "apart"),
     lines: level(0, 16),
     align: choice(aligns, "left"),
@@ -24,6 +24,7 @@ export const header = definePart({
       small: { style: "body", bold: true },
       regular: { style: "heading" },
       large: { style: "display" },
+      feature: { style: "display", bold: true },
     },
   },
   build: ({ size, lastWords, lines, ...words }, { sizes }) =>

@@ -1,6 +1,6 @@
 {
   "block": "budget-table",
-  "definition": "sha256:f9ab07444a053122db8b0e18ae0a0b8991ab179cc26a944938f93bc89b7362b7",
+  "definition": "sha256:82f677a5a5c176e1f1b164cf89ec992a75b347db4cd41895e635f743c8788ea6",
   "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
   "judge": {
     "vendor": "anthropic",
@@ -8,93 +8,93 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:371cb30331a282c3c6579141eade02dda20aed7fed4bda7d21549fa316fe3654"
+    "house": "sha256:307d089b8c0016760012ed7c6abd754cd6b5a70b4d0d5dd9dfe4cbcf7a59eba0"
   },
   "answers": {
     "house": {
       "budget-table-periods-across": {
         "answer": "yes",
-        "evidence": "Columns run 2027, 2028, 2029 then Total, earliest at left, one cost line per row."
+        "evidence": "Columns run 2027, 2028, 2029 left to right then Total; each row is one cost line from Store fit-out to Software licences."
       },
       "budget-table-grand-total": {
         "answer": "yes",
-        "evidence": "Bold 'Total' row under a heavy rule shows 2,370, 1,020, 740e and 4,130e."
+        "evidence": "Bold Total row under a heavy rule: 2.37, 1.02, 0.74e, 4.13e."
       },
       "budget-table-group-subtotals": {
         "answer": "n/a",
-        "evidence": "No grouped rows; the four cost lines (Store fit-out, Crew hiring and training, Delivery vans, Software licences) sit in one flat list."
+        "evidence": "No grouped rows here: the four cost lines from Store fit-out to Software licences run straight into one Total row, with no group headings."
       },
       "budget-table-unit": {
         "answer": "yes",
-        "evidence": "The top-left header states '$ thousand' once and all cells are plain numbers in that unit."
+        "evidence": "'$ million' appears once in the top-left header cell and all cells are plain decimals."
       },
       "budget-table-estimates": {
         "answer": "yes",
-        "evidence": "160e, 420e, 740e and 4,130e carry an 'e' with the note 'Figures marked e are estimates.'"
+        "evidence": "0.16e, 0.42e, 0.74e and 4.13e carry an 'e' and a footnote reads 'Figures marked e are estimates.'"
       },
       "budget-table-line-names": {
         "answer": "yes",
-        "evidence": "Lines are noun phrases of what money buys: Store fit-out, Crew hiring and training, Delivery vans, Software licences."
+        "evidence": "Store fit-out, Crew hiring and training, Delivery vans, Software licences are all noun phrases."
       },
       "budget-table-not-statement": {
         "answer": "yes",
-        "evidence": "Shows only plan costs by year with a total; no revenue, profit or subtotals."
+        "evidence": "Only costs per year with a total; no revenue, margin or profit rows."
       },
       "cell-text-alignment": {
         "answer": "yes",
-        "evidence": "Cost line names are left-aligned in the first column; numbers are right-aligned."
+        "evidence": "The cost-line names sit flush left in the first column while numbers are right-aligned."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Thin rules and padding separate rows; no empty spacer rows or columns."
+        "evidence": "Rows are separated by thin hairlines and padding; no blank spacer rows or columns."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black text on white; grey header and footnote text are still above 4.5:1."
+        "evidence": "Near-black body text and bold totals on white; the grey footnote and header text still clear 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "n/a",
-        "evidence": "No bars; the exhibit is a numeric table."
+        "evidence": "No horizontal bars; values are plain table cells."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No columns drawn; numbers only in table cells."
+        "evidence": "No vertical columns; this is a numeric grid only."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks; plain cost figures by year."
+        "evidence": "No variance marks appear: cells hold plain cost figures in $ million, with no delta bars, arrows or plan-versus-actual columns."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the exhibit is a table of cost lines by year (2027, 2028, 2029) with a Total column."
+        "evidence": "No line chart; the slide is one table."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values; the only non-number cell is an em dash for Store fit-out 2029."
+        "evidence": "No negative values; the only non-number is an em dash for Store fit-out in 2029."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No label exceeds three digits; values like 1.20 and 4.13e are short in $ million."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Figures are near-black on white; bold totals even darker."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the cost figures are printed digits in right-aligned columns."
-      },
-      "value-label-number-precision": {
-        "answer": "no",
-        "evidence": "Values are shown in full $ thousand with four digits, e.g. 1,200, 1,500, 2,370 and 4,130e, rather than scaled to $ million (1.2, 2.4, 4.1) to keep three digits."
+        "evidence": "Figures in dark navy on white, bold on the total row."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Column headers 2027, 2028, 2029 and Total sit above right-aligned numbers, row names such as 'Store fit-out' and 'Delivery vans' are at the left, and '$ thousand' names the unit."
+        "evidence": "Each row name and year header clearly names the cost line or period its numbers belong to."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The footnote 'Figures marked e are estimates' uses the same 'e' suffix seen on 160e, 420e, 740e and 4,130e; the 'Total' row and column use the same word."
+        "evidence": "Row names like 'Delivery vans' and the footnote term 'estimates' use plain words matching the 'e' marks."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars; row names are table cells, not labels beside bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy row labels and numbers on white; the slate-grey column headers and the grey footnote on white remain above 4.5:1."
+        "evidence": "Row names are dark on white; grey column headers 2027 to Total remain legible at high contrast."
       }
     }
   },
@@ -123,6 +123,102 @@
           "label-contrast": {
             "answer": "n/a",
             "evidence": "No label elements on a graphic: only table cells with near-black figures and a grey 'Figures marked e are estimates.' note."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f9ab07444a053122db8b0e18ae0a0b8991ab179cc26a944938f93bc89b7362b7",
+      "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
+      "images": {
+        "house": "sha256:371cb30331a282c3c6579141eade02dda20aed7fed4bda7d21549fa316fe3654"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "budget-table-periods-across": {
+            "answer": "yes",
+            "evidence": "Columns run 2027, 2028, 2029 then Total, earliest at left, one cost line per row."
+          },
+          "budget-table-grand-total": {
+            "answer": "yes",
+            "evidence": "Bold 'Total' row under a heavy rule shows 2,370, 1,020, 740e and 4,130e."
+          },
+          "budget-table-group-subtotals": {
+            "answer": "n/a",
+            "evidence": "No grouped rows; the four cost lines (Store fit-out, Crew hiring and training, Delivery vans, Software licences) sit in one flat list."
+          },
+          "budget-table-unit": {
+            "answer": "yes",
+            "evidence": "The top-left header states '$ thousand' once and all cells are plain numbers in that unit."
+          },
+          "budget-table-estimates": {
+            "answer": "yes",
+            "evidence": "160e, 420e, 740e and 4,130e carry an 'e' with the note 'Figures marked e are estimates.'"
+          },
+          "budget-table-line-names": {
+            "answer": "yes",
+            "evidence": "Lines are noun phrases of what money buys: Store fit-out, Crew hiring and training, Delivery vans, Software licences."
+          },
+          "budget-table-not-statement": {
+            "answer": "yes",
+            "evidence": "Shows only plan costs by year with a total; no revenue, profit or subtotals."
+          },
+          "cell-text-alignment": {
+            "answer": "yes",
+            "evidence": "Cost line names are left-aligned in the first column; numbers are right-aligned."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Thin rules and padding separate rows; no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on white; grey header and footnote text are still above 4.5:1."
+          },
+          "value-label-exterior-bar": {
+            "answer": "n/a",
+            "evidence": "No bars; the exhibit is a numeric table."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No columns drawn; numbers only in table cells."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks; plain cost figures by year."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is a table of cost lines by year (2027, 2028, 2029) with a Total column."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values; the only non-number cell is an em dash for Store fit-out 2029."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Figures are near-black on white; bold totals even darker."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the cost figures are printed digits in right-aligned columns."
+          },
+          "value-label-number-precision": {
+            "answer": "no",
+            "evidence": "Values are shown in full $ thousand with four digits, e.g. 1,200, 1,500, 2,370 and 4,130e, rather than scaled to $ million (1.2, 2.4, 4.1) to keep three digits."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Column headers 2027, 2028, 2029 and Total sit above right-aligned numbers, row names such as 'Store fit-out' and 'Delivery vans' are at the left, and '$ thousand' names the unit."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The footnote 'Figures marked e are estimates' uses the same 'e' suffix seen on 160e, 420e, 740e and 4,130e; the 'Total' row and column use the same word."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy row labels and numbers on white; the slate-grey column headers and the grey footnote on white remain above 4.5:1."
           }
         }
       }

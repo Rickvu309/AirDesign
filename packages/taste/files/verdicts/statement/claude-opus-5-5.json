@@ -1,6 +1,6 @@
 {
   "block": "statement",
-  "definition": "sha256:d23c0e4d347410d5b4be9965246ddea4cf91d25105f2adb5484488d19424bcf0",
+  "definition": "sha256:5f3a0b5280de343137412a7dedf4106ad5e706e163cddeb5fd3781874a169ec1",
   "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
   "judge": {
     "vendor": "anthropic",
@@ -8,45 +8,45 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:480e2c08bf21696e9c433298d2e530ec2519243645a02c7e40c74521f755af31"
+    "house": "sha256:2bde6ffa62c3a7d1fa52a64876d84a7703e8ba60fd798192fd969f26018cbdef"
   },
   "answers": {
     "house": {
       "statement-one-idea": {
         "answer": "yes",
-        "evidence": "Only the funding statement with a small kicker and one grey support line; no list, chart or table."
+        "evidence": "The slide holds only the $14M Benelux statement with a small lead and one support line; no bullets, chart or table."
       },
       "statement-declarative": {
         "answer": "yes",
-        "evidence": "Single declarative sentence: 'We need $14M to open 40 stores in Benelux by the end of Q3 2027'."
+        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is a single full declarative sentence."
       },
       "statement-glance": {
         "answer": "yes",
-        "evidence": "One plain 15-word sentence with a clear amount, use and deadline."
+        "evidence": "One plain sentence with three concrete facts (amount, store count, deadline) in very large type reads in a couple of seconds."
       },
       "statement-set-apart": {
         "answer": "yes",
-        "evidence": "The statement is the largest text by far, with ample empty white space below and to the right."
+        "evidence": "The statement is by far the largest, heaviest text, with the whole lower half and right margin of the slide left empty."
+      },
+      "statement-legible-weight": {
+        "answer": "yes",
+        "evidence": "It is set in a heavy bold sans serif at display size in dark navy."
       },
       "statement-lead": {
         "answer": "yes",
-        "evidence": "Short lead 'THE ASK' sits above in small bold blue capitals, set apart by colour, case and size."
+        "evidence": "'THE ASK' sits above the statement as a short section name in small bold blue capitals."
       },
       "statement-support-below": {
         "answer": "yes",
-        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly beneath in smaller grey type."
+        "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly below in much smaller regular grey type."
       },
       "statement-left-aligned": {
         "answer": "yes",
-        "evidence": "Lead, both statement lines and support line share one left edge."
+        "evidence": "Both statement lines, the lead and the support line all start on the same left edge at x≈120."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy statement on white is high contrast; the bold blue 'THE ASK' lead is a saturated blue that reads clearly on white."
-      },
-      "statement-legible-weight": {
-        "answer": "no",
-        "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is large and simple sans, but in a regular, fairly thin weight rather than heavy type, unlike the bold blue 'THE ASK' kicker above it."
+        "evidence": "Navy statement on white, saturated blue 'THE ASK' and mid-grey support line all clear 4.5:1 on white."
       }
     }
   },
@@ -63,6 +63,54 @@
           "statement-legible-weight": {
             "answer": "no",
             "evidence": "The statement is large but set in a light/regular weight with thin strokes, not a heavy weight."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d23c0e4d347410d5b4be9965246ddea4cf91d25105f2adb5484488d19424bcf0",
+      "checklist": "sha256:491826ab2334fe0841f542c02e6d63f4533e91384cc4b1071a4f64011ec03cd5",
+      "images": {
+        "house": "sha256:480e2c08bf21696e9c433298d2e530ec2519243645a02c7e40c74521f755af31"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "statement-one-idea": {
+            "answer": "yes",
+            "evidence": "Only the funding statement with a small kicker and one grey support line; no list, chart or table."
+          },
+          "statement-declarative": {
+            "answer": "yes",
+            "evidence": "Single declarative sentence: 'We need $14M to open 40 stores in Benelux by the end of Q3 2027'."
+          },
+          "statement-glance": {
+            "answer": "yes",
+            "evidence": "One plain 15-word sentence with a clear amount, use and deadline."
+          },
+          "statement-set-apart": {
+            "answer": "yes",
+            "evidence": "The statement is the largest text by far, with ample empty white space below and to the right."
+          },
+          "statement-lead": {
+            "answer": "yes",
+            "evidence": "Short lead 'THE ASK' sits above in small bold blue capitals, set apart by colour, case and size."
+          },
+          "statement-support-below": {
+            "answer": "yes",
+            "evidence": "'Payback in 26 months at today's Nordic store margins' sits directly beneath in smaller grey type."
+          },
+          "statement-left-aligned": {
+            "answer": "yes",
+            "evidence": "Lead, both statement lines and support line share one left edge."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy statement on white is high contrast; the bold blue 'THE ASK' lead is a saturated blue that reads clearly on white."
+          },
+          "statement-legible-weight": {
+            "answer": "no",
+            "evidence": "'We need $14M to open 40 stores in Benelux by the end of Q3 2027' is large and simple sans, but in a regular, fairly thin weight rather than heavy type, unlike the bold blue 'THE ASK' kicker above it."
           }
         }
       }

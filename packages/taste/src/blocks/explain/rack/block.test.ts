@@ -45,10 +45,12 @@ describe("rack", () => {
     expect(crossing).toEqual([])
   })
 
-  it("marks reserved units with a dashed, labelled box and a key entry", () => {
+  it("labels reserved units in place and keys only the unlabelled filler panels", () => {
     const { names } = laidBlock("rack", {})
     expect(names).toContain("Reserved for expansion, units 5 to 16")
-    expect(names.some((name) => name.includes("Reserved units"))).toBe(true)
+    expect(names.some((name) => name.includes("Reserved units"))).toBe(false)
+    expect(names.some((name) => name.includes("Installed device"))).toBe(false)
+    expect(names.some((name) => name.includes("Filler panel"))).toBe(true)
   })
 
   it("numbers every fifth unit when 15 px cannot hold every number", () => {

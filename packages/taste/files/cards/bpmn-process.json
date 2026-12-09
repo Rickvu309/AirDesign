@@ -44,7 +44,7 @@
     },
     {
       "id": "bpmn-process-tasks",
-      "rule": "Do atomic activities appear as rounded task rectangles with a single thin border?",
+      "rule": "Do atomic activities appear as task boxes with a single thin border?",
       "source": {
         "id": "BPMN-FULL",
         "section": "§10.3.3 Tasks and Fig. 10.8, printed p. 154."

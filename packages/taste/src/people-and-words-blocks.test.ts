@@ -29,9 +29,9 @@ describe("people and words", () => {
 
   it("names each speaker in order and sets transcriber notes apart", () => {
     const words = wordsOf("conversation")
-    expect(words.filter((line) => line === "Commander" || line === "Capsule communicator")).toEqual([
+    expect(words.filter((line) => line === "Commander" || line === "Houston")).toEqual([
       "Commander",
-      "Capsule communicator",
+      "Houston",
       "Commander",
     ])
     expect(words).toContain("((Then reports a main B bus undervolt))")

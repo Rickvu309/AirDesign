@@ -33,7 +33,7 @@
   "rules": [
     {
       "id": "architecture-key",
-      "rule": "Does the diagram carry a key that explains every line style, arrowhead and border style it uses?",
+      "rule": "Does the diagram carry a key that explains every line style, arrowhead and border style it uses, and repeat nothing already labelled in place?",
       "source": {
         "id": "C4N",
         "section": "Diagrams / Diagram key/legend; C4C Relationships and Elements (arrow heads, line styles, border styles)"
@@ -157,5 +157,6 @@
       "unit": "em",
       "basis": "Measured, no published source. Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
     }
-  ]
+  ],
+  "instead": ["legend-only-if-needed"]
 }

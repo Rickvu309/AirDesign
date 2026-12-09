@@ -96,7 +96,6 @@ const regionCodes = {
 type RegionCode = keyof typeof regionCodes
 const atOrigin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const missing = "Date to confirm"
-const unset = "–"
 const advice = "Split the rollout by geography with a shared phase key, or use a launch table."
 
 function regionLabel(code: RegionCode, phase: number | null, extent: ReturnType<typeof mapExtent>, kit: Kit) {
@@ -118,7 +117,13 @@ function regionLabel(code: RegionCode, phase: number | null, extent: ReturnType<
     } satisfies LayoutFrame,
     kit.part(
       "label",
-      { name: label, text: `${name} · ${phase ?? unset}`, size: "caption", side: rail, fit: "hug" },
+      {
+        name: label,
+        text: `${name}, ${phase === null ? "to confirm" : `phase ${String(phase)}`}`,
+        size: "caption",
+        side: rail,
+        fit: "hug",
+      },
       { plot: { x: rail === "left" ? west : east, y: at } },
     ),
     kit.part("leader-line", {
@@ -248,9 +253,9 @@ export const rolloutMap = defineBlock({
           name: "Phase key",
           treatment: "phase-scale",
           rangeKeys: phaseIds,
-          ranges: phases.map(({ date }, at) => `Phase ${String(at + 1)} · ${date.trim() || missing}`),
+          ranges: phases.map(({ date }, at) => `Phase ${String(at + 1)}, ${date.trim() || missing.toLowerCase()}`),
           coverage: areas.some(({ code }) => phaseOf.get(code) == null) ? "missing" : "complete",
-          missingLabel: `${unset} ${missing}`,
+          missingLabel: missing,
         }),
         ...sites.map(([site]) => kit.part("legend", { name: "Launch site key", treatment: "map-site", site })),
       ],

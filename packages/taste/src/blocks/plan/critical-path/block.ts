@@ -188,7 +188,11 @@ export const criticalPath = defineBlock({
               const name = nameOf(task)
               const duration = daysOf(task.days)
               return status(task) === "critical"
-                ? kit.part("highlight", { name, look: "critical-task", task: task.name, taskId: task.id, duration }, at)
+                ? kit.part(
+                    "highlight",
+                    { name, look: "critical-task", task: task.name, taskId: `${task.id}, critical`, duration },
+                    at,
+                  )
                 : kit.part(
                     "node",
                     {
@@ -235,28 +239,27 @@ export const criticalPath = defineBlock({
           ],
         },
         rowFrame("Schedule notes", { sizing: { w: "fill", h: "hug" }, gap: "{gap.group}", align: "center-left" }, [
-          kit.part(
-            "legend",
-            {
-              sampleSize: "diagram",
-              entries: [
-                { part: "swatch", props: { mark: "highlighted-node" }, words: "Critical path" },
-                ...(near === null
-                  ? []
-                  : [
+          ...(near === null
+            ? []
+            : [
+                kit.part(
+                  "legend",
+                  {
+                    sampleSize: "diagram",
+                    entries: [
                       {
                         part: "swatch",
                         props: { mark: "group" },
-                        words: `Near-critical · Up to ${daysOf(near)} of float`,
+                        words: `Near-critical, up to ${daysOf(near)} of float`,
                       },
-                    ]),
-              ],
-            },
-            { sizing: { w: "fill", h: "hug" } },
-          ),
+                    ],
+                  },
+                  { sizing: { w: "fill", h: "hug" } },
+                ),
+              ]),
           kit.part("label", {
             name: "Schedule basis",
-            text: `From start · Working days (${calendar.trim()})`,
+            text: `From start, working days (${calendar.trim()})`,
             size: "caption",
             fit: "hug",
           }),

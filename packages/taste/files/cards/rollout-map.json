@@ -124,5 +124,6 @@
       "unit": "ratio",
       "basis": "Descriptive. On page 14 of the City of Dublin Fiber To Every Home Initiative Update, the discrete phase swatches measure approximately 24 × 10 px on a 1920 × 1080 raster, or 2.4:1. A range of 2:1 to 2.8:1 accounts for raster measurement and rounding."
     }
-  ]
+  ],
+  "instead": ["legend-only-if-needed"]
 }

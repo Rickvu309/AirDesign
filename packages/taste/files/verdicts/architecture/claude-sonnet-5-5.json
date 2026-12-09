@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
-  "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+  "checklist": "sha256:810b7d7adb72fff2552626cce0f12368fe1ec046f902fd8cadcab1bafb42bc3c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,63 +14,59 @@
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "The key row explains the arrow ('Call or data flow: what [how]'), the blue 'Highlighted path' outline and the dashed 'Layer' border, which are all the styles used."
+        "evidence": "Bottom key explains the grey arrow (call or data flow: what [how]), the blue-bordered box (highlighted path) and the dashed box (layer); the in-place line labels are not repeated there."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Each of the four lines has one arrowhead pointing down from caller to dependency, e.g. Orders API to Ledger; no two-way exchange is drawn."
+        "evidence": "Each of the four elbow lines ends in a single arrowhead, going from Web shop and Mobile app into Orders API and from Orders API down to Orders DB and Ledger; no line is bidirectional."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Every line has a specific intent label reading with the arrow, such as 'Places orders [HTTPS]', 'Reads and writes orders [SQL]' and 'Records payments [SQL]'."
+        "evidence": "Lines read 'Places orders [HTTPS]', 'Reads and writes orders [SQL]' and 'Records payments [SQL]', each stating intent in the arrow's direction and more specific than 'Uses'."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Each line between running containers names its protocol in brackets: [HTTPS] on the client lines and [SQL] on the database lines."
+        "evidence": "Every line between separate containers names its protocol in brackets: [HTTPS] on both client lines and [SQL] on both database lines."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "All five boxes are containers of the same grain (Web shop, Mobile app, Orders API, Orders DB, Ledger), each with a technology tag."
+        "evidence": "All six nodes are containers (React web app, Kotlin mobile app, Node.js API, two PostgreSQL databases); no internal components are drawn."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "The three dashed bands are named Clients, Services and Data."
+        "evidence": "The three dashed bands carry the names Clients, Services and Data at their left edges."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "All lines are the same thin grey solid stroke with one filled arrowhead and a bracketed label."
+        "evidence": "All four relationships use the same thin grey solid line with one filled triangle arrowhead."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Web shop and Mobile app sit inside the Clients dashed band, Orders API inside Services, and Orders DB and Ledger inside Data."
+        "evidence": "Web shop and Mobile app sit inside the dashed Clients band, Orders API inside Services, and Orders DB and Ledger inside Data, so the groups are enclosed and not only coloured."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each box has a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+        "evidence": "Each node has a bold name at the top: Web shop, Mobile app, Orders API, Orders DB, Ledger."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Web shop, Mobile app, Orders API, Orders DB and Ledger show bold names and bracketed tech lines in near-black on light grey boxes, including the blue-outlined ones."
+        "evidence": "Dark navy text sits on pale grey node fills, and the grey band names sit on white, all well above 4.5:1."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stacked chart; the key shows an arrow, a blue outlined box and a dashed box."
+        "evidence": "No stack in this diagram; the key lists a line, a blue box and a dashed box as the node and line styles."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is an open row under the diagram with no enclosing box."
+        "evidence": "The key is a single row of swatches and text under the diagram, with no enclosing frame around it."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries are matched by shape and stroke: an arrow line, a blue-outlined box and a dashed box, mirroring the marks."
+        "evidence": "Key entries match marks by shape and line style: an arrow line, a blue-outlined rectangle and a dashed rectangle, each with a direct text label."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "The key phrases 'Call or data flow', 'Highlighted path' and 'Layer' are dark text on white under the bottom Data band."
-      },
-      "legend-only-if-needed": {
-        "answer": "no",
-        "evidence": "A key row sits under the diagram (arrow = call or data flow, blue box = highlighted path, dashed box = layer), yet layers are already named in place (Clients, Services, Data) and every arrow carries its own 'Places orders [HTTPS]' label, so most of the key repeats direct labels."
+        "evidence": "Key text is dark slate on white and is clearly legible at well over 4.5:1."
       }
     }
   },
@@ -87,6 +83,150 @@
           "legend-only-if-needed": {
             "answer": "no",
             "evidence": "A key is drawn although the layers are already named in place (Clients, Services, Data) and each arrow carries its own label; only the blue highlight entry needs explaining."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
+      "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+      "images": {
+        "house": "sha256:13b4191924cab240eb3b7a51beec05b29c8de6db2f4be04608d98575c4b203a5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key row explains the arrow ('Call or data flow: what [how]'), the blue 'Highlighted path' outline and the dashed 'Layer' border, which are all the styles used."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four lines has one arrowhead pointing down from caller to dependency, e.g. Orders API to Ledger; no two-way exchange is drawn."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Every line has a specific intent label reading with the arrow, such as 'Places orders [HTTPS]', 'Reads and writes orders [SQL]' and 'Records payments [SQL]'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Each line between running containers names its protocol in brackets: [HTTPS] on the client lines and [SQL] on the database lines."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five boxes are containers of the same grain (Web shop, Mobile app, Orders API, Orders DB, Ledger), each with a technology tag."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three dashed bands are named Clients, Services and Data."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All lines are the same thin grey solid stroke with one filled arrowhead and a bracketed label."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Web shop and Mobile app sit inside the Clients dashed band, Orders API inside Services, and Orders DB and Ledger inside Data."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each box has a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Web shop, Mobile app, Orders API, Orders DB and Ledger show bold names and bracketed tech lines in near-black on light grey boxes, including the blue-outlined ones."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key shows an arrow, a blue outlined box and a dashed box."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is an open row under the diagram with no enclosing box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries are matched by shape and stroke: an arrow line, a blue-outlined box and a dashed box, mirroring the marks."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key phrases 'Call or data flow', 'Highlighted path' and 'Layer' are dark text on white under the bottom Data band."
+          },
+          "legend-only-if-needed": {
+            "answer": "no",
+            "evidence": "A key row sits under the diagram (arrow = call or data flow, blue box = highlighted path, dashed box = layer), yet layers are already named in place (Clients, Services, Data) and every arrow carries its own 'Places orders [HTTPS]' label, so most of the key repeats direct labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4812e77bc715b5d01b9b8f65d1d4122239ada1162ff36a4756904232e5cae2cc",
+      "checklist": "sha256:50a9dee536a133545b5f40ab5bc6175249ef30fb555c2561ab49f7994f41472d",
+      "images": {
+        "house": "sha256:95d75bac39aeb5edf05ea9fbd21a56d13c19a0fdea280986b31eb72dfe247718"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "no",
+            "evidence": "The only key entry is a blue-outlined swatch 'Highlighted path'; the dashed Clients/Services/Data band borders and the grey arrow style are not explained in it."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Four elbow lines, each with a single arrowhead pointing down from Web shop/Mobile app to Orders API and from Orders API to Orders DB/Ledger; no line has two heads."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Labels such as 'Places orders [HTTPS]', 'Reads and writes orders [SQL]' and 'Records payments [SQL]' state intent and read in the arrow direction, none is a bare 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Every line between containers names its technology in brackets: [HTTPS] on both client lines, [SQL] on both database lines."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five boxes are containers (React web app, Kotlin app, Node.js API, two PostgreSQL databases); no internal components are drawn."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three dashed bands carry names at the left edge: Clients, Services and Data."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All four relationships are the same thin grey solid elbow line with one filled arrowhead."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Web shop and Mobile app sit inside the dashed Clients band, Orders API inside Services, Orders DB and Ledger inside Data; enclosure, not just colour."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each box has a bold name: Web shop, Mobile app, Orders API, Orders DB, Ledger."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black text on pale grey (#f2f4f8) boxes, far above 4.5:1."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "The one-entry key 'Highlighted path' is needed because the blue outline on Mobile app, Orders API and Ledger is otherwise unexplained; nodes themselves are labelled in place."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: this is a boxes-and-arrows diagram with three dashed bands, no stacked bars or segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a small swatch plus text under the Data band with no frame around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The swatch is a thick rectangular outline with the words 'Highlighted path', matching the thick outlined boxes by shape and text as well as blue."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy 'Highlighted path' text on white background, high contrast."
           }
         }
       }

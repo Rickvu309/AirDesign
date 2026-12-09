@@ -1,6 +1,6 @@
 {
   "block": "logo-wall",
-  "definition": "sha256:5639399c809fd64fd355598283375085d325886f9ee1076cd62c59daca5b5e50",
+  "definition": "sha256:52885dc63c6cff2332aee27118a255784744e31239cdfdf5c5b9c9c6d715c165",
   "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
   "judge": {
     "vendor": "anthropic",
@@ -8,41 +8,41 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:127d6d253a0cbc5b3eeca6eb25d7ec1e2a016f65fa85d76fd5fee17bae413293"
+    "house": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59"
   },
   "answers": {
     "house": {
       "logo-wall-even-grid": {
         "answer": "yes",
-        "evidence": "The logos sit in evenly spaced rows of 5, 5 and 3, with the last row centred under the middle three columns and each logo centred in its slot."
+        "evidence": "Logos sit centred on five evenly spaced column slots across rows of 5, 5 and 3, with the three-logo last row occupying the middle three slots and equal row gaps."
       },
       "logo-wall-row-limit": {
         "answer": "yes",
-        "evidence": "The widest rows hold five logos (React to TS, and fast-check to Vitest)."
+        "evidence": "The widest rows hold five logos (React to TS, fast-check to Vitest); the last row holds three."
       },
       "logo-wall-legible": {
         "answer": "yes",
-        "evidence": "Every logo, from GitHub's black mark to Lucide's red swirl, reads clearly on the plain white background."
+        "evidence": "Every mark, from the black VITEST wordmark to the blue JSON Schema braces, sits crisp on plain white with no faint or washed-out logo."
       },
       "logo-wall-one-treatment": {
         "answer": "yes",
-        "evidence": "All thirteen logos appear in their own brand colours (React teal, Node green, Vite purple, Fontsource violet) with no single logo recoloured."
+        "evidence": "All thirteen appear in their own brand colours (React cyan, Node green, Lucide red, Fontsource purple) and none is given an extra frame or recolour."
       },
       "logo-wall-says-why": {
         "answer": "yes",
-        "evidence": "The header \"AirDesign is built with these thirteen tools and standards\" says what the logos are."
+        "evidence": "The header states 'AirDesign is built with these thirteen tools and standards', naming what the logos are."
       },
       "logo-wall-unaltered": {
         "answer": "yes",
-        "evidence": "The marks keep their normal proportions; for example, the Node hexagons and Vitest check show no stretching or cropping."
+        "evidence": "Each logo appears complete in normal proportions, e.g. the full Node.js hexagon wordmark and the uncropped pnpm square grid."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The header \"AirDesign is built with these thirteen tools and standards\" is set in bold dark navy on the plain white slide above the three logo rows."
+        "evidence": "The bold header is dark navy on white, far above 4.5:1."
       },
       "logo-wall-equal-weight": {
-        "answer": "no",
-        "evidence": "Weights differ sharply: the TypeScript mark is a solid filled blue square and pnpm a tall block of orange and grey squares, while Fontsource, terrazzo and the two-line JSON Schema wordmark are small, light text-height marks, so TS and pnpm dominate the wall."
+        "answer": "yes",
+        "evidence": "The 13 logos in the 5/5/3 grid are sized by area rather than height: wide wordmarks like React, astro, GitHub and VITEST are about 150-165px wide and only ~40px tall, while the square TS tile and pnpm block grid are ~65px tall but narrower, so no brand dominates; the solid blue TS tile and bold black GitHub/VITE marks read slightly denser than the thin React wordmark, but they stay in the same size band."
       }
     }
   },
@@ -62,6 +62,75 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:5639399c809fd64fd355598283375085d325886f9ee1076cd62c59daca5b5e50",
+      "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+      "images": {
+        "house": "sha256:127d6d253a0cbc5b3eeca6eb25d7ec1e2a016f65fa85d76fd5fee17bae413293"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "logo-wall-even-grid": {
+            "answer": "yes",
+            "evidence": "The logos sit in evenly spaced rows of 5, 5 and 3, with the last row centred under the middle three columns and each logo centred in its slot."
+          },
+          "logo-wall-row-limit": {
+            "answer": "yes",
+            "evidence": "The widest rows hold five logos (React to TS, and fast-check to Vitest)."
+          },
+          "logo-wall-legible": {
+            "answer": "yes",
+            "evidence": "Every logo, from GitHub's black mark to Lucide's red swirl, reads clearly on the plain white background."
+          },
+          "logo-wall-one-treatment": {
+            "answer": "yes",
+            "evidence": "All thirteen logos appear in their own brand colours (React teal, Node green, Vite purple, Fontsource violet) with no single logo recoloured."
+          },
+          "logo-wall-says-why": {
+            "answer": "yes",
+            "evidence": "The header \"AirDesign is built with these thirteen tools and standards\" says what the logos are."
+          },
+          "logo-wall-unaltered": {
+            "answer": "yes",
+            "evidence": "The marks keep their normal proportions; for example, the Node hexagons and Vitest check show no stretching or cropping."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The header \"AirDesign is built with these thirteen tools and standards\" is set in bold dark navy on the plain white slide above the three logo rows."
+          },
+          "logo-wall-equal-weight": {
+            "answer": "no",
+            "evidence": "Weights differ sharply: the TypeScript mark is a solid filled blue square and pnpm a tall block of orange and grey squares, while Fontsource, terrazzo and the two-line JSON Schema wordmark are small, light text-height marks, so TS and pnpm dominate the wall."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:52885dc63c6cff2332aee27118a255784744e31239cdfdf5c5b9c9c6d715c165",
+      "checklist": "sha256:2fd74c4bff94ae5ab13a8de199980e066ed69de84b4b83f83f26f315c9b22e7e",
+      "images": {
+        "house": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "logo-wall-equal-weight": {
+            "answer": "no",
+            "evidence": "Weights vary: the TypeScript mark is a solid blue filled square and VITE/GitHub are heavy black wordmarks, while Fontsource and the tiny 'pnpm' text in its grid read much lighter and smaller."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:606306dfa7d44c88f28a67ecf22310e22f707ecbaa006eea9593dc3669074915",
+      "freshHash": "sha256:cd8b2f0999af09da9620b83aee1e0077d265f1766dcfe279b7faf9c66f0d6b59",
+      "channelDelta": 8,
+      "percentOverDelta": 0.00024112654320987653,
+      "maxChannelDelta": 14
+    }
+  }
 }

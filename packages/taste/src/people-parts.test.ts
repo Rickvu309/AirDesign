@@ -69,16 +69,17 @@ describe("the avatar", () => {
 describe("the logo", () => {
   const ratios = [0.25, 0.5, 1, 2, 3, 4, 8]
 
-  it("gives every logo the area of one logo-size square, inside a box twice as wide as tall", () => {
-    for (const ratio of ratios) {
+  it("keeps each mark's shape inside its box and gives a wider mark more area, so a solid square badge does not outweigh a thin wordmark", () => {
+    const areas = ratios.map((ratio) => {
       const { w, h } = markShare(ratio)
       expect(w <= 1 && h <= 1, String(ratio)).toBe(true)
       expect((w * 2) / h).toBeCloseTo(ratio)
-      if (ratio >= 1 && ratio <= 4) expect(w * 2 * h).toBeCloseTo(1)
-    }
+      return w * 2 * h
+    })
+    for (const [at, area] of areas.entries())
+      if (at > 0 && ratios[at]! <= 4) expect(area).toBeGreaterThan(areas[at - 1]!)
     expect(markShare(4)).toEqual({ w: 1, h: 0.5 })
-    expect(markShare(0.5).w).toBeCloseTo(0.25)
-    expect(markShare(0.5).h).toBe(1)
+    expect(markShare(1).h).toBeLessThan(0.85)
   })
 
   for (const look of looks)
@@ -107,7 +108,7 @@ describe("the logo", () => {
             const mark = drawn.layer("Logo mark").box
             expect(box).toMatchObject({ w: size * 2, h: size })
             expect(mark.w / mark.h).toBeCloseTo(ratio, 1)
-            if (ratio >= 1 && ratio <= 4) expect(Math.abs(mark.w * mark.h - size * size)).toBeLessThan(size)
+            if (ratio >= 1 && ratio <= 4) expect(mark.w * mark.h).toBeLessThanOrEqual(size * size + size)
             expect(mark.y - box.y).toBeCloseTo(box.y + box.h - mark.y - mark.h, 0)
             if (align === "left") expect(mark.x).toBe(box.x)
             else expect(mark.x - box.x).toBeCloseTo(box.x + box.w - mark.x - mark.w, 0)

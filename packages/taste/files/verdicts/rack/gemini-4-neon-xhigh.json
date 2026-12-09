@@ -1,28 +1,47 @@
 {
   "block": "rack",
-  "definition": "sha256:ab22b50b5df34de41d2e7247dd98eb08aa184df5192abe67f49d1fb72fac3c57",
+  "definition": "sha256:4a0f8a9b1b1f60373d8461f0355af1504bd0d90dcdd6ab0a4af38588acbcd042",
   "checklist": "sha256:4b95b5f5bdffb5fcca843d87616170e8c005676334bf2b5c5e68aa9dd2a1c767",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
   "date": "2026-12-09",
-  "images": {
-    "house": "sha256:a002e80351b3c5ab11aff49b0dc621af1ce7bcc442f7bd63939f53f6205b3a3c"
-  },
-  "answers": {
-    "house": {
-      "rack-key": {
-        "answer": "no",
-        "evidence": "Slots are differentiated by fill and outline (solid blue devices, solid-bordered white filler panels, dashed-bordered reserved space), and while the left-hand key is needed for the unlabelled white solid-bordered 'Filler panel' strips at units 39 and 32, it repeats what is already labelled in place: the only dashed rectangle in the 42U rack already reads 'Reserved for expansion, units 5 to 16' inside the box yet is repeated as 'Reserved units', and all nine solid-blue 'Installed device' bars are already named by interior text (Dell PowerVault ME5084) or right-hand callouts."
-      }
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:ab22b50b5df34de41d2e7247dd98eb08aa184df5192abe67f49d1fb72fac3c57",
+      "checklist": "sha256:4b95b5f5bdffb5fcca843d87616170e8c005676334bf2b5c5e68aa9dd2a1c767",
+      "images": {
+        "house": "sha256:a002e80351b3c5ab11aff49b0dc621af1ce7bcc442f7bd63939f53f6205b3a3c"
+      },
+      "decisions": {
+        "rack-key": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        }
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "rack-key": {
+            "answer": "no",
+            "evidence": "Slots are differentiated by fill and outline (solid blue devices, solid-bordered white filler panels, dashed-bordered reserved space), and while the left-hand key is needed for the unlabelled white solid-bordered 'Filler panel' strips at units 39 and 32, it repeats what is already labelled in place: the only dashed rectangle in the 42U rack already reads 'Reserved for expansion, units 5 to 16' inside the box yet is repeated as 'Reserved units', and all nine solid-blue 'Installed device' bars are already named by interior text (Dell PowerVault ME5084) or right-hand callouts."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "rack-key",
+          "reasons": [
+            "The block was redrawn to fix the finding this decision settled; the two Anthropic judges judge the new drawing."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "decisions": {
-    "rack-key": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
-    }
-  }
+  ]
 }

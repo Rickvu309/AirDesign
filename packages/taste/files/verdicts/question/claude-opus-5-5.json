@@ -1,6 +1,6 @@
 {
   "block": "question",
-  "definition": "sha256:5571f1e8a0dcce483c8bbff6d3f1e441ae7f8be20d03f4657e30753cfe4047f5",
+  "definition": "sha256:b19ead410474ba42c9563d4b23d462b3b344c0da35cec7fdf94fd79606b40bf2",
   "checklist": "sha256:0809c25bf0d2b80db10fd0bf86021b6632e86b5f93286161e51f136e877408b5",
   "judge": {
     "vendor": "anthropic",
@@ -8,61 +8,61 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:dff83214f49bef9367d34fe5dd77d354daf0a71b6709a1847d05d096e9fef19d"
+    "house": "sha256:83d03ea517bfd1c59df8420f67b2c88dd84f0d6670ba6d698077c7f0e4baa04b"
   },
   "answers": {
     "house": {
       "q-one": {
         "answer": "yes",
-        "evidence": "One question 'What would double our exports by 2030?' with a single smaller grey follow-up line and nothing else."
+        "evidence": "One question, 'What would double our exports by 2030?', with only one smaller grey follow-up line beneath and no chart or list."
       },
       "q-mark": {
         "answer": "yes",
-        "evidence": "Worded as a question beginning 'What' and ending with '2030?'."
+        "evidence": "It is phrased as a question and ends '2030?'."
       },
       "q-dominant": {
         "answer": "yes",
-        "evidence": "The question is by far the largest text, over two lines, with wide empty white space on the right and below."
+        "evidence": "The question is set in very large bold type across two lines, far bigger than anything else, with the right half and lower half of the slide empty."
       },
       "q-glance": {
         "answer": "yes",
-        "evidence": "The question is seven words long."
+        "evidence": "The question is seven words: What would double our exports by 2030."
       },
       "q-open": {
         "answer": "yes",
-        "evidence": "Open 'What would...' question that cannot be answered yes or no."
+        "evidence": "It opens with 'What', inviting answers rather than a yes or no."
       },
       "q-plain": {
         "answer": "yes",
-        "evidence": "Plain words 'double our exports by 2030' with no jargon or acronyms."
+        "evidence": "It uses everyday words ('double our exports') with no jargon or acronyms."
+      },
+      "q-legible": {
+        "answer": "yes",
+        "evidence": "The question is in a heavy bold sans serif at display size, dark navy on white."
       },
       "q-follow-up-below": {
         "answer": "yes",
-        "evidence": "Follow-up 'We asked 40 exporters what stands in their way' sits directly beneath in much smaller grey text."
+        "evidence": "'We asked 40 exporters what stands in their way' sits directly under the question in much smaller regular grey type."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy question on white is high contrast; the grey follow-up line is medium-dark grey on white and remains readable."
+        "evidence": "The question is dark navy on white and the follow-up is mid grey on white at body size, above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: only a large question and a grey follow-up line on white."
+        "evidence": "The exhibit shows no labels: the slide holds only the two-line question and one follow-up sentence."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: there is no chart or diagram, only the two lines of text."
+        "evidence": "The exhibit shows no labels: the slide carries a two-line bold navy question at left and a single grey sentence about 40 exporters beneath it."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide carries a question and follow-up sentence only."
+        "evidence": "No category labels beside horizontal bars: the slide shows only large question type ending '2030?' over a smaller grey follow-up line, with the rest of the slide white."
       },
       "label-contrast": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: the slide holds a two-line navy question and a grey 40-exporters follow-up on white space."
-      },
-      "q-legible": {
-        "answer": "no",
-        "evidence": "'What would double our exports by 2030?' is very large and in a simple sans, but set in a regular/light weight with thin strokes, not a heavy bold."
+        "evidence": "The exhibit shows no labels: the only text is the question 'What would double our exports by 2030?' and its follow-up line."
       }
     }
   },
@@ -79,6 +79,70 @@
           "q-legible": {
             "answer": "no",
             "evidence": "The question is very large but set in a light/regular weight with thin strokes, not heavy bold type."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5571f1e8a0dcce483c8bbff6d3f1e441ae7f8be20d03f4657e30753cfe4047f5",
+      "checklist": "sha256:0809c25bf0d2b80db10fd0bf86021b6632e86b5f93286161e51f136e877408b5",
+      "images": {
+        "house": "sha256:dff83214f49bef9367d34fe5dd77d354daf0a71b6709a1847d05d096e9fef19d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "q-one": {
+            "answer": "yes",
+            "evidence": "One question 'What would double our exports by 2030?' with a single smaller grey follow-up line and nothing else."
+          },
+          "q-mark": {
+            "answer": "yes",
+            "evidence": "Worded as a question beginning 'What' and ending with '2030?'."
+          },
+          "q-dominant": {
+            "answer": "yes",
+            "evidence": "The question is by far the largest text, over two lines, with wide empty white space on the right and below."
+          },
+          "q-glance": {
+            "answer": "yes",
+            "evidence": "The question is seven words long."
+          },
+          "q-open": {
+            "answer": "yes",
+            "evidence": "Open 'What would...' question that cannot be answered yes or no."
+          },
+          "q-plain": {
+            "answer": "yes",
+            "evidence": "Plain words 'double our exports by 2030' with no jargon or acronyms."
+          },
+          "q-follow-up-below": {
+            "answer": "yes",
+            "evidence": "Follow-up 'We asked 40 exporters what stands in their way' sits directly beneath in much smaller grey text."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy question on white is high contrast; the grey follow-up line is medium-dark grey on white and remains readable."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: only a large question and a grey follow-up line on white."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: there is no chart or diagram, only the two lines of text."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide carries a question and follow-up sentence only."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the slide holds a two-line navy question and a grey 40-exporters follow-up on white space."
+          },
+          "q-legible": {
+            "answer": "no",
+            "evidence": "'What would double our exports by 2030?' is very large and in a simple sans, but set in a regular/light weight with thin strokes, not a heavy bold."
           }
         }
       }
