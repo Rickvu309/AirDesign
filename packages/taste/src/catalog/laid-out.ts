@@ -5,6 +5,8 @@ import { BlockPropertyError } from "../tree/index.js"
 const undrawable =
   "these values cannot be drawn. If a figure, a running total or the axis around them passes ±1e15, use a larger unit, such as trillions, and name it in the subtitle. Give each series at least one value, and parts that add to more than zero"
 
+export class UndrawableError extends BlockPropertyError {}
+
 function largestNumber(value: unknown): number {
   if (typeof value === "number") return Math.abs(value)
   if (Array.isArray(value)) return Math.max(0, ...value.map(largestNumber))
@@ -24,6 +26,6 @@ export function laidOut(block: string, tree: TreeNode, deck: { readonly theme: T
   } catch (error) {
     if (!(error instanceof TreeRefused)) throw error
     const origin = (tree.props as { readonly origin?: Props["origin"] } | undefined)?.origin
-    throw new BlockPropertyError(largestField(origin?.props), `${block}: ${undrawable}`)
+    throw new UndrawableError(largestField(origin?.props), `${block}: ${undrawable}`)
   }
 }

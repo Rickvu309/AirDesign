@@ -1,5 +1,13 @@
 import type { Doom, Props, Resolved, Theme, Variables } from "@airdesign/doom"
-import { type Schema, type Values, readProps, spendBuild, withinBudget } from "../../tree/index.js"
+import {
+  BlockPropertyError,
+  type Schema,
+  type Values,
+  readProps,
+  sentRefusal,
+  spendBuild,
+  withinBudget,
+} from "../../tree/index.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { Family } from "./families.js"
@@ -161,7 +169,8 @@ export function defineBlock<const S extends Schema, const F extends string = "de
   const built = (raw: unknown, kit: Kit, form: string, width?: number, height?: number) => {
     spendBuild(1)
     const props = read(raw)
-    const drawn = definition.build(props, kit, form as F, width, height)
+    const draw = (given: Values<S>) => definition.build(given, kit, form as F, width, height)
+    const drawn = named(raw, props, draw)
     if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
     checkLayout(drawn)
     const { props: placed = {} } = drawn
@@ -171,6 +180,20 @@ export function defineBlock<const S extends Schema, const F extends string = "de
     const least = { minW: sizing.minW ?? w, ...(h === undefined ? {} : { minH: h }) }
     const frame: TemplateNode = { ...drawn, props: { ...placed, sizing: { ...sizing, ...least } } }
     return { frame, props, chosenForm: definition.formOf?.(props) }
+  }
+  const named = (raw: unknown, props: Values<S>, draw: (given: Values<S>) => LayoutFrame | PartNode) => {
+    try {
+      return draw(props)
+    } catch (error) {
+      if (!(error instanceof BlockPropertyError)) throw error
+      throw sentRefusal(definition.name, definition.props, raw, props, error, (trial) => {
+        try {
+          return draw(trial as Values<S>)
+        } catch (again) {
+          return again
+        }
+      })
+    }
   }
   return block as BlockDefinition<S, F>
 }

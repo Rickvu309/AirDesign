@@ -188,7 +188,7 @@ export const stageGate = defineBlock({
   variants: [],
   build: ({ stages, gates, current, marker }, kit) => {
     const names = checked(stages, gates)
-    const now = names.indexOf(focusIn("stage-gate", current.trim(), names))
+    const now = names.indexOf(focusIn("stage-gate", current.trim(), names, "current"))
     const keys = keysOf(names)
     const gateKeys = keysOf(gates.map(({ name }) => name))
     return gridFrame(

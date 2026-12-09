@@ -1,6 +1,8 @@
 import { bytesOf, limits, type Props, readLinkAddress } from "@airdesign/doom"
 
 import { fixedFacts } from "./fixed-facts.js"
+import { BlockPropertyError } from "./property-error.js"
+import { refusedValue } from "./refused-value.js"
 
 type Value = Props["origin"]["props"][string]
 
@@ -16,15 +18,6 @@ export type Property<T extends Value> = {
 
 export type Schema = Readonly<Record<string, Property<Value>>>
 export type Values<S extends Schema> = { readonly [K in keyof S]: S[K]["default"] }
-
-export class BlockPropertyError extends Error {
-  readonly field: string
-
-  constructor(field: string, note: string) {
-    super(note)
-    this.field = field
-  }
-}
 
 export function text(fallback: string, meaning = "text"): Property<string> {
   return {
@@ -325,7 +318,7 @@ function numbersIn(value: unknown): readonly number[] {
   return []
 }
 
-export function readProps<S extends Schema>(name: string, schema: S, props: unknown): Values<S> {
+export function readProps<S extends Schema>(name: string, schema: S, props: unknown, sent = true): Values<S> {
   if (typeof props !== "object" || props === null || Array.isArray(props))
     throw new BlockPropertyError("props", `${name}: props must be an object`)
   for (const key of Object.keys(props))
@@ -334,8 +327,8 @@ export function readProps<S extends Schema>(name: string, schema: S, props: unkn
   return Object.fromEntries(
     Object.entries(schema).map(([key, property]) => {
       const value = Object.hasOwn(given, key) ? given[key] : property.default
-      if (!property.accepts(value)) throw new BlockPropertyError(key, `${name}: ${key} must be ${property.type}`)
-      const odd = numbersIn(value).find(unprintable)
+      if (!property.accepts(value)) throw refusedValue(name, key, property, value)
+      const odd = numbersIn(value).find(sent ? unprintable : (each) => !(Math.abs(each) <= fixedFacts.chartAxisLimit))
       if (odd !== undefined) throw new BlockPropertyError(key, `${name}: ${key} holds ${String(odd)}${numberLimit}`)
       return [key, value]
     }),
@@ -461,10 +454,10 @@ export function keysOf(
   })
 }
 
-export function focusIn(block: string, focus: string, names: readonly string[]): string {
+export function focusIn(block: string, focus: string, names: readonly string[], field = "focus"): string {
   if (focus === "" || names.includes(focus)) return focus
   const listed = names.map((name) => JSON.stringify(name)).join(", ")
-  throw new BlockPropertyError("focus", `${block}: focus must be "" or one of ${listed}`)
+  throw new BlockPropertyError(field, `${block}: ${field} must be "" or one of ${listed}`)
 }
 
 export const findings = ["proven", "disproven", "open"] as const

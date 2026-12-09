@@ -1,6 +1,6 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
-import { BlockPropertyError } from "./block-props.js"
+import { BlockPropertyError } from "./property-error.js"
 import { fixedFacts } from "./fixed-facts.js"
 
 export const buildSteps = fixedFacts.blockBuildSteps
@@ -10,11 +10,13 @@ type Running = { readonly block: string; work: number; readonly limit: number }
 let running: Running | undefined
 
 export class BuildBudgetError extends BlockPropertyError {
-  constructor(block: string, limit: number) {
-    super(
-      "block",
-      `${block}: drawing this took more than ${limit.toLocaleString("en-US")} steps, the most one block may take. Use fewer items or shorter text, or split it into two blocks.`,
-    )
+  constructor(
+    block: string,
+    limit: number,
+    field = "block",
+    note = `${block}: drawing this took more than ${limit.toLocaleString("en-US")} steps, the most one block may take. Use fewer items or shorter text, or split it into two blocks.`,
+  ) {
+    super(field, note)
   }
 }
 

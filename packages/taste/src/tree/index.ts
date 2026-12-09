@@ -1,6 +1,5 @@
 export {
   type AreaPoint,
-  BlockPropertyError,
   type Emphasis,
   type Entry,
   type Finding,
@@ -79,6 +78,7 @@ export {
   givenProps,
   spendBuild,
   stepsLeft,
+  stepsOf,
   unlessSpent,
   withinBudget,
 } from "./build-budget.js"
@@ -101,6 +101,7 @@ export { type Ticks, niceTickStep, niceTicks } from "./nice-ticks.js"
 export { number } from "./number-property.js"
 export { joinNumberUnits } from "./number-units.js"
 export { type PartNode, asPart, keepNumberUnits, partNamesOf } from "./part-node.js"
+export { BlockPropertyError, PartPropertyError } from "./property-error.js"
 export {
   type Ramp,
   type RampFill,
@@ -112,3 +113,5 @@ export {
   rampSteps,
   ramps,
 } from "./ramps.js"
+export { clipped } from "./sent-paths.js"
+export { sentRefusal } from "./sent-refusal.js"
