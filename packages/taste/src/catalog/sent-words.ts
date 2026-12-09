@@ -45,32 +45,34 @@ const plain = (value: unknown): unknown =>
         ? Object.fromEntries(Object.entries(value).map(([key, each]) => [key, plain(each)]))
         : value
 
-function drawsWith(block: string, sent: Sent, key: string, list: readonly unknown[], draw: (props: Sent) => unknown) {
-  try {
-    return !heavy(stepsOf(block, () => draw({ ...sent, [key]: list })).refused)
-  } catch {
-    return false
-  }
-}
-
 function tooMany(block: string, sent: Sent, schema: Sent, error: BlockPropertyError, draw: (props: Sent) => unknown) {
   const found = longestList(sent, schema)
   if (found === undefined) return error
   const [key, list] = found
   let spent = 0
-  const draws = (count: number) => {
-    if (spent > measureSteps) return false
+  const tried = (given: readonly unknown[], limit = measureSteps - spent) => {
+    if (limit <= 0) return new BuildBudgetError(block, limit)
     try {
-      const { work, refused } = stepsOf(block, () => draw({ ...sent, [key]: list.slice(0, count) }))
+      const { work, refused } = stepsOf(block, () => draw({ ...sent, [key]: given }), limit)
       spent += work
-      return !heavy(refused)
-    } catch {
-      return false
+      return refused
+    } catch (thrown) {
+      return thrown
     }
   }
-  if (error instanceof UndrawableError && drawsWith(block, sent, key, list.map(plain), draw)) return error
+  const first = new Map<number, unknown>()
+  const draws = (count: number) => {
+    const refused = tried(list.slice(0, count))
+    first.set(count, refused)
+    return !heavy(refused)
+  }
+  if (error instanceof UndrawableError) {
+    const refused = tried(list.map(plain))
+    if (!heavy(refused) || refused instanceof BuildBudgetError) return error
+  }
   const fits = mostThatDraws(list.length, draws)
-  if (fits === 0) return error
+  const drawn = first.get(fits) === undefined || tried(list.slice(list.length - fits), measureSteps / 2) === undefined
+  if (fits === 0 || !drawn) return error
   const note = `${block}: ${key} has ${list.length.toLocaleString("en-US")} items, more than one ${block} can draw here; ${String(fits)} fit. Split ${key} across blocks of ${String(fits)} or fewer.`
   return error instanceof BuildBudgetError
     ? new BuildBudgetError(block, buildSteps, key, note)

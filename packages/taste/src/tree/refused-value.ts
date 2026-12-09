@@ -3,9 +3,12 @@ import { leafFault, pathWords } from "./sent-paths.js"
 
 function mostItems(list: readonly unknown[], accepts: (value: unknown) => boolean): number | undefined {
   let held = list.length
-  while (held > 0 && !accepts(list.slice(0, held))) held = Math.floor(held / 2)
+  let over = list.length
+  while (held > 0 && !accepts(list.slice(0, held))) {
+    over = held
+    held = Math.floor(held / 2)
+  }
   if (held === 0) return undefined
-  let over = Math.min(list.length, held * 2)
   while (over - held > 1) {
     const middle = Math.floor((held + over) / 2)
     if (accepts(list.slice(0, middle))) held = middle

@@ -2,6 +2,7 @@ import { limits } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, BlockPropertyError, style } from "../index.js"
+import { definitionNamed } from "./index.js"
 
 const deck = { theme: style("consulting")!.theme, size: { w: 1920, h: 1080 } }
 
@@ -44,6 +45,24 @@ describe("a block's refusal names the prop the agent sent", () => {
     expect(error.message).toBe("bar: rows[0][0] is 9,000 bytes; keep it to 8,000 bytes or fewer.")
   })
 
+  it("names the path and the bytes that fit when a block changes the text's case before its part", () => {
+    const schema = definitionNamed("control-data-plane")!.props as Readonly<
+      Record<string, { readonly default: unknown }>
+    >
+    const elements = schema["elements"]!.default as readonly object[]
+    const sent = (technology: string) => ({
+      elements: elements.map((element, at) => (at === 1 ? { ...element, technology } : element)),
+    })
+    const long = "Quarterly revenue by region and product ".repeat(200).slice(0, limits.valueBytes)
+    const error = refusal("control-data-plane", sent(long))
+    expect(error.field).toBe("elements[1].technology")
+    const most = Number(/keep it to ([\d,]+) bytes/u.exec(error.message)![1]!.replaceAll(",", ""))
+    expect(refusal("control-data-plane", sent(long.slice(0, most))).message).not.toMatch(
+      /elements\[1\]\.technology|fit\./u,
+    )
+    expect(refusal("control-data-plane", sent(long.slice(0, most + 1))).field).toBe("elements[1].technology")
+  })
+
   it("names the path of a control character a part refuses", () => {
     const error = refusal("capability-map", {
       domains: [
@@ -56,6 +75,16 @@ describe("a block's refusal names the prop the agent sent", () => {
     })
     expect(error.field).toBe("domains[0].name")
     expect(error.message).toBe("capability-map: domains[0].name contains a control character. Remove it.")
+  })
+})
+
+describe("a refusal echoes no long text", () => {
+  it("clips a long label the block trimmed before it quoted it", () => {
+    const schema = definitionNamed("component-view")!.props as Readonly<Record<string, { readonly default: unknown }>>
+    const links = schema["links"]!.default as readonly object[]
+    const says = `${"Quarterly revenue by region and product ".repeat(5)}  `
+    const error = refusal("component-view", { links: links.map((link, at) => (at === 0 ? { ...link, says } : link)) })
+    expect(echoesLong(error.message, says.trim())).toBe(false)
   })
 })
 
@@ -86,6 +115,16 @@ describe("a list past the most items its prop holds", () => {
     expect(error.message).toBe(
       "table: rows has 500 items, and it holds at most 64. rows must be rows of text cells, the header first",
     )
+  })
+
+  it("states the same most for any count past it, and that most draws", () => {
+    const table = (count: number) => [
+      ["Order", "Customer"],
+      ...Array.from({ length: count - 1 }, (_, at) => [`Order ${String(at + 1)}`, `Customer ${String(at + 1)}`]),
+    ]
+    const most = (count: number) => /holds at most (\d+)/u.exec(refusal("table", { rows: table(count) }).message)?.[1]
+    expect([most(65), most(101), most(500)]).toEqual(["64", "64", "64"])
+    expect(refusal("table", { rows: table(64) }).field).toBe("box")
   })
 
   it("claims no count when an item is wrong", () => {
