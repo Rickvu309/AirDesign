@@ -1,7 +1,7 @@
-import { BlockPropertyError, choice, focusIn, rows, text, keysOf, counts } from "../../../tree/index.js"
+import { BlockPropertyError, choice, pick, rows, text, keysOf, counts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, plotFrame, rowFrame } from "../../../tree/index.js"
 import { shades } from "../../../parts/index.js"
-import { chartFrame, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { chartFrame, lit, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { donutCentre } from "./donut-centre.js"
 import { type Part, partOrder, wholeOf } from "../../../families/plots/index.js"
@@ -60,19 +60,17 @@ export const pie = defineBlock({
       ["Services", 15],
       ["Support", 10],
     ]),
-    focus: text("Cloud", 'text matching the part the title is about, drawn in the accent, or "" for none'),
+    focus: pick(
+      'the part the title is about, drawn in the accent; leave it out to light the largest part, or give "" for none',
+    ),
     order: partOrder,
     variant: choice(["donut", "pie"], "donut"),
-    whole: text("**$240M**\nrevenue", 'text in the donut\'s centre naming the whole, such as its total, or ""'),
+    whole: text("", 'text in the donut\'s centre naming the whole, such as "**$240M**\\nrevenue", or ""'),
     source: sourceProperty,
   },
   variants: ["donut", "pie"],
-  build: ({ source, title, subtitle, parts: given, focus, order, variant, whole: centre }, kit) => {
-    focusIn(
-      "pie",
-      focus,
-      given.map(([name]) => name),
-    )
+  build: ({ source, title, subtitle, parts: given, focus: chosen, order, variant, whole: centre }, kit) => {
+    const { focus } = lit("pie", given, chosen, "largest")
     const { parts, note } = wholeOf("pie", given, {
       most: rules.most,
       order,

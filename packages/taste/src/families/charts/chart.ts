@@ -1,6 +1,6 @@
 import { choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding } from "../../tree/index.js"
-import { decimalPlaces } from "../../tree/index.js"
+import { decimalPlaces, fixedFacts } from "../../tree/index.js"
 import type { Ticks } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { sourceLine } from "./source-line.js"
@@ -37,9 +37,9 @@ export const axisTicks = (ticks: Ticks) =>
     gridlineName: `Gridline ${String(i + 1)}`,
   }))
 
-export const chartValueAxis = (ticks: Ticks, kit: Kit) =>
+export const chartValueAxis = (ticks: Ticks, kit: Kit, floor?: number) =>
   kit.part("value-axis", {
-    ticks: axisTicks(ticks),
+    ticks: axisTicks(ticks).map((tick) => (tick.at === floor ? { ...tick, gridline: false } : tick)),
     gridlines: "nonzero",
     emphasis: "muted",
   })
@@ -125,13 +125,29 @@ export function printed(rows: readonly Row[], suffix: string, missing = "No data
   return rows.map(([, value]) => (value === null ? missing : shown(value, digits, suffix)))
 }
 
-export function lit(block: string, rows: readonly Row[], focus: string) {
+const litFocus = (rows: readonly Row[], focus: string | null, auto: "first" | "last" | "largest"): string => {
+  if (focus !== null) return focus
+  const valued = rows.filter(([name, value]) => value !== null && name !== "Other")
+  if (valued.length === 0) return ""
+  if (auto === "first") return valued[0]![0]
+  if (auto === "last") return valued.at(-1)![0]
+  return valued.reduce((best, each) => (each[1]! > best[1]! ? each : best))[0]
+}
+
+export function lit(
+  block: string,
+  rows: readonly Row[],
+  given: string | null,
+  auto: "first" | "last" | "largest" = "last",
+) {
+  const focus = litFocus(rows, given, auto)
   focusIn(
     block,
     focus,
     rows.map(([name]) => name),
   )
   return {
+    focus,
     mark: (name: string): Emphasis => (focus === "" ? "default" : name === focus ? "emphasised" : "muted"),
     value: ([name, value]: Row): Emphasis => (name === focus ? "emphasised" : value === null ? "muted" : "default"),
   }
@@ -212,4 +228,41 @@ export function chartFrame(
       ...(exhibit.sourceBeforeNote ? [...source(), ...notes()] : [...notes(), ...source()]),
     ],
   )
+}
+
+export const changeMeaning =
+  'the overall change the title claims, printed on a bracket over the chart from the first bar to the last, such as "+7%" or "CAGR 11%"; "" for none'
+
+export function changeBracket(kit: Kit, change: string, last: number, top: number): readonly Child[] {
+  if (change.trim() === "" || last < 1) return []
+  const gap = kit.number("{part.value-label.gap}")
+  const clear = kit.labelSize("Ag").h + gap * 2
+  const rise = clear + kit.number("{part.bracket.width}")
+  return [
+    kit.part(
+      "bracket",
+      { name: "Change bracket", orientation: "horizontal" },
+      { plot: { x: [0, last], y: top, align: "bottom-center", offset: { y: -clear } } },
+    ),
+    kit.part(
+      "value-label",
+      { name: "Change", text: change, emphasis: "emphasised", side: "none" },
+      {
+        plot: { x: last / 2, y: top, align: "bottom-center", offset: { y: -rise - gap } },
+        sizing: { w: "hug", h: "hug" },
+      },
+    ),
+  ]
+}
+
+const roundingNote = "Shares are rounded to the nearest percentage point."
+
+export function roundedNote(stacks: readonly (readonly number[])[]): string {
+  const off = stacks.some((stack) => {
+    const total = stack.reduce((sum, value) => sum + value, 0)
+    if (total <= 0) return false
+    const printed = stack.reduce((sum, value) => sum + Math.round((value / total) * fixedFacts.percentPerWhole), 0)
+    return printed !== fixedFacts.percentPerWhole
+  })
+  return off ? roundingNote : ""
 }

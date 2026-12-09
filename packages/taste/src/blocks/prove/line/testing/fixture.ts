@@ -5,6 +5,8 @@ export const line = {
     title: "Pilot stores ended week 8 ahead of control by 1.2 percentage points",
     subtitle: "Weekly conversion rate in pilot and control stores, weeks 1–8 (%)",
     source: "AirDesign, store conversion pilot dataset (illustrative)",
+    marker: "W4",
+    markerLabel: "Pilot starts",
   },
   parts: [
     "header",

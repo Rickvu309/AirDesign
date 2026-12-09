@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, names, series, text, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, choice, names, pick, series, text, keysOf } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type LegendAnchor, shades } from "../../../parts/index.js"
 import {
@@ -7,6 +7,7 @@ import {
   conciseValue,
   digitsOf,
   plotLabelHeight,
+  roundedNote,
   shown,
   subtitleMeaning,
   suffixMeaning,
@@ -42,13 +43,14 @@ export const stackedColumn = defineBlock({
       ],
       { min: 2, max: 5 },
     ),
-    focus: text("Cloud", "the part the title is about, drawn on the zero line in the accent"),
+    focus: pick("the part the title is about, drawn on the zero line in the accent; leave it out for the first part"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
     variant: choice(["absolute", "100%"], "absolute"),
   },
   variants: ["absolute", "100%"],
-  build: ({ source, title, subtitle, periods, parts: given, focus, suffix, variant }, kit) => {
+  build: ({ source, title, subtitle, periods, parts: given, focus: named, suffix, variant }, kit) => {
+    const focus = named ?? given[0]![0]
     if (
       given.some(
         ([, values]) => values.length !== periods.length || values.some((value) => value === null || value < 0),
@@ -167,7 +169,7 @@ export const stackedColumn = defineBlock({
                           {
                             name: `Value: ${place}`,
                             text: normalised
-                              ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, "%")
+                              ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, i === 0 ? "%" : "")
                               : segmentValue(value),
                             side: "inside",
                             on: lit ? "accent" : "page",
@@ -178,11 +180,15 @@ export const stackedColumn = defineBlock({
                       ]),
                 ]
               }),
-              kit.part(
-                "value-label",
-                { name: `Total: ${key}`, text: normalised ? "100%" : conciseValue(totals[i]!, suffix), side: "above" },
-                { plot: { x: i, y: height(totals[i]!, i) } },
-              ),
+              ...(normalised
+                ? []
+                : [
+                    kit.part(
+                      "value-label",
+                      { name: `Total: ${key}`, text: conciseValue(totals[i]!, suffix), side: "above" },
+                      { plot: { x: i, y: totals[i]! } },
+                    ),
+                  ]),
               kit.part(
                 "label",
                 { name: `Name: ${key}`, text: period, emphasis: "muted", size: "caption", side: "below" },
@@ -209,7 +215,7 @@ export const stackedColumn = defineBlock({
         ],
       ),
       kit,
-      normalised ? "Shares are rounded to the nearest percentage point." : "",
+      normalised ? roundedNote(periods.map((_, i) => amounts.map((values) => values[i]!))) : "",
       key,
     )
   },

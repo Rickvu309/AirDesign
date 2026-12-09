@@ -1,6 +1,8 @@
 export {
   type ExhibitText,
   axisTicks,
+  changeBracket,
+  changeMeaning,
   chartFrame,
   chartHeader,
   chartTimeAxis,
@@ -18,6 +20,7 @@ export {
   periodLabels,
   plotLabelHeight,
   printed,
+  roundedNote,
   shown,
   signed,
   subtitleMeaning,

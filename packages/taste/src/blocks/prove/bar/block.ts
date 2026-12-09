@@ -1,15 +1,15 @@
-import { choice, rows, text, keysOf } from "../../../tree/index.js"
+import { choice, pick, rows, text, keysOf } from "../../../tree/index.js"
 import { type Place, originBox, plotFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import {
   chartFrame,
   digitsOf,
   zeroAxis,
-  focusMeaning,
   lit,
   order,
   ordered,
   printed,
+  roundedNote,
   shown as printedValue,
   subtitleMeaning,
   suffixMeaning,
@@ -84,7 +84,9 @@ export const bar = defineBlock({
       ["Italy", 120],
       ["Other", 96],
     ]),
-    focus: text("Germany", focusMeaning),
+    focus: pick(
+      'the bar the title is about, lit in the accent; leave it out to light the largest bar, or give "" to paint every bar in the accent',
+    ),
     order: order("ranked"),
     suffix: text("", suffixMeaning),
     source: sourceProperty,
@@ -121,11 +123,13 @@ export const bar = defineBlock({
         { title, subtitle, source, sourceBeforeNote: true },
         plot,
         kit,
-        variant === "100%" ? "Shares are rounded to the nearest percentage point." : "",
+        variant === "100%"
+          ? roundedNote(categories.map((_, at) => series.map(([, values]) => Math.max(0, values[at] ?? 0))))
+          : "",
         key,
       )
     }
-    const emphasis = lit("bar", given, focus)
+    const emphasis = lit("bar", given, focus, "largest")
     const shown = ordered(given, order)
     const values = printed(shown, suffix)
     const keys = keysOf(given.map(([name]) => name))
