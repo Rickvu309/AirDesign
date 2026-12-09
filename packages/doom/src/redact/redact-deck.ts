@@ -467,16 +467,18 @@ export function* redactDeckSteps(
       offeredFits(paragraphs, offered.texts.get(node), secrets) ? [node] : [],
     ),
   )
+  yield
   const plan = planOf(source, offered, secrets, accepted, options)
   const stages = new Map<NodeId, number>(
     redactabled.texts.map(({ node }) => [node, accepted.has(node) ? 0 : 1] as const),
   )
   const before = new Map<NodeId, Laid>()
   for (const slide of liveSlides(source)) {
-    before.set(slide, laidOut(source, slide, options))
+    before.set(slide, yield* laidOut(source, slide, options))
     yield
   }
   let result = built(plan, stages, options)
+  yield
   for (let round = 0; round <= shares.length; round += 1) {
     const grown = [...(yield* grownTexts(source, before, result.doom, liveSlides(result.doom), options))].filter(
       (node) => (stages.get(node) ?? 0) < shares.length,
@@ -484,6 +486,7 @@ export function* redactDeckSteps(
     if (grown.length === 0) break
     for (const node of grown) stages.set(node, (stages.get(node) ?? 0) + 1)
     result = built(plan, stages, options)
+    yield
   }
   const fresh = freshIds(result.writes, liveTree(source), options.draw)
   const finals = [...stages.values()]

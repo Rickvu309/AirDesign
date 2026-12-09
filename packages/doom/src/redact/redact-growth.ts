@@ -1,9 +1,11 @@
-import { type ProblemRules, type LayoutProblem, layoutProblems } from "../findings/index.js"
-import { type Measure, solveLayout } from "../layout/index.js"
+import { type ProblemRules, type LayoutProblem, slideLayoutChecked } from "../findings/index.js"
+import { type Measure, resolveSlideChecked, solveLayout } from "../layout/index.js"
+import type { LayoutBox } from "../model/index.js"
 import { deckOf as deckLook, descendantsOf, propOf } from "../model/index.js"
 import type { Doom, NodeId, Text } from "../model/index.js"
 
 const slack = 0.5
+const textsPerStep = 500
 
 type Look = { readonly measure: Measure; readonly rules: ProblemRules }
 
@@ -15,11 +17,34 @@ export type Laid = {
 const overflowNeeds = (problems: readonly LayoutProblem[]): ReadonlyMap<NodeId, number> =>
   new Map(problems.flatMap((problem) => (problem.code === "overflow" ? [[problem.node, problem.need] as const] : [])))
 
-export function laidOut(doom: Doom, slide: NodeId, options: Look): Laid {
-  return {
-    boxes: new Map(solveLayout(doom, slide, options.measure)),
-    needs: overflowNeeds(layoutProblems(doom, [slide], options.measure, options.rules)),
+export function* overflowsSteps(
+  doom: Doom,
+  slide: NodeId,
+  measure: Measure,
+  rules: ProblemRules,
+  boxes: ReadonlyMap<NodeId, LayoutBox>,
+): Generator<void, readonly LayoutProblem[]> {
+  if (doom.nodes.get(slide)?.type !== "slide") return []
+  const { layers } = resolveSlideChecked(doom, slide, measure, boxes, { placeLabels: false })
+  if (layers === "stopped") return []
+  yield
+  const { problems } = slideLayoutChecked(doom, slide, layers, measure, rules, new Map(), { fits: true })
+  return problems === "stopped" ? [] : problems.filter(({ code }) => code === "overflow")
+}
+
+export function overflowsOf(doom: Doom, slide: NodeId, measure: Measure, rules: ProblemRules) {
+  const steps = overflowsSteps(doom, slide, measure, rules, solveLayout(doom, slide, measure))
+  for (;;) {
+    const step = steps.next()
+    if (step.done === true) return step.value
   }
+}
+
+export function* laidOut(doom: Doom, slide: NodeId, options: Look): Generator<void, Laid> {
+  const boxes = solveLayout(doom, slide, options.measure)
+  yield
+  const overflows = yield* overflowsSteps(doom, slide, options.measure, options.rules, boxes)
+  return { boxes: new Map(boxes), needs: overflowNeeds(overflows) }
 }
 
 function measuredGrowth(source: Text, redacted: Text, width: number, doom: Doom, measure: Measure): boolean {
@@ -41,8 +66,9 @@ export function* grownTexts(
   const grown = new Set<NodeId>()
   for (const slide of slides) {
     const was = before.get(slide)!
-    const now = laidOut(redacted, slide, options)
-    for (const node of descendantsOf(redacted, slide)) {
+    const now = yield* laidOut(redacted, slide, options)
+    for (const [at, node] of descendantsOf(redacted, slide).entries()) {
+      if (at > 0 && at % textsPerStep === 0) yield
       const text = propOf(node, "text")
       const sourceText = propOf(source.nodes.get(node.id), "text")
       if (text === undefined || sourceText === undefined) continue

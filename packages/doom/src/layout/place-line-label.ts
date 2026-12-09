@@ -46,7 +46,9 @@ function nearestClear(
     spend(tally, 20)
     const hits = ({ box, overlaps }: PlacedArrowhead) => {
       spend(tally, 2)
-      return box.x + box.w > x && box.x < x + room.w && box.y + box.h > y && box.y < y + room.h && overlaps(room)
+      if (!(box.x + box.w > x && box.x < x + room.w && box.y + box.h > y && box.y < y + room.h)) return false
+      spend(tally, 8)
+      return overlaps(room)
     }
     return everyBox ? !heads.some(hits) : !headGrid.some(room, (at) => hits(heads[at]!))
   }

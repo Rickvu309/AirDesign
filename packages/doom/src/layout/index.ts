@@ -41,7 +41,7 @@ export {
 } from "./preset-geometry.js"
 export { refitBox } from "./refit-box.js"
 export { resolvePaints } from "./resolve-paint.js"
-export { resolveSlide, resolveSlideChecked, slideBackground } from "./resolve-slide.js"
+export { resolveSlide, resolveSlideChecked, resolveSlideSteps, slideBackground } from "./resolve-slide.js"
 export { solveLayout } from "./solve-layout.js"
 export { paragraphCuts } from "./text-ellipsis.js"
 export { estimateAdvance, textHeight, wrappedLines } from "./text-estimate.js"

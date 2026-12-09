@@ -7,6 +7,7 @@ door:
   index.ts:
     placeholder-words.ts: [Draw, PlaceholderVocabulary, graphemeCount, placeholderMaker]
     redact-chart.ts: [dataPath]
+    redact-growth.ts: [overflowsOf]
     redact-deck.ts:
       [
         Paragraphs,

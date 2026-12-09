@@ -71,6 +71,7 @@ type Slide = {
   readonly covers: LabelCover[]
   readonly tally: Tally
   readonly everyPair: boolean
+  readonly fits: boolean
 }
 
 const onSlide = (slide: Slide, size: number) => (size * slide.size.h) / slide.rules.onHeight
@@ -124,7 +125,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
   const laid = node.children.map((kid) =>
     place(slide, kid, box.x - (origin?.x ?? 0), box.y - (origin?.y ?? 0), chain, alpha),
   )
-  judgeKids(slide.found, laid, slide.tally, slide.everyPair)
+  if (!slide.fits) judgeKids(slide.found, laid, slide.tally, slide.everyPair)
   const measured = node.text !== null && !unread(slide, node.id)
   const lines = node.text === null || !measured ? [] : node.text.lines.filter(written)
   const inked = lines.map((line) => ({ ink: mapRect(chain, inkOf(line, box.x, box.y)), runs: line.runs }))
@@ -132,7 +133,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
   const id = readNodeId(node.id)
   if (shown && id !== undefined) {
     if (ownInk.length > 0) slide.letters.push({ id, inks: ownInk, label: plate })
-    if (slide.rules.contrast !== undefined && inked.length > 0) {
+    if (slide.rules.contrast !== undefined && inked.length > 0 && !slide.fits) {
       const { contrast } = slide.rules
       const large = onSlide(slide, contrast.large.size)
       const low = lowContrast(contrast, large, slide.base, slide.backings.slice(0, below), node.id, inked, alpha)
@@ -333,7 +334,7 @@ function judgeEdges(slide: Slide, top: Placed): void {
   slide.found.push({ code: "off-slide", node: top.node.id as NodeId, past, whole })
 }
 
-export type LayoutCheck = { readonly limit?: number; readonly everyPair?: boolean }
+export type LayoutCheck = { readonly limit?: number; readonly everyPair?: boolean; readonly fits?: boolean }
 export type LayoutChecked = { readonly problems: readonly LayoutProblem[] | "stopped"; readonly work: number }
 
 export function slideLayoutChecked(
@@ -343,7 +344,7 @@ export function slideLayoutChecked(
   measure: Measure,
   rules: ProblemRules,
   missing: MissingGlyphs = new Map(),
-  { limit = Number.POSITIVE_INFINITY, everyPair = false }: LayoutCheck = {},
+  { limit = Number.POSITIVE_INFINITY, everyPair = false, fits = false }: LayoutCheck = {},
 ): LayoutChecked {
   const { theme, size } = deckOf(doom)
   const found: LayoutProblem[] = []
@@ -364,14 +365,17 @@ export function slideLayoutChecked(
     covers: [],
     tally,
     everyPair,
+    fits,
   }
   try {
     const tops = layers.map((node) => place(slide, node, 0, 0, []))
-    judgeKids(found, tops, tally, everyPair)
-    spend(tally, slide.covers.length + found.length)
-    found.push(...labelCovers(slide.covers, slide.areas, found, everyPair))
-    judgeStrokes(slide)
-    for (const top of tops) judgeEdges(slide, top)
+    if (!fits) {
+      judgeKids(found, tops, tally, everyPair)
+      spend(tally, slide.covers.length + found.length)
+      found.push(...labelCovers(slide.covers, slide.areas, found, everyPair))
+      judgeStrokes(slide)
+      for (const top of tops) judgeEdges(slide, top)
+    }
   } catch (error) {
     if (wasStopped(error)) return { problems: "stopped", work: tally.work }
     throw error

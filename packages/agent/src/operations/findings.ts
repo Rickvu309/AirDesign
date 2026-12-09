@@ -64,8 +64,12 @@ type Scope = {
 }
 
 async function answer(at: OperationContext, { view, slides, where, inside, sketch }: Scope) {
-  const laid = await at.laid(slides, sketch === undefined ? undefined : view)
   const holds = (id: unknown) => inside === undefined || inside.has(id as string)
+  const laid = await at.laid(
+    slides,
+    sketch === undefined ? undefined : view,
+    inside === undefined ? undefined : (each) => holds(each.node) || ("with" in each && holds(each.with)),
+  )
   const layers = slides.flatMap((slide) => doom.descendantsOf(view, slide).map(({ id }) => id)).filter(holds)
   const found = [...laid.problems, ...offTheme(view, layers)]
     .filter((each) => holds(each.node) || ("with" in each && holds(each.with)))
@@ -76,6 +80,7 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
   const pictured = laid.pictures !== "unchecked"
   const more: Record<string, number> = {}
   for (const { code } of found.slice(shownProblems)) more[code] = (more[code] ?? 0) + 1
+  for (const [code, count] of Object.entries(laid.omitted ?? {})) more[code] = (more[code] ?? 0) + count
   const note = [
     ...layoutWords({ ...laid, problems: found, unread }),
     ...(laid.layout === "untouched" && slides.length > 0 ? [blind.layout] : []),

@@ -1,5 +1,6 @@
 export { type Draw, type PlaceholderVocabulary, graphemeCount, placeholderMaker } from "./placeholder-words.js"
 export { dataPath } from "./redact-chart.js"
+export { overflowsOf } from "./redact-growth.js"
 export {
   type Paragraphs,
   type Placeholders,

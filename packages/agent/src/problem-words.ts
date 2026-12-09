@@ -147,9 +147,8 @@ export function isMonoFont(fold: doom.Doom, font: string): boolean {
   return doom.familyOf(font) === variablesOf(theme, size, values)["font.mono"]
 }
 
+export const spoken = (fold: doom.Doom, problem: Finding): boolean =>
+  problem.code !== "off-font" || !isMonoFont(fold, problem.font)
+
 export const worded = (fold: doom.Doom, problems: readonly Finding[]): readonly Problem[] =>
-  problems.flatMap((problem) =>
-    problem.code === "off-font" && isMonoFont(fold, problem.font)
-      ? []
-      : [{ ...problem, note: problemNote(fold, problem) }],
-  )
+  problems.flatMap((problem) => (spoken(fold, problem) ? [{ ...problem, note: problemNote(fold, problem) }] : []))
