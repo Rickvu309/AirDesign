@@ -7,6 +7,7 @@ import { same } from "../shared/same.mjs"
 import {
   excusesIn,
   guardsOnBase,
+  helpersOf,
   judgeStorm,
   judgeVitest,
   nameStatus,
@@ -73,6 +74,30 @@ same(
   ["tests/heal-replay.test.ts"],
 )
 
+const stormChanges = [
+  { status: "M", file: "tests/storm/rules.ts" },
+  { status: "A", file: "tests/storm/placed-of.ts" },
+  { status: "M", file: "packages/doom/src/a.ts" },
+]
+same(
+  "a test of a storm rule the change edits is a test of that rule",
+  helpersOf(
+    "tests/storm/placement.test.ts",
+    'import { card } from "./deck.js"\nimport { strayChange } from "./rules.js"\n',
+    stormChanges,
+  ),
+  ["tests/storm/rules.ts"],
+)
+same(
+  "a test that also imports product code the change edits is judged as a guard",
+  helpersOf(
+    "packages/doom/src/b.test.ts",
+    'import { a } from "./a.js"\nimport { rule } from "../../../tests/storm/rules.js"\n',
+    stormChanges,
+  ),
+  [],
+)
+
 const result = (fields) => ({ testResults: [{ name: "/root/x.test.ts", status: "passed", message: "", ...fields }] })
 same(
   "a test file that does not load on the base fails there",
@@ -87,9 +112,25 @@ const cases = [
   { status: "passed", location: { line: 20 } },
 ]
 same(
-  "a changed file is judged only by its changed tests",
-  judgeVitest({ file: "x.test.ts", added: false, ranges: [[21, 22]] }, result({ assertionResults: cases })).verdict,
+  "a changed file is judged only by its changed tests, and a new one that passes is named",
+  judgeVitest(
+    { file: "x.test.ts", added: false, ranges: [[20, 22]] },
+    result({ assertionResults: [...cases, { status: "passed", location: { line: 30 } }] }),
+  ).verdict,
   "passes",
+)
+same(
+  "an edit inside an existing test that passes there, such as new words in its data, is not judged",
+  judgeVitest({ file: "x.test.ts", added: false, ranges: [[21, 22]] }, result({ assertionResults: cases })),
+  {
+    verdict: "unjudged",
+    why: "its 1 changed tests pass there and none is new, so it is an edit of tests that already held",
+  },
+)
+same(
+  "a gold line between two tests blames neither",
+  judgeVitest({ file: "x.test.ts", added: false, ranges: [[25, 25]] }, result({ assertionResults: cases })).verdict,
+  "unjudged",
 )
 same(
   "an added file is judged by every test",
@@ -210,6 +251,25 @@ try {
     slow.text.includes("not judged     tooling/demo/slow.test.mjs: it ran past 1 s on the base, so it is not blamed"),
     true,
   )
+
+  execFileSync("git", ["switch", "-qc", "helper", "base"], { cwd: scratch })
+  write("tooling/demo/sum.mjs", "export const sum = (a, b) => a + b\n")
+  write("tooling/demo/fixtures/two.mjs", "export const two = 2\n")
+  write("tooling/demo/two.test.mjs", 'import { two } from "./fixtures/two.mjs"\nif (two !== 2) process.exit(1)\n')
+  commit("Add a fixture and its test")
+  const helper = await check()
+  same("a test of a helper the change adds is not blamed", helper.code, 0)
+  same(
+    "a test of a helper the change adds says what it tests",
+    helper.text.includes(
+      "not judged     tooling/demo/two.test.mjs: it tests tooling/demo/fixtures/two.mjs, which this change adds or edits",
+    ),
+    true,
+  )
+
+  const spent = await check({ vitest: 1, storm: 1, script: 1, total: 0 })
+  same("a check out of its time in all blames nobody", spent.code, 0)
+  same("a check out of its time in all says so", spent.text.includes("ran past its 0 s in all"), true)
 
   write("tooling/demo/sum.mjs", "export const sum = (a, b) => b + a\n")
   const dirty = await check()
