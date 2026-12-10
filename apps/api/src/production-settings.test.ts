@@ -77,6 +77,7 @@ describe("production's variables as they are today", () => {
       r2: { accountId: "account", accessKeyId: "access", secretAccessKey: "secret", bucket: "bucket" },
       fontLibrary: true,
       forwardSecret: "forward-secret-not-real",
+      believeNoFront: false,
       logoDevKey: "sk_not_real",
       compareFontLayout: false,
       commit: "4acc95d3ec",
@@ -102,10 +103,11 @@ describe("production's variables as they are today", () => {
     }
   })
 
-  it("refuses to start Aira's country check when FORWARD_SECRET is missing, rather than trusting any caller's country", () => {
-    const read = readStartSettings({ ...production, FORWARD_SECRET: undefined })
-    expect(read).toMatchObject({
-      refusal: expect.stringContaining("AIRA_COUNTRY_CHECK is on while FORWARD_SECRET is unset"),
-    })
+  it("starts without FORWARD_SECRET, keeping the hosted limits but believing no front server", () => {
+    for (const name of ["FORWARD_SECRET", "API_HOSTS", "COOKIE_DOMAIN", "INTERNAL_EMAILS", "SMOKE_TOKEN"]) {
+      const read = readStartSettings({ ...production, [name]: undefined })
+      expect(read).toMatchObject({ aira: { limits: { allowance, countries: true } }, mail: { kind: "resend" } })
+      expect(read).toMatchObject({ believeNoFront: name === "FORWARD_SECRET" })
+    }
   })
 })

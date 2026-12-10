@@ -95,6 +95,7 @@ type StartSettings = {
   readonly filesFolder: string
   readonly fontLibrary: boolean
   readonly forwardSecret: string | undefined
+  readonly believeNoFront: boolean
   readonly logoDevKey: string | undefined
   readonly compareFontLayout: boolean
   readonly aira: {
@@ -245,12 +246,6 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     return refusal("AIRA_USER_SECRET", "is missing while AIRA_ANTHROPIC_KEY is set")
   if (airaOn && airaSecret !== undefined && airaSecret.length < 32)
     return refusal("AIRA_USER_SECRET", "is shorter than 32 characters")
-  if (airaOn && countries && value(env, "FORWARD_SECRET") === undefined)
-    return refusal(
-      "AIRA_COUNTRY_CHECK",
-      "is on while FORWARD_SECRET is unset",
-      "set FORWARD_SECRET on the API and on the front server that passes the visitor country, or set AIRA_COUNTRY_CHECK to off",
-    )
   if (value(env, "POSTHOG_KEY") !== undefined && (airaSecret === undefined || airaSecret.length < 32))
     return refusal("AIRA_USER_SECRET", "is missing or shorter than 32 characters while POSTHOG_KEY is set")
   const messengerSecret = value(env, "INTERCOM_MESSENGER_SECRET")
@@ -288,6 +283,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     filesFolder: value(env, "FILES_FOLDER") ?? "data/files",
     fontLibrary,
     forwardSecret: value(env, "FORWARD_SECRET"),
+    believeNoFront: airaOn && countries && value(env, "FORWARD_SECRET") === undefined,
     logoDevKey: value(env, "LOGO_DEV_SECRET_KEY"),
     compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",
     aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries } },
@@ -353,3 +349,6 @@ export function readSentrySettings(env: Environment): SentrySettings {
     release: value(env, "RAILWAY_GIT_COMMIT_SHA"),
   }
 }
+
+export const noFrontLine =
+  "FORWARD_SECRET is unset while AIRA_COUNTRY_CHECK is on, so the API believes no visitor country or address a front server passes on, and Aira answers every visitor as one whose country is unknown: set FORWARD_SECRET on the API and on the front server, or set AIRA_COUNTRY_CHECK to off."

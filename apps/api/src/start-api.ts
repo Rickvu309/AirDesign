@@ -1,5 +1,6 @@
 import { fallbackFont, type LayoutComparison } from "@airdesign/fonts"
 import { styles } from "@airdesign/taste"
+import { randomBytes } from "node:crypto"
 import type { Server } from "node:http"
 import type { Socket } from "node:net"
 
@@ -9,7 +10,7 @@ import { DeckListen } from "./platform/listen.js"
 import { logSender, sendWithResend, smtpSender, type Sender } from "./platform/mail.js"
 import { openPool } from "./platform/pool.js"
 import { createApi } from "./server.js"
-import { readStartSettings, type StartRefusal } from "./platform/start-settings.js"
+import { noFrontLine, readStartSettings, type StartRefusal } from "./platform/start-settings.js"
 import { drainOriginals } from "./doom/original.js"
 import { removeDeletedLayers } from "./doom/doom-deck.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
@@ -58,6 +59,8 @@ export function startApi(
     intercom,
     compareFontLayout,
   } = settings
+  if (settings.believeNoFront) write("stderr", noFrontLine)
+  const front = forwardSecret ?? (settings.believeNoFront ? randomBytes(32).toString("hex") : undefined)
   const session = openPool(sessionUrl, "api-session")
   const deck = openPool(deckUrl, "api-deck")
   session.on("error", () => undefined)
@@ -95,7 +98,7 @@ export function startApi(
     hosts,
     ...(commit === undefined ? {} : { commit }),
     ...(smokeToken === undefined ? {} : { smokeToken }),
-    ...(forwardSecret === undefined ? {} : { forwardSecret }),
+    ...(front === undefined ? {} : { forwardSecret: front }),
     ...(logoDevKey === undefined ? {} : { logoDevKey }),
     aira: {
       on: aira.on,

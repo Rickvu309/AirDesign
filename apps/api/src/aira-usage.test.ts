@@ -88,6 +88,7 @@ describe("POST /aira/usage answers the week's usage without a model call", () =>
         available: true,
         off: false,
         countryCheck: true,
+        frontVouched: false,
       },
     ])
     expect(answer.headers["cache-control"]).toBe("no-store")

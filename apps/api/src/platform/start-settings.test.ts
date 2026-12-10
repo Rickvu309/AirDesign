@@ -105,6 +105,7 @@ describe("readStartSettings", () => {
       filesFolder: "data/files",
       fontLibrary: true,
       forwardSecret: undefined,
+      believeNoFront: false,
       aira: {
         on: false,
         key: undefined,
@@ -357,15 +358,21 @@ describe("readStartSettings for Aira", () => {
     ).toMatchObject({ aira: { on: true } })
   })
 
-  it("refuses the country check while no front server vouches for the visitor country", () => {
+  it("starts the country check with no front server it can believe, rather than refusing to start", () => {
     const on = { AIRA_ANTHROPIC_KEY: "test-key-not-real", AIRA_USER_SECRET: secret }
-    expect(sentence(on)).toBe(
-      "AIRA_COUNTRY_CHECK is on while FORWARD_SECRET is unset: set FORWARD_SECRET on the API and on the front server that passes the visitor country, or set AIRA_COUNTRY_CHECK to off.",
-    )
+    expect(readStartSettings({ ...good, ...on })).toMatchObject({
+      aira: { on: true, limits: { countries: true } },
+      forwardSecret: undefined,
+      believeNoFront: true,
+    })
+    expect(readStartSettings({ ...good, ...on, FORWARD_SECRET: "shared-secret" })).toMatchObject({
+      believeNoFront: false,
+    })
     expect(readStartSettings({ ...good, ...on, AIRA_COUNTRY_CHECK: "off" })).toMatchObject({
       aira: { on: true, limits: { countries: false } },
+      believeNoFront: false,
     })
-    expect(readStartSettings({ ...good, ...on, AIRA: "off" })).toMatchObject({ aira: { on: false } })
+    expect(readStartSettings({ ...good, ...on, AIRA: "off" })).toMatchObject({ believeNoFront: false })
     expect(readStartSettings(good)).toMatchObject({ aira: { on: false, limits: { countries: true } } })
   })
 

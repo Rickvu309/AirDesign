@@ -4,20 +4,22 @@ import { signLink, type Sender } from "../platform/mail.js"
 import { signInMail } from "./sign-in-mail.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { mailboxOf } from "./sign-in-source.js"
-import { overMailLimit, type MailLimit } from "./mail-limit.js"
+import { overMailLimit, type MailCap, type MailLimit } from "./mail-limit.js"
 
-function signInMailLimit(mailbox: string, source: string | undefined): MailLimit {
+function signInMailLimit(mailbox: string, source: string | undefined, known: boolean): MailLimit {
+  const everyone: readonly MailCap[] = known ? [] : [{ most: 2000, minutes: 60, over: "busy" }]
   return {
     table: "session.sent",
     time: "issued",
     keepMinutes: 24 * 60,
     caps: [
-      { most: 2000, minutes: 60, over: "busy" },
+      ...everyone,
       { column: "source", value: source, most: 30, minutes: 60, over: "busy" },
       { column: "mailbox", value: mailbox, most: 5, minutes: 15, over: "quiet" },
     ],
   }
 }
+const knownSql = "select exists (select 1 from session.account where email = $1) as known"
 const firstRunKey = "first account"
 const mailLockKey = "sign-in mail"
 
@@ -143,7 +145,8 @@ async function reserve(db: Sql, ask: MailAsk, code: string, token: string): Prom
   return withLock(db, mailLockKey, async (client) => {
     await client.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [ask.email])
     const mailbox = mailboxOf(ask.email)
-    const over = await overMailLimit(client, signInMailLimit(mailbox, ask.source))
+    const { rows } = await client.query<{ known: boolean }>(knownSql, [ask.email])
+    const over = await overMailLimit(client, signInMailLimit(mailbox, ask.source, rows[0]?.known === true))
     if (over !== undefined) return over
     const stored = await client.query<{ id: string }>(reserveSql, [
       ask.email,

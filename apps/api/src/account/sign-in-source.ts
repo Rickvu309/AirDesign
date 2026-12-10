@@ -3,10 +3,13 @@ import { BlockList, isIP } from "node:net"
 
 import { visitorAddressHeader } from "@airdesign/catalog"
 
+const dotless = new Set(["gmail.com", "googlemail.com"])
+
 export function mailboxOf(email: string): string {
   const at = email.lastIndexOf("@")
-  const local = email.slice(0, at).split("+")[0] ?? ""
-  return `${local.replaceAll(".", "")}${email.slice(at)}`.toLowerCase()
+  const domain = email.slice(at + 1).toLowerCase()
+  const local = (email.slice(0, at).split("+")[0] ?? "").toLowerCase()
+  return `${dotless.has(domain) ? local.replaceAll(".", "") : local}@${domain}`
 }
 
 function networkOf(address: string): string | undefined {

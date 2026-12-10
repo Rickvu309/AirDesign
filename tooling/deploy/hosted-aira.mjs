@@ -24,3 +24,24 @@ export function hostedAiraFaults(answer) {
   }
   return faults
 }
+
+const secretSetting = "Check that FORWARD_SECRET on Railway is set and equals the web worker's FORWARD_SECRET."
+
+export function forwardedHeaderFaults(front, forged) {
+  const faults = []
+  if (front.status !== 200 || front.json?.frontVouched !== true) {
+    faults.push(
+      `The hosted API does not believe the visitor country its own front server passes on, so Aira serves no one. ${secretSetting}`,
+    )
+  }
+  if (forged.status !== 200) {
+    faults.push(
+      `The forged usage answer was refused with status ${String(forged.status)}, so whether forged headers are believed could not be read.`,
+    )
+  } else if (forged.json?.frontVouched !== false || forged.json?.available !== false) {
+    faults.push(
+      "The hosted API believes a visitor country and address that a caller forged without the front server's secret.",
+    )
+  }
+  return faults
+}
