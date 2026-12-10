@@ -3,5 +3,6 @@ dependencies: []
 public:
   - sentry.ts
   - signals.ts
-max_public_names: 13
-max_lines: 410
+  - thread-watch.ts
+max_public_names: 17
+max_lines: 570

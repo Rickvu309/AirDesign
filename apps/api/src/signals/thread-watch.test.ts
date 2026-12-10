@@ -1,6 +1,10 @@
 import { performance } from "node:perf_hooks"
 import { afterEach, expect, it } from "vitest"
-import { watchThread, type ThreadHold, type ThreadMinute, type ThreadWatch } from "./thread-watch.js"
+import { watchThread, type ThreadWatch } from "./thread-watch.js"
+
+type Options = Parameters<typeof watchThread>[0]
+type ThreadMinute = Parameters<Options["minute"]>[0]
+type ThreadHold = Parameters<Options["held"]>[0]
 
 const now = () => performance.now()
 let watch: ThreadWatch | undefined
