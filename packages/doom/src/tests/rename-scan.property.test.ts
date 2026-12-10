@@ -25,6 +25,7 @@ const piece = fc.constantFrom(
   "é",
   "\u{1F600}",
   "\ud800",
+  "\ud83d",
   "日本",
   "",
 )

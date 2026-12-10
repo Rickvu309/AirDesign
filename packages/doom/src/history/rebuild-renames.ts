@@ -85,12 +85,13 @@ export function labelRenamed(base: unknown, next: unknown): readonly Rename[] {
 
 const wordChar = /^[\p{L}\p{N}]$/u
 
-const pointBefore = (text: string, at: number) => {
-  const low = text.charCodeAt(at - 1)
-  const pair =
-    low >= 0xdc00 && low <= 0xdfff && at >= 2 && text.charCodeAt(at - 2) >= 0xd800 && text.charCodeAt(at - 2) <= 0xdbff
-  return text.slice(pair ? at - 2 : at - 1, at)
-}
+const high = (code: number) => code >= 0xd800 && code <= 0xdbff
+
+const low = (code: number) => code >= 0xdc00 && code <= 0xdfff
+
+const splitsPair = (text: string, at: number) => high(text.charCodeAt(at - 1)) && low(text.charCodeAt(at))
+
+const pointBefore = (text: string, at: number) => text.slice(splitsPair(text, at - 1) ? at - 2 : at - 1, at)
 
 const pointAt = (text: string, at: number) => String.fromCodePoint(text.codePointAt(at)!)
 
@@ -108,7 +109,10 @@ export function renamedBy(renames: readonly Rename[]): (name: string) => string 
     while (at < name.length) {
       const label = wordBefore(name, at)
         ? undefined
-        : labels.find((each) => name.startsWith(each, at) && !wordAt(name, at + each.length))
+        : labels.find(
+            (each) =>
+              name.startsWith(each, at) && !splitsPair(name, at + each.length) && !wordAt(name, at + each.length),
+          )
       if (label !== undefined) {
         out += pairs.get(label)!
         at += label.length

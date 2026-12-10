@@ -107,9 +107,9 @@ const fromData = (identifier, call, program, constants, bound) => {
   return bound.has(identifier.name)
 }
 
-const isRegExpCall = (node) => {
-  const callee = unwrapped(node.callee)
-  if (callee?.type === "Identifier") return callee.name === "RegExp"
+const isRegExp = (node, aliases) => {
+  const callee = unwrapped(node)
+  if (callee?.type === "Identifier") return callee.name === "RegExp" || aliases.has(callee.name)
   return (
     callee?.type === "MemberExpression" &&
     !callee.computed &&
@@ -117,6 +117,14 @@ const isRegExpCall = (node) => {
     callee.object.type === "Identifier" &&
     (callee.object.name === "globalThis" || callee.object.name === "window")
   )
+}
+
+const usesThis = (node) => {
+  if (node === null || typeof node !== "object") return false
+  if (Array.isArray(node)) return node.some(usesThis)
+  if (node.type === "ThisExpression") return true
+  for (const key in node) if (!skippedKeys.has(key) && usesThis(node[key])) return true
+  return false
 }
 
 const rule = {
@@ -129,19 +137,30 @@ const rule = {
     let program
     let constants = new Set()
     let bound = new Set()
+    const aliases = new Set()
     const check = (node) => {
-      if (!isRegExpCall(node) || program === undefined) return
+      if (!isRegExp(node.callee, aliases) || program === undefined) return
       const spread = node.arguments.some((argument) => argument.type === "SpreadElement")
+      const self = insideFunction(node) && usesThis(node.arguments)
       const used = node.arguments.flatMap((argument) => identifiers(argument))
-      if (spread || used.some((identifier) => fromData(identifier, node, program, constants, bound)))
+      if (spread || self || used.some((identifier) => fromData(identifier, node, program, constants, bound)))
         context.report({ node, message })
+    }
+    const alias = (declarator) => {
+      if (declarator.id?.type === "Identifier" && isRegExp(declarator.init, aliases)) aliases.add(declarator.id.name)
     }
     return {
       Program(node) {
         program = node
         constants = topNames(node, new Set(["const"]))
         bound = topNames(node)
+        for (const statement of node.body) {
+          const declaration = statement.type === "ExportNamedDeclaration" ? statement.declaration : statement
+          if (declaration?.type === "VariableDeclaration")
+            for (const declarator of declaration.declarations) alias(declarator)
+        }
       },
+      VariableDeclarator: alias,
       NewExpression: check,
       CallExpression: check,
     }

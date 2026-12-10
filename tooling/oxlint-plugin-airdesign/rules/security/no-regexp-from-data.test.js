@@ -56,6 +56,20 @@ expectRejects(
   rule,
   message,
 )
+expectRejects(
+  "an alias of RegExp fails",
+  file,
+  "const Pattern = RegExp\nexport const f = (name: string) => new Pattern(name)\n",
+  rule,
+  message,
+)
+expectRejects(
+  "a field of this fails, since it holds what a caller passed",
+  file,
+  "export class Label {\n  constructor(readonly said: string) {}\n  get pattern() {\n    return new RegExp(this.said)\n  }\n}\n",
+  rule,
+  message,
+)
 
 expectAccepts("a literal passes", file, 'export const a = new RegExp("\\\\s+", "u")\n', rule)
 expectAccepts(

@@ -13,13 +13,26 @@ const textOf = (node) => {
   if (wrappers.has(node?.type)) return textOf(node.expression)
   if (node?.type === "Literal" && typeof node.value === "string") return node.value
   if (node?.type === "TemplateLiteral") return node.quasis.map((quasi) => quasi.value.cooked ?? "").join("\u0000")
+  if (node?.type === "BinaryExpression" && node.operator === "+") {
+    const left = textOf(node.left)
+    return left === undefined ? undefined : `${left}\u0000${textOf(node.right) ?? ""}`
+  }
   return undefined
 }
 
 const listsByHead = (elements) => {
   const words = elements.map((element) => (element === null ? undefined : textOf(element)))
   const listAt = words.findIndex((word, index) => word === "pr" && words[index + 1] === "list")
-  return listAt !== -1 && words.some((word) => word !== undefined && (headFlags.has(word) || /^--head=/u.test(word)))
+  const searchesHead = (word, index) =>
+    (word === "--search" || word === "-S") && /(?:^|\s)head:/u.test(words[index + 1] ?? "")
+  return (
+    listAt !== -1 &&
+    words.some(
+      (word, index) =>
+        word !== undefined &&
+        (headFlags.has(word) || /^--head=|^--search=(?:.*\s)?head:/u.test(word) || searchesHead(word, index)),
+    )
+  )
 }
 
 const rule = {

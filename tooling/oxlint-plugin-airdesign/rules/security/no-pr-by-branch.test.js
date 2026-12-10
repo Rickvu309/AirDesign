@@ -26,6 +26,26 @@ expectRejects(
   message,
 )
 expectRejects(
+  "a concatenated equals flag fails",
+  file,
+  'export const pulls = (gh, branch) => gh(["pr", "list", "--head=" + branch])\n',
+  rule,
+  message,
+)
+expectRejects(
+  "a search by head fails",
+  file,
+  'export const pulls = (gh, branch) => gh(["pr", "list", "--search", `head:${branch}`])\n',
+  rule,
+  message,
+)
+expectAccepts(
+  "a jq filter that names head passes",
+  file,
+  'export const pulls = (gh) => gh(["pr", "list", "--json", "number,headRefName", "--jq", "{number, head: .headRefName}"])\n',
+  rule,
+)
+expectRejects(
   "a shell string fails",
   "tooling/red-main/red-main-revert.mjs",
   "export const command = (branch) => `gh pr list --state all --head ${branch} --json number`\n",
