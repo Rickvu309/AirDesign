@@ -123,6 +123,15 @@ it("tells nothing when a person detaches a block on purpose, and Undo links it a
   expect(linked(client.view())).toBe(false)
 })
 
+it("still tells a detach when an edit inside the block names the root's link beside its own writes", async () => {
+  const { client, shown } = await opened()
+  client.push([
+    { node: bar, prop: "parent", value: null },
+    { node: chart, prop: "origin", value: null },
+  ])
+  expect(shown).toEqual(["Stacked column"])
+})
+
 it("tells nothing when the whole block moves, is deleted, or a layer outside it changes", async () => {
   const { client, shown } = await opened()
   client.push([{ node: chart, prop: "box", value: place(100) }])
