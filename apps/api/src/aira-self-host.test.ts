@@ -75,6 +75,7 @@ describe("Aira on a self-host with the operator's own key", () => {
       usage: { used: 0, allowed: null },
       available: true,
       off: false,
+      countryCheck: false,
     })
     await ask(main, airaRoutes.usage.method, airaRoutes.usage.path, {}, account.cookie)
     await admin.query(

@@ -178,11 +178,16 @@ same(
   [alarm?.if, alarm?.env?.RED_TITLE, journey.permissions.issues],
   ["failure() && github.event_name == 'workflow_run'", "production journey failed", "write"],
 )
+const productionSpecs = ["editor.spec.ts", "hosted-aira.spec.ts"]
+const productionSpecFiles = ["tests/browser/editor.spec.ts", "tests/browser/hosted-aira.spec.ts"]
 same(
-  "the production journey runs the Doom editor spec, and that spec exists",
+  "the production journey runs the Doom editor spec and the hosted Aira spec, and both exist",
   [
-    /testMatch: "([^"]+)"/.exec(fs.readFileSync(path.join(root, "playwright.production.config.ts"), "utf8"))?.[1],
-    fs.existsSync(path.join(root, "tests/browser/editor.spec.ts")),
+    /testMatch: \[([^\]]+)\]/
+      .exec(fs.readFileSync(path.join(root, "playwright.production.config.ts"), "utf8"))?.[1]
+      .split(",")
+      .map((name) => name.trim().replaceAll('"', "")),
+    productionSpecFiles.map((file) => fs.existsSync(path.join(root, file))),
   ],
-  ["editor.spec.ts", true],
+  [productionSpecs, [true, true]],
 )

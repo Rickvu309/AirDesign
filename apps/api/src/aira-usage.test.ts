@@ -87,6 +87,7 @@ describe("POST /aira/usage answers the week's usage without a model call", () =>
         usage: { used: 0, allowed: allowance / nano, resets: "2026-11-16T00:00:00.000Z" },
         available: true,
         off: false,
+        countryCheck: true,
       },
     ])
     expect(answer.headers["cache-control"]).toBe("no-store")
