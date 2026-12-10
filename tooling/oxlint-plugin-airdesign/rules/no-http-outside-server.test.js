@@ -113,3 +113,23 @@ expectRejects(
   rule,
   message,
 )
+
+expectAccepts(
+  "the container's entry may open its front server",
+  "apps/api/src/self-host.ts",
+  `import { createServer } from "node:http"\nexport const open = () => createServer()\n`,
+  rule,
+)
+expectAccepts(
+  "the front may forward a request to the API",
+  "apps/api/src/front.ts",
+  `import { request, type IncomingMessage } from "node:http"\nexport const send = () => request("http://127.0.0.1")\n`,
+  rule,
+)
+expectRejects(
+  "the front may not open a server",
+  "apps/api/src/front.ts",
+  `import { createServer } from "node:http"\nexport const open = () => createServer()\n`,
+  rule,
+  "Open a server only in apps/api/src/server.ts",
+)

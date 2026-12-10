@@ -1,0 +1,74 @@
+import { createServer, type Server } from "node:http"
+import type { AddressInfo } from "node:net"
+import { fileURLToPath } from "node:url"
+
+import { serveFront, shelf } from "./front.js"
+import { runBootstrap, runSetup } from "./platform/provision.js"
+import { selfHostEnvironment } from "./platform/self-host-environment.js"
+import { readStartSettings } from "./platform/start-settings.js"
+import { routes } from "./server.js"
+import { exitOnCrash } from "./signals/signals.js"
+import { startApi } from "./start-api.js"
+import { readyLines } from "./self-host-lines.js"
+
+function write(stream: "stdout" | "stderr", line: string): void {
+  process[stream].write(`${line}\n`)
+}
+
+function refuse(line: string): never {
+  write("stderr", line)
+  process.exit(1)
+}
+
+function listen(server: Server, port: number, host: string): Promise<number> {
+  return new Promise((resolve, reject) => {
+    server.once("error", reject)
+    server.listen(port, host, () => resolve((server.address() as AddressInfo).port))
+  })
+}
+
+const env = selfHostEnvironment(process.env)
+const settings = readStartSettings(env)
+if ("refusal" in settings) refuse(settings.refusal)
+if ((await runBootstrap(env, write)) !== 0) process.exit(1)
+if ((await runSetup(env, write)) !== 0) process.exit(1)
+const started = startApi(env, write)
+if ("refusal" in started) refuse(started.refusal)
+const running = started
+
+const crashed = exitOnCrash(running.track)
+process.on("uncaughtException", crashed)
+process.on("unhandledRejection", crashed)
+
+const door = {
+  web: shelf(fileURLToPath(new URL("../../web/dist", import.meta.url))),
+  site: shelf(fileURLToPath(new URL("../../site/dist", import.meta.url))),
+  apiPaths: new Set(routes.map((route) => route.path)),
+  api: { port: await listen(running.server, 0, "127.0.0.1") },
+}
+const front = createServer((req, res) => serveFront(door, req, res))
+
+let stopping = false
+function stop(): void {
+  if (stopping) return
+  stopping = true
+  const force = setTimeout(() => process.exit(0), 5000)
+  front.close()
+  front.closeAllConnections()
+  void running
+    .stop()
+    .catch(() => undefined)
+    .finally(() => {
+      clearTimeout(force)
+      process.exit(0)
+    })
+}
+process.on("SIGTERM", stop)
+process.on("SIGINT", stop)
+
+try {
+  await listen(front, settings.port, process.argv[2] ?? settings.listenHost)
+} catch {
+  refuse(`PORT ${String(settings.port)} is taken: set PORT to a free port.`)
+}
+for (const line of readyLines(settings)) write("stdout", line)

@@ -51,6 +51,11 @@ export const runSetup = async () => 0`,
   "server.js": `
 export const routes = []
 export const createApi = () => ({ listen: (_, __, done) => done(), address: () => ({ port: 1 }), close() {}, closeAllConnections() {} })`,
+  "front.js": `
+export const shelf = (dist) => ({ dist, rules: [] })
+export const serveShelf = (_, __, ___, res) => res.writeHead(404).end()
+export const forwardToApi = (_, __, res) => res.writeHead(502).end()
+export const serveFront = (_, __, res) => res.writeHead(404).end()`,
   "platform/local-original-store.js": `export class LocalOriginalStore {}`,
   "platform/font-source.js": `export class FontSource { async family() { return { ok: true } } }`,
   "testing/aira-replay.js": `export class Replay { play() {} transport() {} }`,

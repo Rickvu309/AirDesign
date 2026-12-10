@@ -1,0 +1,114 @@
+import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
+
+import { afterAll, describe, expect, it } from "vitest"
+import { parse } from "yaml"
+
+import { selfHostEnvironment } from "./platform/self-host-environment.js"
+import { readStartSettings } from "./platform/start-settings.js"
+import { readyLines } from "./self-host-lines.js"
+
+const folder = mkdtempSync(path.join(tmpdir(), "self-host-"))
+const admin = "postgres://postgres@localhost/airdesign?host=/run/postgresql"
+let counter = 0
+const random = (bytes: number) => String(++counter).padStart(bytes * 2, "0")
+
+afterAll(() => {
+  rmSync(folder, { recursive: true, force: true })
+})
+
+describe("the container's settings", () => {
+  it("gives each role a new password made from the admin address at every start", () => {
+    const env = selfHostEnvironment(
+      {
+        ADMIN_DATABASE_URL: admin,
+        FILES_FOLDER: path.join(folder, "a/files"),
+        SESSION_DATABASE_URL: "postgres://x:y@z/w",
+      },
+      { random },
+    )
+    for (const role of ["session", "deck", "listen", "migrator"]) {
+      const url = new URL(env[`${role.toUpperCase()}_DATABASE_URL`] ?? "")
+      expect(url.username).toBe(role)
+      expect(url.password).toMatch(/^[0-9]{48}$/)
+      expect(url.searchParams.get("host")).toBe("/run/postgresql")
+    }
+    const again = selfHostEnvironment({ ADMIN_DATABASE_URL: admin, FILES_FOLDER: path.join(folder, "a/files") })
+    expect(again.SESSION_DATABASE_URL).not.toBe(env.SESSION_DATABASE_URL)
+  })
+
+  it("makes the Aira user secret once, keeps it beside the files folder for the owner alone, and keeps an operator's own", () => {
+    const files = path.join(folder, "b/files")
+    const first = selfHostEnvironment({ ADMIN_DATABASE_URL: admin, FILES_FOLDER: files })
+    const kept = path.join(folder, "b/aira-user-secret")
+    expect(first.AIRA_USER_SECRET).toHaveLength(64)
+    expect(readFileSync(kept, "utf8")).toBe(first.AIRA_USER_SECRET)
+    expect(statSync(kept).mode & 0o777).toBe(0o600)
+    expect(selfHostEnvironment({ ADMIN_DATABASE_URL: admin, FILES_FOLDER: files }).AIRA_USER_SECRET).toBe(
+      first.AIRA_USER_SECRET,
+    )
+    const own = "o".repeat(40)
+    expect(selfHostEnvironment({ FILES_FOLDER: files, AIRA_USER_SECRET: own }).AIRA_USER_SECRET).toBe(own)
+  })
+
+  it("turns Aira on with the operator's key alone", () => {
+    const env = selfHostEnvironment({ ADMIN_DATABASE_URL: admin, FILES_FOLDER: path.join(folder, "c/files") })
+    const read = readStartSettings({ ...env, AIRA_ANTHROPIC_KEY: "sk-ant-test" })
+    expect("aira" in read && read.aira.on).toBe(true)
+  })
+})
+
+describe("the start log", () => {
+  const started = (extra: Record<string, string>) => {
+    const read = readStartSettings({
+      ...selfHostEnvironment({ ADMIN_DATABASE_URL: admin, FILES_FOLDER: path.join(folder, "d/files") }),
+      ...extra,
+    })
+    if ("refusal" in read) throw new Error(read.refusal)
+    return readyLines(read)
+  }
+
+  it("ends with the address and how sign-in works without mail, and says how to turn Aira on", () => {
+    expect(started({})).toEqual([
+      "Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on.",
+      "AirDesign is ready at http://localhost:3000. Sign in with any email address: no mail is sent, the sign-in page opens your link.",
+    ])
+  })
+
+  it("ends with the address alone once mail is set and Aira has a key", () => {
+    expect(
+      started({
+        PUBLIC_ORIGIN: "https://decks.example.com",
+        SMTP_URL: "smtps://user:pass@mail.example.com:465",
+        SMTP_FROM: "a@example.com",
+        AIRA_ANTHROPIC_KEY: "sk-ant-test",
+      }),
+    ).toEqual(["AirDesign is ready at https://decks.example.com."])
+  })
+})
+
+describe("the compose file and the image", () => {
+  const root = new URL("../../../", import.meta.url)
+  const compose = parse(readFileSync(new URL("compose.yaml", root), "utf8")) as {
+    services: Record<string, { ports?: string[]; environment?: Record<string, string>; command?: string[] }>
+  }
+  const dockerfile = readFileSync(new URL("Dockerfile", root), "utf8")
+
+  it("publishes the app on this machine's loopback only, and Postgres nowhere", () => {
+    expect(compose.services.app?.ports).toEqual(["127.0.0.1:${PORT:-3000}:${PORT:-3000}"])
+    expect(compose.services.postgres?.ports).toBeUndefined()
+    expect(compose.services.postgres?.command).toContain("listen_addresses=127.0.0.1")
+  })
+
+  it("turns off the hosted service's Aira allowance and country check", () => {
+    expect(compose.services.app?.environment).toMatchObject({ AIRA_WEEKLY_ALLOWANCE: "off", AIRA_COUNTRY_CHECK: "off" })
+  })
+
+  it("runs as the unprivileged node user and bakes no secret into the image", () => {
+    const runtime = dockerfile.slice(dockerfile.lastIndexOf("FROM "))
+    expect(runtime).toMatch(/^USER node$/m)
+    expect(dockerfile).not.toMatch(/^(ENV|ARG) .*(SECRET|KEY|PASSWORD|TOKEN)/im)
+    expect(JSON.stringify(compose)).not.toMatch(/password=|:[^@/:]+@/i)
+  })
+})

@@ -17,7 +17,7 @@ export const settings = [
   {
     name: "ADMIN_DATABASE_URL",
     group: "Database",
-    what: "A Postgres superuser address that bootstrap uses once to create the four roles below.",
+    what: "A Postgres superuser address that bootstrap uses once to create the four roles below. The container sets it to its own Postgres and makes the four roles from it, with new passwords at each start.",
     shape: "a Postgres superuser address",
     example: "postgres://postgres:password@localhost:5432/airdesign",
     readBy: ["bootstrap"],
@@ -217,6 +217,7 @@ export const settings = [
     what: "A secret that turns each account into an id that Anthropic, PostHog and Intercom see instead of the address.",
     shape: "32 or more random characters",
     example: "the output of openssl rand -hex 32",
+    fallback: "in the container, one made on first start and kept beside FILES_FOLDER",
     readBy: ["start"],
   },
   {
@@ -428,6 +429,7 @@ export function envExample(): string {
   const lines = [
     "# Every setting AirDesign reads. Generated from apps/api/src/platform/settings-table.ts by pnpm regen.",
     "# With the database settings and the two Aira lines set to off, AirDesign runs on http://localhost:3000 and calls no service of ours.",
+    "# With docker compose, the database and the two Aira lines are set for you: put any other setting in a file named .env beside compose.yaml.",
   ]
   for (const group of groups) {
     lines.push("", `# ${group}`)

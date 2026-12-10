@@ -106,6 +106,19 @@ expectAccepts(
   rule,
 )
 expectAccepts(
+  "self-host.ts passes the whole object to the container's reader",
+  "apps/api/src/self-host.ts",
+  `import { selfHostEnvironment } from "./platform/self-host-environment.js"\nexport const env = selfHostEnvironment(process.env)\n`,
+  rule,
+)
+expectRejects(
+  "self-host.ts reading one name fails",
+  "apps/api/src/self-host.ts",
+  `export const port = process.env.PORT\n`,
+  rule,
+  message,
+)
+expectAccepts(
   "the Postgres setup reads its two names and copies the object",
   "apps/api/src/testing/postgres-setup.ts",
   `export const a = process.env.LD_LIBRARY_PATH\nexport const b = process.env.AIRDESIGN_POSTGRES_BIN\nexport const copy = () => ({ ...process.env })\nexport const whole = () => { return process.env }\n`,
