@@ -1,6 +1,7 @@
 import { acceptedMedia, limits, mediaTypes, type MediaType } from "@airdesign/doom"
 import { cutToInk } from "./picture-ink.js"
 import { collected, pinnedAddress, pinnedNet, type PinnedNet } from "./pinned-net.js"
+import { imageAddress, type WebAddress } from "./web-address.js"
 
 type FetchRefusal = "address" | "private" | "unreachable" | "status" | "type" | "size" | "timeout"
 
@@ -23,21 +24,13 @@ const imageWait = 10_000
 
 export const nodeNet = pinnedNet(mediaTypes.join(", "), "AirDesign-image-fetch/1")
 
-const longestAddress = 2048
 const redirects = 3
 const moved: ReadonlySet<number> = new Set([301, 302, 303, 307, 308])
-
-export function imageAddress(raw: string): URL | null {
-  if (raw.length > longestAddress || !URL.canParse(raw)) return null
-  const url = new URL(raw)
-  if (url.protocol !== "https:" || url.username !== "" || url.password !== "" || url.port !== "") return null
-  return url.hostname === "" ? null : url
-}
 
 const refused = (refusal: FetchRefusal) => ({ ok: false as const, refusal })
 
 async function fetchedBytes(
-  start: URL,
+  start: WebAddress,
   net: PinnedNet,
   cap: number,
   signal: AbortSignal,
@@ -45,8 +38,9 @@ async function fetchedBytes(
   kept: ReadonlySet<number>,
   partial: boolean,
 ): Promise<FetchedBytes> {
-  let url = start
+  let address = start
   for (let hop = 0; hop <= redirects; hop += 1) {
+    const url = address.url
     const at = await pinnedAddress(url, net, signal)
     if (typeof at === "string") return refused(at)
     const answer = await net.get(url, at, signal, headers)
@@ -56,7 +50,7 @@ async function fetchedBytes(
         ? imageAddress(new URL(answer.location, url.href).href)
         : null
       if (next === null) return refused("address")
-      url = next
+      address = next
       continue
     }
     if (!kept.has(answer.status)) {
@@ -75,7 +69,7 @@ async function fetchedBytes(
 }
 
 export async function fetchBytes(
-  raw: string,
+  url: WebAddress,
   net: PinnedNet,
   bounds: {
     readonly wait: number
@@ -85,8 +79,6 @@ export async function fetchBytes(
     readonly partial?: boolean
   },
 ): Promise<FetchedBytes> {
-  const url = imageAddress(raw)
-  if (url === null) return refused("address")
   const signal = AbortSignal.timeout(bounds.wait)
   try {
     return await fetchedBytes(
@@ -104,11 +96,11 @@ export async function fetchBytes(
 }
 
 export async function fetchImage(
-  raw: string,
+  url: WebAddress,
   net: PinnedNet = nodeNet,
   bounds: { readonly wait?: number; readonly cap?: number } = {},
 ): Promise<FetchedImage> {
-  const got = await fetchBytes(raw, net, { wait: bounds.wait ?? imageWait, cap: bounds.cap ?? limits.media })
+  const got = await fetchBytes(url, net, { wait: bounds.wait ?? imageWait, cap: bounds.cap ?? limits.media })
   return got.ok ? readImage(got.bytes) : got
 }
 

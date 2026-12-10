@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { DeckId, WireRefusal } from "@airdesign/catalog"
+import { type DeckId, type StoredPicture, type WireRefusal, storedPicture } from "@airdesign/catalog"
 import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -41,27 +41,27 @@ async function unreadable(db: Sql, deck: DeckId, email: string) {
   return (await deckRole(db, deck, email)) === undefined ? refused("owner") : undefined
 }
 
-const digestOf = (bytes: Uint8Array): string => createHash("sha256").update(bytes).digest("hex")
+const digestOf = (bytes: Uint8Array): StoredPicture => storedPicture(createHash("sha256").update(bytes).digest("hex"))
 
-export const namedBytes = (bytes: Uint8Array | undefined, sha256: string): Uint8Array | undefined =>
+export const namedBytes = (bytes: Uint8Array | undefined, sha256: StoredPicture): Uint8Array | undefined =>
   bytes !== undefined && digestOf(bytes) === sha256 ? bytes : undefined
 
-async function freed(store: OriginalStore, key: string, sha256: string): Promise<boolean> {
+async function freed(store: OriginalStore, key: string, sha256: StoredPicture): Promise<boolean> {
   const stored = await store.read(key)
   if (stored === undefined || namedBytes(stored, sha256) !== undefined) return stored === undefined
   await store.delete(key)
   return true
 }
 
-export function mediaKey(email: string, deck: DeckId, sha256: string): string {
+export function mediaKey(email: string, deck: DeckId, sha256: StoredPicture): string {
   return `media/${createHash("sha256").update(email).digest("hex")}/${deck}/${sha256}`
 }
 
-async function held(db: Sql, deck: DeckId, sha256: string): Promise<MediaRow | undefined> {
+async function held(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<MediaRow | undefined> {
   return (await db.query<MediaRow>(heldSql, [deck, sha256])).rows[0]
 }
 
-type Placed = { readonly deck: DeckId; readonly bytes: number; readonly sha256: string }
+type Placed = { readonly deck: DeckId; readonly bytes: number; readonly sha256: StoredPicture }
 
 async function placedMedia(
   db: Sql,
@@ -103,7 +103,9 @@ export async function keepMedia(
   email: string,
   store: OriginalStore | undefined,
   stores = Number.POSITIVE_INFINITY,
-): Promise<{ readonly ok: true; readonly sha256: string; readonly fresh: boolean } | ReturnType<typeof refused>> {
+): Promise<
+  { readonly ok: true; readonly sha256: StoredPicture; readonly fresh: boolean } | ReturnType<typeof refused>
+> {
   if (store === undefined) return refused("storage")
   const sha256 = digestOf(bytes)
   const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email, stores)
@@ -120,7 +122,12 @@ insert into deck.original_delete (key, owner, expires)
 select key, $3, now() from dropped
 on conflict (key) do nothing`
 
-export async function dropMedia(db: Sql, deck: DeckId, sha256s: readonly string[], email: string): Promise<void> {
+export async function dropMedia(
+  db: Sql,
+  deck: DeckId,
+  sha256s: readonly StoredPicture[],
+  email: string,
+): Promise<void> {
   if (sha256s.length > 0) await db.query(dropSql, [deck, sha256s, email])
 }
 
@@ -130,7 +137,7 @@ export const shownMedia = (stored: Uint8Array | undefined): Uint8Array | undefin
 export async function storedMedia(
   db: Sql,
   deck: DeckId,
-  sha256: string,
+  sha256: StoredPicture,
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   const row = await held(db, deck, sha256)
@@ -147,7 +154,7 @@ const pixelSizesKept = 10_000
 export async function storedPixelSize(
   db: Sql,
   deck: DeckId,
-  sha256: string,
+  sha256: StoredPicture,
   store: OriginalStore | undefined,
 ): Promise<StoredSize | null | undefined> {
   const row = await held(db, deck, sha256)
@@ -166,7 +173,7 @@ export async function storedPixelSize(
 
 export async function downloadMedia(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly sha256: string },
+  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
   email: string,
   store: OriginalStore | undefined,
 ): Promise<unknown> {
@@ -180,7 +187,7 @@ export async function downloadMedia(
 
 export async function mediaBytes(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly sha256: string },
+  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
   email: string,
   store: OriginalStore | undefined,
 ): Promise<unknown> {

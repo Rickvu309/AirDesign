@@ -1,3 +1,4 @@
+import { storedPicture } from "@airdesign/catalog"
 import { readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { callTool, type DeckHost, type Session } from "@airdesign/agent"
@@ -98,7 +99,7 @@ const images: NonNullable<DeckHost["images"]> = async (_deck, names) =>
         name,
         size === undefined
           ? { ok: false as const, refusal: "absent" as const }
-          : { ok: true as const, asset: name, ...size },
+          : { ok: true as const, asset: storedPicture(name), ...size },
       ]
     }),
   )

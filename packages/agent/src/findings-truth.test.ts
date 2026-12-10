@@ -1,3 +1,4 @@
+import { storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { styles } from "@airdesign/taste"
 import { ownCode } from "@airdesign/taste/testing"
@@ -30,7 +31,9 @@ function agent(start: () => doom.Doom = blank, blind: readonly string[] = [], mi
           (name) =>
             [
               name,
-              name === large ? { ok: true, asset: name, width: 2400, height: 1800 } : { ok: false, refusal: miss },
+              name === large
+                ? { ok: true, asset: storedPicture(name), width: 2400, height: 1800 }
+                : { ok: false, refusal: miss },
             ] as const,
         ),
       ),

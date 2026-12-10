@@ -1,4 +1,4 @@
-import { brandImage, webImage } from "@airdesign/catalog"
+import { brandImage, readStoredPicture, type StoredPicture, webImage } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { told, type Answer } from "./answer.js"
@@ -24,7 +24,7 @@ type ImageRefusal =
 export type NamedImage =
   | {
       readonly ok: true
-      readonly asset: string
+      readonly asset: StoredPicture
       readonly width?: number
       readonly height?: number
       readonly alpha?: boolean
@@ -54,9 +54,8 @@ export const imageReasons = {
     "this account looked up as many new brands this hour as this server allows. Use an image already in the deck, or try again later.",
 } as const satisfies Record<ImageRefusal, string>
 
-export const storedAsset = /^[0-9a-f]{64}$/
-
-const usable = (name: string) => webImage(name) || storedAsset.test(name) || brandImage(name) !== undefined
+const usable = (name: string) =>
+  webImage(name) || readStoredPicture(name) !== undefined || brandImage(name) !== undefined
 
 export function imageName(intent: doom.Intent): string | undefined {
   const fill = "fill" in intent ? intent.fill : undefined
@@ -116,6 +115,6 @@ export function imageProblem(intent: doom.Intent, images: NamedImages | undefine
   return address === undefined ? undefined : pictureProblem(address, "fill", images)
 }
 
-export function storedAssets(images: NamedImages): ReadonlyMap<string, string> {
+export function storedAssets(images: NamedImages): ReadonlyMap<string, StoredPicture> {
   return new Map([...images].flatMap(([name, image]) => (image.ok ? [[name, image.asset] as const] : [])))
 }

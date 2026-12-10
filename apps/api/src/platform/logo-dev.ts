@@ -1,6 +1,7 @@
 import type { Hex } from "@airdesign/doom"
 
 import { fetchBytes, fetchImage } from "./image-fetch.js"
+import { imageAddress } from "./web-address.js"
 import type { PinnedNet } from "./pinned-net.js"
 import { iconCap, sharpEnough, type SiteIcons } from "./site-icons.js"
 
@@ -40,17 +41,23 @@ function brandOf(bytes: Uint8Array): Brand {
 
 export async function logoDevLogo(domain: string, logoDev: LogoDev, deadline: number): Promise<LogoDevLogo> {
   const left = () => Math.max(1, deadline - Date.now())
-  const answer = await fetchBytes(`https://api.logo.dev/v2/brands?${new URLSearchParams({ domain })}`, logoDev.net, {
-    wait: left(),
-    cap: answerCap,
-    headers: { authorization: `Bearer ${logoDev.key}`, accept: "application/json" },
-  })
-  const { download, color } = answer.ok ? brandOf(answer.bytes) : {}
+  const brands = imageAddress(`https://api.logo.dev/v2/brands?${new URLSearchParams({ domain })}`)
+  const answer =
+    brands === null
+      ? undefined
+      : await fetchBytes(brands, logoDev.net, {
+          wait: left(),
+          cap: answerCap,
+          headers: { authorization: `Bearer ${logoDev.key}`, accept: "application/json" },
+        })
+  const { download, color } = answer?.ok === true ? brandOf(answer.bytes) : {}
   if (download === undefined) return { ok: false, miss: "none" }
   download.searchParams.set("size", "800")
   download.searchParams.set("format", "png")
-  const fetched = await fetchImage(download.href, logoDev.image, { wait: left(), cap: iconCap })
-  if (!fetched.ok) return { ok: false, miss: "none" }
+  const address = imageAddress(download.href)
+  const fetched =
+    address === null ? undefined : await fetchImage(address, logoDev.image, { wait: left(), cap: iconCap })
+  if (fetched?.ok !== true) return { ok: false, miss: "none" }
   if (!sharpEnough(fetched)) return { ok: false, miss: "small" }
   return { ok: true, icon: fetched, ...(color === undefined ? {} : { color }) }
 }

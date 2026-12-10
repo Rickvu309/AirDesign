@@ -1,10 +1,11 @@
+import { storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { imageName, imageProblem, withAsset, type NamedImages } from "./named-image.js"
 
 const logo = "https://images.example.com/logo.png"
-const asset = "b".repeat(64)
+const asset = storedPicture("b".repeat(64))
 const slide = "s:1"
 
 const pictures = [

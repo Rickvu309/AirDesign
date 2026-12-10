@@ -1,4 +1,4 @@
-import { type DeckId, shareRoutes, templateLimits, templateRoutes } from "@airdesign/catalog"
+import { type DeckId, shareRoutes, storedPicture, templateLimits, templateRoutes } from "@airdesign/catalog"
 import { limits } from "@airdesign/doom"
 import { createHash } from "node:crypto"
 import { afterAll, beforeAll, expect, it } from "vitest"
@@ -20,7 +20,7 @@ afterAll(async () => {
 
 const racers = 40
 const rounds = 4
-const sha = (label: string) => createHash("sha256").update(label).digest("hex")
+const sha = (label: string) => storedPicture(createHash("sha256").update(label).digest("hex"))
 const counted = async (sql: string, id: string) => Number((await stack.admin.query(sql, [id])).rows[0].count)
 
 async function pictureRound() {

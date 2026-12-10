@@ -142,6 +142,7 @@ export {
   type FormPairs,
   type TokenRequest,
 } from "./wire.js"
+export { readStoredPicture, storedPicture, type StoredPicture } from "./stored-picture.js"
 
 export {
   creatorRoutes,

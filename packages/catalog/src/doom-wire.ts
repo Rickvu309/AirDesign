@@ -14,6 +14,7 @@ import {
   recordOf,
   wholeInput,
 } from "./wire.js"
+import { readStoredPicture } from "./stored-picture.js"
 
 export const doomRefusals = [
   "session",
@@ -258,11 +259,10 @@ export const doomRoutes = {
   runs: { path: "/doom/runs", read: readDoomRuns, result: runTimes },
 } as const
 
-const mediaBytes = decode((body, deck) =>
-  typeof body.sha256 === "string" && /^[0-9a-f]{64}$/.test(body.sha256) && typeof body.data === "string"
-    ? { deck, sha256: body.sha256, data: body.data }
-    : undefined,
-)
+const mediaBytes = decode((body, deck) => {
+  const sha256 = readStoredPicture(body.sha256)
+  return sha256 !== undefined && typeof body.data === "string" ? { deck, sha256, data: body.data } : undefined
+})
 
 export const viewMedia = { read: readMediaRequest, result: mediaBytes } as const
 

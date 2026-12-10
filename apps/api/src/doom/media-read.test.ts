@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { logoCorpus } from "@airdesign/doom/testing"
-import type { DeckId } from "@airdesign/catalog"
+import { type DeckId, storedPicture } from "@airdesign/catalog"
 import { expect, it } from "vitest"
 import { LocalOriginalStore } from "../platform/local-original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -12,7 +12,7 @@ const db = { query: async () => ({ rows: [row] }) } as unknown as Sql
 async function read(bytes: Uint8Array): Promise<string | undefined> {
   const store = new LocalOriginalStore()
   store.objects.set(row.key, bytes)
-  const sha256 = createHash("sha256").update(bytes).digest("hex")
+  const sha256 = storedPicture(createHash("sha256").update(bytes).digest("hex"))
   const served = await storedMedia(db, "deck" as DeckId, sha256, store)
   return served === undefined ? undefined : new TextDecoder().decode(served)
 }

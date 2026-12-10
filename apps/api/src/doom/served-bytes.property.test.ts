@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { DeckId } from "@airdesign/catalog"
+import { type DeckId, storedPicture } from "@airdesign/catalog"
 import { logoCorpus } from "@airdesign/doom/testing"
 import fc from "fast-check"
 import { expect, it } from "vitest"
@@ -11,9 +11,10 @@ import { storedMedia, storedPixelSize } from "./media.js"
 const digestOf = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 
 const readers = {
-  storedMedia: (db: Sql, name: string, store: LocalOriginalStore) => storedMedia(db, "deck" as DeckId, name, store),
+  storedMedia: (db: Sql, name: string, store: LocalOriginalStore) =>
+    storedMedia(db, "deck" as DeckId, storedPicture(name), store),
   storedPixelSize: (db: Sql, name: string, store: LocalOriginalStore) =>
-    storedPixelSize(db, "deck" as DeckId, name, store),
+    storedPixelSize(db, "deck" as DeckId, storedPicture(name), store),
 }
 
 it("serves a stored picture by any reader only when its bytes hash to the name it is read by", async () => {

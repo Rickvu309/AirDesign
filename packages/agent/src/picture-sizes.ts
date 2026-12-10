@@ -1,8 +1,7 @@
-import type { DeckId } from "@airdesign/catalog"
+import { type DeckId, readStoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { DeckHost } from "./deck-host.js"
-import { storedAsset } from "./named-image.js"
 
 type Natural = { readonly width: number; readonly height: number; readonly vector?: boolean }
 
@@ -29,8 +28,8 @@ export async function pictureSizes(
   slides: readonly doom.NodeId[],
 ): Promise<Pictures> {
   const all = imageAssets(fold, slides)
-  const assets = all.filter((asset) => storedAsset.test(asset))
-  const unstored = all.filter((asset) => !storedAsset.test(asset))
+  const assets = all.filter((asset) => readStoredPicture(asset) !== undefined)
+  const unstored = all.filter((asset) => readStoredPicture(asset) === undefined)
   if (assets.length === 0 || host.images === undefined)
     return { sizes: new Map(), unread: new Set(unstored), unchecked: assets.length > 0 }
   const found = await host.images(deck, assets)

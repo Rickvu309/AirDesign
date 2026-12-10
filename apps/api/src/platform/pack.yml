@@ -16,6 +16,7 @@ public:
       font-source.ts,
       forward-secret.ts,
       image-fetch.ts,
+      web-address.ts,
       listen.ts,
       logo-dev.ts,
       logo-set.ts,

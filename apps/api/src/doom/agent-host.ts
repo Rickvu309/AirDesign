@@ -1,12 +1,21 @@
 import { createHash } from "node:crypto"
 
 import type { DeckHost, NamedImage, UndoHost } from "@airdesign/agent"
-import { brandImage, type DeckId, type DoomRefusal, readDeckId, type TemplateSummary } from "@airdesign/catalog"
+import {
+  brandImage,
+  type DeckId,
+  type DoomRefusal,
+  readDeckId,
+  readStoredPicture,
+  type StoredPicture,
+  type TemplateSummary,
+} from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { servedFontMetrics } from "../platform/font-metrics.js"
 import type { FontSource } from "../platform/font-source.js"
 import { fetchImage } from "../platform/image-fetch.js"
+import { imageAddress } from "../platform/web-address.js"
 import { inkColor } from "../platform/picture-ink.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import type { OriginalStore } from "../platform/original-store.js"
@@ -80,7 +89,9 @@ type Unfetched = { readonly refusal: Extract<NamedImage, { readonly ok: false }>
 async function fetchedImage(db: Sql, name: string, images: ImageStore): Promise<Fetched | Unfetched> {
   const brand = brandImage(name)
   if (brand === undefined) {
-    const fetched = await fetchImage(name, images.net)
+    const address = imageAddress(name)
+    if (address === null) return { refusal: "address" }
+    const fetched = await fetchImage(address, images.net)
     return fetched.ok ? fetched : { refusal: fetched.refusal }
   }
   const found = await findLogos(db, brand, images.logos)
@@ -90,7 +101,7 @@ async function fetchedImage(db: Sql, name: string, images: ImageStore): Promise<
   return { ...first, brand: { name: first.name, ...(color === undefined ? {} : { color }) } }
 }
 
-type Kept = (sha256: string) => void
+type Kept = (sha256: StoredPicture) => void
 
 async function namedImage(
   db: Sql,
@@ -100,10 +111,11 @@ async function namedImage(
   images: ImageStore,
   kept: Kept,
 ): Promise<NamedImage> {
-  if (/^[0-9a-f]{64}$/.test(name)) {
+  const held = readStoredPicture(name)
+  if (held !== undefined) {
     if (images.originals === undefined) return { ok: false, refusal: "store" }
-    const size = await storedPixelSize(db, deck, name, images.originals)
-    return size === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: name, ...size }
+    const size = await storedPixelSize(db, deck, held, images.originals)
+    return size === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: held, ...size }
   }
   const fetched = await fetchedImage(db, name, images)
   if ("refusal" in fetched) return { ok: false, refusal: fetched.refusal }
@@ -172,7 +184,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
   const images: ImageStore = { stores: limits.stored, originals: deps.originals, net: deps.imageNet, logos: deps.logos }
   const shots = deps.screenshots
   const wait = deps.screenshotWait ?? 15_000
-  const kept = new Map<DeckId, Set<string>>()
+  const kept = new Map<DeckId, Set<StoredPicture>>()
   const fetching = new Set<Promise<unknown>>()
   const freshOf = (deck: DeckId) => kept.get(deck) ?? kept.set(deck, new Set()).get(deck)!
   const guarded =
@@ -334,7 +346,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
             const taken = await shots.take(shelfOf(deck, email), keys, wait)
             if (taken !== "no painter") return taken
-            const sources = { fonts, asset: (sha256: string) => storedMedia(db, deck, sha256, deps.originals) }
+            const sources = { fonts, asset: (sha256: StoredPicture) => storedMedia(db, deck, sha256, deps.originals) }
             const painted = await Promise.all(
               keys.map(({ slide, key }) =>
                 shots.pictures.paint({ account: email, key: `${deck}:${key}`, fold, slide, sources }),

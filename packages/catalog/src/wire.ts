@@ -2,6 +2,7 @@ import { limits } from "@airdesign/doom"
 import * as z from "zod/v4"
 
 import { storableText } from "./storable-text.js"
+import { readStoredPicture, type StoredPicture } from "./stored-picture.js"
 
 declare const deckIdBrand: unique symbol
 
@@ -135,27 +136,28 @@ export function readNamedDeck(raw: unknown): { ok: true; deck: DeckId } | FieldR
 
 export function readMediaUpload(
   raw: unknown,
-): { ok: true; deck: DeckId; bytes: number; sha256: string } | FieldRefusal | DeckRefusal {
+): { ok: true; deck: DeckId; bytes: number; sha256: StoredPicture } | FieldRefusal | DeckRefusal {
   const body = recordOf(raw)
   if (body === undefined || !knownKeys(body, ["deck", "bytes", "sha256"]) || !Object.hasOwn(body, "deck"))
     return fieldRefusal
   const deck = readDeckId(body.deck)
   if (!deck.ok) return deckRefusal
   const bytes = whole(body.bytes)
-  if (bytes === undefined || typeof body.sha256 !== "string" || !/^[0-9a-fA-F]{64}$/.test(body.sha256))
-    return fieldRefusal
-  return { ok: true, deck: deck.deck, bytes, sha256: body.sha256.toLowerCase() }
+  const sha256 = typeof body.sha256 === "string" ? readStoredPicture(body.sha256.toLowerCase()) : undefined
+  if (bytes === undefined || sha256 === undefined) return fieldRefusal
+  return { ok: true, deck: deck.deck, bytes, sha256 }
 }
 
 export function readMediaRequest(
   raw: unknown,
-): { ok: true; deck: DeckId; sha256: string } | FieldRefusal | DeckRefusal {
+): { ok: true; deck: DeckId; sha256: StoredPicture } | FieldRefusal | DeckRefusal {
   const body = recordOf(raw)
   if (body === undefined || !knownKeys(body, ["deck", "sha256"]) || !Object.hasOwn(body, "deck")) return fieldRefusal
   const deck = readDeckId(body.deck)
   if (!deck.ok) return deckRefusal
-  if (typeof body.sha256 !== "string" || !/^[0-9a-fA-F]{64}$/.test(body.sha256)) return fieldRefusal
-  return { ok: true, deck: deck.deck, sha256: body.sha256.toLowerCase() }
+  const sha256 = typeof body.sha256 === "string" ? readStoredPicture(body.sha256.toLowerCase()) : undefined
+  if (sha256 === undefined) return fieldRefusal
+  return { ok: true, deck: deck.deck, sha256 }
 }
 
 export function readNoFields(raw: unknown): { ok: true } | FieldRefusal {

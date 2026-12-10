@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto"
-import type { DeckId } from "@airdesign/catalog"
+import type { DeckId, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -81,7 +81,7 @@ async function shownAssets(db: Sql, head: ShownHead): Promise<ReadonlySet<string
 export async function paintedMedia(
   db: Sql,
   head: ShownHead | undefined,
-  sha256: string,
+  sha256: StoredPicture,
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   if (head === undefined || (await shownAssets(db, head))?.has(sha256) !== true) return undefined
@@ -96,7 +96,7 @@ export async function presentShow(db: Sql, parsed: { readonly token: string }) {
 
 export async function presentMedia(
   db: Sql,
-  parsed: { readonly token: string; readonly sha256: string },
+  parsed: { readonly token: string; readonly sha256: StoredPicture },
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   return paintedMedia(db, await shownDeck(db, parsed.token), parsed.sha256, store)

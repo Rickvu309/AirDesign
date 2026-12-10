@@ -1,4 +1,5 @@
 import { fetchBytes, fetchImage, type FetchedImage } from "./image-fetch.js"
+import { imageAddress } from "./web-address.js"
 import { pinnedNet, type PinnedNet } from "./pinned-net.js"
 
 export const pageNet = pinnedNet(
@@ -128,14 +129,17 @@ export async function siteIcons(
   deadline: number,
 ): Promise<SiteIcons> {
   const left = () => Math.max(1, deadline - Date.now())
-  const page = await fetchBytes(`https://${domain}/`, net.page, { wait: left(), cap: pageCap, partial: true })
-  if (!page.ok) return { ok: false, miss: "none" }
+  const home = imageAddress(`https://${domain}/`)
+  const page =
+    home === null ? undefined : await fetchBytes(home, net.page, { wait: left(), cap: pageCap, partial: true })
+  if (page?.ok !== true) return { ok: false, miss: "none" }
   const html = new TextDecoder().decode(page.bytes)
   const found = pageIcons(html, page.url)
+  const manifest = found.manifest === undefined ? null : imageAddress(found.manifest)
   const fromManifest =
-    found.manifest === undefined
+    manifest === null
       ? []
-      : await fetchBytes(found.manifest, net.page, { wait: Math.min(left(), 800), cap: manifestCap }).then((answer) =>
+      : await fetchBytes(manifest, net.page, { wait: Math.min(left(), 800), cap: manifestCap }).then((answer) =>
           answer.ok ? manifestIcons(new TextDecoder().decode(answer.bytes), answer.url) : [],
         )
   const listed = [...found.icons, ...fromManifest]
@@ -145,8 +149,9 @@ export async function siteIcons(
   const tries = [...ordered.slice(0, iconTries).map((icon) => icon.href), conventional]
   for (const href of new Set(tries)) {
     if (left() <= 1) break
-    const fetched = await fetchImage(href, net.image, { wait: left(), cap: iconCap })
-    if (!fetched.ok) continue
+    const address = imageAddress(href)
+    const fetched = address === null ? undefined : await fetchImage(address, net.image, { wait: left(), cap: iconCap })
+    if (fetched?.ok !== true) continue
     if (sharpEnough(fetched)) return { ok: true, icon: fetched }
     small = true
   }

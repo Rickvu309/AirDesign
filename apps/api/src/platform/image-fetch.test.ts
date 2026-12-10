@@ -5,9 +5,12 @@ import { activeParts, logoCorpus } from "@airdesign/doom/testing"
 import { inkBox } from "@airdesign/doom"
 import sharp from "sharp"
 import { describe, expect, it } from "vitest"
-import { fetchImage, imageAddress, readImage } from "./image-fetch.js"
+import { fetchImage, readImage } from "./image-fetch.js"
+import { imageAddress } from "./web-address.js"
 import { svgLimits } from "./svg-draw.js"
 import { pinnedNet, publicAddress, type PinnedNet, type Resolved } from "./pinned-net.js"
+
+const web = (raw: string) => imageAddress(raw)!
 
 function png(width: number, height: number): Uint8Array {
   const bytes = new Uint8Array(24)
@@ -92,20 +95,23 @@ describe("which addresses an image may come from", () => {
 describe("fetching an image an agent names", () => {
   it("fetches a PNG once from the address it resolved, and reads its type and size from the bytes", async () => {
     const { shown, asked } = net(cdn, { "https://images.example.com/logo.png": { status: 200, body: png(480, 320) } })
-    const fetched = await fetchImage("https://images.example.com/logo.png", shown)
+    const fetched = await fetchImage(web("https://images.example.com/logo.png"), shown)
     expect(fetched).toMatchObject({ ok: true, type: "image/png", width: 480, height: 320 })
     expect(asked).toEqual([{ url: "https://images.example.com/logo.png", at: "93.184.216.34" }])
   })
 
   it("refuses a host that resolves to a private address, even beside a public one", async () => {
     const inside = net({ "intranet.example.com": ["93.184.216.34", "10.0.0.5"] }, {})
-    expect(await fetchImage("https://intranet.example.com/a.png", inside.shown)).toEqual({
+    expect(await fetchImage(web("https://intranet.example.com/a.png"), inside.shown)).toEqual({
       ok: false,
       refusal: "private",
     })
     expect(inside.asked).toEqual([])
-    expect(await fetchImage("https://127.0.0.1/a.png", net({}, {}).shown)).toEqual({ ok: false, refusal: "private" })
-    expect(await fetchImage("https://[::1]/a.png", net({}, {}).shown)).toEqual({ ok: false, refusal: "private" })
+    expect(await fetchImage(web("https://127.0.0.1/a.png"), net({}, {}).shown)).toEqual({
+      ok: false,
+      refusal: "private",
+    })
+    expect(await fetchImage(web("https://[::1]/a.png"), net({}, {}).shown)).toEqual({ ok: false, refusal: "private" })
   })
 
   it("checks every redirect again and stops after three", async () => {
@@ -117,17 +123,17 @@ describe("fetching an image an agent names", () => {
       "https://images.example.com/loop.png": { status: 302, location: "/loop.png" },
     }
     const hosts = { ...cdn, "metadata.example.com": ["169.254.169.254"] }
-    expect(await fetchImage("https://images.example.com/a.png", net(hosts, pages).shown)).toMatchObject({
+    expect(await fetchImage(web("https://images.example.com/a.png"), net(hosts, pages).shown)).toMatchObject({
       ok: true,
       width: 10,
       height: 20,
     })
-    const plain = await fetchImage("https://images.example.com/plain.png", net(hosts, pages).shown)
+    const plain = await fetchImage(web("https://images.example.com/plain.png"), net(hosts, pages).shown)
     expect(plain).toEqual({ ok: false, refusal: "address" })
-    const inside = await fetchImage("https://images.example.com/inside.png", net(hosts, pages).shown)
+    const inside = await fetchImage(web("https://images.example.com/inside.png"), net(hosts, pages).shown)
     expect(inside).toEqual({ ok: false, refusal: "private" })
     const looped = net(hosts, pages)
-    expect(await fetchImage("https://images.example.com/loop.png", looped.shown)).toEqual({
+    expect(await fetchImage(web("https://images.example.com/loop.png"), looped.shown)).toEqual({
       ok: false,
       refusal: "unreachable",
     })
@@ -137,15 +143,15 @@ describe("fetching an image an agent names", () => {
   it("refuses a missing page, an unknown host, and bytes that are not a whole image", async () => {
     const webp = new TextEncoder().encode("RIFF\u0000\u0000\u0000\u0000WEBPVP8 ")
     const pages = { "https://images.example.com/photo.webp": { status: 200, body: webp } }
-    expect(await fetchImage("https://images.example.com/gone.png", net(cdn, pages).shown)).toEqual({
+    expect(await fetchImage(web("https://images.example.com/gone.png"), net(cdn, pages).shown)).toEqual({
       ok: false,
       refusal: "status",
     })
-    expect(await fetchImage("https://nowhere.example.com/a.png", net(cdn, pages).shown)).toEqual({
+    expect(await fetchImage(web("https://nowhere.example.com/a.png"), net(cdn, pages).shown)).toEqual({
       ok: false,
       refusal: "unreachable",
     })
-    expect(await fetchImage("https://images.example.com/photo.webp", net(cdn, pages).shown)).toEqual({
+    expect(await fetchImage(web("https://images.example.com/photo.webp"), net(cdn, pages).shown)).toEqual({
       ok: false,
       refusal: "type",
     })
@@ -156,11 +162,11 @@ describe("fetching an image an agent names", () => {
       "https://images.example.com/said.png": { status: 200, length: 100, body: png(1, 1) },
       "https://images.example.com/sent.png": { status: 200, body: png(1, 1) },
     }
-    expect(await fetchImage("https://images.example.com/said.png", net(cdn, pages).shown, { cap: 100 })).toEqual({
+    expect(await fetchImage(web("https://images.example.com/said.png"), net(cdn, pages).shown, { cap: 100 })).toEqual({
       ok: false,
       refusal: "size",
     })
-    expect(await fetchImage("https://images.example.com/sent.png", net(cdn, pages).shown, { cap: 24 })).toEqual({
+    expect(await fetchImage(web("https://images.example.com/sent.png"), net(cdn, pages).shown, { cap: 24 })).toEqual({
       ok: false,
       refusal: "size",
     })
@@ -168,7 +174,7 @@ describe("fetching an image an agent names", () => {
 
   it("refuses a small file whose image passes forty million pixels, before anything decodes it", async () => {
     const pages = { "https://images.example.com/huge.png": { status: 200, body: png(30_000, 30_000) } }
-    expect(await fetchImage("https://images.example.com/huge.png", net(cdn, pages).shown)).toEqual({
+    expect(await fetchImage(web("https://images.example.com/huge.png"), net(cdn, pages).shown)).toEqual({
       ok: false,
       refusal: "size",
     })
@@ -180,7 +186,7 @@ describe("fetching an image an agent names", () => {
       get: (_url, _at, signal) =>
         new Promise((_done, failed) => signal.addEventListener("abort", () => failed(signal.reason))),
     }
-    expect(await fetchImage("https://images.example.com/slow.png", slow, { wait: 20 })).toEqual({
+    expect(await fetchImage(web("https://images.example.com/slow.png"), slow, { wait: 20 })).toEqual({
       ok: false,
       refusal: "timeout",
     })
@@ -193,7 +199,7 @@ describe("fetching an image an agent names", () => {
         throw new Error("never reached")
       },
     }
-    expect(await fetchImage("https://blackhole.example.com/a.png", silent, { wait: 20 })).toEqual({
+    expect(await fetchImage(web("https://blackhole.example.com/a.png"), silent, { wait: 20 })).toEqual({
       ok: false,
       refusal: "timeout",
     })
@@ -206,7 +212,7 @@ describe("fetching an image an agent names", () => {
     try {
       const started = performance.now()
       const asked = Array.from({ length: 8 }, (_, at) =>
-        fetchImage(`https://host${String(at)}.blackhole.example.com/a.png`, silent, { wait: 300 }),
+        fetchImage(web(`https://host${String(at)}.blackhole.example.com/a.png`), silent, { wait: 300 }),
       )
       const read = performance.now()
       await readFile(fileURLToPath(import.meta.url))
@@ -232,7 +238,7 @@ describe("the logo corpus fetched by an agent", () => {
   it.each(corpus.filter((file) => !file.hostile).map((file) => [file.name, file] as const))(
     "takes %s, cut to its ink",
     async (name, file) => {
-      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      const fetched = await fetchImage(web(`https://images.example.com/${name}`), served(name, file.bytes))
       if (!fetched.ok) throw new Error(`${name} refused: ${fetched.refusal}`)
       const ink = file.ink ?? { x: 0, y: 0, w: file.size!.width, h: file.size!.height }
       expect(Math.abs(fetched.width - ink.w)).toBeLessThanOrEqual(2)
@@ -244,7 +250,7 @@ describe("the logo corpus fetched by an agent", () => {
   it("cuts a see-through margin to within two pixels of the ink, keeping a vector as a vector", async () => {
     for (const name of ["png-margin-40.png", "webp-vp8x-alpha.webp"]) {
       const file = corpus.find((each) => each.name === name)!
-      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      const fetched = await fetchImage(web(`https://images.example.com/${name}`), served(name, file.bytes))
       if (!fetched.ok) throw new Error(fetched.refusal)
       expect(fetched.type).toBe("image/png")
       const cut = await inkOf(fetched.bytes)
@@ -252,7 +258,7 @@ describe("the logo corpus fetched by an agent", () => {
       expect(Math.max(cut.ink!.x, cut.ink!.y, cut.width - cut.ink!.w, cut.height - cut.ink!.h)).toBeLessThanOrEqual(2)
     }
     const svg = corpus.find((each) => each.name === "svg-single-path-art.svg")!
-    const fetched = await fetchImage("https://images.example.com/mark.svg", served("mark.svg", svg.bytes))
+    const fetched = await fetchImage(web("https://images.example.com/mark.svg"), served("mark.svg", svg.bytes))
     if (!fetched.ok) throw new Error(fetched.refusal)
     expect(fetched.type).toBe("image/svg+xml")
     const view = /viewBox="([^"]+)"/.exec(new TextDecoder().decode(fetched.bytes))![1]!.split(" ").map(Number)
@@ -262,14 +268,14 @@ describe("the logo corpus fetched by an agent", () => {
   it("leaves a JPEG and an image with no see-through pixels byte for byte as sent", async () => {
     for (const name of ["jpeg-white-box.jpg", "webp-vp8.webp", "png-wordmark-6x1.png"]) {
       const file = corpus.find((each) => each.name === name)!
-      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      const fetched = await fetchImage(web(`https://images.example.com/${name}`), served(name, file.bytes))
       expect(fetched.ok && fetched.bytes).toEqual(file.bytes)
     }
   })
 
   it("refuses a file that claims see-through pixels but does not decode", async () => {
     const broken = corpus.find((each) => each.name === "png-margin-40.png")!.bytes.slice(0, 60)
-    expect(await fetchImage("https://images.example.com/broken.png", served("broken.png", broken))).toEqual({
+    expect(await fetchImage(web("https://images.example.com/broken.png"), served("broken.png", broken))).toEqual({
       ok: false,
       refusal: "type",
     })
@@ -278,7 +284,7 @@ describe("the logo corpus fetched by an agent", () => {
   it.each(corpus.filter((file) => file.hostile).map((file) => [file.name, file] as const))(
     "refuses %s or stores nothing active or outside in it",
     async (name, file) => {
-      const fetched = await fetchImage(`https://images.example.com/${name}`, served(name, file.bytes))
+      const fetched = await fetchImage(web(`https://images.example.com/${name}`), served(name, file.bytes))
       if (fetched.ok) expect(activeParts(fetched.bytes)).toEqual([])
       else expect(["type", "size"]).toContain(fetched.refusal)
     },

@@ -1,4 +1,4 @@
-import type { DeckId } from "@airdesign/catalog"
+import type { DeckId, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -52,7 +52,7 @@ delete from deck.original_delete where key in (
 
 const copiesTogether = 8
 
-export type Held = { readonly key: string; readonly sha256: string; readonly bytes: number }
+export type Held = { readonly key: string; readonly sha256: StoredPicture; readonly bytes: number }
 type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" | "limit" }
 
 type CloneFrom = {
@@ -87,7 +87,7 @@ export async function copyObjects(
   db: Sql,
   store: OriginalStore | undefined,
   sources: readonly Held[],
-  keyOf: (sha256: string) => string,
+  keyOf: (sha256: StoredPicture) => string,
   email: string,
 ): Promise<readonly Held[] | Refused> {
   if (sources.length === 0) return []

@@ -1,4 +1,4 @@
-import { brandImage, brandQuery } from "@airdesign/catalog"
+import { brandImage, brandQuery, readStoredPicture, storedPicture, type StoredPicture } from "@airdesign/catalog"
 
 import type { NamedImage, NamedImages } from "../named-image.js"
 import { colors } from "./brand-colors-art.js"
@@ -30,13 +30,16 @@ export const brandAsset = (brand: keyof typeof sizes) =>
 function found(name: string): NamedImage {
   const query = brandImage(name)
   const brand = brands.find((each) => query !== undefined && brandQuery(each)?.word === query.word)
-  if (brand === undefined) return /^[0-9a-f]{64}$/.test(name) ? stored(name) : { ok: false, refusal: "none" }
+  if (brand === undefined) {
+    const held = readStoredPicture(name)
+    return held === undefined ? { ok: false, refusal: "none" } : stored(held)
+  }
   const [width, height, alpha] = sizes[brand]
   const color = colors[brand]
   const word = brand.split(".")[0]!
   return {
     ok: true,
-    asset: brandAsset(brand),
+    asset: storedPicture(brandAsset(brand)),
     width,
     height,
     alpha,
@@ -44,7 +47,7 @@ function found(name: string): NamedImage {
   }
 }
 
-function stored(asset: string): NamedImage {
+function stored(asset: StoredPicture): NamedImage {
   const brand = brands.find((each) => brandAsset(each) === asset)
   if (brand === undefined) return { ok: true, asset }
   const [width, height, alpha] = sizes[brand]
