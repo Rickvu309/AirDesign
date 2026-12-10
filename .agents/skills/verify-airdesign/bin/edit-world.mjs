@@ -177,6 +177,17 @@ export async function agentLand(world, run, writesOf) {
   return landed.ok ? { ok: true } : { ok: false, why: landed.refusal }
 }
 
+export async function agentStop(world, run) {
+  const edit = {
+    once: `agent-${String((world.agentOnces += 1))}`,
+    author: { kind: "agent", id: "aira", run },
+    phase: "stop",
+    writes: [],
+  }
+  const landed = await world.server.edit({ deck: deckName, edit })
+  return landed.ok ? { ok: true } : { ok: false, why: landed.refusal }
+}
+
 export async function agentUndo(world, run, redo = false) {
   const S = world.S
   const server = world.server

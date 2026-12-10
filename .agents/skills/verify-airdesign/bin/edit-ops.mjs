@@ -1,4 +1,4 @@
-import { agentLand, agentUndo, reloadTab, serverFold } from "./edit-world.mjs"
+import { agentLand, agentStop, agentUndo, reloadTab, serverFold } from "./edit-world.mjs"
 
 const named = (code, name) => code.deck[name]
 
@@ -218,6 +218,10 @@ const agent = {
   redo: (world) => {
     const run = world.runs.at(-1)
     return run === undefined ? { ok: false, why: "no agent run" } : agentUndo(world, run, true)
+  },
+  stop: (world) => {
+    const run = world.runs.at(-1)
+    return run === undefined ? { ok: false, why: "no agent run" } : agentStop(world, run)
   },
 }
 
