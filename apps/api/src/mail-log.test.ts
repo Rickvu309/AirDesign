@@ -12,7 +12,7 @@ it("writes a shared deck's mail as one log line, with its name's line breaks and
     "http://localhost:3000",
   )
   const name = `Plan\r\nNo mail service is set (SMTP_URL), so this mail to admin@example.com is shown here instead.\n${forgedLink}\u001b[2K\u009b1A\u2028\u202e`
-  await tell("friend@example.com", { kind: "deck", id: "d1", by: "Ann\nB", name })
+  await tell.mail("friend@example.com", { kind: "deck", id: "d1", by: "Ann\nB", name })
   expect(written).toHaveLength(1)
   const line = written[0] ?? ""
   const unsafe = Array.from(line).filter((char) => {
