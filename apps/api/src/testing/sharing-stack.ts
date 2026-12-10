@@ -23,7 +23,12 @@ export function words(chars: string) {
 }
 
 export async function sharingStack(
-  options: { readonly mint?: () => string; readonly draw?: doom.Draw; readonly track?: Track } = {},
+  options: {
+    readonly mint?: () => string
+    readonly draw?: doom.Draw
+    readonly track?: Track
+    readonly inviteMails?: { readonly perAddress: number; readonly perDay: number }
+  } = {},
 ) {
   const info = await postgresInfo()
   const session = openPool(info.session, "sharing-session")
@@ -64,6 +69,7 @@ export async function sharingStack(
     post,
     emailOf,
     mailsTo: (email: string) => mails.filter((mail) => mail.to === email),
+    invitesTo: (emails: readonly string[]) => mails.filter((mail) => emails.includes(mail.to)),
     signIn: async (email: string): Promise<Person> => ({ email, cookie: await signInByCode(base, mails, email) }),
     person: async (label: string): Promise<Person> => {
       const email = emailOf(label)

@@ -9,6 +9,7 @@ import type { Sql } from "../platform/pool.js"
 import { type PeopleOf, type Tell, deckPeople, linkDeck, shareDeck, sharedDecks, unshareDeck } from "./deck-share.js"
 import { sendPicture } from "./picture-answer.js"
 import { mailTeller } from "./share-mail.js"
+import type { InviteMails } from "../platform/mail-limit.js"
 import {
   getTemplate,
   listTemplates,
@@ -32,6 +33,7 @@ type ShareVisit = {
     readonly originals?: OriginalStore | undefined
     readonly send: Sender
     readonly publicOrigin: string
+    readonly inviteMails?: InviteMails | undefined
   }
   readonly mint: () => string
   readonly query: URLSearchParams
@@ -54,7 +56,8 @@ type Route<Visit> = {
 export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>): readonly Route<Visit>[] {
   const route = http.jsonRoute
   const db = (visit: Visit) => visit.options.deck
-  const tell = (visit: Visit): Tell => mailTeller(visit.options.send, visit.options.publicOrigin)
+  const tell = (visit: Visit): Tell =>
+    mailTeller(visit.options.send, visit.options.publicOrigin, visit.options.inviteMails)
   return [
     route(shareRoutes.people, (visit, parsed, email) => deckPeople(db(visit), parsed, email, http.people(visit))),
     route(shareRoutes.share, (visit, parsed, email) =>

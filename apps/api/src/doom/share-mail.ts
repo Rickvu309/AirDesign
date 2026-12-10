@@ -1,4 +1,5 @@
 import { escaped, type Mail, type Sender } from "../platform/mail.js"
+import { hostedInviteMails, type InviteMails } from "../platform/mail-limit.js"
 import type { Tell } from "./deck-share.js"
 import { button, card, edge, ink, page, quiet, white } from "./share-mail-art.js"
 
@@ -55,9 +56,12 @@ export function shareMail(to: string, invite: ShareInvite): Mail {
   return { to, subject, text, html }
 }
 
-export function mailTeller(send: Sender, publicOrigin: string): Tell {
-  return async (to, invite) => {
-    const link = `${publicOrigin}/${invite.kind === "deck" ? "s" : "t"}/${invite.id}`
-    await send(shareMail(to, { ...invite, link })).catch(() => undefined)
+export function mailTeller(send: Sender, publicOrigin: string, caps: InviteMails = hostedInviteMails): Tell {
+  return {
+    caps,
+    mail: async (to, invite) => {
+      const link = `${publicOrigin}/${invite.kind === "deck" ? "s" : "t"}/${invite.id}`
+      await send(shareMail(to, { ...invite, link })).catch(() => undefined)
+    },
   }
 }

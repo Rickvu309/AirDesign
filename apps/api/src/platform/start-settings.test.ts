@@ -105,6 +105,7 @@ describe("readStartSettings", () => {
       filesFolder: "data/files",
       fontLibrary: true,
       forwardSecret: undefined,
+      inviteMails: { perAddress: 10, perDay: 2000 },
       believeNoFront: false,
       aira: {
         on: false,
@@ -177,6 +178,18 @@ describe("readStartSettings", () => {
       commit: undefined,
       smokeToken: undefined,
     })
+  })
+
+  it("caps invite mail at the hosted counts unless a whole number is set, and refuses anything else", () => {
+    expect(readStartSettings(good)).toMatchObject({ inviteMails: { perAddress: 10, perDay: 2000 } })
+    expect(readStartSettings({ ...good, INVITE_MAILS_PER_ADDRESS: "3", INVITE_MAILS_PER_DAY: "50" })).toMatchObject({
+      inviteMails: { perAddress: 3, perDay: 50 },
+    })
+    for (const bad of ["0", "-1", "2.5", "off", "10 "])
+      expect([refused({ INVITE_MAILS_PER_ADDRESS: bad }), refused({ INVITE_MAILS_PER_DAY: bad })]).toEqual([
+        "INVITE_MAILS_PER_ADDRESS",
+        "INVITE_MAILS_PER_DAY",
+      ])
   })
 
   it("does not refuse to start for a missing commit or smoke token", () => {

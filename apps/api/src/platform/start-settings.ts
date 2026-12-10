@@ -1,4 +1,5 @@
 import type { R2Settings } from "./r2-original-store.js"
+import { hostedInviteMails, type InviteMails } from "./mail-limit.js"
 import { settings, type Setting, type SettingName } from "./settings-table.js"
 
 type Environment = Readonly<Record<string, string | undefined>>
@@ -95,6 +96,7 @@ type StartSettings = {
   readonly filesFolder: string
   readonly fontLibrary: boolean
   readonly forwardSecret: string | undefined
+  readonly inviteMails: InviteMails
   readonly believeNoFront: boolean
   readonly logoDevKey: string | undefined
   readonly compareFontLayout: boolean
@@ -141,6 +143,21 @@ function weeklyAllowance(env: Environment): number | StartRefusal {
   if (text === "off") return Number.POSITIVE_INFINITY
   if (!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(text)) return refusal("AIRA_WEEKLY_ALLOWANCE", "is not an amount")
   return Math.round(Number(text) * 100) * 10_000_000
+}
+
+function mailCount(env: Environment, name: SettingName, fallback: number): number | StartRefusal {
+  const text = value(env, name)
+  if (text === undefined) return fallback
+  if (!/^[1-9][0-9]{0,6}$/.test(text)) return refusal(name, "is not a whole number of mails from 1 to 9999999")
+  return Number(text)
+}
+
+function inviteMails(env: Environment): InviteMails | StartRefusal {
+  const perAddress = mailCount(env, "INVITE_MAILS_PER_ADDRESS", hostedInviteMails.perAddress)
+  if (typeof perAddress !== "number") return perAddress
+  const perDay = mailCount(env, "INVITE_MAILS_PER_DAY", hostedInviteMails.perDay)
+  if (typeof perDay !== "number") return perDay
+  return { perAddress, perDay }
 }
 
 function portNumber(text: string | undefined): number {
@@ -236,6 +253,8 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (typeof countries !== "boolean") return countries
   const allowance = weeklyAllowance(env)
   if (typeof allowance !== "number") return allowance
+  const invites = inviteMails(env)
+  if ("refusal" in invites) return invites
   const model = value(env, "AIRA_MODEL")
   if (model !== undefined && !/^[A-Za-z0-9][A-Za-z0-9._:@/-]*$/.test(model))
     return refusal("AIRA_MODEL", "is not a model id")
@@ -283,6 +302,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     filesFolder: value(env, "FILES_FOLDER") ?? "data/files",
     fontLibrary,
     forwardSecret: value(env, "FORWARD_SECRET"),
+    inviteMails: invites,
     believeNoFront: airaOn && countries && value(env, "FORWARD_SECRET") === undefined,
     logoDevKey: value(env, "LOGO_DEV_SECRET_KEY"),
     compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",

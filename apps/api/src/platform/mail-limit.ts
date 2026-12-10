@@ -1,4 +1,17 @@
-import type { Sql } from "../platform/pool.js"
+import type { Sql } from "./pool.js"
+
+const dotless = new Set(["gmail.com", "googlemail.com"])
+
+export function mailboxOf(email: string): string {
+  const at = email.lastIndexOf("@")
+  const domain = email.slice(at + 1).toLowerCase()
+  const local = (email.slice(0, at).split("+")[0] ?? "").toLowerCase()
+  return `${dotless.has(domain) ? local.replaceAll(".", "") : local}@${domain}`
+}
+
+export type InviteMails = { readonly perAddress: number; readonly perDay: number }
+
+export const hostedInviteMails: InviteMails = { perAddress: 10, perDay: 2000 }
 
 export type MailCap = {
   readonly column?: string

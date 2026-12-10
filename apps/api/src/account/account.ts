@@ -3,8 +3,7 @@ import { createHash, randomBytes, randomInt } from "node:crypto"
 import { signLink, type Sender } from "../platform/mail.js"
 import { signInMail } from "./sign-in-mail.js"
 import { type Sql, withLock } from "../platform/pool.js"
-import { mailboxOf } from "./sign-in-source.js"
-import { overMailLimit, type MailCap, type MailLimit } from "./mail-limit.js"
+import { mailboxOf, overMailLimit, type MailCap, type MailLimit } from "../platform/mail-limit.js"
 
 function signInMailLimit(mailbox: string, source: string | undefined, known: boolean): MailLimit {
   const everyone: readonly MailCap[] = known ? [] : [{ most: 2000, minutes: 60, over: "busy" }]

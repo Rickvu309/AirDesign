@@ -8,6 +8,7 @@ import type { Closing } from "./aira/aira-closing.js"
 import type { FontSource } from "./platform/font-source.js"
 import type { DeckListen } from "./platform/listen.js"
 import type { Sender } from "./platform/mail.js"
+import type { InviteMails } from "./platform/mail-limit.js"
 import type { OriginalStore } from "./platform/original-store.js"
 import type { PinnedNet } from "./platform/pinned-net.js"
 import type { Sql } from "./platform/pool.js"
@@ -42,6 +43,7 @@ export type ApiOptions = {
   readonly aira?: AiraSettings
   readonly closing?: Closing
   readonly forwardSecret?: string
+  readonly inviteMails?: InviteMails
   readonly track?: Track
   readonly crash?: ReportCrash
   readonly instrumentMcp?: InstrumentMcp

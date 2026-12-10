@@ -99,6 +99,7 @@ export function startApi(
     ...(commit === undefined ? {} : { commit }),
     ...(smokeToken === undefined ? {} : { smokeToken }),
     ...(front === undefined ? {} : { forwardSecret: front }),
+    inviteMails: settings.inviteMails,
     ...(logoDevKey === undefined ? {} : { logoDevKey }),
     aira: {
       on: aira.on,
