@@ -4,6 +4,7 @@
   "layout.margin.side": 120,
   "layout.region.title.y": 80,
   "layout.region.body.y": 280,
+  "layout.region.headlineNumber.w": 544,
   "layout.region.body.w": 1680,
   "layout.region.barNames.w": 274,
   "layout.region.laneNames.w": 304,
