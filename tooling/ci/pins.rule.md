@@ -9,3 +9,5 @@ The `hosting-files` step of `pnpm check` and of the cheap part of `pnpm gate` ru
 - a `packageManager` that is not an exact pnpm release, or a `pnpm@` in `self-host.Dockerfile` apart from it.
 
 The pnpm store cache of `actions/setup-node` already keys on the system, architecture and lockfile hash. `.node-version`, `engines.node` and the Node image are held together by `tooling/gate/node-version.rule.md`. A new digest comes from `docker buildx imagetools inspect <image:tag>`, or from the registry's `docker-content-digest` header for the index. `tooling/ci/pins.test.mjs` plants each kind.
+
+Not exact yet: CI's PostgreSQL. `tooling/ci/postgres.sh` installs the newest `postgresql-18` the archive lists whenever its cache is empty, so CI ran 18.7 on 2026-12-10 while `compose.yaml` pins 18.6, and production runs the hosting platform's own PostgreSQL, whose release the repository does not name.
