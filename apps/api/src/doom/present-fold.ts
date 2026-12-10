@@ -9,6 +9,8 @@ type Unpainted = {
   origin?: unknown
   definitions?: unknown
   values?: unknown
+  bound?: unknown
+  name?: unknown
   hand?: unknown
   locked?: unknown
   nameFollows?: unknown
@@ -31,8 +33,10 @@ function turnedScene(origin: doom.Props["origin"]): doom.Props["origin"] | undef
 
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
 
-function painted(node: doom.Node): doom.Node {
+function painted(node: doom.Node, named: (name: unknown) => unknown): doom.Node {
   const {
+    name,
+    bound: _bound,
     notes: _notes,
     skipped: _skipped,
     origin,
@@ -49,17 +53,31 @@ function painted(node: doom.Node): doom.Node {
   const [shownFills, shownStrokes] = [seen(fills), seen(strokes)]
   return {
     ...kept,
+    ...(name === undefined ? {} : { name: named(name) }),
     ...(shownFills === undefined ? {} : { fills: shownFills }),
     ...(shownStrokes === undefined ? {} : { strokes: shownStrokes }),
     ...(scene === undefined ? {} : { origin: scene }),
   } as doom.Node
 }
+
+function placeholders(): (name: unknown) => unknown {
+  const given = new Map<unknown, string>()
+  return (name) => {
+    const known = given.get(name)
+    if (known !== undefined) return known
+    const placed = `Layer ${String(given.size + 1)}`
+    given.set(name, placed)
+    return placed
+  }
+}
+
 export function presentFold(source: doom.Doom): doom.Doom | undefined {
   const deck = [...source.nodes.values()].find((node) => node.type === "deck")
   if (deck === undefined) return undefined
-  const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(deck)]])
+  const placeholder = placeholders()
+  const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(deck, (name) => name)]])
   const children = new Map<doom.NodeId, doom.NodeId[]>()
-  const walk = (parent: doom.NodeId) => {
+  const walk = (parent: doom.NodeId, inFigure: boolean) => {
     const kept = doom.childrenOf(source, parent).filter(shown)
     if (kept.length > 0)
       children.set(
@@ -67,10 +85,10 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
         kept.map((child) => child.id),
       )
     for (const child of kept) {
-      nodes.set(child.id, painted(child))
-      walk(child.id)
+      nodes.set(child.id, painted(child, inFigure ? (name) => name : placeholder))
+      walk(child.id, inFigure || doom.propOf(child, "origin")?.block === "figure")
     }
   }
-  walk(deck.id)
+  walk(deck.id, false)
   return { rev: source.rev, nodes, children, revs: new Map(), onces: new Map(), runs: new Map() }
 }
