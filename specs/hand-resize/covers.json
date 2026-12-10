@@ -4,8 +4,8 @@
     {
       "file": "packages/taste/src/refit-blocks.ts",
       "names": ["refitBlocks"],
-      "digest": "76b6e139e69f",
-      "blob": "edb619ec7a8c539b5af73bfc4a92cbcc2856f5e2"
+      "digest": "047f521f47c1",
+      "blob": "46112bf4c52e45acf29a4ffd017fb645baa5e178"
     },
     {
       "file": "packages/doom/src/history/undo.ts",

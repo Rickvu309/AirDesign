@@ -60,7 +60,7 @@ function nearestFit(
   return found.w === was.w && found.h === was.h ? undefined : found
 }
 
-export function fittedBox(
+export function fitAt(
   fold: doom.Doom,
   id: doom.NodeId,
   asked: Box,
@@ -93,7 +93,7 @@ export const refitBlocks: doom.Refit = (before, writes, after) => {
     const sizing = doom.propOf(node, "sizing")
     const roomOf = (box: Box): Room => (sized || tall || sizing?.h !== "hug" ? { w: box.w, h: box.h } : { w: box.w })
     try {
-      const fits = fittedBox(before, id, now, sizing)
+      const fits = fitAt(before, id, now, sizing)
       if (fits === undefined)
         return { refused: "shape", node: id, prop: "box", field: "box", expect: { code: "content-room" } }
       if (fits !== now) sizes.push({ node: id, prop: "box", value: fits })
