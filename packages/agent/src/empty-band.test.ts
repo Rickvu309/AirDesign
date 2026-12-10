@@ -198,6 +198,28 @@ ${[1, 2, 3].map(filled).join("\n")}`,
     expect(fixed.problems ?? [], JSON.stringify(fixed.problems)).toEqual([])
   })
 
+  it("never names a width that runs small text past the slide's edge, and cutting the words as it says clears it", async () => {
+    const run = agent()
+    const { deck } = await run("createDeck()")
+    const said = "Freight costs rose nine percent as carriers added fuel surcharges in every region we serve"
+    const made = await run(
+      `${head}insert({ parent: s, kind: "shape", fill: "accent1", box: { x: 120, y: 280, w: 1200, h: 680 } })
+insert({ parent: s, kind: "text", textStyle: "caption", size: 18, text: "${said}", box: { x: 1400, y: 300, w: 420, h: 120 } })`,
+      deck,
+    )
+    const small = (made.problems ?? []).find(({ code }) => code === "small-text")
+    expect(small?.note, JSON.stringify(made)).toMatch(/: cut them to about \d+ characters\.$/)
+    const keep = Number(small!.note.match(/about (\d+) characters/)![1])
+    const words = said.split(" ")
+    const cut = words.filter((_, at) => words.slice(0, at + 1).join(" ").length <= keep).join(" ")
+    const fixed = await run(`update({ target: "${small!.node!}", size: 24, text: "${cut}" })`, deck)
+    expect(fixed.ok, JSON.stringify(fixed)).toBe(true)
+    const left = (fixed.problems ?? []).map(({ code }) => code)
+    expect(left, JSON.stringify(fixed.problems)).not.toContain("small-text")
+    expect(left).not.toContain("off-slide")
+    expect(left).not.toContain("overflow")
+  })
+
   it("stays quiet on a slide a person made, even when an agent edits it", async () => {
     const tab = crypto.randomUUID().replaceAll("-", "").slice(0, 10)
     const made = (n: number) => doom.nodeId(`${tab}:${String(n)}`)

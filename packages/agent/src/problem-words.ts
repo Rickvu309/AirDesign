@@ -164,7 +164,9 @@ function smallNote(problem: Extract<Finding, { code: "small-text" }>): string {
   const { node, size, min, wraps } = problem
   const said = `${node}: its words are ${String(size)} px, under the ${String(min)} px a room can read; set size: ${String(min)}`
   if (wraps === undefined) return `${said}.`
-  return `${said}. At ${String(min)} px they take ${counted(wraps.lines, "line")} where they now take ${String(wraps.now)}: widen its box to ${String(wraps.wide)} px or cut them to about ${counted(wraps.keep, "character")}.`
+  const cut = `cut them to about ${counted(wraps.keep, "character")}`
+  const either = wraps.wide === undefined ? cut : `widen its box to ${String(wraps.wide)} px or ${cut}`
+  return `${said}. At ${String(min)} px they take ${counted(wraps.lines, "line")} where they now take ${String(wraps.now)}: ${either}.`
 }
 
 export function problemNote(fold: doom.Doom, problem: Finding): string {
