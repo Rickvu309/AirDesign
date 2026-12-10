@@ -9,11 +9,10 @@ export const pointValuesProperty = {
 }
 
 const levels = new WeakMap<Kit, number>()
-const headroom = 0.16
 const steps: Readonly<Record<string, readonly number[]>> = { key: [2], all: [0, 1, 2] }
 
-export const valueRoom = (printed: boolean, low: number, high: number) =>
-  printed ? high + (high - low) * headroom : high
+export const valueRoom = (printed: boolean, low: number, high: number, room: number) =>
+  printed ? high + (high - low) * room : high
 
 export const pointValueKits = (printed: string, kit: Kit): readonly Kit[] =>
   (steps[printed] ?? []).map((step) => {
