@@ -487,6 +487,11 @@
     overflow-x: auto;
   }
 
+  .legal-text td code {
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+
   .legal-text pre code {
     font-size: inherit;
     overflow-wrap: normal;
