@@ -176,6 +176,29 @@ describe("sign-in bound to the asking browser, with capped guesses and mail", ()
     expect(mails).toHaveLength(5)
   })
 
+  it("refuses to start a sign-in from another site's page or a form post, and sends no mail", async () => {
+    const email = address()
+    const crossSite = await askFor(browser(), email, proxied, {
+      "sec-fetch-site": "cross-site",
+      origin: "https://evil.example",
+    })
+    expect(crossSite.status).toBe(403)
+    const sibling = await askFor(browser(), email, proxied, {
+      "sec-fetch-site": "same-site",
+      origin: "https://sibling.app.example",
+    })
+    expect(sibling.status).toBe(403)
+    const form = await ask(proxied, "POST", "/sign-in/email", { email }, undefined, { "content-type": "text/plain" })
+    expect(form.status).toBe(400)
+    expect(mails).toHaveLength(0)
+    expect(
+      (await askFor(browser(), email, proxied, { "sec-fetch-site": "same-origin", origin: siteOrigin })).status,
+    ).toBe(202)
+    expect(
+      (await askFor(browser(), address(), proxied, { "sec-fetch-site": "same-site", origin: siteOrigin })).status,
+    ).toBe(202)
+  })
+
   it("keeps two people whose company addresses differ only by a dot apart", async () => {
     const tag = randomBytes(4).toString("hex")
     for (let count = 0; count < 5; count += 1)

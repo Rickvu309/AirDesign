@@ -30,6 +30,7 @@ export type Stack = {
   readonly toolBlocks: (name: string, args: unknown, cookie: string) => Promise<readonly ToolBlock[]>
   readonly signIn: () => Promise<string>
   readonly emailOf: (cookie: string) => Promise<string>
+  readonly signInMail: (email: string) => { readonly link: string; readonly code: string } | undefined
   readonly aira: (...scripts: readonly [Script, ...Script[]]) => void
   readonly hold: () => Promise<void>
   readonly release: () => void
@@ -125,6 +126,7 @@ async function deployedStack(production: Production): Promise<Stack> {
     toolBlocks: toolBlocker(production.web, mcpRoutes.mcp.path),
     signIn: async () => cookie,
     emailOf: localOnly("emailOf"),
+    signInMail: localOnly("signInMail"),
     seedTemplate: localOnly("seedTemplate"),
     aira: localOnly("aira"),
     hold: localOnly("hold"),
@@ -241,6 +243,10 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
           return signed.cookie
         },
         emailOf: async (cookie) => owners.get(cookie) ?? "",
+        signInMail: (email) => {
+          const mail = mails.findLast((each) => each.to === email)
+          return mail === undefined ? undefined : readSignInMail(mail.text)
+        },
         aira: (...scripts) => replay.play(...scripts),
         hold: () => replay.hold(),
         release: () => replay.release(),

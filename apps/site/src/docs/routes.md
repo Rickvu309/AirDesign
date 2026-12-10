@@ -38,7 +38,7 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | our page | yes | `/oauth/approve` |
 | POST | OAuth client | no | `/oauth/token` |
 | POST | OAuth client | no | `/oauth/revoke` |
-| POST | anyone | no | `/sign-in/email` |
+| POST | our page | no | `/sign-in/email` |
 | POST | our page | no | `/sign-in/code` |
 | GET | anyone | no | `/sign-in/link` |
 | POST | our page | yes | `/decks/export` |
