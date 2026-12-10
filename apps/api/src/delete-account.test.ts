@@ -14,8 +14,6 @@ import {
 } from "./testing/filled-account.js"
 import { ask, askForm, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
-import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
-import { FontSource } from "./platform/font-source.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
 import { drainOriginals } from "./doom/original.js"
 
@@ -43,7 +41,6 @@ beforeAll(async () => {
     publicOrigin: "https://app.example",
     siteOrigin: "https://site.example",
     aira: fuzzAira,
-    fonts: new FontSource(fontShelf(shelfFolder)),
     send: async (mail) => {
       mails.push(mail)
     },

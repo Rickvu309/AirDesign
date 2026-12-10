@@ -4,7 +4,9 @@ import { request, type IncomingHttpHeaders, type Server } from "node:http"
 import type { AddressInfo } from "node:net"
 import { Client } from "pg"
 
+import { fontShelf, shelfFolder } from "../../../../tooling/pdf/font-shelf.mjs"
 import { createApi, type ApiOptions, type Mail } from "../index.js"
+import { FontSource } from "../platform/font-source.js"
 import { clusterFile, publishedCluster } from "./postgres-setup.js"
 import { readSignInMail } from "../account/testing/read-sign-in-mail.js"
 
@@ -226,7 +228,7 @@ export const testResource = "https://mcp.example.test/mcp"
 export async function serve(
   options: Omit<ApiOptions, "resource"> & { readonly resource?: string },
 ): Promise<{ readonly base: string; readonly server: Server; readonly close: () => Promise<void> }> {
-  const server = createApi({ resource: testResource, ...options })
+  const server = createApi({ resource: testResource, fonts: new FontSource(fontShelf(shelfFolder)), ...options })
   await new Promise<void>((resolve) => {
     server.listen(0, "127.0.0.1", () => resolve())
   })
