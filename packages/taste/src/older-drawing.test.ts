@@ -49,6 +49,10 @@ it.each([
   ["Lea, To be confirmed", "Ana"],
   ["Tampering\nPrices edited\nMitigation to be defined", "Tampering\nPrices changed"],
   ["Jonas", ""],
+  ["Sales, TBD", "Sales"],
+  ["Lea, n/a", "Lea"],
+  ["Dependencies\nNone", "Dependencies"],
+  ["Risks\nUnknown", "Risks"],
 ])("keeps %j as typed words beside a drawing of %j", (saved, drawn) => {
   expect(olderDrawing(saved, drawn)).toBe(false)
 })

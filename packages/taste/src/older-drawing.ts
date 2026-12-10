@@ -5,11 +5,8 @@ const joins = [", ", ": ", "; ", " of ", " to ", " by ", " for ", " from the "]
 const number = /\d[\d,]*(?:\.\d+)?/gu
 const numberAt = /\d[\d,]*(?:\.\d+)?/uy
 const flat = (chars: string) => chars.replace(/\u00a0/gu, " ")
+const loneStandIns: ReadonlySet<string> = new Set(["n/a", "None", "Unknown", "TBD"])
 const standIns: ReadonlySet<string> = new Set([
-  "n/a",
-  "None",
-  "Unknown",
-  "TBD",
   "To be agreed",
   "To be confirmed",
   "To be decided",
@@ -132,6 +129,7 @@ export const olderDrawing = (saved: string, drawn: string) => {
   const [was, now] = [flat(saved).trim(), flat(drawn).trim()]
   if (loneDash.test(was)) return now === "n/a" || now === ""
   if (renamed.get(was) === now) return true
+  if (loneStandIns.has(was)) return now === ""
   const bare = withoutStandIns(was)
   return bare === was ? reprinted(was, now) : bare === now || reprinted(bare, now)
 }
