@@ -5,25 +5,25 @@
       "file": "packages/catalog/src/deck-format.ts",
       "names": ["newerFormat"],
       "digest": "cc070062b292",
-      "blob": "732152c0c5649bc031ffe8a523f7d70d82feb438"
+      "blob": "0d488629f25d3d2a7681705ba5a52dc03d0c8981"
     },
     {
       "file": "packages/catalog/src/doom-wire.ts",
       "names": ["decode"],
       "digest": "d52943588027",
-      "blob": "fb2e463023cc6407f4bc1563833e3e2534a688e8"
+      "blob": "50ab7769b367588cfb84816d08078a8d1bd13b01"
     },
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "c37a9cc7327a",
-      "blob": "45064569cc2383b420ae8406aa95b95dbe78d5ba"
+      "digest": "33f72a332bef",
+      "blob": "c12a4934bd46eaa79d446e8c6185618935a7e462"
     },
     {
       "file": "packages/live/src/doom-deck-open.ts",
       "names": ["start"],
-      "digest": "f6c7ee81de2c",
-      "blob": "41d5558b073cf44f3d6c53bf5c6055c2545b306a"
+      "digest": "f19830f6a9ce",
+      "blob": "148c5b207fbd7de9c865e67bcf122acc28f136df"
     },
     {
       "file": "packages/live/src/doom-storage.ts",

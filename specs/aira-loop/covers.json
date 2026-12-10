@@ -16,8 +16,8 @@
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "c43ff971b59c",
-      "blob": "ed09fc67d7df1786cebbfa5fb057b55806cb2001"
+      "digest": "d28e4c3c5b90",
+      "blob": "962e9940f7c0026bef2e92af4d0fb0ab9841e529"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",
@@ -28,8 +28,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["spendOnce", "editDoom"],
-      "digest": "33dd08c41299",
-      "blob": "93ed2159016ede5f53a51b546bf2db04a8acbed4"
+      "digest": "a9b7d4f9c6f4",
+      "blob": "d6c9fed874eb97f0158de82027163ef5740bebc4"
     },
     {
       "file": "apps/api/src/mcp/mcp.ts",

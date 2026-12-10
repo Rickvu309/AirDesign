@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "72eb7e44d38a",
-      "blob": "779958533619ab8901d0f65f055782328637c9eb"
+      "digest": "33f72a332bef",
+      "blob": "c12a4934bd46eaa79d446e8c6185618935a7e462"
     },
     {
       "file": "packages/live/src/run-undo-rework.ts",
@@ -23,7 +23,7 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit"],
       "digest": "6ee50bb257e0",
-      "blob": "37d9729723d492c3c382ccaaf7e012239e5953e8"
+      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
     },
     {
       "file": "packages/doom/src/history/run-undo-fence.ts",

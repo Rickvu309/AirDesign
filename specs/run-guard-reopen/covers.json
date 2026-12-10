@@ -11,13 +11,13 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["discardInsertedBlocks", "protect"],
       "digest": "a65d3da532a6",
-      "blob": "c1bfc849bd030a692ad88550eb7a68393aed4b3b"
+      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
     },
     {
       "file": "packages/live/src/doom-remote.ts",
       "names": ["memoryDoomRemote"],
-      "digest": "6136ac200da2",
-      "blob": "29cd8e4ecfc3cdbc9f0f54c3d4b02db845db03ee"
+      "digest": "d8219400c9b9",
+      "blob": "0e07c98868a530d20e36ac87b949411d211b500c"
     },
     {
       "file": "packages/live/src/open-ask.ts",

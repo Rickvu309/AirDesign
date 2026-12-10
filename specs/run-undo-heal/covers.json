@@ -10,8 +10,8 @@
     {
       "file": "packages/agent/src/undo-tool.ts",
       "names": ["turnRun"],
-      "digest": "ff2323be5ec7",
-      "blob": "f5b074b41f6f65c892bbd04a77145a088f6b2c2c"
+      "digest": "b14f319d0682",
+      "blob": "dd0a3e2e00a64a977c8fadf12d7687ed5887b81b"
     },
     {
       "file": "packages/doom/src/model/limits.ts",
@@ -23,7 +23,7 @@
       "file": "packages/doom/src/model/bound.ts",
       "names": ["healWrites", "reboundWrites"],
       "digest": "d4044ca58524",
-      "blob": "8bb25f0a23537942b73b1fccd65e70c77075d85b"
+      "blob": "c45771660cbe5933279ae36f0345289deaf0baae"
     }
   ]
 }
