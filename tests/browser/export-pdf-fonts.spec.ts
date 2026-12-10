@@ -97,3 +97,54 @@ for (const font of ["slow", "failed", "corrupt", "hung"] as const) {
     }
   })
 }
+
+test("Try again after an export drew a failed font in the fallback loads that font again once it answers", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await recordPrints(page)
+  const opened = await openEditor(page, context, stack)
+  await landNodes(stack, opened, [
+    {
+      id: "t:7",
+      type: "shape",
+      parent: opened.slide,
+      props: {
+        box: spot(160, 700, 1200, 120),
+        text: {
+          chars: "Quarter four revenue",
+          spans: [{ end: 20, font: "Montserrat" }],
+          paras: [{}],
+          style: "body",
+          resize: "fixed",
+          alignV: "top",
+        },
+      },
+    },
+  ])
+  let failing = true
+  await page.route(
+    (url) => url.pathname === fontRoutes.family.path && url.searchParams.get("family") === "Montserrat",
+    (route) => (failing ? route.fulfill({ status: 503 }) : route.continue()),
+  )
+  await page.reload({ waitUntil: "domcontentloaded" })
+  await expect(page.locator("[data-editor-ready]")).toBeVisible()
+  await openExport(page)
+  await dialog(page).getByRole("button", { name: exportCopy.action }).click()
+  await expect.poll(() => printTitles(page), { timeout: 20_000 }).toHaveLength(1)
+  const printedRun = printPages(page).locator('[data-node="t:7"] [data-run]')
+  await expect(printedRun).toHaveCSS("font-family", /airdesign-face-.*family%3DGeist%26/)
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
+  await expect(page.getByText(designCopy.slidesFontFailed)).toBeVisible()
+  failing = false
+  await page.getByRole("button", { name: exportCopy.tryAgain }).click()
+  await expect.poll(() => printTitles(page), { timeout: 20_000 }).toHaveLength(2)
+  await expect(printedRun).toHaveCSS("font-family", /airdesign-face-.*family%3DMontserrat%26/)
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
+  await expect(page.getByText(designCopy.slidesFontFailed)).toHaveCount(0)
+  await expect(page.locator('[data-slide-box] [data-node="t:7"] [data-run]')).toHaveCSS(
+    "font-family",
+    /airdesign-face-.*family%3DMontserrat%26/,
+  )
+})

@@ -74,6 +74,7 @@ type Entry = {
   value?: Prepared | null
   pending?: Promise<boolean>
   failed?: "read" | "capacity"
+  fellBack?: true
 }
 
 class BrowserLayout {
@@ -262,9 +263,21 @@ class BrowserLayout {
   fallBack(entry: Entry): void {
     if (this.ready(entry) !== undefined || entry.failed === "capacity") return
     entry.value = null
+    entry.fellBack = true
     delete entry.failed
     this.measures.clear()
     this.publish()
+  }
+
+  retryFallen(): void {
+    let retried = false
+    for (const entry of this.entries.values())
+      if (entry.fellBack === true) {
+        delete entry.fellBack
+        delete entry.value
+        retried = true
+      }
+    if (retried) this.publish()
   }
 
   load(entry: Entry): Promise<boolean> {
@@ -275,6 +288,7 @@ class BrowserLayout {
         (face) => {
           entry.value = face
           delete entry.failed
+          delete entry.fellBack
           return true
         },
         (error: unknown) => {
@@ -542,6 +556,10 @@ export async function prepareDoomFonts(
     attempt += 1
     if (ready === undefined) release()
   }
+}
+
+export function retryFallenFonts(doc: Document): void {
+  layoutFor(doc)?.retryFallen()
 }
 
 export function fellBackFonts(doc: Document, value: doom.Doom, slides: readonly doom.NodeId[]): readonly string[] {
