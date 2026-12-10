@@ -19,5 +19,5 @@ door:
         unmeasuredTexts,
       ]
     picture-problems.ts: [PictureProblem, pictureProblems]
-    slide-shape.ts: [shapeProblems, slideShape]
+    slide-shape.ts: [deckBands, shapeProblems, slideShape]
     theme-problems.ts: [ThemeProblem, themeProblems]

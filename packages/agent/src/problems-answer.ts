@@ -353,11 +353,21 @@ export async function scoped(fold: doom.Doom, checked: Checked, holds: Holds = (
     const omitted: Record<string, number> = {}
     const layout: Problem[][] = []
     const pictured: Problem[][] = []
+    const shapes = each.flatMap(({ shape }) => (shape === undefined ? [] : [shape]))
+    const bands = problemRules.shape === undefined ? new Map() : doom.deckBands(shapes, problemRules.shape)
     for (const check of each) {
-      const kept = [keptOf(fold, check.layout, holds, omitted), keptOf(fold, check.pictured, holds, omitted)]
+      const band = check.shape === undefined ? undefined : bands.get(check.shape.slide)
+      const layoutFound =
+        band === undefined
+          ? check.layout
+          : [
+              ...(band === null || personsOwn(check.held) ? [] : [band]),
+              ...check.layout.filter(({ code }) => code !== "empty-band"),
+            ]
+      const kept = [keptOf(fold, layoutFound, holds, omitted), keptOf(fold, check.pictured, holds, omitted)]
       layout.push([...worded(fold, kept[0]!)])
       pictured.push([...worded(fold, kept[1]!)])
-      const found = check.layout.length + check.pictured.length
+      const found = layoutFound.length + check.pictured.length
       turn.spend(Math.floor(found / layoutChecked.stepsPerLayer) + kept[0]!.length + kept[1]!.length)
       await turn.give()
     }
@@ -365,7 +375,7 @@ export async function scoped(fold: doom.Doom, checked: Checked, holds: Holds = (
       problems: [...layout.flat(), ...pictured.flat(), ...offStyle],
       layout: "measured",
       boxes: new Map(each.flatMap(({ boxes }) => [...boxes])),
-      shapes: each.flatMap(({ shape }) => (shape === undefined ? [] : [shape])),
+      shapes,
       unread: each.flatMap(({ unread }) => unread),
       ...(heavy === undefined ? {} : { heavy }),
       ...(Object.keys(omitted).length === 0 ? {} : { omitted }),
