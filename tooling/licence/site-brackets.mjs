@@ -14,7 +14,7 @@ const htmlFiles = (folder) =>
 
 const shownText = (html) =>
   html
-    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]*>/g, " ")
     .replaceAll("&#91;", "[")
     .replaceAll("&#93;", "]")

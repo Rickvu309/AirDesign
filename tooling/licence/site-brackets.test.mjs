@@ -30,6 +30,15 @@ test("brackets in class names, styles and scripts are not shown to a visitor and
   assert.deepEqual(built({ "index.html": page("<p>Our address is set.</p>") }), [])
 })
 
+test("code a page shows as code, such as a pattern in a tool's schema, is not a placeholder", () => {
+  const faults = built({
+    "docs/index.html": page(
+      '<pre><code>"pattern": "^[A-Za-z0-9_-]{1,64}$"</code></pre><p>Use <code>[name]</code> here.</p>',
+    ),
+  })
+  assert.deepEqual(faults, [])
+})
+
 test("every page is read, not only the legal ones", () => {
   const faults = built({ "a/index.html": page("<li>[legal name]</li>"), "b/index.html": page("<p>Fine.</p>") })
   assert.deepEqual(faults, ["a/index.html shows [legal name]"])
