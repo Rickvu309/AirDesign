@@ -373,7 +373,7 @@ function Editing({
           <div className="relative flex min-w-0 flex-1 flex-col bg-canvas">
             {templatePill("head")}
             {panelHidden ? (
-              <HeadRow>
+              <HeadRow ref={canvas.onHead}>
                 {viewOnly ? null : slidesZoomMenu}
                 {viewOnly ? null : <HeadRule />}
                 {headActions}
@@ -402,7 +402,7 @@ function Editing({
                         scale={scale}
                         room={fit}
                         viewport={{ w: measured.width, h: measured.height }}
-                        overlay={measured.overlay}
+                        edges={{ head: measured.head, overlay: measured.overlay }}
                         onZoom={setZoom}
                         toolbarHost={toolbarHost}
                         notice={notice}

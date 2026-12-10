@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { useEffect, useSyncExternalStore } from "react"
 import { toast } from "@/components/ui/toast"
-import { fitWidth, slideTop, type SlideSize } from "@/editing/canvas-zoom"
+import { fitWidth, slideTop, type CanvasEdges, type SlideSize } from "@/editing/canvas-zoom"
 import { editorCopy } from "@/copy/editor-copy"
 import { templateCopy } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
@@ -77,14 +77,14 @@ export function ViewedSlide({
   readonly slide: doom.NodeId
   readonly slideNumber: number
   readonly room: SlideSize
-  readonly canvas: SlideSize & { readonly overlay: number }
+  readonly canvas: SlideSize & CanvasEdges
   readonly assetUrl: (asset: string) => string | undefined
 }) {
   const view = useSlideLive(client, slide)
   const { size } = doom.deckOf(view)
   const width = fitWidth(room, { width: size.w, height: size.h })
   const height = (width * size.h) / size.w
-  const top = slideTop({ height: canvas.height, overlay: canvas.overlay, slide: height })
+  const top = slideTop({ height: canvas.height, head: canvas.head, overlay: canvas.overlay, slide: height })
   return (
     <div
       className="absolute inset-0 overflow-hidden bg-canvas"

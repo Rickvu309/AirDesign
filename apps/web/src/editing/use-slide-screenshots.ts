@@ -5,7 +5,7 @@ import { captureSlide } from "./slide-capture"
 import { reportSlideScreenshots, unresolvedAssets } from "./slide-screenshot-report"
 
 export const quietFor = 1_000
-export const retryAfter = 5_000
+const retryAfter = 5_000
 const idleWithin = 2_000
 
 export function SlideScreenshots(props: {

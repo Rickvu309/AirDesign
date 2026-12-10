@@ -34,7 +34,7 @@ import type { ShapesShown } from "./shape-tool"
 import type { EditorClient } from "../deck-session/index"
 import { useCanvasView } from "../deck-session/index"
 import type { EditingRuns } from "./use-editing-now"
-import { canvasInset, type ZoomKey } from "@/editing/canvas-zoom"
+import { canvasInset, type CanvasEdges, type ZoomKey } from "@/editing/canvas-zoom"
 
 const author: doom.Author = { kind: "person", id: "preview" }
 const emptyGeometry: SlideGeometry = { roots: [], byId: new Map() }
@@ -62,7 +62,7 @@ export type CanvasProps = {
   readonly scale: number
   readonly room: Size
   readonly viewport: Size | null
-  readonly overlay: number
+  readonly edges: CanvasEdges
   readonly slideNumber: number
   readonly onZoom: (zoom: Zoom) => void
   readonly onCommands: (commands: CanvasCommands | null) => void
@@ -82,7 +82,7 @@ export type CanvasProps = {
 }
 
 export function DoomCanvas(props: CanvasProps) {
-  const { client, slide, selection, onSelection, tool, onTool, zoom, scale, room, overlay } = props
+  const { client, slide, selection, onSelection, tool, onTool, zoom, scale, room, edges } = props
   const { view, slides } = useCanvasView(client, slide)
   const stage = useRef<HTMLDivElement>(null)
   const slideBox = useRef<HTMLDivElement>(null)
@@ -103,7 +103,10 @@ export function DoomCanvas(props: CanvasProps) {
   const viewport = props.viewport
   const content = {
     w: viewport === null ? size.w * scale : Math.max(viewport.w, size.w * scale + 2 * canvasInset.side),
-    h: viewport === null ? size.h * scale : Math.max(viewport.h, size.h * scale + 2 * canvasInset.gap + overlay),
+    h:
+      viewport === null
+        ? size.h * scale
+        : Math.max(viewport.h, size.h * scale + 2 * canvasInset.gap + edges.head + edges.overlay),
   }
   const pan = useCanvasPan(stage, viewport, content)
   const text = useTextSession(client, view, props.measure, slide)
@@ -164,7 +167,7 @@ export function DoomCanvas(props: CanvasProps) {
         about !== undefined
           ? { x: about.clientX - rect.left, y: about.clientY - rect.top }
           : point !== undefined
-            ? { x: canvasInset.side + room.w / 2, y: canvasInset.gap + room.h / 2 }
+            ? { x: canvasInset.side + room.w / 2, y: edges.head + canvasInset.gap + room.h / 2 }
             : { x: rect.width / 2, y: rect.height / 2 }
       const box = paper.getBoundingClientRect()
       const held = {
@@ -457,7 +460,7 @@ export function DoomCanvas(props: CanvasProps) {
       size={size}
       content={content}
       panLayer={pan.layer}
-      overlay={overlay}
+      edges={edges}
       slideNumber={props.slideNumber}
       view={view}
       shown={shown}
