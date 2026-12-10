@@ -102,7 +102,7 @@ describe("the table blocks", () => {
     )
   })
 
-  it("draws two rows, a missing value as a dash, and long names wrapped inside the label column", () => {
+  it("draws two rows, a missing value as an empty cell, and long names wrapped inside the label column", () => {
     const two = drawn("table", {
       rows: [
         ["Region", "Sales"],
@@ -110,7 +110,7 @@ describe("the table blocks", () => {
       ],
     })
     expect(two.problems).toEqual([])
-    expect(text(two.cells[1]![1]!).chars).toBe("n/a")
+    expect(text(two.cells[1]![1]!).chars).toBe("")
     const long = "Northern and Central European enterprise accounts"
     const wrapped = drawn("table", {
       rows: [

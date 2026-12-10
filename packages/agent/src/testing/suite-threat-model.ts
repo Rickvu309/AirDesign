@@ -58,7 +58,8 @@ insert({ kind: "block", block: "threat-model", parent: "${slide}", box: { x: v["
     return (
       names.filter((name) => name.startsWith("Pin: ")).length === 4 &&
       names.some((name) => name.startsWith("Trust boundary: Public internet | Payments network")) &&
-      words.some((text) => text.endsWith("Mitigation to be defined")) &&
+      words.some((text) => text.startsWith("Repudiation") && !text.includes("Mitigate")) &&
+      !words.some((text) => /to\sbe\sdefined/u.test(text)) &&
       words.some((text) => text.startsWith("Spoofing\n"))
     )
   },
