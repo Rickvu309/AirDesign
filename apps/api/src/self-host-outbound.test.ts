@@ -88,7 +88,9 @@ async function walk(started: Started, base: string): Promise<readonly string[]> 
   const author = { kind: "person", id: "tab" }
   const edit = { once: `walk${randomBytes(4).toString("hex")}`, author, writes }
   expect((await ask(base, "POST", doomRoutes.edit.path, { deck, edit }, cookie)).status).toBe(200)
-  const picture = Buffer.from("a picture kept in the folder")
+  const picture = Buffer.from(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4"/></svg>',
+  )
   const sha256 = createHash("sha256").update(picture).digest("hex")
   const upload = await ask(base, "POST", deckRoutes.mediaUpload.path, { deck, bytes: picture.length, sha256 }, cookie)
   const signed = upload.json as { url: string; headers: Record<string, string> }
