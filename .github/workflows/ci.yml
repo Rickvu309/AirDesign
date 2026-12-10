@@ -91,8 +91,8 @@ jobs:
         id: work-cache
         with:
           path: ~/.cache/airdesign/spec-results
-          key: spec-results-${{ hashFiles('specs/**') }}
-          restore-keys: spec-results-
+          key: spec-results-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('specs/**') }}
+          restore-keys: spec-results-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.work.outputs.needed == 'true' && (matrix.part != 'scripts' || matrix.also == 'pdf') && (!(matrix.part == 'source' && matrix.unitTests == '[]') || steps.work.outputs.mutation == 'true')
         uses: ./.github/actions/postgres
       - if: matrix.part != 'pdf' && steps.work.outputs.needed == 'true'
@@ -117,7 +117,7 @@ jobs:
         continue-on-error: true
         with:
           path: ~/.cache/airdesign/spec-results
-          key: spec-results-${{ hashFiles('specs/**') }}
+          key: spec-results-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('specs/**') }}
       - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
       - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"

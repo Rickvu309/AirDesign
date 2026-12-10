@@ -1,6 +1,7 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "../shared/git-files.mjs"
+import { repoFloatingPins } from "../ci/pins.mjs"
 
 const self = fileURLToPath(import.meta.url)
 
@@ -24,10 +25,11 @@ export const hostingFaults = (files) =>
     )
 
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const faults = hostingFaults(worktreeFiles(path.resolve(path.dirname(self), "../..")))
-  for (const fault of faults) console.error(fault)
-  if (faults.length > 0) {
-    console.error("The rule: tooling/source-checks/hosting-files.rule.md")
-    process.exit(1)
-  }
+  const root = path.resolve(path.dirname(self), "../..")
+  const faults = hostingFaults(worktreeFiles(root))
+  const floating = repoFloatingPins(root)
+  for (const fault of [...faults, ...floating]) console.error(fault)
+  if (faults.length > 0) console.error("The rule: tooling/source-checks/hosting-files.rule.md")
+  if (floating.length > 0) console.error("The rule: tooling/ci/pins.rule.md")
+  if (faults.length + floating.length > 0) process.exit(1)
 }

@@ -49,7 +49,11 @@ same(
 const steps = parse(fs.readFileSync(path.join(root, ".github/actions/tla/action.yml"), "utf8")).runs.steps
 const cache = steps.find((step) => (step.uses ?? "").startsWith("actions/cache@"))
 same("the action keeps the jar where the replays look for it", cache.with.path, "~/.local/tla/tla2tools.jar")
-same("the cache key names the jar the replays accept", cache.with.key, `tla2tools-${tlaHash}`)
+same(
+  "the cache key names the jar the replays accept",
+  cache.with.key,
+  `tla2tools-${"${{ runner.os }}-${{ runner.arch }}"}-${tlaHash}`,
+)
 const install = steps.find((step) => /curl/.test(step.run ?? ""))
 same("the action downloads only when the jar is missing", install.if, `steps.${cache.id}.outputs.cache-hit != 'true'`)
 same(

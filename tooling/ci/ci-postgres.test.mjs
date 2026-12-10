@@ -54,3 +54,10 @@ same("a changed install script makes a new copy", cache.with.key.includes("hashF
 const install = steps.find((step) => step.run === "bash tooling/ci/postgres.sh")
 same("the action installs only when the copy is missing", install.if, "steps.postgres.outputs.cache-hit != 'true'")
 same("the cache step is the one the install reads", cache.id, "postgres")
+const script = fs.readFileSync(path.join(root, "tooling/ci/postgres.sh"), "utf8")
+const climb = /here="\$\(cd "\$\(dirname "\$0"\)\/([./]*)" && pwd\)"/.exec(script)?.[1] ?? ""
+same(
+  "the install finds the archive key from its own folder, which a cache hit never tries",
+  fs.existsSync(path.join(root, "tooling/ci", climb, ".github/postgresql-archive.asc")),
+  true,
+)
