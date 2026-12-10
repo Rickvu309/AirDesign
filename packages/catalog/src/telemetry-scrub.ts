@@ -1,4 +1,4 @@
-export const scrubbedValue = "[Filtered]"
+const scrubbedValue = "[Filtered]"
 
 const secretKey = /token|secret|password|passwd|cookie|authorization|credential|signature|session/i
 const secretName =
