@@ -5,31 +5,31 @@
       "file": "packages/doom/src/history/inserted-roots.ts",
       "names": ["linkedInserts", "changedBlockLayers", "insertedBlock", "keepInsertedRoots"],
       "digest": "a9b93cc0976f",
-      "blob": "f0f11ed1aaaddb6d3c2978bb838c73b7f70c95bd"
+      "blob": "201bce04d60a846f022f48119e899ab38dd5d3ba"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["discardInsertedBlocks"],
-      "digest": "c0ba6e416590",
-      "blob": "1d22eca79f1b251d33bdcae43b4895497ee265da"
+      "digest": "6ea02143ead8",
+      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["keptOf"],
       "digest": "2eab604d6a09",
-      "blob": "b89dd3b47a5af7614b9d7607934ba0340846ee3a"
+      "blob": "fbfb2c9a09f52f50532f644e6655257ba619c7a8"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["detachingWrites"],
-      "digest": "d6fa70a068ef",
-      "blob": "122a8cefd6a2fe148735f8f49f46f01e492e8a2c"
+      "digest": "e48e90dce524",
+      "blob": "170f457aa22ecb6debf8c15cf525fc1eda1c1d07"
     },
     {
       "file": "apps/api/src/doom/doom-run-record.ts",
       "names": ["readRunRecord"],
-      "digest": "742fb7cbc34b",
-      "blob": "7689af58c9191a97bd6a397a24bf43e6f11366be"
+      "digest": "a66b3f15e093",
+      "blob": "79e10e36a5e534607c07223aa4ecb88d9603ed9c"
     }
   ]
 }
