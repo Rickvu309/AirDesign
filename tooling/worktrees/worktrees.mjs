@@ -201,17 +201,21 @@ const laterCommand = ({ main, where, branch, mainCheckout }) =>
 
 const pullReason = (pull) => `its pull request ${pull.number} is ${pull.state.toLowerCase()}`
 
+export const finishedPulls = (listed) =>
+  new Map(
+    JSON.parse(listed)
+      .filter((pull) => pull.state !== "OPEN" && pull.isCrossRepository === false)
+      .map((pull) => [pull.headRefOid, { number: pull.number, state: pull.state }]),
+  )
+
 export const readPulls = (root) => {
   try {
-    const listed = execFileSync(
-      "gh",
-      ["pr", "list", "--state", "all", "--limit", "5000", "--json", "number,state,headRefOid"],
-      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60_000 },
-    )
-    return new Map(
-      JSON.parse(listed)
-        .filter((pull) => pull.state !== "OPEN")
-        .map((pull) => [pull.headRefOid, { number: pull.number, state: pull.state }]),
+    return finishedPulls(
+      execFileSync(
+        "gh",
+        ["pr", "list", "--state", "all", "--limit", "5000", "--json", "number,state,headRefOid,isCrossRepository"],
+        { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 60_000 },
+      ),
     )
   } catch {
     return new Map()

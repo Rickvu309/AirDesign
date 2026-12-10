@@ -4,11 +4,11 @@ import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } f
 import { ownedFailure } from "../fresh-run/failure-owners.mjs"
 import { freshRunState, outsideTheDiff } from "../fresh-run/fresh-run.mjs"
 import { failedJobLogs } from "../shared/job-logs.mjs"
+import { ownPulls, ownPullsArgs } from "../shared/own-pulls.mjs"
 
 export class SetupError extends Error {}
 
-const pullFields =
-  "number,url,title,state,headRefOid,headRefName,createdAt,closedAt,mergedAt,mergeable,isDraft,body,isCrossRepository"
+const pullFields = "number,url,title,state,headRefOid,headRefName,createdAt,closedAt,mergedAt,mergeable,isDraft,body"
 const runFields =
   "[.workflow_runs[] | {id, head: .head_sha, attempt: .run_attempt, status, conclusion, event, createdAt: .created_at, startedAt: .run_started_at, updatedAt: .updated_at}]"
 const redConclusions = new Set(["failure", "timed_out", "startup_failure"])
@@ -54,18 +54,14 @@ const pullOf = (raw) => ({
 export const pullArgs = ({ repository, branch, number }) =>
   number !== undefined
     ? ["pr", "view", String(number), "--repo", repository, "--json", pullFields]
-    : ["pr", "list", "--repo", repository, "--head", branch, "--state", "all", "--json", pullFields]
+    : ownPullsArgs({ repository, branch, state: "all" })
 
 export const findPull = ({ gh, repository, branch, number }) => {
-  const answer = JSON.parse(
-    read(
-      gh,
-      pullArgs({ repository, branch, number }),
-      number === undefined ? `the pull request of ${branch}` : `pull request ${number}`,
-    ),
-  )
-  const raw = number === undefined ? answer.find((each) => each.isCrossRepository === false) : answer
-  return raw === undefined ? undefined : pullOf(raw)
+  if (number === undefined) {
+    const [own] = ownPulls(read(gh, pullArgs({ repository, branch }), `the pull request of ${branch}`))
+    return own === undefined ? undefined : findPull({ gh, repository, number: own.number })
+  }
+  return pullOf(JSON.parse(read(gh, pullArgs({ repository, number }), `pull request ${number}`)))
 }
 
 export const runsArgs = (repository, pull) => [

@@ -115,7 +115,7 @@ export const runDrillCases = async (redMainBot) => {
     ],
     [/^git log --no-renames --diff-filter=A/, () => ok(`${added}\n`)],
     ...mainWith(window, [greenRun, redRun]),
-    [/^owner pr list/, () => ok("[]")],
+    [/^owner api repos\/\S+\/pulls\?head=/, () => ok("[]")],
   ])
   await redMainBot({
     repository,
@@ -152,8 +152,9 @@ export const runDrillCases = async (redMainBot) => {
   const revertHead = "80fbc1fe119bc1aa64e416db75790df1220c6fa5"
   const designBot = recorder([
     [
-      /^gh pr list --repo \S+ --head/,
-      () => ok(JSON.stringify([{ number: 1211, headRefOid: revertHead, isCrossRepository: false }])),
+      /^gh api repos\/\S+\/pulls\?head=/,
+      () =>
+        ok(JSON.stringify([{ number: 1211, headRefOid: revertHead, isCrossRepository: false, baseRefName: "main" }])),
     ],
     ...mainUpTo(november, skillsHead),
     [/\/pulls\/1211\/files/, () => ok(history.commits[skillsHead].files.join("\n"))],

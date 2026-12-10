@@ -33,6 +33,7 @@ import { editLines, editPull, pullEdits } from "../land-pull/pull-edit.mjs"
 import { restoredLimit, staleFault, staleFiles } from "../land-pull/stale-tree.mjs"
 import { sweepPull } from "../worktrees/sweep.mjs"
 import { titleAdvice, titleLimit, titleVerdict } from "../shared/title.mjs"
+import { ownPulls, ownPullsArgs } from "../shared/own-pulls.mjs"
 
 const valueFlags = ["--pr", "--head", "--title", "--body-file"]
 const switchFlags = ["--status", "--watch", "--check", "--no-follow", "--help", "-h"]
@@ -81,24 +82,19 @@ const jsonAt = (git, revision) => {
   return shown.status === 0 ? JSON.parse(shown.stdout) : undefined
 }
 
-const findPull = ({ gh, branch, number }) => {
-  const found =
-    number === undefined
-      ? gh([
-          "pr",
-          "list",
-          "--head",
-          branch,
-          "--state",
-          "open",
-          "--json",
-          "number,baseRefName,url,title,body,headRefOid,isCrossRepository",
-          "--limit",
-          "100",
-        ])
-      : gh(["pr", "view", String(number), "--json", "number,baseRefName,url,headRefName,headRefOid,isCrossRepository"])
-  const parsed = JSON.parse(succeeds(found, "could not read the pull request"))
-  return number === undefined ? parsed.find((pull) => pull.isCrossRepository === false) : parsed
+const findPull = ({ gh, repository, branch, number }) => {
+  if (number === undefined)
+    return ownPulls(
+      succeeds(gh(ownPullsArgs({ repository, branch, state: "open" })), "could not read the pull request"),
+    )[0]
+  const found = gh([
+    "pr",
+    "view",
+    String(number),
+    "--json",
+    "number,baseRefName,url,headRefName,headRefOid,isCrossRepository",
+  ])
+  return JSON.parse(succeeds(found, "could not read the pull request"))
 }
 
 const short = (sha) => String(sha).slice(0, 7)
@@ -217,7 +213,7 @@ export const land = async (ctx) => {
     const ownBranch = byNumber ? undefined : currentBranch(git)
     succeeds(git(["fetch", "origin", "main"]), "could not fetch origin/main")
     if (args.status || args.watch) {
-      const pull = findPull({ gh, branch: ownBranch, number: args.pr })
+      const pull = findPull({ gh, repository, branch: ownBranch, number: args.pr })
       if (pull === undefined) stop("pull request", `${ownBranch} has no open pull request. ${openAdvice}`)
       const branch = ownBranch ?? pull.headRefName
       const state = readPull({ read, repository, number: pull.number })
@@ -245,7 +241,7 @@ export const land = async (ctx) => {
         `${dirty.length} files are not committed (${dirty.slice(0, 5).join(", ")}). Commit them, so the check judges what you push.`,
       )
     git(["fetch", "origin", branch])
-    let pull = findPull({ gh, branch })
+    let pull = findPull({ gh, repository, branch })
     if (pull === undefined) {
       if (!args.checkOnly && (args.title === undefined || args.bodyFile === undefined))
         stop("pull request", `${branch} has no pull request. ${openAdvice}`)
@@ -342,7 +338,7 @@ export const land = async (ctx) => {
         gh(["pr", "create", "--base", "main", "--head", branch, "--title", args.title, "--body-file", args.bodyFile]),
         "could not open the pull request",
       )
-      pull = findPull({ gh, branch })
+      pull = findPull({ gh, repository, branch })
       if (pull === undefined) stop("pull request", "gh opened a pull request but could not read it back")
     }
     const wrong = baseFault(pull.number, pull.baseRefName)

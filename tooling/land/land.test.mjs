@@ -41,7 +41,7 @@ const wrongBase = harness({
   pull: { number: 403, baseRefName: "agent-element-tools", url: "u", title: "Add land", body: "## Proof\n" },
 })
 wrongBase.context.gh = ((original) => (command, input) => {
-  if (command[0] === "pr" && command[1] === "list" && wrongBase.edits.length > 0) {
+  if (command[0] === "api" && command[1]?.includes("/pulls?head=") && wrongBase.edits.length > 0) {
     return ok(
       JSON.stringify([
         { number: 403, baseRefName: "main", url: "u", title: "Add land", body: "## Proof\n", isCrossRepository: false },
@@ -258,7 +258,11 @@ same("--check needs no title", await harness({ pull: null, args: ["--check"] }).
 
 const created = harness({ pull: null, args: ["--title", "Add land", "--body-file", "/tmp/body.md", "--no-follow"] })
 created.context.gh = ((original) => (command) => {
-  if (command[0] === "pr" && command[1] === "list" && created.log.some((line) => line.startsWith("gh pr create"))) {
+  if (
+    command[0] === "api" &&
+    command[1]?.includes("/pulls?head=") &&
+    created.log.some((line) => line.startsWith("gh pr create"))
+  ) {
     return ok(JSON.stringify([{ number: 394, baseRefName: "main", url: "u", isCrossRepository: false }]))
   }
   return original(command)
@@ -452,7 +456,11 @@ const early = harness({
   reads: [pullAnswer({ contexts: [] }), pullAnswer({ contexts: [] }), pullAnswer(), pullAnswer({ armed: true })],
 })
 early.context.gh = ((original) => (command) => {
-  if (command[0] === "pr" && command[1] === "list" && early.log.some((line) => line.startsWith("gh pr create"))) {
+  if (
+    command[0] === "api" &&
+    command[1]?.includes("/pulls?head=") &&
+    early.log.some((line) => line.startsWith("gh pr create"))
+  ) {
     return ok(JSON.stringify([{ number: 394, baseRefName: "main", url: "u", isCrossRepository: false }]))
   }
   return original(command)

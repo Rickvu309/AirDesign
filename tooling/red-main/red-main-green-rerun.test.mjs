@@ -1,4 +1,5 @@
 import {
+  callName,
   decideIn,
   history,
   io,
@@ -128,7 +129,7 @@ const replayBot = (rerun, answers = []) => {
   const fake = recorder([
     ...answers,
     ...mainUpTo(connector, "ee5ab77"),
-    [/^owner pr list/, () => ok("[]")],
+    [/^owner api repos\/\S+\/pulls\?head=/, () => ok("[]")],
     [/^gh issue create/, () => ok(`${oldFaultIssue}\n`)],
   ])
   return {
@@ -150,10 +151,10 @@ same(
     filed?.input.includes(`{"seed":${seed.seed},"path":"${seed.path}"}`),
     filed?.input.includes(green),
     filed?.input.includes(`https://github.com/${repository}/actions/runs/44764886281`),
-    live.fake.calls.filter((call) => call.who === "owner").map((call) => call.args.slice(0, 2).join(" ")),
+    live.fake.calls.filter((call) => call.who === "owner").map(callName),
     said.some((body) => body.includes(oldFaultIssue)),
   ],
-  [`Old fault: ${connectorTest} › ${connectorName}`, true, true, true, ["pr list", "pr create"], true],
+  [`Old fault: ${connectorTest} › ${connectorName}`, true, true, true, ["pulls of branch", "pr create"], true],
 )
 
 const knownRace = replayBot(rerunAs({ [connectorTest]: "fails" }).rerun, [
@@ -263,7 +264,7 @@ const addedBot = recorder([
   ],
   [/^git log --no-renames --diff-filter=A/, () => ok(`${ec82581}\n`)],
   ...mainWith(leftOutWindow, [leftOutGreenRun, leftOutRun]),
-  [/^owner pr list/, () => ok("[]")],
+  [/^owner api repos\/\S+\/pulls\?head=/, () => ok("[]")],
 ])
 await redMainBot({
   repository,

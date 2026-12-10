@@ -103,9 +103,7 @@ same("at its head", merges(ownByNumber), ["gh pr merge 394 --rebase --match-head
 const lookups = harness({ args: ["--watch"], reads: [pullAnswer({ merged: true })] })
 await lookups.run()
 same(
-  "the branch lookup asks GitHub whose repository each pull request comes from",
-  lookups.log
-    .filter((line) => line.startsWith("gh pr list"))
-    .every((line) => line.includes("isCrossRepository") && !line.endsWith("--limit 1")),
-  true,
+  "the branch lookup asks GitHub only for pull requests whose head is in this repository's owner, so no number of forks can push it off a page",
+  lookups.log.filter((line) => line.includes("/pulls?head=")).map((line) => line.split(" ")[2].split("&")[0]),
+  ["repos/Rickvu309/AirDesign/pulls?head=Rickvu309%3Aland-command"],
 )

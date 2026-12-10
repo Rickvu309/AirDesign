@@ -1,5 +1,6 @@
 import { bodyFaults } from "../bar/pr-body.mjs"
 import {
+  callName,
   decideIn,
   history,
   io,
@@ -126,7 +127,10 @@ const merges = (fake) =>
     .filter((call) => call.args[0] === "pr" && ["merge", "close"].includes(call.args[1]))
     .map((call) => `${call.who} ${call.args[1]}`)
 
-const suspectOpened = recorder([...mainUpTo(toolKeys, "9362c74"), [/^owner pr list/, () => ok("[]")]])
+const suspectOpened = recorder([
+  ...mainUpTo(toolKeys, "9362c74"),
+  [/^owner api repos\/\S+\/pulls\?head=/, () => ok("[]")],
+])
 await redMainBot({
   repository,
   event: { id: 44748130700, event: "push", branch: "main", sha: toolKeys.commits[1], conclusion: "failure" },
@@ -136,13 +140,13 @@ const suspectBody = suspectOpened.calls.find((call) => call.args[1] === "create"
 same(
   "replay of run 44748130700: the bot opens the revert of 9362c74, says it waits for a second red, and records no race yet",
   [
-    suspectOpened.calls.filter((call) => call.who === "owner").map((call) => call.args.slice(0, 2).join(" ")),
+    suspectOpened.calls.filter((call) => call.who === "owner").map(callName),
     suspectBody.includes("only once a later push run on main fails the same test"),
     bodyFaults(suspectBody, { changedFiles: history.commits[toolKeys.commits[1]].files, repository }),
     suspectOpened.calls.some((call) => call.args[0] === "issue" && call.args[1] === "create"),
     said.at(-1).includes("only once a later push run on main fails"),
   ],
-  [["pr list", "pr create"], true, [], false, true],
+  [["pulls of branch", "pr create"], true, [], false, true],
 )
 const suspectPassed = recorder([...mainUpTo(toolKeys, "9362c74"), pullOf])
 await redMainBot({ repository, event: revertRun("success"), io: io(suspectPassed) })
@@ -195,11 +199,18 @@ const confirmedPush = recorder([
   revertCi("success"),
   ...twiceMain,
   [
-    /^owner pr list/,
+    /^owner api repos\/\S+\/pulls\?head=/,
     () =>
       ok(
         JSON.stringify([
-          { number: 1073, state: "OPEN", url: "u", headRefOid: "f".repeat(40), isCrossRepository: false },
+          {
+            number: 1073,
+            state: "OPEN",
+            url: "u",
+            headRefOid: "f".repeat(40),
+            isCrossRepository: false,
+            baseRefName: "main",
+          },
         ]),
       ),
   ],
@@ -214,15 +225,46 @@ same(
   confirmedPush.calls.filter((call) => call.args[1] === "merge").map((call) => `${call.who} ${call.args.join(" ")}`),
   [`owner pr merge 1073 --repo ${repository} --rebase --match-head-commit ${"f".repeat(40)}`],
 )
+const retargeted = (pulls) => [
+  /^owner api repos\/\S+\/pulls\?head=|^gh api repos\/\S+\/pulls\?head=/,
+  () => ok(JSON.stringify(pulls.map((pull) => ({ ...pull, baseRefName: "green" })))),
+]
+const greenBasePush = recorder([
+  revertCi("success"),
+  ...twiceMain,
+  retargeted([{ number: 1073, state: "OPEN", url: "u", headRefOid: "f".repeat(40), isCrossRepository: false }]),
+])
+await redMainBot({
+  repository,
+  event: { id: secondRed.id, event: "push", branch: "main", sha: secondRed.sha, conclusion: "failure" },
+  io: io(greenBasePush),
+})
+const greenBaseCi = recorder([
+  ...twiceMain,
+  retargeted([{ number: 1200, headRefOid: "f".repeat(40), isCrossRepository: false }]),
+])
+await redMainBot({ repository, event: revertRun("success"), io: io(greenBaseCi) })
+same(
+  "the bot's own revert moved onto a base other than main is never merged, on a red push or on its passing ci",
+  [greenBasePush, greenBaseCi].map((bot) => bot.calls.some((call) => call.args[1] === "merge")),
+  [false, false],
+)
 const confirmedPending = recorder([
   revertCi("in_progress"),
   ...twiceMain,
   [
-    /^owner pr list/,
+    /^owner api repos\/\S+\/pulls\?head=/,
     () =>
       ok(
         JSON.stringify([
-          { number: 1073, state: "OPEN", url: "u", headRefOid: "f".repeat(40), isCrossRepository: false },
+          {
+            number: 1073,
+            state: "OPEN",
+            url: "u",
+            headRefOid: "f".repeat(40),
+            isCrossRepository: false,
+            baseRefName: "main",
+          },
         ]),
       ),
   ],
@@ -238,6 +280,6 @@ const typecheckRevertCi = recorder([...mainWith(toolKeys, typecheckRuns), pullOf
 await redMainBot({ repository, event: revertRun("success"), io: io(typecheckRevertCi) })
 same(
   "replay of a typecheck red: the revert merges on its own passing ci, with no second red",
-  typecheckRevertCi.calls.filter((call) => call.who === "owner").map((call) => call.args.slice(0, 2).join(" ")),
+  typecheckRevertCi.calls.filter((call) => call.who === "owner").map(callName),
   ["pr merge"],
 )

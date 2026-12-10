@@ -73,6 +73,8 @@ export const culpritBody = (section) =>
 
 export const said = []
 export const failureReads = []
+export const callName = ({ args }) =>
+  args[0] === "api" && /\/pulls\?head=/.test(args[1] ?? "") ? "pulls of branch" : args.slice(0, 2).join(" ")
 export const recorder = (answers) => {
   const calls = []
   const answer = (who) => (args, input) => {
@@ -121,6 +123,7 @@ export const io = (fake) => ({
 })
 
 export const pullOf = [
-  /^gh pr list --repo \S+ --head/,
-  () => ok(JSON.stringify([{ number: 1200, headRefOid: "f".repeat(40), isCrossRepository: false }])),
+  /^gh api repos\/\S+\/pulls\?head=/,
+  () =>
+    ok(JSON.stringify([{ number: 1200, headRefOid: "f".repeat(40), isCrossRepository: false, baseRefName: "main" }])),
 ]

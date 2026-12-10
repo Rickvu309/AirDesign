@@ -54,25 +54,23 @@ const github = ({ pulls, contexts = [], pullHead = head, jobs = [], fail, state 
   const gh = (args) => {
     asked.push(args.join(" "))
     if (fail !== undefined) return { status: 1, stdout: "", stderr: fail }
-    if (args[0] === "pr" && args[1] === "list")
-      return ok(
-        JSON.stringify(
-          pulls ?? [
-            {
-              number: 41,
-              url: `https://github.com/${repository}/pull/41`,
-              title: "Move a file",
-              state: "OPEN",
-              headRefOid: pullHead,
-              headRefName: "move",
-              createdAt: "2026-12-07T02:00:00Z",
-              closedAt: null,
-              mergeable: "MERGEABLE",
-              isCrossRepository: false,
-            },
-          ],
-        ),
-      )
+    const listed = pulls ?? [
+      {
+        number: 41,
+        url: `https://github.com/${repository}/pull/41`,
+        title: "Move a file",
+        state: "OPEN",
+        headRefOid: pullHead,
+        headRefName: "move",
+        createdAt: "2026-12-07T02:00:00Z",
+        closedAt: null,
+        mergeable: "MERGEABLE",
+        isCrossRepository: false,
+      },
+    ]
+    if (args[0] === "api" && args[1]?.includes("/pulls?head=")) return ok(JSON.stringify(listed))
+    if (args[0] === "pr" && args[1] === "view")
+      return ok(JSON.stringify(listed.find((pull) => String(pull.number) === args[2])))
     if (args[1] === "graphql") return ok(graphql(contexts, pullHead, state))
     if (args[1] === `repos/${repository}/actions/workflows/ci.yml`) return ok(`${String(ciWorkflow)}\n`)
     if (args[1]?.includes("/jobs?per_page=100")) return ok(JSON.stringify(jobs))

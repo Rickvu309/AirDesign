@@ -76,10 +76,12 @@ const revertFor = ({ gh, since }) => {
     "--search",
     `${since.head} in:body`,
     "--json",
-    "number,title,url",
+    "number,title,url,isCrossRepository",
   ])
   if (answer.status !== 0) return undefined
-  return JSON.parse(answer.stdout || "[]").find((pull) => /^Revert\b/i.test(pull.title))
+  return JSON.parse(answer.stdout || "[]").find(
+    (pull) => pull.isCrossRepository === false && /^Revert\b/i.test(pull.title),
+  )
 }
 
 const minutes = (milliseconds) => Math.round(milliseconds / 60000)

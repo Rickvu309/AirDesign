@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { sweep, sweepPull } from "./sweep.mjs"
-import { findStale, idleBefore, recentFor } from "./worktrees.mjs"
+import { findStale, finishedPulls, idleBefore, recentFor } from "./worktrees.mjs"
 import { same } from "../shared/same.mjs"
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "sweep-pull-"))
@@ -392,3 +392,17 @@ same(
 )
 same("the pushed branch stays", git(checkout, "rev-parse", "--verify", "refs/heads/pushed").trim(), pushedHead)
 same("the unpushed commit stays on its branch", git(checkout, "rev-parse", "unpushed").trim(), unpushedHead)
+
+same(
+  "a fork's closed pull request at the same head as one of ours never marks our worktree finished",
+  [
+    ...finishedPulls(
+      JSON.stringify([
+        { number: 900, state: "CLOSED", headRefOid: "a".repeat(40), isCrossRepository: true },
+        { number: 41, state: "OPEN", headRefOid: "a".repeat(40), isCrossRepository: false },
+        { number: 40, state: "MERGED", headRefOid: "b".repeat(40), isCrossRepository: false },
+      ]),
+    ).entries(),
+  ],
+  [["b".repeat(40), { number: 40, state: "MERGED" }]],
+)

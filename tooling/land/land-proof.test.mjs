@@ -23,7 +23,7 @@ const landWith = async ({ body, pullBody, changedFiles = "", args = ["--check"] 
       ? []
       : [{ number: 7, baseRefName: "main", url: "u", title: "Add land", body: pullBody, isCrossRepository: false }]
   const gh = (command) => {
-    if (command[0] === "pr" && command[1] === "list") return ok(JSON.stringify(pull))
+    if (command[0] === "api" && command[1]?.includes("/pulls?head=")) return ok(JSON.stringify(pull))
     throw new Error(`unexpected gh ${command.join(" ")}`)
   }
   const code = await land({
