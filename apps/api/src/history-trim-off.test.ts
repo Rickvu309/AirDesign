@@ -11,7 +11,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { startIds } from "./doom/doom-start.js"
-import { countOldHistory, oldHistoryStopped } from "./doom/history-trim.js"
+import { countOldHistory, oldHistoryLine, oldHistoryStopped } from "./doom/history-trim.js"
 import { startApi } from "./start-api.js"
 
 const mails: Mail[] = []
@@ -93,6 +93,19 @@ it("changes no byte of any stored edit when a deck with edits 8 days old is save
   expect(after.trimmed).toEqual([{ trimmed: 0 }])
   expect(after.edits.slice(0, before.edits.length)).toEqual(before.edits)
   expect(after.edits).toHaveLength(before.edits.length + 2)
+})
+
+it("prints no count when no history is older than 7 days, so a fresh start ends with its ready line", () => {
+  expect(oldHistoryLine([])).toBeUndefined()
+  expect(oldHistoryLine([{ kind: null, rows: "0", bytes: "0", decks: "0" }])).toBeUndefined()
+  expect(
+    oldHistoryLine([
+      { kind: "person edit", rows: "4", bytes: "900", decks: "1" },
+      { kind: null, rows: "4", bytes: "900", decks: "1" },
+    ]),
+  ).toBe(
+    "History older than 7 days, kept while trimming is off: agent edit 0 rows 0 bytes 0 decks, person edit 4 rows 900 bytes 1 decks, run undo 0 rows 0 bytes 0 decks, in all 4 rows 900 bytes 1 decks",
+  )
 })
 
 it("stops the count past its time and says so in one line", async () => {
