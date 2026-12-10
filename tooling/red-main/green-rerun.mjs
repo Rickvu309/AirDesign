@@ -5,6 +5,7 @@ import path from "node:path"
 import { failedScripts, failedTests } from "../shared/failed-tests.mjs"
 import { replayVariable } from "../shared/property-seed.mjs"
 import { cleanEnvironment } from "../vitest/test-environment.mjs"
+import { allStylesVariable } from "../test-selection/style-sweep.mjs"
 
 const harness = ["tooling/vitest/property-count.mjs", "tooling/shared/property-seed.mjs"]
 const toolingTest = /^(?:(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs|tooling\/.+\.js)$/
@@ -15,11 +16,8 @@ const unitSeconds = 120
 const browserSeconds = 300
 const tokens = new Set(["GH_TOKEN", "GITHUB_TOKEN", "RED_MAIN_TOKEN"])
 
-const namePattern = (name) =>
-  name
-    .split(" > ")
-    .join(" ")
-    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+const escaped = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+const namePattern = (name) => escaped(name.split(" > ").join(" "))
 
 export const rerunCommand = (test) => {
   const env = test.replay === undefined ? {} : { [replayVariable]: JSON.stringify(test.replay) }
@@ -38,9 +36,21 @@ export const rerunCommand = (test) => {
       ],
       env,
     }
-  const only = test.name === wholeFile ? [] : ["-t", namePattern(test.name)]
-  return { browser: false, command: "node", args: ["node_modules/vitest/vitest.mjs", "run", test.file, ...only], env }
+  const only = test.name === wholeFile ? [] : ["-t", escaped(test.name)]
+  return {
+    browser: false,
+    command: "node",
+    args: ["node_modules/vitest/vitest.mjs", "run", test.file, ...only],
+    env: { [allStylesVariable]: "all", ...env },
+  }
 }
+
+const quoted = (word) => (/^[\w@%+=:,./-]+$/.test(word) ? word : `'${word.replaceAll("'", "'\\''")}'`)
+
+export const rerunLine = ({ command, args, env }) =>
+  [...Object.entries(env).map(([name, value]) => `${name}=${quoted(value)}`), ...[command, ...args].map(quoted)].join(
+    " ",
+  )
 
 const shape = (error) => (error ?? "").replace(/\d+/g, "#").trim()
 

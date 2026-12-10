@@ -1,0 +1,5 @@
+# The style-matrix suites run House and Midnight on a pull request and every style on main, on a style, theme or old-deck change, and in the red-main rerun
+
+`packages/taste/src/testing/swept-styles.ts` picks the styles that `packages/agent/src/taste-fitness`, `packages/agent/src/block-sizes` and `packages/taste/src/block-style-switch` sweep: House and Midnight, or every style when `AIRDESIGN_STYLES=all`. `tooling/test-selection/style-sweep.mjs` gives the change map its `styles` output, which ci passes to `pnpm check` as `AIRDESIGN_STYLES`: `all` on a push to main, on an unreadable diff, and on a change to a style file, the theme tokens, a part's variables or an old-deck reader. `tooling/red-main/green-rerun.mjs` reruns a red unit test with every style and prints the line on the "main is red" issue and the revert. Tested in `tooling/test-selection/ci-changes.test.mjs`, `tooling/test-selection/change-map.test.mjs`, `tooling/red-main/green-rerun.test.mjs` and `tooling/red-main/red-main-revert.test.mjs`.
+
+Run one suite file with every style locally: `pnpm test:all-styles <file>`.

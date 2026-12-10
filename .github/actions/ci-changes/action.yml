@@ -31,6 +31,9 @@ outputs:
   unit-tests:
     description: The unit test folders the source part runs, as a JSON list, or all.
     value: ${{ steps.map.outputs.unit-tests }}
+  styles:
+    description: all on main and when the change reaches a style, its theme tokens, a part's variables or an old-deck reader; empty runs House and Midnight.
+    value: ${{ steps.map.outputs.styles }}
   check:
     description: The check jobs whose part runs, as a JSON list of matrix entries.
     value: ${{ steps.map.outputs.check }}

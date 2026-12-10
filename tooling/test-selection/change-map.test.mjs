@@ -431,6 +431,7 @@ same(
     "journey-names": "",
     "unit-tests": "[]",
     "model-specs": "[]",
+    styles: "",
     check: JSON.stringify([
       { part: "source" },
       { part: "browser", browserSpecs: ["tests/browser/editor-presenting.spec.ts"] },
@@ -461,8 +462,8 @@ for (const [name, argv] of [
   const out = said(argv)
   const shards = JSON.parse(out.check).filter((job) => job.shard?.endsWith(`/${counted}`) && job.part === "source")
   same(
-    `${name} runs every part, every job and every unit test, in the counted source shards`,
-    [ciParts.every((part) => out[part] === "true"), out.check, out["unit-tests"]],
+    `${name} runs every part, every job, every unit test and every style, in the counted source shards`,
+    [ciParts.every((part) => out[part] === "true"), out.check, out["unit-tests"], out.styles],
     [
       true,
       JSON.stringify([
@@ -471,6 +472,7 @@ for (const [name, argv] of [
         { part: "browser", shard: "1/2" },
         { part: "browser", shard: "2/2" },
       ]),
+      "all",
       "all",
     ],
   )

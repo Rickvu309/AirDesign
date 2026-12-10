@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { starts } from "@airdesign/doom/testing"
-import { blocks, fitMeasure, formats, type Need, newDeckTheme, styles, variablesOf } from "@airdesign/taste"
+import { blocks, fitMeasure, formats, type Need, newDeckTheme, variablesOf } from "@airdesign/taste"
+import { sweptStyles } from "@airdesign/taste/testing"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -59,7 +60,7 @@ export function storeTheme(decks: Map<unknown, doom.Doom>, deck: string, theme: 
   decks.set(deck, landing.after)
 }
 
-const looks = styles.flatMap(({ id, theme, variants }) => [
+const looks = sweptStyles.flatMap(({ id, theme, variants }) => [
   { id, label: id, variant: undefined, theme },
   ...variants.map(({ name, theme }) => ({ id, label: `${id}/${name}`, variant: name, theme })),
 ])

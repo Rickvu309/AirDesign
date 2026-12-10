@@ -173,6 +173,7 @@ for (const words of [
   "Error: PostgreSQL 18 was not found.",
   "the commits it tests change tests/browser/agent-text-box.spec.ts",
   `![Type panel](https://github.com/${repository}/releases/download/proof/type-panel.png)`,
+  "Rerun the first failure alone: `pnpm test:browser tests/browser/agent-text-box.spec.ts --grep",
 ]) {
   same(`the body says ${words}`, pull.body.includes(words), true)
 }

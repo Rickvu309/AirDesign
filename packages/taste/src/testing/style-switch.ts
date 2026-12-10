@@ -3,10 +3,11 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { blocksByNeed } from "../catalog/block-list.js"
 import type { Need } from "../variables/index.js"
-import { block, formats, placementRules, rebuildOf, roomOfLayer, startRules, styles, variablesOf } from "../index.js"
+import { block, formats, placementRules, rebuildOf, roomOfLayer, startRules, variablesOf } from "../index.js"
 import { sheetVariantsOf } from "./cards.js"
 import { sampleOf } from "./samples.js"
 import { switchStyle, switchVariables } from "./switch-style.js"
+import { sweptStyles } from "./swept-styles.js"
 
 const measure = doom.measureWith({})
 let edits = 0
@@ -24,7 +25,7 @@ const by = () => {
 
 type Look = { readonly id: string; readonly theme: doom.Theme }
 
-const families = styles.map(({ id, theme, variants }) => ({
+const families = sweptStyles.map(({ id, theme, variants }) => ({
   base: { id, theme },
   variants: variants.map(({ name, theme }) => ({ id: `${id}/${name}`, theme })),
 }))

@@ -10,7 +10,7 @@ import { failureLines } from "../land-follow/land-report.mjs"
 import { openIssues } from "../fresh-run/race-issue.mjs"
 import { recordEndedRaces, recordRun } from "./red-main-records.mjs"
 import { decide } from "./red-main-verdict.mjs"
-import { cleanRead, revertPull, runUrl } from "./red-main-revert-report.mjs"
+import { cleanRead, rerunHint, revertPull, runUrl } from "./red-main-revert-report.mjs"
 import { fileAddedBetween, greenRerun, rerunProcess } from "./green-rerun.mjs"
 import { drillBranch, finishDrill, removeDrillBranch } from "./red-main-drill.mjs"
 import { ownPulls, ownPullsArgs } from "../shared/own-pulls.mjs"
@@ -240,7 +240,7 @@ const openRevert = ({ repository, io, decision, event, say, drill }) => {
   io.redMain(
     decision.action === "suspect"
       ? `ci failed on main in run ${runUrl(repository, decision.run.id)}, only in browser tests that the first red commit ${from} reaches through app code. One red may be a race, so the bot opened ${url} on branch ${branch} to revert it, and merges it only once a later push run on main fails the same test. If a later push run passes first, it closes the revert and records the race.`
-      : `ci failed on main in run ${runUrl(repository, decision.run.id)}. The first red commit is ${from}. The bot opened ${url} on branch ${branch} to revert it, and merges it once its ci passes while main is still red.`,
+      : `ci failed on main in run ${runUrl(repository, decision.run.id)}. The first red commit is ${from}. The bot opened ${url} on branch ${branch} to revert it, and merges it once its ci passes while main is still red.${rerunHint(decision)}`,
   )
   return { failed: false }
 }

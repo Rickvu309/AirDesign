@@ -36,6 +36,7 @@
     "check:guards": "node tooling/vitest/guards-on-base.mjs",
     "test": "pnpm test:unit && pnpm test:tooling",
     "test:unit": "vitest run",
+    "test:all-styles": "AIRDESIGN_STYLES=all vitest run",
     "test:tooling": "node tooling/vitest/tooling-tests.mjs",
     "timings": "node tooling/timings/timings.mjs",
     "prove": "node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs prove",

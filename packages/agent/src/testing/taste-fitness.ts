@@ -1,7 +1,8 @@
 import { readDeckId, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { blocks, fitMeasure, formats, pieces, problemRules, styles, type Need } from "@airdesign/taste"
+import { blocks, fitMeasure, formats, pieces, problemRules, type Need } from "@airdesign/taste"
+import { sweptStyles } from "@airdesign/taste/testing"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -21,7 +22,7 @@ type Look = {
   readonly changesTextSizes: boolean
 }
 
-const looks: readonly Look[] = styles.flatMap((style) => [
+const looks: readonly Look[] = sweptStyles.flatMap((style) => [
   { label: style.id, style: style.id, changesTextSizes: true },
   ...style.variants.map(({ name, theme }) => ({
     label: `${style.id} ${name}`,
@@ -180,6 +181,10 @@ export function testBlocks(need: Need, { after, through, file = 1, total = 1 }: 
   const sourceLooks = looks.filter(
     ({ style }) => (after === undefined || style > after) && (through === undefined || style <= through),
   )
+  if (sourceLooks.length === 0)
+    it.skip(
+      `${need} blocks in these styles run only in the full sweep: pnpm test:all-styles packages/agent/src/taste-fitness/${need}`,
+    )
   testWide(drawings, sourceLooks)
 }
 
@@ -195,7 +200,7 @@ export function testKitPieces() {
   })
 
   it("switches between looks whose text sizes differ", () => {
-    expect(sizedLooks.length).toBeGreaterThan(styles.length)
+    expect(sizedLooks.length).toBeGreaterThan(sweptStyles.length)
   })
 
   testWide(drawings, looks)
