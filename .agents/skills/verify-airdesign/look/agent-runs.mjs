@@ -9,7 +9,7 @@ for (const slide of ${JSON.stringify(slides)}) {
 
 export async function twoSlides(kit) {
   const opened = await openDoomDeck(kit)
-  const call = await connectOutsideAgent(kit, opened.cookie, "Claude Code")
+  const call = await connectOutsideAgent(kit, opened.cookie, "Setup agent")
   const added = await call("execute", {
     deck: opened.deck,
     script: `const s = insert({ kind: "slide", after: ${JSON.stringify(opened.slide)} })
