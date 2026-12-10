@@ -126,10 +126,23 @@ export function AiraPanel({
   useEffect(() => {
     keepDraft(deck, draft)
   }, [deck, draft])
-  const { usage, available, loaded, refresh: refreshUsage } = useWeekUsage(chat.usage, online, start.usage)
+  const {
+    usage,
+    available,
+    off: offHere,
+    loaded,
+    refresh: refreshUsage,
+  } = useWeekUsage(chat.usage, online, start.usage)
   const limit = last?.end === "out-of-usage" && usage !== null ? airaBackOn(resetsWhen(usage.resets)) : undefined
+  const off = offHere || last?.end === "off"
   const notOffered = !available || last?.end === "country"
-  const blocked = notOffered ? airaCopy.unavailable : last?.end === "malformed" ? airaCopy.malformedBlocked : limit
+  const blocked = off
+    ? airaCopy.offHereBlocked
+    : notOffered
+      ? airaCopy.unavailable
+      : last?.end === "malformed"
+        ? airaCopy.malformedBlocked
+        : limit
   const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !attached.reading, attach)
   const empty = chat.exchanges.length === 0
   const asked = chat.exchanges[0]?.asked || chat.exchanges[0]?.files?.[0]?.name
@@ -389,7 +402,7 @@ export function AiraPanel({
           />
         </span>
         <span className="flex shrink-0 items-center gap-0.5">
-          {usage === null ? (
+          {usage === null || usage.allowed === null ? (
             <span aria-hidden="true" className="size-6" />
           ) : (
             <Popover
@@ -428,6 +441,7 @@ export function AiraPanel({
       </div>
       {empty ? (
         <AiraWelcome
+          off={off}
           notOffered={notOffered}
           context={target !== undefined ? "selection" : hasSlides ? "deck" : "empty"}
           place={welcome}

@@ -15,7 +15,7 @@ describe("loading the week's usage", () => {
   it("posts an empty body to the usage route and reads the account and the week", async () => {
     const seen: Request[] = []
     const loaded = await loadUsage(answering(200, { ok: true, account: { email: "ada@example.com" }, usage }, seen))
-    expect(loaded).toEqual({ kind: "usage", email: "ada@example.com", usage, available: true })
+    expect(loaded).toEqual({ kind: "usage", email: "ada@example.com", usage, available: true, off: false })
     expect(seen.map((request) => [request.method, new URL(request.url).pathname])).toEqual([
       [airaRoutes.usage.method, airaRoutes.usage.path],
     ])
@@ -27,6 +27,15 @@ describe("loading the week's usage", () => {
     expect(await loadUsage(answering(200, { ...body, available: false }))).toMatchObject({ available: false })
     expect(await loadUsage(answering(200, { ...body, available: true }))).toMatchObject({ available: true })
     expect(await loadUsage(answering(200, body))).toMatchObject({ available: true })
+  })
+
+  it("says when Aira is off on the server, and reads a week with no cap", async () => {
+    const body = { ok: true, account: { email: "ada@example.com" }, usage: { ...usage, allowed: null } }
+    expect(await loadUsage(answering(200, { ...body, off: true }))).toMatchObject({
+      off: true,
+      usage: { allowed: null },
+    })
+    expect(await loadUsage(answering(200, body))).toMatchObject({ off: false })
   })
 
   it("says signed out on a session refusal, and unavailable on any other answer or a dropped connection", async () => {

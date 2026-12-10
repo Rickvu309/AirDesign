@@ -19,6 +19,7 @@ export type ApiOptions = {
   readonly listen: DeckListen
   readonly forwardFeedback?: FeedbackSender
   readonly send: Sender
+  readonly showSignInLink?: boolean
   readonly publicOrigin: string
   readonly siteOrigin: string
   readonly cookieDomain?: string

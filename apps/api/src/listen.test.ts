@@ -326,8 +326,7 @@ describe("start entry", () => {
     const result = await stopped(child)
     child = undefined
     expect(result.code).toBe(1)
-    expect(result.stderr).toBe("DECK_DATABASE_URL\n")
-    expect(result.stderr.includes("postgres://")).toBe(false)
+    expect(result.stderr).toMatch(/^DECK_DATABASE_URL is missing: set it to .+\.\n$/)
     for (const url of [info.session, info.listen]) {
       expect(result.stderr.includes(url)).toBe(false)
       const parsed = new URL(url)
@@ -349,7 +348,7 @@ describe("start entry", () => {
     const result = await stopped(child)
     child = undefined
     expect(result.code).toBe(1)
-    expect(result.stderr).toBe("PORT\n")
+    expect(result.stderr).toBe("PORT is not a port: set it to a port number from 1 to 65535, such as 3000.\n")
   }, 20_000)
 
   it("exits on SIGINT", async () => {

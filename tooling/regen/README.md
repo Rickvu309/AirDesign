@@ -33,6 +33,7 @@ Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`,
 | `taste-catalog`    | the block, measure and part lists and new names in `names.json`                 | yes                                                      |
 | `agent-operations` | the operation list and each operation's bullet in the execute guide             | yes                                                      |
 | `product-version`  | `packages/catalog/src/product-version.ts`, from the root `package.json` version | yes                                                      |
+| `env-example`      | `.env.example`, from the settings in `apps/api/src/platform/settings-table.ts`  | yes                                                      |
 | `lockfile`         | `pnpm-lock.yaml`                                                                | yes                                                      |
 | `changelog`        | `CHANGELOG.md`, checked here and written by `pnpm release patch` or `minor`     | a decision: a release                                    |
 | `timing-records`   | the three timing records                                                        | a decision: they change alone, in their own pull request |

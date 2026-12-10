@@ -419,10 +419,4 @@ describe("database migrations", () => {
     expect(outcome.code).toBe(0)
     expect([...read]).toEqual(["MIGRATOR_DATABASE_URL"])
   })
-
-  it("names the migrator url when the deploy step does not have it", async () => {
-    const database = await emptyDatabase()
-    const { MIGRATOR_DATABASE_URL: _migrator, ...rest } = environmentOf(database)
-    expect(await capture(runSetup, rest)).toEqual({ code: 1, stdout: [], stderr: ["MIGRATOR_DATABASE_URL"] })
-  })
 })

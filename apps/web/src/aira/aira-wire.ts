@@ -8,7 +8,7 @@ import {
 } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
 
-export type WeekUsage = { readonly used: number; readonly allowed: number; readonly resets: string }
+export type WeekUsage = { readonly used: number; readonly allowed: number | null; readonly resets: string }
 
 export type AiraLine =
   | { readonly type: "text"; readonly text: string }
@@ -41,7 +41,8 @@ export function weekUsage(raw: unknown): WeekUsage | undefined {
   const usage = fieldsOf(raw)
   if (usage === undefined) return undefined
   const { used, allowed, resets } = usage
-  if (typeof used !== "number" || typeof allowed !== "number" || typeof resets !== "string") return undefined
+  if (typeof used !== "number" || (typeof allowed !== "number" && allowed !== null) || typeof resets !== "string")
+    return undefined
   return { used, allowed, resets }
 }
 

@@ -1,3 +1,5 @@
+import { acceptedResource } from "./start-settings.js"
+
 export function readUrl(address: string, base?: string): URL | undefined {
   try {
     return new URL(address, base)
@@ -18,8 +20,8 @@ export function ownResource(given: unknown, own: string): boolean {
 }
 
 export function checkedResource(value: unknown): string {
-  if (typeof value !== "string" || hrefOf(value)?.startsWith("https://") !== true) {
-    throw new Error("ApiOptions.resource must be the server's own https: MCP address")
+  if (typeof value !== "string" || !acceptedResource(value)) {
+    throw new Error("ApiOptions.resource must be the server's own https: MCP address, or http: on localhost")
   }
   return value
 }

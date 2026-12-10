@@ -60,6 +60,8 @@ import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
+import { filesRoute } from "./files-route.js"
+import { requireLocalLink, shownLink } from "./sign-in-link.js"
 import { crashReportRoute } from "./crash-route.js"
 import { answerThrow, rememberSignedIn } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
@@ -265,8 +267,8 @@ async function emailRoute(visit: Visit): Promise<void> {
     sendJson(visit.res, 400, parsed)
     return
   }
-  await issueMail(visit.options.session, parsed.email, visit.options.publicOrigin, visit.options.send)
-  sendJson(visit.res, 202, { ok: true })
+  const link = await issueMail(visit.options.session, parsed.email, visit.options.publicOrigin, visit.options.send)
+  sendJson(visit.res, 202, shownLink(visit.options, visit.req, link))
 }
 
 async function codeRoute(visit: Visit): Promise<void> {
@@ -441,6 +443,7 @@ export const routes: readonly Route[] = [
   { method: "POST", path: signInRoutes.code.path, serve: codeRoute },
   { method: "GET", path: signInRoutes.link.path, serve: linkRoute },
   exportRoute(http),
+  filesRoute,
   crashReportRoute(http),
   intercomTokenHttp(http),
   ...doomRouteList(http),
@@ -509,6 +512,7 @@ export function createApi(given: ApiOptions): Server {
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)
   requireOrigin("publicOrigin", options.publicOrigin)
   requireOrigin("siteOrigin", options.siteOrigin)
+  requireLocalLink(options)
   requireDomain(options.cookieDomain)
   checkedResource(options.resource)
   const now = options.now ?? Date.now

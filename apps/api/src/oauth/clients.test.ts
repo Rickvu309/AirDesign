@@ -92,11 +92,12 @@ describe("the configured address", () => {
     expect(checkedResource("https://mcp.example.test/mcp")).toBe("https://mcp.example.test/mcp")
   })
 
-  it("throws naming resource when missing or not https", () => {
+  it("throws naming resource when missing, or not https off localhost", () => {
+    expect(checkedResource("http://localhost/mcp")).toBe("http://localhost/mcp")
     for (const value of [
       undefined,
       "",
-      "http://localhost/mcp",
+      "http://mcp.example.test/mcp",
       "mcp.example.test/mcp",
       "ftp://mcp.example.test/mcp",
       7,

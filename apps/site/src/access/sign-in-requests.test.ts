@@ -8,7 +8,7 @@ type Received = { method: string | undefined; path: string | undefined; body: un
 
 let server: Server | undefined
 
-async function startApi(status: number): Promise<{ base: string; received: Received[] }> {
+async function startApi(status: number, answer?: object): Promise<{ base: string; received: Received[] }> {
   const received: Received[] = []
   server = createServer(async (request: IncomingMessage, response) => {
     const chunks: Buffer[] = []
@@ -17,7 +17,7 @@ async function startApi(status: number): Promise<{ base: string; received: Recei
     }
     received.push({ method: request.method, path: request.url, body: JSON.parse(Buffer.concat(chunks).toString()) })
     response.writeHead(status, { "content-type": "application/json" })
-    response.end(JSON.stringify({ ok: status < 300 }))
+    response.end(JSON.stringify(answer ?? { ok: status < 300 }))
   })
   await new Promise<void>((resolve) => server?.listen(0, "127.0.0.1", resolve))
   const { port } = server.address() as AddressInfo
@@ -47,6 +47,20 @@ describe("requestSignInEmail", () => {
     expect(api.received).toEqual([{ method: "POST", path: "/sign-in/email", body: { email: "ada@example.com" } }])
     expect(destination).toBe("/sign-in/check")
   })
+
+  it("opens the sign-in link itself when a server with no mail service hands it back on localhost", async () => {
+    const link = "http://localhost:3000/sign-in/link?token=abc"
+    const api = await startApi(202, { ok: true, link })
+    expect(await requestSignInEmail(api.base, "ada@example.com")).toBe(link)
+  })
+
+  it.each([{ link: "https://elsewhere.example/steal" }, { link: 4 }, { link: "not a url" }])(
+    "goes to the check page when the answer holds no sign-in link (%o)",
+    async (answer) => {
+      const api = await startApi(202, { ok: true, ...answer })
+      expect(await requestSignInEmail(api.base, "ada@example.com")).toBe("/sign-in/check")
+    },
+  )
 
   it.each([400, 500])("stays on the page on %i", async (status) => {
     const api = await startApi(status)

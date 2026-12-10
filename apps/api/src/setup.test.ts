@@ -235,8 +235,8 @@ describe("database setup", () => {
     const outcome = await run(rest)
     expect(outcome.code).toBe(1)
     expect(outcome.stdout).toEqual([])
-    expect(outcome.stderr.join("\n")).toContain("ADMIN_DATABASE_URL")
-    expect(outcome.stderr.join("\n")).not.toContain("postgres://")
+    expect(outcome.stderr.join("\n")).toContain("ADMIN_DATABASE_URL is missing: set it to")
+    for (const url of Object.values(urls)) expect(outcome.stderr.join("\n")).not.toContain(url)
   })
 
   it("names each missing variable", async () => {
@@ -244,10 +244,13 @@ describe("database setup", () => {
     for (const name of Object.values(variableOf)) {
       const env: Record<string, string | undefined> = { ...environmentOf(urls) }
       delete env[name]
-      expect(await run(env)).toEqual({ code: 1, stdout: [], stderr: [name] })
-      expect(await run({ ...env, [name]: "" })).toEqual({ code: 1, stdout: [], stderr: [name] })
+      for (const given of [env, { ...env, [name]: "" }]) {
+        const outcome = await run(given)
+        expect([outcome.code, outcome.stdout, outcome.stderr.length]).toEqual([1, [], 1])
+        expect(outcome.stderr[0]).toMatch(new RegExp(`^${name} is missing: set it to .+, such as .+\\.$`))
+      }
     }
-    expect(await run({})).toEqual({ code: 1, stdout: [], stderr: [Object.values(variableOf).join(" ")] })
+    expect((await run({})).stderr).toEqual([expect.stringMatching(/^ADMIN_DATABASE_URL is missing: /)])
   })
 
   it("exits 1 with one line and no url when the admin password is wrong", async () => {
@@ -299,8 +302,8 @@ describe("database setup", () => {
         expect(outcome.code).toBe(1)
         expect(outcome.stdout).toEqual([])
         expect(outcome.stderr).toHaveLength(1)
-        expect(outcome.stderr[0]).toContain(variableOf[role])
-        expect(outcome.stderr[0]).not.toContain("postgres://")
+        expect(outcome.stderr[0]).toContain(`${variableOf[role]} has no password: set it to`)
+        expect(outcome.stderr[0]).not.toContain(bare)
         expectNoSecrets(outcome, secrets)
         const stillConnects = await openClient(urls[role])
         await stillConnects.end()

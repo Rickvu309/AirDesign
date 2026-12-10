@@ -46,3 +46,4 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Usage page](./usage-page.md): `usage-page`
 - [Sign in](./sign-in.md): `account-name`, `sign-in-mail`, `sign-in-pages`
 - [Landing page on a phone](./landing-page.md): `landing-pages`
+- [Run it yourself with no outside service](./self-host.md): `outside-hosts`

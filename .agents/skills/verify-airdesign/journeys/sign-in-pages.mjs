@@ -46,9 +46,8 @@ async function sitePages(kit, size, address) {
 }
 
 export default async function drive(kit) {
-  const { page, origin, siteOrigin, useSite, mailParts, capture, note } = kit
+  const { page, origin, siteOrigin, mailParts, capture, note } = kit
   const address = `look${Date.now().toString(36)}@example.com`
-  await useSite()
   await sitePages(kit, desktop, address)
   await sitePages(kit, phone, address)
   await page.setViewportSize(desktop)
@@ -76,7 +75,7 @@ export default async function drive(kit) {
 
   await page.goto(`${origin}/settings/account`)
   await page.getByRole("button", { name: "Sign out" }).click()
-  await expect(page).toHaveURL(`${siteOrigin}/sign-in?next=%2Fsettings%2Faccount`)
+  await expect(page).toHaveURL(`${origin}/sign-in?next=%2Fsettings%2Faccount`)
   await expect(page.getByRole("heading", { name: "Sign in or create an account" })).toBeVisible()
   await capture("signed-out")
   await page.setViewportSize(phone)
@@ -104,11 +103,11 @@ export default async function drive(kit) {
   await page.context().clearCookies()
   await page.context().addCookies([{ name: "airdesign.account", value: "a".repeat(32), url: siteOrigin }])
   await page.goto(`${siteOrigin}/sign-in?next=%2Fsettings%2Faccount`)
-  await expect(page).toHaveURL(`${siteOrigin}/sign-in?next=%2Fsettings%2Faccount`)
+  await expect(page).toHaveURL(`${origin}/sign-in?next=%2Fsettings%2Faccount`)
   await expect(page.getByLabel("Email")).toBeVisible()
   expect((await page.context().cookies()).map((cookie) => cookie.name)).not.toContain("airdesign.account")
   note(
-    "a stale account cookie costs one trip: the site sends it to the app, whose 401 clears it, and the site shows the form",
+    "a stale account cookie costs one trip: the site sends it to the app, whose 401 clears it, and the app's own sign-in page shows the form",
   )
   await page.goto(second.link)
   await expect(page).toHaveURL(`${siteOrigin}/sign-in/expired`)

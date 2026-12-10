@@ -4,6 +4,7 @@ public: []
 max_public_names: 0
 max_lines: 0
 layout:
+  - .env.example
   - .gitignore
   - .node-version
   - .oxfmtrc.json

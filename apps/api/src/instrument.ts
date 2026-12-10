@@ -1,3 +1,4 @@
+import { readSentrySettings } from "./platform/start-settings.js"
 import { startSentry } from "./signals/sentry.js"
 
-startSentry(process.env)
+startSentry(readSentrySettings(process.env))

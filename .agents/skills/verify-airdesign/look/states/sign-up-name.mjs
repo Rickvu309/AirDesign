@@ -5,7 +5,6 @@ export default {
   design: "/screens/s01-01-sign-up-name",
   async drive(kit) {
     const email = `name${Date.now().toString(36)}@example.com`
-    await kit.useSite()
     await kit.page.goto(`${kit.siteOrigin}/sign-in`)
     await kit.page.getByLabel("Email").fill(email)
     await kit.page.getByRole("button", { name: "Continue with email" }).click()

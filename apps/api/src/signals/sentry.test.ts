@@ -17,13 +17,12 @@ function started() {
 }
 
 it("stays off without a DSN", () => {
-  startSentry({})
-  startSentry({ SENTRY_DSN: "", RAILWAY_ENVIRONMENT_NAME: "production" })
+  startSentry({ dsn: undefined, environment: "production", release: undefined })
   expect(Sentry.init).not.toHaveBeenCalled()
 })
 
 it("starts in development with every trace and Sentry's full default data", () => {
-  startSentry({ SENTRY_DSN: dsn })
+  startSentry({ dsn, environment: "development", release: undefined })
   expect(Sentry.init).toHaveBeenCalledOnce()
   expect(started()).toMatchObject({
     dsn,
@@ -35,12 +34,12 @@ it("starts in development with every trace and Sentry's full default data", () =
 })
 
 it("samples a tenth of production traces and names the release by commit", () => {
-  startSentry({ SENTRY_DSN: dsn, RAILWAY_ENVIRONMENT_NAME: "production", RAILWAY_GIT_COMMIT_SHA: "abc123" })
+  startSentry({ dsn, environment: "production", release: "abc123" })
   expect(started()).toMatchObject({ environment: "production", release: "abc123", tracesSampleRate: 0.1 })
 })
 
 it("leaves process crashes to the API's own handler", () => {
-  startSentry({ SENTRY_DSN: dsn })
+  startSentry({ dsn, environment: "development", release: undefined })
   const { integrations } = started()
   if (typeof integrations !== "function") throw new Error("integrations must filter the defaults")
   const names = integrations(Sentry.getDefaultIntegrations({})).map(({ name }) => name)

@@ -108,16 +108,22 @@ async function dropSend(db: Sql, email: string, id: string): Promise<void> {
   })
 }
 
-export async function issueMail(db: Sql, email: string, publicOrigin: string, send: Sender): Promise<void> {
+export async function issueMail(
+  db: Sql,
+  email: string,
+  publicOrigin: string,
+  send: Sender,
+): Promise<string | undefined> {
   const code = newCode()
   const token = newToken()
   const reserved = await withLock(db, email, async (client) => {
     const stored = await client.query<{ id: string }>(reserveSql, [email, digest(code), digest(token)])
     return stored.rows[0]?.id
   })
-  if (reserved === undefined) return
+  if (reserved === undefined) return undefined
+  const link = signLink(publicOrigin, token)
   try {
-    await send({ to: email, ...signInMail({ link: signLink(publicOrigin, token), code, minutes: signInMinutes }) })
+    await send({ to: email, ...signInMail({ link, code, minutes: signInMinutes }) })
   } catch (error) {
     await dropSend(db, email, reserved)
     throw error
@@ -125,6 +131,7 @@ export async function issueMail(db: Sql, email: string, publicOrigin: string, se
   await withLock(db, email, async (client) => {
     await client.query(promoteSql, [reserved])
   })
+  return link
 }
 
 type Accepted = { readonly email: string; readonly created: boolean }

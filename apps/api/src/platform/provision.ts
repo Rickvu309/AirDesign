@@ -1,26 +1,11 @@
 import { Client } from "pg"
 
 import { applySchema } from "./schema.js"
-
-type BootstrapUrls = {
-  readonly admin: string
-  readonly session: string
-  readonly deck: string
-  readonly listen: string
-  readonly migrator: string
-}
+import { readBootstrapSettings, readSetupSettings, type BootstrapUrls } from "./start-settings.js"
 
 export type Environment = Readonly<Record<string, string | undefined>>
 
 export type Write = (stream: "stdout" | "stderr", line: string) => void
-
-const variables = {
-  admin: "ADMIN_DATABASE_URL",
-  session: "SESSION_DATABASE_URL",
-  deck: "DECK_DATABASE_URL",
-  listen: "LISTEN_DATABASE_URL",
-  migrator: "MIGRATOR_DATABASE_URL",
-} as const
 
 const loginRoles = ["session", "deck", "listen", "migrator"] as const
 
@@ -41,11 +26,7 @@ export async function createRole(admin: Client, role: string, password: string):
 }
 
 function passwordIn(url: string): string {
-  try {
-    return decodeURIComponent(new URL(url).password)
-  } catch {
-    return ""
-  }
+  return decodeURIComponent(new URL(url).password)
 }
 
 function codeOf(error: unknown): string {
@@ -91,21 +72,9 @@ async function bootstrapDatabase(urls: BootstrapUrls): Promise<void> {
 }
 
 export async function runBootstrap(env: Environment, write: Write): Promise<number> {
-  const missing = Object.values(variables).filter((name) => (env[name] ?? "").length === 0)
-  if (missing.length > 0) {
-    write("stderr", missing.join(" "))
-    return 1
-  }
-  const urls: BootstrapUrls = {
-    admin: env[variables.admin] ?? "",
-    session: env[variables.session] ?? "",
-    deck: env[variables.deck] ?? "",
-    listen: env[variables.listen] ?? "",
-    migrator: env[variables.migrator] ?? "",
-  }
-  const unusable = loginRoles.filter((role) => passwordIn(urls[role]).length === 0)
-  if (unusable.length > 0) {
-    write("stderr", `${unusable.map((role) => variables[role]).join(" ")} has no password`)
+  const urls = readBootstrapSettings(env)
+  if ("refusal" in urls) {
+    write("stderr", urls.refusal)
     return 1
   }
   try {
@@ -119,12 +88,12 @@ export async function runBootstrap(env: Environment, write: Write): Promise<numb
 }
 
 export async function runSetup(env: Environment, write: Write): Promise<number> {
-  const url = env[variables.migrator] ?? ""
-  if (url.length === 0) {
-    write("stderr", variables.migrator)
+  const read = readSetupSettings(env)
+  if ("refusal" in read) {
+    write("stderr", read.refusal)
     return 1
   }
-  const migrator = new Client({ connectionString: url, application_name: "api-setup" })
+  const migrator = new Client({ connectionString: read.migrator, application_name: "api-setup" })
   migrator.on("error", () => undefined)
   try {
     await migrator.connect()

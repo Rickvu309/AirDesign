@@ -18,7 +18,8 @@ import {
 } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
 import { guides, instructions } from "@airdesign/agent"
-import { usage } from "@airdesign/usage"
+import { allowance, usage } from "@airdesign/usage"
+import { airaOffered, capOf, hostedLimits, type AiraLimits } from "./aira-limits.js"
 import {
   readLedger,
   writeLedger,
@@ -83,18 +84,6 @@ function airaReviewer(): string {
   return reviewerSystem
 }
 
-export const supportedCountries: ReadonlySet<string> = new Set(
-  (
-    "AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CO KM CG CD " +
-    "CR CI HR CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID " +
-    "IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA " +
-    "MZ NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RW KN LC VC WS SM ST SA SN RS SC SL SG " +
-    "SK SI SO SB ZA KR SS ES LK SD SR SE CH TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VN ZM ZW " +
-    "PR GU VI AS MP UM GP MQ RE GF YT PM NC PF WF BL MF TF GI BM KY VG AI MS TC FK SH IO PN GG JE IM GS GL FO AW CW " +
-    "SX BQ CK NU TK CX CC NF HM SJ BV AX"
-  ).split(" "),
-)
-
 export type ModelCall = {
   readonly model: string
   readonly max_tokens: number
@@ -120,6 +109,7 @@ export type Transport = (call: ModelCall, key: string, signal: AbortSignal) => P
 
 export type AiraSettings = {
   readonly on: boolean
+  readonly limits?: AiraLimits
   readonly key: string | undefined
   readonly secret: string | undefined
   readonly transport: Transport
@@ -210,9 +200,10 @@ async function closeTurn(
   outcome: "settled" | "dropped",
   counts: Counts,
   now: number,
+  cap: number = allowance,
 ): Promise<ClosedTurn> {
   const command = outcome === "settled" ? "settle" : "stop"
-  const result = applied(ledger, { command, id, ...counts, ...noUsage })
+  const result = applied(ledger, { command, id, ...counts, ...noUsage }, cap)
   if (!result.accepted) return { ledger }
   const charged = result.ledger.spent - ledger.spent
   await writeLedger(db, account, result.ledger)
@@ -269,7 +260,7 @@ function unseenCounts(input: number, started: Reported | null): Counts {
 }
 
 async function reserveTurn(
-  { db, track }: AiraHost,
+  { db, track, settings }: AiraHost,
   account: string,
   id: string,
   input: number,
@@ -299,16 +290,17 @@ async function reserveTurn(
       coldPrefix: 0,
       ...noUsage,
     }
-    let result = applied(ledger, command)
+    const cap = capOf(settings)
+    let result = applied(ledger, command, cap)
     if (
       !result.accepted &&
       ledger.open === null &&
       ledger.spent > 0 &&
-      usage({ ...ledger, spent: 0 }, command).accepted
+      usage({ ...ledger, spent: 0 }, command, cap).accepted
     ) {
       if (await autoResetCredits(client, account, now, `auto_${id}`)) {
         ledger = { ...ledger, spent: 0 }
-        result = applied(ledger, command)
+        result = applied(ledger, command, cap)
       }
     }
     if (!result.accepted) {
@@ -335,10 +327,11 @@ export async function settleTurn(
   outcome: "settled" | "dropped",
   counts: Counts,
   now: number,
+  cap: number = allowance,
 ): Promise<ClosedTurn> {
   return withLock(db, account, async (client) => {
     const ledger = await readLedger(client, account, now)
-    return closeTurn(client, account, ledger, id, outcome, counts, now)
+    return closeTurn(client, account, ledger, id, outcome, counts, now, cap)
   })
 }
 
@@ -385,8 +378,9 @@ async function* answered(
         ? { kind: "dropped", started: null }
         : { kind: "released", refusal: overloaded(opened.status, opened.type) ? "overloaded" : "unavailable" }
     const ended = host.now()
+    const cap = capOf(host.settings)
     let closed: ClosedTurn
-    if (played.kind === "settled") closed = await settleTurn(host.db, account, id, "settled", played.counts, ended)
+    if (played.kind === "settled") closed = await settleTurn(host.db, account, id, "settled", played.counts, ended, cap)
     else if (played.kind === "dropped")
       closed = await settleTurn(host.db, account, id, "dropped", unseenCounts(input, played.started), ended)
     else closed = await releaseTurn(host.db, account, id, ended)
@@ -395,7 +389,7 @@ async function* answered(
     if (closed.charged !== undefined) {
       host.track?.(account, turnCompleted(outcome, closed.charged, asked.started, ended, asked.call.model))
     }
-    const usage = weekUsage(closed.ledger)
+    const usage = weekUsage(closed.ledger, cap)
     if (played.kind === "settled") {
       yield { type: "end", ok: true, stop: played.stop, content: played.content, usage }
       return
@@ -404,10 +398,6 @@ async function* answered(
   } finally {
     await followed.done()
   }
-}
-
-export function airaOffered(country: string | string[] | undefined): boolean {
-  return typeof country === "string" && supportedCountries.has(country.toUpperCase())
 }
 
 export async function airaTurn(
@@ -421,7 +411,7 @@ export async function airaTurn(
   if (settings === undefined || !settings.on || settings.key === undefined || settings.secret === undefined) {
     return refuse(403, "off")
   }
-  if (!airaOffered(country)) return refuse(403, "country")
+  if ((settings.limits ?? hostedLimits).countries && !airaOffered(country)) return refuse(403, "country")
   const review = readReviewTurn(raw)
   const turn = review === undefined ? readTurn(raw) : undefined
   const parsed = review ?? (turn?.ok === true ? turn : undefined)
@@ -488,7 +478,7 @@ async function admitted(
   if (!reserved.ok) {
     if (reserved.refusal === "allowance") host.track?.(account, { event: "aira_limit_reached", properties: {} })
     return refuse(reserved.refusal === "open" ? 409 : 402, reserved.refusal, {
-      usage: weekUsage(reserved.ledger),
+      usage: weekUsage(reserved.ledger, capOf(host.settings)),
     })
   }
   const asked = { account, user, id, input, started, key: settings.key, transport: settings.transport, call }

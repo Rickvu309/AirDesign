@@ -4,7 +4,13 @@ import { weekUsage, type WeekUsage } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
 
 export type UsageLoad =
-  | { readonly kind: "usage"; readonly email: string; readonly usage: WeekUsage; readonly available: boolean }
+  | {
+      readonly kind: "usage"
+      readonly email: string
+      readonly usage: WeekUsage
+      readonly available: boolean
+      readonly off?: boolean
+    }
   | { readonly kind: "signed-out" }
   | { readonly kind: "unavailable" }
 
@@ -22,7 +28,7 @@ export async function loadUsage(send: typeof fetch = fetch): Promise<UsageLoad> 
     const usage = weekUsage(body?.usage)
     const email = fieldsOf(body?.account)?.email
     if (response.status !== 200 || usage === undefined || typeof email !== "string") return unavailable
-    return { kind: "usage", email, usage, available: body?.available !== false }
+    return { kind: "usage", email, usage, available: body?.available !== false, off: body?.off === true }
   } catch {
     return unavailable
   }
@@ -37,6 +43,7 @@ export function useWeekUsage(
 ): {
   readonly usage: WeekUsage | null
   readonly available: boolean
+  readonly off: boolean
   readonly loaded: UsageLoad | undefined
   readonly refresh: () => Promise<UsageLoad>
 } {
@@ -69,6 +76,7 @@ export function useWeekUsage(
   return {
     usage,
     available: loaded?.kind === "usage" ? loaded.available : true,
+    off: loaded?.kind === "usage" && loaded.off === true,
     loaded,
     refresh: () => keep(turn.current),
   }

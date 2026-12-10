@@ -277,7 +277,10 @@ async function startStack(
       forward(req, res, apiPort, countryHeader, origins)
       return
     }
-    serveFile(pathname, res, webDist)
+    if (signInPages.has(pathname)) void serveSignInPage(signInWorker.default, req, res, siteDist, origins.app)
+    else if (pathname.startsWith("/sign-in/") || pathname.startsWith("/_astro/"))
+      serveSite(pathname, res, siteDist, origins.app)
+    else serveFile(pathname, res, webDist)
   })
   open.push(() => closeServer(site))
   open.push(() => closeServer(front))
