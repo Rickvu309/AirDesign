@@ -84,17 +84,11 @@ export function ordered(rows: readonly Row[], order: "ranked" | "given"): readon
   return rows.toSorted((a, b) => isOther(a) - isOther(b) || isMissing(a) - isMissing(b) || (b[1] ?? 0) - (a[1] ?? 0))
 }
 
-export function valueScale(rows: readonly Row[], cut?: { readonly ratio: number; readonly headroom: number }) {
+export function valueScale(rows: readonly Row[]) {
   const values = rows.flatMap(([, value]) => (value === null ? [] : [value]))
   const min = Math.min(0, ...values)
   const max = Math.max(0, ...values)
-  const scale = { kind: "linear", min, max: max > min ? max : min + 1 } as const
-  if (cut === undefined || min < 0) return { scale, cut: undefined }
-  const [first, second] = rows.filter(([, value]) => value !== null).toSorted((a, b) => b[1]! - a[1]!)
-  if (first === undefined || second === undefined || second[1]! <= 0 || first[1]! <= second[1]! * cut.ratio)
-    return { scale, cut: undefined }
-  const top = second[1]! * cut.headroom
-  return { scale: { ...scale, max: top }, cut: { name: first[0], at: (second[1]! + top) / 2, top } }
+  return { scale: { kind: "linear", min, max: max > min ? max : min + 1 } as const }
 }
 
 const minus = "−"

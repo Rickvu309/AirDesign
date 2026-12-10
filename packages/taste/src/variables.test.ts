@@ -118,8 +118,6 @@ const namesByCategory: Readonly<Record<string, readonly string[]>> = {
     "barShare",
     "barMax",
     "columnMax",
-    "cutHeadroom",
-    "cutRatio",
     "stackShare",
     "stackMax",
     "rankBar",

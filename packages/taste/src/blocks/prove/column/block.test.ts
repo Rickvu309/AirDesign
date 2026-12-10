@@ -43,25 +43,21 @@ describe("the column block", () => {
     )
   })
 
-  it("cuts a column that dwarfs the rest with a break mark, keeping its true value, so the others read", () => {
-    const chart = drawn("column", {
-      rows: [
-        ["EV only", 13281],
-        ["Hybrid", 2959],
-        ["Petrol", 2410],
-        ["Diesel", 1980],
-      ],
+  it("draws a column that dwarfs the rest at its true height, never breaking the axis by itself", () => {
+    const shares = [
+      ["HelloFresh", 58],
+      ["Marley Spoon", 14],
+      ["Gousto", 13],
+      ["Kochzauber", 9],
+      ["Other", 6],
+    ] as const
+    const chart = drawn("column", { rows: shares, suffix: "%" })
+    const top = chart.at("Column: HelloFresh").h
+    shares.forEach(([name, value]) => {
+      expect(chart.has(`Axis break: ${name}`)).toBe(false)
+      expect(chart.at(`Column: ${name}`).h).toBeCloseTo((top * value) / 58)
     })
-    expect(chart.has("Axis break: EV only")).toBe(true)
-    expect(chart.text("Value: EV only").chars).toBe("13,281")
-    const cut = chart.at("Column: EV only")
-    const next = chart.at("Column: Hybrid")
-    expect(cut.h / next.h).toBeCloseTo(1.3)
-    const mark = chart.at("Axis break: EV only")
-    expect(mark.y).toBeGreaterThan(cut.y)
-    expect(mark.y).toBeLessThan(next.y)
     expect(chart.problems()).toEqual([])
-    expect(drawn("column", { rows: revenue }).has("Axis break: 2024")).toBe(false)
   })
 
   it("draws a grouped chart's first series in the same blue as a single chart's lit column", () => {

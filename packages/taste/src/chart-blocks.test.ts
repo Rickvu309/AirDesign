@@ -227,17 +227,19 @@ describe("the column block", () => {
   })
 })
 
-it("cuts a bar that dwarfs the rest with a break mark, keeping its true value", () => {
-  const chart = drawn("bar", {
-    rows: [
-      ["EV only", 13281],
-      ["Hybrid", 2959],
-      ["Petrol", 2410],
-    ],
+it("draws a bar that dwarfs the rest at its true length, never breaking the axis by itself", () => {
+  const shares = [
+    ["HelloFresh", 58],
+    ["Marley Spoon", 14],
+    ["Gousto", 13],
+    ["Kochzauber", 9],
+    ["Other", 6],
+  ] as const
+  const chart = drawn("bar", { rows: shares, suffix: "%" })
+  const top = chart.at("Bar: HelloFresh").w
+  shares.forEach(([name, value]) => {
+    expect(chart.has(`Axis break: ${name}`)).toBe(false)
+    expect(chart.at(`Bar: ${name}`).w).toBeCloseTo((top * value) / 58)
   })
-  expect(chart.has("Axis break: EV only")).toBe(true)
-  expect(chart.text("Value: EV only").chars).toBe("13,281")
-  expect(chart.at("Bar: EV only").w / chart.at("Bar: Hybrid").w).toBeCloseTo(1.3)
   expect(chart.problems()).toEqual([])
-  expect(drawn("bar", {}).has("Axis break: Germany")).toBe(false)
 })
