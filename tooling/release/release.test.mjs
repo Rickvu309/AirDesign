@@ -93,6 +93,10 @@ test("a patch bumps the version everywhere it is read and puts the new section o
     false,
   )
   const steps = nextSteps(done)
+  assert.match(
+    steps,
+    /^Wrote 0\.0\.2: For people: 1, For agents: 1, For people who run AirDesign themselves: 0, Fixes: 0, checks, tooling and tests: 1\./,
+  )
   assert.match(steps, /git tag v0\.0\.2 "\$\(git log origin\/main -1 --format=%H -- CHANGELOG\.md\)"/)
   assert.match(steps, /gh release create v0\.0\.2 --verify-tag --latest --title "AirDesign 0\.0\.2"/)
   assert.match(notes(root, "0.0.2"), /^Everything merged into main up to/)
