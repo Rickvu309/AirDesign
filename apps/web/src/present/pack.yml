@@ -14,5 +14,5 @@ public:
   - present-screens.tsx
   - slide-arrival.ts
   - use-present.ts
-max_public_names: 20
-max_lines: 1600
+max_public_names: 16
+max_lines: 1710

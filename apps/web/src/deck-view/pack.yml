@@ -12,5 +12,5 @@ public:
   - chat-deck-view.tsx
   - deck-view.tsx
   - mobile-deck-view.tsx
-max_public_names: 10
-max_lines: 3000
+max_public_names: 6
+max_lines: 2960

@@ -18,4 +18,4 @@ public:
   - sign-out.ts
   - use-messenger.ts
 max_public_names: 30
-max_lines: 900
+max_lines: 810

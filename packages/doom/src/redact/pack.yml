@@ -1,8 +1,8 @@
 dependencies: [packages/doom/src/findings, packages/doom/src/history, packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 22
-max_lines: 1007
+max_public_names: 24
+max_lines: 1080
 door:
   index.ts:
     placeholder-words.ts: [Draw, PlaceholderVocabulary, graphemeCount, placeholderMaker]

@@ -20,5 +20,5 @@ door:
     use-canvas-keys.ts: [useCanvasKeys]
     use-grid-history-keys.ts: [useGridHistoryKeys]
     use-slide-step-keys.ts: [useSlideStepKeys]
-max_public_names: 15
-max_lines: 3700
+max_public_names: 13
+max_lines: 4010

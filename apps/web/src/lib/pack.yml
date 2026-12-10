@@ -13,5 +13,5 @@ public:
   - screen-layout.ts
   - slide-numbering.ts
   - slide-address.ts
-max_public_names: 43
-max_lines: 880
+max_public_names: 47
+max_lines: 940

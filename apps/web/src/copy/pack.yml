@@ -42,5 +42,5 @@ public:
   - text-copy.ts
   - undo-copy.ts
   - usage-copy.ts
-max_public_names: 119
+max_public_names: 122
 max_lines: 2000

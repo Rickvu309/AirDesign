@@ -12,5 +12,5 @@ public:
   - agents-page.tsx
   - settings-screens.tsx
   - usage-page.tsx
-max_public_names: 10
-max_lines: 1200
+max_public_names: 5
+max_lines: 1150

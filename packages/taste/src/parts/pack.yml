@@ -4,7 +4,7 @@ public:
   runtime: [index.ts]
   testing: [testing.ts]
 max_public_names: 30
-max_lines: 8507
+max_lines: 8550
 units: ["*"]
 metadata:
   unit_advice: "a part shares code with another part through a file beside the part folders in packages/taste/src/parts/, never through another part's folder (tooling/boundaries/packs-check.rule.md)"

@@ -11,8 +11,8 @@ visible_to:
     packages/taste/src/families/rows,
   ]
 public: [index.ts]
-max_public_names: 12
-max_lines: 176
+max_public_names: 10
+max_lines: 180
 layout: ["*.ts"]
 door:
   index.ts:

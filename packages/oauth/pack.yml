@@ -1,6 +1,6 @@
 layer: core
-max_public_names: 10
-max_lines: 100
+max_public_names: 6
+max_lines: 90
 layout:
   - package.json
   - tsconfig.json

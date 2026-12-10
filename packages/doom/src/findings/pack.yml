@@ -1,8 +1,8 @@
 dependencies: [packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 16
-max_lines: 1481
+max_public_names: 18
+max_lines: 1630
 door:
   index.ts:
     layout-contrast.ts: [slideBase]

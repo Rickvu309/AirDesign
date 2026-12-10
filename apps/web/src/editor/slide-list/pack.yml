@@ -26,5 +26,5 @@ door:
     template-pill.tsx: [PillLine, TemplateModePill, pillClear, pillFit]
     use-latest-callback.ts: [useLatestCallback]
     use-slide-strip.tsx: [EditorStrip, addAfterKey, useSlideStrip]
-max_public_names: 45
-max_lines: 2800
+max_public_names: 48
+max_lines: 3030

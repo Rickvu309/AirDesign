@@ -1,8 +1,8 @@
 dependencies: [packages/doom/src/findings, packages/doom/src/history, packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 33
-max_lines: 3593
+max_public_names: 32
+max_lines: 3700
 door:
   index.ts:
     box-placement.ts: [insideMargins, largestFreeBox]

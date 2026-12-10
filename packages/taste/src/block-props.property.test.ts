@@ -3,7 +3,8 @@ import fc from "fast-check"
 import { expect, it } from "vitest"
 
 import { keysOf } from "./tree/index.js"
-import { BlockPropertyError, block, blocks, formats, style, styles, variableLayersOf, variablesOf } from "./index.js"
+import { BlockPropertyError, block, blocks, formats, style, styles, variablesOf } from "./index.js"
+import { variableLayersOf } from "./variables/index.js"
 import { sampleOf } from "./testing/samples.js"
 
 const { theme } = style("consulting")!

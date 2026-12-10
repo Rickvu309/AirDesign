@@ -17,5 +17,5 @@ public:
   - aira-usage.ts
   - layer-label.ts
   - usage-load.ts
-max_public_names: 35
-max_lines: 6400
+max_public_names: 33
+max_lines: 6320

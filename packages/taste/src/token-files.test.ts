@@ -2,7 +2,8 @@ import { namedColor, resolveVariables } from "@airdesign/doom"
 import { defineConfig, parse } from "@terrazzo/parser"
 import { describe, expect, it } from "vitest"
 
-import { tokensOf, formats, tokenLayerOf, styles, variableLayersOf, variablesOf } from "./index.js"
+import { tokensOf, formats, tokenLayerOf, styles, variablesOf } from "./index.js"
+import { variableLayersOf } from "./variables/index.js"
 
 const looks = styles.flatMap((style) =>
   [

@@ -9,5 +9,5 @@ owns_tables:
   - session.oauth_client
   - session.oauth_grant
   - session.oauth_token
-max_public_names: 55
-max_lines: 900
+max_public_names: 52
+max_lines: 860

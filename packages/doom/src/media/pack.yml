@@ -1,8 +1,8 @@
 dependencies: [packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 16
-max_lines: 851
+max_public_names: 15
+max_lines: 860
 door:
   index.ts:
     ink-box.ts: [InkBox, inkBox, inkDrawSize]

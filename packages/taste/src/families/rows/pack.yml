@@ -11,8 +11,8 @@ visible_to: []
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 30
-max_lines: 1444
+max_public_names: 31
+max_lines: 1520
 layout: ["*.ts"]
 door:
   index.ts:

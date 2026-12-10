@@ -9,5 +9,5 @@ public:
   - credits-cards.tsx
   - credits-screens.tsx
   - use-credits.ts
-max_public_names: 10
-max_lines: 500
+max_public_names: 4
+max_lines: 410

@@ -3,7 +3,6 @@ export { filesDir, fs, nodePath } from "./package-files.js"
 export {
   type IconPolicy,
   type Style,
-  type StyleText,
   baseStyleOf,
   deckStyle,
   iconPolicies,
