@@ -271,5 +271,5 @@ export async function agentOn(make: () => doom.Doom) {
     return fields
   }
   const { deck } = (await call("createDeck()")) as { deck: string }
-  return { fold, run: (script: string) => call(script, deck) }
+  return { fold, decks: host.decks, run: (script: string) => call(script, deck) }
 }

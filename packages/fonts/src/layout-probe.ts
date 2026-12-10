@@ -48,7 +48,7 @@ function compare(layout: FontLayoutEngine, sample: MeasureSample, paragraph: Lay
     for (let at = next; at < ends.length; at++) {
       const end = ends[at]!
       if (++shapes > maxShapes) return { kind: "budget" }
-      const inkEnd = start + text.slice(start, end).replace(/ +$/u, "").length
+      const inkEnd = start + text.slice(start, end).replace(/(?<! ) +$/u, "").length
       const line = layout.shapeLine({
         paragraph,
         range: { start, end: inkEnd },

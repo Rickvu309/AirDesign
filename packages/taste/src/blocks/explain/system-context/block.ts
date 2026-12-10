@@ -159,7 +159,7 @@ export const systemContext = defineBlock({
         ),
       )
       const focus = "System in scope"
-      const singleLine = label.replaceAll(/\s*\n\s*/g, " ")
+      const singleLine = label.replaceAll(/(?:(?<!\s)\s+)?\n\s*/g, " ")
       const fitsOnOneLine =
         extraWidth > 0 && row === slots.left.row && kit.labelSize(singleLine, "caption").w <= labelRoom
       arrows.push(

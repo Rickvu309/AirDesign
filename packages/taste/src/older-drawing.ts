@@ -1,19 +1,70 @@
-const retired = /[ \u00a0][\u00b7\u2027\u2219\u22c5\u2012-\u2015][ \u00a0]/u
+const retired = /[ \u00a0][\u00b7\u2027\u2219\u22c5\u2012-\u2015][ \u00a0]/gu
 const loneDash = /^[\u2012-\u2015]$/u
 const zeroAmount = /^0 \S+$/u
-const joins = "(?:, |: |; | of | to | by | for | from the )"
+const joins = [", ", ": ", "; ", " of ", " to ", " by ", " for ", " from the "]
 const number = /\d[\d,]*(?:\.\d+)?/gu
+const numberAt = /\d[\d,]*(?:\.\d+)?/uy
 const flat = (chars: string) => chars.replace(/\u00a0/gu, " ")
-const escaped = (chars: string) => chars.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")
 
-const piece = (part: string, joined: boolean) => {
-  if (loneDash.test(part)) return "n/a"
+type Step = { readonly said: string } | { readonly number: true } | { readonly either: readonly string[] }
+
+function piece(part: string, joined: boolean): readonly Step[] {
+  if (loneDash.test(part)) return [{ said: "n/a" }]
   const first = part.charAt(0)
-  const head =
-    joined && first.toLowerCase() !== first.toUpperCase()
-      ? `[${first.toLowerCase()}${first.toUpperCase()}]`
-      : escaped(first)
-  return (head + escaped(part.slice(1))).replace(/\d[\d,]*(?:\\\.\d+)?/gu, "\\d[\\d,]*(?:\\.\\d+)?")
+  const folds = joined && first.toLowerCase() !== first.toUpperCase()
+  const steps: Step[] = folds ? [{ either: [...first.toLowerCase(), ...first.toUpperCase()] }] : []
+  const start = folds ? 1 : 0
+  let from = start
+  for (const found of part.slice(start).matchAll(number)) {
+    const at = start + found.index
+    if (at > from) steps.push({ said: part.slice(from, at) })
+    steps.push({ number: true })
+    from = at + found[0].length
+  }
+  if (from < part.length) steps.push({ said: part.slice(from) })
+  return steps
+}
+
+function walked(steps: readonly Step[], drawn: string, from: number): number | undefined {
+  let at = from
+  for (const step of steps) {
+    if ("said" in step) {
+      if (!drawn.startsWith(step.said, at)) return undefined
+      at += step.said.length
+    } else if ("number" in step) {
+      numberAt.lastIndex = at
+      if (!numberAt.test(drawn)) return undefined
+      at = numberAt.lastIndex
+    } else {
+      const char = String.fromCodePoint(drawn.codePointAt(at) ?? 0)
+      if (at >= drawn.length || !step.either.includes(char)) return undefined
+      at += char.length
+    }
+  }
+  return at
+}
+
+const joinAt = (drawn: string, at: number) =>
+  joins.find((each) => drawn.startsWith(each, at)) ?? (drawn.startsWith(" (", at) ? " (" : undefined)
+
+function joinedAt(steps: readonly Step[], drawn: string, at: number): number {
+  const numbered = "number" in steps.at(-1)!
+  return numbered && joinAt(drawn, at) === undefined && drawn.startsWith(", ", at - 1) ? at - 1 : at
+}
+
+function printed(parts: readonly string[], drawn: string): boolean {
+  const [head, ...rest] = parts.map((part, at) => piece(part, at > 0))
+  let at = walked(head!, drawn, 0)
+  let before = head!
+  for (const steps of rest) {
+    if (at === undefined) return false
+    at = joinedAt(before, drawn, at)
+    before = steps
+    const join = joinAt(drawn, at)
+    const inside = join === undefined ? undefined : walked(steps, drawn, at + join.length)
+    at = join !== " (" || inside === undefined ? inside : drawn.startsWith(")", inside) ? inside + 1 : undefined
+  }
+  return at === drawn.length
 }
 
 const figures = (chars: string) => [...chars.matchAll(number)].map(([figure]) => figure.replace(/,/gu, ""))
@@ -31,17 +82,11 @@ const roundsTo = (saved: string, drawn: string) => {
 const kept = (parts: readonly string[]) =>
   parts.length > 1 && zeroAmount.test(parts.at(-1)!) ? parts.slice(0, -1) : parts
 
-const printing = (parts: readonly string[]) => {
-  const [first, ...rest] = parts
-  const joined = rest.map((part) => `(?:${joins}${piece(part, true)}| \\(${piece(part, true)}\\))`)
-  return new RegExp(`^${piece(first!, false)}${joined.join("")}$`, "u")
-}
-
 export const olderDrawing = (saved: string, drawn: string) => {
   const [was, now] = [flat(saved).trim(), flat(drawn).trim()]
   if (loneDash.test(was)) return now === "n/a"
-  const parts = was.split(new RegExp(retired.source, "gu"))
+  const parts = was.split(retired)
   if (parts.length < 2 || parts.some((part) => part === "")) return false
   const shown = kept(parts)
-  return printing(shown).test(now) && roundsTo(shown.join(" "), now)
+  return printed(shown, now) && roundsTo(shown.join(" "), now)
 }

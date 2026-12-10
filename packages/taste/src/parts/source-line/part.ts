@@ -23,7 +23,7 @@ export const sourceLine = definePart({
   variants: [],
   settings: { style: "caption", sourceSize: "{part.source-line.size}", color: { var: "text2" } },
   build: ({ name, text, emphasis, breaks, textSize, attribution, boundaryCredit }, { sourceSize, ...look }) => {
-    const credit = breaks === "preserve" ? text.trim() : text.trim().replace(/\s*\r?\n\s*/gu, " ")
+    const credit = breaks === "preserve" ? text.trim() : text.trim().replace(/(?:(?<!\s)\s+)?\r?\n\s*/gu, " ")
     const lines = boundaryCredit === "" ? credit : `${credit}\n${boundaryCredit}`
     const attributed = boundaryCredit === "" && attribution !== ""
     return textLayer(

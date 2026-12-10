@@ -6,7 +6,7 @@ import { dropAdvice, orderAdvice, reorderable, shortLabels } from "../families/r
 export type { Verdict } from "../families/rows/index.js"
 
 export function heightNote(fault: string, raw: unknown, plain: (props: Raw) => Verdict): string {
-  const [, need, holds] = /(\d+) px of height and .*?holds (\d+) px/u.exec(fault) ?? []
+  const [, need, holds] = /(?<!\d)(\d+) px of height and .*?holds (\d+) px/u.exec(fault) ?? []
   const over = need === undefined ? 0 : Number(need) - Number(holds)
   const near = need === undefined || (over * fixedFacts.percentPerWhole) / Number(holds) <= nearMiss
   const cut = near ? cutAdvice(raw, budgeted(plain, cutCalls), need === undefined) : undefined

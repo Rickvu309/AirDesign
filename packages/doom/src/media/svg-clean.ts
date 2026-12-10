@@ -177,7 +177,7 @@ const raster = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\s]*$/
 const unseen = /[\u0000-\u0020\u007f]/g
 const fragmentRefs = /url\(\s*(['"]?)#[A-Za-z_][\w.:-]*\1\s*\)/gi
 const scripted = /javascript:|vbscript:|data:|expression\(|behaviou?r:|-moz-binding/i
-const calls = /([A-Za-z-]+)\(/g
+const calls = /(?<![A-Za-z-])([A-Za-z-]+)\(/g
 const functions: ReadonlySet<string> = new Set([
   "url",
   "rgb",

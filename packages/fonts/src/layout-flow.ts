@@ -1,6 +1,6 @@
 import type { FontLayout, FontLayoutEngine, ShapedLine } from "./layout-contract.js"
 
-const trailing = / +$/u
+const trailing = /(?<! ) +$/u
 const printableAscii = /^[ -~]*$/u
 const url = /https?:\/\/[^\s]+/giu
 

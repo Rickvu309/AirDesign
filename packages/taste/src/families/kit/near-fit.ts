@@ -7,7 +7,7 @@ export type Spacing = Readonly<Record<string, `{${string}}`>>
 const { within, steps } = counts({ within: 6, steps: 5 })
 
 export function nearMissHeight(fault: string): boolean {
-  const [, need, holds] = /(\d+) px of height and .*?holds (\d+) px/u.exec(fault) ?? []
+  const [, need, holds] = /(?<!\d)(\d+) px of height and .*?holds (\d+) px/u.exec(fault) ?? []
   if (need === undefined) return false
   return ((Number(need) - Number(holds)) * fixedFacts.percentPerWhole) / Number(holds) <= within
 }

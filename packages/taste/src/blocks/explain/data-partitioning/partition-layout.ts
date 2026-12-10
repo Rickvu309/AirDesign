@@ -43,7 +43,7 @@ type PartitionSizes = {
 }
 
 function endOf(label: string, side: "left" | "right", room: number, kit: Kit) {
-  const bounds = label.replace(/^bucket\s+/iu, "").split(/\s*[\u2013\u2014]\s*|\s+-\s+/u)
+  const bounds = label.replace(/^bucket\s+/iu, "").split(/(?:(?<!\s)\s+)?[\u2013\u2014]\s*|(?<!\s)\s+-\s+/u)
   const value = bounds[side === "left" ? 0 : 1]?.trim() ?? ""
   return bounds.length === 2 && value !== "" && kit.labelSize(value, "caption").w <= room
     ? value
