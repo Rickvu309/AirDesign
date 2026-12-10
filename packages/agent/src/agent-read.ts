@@ -180,7 +180,12 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   return out
 }
 
-const keptNames: Readonly<Record<string, string>> = { text: "text", fills: "fill", strokes: "stroke", hidden: "hidden" }
+export const keptNames: Readonly<Record<string, string>> = {
+  text: "text",
+  fills: "fill",
+  strokes: "stroke",
+  hidden: "hidden",
+}
 
 function keptWords(node: Node): string | undefined {
   const fields = Object.keys(handOf(node)).flatMap((field) => {
