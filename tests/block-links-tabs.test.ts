@@ -96,7 +96,7 @@ it("keeps a block unlinked by one tab when a tab that was behind detaches it, un
   const label = named(ahead.view(), root, "Label").id
 
   cut.off = true
-  expect(ahead.push([{ node: root, prop: "opacity", value: 0.5 }]).ok).toBe(true)
+  expect(ahead.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
   expect(ahead.push([{ node: label, prop: "name", value: "Caption" }]).ok).toBe(true)
   expect(await ahead.sync()).toEqual({ ok: true })
 
@@ -111,7 +111,7 @@ it("keeps a block unlinked by one tab when a tab that was behind detaches it, un
 
   const shown = ahead.view()
   expect(doom.propOf(shown.nodes.get(root), "origin")).toBeUndefined()
-  expect(doom.propOf(shown.nodes.get(root), "opacity")).toBe(0.5)
+  expect(doom.propOf(shown.nodes.get(root), "radius")).toBe(12)
   expect(doom.propOf(shown.nodes.get(label), "name")).toBe("Caption")
   expect(doom.propOf(shown.nodes.get(value), "box")).toEqual(box(0, 0))
   expect(doom.propOf(shown.nodes.get(value), "text")?.chars).toBe("42 m")
@@ -127,7 +127,7 @@ it.each(["before", "after"])(
     const root = doom.childrenOf(ahead.view(), slide).at(-1)!.id
     const value = named(ahead.view(), root, "Value").id
     const unlinkTheirs = async () => {
-      expect(ahead.push([{ node: root, prop: "opacity", value: 0.5 }]).ok).toBe(true)
+      expect(ahead.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
       expect(await ahead.sync()).toEqual({ ok: true })
     }
     cut.off = true
@@ -142,7 +142,7 @@ it.each(["before", "after"])(
 
     const shown = ahead.view()
     expect(doom.propOf(shown.nodes.get(root), "origin")).toBeUndefined()
-    expect(doom.propOf(shown.nodes.get(root), "opacity")).toBe(0.5)
+    expect(doom.propOf(shown.nodes.get(root), "radius")).toBe(12)
     expect(doom.propOf(shown.nodes.get(value), "box")).toEqual(box(0, 0))
   },
 )

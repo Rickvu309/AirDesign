@@ -137,7 +137,7 @@ async function replay(route: readonly Edge[]) {
       gate.quota = 1
       await person.sync()
     } else if (action === "OtherUnlinks") {
-      const unlinked = other.push([{ node: root, prop: "opacity", value: 0.5 }])
+      const unlinked = other.push([{ node: root, prop: "radius", value: 12 }])
       expect(unlinked.ok).toBe(true)
       if ("once" in unlinked) writers.set(unlinked.once, 4)
       expect(await other.sync()).toEqual({ ok: true })

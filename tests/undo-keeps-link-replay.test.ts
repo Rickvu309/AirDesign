@@ -90,7 +90,7 @@ async function replay(route: readonly Edge[]) {
       changed = true
     } else if (action === "OtherUnlinks") {
       await other.catchUp()
-      expect(other.push([{ node: root, prop: "opacity", value: 0.5 }]).ok).toBe(true)
+      expect(other.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
       expect(await other.sync()).toEqual({ ok: true })
       out = true
     } else if (action === "OtherUndoes") {
