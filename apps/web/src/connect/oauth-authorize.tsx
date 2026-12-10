@@ -170,17 +170,7 @@ async function consentRequest(
   onClient(presentation(client.screen, client.host))
 
   const redirectUri = query.get("redirect_uri") ?? ""
-  const requestError = authorizationError(query)
-  if (requestError !== null) {
-    try {
-      return {
-        kind: "redirect",
-        address: oauthErrorRedirect(redirectUri, requestError, query.get("state")),
-      }
-    } catch {
-      return { kind: "refused" }
-    }
-  }
+  if (authorizationError(query) !== null) return { kind: "refused" }
 
   const profile = await post(accountRoutes.profile.path, {})
   if (profile === null || profile.response.status >= 500 || profile.response.status === 429)
