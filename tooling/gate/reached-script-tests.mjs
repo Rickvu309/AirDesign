@@ -3,6 +3,7 @@ import path from "node:path"
 import { readersOf } from "./test-reads.mjs"
 
 const scriptTest = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs$/
+export const onlyOnCi = /\.ci\.test\.mjs$/
 const script = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.mjs$/
 
 export const importersOf = (graph, targets) => {
@@ -41,7 +42,7 @@ export const scriptTestsReached = (changed, scripts, reads) => {
   const readers = (file) => readersOf(reads, file).filter((test) => scriptTest.test(test))
   const read = changed.filter((file) => readers(file).length > 0)
   return {
-    files: [...new Set([...imported, ...read.flatMap(readers)])].sort(),
+    files: [...new Set([...imported, ...read.flatMap(readers)])].filter((file) => !onlyOnCi.test(file)).sort(),
     causes: [...new Set([...touched, ...read])],
   }
 }
