@@ -1,4 +1,4 @@
-import { counts, filled, items, type Values } from "../../../tree/index.js"
+import { counts, filled, items, type Values, quote } from "../../../tree/index.js"
 import { eventOf, processKinds } from "../../../tree/index.js"
 import { networkRules } from "../../../families/graphs/index.js"
 
@@ -67,8 +67,8 @@ export function readProcess(input: Values<typeof processProps>) {
     input.nodes.map((node) => {
       const kind =
         processKinds.find((value) => value === node.kind.trim()) ??
-        refuse("nodes", `"${node.kind}" is not a supported BPMN event, gateway or task type`)
-      const pool = pools.get(node.pool.trim()) ?? refuse("nodes", `give "${node.name}" a listed pool`)
+        refuse("nodes", `${quote(node.kind)} is not a supported BPMN event, gateway or task type`)
+      const pool = pools.get(node.pool.trim()) ?? refuse("nodes", `give ${quote(node.name)} a listed pool`)
       const row = slot(node.row ?? "1", limits.rows, "row")
       const column = slot(node.column, limits.columns, "column")
       return { ...node, pool, kind, row, column, label: (node.label ?? node.name).trim() }
@@ -108,9 +108,9 @@ export function readProcess(input: Values<typeof processProps>) {
       const outgoing = flows.filter(({ from }) => from === node).length
       const stage = eventOf(node.kind)?.stage
       if ((stage !== "start" && incoming === 0) || (stage !== "end" && outgoing === 0))
-        refuse("flows", `connect "${node.name}" to the process`)
+        refuse("flows", `connect ${quote(node.name)} to the process`)
       if ((node.kind === "parallel" || node.kind === "exclusive") && Math.max(incoming, outgoing) < 2)
-        refuse("flows", `"${node.name}" needs at least two paths to split or join`)
+        refuse("flows", `${quote(node.name)} needs at least two paths to split or join`)
     }
     return { ...pool, rows, steps }
   })
@@ -118,7 +118,7 @@ export function readProcess(input: Values<typeof processProps>) {
   const endpoint = (name: string) => {
     const node = nodes.get(name.trim())
     const pool =
-      node?.pool ?? pools.get(name.trim()) ?? refuse("messages", `name a listed flow object or pool for "${name}"`)
+      node?.pool ?? pools.get(name.trim()) ?? refuse("messages", `name a listed flow object or pool for ${quote(name)}`)
     return { node, pool, index: rowsByPool.findIndex((each) => each.name === pool.name) }
   }
   const ports = new Set<string>()
@@ -149,7 +149,7 @@ export function readProcess(input: Values<typeof processProps>) {
           (step) => step.column === column && (towardBottom ? step.row > end.node!.row : step.row < end.node!.row),
         )
       )
-        refuse("messages", `clear the column between "${end.node.name}" and its pool edge`)
+        refuse("messages", `clear the column between ${quote(end.node.name)} and its pool edge`)
     }
     const port = `${Math.min(from.index, to.index)},${column}`
     if (ports.has(port)) refuse("messages", "give each message a separate column between its pools")

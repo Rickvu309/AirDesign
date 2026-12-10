@@ -1,6 +1,6 @@
 import { catalog, readNamedDeck, runUndoStays, undoStaysNote } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { variablesOf } from "@airdesign/taste"
+import { quote, variablesOf } from "@airdesign/taste"
 
 import { answered, doomRefused, hostRefused, refused, type Answer } from "./answer.js"
 import type { DeckHost, RunLog, UndoHost } from "./deck-host.js"
@@ -14,21 +14,14 @@ const undoFailed = "Unable to undo. Check your connection and try again."
 const undoTooLarge = "Unable to undo. This run made too many changes."
 const undoTooOld = `Unable to undo. This run is more than ${String(doom.limits.undoDays)} days old, and undo reaches back ${String(doom.limits.undoDays)} days.`
 const undoneWord = "Undone"
-const wordsShown = 40
 const estimate = doom.measureWith({})
-
-function shown(name: string): string {
-  const trimmed = name.trim()
-  const words = trimmed.length <= wordsShown ? trimmed : `${trimmed.slice(0, wordsShown).trimEnd()}…`
-  return `“${words}”`
-}
 
 function layerName(fold: doom.Doom, id: doom.NodeId): string {
   const node = fold.nodes.get(id)
   const name = doom.propOf(node, "name")
-  if (typeof name === "string" && name.trim() !== "") return shown(name)
+  if (typeof name === "string" && name.trim() !== "") return quote(name)
   const words = doom.propOf(node, "text")?.chars.split("\n")[0]?.trim() ?? ""
-  return words === "" ? shown(id) : shown(words)
+  return words === "" ? quote(id) : quote(words)
 }
 
 function editsOf(fold: doom.Doom, logged: RunLog): readonly doom.RunEdit[] | undefined {

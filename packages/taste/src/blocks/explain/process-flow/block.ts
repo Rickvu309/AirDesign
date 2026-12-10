@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, choice, focusIn, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { drawBlock, type Child, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -35,7 +35,10 @@ export const processFlow = defineBlock({
     const names = steps.map(({ name }) => name)
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
-      throw new BlockPropertyError("steps", `process-flow: two steps are named "${twice}"; give each step its own name`)
+      throw new BlockPropertyError(
+        "steps",
+        `process-flow: two steps are named ${quote(twice)}; give each step its own name`,
+      )
     const current = names.indexOf(focusIn("process-flow", now, names, "current"))
     const focused = focus === "" ? current : names.indexOf(focusIn("process-flow", focus, names))
     const progress = current >= 0

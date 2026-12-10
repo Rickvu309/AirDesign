@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts } from "../../../tree/index.js"
+import { BlockPropertyError, counts, quote } from "../../../tree/index.js"
 import type { MeshElement, MeshLink, MeshOwner, MeshProduct, MeshZone } from "./sample.js"
 
 export const partTypes = ["source", "product", "consumer", "catalogue", "governance", "platform"] as const
@@ -36,18 +36,19 @@ function groupsOf(elements: readonly MeshElement[], zones: readonly MeshZone[]) 
   const zoneNames = zones.map(({ name }) => name.trim())
   if (zoneNames.includes("")) refuse("zones", "name every zone")
   const sameZone = twice(zoneNames.map(said))
-  if (sameZone !== undefined) refuse("zones", `two zones are named "${sameZone}"; give each its own name`)
+  if (sameZone !== undefined) refuse("zones", `two zones are named ${quote(sameZone)}; give each its own name`)
   if (zones.some(({ within }) => (within ?? "").trim() !== ""))
     refuse("zones", "draws domains, the catalogue and the platform side by side: leave within empty")
   const partNames = elements.map(({ name }) => name.trim())
   if (partNames.includes("")) refuse("elements", "name every part")
   const samePart = twice(partNames.map(said))
-  if (samePart !== undefined) refuse("elements", `two parts are named "${samePart}"; give each its own name`)
+  if (samePart !== undefined) refuse("elements", `two parts are named ${quote(samePart)}; give each its own name`)
   const clash = partNames.find((name) => zoneNames.some((zone) => said(zone) === said(name)))
-  if (clash !== undefined) refuse("elements", `"${clash}" names a part and a zone; name the part apart from its zone`)
+  if (clash !== undefined)
+    refuse("elements", `${quote(clash)} names a part and a zone; name the part apart from its zone`)
   for (const { name, type, layer } of elements) {
     if (!partTypes.some((each) => each === type.trim()))
-      refuse("elements", `${name.trim()} has type "${type}"; use ${partTypes.join(", ")}`)
+      refuse("elements", `${name.trim()} has type ${quote(type)}; use ${partTypes.join(", ")}`)
     if (!zoneNames.some((zone) => said(zone) === said(layer)))
       refuse("elements", `${name.trim()} is in ${layer.trim() || "no zone"}: set its layer to a zone name`)
   }
@@ -159,7 +160,7 @@ function readsOf(
     if (reader === undefined)
       refuse("links", `${to.trim()} is no consumer: a product links to the catalogue or to a consumer`)
     if (said(over) !== said(domain.port))
-      refuse("links", `${from.trim()} to ${to.trim()}: set over to its port, "${domain.port}"`)
+      refuse("links", `${from.trim()} to ${to.trim()}: set over to its port, ${quote(domain.port)}`)
     reads.push({ product: domain.product.name.trim(), consumer: reader.name.trim() })
   }
   const missing = domains.find(({ product }) => !registered.has(said(product.name)))

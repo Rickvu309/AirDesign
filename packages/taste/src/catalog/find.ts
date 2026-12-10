@@ -6,6 +6,7 @@ import { guides } from "../guides.js"
 import { pieces } from "../pieces.js"
 import { offeredStyles, styleText } from "../variables/index.js"
 import { blockDefinitions } from "./block-names.js"
+import { quote } from "../tree/index.js"
 import findExamples from "./find-examples.json" with { type: "json" }
 import findPurposes from "./find-purposes.json" with { type: "json" }
 import findWords from "./find-words.json" with { type: "json" }
@@ -136,7 +137,7 @@ function blockUnits(): readonly Source[] {
         kind: "block",
         name: definition.name,
         for: definition.purpose,
-        use: `insert({ kind: "block", block: "${definition.name}", ${["parent", ...Object.keys(definition.props)].join(", ")} })`,
+        use: `insert({ kind: "block", block: ${quote(definition.name)}, ${["parent", ...Object.keys(definition.props)].join(", ")} })`,
         guide: `kit/${definition.name}`,
       },
       names: [definition.name, ...oldNames(definition.name)],
@@ -186,7 +187,7 @@ function styleUnits(): readonly Source[] {
   return offeredStyles.map(({ id }) => {
     const text = styleText(id)!
     return {
-      unit: { kind: "style" as const, name: id, for: text.summary, use: `variables({ style: "${id}" })` },
+      unit: { kind: "style" as const, name: id, for: text.summary, use: `variables({ style: ${quote(id)} })` },
       names: [id],
       words: [
         [`style theme ${text.summary}`, weight.purpose],
@@ -204,7 +205,7 @@ function guideUnits(): readonly Source[] {
         kind: "guide" as const,
         name: guide.name,
         for: guide.description,
-        use: `airdesign_read_skill({ name: "${guide.name}" })`,
+        use: `airdesign_read_skill({ name: ${quote(guide.name)} })`,
       },
       names: [guide.name],
       words: [

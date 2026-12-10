@@ -3,6 +3,7 @@ import { blockGuide } from "./catalog/index.js"
 import { jobGuide } from "./job-guides.js"
 import { jobMap } from "./families/kit/index.js"
 import { filesDir, fs, nodePath } from "./variables/index.js"
+import { quote } from "./tree/index.js"
 
 type GuideFile = {
   readonly path: string
@@ -79,7 +80,8 @@ export function guides(): readonly Guide[] {
     .map((path) => readFolder(root, path.slice(0, -manifest.length - 1)))
     .sort((a, b) => (a.name < b.name ? -1 : 1))
   const twice = read.find((each, index) => index > 0 && read[index - 1]!.name === each.name)
-  if (twice !== undefined) throw new Error(`Two guides are named "${twice.name}"; each folder name must be unique.`)
+  if (twice !== undefined)
+    throw new Error(`Two guides are named ${quote(twice.name)}; each folder name must be unique.`)
   return read
 }
 

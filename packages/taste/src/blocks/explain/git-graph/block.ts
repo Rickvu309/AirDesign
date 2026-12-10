@@ -1,4 +1,4 @@
-import { counts, filled, items, type Item } from "../../../tree/index.js"
+import { counts, filled, items, type Item, quote } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -59,12 +59,12 @@ function historyOf({ branches, commits: rawCommits, tags }: Props) {
   const commits: Commit[] = []
   for (const { id: raw, branch: owner, parents: written = "" } of rawCommits) {
     const id = raw.trim().toLowerCase()
-    if (!hex.test(id)) refuse("commits", `give "${raw}" a commit ID of 4 to 40 hex characters`)
+    if (!hex.test(id)) refuse("commits", `give ${quote(raw)} a commit ID of 4 to 40 hex characters`)
     if (ids.has(id)) refuse("commits", `list commit ${id} once`)
     if ([...ids.keys()].some((other) => label(other) === label(id)))
       refuse("commits", `give commits whose first seven characters differ, not two starting ${label(id)}`)
     const branch = owner.trim()
-    if (!names.has(branch)) refuse("commits", `put ${label(id)} on a listed branch, not "${owner}"`)
+    if (!names.has(branch)) refuse("commits", `put ${label(id)} on a listed branch, not ${quote(owner)}`)
     const parents = written
       .split(/[\s,]+/u)
       .filter(Boolean)
@@ -96,7 +96,7 @@ function historyOf({ branches, commits: rawCommits, tags }: Props) {
     refuse("commits", "show ordered parents with a branch fork and a merge commit with two or more parents")
   const commitOf = (field: string, ref: string, what: string) => {
     const found = ids.get(ref.trim().toLowerCase())
-    return found === undefined ? refuse(field, `point ${what} at a listed commit, not "${ref}"`) : label(found)
+    return found === undefined ? refuse(field, `point ${what} at a listed commit, not ${quote(ref)}`) : label(found)
   }
   const pointers: Pointer[] = [
     ...[...names.values()].flatMap(({ name, tip = "" }): Pointer[] => {
@@ -107,7 +107,7 @@ function historyOf({ branches, commits: rawCommits, tags }: Props) {
       return [{ name, commit: commitOf("branches", tip, name), kind: "tip" }]
     }),
     ...tags.map(({ name, commit }): Pointer => {
-      if (!refName.test(name.trim())) refuse("tags", `write tag "${name}" as a Git ref name without spaces`)
+      if (!refName.test(name.trim())) refuse("tags", `write tag ${quote(name)} as a Git ref name without spaces`)
       return { name: name.trim(), commit: commitOf("tags", commit, name.trim()), kind: "tag" }
     }),
   ]

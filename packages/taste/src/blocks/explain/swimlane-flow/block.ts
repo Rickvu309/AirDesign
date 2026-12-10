@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, list, filled, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, list, filled, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -16,7 +16,7 @@ export const swimlaneFlow = defineBlock({
   name: "swimlane-flow",
   evidence: ["Roles and handoffs in a workflow or experience", "Reporting lines, owners or handoffs"],
   purpose: "Show who does each step of a process.",
-  guidance: `Name two to six lanes, one owner each, in the order the work passes. List the steps in order, each with its lane and a verb and object, such as "Checks the item"; a step whose owner is not known goes in a lane named "${unknownOwner}". Each hand-off draws an arrow into the receiving lane. Keep to ${String(rules.steps)} steps; for one owner use a process flow, and for branches a flowchart.`,
+  guidance: `Name two to six lanes, one owner each, in the order the work passes. List the steps in order, each with its lane and a verb and object, such as "Checks the item"; a step whose owner is not known goes in a lane named ${quote(unknownOwner)}. Each hand-off draws an arrow into the receiving lane. Keep to ${String(rules.steps)} steps; for one owner use a process flow, and for branches a flowchart.`,
   layout: "grid",
   minimum: { w: "{sizing.swimlaneFlow.minimum.w}" },
   fitWidth: true,
@@ -42,11 +42,14 @@ export const swimlaneFlow = defineBlock({
     if (owners.length < rules.fewest)
       refuse("lanes", "a single owner needs no lanes: use a process flow, or a flowchart if it branches")
     const twice = owners.find((owner, at) => owners.indexOf(owner) !== at)
-    if (twice !== undefined) refuse("lanes", `two lanes are named "${twice}"; give each owner one lane`)
+    if (twice !== undefined) refuse("lanes", `two lanes are named ${quote(twice)}; give each owner one lane`)
     const given = steps as readonly Step[]
     for (const { lane, step } of given) {
       if (!owners.includes(lane.trim()))
-        refuse("steps", `"${step}" sits in "${lane}", which is not a lane; add the lane or use "${unknownOwner}"`)
+        refuse(
+          "steps",
+          `${quote(step)} sits in ${quote(lane)}, which is not a lane; add the lane or use ${quote(unknownOwner)}`,
+        )
       if (step.trim() === "") refuse("steps", "name every step with a verb and its object")
     }
     const used = new Set(given.map(({ lane }) => lane.trim()))
@@ -54,7 +57,7 @@ export const swimlaneFlow = defineBlock({
     for (const owner of owners) {
       const along = given.filter(({ lane }) => lane.trim() === owner).length
       if (along > rules.alongLane)
-        refuse("steps", `"${owner}" holds ${String(along)} steps; split the process at a hand-off into two slides`)
+        refuse("steps", `${quote(owner)} holds ${String(along)} steps; split the process at a hand-off into two slides`)
     }
     const laneKeys = keysOf(owners)
     const keys = keysOf(

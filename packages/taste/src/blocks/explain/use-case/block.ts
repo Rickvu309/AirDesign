@@ -1,4 +1,4 @@
-import { counts, filled, items, type Item } from "../../../tree/index.js"
+import { counts, filled, items, type Item, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -57,7 +57,7 @@ function splitLabel(kit: Kit, field: string, value: string, width: number) {
     if (widest <= width && (best === undefined || widest < best.width))
       best = { text: `${left}\n${right}`, width: widest }
   }
-  return best?.text ?? refuse(field, `shorten "${value}" to fit on two lines`)
+  return best?.text ?? refuse(field, `shorten ${quote(value)} to fit on two lines`)
 }
 
 function relationsOf(
@@ -261,7 +261,7 @@ export const useCase = defineBlock({
     const wide = wideActors(kit)
     const placementActors = [...actorNames.values()].map(({ name, side }) => {
       if (side !== undefined && side !== "" && side !== "primary" && side !== "secondary")
-        refuse("actors", `set the side for "${name}" to primary or secondary`)
+        refuse("actors", `set the side for ${quote(name)} to primary or secondary`)
       return { name, column: wide && side === "secondary" ? 1 : 0 }
     })
     const rows = rowsFor(cases, rawActors, associations, wide)

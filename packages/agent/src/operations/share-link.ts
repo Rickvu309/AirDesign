@@ -8,6 +8,6 @@ export const shareLink = defineAccountOperation({
   fields: shareAskFields.shareLink,
   deck: "optional",
   guide: "execute",
-  example: 'shareLink({ access: "everyone", role: "can-view" })',
+  example: 'shareLink({ access: "restricted", role: "can-view" })',
   run: (at, fields) => sharedBy(at, "shareLink", fields),
 })

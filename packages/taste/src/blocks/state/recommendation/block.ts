@@ -1,4 +1,4 @@
-import { itemOrder, BlockPropertyError, filled, list, text, keysOf, counts } from "../../../tree/index.js"
+import { itemOrder, BlockPropertyError, filled, list, text, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -40,7 +40,7 @@ function checkReasons(reasons: readonly string[]): readonly string[] {
   if (long !== undefined)
     refuse(
       "reasons",
-      `"${long}" runs past ${String(rules.words)} words: keep the point and move the detail to a backup slide`,
+      `${quote(long)} runs past ${String(rules.words)} words: keep the point and move the detail to a backup slide`,
     )
   return reasons.map((reason) => reason.trim())
 }

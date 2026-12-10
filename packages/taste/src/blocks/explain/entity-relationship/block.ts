@@ -1,4 +1,4 @@
-import { filled, items, text, counts } from "../../../tree/index.js"
+import { filled, items, text, counts, quote } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
@@ -78,15 +78,15 @@ export const entityRelationship = defineBlock({
     const boxes = [...located.values()].map(({ name, key, fields, row, col }) => {
       const rows = fields.trim().split("\n")
       if (rows.length > limits.fields || rows.some((line) => !line.trim()))
-        refuse("entities", `give "${name}" up to five nonempty field rows`)
+        refuse("entities", `give ${quote(name)} up to five nonempty field rows`)
       const fieldNames = new Set<string>()
       const children = rows.map((line) => {
         const [first, keys = ""] = line.trim().split(/\s+/, 2)
-        const identifier = first || refuse("entities", `give "${name}" a field identifier`)
+        const identifier = first || refuse("entities", `give ${quote(name)} a field identifier`)
         const roles = line.trim().slice(identifier.length).trim().split(/,\s*/u)
         if (keys && (roles.some((role) => !keyRoles.includes(role)) || new Set(roles).size !== roles.length))
-          refuse("entities", `write one identifier per line in "${name}" and use PK, FK or UK for its key roles`)
-        if (fieldNames.has(identifier)) refuse("entities", `list "${identifier}" once in "${name}"`)
+          refuse("entities", `write one identifier per line in ${quote(name)} and use PK, FK or UK for its key roles`)
+        if (fieldNames.has(identifier)) refuse("entities", `list ${quote(identifier)} once in ${quote(name)}`)
         fieldNames.add(identifier)
         return kit.part("key-value", {
           name: `Field: ${identifier}`,
@@ -110,19 +110,22 @@ export const entityRelationship = defineBlock({
       const start = located.get(from)!
       const end = located.get(to)!
       const pair = [from, to].sort().join("\n")
-      if (pairs.has(pair)) refuse("links", `keep one connection between "${from}" and "${to}"`)
+      if (pairs.has(pair)) refuse("links", `keep one connection between ${quote(from)} and ${quote(to)}`)
       pairs.add(pair)
       const fromCardinality = cardinalities.get(fromCount)
       const toCardinality = cardinalities.get(toCount)
       if (fromCardinality === undefined || toCardinality === undefined)
-        refuse("links", `give both ends of "${from}" to "${to}" a min..max multiplicity from 0..1, 1..1, 0..*, or 1..*`)
-      if (!filled("").accepts(verb)) refuse("links", `give "${from}" to "${to}" a verb phrase`)
+        refuse(
+          "links",
+          `give both ends of ${quote(from)} to ${quote(to)} a min..max multiplicity from 0..1, 1..1, 0..*, or 1..*`,
+        )
+      if (!filled("").accepts(verb)) refuse("links", `give ${quote(from)} to ${quote(to)} a verb phrase`)
       if (identity !== "identifying" && identity !== "non-identifying")
         refuse("links", "state whether each relationship is identifying or non-identifying")
       const horizontal = start.row === end.row
       const reverse = horizontal ? start.col > end.col : start.row > end.row
       if (horizontal ? Math.abs(start.col - end.col) !== 2 : start.col !== end.col)
-        refuse("links", `place "${from}" next to "${to}" so their relationship clears the other boxes`)
+        refuse("links", `place ${quote(from)} next to ${quote(to)} so their relationship clears the other boxes`)
       const line = kit.part("branch", {
         name: `Relationship: ${name}`,
         from: `Entity: ${start.key}`,

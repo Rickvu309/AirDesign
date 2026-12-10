@@ -1,3 +1,4 @@
+import { quote } from "../../tree/index.js"
 import type { Axis, Core, Work } from "./contact.js"
 import { figureFacts as f } from "./facts.js"
 import { partNouns } from "./nouns.js"
@@ -58,7 +59,7 @@ export function titleProblems(scene: Scene, title: string): readonly Found[] {
   return [
     {
       code: "figure-title-part",
-      says: `The title names ${listed(missing.map((noun) => `the ${noun}`))}, but no part or label is named for ${one ? "it" : "them"}, so the reader cannot find ${one ? "it" : "them"}. Draw ${one ? "it" : "each"} from its real parts and name one ${listed(missing.map((noun) => `"${capital(noun)}"`))}, or reword the title to name only parts the figure shows. Never give the name to a part that is something else.`,
+      says: `The title names ${listed(missing.map((noun) => `the ${noun}`))}, but no part or label is named for ${one ? "it" : "them"}, so the reader cannot find ${one ? "it" : "them"}. Draw ${one ? "it" : "each"} from its real parts and name one ${listed(missing.map((noun) => `${quote(capital(noun))}`))}, or reword the title to name only parts the figure shows. Never give the name to a part that is something else.`,
     },
   ]
 }
@@ -128,12 +129,12 @@ function hanging(scene: Scene, cores: readonly Core[], links: Links, sizes: Size
         .map((other) => ({ other, gap: Math.hypot(...gaps(rope, other)) }))
         .filter(({ gap }) => gap > touch && gap <= sizes.near)
         .toSorted((p, q) => p.gap - q.gap)[0]
-      const head = `"${load.name}" hangs from "${rope.name}", but nothing holds the top of "${rope.name}", so "${load.name}" hangs from nothing.`
+      const head = `${quote(load.name)} hangs from ${quote(rope.name)}, but nothing holds the top of ${quote(rope.name)}, so ${quote(load.name)} hangs from nothing.`
       const fix =
         near === undefined || kinds.get(rope.name) === "pipe"
-          ? ` Run "${rope.name}" up until its top meets the part that carries it, such as a sheave, a beam or a hook, or rest "${load.name}" on a part below it.`
+          ? ` Run ${quote(rope.name)} up until its top meets the part that carries it, such as a sheave, a beam or a hook, or rest ${quote(load.name)} on a part below it.`
           : (({ by, move }) =>
-              ` It stops ${by} short of "${near.other.name}". ${move}, so it meets "${near.other.name}".`)(
+              ` It stops ${by} short of ${quote(near.other.name)}. ${move}, so it meets ${quote(near.other.name)}.`)(
               closing(scene, rope, near.other, sizes),
             )
       found.push({ code: "figure-hanging", says: `${head}${fix}${inBlock}` })
@@ -194,7 +195,7 @@ function nearMisses(
       const { by, move } = closing(scene, mover, other, sizes)
       found.push({
         code: "figure-near-miss",
-        says: `"${mover.name}" stops ${by} short of "${other.name}", yet the title says they work together. ${move}, so they touch.${inBlock}`,
+        says: `${quote(mover.name)} stops ${by} short of ${quote(other.name)}, yet the title says they work together. ${move}, so they touch.${inBlock}`,
       })
     }
   })

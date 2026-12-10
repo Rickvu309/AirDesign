@@ -1,4 +1,4 @@
-import { BlockPropertyError } from "../../tree/index.js"
+import { BlockPropertyError, quote } from "../../tree/index.js"
 import { figureFacts as f } from "./facts.js"
 import { type Point, dot } from "./camera.js"
 import type { Bounds } from "./prisms.js"
@@ -269,7 +269,7 @@ function centreLine(part: Pipe, by: Triple) {
     const outOf = unit(sub(after, here))
     const angle = Math.acos(Math.max(-1, Math.min(1, dot(into, outOf))))
     if (angle > f.backTurn * radians)
-      refuse(`"${part.name}" turns back on itself at point ${String(at + 1)}: route it round with two bends`)
+      refuse(`${quote(part.name)} turns back on itself at point ${String(at + 1)}: route it round with two bends`)
     if (angle < f.level) {
       corners[out.length] = undefined
       out.push(here)
@@ -282,7 +282,7 @@ function centreLine(part: Pipe, by: Triple) {
     const radius = Math.min(part.bend, room(legIn, at > 1), room(legOut, at + 2 < points.length))
     if (radius / part.radius < f.tightest - f.slack)
       refuse(
-        `"${part.name}" has no room to bend at point ${String(at + 1)}: lengthen its legs there, lower its bend or turn it less`,
+        `${quote(part.name)} has no room to bend at point ${String(at + 1)}: lengthen its legs there, lower its bend or turn it less`,
       )
     const cut = radius * half
     const start = sub(here, scaled(into, cut))
@@ -349,7 +349,7 @@ function pipeRounds(part: Pipe, by: Triple): readonly Round[] {
     const [from, to] = [at * total - length / 2, at * total + length / 2]
     if (from < -f.slack || to > total + f.slack)
       refuse(
-        `collar ${String(index + 1)} of "${part.name}" runs past the end of the pipe: move its at inward or shorten it`,
+        `collar ${String(index + 1)} of ${quote(part.name)} runs past the end of the pipe: move its at inward or shorten it`,
       )
     const chunk = stations.findIndex(
       (station, k) =>
@@ -358,7 +358,7 @@ function pipeRounds(part: Pipe, by: Triple): readonly Round[] {
         stations[k + 1]!.s - reachOf(stations[k + 1]!) >= to - f.slack,
     )
     if (chunk < 0 || arcs[chunk] === true)
-      refuse(`collar ${String(index + 1)} of "${part.name}" sits on a bend: put it on a straight leg`)
+      refuse(`collar ${String(index + 1)} of ${quote(part.name)} sits on a bend: put it on a straight leg`)
     return { from: Math.max(0, from), to: Math.min(total, to), chunk, index }
   })
   const sorted = [...gaps].sort((x, y) => x.from - y.from)
@@ -366,7 +366,7 @@ function pipeRounds(part: Pipe, by: Triple): readonly Round[] {
     const next = sorted[at + 1]
     if (next !== undefined && next.from < gap.to - f.slack)
       refuse(
-        `collars ${String(gap.index + 1)} and ${String(next.index + 1)} of "${part.name}" overlap: move them apart`,
+        `collars ${String(gap.index + 1)} and ${String(next.index + 1)} of ${quote(part.name)} overlap: move them apart`,
       )
   })
   const across = (k: number, s: number): Station => {

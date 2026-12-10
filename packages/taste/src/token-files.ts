@@ -11,6 +11,7 @@ import {
 } from "@airdesign/doom"
 
 import { variableLayersOf } from "./variables/index.js"
+import { quote } from "./tree/index.js"
 
 export type TokenTree = { readonly [key: string]: unknown }
 type Fields = Readonly<Record<string, unknown>>
@@ -233,7 +234,7 @@ export function tokenLayerOf(tree: unknown): { readonly layer: VariableLayer; re
     }
     if (type === "dimension" && typeof extension.em === "number") return extension.em
     if (type === "dimension" && categoryOf(name)?.name === "letterSpacing")
-      return refuse(`letter spacing in px needs $extensions["${vendor}"].em`)
+      return refuse(`letter spacing in px needs $extensions[${quote(vendor)}].em`)
     if (type === "dimension") return pxOf(raw)
     if (type === "number") return numberOf(raw)
     if (type === "fontFamily") {
@@ -247,7 +248,7 @@ export function tokenLayerOf(tree: unknown): { readonly layer: VariableLayer; re
         Object.keys(strokeStyles).find((word) => strokeStyles[word] === raw) ??
         refuse("only solid, dashed and dotted lines are read")
       )
-    if (type === "shadow") return extension.effects ?? refuse(`a shadow needs $extensions["${vendor}"].effects`)
+    if (type === "shadow") return extension.effects ?? refuse(`a shadow needs $extensions[${quote(vendor)}].effects`)
     if (type === "typography") {
       const fields = fieldsOf(raw, "a typography value")
       return Object.fromEntries(

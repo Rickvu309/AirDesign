@@ -7,6 +7,7 @@ import {
   items,
   keysOf,
   counts,
+  quote,
 } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -87,13 +88,13 @@ export const framework = defineBlock({
     named.forEach((name, at) => {
       if (name === "") throw new BlockPropertyError("elements", "framework: name every element")
       if (named.indexOf(name) !== at)
-        throw new BlockPropertyError("elements", `framework: "${name}" appears twice; give each element one box`)
+        throw new BlockPropertyError("elements", `framework: ${quote(name)} appears twice; give each element one box`)
     })
     for (const element of given)
       if (pointsOf(element).length > rules.points)
         throw new BlockPropertyError(
           "elements",
-          `framework: "${element.name}" holds ${String(pointsOf(element).length)} findings; keep the ${String(rules.points)} that matter for this subject`,
+          `framework: ${quote(element.name)} holds ${String(pointsOf(element).length)} findings; keep the ${String(rules.points)} that matter for this subject`,
         )
     const columns = given.length === rules.square ? 2 : Math.min(rules.wide, given.length)
     const rows = Math.ceil(given.length / columns)

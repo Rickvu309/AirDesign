@@ -4,6 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
 import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
+import { quote } from "../../../tree/index.js"
 
 export type Host = Item<"name" | "icon" | "count", "within">
 export type Instance = Item<"name" | "host" | "type" | "technology" | "each", "icon" | "does">
@@ -41,7 +42,8 @@ export function deploymentParts(
     )
   const named = hosts.map(({ name }) => name.trim())
   const repeated = twice(named)
-  if (repeated !== undefined) refuse("hosts", `two deployment nodes are named "${repeated}"; give each its own name`)
+  if (repeated !== undefined)
+    refuse("hosts", `two deployment nodes are named ${quote(repeated)}; give each its own name`)
   const other = named.find((name) => environments.test(name))
   if (other !== undefined)
     refuse(

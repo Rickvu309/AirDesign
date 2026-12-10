@@ -1,4 +1,4 @@
-import { items, text, counts } from "../../../tree/index.js"
+import { items, text, counts, quote } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, networkRules } from "../../../families/graphs/index.js"
 import { columnFrame, originBox } from "../../../tree/index.js"
@@ -68,12 +68,13 @@ export const dependencyMap = defineBlock({
         refuse("items", "give a rank one layer name or leave it ungrouped")
       if (layer) {
         if (groups.has(layer))
-          refuse("items", `give the layer "${layer}" a name distinct from the items and other layers`)
+          refuse("items", `give the layer ${quote(layer)} a name distinct from the items and other layers`)
         groups.add(layer)
       }
       const placed = row.map((item) => {
         const { key, name, status = "" } = item
-        if (status !== "" && status !== "unresolved") refuse("items", `use "unresolved" for the status of "${name}"`)
+        if (status !== "" && status !== "unresolved")
+          refuse("items", `use "unresolved" for the status of ${quote(name)}`)
         return kit.part(
           "node",
           {

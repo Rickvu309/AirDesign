@@ -6,6 +6,7 @@ import {
   markProblems,
   placeholderProblems,
   problemRules,
+  quote,
   variablesOf,
 } from "@airdesign/taste"
 
@@ -127,13 +128,13 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
     ...(pictured ? [] : [blind.pictures]),
   ].join(" ")
   const nameOf = (id: unknown) => doom.propOf(view.nodes.get(id as doom.NodeId), "name") || undefined
-  const quoted = (id: string) => (nameOf(id) === undefined ? id : `"${nameOf(id)!}"`)
+  const quoted = (id: string) => (nameOf(id) === undefined ? id : quote(nameOf(id)!))
   const named = (said: string) =>
     sketch === undefined
       ? said
       : [...new Set(said.match(/\bn:\d+\b/g))]
           .reduce(
-            (words, id) => (nameOf(id) === undefined ? words : words.replaceAll(`${nameOf(id)!} (${id})`, id)),
+            (words, id) => (nameOf(id) === undefined ? words : words.replaceAll(`${quote(nameOf(id)!)} (${id})`, id)),
             said,
           )
           .replace(/\bn:\d+\b/g, quoted)

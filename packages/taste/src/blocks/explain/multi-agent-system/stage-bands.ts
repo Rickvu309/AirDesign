@@ -17,6 +17,7 @@ import {
 } from "../../../families/labels/index.js"
 import { keysFor, type ZonePart } from "../../../families/zones/index.js"
 import { laneArrow, type ZoneLink } from "../../../families/zones/index.js"
+import { quote } from "../../../tree/index.js"
 
 type Box = StageLayout["cards"] extends ReadonlyMap<string, infer B> ? B : never
 
@@ -56,7 +57,7 @@ export function stageBands(input: StageBandsInput, kit: Kit): Pick<StageLayout, 
   ])
   const names = new Set(parts.map(({ name }) => name.trim()))
   const clash = [above, below].find(({ name }) => names.has(name.trim())) ?? (bands.size < 2 ? above : undefined)
-  if (clash !== undefined) refuse("elements", `two parts are named "${clash.name}"; give each its own name`)
+  if (clash !== undefined) refuse("elements", `two parts are named ${quote(clash.name)}; give each its own name`)
   const stages = [...new Set(parts.map(({ layer }) => layer.trim()))]
   const stageOf = new Map(parts.map(({ name, layer }) => [name.trim(), stages.indexOf(layer.trim())]))
   const handoffs: Handoff[] = []

@@ -1,5 +1,5 @@
 import type { Item } from "../../../tree/index.js"
-import { type Child, originBox, rowFrame } from "../../../tree/index.js"
+import { type Child, originBox, rowFrame, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { cardRoom, iconBeside, labelledWords, marked } from "../../../families/labels/index.js"
 import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
@@ -66,7 +66,7 @@ export function clusterParts(
   const named = [...access, ...partitions, ...storage].map(({ name }) => name.trim())
   if (named.includes("")) refuse("partitions", "name every part")
   const repeated = twice(named)
-  if (repeated !== undefined) refuse("partitions", `two parts are named "${repeated}"; give each its own name`)
+  if (repeated !== undefined) refuse("partitions", `two parts are named ${quote(repeated)}; give each its own name`)
   return {
     parts: [
       ...partitions.map(({ name, nodes, technology, does, icon = "" }) =>

@@ -1,4 +1,4 @@
-import { drawBlock, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
+import { drawBlock, columnFrame, gridFrame, originBox, rowFrame, quote } from "../../../tree/index.js"
 import { propOf, readNodeId } from "@airdesign/doom"
 import { filled, items, keysOf, names, text, counts } from "../../../tree/index.js"
 import type { LayoutFrame, LayoutProps } from "../../../tree/index.js"
@@ -55,7 +55,7 @@ function fit({ drawn, doom }: Laid) {
     if (name.startsWith("Participant: ") && (node.children[0]?.children[0]?.text?.lines.length ?? 0) > limit.headLines)
       refuse("participants", "give each participant a familiar role name that fits on two lines")
     if (name.startsWith("Message band: ") && (node.children[0]?.text?.lines.length ?? 0) > 1)
-      refuse("messages", `shorten "${name.slice("Message band: ".length)}" to fit above its arrow`)
+      refuse("messages", `shorten ${quote(name.slice("Message band: ".length))} to fit above its arrow`)
   }
 }
 
@@ -122,8 +122,9 @@ export const sequenceDiagram = defineBlock({
       const end = actors.get(to.trim())
       const outside = from.trim() === external ? "start" : to.trim() === external ? "end" : "none"
       if (start === undefined && outside !== "start")
-        refuse("messages", `add "${from}" as a participant or use "external"`)
-      if (end === undefined && outside !== "end") refuse("messages", `add "${to}" as a participant or use "external"`)
+        refuse("messages", `add ${quote(from)} as a participant or use "external"`)
+      if (end === undefined && outside !== "end")
+        refuse("messages", `add ${quote(to)} as a participant or use "external"`)
       if (start === end) refuse("messages", "give each message two different endpoints")
       if (!filled("").accepts(label)) refuse("messages", "give each message a short label on one line")
       const mode = messageKinds.find((name) => name === kind) ?? refuse("messages", "use kind call, signal or reply")

@@ -7,6 +7,7 @@ import {
   keysOf,
   text,
   counts,
+  quote,
 } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -33,12 +34,12 @@ function checked(categories: readonly Category[]) {
   const named = categories.map(({ name }) => name.trim())
   named.forEach((name, at) => {
     if (name === "") refuse("name every category")
-    if (named.indexOf(name) !== at) refuse(`two categories are named "${name}"; give each bone its own category`)
+    if (named.indexOf(name) !== at) refuse(`two categories are named ${quote(name)}; give each bone its own category`)
   })
   for (const category of categories)
     if (causesOf(category).length > rules.causes)
       refuse(
-        `"${category.name}" holds ${String(causesOf(category).length)} causes; keep the ${String(rules.causes)} that matter most and move the rest to a note or a table under the diagram`,
+        `${quote(category.name)} holds ${String(causesOf(category).length)} causes; keep the ${String(rules.causes)} that matter most and move the rest to a note or a table under the diagram`,
       )
   return categories
 }

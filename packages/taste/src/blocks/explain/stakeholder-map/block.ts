@@ -8,6 +8,7 @@ import {
   records,
   text,
   counts,
+  quote,
 } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -71,7 +72,7 @@ export const stakeholderMap = defineBlock({
     if (topic.trim() === "") refuse("topic", "name the topic or decision the stakeholders gather around")
     const names = stakeholders.map(({ name = "" }) => name.trim())
     const twice = names.find((each, at) => names.indexOf(each) !== at)
-    if (twice !== undefined) refuse("stakeholders", `"${twice}" is named twice; name each stakeholder once`)
+    if (twice !== undefined) refuse("stakeholders", `${quote(twice)} is named twice; name each stakeholder once`)
     const groups = [...new Set(stakeholders.map(({ group = "" }) => group.trim()))]
     if (groups.length > rules.groups)
       refuse(
@@ -84,14 +85,14 @@ export const stakeholderMap = defineBlock({
     const joins = (links as readonly Link[]).map(({ from, to, says }) => {
       const start = names.indexOf(from.trim())
       const end = names.indexOf(to.trim())
-      if (start < 0) refuse("links", `"${from}" is not a stakeholder; a link joins two named stakeholders`)
-      if (end < 0) refuse("links", `"${to}" is not a stakeholder; a link joins two named stakeholders`)
-      if (says.trim() === "") refuse("links", `say what passes from "${from}" to "${to}"`)
+      if (start < 0) refuse("links", `${quote(from)} is not a stakeholder; a link joins two named stakeholders`)
+      if (end < 0) refuse("links", `${quote(to)} is not a stakeholder; a link joins two named stakeholders`)
+      if (says.trim() === "") refuse("links", `say what passes from ${quote(from)} to ${quote(to)}`)
       const step = ranks[end]! - ranks[start]!
       if (Math.abs(step) !== 1)
         refuse(
           "links",
-          `"${from}" and "${to}" are not in neighbouring groups; order the groups so linked stakeholders sit side by side`,
+          `${quote(from)} and ${quote(to)} are not in neighbouring groups; order the groups so linked stakeholders sit side by side`,
         )
       return { from: keys[start]!, to: keys[end]!, says, step, sameRow: rows[start] === rows[end] }
     })

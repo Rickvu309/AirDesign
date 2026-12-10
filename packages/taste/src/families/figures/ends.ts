@@ -1,3 +1,4 @@
+import { quote } from "../../tree/index.js"
 import type { Core, Work } from "./contact.js"
 import { marksOf } from "./faces.js"
 import { figureFacts as f } from "./facts.js"
@@ -46,7 +47,7 @@ function placeWords(host: Core, sizes: Sizes) {
 }
 
 function edgeFix(detail: Plain, shapes: readonly Shape[], region: Region, host: Core, sizes: Sizes, sized: Sized) {
-  const move = `move its at onto the top of "${host.name}", ${placeWords(host, sizes)}, with every mark inside it.`
+  const move = `move its at onto the top of ${quote(host.name)}, ${placeWords(host, sizes)}, with every mark inside it.`
   const span = Math.hypot(host.bounds[0][1] - host.bounds[0][0], host.bounds[1][1] - host.bounds[1][0])
   const centre: Flat = [detail.at[0], detail.at[1]]
   const only = `${move.charAt(0).toUpperCase()}${move.slice(1)}`
@@ -84,23 +85,23 @@ function edgeFix(detail: Plain, shapes: readonly Shape[], region: Region, host: 
 }
 
 function plainProblem(detail: Plain, host: Core, sizes: Sizes, sized: Sized, tally: Work): Found | undefined {
-  const off = (says: string): Found => ({ code: "figure-detail-off", says: `"${detail.name}" ${says}` })
+  const off = (says: string): Found => ({ code: "figure-detail-off", says: `${quote(detail.name)} ${says}` })
   if (host.disk !== undefined && host.disk !== 2)
     return off(
-      `sits on "${host.name}", a rod, which has no flat top for marks to lie on. Set its on to a box or a cylinder and its at on that part's top.`,
+      `sits on ${quote(host.name)}, a rod, which has no flat top for marks to lie on. Set its on to a box or a cylinder and its at on that part's top.`,
     )
   const region: Region = { core: [host.core[0], host.core[1]], round: host.radius }
   const top = host.bounds[2][1]
   const z = detail.at[2]
   if (Math.abs(z - top) > sizes.touch)
     return off(
-      `lies ${amount(Math.abs(z - top), sizes, "down")} ${z > top ? "above" : "below"} the top of "${host.name}", so its marks ${z > top ? "hang in the air" : "are buried inside it"}. Set the z of its at to ${amount(top, sizes, "down")}.`,
+      `lies ${amount(Math.abs(z - top), sizes, "down")} ${z > top ? "above" : "below"} the top of ${quote(host.name)}, so its marks ${z > top ? "hang in the air" : "are buried inside it"}. Set the z of its at to ${amount(top, sizes, "down")}.`,
     )
   const shapes = shapesOf(detail, sized)
   tally.work += shapes.length
   if (shapes.every((shape) => inside(shape, region, sizes.touch))) return undefined
   return off(
-    `runs past the edge of "${host.name}", so marks stop in the air. ${edgeFix(detail, shapes, region, host, sizes, sized)}`,
+    `runs past the edge of ${quote(host.name)}, so marks stop in the air. ${edgeFix(detail, shapes, region, host, sizes, sized)}`,
   )
 }
 

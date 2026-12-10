@@ -5,6 +5,7 @@ import {
   list as listOf,
   text,
   counts as itemCounts,
+  quote,
 } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, noPadding, originBox } from "../../../tree/index.js"
@@ -22,7 +23,7 @@ function itemLines(items: readonly string[], marker: ListMarker): string {
       if (deeper !== undefined)
         throw new BlockPropertyError(
           "items",
-          `list: "${deeper.trim()}" is a third level. Keep one level of sub-points under an item.`,
+          `list: ${quote(deeper.trim())} is a third level. Keep one level of sub-points under an item.`,
         )
       const top = `${marker === "number" ? `${String(at + 1)}.` : "-"} ${head.trim()}`
       return [top, ...under.map((line) => `  - ${line.replace(subPoint, "").trim()}`)].join("\n")

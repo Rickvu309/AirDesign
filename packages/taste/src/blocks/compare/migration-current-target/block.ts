@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, type Item, items, names, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, type Item, items, names, text, quote } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
@@ -61,12 +61,12 @@ export function statusOf(raw: string, field: string): readonly Status[] {
   const marks = words.map(
     (word) =>
       statuses.find((status) => status.toLowerCase() === word) ??
-      refuse(field, `"${raw}" is no change mark: use Kept, Moved, Replaced, Added or Removed`),
+      refuse(field, `${quote(raw)} is no change mark: use Kept, Moved, Replaced, Added or Removed`),
   )
   const unique = statuses.filter((status) => marks.includes(status))
   const alone = unique.find((status) => status === "Kept" || status === "Added" || status === "Removed")
   if (unique.length === 0 || (alone !== undefined && unique.length > 1))
-    refuse(field, `"${raw}" mixes marks: ${alone ?? "a part"} stands alone; only Moved and Replaced go together`)
+    refuse(field, `${quote(raw)} mixes marks: ${alone ?? "a part"} stands alone; only Moved and Replaced go together`)
   return unique
 }
 

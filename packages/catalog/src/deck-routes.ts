@@ -16,6 +16,7 @@ import {
 const editRefusals = [
   "stale",
   "person-protected",
+  "person",
   "run-fenced",
   "dead",
   "present",

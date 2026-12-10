@@ -1,4 +1,4 @@
-import { items, text, counts } from "../../../tree/index.js"
+import { items, text, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -36,7 +36,7 @@ function routes(
   named("loops", paths)
   for (const { name, steps } of paths) {
     if (steps.length < 2 || new Set(steps).size !== steps.length)
-      refuse("loops", `list two or more different variables around "${name}" without repeating the first one`)
+      refuse("loops", `list two or more different variables around ${quote(name)} without repeating the first one`)
   }
   const names = [...new Set(paths.flatMap(({ steps }) => steps))]
   if (names.length > rules.variables) refuse("loops", `use at most ${String(rules.variables)} variables`)
@@ -46,9 +46,10 @@ function routes(
   )
   const edges = joined(links, variables).map((edge) => {
     const { from, to, sign, delay } = edge
-    if (sign !== "+" && sign !== "-" && sign !== "−") refuse("links", `give "${from}" to "${to}" a sign of + or −`)
+    if (sign !== "+" && sign !== "-" && sign !== "−")
+      refuse("links", `give ${quote(from)} to ${quote(to)} a sign of + or −`)
     if (delay !== undefined && delay !== "" && delay !== "delay")
-      refuse("links", `use "delay" to mark a delay from "${from}" to "${to}"`)
+      refuse("links", `use "delay" to mark a delay from ${quote(from)} to ${quote(to)}`)
     return { ...edge, mark: [`**${sign === "-" ? "−" : sign}**`, delay].filter(Boolean).join(" ") }
   })
   const byPair = new Map(edges.map((edge) => [pair(edge.from, edge.to), edge]))
@@ -58,7 +59,7 @@ function routes(
       const to = steps[(at + 1) % steps.length]!
       return (
         byPair.get(pair(from, to)) ??
-        refuse("links", `add the signed link from "${from}" to "${to}" to close "${name}"`)
+        refuse("links", `add the signed link from ${quote(from)} to ${quote(to)} to close ${quote(name)}`)
       )
     })
     const polarity = ring.filter(({ sign }) => sign !== "+").length % 2 === 0 ? "R" : "B"

@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, type Item, items } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, type Item, items, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -38,16 +38,17 @@ function scope({ parts, zones, links }: ComponentInput, kit: Kit) {
   const container = zones[0]!.name.trim()
   if (!container) refuse("zones", `Name the container this view opens. ${neighbours}`)
   if (!zones[0]!.technology.trim())
-    refuse("zones", `Name the technology of "${container}" or write "Technology undecided".`)
+    refuse("zones", `Name the technology of ${quote(container)} or write "Technology undecided".`)
   const inside = parts.filter(({ layer }) => layer.trim() === container)
   const many = kit.number("{sizing.componentView.across.many}")
   const most = many * 2
   if (inside.length < 2 || inside.length > most)
-    refuse("elements", `Put 2 to ${String(most)} components in "${container}". ${split}`)
+    refuse("elements", `Put 2 to ${String(most)} components in ${quote(container)}. ${split}`)
   for (const part of inside) {
     const { name, technology } = part
-    if (!isComponent(part)) refuse("elements", `"${name}" must be a component, such as "Component". ${neighbours}`)
-    if (!technology.trim()) refuse("elements", `Name the technology for "${name}" or write "Technology undecided".`)
+    if (!isComponent(part)) refuse("elements", `${quote(name)} must be a component, such as "Component". ${neighbours}`)
+    if (!technology.trim())
+      refuse("elements", `Name the technology for ${quote(name)} or write "Technology undecided".`)
   }
   const kept = new Set(inside.map(({ name }) => name.trim()))
   const outside = parts.filter(({ layer }) => layer.trim() !== container)
@@ -60,17 +61,20 @@ function scope({ parts, zones, links }: ComponentInput, kit: Kit) {
   const crossing = links.filter(({ from, to }) => inner(from) !== inner(to))
   for (const { from, to } of links)
     if (outsiders.has(from.trim()) && outsiders.has(to.trim()))
-      refuse("links", `Draw only calls that touch a component of "${container}". Leave "${from} to ${to}" out.`)
+      refuse(
+        "links",
+        `Draw only calls that touch a component of ${quote(container)}. Leave ${quote(`${from} to ${to}`)} out.`,
+      )
   for (const { name } of outside)
     if (!crossing.some(({ from, to }) => from.trim() === name.trim() || to.trim() === name.trim()))
-      refuse("links", `Link "${name}" directly to a component of "${container}". ${neighbours}`)
+      refuse("links", `Link ${quote(name)} directly to a component of ${quote(container)}. ${neighbours}`)
   const byName = new Map(inside.map((part) => [part.name.trim(), part]))
   const contract = (call: ZoneLink, end: "from" | "to", field: "provides" | "requires") => {
     const part = byName.get(call[end].trim())
     if (part !== undefined && !part[field]?.trim())
       refuse(
         "elements",
-        `Name the interface "${part.name}" ${field === "provides" ? "provides" : "requires"} in ${field} for the call "${call.from} to ${call.to}".`,
+        `Name the interface ${quote(part.name)} ${field === "provides" ? "provides" : "requires"} in ${field} for the call ${quote(`${call.from} to ${call.to}`)}.`,
       )
   }
   for (const call of crossing) {

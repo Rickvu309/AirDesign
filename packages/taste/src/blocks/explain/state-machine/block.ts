@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items, type Item } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, type Item, quote } from "../../../tree/index.js"
 import type { Child, LayoutFrame, Place } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -31,7 +31,7 @@ function checkedStates(states: readonly State[]): readonly State[] {
     const label = name.trim()
     if (!filled("").accepts(key) || !filled("").accepts(label))
       refuse("states", "give each state a stable ID and a name on one input line.")
-    if (found.has(key)) refuse("states", `give each state a unique ID. "${key}" is already used or reserved.`)
+    if (found.has(key)) refuse("states", `give each state a unique ID. ${quote(key)} is already used or reserved.`)
     found.add(key)
     return { id: key, name: label }
   })
@@ -54,8 +54,8 @@ function checkedEdges(transitions: readonly Transition[], states: readonly State
         "transitions",
         "a final marker has no outgoing transition and an initial marker has no incoming transition.",
       )
-    if (source !== initial && !ids.has(source)) refuse("transitions", `add a state with ID "${source}".`)
-    if (target !== final && !ids.has(target)) refuse("transitions", `add a state with ID "${target}".`)
+    if (source !== initial && !ids.has(source)) refuse("transitions", `add a state with ID ${quote(source)}.`)
+    if (target !== final && !ids.has(target)) refuse("transitions", `add a state with ID ${quote(target)}.`)
     if (source === initial && (target === final || trigger !== "" || condition !== "" || action !== ""))
       refuse("transitions", "connect the initial marker to an ordinary state with an unlabelled edge.")
     hasSyntax ||= trigger !== "" && condition !== "" && action !== ""
@@ -77,7 +77,7 @@ function checkedEdges(transitions: readonly Transition[], states: readonly State
   for (const source of reached) for (const edge of edges) if (edge.from === source) reached.add(edge.to)
   const unreachable = states.find(({ id }) => !reached.has(id))
   if (unreachable !== undefined)
-    refuse("transitions", `connect "${unreachable.id}" to the lifecycle from the initial marker.`)
+    refuse("transitions", `connect ${quote(unreachable.id)} to the lifecycle from the initial marker.`)
   return edges
 }
 

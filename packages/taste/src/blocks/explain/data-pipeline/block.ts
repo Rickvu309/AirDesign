@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, filled, items } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, filled, items, quote } from "../../../tree/index.js"
 import { type LayoutFrame, noPadding } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { linkKey } from "../../../families/labels/index.js"
@@ -103,7 +103,7 @@ function split(elements: readonly ZonePart[]) {
   return (field: string, note: string): never =>
     refuse(
       field,
-      `${note}. To fit it, split it by stage (after "${String(middle)}", repeating the datasets that cross the cut) or by dataset family, one drawing each`,
+      `${note}. To fit it, split it by stage (after ${quote(String(middle))}, repeating the datasets that cross the cut) or by dataset family, one drawing each`,
     )
 }
 

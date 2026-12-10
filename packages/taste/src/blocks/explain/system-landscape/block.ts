@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
 import type { Item } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -75,13 +75,13 @@ function scope({ zones, elements, links }: Input, form: RowsForm) {
     const domain = zones.find((zone) => zone.name.trim() === layer.trim())?.name.trim()
     if (domain !== undefined) {
       if (!isSystem(type))
-        refuse("elements", `Show "${name}" as a whole software system. Open its containers with container-view.`)
+        refuse("elements", `Show ${quote(name)} as a whole software system. Open its containers with container-view.`)
       domainOf.set(name.trim(), domain)
     } else if (!isPerson(type) && !isSystem(type))
-      refuse("elements", `Give "${name}" the type Person or Software System, or put it in a domain.`)
+      refuse("elements", `Give ${quote(name)} the type Person or Software System, or put it in a domain.`)
   }
   for (const { from, to, says } of links)
-    if (!says?.trim()) refuse("links", `Say what crosses from "${from}" to "${to}" in says.`)
+    if (!says?.trim()) refuse("links", `Say what crosses from ${quote(from)} to ${quote(to)} in says.`)
   const crossing = links.some(({ from, to }) => {
     const one = domainOf.get(from.trim())
     const two = domainOf.get(to.trim())
@@ -91,7 +91,7 @@ function scope({ zones, elements, links }: Input, form: RowsForm) {
   const systems = [...domainOf.keys()]
   const hub = systems.find((name) => links.every(({ from, to }) => from.trim() === name || to.trim() === name))
   if (systems.length > 2 && links.length > 2 && hub !== undefined)
-    refuse("links", `"${hub}" joins every flow, so it is a focal system. ${neighbours}`)
+    refuse("links", `${quote(hub)} joins every flow, so it is a focal system. ${neighbours}`)
   const limits = form === "poster" ? poster : slide
   const domains = limits.domains
   if (!fits({ size: "auto", estate: "", finding: "", zones, elements, links }, limits)) {
@@ -171,7 +171,7 @@ export const systemLandscape = defineBlock({
   checkLines: true,
   layout: "graph",
   purpose: "Show an estate's business domains, the systems each owns and the flows between them.",
-  guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; a blank owner reads "${unowned}". Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
+  guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; a blank owner reads ${quote(unowned)}. Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
@@ -246,7 +246,7 @@ export const systemLandscape = defineBlock({
       ],
       { min: 2, max: poster.domains * poster.perDomain + poster.outside, deferMax: true },
       ["type", "owner", "icon"],
-      `Use a domain name as each system's layer. Leave layer empty for a Person or an outside system. A blank owner reads "${unowned}".`,
+      `Use a domain name as each system's layer. Leave layer empty for a Person or an outside system. A blank owner reads ${quote(unowned)}.`,
     ),
     links: items(
       ["from", "to", "says", "over"],

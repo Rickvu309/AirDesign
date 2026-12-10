@@ -1,4 +1,14 @@
-import { BlockPropertyError, fixedFacts, names, niceTickStep, row, rows, text, keysOf } from "../../../tree/index.js"
+import {
+  BlockPropertyError,
+  fixedFacts,
+  names,
+  niceTickStep,
+  row,
+  rows,
+  text,
+  keysOf,
+  quote,
+} from "../../../tree/index.js"
 import {
   changeBracket,
   changeMeaning,
@@ -104,7 +114,7 @@ export const waterfall = defineBlock({
           if (Math.abs(value! - level) > unit + Number.EPSILON * Math.abs(level))
             throw new BlockPropertyError(
               "steps",
-              `waterfall: the subtotal "${name}" is ${shown(value!, digits, "")} but the steps before it add up to ${shown(level, digits, "")}`,
+              `waterfall: the subtotal ${quote(name)} is ${shown(value!, digits, "")} but the steps before it add up to ${shown(level, digits, "")}`,
             )
           level = value!
           return { name, from: 0, to: level, value: level, tone: "total" }

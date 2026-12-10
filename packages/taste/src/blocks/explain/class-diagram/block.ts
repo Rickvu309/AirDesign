@@ -1,4 +1,4 @@
-import { counts, filled, items, text } from "../../../tree/index.js"
+import { counts, filled, items, text, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { ends, tips } from "../../../parts/index.js"
@@ -260,17 +260,17 @@ export const classDiagram = defineBlock({
     const nodes = named(
       "classifiers",
       classifiers.map(({ name, kind = "class", attributes = "", operations = "" }, at) => {
-        if (kind !== "class" && kind !== "interface") refuse("classifiers", `use class or interface for "${name}"`)
+        if (kind !== "class" && kind !== "interface") refuse("classifiers", `use class or interface for ${quote(name)}`)
         const fields = members(attributes)
         const signatures = members(operations)
         if (signatures.some((operation) => !hasSignature(operation)))
           refuse(
             "classifiers",
-            `give "${name}" operation signatures with visibility, such as +find(id: AccountId): Account. ${alternative}`,
+            `give ${quote(name)} operation signatures with visibility, such as +find(id: AccountId): Account. ${alternative}`,
           )
         const methods = signatures.flatMap((operation) => operationLines(kit, operation, inner))
         if (fields.length + methods.length > limit)
-          refuse("classifiers", `give "${name}" at most ${String(limit)} member lines including continuations`)
+          refuse("classifiers", `give ${quote(name)} at most ${String(limit)} member lines including continuations`)
         const col = at % columns
         const row = Math.floor(at / columns)
         const keyword = kind === "interface"
@@ -309,9 +309,9 @@ export const classDiagram = defineBlock({
       const dx = b.col - a.col
       const dy = b.row - a.row
       if (Math.abs(dx) + Math.abs(dy) !== 1)
-        refuse("links", `put "${from}" and "${to}" next to each other within a row or column`)
+        refuse("links", `put ${quote(from)} and ${quote(to)} next to each other within a row or column`)
       const pair = [from, to].sort().join("\n")
-      if (pairs.has(pair)) refuse("links", `show one relationship between "${from}" and "${to}"`)
+      if (pairs.has(pair)) refuse("links", `show one relationship between ${quote(from)} and ${quote(to)}`)
       pairs.add(pair)
       const direction: Direction = dx > 0 ? "right" : dx < 0 ? "left" : dy > 0 ? "down" : "up"
       const end = `Classifier: ${b.key}`

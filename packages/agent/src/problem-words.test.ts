@@ -44,12 +44,12 @@ describe("the agent words each problem Doom measures", () => {
     [
       "a frame too short for the words it holds",
       { code: "overflow", node: figures, need: 449, room: 420 },
-      `Figures (${figures}): the words it holds need 449 px of height and it has 420, so they spill out; give it 29 px more height or cut words.`,
+      `"Figures" (${figures}): the words it holds need 449 px of height and it has 420, so they spill out; give it 29 px more height or cut words.`,
     ],
     [
       "a row too narrow for its words",
       { code: "overflow", node: figures, need: 176, room: 150, side: "w" },
-      `Figures (${figures}): the words it holds need 176 px of width and it has 150, so they spill out; give it 26 px more width or cut words.`,
+      `"Figures" (${figures}): the words it holds need 176 px of width and it has 150, so they spill out; give it 26 px more width or cut words.`,
     ],
     [
       "a label cut on its width",
@@ -74,27 +74,27 @@ describe("the agent words each problem Doom measures", () => {
     [
       "a line across named words",
       { code: "line-crosses-text", node: region, with: rule },
-      `Move Note rule (${rule}) so it no longer crosses Region (${region}).`,
+      `Move "Note rule" (${rule}) so it no longer crosses "Region" (${region}).`,
     ],
     [
       "a line across an unnamed layer",
       { code: "line-crosses-text", node: id, with: rule },
-      `Move Note rule (${rule}) so it no longer crosses t:6.`,
+      `Move "Note rule" (${rule}) so it no longer crosses t:6.`,
     ],
     [
       "an arrowhead across its own label",
       { code: "line-crosses-text", node: rule, with: rule },
-      `The arrowhead on Note rule (${rule}) crowds its own label. Move the label along the line or shorten it.`,
+      `The arrowhead on "Note rule" (${rule}) crowds its own label. Move the label along the line or shorten it.`,
     ],
     [
       "a branch bar crowds its own label",
       { code: "line-crosses-text", node: rule, with: rule, part: "bar" },
-      `A segment of Note rule (${rule}) crowds its own label. Move the label along the line.`,
+      `A segment of "Note rule" (${rule}) crowds its own label. Move the label along the line.`,
     ],
     [
       "a thin rule through words",
       { code: "rule-crosses-text", node: region, with: rule },
-      `Region (${region}): the thin rule Note rule (${rule}) runs through its words; move the rule or the words so the rule passes beside them.`,
+      `"Region" (${region}): the thin rule "Note rule" (${rule}) runs through its words; move the rule or the words so the rule passes beside them.`,
     ],
     [
       "faint words",
@@ -149,7 +149,7 @@ describe("the agent words each problem Doom measures", () => {
     [
       "a font off the theme",
       { code: "off-font", node: id, font: "Comic Neue", to: ["Inter", "Lora"] },
-      "t:6: Comic Neue is not the deck's heading or body font (Inter, Lora).",
+      `t:6: "Comic Neue" is not the deck's heading or body font ("Inter", "Lora").`,
     ],
   ])("says what to fix for %s", (_, problem, words) => {
     expect(problemNote(fold, problem)).toBe(words)

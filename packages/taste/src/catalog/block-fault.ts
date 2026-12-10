@@ -3,7 +3,7 @@ import { type NodeId, propOf, type Resolved, slideLayoutChecked, type Theme } fr
 import type { Laid } from "../families/kit/index.js"
 import { lineProblems } from "../line-problems.js"
 import { problemRules } from "../problem-rules.js"
-import { fixedFacts, spendBuild, stepsLeft } from "../tree/index.js"
+import { fixedFacts, quote, spendBuild, stepsLeft } from "../tree/index.js"
 import { limitOf } from "./block-room.js"
 import { fitMeasure, fitServes } from "../variables/index.js"
 import { causedByContent, problemWords, px } from "./problem-words.js"
@@ -62,6 +62,6 @@ export function faultIn(
   if (first !== undefined) return problemWords(fold, first)
   const touched = labelsApart === undefined ? undefined : touching(drawn, labelsApart)
   if (touched === undefined) return undefined
-  const name = (id: string) => `"${propOf(fold.nodes.get(id as NodeId), "name") ?? "a label"}"`
+  const name = (id: string) => quote(propOf(fold.nodes.get(id as NodeId), "name") ?? "a label")
   return `${name(touched[0])} touches ${name(touched[1])}`
 }

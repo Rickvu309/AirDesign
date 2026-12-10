@@ -1,4 +1,4 @@
-import { BlockPropertyError, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Answer, answers } from "../../../tree-props.js"
 import { type Child, type LayoutFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -19,17 +19,20 @@ function placed(question: string, first: readonly Answer[]): readonly Placed[] {
   const all: Placed[] = []
   const split = (asked: string, given: readonly Answer[], at: number) => {
     if (given.length < 2 || given.length > rules.split)
-      refuse(`"${asked}" has ${String(given.length)} answers; a question takes 2 to ${String(rules.split)}`)
+      refuse(`${quote(asked)} has ${String(given.length)} answers; a question takes 2 to ${String(rules.split)}`)
     const said = given.map(({ answer }) => answer.trim())
-    if (said.some((each) => each === "")) refuse(`label every answer to "${asked}", such as Yes or No`)
+    if (said.some((each) => each === "")) refuse(`label every answer to ${quote(asked)}, such as Yes or No`)
     const twice = said.find((each, k) => said.indexOf(each) !== k)
-    if (twice !== undefined) refuse(`"${asked}" has the answer "${twice}" twice; give each branch its own answer`)
+    if (twice !== undefined)
+      refuse(`${quote(asked)} has the answer ${quote(twice)} twice; give each branch its own answer`)
     const depth = all[at]!.depth + 1
     for (const { answer, question: next = "", answers: more, outcome = "" } of given) {
       if (next.trim() !== "" && outcome.trim() !== "")
-        refuse(`the answer "${answer}" to "${asked}" asks a question and ends in an outcome; give it one of them`)
+        refuse(
+          `the answer ${quote(answer)} to ${quote(asked)} asks a question and ends in an outcome; give it one of them`,
+        )
       if (next.trim() === "" && more !== undefined)
-        refuse(`the answer "${answer}" to "${asked}" has answers but no question; say what it asks`)
+        refuse(`the answer ${quote(answer)} to ${quote(asked)} has answers but no question; say what it asks`)
       if (next.trim() === "") {
         all.push({ kind: "outcome", said: outcome.trim() === "" ? undecided : outcome, depth, parent: at, answer })
         continue

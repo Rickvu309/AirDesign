@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, items, names, quote, text } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
@@ -132,7 +132,7 @@ function network(
   if (!/\b(?:via|next hop)\b/i.test(route) || !route.includes(control!) || !named)
     refuse(
       "route",
-      `say the route policy for the path, naming the destination and the next hop, such as "${range ?? destination} via ${control!}"`,
+      `say the route policy for the path, naming the destination and the next hop, such as ${quote(`${range ?? destination} via ${control!}`)}`,
     )
   return { hub, spokes, source: spokeOf.get(source!)! }
 }

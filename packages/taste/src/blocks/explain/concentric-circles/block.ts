@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -86,7 +86,7 @@ export const concentricCircles = defineBlock({
     const named = rings.map(({ name }: Ring) => name.trim())
     named.forEach((name, at) => {
       if (name === "") refuse("rings", "name every ring")
-      if (named.indexOf(name) !== at) refuse("rings", `two rings are named "${name}"; name each ring once`)
+      if (named.indexOf(name) !== at) refuse("rings", `two rings are named ${quote(name)}; name each ring once`)
     })
     const lit = focus.trim()
     if (lit !== "" && !named.includes(lit))

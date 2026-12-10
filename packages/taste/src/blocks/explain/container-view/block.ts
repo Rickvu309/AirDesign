@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -43,13 +43,13 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
     refuse("links", `Use up to ${String(form === "poster" ? poster.links : limits.links)} links. ${split}`)
   if (inside.length < 2 || inside.length > most) {
     const larger = form === "poster" ? "" : " Use size poster for up to nine."
-    refuse("elements", `Put 2 to ${String(most)} containers in "${system}".${larger} ${neighbours} ${split}`)
+    refuse("elements", `Put 2 to ${String(most)} containers in ${quote(system)}.${larger} ${neighbours} ${split}`)
   }
   for (const { name, type, technology } of inside) {
     if (/\bcomponents?\b|^person$/iu.test(type.trim()))
-      refuse("elements", `"${name}" must be a running application or data store. ${neighbours}`)
+      refuse("elements", `${quote(name)} must be a running application or data store. ${neighbours}`)
     if (!technology.trim())
-      refuse("elements", `Name the technology for "${name}" or write "Technology undecided". ${neighbours}`)
+      refuse("elements", `Name the technology for ${quote(name)} or write "Technology undecided". ${neighbours}`)
   }
   const names = new Set(inside.map(({ name }) => name.trim()))
   const outside = parts.filter(({ layer }) => layer.trim() !== system)
@@ -64,7 +64,7 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
           (from.trim() === key && names.has(to.trim())) || (to.trim() === key && names.has(from.trim())),
       )
     )
-      refuse("links", `Link "${name}" directly to a container. ${neighbours}`)
+      refuse("links", `Link ${quote(name)} directly to a container. ${neighbours}`)
   }
   const people = outside.filter(({ type }) => type.trim().toLowerCase() === "person").length
   const compact = form === "slide" && inside.length === limits.denseContainers && people >= 2 && outside.length > people

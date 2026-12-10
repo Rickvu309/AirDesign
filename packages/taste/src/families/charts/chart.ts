@@ -1,4 +1,13 @@
-import { BlockPropertyError, choice, type Emphasis, focusIn, type Row, keysOf, counts } from "../../tree/index.js"
+import {
+  BlockPropertyError,
+  choice,
+  type Emphasis,
+  focusIn,
+  type Row,
+  keysOf,
+  counts,
+  quote,
+} from "../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding } from "../../tree/index.js"
 import { decimalPlaces, fixedFacts } from "../../tree/index.js"
 import type { Ticks } from "../../tree/index.js"
@@ -290,7 +299,7 @@ function changeText({ block, words, from, to, intervals, suffix }: Change): stri
   const refused = () =>
     new BlockPropertyError(
       "change",
-      `${block}: change says "${said}" but the data run from ${figure(from, suffix)} to ${figure(to, suffix)}: ${[total, ...(rate !== undefined ? [rate] : yearlyBefore.test(said) ? [noRate] : [])].join(", ")}; give one of those, words alone, or ""`,
+      `${block}: change says ${quote(said)} but the data run from ${figure(from, suffix)} to ${figure(to, suffix)}: ${[total, ...(rate !== undefined ? [rate] : yearlyBefore.test(said) ? [noRate] : [])].join(", ")}; give one of those, words alone, or ""`,
     )
   const claims = [...said.matchAll(claimedFigures)].filter(
     ([, given, currency, , unit]) => given !== "" || currency !== "" || unit !== undefined,

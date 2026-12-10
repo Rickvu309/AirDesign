@@ -1,3 +1,4 @@
+import { quote } from "../../tree/index.js"
 import { figureFacts as f } from "./facts.js"
 import { type Flat, type Point, type View, dot, project, toward, viewOf } from "./camera.js"
 import type { Camera } from "./camera.js"
@@ -44,7 +45,7 @@ export function readArrow(
   if (host === undefined || "on" in host)
     return fail(
       "parts",
-      `${label} sits on "${String(raw.on)}", but no part has that name: on names the part that moves`,
+      `${label} sits on ${quote(String(raw.on))}, but no part has that name: on names the part that moves`,
     )
   const piped = host.kind === "pipe" && motion === "move"
   const ways: readonly string[] = piped ? pipeWays : axisWays
@@ -52,10 +53,10 @@ export function readArrow(
   if (typeof value !== "string" || !ways.includes(value))
     return fail(
       "parts",
-      `${label} ${motion} is ${listed(ways.map((each) => `"${each}"`))}${piped ? ", along the pipe's points" : ": the axis it moves along or turns round, + or - for one way, no sign for both"}`,
+      `${label} ${motion} is ${listed(ways.map((each) => `${quote(each)}`))}${piped ? ", along the pipe's points" : ": the axis it moves along or turns round, + or - for one way, no sign for both"}`,
     )
   if (raw.group !== undefined && raw.group !== host.group)
-    return fail("parts", `${label} moves with "${host.name}": leave its group out`)
+    return fail("parts", `${label} moves with ${quote(host.name)}: leave its group out`)
   return {
     name: read.name,
     kind: "arrow",
@@ -242,8 +243,8 @@ export function arrowProblems(
         code: "figure-arrow-unseen",
         says:
           motion === "turn"
-            ? `"${name}" turns round the ${axis} axis, which lies across the view, so its arc is seen edge-on.${fix}`
-            : `"${name}" points along ${axis}, straight at the reader, so it shows as a dot.${fix}`,
+            ? `${quote(name)} turns round the ${axis} axis, which lies across the view, so its arc is seen edge-on.${fix}`
+            : `${quote(name)} points along ${axis}, straight at the reader, so it shows as a dot.${fix}`,
       },
     ]
   })
@@ -275,7 +276,7 @@ export function flowProblems(scene: Scene): readonly { code: string; says: strin
     return [
       {
         code: "figure-arrow-backward",
-        says: `"${name}" is named for flow ${isIn ? "into" : "out of"} the machine, but it runs ${isIn ? "away from" : "toward"} it along "${on}": forward runs from a pipe's first point to its last. Set its move to "${flip}" with update({ target: figure, props: { parts } }).`,
+        says: `${quote(name)} is named for flow ${isIn ? "into" : "out of"} the machine, but it runs ${isIn ? "away from" : "toward"} it along ${quote(on)}: forward runs from a pipe's first point to its last. Set its move to ${quote(flip)} with update({ target: figure, props: { parts } }).`,
       },
     ]
   })

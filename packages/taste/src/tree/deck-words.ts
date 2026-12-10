@@ -1,0 +1,21 @@
+export const quotedChars = 100
+
+const unseen = String.raw`\p{Cf}\u{FE00}-\u{FE0F}\u{E0100}-\u{E01EF}`
+const dropped = new RegExp(`[${unseen}]`, "gu")
+const breaks = /[\p{Cc}\p{Zl}\p{Zp}\s]+/gu
+const shownAsCode = new RegExp(String.raw`[${unseen}\p{Zl}\p{Zp}]`, "gu")
+
+const escaped = (mark: string) =>
+  mark
+    .split("")
+    .map((unit) => `\\u${unit.charCodeAt(0).toString(16).padStart(4, "0")}`)
+    .join("")
+
+export function quote(words: string): string {
+  const flat = words.replace(dropped, "").replace(breaks, " ").trim()
+  const marks = [...flat]
+  const kept = marks.length <= quotedChars ? flat : `${marks.slice(0, quotedChars).join("").trimEnd()}…`
+  return JSON.stringify(kept)
+}
+
+export const verbatim = (words: string): string => JSON.stringify(words).replace(shownAsCode, escaped)

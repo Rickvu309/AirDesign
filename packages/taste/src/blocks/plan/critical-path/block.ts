@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, type Item, items, reference, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, filled, type Item, items, reference, text, counts, quote } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
@@ -22,7 +22,7 @@ function schedule(given: readonly Task[]) {
     const id = task.id.trim()
     const name = task.name.trim()
     if (id === "" || id.length > rules.idLength || /[\s,]/u.test(id) || tasks.has(id))
-      refuse("tasks", `Give every task a unique short identifier, such as A or B2. Check "${id}".`)
+      refuse("tasks", `Give every task a unique short identifier, such as A or B2. Check ${quote(id)}.`)
     if (name === "") refuse("tasks", `Give task ${id} a short action name.`)
     const duration = task.days?.trim() ?? ""
     const days = Number(duration)

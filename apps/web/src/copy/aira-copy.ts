@@ -68,6 +68,7 @@ const unsaved = "AirDesign couldn't save this change. Try again."
 export const airaRefusalWords: Readonly<Record<EditRefusal | "unreached", string>> = {
   stale: "You or another agent changed the deck after Aira read it.",
   "person-protected": "You edited that layer while Aira was working, so Aira left it as you made it.",
+  person: "Only you can let more people see a deck. Use Share in the editor.",
   "run-fenced": "Another request is holding that layer.",
   limit: "The deck is at its size limit, or the text is too long.",
   dead: "That layer is no longer in the deck.",

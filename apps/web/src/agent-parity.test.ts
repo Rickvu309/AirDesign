@@ -148,6 +148,18 @@ describe("every capability a person has names its agent word, or says why it is 
     expect(said).toEqual([])
   })
 
+  it("keeps every way of letting more people see a deck with the person, and says why", () => {
+    expect(
+      entries.flatMap(([key, entry]) => (key.startsWith("share:") && !("personOnly" in entry) ? [key] : [])),
+    ).toEqual([])
+    expect(entries.filter(([key]) => key.startsWith("share:")).map(([key]) => key)).toEqual([
+      "share:invite",
+      "share:link-everyone",
+      "share:present-link",
+      "share:template-visibility",
+    ])
+  })
+
   it("lists the capabilities owed to agents, and no others", () => {
     expect(entries.flatMap(([key, entry]) => ("owed" in entry ? [key] : []))).toEqual(owedToAgent)
   })

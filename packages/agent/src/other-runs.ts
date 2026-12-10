@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { quote } from "@airdesign/taste"
 
 import { told, type Answer } from "./answer.js"
 
@@ -13,7 +14,7 @@ const shownName = (name: string): string =>
 type OtherRun = { readonly agent: string; readonly wrote: number; readonly slide?: doom.NodeId }
 
 function sentence(each: OtherRun): string {
-  const who = each.agent === "" ? "Another agent" : `The agent named ${JSON.stringify(each.agent)}`
+  const who = each.agent === "" ? "Another agent" : `The agent named ${quote(each.agent)}`
   const where = each.slide === undefined ? "" : ` on slide ${each.slide}`
   return `${who} has a run open on this deck, last writing${where} at rev ${String(each.wrote)}.`
 }

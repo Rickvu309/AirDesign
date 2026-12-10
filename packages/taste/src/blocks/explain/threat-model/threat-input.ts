@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts } from "../../../tree/index.js"
+import { BlockPropertyError, counts, quote } from "../../../tree/index.js"
 import { dfdRoles, type DfdLink, type DfdPart } from "../../../families/flows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -109,13 +109,13 @@ export function partsOf(elements: readonly Element[], zones: readonly string[]) 
   for (const { name: raw, type: given, zone: rawZone, number: rawNumber } of elements) {
     const name = raw.trim()
     const type = dfdRoles.find((role) => role === given.trim())
-    if (type === undefined) refuse("elements", `set the type of "${name}" to entity, process or store`)
+    if (type === undefined) refuse("elements", `set the type of ${quote(name)} to entity, process or store`)
     if (name === "" || parts.has(name)) refuse("elements", "give every element a unique name")
     const zone = zones.indexOf(rawZone.trim())
-    if (zone < 0) refuse("elements", `put "${name}" in one of the zones: ${zones.join(", ")}`)
+    if (zone < 0) refuse("elements", `put ${quote(name)} in one of the zones: ${zones.join(", ")}`)
     const number = rawNumber?.trim() ?? ""
-    if (type === "process" && number === "") refuse("elements", `number the process "${name}", such as 1.0`)
-    if (type !== "process" && number !== "") refuse("elements", `give a number only to a process, not "${name}"`)
+    if (type === "process" && number === "") refuse("elements", `number the process ${quote(name)}, such as 1.0`)
+    if (type !== "process" && number !== "") refuse("elements", `give a number only to a process, not ${quote(name)}`)
     parts.set(name, { name, type, zone, ...(number === "" ? {} : { number }) })
   }
   const all = [...parts.values()]
@@ -134,16 +134,16 @@ export function linksOf(raw: readonly Link[], parts: ReadonlyMap<string, Part>) 
     const a = parts.get(from)
     const b = parts.get(to)
     if (a === undefined || b === undefined || from === to)
-      return refuse("links", `join two different named elements on "${from} → ${to}"`)
-    if (says === "") refuse("links", `name the data in says on "${from} → ${to}"`)
-    if (a.type !== "process" && b.type !== "process") refuse("links", `route "${says}" through a process`)
-    if (Math.abs(a.zone - b.zone) > 1) refuse("links", `"${says}" may cross only one trust boundary`)
-    if (seen.has(says)) refuse("links", `name each flow apart; "${says}" appears twice`)
+      return refuse("links", `join two different named elements on ${quote(`${from} → ${to}`)}`)
+    if (says === "") refuse("links", `name the data in says on ${quote(`${from} → ${to}`)}`)
+    if (a.type !== "process" && b.type !== "process") refuse("links", `route ${quote(says)} through a process`)
+    if (Math.abs(a.zone - b.zone) > 1) refuse("links", `${quote(says)} may cross only one trust boundary`)
+    if (seen.has(says)) refuse("links", `name each flow apart; ${quote(says)} appears twice`)
     seen.add(says)
     return { from, to, says }
   })
   const used = new Set(links.flatMap(({ from, to }) => [from, to]))
-  for (const name of parts.keys()) if (!used.has(name)) refuse("links", `connect "${name}" with a named flow`)
+  for (const name of parts.keys()) if (!used.has(name)) refuse("links", `connect ${quote(name)} with a named flow`)
   return links
 }
 
@@ -153,7 +153,7 @@ function targetOf(on: string, parts: ReadonlyMap<string, Part>, links: readonly 
   if (link !== undefined)
     return { kind: "flow", link, crossing: parts.get(link.from)!.zone !== parts.get(link.to)!.zone }
   if (parts.has(name)) return { kind: "element", name }
-  return refuse("threats", `pin "${on}" to an element name or a flow's says`)
+  return refuse("threats", `pin ${quote(on)} to an element name or a flow's says`)
 }
 
 export function threatsOf(raw: readonly Threat[], parts: ReadonlyMap<string, Part>, links: readonly DfdLink[]) {

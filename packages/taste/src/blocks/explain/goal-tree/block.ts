@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, choice, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type SubGoal, goalJoins, subgoals } from "../../../tree-props.js"
 import { type Child, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -21,10 +21,12 @@ function placed(root: SubGoal): readonly Placed[] {
     const kids = goal.subgoals ?? []
     if (kids.length === 1)
       refuse(
-        `"${goal.goal}" has one sub-goal, which only restates it; split it into 2 to ${String(rules.split)} or show it as a KPI with its target`,
+        `${quote(goal.goal)} has one sub-goal, which only restates it; split it into 2 to ${String(rules.split)} or show it as a KPI with its target`,
       )
     if (kids.length > rules.split)
-      refuse(`"${goal.goal}" splits into ${String(kids.length)}; a goal takes 2 to ${String(rules.split)} sub-goals`)
+      refuse(
+        `${quote(goal.goal)} splits into ${String(kids.length)}; a goal takes 2 to ${String(rules.split)} sub-goals`,
+      )
     all.push({ goal, depth, ...(parent === undefined ? {} : { parent }) })
     const at = all.length - 1
     for (const kid of kids) walk(kid, depth + 1, at)
@@ -32,7 +34,7 @@ function placed(root: SubGoal): readonly Placed[] {
   walk(root, 0, undefined)
   const said = all.map(({ goal }) => goal.goal.trim())
   const twice = said.find((each, at) => said.indexOf(each) !== at)
-  if (twice !== undefined) refuse(`"${twice}" appears twice; each goal in the tree names a different change`)
+  if (twice !== undefined) refuse(`${quote(twice)} appears twice; each goal in the tree names a different change`)
   return all
 }
 
