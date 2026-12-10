@@ -160,7 +160,10 @@ same(
     [at("b.ts", 2, "Survived", "a <= b"), at("a.ts", 4, "NoCoverage", "n >= 0"), at("a.ts", 4, "Killed", "true")],
     (file) => source[file],
   ),
-  ["survived a.ts:4  n > 0 -> n >= 0  (no test runs this line)", "survived b.ts:2  a < b -> a <= b"],
+  [
+    "survived a.ts:4  n > 0 -> n >= 0  (no test in its own package runs this line; tests in other packages are not counted)",
+    "survived b.ts:2  a < b -> a <= b",
+  ],
 )
 
 same(

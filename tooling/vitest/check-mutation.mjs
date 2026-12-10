@@ -131,13 +131,16 @@ export const plantedLines = (mutants, read) => {
     .slice(0, listedSurvivors)
     .map(
       (mutant) =>
-        `survived ${mutant.fileName}:${mutant.location.start.line}  ${original(mutant)} -> ${oneLine(mutant.replacement ?? "")}${mutant.status === "NoCoverage" ? "  (no test runs this line)" : ""}`,
+        `survived ${mutant.fileName}:${mutant.location.start.line}  ${original(mutant)} -> ${oneLine(mutant.replacement ?? "")}${mutant.status === "NoCoverage" ? "  (no test in its own package runs this line; tests in other packages are not counted)" : ""}`,
     )
   return survivors.length > listedSurvivors ? [...shown, `and ${survivors.length - listedSurvivors} more`] : shown
 }
 
 export const nothingPlanted = (files) =>
   `No mutant ran on ${files.join(" ")}, though they changed and hold code. That is a fault: a mutation check that plants nothing passes every weak test, so name the tests these files need in tooling/vitest/check-mutation.mjs, or fix why Stryker found none.`
+
+export const untested = (files) =>
+  `No test in ${[...new Set(files.map((file) => packageOf(file).slice(0, -1)))].join(" or ")} notices any fault planted in the changed lines of ${files.join(" ")}: the score is 0%. Mutation runs only each file's own package's tests; a test in another package that uses this code is not counted here. Add a test beside the code that checks what it returns.`
 
 export const strykerOptions = ({ mutate, configFile, linked, concurrency = workers }) => ({
   mutate,
@@ -288,6 +291,10 @@ export const reportChanged = async (base, options) => {
     return 1
   }
   report(at, mutants)
+  if (mutants.length > 0 && scoreOf(mutants) === 0) {
+    at.say(untested(files))
+    return 1
+  }
   if (mutants.length === 0)
     at.say("The changed lines hold nothing Stryker can change, such as types, imports or removed lines.")
   at.say(`seconds ${Math.round((Date.now() - started) / 1000)}`)

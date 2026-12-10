@@ -1,4 +1,4 @@
-import { reportChanged } from "./check-mutation.mjs"
+import { reportChanged, untested } from "./check-mutation.mjs"
 import { scratchProject, vitestTest } from "./check-mutation-scratch.mjs"
 import { same } from "../shared/same.mjs"
 
@@ -78,6 +78,17 @@ try {
     "a mutant inside a cache that a later test checks is caught, though only the first caller covered it",
     cached.text.split("\n").filter((line) => line.startsWith("survived") || line.startsWith("mutants")),
     ["mutants 3  killed 3  survived 0  no-coverage 0  timeout 0  errors 0  score 100%"],
+  )
+
+  write("packages/core/src/wrap.ts", "export const wrap = (x: number) => (x > 9 ? 0 : x)\n")
+  write(clampTest, `import "./wrap"\n${vitestTest("clamp", "./clamp", [["5", "5"]])}`)
+  commit("Wrap above nine, loaded by the package's tests and called only from another package")
+  git("tag", "-f", "base", "HEAD^")
+  const elsewhere = await run(() => [clampTest])
+  same(
+    "a change no test in its own package checks fails the job, and says a test elsewhere is not counted",
+    [elsewhere.code, elsewhere.text.split("\n").at(-1)],
+    [1, untested(["packages/core/src/wrap.ts"])],
   )
 } finally {
   project.remove()
