@@ -349,21 +349,18 @@ exec "$GATE_SWEEP_GIT" "$@"
   rmSync(shared, { recursive: true, force: true })
 }
 
-same(
-  "the cheap checks are the steps that wait for nothing, the typecheck of every project, typed values, banned marks, the changelog, firm names and the licence",
-  named(cheap),
-  [
-    ...preflight,
-    "actionlint",
-    "copy-in-tests",
-    "typecheck",
-    "typed-values",
-    "banned-marks",
-    "changelog",
-    "firm-names",
-    "licence",
-  ],
-)
+same("the cheap checks are the steps that wait for nothing and the fast repo rules", named(cheap), [
+  ...preflight,
+  "actionlint",
+  "copy-in-tests",
+  "typecheck",
+  "typed-values",
+  "banned-marks",
+  "changelog",
+  "firm-names",
+  "licence",
+  "hosting-files",
+])
 same("then the gate builds and tests what the diff reaches", named(full), ["build", "unit-tests", "script-tests"])
 for (const name of [
   "browser-tests",
