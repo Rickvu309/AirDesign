@@ -39,6 +39,8 @@ const succeeds = (run, command, args) => {
   }
 }
 
+const searchCap = 1000
+
 export const mergedSince = ({ run, through, head }) => {
   const commits = new Set(
     run("git", ["rev-list", `${through}..${head}`])
@@ -46,23 +48,39 @@ export const mergedSince = ({ run, through, head }) => {
       .filter(Boolean),
   )
   if (commits.size === 0) return []
-  const since = run("git", ["show", "-s", "--format=%cI", through]).slice(0, 10)
-  const pulls = JSON.parse(
-    run("gh", [
-      "pr",
-      "list",
-      "--state",
-      "merged",
-      "--base",
-      "main",
-      "--limit",
-      "3000",
-      "--search",
-      `merged:>=${since}`,
-      "--json",
-      "number,title,mergeCommit,files,body",
-    ]),
-  )
+  const committed = Number(run("git", ["show", "-s", "--format=%ct", through]))
+  const since = new Date((committed - 86_400) * 1000).toISOString().slice(0, 10)
+  const listed = (() => {
+    try {
+      return run("gh", [
+        "pr",
+        "list",
+        "--state",
+        "merged",
+        "--base",
+        "main",
+        "--limit",
+        String(searchCap),
+        "--search",
+        `merged:>=${since}`,
+        "--json",
+        "number,title,mergeCommit,files,body",
+      ])
+    } catch (error) {
+      return refuse(
+        `gh could not list the merged pull requests (${
+          String(error.stderr ?? error.message)
+            .trim()
+            .split("\n")[0]
+        }); sign in with gh auth login and run it again`,
+      )
+    }
+  })()
+  const pulls = JSON.parse(listed)
+  if (pulls.length >= searchCap)
+    refuse(
+      `GitHub's search returns at most ${String(searchCap)} pull requests and ${String(pulls.length)} came back since ${since}; release more often so each section holds fewer`,
+    )
   return pulls
     .filter((pull) => commits.has(pull.mergeCommit?.oid ?? ""))
     .map((pull) => ({
@@ -74,8 +92,8 @@ export const mergedSince = ({ run, through, head }) => {
     .sort((a, b) => b.number - a.number)
 }
 
-export const sectionOf = ({ version, date, through, pulls }) => {
-  const cleaned = pulls.map((pull) => ({ ...pull, cleaned: cleanTitle(pull.title) }))
+export const sectionOf = ({ version, date, through, pulls, namesFirm }) => {
+  const cleaned = pulls.map((pull) => ({ ...pull, cleaned: cleanTitle(pull.title, namesFirm) }))
   const refused = cleaned.filter((pull) => pull.cleaned.refused)
   if (refused.length > 0)
     refuse(
@@ -106,7 +124,7 @@ const tagged = (run, tag) =>
   succeeds(run, "git", ["rev-parse", "-q", "--verify", `refs/tags/${tag}`]) ||
   run("git", ["ls-remote", "--tags", "origin", `refs/tags/${tag}`]) !== ""
 
-export const release = ({ root, part, now, run = runIn(root), fetchPulls = mergedSince }) => {
+export const release = ({ root, part, now, run = runIn(root), fetchPulls = mergedSince, namesFirm }) => {
   if (part !== "patch" && part !== "minor") refuse("name the part to bump: pnpm release patch, or pnpm release minor")
   if (run("git", ["status", "--porcelain"]) !== "")
     refuse(
@@ -131,7 +149,7 @@ export const release = ({ root, part, now, run = runIn(root), fetchPulls = merge
   const pulls = fetchPulls({ run, through: top.through, head })
   if (pulls.length === 0)
     refuse(`nothing was merged into main since ${current} at ${top.through}; there is nothing to release`)
-  const section = sectionOf({ version: next, date: ictDate(now), through: head.slice(0, 10), pulls })
+  const section = sectionOf({ version: next, date: ictDate(now), through: head.slice(0, 10), pulls, namesFirm })
   const text = fs.readFileSync(manifest, "utf8")
   fs.writeFileSync(manifest, text.replace(`"version": "${current}"`, `"version": "${next}"`))
   writeVersion(root)
