@@ -2638,5 +2638,389 @@
   ],
   "data change: next-steps, saved 2026-12-07-ce84cfeece, standard, at steps.4.date": [
     "other words changed: lost [\"Owner to be agreed\"], gained []"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at title": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at periods.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at periods.1": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at periods.2": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at periods.3": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at rows.0.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at rows.1.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, wide, at rows.2.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at title": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at actor": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at scenario": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.0.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.0.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.0.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.1.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.1.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.1.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.1.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.2.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.2.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.2.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.2.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.3.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.3.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.4.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.4.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, wide, at phases.4.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at title": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at periods.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at periods.1": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at periods.2": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at periods.3": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at rows.0.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at rows.1.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-04-a47bd72236, standard, at rows.2.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at title": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at actor": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at scenario": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.0.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.0.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.0.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.1.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.1.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.1.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.1.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.2.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.2.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.2.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.2.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.3.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.3.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.4.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.4.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-04-a47bd72236, standard, at phases.4.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at periods.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at periods.1": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at periods.2": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at periods.3": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at rows.0.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at rows.1.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, wide, at rows.2.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at actor": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at scenario": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.0.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.0.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.0.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.1.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.1.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.1.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.1.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.2.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.2.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.2.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.2.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.3.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.3.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.4.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.4.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, wide, at phases.4.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at elements.3.number": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at elements.4.number": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.0.says": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.1.says": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.2.says": [
+    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at elements.3.number": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at elements.4.number": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.5.says": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.0.says": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.1.says": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.2.says": [
+    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at actor": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at scenario": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.0.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.0.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.0.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.1.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.1.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.1.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.1.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.2.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.2.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.2.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.2.opportunity": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.3.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.3.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.4.phase": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.4.thought": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at phases.4.reason": [
+    "other words changed: lost [\"Not yet researched\"], gained []"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at periods.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at periods.1": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at periods.2": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at periods.3": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at rows.0.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at rows.1.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at rows.2.0": [
+    "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
   ]
 }

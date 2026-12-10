@@ -25,6 +25,35 @@ it.each([
 })
 
 it.each([
+  ["n/a", ""],
+  [dash, ""],
+  ["Owner to be agreed", ""],
+  ["Not yet researched", ""],
+  ["Tampering\nPrices edited in the form\nMitigation to be defined", "Tampering\nPrices edited in the form"],
+  ["Billing\nSends the invoices\nOwner to be agreed", "Billing\nSends the invoices"],
+  ["To be confirmed, Lea, To be confirmed", "Lea"],
+  ["Now, To be confirmed", "Now"],
+  ["Increase active customers\nMeasure to be set", "Increase active customers"],
+  ["End to be confirmed", "Estimated end"],
+  [
+    `Repudiation ${dot} Edits leave no audit trail\nMitigation to be defined`,
+    "Repudiation: Edits leave no audit trail",
+  ],
+])("takes the retired stand-in in %j for an older drawing of %j", (saved, drawn) => {
+  expect(olderDrawing(saved, drawn)).toBe(true)
+})
+
+it.each([
+  ["Owner to be agreed", "Jonas"],
+  ["Owner to be agreed with the board", ""],
+  ["Lea, To be confirmed", "Ana"],
+  ["Tampering\nPrices edited\nMitigation to be defined", "Tampering\nPrices changed"],
+  ["Jonas", ""],
+])("keeps %j as typed words beside a drawing of %j", (saved, drawn) => {
+  expect(olderDrawing(saved, drawn)).toBe(false)
+})
+
+it.each([
   [`East hub ${dot} 81`, "West hub: 81"],
   [`West hub ${dot} 80`, "West hub: 81"],
   [`West hub ${dot} 81 est.`, "West hub: 81"],
