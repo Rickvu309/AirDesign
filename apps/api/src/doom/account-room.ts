@@ -1,8 +1,11 @@
 import type { AccountLimits } from "../platform/account-limits.js"
 import type { Sql } from "../platform/pool.js"
 
+export const accountEditsSql = (owner: string) =>
+  `(select coalesce(sum(o.stored), 0) from deck.doom o where o.owner = ${owner})`
+
 export const accountStoredSql = (owner: string) => `(
-  (select coalesce(sum(o.stored), 0) from deck.doom o where o.owner = ${owner})
+  ${accountEditsSql(owner)}
   + (select coalesce(sum(m.bytes), 0) from deck.media m join deck.doom o on o.id = m.deck where o.owner = ${owner})
 )`
 

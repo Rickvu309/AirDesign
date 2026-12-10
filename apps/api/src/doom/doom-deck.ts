@@ -208,6 +208,8 @@ export async function openDoom(
   return { ok: true, deck: parsed.deck, rev: found.rev, fold: found.fold, role: found.role } as const
 }
 
+const runUndoRoom = 1.1
+
 export async function editDoom(
   db: Sql,
   parsed: { readonly deck: DeckId; readonly edit: Readonly<Record<string, unknown>> },
@@ -225,7 +227,7 @@ export async function editDoom(
     if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
     if (!mayEdit(stored.role)) return refusal("owner")
     if (stored.landed !== null) return { ok: true, deck: parsed.deck, rev: stored.landed } as const
-    if (parsed.edit.runUndo === undefined && Number(stored.stored) >= stores)
+    if (Number(stored.stored) >= (parsed.edit.runUndo === undefined ? stores : stores * runUndoRoom))
       return editRefusal({ refused: "limit", field: "account" })
     const part = partOf(stored)
     if (part === undefined) return refusal("payload")
