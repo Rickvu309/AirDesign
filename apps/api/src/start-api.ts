@@ -2,7 +2,6 @@ import { fallbackFont, type LayoutComparison } from "@airdesign/fonts"
 import { styles } from "@airdesign/taste"
 import { scrubbed } from "@airdesign/catalog"
 import { randomBytes } from "node:crypto"
-import { performance } from "node:perf_hooks"
 import type { Server } from "node:http"
 import type { Socket } from "node:net"
 
@@ -87,7 +86,6 @@ export function startApi(
   for (const font of usualFonts) void fonts.family(font).catch(() => undefined)
   const track = createSignals({ ...signals, secret: aira.secret, commit })
   const watch = watchThread({
-    now: () => performance.now(),
     cpu: () => {
       const { user, system } = process.threadCpuUsage()
       return (user + system) / 1_000
