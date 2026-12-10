@@ -186,7 +186,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
   const deckView = scripts.filter((file) => /^deck-view-[\w-]{8}\.js$/.test(file))
   expect(deckView.length).toBeLessThanOrEqual(2)
   const blocks = scripts.filter((file) => /^block-[a-z0-9-]+-[\w-]{8}\.js$/.test(file))
-  expect(scripts.length - deckView.length - blocks.length).toBeLessThanOrEqual(2_124)
+  expect(scripts.length - deckView.length - blocks.length).toBeLessThanOrEqual(2_123)
   const home = await readFile("apps/web/dist/index.html", "utf8")
   expect([...home.matchAll(/(?:src|href)="\/assets\/([^"]+)-[\w-]{8}\.js"/g)].map(([, name]) => name)).toEqual([
     "index",
