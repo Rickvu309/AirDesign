@@ -27,13 +27,13 @@ const advice = `block: "recommendation", statement: "Move two engineers to onboa
 const tall = `, box: { x: v["layout.margin.side"], y: v["layout.region.body.y"], w: v["layout.region.body.w"], h: 300 }`
 const titled = `insert({ parent: s, kind: "text", textStyle: "title", text: "A batch takes 18 hours and yields about 9,600 cans" })\n`
 
-async function placed(block: string, { title = true, box = "" } = {}) {
+async function placed(block: string, { title = true, box = "", above = "" } = {}) {
   const by = agent()
   const { deck } = (await by.execute('createDeck({ style: "house" })')).fields
   const answer = await by.execute(
     `const v = variables({})
 const s = insert({ kind: "slide" })
-${title ? titled : ""}const b = insert({ kind: "block", parent: s, ${block}${box === "" ? "" : `, box: ${box}`} })
+${title ? titled : ""}${above}const b = insert({ kind: "block", parent: s, ${block}${box === "" ? "" : `, box: ${box}`} })
 ;({ s, b, body: { y: v["layout.region.body.y"], h: v["layout.region.body.h"] }, problems: findings({ target: s }).findings })`,
     deck,
   )
@@ -158,6 +158,18 @@ const fresh = insert({ kind: "block", block: "ranked-list", parent: b, rows: ${r
     const below = body.y + body.h - ink.end
     expect(above).toBeGreaterThan(150)
     expect(below).toBeGreaterThan(150)
+  })
+
+  it.each([
+    ["a tag in the corner", "caption", "{ x: 1600, y: 40, w: 200, h: 32 }"],
+    ["a cover title", "display", "{ x: 120, y: 120, w: 1680, h: 100 }"],
+  ])("on a slide whose only layer above is %s, not a title, still centres in the body", async (_name, look, at) => {
+    const { ink, body } = await placed(strip, {
+      title: false,
+      above: `insert({ parent: s, kind: "text", textStyle: "${look}", text: "Confidential", box: ${at} })\n`,
+    })
+    expect(ink.top - body.y).toBeGreaterThan(150)
+    expect(body.y + body.h - ink.end).toBeGreaterThan(150)
   })
 
   it("given the whole body and drawing in its top part, is named by what it draws, not its box", async () => {
