@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["landed", "queueEditOn", "releasedBases", "releaseBases"],
-      "digest": "c98db5807a37",
-      "blob": "d8b333078ef21ec6e385169a6d3a56763940b809"
+      "digest": "73a940d68ce5",
+      "blob": "0ff6c6b56620f869b5bdfbf9a2dd200d16f9057d"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["onStandingOnly", "undo", "inverse"],
-      "digest": "77849c33724e",
-      "blob": "b7a4db58da9bfd2b8ed622cd637f4f6ceffad64f"
+      "digest": "1a380d08be7f",
+      "blob": "f58b94e03274b5f753741fd7ce60f531aa56d18a"
     },
     {
       "file": "packages/doom/src/history/standing-layers.ts",
