@@ -141,3 +141,18 @@
     title(s, "Margin fell three points in table view 23")
     block(s, "table", {}, { y: v["layout.region.body.y"] - 60, w: width, h: v["layout.region.body.h"] + 60 })
     source(s) }
+- name: two slides, the second a recommendation whose last bullet ends low and has no source
+  script: |
+    { const s = slide()
+    title(s, "SMB churn rose every quarter")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 640 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Approve two engineers for SMB onboarding, Q4 2026 and Q1 2027")
+    insert({ parent: s, kind: "shape", fill: "background2", box: { x: left, y: 379, w: width, h: 69 } })
+    text(s, "body", "**Decision requested**", { x: left + 28, y: 391, w: width - 56, h: 45 })
+    text(s, "body", "**Move two engineers from the reporting team to SMB onboarding for Q4 2026 and Q1 2027**", { x: left + 28, y: 476, w: width - 56, h: 45 })
+    text(s, "body", "**Target and why**", { x: left, y: 646, w: width, h: 45 })
+    text(s, "body", "- Bring SMB monthly logo churn back to 2.3% by end of Q1 2027, from 2.9% in Q3 2026", { x: left, y: 702, w: width, h: 45 })
+    text(s, "body", "- Setup is the largest stated reason for leaving: 38% of 214 exit answers", { x: left, y: 759, w: width, h: 45 })
+    text(s, "body", "- Churn has risen every quarter for a year, from 2.1% to 2.9%", { x: left, y: 816, w: width, h: 45 }) }

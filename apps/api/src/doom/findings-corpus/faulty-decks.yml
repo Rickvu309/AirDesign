@@ -193,3 +193,70 @@
     { const s = slide()
     title(s, "Targeted pricing recovers most margin")
     block(s, "options-table") }
+- name: four slides, one with three points at the top of its body
+  finds:
+    - empty-band
+  script: |
+    { const s = slide()
+    title(s, "Prices, not volumes, drove the year")
+    text(s, "body", "- Prices rose in every market\n- Volumes held in the south\n- Mix shifted to premium lines", across(280, 150))
+    source(s) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin held")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Cash rose")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 280, w: width, h: 680 } })
+    source(s) }
+- name: four slides whose bodies start at 240, one with a chart pushed to the foot
+  finds:
+    - empty-band
+    - body-gap
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    block(s, "column", {}, { y: 600, w: width, h: 360 })
+    source(s) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin held")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Cash rose")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+- name: four slides whose bodies start at 240, one with a chart drawn by hand over the top half
+  finds:
+    - empty-band
+    - body-gap
+  script: |
+    { const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    const values = [40, 55, 62, 70, 81]
+    values.forEach((value, at) => {
+      const tall = 260 * value / 100
+      fill(s, { x: 160 + at * 336, y: 500 - tall, w: 200, h: tall }, at === 4 ? "accent1" : "background2")
+      text(s, "label", String(2021 + at), { x: 120 + at * 336, y: 512, w: 280, h: 32 }, { align: "center" })
+    })
+    source(s) }
+    { const s = slide()
+    title(s, "Costs fell")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Margin held")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }
+    { const s = slide()
+    title(s, "Cash rose")
+    insert({ parent: s, kind: "shape", fill: "accent1", box: { x: left, y: 240, w: width, h: 680 } })
+    source(s) }

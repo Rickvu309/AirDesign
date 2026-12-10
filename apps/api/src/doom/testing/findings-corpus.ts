@@ -103,7 +103,6 @@ export const themeOf = (id: string) => {
   return style.theme
 }
 
-type Said = { readonly code: string; readonly note: string }
 type Answer = {
   readonly ok: boolean
   readonly note?: string
@@ -115,11 +114,19 @@ type Answer = {
   }
 }
 
+export type Said = { readonly code: string; readonly note: string; readonly node?: string }
+
 export type Heard =
   | { readonly refused: string }
-  | { readonly clean: boolean; readonly kinds: readonly string[]; readonly said: readonly string[] }
+  | {
+      readonly clean: boolean
+      readonly kinds: readonly string[]
+      readonly said: readonly string[]
+      readonly found: readonly Said[]
+      readonly hidden: readonly string[]
+    }
 
-export async function slideFindings(script: string, style = "consulting"): Promise<Heard> {
+export async function corpusDeck(style = "consulting") {
   const host: DeckHost = {
     ...memoryDecks(() => doom.doomFromTree({ theme: themeOf(style), slides: [{ children: [] }] }).doom),
     images,
@@ -138,12 +145,28 @@ export async function slideFindings(script: string, style = "consulting"): Promi
     return fields as Answer & { readonly deck?: string }
   }
   const { deck } = await run(`createDeck({ style: "${style}" })`)
-  const answer = await run(`${prelude}\n${script}\n;findings()`, deck)
-  if (!answer.ok || answer.result === undefined) return { refused: answer.note ?? JSON.stringify(answer) }
-  const said = [...(answer.problems ?? []), ...answer.result.findings]
-  return {
-    clean: answer.result.clean,
-    kinds: [...new Set([...said.map(({ code }) => code), ...Object.keys(answer.result.more ?? {})])].sort(),
-    said: [...new Set(said.map(({ code, note }) => `${code}: ${note}`))],
+  return async (script: string): Promise<Heard> => {
+    const answer = await run(`${script}\n;findings()`, deck)
+    if (!answer.ok || answer.result === undefined) return { refused: answer.note ?? JSON.stringify(answer) }
+    const found = [
+      ...new Map(
+        [...(answer.problems ?? []), ...answer.result.findings].map((each) => [
+          `${each.code} ${each.node ?? ""} ${each.note}`,
+          each,
+        ]),
+      ).values(),
+    ]
+    return {
+      clean: answer.result.clean,
+      kinds: [...new Set([...found.map(({ code }) => code), ...Object.keys(answer.result.more ?? {})])].sort(),
+      said: [...new Set(found.map(({ code, note }) => `${code}: ${note}`))],
+      found,
+      hidden: Object.keys(answer.result.more ?? {}),
+    }
   }
+}
+
+export async function slideFindings(script: string, style = "consulting"): Promise<Heard> {
+  const read = await corpusDeck(style)
+  return read(`${prelude}\n${script}`)
 }

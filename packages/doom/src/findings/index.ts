@@ -11,5 +11,5 @@ export {
   unmeasuredTexts,
 } from "./layout-problems.js"
 export { type PictureProblem, pictureProblems } from "./picture-problems.js"
-export { shapeProblems, slideShape } from "./slide-shape.js"
+export { deckBands, shapeProblems, slideShape } from "./slide-shape.js"
 export { type ThemeProblem, themeProblems } from "./theme-problems.js"

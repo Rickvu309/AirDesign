@@ -1,7 +1,7 @@
 import { deckOf, propOf } from "../model/index.js"
 import type { Doom, NodeId, Rect, Resolved } from "../model/index.js"
 import { readNodeId } from "../model/index.js"
-import { type EmptyBand, type Item, emptyBand } from "./empty-band.js"
+import { type EmptyBand, type Item, type Room, emptyBand } from "./empty-band.js"
 import { bottom, right, union } from "./layout-rects.js"
 
 export type ShapeProblem = { readonly node: NodeId } & (
@@ -13,6 +13,7 @@ export type ShapeProblem = { readonly node: NodeId } & (
       readonly lines: number
       readonly shared: number
       readonly of: number
+      readonly box?: Rect
     }
   | { readonly code: "source-moves"; readonly y: number; readonly usual: number; readonly on: NodeId }
 )
@@ -23,11 +24,19 @@ export type SlideShape = {
   readonly slide: NodeId
   readonly height: number
   readonly title: { readonly node: NodeId; readonly bottom: number; readonly lines: number } | null
-  readonly body: { readonly top: number; readonly bottom: number; readonly fills: boolean } | null
+  readonly body: {
+    readonly top: number
+    readonly bottom: number
+    readonly fills: boolean
+    readonly x: number
+    readonly w: number
+  } | null
   readonly source: { readonly node: NodeId; readonly top: number; readonly last: number } | null
   readonly floor: number
   readonly squeeze: Squeeze | null
   readonly band: EmptyBand | null
+  readonly items: readonly Item[] | null
+  readonly room: Room
 }
 
 export type ShapeRules = {
@@ -204,6 +213,7 @@ export function slideShape(doom: Doom, slide: NodeId, layers: readonly Resolved[
     titled !== undefined &&
     lowest !== undefined &&
     !group.includes(lowest) &&
+    propOf(doom.nodes.get(lowest.id!), "text")?.style === "caption" &&
     lowest.rect.y >= rules.sourceZone * h &&
     lowest.rect.w >= rules.lineWidth * w &&
     lowest.lines.length <= fewLines
@@ -242,19 +252,20 @@ export function slideShape(doom: Doom, slide: NodeId, layers: readonly Resolved[
   const body =
     held === null
       ? null
-      : { top: Math.min(...content.map(placedAt)), bottom: bottom(held), fills: !sparse && !few && !beside }
+      : {
+          top: Math.min(...content.map(placedAt)),
+          bottom: bottom(held),
+          fills: !sparse && !few && !beside,
+          x: Math.round(held.x),
+          w: Math.round(held.w),
+        }
   const squeeze =
     body === null || title === null ? null : squeezeOf(rules, placed, sourced?.id, w, h, floor - title.bottom)
   const top = Math.max(rules.bodyTop * h, title?.bottom ?? 0)
-  const band =
-    body === null || title === null || !body.fills
-      ? null
-      : emptyBand(slide, itemsOf(content, made), {
-          body: { x: 0, y: top, w, h: floor - top },
-          band: rules.emptyBand * h,
-          slack: rules.gapSlack * h,
-        })
-  return { slide, height: h, title, body, source, floor, squeeze, band }
+  const room = { body: { x: 0, y: top, w, h: floor - top }, band: rules.emptyBand * h, slack: rules.gapSlack * h }
+  const items = body === null || title === null || !body.fills ? null : itemsOf(content, made)
+  const band = items === null ? null : emptyBand(slide, items, room)
+  return { slide, height: h, title, body, source, floor, squeeze, band, items, room }
 }
 
 function usualOf(values: readonly number[]): number {
@@ -263,45 +274,80 @@ function usualOf(values: readonly number[]): number {
   return [...counts].toSorted((a, b) => b[1] - a[1] || b[0] - a[0])[0]![0]
 }
 
-type Gap = { readonly slide: NodeId; readonly gap: number; readonly lines: number }
+type Gap = { readonly shape: SlideShape; readonly gap: number; readonly lines: number }
+type Usual = { readonly gap: number; readonly shared: number }
 
-function oddGaps(gaps: readonly Gap[], slack: number): readonly ShapeProblem[] {
-  const near = (a: number, b: number) => Math.abs(a - b) <= slack
+const near = (a: number, b: number, slack: number) => Math.abs(a - b) <= slack
+
+function usualOfGaps(gaps: readonly Gap[], slack: number): Usual | null {
   const ranked = gaps
     .map(({ gap }) => ({
       gap,
-      shared: gaps.filter((each) => near(each.gap, gap)).length,
+      shared: gaps.filter((each) => near(each.gap, gap, slack)).length,
       same: gaps.filter((each) => each.gap === gap).length,
     }))
     .toSorted((a, b) => b.shared - a.shared || b.same - a.same || a.gap - b.gap)[0]
-  if (ranked === undefined || gaps.length < fewestSlides || ranked.shared * 2 <= gaps.length) return []
-  return gaps
-    .filter(({ gap }) => !near(gap, ranked.gap))
-    .map(({ slide, gap, lines }) => ({
-      code: "body-gap",
-      node: slide,
-      gap,
-      usual: ranked.gap,
-      lines,
-      shared: ranked.shared,
-      of: gaps.length,
-    }))
+  return ranked === undefined || gaps.length < fewestSlides || ranked.shared * 2 <= gaps.length ? null : ranked
 }
 
-export function shapeProblems(shapes: readonly SlideShape[], rules: ShapeRules): readonly ShapeProblem[] {
-  const found: ShapeProblem[] = []
+function gapsOf(shapes: readonly SlideShape[], rules: ShapeRules): ReadonlyMap<number, readonly Gap[]> {
   const kinds = new Map<number, Gap[]>()
-  for (const { slide, height, title, body, floor, squeeze } of shapes) {
-    if (squeeze !== null) found.push({ code: "squeezed-chart", ...squeeze })
+  for (const shape of shapes) {
+    const { height, title, body, floor } = shape
     if (title === null || body === null || !body.fills) continue
     const air = (rules.emptyBand * height) / 2
     const top = Math.max(rules.bodyTop * height, title.bottom)
     if (body.top - top >= air && floor - body.bottom >= air) continue
-    const kind = kinds.get(title.lines) ?? []
-    kinds.set(title.lines, [...kind, { slide, gap: Math.round(body.top - title.bottom), lines: title.lines }])
+    kinds.set(title.lines, [
+      ...(kinds.get(title.lines) ?? []),
+      { shape, gap: Math.round(body.top - title.bottom), lines: title.lines },
+    ])
   }
+  return kinds
+}
+
+function oddGaps(gaps: readonly Gap[], slack: number): readonly ShapeProblem[] {
+  const usual = usualOfGaps(gaps, slack)
+  if (usual === null) return []
+  return gaps
+    .filter(({ gap }) => !near(gap, usual.gap, slack))
+    .map(({ shape, gap, lines }) => {
+      const by = usual.gap - gap
+      const { body, floor } = shape
+      const top = body!.top + by
+      const foot = by > 0 && body!.bottom + by > floor && body!.bottom > top
+      return {
+        code: "body-gap",
+        node: shape.slide,
+        gap,
+        usual: usual.gap,
+        lines,
+        shared: usual.shared,
+        of: gaps.length,
+        ...(foot ? { box: { x: body!.x, y: Math.round(top), w: body!.w, h: Math.round(body!.bottom - top) } } : {}),
+      }
+    })
+}
+
+export function deckBands(shapes: readonly SlideShape[], rules: ShapeRules): ReadonlyMap<NodeId, EmptyBand | null> {
+  const slack = rules.gapSlack * (shapes[0]?.height ?? 0)
+  const usual = new Map([...gapsOf(shapes, rules)].map(([lines, gaps]) => [lines, usualOfGaps(gaps, slack)?.gap]))
+  const bands = new Map<NodeId, EmptyBand | null>()
+  for (const { slide, title, items, room, floor } of shapes) {
+    const gap = usual.get(title?.lines ?? 0)
+    if (title === null || items === null || gap === undefined) continue
+    const top = title.bottom + Math.max(0, gap)
+    if (!near(top, room.body.y, room.slack))
+      bands.set(slide, emptyBand(slide, items, { ...room, body: { ...room.body, y: top, h: floor - top } }))
+  }
+  return bands
+}
+
+export function shapeProblems(shapes: readonly SlideShape[], rules: ShapeRules): readonly ShapeProblem[] {
+  const found: ShapeProblem[] = []
+  for (const { squeeze } of shapes) if (squeeze !== null) found.push({ code: "squeezed-chart", ...squeeze })
   const height = shapes[0]?.height ?? 0
-  for (const gaps of kinds.values()) found.push(...oddGaps(gaps, rules.gapSlack * height))
+  for (const gaps of gapsOf(shapes, rules).values()) found.push(...oddGaps(gaps, rules.gapSlack * height))
   const sources = shapes.flatMap(({ source }) => (source === null ? [] : [{ ...source, y: Math.round(source.last) }]))
   if (sources.length < 2) return found
   const usual = usualOf(sources.map(({ y }) => y))

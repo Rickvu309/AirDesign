@@ -258,8 +258,12 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return panelNumberNote(problem)
     case "squeezed-chart":
       return `${onSlide(fold, node)}: its marks stand ${String(problem.band)} px tall while the words under them take ${String(problem.under)} px; give the chart more height and move the long words beside it or into a note.`
-    case "body-gap":
-      return `${slideNamed(fold, node)}: the body starts ${String(problem.gap)} px under the title here, and ${String(problem.usual)} px under it on ${String(problem.shared)} of the ${String(problem.of)} slides whose title runs ${counted(problem.lines, "line")}; move the body ${moved(problem.usual - problem.gap)} so it starts where theirs does.`
+    case "body-gap": {
+      const said = `${slideNamed(fold, node)}: the body starts ${String(problem.gap)} px under the title here, and ${String(problem.usual)} px under it on ${String(problem.shared)} of the ${String(problem.of)} slides whose title runs ${counted(problem.lines, "line")}`
+      return problem.box === undefined
+        ? `${said}; move the body ${moved(problem.usual - problem.gap)} so it starts where theirs does.`
+        : `${said}; moved ${moved(problem.usual - problem.gap)} it would run into the source, so draw it again across ${boxed(problem.box)}, the marks scaled to it and the words at their size.`
+    }
     case "source-moves":
       return `${onSlide(fold, node)}: its last line sits at y ${String(problem.y)} here and at y ${String(problem.usual)} on ${slideNamed(fold, problem.on)}; move it ${moved(problem.usual - problem.y)} so the source stays put from slide to slide.`
     case "brand-contrast": {
