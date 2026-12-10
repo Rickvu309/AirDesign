@@ -55,7 +55,7 @@ export const runMutantsWithin = ({ mutate, tests, cwd, configFile, concurrency, 
       const finished = readJson(done)
       const { planned, mutants } = streamed(fs.readFileSync(stream, "utf8"))
       for (const sandbox of sandboxesIn(cwd).filter((each) => !before.has(each)))
-        fs.rmSync(sandbox, { recursive: true, force: true })
+        fs.rmSync(sandbox, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 })
       fs.rmSync(folder, { recursive: true, force: true })
       const relative = (each) => path.relative(cwd, path.resolve(cwd, each))
       if (finished?.error !== undefined) return reject(new Error(finished.error))
