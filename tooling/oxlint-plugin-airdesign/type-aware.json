@@ -1,0 +1,27 @@
+{
+  "categories": {
+    "correctness": "off",
+    "suspicious": "off",
+    "pedantic": "off",
+    "perf": "off",
+    "style": "off",
+    "restriction": "off",
+    "nursery": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/apps/*/src/**", "**/packages/*/src/**"],
+      "rules": {
+        "typescript/no-floating-promises": "error",
+        "typescript/switch-exhaustiveness-check": ["error", { "considerDefaultExhaustiveForUnions": true }]
+      }
+    },
+    {
+      "files": ["**/*.test.*", "**/*.spec.*", "**/testing/**", "**/tests/**"],
+      "rules": {
+        "typescript/no-floating-promises": "off",
+        "typescript/switch-exhaustiveness-check": "off"
+      }
+    }
+  ]
+}

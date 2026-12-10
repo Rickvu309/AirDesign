@@ -53,6 +53,22 @@ try {
   rejectsSource(lint())
   git("add", source)
   rejectsSource(lint())
+  fs.rmSync(path.join(root, source))
+  const floating = "packages/doom/src/model/refresh.ts"
+  put(floating, "const load = async () => 1\nexport const refresh = () => {\n  load()\n}\n")
+  const unawaited = lint()
+  assert.equal(unawaited.status, 1, unawaited.stdout + unawaited.stderr)
+  assert.match(unawaited.stdout + unawaited.stderr, /refresh\.ts.*no-floating-promises/)
+  put(floating, "const load = async () => 1\nexport const refresh = () => {\n  void load()\n}\n")
+  const marked = lint()
+  assert.equal(marked.status, 0, marked.stdout + marked.stderr)
+  put(
+    "packages/doom/src/model/kinds.ts",
+    'type Kind = "a" | "b"\nexport const name = (kind: Kind) => {\n  switch (kind) {\n    case "a":\n      return 1\n  }\n  return 0\n}\n',
+  )
+  const missing = lint()
+  assert.equal(missing.status, 1, missing.stdout + missing.stderr)
+  assert.match(missing.stdout + missing.stderr, /kinds\.ts.*switch-exhaustiveness-check/)
 } finally {
   fs.rmSync(root, { recursive: true, force: true })
 }

@@ -266,7 +266,7 @@ export function AiraPanel({
     })
     finishing.current = asking
     const done = await asking
-    if (done.exchanges.at(-1)?.end === "stopped") refreshUsage()
+    if (done.exchanges.at(-1)?.end === "stopped") void refreshUsage()
     if (stopper.current !== controller) return
     stopper.current = null
     answerer.current = undefined
@@ -411,7 +411,7 @@ export function AiraPanel({
           ) : (
             <Popover
               onOpenChange={(open) => {
-                if (open) refreshUsage()
+                if (open) void refreshUsage()
               }}
             >
               <PopoverTrigger
