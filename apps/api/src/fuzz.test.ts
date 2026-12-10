@@ -9,7 +9,7 @@ import { discoveryFuzzGood } from "./testing/discovery-fuzz.js"
 import { fuzzGood, fuzzAira } from "./testing/aira-fuzz.js"
 import { attacks, hostileEscapes, hostileValues, leaks, type Attack } from "./testing/fuzz-attack.js"
 import { badTargets } from "./testing/fuzz-target.js"
-import type { Good } from "./testing/fuzz-good.js"
+import { plainGoods, type Good } from "./testing/fuzz-good.js"
 import { storageFuzzGood } from "./testing/storage-fuzz.js"
 import { deckListFuzzGood } from "./testing/deck-list-fuzz.js"
 import { doomFuzzGood } from "./testing/doom-fuzz.js"
@@ -264,8 +264,7 @@ describe("hostile input over every route", () => {
     })
     accessToken = (issued.json as { access_token: string }).access_token
     goods = {
-      "GET /health": [{ shape: "none", answers: 200 }],
-      "GET /version": [{ shape: "none", answers: 200 }],
+      ...plainGoods,
       "POST /smoke/session": [{ shape: "none", headers: [`authorization: Bearer ${smokeToken}`], answers: 200 }],
       "any /mcp": [
         {

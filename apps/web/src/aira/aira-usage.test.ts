@@ -12,6 +12,10 @@ describe("weekly usage readout", () => {
     expect(usagePercent({ used: 0, allowed: 0, resets })).toBe(100)
   })
 
+  it("shows nothing used on a server with no weekly cap", () => {
+    expect(usagePercent({ used: 40, allowed: null, resets })).toBe(0)
+  })
+
   it("says the reset in the person's own clock", () => {
     expect(resetsWhen(resets, { locale: "en-US", timeZone: "Asia/Ho_Chi_Minh" })).toBe("Mon 7:00 AM")
     expect(resetsWhen(resets, { locale: "en-US", timeZone: "Asia/Singapore" })).toBe("Mon 8:00 AM")

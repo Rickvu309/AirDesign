@@ -13,6 +13,7 @@ import {
   otherConnect,
 } from "@/copy/connect-copy"
 import { authorizationError, navigableAddress, oauthErrorRedirect } from "@/connect/oauth-request"
+import { buildSettings } from "@/lib/build-settings"
 
 type Agent = ConsentAgent | null
 
@@ -82,7 +83,7 @@ async function post(path: string, body: unknown): Promise<Reply | null> {
 }
 
 function signInAddress(): string {
-  const signIn = new URL(import.meta.env.VITE_SIGN_IN_URL || "/sign-in", window.location.origin)
+  const signIn = new URL(buildSettings.signIn, window.location.origin)
   signIn.searchParams.set("next", window.location.pathname + window.location.search)
   return signIn.href
 }

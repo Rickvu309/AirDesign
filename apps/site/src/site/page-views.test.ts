@@ -12,8 +12,8 @@ beforeAll(() => {
   execFileSync("pnpm", ["--filter", "@airdesign/site^...", "run", "build"], { cwd: site })
 }, 60_000)
 
-it.each(["production", "development", "preview", "test"])(
-  "includes PostHog in the %s build only in production, and never the Intercom Messenger",
+it.each(["hosted", "production", "development", "preview", "test"])(
+  "includes PostHog in the %s build only in the hosted build, and never the Intercom Messenger",
   (mode) => {
     mkdirSync(scratch, { recursive: true })
     const output = mkdtempSync(join(scratch, "build-"))
@@ -23,12 +23,12 @@ it.each(["production", "development", "preview", "test"])(
         env: {
           ...process.env,
           NODE_ENV: "production",
-          ...(mode === "production" ? {} : { PUBLIC_POSTHOG_KEY: "phc_test", PUBLIC_INTERCOM_APP_ID: "test_app" }),
+          ...(mode === "hosted" ? {} : { PUBLIC_POSTHOG_KEY: "phc_test", PUBLIC_INTERCOM_APP_ID: "test_app" }),
         },
       })
       const scripts = globSync("_astro/*.js", { cwd: output }).map((file) => readFileSync(join(output, file), "utf8"))
-      expect(scripts.some((script) => script.includes(postHogHost))).toBe(mode === "production")
-      expect(scripts.some((script) => /\$geoip_disable:\s*(?:true|!0)/.test(script))).toBe(mode === "production")
+      expect(scripts.some((script) => script.includes(postHogHost))).toBe(mode === "hosted")
+      expect(scripts.some((script) => /\$geoip_disable:\s*(?:true|!0)/.test(script))).toBe(mode === "hosted")
       expect(scripts.some((script) => script.includes("widget.intercom.io"))).toBe(false)
     } finally {
       rmSync(output, { recursive: true, force: true })

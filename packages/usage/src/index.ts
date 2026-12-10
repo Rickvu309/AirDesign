@@ -93,16 +93,16 @@ function accepted(ledger: Ledger): UsageResult {
   return { ledger, accepted: true }
 }
 
-export function usage(ledger: Ledger, command: Command): UsageResult {
+export function usage(ledger: Ledger, command: Command, cap: number = allowance): UsageResult {
   if (command.command === "reserve") {
     if (ledger.open !== null) return refused(ledger)
     const ceiling = reserveCeiling(command)
-    if (ceiling === 0 || ledger.spent + ceiling > allowance) return refused(ledger)
+    if (ceiling === 0 || ledger.spent + ceiling > cap) return refused(ledger)
     return accepted({ ...ledger, open: { turn: command.id, hold: ceiling } })
   }
   if (command.command === "settle" || command.command === "stop") {
     if (ledger.open?.turn !== command.id) return refused(ledger)
-    const most = command.command === "stop" ? ledger.open.hold : allowance - ledger.spent
+    const most = command.command === "stop" ? ledger.open.hold : cap - ledger.spent
     return accepted({ ...ledger, spent: ledger.spent + Math.min(settleCharge(command), most), open: null })
   }
   if (command.command === "release") {

@@ -1,10 +1,14 @@
 import { airaRoutes, countryHeader, readNoFields } from "@airdesign/catalog"
 
 import { sessionJson, type AccountHttp, type AccountVisit } from "../account/account-route.js"
-import { airaOffered } from "./aira.js"
+import { airaOffered, hostedLimits } from "./aira-limits.js"
+import type { AiraSettings } from "./aira.js"
 import { readUsage } from "../usage/aira-ledger.js"
 
-type UsageVisit = AccountVisit & { readonly now: () => number }
+type UsageVisit = AccountVisit & {
+  readonly now: () => number
+  readonly options: { readonly aira?: Pick<AiraSettings, "on" | "key" | "limits"> | undefined }
+}
 
 export function airaUsageRoute<Visit extends UsageVisit>(
   http: AccountHttp<Visit>,
@@ -24,12 +28,15 @@ export function airaUsageRoute<Visit extends UsageVisit>(
         return
       }
       visit.res.setHeader("cache-control", "no-store")
-      const usage = await readUsage(visit.options.session, session.email, visit.now())
+      const { aira } = visit.options
+      const limits = aira?.limits ?? hostedLimits
+      const usage = await readUsage(visit.options.session, session.email, visit.now(), limits.allowance)
       http.sendJson(visit.res, 200, {
         ok: true,
         account: { email: session.email },
         usage,
-        available: airaOffered(visit.req.headers[countryHeader]),
+        available: !limits.countries || airaOffered(visit.req.headers[countryHeader]),
+        off: aira?.on !== true || aira.key === undefined,
       })
     },
   }

@@ -45,7 +45,7 @@ When the steps cannot say it (held or failed replies, two tabs, offline, files, 
 - `aira(scripts)`: recorded streams for the next Aira calls (`features/aira-turn.md`).
 - `mail(to)`, `mailParts(to)`: the last mail to that address, and its `code` and `link`.
 - `origin`: the run's app origin, for a plain `fetch`.
-- `siteOrigin`, `useSite()`: the site's origin, and the call that sends the sign-in redirect there.
+- `siteOrigin`: the site's origin. The app's own origin serves the sign-in pages too, as a self-host does.
 - `countryHeader`: the visitor-country header name.
 - `capture(label, { of, clip }?)`: a screenshot and an ARIA snapshot; `of` is a locator to shoot, `clip` a page region.
 - `note(line)`: a line in `proof.md`.

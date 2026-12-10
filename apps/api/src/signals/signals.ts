@@ -58,7 +58,7 @@ type Settings = {
 
 export type ReportCrash = (crash: Crash) => void
 export type InstrumentMcp = (server: unknown, email: string, client: string) => void
-type Signals = Track & {
+export type Signals = Track & {
   readonly drain: () => Promise<void>
   readonly crash: ReportCrash
   readonly mcp: InstrumentMcp

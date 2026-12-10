@@ -120,9 +120,9 @@ same(
 for (const folder of ["apps/site", "apps/web"]) {
   const pkg = JSON.parse(fs.readFileSync(path.join(root, folder, "package.json"), "utf8"))
   same(
-    `${folder} stamps the deployed commit and keeps the vars already on Cloudflare`,
+    `${folder} builds in hosted mode, stamps the deployed commit and keeps the vars already on Cloudflare`,
     pkg.scripts.deploy,
-    "pnpm build && wrangler deploy --keep-vars --var COMMIT:$(git rev-parse HEAD)",
+    "pnpm build --mode hosted && wrangler deploy --keep-vars --var COMMIT:$(git rev-parse HEAD)",
   )
 }
 same("the api deploys every commit, so no watch path can skip one", /watchPatterns/.test(railway), false)

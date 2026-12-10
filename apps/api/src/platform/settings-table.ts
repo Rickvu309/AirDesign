@@ -1,0 +1,435 @@
+type Group = "Database" | "Address" | "Mail" | "Files" | "Aira" | "Services" | "Development"
+
+type Reader = "start" | "bootstrap" | "setup" | "instrument"
+
+export type Setting = {
+  readonly name: string
+  readonly group: Group
+  readonly what: string
+  readonly shape: string
+  readonly example: string
+  readonly fallback?: string
+  readonly readBy: readonly Reader[]
+}
+
+export const settings = [
+  {
+    name: "ADMIN_DATABASE_URL",
+    group: "Database",
+    what: "A Postgres superuser address that bootstrap uses once to create the four roles below.",
+    shape: "a Postgres superuser address",
+    example: "postgres://postgres:password@localhost:5432/airdesign",
+    readBy: ["bootstrap"],
+  },
+  {
+    name: "MIGRATOR_DATABASE_URL",
+    group: "Database",
+    what: "The role that creates and upgrades the tables when setup runs.",
+    shape: "a Postgres address with the migrator role and its password",
+    example: "postgres://migrator:password@localhost:5432/airdesign",
+    readBy: ["bootstrap", "setup"],
+  },
+  {
+    name: "SESSION_DATABASE_URL",
+    group: "Database",
+    what: "The role that keeps accounts, sign-in and agent connections.",
+    shape: "a Postgres address with the session role and its password",
+    example: "postgres://session:password@localhost:5432/airdesign",
+    readBy: ["bootstrap", "start"],
+  },
+  {
+    name: "DECK_DATABASE_URL",
+    group: "Database",
+    what: "The role that keeps decks and their history.",
+    shape: "a Postgres address with the deck role and its password",
+    example: "postgres://deck:password@localhost:5432/airdesign",
+    readBy: ["bootstrap", "start"],
+  },
+  {
+    name: "LISTEN_DATABASE_URL",
+    group: "Database",
+    what: "The role that tells open tabs when a deck changes.",
+    shape: "a Postgres address with the listen role and its password",
+    example: "postgres://listen:password@localhost:5432/airdesign",
+    readBy: ["bootstrap", "start"],
+  },
+  {
+    name: "PORT",
+    group: "Address",
+    what: "The port the server listens on.",
+    shape: "a port number from 1 to 65535",
+    example: "3000",
+    fallback: "3000",
+    readBy: ["start"],
+  },
+  {
+    name: "PUBLIC_ORIGIN",
+    group: "Address",
+    what: "The address people open. Sign-in links, the MCP address and every OAuth address are built from it. Behind a proxy that ends TLS, give the https address people see.",
+    shape: "the address people open, starting with https:// (http:// only on localhost)",
+    example: "https://decks.example.com",
+    fallback: "http://localhost:<PORT>",
+    readBy: ["start"],
+  },
+  {
+    name: "SITE_ORIGIN",
+    group: "Address",
+    what: "The address of the sign-in pages.",
+    shape: "an address starting with https:// (http:// only on localhost)",
+    example: "https://decks.example.com",
+    fallback: "PUBLIC_ORIGIN",
+    readBy: ["start"],
+  },
+  {
+    name: "MCP_RESOURCE",
+    group: "Address",
+    what: "The MCP address agents connect to.",
+    shape: "an address starting with https:// (http:// only on localhost)",
+    example: "https://decks.example.com/mcp",
+    fallback: "PUBLIC_ORIGIN followed by /mcp",
+    readBy: ["start"],
+  },
+  {
+    name: "API_HOSTS",
+    group: "Address",
+    what: "The host names the MCP server answers to, separated by commas.",
+    shape: "host names separated by commas",
+    example: "decks.example.com",
+    fallback: "the hosts of PUBLIC_ORIGIN and MCP_RESOURCE, and localhost",
+    readBy: ["start"],
+  },
+  {
+    name: "COOKIE_DOMAIN",
+    group: "Address",
+    what: "Shares the sign-in cookie with every host under this domain.",
+    shape: "a plain host name",
+    example: "example.com",
+    fallback: "the cookie stays on the host that set it",
+    readBy: ["start"],
+  },
+  {
+    name: "FORWARD_SECRET",
+    group: "Address",
+    what: "A secret the front server sends, so the API trusts the visitor country it passes on.",
+    shape: "a long random value",
+    example: "the output of openssl rand -hex 32",
+    fallback: "no visitor country is trusted",
+    readBy: ["start"],
+  },
+  {
+    name: "SMTP_URL",
+    group: "Mail",
+    what: "Sends sign-in and sharing mail through this SMTP server. With no mail service set, each mail is written to the server log, and when PUBLIC_ORIGIN is on localhost the sign-in page opens the link itself and the server listens on 127.0.0.1 only.",
+    shape: "an smtp:// or smtps:// address",
+    example: "smtps://user:password@mail.example.com:465",
+    fallback: "mail is written to the server log",
+    readBy: ["start"],
+  },
+  {
+    name: "SMTP_FROM",
+    group: "Mail",
+    what: "The sender of mail sent through SMTP_URL.",
+    shape: "a mail address",
+    example: "AirDesign <sign-in@example.com>",
+    readBy: ["start"],
+  },
+  {
+    name: "RESEND_API_KEY",
+    group: "Mail",
+    what: "Sends mail through Resend instead of SMTP.",
+    shape: "a Resend API key",
+    example: "re_your_key",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
+    name: "RESEND_FROM",
+    group: "Mail",
+    what: "The sender of mail sent through Resend.",
+    shape: "a mail address",
+    example: "AirDesign <sign-in@example.com>",
+    readBy: ["start"],
+  },
+  {
+    name: "FILES_FOLDER",
+    group: "Files",
+    what: "The folder that keeps uploaded pictures and downloaded fonts when no bucket is set.",
+    shape: "a folder path",
+    example: "/data/files",
+    fallback: "data/files in the folder the server starts in",
+    readBy: ["start"],
+  },
+  {
+    name: "FONT_LIBRARY",
+    group: "Files",
+    what: "Downloads a font a deck names from the Google Fonts files on raw.githubusercontent.com and keeps it in the file store. off keeps to the two bundled families, and other fonts fall back to them.",
+    shape: "on or off",
+    example: "off",
+    fallback: "on",
+    readBy: ["start"],
+  },
+  {
+    name: "R2_ACCOUNT_ID",
+    group: "Files",
+    what: "Keeps files in a Cloudflare R2 bucket instead of FILES_FOLDER. Set all four R2 settings or none.",
+    shape: "your Cloudflare account id",
+    example: "your-account-id",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
+    name: "R2_ACCESS_KEY_ID",
+    group: "Files",
+    what: "The R2 access key id.",
+    shape: "an R2 access key id",
+    example: "your-access-key-id",
+    readBy: ["start"],
+  },
+  {
+    name: "R2_SECRET_ACCESS_KEY",
+    group: "Files",
+    what: "The R2 secret access key.",
+    shape: "an R2 secret access key",
+    example: "your-secret-access-key",
+    readBy: ["start"],
+  },
+  {
+    name: "R2_BUCKET",
+    group: "Files",
+    what: "The R2 bucket name.",
+    shape: "an R2 bucket name",
+    example: "airdesign-files",
+    readBy: ["start"],
+  },
+  {
+    name: "AIRA_ANTHROPIC_KEY",
+    group: "Aira",
+    what: "Turns on Aira, the agent inside the app, with your own Anthropic key. Without it Aira says it is off and everything else works.",
+    shape: "an Anthropic API key",
+    example: "sk-ant-your-key",
+    fallback: "Aira is off",
+    readBy: ["start"],
+  },
+  {
+    name: "AIRA_USER_SECRET",
+    group: "Aira",
+    what: "A secret that turns each account into an id that Anthropic, PostHog and Intercom see instead of the address.",
+    shape: "32 or more random characters",
+    example: "the output of openssl rand -hex 32",
+    readBy: ["start"],
+  },
+  {
+    name: "AIRA_MODEL",
+    group: "Aira",
+    what: "The Claude model Aira uses.",
+    shape: "a Claude model id",
+    example: "claude-opus-5-5",
+    fallback: "claude-sonnet-5-5",
+    readBy: ["start"],
+  },
+  {
+    name: "ANTHROPIC_BASE_URL",
+    group: "Aira",
+    what: "Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it.",
+    shape: "an https address",
+    example: "https://llm-proxy.example.com",
+    fallback: "https://api.anthropic.com",
+    readBy: ["start"],
+  },
+  {
+    name: "AIRA_WEEKLY_ALLOWANCE",
+    group: "Aira",
+    what: "Caps what each account spends on Aira's model each week, in US dollars, reset every Monday.",
+    shape: "an amount of US dollars",
+    example: "4",
+    fallback: "no cap",
+    readBy: ["start"],
+  },
+  {
+    name: "AIRA_COUNTRY_CHECK",
+    group: "Aira",
+    what: "on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a trusted front server sends with FORWARD_SECRET.",
+    shape: "on or off",
+    example: "on",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
+    name: "AIRA",
+    group: "Aira",
+    what: "Turns Aira off while keeping its key.",
+    shape: "on or off",
+    example: "off",
+    fallback: "on when AIRA_ANTHROPIC_KEY is set",
+    readBy: ["start"],
+  },
+  {
+    name: "POSTHOG_KEY",
+    group: "Services",
+    what: "Sends product events to PostHog.",
+    shape: "a PostHog project key",
+    example: "phc_your_key",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
+    name: "POSTHOG_HOST",
+    group: "Services",
+    what: "The PostHog address events go to.",
+    shape: "an https address",
+    example: "https://us.i.posthog.com",
+    fallback: "https://us.i.posthog.com",
+    readBy: ["start"],
+  },
+  {
+    name: "INTERNAL_EMAILS",
+    group: "Services",
+    what: "Accounts whose events PostHog marks as your team's, separated by commas.",
+    shape: "mail addresses separated by commas",
+    example: "you@example.com",
+    fallback: "none",
+    readBy: ["start"],
+  },
+  {
+    name: "SENTRY_DSN",
+    group: "Services",
+    what: "Reports server errors to Sentry.",
+    shape: "a Sentry DSN",
+    example: "https://key@o0.ingest.sentry.io/0",
+    fallback: "off",
+    readBy: ["instrument"],
+  },
+  {
+    name: "RAILWAY_ENVIRONMENT_NAME",
+    group: "Services",
+    what: "The environment name errors are filed under in Sentry.",
+    shape: "an environment name",
+    example: "production",
+    fallback: "development",
+    readBy: ["instrument"],
+  },
+  {
+    name: "RAILWAY_GIT_COMMIT_SHA",
+    group: "Services",
+    what: "The commit /health and Sentry report.",
+    shape: "a commit hash",
+    example: "4acc95d3ec",
+    fallback: "none",
+    readBy: ["start", "instrument"],
+  },
+  {
+    name: "LINEAR_API_KEY",
+    group: "Services",
+    what: "Files feedback in Linear. Set all five Linear settings or none.",
+    shape: "a Linear API key",
+    example: "lin_api_your_key",
+    fallback: "feedback stays in the database",
+    readBy: ["start"],
+  },
+  {
+    name: "LINEAR_TEAM_ID",
+    group: "Services",
+    what: "The Linear team feedback goes to.",
+    shape: "a Linear team id",
+    example: "your-team-id",
+    readBy: ["start"],
+  },
+  {
+    name: "LINEAR_TRIAGE_STATE_ID",
+    group: "Services",
+    what: "The Linear state new feedback starts in.",
+    shape: "a Linear state id",
+    example: "your-state-id",
+    readBy: ["start"],
+  },
+  {
+    name: "LINEAR_FEEDBACK_LABEL_ID",
+    group: "Services",
+    what: "The Linear label for feedback from people.",
+    shape: "a Linear label id",
+    example: "your-label-id",
+    readBy: ["start"],
+  },
+  {
+    name: "LINEAR_AGENT_LABEL_ID",
+    group: "Services",
+    what: "The Linear label for feedback from agents.",
+    shape: "a Linear label id",
+    example: "your-label-id",
+    readBy: ["start"],
+  },
+  {
+    name: "LOGO_DEV_SECRET_KEY",
+    group: "Services",
+    what: "Adds Logo.dev to brand logo search. Without it, search uses the bundled logos and each brand's own site.",
+    shape: "a Logo.dev secret key",
+    example: "sk_your_key",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
+    name: "INTERCOM_MESSENGER_SECRET",
+    group: "Services",
+    what: "Signs people into the Intercom support chat. It also needs AIRA_USER_SECRET and a web build with an Intercom app id.",
+    shape: "an Intercom Messenger secret",
+    example: "your-messenger-secret",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
+    name: "SMOKE_TOKEN",
+    group: "Services",
+    what: "Lets a deploy check open a test session.",
+    shape: "a long random value",
+    example: "the output of openssl rand -hex 32",
+    fallback: "off",
+    readBy: ["start"],
+  },
+  {
+    name: "NODE_ENV",
+    group: "Development",
+    what: "Set to development to allow the font layout comparison below.",
+    shape: "development or production",
+    example: "development",
+    fallback: "production",
+    readBy: ["start"],
+  },
+  {
+    name: "AIRDESIGN_COMPARE_FONT_LAYOUT",
+    group: "Development",
+    what: "Logs how served fonts measure against the bundled layout, in development only.",
+    shape: "1 or 0",
+    example: "1",
+    fallback: "0",
+    readBy: ["start"],
+  },
+] as const satisfies readonly Setting[]
+
+export type SettingName = (typeof settings)[number]["name"]
+
+const groups: readonly Group[] = ["Database", "Address", "Mail", "Files", "Aira", "Services", "Development"]
+
+function exampleLine(setting: Setting): string {
+  const line = `${setting.name}=${setting.example.startsWith("the output of ") ? "" : setting.example}`
+  return setting.group === "Database" ? line : `# ${line}`
+}
+
+function note(setting: Setting): string {
+  if (setting.fallback !== undefined) return `${setting.what} Default: ${setting.fallback}.`
+  if (setting.group === "Database") return `${setting.what} Read by ${setting.readBy.join(" and ")}.`
+  return setting.what
+}
+
+export function envExample(): string {
+  const lines = [
+    "# Every setting AirDesign reads. Generated from apps/api/src/platform/settings-table.ts by pnpm regen.",
+    "# With only the database settings, AirDesign runs on http://localhost:3000 and calls no service of ours.",
+  ]
+  for (const group of groups) {
+    lines.push("", `# ${group}`)
+    for (const setting of settings.filter((each: Setting) => each.group === group)) {
+      lines.push("", `# ${note(setting)}`, exampleLine(setting))
+    }
+  }
+  return `${lines.join("\n")}\n`
+}

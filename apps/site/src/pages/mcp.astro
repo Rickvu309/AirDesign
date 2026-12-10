@@ -2,8 +2,9 @@
 import { installCopy, installStepsOf } from "../install/install-guide";
 import InstallLines from "../install/install-lines.astro";
 import PlainPage from "../site/plain-page.astro";
+import { appOrigin } from "../site/build-settings";
 
-const { address, steps } = installStepsOf(import.meta.env.PUBLIC_APP_ORIGIN);
+const { address, steps } = installStepsOf(appOrigin());
 ---
 
 <PlainPage route="/mcp">

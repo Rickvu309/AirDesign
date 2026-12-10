@@ -7,9 +7,10 @@ import { watchChunks } from "./lib/newer-build"
 import { quietFocusUntilTab } from "./lib/quiet-focus"
 import { startReplay } from "./replay"
 import { startSentry, withSentry } from "./sentry"
+import { buildSettings } from "./lib/build-settings"
 
-startSentry(import.meta.env, navigator, location)
-void startReplay(import.meta.env, navigator, location)
+startSentry(buildSettings.sentry, navigator, location)
+void startReplay(buildSettings.replay, navigator, location)
 quietFocusUntilTab(document.documentElement)
 watchChunks()
 

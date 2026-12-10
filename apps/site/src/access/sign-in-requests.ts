@@ -1,6 +1,7 @@
 import { readEmail, signInRoutes } from "@airdesign/catalog"
 import { appDestination } from "./app-destination"
 import { readPendingEmail, readPendingNext, rememberPendingEmail } from "./pending-sign-in-email"
+import { appOrigin } from "../site/build-settings"
 
 const checkPath = "/sign-in/check"
 
@@ -19,12 +20,21 @@ async function postJson(apiBase: string, path: string, body: object): Promise<Re
 
 export type EmailFailure = "refused" | "failed"
 
+function shownLink(body: unknown): string | undefined {
+  if (typeof body !== "object" || body === null || !("link" in body) || typeof body.link !== "string") return undefined
+  try {
+    return new URL(body.link).pathname === signInRoutes.link.path ? body.link : undefined
+  } catch {
+    return undefined
+  }
+}
+
 export async function askForSignInEmail(
   apiBase: string,
   email: string,
 ): Promise<{ readonly path: string } | { readonly failure: EmailFailure }> {
   const response = await postJson(apiBase, signInRoutes.email.path, { email })
-  if (response?.status === 202) return { path: checkPath }
+  if (response?.status === 202) return { path: shownLink(await response.json().catch(() => null)) ?? checkPath }
   return { failure: response?.status === 400 ? "refused" : "failed" }
 }
 
@@ -79,5 +89,5 @@ export async function submitPendingCode(apiBase: string, code: string): Promise<
   if (email === null) {
     return null
   }
-  return submitSignInCode(apiBase, import.meta.env.PUBLIC_APP_ORIGIN, email, code, readPendingNext())
+  return submitSignInCode(apiBase, appOrigin(), email, code, readPendingNext())
 }

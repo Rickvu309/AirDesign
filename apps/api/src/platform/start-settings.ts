@@ -1,36 +1,65 @@
-import { checkedResource } from "./resource.js"
-import { requireDomain, requireOrigin } from "./start-origins.js"
 import type { R2Settings } from "./r2-original-store.js"
+import { settings, type Setting, type SettingName } from "./settings-table.js"
 
-const databaseNames = ["SESSION_DATABASE_URL", "DECK_DATABASE_URL", "LISTEN_DATABASE_URL"] as const
-const storageNames = ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"] as const
+type Environment = Readonly<Record<string, string | undefined>>
 
-type StartSettings = {
-  readonly sessionUrl: string
-  readonly deckUrl: string
-  readonly listenUrl: string
-  readonly port: number
-  readonly publicOrigin: string
-  readonly siteOrigin: string
-  readonly resource: string
-  readonly cookieDomain: string | undefined
-  readonly hosts: readonly string[] | undefined
-  readonly commit: string | undefined
-  readonly smokeToken: string | undefined
-  readonly linear: LinearSettings | undefined
-  readonly resendKey: string
-  readonly resendFrom: string
-  readonly r2: R2Settings | undefined
-  readonly forwardSecret: string | undefined
-  readonly logoDevKey: string | undefined
-  readonly compareFontLayout: boolean
-  readonly aira: AiraStart
-  readonly signals: {
-    readonly key: string | undefined
-    readonly host: string | undefined
-    readonly internalEmails: string | undefined
+export type StartRefusal = { readonly refusal: string }
+
+function described(name: SettingName): Setting {
+  const found: Setting | undefined = settings.find((each) => each.name === name)
+  if (found === undefined) throw new Error(name)
+  return found
+}
+
+function refusal(name: SettingName, problem: string, fix?: string): StartRefusal {
+  const { shape, example } = described(name)
+  return { refusal: `${name} ${problem}: ${fix ?? `set it to ${shape}, such as ${example}`}.` }
+}
+
+function value(env: Environment, name: SettingName): string | undefined {
+  const text = env[name]
+  return text === undefined || text.length === 0 ? undefined : text
+}
+
+const localHosts = ["localhost", "127.0.0.1", "[::1]"]
+
+function urlOf(text: string): URL | undefined {
+  try {
+    return new URL(text)
+  } catch {
+    return undefined
   }
-  readonly intercom: { readonly messengerSecret: string; readonly userSecret: string } | undefined
+}
+
+export function isLocalHost(host: string): boolean {
+  return localHosts.includes(host.toLowerCase())
+}
+
+function servedProtocol(url: URL): boolean {
+  return url.protocol === "https:" || (url.protocol === "http:" && isLocalHost(url.hostname))
+}
+
+function addressProblem(text: string, origin: boolean): string | undefined {
+  const url = urlOf(text)
+  if (url === undefined || !["https:", "http:"].includes(url.protocol) || url.hostname.length === 0)
+    return "is not a web address"
+  if (!servedProtocol(url)) return "uses http:// on a host other than localhost"
+  if (origin && url.origin !== text) return "has more than the scheme and host"
+  return undefined
+}
+
+export function acceptedOrigin(text: string): boolean {
+  return addressProblem(text, true) === undefined
+}
+
+export function acceptedResource(text: string): boolean {
+  return addressProblem(text, false) === undefined
+}
+
+const plainHost = /^[A-Za-z0-9.-]+$/
+
+export function acceptedDomain(text: string): boolean {
+  return plainHost.test(text)
 }
 
 export type LinearSettings = {
@@ -41,33 +70,75 @@ export type LinearSettings = {
   readonly agent: string
 }
 
-function linearSettings(env: Environment): LinearSettings | undefined {
-  const {
-    LINEAR_API_KEY: key,
-    LINEAR_TEAM_ID: teamId,
-    LINEAR_TRIAGE_STATE_ID: stateId,
-    LINEAR_FEEDBACK_LABEL_ID: feedback,
-    LINEAR_AGENT_LABEL_ID: agent,
-  } = env
-  return key && teamId && stateId && feedback && agent ? { key, teamId, stateId, feedback, agent } : undefined
+type MailSettings =
+  | { readonly kind: "resend"; readonly key: string; readonly from: string }
+  | { readonly kind: "smtp"; readonly url: string; readonly from: string }
+  | { readonly kind: "log" }
+
+type StartSettings = {
+  readonly sessionUrl: string
+  readonly deckUrl: string
+  readonly listenUrl: string
+  readonly port: number
+  readonly listenHost: string
+  readonly showSignInLink: boolean
+  readonly publicOrigin: string
+  readonly siteOrigin: string
+  readonly resource: string
+  readonly cookieDomain: string | undefined
+  readonly hosts: readonly string[]
+  readonly commit: string | undefined
+  readonly smokeToken: string | undefined
+  readonly linear: LinearSettings | undefined
+  readonly mail: MailSettings
+  readonly r2: R2Settings | undefined
+  readonly filesFolder: string
+  readonly fontLibrary: boolean
+  readonly forwardSecret: string | undefined
+  readonly logoDevKey: string | undefined
+  readonly compareFontLayout: boolean
+  readonly aira: {
+    readonly on: boolean
+    readonly key: string | undefined
+    readonly secret: string | undefined
+    readonly model: string | undefined
+    readonly limits: { readonly allowance: number; readonly countries: boolean }
+  }
+  readonly signals: {
+    readonly key: string | undefined
+    readonly host: string | undefined
+    readonly internalEmails: string | undefined
+  }
+  readonly intercom: { readonly messengerSecret: string; readonly userSecret: string } | undefined
 }
 
-function intercomSettings(
-  messengerSecret: string | undefined,
-  userSecret: string | undefined,
-): StartSettings["intercom"] {
-  return messengerSecret && userSecret ? { messengerSecret, userSecret } : undefined
+function together<const Names extends readonly SettingName[]>(
+  env: Environment,
+  names: Names,
+): { readonly values: { readonly [K in keyof Names]: string } } | StartRefusal | undefined {
+  const values = names.map((name) => value(env, name))
+  if (values.every((each) => each === undefined)) return undefined
+  const missing = names.find((name) => value(env, name) === undefined)
+  if (missing !== undefined) {
+    const given = names.filter((name) => value(env, name) !== undefined)
+    return refusal(missing, `is missing while ${given.join(" and ")} is set`)
+  }
+  return { values: values as { readonly [K in keyof Names]: string } }
 }
 
-type AiraStart = {
-  readonly on: boolean
-  readonly key: string | undefined
-  readonly secret: string | undefined
+function onOff(env: Environment, name: SettingName, fallback: boolean): boolean | StartRefusal {
+  const text = value(env, name)
+  if (text === undefined) return fallback
+  if (text === "on" || text === "off") return text === "on"
+  return refusal(name, "is neither on nor off")
 }
 
-type StartRefusal = { readonly refusal: string }
-
-type Environment = Readonly<Record<string, string | undefined>>
+function weeklyAllowance(env: Environment): number | StartRefusal {
+  const text = value(env, "AIRA_WEEKLY_ALLOWANCE")
+  if (text === undefined) return Number.POSITIVE_INFINITY
+  if (!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(text)) return refusal("AIRA_WEEKLY_ALLOWANCE", "is not an amount")
+  return Math.round(Number(text) * 100) * 10_000_000
+}
 
 function portNumber(text: string | undefined): number {
   if (text === undefined || text.length === 0) return 3000
@@ -77,16 +148,7 @@ function portNumber(text: string | undefined): number {
   return port
 }
 
-function accepted(value: string, check: (value: string) => void): boolean {
-  try {
-    check(value)
-    return true
-  } catch {
-    return false
-  }
-}
-
-function configuredHosts(text: string | undefined): readonly string[] | undefined {
+function hostList(text: string | undefined): readonly string[] | undefined {
   const names = (text ?? "")
     .split(",")
     .map((name) => name.trim().toLowerCase())
@@ -94,68 +156,179 @@ function configuredHosts(text: string | undefined): readonly string[] | undefine
   return names.length === 0 ? undefined : names
 }
 
-function nonEmpty(text: string | undefined): string | undefined {
-  return text === undefined || text.length === 0 ? undefined : text
+function databaseUrl(env: Environment, name: SettingName): string | StartRefusal {
+  const text = value(env, name)
+  if (text === undefined) return refusal(name, "is missing")
+  const url = urlOf(text)
+  if (url === undefined || !["postgres:", "postgresql:"].includes(url.protocol))
+    return refusal(name, "is not a Postgres address")
+  return text
+}
+
+function readMail(env: Environment): MailSettings | StartRefusal {
+  const resend = together(env, ["RESEND_API_KEY", "RESEND_FROM"] as const)
+  const smtp = together(env, ["SMTP_URL", "SMTP_FROM"] as const)
+  if (resend !== undefined && "refusal" in resend) return resend
+  if (smtp !== undefined && "refusal" in smtp) return smtp
+  if (resend !== undefined && smtp !== undefined)
+    return refusal("RESEND_API_KEY", "is set beside SMTP_URL", "keep the settings of only the mail service you use")
+  if (resend !== undefined) return { kind: "resend", key: resend.values[0], from: resend.values[1] }
+  if (smtp === undefined) return { kind: "log" }
+  const url = urlOf(smtp.values[0])
+  if (url === undefined || !["smtp:", "smtps:"].includes(url.protocol) || url.hostname.length === 0)
+    return refusal("SMTP_URL", "is not an SMTP address")
+  return { kind: "smtp", url: smtp.values[0], from: smtp.values[1] }
+}
+
+function readR2(env: Environment): R2Settings | StartRefusal | undefined {
+  const r2 = together(env, ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"] as const)
+  if (r2 === undefined || "refusal" in r2) return r2
+  const [accountId, accessKeyId, secretAccessKey, bucket] = r2.values
+  return { accountId, accessKeyId, secretAccessKey, bucket }
+}
+
+function readLinear(env: Environment): LinearSettings | undefined {
+  const key = value(env, "LINEAR_API_KEY")
+  const teamId = value(env, "LINEAR_TEAM_ID")
+  const stateId = value(env, "LINEAR_TRIAGE_STATE_ID")
+  const feedback = value(env, "LINEAR_FEEDBACK_LABEL_ID")
+  const agent = value(env, "LINEAR_AGENT_LABEL_ID")
+  return key && teamId && stateId && feedback && agent ? { key, teamId, stateId, feedback, agent } : undefined
+}
+
+function hostOf(text: string): string {
+  return urlOf(text)?.hostname.toLowerCase() ?? ""
 }
 
 export function readStartSettings(env: Environment): StartSettings | StartRefusal {
-  const missing = databaseNames.filter((name) => (env[name] ?? "").length === 0)
-  if (missing.length > 0) return { refusal: missing.join(" ") }
-  const port = portNumber(env.PORT)
-  if (Number.isNaN(port)) return { refusal: "PORT" }
-  const publicOrigin = env.PUBLIC_ORIGIN ?? ""
-  if (!accepted(publicOrigin, (value) => requireOrigin("publicOrigin", value))) return { refusal: "PUBLIC_ORIGIN" }
-  const siteOrigin = env.SITE_ORIGIN ?? ""
-  if (!accepted(siteOrigin, (value) => requireOrigin("siteOrigin", value))) return { refusal: "SITE_ORIGIN" }
-  const resource = env.MCP_RESOURCE ?? ""
-  if (!accepted(resource, checkedResource)) return { refusal: "MCP_RESOURCE" }
-  const cookieText = env.COOKIE_DOMAIN ?? ""
-  if (cookieText !== "" && !accepted(cookieText, requireDomain)) return { refusal: "COOKIE_DOMAIN" }
-  const resendKey = nonEmpty(env.RESEND_API_KEY)
-  if (resendKey === undefined) return { refusal: "RESEND_API_KEY" }
-  const resendFrom = nonEmpty(env.RESEND_FROM)
-  if (resendFrom === undefined) return { refusal: "RESEND_FROM" }
-  const storage = storageNames.map((name) => nonEmpty(env[name]))
-  if (storage.some((value) => value !== undefined)) {
-    const missingStorage = storageNames.find((name) => nonEmpty(env[name]) === undefined)
-    if (missingStorage !== undefined) return { refusal: missingStorage }
-  }
-  const airaState = env.AIRA ?? ""
-  if (!["", "on", "off"].includes(airaState)) return { refusal: "AIRA" }
-  const airaKey = nonEmpty(env.AIRA_ANTHROPIC_KEY)
-  const airaSecret = nonEmpty(env.AIRA_USER_SECRET)
+  const sessionUrl = databaseUrl(env, "SESSION_DATABASE_URL")
+  if (typeof sessionUrl !== "string") return sessionUrl
+  const deckUrl = databaseUrl(env, "DECK_DATABASE_URL")
+  if (typeof deckUrl !== "string") return deckUrl
+  const listenUrl = databaseUrl(env, "LISTEN_DATABASE_URL")
+  if (typeof listenUrl !== "string") return listenUrl
+  const port = portNumber(value(env, "PORT"))
+  if (Number.isNaN(port)) return refusal("PORT", "is not a port")
+  const publicOrigin = value(env, "PUBLIC_ORIGIN") ?? `http://localhost:${String(port)}`
+  const publicProblem = addressProblem(publicOrigin, true)
+  if (publicProblem !== undefined) return refusal("PUBLIC_ORIGIN", publicProblem)
+  const siteOrigin = value(env, "SITE_ORIGIN") ?? publicOrigin
+  const siteProblem = addressProblem(siteOrigin, true)
+  if (siteProblem !== undefined) return refusal("SITE_ORIGIN", siteProblem)
+  const resource = value(env, "MCP_RESOURCE") ?? `${publicOrigin}/mcp`
+  const resourceProblem = addressProblem(resource, false)
+  if (resourceProblem !== undefined) return refusal("MCP_RESOURCE", resourceProblem)
+  const cookieDomain = value(env, "COOKIE_DOMAIN")
+  if (cookieDomain !== undefined && !acceptedDomain(cookieDomain))
+    return refusal("COOKIE_DOMAIN", "is not a plain host name")
+  const mail = readMail(env)
+  if ("refusal" in mail) return mail
+  const r2 = readR2(env)
+  if (r2 !== undefined && "refusal" in r2) return r2
+  const airaState = value(env, "AIRA") ?? ""
+  if (!["", "on", "off"].includes(airaState)) return refusal("AIRA", "is neither on nor off")
+  const fontLibrary = onOff(env, "FONT_LIBRARY", true)
+  if (typeof fontLibrary !== "boolean") return fontLibrary
+  const countries = onOff(env, "AIRA_COUNTRY_CHECK", false)
+  if (typeof countries !== "boolean") return countries
+  const allowance = weeklyAllowance(env)
+  if (typeof allowance !== "number") return allowance
+  const model = value(env, "AIRA_MODEL")
+  if (model !== undefined && !/^[A-Za-z0-9][A-Za-z0-9._:@/-]*$/.test(model))
+    return refusal("AIRA_MODEL", "is not a model id")
+  const airaKey = value(env, "AIRA_ANTHROPIC_KEY")
+  const airaSecret = value(env, "AIRA_USER_SECRET")
   const airaOn = airaState !== "off" && airaKey !== undefined
-  if (airaOn && (airaSecret === undefined || airaSecret.length < 32)) return { refusal: "AIRA_USER_SECRET" }
-  const [accountId, accessKeyId, secretAccessKey, bucket] = storage
-  const r2 =
-    accountId === undefined || accessKeyId === undefined || secretAccessKey === undefined || bucket === undefined
-      ? undefined
-      : { accountId, accessKeyId, secretAccessKey, bucket }
+  if (airaOn && airaSecret === undefined)
+    return refusal("AIRA_USER_SECRET", "is missing while AIRA_ANTHROPIC_KEY is set")
+  if (airaOn && airaSecret !== undefined && airaSecret.length < 32)
+    return refusal("AIRA_USER_SECRET", "is shorter than 32 characters")
+  if (value(env, "POSTHOG_KEY") !== undefined && (airaSecret === undefined || airaSecret.length < 32))
+    return refusal("AIRA_USER_SECRET", "is missing or shorter than 32 characters while POSTHOG_KEY is set")
+  const messengerSecret = value(env, "INTERCOM_MESSENGER_SECRET")
+  const showSignInLink = mail.kind === "log" && isLocalHost(hostOf(publicOrigin))
   return {
-    sessionUrl: env.SESSION_DATABASE_URL ?? "",
-    deckUrl: env.DECK_DATABASE_URL ?? "",
-    listenUrl: env.LISTEN_DATABASE_URL ?? "",
+    sessionUrl,
+    deckUrl,
+    listenUrl,
     port,
+    listenHost: showSignInLink ? "127.0.0.1" : "0.0.0.0",
+    showSignInLink,
     publicOrigin,
     siteOrigin,
     resource,
-    cookieDomain: cookieText === "" ? undefined : cookieText,
-    hosts: configuredHosts(env.API_HOSTS),
-    commit: nonEmpty(env.RAILWAY_GIT_COMMIT_SHA),
-    smokeToken: nonEmpty(env.SMOKE_TOKEN),
-    linear: linearSettings(env),
-    resendKey,
-    resendFrom,
+    cookieDomain,
+    hosts: hostList(value(env, "API_HOSTS")) ?? [...new Set([hostOf(publicOrigin), hostOf(resource), ...localHosts])],
+    commit: value(env, "RAILWAY_GIT_COMMIT_SHA"),
+    smokeToken: value(env, "SMOKE_TOKEN"),
+    linear: readLinear(env),
+    mail,
     r2,
-    forwardSecret: nonEmpty(env.FORWARD_SECRET),
-    logoDevKey: nonEmpty(env.LOGO_DEV_SECRET_KEY),
-    compareFontLayout: env.NODE_ENV === "development" && env.AIRDESIGN_COMPARE_FONT_LAYOUT === "1",
-    aira: { on: airaOn, key: airaKey, secret: airaSecret },
+    filesFolder: value(env, "FILES_FOLDER") ?? "data/files",
+    fontLibrary,
+    forwardSecret: value(env, "FORWARD_SECRET"),
+    logoDevKey: value(env, "LOGO_DEV_SECRET_KEY"),
+    compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",
+    aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries } },
     signals: {
-      key: nonEmpty(env.POSTHOG_KEY),
-      host: nonEmpty(env.POSTHOG_HOST),
-      internalEmails: nonEmpty(env.INTERNAL_EMAILS),
+      key: value(env, "POSTHOG_KEY"),
+      host: value(env, "POSTHOG_HOST"),
+      internalEmails: value(env, "INTERNAL_EMAILS"),
     },
-    intercom: intercomSettings(nonEmpty(env.INTERCOM_MESSENGER_SECRET), airaSecret),
+    intercom: messengerSecret && airaSecret ? { messengerSecret, userSecret: airaSecret } : undefined,
+  }
+}
+
+export type BootstrapUrls = {
+  readonly admin: string
+  readonly session: string
+  readonly deck: string
+  readonly listen: string
+  readonly migrator: string
+}
+
+const bootstrapNames = {
+  admin: "ADMIN_DATABASE_URL",
+  migrator: "MIGRATOR_DATABASE_URL",
+  session: "SESSION_DATABASE_URL",
+  deck: "DECK_DATABASE_URL",
+  listen: "LISTEN_DATABASE_URL",
+} as const satisfies Record<keyof BootstrapUrls, SettingName>
+
+function passwordOf(text: string): string {
+  try {
+    return decodeURIComponent(new URL(text).password)
+  } catch {
+    return ""
+  }
+}
+
+export function readBootstrapSettings(env: Environment): BootstrapUrls | StartRefusal {
+  const urls: Partial<Record<keyof BootstrapUrls, string>> = {}
+  for (const [role, name] of Object.entries(bootstrapNames) as [keyof BootstrapUrls, SettingName][]) {
+    const url = databaseUrl(env, name)
+    if (typeof url !== "string") return url
+    if (role !== "admin" && passwordOf(url).length === 0) return refusal(name, "has no password")
+    urls[role] = url
+  }
+  return urls as BootstrapUrls
+}
+
+export function readSetupSettings(env: Environment): { readonly migrator: string } | StartRefusal {
+  const migrator = databaseUrl(env, "MIGRATOR_DATABASE_URL")
+  return typeof migrator === "string" ? { migrator } : migrator
+}
+
+export type SentrySettings = {
+  readonly dsn: string | undefined
+  readonly environment: string
+  readonly release: string | undefined
+}
+
+export function readSentrySettings(env: Environment): SentrySettings {
+  return {
+    dsn: value(env, "SENTRY_DSN"),
+    environment: value(env, "RAILWAY_ENVIRONMENT_NAME") ?? "development",
+    release: value(env, "RAILWAY_GIT_COMMIT_SHA"),
   }
 }

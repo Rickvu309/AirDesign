@@ -6,6 +6,7 @@ const originOnlyPaths = {
   deploymentHealthProbe: "/health",
   apiBuildVersionServedDirectly: "/version",
   bearerProtectedDeploymentSmokeSession: "/smoke/session",
+  signedFileAddressesOfASelfHostWithoutABucket: "/files",
 }
 
 it("publishes every browser-facing API path in the catalog", () => {

@@ -4,7 +4,7 @@ import type { Sql } from "../platform/pool.js"
 const weekLength = 604_800_000
 const nano = 1_000_000_000
 
-export type WeekUsage = { readonly used: number; readonly allowed: number; readonly resets: string }
+export type WeekUsage = { readonly used: number; readonly allowed: number | null; readonly resets: string }
 export type Stored = Ledger & { readonly monday: number }
 
 export function weekStart(now: number): number {
@@ -13,23 +13,23 @@ export function weekStart(now: number): number {
   return Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() - back)
 }
 
-export function weekUsage(ledger: Pick<Stored, "spent" | "monday">): WeekUsage {
+export function weekUsage(ledger: Pick<Stored, "spent" | "monday">, cap: number = allowance): WeekUsage {
   return {
     used: ledger.spent / nano,
-    allowed: allowance / nano,
+    allowed: Number.isFinite(cap) ? cap / nano : null,
     resets: new Date(ledger.monday + weekLength).toISOString(),
   }
 }
 
-export async function readUsage(db: Sql, account: string, now: number): Promise<WeekUsage> {
+export async function readUsage(db: Sql, account: string, now: number, cap: number = allowance): Promise<WeekUsage> {
   const found = await db.query<{ spent: string; monday: Date }>(
     "select spent, monday from session.aira_ledger where email = $1",
     [account],
   )
   const row = found.rows[0]
   const current = weekStart(now)
-  if (row === undefined || row.monday.getTime() < current) return weekUsage({ spent: 0, monday: current })
-  return weekUsage({ spent: Number(row.spent), monday: row.monday.getTime() })
+  if (row === undefined || row.monday.getTime() < current) return weekUsage({ spent: 0, monday: current }, cap)
+  return weekUsage({ spent: Number(row.spent), monday: row.monday.getTime() }, cap)
 }
 
 export async function readLedger(db: Sql, account: string, now: number): Promise<Stored> {
@@ -72,8 +72,12 @@ export async function writeLedger(db: Sql, account: string, ledger: Stored): Pro
   )
 }
 
-export function applied(ledger: Stored, command: Command): { readonly accepted: boolean; readonly ledger: Stored } {
-  const result = usage(ledger, command)
+export function applied(
+  ledger: Stored,
+  command: Command,
+  cap: number = allowance,
+): { readonly accepted: boolean; readonly ledger: Stored } {
+  const result = usage(ledger, command, cap)
   return { accepted: result.accepted, ledger: { ...result.ledger, monday: ledger.monday } }
 }
 

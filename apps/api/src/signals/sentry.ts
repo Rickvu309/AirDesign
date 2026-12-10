@@ -1,14 +1,15 @@
 import * as Sentry from "@sentry/node"
 
-type Env = Readonly<Record<string, string | undefined>>
+type SentrySettings = {
+  readonly dsn: string | undefined
+  readonly environment: string
+  readonly release: string | undefined
+}
 
 const processCrashes = new Set(["OnUncaughtException", "OnUnhandledRejection"])
 
-export function startSentry(env: Env): void {
-  const dsn = env.SENTRY_DSN
+export function startSentry({ dsn, environment, release }: SentrySettings): void {
   if (!dsn) return
-  const environment = env.RAILWAY_ENVIRONMENT_NAME || "development"
-  const release = env.RAILWAY_GIT_COMMIT_SHA
   Sentry.init({
     dsn,
     environment,

@@ -1,4 +1,5 @@
 import { signInRoutes } from "@airdesign/catalog"
+import { createTransport } from "nodemailer"
 
 export type Mail = {
   readonly to: string
@@ -44,5 +45,23 @@ export async function sendWithResend(mail: Mail, { key, from }: ResendAccount): 
   })
   if (!response.ok) {
     throw new Error("resend refused the message")
+  }
+}
+
+export type SmtpAccount = {
+  readonly url: string
+  readonly from: string
+}
+
+export function smtpSender({ url, from }: SmtpAccount): Sender {
+  const transport = createTransport(url)
+  return async (mail) => {
+    await transport.sendMail({ from, to: mail.to, subject: mail.subject, text: mail.text, html: mail.html })
+  }
+}
+
+export function logSender(write: (line: string) => void): Sender {
+  return async (mail) => {
+    write(`No mail service is set (SMTP_URL), so this mail to ${mail.to} is shown here instead.\n${mail.text}`)
   }
 }

@@ -8,37 +8,44 @@ import { AiraTile } from "@/components/ui/aira-tile"
 export type WelcomePlace = "centered" | "docked"
 
 export function AiraWelcome({
+  off = false,
   notOffered = false,
   context = "empty",
   place = "centered",
   onStarter,
 }: {
+  off?: boolean
   notOffered?: boolean
   context?: keyof typeof airaCopy.starters
   place?: WelcomePlace
   onStarter: (text: string) => void
 }) {
-  const description = notOffered ? `${airaCopy.notOffered} ${airaCopy.notOfferedBody}` : airaCopy.welcome
-  const starters = notOffered
-    ? null
-    : airaCopy.starters[context].map((text) => (
-        <Button
-          key={text}
-          type="button"
-          variant="outline"
-          size="wrap-dense"
-          className={
-            place === "docked"
-              ? "min-h-11 justify-between gap-2 active:translate-y-0"
-              : "justify-between gap-2 active:translate-y-0"
-          }
-          data-aira-chip
-          onClick={() => onStarter(text)}
-        >
-          {text}
-          <EditorIcon name="arrowr" size={13} tone="quiet" />
-        </Button>
-      ))
+  const description = off
+    ? `${airaCopy.offHere} ${airaCopy.offHereBody}`
+    : notOffered
+      ? `${airaCopy.notOffered} ${airaCopy.notOfferedBody}`
+      : airaCopy.welcome
+  const starters =
+    off || notOffered
+      ? null
+      : airaCopy.starters[context].map((text) => (
+          <Button
+            key={text}
+            type="button"
+            variant="outline"
+            size="wrap-dense"
+            className={
+              place === "docked"
+                ? "min-h-11 justify-between gap-2 active:translate-y-0"
+                : "justify-between gap-2 active:translate-y-0"
+            }
+            data-aira-chip
+            onClick={() => onStarter(text)}
+          >
+            {text}
+            <EditorIcon name="arrowr" size={13} tone="quiet" />
+          </Button>
+        ))
   if (place === "docked")
     return (
       <div

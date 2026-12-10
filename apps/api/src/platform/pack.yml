@@ -18,6 +18,7 @@ public:
       listen.ts,
       logo-dev.ts,
       logo-set.ts,
+      folder-original-store.ts,
       local-original-store.ts,
       mail.ts,
       original-store.ts,
@@ -31,8 +32,9 @@ public:
       site-icons.ts,
       secrets.ts,
       start-origins.ts,
+      settings-table.ts,
       start-settings.ts,
     ]
   testing: [testing/migrations.ts, testing/painted-sweep.ts]
-max_public_names: 91
-max_lines: 3950
+max_public_names: 113
+max_lines: 4320

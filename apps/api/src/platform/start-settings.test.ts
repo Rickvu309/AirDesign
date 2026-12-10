@@ -15,12 +15,15 @@ const good = {
 
 function refused(values: Record<string, string | undefined>): string | undefined {
   const outcome = readStartSettings({ ...good, ...values })
+  return "refusal" in outcome ? outcome.refusal.split(" ")[0] : undefined
+}
+
+function sentence(values: Record<string, string | undefined>): string | undefined {
+  const outcome = readStartSettings({ ...good, ...values })
   return "refusal" in outcome ? outcome.refusal : undefined
 }
 
 const notOrigins = [
-  undefined,
-  "",
   "http://app.example",
   "https://app.example/path",
   "https://app.example/",
@@ -87,6 +90,8 @@ describe("readStartSettings", () => {
       deckUrl: good.DECK_DATABASE_URL,
       listenUrl: good.LISTEN_DATABASE_URL,
       port: 8080,
+      listenHost: "0.0.0.0",
+      showSignInLink: false,
       publicOrigin: good.PUBLIC_ORIGIN,
       siteOrigin: good.SITE_ORIGIN,
       resource: good.MCP_RESOURCE,
@@ -95,11 +100,18 @@ describe("readStartSettings", () => {
       commit: undefined,
       smokeToken: undefined,
       linear: undefined,
-      resendKey: good.RESEND_API_KEY,
-      resendFrom: good.RESEND_FROM,
+      mail: { kind: "resend", key: good.RESEND_API_KEY, from: good.RESEND_FROM },
       r2: undefined,
+      filesFolder: "data/files",
+      fontLibrary: true,
       forwardSecret: undefined,
-      aira: { on: false, key: undefined, secret: undefined },
+      aira: {
+        on: false,
+        key: undefined,
+        secret: undefined,
+        model: undefined,
+        limits: { allowance: Number.POSITIVE_INFINITY, countries: false },
+      },
       compareFontLayout: false,
       signals: { key: undefined, host: undefined, internalEmails: undefined },
       intercom: undefined,
@@ -119,10 +131,17 @@ describe("readStartSettings", () => {
     })
   })
 
+  it("needs the account id secret beside a PostHog key", () => {
+    expect(sentence({ POSTHOG_KEY: "phc_example" })).toBe(
+      "AIRA_USER_SECRET is missing or shorter than 32 characters while POSTHOG_KEY is set: set it to 32 or more random characters, such as the output of openssl rand -hex 32.",
+    )
+  })
+
   it("reads the PostHog settings from the environment", () => {
     expect(
       readStartSettings({
         ...good,
+        AIRA_USER_SECRET: "s".repeat(32),
         POSTHOG_KEY: "phc_example",
         POSTHOG_HOST: "https://capture.example",
         INTERNAL_EMAILS: "owner@example.com",
@@ -172,11 +191,12 @@ describe("readStartSettings", () => {
   })
 
   it("defaults the port, the cookie domain and the hosts", () => {
-    expect(readStartSettings(good)).toMatchObject({ port: 3000, cookieDomain: undefined, hosts: undefined })
+    const hosts = ["app.example", "mcp.example", "localhost", "127.0.0.1", "[::1]"]
+    expect(readStartSettings(good)).toMatchObject({ port: 3000, cookieDomain: undefined, hosts })
     expect(readStartSettings({ ...good, PORT: "", COOKIE_DOMAIN: "", API_HOSTS: " , " })).toMatchObject({
       port: 3000,
       cookieDomain: undefined,
-      hosts: undefined,
+      hosts,
     })
   })
 
@@ -192,15 +212,20 @@ describe("readStartSettings", () => {
       })
     }
 
-    it("names every missing url on one line", () => {
-      expect(refused({ SESSION_DATABASE_URL: undefined, LISTEN_DATABASE_URL: undefined })).toBe(
-        "SESSION_DATABASE_URL LISTEN_DATABASE_URL",
+    it("names the first missing url in one sentence that says what to put there", () => {
+      expect(sentence({ SESSION_DATABASE_URL: undefined, LISTEN_DATABASE_URL: undefined })).toBe(
+        "SESSION_DATABASE_URL is missing: set it to a Postgres address with the session role and its password, such as postgres://session:password@localhost:5432/airdesign.",
+      )
+    })
+
+    it("refuses a database url that is not a Postgres address", () => {
+      expect(sentence({ DECK_DATABASE_URL: "mysql://deck@localhost/api" })).toBe(
+        "DECK_DATABASE_URL is not a Postgres address: set it to a Postgres address with the deck role and its password, such as postgres://deck:password@localhost:5432/airdesign.",
       )
     })
 
     it("puts no url into the refusal", () => {
       const outcome = readStartSettings({ ...good, DECK_DATABASE_URL: undefined })
-      expect(JSON.stringify(outcome)).not.toContain("postgres://")
       expect(JSON.stringify(outcome)).not.toContain("secret")
     })
   })
@@ -235,7 +260,7 @@ describe("readStartSettings", () => {
     }
   })
 
-  describe("exits when the public origin is missing or not an origin", () => {
+  describe("exits when the public origin is not an origin", () => {
     for (const value of notOrigins) {
       it(JSON.stringify(value), () => {
         expect(refused({ PUBLIC_ORIGIN: value })).toBe("PUBLIC_ORIGIN")
@@ -243,7 +268,7 @@ describe("readStartSettings", () => {
     }
   })
 
-  describe("exits when the site origin is missing or not an origin", () => {
+  describe("exits when the site origin is not an origin", () => {
     for (const value of notOrigins) {
       it(JSON.stringify(value), () => {
         expect(refused({ SITE_ORIGIN: value })).toBe("SITE_ORIGIN")
@@ -251,16 +276,8 @@ describe("readStartSettings", () => {
     }
   })
 
-  describe("exits when the MCP address is missing or not an https url", () => {
-    for (const value of [
-      undefined,
-      "",
-      "http://mcp.example/mcp",
-      "not a url",
-      "ftp://mcp.example/mcp",
-      "https:",
-      "https://[",
-    ]) {
+  describe("exits when the MCP address is not an https url", () => {
+    for (const value of ["http://mcp.example/mcp", "not a url", "ftp://mcp.example/mcp", "https:", "https://["]) {
       it(JSON.stringify(value), () => {
         expect(refused({ MCP_RESOURCE: value })).toBe("MCP_RESOURCE")
       })
@@ -282,7 +299,7 @@ describe("readStartSettings", () => {
     }
   })
 
-  describe("exits when a mail setting is missing or empty", () => {
+  describe("exits when one of a mail service's two settings is missing or empty", () => {
     for (const name of ["RESEND_API_KEY", "RESEND_FROM"]) {
       for (const value of [undefined, ""]) {
         it(`${name} ${JSON.stringify(value) ?? "undefined"}`, () => {
@@ -290,6 +307,12 @@ describe("readStartSettings", () => {
         })
       }
     }
+
+    it("says which setting is missing beside the one that is set", () => {
+      expect(sentence({ RESEND_API_KEY: undefined, RESEND_FROM: undefined, SMTP_URL: "smtp://mail.example" })).toBe(
+        "SMTP_FROM is missing while SMTP_URL is set: set it to a mail address, such as AirDesign <sign-in@example.com>.",
+      )
+    })
 
     it("puts no key into the refusal", () => {
       expect(JSON.stringify(readStartSettings({ ...good, RESEND_FROM: undefined }))).not.toContain("resend-secret")
@@ -328,7 +351,7 @@ describe("readStartSettings for Aira", () => {
   })
 
   it("refuses an unknown AIRA value and a missing or short secret when Aira is on", () => {
-    expect(refused({ AIRA: "yes" })).toBe("AIRA")
+    expect(sentence({ AIRA: "yes" })).toBe("AIRA is neither on nor off: set it to on or off, such as off.")
     expect(refused({ AIRA_ANTHROPIC_KEY: "test-key-not-real" })).toBe("AIRA_USER_SECRET")
     expect(refused({ AIRA_ANTHROPIC_KEY: "test-key-not-real", AIRA_USER_SECRET: "short" })).toBe("AIRA_USER_SECRET")
   })

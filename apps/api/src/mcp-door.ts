@@ -10,7 +10,7 @@ type Asked = {
   readonly req: IncomingMessage
   readonly res: ServerResponse
   readonly body: () => Promise<unknown>
-  readonly options: { readonly siteOrigin: string }
+  readonly options: { readonly siteOrigin: string; readonly publicOrigin: string }
 }
 
 function opensInstallPage(req: IncomingMessage): boolean {
@@ -35,7 +35,7 @@ export async function answeredAtMcpDoor({ req, res, body, options }: Asked): Pro
     sendJson(res, 400, { ok: false, refusal: unreadHost })
     return true
   }
-  if (!opensInstallPage(req)) return false
+  if (!opensInstallPage(req) || options.siteOrigin === options.publicOrigin) return false
   await body()
   res.setHeader("vary", "accept, authorization")
   res.setHeader("cache-control", "no-store")

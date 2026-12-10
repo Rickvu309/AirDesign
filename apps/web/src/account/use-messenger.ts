@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react"
 import { messengerState, startMessenger, subscribeMessenger, updateMessenger } from "@/account/messenger"
+import { buildSettings } from "@/lib/build-settings"
 
 function brandColor(): string {
   return getComputedStyle(document.documentElement).getPropertyValue("--primary-strong").trim()
@@ -17,7 +18,7 @@ function whenIdle(work: () => void): () => void {
 export function useMessenger(path: string, on: boolean): void {
   useEffect(() => {
     if (!on) return
-    return whenIdle(() => void startMessenger({ appId: import.meta.env.VITE_INTERCOM_APP_ID, color: brandColor() }))
+    return whenIdle(() => void startMessenger({ appId: buildSettings.intercomAppId, color: brandColor() }))
   }, [on])
   useEffect(() => {
     updateMessenger()

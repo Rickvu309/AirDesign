@@ -8,6 +8,7 @@ dependencies:
   - apps/api/src/usage
 public:
   - aira-closing.ts
+  - aira-limits.ts
   - aira-route.ts
   - aira-usage-route.ts
   - aira.ts

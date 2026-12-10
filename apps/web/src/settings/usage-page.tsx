@@ -44,6 +44,7 @@ export function UsagePage({
 
   const week = loaded?.kind === "usage" ? loaded.usage : null
   const percent = week === null ? 0 : usagePercent(week)
+  const uncapped = week?.allowed === null
   return (
     <SettingsPage
       overlay={<PageToaster />}
@@ -54,33 +55,37 @@ export function UsagePage({
     >
       <Card
         actions={
-          <Button
-            type="button"
-            variant="outline"
-            size="dense-action"
-            className={settingsAction}
-            disabled={
-              credits.busy ||
-              week === null ||
-              week.used === 0 ||
-              credits.loaded?.kind !== "credits" ||
-              credits.loaded.credits.cents < resetCents
-            }
-            onClick={credits.openReset}
-          >
-            {creditsCopy.reset}
-          </Button>
+          uncapped ? undefined : (
+            <Button
+              type="button"
+              variant="outline"
+              size="dense-action"
+              className={settingsAction}
+              disabled={
+                credits.busy ||
+                week === null ||
+                week.used === 0 ||
+                credits.loaded?.kind !== "credits" ||
+                credits.loaded.credits.cents < resetCents
+              }
+              onClick={credits.openReset}
+            >
+              {creditsCopy.reset}
+            </Button>
+          )
         }
         title={productCopy.usageTitle}
         description={
-          week !== null ? (
+          uncapped ? (
+            usageCopy.uncapped
+          ) : week !== null ? (
             usageResetsOn(resetsWhen(week.resets))
           ) : loaded === null ? (
             <span aria-hidden="true">&nbsp;</span>
           ) : undefined
         }
       >
-        {loaded?.kind === "unavailable" ? (
+        {uncapped ? null : loaded?.kind === "unavailable" ? (
           <div role="alert" className="flex items-center justify-between gap-4">
             <span className="text-[length:var(--type-body)] leading-ui text-muted-foreground">{usageCopy.failed}</span>
             <Button
@@ -122,7 +127,7 @@ export function UsagePage({
           </div>
         )}
       </Card>
-      <CreditsCards state={credits} />
+      {uncapped ? null : <CreditsCards state={credits} />}
     </SettingsPage>
   )
 }

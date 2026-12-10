@@ -7,7 +7,7 @@ Journey `deck-list-trash` and `tests/browser/home.spec.ts` drive the list, Trash
 ## Driving it with verify-airdesign
 
 - **Empty Trash.** Not in the journey. In a scratch journey move a deck to Trash, open `/trash`, click `Empty Trash`, then `Delete for good`. `deckRoutes.list` has the deck nowhere and `doomRoutes.open` refuses it.
-- **Signed out.** Not in the journey. The stack builds for production, so the redirect goes to `https://airdesign.app/sign-in?next=%2F`, which the kit answers with a stand-in page. Assert the URL.
+- **Signed out.** Not in the journey. The redirect goes to `/sign-in?next=%2F` on the app's own origin, which serves the sign-in page. Assert the URL.
 
 ## Gotchas
 

@@ -15,3 +15,5 @@ blob-report/
 .skiair/
 packages/taste/gold/**/*.gold.json.*
 packages/taste/gold/**/*.answers.json.*
+/data/
+.env

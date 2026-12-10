@@ -3,7 +3,7 @@ import { installLinesOf } from "@airdesign/catalog"
 import { expect, it } from "vitest"
 import { installPageUrl, installStepsOf, renderLlmsTxt } from "./install-guide"
 
-const appOrigin = readFileSync(new URL("../../.env.production", import.meta.url), "utf8").match(
+const appOrigin = readFileSync(new URL("../../.env.hosted", import.meta.url), "utf8").match(
   /^PUBLIC_APP_ORIGIN=(.+)$/m,
 )?.[1]
 const address = "https://studio.airdesign.app/mcp"

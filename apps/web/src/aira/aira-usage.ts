@@ -3,6 +3,7 @@ import type { WeekUsage } from "@/aira/aira-wire"
 export type ClockFormat = { readonly locale?: string; readonly timeZone?: string }
 
 export function usagePercent(usage: WeekUsage): number {
+  if (usage.allowed === null) return 0
   if (usage.allowed <= 0) return 100
   return Math.min(100, Math.max(0, Math.round((usage.used / usage.allowed) * 100)))
 }

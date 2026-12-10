@@ -4,7 +4,7 @@ const rule = { "airdesign/no-env-outside-entry": "error" }
 const message = "Read the environment only by passing process.env whole"
 const source = "apps/api/src/second.ts"
 const read = `export const key = process.env.RESEND_API_KEY\n`
-const startEntry = `import { readStartSettings } from "./platform/start-settings.js"\nexport const settings = readStartSettings(process.env)\n`
+const startEntry = `import { startApi } from "./start-api.js"\nexport const started = startApi(process.env, () => undefined)\n`
 
 expectRejects("0d00ff22 read the Resend key in mail.ts", "apps/api/src/platform/mail.ts", read, rule, message)
 expectRejects("the verifier's destructure fails", source, `export const { env } = process\n`, rule, message)
@@ -54,7 +54,7 @@ expectRejects(
 expectRejects(
   "an entry defining its own reader fails",
   "apps/api/src/start.ts",
-  `const readStartSettings = (env) => env.KEY\nexport const key = readStartSettings(process.env)\n`,
+  `const startApi = (env) => env.KEY\nexport const key = startApi(process.env)\n`,
   rule,
   message,
 )
@@ -102,7 +102,7 @@ expectAccepts(
 expectAccepts(
   "instrument.ts passes the whole object to Sentry",
   "apps/api/src/instrument.ts",
-  `import { startSentry } from "./signals/sentry.js"\nstartSentry(process.env)\n`,
+  `import { readSentrySettings } from "./platform/start-settings.js"\nimport { startSentry } from "./signals/sentry.js"\nstartSentry(readSentrySettings(process.env))\n`,
   rule,
 )
 expectAccepts(
@@ -122,3 +122,32 @@ expectAccepts("a property named process stays", source, `export const ok = (job)
 expectAccepts("a type of process stays", source, `export type Env = typeof process.env\n`, rule)
 expectAccepts("another package stays out of scope", "apps/web/src/second.ts", read, rule)
 expectAccepts("a test file is out of scope", "apps/api/src/second.test.ts", read, rule)
+
+const buildRead = `export const key = import.meta.env.VITE_SIGN_IN_URL\n`
+const buildMessage = "Read build settings only in apps/web/src/lib/build-settings.ts"
+expectRejects(
+  "the sign-in address read the hosted sign-in page in sign-in-address.ts",
+  "apps/web/src/account/sign-in-address.ts",
+  buildRead,
+  rule,
+  buildMessage,
+)
+expectRejects(
+  "the site's app origin read in a page fails",
+  "apps/site/src/pages/llms.txt.ts",
+  buildRead,
+  rule,
+  buildMessage,
+)
+expectRejects("a site worker read fails", "apps/site/worker/sign-in-forward.ts", buildRead, rule, buildMessage)
+expectRejects(
+  "a bracket read fails",
+  "apps/web/src/main.tsx",
+  `export const env = import.meta["env"]\n`,
+  rule,
+  buildMessage,
+)
+expectAccepts("the web build settings read the build", "apps/web/src/lib/build-settings.ts", buildRead, rule)
+expectAccepts("the site build settings read the build", "apps/site/src/site/build-settings.ts", buildRead, rule)
+expectAccepts("import.meta.url stays", "apps/web/src/second.ts", `export const here = import.meta.url\n`, rule)
+expectAccepts("a browser spec is out of scope", "apps/web/src/second.spec.ts", buildRead, rule)

@@ -152,7 +152,7 @@ test("every feature the hand-kept list named is in the index, in the order a per
   const index = fs.readFileSync(path.join(root, indexFile), "utf8")
   const lines = index.split("\n").filter((line) => line.startsWith("- ["))
   assert.match(lines[0], /^- \[Start a deck and edit its text\]/)
-  assert.match(lines.at(-1), /^- \[Landing page on a phone\]/)
+  assert.match(lines.at(-1), /^- \[Run it yourself with no outside service\]/)
   assert.match(index, /- \[Slide commands and Present\]/)
   const at = (stem) => lines.findIndex((line) => line.includes(`(./${stem}.md)`))
   for (const [before, after] of [

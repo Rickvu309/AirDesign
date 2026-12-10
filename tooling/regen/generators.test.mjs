@@ -32,6 +32,7 @@ test("the packs page, the lockfile and the feature index are safe, and the chang
       ["taste-catalog", true],
       ["agent-operations", true],
       ["product-version", true],
+      ["env-example", true],
       ["lockfile", true],
       ["changelog", false],
       ["timing-records", false],

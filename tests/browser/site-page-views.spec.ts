@@ -12,7 +12,7 @@ test("sends a site page view through our PostHog proxy without URL queries or fr
   const site = join(process.cwd(), "apps/site")
   const output = await mkdtemp(join(site, "node_modules", ".page-views-"))
   try {
-    execFileSync("pnpm", ["exec", "astro", "build", "--mode", "production", "--outDir", output], {
+    execFileSync("pnpm", ["exec", "astro", "build", "--mode", "hosted", "--outDir", output], {
       cwd: site,
       env: { ...process.env, PUBLIC_POSTHOG_KEY: "phc_test" },
     })

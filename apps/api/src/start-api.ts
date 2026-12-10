@@ -1,0 +1,157 @@
+import { fallbackFont, type LayoutComparison } from "@airdesign/fonts"
+import { styles } from "@airdesign/taste"
+import type { Server } from "node:http"
+import type { Socket } from "node:net"
+
+import { linearFeedback } from "./account/linear-feedback.js"
+import { anthropicJson, anthropicTransport } from "./aira/anthropic-transport.js"
+import { DeckListen } from "./platform/listen.js"
+import { logSender, sendWithResend, smtpSender, type Sender } from "./platform/mail.js"
+import { openPool } from "./platform/pool.js"
+import { createApi } from "./server.js"
+import { readStartSettings, type StartRefusal } from "./platform/start-settings.js"
+import { drainOriginals } from "./doom/original.js"
+import { removeDeletedLayers } from "./doom/doom-deck.js"
+import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
+import { R2OriginalStore } from "./platform/r2-original-store.js"
+import { FolderOriginalStore } from "./platform/folder-original-store.js"
+import { FontSource } from "./platform/font-source.js"
+import { createSignals, type Signals } from "./signals/signals.js"
+
+type Environment = Readonly<Record<string, string | undefined>>
+
+export type Started = {
+  readonly server: Server
+  readonly port: number
+  readonly host: string
+  readonly commit: string | undefined
+  readonly track: Signals
+  readonly stop: () => Promise<void>
+}
+
+export function startApi(
+  env: Environment,
+  write: (stream: "stdout" | "stderr", line: string) => void,
+): Started | StartRefusal {
+  const settings = readStartSettings(env)
+  if ("refusal" in settings) return settings
+  const {
+    sessionUrl,
+    deckUrl,
+    listenUrl,
+    port,
+    publicOrigin,
+    siteOrigin,
+    resource,
+    cookieDomain,
+    hosts,
+    commit,
+    smokeToken,
+    mail,
+    r2,
+    filesFolder,
+    fontLibrary,
+    forwardSecret,
+    logoDevKey,
+    aira,
+    signals,
+    intercom,
+    compareFontLayout,
+  } = settings
+  const session = openPool(sessionUrl, "api-session")
+  const deck = openPool(deckUrl, "api-deck")
+  session.on("error", () => undefined)
+  deck.on("error", () => undefined)
+  const listen = new DeckListen(listenUrl)
+  const originals = r2 === undefined ? new FolderOriginalStore(filesFolder, publicOrigin) : new R2OriginalStore(r2)
+  const send: Sender =
+    mail.kind === "resend"
+      ? (each) => sendWithResend(each, mail)
+      : mail.kind === "smtp"
+        ? smtpSender(mail)
+        : logSender((line) => write("stdout", line))
+  const fonts = new FontSource(originals, fontLibrary ? fetch : () => Promise.reject(new Error("FONT_LIBRARY is off")))
+  const usualFonts = new Set([
+    fallbackFont,
+    "Arial",
+    "Georgia",
+    ...styles.flatMap(({ theme }) => Object.values(theme.fonts)),
+  ])
+  for (const font of usualFonts) void fonts.family(font).catch(() => undefined)
+  const track = createSignals({ ...signals, secret: aira.secret })
+  const server = createApi({
+    ...(settings.linear && { forwardFeedback: linearFeedback(settings.linear) }),
+    session,
+    deck,
+    listen,
+    publicOrigin,
+    siteOrigin,
+    resource,
+    originals,
+    fonts,
+    ...(cookieDomain === undefined ? {} : { cookieDomain }),
+    send,
+    showSignInLink: settings.showSignInLink,
+    hosts,
+    ...(commit === undefined ? {} : { commit }),
+    ...(smokeToken === undefined ? {} : { smokeToken }),
+    ...(forwardSecret === undefined ? {} : { forwardSecret }),
+    ...(logoDevKey === undefined ? {} : { logoDevKey }),
+    aira: {
+      on: aira.on,
+      key: aira.key,
+      secret: aira.secret,
+      limits: aira.limits,
+      ...(aira.model === undefined ? {} : { model: aira.model }),
+      transport: anthropicTransport(),
+      json: anthropicJson(),
+    },
+    track,
+    crash: track.crash,
+    instrumentMcp: track.mcp,
+    ...(intercom && { intercom }),
+    ...(compareFontLayout
+      ? {
+          recordFontComparison: (result: LayoutComparison) => console.info("Served font comparison", result),
+        }
+      : {}),
+  })
+  const sockets = new Set<Socket>()
+  server.on("connection", (socket) => {
+    sockets.add(socket)
+    socket.on("close", () => {
+      sockets.delete(socket)
+    })
+  })
+
+  function drain(): void {
+    void drainOriginals(deck, originals, { batch: 1000 })
+    removeDeletedLayers(deck).catch(() => {
+      write("stderr", "api deleted layers failed")
+    })
+  }
+
+  drain()
+  const drainTimer = setInterval(drain, 3_600_000)
+  drainTimer.unref()
+
+  const idleTimer = setInterval(() => {
+    endIdleRuns(deck, new Date(Date.now() - runIdle)).catch(() => {
+      write("stderr", "api idle runs failed")
+    })
+  }, 20_000)
+  idleTimer.unref()
+
+  async function stop(): Promise<void> {
+    clearInterval(drainTimer)
+    clearInterval(idleTimer)
+    await track.drain()
+    server.close()
+    for (const socket of sockets) socket.destroy()
+    await listen.close()
+    await session.end()
+    await deck.end()
+  }
+
+  return { server, port, host: settings.listenHost, commit, track, stop }
+}

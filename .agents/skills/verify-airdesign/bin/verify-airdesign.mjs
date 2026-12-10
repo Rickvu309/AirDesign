@@ -271,15 +271,6 @@ export async function journeyKit({ run, name, page, context }) {
       if (last !== undefined) writeFileSync(path.join(out, "mail.json"), JSON.stringify(last, null, 2))
       return last
     },
-    async useSite() {
-      await context.route(
-        (url) => url.origin === "https://airdesign.app" && url.pathname === "/sign-in",
-        (route) => {
-          const asked = new URL(route.request().url())
-          route.fulfill({ status: 302, headers: { location: `${state.siteOrigin}/sign-in${asked.search}` } })
-        },
-      )
-    },
     async mailParts(to) {
       const { readSignInMail } = await packageBuild(repo, "@airdesign/api", "account/testing/read-sign-in-mail.js")
       const sent = kit.mail(to)
