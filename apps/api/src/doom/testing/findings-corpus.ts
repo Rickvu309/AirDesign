@@ -126,16 +126,25 @@ export type Heard =
       readonly hidden: readonly string[]
     }
 
-export async function corpusDeck(style = "consulting") {
+export type Reader = ((script: string) => Promise<Heard>) & { readonly copy: () => Reader }
+
+let copies = 0
+
+function opener(style: string, decks: ReadonlyMap<string, doom.Doom>, once: () => string) {
+  const memory = memoryDecks(
+    () => doom.doomFromTree({ theme: themeOf(style), slides: [{ children: [] }] }).doom,
+    new Map(decks),
+  )
   const host: DeckHost = {
-    ...memoryDecks(() => doom.doomFromTree({ theme: themeOf(style), slides: [{ children: [] }] }).doom),
+    ...memory,
     images,
     measure: (folds, layers, extra, scope) => metrics.measure(folds, Number.POSITIVE_INFINITY, layers, extra, scope),
   }
   let calls = 0
   const session: Session = { agent: "corpus", mint: () => `c${String(calls)}` }
   const run = async (said: string, deck?: string) => {
-    session.once = `corpus${String((calls += 1))}`
+    calls += 1
+    session.once = once()
     const { fields } = await callTool(
       "airdesign_execute",
       { script: said, ...(deck === undefined ? {} : { deck }) },
@@ -144,9 +153,12 @@ export async function corpusDeck(style = "consulting") {
     )
     return fields as Answer & { readonly deck?: string }
   }
-  const { deck } = await run(`createDeck({ style: "${style}" })`)
-  return async (script: string): Promise<Heard> => {
-    const answer = await run(`${script}\n;findings()`, deck)
+  return { run, fold: () => [...memory.decks.values()][0]! }
+}
+
+function readerOn(style: string, open: ReturnType<typeof opener>, deck: string): Reader {
+  const read = async (script: string): Promise<Heard> => {
+    const answer = await open.run(`${script}\n;findings()`, deck)
     if (!answer.ok || answer.result === undefined) return { refused: answer.note ?? JSON.stringify(answer) }
     const found = [
       ...new Map(
@@ -164,6 +176,20 @@ export async function corpusDeck(style = "consulting") {
       hidden: Object.keys(answer.result.more ?? {}),
     }
   }
+  const copy = () =>
+    readerOn(
+      style,
+      opener(style, new Map([[deck, open.fold()]]), () => `copy${String((copies += 1))}`),
+      deck,
+    )
+  return Object.assign(read, { copy })
+}
+
+export async function corpusDeck(style = "consulting"): Promise<Reader> {
+  let calls = 0
+  const open = opener(style, new Map(), () => `corpus${String((calls += 1))}`)
+  const { deck } = await open.run(`createDeck({ style: "${style}" })`)
+  return readerOn(style, open, deck!)
 }
 
 export async function slideFindings(script: string, style = "consulting"): Promise<Heard> {

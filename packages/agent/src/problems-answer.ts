@@ -333,6 +333,7 @@ export type Checked =
       readonly offStyle: readonly Problem[]
       readonly heavy?: readonly Heavy[]
       readonly blind: boolean
+      readonly around: readonly Shape[]
     }
 
 export async function layoutOf(
@@ -348,13 +349,14 @@ export async function layoutOf(
 export async function scoped(fold: doom.Doom, checked: Checked, holds: Holds = () => true): Promise<Laid> {
   if ("laid" in checked) return checked.laid
   try {
-    const { each, offStyle, heavy, blind } = checked
+    const { each, offStyle, heavy, blind, around } = checked
     const turn = turns(layoutChecked.turn)
     const omitted: Record<string, number> = {}
     const layout: Problem[][] = []
     const pictured: Problem[][] = []
     const shapes = each.flatMap(({ shape }) => (shape === undefined ? [] : [shape]))
-    const bands = problemRules.shape === undefined ? new Map() : doom.deckBands(shapes, problemRules.shape)
+    const bands =
+      problemRules.shape === undefined ? new Map() : doom.deckBands([...shapes, ...around], problemRules.shape)
     for (const check of each) {
       const band = check.shape === undefined ? undefined : bands.get(check.shape.slide)
       const layoutFound =
@@ -455,7 +457,13 @@ export async function checkedOf(
       const weight = heavy.find((each) => each.slide === slide)
       return check?.heavy !== undefined ? [check.heavy] : weight === undefined ? [] : [weight]
     })
-    return { each, offStyle, ...(skipped.length === 0 ? {} : { heavy: skipped }), blind }
+    const around = each.some(({ shape }) => shape?.items != null)
+      ? doom.slidesOf(fold).flatMap(({ id }) => {
+          const check = found.has(id) ? undefined : checks.get(`${deck}/${id}`)
+          return check?.shape === undefined || !stillHolds(check, fold, id, look) ? [] : [check.shape]
+        })
+      : []
+    return { each, offStyle, ...(skipped.length === 0 ? {} : { heavy: skipped }), blind, around }
   } catch {
     return { laid: { problems: [], layout: "fault" } }
   }
