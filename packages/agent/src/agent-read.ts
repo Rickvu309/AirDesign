@@ -207,7 +207,7 @@ const inert = (words: string) =>
 function blockWords(node: Node): readonly string[] {
   const origin = propOf(node, "origin")
   if (origin === undefined) return []
-  const props = inert(JSON.stringify(origin.props))
+  const props = inert(verbatim(origin.props))
   const shown = props.length <= propsShown ? props : `get({ target: ${verbatim(node.id)} }).origin.props`
   const name = inert(origin.block)
   return [

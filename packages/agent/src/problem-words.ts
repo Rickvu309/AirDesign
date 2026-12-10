@@ -115,8 +115,8 @@ function staleNote(fold: doom.Doom, { node, block, kept, data, change }: StaleNu
   const set =
     change === undefined
       ? `update({ target: "${block}", props })`
-      : `update({ target: "${block}", props }), ${change.path} being ${String(change.value)}`
-  return `${named(fold, node)} in ${named(fold, block)} prints "${kept}", typed by hand, where the block's data gives "${data}", and it keeps those words through every data change. To print the data in the block's own text look, send update({ target: "${node}", release: ["text"] }), or retype the words with "${data}". If "${kept}" is right, set it in the data with ${set}, and release the label in the same script.`
+      : `update({ target: "${block}", props }), ${/^[\w.[\]]+$/u.test(change.path) ? change.path : quote(change.path)} being ${String(change.value)}`
+  return `${named(fold, node)} in ${named(fold, block)} prints ${quote(kept)}, typed by hand, where the block's data gives ${quote(data)}, and it keeps those words through every data change. To print the data in the block's own text look, send update({ target: "${node}", release: ["text"] }), or retype the words with ${quote(data)}. If ${quote(kept)} is right, set it in the data with ${set}, and release the label in the same script.`
 }
 
 function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overflow" }>): string {
