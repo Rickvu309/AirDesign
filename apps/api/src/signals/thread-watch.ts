@@ -9,6 +9,7 @@ type ThreadMinute = {
 
 type ThreadHold = {
   readonly held_ms: number
+  readonly cpu_ms: number
   readonly route: string
   readonly tool: string
   readonly running: number
@@ -28,6 +29,7 @@ type Item = { readonly route: string; tool: string; readonly at: number }
 
 type Options = {
   readonly now: () => number
+  readonly cpu: () => number
   readonly minute: (numbers: ThreadMinute) => void
   readonly held: (hold: ThreadHold) => void
   readonly every?: number
@@ -37,25 +39,30 @@ type Options = {
 
 const threadBound = 2_000
 
-const milliseconds = (nanoseconds: number) => Math.round(nanoseconds / 1e6)
+const resolution = 20
+
+const milliseconds = (nanoseconds: number) => Math.max(0, Math.round(nanoseconds / 1e6) - resolution)
 
 export function watchThread({
   now,
+  cpu,
   minute,
   held,
   every = 60_000,
   tick = 250,
   bound = threadBound,
 }: Options): ThreadWatch {
-  const delay = monitorEventLoopDelay({ resolution: 20 })
+  const delay = monitorEventLoopDelay({ resolution })
   delay.enable()
   const running = new Set<Item>()
   let ended: Item[] = []
   let due = now() + tick
   let holds = 0
+  let worked = cpu()
 
   const look = setInterval(() => {
     const at = now()
+    const spent = cpu()
     const late = at - due
     if (late >= bound) {
       holds += 1
@@ -66,12 +73,14 @@ export function watchThread({
       )
       held({
         held_ms: Math.round(late),
+        cpu_ms: Math.round(spent - worked),
         route: blamed?.route ?? "none",
         tool: blamed?.tool ?? "none",
         running: before.length,
       })
     }
     ended = []
+    worked = spent
     due = at + tick
   }, tick)
   look.unref()

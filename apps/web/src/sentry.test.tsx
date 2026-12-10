@@ -86,6 +86,7 @@ it("starts in production with a tenth of traces, records no replay and sends no 
   expect(started()).not.toHaveProperty("replaysSessionSampleRate")
   expect(started()).not.toHaveProperty("replaysOnErrorSampleRate")
   expect(started().dataCollection).toEqual({
+    userInfo: false,
     cookies: false,
     httpHeaders: false,
     httpBodies: [],

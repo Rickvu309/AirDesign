@@ -300,7 +300,7 @@ export const settings = [
   {
     name: "POSTHOG_KEY",
     group: "Services",
-    what: "Sends product events to PostHog.",
+    what: "Sends product events, and once a minute the server's thread timings, to PostHog.",
     shape: "a PostHog project key",
     example: "phc_your_key",
     fallback: "off",
@@ -327,7 +327,7 @@ export const settings = [
   {
     name: "SENTRY_DSN",
     group: "Services",
-    what: "Reports server errors to Sentry.",
+    what: "Reports server errors, request counts and sampled request timings to Sentry.",
     shape: "a Sentry DSN",
     example: "https://key@o0.ingest.sentry.io/0",
     fallback: "off",

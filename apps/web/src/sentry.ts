@@ -23,7 +23,7 @@ const scrubbedTrace = {
 
 export const sentryScrubbing = {
   integrations: [scrubbedTrace],
-  dataCollection: { cookies: false, httpHeaders: false, httpBodies: [], stackFrameVariables: false },
+  dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], stackFrameVariables: false },
   beforeSend: (event) => scrubbed(event),
   beforeSendSpan: (span) => scrubbed(span),
   beforeBreadcrumb: (crumb) => (crumb.category === "console" ? null : scrubbed(crumb)),
