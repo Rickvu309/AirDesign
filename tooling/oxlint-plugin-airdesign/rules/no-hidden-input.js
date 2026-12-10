@@ -5,6 +5,8 @@ const folderMessage = "Take the folder as an option. A shared temp folder leaks 
 const members = {
   "Date.now": clockMessage,
   "performance.now": clockMessage,
+  "performance.timeOrigin": clockMessage,
+  "process.hrtime": clockMessage,
   "Temporal.Now": clockMessage,
   "Math.random": randomMessage,
   "crypto.randomUUID": randomMessage,

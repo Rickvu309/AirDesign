@@ -51,6 +51,9 @@ const bypasses = [
   ["Date without new fails", `export const at = () => Date()\n`, clock],
   ["globalThis.Date without new fails", `export const at = () => globalThis.Date()\n`, clock],
   ["performance.now fails", `export const at = () => performance.now()\n`, clock],
+  ["performance.timeOrigin fails", `export const at = () => performance.timeOrigin\n`, clock],
+  ["process.hrtime fails", `export const at = () => process.hrtime()\n`, clock],
+  ["process.hrtime.bigint fails", `export const at = () => process.hrtime.bigint()\n`, clock],
   ["Temporal.Now fails", `export const at = () => Temporal.Now.instant()\n`, clock],
   ["crypto.randomUUID fails", `export const id = () => crypto.randomUUID()\n`, random],
   [
