@@ -140,7 +140,7 @@ export const doomAgentEdit = {
     return { ...made, doom, runs: 0 }
   },
   async measure(kit, state) {
-    const { page, post, doomRoutes } = kit
+    const { page, post, doomRoutes, mcpRoutes } = kit
     const { doom, deck, cookie } = state
     const fold = doom.readFold((await post(doomRoutes.open, { deck }, cookie)).json.fold)
     const slide = doom.slidesOf(fold)[1].id
@@ -160,14 +160,21 @@ export const doomAgentEdit = {
       })
     }, target)
     state.runs += 1
-    const edit = {
-      once: `bench-agent-${state.runs}`,
-      author: { kind: "agent", id: "aira", run: "bench-run" },
-      writes: [{ node: target, prop: "box", value: { ...box, x: box.x + 40 }, base: fold.revs.get(target).get("box") }],
-    }
+    const script = `update({ target: ${JSON.stringify(target)}, box: { x: ${String(box.x + 40)} } })`
+    const call = { name: "airdesign_execute", arguments: { deck, script } }
     const sent = Date.now()
-    const landed = await post(doomRoutes.edit, { deck, edit }, cookie)
-    if (landed.json.ok !== true) throw new Error(`agent edit refused ${JSON.stringify(landed.json)}`)
+    const landed = await post(
+      mcpRoutes.mcp,
+      { jsonrpc: "2.0", id: state.runs, method: "tools/call", params: call },
+      cookie,
+      {
+        accept: "application/json, text/event-stream",
+        "mcp-protocol-version": "2025-11-25",
+      },
+    )
+    const message = landed.json.events?.[0] ?? landed.json
+    const answer = (typeof message === "string" ? JSON.parse(message) : message).result?.structuredContent
+    if (answer?.ok !== true) throw new Error(`agent edit refused ${JSON.stringify(landed.json)}`)
     return (await page.evaluate(() => window.benchAnswer)) - sent
   },
 }

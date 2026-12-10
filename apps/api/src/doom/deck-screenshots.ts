@@ -12,6 +12,10 @@ import { ServerPictures } from "../picture/server-pictures.js"
 export const screenshotsCap = 200_000_000
 export const leaseGrace = 5_000
 
+export type Shelf = string & { readonly shelf: unique symbol }
+
+export const shelfOf = (deck: DeckId, account: string) => `${deck}\n${account}` as Shelf
+
 export type ScreenshotKey = { readonly slide: NodeId; readonly key: string }
 
 export type Taken = ReadonlyMap<NodeId, SlideShot>
@@ -40,12 +44,12 @@ type OpenTab = { readonly deck: DeckId; readonly selection: TabSelection | undef
 type Wanted = { readonly until: number; readonly requests: Set<ReadonlySet<NodeId>> }
 
 export class DeckScreenshots {
-  private readonly decks = new Map<DeckId, Shots>()
-  private readonly waiting = new Map<DeckId, Set<() => void>>()
-  private readonly wanting = new Map<DeckId, Wanted>()
-  private readonly painters = new Map<DeckId, Set<() => void>>()
+  private readonly shelves = new Map<Shelf, Shots>()
+  private readonly waiting = new Map<Shelf, Set<() => void>>()
+  private readonly wanting = new Map<Shelf, Wanted>()
+  private readonly painters = new Map<Shelf, Set<() => void>>()
   private readonly tabs = new Map<string, Set<OpenTab>>()
-  private readonly renewed = new Map<DeckId, number>()
+  private readonly renewed = new Map<Shelf, number>()
   private bytes = 0
   private readonly cap: number
   private readonly now: () => number
@@ -56,24 +60,24 @@ export class DeckScreenshots {
     this.now = now
   }
 
-  private want(deck: DeckId, slides: readonly ScreenshotKey[]): () => void {
-    const requests = this.wanting.get(deck)?.requests ?? new Set<ReadonlySet<NodeId>>()
+  private want(shelf: Shelf, slides: readonly ScreenshotKey[]): () => void {
+    const requests = this.wanting.get(shelf)?.requests ?? new Set<ReadonlySet<NodeId>>()
     const request = new Set(slides.map(({ slide }) => slide))
     requests.add(request)
-    this.wanting.set(deck, { until: this.now() + screenshotsWantedMilliseconds, requests })
-    const woken = this.painters.get(deck) ?? new Set()
-    this.painters.delete(deck)
+    this.wanting.set(shelf, { until: this.now() + screenshotsWantedMilliseconds, requests })
+    const woken = this.painters.get(shelf) ?? new Set()
+    this.painters.delete(shelf)
     for (const each of woken) each()
     return () => requests.delete(request)
   }
 
-  wanted(deck: DeckId): boolean {
-    const held = this.wanting.get(deck)
+  wanted(shelf: Shelf): boolean {
+    const held = this.wanting.get(shelf)
     return held !== undefined && held.until > this.now()
   }
 
-  wantedAmong(deck: DeckId, slides: readonly NodeId[]): readonly NodeId[] {
-    const held = this.wanting.get(deck)
+  wantedAmong(shelf: Shelf, slides: readonly NodeId[]): readonly NodeId[] {
+    const held = this.wanting.get(shelf)
     if (held === undefined || held.until <= this.now()) return []
     const wanted = new Set([...held.requests].flatMap((request) => [...request]))
     return slides.filter((slide) => wanted.has(slide))
@@ -98,59 +102,59 @@ export class DeckScreenshots {
     )
   }
 
-  leased(deck: DeckId): boolean {
-    if ((this.painters.get(deck)?.size ?? 0) > 0) return true
-    const renewed = this.renewed.get(deck)
+  leased(shelf: Shelf): boolean {
+    if ((this.painters.get(shelf)?.size ?? 0) > 0) return true
+    const renewed = this.renewed.get(shelf)
     if (renewed !== undefined && this.now() - renewed < leaseGrace) return true
-    this.renewed.delete(deck)
+    this.renewed.delete(shelf)
     return false
   }
 
-  lease(deck: DeckId, signal: AbortSignal): Promise<boolean> {
-    this.renewed.set(deck, this.now())
+  lease(shelf: Shelf, signal: AbortSignal): Promise<boolean> {
+    this.renewed.set(shelf, this.now())
     return new Promise((resolve) => {
       if (signal.aborted) {
         resolve(false)
         return
       }
-      const held = this.painters.get(deck) ?? new Set()
+      const held = this.painters.get(shelf) ?? new Set()
       const wake = () => {
-        this.renewed.set(deck, this.now())
+        this.renewed.set(shelf, this.now())
         signal.removeEventListener("abort", stop)
         resolve(true)
       }
       const stop = () => {
-        this.renewed.set(deck, this.now())
-        const left = this.painters.get(deck)
+        this.renewed.set(shelf, this.now())
+        const left = this.painters.get(shelf)
         left?.delete(wake)
-        if (left?.size === 0) this.painters.delete(deck)
+        if (left?.size === 0) this.painters.delete(shelf)
         resolve(false)
       }
       held.add(wake)
-      this.painters.set(deck, held)
+      this.painters.set(shelf, held)
       signal.addEventListener("abort", stop, { once: true })
     })
   }
 
-  async take(deck: DeckId, slides: readonly ScreenshotKey[], wait: number): Promise<Taken | "no painter"> {
-    if (!this.leased(deck)) return "no painter"
-    const before = slides.map(({ slide, key }) => this.fontFailure(deck, slide, key))
+  async take(shelf: Shelf, slides: readonly ScreenshotKey[], wait: number): Promise<Taken | "no painter"> {
+    if (!this.leased(shelf)) return "no painter"
+    const before = slides.map(({ slide, key }) => this.fontFailure(shelf, slide, key))
     const current = (): Taken =>
       new Map(
         slides.flatMap(({ slide, key }, at): (readonly [NodeId, SlideShot])[] => {
-          const data = this.fresh(deck, slide, key)
+          const data = this.fresh(shelf, slide, key)
           if (data !== undefined) return [[slide, data]]
-          const failure = this.fontFailure(deck, slide, key)
+          const failure = this.fontFailure(shelf, slide, key)
           return failure !== undefined && failure !== before[at] ? [[slide, { failure: "fonts" }]] : []
         }),
       )
     let taken = current()
     if (taken.size === slides.length) return taken
     const until = AbortSignal.timeout(wait)
-    const release = this.want(deck, slides)
+    const release = this.want(shelf, slides)
     try {
       while (taken.size < slides.length && !until.aborted) {
-        await this.wait(deck, until)
+        await this.wait(shelf, until)
         taken = current()
       }
       return taken
@@ -159,9 +163,9 @@ export class DeckScreenshots {
     }
   }
 
-  keep(deck: DeckId, revision: number, screenshots: SlideScreenshots): readonly NodeId[] {
-    this.renewed.set(deck, this.now())
-    const was = this.decks.get(deck)
+  keep(shelf: Shelf, revision: number, screenshots: SlideScreenshots): readonly NodeId[] {
+    this.renewed.set(shelf, this.now())
+    const was = this.shelves.get(shelf)
     if (was !== undefined && was.revision > revision) return missingOf(was)
     const keys = new Map(screenshots.keys.map(({ slide, key }) => [slide, key]))
     const held = new Map<NodeId, Held>()
@@ -174,38 +178,38 @@ export class DeckScreenshots {
       if (!held.has(failure.slide)) fontFailures.set(failure.slide, failure)
     const next: Shots = { revision, keys, held, fontFailures }
     if (was !== undefined) this.bytes -= heldBytes(was)
-    this.decks.delete(deck)
-    this.decks.set(deck, next)
+    this.shelves.delete(shelf)
+    this.shelves.set(shelf, next)
     this.bytes += heldBytes(next)
-    this.evict(deck)
-    this.wake(deck)
+    this.evict(shelf)
+    this.wake(shelf)
     return missingOf(next)
   }
 
-  fresh(deck: DeckId, slide: NodeId, key: string): string | undefined {
-    const shots = this.decks.get(deck)
+  fresh(shelf: Shelf, slide: NodeId, key: string): string | undefined {
+    const shots = this.shelves.get(shelf)
     const held = shots?.held.get(slide)
     if (shots === undefined || held === undefined || held.key !== key) return undefined
-    this.decks.delete(deck)
-    this.decks.set(deck, shots)
+    this.shelves.delete(shelf)
+    this.shelves.set(shelf, shots)
     return held.data
   }
 
-  fontFailure(deck: DeckId, slide: NodeId, key: string): SlideScreenshots["keys"][number] | undefined {
-    const failure = this.decks.get(deck)?.fontFailures.get(slide)
+  fontFailure(shelf: Shelf, slide: NodeId, key: string): SlideScreenshots["keys"][number] | undefined {
+    const failure = this.shelves.get(shelf)?.fontFailures.get(slide)
     return failure?.key === key ? failure : undefined
   }
 
-  revision(deck: DeckId): number | undefined {
-    return this.decks.get(deck)?.revision
+  revision(shelf: Shelf): number | undefined {
+    return this.shelves.get(shelf)?.revision
   }
 
-  missing(deck: DeckId): readonly NodeId[] {
-    const shots = this.decks.get(deck)
+  missing(shelf: Shelf): readonly NodeId[] {
+    const shots = this.shelves.get(shelf)
     return shots === undefined ? [] : missingOf(shots)
   }
 
-  wait(deck: DeckId, signal: AbortSignal): Promise<void> {
+  wait(shelf: Shelf, signal: AbortSignal): Promise<void> {
     return new Promise((resolve) => {
       if (signal.aborted) {
         resolve()
@@ -216,28 +220,28 @@ export class DeckScreenshots {
         resolve()
       }
       const stop = () => {
-        this.waiting.get(deck)?.delete(wake)
+        this.waiting.get(shelf)?.delete(wake)
         resolve()
       }
-      const held = this.waiting.get(deck) ?? new Set()
+      const held = this.waiting.get(shelf) ?? new Set()
       held.add(wake)
-      this.waiting.set(deck, held)
+      this.waiting.set(shelf, held)
       signal.addEventListener("abort", stop, { once: true })
     })
   }
 
-  private wake(deck: DeckId): void {
-    const woken = this.waiting.get(deck) ?? new Set()
-    this.waiting.delete(deck)
+  private wake(shelf: Shelf): void {
+    const woken = this.waiting.get(shelf) ?? new Set()
+    this.waiting.delete(shelf)
     for (const each of woken) each()
   }
 
-  private evict(kept: DeckId): void {
-    for (const [deck, shots] of this.decks) {
+  private evict(kept: Shelf): void {
+    for (const [shelf, shots] of this.shelves) {
       if (this.bytes <= this.cap) return
-      if (deck === kept) continue
+      if (shelf === kept) continue
       this.bytes -= heldBytes(shots)
-      this.decks.delete(deck)
+      this.shelves.delete(shelf)
     }
   }
 }

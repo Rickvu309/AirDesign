@@ -300,11 +300,16 @@ export async function sinceDoom(db: Sql, parsed: { readonly deck: DeckId; readon
   return { ok: true, deck: parsed.deck, rev: stored.rev, role: stored.role ?? undefined, edits } as const
 }
 
-export async function runDoom(db: Sql, parsed: { readonly deck: DeckId; readonly run: string }, email: string) {
+export async function runDoom(
+  db: Sql,
+  parsed: { readonly deck: DeckId; readonly run: string },
+  email: string,
+  bound: number = doom.limits.bytes,
+) {
   const stored = await readStored(db, parsed.deck, email)
   const refused = unreadable(stored)
   if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
-  const result = await readRunRecord(db, parsed.deck, parsed.run)
+  const result = await readRunRecord(db, parsed.deck, parsed.run, bound)
   return result.ok ? { ...result, deck: parsed.deck, rev: stored.rev } : result
 }
 

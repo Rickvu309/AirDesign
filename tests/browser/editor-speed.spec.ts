@@ -232,25 +232,23 @@ test("a 40-slide Doom deck does no screenshot work while no agent reads it and k
       const once = `speed-agent-${String(edit)}`
       await watchAgentPaint(page, target, doomRoutes.since.path, once)
       const spans = await tracedSpans(device, async () => {
-        const landed = await stack.post(
-          doomRoutes.edit.path,
+        const landed = await stack.agentEdit(
+          opened.deck,
           {
-            deck: opened.deck,
-            edit: {
-              once,
-              author: { kind: "agent", id: "aira", run: "bench-run" },
-              writes: [
-                {
-                  node: target,
-                  prop: "box",
-                  value: { x: 100 + edit * 40, y: 60, w: 400, h: 120, rotation: 0, flipH: false, flipV: false },
-                },
-              ],
-            },
+            once,
+            author: { kind: "agent", id: "aira", run: "bench-run" },
+            ...(edit === 1 ? { phase: "start" } : {}),
+            writes: [
+              {
+                node: target,
+                prop: "box",
+                value: { x: 100 + edit * 40, y: 60, w: 400, h: 120, rotation: 0, flipH: false, flipV: false },
+              },
+            ],
           },
           opened.cookie,
         )
-        expect(landed.json, "a node the person never touched takes an agent's write").toMatchObject({ ok: true })
+        expect(landed, "a node the person never touched takes an agent's write").toMatchObject({ ok: true })
         await waitForAgentPaint(page)
       })
       edits.push(agentPaintTasks(spans))

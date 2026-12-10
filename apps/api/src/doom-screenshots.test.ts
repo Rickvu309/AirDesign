@@ -1,4 +1,4 @@
-import { stampFormat, stampedFormat } from "@airdesign/catalog"
+import { shareRoutes, stampFormat, stampedFormat } from "@airdesign/catalog"
 import { createHash, randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
@@ -240,6 +240,36 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       expect([picture.format, picture.width, picture.height]).toEqual(["jpeg", 1280, 720])
       const told = await ask(base, "POST", "/doom/since", { deck: made.deck, rev }, cookie)
       expect(told.json).toEqual(stampFormat({ ok: true, deck: made.deck, rev, role: "owner", edits: [] }))
+    } finally {
+      await client.close()
+    }
+  })
+
+  it("never shows an agent a screenshot another account's tab sent, and paints it on the server instead", async () => {
+    const { cookie, client, made } = await opened()
+    try {
+      const email = `screenshots${randomBytes(4).toString("hex")}@example.com`
+      const other = await signInByCode(base, mails, email)
+      const shared = await ask(
+        base,
+        "POST",
+        shareRoutes.share.path,
+        { deck: made.deck, email, role: "can-edit" },
+        cookie,
+      )
+      expect(shared.json).toMatchObject({ ok: true })
+      const { rev, keyOf, slides } = await keysOf(made.deck, cookie)
+      const [slide] = slides
+      const keys = [{ slide, key: keyOf(slide!) }]
+      const planted = { keys, images: [{ slide, key: keyOf(slide!), type: "image/jpeg", data: shot }] }
+      expect((await send(made.deck, rev, planted, other)).json).toMatchObject({ ok: true })
+      const answer = await read(client, made.deck, { slide })
+      const images = (answer.content as readonly Block[]).filter((block) => block.type === "image")
+      expect(images).toHaveLength(1)
+      expect(images[0]!.data).not.toBe(shot)
+      expect((await sharp(Buffer.from(images[0]!.data!, "base64")).metadata()).format).toBe("jpeg")
+      const told = await ask(base, "POST", "/doom/since", { deck: made.deck, rev }, other)
+      expect(told.json).not.toHaveProperty("screenshots")
     } finally {
       await client.close()
     }

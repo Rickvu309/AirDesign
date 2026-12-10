@@ -3,12 +3,16 @@ import { doomRoutes, readDeckId, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { beforeAll, expect, it } from "vitest"
 
+import { editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
+import type { Sql } from "./platform/pool.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 
 let base = ""
 let cookie = ""
+let decks: Sql
+const email = "owner@example.com"
 const [block, value, label, far] = ["t:1", "t:2", "t:3", "t:4"].map(doom.nodeId) as [
   doom.NodeId,
   doom.NodeId,
@@ -22,7 +26,7 @@ const origin = { block: "kpi", props: { value: "42" } }
 beforeAll(async () => {
   const info = await postgresInfo()
   const session = openPool(info.session, "fence-session")
-  const decks = openPool(info.deck, "fence-deck")
+  decks = openPool(info.deck, "fence-deck")
   const listen = new DeckListen(info.listen)
   const mails: Mail[] = []
   const served = await serve({
@@ -36,7 +40,7 @@ beforeAll(async () => {
     },
   })
   base = served.base
-  cookie = await signInByCode(base, mails, "owner@example.com")
+  cookie = await signInByCode(base, mails, email)
   return async () => {
     await served.close()
     await listen.close()
@@ -46,12 +50,12 @@ beforeAll(async () => {
 
 const post = (route: keyof typeof doomRoutes, body: unknown) => ask(base, "POST", doomRoutes[route].path, body, cookie)
 
-const send = async (deck: DeckId, author: doom.Author, writes: readonly doom.Write[], extra: object = {}) =>
-  (await post("edit", { deck, edit: { once: crypto.randomUUID(), author, writes, ...extra } })).json as {
-    readonly ok: boolean
-    readonly rev: number
-    readonly refused?: string
-  }
+const send = async (deck: DeckId, author: doom.Author, writes: readonly doom.Write[], extra: object = {}) => {
+  const edit = { once: crypto.randomUUID(), author, writes, ...extra }
+  const landed =
+    author.kind === "agent" ? await editDoom(decks, { deck, edit }, email) : (await post("edit", { deck, edit })).json
+  return landed as { readonly ok: boolean; readonly rev: number; readonly refused?: string }
+}
 
 const shapes = (parent: doom.NodeId, nodes: readonly doom.NodeId[]): doom.Write[] =>
   nodes.flatMap((node) => [

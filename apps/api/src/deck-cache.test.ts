@@ -9,6 +9,7 @@ import { openPool } from "./index.js"
 import type { Sql } from "./platform/pool.js"
 import { DeckCache } from "./doom/deck-cache.js"
 import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { deleteDecks, trashDeck } from "./doom/deck-list.js"
 import { startIds } from "./doom/doom-start.js"
 
 let db: Sql
@@ -143,6 +144,28 @@ it("lets go of the least recently read decks past its node budget", async () => 
   const counted = counting()
   await cache.open(counted.sql, first, email)
   expect(counted.count()).toBeGreaterThan(1)
+})
+
+it("never answers a deleted deck to the account that made a new deck under its id", async () => {
+  const [first, second] = [await account(), await account()]
+  const deck = newDeck()
+  await createDoom(db, { deck }, first)
+  await edit(deck, first, [
+    { node: "c:1", prop: "type", value: "shape" },
+    { node: "c:1", prop: "parent", value: parent },
+    { node: "c:1", prop: "name", value: "first only" },
+  ])
+  const cache = new DeckCache()
+  await cache.open(db, deck, first)
+  await trashDeck(db, { deck }, first)
+  await deleteDecks(db, { decks: [deck] }, first)
+  await createDoom(db, { deck }, second)
+  await edit(deck, second, [
+    { node: "c:2", prop: "type", value: "shape" },
+    { node: "c:2", prop: "parent", value: parent },
+    { node: "c:2", prop: "name", value: "second only" },
+  ])
+  expect(await cached(cache, deck, second)).toEqual(await fresh(deck, second))
 })
 
 async function heldFold(deck: DeckId, email: string) {

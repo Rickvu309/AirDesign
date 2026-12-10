@@ -2,6 +2,7 @@ import { doomRoutes, shareRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
+import { editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
@@ -40,12 +41,19 @@ async function ranDeck(): Promise<string> {
   expect((await stack.post(shareRoutes.share.path, { deck, email: editor.email, role: "can-edit" }, owner)).ok).toBe(
     true,
   )
-  const ran = await edit(owner, deck, {
-    once: "outside-1",
-    author: claude,
-    phase: "start",
-    writes: [{ node: startIds.title, prop: "box", value: box(40) }],
-  })
+  const ran = await editDoom(
+    stack.deck,
+    {
+      deck: deck as never,
+      edit: {
+        once: "outside-1",
+        author: claude,
+        phase: "start",
+        writes: [{ node: startIds.title, prop: "box", value: box(40) }],
+      },
+    },
+    owner.email,
+  )
   expect(ran.ok).toBe(true)
   return deck
 }

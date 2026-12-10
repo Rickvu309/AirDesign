@@ -3,17 +3,26 @@ import * as doom from "@airdesign/doom"
 import type { Sql } from "../platform/pool.js"
 
 const runSql = `
-select rev, edit, replaced, landed < now() - make_interval(days => $4) as expired
-from deck.doom_edit
-where deck = $1 and (edit -> 'author' ->> 'run' = $2 or edit -> 'runUndo' ->> 'run' = $2)
-  and edit -> 'runUndo' ->> 'undone' is distinct from 'true'
-  and rev >= coalesce((
-    select max(rev) from deck.doom_edit
-    where deck = $1 and edit -> 'runUndo' ->> 'run' = $2 and edit -> 'runUndo' ->> 'undone' = 'false'
+select rev, edit, replaced, expired, before + bytes > $5 as over from (
+  select rev, edit, replaced, expired, bytes, coalesce(sum(bytes) over (order by rev
+    rows between unbounded preceding and 1 preceding), 0) as before
+  from (
+    select rev, edit, replaced, landed < now() - make_interval(days => $4) as expired,
+      octet_length(edit::text) + coalesce(octet_length(replaced::text), 0) as bytes
+    from deck.doom_edit
+    where deck = $1 and (edit -> 'author' ->> 'run' = $2 or edit -> 'runUndo' ->> 'run' = $2)
+      and edit -> 'runUndo' ->> 'undone' is distinct from 'true'
+      and rev >= coalesce((
+        select max(rev) from deck.doom_edit
+        where deck = $1 and edit -> 'runUndo' ->> 'run' = $2 and edit -> 'runUndo' ->> 'undone' = 'false'
+          and (edit -> 'author' ->> 'run' = $2 or replaced is not null)
+      ), 0)
       and (edit -> 'author' ->> 'run' = $2 or replaced is not null)
-  ), 0)
-  and (edit -> 'author' ->> 'run' = $2 or replaced is not null)
-order by rev limit $3
+    order by rev limit $3
+  ) run
+) bounded
+where before <= $5
+order by rev
 `
 
 const lastTurnSql = `
@@ -44,6 +53,7 @@ type RunRow = {
   readonly edit: doom.Edit
   readonly replaced: readonly doom.Replaced[] | null
   readonly expired: boolean
+  readonly over?: boolean
 }
 
 function replacedValues(cells: readonly doom.Replaced[]): readonly doom.Replaced[] {
@@ -77,18 +87,19 @@ async function readUndoneTurn(db: Sql, deck: DeckId, run: string): Promise<Undon
   }
 }
 
-export async function readRunRecord(db: Sql, deck: DeckId, run: string) {
-  const record = await readRunEdits(db, deck, run)
+export async function readRunRecord(db: Sql, deck: DeckId, run: string, bound: number = doom.limits.bytes) {
+  const record = await readRunEdits(db, deck, run, bound)
   if (!record.ok) return record
   const undone: UndoneTurn | undefined = await readUndoneTurn(db, deck, run)
   return { ...record, ...(undone === undefined ? {} : { undone }) }
 }
 
-async function readRunEdits(db: Sql, deck: DeckId, run: string) {
-  const result = await db.query<RunRow>(runSql, [deck, run, runEdits + 1, doom.limits.undoDays])
+async function readRunEdits(db: Sql, deck: DeckId, run: string, bound: number) {
+  const result = await db.query<RunRow>(runSql, [deck, run, runEdits + 1, doom.limits.undoDays, bound])
   if (result.rows.some(({ expired }) => expired)) return { ok: false, refusal: "expired" } as const
-  if (result.rows.length > runEdits) return { ok: false, refusal: "size" } as const
-  const rows = result.rows.map(({ expired: _, ...row }) => ({
+  if (result.rows.length > runEdits || result.rows.some(({ over }) => over === true))
+    return { ok: false, refusal: "size" } as const
+  const rows = result.rows.map(({ expired: _, over: _over, ...row }) => ({
     ...row,
     replaced: Array.isArray(row.replaced) ? replacedValues(row.replaced) : null,
   }))
@@ -106,7 +117,7 @@ async function readRunEdits(db: Sql, deck: DeckId, run: string) {
       : row.edit.writes
     const edit = { ...row.edit, writes, rev: doom.rev(row.rev) }
     bytes += doom.bytesOf(JSON.stringify(edit)) + doom.bytesOf(JSON.stringify(cells)) + 2
-    if (bytes > doom.limits.bytes) return { ok: false, refusal: "size" } as const
+    if (bytes > bound) return { ok: false, refusal: "size" } as const
     edits.push(edit)
     replaced.push(cells)
   }

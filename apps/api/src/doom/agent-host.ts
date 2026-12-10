@@ -12,7 +12,7 @@ import type { PinnedNet } from "../platform/pinned-net.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { DeckCache } from "./deck-cache.js"
-import type { DeckScreenshots } from "./deck-screenshots.js"
+import { type DeckScreenshots, shelfOf } from "./deck-screenshots.js"
 import {
   createDoom,
   editDoom,
@@ -304,7 +304,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           openTab: () => shots.openTab(email),
           screenshots: async (deck, fold, slides) => {
             const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
-            const taken = await shots.take(deck, keys, wait)
+            const taken = await shots.take(shelfOf(deck, email), keys, wait)
             if (taken !== "no painter") return taken
             const sources = { fonts, asset: (sha256: string) => storedMedia(db, deck, sha256, deps.originals) }
             const painted = await Promise.all(

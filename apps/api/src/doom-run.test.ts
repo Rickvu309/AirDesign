@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
-import { runPositions } from "./doom/doom-deck.js"
+import { editDoom, runPositions } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import type { Sql } from "./platform/pool.js"
 
@@ -67,8 +67,12 @@ const post = async (path: string, body: unknown, cookie = owner.cookie) =>
 async function deckWithRun() {
   const deck = `run${randomBytes(6).toString("hex")}`
   await post(doomRoutes.create.path, { deck })
-  const send = async (edit: Record<string, unknown>) =>
-    expect((await post(doomRoutes.edit.path, { deck, edit })).ok).toBe(true)
+  const send = async (edit: Record<string, unknown> & { readonly author: doom.Author }) =>
+    expect(
+      edit.author.kind === "agent"
+        ? (await editDoom(decks, { deck: deck as never, edit }, owner.email)).ok
+        : (await post(doomRoutes.edit.path, { deck, edit })).ok,
+    ).toBe(true)
   await send({ once: "p1", author: person, writes: [{ node: startIds.title, prop: "box", value: box(5) }] })
   await send({
     once: "a1",
