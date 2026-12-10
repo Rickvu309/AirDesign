@@ -88,6 +88,10 @@ for (const name of [
   "sign-in-pages",
   "landing-pages",
   "outside-hosts",
+  "chart-by-hand",
+  "tabs-offline",
+  "present-guest",
+  "hostile-content",
 ]) {
   test(name, async ({ page, context }) => {
     test.slow(slowJourneys.has(name), slowJourneys.get(name))

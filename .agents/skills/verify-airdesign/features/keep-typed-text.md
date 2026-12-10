@@ -2,7 +2,7 @@
 
 After: deck-names
 
-`packages/live/src/doom-deck.test.ts`, `device-account.test.ts` and `tests/browser/editor-offline-tabs.spec.ts` hold the queue, replay and account scoping.
+`packages/live/src/doom-deck.test.ts`, `device-account.test.ts` and `tests/browser/editor-offline-tabs.spec.ts` hold the queue, replay and account scoping; journey `tabs-offline` detaches a chart, undoes it offline beside a second tab's edits, and checks both tabs and the server agree.
 
 ## Gotchas
 

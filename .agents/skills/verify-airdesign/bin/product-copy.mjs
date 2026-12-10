@@ -53,9 +53,12 @@ export const { shortcutCopy } = createRequire(import.meta.url)("../../../../apps
 
 export const { guideWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/guide-copy.ts")
 export const { textCopy, textWords } = createRequire(import.meta.url)("../../../../apps/web/src/copy/text-copy.ts")
-export const { editorCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/editor-copy.ts")
+export const { editorCopy, blockCopy, refusalCopy } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/editor-copy.ts",
+)
 
 export const { exportCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/export-copy.ts")
 export const { settingsCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/settings-copy.ts")
 
 export const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
+export const { presentCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/present-copy.ts")
