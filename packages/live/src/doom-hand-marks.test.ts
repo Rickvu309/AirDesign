@@ -10,13 +10,20 @@ const mark = (node: doom.NodeId, field: string): doom.Write => ({ node, prop: `h
 
 const marks = {
   [frame]: { block: true },
-  [title]: { fills: true, "text.chars": true },
+  [title]: { fills: true, "text.chars": true, opacity: true },
   [card]: { "box.x": true },
 }
 
 const carrying: doom.Edit = {
   ...start,
-  writes: [...start.writes, mark(frame, "block"), mark(title, "fills"), mark(title, "text.chars"), mark(card, "box.x")],
+  writes: [
+    ...start.writes,
+    mark(frame, "block"),
+    mark(title, "fills"),
+    mark(title, "text.chars"),
+    mark(title, "opacity"),
+    mark(card, "box.x"),
+  ],
 }
 
 const marksOf = (view: doom.Doom) =>

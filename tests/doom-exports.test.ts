@@ -33,7 +33,7 @@ it("hands other packs only the Doom names they import", () => {
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf doomFaces doomFromTree
     duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift fitsDeckValues flows foldToJson fontFace fontSamples freedEnds
     graphemes hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
-    intentWrites intentsSchema invertMatrix isCardinality isDefinitionWriteKey isInstanceFault isLaidOut isLive isRefusal keptByHand labelStyle land
+    intentWrites intentsSchema invertMatrix isCardinality isDefinitionWriteKey isInstanceFault isLaidOut isLive isRefusal keptByHand keptByMark labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize mediaTypeOf
     mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds numberVariable

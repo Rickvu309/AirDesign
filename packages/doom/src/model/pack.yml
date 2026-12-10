@@ -101,7 +101,7 @@ door:
     limits.ts: [bytesOf, firstPiece, limits]
     line-end-holder.ts: [holdsLineEnd]
     link.ts: [readLinkAddress, withScheme]
-    linked-block.ts: [completedEdit, detachingWrites, freedSizing, handWrites, keptByHand]
+    linked-block.ts: [completedEdit, detachingWrites, freedSizing, handWrites, heldByMark, keptByHand, keptByMark]
     list-numbers.ts: [listNumbers]
     live-runs.ts: [ListedRun, liveRuns, runsOf]
     markdown.ts: [textFromMarkdown, textToMarkdown]

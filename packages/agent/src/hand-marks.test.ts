@@ -39,7 +39,7 @@ function withMarks(fold: doom.Doom): doom.Doom {
   }
   for (const node of fold.nodes.values()) {
     if ((node.type !== "frame" && node.type !== "shape") || !inBlock(fold, node)) continue
-    const hand = { ...(doom.propOf(node, "origin") === undefined ? {} : { block: true }), fills: true }
+    const hand = { ...(doom.propOf(node, "origin") === undefined ? {} : { block: true }), fills: true, opacity: true }
     json.nodes[node.id] = { ...json.nodes[node.id], hand }
     for (const field of Object.keys(hand)) json.revs[node.id] = { ...json.revs[node.id], [`hand.${field}`]: json.rev }
   }

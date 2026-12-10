@@ -2,11 +2,12 @@ import { fieldValue, restyles, withValueAt } from "./bound.js"
 import { sameValue } from "./changing-writes.js"
 import type { Doom, Node, Write } from "./doom.js"
 import { isLive, parentOf, propOf } from "./doom-walk.js"
-import { handFields, handWriteKey, isHandWriteKey, markedInside } from "./hand-marks.js"
+import { handFieldOf, handFields, handWriteKey, isHandWriteKey, markedInside } from "./hand-marks.js"
 import type { NodeId } from "./ids.js"
 import type { PropName, Props, WriteKey } from "./props.js"
 
 const handEdits: ReadonlySet<WriteKey> = new Set(["text", "fills", "strokes", "hidden"])
+const heldWhenMarked: ReadonlySet<WriteKey> = new Set([...handEdits, "opacity"])
 const rootPlacement: ReadonlySet<WriteKey> = new Set([
   "box",
   "sizing",
@@ -20,6 +21,11 @@ const rootPlacement: ReadonlySet<WriteKey> = new Set([
 
 export const keptByHand = (prop: WriteKey, root: boolean): boolean =>
   handEdits.has(prop) || (root && rootPlacement.has(prop))
+
+export const heldByMark = (prop: WriteKey): boolean => heldWhenMarked.has(prop)
+
+export const keptByMark = (node: Node | undefined, prop: WriteKey): boolean =>
+  heldWhenMarked.has(prop) && propOf(node, "hand")?.[prop] === true
 
 type Up = (id: NodeId) => NodeId | undefined
 
@@ -42,6 +48,12 @@ export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly 
   const before: Up = (id) => parentOf(fold.nodes.get(id))?.id
   const after: Up = (id) => (placed.has(id) ? placed.get(id)?.id : before(id))
   const detached = new Set<NodeId>()
+  const marking = new Set(
+    writes.flatMap((write) => (isHandWriteKey(write.prop) ? [`${write.node}/${handFieldOf(write.prop)}`] : [])),
+  )
+  const marked = (write: Write) =>
+    heldByMark(write.prop) &&
+    (marking.has(`${write.node}/${write.prop}`) || keptByMark(fold.nodes.get(write.node), write.prop))
   for (const write of writes) {
     if (write.prop === "type" || isHandWriteKey(write.prop) || (write.prop === "bound" && !names(fold, write))) continue
     if (write.prop === "parent") {
@@ -50,7 +62,7 @@ export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly 
       continue
     }
     for (const root of [...rootsHolding(fold, write.node, before), ...rootsHolding(fold, write.node, after)])
-      if (!keptByHand(write.prop, root === write.node)) detached.add(root)
+      if (!keptByHand(write.prop, root === write.node) && !marked(write)) detached.add(root)
   }
   const relinked = new Set(writes.flatMap((write) => (write.prop === "origin" ? [write.node] : [])))
   return [...detached]

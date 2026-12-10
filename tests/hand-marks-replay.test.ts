@@ -17,11 +17,40 @@ const box = { x: 0, y: 0, w: 400, h: 200, rotation: 0, flipH: false, flipV: fals
 const paint = (name: "accent1" | "accent2" | "accent3" | "text2") => [{ kind: "solid" as const, color: { var: name } }]
 const values = { 10: paint("accent1"), 11: paint("accent2"), 5: paint("accent3"), 7: paint("text2") } as const
 
+const fades = { 10: 0.3, 11: 0.4, 5: 1, 7: 0.8 } as const
+
+type Field = {
+  readonly prop: "fills" | "opacity"
+  readonly drawn: (f: 10 | 11) => object
+  readonly set: (bar: doom.NodeId, f: 5 | 7) => readonly doom.Write[]
+  readonly shown: (bar: doom.Node | undefined) => number
+}
+
+const fill: Field = {
+  prop: "fills",
+  drawn: (f) => ({ fills: values[f] }),
+  set: (bar, f) => [{ node: bar, prop: "fills", value: values[f] }],
+  shown: (bar) =>
+    Number(Object.entries(values).find(([, each]) => doom.sameValue(each, doom.propOf(bar, "fills")))?.[0] ?? -1),
+}
+
+const fade: Field = {
+  prop: "opacity",
+  drawn: (f) => ({ opacity: fades[f] }),
+  set: (bar, f) => [
+    { node: bar, prop: "opacity", value: fades[f] },
+    { node: bar, prop: "hand.opacity" as never, value: true },
+  ],
+  shown: (bar) => Number(Object.entries(fades).find(([, each]) => each === doom.propOf(bar, "opacity"))?.[0] ?? -1),
+}
+
+let field = fill
+
 const drawing = (s: number): doom.TreeNode => ({
   type: "frame",
   name: "Bars",
   props: { box, origin: { block: "bars", props: { s } } },
-  children: [{ type: "shape", name: "Bar", props: { box, fills: values[s === 0 ? 10 : 11] } }],
+  children: [{ type: "shape", name: "Bar", props: { box, ...field.drawn(s === 0 ? 10 : 11) } }],
 })
 
 function must<T>(made: T | doom.Refusal): T {
@@ -88,7 +117,7 @@ function switched(world: World): readonly doom.Write[] {
 
 function act(world: World, action: string): World {
   if (action === "Send") {
-    const a = landed(world, [{ node: world.bar, prop: "fills", value: values[5] }], tabA)
+    const a = landed(world, field.set(world.bar, 5), tabA)
     return { ...world, server: after(world, a), a }
   }
   if (action === "Undo") {
@@ -100,7 +129,7 @@ function act(world: World, action: string): World {
     return { ...world, server: after(world, again) }
   }
   if (action === "AgentSets") {
-    const run = landed(world, [{ node: world.bar, prop: "fills", value: values[7] }], agent)
+    const run = landed(world, field.set(world.bar, 7), agent)
     return { ...world, server: after(world, run), run }
   }
   if (action === "RunUndo") return { ...world, server: after(world, undone(world, world.run!, agent)) }
@@ -120,40 +149,50 @@ function act(world: World, action: string): World {
 
 function seen(world: World) {
   const bar = world.server.nodes.get(world.bar)
-  const fills = doom.propOf(bar, "fills")
-  const f = Number(Object.entries(values).find(([, each]) => doom.sameValue(each, fills))?.[0] ?? -1)
-  return { s: styleOf(world), f, m: doom.propOf(bar, "hand")?.fills === true }
+  const linked = doom.propOf(world.server.nodes.get(world.root), "origin") !== undefined
+  return { s: linked ? styleOf(world) : -1, f: field.shown(bar), m: doom.propOf(bar, "hand")?.[field.prop] === true }
 }
 
-it("replays every edge of the hand marks model through Doom's land, undo and redraw", async () => {
-  const spec = topics(process.cwd()).find((topic: { name: string }) => topic.name === "hand-marks")
-  if (spec === undefined) throw new Error("no hand-marks spec")
-  const [dump] = await dumpTopics([spec])
-  if (dump === undefined) throw new Error("no graph")
-  const graph = parseListDot(dump.graph)
-  const first = [...graph.states].find(([, state]) => state.a === "idle" && state.run === "idle" && state.b === "idle")
-  if (first === undefined) throw new Error("no start state")
-  const paths = new Map<string, Edge[]>([[first[0], []]])
-  let checked = 0
-  for (const [from, path] of paths) {
-    for (const edge of graph.edges.filter((each) => each.from === from)) {
-      const route = [...path, edge]
-      let world = fresh()
-      for (const each of route) world = act(world, each.action)
-      const target = graph.states.get(edge.to)!
-      const trail = `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`
-      expect(seen(world), trail).toEqual({ s: target.s, f: target.f, m: target.m })
-      const reread = doom.readFold(JSON.parse(JSON.stringify(doom.foldToJson(world.server))))
-      expect(JSON.stringify(doom.foldToJson(reread!)), trail).toBe(JSON.stringify(doom.foldToJson(world.server)))
-      checked += 1
-      if (!paths.has(edge.to)) paths.set(edge.to, route)
+it.each([
+  ["a fill, which the tab marks", fill],
+  ["an opacity, sent with its mark as a writing tab sends it", fade],
+])(
+  "replays every edge of the hand marks model through Doom's land, undo and redraw, for %s",
+  async (_, kind) => {
+    field = kind
+    const spec = topics(process.cwd()).find((topic: { name: string }) => topic.name === "hand-marks")
+    if (spec === undefined) throw new Error("no hand-marks spec")
+    const [dump] = await dumpTopics([spec])
+    if (dump === undefined) throw new Error("no graph")
+    const graph = parseListDot(dump.graph)
+    const first = [...graph.states].find(
+      ([, state]) => state.a === "idle" && state.run === "idle" && state.b === "idle",
+    )
+    if (first === undefined) throw new Error("no start state")
+    const paths = new Map<string, Edge[]>([[first[0], []]])
+    let checked = 0
+    for (const [from, path] of paths) {
+      for (const edge of graph.edges.filter((each) => each.from === from)) {
+        const route = [...path, edge]
+        let world = fresh()
+        for (const each of route) world = act(world, each.action)
+        const target = graph.states.get(edge.to)!
+        const trail = `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`
+        expect(seen(world), trail).toEqual({ s: target.s, f: target.f, m: target.m })
+        const reread = doom.readFold(JSON.parse(JSON.stringify(doom.foldToJson(world.server))))
+        expect(JSON.stringify(doom.foldToJson(reread!)), trail).toBe(JSON.stringify(doom.foldToJson(world.server)))
+        checked += 1
+        if (!paths.has(edge.to)) paths.set(edge.to, route)
+      }
     }
-  }
-  expect(checked).toBe(graph.edges.length)
-  expect(paths.size).toBe(graph.states.size)
-}, 120_000)
+    expect(checked).toBe(graph.edges.length)
+    expect(paths.size).toBe(graph.states.size)
+  },
+  120_000,
+)
 
 it.fails("draws an unmarked field when a style switch worked out while it was marked lands after an undo", () => {
+  field = fill
   let world = fresh()
   for (const action of ["Send", "HoldSwitch", "Undo", "SendSwitch"]) world = act(world, action)
   expect(seen(world)).toEqual({ s: 1, f: 11, m: false })

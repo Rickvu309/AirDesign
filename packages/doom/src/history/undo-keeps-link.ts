@@ -5,6 +5,7 @@ import {
   isHandWriteKey,
   isLive,
   keptByHand,
+  keptByMark,
   propOf,
   sameValue,
 } from "../model/index.js"
@@ -29,6 +30,7 @@ function changedSince(fold: Doom, root: NodeId, was: LinkedBefore): boolean {
         !was.mine(at) &&
         !bindings.has(key) &&
         !keptByHand(key, node === root) &&
+        !keptByMark(fold.nodes.get(node), key) &&
         !(node === root && key === "parent") &&
         !isHandWriteKey(key) &&
         was.changed(node, key),

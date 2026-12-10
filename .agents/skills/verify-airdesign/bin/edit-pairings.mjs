@@ -76,6 +76,9 @@ export function faultsOf(scenario, result, S, pairing) {
     const layer = set === undefined ? undefined : result.end.fold.nodes.get(set.node)
     if (each.kept === "fills" && !S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
       faults.push(`the recolour by hand was lost (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
+    const faded = result.faded === undefined ? undefined : result.end.fold.nodes.get(result.faded.node)
+    if (each.kept === "opacity" && S.doom.propOf(faded, "opacity") !== result.faded?.opacity)
+      faults.push(`the opacity set with its mark was lost (opacity ${String(S.doom.propOf(faded, "opacity"))})`)
     if (each.linked === true && S.blocks.blockRoots(result.end.fold).length === 0)
       faults.push("the block lost its link")
     const refused = (result.log ?? []).filter((line) => line.includes("(refused:"))
@@ -109,7 +112,7 @@ export async function play(trees, scenario, pairing, layers) {
     log.push(`roll to ${pairing.to} with a's typing waiting`)
   }
   await settle(world)
-  return { log, end: await outcome(world), S: world.S, recoloured: world.recoloured }
+  return { log, end: await outcome(world), S: world.S, recoloured: world.recoloured, faded: world.faded }
 }
 
 export async function runPairings(trees, chosen, only) {

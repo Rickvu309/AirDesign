@@ -66,7 +66,14 @@ function stored(hand: unknown, node: NodeId = ids.title) {
   }
 }
 
-const marks = { block: true, fills: true, "box.x": true, "text.chars": true, "text.spans": true } as const
+const marks = {
+  block: true,
+  fills: true,
+  "box.x": true,
+  "text.chars": true,
+  "text.spans": true,
+  opacity: true,
+} as const
 
 const markWrites = (doom: Doom): readonly Write[] =>
   [...doom.nodes.keys()].flatMap((node) =>
@@ -97,7 +104,7 @@ describe("marks of fields set by hand", () => {
   })
 
   it.each([
-    ["a field no hand edit keeps", { opacity: true }],
+    ["a field no mark keeps", { radius: true }],
     ["a field inside a box that boxes lack", { "box.z": true }],
     ["a whole box", { box: true }],
     ["a field inside text that text lacks", { "text.bold": true }],
@@ -137,6 +144,20 @@ describe("marks of fields set by hand", () => {
     expect(stored(Object.fromEntries(fourth.map((field) => [field, true]))).tab()).toBeDefined()
   })
 
+  it("opens a deck holding the opacity mark format 6 reads, in its map, its revision and a logged edit, and lands one", () => {
+    expect(stored({ opacity: true }).tab()).toBeDefined()
+    expect(stored({ opacity: true }).server()).toBeDefined()
+    expect(stored({ opacity: true, fills: true }).entry()).toEqual({ opacity: true, fills: true })
+    const doom = sampleDeck()
+    expect(readEdit(wire({ once: "x", author: person, writes: [mark(ids.title, "opacity")] }), doom)).not.toMatchObject(
+      {
+        refused: expect.anything(),
+      },
+    )
+    expect(handOf(marked(doom, [mark(ids.title, "opacity")]), ids.title)).toEqual({ opacity: true })
+    expect(stored({ "opacity.0": true }).tab()).toBeUndefined()
+  })
+
   it("refuses an empty map, a list, and more than 64 marks", () => {
     expect(stored({}).tab()).toBeUndefined()
     expect(stored(["fills"]).tab()).toBeUndefined()
@@ -160,12 +181,12 @@ describe("marks of fields set by hand", () => {
       refused: "shape",
     })
     expect(marking(doom, [mark(ids.slide, "fills")])).toMatchObject({ refused: "shape" })
-    expect(marking(doom, [mark(ids.title, "opacity")])).toMatchObject({ refused: "shape" })
+    expect(marking(doom, [mark(ids.title, "radius")])).toMatchObject({ refused: "shape" })
     expect(marking(doom, [mark(ids.title, "fills", false)])).toMatchObject({ refused: "shape" })
     const edit = (writes: readonly unknown[]) => readEdit(wire({ once: "x", author: person, writes }), doom)
     expect(edit([mark(ids.title, "fills")])).not.toMatchObject({ refused: expect.anything() })
     expect(edit([{ node: ids.title, prop: "hand", value: { fills: true } }])).toMatchObject({ refused: "shape" })
-    expect(edit([mark(ids.title, "opacity")])).toMatchObject({ refused: "shape" })
+    expect(edit([mark(ids.title, "radius")])).toMatchObject({ refused: "shape" })
     expect(edit([mark(ids.title, "fills", false)])).toMatchObject({ refused: "shape" })
     expect(edit([mark(ids.slide, "fills")])).toMatchObject({ refused: "shape" })
   })

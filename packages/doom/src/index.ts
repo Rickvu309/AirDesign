@@ -259,6 +259,7 @@ export {
   isLive,
   isRefusal,
   keptByHand,
+  keptByMark,
   kindOf as layerKind,
   limits,
   lineArrowheads,

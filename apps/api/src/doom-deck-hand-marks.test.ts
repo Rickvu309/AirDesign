@@ -18,7 +18,7 @@ afterAll(async () => {
   await stack.close()
 })
 
-const marks = { fills: true, "text.chars": true }
+const marks = { fills: true, "text.chars": true, opacity: true }
 
 async function deckHolding(hand: object): Promise<string> {
   const deck = await stack.deckOf(owner)
@@ -53,7 +53,7 @@ it("opens a deck whose layers carry marks, lands an edit beside them, and keeps 
   })
   const after = (await stored(deck)).find((row) => row.id === startIds.title)
   expect(after.node.hand).toEqual(marks)
-  expect(after.revs).toMatchObject({ "hand.fills": 1, "hand.text.chars": 1 })
+  expect(after.revs).toMatchObject({ "hand.fills": 1, "hand.text.chars": 1, "hand.opacity": 1 })
   expect(after.node.text).not.toEqual(title.node.text)
   expect(doom.propOf((await opened(deck))?.nodes.get(startIds.title), "hand")).toEqual(marks)
 })

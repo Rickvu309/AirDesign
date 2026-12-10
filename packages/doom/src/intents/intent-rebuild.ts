@@ -9,7 +9,7 @@ import { grownPiece } from "./intent-copy.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { labelRenamed, renamedBy } from "../history/index.js"
-import { drawnFresh, handOf, handWriteKey, keptByHand } from "../model/index.js"
+import { drawnFresh, handOf, handWriteKey, heldByMark, keptByHand } from "../model/index.js"
 import type { Bound, PropName, Props } from "../model/index.js"
 import type { Text } from "../model/index.js"
 
@@ -147,7 +147,7 @@ function mergedBound(pair: Pair, root: boolean, merge: Merge): Bound | undefined
   const was = propOf(pair.base, "bound") ?? {}
   const handSet = (field: string) => {
     const prop = field.split(".")[0] as PropName
-    if (!keptByHand(prop, root)) return false
+    if (!keptByHand(prop, root)) return heldByMark(prop) && marked(pair.marks, field)
     if (keptByHand(prop, false) && marked(pair.marks, field)) return true
     if (keptByHand(prop, false) && pair.fresh) return false
     if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
@@ -198,7 +198,9 @@ function heldFields(marks: Hand, now: Fields, drawn: Fields): Fields {
 function mergedValue(prop: PropName, pair: Pair, root: boolean, merge: Merge): unknown {
   if (prop === "bound") return mergedBound(pair, root, merge)
   const wanted = remappedValue(prop, propOf(pair.next, prop), merge.ids)
-  if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
+  if (pair.current === undefined || pair.base === undefined) return wanted
+  if (!keptByHand(prop, root))
+    return heldByMark(prop) && pair.marks[prop] === true ? propOf(pair.current, prop) : wanted
   if (!keptByHand(prop, false)) return guessed(prop, pair, wanted, merge.older)
   const drawn = pair.fresh ? wanted : guessed(prop, pair, wanted, merge.older)
   const now = propOf(pair.current, prop)
@@ -338,13 +340,14 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       (a, b) => Number(a === "bound") - Number(b === "bound"),
     )
     const wrote = new Set<string>()
-    for (const prop of props) {
-      if (unmerged.has(prop)) continue
-      const value = mergedValue(prop as PropName, each, root, merge)
+    for (const key of props) {
+      if (unmerged.has(key)) continue
+      const prop = key as PropName
+      const value = mergedValue(prop, each, root, merge)
       const asserts = prop === "bound" && Object.keys(value ?? {}).some((field) => wrote.has(field.split(".")[0]!))
-      if (sameValue(propOf(each.current, prop as PropName), value) && !asserts) continue
+      if (sameValue(propOf(each.current, prop), value) && !asserts) continue
       wrote.add(prop)
-      if (prop === "origin" || prop === "bound") {
+      if (prop === "origin" || prop === "bound" || heldByMark(prop)) {
         const base = seen.revs.get(id)?.get(prop)
         writes.push({ node: id, prop, value: value ?? null, ...(base === undefined ? {} : { base }) })
       } else put(draft, id, { [prop]: value ?? null })
