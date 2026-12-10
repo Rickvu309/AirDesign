@@ -1,4 +1,4 @@
-import { type FontFace, type FontWidths, type Measure, type Text, measureWith } from "@airdesign/doom"
+import { type FontFace, type FontWidths, type Measure, type Text, type Theme, measureWith } from "@airdesign/doom"
 import served from "../../files/fonts/served-widths.json" with { type: "json" }
 
 type Served = {
@@ -44,6 +44,8 @@ function widthsOf({ scale, chars, faces }: Served): FontWidths {
 const table = measureWith(widthsOf(served as Served))
 const estimate = measureWith({})
 const known = new Set(served.chars)
+
+export const fitServes = ({ fonts }: Theme) => Object.values(fonts).every((font) => font in served.faces)
 const tabled = new WeakMap<Text, boolean>()
 
 function inTable(text: Text): boolean {

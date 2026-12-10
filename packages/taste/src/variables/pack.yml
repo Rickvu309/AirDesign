@@ -4,11 +4,11 @@ public:
   runtime: [index.ts]
   testing: [testing.ts]
 max_public_names: 25
-max_lines: 558
+max_lines: 560
 layout: ["*.ts"]
 door:
   index.ts:
-    fit-measure.ts: [fitMeasure]
+    fit-measure.ts: [fitMeasure, fitServes]
     needs.ts: [Need, needs]
     package-files.ts: [filesDir, fs, nodePath]
     styles.ts:
