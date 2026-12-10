@@ -13,7 +13,7 @@ door:
     freed-line-ends.ts: [freeLineEnds, freedEnds, lostBy, mayLeaveDeck]
     invert-run.ts: [Replaced, RunEdit, Undone, invertRun, readRunEdit, replacedBy]
     invert.ts: [invert]
-    land.ts: [LandBy, Landing, Refit, land, landCompiled, landOn, settledStep]
+    land.ts: [LandBy, Landing, Refit, land, landCompiled, landOn, refitOver, settledStep]
     line-ends-back.ts: [lineEndsBack]
     live-clone.ts: [deckPictures, imageAssets, liveClone, slideClone]
     lost-ends.ts: [leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots]
