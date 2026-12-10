@@ -9,5 +9,5 @@
     "moduleDetection": "force",
     "noEmit": true
   },
-  "include": ["vite.config.ts", "worker"]
+  "include": ["vite.config.ts", "build-commit.ts", "build-commit.test.ts", "worker"]
 }

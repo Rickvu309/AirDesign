@@ -3,6 +3,7 @@ import { gunzipSync } from "node:zlib"
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client"
 import { McpServer } from "@modelcontextprotocol/server"
 import { afterEach, expect, it, vi } from "vitest"
+import { productVersion } from "@airdesign/catalog"
 import { createSignals } from "./signals.js"
 
 const secret = "test-user-secret-not-real"
@@ -59,10 +60,11 @@ function sentEvents(fetch: ReturnType<typeof vi.fn<typeof globalThis.fetch>>): R
   })
 }
 
-it("reports each MCP tool call under the opaque account id, without arguments, results or the email", async () => {
+it("reports each MCP tool call under the opaque account id and its build, without arguments, results or the email", async () => {
   const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response("{}"))
   vi.stubGlobal("fetch", fetch)
-  const signals = createSignals({ key: "phc_example", secret, internalEmails: email })
+  const commit = "4acc95d3ec1b2a7f0e9d8c6b5a4f3e2d1c0b9a87"
+  const signals = createSignals({ key: "phc_example", secret, internalEmails: email, commit })
   const instrumented = notesServer()
   signals.mcp(instrumented, email, "Example Client")
   const client = await connected(instrumented)
@@ -85,6 +87,8 @@ it("reports each MCP tool call under the opaque account id, without arguments, r
     $mcp_tool_name: "read_note",
     $mcp_client_name: "Example Client",
     $mcp_is_error: false,
+    commit,
+    version: productVersion,
     internal: true,
     $geoip_disable: true,
   })

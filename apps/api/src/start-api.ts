@@ -1,6 +1,8 @@
 import { fallbackFont, type LayoutComparison } from "@airdesign/fonts"
 import { styles } from "@airdesign/taste"
+import { scrubbed } from "@airdesign/catalog"
 import { randomBytes } from "node:crypto"
+import { performance } from "node:perf_hooks"
 import type { Server } from "node:http"
 import type { Socket } from "node:net"
 
@@ -18,6 +20,7 @@ import { R2OriginalStore } from "./platform/r2-original-store.js"
 import { FolderOriginalStore } from "./platform/folder-original-store.js"
 import { FontSource } from "./platform/font-source.js"
 import { createSignals, type Signals } from "./signals/signals.js"
+import { watchThread } from "./signals/thread-watch.js"
 
 type Environment = Readonly<Record<string, string | undefined>>
 
@@ -82,7 +85,18 @@ export function startApi(
     ...styles.flatMap(({ theme }) => Object.values(theme.fonts)),
   ])
   for (const font of usualFonts) void fonts.family(font).catch(() => undefined)
-  const track = createSignals({ ...signals, secret: aira.secret })
+  const track = createSignals({ ...signals, secret: aira.secret, commit })
+  const watch = watchThread({
+    now: () => performance.now(),
+    minute: (numbers) => {
+      write(
+        "stdout",
+        `thread worst ${String(numbers.worst_ms)} ms p50 ${String(numbers.p50_ms)} ms p99 ${String(numbers.p99_ms)} ms held ${String(numbers.held)}`,
+      )
+      track(undefined, { event: "thread_delay", properties: scrubbed(numbers) })
+    },
+    held: (hold) => track(undefined, { event: "thread_held", properties: scrubbed(hold) }),
+  })
   const server = createApi({
     ...(settings.linear && { forwardFeedback: linearFeedback(settings.linear) }),
     session,
@@ -115,6 +129,7 @@ export function startApi(
     track,
     crash: track.crash,
     instrumentMcp: track.mcp,
+    watch,
     ...(intercom && { intercom }),
     ...(compareFontLayout
       ? {
@@ -151,6 +166,7 @@ export function startApi(
   async function stop(): Promise<void> {
     clearInterval(drainTimer)
     clearInterval(idleTimer)
+    watch.stop()
     await track.drain()
     server.close()
     for (const socket of sockets) socket.destroy()

@@ -99,7 +99,7 @@ describe("production's variables as they are today", () => {
     expect(readSentrySettings(production)).toEqual({
       dsn: "https://k@o1.ingest.sentry.io/2",
       environment: "production",
-      release: "4acc95d3ec",
+      commit: "4acc95d3ec",
     })
   })
 

@@ -57,6 +57,7 @@ import { bodyOnce } from "./request-body.js"
 import { jsonTyped, keepSessionFor, ownPage, type RouteCaller } from "./own-page.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
+import type { Work } from "./signals/thread-watch.js"
 import { exportRoute } from "./deck-export-route.js"
 import { filesRoute } from "./files-route.js"
 import { requireLocalLink } from "./sign-in-link.js"
@@ -89,6 +90,7 @@ type Context = {
 
 type Visit = Context & {
   readonly name: string
+  readonly work: Work
   readonly query: URLSearchParams
   readonly body: () => Promise<Buffer | undefined>
 }
@@ -349,12 +351,15 @@ async function mcpRoute(visit: Visit): Promise<void> {
       hosts: options.hosts ?? localHosts,
       origins: originsOf(options),
       bodyCap: limits.body,
-      toolCalled: (tool, ok, code) => {
-        if (Object.values(viewTools).some((name) => name === tool)) return
-        options.track(called.email, {
-          event: "mcp_tool_called",
-          properties: { tool, ok, client: called.client, refusal: refusalOf(ok, code) },
-        })
+      toolCalled: (tool) => {
+        visit.work.named(tool)
+        return (ok, code) => {
+          if (Object.values(viewTools).some((name) => name === tool)) return
+          options.track(called.email, {
+            event: "mcp_tool_called",
+            properties: { tool, ok, client: called.client, refusal: refusalOf(ok, code) },
+          })
+        }
       },
       instrument: (server) => options.instrumentMcp?.(server, called.email, called.client),
       fail: (error) => answerThrow(visit, name, error),
@@ -424,6 +429,8 @@ export const routes: readonly Route[] = [
   ...accountRouteList(http),
 ]
 
+const unwatched: Work = { named: () => undefined, done: () => undefined }
+
 async function handle(context: Context): Promise<void> {
   const { req, res } = context
   let name = "request"
@@ -442,7 +449,12 @@ async function handle(context: Context): Promise<void> {
     filterForwardedHeaders(req.headers, context.options.forwardSecret)
     keepSessionFor(route.caller, req.headers)
     name = `${route.method} ${route.path}`
-    await route.serve({ ...context, name, query: url.searchParams, body })
+    const work = context.options.watch?.begin(name) ?? unwatched
+    try {
+      await route.serve({ ...context, name, work, query: url.searchParams, body })
+    } finally {
+      work.done()
+    }
   } catch (error) {
     answerThrow(context, name, error)
   }

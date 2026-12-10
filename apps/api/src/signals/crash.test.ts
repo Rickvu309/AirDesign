@@ -2,10 +2,12 @@ import { createHmac } from "node:crypto"
 import { fileURLToPath } from "node:url"
 import * as Sentry from "@sentry/node"
 import { afterEach, expect, it, vi } from "vitest"
+import { productVersion } from "@airdesign/catalog"
 import { createSignals, exitOnCrash } from "./signals.js"
 
 const secret = "test-user-secret-not-real"
 const key = "phc_example"
+const commit = "4acc95d3ec1b2a7f0e9d8c6b5a4f3e2d1c0b9a87"
 const email = "jane@example.com"
 const root = fileURLToPath(new URL("../../../../", import.meta.url))
 const origin = "https://studio.example"
@@ -30,9 +32,9 @@ function frames(fetch: ReturnType<typeof posted>) {
   return bodies(fetch).map((body) => body.properties.$exception_list[0].stacktrace.frames)
 }
 
-it("sends an api crash as one personless $exception without its message", () => {
+it("sends an api crash as one personless $exception without its message, with the commit it was built from", () => {
   const fetch = posted()
-  const signals = createSignals({ key, secret })
+  const signals = createSignals({ key, secret, commit })
   const stack = [
     message,
     `second line of the message for ${email} at "Q3 Board Plan"`,
@@ -76,6 +78,8 @@ it("sends an api crash as one personless $exception without its message", () => 
         ],
         $exception_level: "error",
         source: "api",
+        commit,
+        version: productVersion,
         internal: false,
         $process_person_profile: false,
         $geoip_disable: true,
@@ -267,7 +271,16 @@ it("cannot send an unlisted top-level property", () => {
   expect(rest).toEqual([])
   expect(Object.keys(body)).toEqual(["api_key", "event", "distinct_id", "properties"])
   expect(Object.keys(body.properties).sort()).toEqual(
-    ["$exception_list", "$exception_level", "source", "internal", "$process_person_profile", "$geoip_disable"].sort(),
+    [
+      "$exception_list",
+      "$exception_level",
+      "source",
+      "commit",
+      "version",
+      "internal",
+      "$process_person_profile",
+      "$geoip_disable",
+    ].sort(),
   )
   expect(Object.keys(body.properties.$exception_list[0]).sort()).toEqual(["mechanism", "stacktrace", "type", "value"])
   expect(JSON.stringify(fetch.mock.calls)).not.toMatch(/private|Q3 Board Plan|jane/)

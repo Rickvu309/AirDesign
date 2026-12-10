@@ -1,10 +1,12 @@
 import { createHmac } from "node:crypto"
 import { afterEach, expect, expectTypeOf, it, vi } from "vitest"
+import { productVersion } from "@airdesign/catalog"
 import { createSignals, refusalOf, type Signal } from "./signals.js"
 
 const secret = "test-user-secret-not-real"
 const key = "phc_example"
 const email = "owner@example.com"
+const commit = "4acc95d3ec1b2a7f0e9d8c6b5a4f3e2d1c0b9a87"
 const distinct_id = createHmac("sha256", secret).update(email).digest("hex")
 
 const events = [
@@ -24,6 +26,11 @@ const events = [
   },
   { event: "feedback_sent", properties: { from: "agent" } },
   { event: "deck_client", properties: { format: "none", surface: "app" } },
+  { event: "thread_delay", properties: { worst_ms: 41, p50_ms: 20, p99_ms: 39, held: 0 } },
+  {
+    event: "thread_held",
+    properties: { held_ms: 2_412, route: "any /mcp", tool: "airdesign_execute", running: 1 },
+  },
 ] satisfies readonly Signal[]
 
 afterEach(() => {
@@ -32,11 +39,11 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it("sends exactly the ten personless event payloads", () => {
+it("sends exactly the twelve personless event payloads, each with the commit and version it was built from", () => {
   const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
   vi.stubGlobal("fetch", fetch)
   const timeout = vi.spyOn(AbortSignal, "timeout")
-  const track = createSignals({ key, secret, internalEmails: " another@example.com, OWNER@example.com " })
+  const track = createSignals({ key, secret, commit, internalEmails: " another@example.com, OWNER@example.com " })
   expectTypeOf<Signal["event"]>().toEqualTypeOf<(typeof events)[number]["event"]>()
   for (const signal of events) track(email, signal)
   expect(fetch).toHaveBeenCalledTimes(events.length)
@@ -53,7 +60,14 @@ it("sends exactly the ten personless event payloads", () => {
       api_key: key,
       event: signal.event,
       distinct_id,
-      properties: { ...signal.properties, internal: true, $process_person_profile: false, $geoip_disable: true },
+      properties: {
+        ...signal.properties,
+        commit,
+        version: productVersion,
+        internal: true,
+        $process_person_profile: false,
+        $geoip_disable: true,
+      },
     })
   }
   expect(JSON.stringify(fetch.mock.calls)).not.toContain(email)
@@ -76,6 +90,15 @@ it("rejects unlisted names and properties at the send boundary", () => {
   const called = { tool: "airdesign_execute", ok: false, client: "Example Client", refusal: "script" }
   Reflect.apply(track, undefined, [email, { event: "mcp_tool_called", properties: { ...called, note: "private" } }])
   Reflect.apply(track, undefined, [email, { event: "mcp_tool_called", properties: { ...called, refusal: "Private" } }])
+  const held = { held_ms: 2_412, route: "any /mcp", tool: "airdesign_execute", running: 1 }
+  Reflect.apply(track, undefined, [
+    undefined,
+    { event: "thread_held", properties: { ...held, route: "GET /p/Qx7_kP2mZr9a?x=1" } },
+  ])
+  Reflect.apply(track, undefined, [
+    undefined,
+    { event: "thread_held", properties: { ...held, tool: "Rewrite the plan" } },
+  ])
   expect(fetch).not.toHaveBeenCalled()
 })
 
@@ -148,6 +171,8 @@ it("counts an older client by its number and where it asked from, and a visitor 
       properties: {
         format: "0",
         surface: "guest",
+        commit: "unknown",
+        version: productVersion,
         internal: false,
         $process_person_profile: false,
         $geoip_disable: true,

@@ -1,3 +1,4 @@
+import { productVersion } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import posthog from "posthog-js"
 import { afterEach, expect, it, vi } from "vitest"
@@ -12,6 +13,7 @@ vi.mock("posthog-js", () => ({
 vi.mock("posthog-js/dist/posthog-recorder", () => ({}))
 
 const key = "phc_key"
+const commit = "4acc95d3ec1b2a7f0e9d8c6b5a4f3e2d1c0b9a87"
 const person = { webdriver: false }
 const agent = { webdriver: true }
 const production = { hostname: "studio.airdesign.app" }
@@ -37,7 +39,7 @@ it("stays off without a key, away from production, outside production mode, and 
 })
 
 it("records sessions through our proxy and captures nothing else", async () => {
-  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, production)
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key, VITE_COMMIT: commit }, person, production)
   const { token, config } = options()
   expect(token).toBe(key)
   expect(config).toMatchObject({
@@ -63,12 +65,23 @@ it("records sessions through our proxy and captures nothing else", async () => {
   })
   const client = { register: vi.fn() }
   config.loaded?.(client as never)
-  expect(client.register).toHaveBeenCalledExactlyOnceWith({ $geoip_disable: true })
+  expect(client.register).toHaveBeenCalledExactlyOnceWith({ $geoip_disable: true, commit, version: productVersion })
   const send = config.before_send
   if (typeof send !== "function") throw new Error("before_send must be one function")
   expect(send({ event: "$snapshot", properties: {} } as never)).toMatchObject({ event: "$snapshot" })
   for (const event of ["$pageview", "$exception", "$autocapture", "$$heatmap", "$dead_click", "$web_vitals"])
     expect(send({ event, properties: {} } as never)).toBeNull()
+})
+
+it("marks every event unknown when the build named no commit", async () => {
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key, VITE_COMMIT: "unknown" }, person, production)
+  const client = { register: vi.fn() }
+  options().config.loaded?.(client as never)
+  expect(client.register).toHaveBeenCalledExactlyOnceWith({
+    $geoip_disable: true,
+    commit: "unknown",
+    version: productVersion,
+  })
 })
 
 it("masks every text and input and leaves media, console and network out of a recording", async () => {

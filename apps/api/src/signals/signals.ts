@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto"
 import { inspect } from "node:util"
-import { viewTools } from "@airdesign/catalog"
+import { buildStamp, viewTools } from "@airdesign/catalog"
 import { instrument, PostHog } from "@posthog/mcp"
 import * as Sentry from "@sentry/node"
 import { crashProperties, type Crash } from "./crash.js"
@@ -12,6 +12,8 @@ const number = (value: unknown): value is number => typeof value === "number" &&
 const boolean = (value: unknown): value is boolean => typeof value === "boolean"
 const clientFormat = (value: unknown): value is string => typeof value === "string" && /^(none|\d{1,6})$/.test(value)
 const refusal = (value: unknown): value is string => typeof value === "string" && /^[a-z][a-z0-9_-]{0,39}$/.test(value)
+const routeName = (value: unknown): value is string =>
+  typeof value === "string" && /^(none|(any|GET|POST) \/[A-Za-z0-9/._-]{0,80})$/.test(value)
 
 const allowed = {
   signed_up: {},
@@ -27,6 +29,8 @@ const allowed = {
     format: clientFormat,
     surface: (value: unknown) => value === "app" || value === "chat" || value === "present" || value === "guest",
   },
+  thread_delay: { worst_ms: number, p50_ms: number, p99_ms: number, held: number },
+  thread_held: { held_ms: number, route: routeName, tool: refusal, running: number },
 } satisfies Record<string, Record<string, (value: unknown) => boolean>>
 
 type Name = keyof typeof allowed
@@ -54,6 +58,7 @@ type Settings = {
   readonly host?: string | undefined
   readonly internalEmails?: string | undefined
   readonly secret?: string | undefined
+  readonly commit?: string | undefined
 }
 
 export type ReportCrash = (crash: Crash) => void
@@ -97,7 +102,7 @@ function permitted({ event, properties }: Signal): boolean {
   )
 }
 
-export function createSignals({ key, host, internalEmails, secret }: Settings): Signals {
+export function createSignals({ key, host, internalEmails, secret, commit }: Settings): Signals {
   if (!key) return noSignals
   if (!secret) {
     process.stderr.write("signals require AIRA_USER_SECRET\n")
@@ -108,6 +113,8 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
   const mcpClient = new PostHog(key, { host: ingestion, disableGeoip: true })
   const internal = new Set((internalEmails ?? "").split(",").map((email) => email.trim().toLowerCase()))
   const pending = new Set<Promise<void>>()
+  const { commit: built, version } = buildStamp(commit)
+  const stamped = { commit: built, version }
 
   const isInternal = (email: string) => internal.has(email.toLowerCase())
 
@@ -141,6 +148,7 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
         ...(signal.timestamp === undefined ? {} : { timestamp: new Date(signal.timestamp).toISOString() }),
         properties: {
           ...signal.properties,
+          ...stamped,
           internal: email === undefined ? false : isInternal(email),
           $process_person_profile: false,
           $geoip_disable: true,
@@ -158,6 +166,7 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
         distinct_id: email === undefined ? apiDistinctId : accountId(secret, email),
         properties: {
           ...properties,
+          ...stamped,
           internal: email === undefined ? false : isInternal(email),
           $process_person_profile: false,
           $geoip_disable: true,
@@ -174,7 +183,7 @@ export function createSignals({ key, host, internalEmails, secret }: Settings): 
       enableExceptionAutocapture: false,
       identify: { distinctId: accountId(secret, email) },
       clientInfo: () => ({ name: client }),
-      eventProperties: async () => ({ internal: isInternal(email), $geoip_disable: true }),
+      eventProperties: async () => ({ ...stamped, internal: isInternal(email), $geoip_disable: true }),
       eventOptions: async () => ({ process_person_profile: false }),
       beforeSend: (event) => {
         const properties = event.properties ?? {}
