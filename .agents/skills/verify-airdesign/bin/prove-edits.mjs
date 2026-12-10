@@ -45,16 +45,33 @@ export function readPairings(answer, again) {
     .map((each) => `  ${each.scenario} | ${each.pairing}: ${each.fault}\n    steps: ${(each.log ?? []).join("; ")}`)
   const more = answer.failed.length > shownLimit ? [`  and ${String(answer.failed.length - shownLimit)} more`] : []
   const notes = answer.notes.map((note) => `  ${note}`)
+  const refused = answer.expected ?? []
+  const expected =
+    refused.length === 0
+      ? []
+      : [
+          `  expected: ${String(refused.length)} refusals by main's code, which cannot read what their scenario stores`,
+          ...[...new Set(refused.map((each) => `    ${each.scenario} | ${each.pairing}: ${each.fault}`))].slice(
+            0,
+            shownLimit,
+          ),
+        ]
   const counted = `${String(answer.scenarios)} scenarios in ${String(answer.runs)} runs`
   if (answer.failed.length === 0)
     return {
       status: "PASS",
-      evidence: [`${counted}: every pairing ends equal, nothing lost, stored twice or waiting`, ...notes].join("\n"),
+      evidence: [
+        `${counted}: every pairing ends equal, nothing lost, stored twice or waiting`,
+        ...expected,
+        ...notes,
+      ].join("\n"),
     }
   const first = answer.failed[0]
   return {
     status: "FAIL",
-    evidence: [`${String(answer.failed.length)} failures in ${counted}`, ...lines, ...more, ...notes].join("\n"),
+    evidence: [`${String(answer.failed.length)} failures in ${counted}`, ...lines, ...more, ...expected, ...notes].join(
+      "\n",
+    ),
     rerun: again(first.scenario),
   }
 }

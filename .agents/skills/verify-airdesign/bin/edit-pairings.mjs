@@ -77,7 +77,9 @@ export function faultsOf(scenario, result, S, pairing) {
     if (each.kept === "fills" && !S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
       faults.push(`the recolour by hand was lost (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
     const faded = result.faded === undefined ? undefined : result.end.fold.nodes.get(result.faded.node)
-    if (each.kept === "opacity" && S.doom.propOf(faded, "opacity") !== result.faded?.opacity)
+    if (each.kept === "opacity" && result.faded?.refused !== undefined)
+      faults.push(`the opacity and its mark were refused (${String(result.faded.refused)})`)
+    else if (each.kept === "opacity" && S.doom.propOf(faded, "opacity") !== result.faded?.opacity)
       faults.push(`the opacity set with its mark was lost (opacity ${String(S.doom.propOf(faded, "opacity"))})`)
     if (each.linked === true && S.blocks.blockRoots(result.end.fold).length === 0)
       faults.push("the block lost its link")
@@ -133,6 +135,7 @@ export async function runPairings(trees, chosen, only) {
       }
       rows.push({
         scenario: scenario.name,
+        ...(scenario.older === undefined ? {} : { older: scenario.older }),
         pairing: label,
         kind: pairing.kind,
         code: pairing,
@@ -149,11 +152,34 @@ export async function runPairings(trees, chosen, only) {
 const sameNodes = (rows, scenario, label) =>
   rows.find((row) => row.scenario === scenario && row.pairing === label)?.nodes
 
+const refusals = [
+  /^threw: tab \w+ could not open on main: /,
+  /^threw: main cannot read the deck head stored$/,
+  /^tab \w+ cannot read the server's deck$/,
+  /^tab \w+ has \d+ edits left waiting \(set-aside\)$/,
+  /^the .+ were refused \(.+\)$/,
+]
+
+const runsMain = (code) => code.kind === "roll" || [code.a, code.after, code.b, code.s].includes("main")
+
+export const refusedByOlder = (row) =>
+  row.older === "refuses" &&
+  runsMain(row.code) &&
+  row.faults.length > 0 &&
+  row.faults.every((fault) => refusals.some((each) => each.test(fault)))
+
 export function judge(rows) {
   const failed = []
+  const expected = []
   const notes = []
   for (const row of rows)
-    for (const fault of row.faults) failed.push({ scenario: row.scenario, pairing: row.pairing, fault, log: row.log })
+    for (const fault of row.faults)
+      (refusedByOlder(row) ? expected : failed).push({
+        scenario: row.scenario,
+        pairing: row.pairing,
+        fault,
+        log: row.log,
+      })
   for (const scenario of [...new Set(rows.map((row) => row.scenario))]) {
     const pure = (code, control) =>
       sameNodes(rows, scenario, labelOf({ kind: "pair", a: code, after: code, b: code, s: code, control }))
@@ -187,7 +213,7 @@ export function judge(rows) {
     if (pure("head", false) !== pure("main", false))
       notes.push(`changed from main: ${scenario} ends with another deck on head`)
   }
-  return { failed, notes, runs: rows.length }
+  return { failed, ...(expected.length === 0 ? {} : { expected }), notes, runs: rows.length }
 }
 
 const flag = (args, name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)

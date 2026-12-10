@@ -212,6 +212,7 @@ export const scenarios = [
       ["a", "redraw"],
     ],
     expect: [{ kept: "opacity", linked: true }],
+    older: "refuses",
   },
   {
     name: "an undo waiting while another tab edits inside the same block",
