@@ -125,7 +125,7 @@ function rebuilt(fold: doom.Doom, name: string, rebuilds: Map<string, Rebuild>):
   const { base, next } = rebuildFor(fold, root, rebuilds)
   let minted = 0
   const compiled = doom.intentWrites(fold, [{ op: "rebuild", target: root.id, base, next }], {
-    mint: () => doom.nodeId(`rebuilt${String((minted += 1))}`),
+    mint: () => doom.nodeId(`rebuilt:${String((minted += 1))}`),
     placement: placementRules,
     starts: startRules,
     measure,

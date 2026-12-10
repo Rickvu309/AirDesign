@@ -162,5 +162,169 @@
       "by": "no judge",
       "at": "2026-12-09"
     }
+  },
+  "cases": {
+    "values": {
+      "clinical.contrast.standard": {
+        "data": "sha256:92704c7c8b22e7e29fab2eb0591d0f00958c51b8c522e44b309bfa8d9198df2c",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "clinical.contrast.wide": {
+        "data": "sha256:7ca7a54bf4e4cc10c40c750540c004890884c15a41d1754dde86939884136f0b",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "clinical.dense.standard": {
+        "data": "sha256:b5a28da1ec5a9f87e991aa7d84b146ffd42b21c65091c91e30b41a5573b33265",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "clinical.dense.wide": {
+        "data": "sha256:de0dcaba34e8d813aa6ee3d47edc2432bb4e2c34c01321f7f62aa18dbd9ad456",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "clinical.standard": {
+        "data": "sha256:a4e79202b7435b62197f67c1fcace2b6c6ae1e046b8d58a29c78eef3ea93ac9e",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "clinical.wide": {
+        "data": "sha256:f681131d53857f6ee7928a87cb5fc4cb940fe8c4d9f2bfb1633e4b585efec10f",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "consulting.dense.standard": {
+        "data": "sha256:826efb8b19199114efa9e7d2b98847678d74310f40cf0aa2fa4e65f2261ec317",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "consulting.dense.wide": {
+        "data": "sha256:364451d5236a1df299e42c0dbeedc5f7e8478de4163cfa130e4e49069ce9cee9",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "consulting.standard": {
+        "data": "sha256:5bf35885d07941d3777b9398793914fe23a2a5659134ab35fd1c86e9e1261c6d",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "consulting.wide": {
+        "data": "sha256:25059f341c8e476bb7f6b779047c3d8b91c38fae8e4384cf77e1b9e862c16970",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "editorial.research.standard": {
+        "data": "sha256:48d5b373fe8945bdc7090a0d297207e18d58e789e2caa450dd3b3e43b8ee86a9",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "editorial.research.wide": {
+        "data": "sha256:04a9ea8fe4e240ae804621cd9bd1ca0bdff5621d450ee8c289856c2198a427e3",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "editorial.standard": {
+        "data": "sha256:9d164d72f9ecb308e1967749fbf217ad5e962d5ad6a8c711a6ed7ff02efb7d03",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "editorial.wide": {
+        "data": "sha256:045b3236b2557ed8e17852166af0a9a3a77232e087abd0e32877f21fd6c6ebc5",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "house.standard": {
+        "data": "sha256:8576869b7efbe5f7110b2c070c5fd41220ea48262e0630e3c1f735b33fd9d058",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "house.wide": {
+        "data": "sha256:1ec8d45d3de9e1bddc69aee9e5ff8a50a60c5254820d0e782abe2ac56efe2c60",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "midnight.briefing.standard": {
+        "data": "sha256:a8e89660a466feec306d0e8a56d9b89b7dcb0eb831c1326e1f9a35584a421975",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "midnight.briefing.wide": {
+        "data": "sha256:021ce46aa50ca081d3e0a50c9cc76ba62bbe2962774cb7e59da4549ea147bce0",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "midnight.growth.standard": {
+        "data": "sha256:9019f2f6507f87eda545522c0bf1824f6775e6d4b8e26202c31a6e81b0cd7536",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "midnight.growth.wide": {
+        "data": "sha256:d7802970fc60dbfc79bf9ede1345d8977d70f16594fa7a0610aa186c63a42483",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "midnight.standard": {
+        "data": "sha256:4a890c62339525fe3ede2dd8b026b18174a5f342b0e20af30380fddbe3ea53c0",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "midnight.wide": {
+        "data": "sha256:74707b563f42f32c20244039b4c91d75b3e8016f9b4c69de73f3b70cf97608a9",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "neutral.calm.standard": {
+        "data": "sha256:8cd2e2b023f53b4f14fc983e09b6b2652d1404a345119aed2f73a54b52f18674",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "neutral.calm.wide": {
+        "data": "sha256:ff77f4987b2bb51710ed24b0055a105b894a8e424ce5409fd1c663c4db008840",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "neutral.dense.standard": {
+        "data": "sha256:0d88ac13acbc63ccace414ec973bb6f23e82c737925cc0093aa0f17c80176fb1",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "neutral.dense.wide": {
+        "data": "sha256:9ca341bc4822f3bba7bd12719bcc578eed362125ec8ba011809fc4333c7525b4",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "neutral.standard": {
+        "data": "sha256:ae1c24041084f85dc45f5d465b7d7a32dc6777e5a971628c4764b7dc58908803",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "neutral.wide": {
+        "data": "sha256:c3075526bb1ce2faac2fc53950793f0e94698f61c8b8a2033f8becc846cac665",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "technical.dense.standard": {
+        "data": "sha256:6c91ce4c77af9b18b68a60ed87357b896ce393fe6f83aa5138c34040f35aadf8",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "technical.dense.wide": {
+        "data": "sha256:bd2094a458e3c8fd4ad1d9b3516eb8bd96ffc3f3d2569da5f262bc248be67633",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "technical.standard": {
+        "data": "sha256:3e0e5016cf7a41b0c7476442bae4e15952b3db40550a65532473537c5c7ef85d",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      },
+      "technical.wide": {
+        "data": "sha256:98d4f073caa28b5c9d672df01a2110e3d8e61b67cec12e5d0c71e6cd7d0a1cf2",
+        "by": "new values look state: the line prints its key point values",
+        "at": "2026-12-10"
+      }
+    }
   }
 }
