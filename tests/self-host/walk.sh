@@ -11,6 +11,7 @@ out=${WALK_EVIDENCE:-$work/evidence}
 mkdir -p "$out"
 summary="$out/summary.md"
 origin="http://localhost:$port"
+addresses=""
 stand_in=aira-stand-in
 dummy_key=sk-ant-walk-dummy-not-a-real-key
 operator_model=claude-opus-5-5
@@ -46,6 +47,7 @@ start_stack() {
     sleep 2
   done
   step "$label: $start" "$(seconds_since "$at")"
+  addresses="$addresses $(container_addresses)"
 }
 
 stop_stack() {
@@ -72,15 +74,35 @@ refused_start() {
   say "| \`$*\` | stopped in $took s, exit $code | $output |"
 }
 
-sudo tcpdump -i any -nn -U -w "$work/net.pcap" 'udp port 53 or (tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0)' 2> /dev/null &
+sudo tcpdump -i any -nn -U -w "$work/net.pcap" 'udp or (tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0) or (ip6 and ip6[6] == 6 and ip6[53] & 0x12 == 0x02)' 2> /dev/null &
 dump=$!
 finish() {
+  if [ -z "${outbound_done:-}" ] && [ -d "$work/AirDesign" ]; then (cd "$work/AirDesign" && outbound_report && [ "${verdict:-0}" -eq 0 ] || echo "::error title=self-host walk::${outbound##*$'\n'}") || true; fi
   sudo kill "$dump" 2> /dev/null || true
   docker logs "$stand_in" > "$out/stand-in.log" 2>&1 || true
   docker rm -f "$stand_in" > /dev/null 2>&1 || true
   if [ -d "$work/AirDesign" ]; then (cd "$work/AirDesign" && compose logs --no-color > "$out/compose.log" 2>&1; compose down --volumes --remove-orphans > /dev/null 2>&1 || true); fi
   if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then cat "$summary" >> "$GITHUB_STEP_SUMMARY"; fi
   echo "evidence: $out"
+}
+outbound_report() {
+  [ -z "${outbound_done:-}" ] || return 0
+  outbound_done=1
+  sudo kill "$dump" 2> /dev/null || true
+  wait "$dump" 2> /dev/null || true
+  sudo chmod a+r "$work/net.pcap"
+  [ -n "${addresses// /}" ] || return 0
+  printf '\n## Outside hosts\n\n' >> "$summary"
+  set +e
+  outbound=$(node "$harness/tests/self-host/outbound.mjs" "$work/net.pcap" $addresses)
+  verdict=$?
+  set -e
+  printf '%s\n' "$outbound"
+  say "Measured from packets on the runner, not from the app: every TCP connection and UDP packet, over IPv4 and IPv6, that the running containers sent during every start, named from the lookups the runner answered. A connection to an address no lookup gave is listed by its address. Building the image is not counted: it downloads the base images and the packages, as any build does."
+  say ""
+  verdict_line=${outbound##*$'\n'}
+  say "- ${verdict_line#outbound: }"
+  say "- Allowed: exactly raw.githubusercontent.com, for the Google Fonts files a deck names. \`FONT_LIBRARY=off\` allows none; \`apps/api/src/self-host-outbound.test.ts\` holds both. A real Aira key adds Anthropic's API, or the address in \`ANTHROPIC_BASE_URL\`."
 }
 trap finish EXIT
 
@@ -166,13 +188,14 @@ say ""
 
 say "## A missing or wrong setting"
 say ""
-say "Each start below is \`docker compose run app\` with one setting given. Each must stop within seconds with one sentence that names the setting and what to put there."
+say "Each start below is \`docker compose run app\` with one setting given, the last one misspelled. Each must stop within seconds with one sentence that names the setting and what to put there."
 say ""
 say "| Setting given | Result | What the start printed |"
 say "|---|---|---|"
 refused_start SMTP_FROM "SMTP_URL=smtp://mail.example.com:587"
 refused_start PUBLIC_ORIGIN "PUBLIC_ORIGIN=decks.example.com"
 refused_start FONT_LIBRARY "FONT_LIBRARY=yes"
+refused_start PUBLC_ORIGIN "PUBLC_ORIGIN=https://decks.example.com"
 say ""
 
 stop_stack
@@ -181,6 +204,7 @@ start_stack up-3 "third start, with an Aira key" 300
 if compose logs --no-color --no-log-prefix app | grep -qF "$aira_off_log"; then fail "the start with a key still says Aira is off"; fi
 docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 > /dev/null
 timeout 30 bash -c "until docker logs $stand_in 2>&1 | grep -q 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
+addresses="$addresses $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
 browser_walk aira
 addresses="$addresses $(container_addresses) $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
 docker logs "$stand_in" > "$out/stand-in.log" 2>&1
@@ -200,21 +224,7 @@ say ""
 docker rm -f "$stand_in" > /dev/null
 stop_stack
 
-sudo kill "$dump"
-wait "$dump" || true
-sudo chmod a+r "$work/net.pcap"
-say "## Outside hosts"
-say ""
-set +e
-outbound=$(node "$harness/tests/self-host/outbound.mjs" "$work/net.pcap" $addresses)
-verdict=$?
-set -e
-printf '%s\n' "$outbound"
-say "Measured from every connection the containers opened during all three starts, read from packets on the runner, not from the app."
-say ""
-verdict_line=${outbound##*$'\n'}
-say "- ${verdict_line#outbound: }"
-say "- Allowed: exactly raw.githubusercontent.com, for the Google Fonts files a deck names. \`FONT_LIBRARY=off\` allows none; \`apps/api/src/self-host-outbound.test.ts\` holds both. A real Aira key adds Anthropic's API, or the address in \`ANTHROPIC_BASE_URL\`."
+outbound_report
 [ "$verdict" -eq 0 ] || fail "${outbound##*$'\n'}"
 say ""
-say "The whole walk, with all three starts and the three refused ones, passed in $(seconds_since "$begun") s."
+say "The whole walk, with all three starts and the four refused ones, passed in $(seconds_since "$begun") s."

@@ -5,7 +5,12 @@ import { fileURLToPath } from "node:url"
 
 import { serveFront, shelf } from "./front.js"
 import { runBootstrap, runSetup } from "./platform/provision.js"
-import { machineAddresses, peerHeaders, selfHostEnvironment } from "./platform/self-host-environment.js"
+import {
+  machineAddresses,
+  peerHeaders,
+  selfHostEnvironment,
+  selfHostRefusal,
+} from "./platform/self-host-environment.js"
 import { readStartSettings } from "./platform/start-settings.js"
 import { routes } from "./server.js"
 import { exitOnCrash } from "./signals/signals.js"
@@ -29,7 +34,7 @@ function listen(server: Server, port: number, host: string): Promise<number> {
 }
 
 const env = selfHostEnvironment(process.env)
-const settings = readStartSettings(env)
+const settings = selfHostRefusal(env) ?? readStartSettings(env)
 if ("refusal" in settings) refuse(settings.refusal)
 if ((await runBootstrap(env, write)) !== 0) process.exit(1)
 if ((await runSetup(env, write)) !== 0) process.exit(1)

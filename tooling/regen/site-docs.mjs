@@ -266,7 +266,7 @@ export function settingsPage({ settings, composeSets }) {
     "",
     `AirDesign reads these ${String(settings.length)} settings. With \`docker compose\`, put them in a file named \`.env\` beside \`compose.yaml\`. Compose sets ${listed(composeSets.map((name) => `\`${name}\``))} itself, so \`.env\` cannot change them.`,
     "",
-    `Outside compose, ${String(ownServerSettings.length)} settings default to the hosted service's values: ${listed(ownServerSettings.map(({ name, fallback }) => `\`${name}\` is \`${String(fallback)}\``))}. Set ${listed(ownServerSettings.map(({ name, ownServer }) => `\`${name}=${String(ownServer)}\``))} to turn them off, as compose does.`,
+    `Some default to the hosted service's values: ${listed(ownServerSettings.map(({ name, fallback }) => `\`${name}\` is \`${String(fallback)}\``))}. On your own server set ${listed(ownServerSettings.map(({ name, ownServer }) => `\`${name}=${String(ownServer)}\``))}. A copy of \`.env.example\` already does, and compose sets ${listed(ownServerSettings.filter(({ name }) => composeSets.includes(name)).map(({ name }) => `\`${name}\``))} itself.`,
     "",
     `A setting marked "Hosted service only" matters only to studio.airdesign.app: ${listed(settings.filter((each) => each.hostedOnly === true).map(({ name }) => `\`${name}\``))}.`,
     ...groups.flatMap((group) => [

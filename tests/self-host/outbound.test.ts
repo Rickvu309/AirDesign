@@ -16,7 +16,7 @@ it("names the font library as the one outside host a container reached, and pass
   expect(hosts).toEqual(["raw.githubusercontent.com"])
   expect(outboundVerdict(hosts)).toEqual({
     ok: true,
-    line: "outbound: the containers reached exactly these outside hosts during the whole walk: raw.githubusercontent.com",
+    line: "outbound: the running containers reached exactly these outside hosts: raw.githubusercontent.com",
   })
 })
 
@@ -34,6 +34,21 @@ it("fails a second outside host, named from its lookup, and an address no lookup
     ok: false,
     line: "outbound: the containers reached 34.120.1.1, api.anthropic.com, raw.githubusercontent.com, but a default start may reach exactly raw.githubusercontent.com",
   })
+})
+
+it("counts an IPv6 connection, a UDP packet and a lookup sent straight to an outside resolver, none of which a lookup named", () => {
+  const around = [
+    capture,
+    "12:00:02.0 br-1 In  IP6 fd00::3.51240 > 2606:50c0:8000::154.443: Flags [S], seq 1, win 64800, length 0",
+    "12:00:02.1 br-1 In  IP 172.18.0.3.40000 > 142.250.1.1.443: UDP, length 1200",
+    "12:00:02.2 br-1 In  IP 172.18.0.3.40001 > 8.8.8.8.53: 777+ A? example.org. (29)",
+  ].join("\n")
+  expect(contactedHosts(readCapture(around), [...containers, "fd00::3"])).toEqual([
+    "142.250.1.1",
+    "2606:50c0:8000::154",
+    "example.org",
+    "raw.githubusercontent.com",
+  ])
 })
 
 it("fails a walk that never reached the font library, since the list must be exactly the allowed one", () => {
