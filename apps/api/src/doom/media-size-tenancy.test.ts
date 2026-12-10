@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { DeckId } from "@airdesign/catalog"
+import { type DeckId, storedPicture } from "@airdesign/catalog"
 import sharp from "sharp"
 import { expect, it } from "vitest"
 import { LocalOriginalStore } from "../platform/local-original-store.js"
@@ -9,7 +9,7 @@ import { storedPixelSize } from "./media.js"
 const png = await sharp({ create: { width: 1, height: 40, channels: 3, background: { r: 128, g: 128, b: 128 } } })
   .png()
   .toBuffer()
-const sha256 = createHash("sha256").update(png).digest("hex")
+const sha256 = storedPicture(createHash("sha256").update(png).digest("hex"))
 const rows = new Map([
   ["first", { key: "media/first-account/first/" + sha256, bytes: png.byteLength }],
   ["second", { key: "media/second-account/second/" + sha256, bytes: png.byteLength }],

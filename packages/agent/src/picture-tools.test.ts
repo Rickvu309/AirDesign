@@ -1,4 +1,4 @@
-import { catalog, projectTools } from "@airdesign/catalog"
+import { catalog, projectTools, storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
@@ -10,7 +10,7 @@ import { testTheme } from "@airdesign/doom/testing"
 
 const names = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<string, string>
 const logo = "https://images.example.com/logo.png"
-const stored = "c".repeat(64)
+const stored = storedPicture("c".repeat(64))
 
 function start(): doom.Doom {
   return doom.doomFromTree({
@@ -84,7 +84,9 @@ describe("an image an agent names that is no address and no stored asset", () =>
   it("lands for a hash the deck holds", async () => {
     const by = agent(() => ({
       images: async (_deck, wanted) =>
-        new Map(wanted.map((each) => [each, { ok: true, asset: each, width: 300, height: 200 } as const])),
+        new Map(
+          wanted.map((each) => [each, { ok: true, asset: storedPicture(each), width: 300, height: 200 } as const]),
+        ),
     }))
     const made = await deckOf(by)
     const sent = await by.call("execute", {

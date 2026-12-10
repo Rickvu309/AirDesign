@@ -1,3 +1,4 @@
+import { storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
@@ -25,7 +26,9 @@ function agent() {
           (name) =>
             [
               name,
-              sizes[name] === undefined ? { ok: false, refusal: "absent" } : { ok: true, asset: name, ...sizes[name] },
+              sizes[name] === undefined
+                ? { ok: false, refusal: "absent" }
+                : { ok: true, asset: storedPicture(name), ...sizes[name] },
             ] as const,
         ),
       ),

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import type { DeckId } from "@airdesign/catalog"
+import { type DeckId, storedPicture } from "@airdesign/catalog"
 import { limits } from "@airdesign/doom"
 import fc from "fast-check"
 import { afterAll, beforeAll, expect, it } from "vitest"
@@ -19,7 +19,7 @@ afterAll(async () => {
   await stack.close()
 })
 
-const sha = (label: string) => createHash("sha256").update(label).digest("hex")
+const sha = (label: string) => storedPicture(createHash("sha256").update(label).digest("hex"))
 
 const size = fc.oneof(
   fc.integer({ min: 1, max: limits.media - 1 }),

@@ -1,4 +1,4 @@
-import type { DeckId } from "@airdesign/catalog"
+import type { DeckId, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -28,7 +28,7 @@ export async function guestShow(db: Sql, parsed: { readonly deck: DeckId }, peop
 
 export async function guestMedia(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly sha256: string },
+  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   return paintedMedia(db, await guestDeck(db, parsed.deck), parsed.sha256, store)

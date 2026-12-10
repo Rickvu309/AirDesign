@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { deckRoutes, templateRoutes } from "@airdesign/catalog"
-import type { DeckId } from "@airdesign/catalog"
+import { type DeckId, storedPicture } from "@airdesign/catalog"
 import fc from "fast-check"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
@@ -13,7 +13,7 @@ type Step =
   | { readonly kind: "publish" | "use" | "deleteUsed" | "drain" | "expire" }
 
 const pictures = [0, 1, 2].map((each) => Buffer.from(`a fetched picture ${String(each)}`))
-const shaOf = (image: number) => createHash("sha256").update(pictures[image]!).digest("hex")
+const shaOf = (image: number) => storedPicture(createHash("sha256").update(pictures[image]!).digest("hex"))
 
 const step: fc.Arbitrary<Step> = fc.oneof(
   fc.record({ kind: fc.constantFrom("failedCall", "landedCall", "unpaint"), image: fc.integer({ min: 0, max: 2 }) }),

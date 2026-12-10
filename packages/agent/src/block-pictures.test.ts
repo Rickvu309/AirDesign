@@ -1,3 +1,4 @@
+import { storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
@@ -7,8 +8,8 @@ import type { NamedImage } from "./named-image.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const harbour = "https://images.example.com/harbour.jpg"
-const fetched = "a".repeat(64)
-const kept = "b".repeat(64)
+const fetched = storedPicture("a".repeat(64))
+const kept = storedPicture("b".repeat(64))
 const unknown = "c".repeat(64)
 
 const answers: Readonly<Record<string, NamedImage>> = {

@@ -13,7 +13,6 @@ import { type Sql, withLock } from "../platform/pool.js"
 import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck-clone.js"
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
-import { namedBytes, shownMedia } from "./media.js"
 import type { RedactTemplate } from "./redact-template.js"
 
 type Refused = {
@@ -479,21 +478,4 @@ export async function renameAuthor(db: Sql, owner: string, author: { readonly na
     author.name,
     author.handle,
   ])
-}
-
-const templateMediaReadSql = `
-select m.key from deck.template_media m
-join deck.template t on t.id = m.template_id
-where m.template_id = $1 and m.sha256 = $2 and t.published_fold is not null and deck.can_read_template(t.id, $3)`
-
-export async function templateMediaBytes(
-  db: Sql,
-  parsed: { readonly template: string; readonly sha256: string },
-  email: string,
-  store: OriginalStore | undefined,
-): Promise<Uint8Array | undefined> {
-  if (store === undefined) return undefined
-  const key = (await db.query<{ key: string }>(templateMediaReadSql, [parsed.template, parsed.sha256, email])).rows[0]
-    ?.key
-  return key === undefined ? undefined : shownMedia(namedBytes(await store.read(key), parsed.sha256))
 }

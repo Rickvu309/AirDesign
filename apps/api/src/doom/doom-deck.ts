@@ -1,4 +1,11 @@
-import { isSlideFormat, readDeckId, type DeckId, type DoomRefusal, type SlideFormat } from "@airdesign/catalog"
+import {
+  isSlideFormat,
+  readDeckId,
+  readStoredPicture,
+  type DeckId,
+  type DoomRefusal,
+  type SlideFormat,
+} from "@airdesign/catalog"
 import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 
@@ -106,8 +113,6 @@ type Stored = {
 }
 const refusal = (kind: Exclude<DoomRefusal, { refusal: "edit" }>["refusal"]) => ({ ok: false, refusal: kind }) as const
 
-const storedAsset = /^[0-9a-f]{64}$/
-
 const picturesOf = (paints: unknown): readonly string[] =>
   Array.isArray(paints)
     ? (paints as readonly doom.Paint[]).flatMap((paint) => (paint.kind === "image" ? [paint.asset] : []))
@@ -117,7 +122,7 @@ function unstoredPicture(part: doom.Doom, writes: readonly doom.Write[]): doom.R
   for (const { node, prop, value } of writes) {
     if (prop !== "fills" && prop !== "strokes") continue
     const held = new Set(picturesOf(doom.propOf(part.nodes.get(node), prop)))
-    if (picturesOf(value).some((asset) => !storedAsset.test(asset) && !held.has(asset)))
+    if (picturesOf(value).some((asset) => readStoredPicture(asset) === undefined && !held.has(asset)))
       return { refused: "shape", node, prop, field: "asset" }
   }
   return undefined

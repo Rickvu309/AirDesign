@@ -6,6 +6,7 @@ import type { WireResult } from "./deck-routes.js"
 import { readDeckName } from "./deck-name.js"
 import { storableText } from "./storable-text.js"
 import { type DeckId, deckInput, deckPattern, emailInput, inputRefusal, readInput, recordOf } from "./wire.js"
+import { storedPictureInput } from "./stored-picture.js"
 
 export const deckRoles = ["can-view", "can-edit"] as const
 export const linkAccesses = ["restricted", "everyone"] as const
@@ -186,10 +187,9 @@ export const shareRoutes = {
 } as const
 
 const presentToken = z.string().regex(/^[A-Za-z0-9_-]{22}$/)
-const presentSha = z.string().regex(/^[0-9a-f]{64}$/)
 const readPresentLink = readInput(z.strictObject({ deck: deckInput, on: z.boolean() }), inputRefusal)
 const readPresentToken = readInput(z.strictObject({ token: presentToken }), inputRefusal)
-const readPresentMedia = readInput(z.strictObject({ token: presentToken, sha256: presentSha }), inputRefusal)
+const readPresentMedia = readInput(z.strictObject({ token: presentToken, sha256: storedPictureInput }), inputRefusal)
 const presentLink = z.object({ deck: deckId, token: presentToken.nullable() })
 const presentShow = z.object({
   name: z.string(),
@@ -215,7 +215,7 @@ export function presentMediaPath(token: string, sha256: string): string {
   return `${presentRoutes.media.path}?token=${encodeURIComponent(token)}&sha256=${encodeURIComponent(sha256)}`
 }
 
-const readGuestMedia = readInput(z.strictObject({ deck: deckInput, sha256: presentSha }), inputRefusal)
+const readGuestMedia = readInput(z.strictObject({ deck: deckInput, sha256: storedPictureInput }), inputRefusal)
 const guestShow = presentShow.extend({ owner: z.string().nullable(), role: z.enum(deckRoles) })
 
 export const guestRoutes = {
@@ -247,7 +247,7 @@ export const templateRoutes = {
 } as const
 
 const readTemplateMedia = readInput(
-  z.strictObject({ template: templateInput, sha256: z.string().regex(/^[0-9a-f]{64}$/) }),
+  z.strictObject({ template: templateInput, sha256: storedPictureInput }),
   inputRefusal,
 )
 

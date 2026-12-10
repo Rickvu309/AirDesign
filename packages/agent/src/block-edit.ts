@@ -1,8 +1,9 @@
+import { readStoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { BlockPropertyError, picturesOf } from "@airdesign/taste"
 
 import { refused } from "./answer.js"
-import { pictureProblem, storedAsset, storedAssets } from "./named-image.js"
+import { pictureProblem, storedAssets } from "./named-image.js"
 import type { OperationContext } from "./operation.js"
 
 export const roomOf = ({ w, h }: Partial<doom.Props["box"]> = {}) => ({
@@ -32,7 +33,7 @@ export function expanded<T>(
 export async function blockPictures(at: OperationContext, name: unknown, raw: unknown) {
   const { named } = picturesOf(name, raw)
   if (!at.fetches || named.length === 0) return raw
-  const outside = named.filter(({ name: picture }) => !storedAsset.test(picture))
+  const outside = named.filter(({ name: picture }) => readStoredPicture(picture) === undefined)
   const found = await at.images(
     named.map((each) => each.name),
     (outside[0] ?? named[0]!).field,

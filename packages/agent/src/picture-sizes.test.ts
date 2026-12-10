@@ -1,3 +1,4 @@
+import { storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
@@ -40,7 +41,9 @@ it("sizes only stored pictures, so a deck holding web addresses or brands makes 
     measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
     images: async (_deck, names) => {
       asked.push(...names)
-      return new Map(names.map((name) => [name, { ok: true, asset: name, width: 800, height: 800 }] as const))
+      return new Map(
+        names.map((name) => [name, { ok: true, asset: storedPicture(name), width: 800, height: 800 }] as const),
+      )
     },
   }
   const session: Session = { agent: "aira", mint: () => "m1", once: "read" }

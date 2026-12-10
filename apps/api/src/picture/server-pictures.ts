@@ -3,7 +3,7 @@ import { readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { screenshotBytes } from "@airdesign/catalog"
+import { readStoredPicture, screenshotBytes, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { FontSource } from "../platform/font-source.js"
@@ -27,7 +27,7 @@ export type PictureLimits = { readonly [Key in keyof typeof pictureLimits]: numb
 
 export type PictureSources = {
   readonly fonts: Pick<FontSource, "family" | "file">
-  readonly asset: (sha256: string) => Promise<Uint8Array | undefined>
+  readonly asset: (sha256: StoredPicture) => Promise<Uint8Array | undefined>
 }
 
 type ServerShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
@@ -53,7 +53,6 @@ type Job = {
   readonly resolve: (shot: ServerShot) => void
 }
 
-const sha256 = /^[0-9a-f]{64}$/
 const counted = (value: number) => value.toLocaleString("en")
 const getInstead = "Use get for measured boxes and problems, or ask the person to open the deck."
 const heavy = (slide: doom.NodeId, why: string): ServerShot => ({
@@ -76,7 +75,8 @@ const sourceHooks = new URL("../source-hooks.ts", import.meta.url).href
 const appFolder = fileURLToPath(new URL("../../../../", import.meta.url))
 
 function safeAsset(sources: PictureSources, name: string): Promise<Uint8Array | undefined> {
-  return sha256.test(name) ? sources.asset(name) : Promise.resolve(undefined)
+  const stored = readStoredPicture(name)
+  return stored === undefined ? Promise.resolve(undefined) : sources.asset(stored)
 }
 
 function residentMb(pid: number | undefined): number | undefined {

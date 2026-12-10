@@ -1,3 +1,4 @@
+import { storedPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { styles } from "@airdesign/taste"
 import { drawUnit, looks, ownCode, samplesOf, unitDecks, units } from "@airdesign/taste/testing"
@@ -44,7 +45,7 @@ function agent(start: () => doom.Doom = blank(), measure?: DeckHost["measure"]) 
               name,
               pixels[name] === undefined
                 ? { ok: false, refusal: "absent" }
-                : { ok: true, asset: name, ...pixels[name] },
+                : { ok: true, asset: storedPicture(name), ...pixels[name] },
             ] as const,
         ),
       ),
