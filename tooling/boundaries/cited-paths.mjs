@@ -98,8 +98,11 @@ const fix = "Point it at the file that holds this now, or drop the words that na
 
 const at = (file, line, cited, fault) => `${file}:${line}: \`${cited}\` ${fault}.`
 
+const sitePages = /^apps\/site\/src\//
+
 export const markdownFaults = (file, source, index) =>
   citationsIn(source).flatMap(({ line, span, link }) => {
+    if (link && span.startsWith("/") && sitePages.test(file)) return []
     const cited = link ? trimmed(span) : asCitation(span, index)
     if (cited === undefined || cited === "" || /^[a-z]+:/.test(cited)) return []
     const fault = citedFault(link && !cited.includes("/") ? `./${cited}` : cited, file, index)

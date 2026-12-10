@@ -240,3 +240,18 @@ same(
   cited(codeFaults("scripts/areas.json", '{ "render": ["packages/render/src/gone-store.test.ts"] }', index)),
   ["packages/render/src/gone-store.test.ts"],
 )
+
+same(
+  "a site page's link from the site's root is a site address, while the same link in any other doc names a repo path",
+  [
+    cited(
+      markdownFaults(
+        "apps/site/src/docs/agent.md",
+        "See [the tools](/docs/tools/) and [the guide](docs/gone.md).",
+        index,
+      ),
+    ),
+    cited(markdownFaults("docs/glossary.md", "See [the tools](/docs/tools/).", index)),
+  ],
+  [["docs/gone.md"], ["/docs/tools"]],
+)
