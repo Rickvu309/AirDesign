@@ -1,20 +1,25 @@
 import { randomBytes } from "node:crypto"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { Client } from "pg"
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, createApi, openPool } from "./index.js"
 import { logSender } from "./platform/mail.js"
+import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
 const address = () => `person${randomBytes(4).toString("hex")}@example.com`
+const expired = "http://localhost:3000/sign-in/expired"
 
 describe("sign-in with no mail service", () => {
   const logged: string[] = []
   const opened: { close: () => Promise<void> }[] = []
   let shared: Omit<Parameters<typeof createApi>[0], "publicOrigin"> | undefined
   let served: Promise<{ readonly shown: string; readonly hidden: string }> | undefined
+  let admin = ""
 
   beforeAll(async () => {
     const info = await postgresInfo()
+    admin = info.admin
     const session = openPool(info.session, "sign-in-without-mail")
     const deck = openPool(info.deck, "sign-in-without-mail-deck")
     const listen = new DeckListen(info.listen)
@@ -35,6 +40,16 @@ describe("sign-in with no mail service", () => {
     })
   })
 
+  beforeEach(async () => {
+    const client = new Client({ connectionString: admin })
+    await client.connect()
+    try {
+      await client.query("truncate session.account, session.code, session.sent cascade")
+    } finally {
+      await client.end()
+    }
+  })
+
   afterAll(async () => {
     for (const each of opened.toReversed()) await each.close()
   })
@@ -50,6 +65,24 @@ describe("sign-in with no mail service", () => {
     return served
   }
 
+  function loggedMail(email: string): { readonly link: string; readonly code: string } {
+    const line = logged.findLast((each) => each.includes(email)) ?? ""
+    return readSignInMail(line.slice(line.indexOf("\n") + 1))
+  }
+
+  async function open(base: string, link: string) {
+    const url = new URL(link)
+    return ask(base, "GET", `${url.pathname}${url.search}`)
+  }
+
+  async function firstAccount(base: string): Promise<string> {
+    const email = address()
+    const asked = await ask(base, "POST", "/sign-in/email", { email })
+    const { link } = asked.json as { readonly link: string }
+    expect((await open(base, link)).headers.location).toBe("/")
+    return email
+  }
+
   it("writes the sign-in mail to the server log", async () => {
     const { hidden } = await servers()
     const email = address()
@@ -59,17 +92,52 @@ describe("sign-in with no mail service", () => {
     expect(line).toMatch(/http:\/\/localhost:3000\/sign-in\/link\?token=/)
   })
 
-  it("hands the sign-in link to a page on localhost, and the link signs in", async () => {
+  it("hands the sign-in link to a page on localhost while the server has no account, and the link signs in", async () => {
     const { shown } = await servers()
     const email = address()
     const asked = await ask(shown, "POST", "/sign-in/email", { email })
     expect(asked.status).toBe(202)
     const { link } = asked.json as { readonly link: string }
     expect(link).toMatch(/^http:\/\/localhost:3000\/sign-in\/link\?token=/)
-    const url = new URL(link)
-    const opened = await ask(shown, "GET", `${url.pathname}${url.search}`)
-    expect(opened.status).toBe(302)
-    expect(String(opened.headers["set-cookie"] ?? "")).not.toBe("")
+    const signed = await open(shown, link)
+    expect(signed.status).toBe(302)
+    expect(String(signed.headers["set-cookie"] ?? "")).not.toBe("")
+  })
+
+  it("keeps every later link in the server log once an account exists, and says so to the page", async () => {
+    const { shown } = await servers()
+    const owner = await firstAccount(shown)
+    for (const email of [owner, address()]) {
+      const asked = await ask(shown, "POST", "/sign-in/email", { email })
+      expect(asked.status).toBe(202)
+      expect(asked.json).toEqual({ ok: true, mailInLog: true })
+      const signed = await open(shown, loggedMail(email).link)
+      expect(signed.status).toBe(302)
+      expect(signed.headers.location).toBe("/")
+    }
+  })
+
+  it("stops a link handed out before the first account from signing in once that account exists", async () => {
+    const { shown } = await servers()
+    const early = address()
+    const asked = await ask(shown, "POST", "/sign-in/email", { email: early })
+    const { link } = asked.json as { readonly link: string }
+    await firstAccount(shown)
+    expect((await open(shown, link)).headers.location).toBe(expired)
+    const code = await ask(shown, "POST", "/sign-in/code", { email: early, code: loggedMail(early).code })
+    expect(code.status).toBe(401)
+  })
+
+  it("lets only one of two first links opened at once make an account", async () => {
+    const { shown } = await servers()
+    const links = await Promise.all(
+      [address(), address(), address()].map(async (email) => {
+        const asked = await ask(shown, "POST", "/sign-in/email", { email })
+        return (asked.json as { readonly link: string }).link
+      }),
+    )
+    const answers = await Promise.all(links.map((link) => open(shown, link)))
+    expect(answers.map((answer) => answer.headers.location).toSorted()).toEqual(["/", expired, expired].toSorted())
   })
 
   it("never hands the link to a request for another host, or when the server does not show it", async () => {

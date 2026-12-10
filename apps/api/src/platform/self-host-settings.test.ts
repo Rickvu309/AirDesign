@@ -166,6 +166,23 @@ describe("where a self-host listens", () => {
         "SMTP_URL is missing while PUBLIC_ORIGIN is not on localhost: set it to an smtp:// or smtps:// address, such as smtps://user:password@mail.example.com:465.",
     })
   })
+
+  it("refuses log mail while any address it answers for is not on localhost", () => {
+    const fix = "set it to an smtp:// or smtps:// address, such as smtps://user:password@mail.example.com:465."
+    expect(readStartSettings({ ...databases, SITE_ORIGIN: "https://site.example.com" })).toEqual({
+      refusal: `SMTP_URL is missing while SITE_ORIGIN is not on localhost: ${fix}`,
+    })
+    expect(readStartSettings({ ...databases, MCP_RESOURCE: "https://mcp.example.com/mcp" })).toEqual({
+      refusal: `SMTP_URL is missing while MCP_RESOURCE is not on localhost: ${fix}`,
+    })
+    expect(readStartSettings({ ...databases, API_HOSTS: "localhost,decks.example.com" })).toEqual({
+      refusal: `SMTP_URL is missing while API_HOSTS is not on localhost: ${fix}`,
+    })
+    expect(readStartSettings({ ...databases, API_HOSTS: "localhost,127.0.0.1" })).toMatchObject({
+      showSignInLink: true,
+      hosts: ["localhost", "127.0.0.1"],
+    })
+  })
 })
 
 it("stops setup with one sentence when the migrator url is missing", async () => {

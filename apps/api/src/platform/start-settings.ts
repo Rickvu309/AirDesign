@@ -248,9 +248,19 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (value(env, "POSTHOG_KEY") !== undefined && (airaSecret === undefined || airaSecret.length < 32))
     return refusal("AIRA_USER_SECRET", "is missing or shorter than 32 characters while POSTHOG_KEY is set")
   const messengerSecret = value(env, "INTERCOM_MESSENGER_SECRET")
-  const localOrigin = isLocalHost(hostOf(publicOrigin))
-  if (mail.kind === "log" && !localOrigin)
-    return refusal("SMTP_URL", "is missing while PUBLIC_ORIGIN is not on localhost")
+  const hosts = hostList(value(env, "API_HOSTS")) ?? [
+    ...new Set([hostOf(publicOrigin), hostOf(resource), ...localHosts]),
+  ]
+  if (mail.kind === "log") {
+    const answered = [
+      ["PUBLIC_ORIGIN", [hostOf(publicOrigin)]],
+      ["SITE_ORIGIN", [hostOf(siteOrigin)]],
+      ["MCP_RESOURCE", [hostOf(resource)]],
+      ["API_HOSTS", hosts.map((host) => host.replace(/:\d+$/, ""))],
+    ] as const
+    const outside = answered.find(([, names]) => !names.every(isLocalHost))
+    if (outside !== undefined) return refusal("SMTP_URL", `is missing while ${outside[0]} is not on localhost`)
+  }
   const showSignInLink = mail.kind === "log"
   return {
     sessionUrl,
@@ -263,7 +273,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     siteOrigin,
     resource,
     cookieDomain,
-    hosts: hostList(value(env, "API_HOSTS")) ?? [...new Set([hostOf(publicOrigin), hostOf(resource), ...localHosts])],
+    hosts,
     commit: value(env, "RAILWAY_GIT_COMMIT_SHA"),
     smokeToken: value(env, "SMOKE_TOKEN"),
     linear: readLinear(env),

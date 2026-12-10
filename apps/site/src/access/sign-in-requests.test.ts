@@ -54,7 +54,12 @@ describe("requestSignInEmail", () => {
     expect(await requestSignInEmail(api.base, "ada@example.com")).toBe(link)
   })
 
-  it.each([{ link: "https://elsewhere.example/steal" }, { link: 4 }, { link: "not a url" }])(
+  it("goes to the check page that points at the server log when a server with no mail service kept the link there", async () => {
+    const api = await startApi(202, { ok: true, mailInLog: true })
+    expect(await requestSignInEmail(api.base, "ada@example.com")).toBe("/sign-in/check?log")
+  })
+
+  it.each([{ link: "https://elsewhere.example/steal" }, { link: 4 }, { link: "not a url" }, { mailInLog: "yes" }])(
     "goes to the check page when the answer holds no sign-in link (%o)",
     async (answer) => {
       const api = await startApi(202, { ok: true, ...answer })
