@@ -1,125 +1,247 @@
 {
   "block": "ranked-list",
-  "definition": "sha256:81920d2a5421652b232ce5f69e6771f72a5505b6aa0d2a93ed59fc1d141da855",
+  "definition": "sha256:a51a3e16b528952f5ed3d3c2f459c77fca9149bcdc380a653401e07a47ddd575",
   "checklist": "sha256:b5bbafe2d83556cada8d92e1d5961acf2927f043ef5ae094e6f22fbc9e090c60",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:82f76990d2c0e510cf75c752511b3b590952c84d4b0895e1a49694148f47a4cd"
+    "house": "sha256:bb6e20f90caed579705d3d16231da7fae0c9e440744f9abe9eaacd606e1fdea9"
   },
   "answers": {
     "house": {
       "rank-order": {
         "answer": "yes",
-        "evidence": "Rows run from London 412 down through Paris 196, Berlin 174, Madrid 138 to Copenhagen 47, largest to smallest."
+        "evidence": "Bars descend from London 412 through Paris 196, Berlin 174 and Madrid 138 down to Copenhagen 47, in rank order 1 to 10 and not alphabetical."
       },
       "rank-rest-last": {
         "answer": "yes",
-        "evidence": "The list is cut at a stated 'Top 10 of 86 European cities' in the subtitle; the other 76 are left out rather than summed."
+        "evidence": "The list is a selection with a stated cut: the subtitle says 'Top 10 of 86 European cities', and the other 76 cities are left out, with no Rest row."
       },
       "rank-zero": {
         "answer": "yes",
-        "evidence": "All bars start at one baseline at the same left x and use one scale; for example 196 is about half of 412 in length."
+        "evidence": "All ten bars start at one left edge at x≈335 and share one scale. London's 412 is about 1,290 px and Copenhagen's 47 about 147 px, and none is clipped."
       },
       "rank-values": {
         "answer": "yes",
-        "evidence": "Every row prints its value at the bar end (412, 196, 174... 47)."
+        "evidence": "Every row prints its value just past the bar end (412, 196, 174, 138, 121, 94, 76, 63, 54, 47), and London's is bold."
       },
       "rank-selection-named": {
         "answer": "yes",
-        "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives items, measure, period, unit and count."
+        "evidence": "The subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives the items, measure, unit, period and how many are shown."
       },
       "rank-focus": {
         "answer": "yes",
-        "evidence": "Only London, the subject of the title, is blue with a blue rank badge; the other nine bars are one neutral grey."
+        "evidence": "Only London's bar is bright blue (with a blue rank badge), matching the title about London. The other nine bars are one neutral grey."
       },
       "rank-items-not-periods": {
         "answer": "yes",
-        "evidence": "Rows are cities (London, Paris, Berlin...), not periods."
+        "evidence": "The rows are cities (London, Paris, Berlin... Copenhagen), not time periods. FY26 appears only in the subtitle."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'London brings in twice the sales of any other city'."
+        "evidence": "A bold title at the top left reads 'London brings in twice the sales of any other city'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "London's 412 is just over twice Paris's 196, the next city, as the title says."
+        "evidence": "London's 412 is more than double the next city, Paris at 196, so the headline matches the longest blue bar against the grey ones."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names the measure (store sales), geography (European cities), period (FY26) and unit ($M)."
+        "evidence": "The subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives the measure, geography (Europe), period (FY26) and unit ($M)."
       },
       "header-financial-subject": {
         "answer": "yes",
-        "evidence": "Title plus subtitle give the subject (European cities), measure with unit (store sales, $M) and period (FY26)."
+        "evidence": "The reader can identify the subject as European store sales by city, in $M, for FY26. The measure, unit and period are all in the subtitle."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark 'London brings in twice the sales' headline and the grey top-10 subtitle both stand out sharply on white."
+        "evidence": "The title is bold near-black on white. The subtitle is mid-grey on white at about 5:1, passing AA."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "City names sit beside each bar and numbered badges 1–10 show rank."
+        "evidence": "City names sit directly left of each bar and the rank number is in a circle badge, so each label clearly names its row."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Sales' in the title and 'store sales' in the subtitle use the same wording."
+        "evidence": "The labels are plain city names that match the subtitle's 'European cities', and the badges are plain rank numbers 1 to 10."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "City names, ranks and values are horizontal."
+        "evidence": "City names, rank numbers and value labels are all horizontal, with no rotated text."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the ten city names run from 'Paris' to 'Copenhagen', every one a single word that fits beside its bar."
+        "evidence": "No very long category name. The longest, 'Copenhagen' or 'Amsterdam', is a single short word and is not truncated."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "City names are right-aligned and end at the same x just before the bars."
+        "evidence": "The city names London through Copenhagen are right-aligned to one shared edge at x≈315, just left of the bars."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark city names on white, and bold rank numbers on pale grey or white-on-blue badges."
+        "evidence": "The city names are dark text on white, and the rank numbers are dark on a light grey badge or white on the blue badge, all above 4.5:1."
       },
       "value-label-exterior-bar": {
         "answer": "yes",
-        "evidence": "All values are positive and sit to the right of their bar ends, e.g. 412 after the blue London bar."
+        "evidence": "All values are positive and sit outside the bar ends, to the right of each bar (412 after London, 47 after Copenhagen)."
       },
       "value-label-exterior-column": {
         "answer": "n/a",
-        "evidence": "No vertical columns: the ten city bars run horizontally and their values (412, 196... 47) sit to the right of the bar ends."
+        "evidence": "No vertical columns. The chart is a horizontal ranked list of grey bars with one blue bar for London."
       },
       "value-label-variance": {
         "answer": "n/a",
-        "evidence": "No variance marks; each bar shows a level of sales."
+        "evidence": "No variance marks. Each bar shows an absolute FY26 sales value, with no change or delta marks."
       },
       "value-label-selective-line": {
         "answer": "n/a",
-        "evidence": "No line chart: the exhibit is a ranked list of ten horizontal bars, London in blue and nine cities in grey."
+        "evidence": "No line chart. The exhibit is horizontal bars ranking ten cities."
       },
       "value-label-negative-format": {
         "answer": "n/a",
-        "evidence": "No negative values: every bar is positive, from Copenhagen at 47 up to London at 412."
+        "evidence": "No negative values. All ten values are positive sales figures from 47 to 412."
       },
       "value-label-number-precision": {
         "answer": "n/a",
-        "evidence": "Values are at most three digits (412), scaled in $M."
+        "evidence": "No value label is longer than three digits. The largest is 412, and the subtitle says the unit is $M."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Dark values on white, bold for London, above 4.5:1."
+        "evidence": "Value labels are dark near-black text on white beside the bars, and London's 412 is bold, so contrast is high."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "'Source: AirDesign worked example: European store sales by city, FY26 (simulated)' names the dataset."
+        "evidence": "The line reads 'Source: AirDesign worked example: European store sales by city, FY26 (simulated)', naming the specific dataset and flagging it as simulated."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The grey source line under the ranked bars, 'Source: AirDesign worked example...', reads near 6:1 on white."
+        "evidence": "The source line is mid-grey text on white at about 5:1 and passes AA for normal text."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:81920d2a5421652b232ce5f69e6771f72a5505b6aa0d2a93ed59fc1d141da855",
+      "checklist": "sha256:b5bbafe2d83556cada8d92e1d5961acf2927f043ef5ae094e6f22fbc9e090c60",
+      "images": {
+        "house": "sha256:82f76990d2c0e510cf75c752511b3b590952c84d4b0895e1a49694148f47a4cd"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "rank-order": {
+            "answer": "yes",
+            "evidence": "Rows run from London 412 down through Paris 196, Berlin 174, Madrid 138 to Copenhagen 47, largest to smallest."
+          },
+          "rank-rest-last": {
+            "answer": "yes",
+            "evidence": "The list is cut at a stated 'Top 10 of 86 European cities' in the subtitle; the other 76 are left out rather than summed."
+          },
+          "rank-zero": {
+            "answer": "yes",
+            "evidence": "All bars start at one baseline at the same left x and use one scale; for example 196 is about half of 412 in length."
+          },
+          "rank-values": {
+            "answer": "yes",
+            "evidence": "Every row prints its value at the bar end (412, 196, 174... 47)."
+          },
+          "rank-selection-named": {
+            "answer": "yes",
+            "evidence": "Subtitle 'Top 10 of 86 European cities by store sales, FY26, $M' gives items, measure, period, unit and count."
+          },
+          "rank-focus": {
+            "answer": "yes",
+            "evidence": "Only London, the subject of the title, is blue with a blue rank badge; the other nine bars are one neutral grey."
+          },
+          "rank-items-not-periods": {
+            "answer": "yes",
+            "evidence": "Rows are cities (London, Paris, Berlin...), not periods."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'London brings in twice the sales of any other city'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "London's 412 is just over twice Paris's 196, the next city, as the title says."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names the measure (store sales), geography (European cities), period (FY26) and unit ($M)."
+          },
+          "header-financial-subject": {
+            "answer": "yes",
+            "evidence": "Title plus subtitle give the subject (European cities), measure with unit (store sales, $M) and period (FY26)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark 'London brings in twice the sales' headline and the grey top-10 subtitle both stand out sharply on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "City names sit beside each bar and numbered badges 1–10 show rank."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Sales' in the title and 'store sales' in the subtitle use the same wording."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "City names, ranks and values are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the ten city names run from 'Paris' to 'Copenhagen', every one a single word that fits beside its bar."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "City names are right-aligned and end at the same x just before the bars."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark city names on white, and bold rank numbers on pale grey or white-on-blue badges."
+          },
+          "value-label-exterior-bar": {
+            "answer": "yes",
+            "evidence": "All values are positive and sit to the right of their bar ends, e.g. 412 after the blue London bar."
+          },
+          "value-label-exterior-column": {
+            "answer": "n/a",
+            "evidence": "No vertical columns: the ten city bars run horizontally and their values (412, 196... 47) sit to the right of the bar ends."
+          },
+          "value-label-variance": {
+            "answer": "n/a",
+            "evidence": "No variance marks; each bar shows a level of sales."
+          },
+          "value-label-selective-line": {
+            "answer": "n/a",
+            "evidence": "No line chart: the exhibit is a ranked list of ten horizontal bars, London in blue and nine cities in grey."
+          },
+          "value-label-negative-format": {
+            "answer": "n/a",
+            "evidence": "No negative values: every bar is positive, from Copenhagen at 47 up to London at 412."
+          },
+          "value-label-number-precision": {
+            "answer": "n/a",
+            "evidence": "Values are at most three digits (412), scaled in $M."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark values on white, bold for London, above 4.5:1."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "'Source: AirDesign worked example: European store sales by city, FY26 (simulated)' names the dataset."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The grey source line under the ranked bars, 'Source: AirDesign worked example...', reads near 6:1 on white."
+          }
+        }
+      }
+    }
+  ]
 }

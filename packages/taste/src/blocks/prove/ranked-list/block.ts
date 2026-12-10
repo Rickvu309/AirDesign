@@ -3,7 +3,6 @@ import {
   type Child,
   type LayoutFrame,
   columnFrame,
-  gridFrame,
   noPadding,
   originBox,
   plotFrame,
@@ -20,6 +19,7 @@ import {
   valueScale,
 } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { type RowStack, rowStack } from "../../../families/plots/index.js"
 import { sourceLine, sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ most: 11 })
@@ -68,68 +68,65 @@ function listed(given: readonly Row[], order: Order): readonly Listed[] {
   ]
 }
 
-const marksOf = (kit: Kit, item: Listed, key: string, at: number, light: Emphasis): readonly Child[] =>
-  item.rank === undefined
-    ? []
-    : [
-        kit.part(
-          "marker-number",
-          { name: `Rank: ${key}`, number: item.rank, emphasis: light },
-          { cell: { row: at - 1, col: 0 } },
-        ),
-      ]
-
-function nameOf(kit: Kit, item: Listed, key: string, at: number): Child {
-  return rowFrame(
-    `Item: ${key}`,
+function ranksOf(kit: Kit, shown: readonly Listed[], keys: readonly string[], rows: RowStack, focus: string): Child {
+  return plotFrame(
+    "Ranks",
     {
-      cell: { row: at - 1, col: 1 },
-      sizing: { w: "fill", h: "fill", maxW: "{layout.region.barNames.w}" },
-      padding: { ...noPadding, t: item.apart ? "{space.300}" : 0, r: "{space.150}", l: "{space.150}" },
-      align: "center-right",
+      box: originBox("{part.marker-number.size}", rows.height),
+      sizing: { w: "fixed", h: "fixed" },
+      x: { kind: "linear", min: 0, max: 1 },
+      y: rows.y,
     },
-    [kit.part("label", { name: `Name: ${key}`, text: item.name, size: "caption", align: "right" })],
+    shown.flatMap((item, at): readonly Child[] =>
+      item.rank === undefined
+        ? []
+        : [
+            kit.part(
+              "marker-number",
+              {
+                name: `Rank: ${keys[at]!}`,
+                number: item.rank,
+                emphasis: item.name === focus ? "emphasised" : "muted",
+              },
+              { plot: { y: rows.at(at) } },
+            ),
+          ],
+    ),
   )
 }
 
-function trackOf(
+function rowOf(
   kit: Kit,
   item: Listed,
   key: string,
   at: number,
-  ceiling: number,
+  rows: RowStack,
   value: string,
   onBar: Emphasis,
   onValue: Emphasis,
-): Child {
-  const bar =
-    item.value === null || item.value === 0
+): readonly Child[] {
+  const y = rows.at(at)
+  return [
+    kit.part(
+      "label",
+      { name: `Name: ${key}`, text: item.name, size: "caption", align: "right", side: "left" },
+      { sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" }, plot: { x: 0, y } },
+    ),
+    ...(item.value === null || item.value === 0
       ? []
       : [
           kit.part(
             "bar",
             { name: `Bar: ${key}`, emphasis: onBar, orientation: "horizontal" },
-            { plot: { x: [0, item.value], y: 0 } },
+            { plot: { x: [0, item.value], y: rows.across(at, kit.number("{chart.rankBar}")) } },
           ),
-        ]
-  return plotFrame(
-    `Track: ${key}`,
-    {
-      cell: { row: at - 1, col: 2 },
-      sizing: { w: "fill", h: "fill" },
-      x: { kind: "linear", min: 0, max: ceiling },
-      y: { kind: "band", count: 1, share: 1, max: "{chart.rankBar}" },
-      padding: { ...noPadding, t: item.apart ? "{space.300}" : 0 },
-    },
-    [
-      ...bar,
-      kit.part(
-        "value-label",
-        { name: `Value: ${key}`, text: value, emphasis: onValue, side: "right" },
-        { plot: { x: item.value ?? 0, y: 0 } },
-      ),
-    ],
-  )
+        ]),
+    kit.part(
+      "value-label",
+      { name: `Value: ${key}`, text: value, emphasis: onValue, side: "right" },
+      { plot: { x: item.value ?? 0, y } },
+    ),
+  ]
 }
 
 export const rankedList = defineBlock({
@@ -187,29 +184,43 @@ export const rankedList = defineBlock({
     const keys = keysOf(shown.map(({ name }) => name))
     const { max } = valueScale(given).scale
     const ceiling = max / (1 - kit.number("{layout.region.rankedList.valueRoom}"))
+    const nameWidth = kit.number("{layout.region.barNames.w}") - kit.number("{part.label.gap}")
+    const marker = kit.number("{part.marker-number.size}")
+    const rows = rowStack(
+      shown.map(({ name }) => Math.max(marker, kit.labelSize(name, "caption", nameWidth).h)),
+      kit.number("{space.100}"),
+      (at) => (shown[at]!.apart === true ? kit.number("{space.300}") : 0),
+    )
     return columnFrame(
       "Ranked list",
       { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.group}" },
       [
         chartHeader({ title, subtitle }, kit),
-        gridFrame(
-          "Rows",
-          {
-            sizing: { w: "fill", h: "hug" },
-            columns: ["hug", "hug", { fr: 1 }],
-            rows: shown.map(() => "hug" as const),
-            gap: "{space.100}",
-          },
-          shown.flatMap((item, at): readonly Child[] => {
-            const row: Row = [item.name, item.value]
-            const key = keys[at]!
-            return [
-              ...marksOf(kit, item, key, at + 1, item.name === focus ? "emphasised" : "muted"),
-              nameOf(kit, item, key, at + 1),
-              trackOf(kit, item, key, at + 1, ceiling, values[at]!, light.mark(item.name), light.value(row)),
-            ]
-          }),
-        ),
+        rowFrame("Rows", { sizing: { w: "fill", h: "hug" }, gap: "{space.100}" }, [
+          ranksOf(kit, shown, keys, rows, focus),
+          plotFrame(
+            "Bars",
+            {
+              box: originBox(0, rows.height),
+              sizing: { w: "fill", h: "fixed" },
+              x: { kind: "linear", min: 0, max: ceiling },
+              y: rows.y,
+              padding: { ...noPadding, l: "{space.150}" },
+            },
+            shown.flatMap((item, at) =>
+              rowOf(
+                kit,
+                item,
+                keys[at]!,
+                at,
+                rows,
+                values[at]!,
+                light.mark(item.name),
+                light.value([item.name, item.value]),
+              ),
+            ),
+          ),
+        ]),
         ...sourceLine(kit, source),
       ],
     ) satisfies LayoutFrame

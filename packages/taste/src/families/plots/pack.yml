@@ -21,7 +21,7 @@ door:
     heat-scale.ts: [HeatScale, heatScale]
     interval-plot.ts: [endpoint, intervalFrame, intervalRow, intervalTicks, intervalValuePlot, unavailable]
     measure-history.ts: [History, attentionKey, readHistories]
-    scale-track.ts: [flat, scaleColumn, scaleTrack, trackCentre]
+    scale-track.ts: [flat, RowStack, rowStack, scaleColumn, scaleTrack, trackCentre]
     series-bars.ts: [barSeries, preferredPlotWidth, seriesBarWidths, seriesBars, seriesCategories]
     two-measures.ts: [Placed, measurePlot, measuresChart, measuresPlot, quieterSide]
     whole.ts: [Part, partOrder, wholeOf]

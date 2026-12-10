@@ -36,6 +36,7 @@ export function resolved(node: TemplateNode, bind: ReadBinding): TreeNode {
     type: node.type,
     name: node.name,
     ...(node.key === undefined ? {} : { key: node.key }),
+    ...(node.was === undefined ? {} : { was: node.was }),
     props: joining(resolveProps(node.props ?? {}, bind) as Settable),
     ...(node.children === undefined ? {} : { children: children.map((child) => resolved(child, bind)) }),
   }

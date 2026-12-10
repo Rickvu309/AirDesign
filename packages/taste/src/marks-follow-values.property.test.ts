@@ -3,39 +3,6 @@ import { expect, it } from "vitest"
 
 import { caseOf, defaultPropSets, drawingOf, kitBlocks, printedNumber, type Drawing } from "./testing/truth.js"
 
-const splitScales: Readonly<Record<string, { readonly fault: string; readonly props: object }>> = {
-  butterfly: {
-    fault:
-      "each row's half is its own plot, so a row whose value label outgrows the value room shrinks onto a scale of its own",
-    props: {
-      groups: ["Women", "Men"],
-      rows: [
-        ["0–19", [12_500_000, 13_100_000]],
-        ["20–39", [875_000, 910_000]],
-        ["40–59", [940_000, 905_000]],
-      ],
-    },
-  },
-  "ranked-list": {
-    fault:
-      "each row is its own plot, so a row whose value label outgrows the row's room shrinks onto a scale of its own",
-    props: {
-      rows: [
-        ["London", 824_482_643],
-        ["Paris", 2_190_172_546],
-        ["Berlin", 215_592_191],
-        ["Madrid", 1_087_103_147],
-        ["Milan", 293_689_320],
-        ["Amsterdam", 137_658_794],
-        ["Stockholm", 184_466_019],
-        ["Warsaw", 152_912_621],
-        ["Brussels", 262_135_922],
-        ["Copenhagen", 114_077_670],
-      ],
-    },
-  },
-}
-
 const countedFromFloor: Readonly<Record<string, string>> = {
   waterfall: "a total marked by an axis break starts at the broken axis's floor",
   line: "a zoomed axis starts at its marked floor",
@@ -53,8 +20,7 @@ function heldMarks(block: string, drawing: Drawing): ReadonlyMap<string, readonl
     const size = lo >= 0 ? [lo, hi] : hi <= 0 ? [-hi, -lo] : [0, Math.max(-lo, hi)]
     const held = { name: mark.name, length: mark.length, lo: size[0]!, hi: size[1]! }
     const ownUnits = mark.span >= held.lo - 1e-9 && mark.span <= held.hi + 1e-9
-    const shared = ownUnits && !(block in splitScales)
-    for (const group of [`frame ${mark.frame} ${mark.axis}`, ...(shared ? [`scale ${mark.scale}`] : [])])
+    for (const group of [`frame ${mark.frame} ${mark.axis}`, ...(ownUnits ? [`scale ${mark.scale}`] : [])])
       groups.set(group, [...(groups.get(group) ?? []), held])
   }
   return new Map([...groups].filter(([, held]) => held.length >= 2))
@@ -98,20 +64,38 @@ it("draws every mark at a length proportional to the value it prints, on one sca
   )
 })
 
-it.each(Object.entries(splitScales))(
-  "still holds %s's rows to one scale only within each row, a known failure: fix it, then remove its entry",
-  (block, { fault, props }) => {
+const wideLabels: Readonly<Record<string, object>> = {
+  butterfly: {
+    groups: ["Women", "Men"],
+    rows: [
+      ["0–19", [12_500_000, 13_100_000]],
+      ["20–39", [875_000, 910_000]],
+      ["40–59", [940_000, 905_000]],
+    ],
+  },
+  "ranked-list": {
+    rows: [
+      ["London", 824_482_643],
+      ["Paris", 2_190_172_546],
+      ["Berlin", 215_592_191],
+      ["Madrid", 1_087_103_147],
+      ["Milan", 293_689_320],
+      ["Amsterdam", 137_658_794],
+      ["Stockholm", 184_466_019],
+      ["Warsaw", 152_912_621],
+      ["Brussels", 262_135_922],
+      ["Copenhagen", 114_077_670],
+    ],
+  },
+}
+
+it.each(Object.entries(wideLabels))(
+  "keeps every row of %s on one scale when a value label outgrows the room its bar leaves",
+  (block, props) => {
     const drawing = drawingOf(block, props)!
-    const rows = new Map<string, Held[]>()
-    for (const mark of drawing.marks) {
-      const printed = printedNumber(mark.printed ?? "")
-      if (printed !== undefined)
-        rows.set(mark.scale, [...(rows.get(mark.scale) ?? []), { name: mark.name, length: mark.length, ...printed }])
-    }
-    expect(
-      [...rows.values()].some((held) => outOfProportion(held) !== undefined),
-      fault,
-    ).toBe(true)
+    const held = heldMarks(block, drawing)
+    expect(held.size).toBeGreaterThan(0)
+    for (const marks of held.values()) expect(outOfProportion(marks), block).toBeUndefined()
   },
 )
 
