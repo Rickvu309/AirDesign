@@ -110,7 +110,7 @@ export function figureProblems(
     ...titleProblems(scene, title),
     ...arrowProblems(scene.arrows, scene.camera, tally),
     ...flowProblems(scene),
-    ...standProblems(scene, cores, links, sizes, tally),
+    ...standProblems(scene, cores, links, sizes, tally, title),
     ...outsideProblems(scene),
   ] as readonly FigureProblem[]
 }
