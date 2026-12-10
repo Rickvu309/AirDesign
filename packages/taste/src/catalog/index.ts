@@ -346,6 +346,7 @@ function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, ad
     throw new BlockPropertyError(
       "box",
       `${definition.name}: at ${String(at)} px wide ${laid.fault}.${cheapest} ${fix}${own}`,
+      wider,
     )
   }
   return fill()

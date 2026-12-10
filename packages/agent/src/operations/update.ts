@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { rebuildOf, roomOfLayer } from "@airdesign/taste"
+import { BlockPropertyError, rebuildOf, roomOfLayer } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded } from "../block-edit.js"
@@ -36,9 +36,17 @@ export const update = defineOperation({
       return
     }
     const given = await blockPictures(at, origin.block, props)
-    const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) =>
-      rebuildOf(origin, given, { theme, size, values, room: roomOfLayer(node) }),
-    )
+    const room = roomOfLayer(node)
+    const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) => {
+      try {
+        return rebuildOf(origin, given, { theme, size, values, room })
+      } catch (error) {
+        if (!(error instanceof BlockPropertyError) || error.wider === undefined || error.wider <= (room.w ?? 0))
+          throw error
+        const widen = `update({ target: "${node.id}", box: { w: ${String(error.wider)} } })`
+        throw new BlockPropertyError(error.field, `${error.message} Widen it first, in the same script: ${widen}`)
+      }
+    })
     const unknownIcon = blockIconRefusal(next, props, ["props"])
     if (unknownIcon !== undefined) return at.refuse(unknownIcon)
     await at.step({ op: "rebuild", target: node.id, base, next })
