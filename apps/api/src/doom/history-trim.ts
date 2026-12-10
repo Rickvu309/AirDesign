@@ -82,7 +82,7 @@ export function oldHistoryLine(rows: readonly Old[]): string | undefined {
 export const oldHistoryStopped = (milliseconds: number) =>
   `History older than ${String(limits.undoDays)} days: not counted, the count stopped after ${String(milliseconds)} ms`
 
-export const oldHistoryFailed = `History older than ${String(limits.undoDays)} days: not counted, the database did not answer`
+const oldHistoryFailed = `History older than ${String(limits.undoDays)} days: not counted, the database did not answer`
 
 export async function countOldHistory(url: string, write: (line: string) => void, milliseconds = 5000) {
   const client = new Client({
