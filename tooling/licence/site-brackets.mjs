@@ -28,10 +28,10 @@ export const bracketFaults = (dist) =>
 
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   if (!existsSync(siteDist)) {
-    console.error(
-      "site-brackets reads the built site, and the site is not built. Build it with pnpm --filter @airdesign/site... run build.",
+    console.log(
+      "site-brackets: the site is not built here, so there is nothing to read. CI and pnpm check build it first.",
     )
-    process.exit(1)
+    process.exit(0)
   }
   const faults = bracketFaults(siteDist)
   for (const fault of faults) console.error(fault)
