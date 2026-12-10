@@ -1,64 +1,64 @@
 {
   "block": "journey-map",
-  "definition": "sha256:8853052ffd391a2a6e576cb6c5a0b48606f9effc0e1b7b9b9c0d36577c1eded9",
+  "definition": "sha256:594c53662d93473810bfcf9e5a1b896f6f87bbdfaef3fbe4a6b799e5c614a9b1",
   "checklist": "sha256:69f5a9eb7515ab6005253ed2adc8b6b5e9b3ef1694899a639a14fd90433069ae",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:a7e054e24f9a7a23f703410a9ea7eb427663ce90e6e4b0df350a518a1bb71f7a"
+    "house": "sha256:e5c7795b3d49b52c183ec1290b19720155d7e5b1d742296df2790dcb7f36606e"
   },
   "answers": {
     "house": {
       "journey-map-lens": {
         "answer": "yes",
-        "evidence": "Title 'The file list stalls applicants' with subtitle 'Small-business owner applying for a grant' names one actor and scenario above the stage columns."
+        "evidence": "Bold title 'The file list stalls applicants' with subtitle 'Small-business owner applying for a grant' names the actor and scenario above the stage columns."
       },
       "journey-map-phases": {
         "answer": "yes",
-        "evidence": "Columns read Find grants, Qualify, Get files, Apply online, See award, in order of a grant application."
+        "evidence": "Column headings read Find grants, Qualify, Get files, Apply online, See award, a recognizable chronological grant-application sequence."
       },
       "journey-map-aligned-lanes": {
         "answer": "yes",
-        "evidence": "Actions, Thoughts, Feeling, Why and Improve rows sit under each phase heading, all written from the applicant's viewpoint (e.g. 'Does my shop qualify?')."
+        "evidence": "Actions, Thoughts, Feeling, Why and Improve rows sit under each phase column, all first-person from the owner, e.g. 'Which files do they mean?' under Get files."
       },
       "journey-map-feeling": {
         "answer": "yes",
-        "evidence": "The feeling line falls to its lowest dot at Get files, where the Why row says 'Low point: File list is unclear'."
+        "evidence": "Blue feeling line falls from Better at Find grants to Worse at Get files, and the Why row says 'Low point: File list is unclear' in that same column."
       },
       "journey-map-opportunity": {
         "answer": "yes",
-        "evidence": "Improve row 'Add a sales example' under Qualify ('Threshold is unclear') and 'Name the files' under Get files ('File list is unclear')."
+        "evidence": "Improve row has 'Add a sales example' under Qualify (Threshold is unclear) and 'Name the files' under Get files (File list is unclear), each beside its pain point."
       },
       "journey-map-known-gap": {
         "answer": "yes",
-        "evidence": "Grey text 'Not yet researched' fills the Apply online feeling cell; the blue line stops at the Get files dot and See award has its own separate dot."
+        "evidence": "The Apply online feeling cell is left blank: the blue line ends at the Get files dot and a separate unconnected dot marks See award, so the gap is visible and unbridged."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row labels Actions, Thoughts, Feeling, Why, Improve and axis ends Better and Worse sit left of the lanes."
+        "evidence": "Row labels Actions, Thoughts, Feeling, Why, Improve sit at the left of their rows, and Better/Worse mark the ends of the feeling scale."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Words like 'Low point' and 'Feeling' and 'Why' are plain and repeat across the lanes consistently."
+        "evidence": "Plain words such as Actions, Thoughts and Feeling are used; the Why row's 'File list is unclear' matches the title's 'file list'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a lane table with a dot-and-line feeling track."
+        "evidence": "No horizontal bars: the map is a text table with a dotted line chart in the Feeling row."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Row labels are dark grey bold and cell text near-black on white; Better and Worse are lighter grey but still readable."
+        "evidence": "Dark navy headings and body text and mid-grey row labels (Actions, Better, Worse) on a white background all look well above 4.5:1."
       },
       "cell-spacers": {
         "answer": "yes",
-        "evidence": "Lanes are separated by thin rules only; there are no empty spacer rows or columns."
+        "evidence": "Rows are separated only by thin hairline rules and padding; no empty spacer rows or columns appear between lanes or phases."
       },
       "cell-contrast": {
         "answer": "yes",
-        "evidence": "Near-black cell text on white and a saturated blue line and dots."
+        "evidence": "Dark navy cell text on white throughout; the grey lane labels in the first column are still dark enough for AA."
       }
     }
   },
@@ -119,6 +119,66 @@
           "cell-contrast": {
             "answer": "yes",
             "evidence": "Cell text is near-black on white; 'Not yet researched' is darker grey on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8853052ffd391a2a6e576cb6c5a0b48606f9effc0e1b7b9b9c0d36577c1eded9",
+      "checklist": "sha256:69f5a9eb7515ab6005253ed2adc8b6b5e9b3ef1694899a639a14fd90433069ae",
+      "images": {
+        "house": "sha256:a7e054e24f9a7a23f703410a9ea7eb427663ce90e6e4b0df350a518a1bb71f7a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "journey-map-lens": {
+            "answer": "yes",
+            "evidence": "Title 'The file list stalls applicants' with subtitle 'Small-business owner applying for a grant' names one actor and scenario above the stage columns."
+          },
+          "journey-map-phases": {
+            "answer": "yes",
+            "evidence": "Columns read Find grants, Qualify, Get files, Apply online, See award, in order of a grant application."
+          },
+          "journey-map-aligned-lanes": {
+            "answer": "yes",
+            "evidence": "Actions, Thoughts, Feeling, Why and Improve rows sit under each phase heading, all written from the applicant's viewpoint (e.g. 'Does my shop qualify?')."
+          },
+          "journey-map-feeling": {
+            "answer": "yes",
+            "evidence": "The feeling line falls to its lowest dot at Get files, where the Why row says 'Low point: File list is unclear'."
+          },
+          "journey-map-opportunity": {
+            "answer": "yes",
+            "evidence": "Improve row 'Add a sales example' under Qualify ('Threshold is unclear') and 'Name the files' under Get files ('File list is unclear')."
+          },
+          "journey-map-known-gap": {
+            "answer": "yes",
+            "evidence": "Grey text 'Not yet researched' fills the Apply online feeling cell; the blue line stops at the Get files dot and See award has its own separate dot."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row labels Actions, Thoughts, Feeling, Why, Improve and axis ends Better and Worse sit left of the lanes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Words like 'Low point' and 'Feeling' and 'Why' are plain and repeat across the lanes consistently."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a lane table with a dot-and-line feeling track."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Row labels are dark grey bold and cell text near-black on white; Better and Worse are lighter grey but still readable."
+          },
+          "cell-spacers": {
+            "answer": "yes",
+            "evidence": "Lanes are separated by thin rules only; there are no empty spacer rows or columns."
+          },
+          "cell-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black cell text on white and a saturated blue line and dots."
           }
         }
       }
