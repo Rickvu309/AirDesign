@@ -149,6 +149,24 @@ describe("the pairings box", () => {
     ])
   })
 
+  it("reads a block main's code detaches as expected only where main runs and every fault is that lost link", () => {
+    const detached = (code, faults) => ({ ...row("s", code), older: "detaches", faults })
+    const mixed = { kind: "pair", a: "main", after: "main", b: "head", s: "head", control: false }
+    const verdict = judge([
+      detached(mixed, ["the block lost its link"]),
+      detached(pure("head", false), ["the block lost its link"]),
+      detached(mixed, ["the block lost its link", "the opacity set with its mark was lost (opacity 1)"]),
+      detached(mixed, ["tab a cannot read the server's deck"]),
+    ])
+    expect(verdict.expected.map((each) => each.pairing)).toEqual(["a m, b h, server h"])
+    expect(verdict.failed.map((each) => `${each.pairing}: ${each.fault}`)).toEqual([
+      "a h, b h, server h: the block lost its link",
+      "a m, b h, server h: the block lost its link",
+      "a m, b h, server h: the opacity set with its mark was lost (opacity 1)",
+      "a m, b h, server h: tab a cannot read the server's deck",
+    ])
+  })
+
   it("compares what a person sees: a deleted layer and revisions are left out", () => {
     const shown = visible({ rev: 9, onces: { a: 1 }, revs: {}, nodes: { b: { rev: 3, x: 1 }, a: { parent: null } } })
     expect(shown).toEqual({ nodes: { b: { x: 1 } } })
@@ -213,7 +231,7 @@ describe("the pairings box's table", () => {
       status: "PASS",
       evidence: [
         "15 scenarios in 190 runs: every pairing ends equal, nothing lost, stored twice or waiting",
-        "  expected: 1 refusals by main's code, which cannot read what their scenario stores or refuses the edit head fixes",
+        "  expected: 1 runs where main's code refuses what its scenario stores or the edit head fixes, or detaches a block head keeps",
         "    plant | a m, b m, server m: the mark was refused (shape)",
       ].join("\n"),
     })
