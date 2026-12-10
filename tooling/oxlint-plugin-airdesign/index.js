@@ -1,3 +1,4 @@
+import deckTextQuoted from "./rules/deck-text-quoted.js"
 import noComments from "./rules/no-comments.js"
 import noBareTest from "./rules/no-bare-test.js"
 import noBlindWait from "./rules/no-blind-wait.js"
@@ -19,6 +20,7 @@ import noWallTimeMetrics from "./rules/no-wall-time-metrics.js"
 const plugin = {
   meta: { name: "airdesign" },
   rules: {
+    "deck-text-quoted": deckTextQuoted,
     "no-bare-test": noBareTest,
     "no-blind-wait": noBlindWait,
     "no-comments": noComments,
