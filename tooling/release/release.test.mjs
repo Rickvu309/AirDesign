@@ -165,9 +165,9 @@ test("merged pull requests are those whose merge commit lies after the last vers
   const run = (command, args) => {
     const line = args.join(" ")
     if (line === "rev-list aaaa..bbbb") return "bbbb\nb2b2"
-    if (line === "show -s --format=%cI aaaa") return "2026-12-10T08:39:31+00:00"
+    if (line === "show -s --format=%ct aaaa") return String(Date.parse("2026-12-10T05:00:00+07:00") / 1000)
     if (command === "gh") {
-      assert.ok(line.includes("merged:>=2026-12-10"))
+      assert.ok(line.includes("merged:>=2026-12-08"))
       return JSON.stringify([
         { number: 7, title: "Seven", body: "", mergeCommit: { oid: "b2b2" }, files: [{ path: "a" }] },
         { number: 8, title: "Eight", body: "", mergeCommit: { oid: "bbbb" }, files: [{ path: "b" }] },
@@ -184,4 +184,48 @@ test("merged pull requests are those whose merge commit lies after the last vers
     ],
   )
   assert.deepEqual(mergedSince({ run: () => "", through: "bbbb", head: "bbbb" }), [])
+})
+
+test("a gh that is not signed in, or a search at GitHub's cap, refuses instead of writing a short section", () => {
+  const answer = (gh) => (command, args) => {
+    const line = args.join(" ")
+    if (line === "rev-list aaaa..bbbb") return "bbbb"
+    if (line === "show -s --format=%ct aaaa") return "1765320000"
+    if (command === "gh") return gh()
+    throw new Error(`unexpected ${command} ${line}`)
+  }
+  const signedOut = answer(() => {
+    throw Object.assign(new Error("Command failed"), {
+      stderr: "To get started with GitHub CLI, please run:  gh auth login\n",
+    })
+  })
+  refusedWith(() => mergedSince({ run: signedOut, through: "aaaa", head: "bbbb" }), /gh auth login and run it again/)
+  const capped = answer(() =>
+    JSON.stringify(
+      Array.from({ length: 1000 }, (_, number) => ({
+        number,
+        title: "T",
+        body: "",
+        mergeCommit: { oid: "x" },
+        files: [],
+      })),
+    ),
+  )
+  refusedWith(() => mergedSince({ run: capped, through: "aaaa", head: "bbbb" }), /at most 1000 pull requests/)
+})
+
+test("a firm the hook names stops the release", () => {
+  const root = repo()
+  refusedWith(
+    () =>
+      release({
+        root,
+        part: "patch",
+        now,
+        run: git().run,
+        fetchPulls: () => pulls,
+        namesFirm: (title) => title.includes("account menu"),
+      }),
+    /#3: it names a firm/,
+  )
 })

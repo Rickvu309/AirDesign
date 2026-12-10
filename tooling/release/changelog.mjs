@@ -82,9 +82,6 @@ const secretShapes = [
   /(?=[A-Za-z0-9+/_-]*\d)(?=[A-Za-z0-9+/_-]*[A-Za-z])[A-Za-z0-9+/_-]{32,}/,
 ]
 
-const firms =
-  /\b(?:McKinsey|BCG|Boston Consulting|Bain|Deloitte|Accenture|PwC|KPMG|Ernst & Young|Kearney|Oliver Wyman|Roland Berger)\b/i
-
 const separators = [
   /[  ]*[—―⸺⸻﹘][  ]*/gu,
   /[  ]+[‒–][  ]+/gu,
@@ -93,13 +90,14 @@ const separators = [
   /(?<=[\p{L}\p{N})\].,:;!?%])[  ]*•[  ]*/gu,
 ]
 
-export const cleanTitle = (title) => {
+export const cleanTitle = (title, namesFirm = () => false) => {
   const text = String(title).trim()
   if (secretShapes.some((shape) => shape.test(text))) return { refused: "it carries a string shaped like a secret" }
-  if (firms.test(text)) return { refused: "it names a firm" }
+  if (namesFirm(text)) return { refused: "it names a firm" }
   const unprefixed = text.replace(/^[a-z]+(?:\([^)]*\))?!?:\s*(.)/, (_, letter) => letter.toUpperCase())
   const stripped = separators.reduce((line, mark) => line.replace(mark, ", "), unprefixed).replace(/(?:, )+/g, ", ")
-  return { title: stripped.replace(/\.$/, "") }
+  const cleaned = stripped.replace(/\.$/, "").trim()
+  return /[\p{L}\p{N}]/u.test(cleaned) ? { title: cleaned } : { refused: "it has no words" }
 }
 
 export const bump = (version, part) => {
@@ -116,8 +114,12 @@ export const repository = "Rickvu309/AirDesign"
 const pullLink = (number) => `[#${String(number)}](https://github.com/${repository}/pull/${String(number)})`
 const commitLink = (commit) => `[${commit}](https://github.com/${repository}/commit/${commit})`
 const internalLine = (count) => `Also ${String(count)} changes to checks, tooling and tests.`
+const counted = (count) => count.toLocaleString("en-US")
+const mergedLink = `https://github.com/${repository}/pulls?q=is%3Apr+is%3Amerged`
+const summaryLine = ({ through, counts }) =>
+  `Everything merged into main up to ${commitLink(through)}, before the first public release: ${counted(counts.people)} changes for people, ${counted(counts.agents)} for agents, ${counted(counts.selfHost)} for people who run AirDesign themselves, ${counted(counts.fixes)} fixes and ${counted(counts.internal)} changes to checks, tooling and tests. Each one is a [merged pull request](${mergedLink}) in the repository.`
 
-export const renderSection = (release) =>
+const listedSection = (release) =>
   [
     `## ${release.version} (${release.date})`,
     "",
@@ -136,6 +138,11 @@ export const renderSection = (release) =>
     ...(release.internal > 0 ? [internalLine(release.internal), ""] : []),
   ].join("\n")
 
+export const renderSection = (release) =>
+  release.counts
+    ? [`## ${release.version} (${release.date})`, "", summaryLine(release), ""].join("\n")
+    : listedSection(release)
+
 export const renderChangelog = (versions) =>
   [
     "# Changelog",
@@ -151,6 +158,8 @@ const sectionHead = /^## (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)$/
 const throughLine = /^Everything merged into main up to \[([0-9a-f]{7,40})\]\(/
 const pullLine = /^- (.+) \(\[#(\d+)\]\(https:\/\/github\.com\/[^)]+\/pull\/\d+\)\)$/
 const alsoLine = /^Also (\d+) changes to checks, tooling and tests\.$/
+const summaryCounts =
+  /, before the first public release: ([\d,]+) changes for people, ([\d,]+) for agents, ([\d,]+) for people who run AirDesign themselves, ([\d,]+) fixes and ([\d,]+) changes to checks, tooling and tests\. /
 
 export const parseChangelog = (text) => {
   const versions = []
@@ -166,6 +175,13 @@ export const parseChangelog = (text) => {
     if (release === undefined) continue
     const through = throughLine.exec(row)
     if (through) release.through = through[1]
+    const summary = summaryCounts.exec(row)
+    if (summary) {
+      const [people, agents, selfHost, fixes, internal] = summary
+        .slice(1)
+        .map((count) => Number(count.replaceAll(",", "")))
+      release.counts = { people, agents, selfHost, fixes, internal }
+    }
     const heading = groups.find(({ heading: name }) => row === `### ${name}`)
     if (heading) group = heading.key
     const pull = pullLine.exec(row)

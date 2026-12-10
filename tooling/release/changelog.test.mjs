@@ -36,7 +36,10 @@ test("a title keeps its words, loses a banned mark or a closing full stop, and i
   })
   assert.match(cleanTitle("Use key sk-ant-api03-abcdefghijklmnopqrst").refused, /secret/)
   assert.match(cleanTitle("Store ghp_abcdefghijklmnopqrstuvwxyz0123").refused, /secret/)
-  assert.match(cleanTitle("Draw slides like McKinsey").refused, /firm/)
+  const namesFirm = (title) => /\bAcme Partners\b/.test(title)
+  assert.match(cleanTitle("Draw slides like Acme Partners", namesFirm).refused, /firm/)
+  assert.deepEqual(cleanTitle("Draw slides like Acme Partners"), { title: "Draw slides like Acme Partners" })
+  assert.match(cleanTitle(" — .").refused, /no words/)
   assert.deepEqual(cleanTitle("Stop the commit 4acc95d3ec from landing"), {
     title: "Stop the commit 4acc95d3ec from landing",
   })
@@ -77,6 +80,22 @@ test("a changelog reads back into the sections it was written from", () => {
   assert.doesNotMatch(text, /### For agents/)
 })
 
+test("the first version reads as one paragraph of counts that points to the merged pull requests", () => {
+  const summary = {
+    version: "0.0.1",
+    date: "2026-12-10",
+    through: "4acc95d3ec",
+    counts: { people: 1108, agents: 645, selfHost: 12, fixes: 56, internal: 851 },
+  }
+  const text = renderChangelog([release, summary])
+  assert.equal(renderChangelog(parseChangelog(text)), text)
+  assert.deepEqual(parseChangelog(text)[1].counts, summary.counts)
+  assert.match(
+    text,
+    /\n## 0\.0\.1 \(2026-12-10\)\n\nEverything merged into main up to \[4acc95d3ec\]\([^)]+\), before the first public release: 1,108 changes for people, 645 for agents, 12 for people who run AirDesign themselves, 56 fixes and 851 changes to checks, tooling and tests\. Each one is a \[merged pull request\]\([^)]+\) in the repository\.\n$/,
+  )
+})
+
 const repo = ({ version = "0.0.2", written = version, changelog = renderChangelog([release, first]) } = {}) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "changelog-"))
   fs.writeFileSync(path.join(root, "package.json"), `${JSON.stringify({ name: "airdesign", version }, null, 2)}\n`)
@@ -112,6 +131,7 @@ test("the banned-marks check reads the changelog, and the committed changelog ha
   const root = path.resolve(import.meta.dirname, "../..")
   assert.equal(readsMarks("CHANGELOG.md"), true)
   assert.deepEqual(changelogFaults(root), [])
+  assert.ok(fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8").split("\n").length < 20)
   assert.deepEqual(
     scanMarks(root).filter((fault) => fault.startsWith("CHANGELOG.md")),
     [],
