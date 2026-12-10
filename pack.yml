@@ -9,6 +9,7 @@ layout:
   - .oxfmtrc.json
   - .railway/railway.ts
   - AGENTS.md
+  - CHANGELOG.md
   - CHECKS.md
   - CODE_OF_CONDUCT.md
   - COMMANDS.md
