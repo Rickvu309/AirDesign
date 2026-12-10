@@ -15,6 +15,7 @@ const workers = workerLimit({
 
 export default defineConfig({
   testDir: "tests/browser",
+  testIgnore: ["hosted-front.spec.ts"],
   globalSetup: "./tests/browser/launch.ts",
   retries: 0,
   forbidOnly: onCi(process.env),
