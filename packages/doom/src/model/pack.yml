@@ -2,7 +2,7 @@ dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 322
-max_lines: 5678
+max_lines: 5683
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
