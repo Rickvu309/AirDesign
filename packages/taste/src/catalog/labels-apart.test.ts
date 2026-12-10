@@ -113,3 +113,29 @@ describe("in House, period charts refuse period names that touch as Plex paints 
     expect(refused?.message).toContain(`"${label}: 2000" touches "${label}: 2001"`)
   })
 })
+
+describe("in House, period charts refuse names that paint closer than a word space", () => {
+  const house = { theme: style("house")!.theme, size: wide.size }
+  const periods = Array.from({ length: 9 }, (_, at) => String(2017 + at))
+  const props = {
+    periods,
+    series: [["European cloud providers", [27, 22, 18, 16, 15, 15, 14, 15, 14]]],
+    focus: "European cloud providers",
+    suffix: "%",
+  }
+  const draw = (width: number) => block("line", props, { ...house, room: { w: width, h: 680 } })
+
+  it("refuses years that paint 2 px apart and names the box that fits", () => {
+    let refused: BlockPropertyError | undefined
+    try {
+      draw(880)
+    } catch (error) {
+      if (!(error instanceof BlockPropertyError)) throw error
+      refused = error
+    }
+    expect(refused?.message).toContain('"Period: 2017" touches "Period: 2018"')
+    const fits = Number(/a box at least (\d+) px wide/u.exec(refused?.message ?? "")?.[1])
+    expect(fits).toBeGreaterThan(880)
+    expect(draw(fits).type).toBe("frame")
+  })
+})

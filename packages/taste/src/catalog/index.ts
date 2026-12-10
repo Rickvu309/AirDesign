@@ -35,7 +35,7 @@ import type { Laid, Room } from "../families/kit/index.js"
 import { heightNote, routeNote, type Verdict } from "./block-advice.js"
 import { nearFit, squeezed } from "../families/kit/index.js"
 import { px } from "./problem-words.js"
-import { faultIn } from "./block-fault.js"
+import { faultIn, labelGapOf } from "./block-fault.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 import { fresh } from "./drawn-fresh.js"
@@ -222,7 +222,14 @@ function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Dec
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
   return {
     ...laid,
-    fault: faultIn(laid, slides[0]!, fillsOf(tree, definition), definition.checkLines, free, definition.labelsApart),
+    fault: faultIn(
+      laid,
+      slides[0]!,
+      fillsOf(tree, definition),
+      definition.checkLines,
+      free,
+      labelGapOf(definition.labelsApart, theme),
+    ),
   }
 }
 
