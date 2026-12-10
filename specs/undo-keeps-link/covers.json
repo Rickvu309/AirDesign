@@ -11,7 +11,7 @@
       "file": "packages/doom/src/history/undo-keeps-link.ts",
       "names": ["keepsLink"],
       "digest": "e5168417efb7",
-      "blob": "a56396399d7b1e87f566dde517bf45751e255fdf"
+      "blob": "dfad957c392e28b84589c8df2659a8f665dfb920"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
