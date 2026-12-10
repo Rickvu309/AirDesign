@@ -1,4 +1,4 @@
-# Checks on agents, Aira stop, the Aira loop, usage, OAuth, layer removal and deck wakes
+# Checks on agents, Aira stop, the Aira loop, usage, OAuth, layer removal, history trim and deck wakes
 
 ## agents
 
@@ -35,6 +35,18 @@ The hourly removal of deleted layers older than 7 days never leaves an undo brin
 - `OnlyOldUndoIsRefused`: an undo refused for a missing row is the undo of a step older than 7 days.
 
 Leaves out: an edit that names a layer without writing it, connector ends, redo, and agent runs (doom-runs holds their 7-day refusal).
+
+## history-trim
+
+Run `pnpm check:specs history-trim`.
+
+Trimming a deck's edit history older than 7 days never takes a row a catch-up, a run undo or redo, or a run's start positions still read, even when the trim rides a save, stops between calls or the server's clock goes back.
+
+- `NothingReachableTrimmed`: no read reads a trimmed row where it needs a whole one.
+- `TrimsOnlyOld`: a trim takes only edits the clock calls older than 7 days.
+- `SameRefusal`: while the clock has not gone back below the trim, a run undo is refused exactly when today's 7-day rule refuses it.
+
+Dropping the rule that a trimmed row makes its run too old, or trimming past the clock, breaks it. Leaves out which writes an undo puts back (doom-runs, run-redo) and the deleted-layer removal (layer-removal). The replay is `apps/api/src/testing/history-trim-replay.test.ts`.
 
 ## deck-wake
 

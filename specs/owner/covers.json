@@ -17,37 +17,37 @@
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
       "digest": "56c74a3cbca9",
-      "blob": "a112cea82666f0a11c7fa5a592db04e719464174"
+      "blob": "2e0786ca56a7429f972b924f84ef6545de630aa4"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "60f0bf70698d",
-      "blob": "9f8f4ab57c325ffd66f00477cffd22e69f3fc88f"
+      "digest": "b80d1e5bfe88",
+      "blob": "98b6bd667acd2bcddb6cf3fc6ee61835cc2c8c4a"
     },
     {
       "file": "apps/api/src/doom/deck-cache.ts",
       "names": ["DeckCache"],
-      "digest": "82e61eb2f233",
-      "blob": "fe848ee96482209c704dd2ea99e124d93f164cf2"
+      "digest": "bbe38bb5e0ae",
+      "blob": "ee02e2b1e5076704c37fd0c362921dda0b8069bf"
     },
     {
       "file": "apps/api/src/doom/doom-route.ts",
       "names": ["doomViewHost"],
       "digest": "b57184cb5626",
-      "blob": "61085869b2f01709fb046090d398fae6e9e868a6"
+      "blob": "153090efd966bc2ab90943dbb67e4f3033cfe372"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["createDoom", "openDoom", "editDoom", "sinceDoom", "runDoom", "runPositions", "doomRev", "spendOnce"],
-      "digest": "3c6967ecd459",
-      "blob": "d6c9fed874eb97f0158de82027163ef5740bebc4"
+      "digest": "80e1b86394c4",
+      "blob": "c9d3076a9c455f40bc14509c16cd6cc6a7877238"
     },
     {
       "file": "apps/api/src/doom/media.ts",
       "names": ["mediaBytes"],
       "digest": "2afd70b657a2",
-      "blob": "b96d37855b18e3847e91c9b2f4848cf1b386c1a7"
+      "blob": "95f979c571dc927415e65b6b01e6c2a199e54aa7"
     },
     {
       "file": "apps/api/src/doom/doom-write.ts",

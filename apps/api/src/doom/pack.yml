@@ -18,6 +18,8 @@ public:
   - doom-route.ts
   - doom-start.ts
   - doom-write.ts
+  - history-backlog.ts
+  - history-trim.ts
   - idle-runs.ts
   - image-upload.ts
   - logo-route.ts
@@ -43,5 +45,5 @@ owns_tables:
   - deck.template
   - deck.template_media
   - deck.template_share
-max_public_names: 106
+max_public_names: 117
 max_lines: 4360

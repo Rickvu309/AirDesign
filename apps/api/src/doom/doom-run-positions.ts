@@ -10,7 +10,7 @@ const scannedSql = `
 with recursive positions as materialized (
   select distinct on (write ->> 'node', write ->> 'prop')
     write ->> 'node' as node, write ->> 'prop' as prop, write -> 'value' as value
-  from deck.doom_edit cross join lateral jsonb_array_elements(edit -> 'writes') with ordinality as w(write, at)
+  from deck.doom_edit cross join lateral jsonb_array_elements(coalesce(edit -> 'writes', edit -> 'kept')) with ordinality as w(write, at)
   where deck = $1 and rev <= $2 and write ->> 'prop' in ('box', 'parent')
   order by write ->> 'node', write ->> 'prop', rev desc, at desc
 ), ancestors(node) as (

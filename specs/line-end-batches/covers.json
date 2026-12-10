@@ -10,8 +10,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom"],
-      "digest": "5e3541fbf62d",
-      "blob": "d6c9fed874eb97f0158de82027163ef5740bebc4"
+      "digest": "93a8238607af",
+      "blob": "c9d3076a9c455f40bc14509c16cd6cc6a7877238"
     },
     {
       "file": "apps/api/src/doom/doom-edit-part.ts",

@@ -34,14 +34,14 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql"],
-      "digest": "117e7869fd03",
-      "blob": "d6c9fed874eb97f0158de82027163ef5740bebc4"
+      "digest": "cdb0bca9b93c",
+      "blob": "c9d3076a9c455f40bc14509c16cd6cc6a7877238"
     },
     {
       "file": "packages/doom/src/history/land.ts",
       "names": ["land", "landCompiled"],
       "digest": "43cb40a6288f",
-      "blob": "3ad9d1d92eb14222493fd3e5cfe620e7e66d36db"
+      "blob": "27e23400735eff9ac35c1c1966e6320cb126eadf"
     },
     {
       "file": "packages/doom/src/history/undo.ts",

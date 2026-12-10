@@ -7,7 +7,7 @@ select rev, edit, replaced, expired, before + bytes > $5 as over from (
   select rev, edit, replaced, expired, bytes, coalesce(sum(bytes) over (order by rev
     rows between unbounded preceding and 1 preceding), 0) as before
   from (
-    select rev, edit, replaced, landed < now() - make_interval(days => $4) as expired,
+    select rev, edit, replaced, (landed < now() - make_interval(days => $4) or edit ? 'trimmed') as expired,
       octet_length(edit::text) + coalesce(octet_length(replaced::text), 0) as bytes
     from deck.doom_edit
     where deck = $1 and (edit -> 'author' ->> 'run' = $2 or edit -> 'runUndo' ->> 'run' = $2)
@@ -26,7 +26,7 @@ order by rev
 `
 
 const lastTurnSql = `
-select rev, edit, replaced, landed < now() - make_interval(days => $3) as expired
+select rev, edit, replaced, (landed < now() - make_interval(days => $3) or edit ? 'trimmed') as expired
 from deck.doom_edit
 where deck = $1 and edit -> 'runUndo' ->> 'run' = $2
 order by rev desc limit 1

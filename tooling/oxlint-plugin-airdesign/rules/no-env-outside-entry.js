@@ -1,13 +1,14 @@
 import { apiFile, moduleVisitors, outer, staticText, typeOnly } from "../module-reference.js"
 
 const message =
-  "Read the environment only by passing process.env whole from start.ts, setup.ts, bootstrap.ts, instrument.ts or self-host.ts to its reader, then take the values as a parameter, the way startApi hands them to readStartSettings."
+  "Read the environment only by passing process.env whole from start.ts, setup.ts, bootstrap.ts, instrument.ts, self-host.ts or trim-history.ts to its reader, then take the values as a parameter, the way startApi hands them to readStartSettings."
 const readers = new Map([
   ["start.ts", { name: "startApi", source: "./start-api.js" }],
   ["setup.ts", { name: "runSetup", source: "./platform/provision.js" }],
   ["bootstrap.ts", { name: "runBootstrap", source: "./platform/provision.js" }],
   ["instrument.ts", { name: "readSentrySettings", source: "./platform/start-settings.js" }],
   ["self-host.ts", { name: "selfHostEnvironment", source: "./platform/self-host-environment.js" }],
+  ["trim-history.ts", { name: "readDeckDatabase", source: "./platform/start-settings.js" }],
 ])
 const buildMessage =
   "Read build settings only in apps/web/src/lib/build-settings.ts or apps/site/src/site/build-settings.ts, and import them from there."

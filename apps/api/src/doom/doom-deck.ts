@@ -7,6 +7,7 @@ import { inOpenTransaction, inTransaction, isUniqueViolation, type Sql } from ".
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { readRunRecord, readRunTimes } from "./doom-run-record.js"
+import { trimAfterSave } from "./history-trim.js"
 import { positionRows } from "./doom-run-positions.js"
 import { startAuthor, startEdit, type DeckStart } from "./doom-start.js"
 import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
@@ -79,8 +80,8 @@ select rev, pg_notify('deck', deck || ':' || rev::text) as notified,
 from logged`
 
 const sinceSql = `
-select deck.deck_role(s.id, $4) as role, s.rev, s.trashed is not null as trashed,
-  case when deck.deck_role(s.id, $4) is not null and s.trashed is null then coalesce(
+select deck.deck_role(s.id, $4) as role, s.rev, s.trashed is not null as trashed, $2 < s.trimmed as trimmed,
+  case when deck.deck_role(s.id, $4) is not null and s.trashed is null and $2 >= s.trimmed then coalesce(
     (select jsonb_agg(jsonb_build_object('rev', e.rev, 'edit', e.edit) order by e.rev)
      from (select rev, edit, bytes, sum(bytes) over (order by rev) as upto
        from (select rev, edit, octet_length(edit::text) as bytes
@@ -287,7 +288,10 @@ export async function editDoom(
           stored.removals,
         ])
       const wrote = await (inOpenTransaction(db) ? inTransaction(db, write) : write(db))
-      if (wrote.rows.length > 0) return { ok: true, deck: parsed.deck, rev: landed.rev } as const
+      if (wrote.rows.length > 0) {
+        await trimAfterSave(db, parsed.deck)
+        return { ok: true, deck: parsed.deck, rev: landed.rev } as const
+      }
     } catch (error) {
       if (!isUniqueViolation(error)) throw error
     }
@@ -296,6 +300,7 @@ export async function editDoom(
 }
 
 type Caught = Omit<Stored, "id"> & {
+  readonly trimmed: boolean
   readonly edits: readonly { readonly rev: number; readonly edit: object }[]
 }
 
@@ -303,7 +308,7 @@ export async function sinceDoom(db: Sql, parsed: { readonly deck: DeckId; readon
   const stored = (await db.query<Caught>(sinceSql, [parsed.deck, parsed.rev, answerEdits, email, limits.body])).rows[0]
   const refused = unreadable(stored)
   if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
-  if (parsed.rev > stored.rev) return refusal("cursor")
+  if (parsed.rev > stored.rev || stored.trimmed) return refusal("cursor")
   const edits = stored.edits.map((row) => ({ ...row.edit, rev: row.rev }))
   return { ok: true, deck: parsed.deck, rev: stored.rev, role: stored.role ?? undefined, edits } as const
 }

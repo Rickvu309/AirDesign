@@ -16,8 +16,8 @@
     {
       "file": "apps/api/src/doom/doom-run-record.ts",
       "names": ["readRunRecord", "readUndoneTurn"],
-      "digest": "f8c2725854c6",
-      "blob": "ba851561ff5ebeec5ff863ef5832df034be91b43"
+      "digest": "10099ada5344",
+      "blob": "d3562cf20505358d66a2321b0cc43b47ee55ac63"
     },
     {
       "file": "packages/live/src/watched-runs.ts",
