@@ -4,12 +4,12 @@
   "looks": {
     "clinical.contrast.standard": {
       "data": "sha256:6cf39733161fd6a80f48919702dc238b68c77432496a5f65b5ab9cd2ddce866e",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -19,7 +19,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -29,7 +29,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -49,29 +49,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "clinical.contrast.wide": {
       "data": "sha256:ca4e2ab1b826b7de6e2d853b74c738eb394cc0c5945e76e075e733b567494bd8",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -81,7 +81,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -91,7 +91,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -111,29 +111,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "clinical.dense.standard": {
       "data": "sha256:e396d94a726fd4225e4c458a53d18a6e45d86e594484ebfb09403aa34baf8afc",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -143,7 +143,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -153,7 +153,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -173,29 +173,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "clinical.dense.wide": {
       "data": "sha256:258b1f87f8742fd608d3cc0dba3e9522c0b0dece717e2b7104affa06fc7540d3",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -205,7 +205,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -215,7 +215,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -235,29 +235,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "clinical.standard": {
       "data": "sha256:e396d94a726fd4225e4c458a53d18a6e45d86e594484ebfb09403aa34baf8afc",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -267,7 +267,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -277,7 +277,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -297,29 +297,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "clinical.wide": {
       "data": "sha256:258b1f87f8742fd608d3cc0dba3e9522c0b0dece717e2b7104affa06fc7540d3",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -329,7 +329,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -339,7 +339,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -359,29 +359,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "consulting.dense.standard": {
       "data": "sha256:c9b8e09eba207208655eddc4074087e8f9a9c2d5b49659d1ec3825bad330e9e4",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -391,7 +391,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -401,7 +401,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -421,29 +421,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "consulting.dense.wide": {
       "data": "sha256:73e750b432bbe9a6b3bb52419bf2569f107d98f3a08c2c1ab10bbaa87be23523",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -453,7 +453,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -463,7 +463,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -483,29 +483,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "consulting.standard": {
       "data": "sha256:c9b8e09eba207208655eddc4074087e8f9a9c2d5b49659d1ec3825bad330e9e4",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -515,7 +515,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -525,7 +525,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -545,29 +545,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "consulting.wide": {
       "data": "sha256:73e750b432bbe9a6b3bb52419bf2569f107d98f3a08c2c1ab10bbaa87be23523",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -577,7 +577,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -587,7 +587,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -607,29 +607,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":82,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "editorial.research.standard": {
       "data": "sha256:be4fee56de375cf8592b5abbdf650762e58499c8bad2d706dddfc634fa771035",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -639,7 +639,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -649,7 +649,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":116,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -669,29 +669,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "editorial.research.wide": {
       "data": "sha256:35cbb19fac1861efc5c625804a65d20c9f3d8af046f22e6c40f74d6d89aad41a",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -701,7 +701,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -711,7 +711,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":116,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -731,29 +731,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "editorial.standard": {
       "data": "sha256:e56a46dc4c15d3a9987a818663c2313572d7f46a4a2f1701d9ea728f9302315b",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -763,7 +763,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -773,7 +773,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":116,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -793,29 +793,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "editorial.wide": {
       "data": "sha256:c0e6380b9d871fd365b5e35ee6962105133ef21a3101fdd4b62df4123be66e9f",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -825,7 +825,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -835,7 +835,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":116,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -855,29 +855,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":87,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "house.standard": {
       "data": "sha256:aa0a21157e30a36ccb17cf8330bae80fc1fc97d27aa1eb53b12e8a2b973e9036",
-      "by": "the part's stress sample, with the findings the old themes' gold carries",
-      "at": "2026-12-09",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -887,7 +887,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -897,7 +897,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":108,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -917,29 +917,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "house.wide": {
       "data": "sha256:622a504376b12c21aba689b5525db23ead871290afc6f6464b83f7b44a8485cc",
-      "by": "the part's stress sample, with the findings the old themes' gold carries",
-      "at": "2026-12-09",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -949,7 +949,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -959,7 +959,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":108,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -979,29 +979,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "midnight.briefing.standard": {
       "data": "sha256:df3654433797683c8f1e333400a4adc182f38920e66c736424fdc4899c73db59",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1011,7 +1011,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1021,7 +1021,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1041,29 +1041,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "midnight.briefing.wide": {
       "data": "sha256:cb1eade09b663f3f335dc995ee3eca822939ee8721f3176738f6b2e10df5e274",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1073,7 +1073,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1083,7 +1083,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1103,29 +1103,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "midnight.growth.standard": {
       "data": "sha256:62005efceebdc4ab0533dc9f6ace4879879809f6a343f5ce12f1ff6a6c366e46",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1135,7 +1135,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1145,7 +1145,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1165,29 +1165,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "midnight.growth.wide": {
       "data": "sha256:2840c1a95098b7da9cf230d21ea58a2baa09f77b7f8ecf131ecd2f6e8cdc5525",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1197,7 +1197,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1207,7 +1207,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1227,29 +1227,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "midnight.standard": {
       "data": "sha256:df3654433797683c8f1e333400a4adc182f38920e66c736424fdc4899c73db59",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1259,7 +1259,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1269,7 +1269,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1289,29 +1289,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "midnight.wide": {
       "data": "sha256:cb1eade09b663f3f335dc995ee3eca822939ee8721f3176738f6b2e10df5e274",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1321,7 +1321,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1331,7 +1331,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1351,29 +1351,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "neutral.calm.standard": {
       "data": "sha256:ed6aa76beb5a1b45cc9be2d57a438e5fc261020432075e1c41e82a3c3b26ebef",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1383,7 +1383,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1393,7 +1393,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1413,29 +1413,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "neutral.calm.wide": {
       "data": "sha256:9c461915e7863ade890f4d47da2fc385e134576855a67be6fb48af4b017dfe48",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1445,7 +1445,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1455,7 +1455,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1475,29 +1475,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "neutral.dense.standard": {
       "data": "sha256:91496b8206442f1daf05132ada66d8c3b10a90753bf63032ba75c0fa612b5776",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1507,7 +1507,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1517,7 +1517,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1537,29 +1537,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "neutral.dense.wide": {
       "data": "sha256:bdcd02e81a0c48882f9d9540cf94959d55de3eeb1b268f3efa4abd89d2875a04",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1569,7 +1569,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1579,7 +1579,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1599,29 +1599,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "neutral.standard": {
       "data": "sha256:91496b8206442f1daf05132ada66d8c3b10a90753bf63032ba75c0fa612b5776",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1631,7 +1631,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1641,7 +1641,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1661,29 +1661,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "neutral.wide": {
       "data": "sha256:bdcd02e81a0c48882f9d9540cf94959d55de3eeb1b268f3efa4abd89d2875a04",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1693,7 +1693,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1703,7 +1703,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":110,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1723,29 +1723,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":83,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "technical.dense.standard": {
       "data": "sha256:302ea6a313fb4ae06e67730a3a432121ee09d540372e24d39710b5c4a3e909d6",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1755,7 +1755,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1765,7 +1765,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":108,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1785,29 +1785,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "technical.dense.wide": {
       "data": "sha256:deabfea55ae248853e47d12045178be64e57e06a31bde3332667846f310e5c86",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1817,7 +1817,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1827,7 +1827,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":108,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1847,29 +1847,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "technical.standard": {
       "data": "sha256:302ea6a313fb4ae06e67730a3a432121ee09d540372e24d39710b5c4a3e909d6",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1879,7 +1879,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1889,7 +1889,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":108,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1909,29 +1909,29 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]
     },
     "technical.wide": {
       "data": "sha256:deabfea55ae248853e47d12045178be64e57e06a31bde3332667846f310e5c86",
-      "by": "skiair-findings: findings join gold, data same as gold",
-      "at": "2026-12-08",
+      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "at": "2026-12-10",
       "findings": [
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Empty text#0: Sample Second entry"
         },
         {
@@ -1941,7 +1941,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "Long text#0: Sample Second entry"
         },
         {
@@ -1951,7 +1951,7 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":108,\"keep\":6}}",
           "at": "Number text#0: Sample Second entry"
         },
         {
@@ -1971,17 +1971,17 @@
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         },
         {
           "code": "small-text",
-          "message": "{\"size\":20,\"min\":24}",
+          "message": "{\"size\":20,\"min\":24,\"wraps\":{\"lines\":2,\"now\":1,\"wide\":81,\"keep\":5}}",
           "at": "sample#0: Sample Second entry"
         }
       ]

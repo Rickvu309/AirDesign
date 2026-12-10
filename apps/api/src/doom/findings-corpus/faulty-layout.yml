@@ -82,6 +82,7 @@
     source(s)
 - name: column marks squeezed by the long labels under them
   finds:
+    - empty-band
     - squeezed-chart
   script: |
     const s = slide()

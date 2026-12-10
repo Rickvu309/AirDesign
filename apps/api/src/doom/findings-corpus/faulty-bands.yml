@@ -1,0 +1,71 @@
+- name: a column chart drawn by hand over the top half of the body, empty below
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    const values = [40, 55, 62, 70, 81]
+    values.forEach((value, at) => {
+      const tall = 260 * value / 100
+      fill(s, { x: 160 + at * 336, y: 560 - tall, w: 200, h: tall }, at === 4 ? "accent1" : "background2")
+      text(s, "label", String(2021 + at), { x: 120 + at * 336, y: 572, w: 280, h: 32 }, { align: "center" })
+    })
+    source(s)
+- name: a table of text layers over the top of the body
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "Italy grew fastest of our three markets")
+    const rows = [["Market", "2024", "2025"], ["France", "12", "14"], ["Spain", "9", "11"], ["Italy", "7", "10"]]
+    rows.forEach((row, r) => row.forEach((cell, c) => text(s, r === 0 ? "label" : "body", cell, { x: left + c * 560, y: 280 + r * 60, w: 560, h: 60 })))
+    source(s)
+- name: three points in one text layer at the top of the body
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "Prices, not volumes, drove the year")
+    text(s, "body", "- Prices rose in every market\n- Volumes held in the south\n- Mix shifted to premium lines", across(280, 150))
+    source(s)
+- name: two column blocks side by side, each given a short box
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "Both segments grew, services faster")
+    block(s, "column", {}, { w: 800, h: 360 })
+    block(s, "column", {}, { x: left + 880, w: 800, h: 360 })
+    source(s)
+- name: a chart pushed to the foot of the body under an empty top
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    block(s, "column", {}, { y: 600, w: width, h: 360 })
+    source(s)
+- name: chart labels drawn by hand at 18 px
+  finds:
+    - off-scale
+    - small-text
+  script: |
+    const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    const values = [40, 55, 62, 70, 81]
+    values.forEach((value, at) => {
+      const tall = 560 * value / 100
+      fill(s, { x: 160 + at * 336, y: 900 - tall, w: 200, h: tall }, at === 4 ? "accent1" : "background2")
+      text(s, "label", "FY" + String(2021 + at) + " actuals", { x: 175 + at * 336, y: 912, w: 170, h: 30 }, { size: 18 })
+    })
+    source(s)
+- name: table cells drawn by hand at 20 px
+  finds:
+    - off-scale
+    - small-text
+  script: |
+    const s = slide()
+    title(s, "Italy grew fastest of our three markets")
+    const rows = [["Market", "2024", "2025"], ["France", "12", "14"], ["Spain", "9", "11"], ["Italy", "7", "10"]]
+    rows.forEach((row, r) => row.forEach((cell, c) => text(s, "body", cell, { x: left + c * 560, y: 280 + r * 170, w: 560, h: 170 }, { size: 20, alignV: "center" })))
+    source(s)

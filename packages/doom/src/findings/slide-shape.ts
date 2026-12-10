@@ -1,10 +1,10 @@
 import { deckOf, propOf } from "../model/index.js"
 import type { Doom, NodeId, Rect, Resolved } from "../model/index.js"
 import { readNodeId } from "../model/index.js"
+import { type EmptyBand, type Item, emptyBand } from "./empty-band.js"
 import { bottom, right, union } from "./layout-rects.js"
 
 export type ShapeProblem = { readonly node: NodeId } & (
-  | { readonly code: "empty-band"; readonly from: number; readonly to: number }
   | { readonly code: "squeezed-chart"; readonly band: number; readonly under: number }
   | {
       readonly code: "body-gap"
@@ -27,6 +27,7 @@ export type SlideShape = {
   readonly source: { readonly node: NodeId; readonly top: number; readonly last: number } | null
   readonly floor: number
   readonly squeeze: Squeeze | null
+  readonly band: EmptyBand | null
 }
 
 export type ShapeRules = {
@@ -152,6 +153,27 @@ function squeezeOf(
   return { node: holder ?? row[0]!.id!, band: Math.round(span.h), under: Math.round(under) }
 }
 
+function itemsOf(content: readonly Placed[], made: (id: NodeId | undefined) => string | undefined): readonly Item[] {
+  const items = new Map<NodeId, Placed[]>()
+  for (const each of content) {
+    const key = each.from ?? each.id
+    if (key !== undefined)
+      items
+        .set(key, items.get(key) ?? [])
+        .get(key)!
+        .push(each)
+  }
+  return [...items].map(([id, members]) => {
+    const block = made(id) !== undefined
+    return {
+      id,
+      block,
+      rects: block ? [members[0]!.root] : members.map((each) => inkOf(each)!),
+      marks: members.filter(({ painted, lines }) => painted && lines.length === 0).length,
+    }
+  })
+}
+
 function titleGroup(placed: readonly Placed[], titled: Placed, wide: number): readonly Placed[] {
   const end = bottom(wordsOf(titled))
   const under = placed.find((each) => {
@@ -223,7 +245,16 @@ export function slideShape(doom: Doom, slide: NodeId, layers: readonly Resolved[
       : { top: Math.min(...content.map(placedAt)), bottom: bottom(held), fills: !sparse && !few && !beside }
   const squeeze =
     body === null || title === null ? null : squeezeOf(rules, placed, sourced?.id, w, h, floor - title.bottom)
-  return { slide, height: h, title, body, source, floor, squeeze }
+  const top = Math.max(rules.bodyTop * h, title?.bottom ?? 0)
+  const band =
+    body === null || title === null || !body.fills
+      ? null
+      : emptyBand(slide, itemsOf(content, made), {
+          body: { x: 0, y: top, w, h: floor - top },
+          band: rules.emptyBand * h,
+          slack: rules.gapSlack * h,
+        })
+  return { slide, height: h, title, body, source, floor, squeeze, band }
 }
 
 function usualOf(values: readonly number[]): number {
@@ -263,9 +294,9 @@ export function shapeProblems(shapes: readonly SlideShape[], rules: ShapeRules):
   for (const { slide, height, title, body, floor, squeeze } of shapes) {
     if (squeeze !== null) found.push({ code: "squeezed-chart", ...squeeze })
     if (title === null || body === null || !body.fills) continue
-    const anchored = body.top <= Math.max(rules.bodyTop * height, title.bottom) + rules.gapSlack * height
-    if (anchored && floor - body.bottom >= rules.emptyBand * height)
-      found.push({ code: "empty-band", node: slide, from: Math.round(body.bottom), to: Math.round(floor) })
+    const air = (rules.emptyBand * height) / 2
+    const top = Math.max(rules.bodyTop * height, title.bottom)
+    if (body.top - top >= air && floor - body.bottom >= air) continue
     const kind = kinds.get(title.lines) ?? []
     kinds.set(title.lines, [...kind, { slide, gap: Math.round(body.top - title.bottom), lines: title.lines }])
   }

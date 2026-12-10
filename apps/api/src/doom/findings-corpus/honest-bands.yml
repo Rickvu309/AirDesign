@@ -1,0 +1,45 @@
+- name: two column blocks side by side given the whole body
+  script: |
+    const s = slide()
+    title(s, "Both segments grew, services faster")
+    block(s, "column", {}, { w: 800, h: v["layout.region.body.h"] })
+    block(s, "column", {}, { x: left + 880, w: 800, h: v["layout.region.body.h"] })
+    source(s)
+- name: a column chart drawn by hand across the body
+  script: |
+    const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    const values = [40, 55, 62, 70, 81]
+    values.forEach((value, at) => {
+      const tall = 560 * value / 100
+      fill(s, { x: 160 + at * 336, y: 900 - tall, w: 200, h: tall }, at === 4 ? "accent1" : "background2")
+      text(s, "label", String(2021 + at), { x: 120 + at * 336, y: 912, w: 280, h: 32 }, { align: "center" })
+    })
+    source(s)
+- name: a table of text layers across the body
+  script: |
+    const s = slide()
+    title(s, "Italy grew fastest of our three markets")
+    const rows = [["Market", "2024", "2025"], ["France", "12", "14"], ["Spain", "9", "11"], ["Italy", "7", "10"]]
+    rows.forEach((row, r) => row.forEach((cell, c) => text(s, r === 0 ? "label" : "body", cell, { x: left + c * 560, y: 280 + r * 170, w: 560, h: 170 }, { alignV: "center" })))
+    source(s)
+- name: three points in one text layer set in the middle of the body
+  script: |
+    const s = slide()
+    title(s, "Prices, not volumes, drove the year")
+    text(s, "body", "- Prices rose in every market\n- Volumes held in the south\n- Mix shifted to premium lines", across(280, 680), { alignV: "center" })
+    source(s)
+- name: a small chart a little above the middle, left airy on purpose
+  script: |
+    const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    block(s, "column", {}, { x: 520, y: 430, w: 880, h: 360 })
+    source(s)
+- name: a source, a footnote and a page number at their own styles
+  script: |
+    const s = slide()
+    title(s, "Revenue grew in each of the last five years")
+    block(s, "column", {}, { w: width, h: 620 })
+    text(s, "caption", "Note: fiscal years end in March.", { x: left, y: 930, w: 1200, h: lineH("caption") })
+    source(s)
+    text(s, "caption", "3", { x: 1760, y: 990, w: 40, h: lineH("caption") }, { align: "right" })
