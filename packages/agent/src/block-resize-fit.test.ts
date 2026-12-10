@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { style } from "@airdesign/taste"
+import { startRules, style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { callTool, type Session } from "./index.js"
@@ -17,6 +17,19 @@ function agent() {
       return callTool("airdesign_execute", { script, ...(deck === undefined ? {} : { deck }) }, session, host)
     },
     saved: () => [...host.decks.values()][0]!,
+    narrow: (id: doom.NodeId, w: number) => {
+      const [key, fold] = [...host.decks.entries()][0]!
+      const box = doom.propOf(fold.nodes.get(id), "box")!
+      const old = doom.land(fold, [{ node: id, prop: "box", value: { ...box, w } }], {
+        author: { kind: "person", id: "saved" },
+        once: "saved-narrow",
+        measure: doom.measureWith({}),
+        starts: startRules,
+        variables: variablesOf,
+      })
+      if (doom.isRefusal(old)) throw new Error(JSON.stringify(old))
+      host.decks.set(key, old.after)
+    },
   }
 }
 
@@ -38,4 +51,26 @@ it("refuses a block size its content does not fit in, naming the nearest size th
   expect(fits.fields).toMatchObject({ ok: true })
   expect(doom.propOf(by.saved().nodes.get(id), "box")).toMatchObject({ w: fitW, h: fitH })
   expect(doom.propOf(by.saved().nodes.get(id), "origin")).toBeDefined()
+})
+
+it("tells an agent the call that widens a block saved too narrow, so its data change lands in the same script", async () => {
+  const by = agent()
+  const { deck } = (await by.execute('createDeck({ style: "house" })')).fields
+  const parts = JSON.stringify([
+    ["Delivery", [80, 140, 210, 290, 370]],
+    ["Dine-in", [520, 560, 590, 610, 630]],
+    ["Takeaway", [210, 230, 240, 250, 260]],
+    ["Wholesale and internationalisation partnerships", [40, 50, 60, 70, 85]],
+  ])
+  const script = `insert({ kind: "block", block: "stacked-column", parent: get().slides[0], periods: ["2022", "2023", "2024", "2025", "2026E"], parts: ${parts} })`
+  const id = (await by.execute(script, deck)).fields.result as doom.NodeId
+  by.narrow(id, 678)
+  const changed = parts.replace("370", "380")
+  const asked = await by.execute(`update({ target: "${id}", props: { parts: ${changed} } })`, deck)
+  expect(asked.fields).toMatchObject({ ok: false, field: "box" })
+  const call = /update\(\{ target: "[^"]+", box: \{ w: \d+ \} \}\)/u.exec(String(asked.fields.note))
+  expect(call, String(asked.fields.note)).not.toBeNull()
+  const both = await by.execute(`${call![0]}\nupdate({ target: "${id}", props: { parts: ${changed} } })`, deck)
+  expect(both.fields).toMatchObject({ ok: true })
+  expect(doom.propOf(by.saved().nodes.get(id), "origin")?.props).toMatchObject({ parts: JSON.parse(changed) })
 })
