@@ -3,7 +3,7 @@ import { block, BlockPropertyError, spareHeld } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
-import { blockFreeBox, freeBelow } from "../block-free-box.js"
+import { blockFreeBox, freeBelow, spareBack } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
 import { blockIconRefusal } from "../icon-names.js"
@@ -57,7 +57,7 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const spot = given.box === undefined ? undefined : spotOf(given.box, () => tried())
   const first = given.box === undefined ? free() : { box: given.box }
   const spare =
-    spot !== undefined ? spareHeld(at.view, into.id, spot) : "fields" in first ? spareHeld(at.view, into.id) : undefined
+    spot !== undefined ? spareBack(at.view, into.id, spot) : "fields" in first ? spareHeld(at.view, into.id) : undefined
   if (spare !== undefined) await at.edit({ op: "update", target: spare.target, box: { h: spare.h } })
   const reach = spot === undefined ? undefined : freeBelow(at.view, into.id, spot)
   const placed =
@@ -84,8 +84,19 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   return roots(at, await at.step({ op: "paste", parent: into.id, piece, box }))
 }
 
+async function givenBack(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
+  const box = fields.box as Partial<doom.Props["box"]> | undefined
+  const into = typeof fields.parent === "string" ? at.view.nodes.get(fields.parent as doom.NodeId) : undefined
+  if (into === undefined || fields.hidden === true || box === undefined) return
+  const { x, y, w } = box
+  if (typeof x !== "number" || typeof y !== "number" || typeof w !== "number") return
+  const spare = spareBack(at.view, into.id, { x, y, w })
+  if (spare !== undefined) await at.edit({ op: "update", target: spare.target, box: { h: spare.h } })
+}
+
 async function inserted(at: OperationContext, fields: Readonly<Record<string, unknown>>) {
   if (fields.kind === "block") return insertBlock(at, fields)
+  if (fields.kind !== "slide") await givenBack(at, fields)
   const added = await at.edit({ ...fields, op: "insert" })
   if (fields.kind !== "slide") return roots(at, added)
   return added.filter((id) => at.view.nodes.get(id)?.type === "slide")
