@@ -251,6 +251,7 @@ polls = -100
 const stuck = await report(["41", "--wait", "--timeout", "60"], moving, timing)
 same("a wait that reaches its timeout exits 2", stuck.code, 2)
 
+const localGitCommands = 10
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "where-"))
 try {
   const root = path.join(folder, "work")
@@ -284,10 +285,14 @@ try {
   })
   await waitDetached({ folder: detachFolder, root, say: () => {} })
   const lines = []
-  const started = performance.now()
+  const gitCommands = []
+  const runGit = runner("git", root)
   const code = await where({
     args: parseArgs(["--local", "--json"]),
-    git: runner("git", root),
+    git: (args, input) => {
+      gitCommands.push(args[0])
+      return runGit(args, input)
+    },
     gh: () => {
       throw new Error("--local reads no network")
     },
@@ -296,7 +301,6 @@ try {
     machine,
     detachFolder,
   })
-  const seconds = (performance.now() - started) / 1000
   const local = JSON.parse(lines.join("\n")).local
   same(
     "the local report reads the branch, its distance from main and its changes by pack",
@@ -321,7 +325,11 @@ try {
     [local.detached.state, local.detached.code, local.detached.last],
     ["ended", 0, "built 3 files"],
   )
-  if (seconds >= 1) throw new Error(`the local report took ${seconds.toFixed(2)} s; its limit is 1 s`)
+  same(
+    "the local report runs a fixed handful of git commands, none per changed file, so it stays fast under any load",
+    gitCommands.length > localGitCommands ? gitCommands : [],
+    [],
+  )
 } finally {
   fs.rmSync(folder, { recursive: true, force: true })
 }
