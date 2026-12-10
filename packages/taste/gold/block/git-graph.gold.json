@@ -73,14 +73,14 @@
       "at": "2026-12-09"
     },
     "house.standard": {
-      "data": "sha256:1145358e384b6b05f195bb80d2cca694bcf0bcc099cc57d483c6e109883ca083",
+      "data": "sha256:2f7173018db0701acf9760e0bd1a737ee3169b3da2176f4dc7d2ebe605f718e7",
       "by": "no judge",
-      "at": "2026-12-09"
+      "at": "2026-12-10"
     },
     "house.wide": {
-      "data": "sha256:6a85bdceed2f30bdefbf957061ece16b4a5dfeece2cab2a60536fa75059fbb5f",
+      "data": "sha256:5bf57109762bd765adf4113c8b4f082877783b5232af6a2a5629c0c4eac72abc",
       "by": "no judge",
-      "at": "2026-12-09"
+      "at": "2026-12-10"
     },
     "midnight.briefing.standard": {
       "data": "sha256:4e8b8d6927a774d5172860a4b4dfaf140c6921e18de6336bdc4b0a26e426bb71",

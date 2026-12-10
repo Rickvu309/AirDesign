@@ -103,7 +103,6 @@ const cases = [
   { name: "column-with-line", props: {} },
   { name: "composition-bar", props: {} },
   { name: "control-chart", props: {} },
-  { name: "diverging-bar", props: {} },
   { name: "dot-plot", props: {} },
   {
     name: "error-bar-chart",

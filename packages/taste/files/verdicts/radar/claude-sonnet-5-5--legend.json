@@ -1,81 +1,81 @@
 {
   "block": "radar",
   "variant": "legend",
-  "definition": "sha256:1243bdba55e8c77c161d9a8ab0f4f5d772d316b562db02897f751d9f349ae1aa",
+  "definition": "sha256:e72cd9d4cf72d8593b8e6252fb1352330bab8d2ce72f8f76bc386a692184589d",
   "checklist": "sha256:aaec86232706851aa8325b3c500aea00581bedc81befce548861fe139d6d79ee",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:dade7f77ba5ace8d49c6a2b73cb5d44fbabafc82ee3c1f8ac577b91ed0357ad5"
+    "house": "sha256:04831c4b52bf2d6b9b6565b0236c984b5a1f61f5f2f1bbadaa8c244446ae6467"
   },
   "answers": {
     "house": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "Concentric rings tagged 50 and 100 are shared by every spoke, and the subtitle states the 0 to 100 common scale."
+        "evidence": "A single set of concentric hexagon rings marked 50 and 100 is shared by all six spokes, with 'common scale 0 to 100' stated in the subtitle."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Spokes keep one clockwise sequence (Referral closure, Discharge, Appointment access, Intake, Assessment, Follow-up) for both profiles."
+        "evidence": "Spokes run Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge clockwise, a plausible care sequence, and the blue and dashed profiles share it."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "Six spokes in a hexagon leave clear gaps between all criterion names."
+        "evidence": "The hexagon has just six spokes, and the labels around it do not collide."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Both profiles are unfilled outlines, North thick solid blue and South dashed dark, and both stay visible where they cross near Assessment and Intake."
+        "evidence": "Both profiles are line-only polygons with no fill, so the dashed navy line stays visible against the solid blue line, including the near-coincident points at Assessment."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Bold 'North' in blue and 'South' in black are placed on the chart beside their lines, plus solid versus dashed style tells them apart."
+        "evidence": "'North' in blue sits beside the solid blue polygon at upper left and 'South' in bold navy sits inside the dashed polygon; solid-versus-dashed lines and filled-versus-hollow markers tell them apart at every crossing."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The headline is about follow-up and referral closure scores, never about polygon size."
+        "evidence": "The headline is about North leading on follow-up and referral closure, which are criterion scores, not shape or area."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Names such as Assessment and Intake are placed at spoke tips, so each points to its axis."
+        "evidence": "Six criterion names sit just beyond their spoke tips, and the North and South labels sit next to their own polygons."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Axis words 'Follow-up' and 'Referral closure' reappear in the headline."
+        "evidence": "The headline's 'follow-up' and 'referral closure' are the same words as the spoke labels, and the subtitle's 'scores' matches the numeric rings."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "No rotated text anywhere; all axis names and ring numbers read left to right."
+        "evidence": "Every label, including the angled-spoke names at upper left and lower right, is set horizontally."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the longest spoke label is 'Appointment access', and Intake and Discharge are shorter still."
+        "evidence": "No very long category name; 'Appointment access' is the longest label and the rest are one or two short words."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars are drawn: the chart is a six-spoke hexagonal radar with two outlined profiles."
+        "evidence": "No horizontal bars; labels are placed around the hexagon of a radar chart."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark spoke names and a blue North tag on a white page background."
+        "evidence": "Dark navy criterion names and the bold navy South on white, plus bold blue North on white, all meet at least 4.5:1."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Title at upper left reads 'North leads on follow-up and referral closure'."
+        "evidence": "The bold title 'North leads on follow-up and referral closure' is at top left over the chart."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The blue polygon clearly exceeds the dashed one at Follow-up and Referral closure, matching the title."
+        "evidence": "The chart shows the solid North polygon reaching further out than South on Follow-up and Referral closure, matching the headline."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle names audit scores, East Wharf clinics, 2025 and the 0 to 100 scale."
+        "evidence": "The grey subtitle gives measure (care pathway audit scores), coverage (East Wharf clinics), period (2025) and scale (0 to 100)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark bold heading plus slate-grey subtitle against white."
+        "evidence": "Near-black bold headline and mid-grey subtitle on a plain white background both read clearly above 4.5:1."
       }
     }
   },
@@ -188,6 +188,82 @@
           "legend-only-if-needed": {
             "answer": "no",
             "evidence": "A separate key sits top left (solid blue line = North, dashed dark line = South) although only two series are drawn and they could be named directly beside their outlines, so the legend is not omitted."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1243bdba55e8c77c161d9a8ab0f4f5d772d316b562db02897f751d9f349ae1aa",
+      "checklist": "sha256:aaec86232706851aa8325b3c500aea00581bedc81befce548861fe139d6d79ee",
+      "images": {
+        "house": "sha256:dade7f77ba5ace8d49c6a2b73cb5d44fbabafc82ee3c1f8ac577b91ed0357ad5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "Concentric rings tagged 50 and 100 are shared by every spoke, and the subtitle states the 0 to 100 common scale."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Spokes keep one clockwise sequence (Referral closure, Discharge, Appointment access, Intake, Assessment, Follow-up) for both profiles."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "Six spokes in a hexagon leave clear gaps between all criterion names."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Both profiles are unfilled outlines, North thick solid blue and South dashed dark, and both stay visible where they cross near Assessment and Intake."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Bold 'North' in blue and 'South' in black are placed on the chart beside their lines, plus solid versus dashed style tells them apart."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline is about follow-up and referral closure scores, never about polygon size."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Names such as Assessment and Intake are placed at spoke tips, so each points to its axis."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Axis words 'Follow-up' and 'Referral closure' reappear in the headline."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "No rotated text anywhere; all axis names and ring numbers read left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the longest spoke label is 'Appointment access', and Intake and Discharge are shorter still."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars are drawn: the chart is a six-spoke hexagonal radar with two outlined profiles."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark spoke names and a blue North tag on a white page background."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Title at upper left reads 'North leads on follow-up and referral closure'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The blue polygon clearly exceeds the dashed one at Follow-up and Referral closure, matching the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle names audit scores, East Wharf clinics, 2025 and the 0 to 100 scale."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark bold heading plus slate-grey subtitle against white."
           }
         }
       }

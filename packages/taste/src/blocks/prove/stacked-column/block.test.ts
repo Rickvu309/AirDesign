@@ -1,4 +1,8 @@
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
+
+import { block, fitMeasure, formats, style } from "../../../index.js"
+import { fixedFacts } from "../../../tree/index.js"
 
 import { accent, bottom, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
 
@@ -308,5 +312,56 @@ describe("a stack's thin segments", () => {
     expect(chart.has("Total: 2017")).toBe(false)
     expect(chart.has("Value: Cloud in 2010")).toBe(false)
     expect(drawn("stacked-column", {}).has("Value: Cloud in 2024")).toBe(true)
+  })
+})
+
+describe("values inside a narrow column in House", () => {
+  it("lays each value out by the served widths, so its ink keeps a gap to the column's edges", () => {
+    const { theme } = style("house")!
+    const { size } = formats[0]!
+    const props = {
+      title: "Direct lending's share of middle-market buyout loans rose from 36% in 2014 to 90% in 2024",
+      subtitle: "Share of US middle-market leveraged buyout loan issuance, by debt type, %, 2014 to 2024",
+      variant: "100%",
+      suffix: "%",
+      focus: "Direct lending",
+      source: "a loan market data provider",
+      periods: ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"],
+      parts: [
+        ["Direct lending", [36, 51, 56, 49, 63, 58, 66, 75, 80, 80, 90]],
+        ["Syndicated debt", [64, 49, 44, 51, 37, 42, 34, 25, 20, 20, 10]],
+      ],
+    }
+    const room = { w: 1096, h: 680 }
+    const tree = block("stacked-column", props, { theme, size, room })
+    const box = { ...(tree.props as doom.Props).box, ...room }
+    const grown = doom.doomFromTree({
+      theme,
+      size,
+      slides: [{ children: [{ ...tree, props: { ...tree.props, box } }] }],
+    })
+    const [drawn] = doom.resolveSlide(grown.doom, grown.slides[0]!, fitMeasure)
+    const boxes = new Map<string, { x: number; w: number; ink?: number }>()
+    const visit = (node: doom.Resolved, x: number) => {
+      for (const kid of node.children) {
+        const name = String(doom.propOf(grown.doom.nodes.get(doom.readNodeId(kid.id)!), "name") ?? "")
+        const line = kid.text?.lines[0]
+        boxes.set(name, {
+          x: x + kid.box.x + (line?.x ?? 0),
+          w: kid.box.w,
+          ...(line === undefined ? {} : { ink: line.ink }),
+        })
+        visit(kid, x + kid.box.x)
+      }
+    }
+    visit(drawn!, 0)
+    const values = [...boxes.keys()].filter((name) => name.startsWith("Value: "))
+    expect(values).toHaveLength(22)
+    for (const name of values) {
+      const value = boxes.get(name)!
+      const segment = boxes.get(name.replace("Value: ", "Segment: "))!
+      expect(value.x - segment.x, name).toBeGreaterThanOrEqual(fixedFacts.labelTouch)
+      expect(segment.x + segment.w - (value.x + value.ink!), name).toBeGreaterThanOrEqual(fixedFacts.labelTouch)
+    }
   })
 })

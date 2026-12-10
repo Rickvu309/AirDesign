@@ -1,12 +1,12 @@
 {
   "block": "git-graph",
-  "definition": "sha256:da30182f8d81c93b04440481dd71850c91a4fcae169b02d0f9c015ee2013176d",
+  "definition": "sha256:caae571456c3326cbce1173280aec268a72b96184c88e6287a96ca2532dac487",
   "checklist": "sha256:f4719542ec5df90304308470c3ad234e8f073d1638a022dddf30aea0ae285aef",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
     "house": "sha256:dec905d15eb3eeee23f371f26e5a10d7d3a2c908bda1c647e716472310b3c37e"
   },
@@ -14,79 +14,79 @@
     "house": {
       "git-graph-commit-identities": {
         "answer": "yes",
-        "evidence": "Every box carries a different monospace short ID such as 3f9a2c1, a8c1b26, 5d07e44 and c41e9b0."
+        "evidence": "Each of the 13 boxes holds its own monospace short hash such as 3f9a2c1, 6e4d0b9, 7c18e05, 9b3d6f2, e2b7a19, c41e9b0; none repeats."
       },
       "git-graph-branch-tips": {
         "answer": "yes",
-        "evidence": "Blue branch pills sit directly above their tip commits: main on 9b3d6f2, release/26.12 on e2b7a19, hotfix/refunds on c41e9b0, feature/carts on 7c18e05."
+        "evidence": "Blue branch tags sit directly above 7c18e05 (feature/carts), 9b3d6f2 (main), e2b7a19 (release/26.12) and c41e9b0 (hotfix/refunds), so each tip is at its own commit and no two share one."
       },
       "git-graph-forks-and-merges": {
         "answer": "yes",
-        "evidence": "Lines drop from 3f9a2c1, a8c1b26 and 5d07e44 at forks; e2b7a19 and 9b3d6f2 each take two incoming lines marked ^1 and ^2."
+        "evidence": "Fork lines drop from 3f9a2c1 to feature/carts, from a8c1b26 to release/26.12 and from 5d07e44 to hotfix/refunds; e2b7a19 merges b7f3c92 (^1) and c41e9b0 (^2), and 9b3d6f2 merges 8d2e5a7 (^1) and e2b7a19 (^2)."
       },
       "git-graph-parent-order": {
         "answer": "yes",
-        "evidence": "^1 and ^2 sit by the merge commits e2b7a19 (b7f3c92, c41e9b0) and 9b3d6f2 (8d2e5a7, e2b7a19), explained in the footer."
+        "evidence": "Small grey ^1 and ^2 marks sit beside the incoming lines at e2b7a19 and 9b3d6f2, with the main-line parent as ^1 and the side branch as ^2; the key explains them."
       },
       "git-graph-persistent-tracks": {
         "answer": "yes",
-        "evidence": "Each branch keeps its own row (feature/carts, main, release/26.12, hotfix/refunds) with horizontal parent lines left to right."
+        "evidence": "Four horizontal rows, each named at its left start (feature/carts, main, release/26.12, hotfix/refunds), run left to right through connected commit boxes to the tip or the merge line."
       },
       "git-graph-release-tag": {
         "answer": "yes",
-        "evidence": "Pentagon-shaped tags v26.12.0 on 5d07e44 and v26.12.1 on e2b7a19 are outlined white, unlike the solid blue branch pills."
+        "evidence": "White pentagon-arrow tags v26.12.0 (over 5d07e44) and v26.12.1 (over e2b7a19) have dark outlines and sit by their commits, clearly different from the solid blue branch-tip rectangles."
       },
       "git-graph-notation-key": {
         "answer": "yes",
-        "evidence": "Key explains branch tip, release tag, commit box, branch row, parent line and ^1/^2; the labelled branches are not repeated."
+        "evidence": "The key covers the blue branch tag, the arrow-shaped tag, box, row, line and ^1/^2, which are every mark used; it does not repeat the in-place row names or tag names."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Branch and tag labels sit directly above the commit they name, and row names are at each row's start."
+        "evidence": "Row names sit at the left end of their rows and tip tags sit right over their commit boxes, so each label points at one clear row or commit."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Key terms 'branch' and 'tag' match the pills and footer wording; title uses the same branch names."
+        "evidence": "The labels feature/carts, hotfix/refunds, main and v26.12.1 are written the same way in the headline and the diagram, and the key says branch, tag and commit."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: rows of commit boxes joined by lines."
+        "evidence": "No horizontal bars with category labels; the image is a commit graph of boxes joined by thin lines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Footer explains '^1, ^2' as first and second parent and 'short ID'; no other abbreviation is invented."
+        "evidence": "Nothing is newly abbreviated; the only short forms are the commit hashes and ^1/^2, and the key defines them (short ID, first and second parent)."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark monospace IDs on white and white text on saturated blue pills."
+        "evidence": "Dark navy row names and hashes on white, white bold text on saturated blue tags, and mid-grey ^1/^2 and key text on white all look well above 4.5:1."
       },
       "tag-short": {
         "answer": "yes",
-        "evidence": "Tags are short names such as 'main', 'v26.12.1' and 'hotfix/refunds', all under 20 characters."
+        "evidence": "Tags are short: feature/carts, main, release/26.12 and hotfix/refunds, plus v26.12.0 and v26.12.1, all under 20 characters."
       },
       "tag-one-line": {
         "answer": "yes",
-        "evidence": "Every branch and release tag renders on a single line."
+        "evidence": "Every blue and arrow tag, including release/26.12 and hotfix/refunds, is on one line."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "The status-tag condition is absent here; the blue pills only name branches such as main and hotfix/refunds and the outlined pentagons name releases like v26.12.1."
+        "evidence": "No status tags; the tags name branches (blue rectangles) and release versions (arrow-shaped outlines), not states."
       },
       "tag-visible-meaning": {
         "answer": "yes",
-        "evidence": "Branch versus release tag is told by text and shape: filled rectangle for branches, outlined pentagon for versions."
+        "evidence": "Each tag's name is in the text itself, and the arrow outline versus solid blue fill separates tags from branches with the key's words, so colour is not the only cue."
       },
       "tag-consistent-colour": {
-        "answer": "n/a",
-        "evidence": "No status tag repeats: each blue branch pill names a different branch and tags differ in shape."
+        "answer": "yes",
+        "evidence": "All four branch-tip tags use the same solid blue fill with white text, and both release tags use the same white fill with a dark outline."
       },
       "tag-contrast": {
         "answer": "yes",
-        "evidence": "White bold text on strong blue pills, and dark text on white tag outlines."
+        "evidence": "White bold text on the strong blue fill and dark text on the white release tags both show high contrast, above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The long title 'hotfix/refunds reached main via v26.12.1; feature/carts has not merged' is bold near-black on the white slide."
+        "evidence": "The bold headline 'hotfix/refunds reached main via v26.12.1; feature/carts has not merged' is near-black on white."
       }
     }
   },
@@ -279,6 +279,94 @@
           "tag-consistent-colour": {
             "answer": "yes",
             "evidence": "The branch tags feature/carts, main, release/26.12 and hotfix/refunds all share the same solid blue fill with white text, and the legend's branch chip matches. The two release tags v26.12.0 and v26.12.1 are both white pentagons with a dark outline."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:da30182f8d81c93b04440481dd71850c91a4fcae169b02d0f9c015ee2013176d",
+      "checklist": "sha256:f4719542ec5df90304308470c3ad234e8f073d1638a022dddf30aea0ae285aef",
+      "images": {
+        "house": "sha256:dec905d15eb3eeee23f371f26e5a10d7d3a2c908bda1c647e716472310b3c37e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "git-graph-commit-identities": {
+            "answer": "yes",
+            "evidence": "Every box carries a different monospace short ID such as 3f9a2c1, a8c1b26, 5d07e44 and c41e9b0."
+          },
+          "git-graph-branch-tips": {
+            "answer": "yes",
+            "evidence": "Blue branch pills sit directly above their tip commits: main on 9b3d6f2, release/26.12 on e2b7a19, hotfix/refunds on c41e9b0, feature/carts on 7c18e05."
+          },
+          "git-graph-forks-and-merges": {
+            "answer": "yes",
+            "evidence": "Lines drop from 3f9a2c1, a8c1b26 and 5d07e44 at forks; e2b7a19 and 9b3d6f2 each take two incoming lines marked ^1 and ^2."
+          },
+          "git-graph-parent-order": {
+            "answer": "yes",
+            "evidence": "^1 and ^2 sit by the merge commits e2b7a19 (b7f3c92, c41e9b0) and 9b3d6f2 (8d2e5a7, e2b7a19), explained in the footer."
+          },
+          "git-graph-persistent-tracks": {
+            "answer": "yes",
+            "evidence": "Each branch keeps its own row (feature/carts, main, release/26.12, hotfix/refunds) with horizontal parent lines left to right."
+          },
+          "git-graph-release-tag": {
+            "answer": "yes",
+            "evidence": "Pentagon-shaped tags v26.12.0 on 5d07e44 and v26.12.1 on e2b7a19 are outlined white, unlike the solid blue branch pills."
+          },
+          "git-graph-notation-key": {
+            "answer": "yes",
+            "evidence": "Key explains branch tip, release tag, commit box, branch row, parent line and ^1/^2; the labelled branches are not repeated."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Branch and tag labels sit directly above the commit they name, and row names are at each row's start."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Key terms 'branch' and 'tag' match the pills and footer wording; title uses the same branch names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: rows of commit boxes joined by lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Footer explains '^1, ^2' as first and second parent and 'short ID'; no other abbreviation is invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark monospace IDs on white and white text on saturated blue pills."
+          },
+          "tag-short": {
+            "answer": "yes",
+            "evidence": "Tags are short names such as 'main', 'v26.12.1' and 'hotfix/refunds', all under 20 characters."
+          },
+          "tag-one-line": {
+            "answer": "yes",
+            "evidence": "Every branch and release tag renders on a single line."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "The status-tag condition is absent here; the blue pills only name branches such as main and hotfix/refunds and the outlined pentagons name releases like v26.12.1."
+          },
+          "tag-visible-meaning": {
+            "answer": "yes",
+            "evidence": "Branch versus release tag is told by text and shape: filled rectangle for branches, outlined pentagon for versions."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No status tag repeats: each blue branch pill names a different branch and tags differ in shape."
+          },
+          "tag-contrast": {
+            "answer": "yes",
+            "evidence": "White bold text on strong blue pills, and dark text on white tag outlines."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The long title 'hotfix/refunds reached main via v26.12.1; feature/carts has not merged' is bold near-black on the white slide."
           }
         }
       }

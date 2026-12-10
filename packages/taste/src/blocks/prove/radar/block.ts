@@ -23,7 +23,6 @@ import {
   distanceBetween,
   distanceToBox,
   labelBox,
-  labelSize,
   lineClearance,
   type LabelBox,
   type Segment,
@@ -208,7 +207,7 @@ export const radar = defineBlock({
       const labelY = across ? y : y < middle ? top : bottom
       const gap = across ? "{space.250}" : verticalGap
       const text = criteria[at]!
-      const { w, h } = labelSize(text)
+      const { w, h } = kit.labelSize(text)
       return {
         name: `Criterion: ${keys[at]!}`,
         text,
@@ -258,7 +257,8 @@ export const radar = defineBlock({
     )
     const profileNames = profiles.map(([words]) => {
       const text = `**${words}**`
-      return { text, ...labelSize(text) }
+      const { w, h } = kit.labelSize(text)
+      return { text, w, h }
     })
     const anchor = (at: number, point: Point, [dx, dy]: Point): ProfileAnchor | undefined => {
       const { text, w, h } = profileNames[at]!
@@ -352,7 +352,7 @@ export const radar = defineBlock({
       ringValues.map((text, at) => {
         const reach = (((at + 1) / rules.rings) * Math.cos(step / 2)) / Math.cos(step * (turn - middle))
         const [x, y] = spot(angle + step * turn, reach)
-        const { w, h } = labelSize(text)
+        const { w, h } = kit.labelSize(text)
         const box = { x: x * dialWidth - w / 2, y: y * dialHeight - h / 2, w, h }
         const clear =
           clearsPoints(box) &&

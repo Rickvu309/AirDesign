@@ -1,0 +1,56 @@
+{
+  "block": "observability-pipeline",
+  "variant": "poster",
+  "definition": "sha256:03dd744c97983bc5e29133787d739c6248d96f41b9187f857b104954bf5b05b4",
+  "checklist": "sha256:49c8258315e3305ab7a5fce391d571a2f0feaf88f33742bc500816c52887079f",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-10",
+  "images": {
+    "house": "sha256:05ce95799e04e85e5bbf8a4035c9eb563c0930052182c206f076b972b1fa0851"
+  },
+  "answers": {
+    "house": {
+      "observability-pipeline-alert-branch": {
+        "answer": "yes",
+        "evidence": "The metrics lane branches at the Prometheus BACKEND box (keeps 15 days): step 8 'Checks tail latency' feeds a Grafana box explicitly labeled ALERT RULE 'Over 0.8 seconds', and step 11 'Sends firing alert' carries it to the oncall-pages box labeled DESTINATION EVENTBRIDGE, 'Pages on-call'."
+      }
+    }
+  },
+  "history": [
+    {
+      "definition": "sha256:3bec06c02a5caa9c116e368698608231438259183f156fcfec43ddc087ed790e",
+      "checklist": "sha256:49c8258315e3305ab7a5fce391d571a2f0feaf88f33742bc500816c52887079f",
+      "images": {
+        "house": "sha256:fe00e28238007aa0d3c6536ebddb091ed9894f339766d29823dd83a525c0bb52"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "observability-pipeline-alert-branch": {
+            "answer": "yes",
+            "evidence": "The Metrics row splits into its own alert branch: Prometheus (BACKEND, keeps 15 days) feeds a Grafana box labeled ALERT RULE \"Over 0.8 seconds\" where step 8 checks tail latency, and arrow 11 leads to the oncall-pages box labeled DESTINATION / EVENTBRIDGE / Pages on-call."
+          },
+          "label-plain-terms": {
+            "answer": "no",
+            "evidence": "The Read-stage log box is labeled 'Errors' with the descriptor 'Error log search', but the accompanying Steps legend describes that same hand-off (step 7) as 'Finds failures' — the label uses 'errors' while the exhibit text uses 'failures', not the same plain-language term."
+          }
+        }
+      }
+    }
+  ],
+  "decisions": {
+    "observability-pipeline-alert-branch": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Third judge on a yes and no split; the majority of three judges stands."
+    },
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Third judge on a yes and no split; the majority of three judges stands."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "block": "event-driven",
+  "variant": "poster",
+  "definition": "sha256:964680b0a40a56193421eee0d5cbd89a1dcbec5a387b6f14baee1b541bb5788e",
+  "checklist": "sha256:c909736c41896aa8d5559a38c7c9959f0482c34132e3fc6dea7874e0a4846ccf",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-10",
+  "images": {
+    "house": "sha256:2b4340d9e588dc51cc9ab4d48be9314626425eb43ed7c35d8b1f854adc7abbe1"
+  },
+  "answers": {
+    "house": {
+      "event-driven-notation-key": {
+        "answer": "yes",
+        "evidence": "Bottom key maps dashed outlines to Stage (Publishers, Topics, Subscriptions, Consumers), pale grey solid boxes to Service (Checkout, Payments, shipping-sub, email-sub), blue-outlined blue-filled boxes to 'Shaded: fans each event out to every subscription' (orders, stock), and grey arrows with numbered dark circles to 'Event hand-off, numbered as in Steps' with steps 1-9 listed; the multicolour Cloud Run and dotted Pub/Sub icons need no key entry because their cards already name them ('Checkout', 'CLOUD RUN', 'shipping-sub', 'SUBSCRIPTION, PUB/SUB'), and no key text repeats those in-place names."
+      }
+    }
+  },
+  "decisions": {
+    "event-driven-notation-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Third judge on a yes and no split; the majority of three judges stands."
+    }
+  }
+}

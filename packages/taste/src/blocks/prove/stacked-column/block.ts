@@ -133,13 +133,20 @@ export const stackedColumn = defineBlock({
     const height = (value: number, i: number) => (normalised ? value / totals[i]! : value)
     const top = normalised ? 1 : Math.max(...totals)
     const last = periods.length - 1
-    const segmentText = (value: number, i: number) =>
-      normalised ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, i === 0 ? "%" : "") : segmentValue(value)
+    const segmentText = (value: number, i: number, marked: boolean) =>
+      normalised
+        ? shown(height(value, i) * fixedFacts.percentPerWhole, 0, marked && i === 0 ? "%" : "")
+        : segmentValue(value)
     const slot = (kit.number("{layout.region.stack.w}") - kit.number("{layout.region.barNames.w}")) / periods.length
     const column = Math.min(slot * kit.number("{chart.stackShare}"), kit.number("{chart.stackMax}"))
-    const crowded = amounts.some((values) =>
-      values.some((value, i) => kit.labelSize(segmentText(value, i)).w + kit.number("{gap.related}") > column),
-    )
+    const crowdedWith = (marked: boolean) =>
+      amounts.some((values) =>
+        values.some(
+          (value, i) => kit.labelSize(segmentText(value, i, marked)).w + kit.number("{gap.related}") > column,
+        ),
+      )
+    const marked = !crowdedWith(true)
+    const crowded = !marked && crowdedWith(false)
     const totalsCrowded = totals.some(
       (total) => kit.labelSize(totalValue(total)).w + kit.number("{gap.related}") > slot,
     )
@@ -256,7 +263,7 @@ export const stackedColumn = defineBlock({
                           "value-label",
                           {
                             name: `Value: ${place}`,
-                            text: segmentText(value, i),
+                            text: segmentText(value, i, marked),
                             side: "inside",
                             on: accent ? "accent" : "page",
                             figures: "tabular",
