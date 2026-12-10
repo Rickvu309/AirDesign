@@ -1,10 +1,11 @@
-import { createServer, type Server } from "node:http"
+import { existsSync, readFileSync } from "node:fs"
+import { createServer, type IncomingMessage, type Server } from "node:http"
 import type { AddressInfo } from "node:net"
 import { fileURLToPath } from "node:url"
 
 import { serveFront, shelf } from "./front.js"
 import { runBootstrap, runSetup } from "./platform/provision.js"
-import { selfHostEnvironment } from "./platform/self-host-environment.js"
+import { machineAddresses, peerHeaders, selfHostEnvironment } from "./platform/self-host-environment.js"
 import { readStartSettings } from "./platform/start-settings.js"
 import { routes } from "./server.js"
 import { exitOnCrash } from "./signals/signals.js"
@@ -40,11 +41,16 @@ const crashed = exitOnCrash(running.track)
 process.on("uncaughtException", crashed)
 process.on("unhandledRejection", crashed)
 
+const routeTable = "/proc/net/route"
+const machine = machineAddresses(existsSync(routeTable) ? readFileSync(routeTable, "utf8") : "")
 const door = {
   web: shelf(fileURLToPath(new URL("../../web/dist", import.meta.url))),
   site: shelf(fileURLToPath(new URL("../../site/dist", import.meta.url))),
   apiPaths: new Set(routes.map((route) => route.path)),
-  api: { port: await listen(running.server, 0, "127.0.0.1") },
+  api: {
+    port: await listen(running.server, 0, "127.0.0.1"),
+    headers: (req: IncomingMessage) => peerHeaders(machine, req.socket.remoteAddress),
+  },
 }
 const front = createServer((req, res) => serveFront(door, req, res))
 

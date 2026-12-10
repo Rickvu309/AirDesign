@@ -10,6 +10,7 @@ on:
       - apps/api/src/front.ts
       - apps/api/src/self-host.ts
       - apps/api/src/self-host-lines.ts
+      - apps/api/src/sign-in-link.ts
       - apps/api/src/start-api.ts
       - apps/api/src/platform/self-host-environment.ts
       - apps/api/src/platform/settings-table.ts
