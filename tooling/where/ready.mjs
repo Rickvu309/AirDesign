@@ -1,5 +1,6 @@
 import { readJobLog } from "../shared/job-logs.mjs"
 import { failuresOf, findPull, SetupError } from "./remote.mjs"
+import { softTitles } from "../ci/part-report.mjs"
 
 const fine = new Set(["SUCCESS", "SKIPPED", "NEUTRAL"])
 const unsettled = new Set(["PENDING", "EXPECTED"])
@@ -89,6 +90,34 @@ export const redLines = ({ red, repository, gh }) =>
     ]
   })
 
+const answerOf = (answer) => (answer.status === 0 ? JSON.parse(answer.stdout || "[]") : [])
+
+export const softFailures = ({ gh, repository, head }) => {
+  const annotated = answerOf(
+    gh([
+      "api",
+      `repos/${repository}/commits/${head}/check-runs?per_page=100`,
+      "--jq",
+      '[.check_runs[] | select(.conclusion == "success" and .output.annotations_count > 0) | {id, url: .html_url}]',
+    ]),
+  )
+  const found = new Map()
+  for (const run of annotated) {
+    const titles = answerOf(
+      gh([
+        "api",
+        `repos/${repository}/check-runs/${run.id}/annotations`,
+        "--jq",
+        '[.[] | select(.annotation_level == "failure") | .title]',
+      ]),
+    )
+    for (const title of titles)
+      if (softTitles.includes(title) && !found.has(title))
+        found.set(title, { name: title, done: true, conclusion: "FAILURE", url: run.url })
+  }
+  return [...found.values()]
+}
+
 const readPull = (gh, repository, number) => {
   const answer = gh(readyArgs(repository, number))
   if (answer.status !== 0)
@@ -122,8 +151,10 @@ export const ready = async ({ args, gh, repository, branch, say, now, sleep }) =
       )
       first = pull.head
     }
-    const said = readiness({ ...pull, expected: args.expectRed })
+    let said = readiness({ ...pull, expected: args.expectRed })
     if (said.waiting === undefined) {
+      const soft = softFailures({ gh, repository, head: pull.head })
+      if (soft.length > 0) said = readiness({ ...pull, checks: [...pull.checks, ...soft], expected: args.expectRed })
       say(said.line)
       for (const note of said.notes ?? []) say(note)
       if (said.red !== undefined) for (const line of redLines({ red: said.red, repository, gh })) say(line)

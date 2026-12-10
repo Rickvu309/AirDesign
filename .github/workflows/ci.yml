@@ -28,6 +28,7 @@ jobs:
       journeys: ${{ steps.map.outputs.journeys }}
       pdf: ${{ steps.map.outputs.pdf }}
       model-check: ${{ steps.map.outputs.model-check }}
+      self-host: ${{ steps.map.outputs.self-host }}
       model-specs: ${{ steps.map.outputs.model-specs }}
       journey-names: ${{ steps.map.outputs.journey-names }}
       unit-tests: ${{ steps.map.outputs.unit-tests }}
@@ -44,7 +45,7 @@ jobs:
         with:
           check-jobs-file: .github/actions/ci-changes/check-jobs.json
   check:
-    name: check (${{ matrix.part }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})
+    name: check (${{ matrix.part }}${{ matrix.also && format(' and {0}', matrix.also) || '' }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.check != '[]' }}
     runs-on: ubuntu-24.04
@@ -60,10 +61,14 @@ jobs:
       - id: work
         env:
           PART: ${{ matrix.part }}
+          SHARD: ${{ matrix.shard }}
         run: |
           needed=true
           if [ "$PART" = design ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then needed=false; fi
+          mutation=false
+          if [ "$PART" = source ] && [ -z "$SHARD" ] && [ "$GITHUB_EVENT_NAME" = pull_request ]; then mutation=true; fi
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
+          echo "mutation=$mutation" >> "$GITHUB_OUTPUT"
       - if: steps.work.outputs.needed == 'true'
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - if: steps.work.outputs.needed == 'true'
@@ -73,7 +78,7 @@ jobs:
           cache: pnpm
       - if: steps.work.outputs.needed == 'true'
         run: pnpm install --frozen-lockfile
-      - if: steps.work.outputs.needed == 'true' && matrix.part != 'scripts' && !(matrix.part == 'source' && matrix.unitTests == '[]')
+      - if: steps.work.outputs.needed == 'true' && (matrix.part != 'scripts' || matrix.also == 'pdf') && !(matrix.part == 'source' && matrix.unitTests == '[]')
         uses: ./.github/actions/playwright
         with:
           chromium: ${{ matrix.part != 'source' }}
@@ -88,9 +93,10 @@ jobs:
           path: ~/.cache/airdesign/spec-results
           key: spec-results-${{ hashFiles('specs/**') }}
           restore-keys: spec-results-
-      - if: steps.work.outputs.needed == 'true' && matrix.part != 'scripts' && !(matrix.part == 'source' && matrix.unitTests == '[]')
+      - if: steps.work.outputs.needed == 'true' && (matrix.part != 'scripts' || matrix.also == 'pdf') && (!(matrix.part == 'source' && matrix.unitTests == '[]') || steps.work.outputs.mutation == 'true')
         uses: ./.github/actions/postgres
       - if: matrix.part != 'pdf' && steps.work.outputs.needed == 'true'
+        id: part
         run: pnpm check --part=${{ matrix.part }}${{ matrix.shard && format(' --shard={0}', matrix.shard) || '' }}
         env:
           AIRDESIGN_UNIT_TESTS: ${{ matrix.unitTests || needs.changes.outputs.unit-tests }}
@@ -112,16 +118,54 @@ jobs:
         with:
           path: ~/.cache/airdesign/spec-results
           key: spec-results-${{ hashFiles('specs/**') }}
-      - if: steps.work.outputs.needed == 'true' && matrix.part == 'pdf'
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
-      - if: steps.work.outputs.needed == 'true' && matrix.part == 'pdf'
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
+        id: pdf-build
         run: pnpm build:browser
-      - if: steps.work.outputs.needed == 'true' && matrix.part == 'pdf'
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
+        id: pdf
         run: pnpm check:pdf
         env:
           AIRDESIGN_WEB_BUILT: "1"
-      - if: steps.work.outputs.needed == 'true' && matrix.part == 'pdf'
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
+        id: pdf-parity
         run: pnpm check:pdf-parity --slice=${{ github.run_number }}/4
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'design'"
+        id: findings
+        continue-on-error: true
+        run: pnpm check --part=findings
+      - if: "!cancelled() && steps.work.outputs.mutation == 'true'"
+        id: mutation-faults
+        continue-on-error: true
+        name: Report planted faults on changed code
+        run: |
+          code=0
+          log=$(mktemp)
+          timeout --kill-after=30s 4m node tooling/vitest/check-mutation.mjs --changed-from HEAD^1 > "$log" 2>&1 || code=$?
+          cat "$log"
+          if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
+            echo "mutation stopped at its 4 minute limit with no total. It blocks nothing."
+          elif grep -q "Initial test run timed out" "$log"; then
+            echo "::warning title=mutation::the first run of the tests hit Stryker's time limit, so no fault was planted. It blocks nothing."
+          elif [ "$code" -ne 0 ]; then
+            echo "mutation crashed, exit $code. Its lines above say why."
+            exit "$code"
+          fi
+      - if: "!cancelled() && steps.work.outputs.mutation == 'true'"
+        id: mutation-guards
+        continue-on-error: true
+        name: Report new tests that pass without their change
+        run: node tooling/vitest/guards-on-base.mjs --base HEAD^1
+      - if: "!cancelled() && steps.work.outputs.needed == 'true'"
+        name: Report each part
+        env:
+          PART: ${{ matrix.part }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }}
+          CHECKED: ${{ steps.part.outcome }}
+          PDF: ${{ steps.pdf-build.outcome == 'failure' && 'failure' || steps.pdf.outcome == 'failure' && 'failure' || steps.pdf-parity.outcome }}
+          FINDINGS: ${{ steps.findings.outcome }}
+          MUTATION: ${{ (steps.mutation-faults.outcome == 'failure' || steps.mutation-guards.outcome == 'failure') && 'failure' || steps.mutation-guards.outcome }}
+        run: node tooling/ci/part-report.mjs
       - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'browser' || matrix.part == 'design')"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         continue-on-error: true
@@ -142,17 +186,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tooling/red-main/red-main.sh
-  design-findings:
-    needs: [changes, check]
-    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.changes.outputs.design != 'false' }}
-    uses: ./.github/workflows/design-findings.yml
   journeys:
     name: journeys
     needs: changes
-    if: ${{ !cancelled() && github.event_name != 'push' && needs.changes.outputs.journeys != 'false' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && (needs.changes.outputs.journeys != 'false' || needs.changes.outputs.self-host == 'true') }}
     uses: ./.github/workflows/journeys.yml
     with:
       journey-names: ${{ needs.changes.outputs.journey-names }}
+      journeys: ${{ needs.changes.outputs.journeys }}
+      self-host: ${{ needs.changes.outputs.self-host }}
   ci:
     name: ci
     needs: [check, changes, journeys]
@@ -175,7 +217,7 @@ jobs:
           echo "$RESULTS" | jq -e --arg event "$EVENT_NAME" '.changes.outputs as $said
             | (try ($said.check | fromjson) catch null) as $ran
             | .changes.result == "success" and ($ran | type) == "array"
-            and all("source", "scripts", "design", "browser", "pdf"; . as $p | $said[$p] == "false" or any($ran[]; .part == $p))
+            and all("source", "scripts", "design", "browser", "pdf"; . as $p | $said[$p] == "false" or any($ran[]; .part == $p or .also == $p))
             and all(to_entries[]; .value.result == "success" or .value.result == "skipped"
               and (.key == "check" and $ran == []
                 or .key == "journeys" and ($said.journeys == "false" or $event == "push")))' > /dev/null
@@ -203,40 +245,3 @@ jobs:
           if awk -v now="$minutes" -v limit="$limit" 'BEGIN { exit !(now > limit) }'; then
             echo "::warning title=ci-duration::ci-duration is $minutes and its limit is $limit."
           fi
-  mutation:
-    name: mutation
-    if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    continue-on-error: true
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        with:
-          node-version-file: .node-version
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: ./.github/actions/postgres
-      - uses: ./.github/actions/tla
-      - name: Report planted faults on changed code
-        run: |
-          code=0
-          log=$(mktemp)
-          timeout --kill-after=30s 30m node tooling/vitest/check-mutation.mjs --changed-from HEAD^1 > "$log" 2>&1 || code=$?
-          cat "$log"
-          if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
-            echo "mutation stopped at its 30 minute limit with no total. It blocks nothing."
-          elif grep -q "Initial test run timed out" "$log"; then
-            echo "::warning title=mutation::the first run of the tests hit Stryker's time limit, so no fault was planted. It blocks nothing."
-          elif [ "$code" -ne 0 ]; then
-            echo "mutation crashed, exit $code. Its lines above say why."
-            exit "$code"
-          fi
-      - name: Report new tests that pass without their change
-        if: ${{ !cancelled() }}
-        run: node tooling/vitest/guards-on-base.mjs --base HEAD^1

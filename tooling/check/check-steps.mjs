@@ -12,7 +12,7 @@ export { designScans }
 export const onCi = (env) => env.CI === "true" || env.CI === "1"
 export const designShardVariable = "AIRDESIGN_DESIGN_SHARD"
 export const unitShardVariable = "AIRDESIGN_UNIT_SHARD"
-export const statesPerDesignShard = 200
+export const statesPerDesignShard = 400
 export const designShardCount = (states) => Math.max(1, Math.ceil(states / statesPerDesignShard))
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")

@@ -31,11 +31,11 @@ const checkJobsFile = workflow.jobs.changes.steps.find((step) => step.id === "ma
 const designEntries = JSON.parse(fs.readFileSync(path.join(root, checkJobsFile), "utf8")).filter(
   (entry) => entry.part === "design",
 )
-same("a design shard is sized from the count of states", [1, 200, 201, 400, 401].map(designShardCount), [1, 1, 2, 2, 3])
+same("a design shard is sized from the count of states", [1, 400, 401, 800, 801].map(designShardCount), [1, 1, 2, 2, 3])
 same(
   `the design scans run in one check job per ${statesPerDesignShard} states, ${designShards} for ${stateCount} states`,
   designEntries.map((entry) => entry.shard),
-  Array.from({ length: designShards }, (_, index) => `${index + 1}/${designShards}`),
+  designShards === 1 ? [undefined] : Array.from({ length: designShards }, (_, index) => `${index + 1}/${designShards}`),
 )
 
 const browserStep = (shard) =>
@@ -47,7 +47,7 @@ const browserStep = (shard) =>
 same(
   "every design shard runs both design scans, each over its own share of the states and screens",
   designEntries.map((entry) => {
-    const [, , args, env] = browserStep(shardOf([`--shard=${entry.shard}`]))
+    const [, , args, env] = browserStep(entry.shard === undefined ? undefined : shardOf([`--shard=${entry.shard}`]))
     return [args, env?.[designShardVariable]]
   }),
   designEntries.map((entry) => [browserStep()[2], entry.shard]),
@@ -65,41 +65,17 @@ same(
   [true, true, "test-results/*.json", "browser-timings-${{ matrix.part }}-${{ strategy.job-index }}"],
 )
 
-const caller = workflow.jobs["design-findings"]
+const findings = steps.find((step) => step.run === "pnpm check --part=findings")
 same(
-  "design-findings waits for every design shard, on pull requests whose change reaches the design scans",
-  [caller?.needs, caller?.if, caller?.uses],
+  "the design job judges its own reports after its scans, even when a scan failed, and its judgment blocks nothing in ci",
   [
-    ["changes", "check"],
-    "${{ !cancelled() && github.event_name == 'pull_request' && needs.changes.outputs.design != 'false' }}",
-    "./.github/workflows/design-findings.yml",
+    steps.indexOf(findings) > steps.findIndex((step) => (step.run ?? "").startsWith("pnpm check --part=${{")),
+    findings?.if,
+    findings?.["continue-on-error"],
+    findings?.id,
   ],
+  [true, "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'design'", true, "findings"],
 )
-const called = parse(fs.readFileSync(path.join(root, ".github/workflows/design-findings.yml"), "utf8"))
-same("design-findings runs only when ci calls it", Object.keys(called.on), ["workflow_call"])
-const findingsSteps = called.jobs["design-findings"]?.steps ?? []
-const gathered = findingsSteps.find((step) => (step.uses ?? "").startsWith("actions/download-artifact"))
-same(
-  "design-findings gathers every design shard's reports into one folder, and a lost report fails its judgment, not the download",
-  [gathered?.with, gathered?.["continue-on-error"]],
-  [{ pattern: "browser-timings-design-*", path: "test-results", "merge-multiple": true }, true],
-)
-same(
-  "design-findings sets up what pnpm check needs, gathers the reports and then judges them",
-  findingsSteps.map((step) => (step.uses ?? step.run).split("@")[0]),
-  [
-    "actions/checkout",
-    "pnpm/action-setup",
-    "actions/setup-node",
-    "pnpm install --frozen-lockfile",
-    "actions/download-artifact",
-    "pnpm check --part=findings",
-  ],
-)
-same(
-  "ci does not wait for design-findings, which warns and blocks nothing",
-  workflow.jobs.ci.needs.includes("design-findings"),
-  false,
-)
+same("design-findings is a step of the design job, not a job of its own", "design-findings" in workflow.jobs, false)
 if (failures > 0) process.exit(1)
 console.log("design-shards: all assertions passed")

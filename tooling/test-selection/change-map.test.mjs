@@ -2,7 +2,8 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { changeMap, checkJobsFor, ciParts, decide, readChangeGraph } from "./change-map.mjs"
+import { changeMap, ciParts, decide, readChangeGraph } from "./change-map.mjs"
+import { checkJobsFor } from "./check-jobs.mjs"
 import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
@@ -51,11 +52,6 @@ const reading = {
 }
 const mapReading = (changed) => changeMap(changed, reading)
 
-same(
-  "the container files run only the source checks, since the self-host walk workflow owns them",
-  on(map(["self-host.Dockerfile", "compose.yaml", "self-host.Dockerfile.dockerignore"])),
-  ["source"],
-)
 same(
   "a file a script test reads runs the script tests though it is source only and nothing imports it",
   [on(map([".railway/railway.ts"])), on(mapReading([".railway/railway.ts"]))],
@@ -431,6 +427,7 @@ same(
     journeys: "false",
     pdf: "false",
     "model-check": "false",
+    "self-host": "false",
     "journey-names": "",
     "unit-tests": "[]",
     "model-specs": "[]",

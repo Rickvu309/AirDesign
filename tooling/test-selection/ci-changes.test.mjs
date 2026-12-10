@@ -87,9 +87,10 @@ const pullRequest = (files) => {
 }
 
 const partsOn = (said) => ciParts.filter((part) => said[part] === "true")
-const jobsOf = (said) => JSON.parse(said.check).map((job) => [job.part, job.shard ?? ""].join(" ").trim())
+const jobName = (job) => [job.part, job.also ? `and ${job.also}` : "", job.shard ?? ""].filter(Boolean).join(" ")
+const jobsOf = (said) => JSON.parse(said.check).map(jobName)
 const withoutSourceShards = (jobs) => jobs.filter((job) => !/^source \d/.test(job))
-const everyJob = withoutSourceShards(checkJobs.map((job) => [job.part, job.shard ?? ""].join(" ").trim()))
+const everyJob = withoutSourceShards(checkJobs.map(jobName))
 const unitShardBound = 900
 const sourceShardsFit = (said, name) => {
   const selected = unitTestsIn(said["unit-tests"] === "all" ? "all" : JSON.parse(said["unit-tests"]))
@@ -176,16 +177,7 @@ try {
     same(
       `${file} runs the full browser matrix`,
       jobsOf(shared).filter((job) => job.startsWith("browser")),
-      [
-        "browser 1/8",
-        "browser 2/8",
-        "browser 3/8",
-        "browser 4/8",
-        "browser 5/8",
-        "browser 6/8",
-        "browser 7/8",
-        "browser 8/8",
-      ],
+      ["browser 1/4", "browser 2/4", "browser 3/4", "browser 4/4"],
     )
     same(`${file} also reaches PDF`, shared.pdf, "true")
   }
@@ -303,9 +295,8 @@ same(
 )
 
 const gated = {
-  journeys: "${{ !cancelled() && github.event_name != 'push' && needs.changes.outputs.journeys != 'false' }}",
-  "design-findings":
-    "${{ !cancelled() && github.event_name == 'pull_request' && needs.changes.outputs.design != 'false' }}",
+  journeys:
+    "${{ !cancelled() && github.event_name != 'push' && (needs.changes.outputs.journeys != 'false' || needs.changes.outputs.self-host == 'true') }}",
 }
 for (const [job, condition] of Object.entries(gated)) {
   same(
@@ -363,11 +354,19 @@ same(
     ran(
       said(
         all,
-        checkJobs.filter(({ part }) => part !== "pdf"),
+        checkJobs.map(({ also, ...job }) => job),
       ),
     ),
   ),
   false,
+)
+same(
+  "ci passes PDF run in the scripts job, and PDF alone in a job of its own part",
+  [
+    passes(ran(said({ ...all, pdf: "true" }))),
+    passes(ran(said({ source: "true", pdf: "true" }, [{ part: "source" }, { part: "pdf" }]))),
+  ],
+  [true, true],
 )
 same(
   "ci fails skipped journeys that changes said must run",

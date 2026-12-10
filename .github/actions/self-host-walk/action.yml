@@ -1,0 +1,21 @@
+name: self-host-walk
+description: Builds the self-host image from this commit, starts it with Docker Compose and walks a person's first visit. Needs Playwright set up first.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: docker version --format 'docker {{.Server.Version}}' && docker compose version
+    - name: self-host walk
+      shell: bash
+      run: bash tests/self-host/walk.sh
+      env:
+        WALK_REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        WALK_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        WALK_EVIDENCE: ${{ runner.temp }}/self-host
+    - if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: self-host-walk
+        path: ${{ runner.temp }}/self-host
+        retention-days: 7
+        if-no-files-found: ignore
