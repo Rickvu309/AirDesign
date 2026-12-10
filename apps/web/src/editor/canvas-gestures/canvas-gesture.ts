@@ -5,6 +5,7 @@ import type { CropTarget } from "./crop-handles"
 import type { EndGrip } from "./line-end-drag"
 import type { Selection } from "../deck-session/index"
 import { geometryOf, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
+import type { Frame, Least } from "./transform-drag"
 import type { TransformGrip } from "./transform-math"
 import type { Turning } from "./turn-drag"
 
@@ -33,6 +34,8 @@ export type CanvasGesture =
       view: doom.Doom
       geometry: SlideGeometry
       moved: boolean
+      least?: Least
+      frame?: Frame
     }
   | {
       readonly kind: "end"

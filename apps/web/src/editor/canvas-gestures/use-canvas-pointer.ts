@@ -30,7 +30,7 @@ import {
 } from "../deck-session/index"
 import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
 import { rebase as rebaseGesture, type CanvasGesture, type Moving } from "./canvas-gesture"
-import { transformedBy } from "./transform-drag"
+import { heldBy } from "./transform-drag"
 import { endTurn, startTurn, turnTo } from "./turn-drag"
 import { gripOf, holdsPicture, inEditor } from "./pressed-target"
 import type { EditorClient } from "../deck-session/index"
@@ -164,11 +164,16 @@ export function useCanvasPointer(args: PointerArgs) {
 
   const lost = useLostPointer(args.stage, active, () => finish(false, null))
 
-  type Evaluated = Pick<Preview, "writes" | "guides" | "label"> & { readonly copies: doom.Copies | null }
+  type Evaluated = Pick<Preview, "writes" | "guides" | "label"> & {
+    readonly copies: doom.Copies | null
+    readonly landing?: readonly doom.Write[]
+    readonly settling?: boolean
+  }
 
   function evaluate(
     gesture: Extract<CanvasGesture, { kind: "move" | "transform" }>,
     event: PointerEvent | ReactPointerEvent,
+    draws = 1,
   ): Evaluated {
     const a = latest.current
     const at = toSlide(event)
@@ -192,7 +197,7 @@ export function useCanvasPointer(args: PointerArgs) {
         copies: gesture.copies,
       }
     }
-    const transformed = transformedBy({
+    const transformed = heldBy(gesture, draws, {
       view: gesture.view,
       geometry: gesture.geometry,
       ids: gesture.ids,
@@ -269,8 +274,9 @@ export function useCanvasPointer(args: PointerArgs) {
       if (gesture.kind === "move" && carry.show(gesture, event)) return
       const done = evaluate(gesture, event)
       if (gesture.kind === "move") copied(gesture, done.copies)
-      const { copies: _copies, ...preview } = done
+      const { copies: _copies, landing: _landing, settling, ...preview } = done
       a.setPreview(done.writes.length === 0 ? null : { ...preview, kind: gesture.kind })
+      if (settling && pending.current === null) schedule(event)
       return
     }
     if (gesture.kind === "draw") {
@@ -406,13 +412,13 @@ export function useCanvasPointer(args: PointerArgs) {
     }
     rebase(gesture)
     if (gesture.kind === "move" && carry.drop(gesture, last)) return
-    const done = evaluate(gesture, last)
+    const done = evaluate(gesture, last, 0)
     if (gesture.kind === "move") {
       copied(gesture, done.copies)
       if (!a.client.push(done.writes).ok && done.copies !== null) a.onSelection(gesture.selected)
       return
     }
-    a.client.push(done.writes)
+    a.client.push(done.landing ?? done.writes)
   }
 
   return {

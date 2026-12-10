@@ -42,22 +42,25 @@ function nearest(asked: Box, target: Box, fits: (box: Box) => boolean): Box {
   return at(high)
 }
 
-function nearestFit(
-  origin: doom.Props["origin"],
-  deck: doom.DeckLook,
-  asked: Box,
-  was: Box,
-  roomOf: (box: Box) => Room,
-  least: Room,
-  held: doom.Props["sizing"] | undefined,
-): Box | undefined {
-  const fits = (box: Box) =>
-    box.w >= (least.w ?? 0) && box.h >= (least.h ?? 0) && faultAt(origin, deck, roomOf(box), held) === undefined
+function nearestFit(asked: Box, was: Box, fits: (box: Box) => boolean): Box | undefined {
   if (fits(asked) || !fits(was)) return asked
   const h = Math.max(was.h, asked.h)
   const taller = { ...asked, y: asked.y === was.y ? asked.y : asked.y + asked.h - h, h }
   const found = taller.h > asked.h && fits(taller) ? nearest(asked, taller, fits) : nearest(asked, was, fits)
   return found.w === was.w && found.h === was.h ? undefined : found
+}
+
+function fitTest(fold: doom.Doom, id: doom.NodeId, sizing: doom.Props["sizing"] | undefined) {
+  const node = fold.nodes.get(id)
+  const [origin, was] = [doom.propOf(node, "origin"), doom.propOf(node, "box")]
+  if (origin === undefined || was === undefined) return undefined
+  const byWidth = sizing?.h === "hug" && !heightOf(origin)
+  const roomOf = (box: Box): Room => (byWidth ? { w: box.w } : { w: box.w, h: box.h })
+  const least = byWidth ? { w: sizing?.minW ?? 0 } : { w: sizing?.minW ?? 0, h: sizing?.minH ?? 0 }
+  const [deck, held] = [doom.deckOf(fold), byWidth ? undefined : sizing]
+  const fits = (box: Box) =>
+    box.w >= (least.w ?? 0) && box.h >= (least.h ?? 0) && faultAt(origin, deck, roomOf(box), held) === undefined
+  return { was, fits }
 }
 
 export function fitAt(
@@ -66,13 +69,62 @@ export function fitAt(
   asked: Box,
   sizing: doom.Props["sizing"] | undefined = doom.propOf(fold.nodes.get(id), "sizing"),
 ): Box | undefined {
-  const node = fold.nodes.get(id)
-  const [origin, was] = [doom.propOf(node, "origin"), doom.propOf(node, "box")]
-  if (origin === undefined || was === undefined) return asked
-  const byWidth = sizing?.h === "hug" && !heightOf(origin)
-  const roomOf = (box: Box): Room => (byWidth ? { w: box.w } : { w: box.w, h: box.h })
-  const least = byWidth ? { w: sizing?.minW ?? 0 } : { w: sizing?.minW ?? 0, h: sizing?.minH ?? 0 }
-  return nearestFit(origin, doom.deckOf(fold), asked, was, roomOf, least, byWidth ? undefined : sizing)
+  const test = fitTest(fold, id, sizing)
+  return test === undefined ? asked : nearestFit(asked, test.was, test.fits)
+}
+
+type Size = { readonly w: number; readonly h: number }
+
+export type Draws = { left: number }
+
+export function leastFit(
+  fold: doom.Doom,
+  id: doom.NodeId,
+  sides: { readonly w: boolean; readonly h: boolean },
+): ((asked: Size, draws?: Draws) => Size & { readonly settled: boolean }) | undefined {
+  const sizing: doom.Props["sizing"] = doom.propOf(fold.nodes.get(id), "sizing") ?? { w: "fixed", h: "fixed" }
+  const held: doom.Props["sizing"] = { ...sizing, w: sides.w ? "fixed" : sizing.w, h: sides.h ? "fixed" : sizing.h }
+  const test = fitTest(fold, id, held)
+  if (test === undefined) return undefined
+  const { was } = test
+  const fitting: Size[] = []
+  const failing: Size[] = []
+  let roomy: boolean | undefined
+  return (asked, draws = { left: Infinity }) => {
+    let settled = true
+    const fits = (w: number, h: number): boolean | undefined => {
+      if (fitting.some((each) => w >= each.w && h >= each.h)) return true
+      if (failing.some((each) => w <= each.w && h <= each.h)) return false
+      if (draws.left <= 0) {
+        settled = false
+        return undefined
+      }
+      draws.left -= 1
+      const fit = test.fits({ ...was, w, h })
+      ;(fit ? fitting : failing).push({ w, h })
+      return fit
+    }
+    const least = (asked: number, at: (v: number) => boolean | undefined, most: number) => {
+      if (asked >= most) return asked
+      let [low, high] = [0, most]
+      while (high - low > 1 && high > asked) {
+        const mid = Math.floor((low + high) / 2)
+        const fit = at(mid)
+        if (fit === undefined) return high
+        if (fit) high = mid
+        else low = mid
+      }
+      return Math.max(asked, high)
+    }
+    roomy ??= fits(was.w, was.h)
+    if (roomy === false) return { ...asked, settled }
+    const start = { w: sides.w ? Math.max(asked.w, was.w) : asked.w, h: sides.h ? Math.max(asked.h, was.h) : asked.h }
+    if (roomy === undefined) return { ...start, settled: false }
+    const tall = Math.max(was.h, asked.h)
+    const w = sides.w ? least(asked.w, (at) => fits(at, tall), was.w) : asked.w
+    const h = sides.h ? least(asked.h, (at) => fits(w, at), Math.max(was.h, asked.h)) : asked.h
+    return { w, h, settled }
+  }
 }
 
 export const refitBlocks: doom.Refit = (before, writes, after) => {
