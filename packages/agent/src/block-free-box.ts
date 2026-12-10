@@ -1,5 +1,13 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, placementRules, roomOfLayer, spareHeld, variablesOf } from "@airdesign/taste"
+import {
+  block,
+  blockOf,
+  BlockPropertyError,
+  placementRules,
+  roomOfLayer,
+  spareHeld,
+  variablesOf,
+} from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -79,12 +87,27 @@ export function underTitle(view: doom.Doom, parent: doom.NodeId, spot: Required<
   })
 }
 
+function anchoredHeight(view: doom.Doom, origin: doom.Props["origin"], w: number, reach: number) {
+  try {
+    const drawn = block(origin.block, origin.props, { ...doom.deckOf(view), room: { w, h: reach }, top: true })
+    const shaped = drawn.props as Partial<doom.Props>
+    return shaped.sizing?.h === "fixed" && shaped.box !== undefined && shaped.box.h < reach ? shaped.box.h : reach
+  } catch (error) {
+    if (error instanceof doom.TreeRefused || error instanceof BlockPropertyError) return undefined
+    throw error
+  }
+}
+
 export function redrawRoom(view: doom.Doom, node: doom.Node) {
   const box = doom.propOf(node, "box")
+  const origin = doom.propOf(node, "origin")
   const parent = doom.parentOf(node)?.id
   const kept = { room: roomOfLayer(node), top: false }
-  if (box === undefined || parent === undefined || doom.propOf(node, "hand")?.["box.h"] === true) return kept
+  if (box === undefined || origin === undefined || parent === undefined) return kept
+  if (doom.propOf(node, "hand")?.["box.h"] === true) return kept
   if (view.nodes.get(parent)?.type !== "slide" || !underTitle(view, parent, box)) return kept
   const reach = freeBelow(view, parent, box)
-  return reach === undefined ? kept : { room: { w: box.w, h: reach }, top: true }
+  if (reach === undefined) return kept
+  const anchored = anchoredHeight(view, origin, box.w, reach)
+  return anchored === undefined || Math.abs(anchored - box.h) > 1 ? kept : { room: { w: box.w, h: reach }, top: true }
 }
