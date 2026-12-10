@@ -14,8 +14,6 @@ export function weekStart(now: number): number {
   return Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() - back)
 }
 
-export const nextMonday = (now: number): number => weekStart(now) + weekLength
-
 export function weekUsage(ledger: Pick<Stored, "spent" | "monday">, cap: number = allowance): WeekUsage {
   return {
     used: ledger.spent / nano,

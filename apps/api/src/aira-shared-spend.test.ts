@@ -112,15 +112,11 @@ it("keeps two plus addresses at another domain as two allowances", async () => {
   expect((await turn(await signIn(`${box}+two@example.com`))).status).toBe(200)
 })
 
-it("refuses every account once the week's shared spend reaches the server's ceiling, before calling the model", async () => {
+it("tells every account its week is spent once the shared spend reaches the server's ceiling, before calling the model", async () => {
   const account = await signIn(`aira${randomBytes(6).toString("hex")}@example.com`)
   const calls = replay.calls.length
   const refused = await turn(account, bases.ceiled)
-  expect(refused.status).toBe(429)
-  expect(refused.json).toMatchObject({
-    ok: false,
-    refusal: "rate",
-    text: expect.stringContaining("AIRA_WEEKLY_CEILING"),
-  })
+  expect(refused.status).toBe(402)
+  expect(refused.json).toMatchObject({ ok: false, refusal: "allowance", usage: { used: allowance / nano } })
   expect(replay.calls.length).toBe(calls)
 })
