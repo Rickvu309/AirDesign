@@ -144,6 +144,23 @@ try {
     `every source shard fits in ${unitShardBound} estimated seconds: ${loads}`,
   )
 
+  same("a taste source file runs House and one old style", taste.styles, "")
+  for (const file of [
+    "packages/taste/files/procedures/choose-style/styles/midnight.json",
+    "packages/taste/files/procedures/choose-style/styles/technical.json",
+    "packages/taste/src/variables/styles.ts",
+    "packages/taste/files/variables/by-part/region.json",
+    "packages/doom/src/model/theme.ts",
+    "packages/taste/src/restyled-blocks.ts",
+    "packages/taste/src/saved-decks/saved-decks.ts",
+    "packages/agent/src/operations/variables.ts",
+  ])
+    same(
+      `${file} runs every style on its pull request, as 2800 needed for its region strokes`,
+      pullRequest([file]).styles,
+      "all",
+    )
+
   const small = pullRequest(["packages/oauth/src/index.test.ts"])
   same(
     "a small selection runs its unit tests in one source job",
@@ -235,6 +252,7 @@ try {
     everyPartAndJob(step("push"), "push"),
     [ciParts, everyJob],
   )
+  same("a push run on main sweeps every style", step("push").styles, "all")
 
   git(repo, "checkout", "-q", "--orphan", "lonely")
   git(repo, "commit", "-q", "--allow-empty", "-m", "no parent")
@@ -249,13 +267,14 @@ same("the changes job uses the one action", mapStep.uses, "./.github/actions/ci-
 same(
   "the changes job hands out each part, the specs to model check, the journey names, the unit test folders, the check jobs and whether a queue run passed",
   Object.keys(changes.outputs),
-  [...ciParts, "model-specs", "journey-names", "unit-tests", "check"],
+  [...ciParts, "model-specs", "journey-names", "unit-tests", "styles", "check"],
 )
 same("the action exposes the same outputs", Object.keys(action.outputs), [
   ...ciParts,
   "model-specs",
   "journey-names",
   "unit-tests",
+  "styles",
   "check",
 ])
 same("the workflow keeps no second copy of a path list", JSON.stringify(workflow).includes("git diff --quiet"), false)
@@ -283,6 +302,7 @@ same("the source part runs the unit test folders and model check that changes ch
   AIRDESIGN_MODEL_CHECK: "${{ needs.changes.outputs.model-check }}",
   AIRDESIGN_MODEL_SPECS: "${{ needs.changes.outputs.model-specs }}",
   AIRDESIGN_BROWSER_SPECS: "${{ toJSON(matrix.browserSpecs) }}",
+  AIRDESIGN_STYLES: "${{ needs.changes.outputs.styles }}",
 })
 
 const saveSpecCache = check.steps.find(

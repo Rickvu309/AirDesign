@@ -7,6 +7,7 @@ import { readersOf, testReads } from "../gate/test-reads.mjs"
 import { readSpecSeconds } from "../timings/spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
 import { checkJobsFor } from "./check-jobs.mjs"
+import { styleLine, stylesFor } from "./style-sweep.mjs"
 import { worktreeFiles } from "../shared/git-files.mjs"
 import { ownerOf, readPackages, shipped } from "./workspace-packages.mjs"
 
@@ -150,7 +151,12 @@ const runEverything = (because, readers = []) => ({
   modelSpecs: "all",
 })
 
-export const changeMap = (changed, graph, { full = false } = {}) => {
+export const changeMap = (changed, graph, { full = false } = {}) => ({
+  ...partsMap(changed, graph, { full }),
+  ...stylesFor(changed, { full }),
+})
+
+const partsMap = (changed, graph, { full }) => {
   if (full) return runEverything("--full runs every part")
   if (changed === null) return runEverything("the diff could not be read")
   const readers = [
@@ -419,6 +425,7 @@ export const githubOutput = (result, jobs, root) => [
   `journey-names=${result.journeyNames === "all" || result.journeyNames.length === 0 ? "" : JSON.stringify(result.journeyNames)}`,
   `unit-tests=${result.unitTests === "all" ? "all" : JSON.stringify(result.unitTests)}`,
   `model-specs=${result.modelSpecs === "all" ? "all" : JSON.stringify(result.modelSpecs)}`,
+  `styles=${result.styles ?? ""}`,
   `check=${JSON.stringify(checkJobsFor(result, jobs, root))}`,
 ]
 
@@ -456,9 +463,9 @@ export const decide = (argv, root) => {
       full: argv.includes("--full"),
     })
   } catch (error) {
-    result = runEverything(`the map failed: ${error.message}`)
+    result = { ...runEverything(`the map failed: ${error.message}`), ...stylesFor(null) }
   }
-  return { lines: githubOutput(result, jobs, root), said: decisionLines(result) }
+  return { lines: githubOutput(result, jobs, root), said: [...decisionLines(result), styleLine(result)] }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

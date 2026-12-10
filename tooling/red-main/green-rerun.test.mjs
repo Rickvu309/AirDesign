@@ -3,7 +3,7 @@ import os from "node:os"
 import path from "node:path"
 import { failedTests } from "../shared/failed-tests.mjs"
 import { drillGreenRerun } from "./green-rerun-drill.mjs"
-import { fileAddedBetween, greenRerun, rerunCommand, rerunResult } from "./green-rerun.mjs"
+import { fileAddedBetween, greenRerun, rerunCommand, rerunLine, rerunResult } from "./green-rerun.mjs"
 import { replayVariable } from "../shared/property-seed.mjs"
 import { logs, root, same } from "./red-main-replay.mjs"
 
@@ -23,8 +23,19 @@ same("a unit test reruns alone in Vitest with the printed seed and path", rerunC
     "-t",
     "puts every bound end on its site, whatever the shapes' places, turns, flips and presets",
   ],
-  env: { [replayVariable]: JSON.stringify(replay) },
+  env: { AIRDESIGN_STYLES: "all", [replayVariable]: JSON.stringify(replay) },
 })
+same(
+  "a style-matrix test fails on main's full sweep, so its rerun at green sweeps every style, keeps Vitest's \" > \" between describe and test, and its line pastes into a shell",
+  rerunLine(
+    rerunCommand({
+      file: "packages/agent/src/block-sizes/prove-wide-3.test.ts",
+      name: "technical / wide > draws gantt (defaults)",
+      error: "",
+    }),
+  ),
+  "AIRDESIGN_STYLES=all node node_modules/vitest/vitest.mjs run packages/agent/src/block-sizes/prove-wide-3.test.ts -t 'technical / wide > draws gantt \\(defaults\\)'",
+)
 same("a browser test reruns alone through the browser build, one worker", rerunCommand(notice).args, [
   "test:browser",
   "tests/browser/notice-motion.spec.ts",

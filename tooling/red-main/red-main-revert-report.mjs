@@ -2,6 +2,7 @@ import { beforeAfterSection, hasBeforeAfter, noVisibleChange, seen } from "../ba
 import { plainLog } from "../shared/failed-tests.mjs"
 import { failureExcerpt } from "../fresh-run/race-issue.mjs"
 import { titleFaults } from "../shared/title.mjs"
+import { rerunCommand, rerunLine } from "./green-rerun.mjs"
 
 const runnerPath = /\/home\/runner\/work\/[^/\s]+\/[^/\s]+\//g
 const excerptLimit = 2
@@ -54,6 +55,12 @@ const beforeAfter = ({ repository, named, culprit, changedFiles }) => {
 
 const testLabel = (test) => `${test.file}${test.line === undefined ? "" : `:${test.line}`} › ${test.name}`
 
+export const rerunHint = (decision) => {
+  const judgment = decision?.judgment
+  const first = judgment?.tests.find((each) => each.verdict === judgment.verdict)
+  return first === undefined ? "" : ` Rerun the first failure alone: \`${rerunLine(rerunCommand(first.test))}\``
+}
+
 export const testExcerpt = (log, test) => beforeAttachment(failureExcerpt(log, test)).replace(runnerPath, "")
 
 export const revertPull = ({
@@ -104,6 +111,7 @@ export const revertPull = ({
         "",
         ...whys.map((why) => `- ${why}`),
         "",
+        ...(rerunHint(decision) === "" ? [] : [rerunHint(decision).trim(), ""]),
         ...excerpts,
       ]
   const body = [
