@@ -24,6 +24,7 @@ export default async function drive(kit) {
   await page.getByLabel("Email").fill(email)
   await page.getByRole("button", { name: "Continue with email" }).click()
   await expect(page).toHaveURL(`${origin}/sign-in/check`)
+  await expect(page.locator("[data-code-box][data-active]")).toHaveCount(1)
   const { code } = await mailParts(email)
   await page.getByLabel("Or enter the 6-digit code").fill(code)
   await expect(page).toHaveURL(`${origin}/`)
