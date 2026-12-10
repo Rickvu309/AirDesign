@@ -181,7 +181,7 @@ export function headlineProblems(
   if (panels.length > 0) return panelProblems(claims, said, panels)
   const claim = claimOf(claims)
   if (claim === undefined || shownLarge(claims, said) || !isExhibit(content, said)) return []
-  return placed(slide, claim, content, shape, look)
+  return placed(fold, slide, claim, content, shape, look)
 }
 
 const widths = new WeakMap<Theme, WeakMap<object, Map<string, number | undefined>>>()
@@ -200,6 +200,7 @@ function heldWidth(
 }
 
 function placed(
+  fold: Doom,
   slide: NodeId,
   claim: Figure,
   content: readonly Item[],
@@ -226,8 +227,11 @@ function placed(
   const blocks = content.filter(({ origin }) => origin !== undefined)
   if (blocks.length > 1) return []
   const chart = blocks[0]
-  const w = chart?.origin === undefined ? split : heldWidth(chart.origin, look, { w: split, h }, widest)
-  if (w === undefined) return []
+  const sizing = chart === undefined ? undefined : propOf(fold.nodes.get(chart.id as NodeId), "sizing")
+  if ((sizing?.minW ?? 0) > widest || (sizing?.minH ?? 0) > h) return []
+  const needed = chart?.origin === undefined ? split : heldWidth(chart.origin, look, { w: split, h }, widest)
+  if (needed === undefined) return []
+  const w = Math.max(needed, sizing?.minW ?? 0)
   const box = whole({ x: side, y: top, w, h })
   const panel = whole({ x: side + w + gap, y: top, w: bodyW - w - gap, h })
   const fits = held.x >= side - 1 && held.x + held.w <= side + w + 1

@@ -18,6 +18,9 @@ describe("a title's figures are digits with a unit, or the fraction and multiple
     ["Nearly half of knowledge workers now work remotely three or more days a week", ["Nearly half"]],
     ["The cost of solar power has fallen by nine tenths in a decade", ["nine tenths"]],
     ["Automated warehouses ship 2x the orders per worker", ["2x"]],
+    ["Services now make up 45% of revenue, up from 28% in 2020", ["45%"]],
+    ["Gross margin rose 3 percentage points to 21%", ["3 percentage points", "21%"]],
+    ["Revenue grew 12% from 2020 to 2025", ["12%"]],
   ])("%s", (title, figures) => {
     expect(said(title)).toEqual(figures)
   })
@@ -30,6 +33,12 @@ describe("a title's figures are digits with a unit, or the fraction and multiple
     "Freight costs took three points of margin this year",
     "The buyout category has averaged growth for two decades",
     "Our top 10 accounts renewed in Q3 2024",
+    "Prices rose 10 to 12% in 2025",
+    "Prices rose 10-12% in 2025",
+    "The market is worth $10B to $12B",
+    "A 2 x 2 matrix sorts the risks",
+    "Revenue of 1 200 000 EUR",
+    "Doanh thu đạt 1.200,5 tỷ đồng",
   ])("finds no figure in %s", (title) => {
     expect(said(title)).toEqual([])
   })
@@ -51,5 +60,14 @@ describe("the claim a panel shows is the first figure in digits, else the first 
     expect(sameFigure(half!, panel!)).toBe(true)
     expect(sameFigure(figuresIn("90%")[0]!, figuresIn("89%")[0]!)).toBe(false)
     expect(sameFigure(figuresIn("$1.2B")[0]!, figuresIn("$1,200M")[0]!)).toBe(true)
+  })
+})
+
+describe("reading a figure takes time in step with the title's length", () => {
+  it.each(["half ", "nearly half ", "two thirds ", "two times ", "1%", "1 ", "1-"])("%j", (unit) => {
+    const hostile = unit.repeat(Math.ceil(65_536 / unit.length))
+    const started = performance.now()
+    figuresIn(hostile, true)
+    expect(performance.now() - started).toBeLessThan(1_000)
   })
 })
