@@ -284,6 +284,6 @@ export const scenarios = [
       ["b", "redoRun"],
       ["b", "online"],
     ],
-    expect: [{ shown: "run-0" }],
+    expect: [{ shown: "run-0", onHead: true }],
   },
 ]
