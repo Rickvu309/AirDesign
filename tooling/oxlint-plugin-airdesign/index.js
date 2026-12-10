@@ -9,6 +9,7 @@ import noHiddenInput from "./rules/no-hidden-input.js"
 import noHttpOutsideServer from "./rules/no-http-outside-server.js"
 import noLimitInCopy from "./rules/no-limit-in-copy.js"
 import noRaw from "./rules/no-raw.js"
+import noRegexpFromData from "./rules/no-regexp-from-data.js"
 import noTestingImport from "./rules/no-testing-import.js"
 import noRouteLiteral from "./rules/no-route-literal.js"
 import noStampLiteral from "./rules/no-stamp-literal.js"
@@ -28,6 +29,7 @@ const plugin = {
     "no-http-outside-server": noHttpOutsideServer,
     "no-limit-in-copy": noLimitInCopy,
     "no-raw": noRaw,
+    "no-regexp-from-data": noRegexpFromData,
     "no-testing-import": noTestingImport,
     "no-route-literal": noRouteLiteral,
     "no-stamp-literal": noStampLiteral,

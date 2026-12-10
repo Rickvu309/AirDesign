@@ -83,12 +83,41 @@ export function labelRenamed(base: unknown, next: unknown): readonly Rename[] {
   return [...names].flatMap(([was, wanted]) => (wanted.size === 1 ? [[was, [...wanted][0]!] as const] : []))
 }
 
+const wordChar = /^[\p{L}\p{N}]$/u
+
+const pointBefore = (text: string, at: number) => {
+  const low = text.charCodeAt(at - 1)
+  const pair =
+    low >= 0xdc00 && low <= 0xdfff && at >= 2 && text.charCodeAt(at - 2) >= 0xd800 && text.charCodeAt(at - 2) <= 0xdbff
+  return text.slice(pair ? at - 2 : at - 1, at)
+}
+
+const pointAt = (text: string, at: number) => String.fromCodePoint(text.codePointAt(at)!)
+
+const wordBefore = (text: string, at: number) => at > 0 && wordChar.test(pointBefore(text, at))
+
+const wordAt = (text: string, at: number) => at < text.length && wordChar.test(pointAt(text, at))
+
 export function renamedBy(renames: readonly Rename[]): (name: string) => string {
   if (renames.length === 0) return (name) => name
   const pairs = new Map(renames)
-  const labels = [...pairs.keys()]
-    .sort((a, b) => b.length - a.length)
-    .map((label) => label.replace(/[.+?^${}()|[\]\\*]/g, "\\$&"))
-  const words = new RegExp(`(?<![\\p{L}\\p{N}])(?:${labels.join("|")})(?![\\p{L}\\p{N}])`, "gu")
-  return (name) => name.replace(words, (label) => pairs.get(label) ?? label)
+  const labels = [...pairs.keys()].filter((label) => label !== "").sort((a, b) => b.length - a.length)
+  return (name) => {
+    let out = ""
+    let at = 0
+    while (at < name.length) {
+      const label = wordBefore(name, at)
+        ? undefined
+        : labels.find((each) => name.startsWith(each, at) && !wordAt(name, at + each.length))
+      if (label !== undefined) {
+        out += pairs.get(label)!
+        at += label.length
+        continue
+      }
+      const point = pointAt(name, at)
+      out += point
+      at += point.length
+    }
+    return out
+  }
 }

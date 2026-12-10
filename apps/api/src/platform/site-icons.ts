@@ -26,8 +26,15 @@ export type SiteIcons =
   | { readonly ok: true; readonly icon: FoundIcon }
   | { readonly ok: false; readonly miss: "none" | "small" }
 
-const attribute = (tag: string, name: string) =>
-  new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i")
+const attributes = {
+  rel: /\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
+  href: /\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
+  type: /\stype\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
+  sizes: /\ssizes\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
+} as const
+
+const attribute = (tag: string, name: keyof typeof attributes) =>
+  attributes[name]
     .exec(tag)
     ?.slice(1)
     .find((value) => value !== undefined)
