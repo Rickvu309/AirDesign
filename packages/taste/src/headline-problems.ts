@@ -223,16 +223,17 @@ function placed(
   const held = unionOf(content.map(({ rect }) => rect))
   if (held === null) return []
   const blocks = content.filter(({ origin }) => origin !== undefined)
-  const chart = blocks.toSorted((a, b) => b.rect.w * b.rect.h - a.rect.w * a.rect.h)[0]
+  if (blocks.length > 1) return []
+  const chart = blocks[0]
   const w = chart?.origin === undefined ? split : heldWidth(chart.origin, look, { w: split, h }, widest)
   if (w === undefined) return []
   const box = whole({ x: side, y: top, w, h })
   const panel = whole({ x: side + w + gap, y: top, w: bodyW - w - gap, h })
   const fits = held.x >= side - 1 && held.x + held.w <= side + w + 1
   const fix =
-    blocks.length === 1 && chart !== undefined
+    chart !== undefined
       ? ({ kind: "box", exhibit: chart.id as NodeId, box, others: content.length - 1 } as const)
-      : fits && blocks.length === 0
+      : fits
         ? ({ kind: "put" } as const)
         : ({ kind: "fit", from: whole(held), box } as const)
   return [{ code: "title-number", node: slide, figure: claim.said, value, panel, fix }]
