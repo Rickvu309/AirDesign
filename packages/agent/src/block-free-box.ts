@@ -1,10 +1,10 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, placementRules, spareHeld, variablesOf } from "@airdesign/taste"
+import { blockOf, placementRules, roomOfLayer, spareHeld, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w?: number; readonly h?: number }
-type Placed = { readonly box: Box; readonly free?: number }
+type Placed = { readonly box: Box; readonly free?: number; readonly top?: boolean }
 
 function wholeSlide(view: doom.Doom, parent: doom.NodeId, name: string): Placed | Answer {
   const empty = view.nodes.get(parent)?.type === "slide" && doom.childrenOf(view, parent).length === 0
@@ -39,9 +39,11 @@ export function blockFreeBox(
       note: `${name} needs a free area at least ${String(least.w)} px wide${least.h === undefined ? "" : ` and ${String(least.h)} px tall`}, and this slide has ${area === undefined ? "none" : `${String(area.w)} by ${String(area.h)} px`}. Make room or give a box.`,
     })
   const wide = (box?.w ?? 0) > area.w
+  const above = underLayer(view, parent, { x: area.x, y: area.y, w: area.w })
   return {
     box: { x: area.x, y: area.y, ...(wide ? { w: area.w } : {}), h: area.h },
     ...(sizing?.h === "hug" ? { free: area.h } : {}),
+    ...(above ? { top: true } : {}),
   }
 }
 
@@ -67,4 +69,21 @@ export function spareBack(view: doom.Doom, parent: doom.NodeId, spot: Required<O
   const { theme, size, values } = doom.deckOf(view)
   const gap = doom.numberVariable(variablesOf(theme, size, values), "gap.group")
   return { target: spare.target, h: Math.max(spare.h, Math.floor(spot.y - gap - spare.y)) }
+}
+
+export function underLayer(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): boolean {
+  return doom.childrenOf(view, parent).some((node) => {
+    const held = doom.propOf(node, "box")
+    return held !== undefined && held.y + held.h <= spot.y + 1 && held.x < spot.x + spot.w && spot.x < held.x + held.w
+  })
+}
+
+export function redrawRoom(view: doom.Doom, node: doom.Node) {
+  const box = doom.propOf(node, "box")
+  const parent = doom.parentOf(node)?.id
+  const kept = { room: roomOfLayer(node), top: false }
+  if (box === undefined || parent === undefined || doom.propOf(node, "hand")?.["box.h"] === true) return kept
+  if (view.nodes.get(parent)?.type !== "slide" || !underLayer(view, parent, box)) return kept
+  const reach = freeBelow(view, parent, box)
+  return reach === undefined ? kept : { room: { w: box.w, h: reach }, top: true }
 }

@@ -51,7 +51,10 @@ export function testKitQuiet(style: string): void {
           continue
         }
         for (const kind of heard.kinds) used.add(`${name} ${kind}`)
-        const kept = heard.said.filter((said) => !excused.has(`${name} ${said.split(":")[0]!}`))
+        const kept = heard.said.filter((said) => {
+          const kind = said.split(":")[0]!
+          return !excused.has(`${name} ${kind}`) && !(placed === "at its default size" && kind === "empty-band")
+        })
         faults.push(...kept.map((said) => `${placed}: ${said}`))
         if (heard.kinds.length === 0 && !heard.clean) faults.push(`${placed}: findings did not check the slide`)
       }

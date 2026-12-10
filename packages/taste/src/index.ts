@@ -1,5 +1,15 @@
 export { BlockPropertyError } from "./tree/index.js"
-export { block, blockOf, blocks, picturesOf, propsAt, rebuildOf, roomOfLayer, sketchAt } from "./catalog/index.js"
+export {
+  block,
+  blockOf,
+  blocks,
+  picturesOf,
+  propsAt,
+  rebuildOf,
+  roomOfLayer,
+  sketchAt,
+  spareAt,
+} from "./catalog/index.js"
 export { spareHeld } from "./catalog/spare-held.js"
 export type { Sketch } from "./families/kit/index.js"
 export { slideLineProblems as lineProblems } from "./catalog/slide-line-problems.js"

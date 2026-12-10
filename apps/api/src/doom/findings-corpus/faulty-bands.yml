@@ -69,3 +69,27 @@
     const rows = [["Market", "2024", "2025"], ["France", "12", "14"], ["Spain", "9", "11"], ["Italy", "7", "10"]]
     rows.forEach((row, r) => row.forEach((cell, c) => text(s, "body", cell, { x: left + c * 560, y: 280 + r * 170, w: 560, h: 170 }, { size: 20, alignV: "center" })))
     source(s)
+- name: a stat strip placed with no box, at the top of the body over an empty lower half
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "A batch takes 18 hours and yields about 9,600 cans")
+    insert({ kind: "block", block: "stat-strip", parent: s, figures: [{ figure: "18 h", label: "End to end, for one batch" }, { figure: "2,400 L", label: "Liquid per batch" }, { figure: "92%", label: "Yield" }] })
+    source(s)
+- name: a flowchart given the whole body that draws in its top part
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "A new store opens only after the site passes two checks")
+    block(s, "flowchart", {}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a six-step process flow placed with no box, which grows only part of the way down
+  finds:
+    - empty-band
+  script: |
+    const s = slide()
+    title(s, "Six stages turn green beans into sealed cans")
+    insert({ kind: "block", block: "process-flow", parent: s, steps: [{ name: "Roast and cool", how: "14 min at 220 C, then cooled" }, { name: "Grind", how: "Coarse, 1,000 microns" }, { name: "Extract", how: "Cold water at 4 C, 16 hours" }, { name: "Filter", how: "200 micron mesh, then 5 micron cartridge" }, { name: "Dilute and fill", how: "1:1 with filtered water, nitrogen flush, 120 cans a minute" }, { name: "Seal and date-code", how: "Seam check, then date code" }], focus: "Extract" })
+    source(s)

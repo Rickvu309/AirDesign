@@ -51,6 +51,7 @@ export type ShapeRules = {
   readonly gapSlack: number
   readonly sourceSlack: number
   readonly sparseBlocks: readonly string[]
+  readonly spare?: (node: NodeId, box: Rect) => number
 }
 
 const fewLines = 2
@@ -177,7 +178,8 @@ function itemsOf(content: readonly Placed[], made: (id: NodeId | undefined) => s
     return {
       id,
       block,
-      rects: block ? [members[0]!.root] : members.map((each) => inkOf(each)!),
+      rects: block ? [union(members.map((each) => inkOf(each)!))!] : members.map((each) => inkOf(each)!),
+      ...(block ? { frame: members[0]!.root } : {}),
       marks: members.filter(({ painted, lines }) => painted && lines.length === 0).length,
     }
   })
@@ -264,7 +266,8 @@ export function slideShape(doom: Doom, slide: NodeId, layers: readonly Resolved[
   const top = Math.max(rules.bodyTop * h, title?.bottom ?? 0)
   const room = { body: { x: 0, y: top, w, h: floor - top }, band: rules.emptyBand * h, slack: rules.gapSlack * h }
   const items = body === null || title === null || !body.fills ? null : itemsOf(content, made)
-  const band = items === null ? null : emptyBand(slide, items, room)
+  const spare = rules.spare === undefined ? {} : { spare: rules.spare }
+  const band = items === null ? null : emptyBand(slide, items, { ...room, ...spare })
   return { slide, height: h, title, body, source, floor, squeeze, band, items, room }
 }
 

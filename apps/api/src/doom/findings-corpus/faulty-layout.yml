@@ -93,6 +93,7 @@
 - name: a hidden table cell that a data change drops
   finds:
     - block-edits-dropped
+    - empty-band
   script: |
     const s = slide()
     title(s, "Freight costs took three points of margin")

@@ -245,6 +245,20 @@ function held(tree: TreeNode, h: number, top: number): TreeNode {
   }
 }
 
+function fillPlan(tree: TreeNode, room: Room, sort: FillSort, stops: Stops, deck: Deck, known?: Resolved) {
+  const { sizing, layout } = propsOf(tree)
+  if (sort === "keep" || room.h === undefined || layout === undefined) return undefined
+  if (layout.mode === "none" || layout.mode === "plot") return undefined
+  if (sizing?.h !== "hug" && sizing?.h !== "fixed") return undefined
+  const plain = known === undefined ? laid(tree, deck, room) : paired(tree, known)
+  if (room.h - plain.drawn.box.h < 1) return undefined
+  const spare = room.h - plain.drawn.box.h
+  const growing = sort === "grow" && sizing.h === "hug"
+  const { tree: grew, centre } = growing ? grown(plain, spare, stops.most, !stops.keepType) : { tree, centre: true }
+  const left = Math.max(0, room.h - (grew === tree ? plain : laid(grew, deck, room)).drawn.box.h)
+  return { h: room.h, grew, centre, left, hugs: sizing.h === "hug" }
+}
+
 export function filled(
   tree: TreeNode,
   room: Room,
@@ -252,16 +266,15 @@ export function filled(
   stops: Stops,
   deck: Deck,
   known?: Resolved,
+  top = false,
 ): TreeNode {
-  const { sizing, layout } = propsOf(tree)
-  if (sort === "keep" || room.h === undefined || layout === undefined) return tree
-  if (layout.mode === "none" || layout.mode === "plot") return tree
-  if (sizing?.h !== "hug" && sizing?.h !== "fixed") return tree
-  const plain = known === undefined ? laid(tree, deck, room) : paired(tree, known)
-  if (room.h - plain.drawn.box.h < 1) return tree
-  const spare = room.h - plain.drawn.box.h
-  const growing = sort === "grow" && sizing.h === "hug"
-  const { tree: grew, centre } = growing ? grown(plain, spare, stops.most, !stops.keepType) : { tree, centre: true }
-  const left = room.h - (grew === tree ? plain : laid(grew, deck, room)).drawn.box.h
-  return held(grew, room.h, centre ? Math.max(0, left) / 2 : 0)
+  const plan = fillPlan(tree, room, sort, stops, deck, known)
+  if (plan === undefined) return tree
+  const { h, grew, centre, left, hugs } = plan
+  if (top && hugs) return held(grew, h - left, 0)
+  return held(grew, h, centre ? left / 2 : 0)
+}
+
+export function spareOf(tree: TreeNode, room: Room, sort: FillSort, stops: Stops, deck: Deck): number {
+  return fillPlan(tree, room, sort, stops, deck)?.left ?? 0
 }

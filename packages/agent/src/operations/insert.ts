@@ -3,7 +3,7 @@ import { block, BlockPropertyError, spareHeld } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
-import { blockFreeBox, freeBelow, spareBack } from "../block-free-box.js"
+import { blockFreeBox, freeBelow, spareBack, underLayer } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
 import { blockIconRefusal } from "../icon-names.js"
@@ -37,15 +37,22 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const props = await blockPictures(at, name, asked)
   const given = pasteBox(rawBox)
   if ("fields" in given) at.refuse(given)
-  const drawn = (room?: Partial<doom.Props["box"]>, free?: number) =>
+  const drawn = (room?: Partial<doom.Props["box"]>, free?: number, top = false) =>
     expanded(at, "block", String(name), ({ theme, size, values }) =>
-      block(name, props, { theme, size, values, room: roomOf(room), ...(free === undefined ? {} : { free }) }),
+      block(name, props, {
+        theme,
+        size,
+        values,
+        room: roomOf(room),
+        ...(free === undefined ? {} : { free }),
+        ...(top ? { top } : {}),
+      }),
     )
   const into = at.node(parent, "parent")
-  const tried = (room?: Partial<doom.Props["box"]>) => {
+  const tried = (room?: Partial<doom.Props["box"]>, anchor = false) => {
     try {
       const { theme, size, values } = doom.deckOf(at.view)
-      return block(name, props, { theme, size, values, room: roomOf(room) })
+      return block(name, props, { theme, size, values, room: roomOf(room), top: anchor })
     } catch (error) {
       if (error instanceof doom.TreeRefused || error instanceof BlockPropertyError) return undefined
       throw error
@@ -67,16 +74,20 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
         ? first
         : free()
   if ("fields" in placed) at.refuse(placed)
+  const top = spot !== undefined ? underLayer(at.view, into.id, spot) : "top" in placed && placed.top === true
   const reached =
-    reach === undefined ? drawn(placed.box, "free" in placed ? placed.free : undefined) : tried(placed.box)
+    reach === undefined ? drawn(placed.box, "free" in placed ? placed.free : undefined, top) : tried(placed.box, top)
   const reachedSizing = (reached?.props as Partial<doom.Props> | undefined)?.sizing
   const back =
     reach !== undefined &&
     (reached === undefined ||
       reachedSizing?.h === "hug" ||
       belowMinimum(String(name), reachedSizing, placed.box) !== undefined)
-  const box = back && given.box !== undefined ? given.box : placed.box
-  const piece = back || reached === undefined ? drawn(box) : reached
+  const chosen = back && given.box !== undefined ? given.box : placed.box
+  const piece = back || reached === undefined ? drawn(chosen) : reached
+  const shaped = piece.props as Partial<doom.Props>
+  const shorter = top && shaped.sizing?.h === "fixed" && shaped.box !== undefined && shaped.box.h < (chosen.h ?? 0)
+  const box = shorter ? { ...chosen, h: shaped.box!.h } : chosen
   const unknownIcon = blockIconRefusal(piece, asked, [])
   if (unknownIcon !== undefined) at.refuse(unknownIcon)
   const short = belowMinimum(String(name), (piece.props as Partial<doom.Props>).sizing, box)

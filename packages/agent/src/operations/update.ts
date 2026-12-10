@@ -1,8 +1,9 @@
 import * as doom from "@airdesign/doom"
-import { BlockPropertyError, rebuildOf, roomOfLayer } from "@airdesign/taste"
+import { BlockPropertyError, rebuildOf } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded } from "../block-edit.js"
+import { redrawRoom } from "../block-free-box.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { release } from "../block-release.js"
 import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
@@ -44,10 +45,10 @@ export const update = defineOperation({
       return
     }
     const given = await blockPictures(at, origin.block, props)
-    const room = roomOfLayer(node)
+    const { room, top } = redrawRoom(at.view, node)
     const { base, next } = expanded(at, "props", origin.block, ({ theme, size, values }) => {
       try {
-        return rebuildOf(origin, given, { theme, size, values, room })
+        return rebuildOf(origin, given, { theme, size, values, room, ...(top ? { top } : {}) })
       } catch (error) {
         if (!(error instanceof BlockPropertyError) || error.wider === undefined || error.wider <= (room.w ?? 0))
           throw error

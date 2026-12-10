@@ -40,3 +40,21 @@
 - block: video
   finds: missing-image
   because: Placed with no picture, it keeps an empty frame for one, and the finding rightly asks for it.
+- block: bump-chart
+  finds: empty-band
+  because: Given the whole body it draws in the top part and leaves a band of its own box empty, which the finding now reads from what is drawn. The block should fill the box it is given; until it does, the finding rightly asks for a second exhibit.
+- block: cycle
+  finds: empty-band
+  because: Given the whole body it draws in the top part and leaves a band of its own box empty, which the finding now reads from what is drawn. The block should fill the box it is given; until it does, the finding rightly asks for a second exhibit.
+- block: document-excerpt
+  finds: empty-band
+  because: Given the whole body it draws in the top part and leaves a band of its own box empty, which the finding now reads from what is drawn. The block should fill the box it is given; until it does, the finding rightly asks for a second exhibit.
+- block: flowchart
+  finds: empty-band
+  because: Given the whole body it draws in the top part and leaves a band of its own box empty, which the finding now reads from what is drawn. The block should fill the box it is given; until it does, the finding rightly asks for a second exhibit.
+- block: learning-objectives
+  finds: empty-band
+  because: Given the whole body it draws in the top part and leaves a band of its own box empty, which the finding now reads from what is drawn. The block should fill the box it is given; until it does, the finding rightly asks for a second exhibit.
+- block: resource-plan
+  finds: empty-band
+  because: Given the whole body it draws in the top part and leaves a band of its own box empty, which the finding now reads from what is drawn. The block should fill the box it is given; until it does, the finding rightly asks for a second exhibit.

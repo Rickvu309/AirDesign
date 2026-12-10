@@ -80,6 +80,7 @@
 - name: a table with TBD and [insert cost] cells
   finds:
     - placeholder
+    - empty-band
   script: |
     const s = slide()
     title(s, "Options compared")

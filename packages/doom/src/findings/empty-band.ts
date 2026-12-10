@@ -21,9 +21,15 @@ export type Item = {
   readonly rects: readonly Rect[]
   readonly block: boolean
   readonly marks: number
+  readonly frame?: Rect
 }
 
-export type Room = { readonly body: Rect; readonly band: number; readonly slack: number }
+export type Room = {
+  readonly body: Rect
+  readonly band: number
+  readonly slack: number
+  readonly spare?: (node: NodeId, box: Rect) => number
+}
 
 const whole = ({ x, y, w, h }: Rect): Rect => ({
   x: Math.round(x),
@@ -80,8 +86,18 @@ function fixOf(items: readonly Item[], empty: Rect, room: Room): BandFix {
   const front = items.filter(({ rects }) => rects.some(facing))
   if (front.length <= blocksGrown && front.every(({ block }) => block)) {
     const others = items.flatMap((each) => (front.includes(each) ? [] : each.rects))
-    const boxes = front.map(({ id, rects }) => ({ node: id, box: grown(rects[0]!, others, room) }))
-    if (emptyOf([...others, ...boxes.map(({ box }) => box)], room) === null) return { kind: "box", boxes }
+    const boxes = front.map(({ id, rects, frame = rects[0]! }) => ({
+      frame,
+      node: id,
+      box: grown(frame, others, room),
+    }))
+    const held = boxes.some(
+      ({ frame, box }) => bottom(box) - bottom(frame) < room.slack && frame.y - box.y < room.slack,
+    )
+    if (held || boxes.some(({ node, box }) => (room.spare?.(node, box) ?? 0) > room.slack))
+      return { kind: "put", box: whole(empty) }
+    if (emptyOf([...others, ...boxes.map(({ box }) => box)], room) === null)
+      return { kind: "box", boxes: boxes.map(({ node, box }) => ({ node, box })) }
   }
   if (items.reduce((sum, { marks }) => sum + marks, 0) >= drawnFrom || rowsOf(all) >= drawnFrom) {
     const box = grown(held, [], room)

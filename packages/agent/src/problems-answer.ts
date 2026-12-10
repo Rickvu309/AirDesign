@@ -1,11 +1,13 @@
 import * as doom from "@airdesign/doom"
 import {
   accentBars,
+  BlockPropertyError,
   figureProblems,
   headlineProblems,
   iconProblems,
   lineProblems,
   problemRules,
+  spareAt,
   staleNumbers,
 } from "@airdesign/taste"
 
@@ -17,6 +19,17 @@ import { type Turns, turns } from "./hand-back.js"
 import { madeInTab } from "./once-ids.js"
 import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, spoken, worded } from "./problem-words.js"
+
+const spareIn = (fold: doom.Doom) => (node: doom.NodeId, box: { x: number; y: number; w: number; h: number }) => {
+  const origin = doom.propOf(fold.nodes.get(node), "origin")
+  if (origin === undefined) return 0
+  try {
+    return spareAt(origin, doom.deckOf(fold), { w: box.w, h: box.h })
+  } catch (error) {
+    if (error instanceof doom.TreeRefused || error instanceof BlockPropertyError) return 0
+    throw error
+  }
+}
 
 export type Layout = "measured" | "untouched" | "fault" | Unmeasured
 export type Heavy = {
@@ -315,7 +328,10 @@ async function checkSlide(
   const lines = lineProblems(fold, layers, "reported", { tally })
   spent(tally.work)
   if (tally.work > tally.limit) return dense
-  const shape = problemRules.shape === undefined ? undefined : doom.slideShape(fold, slide, layers, problemRules.shape)
+  const shape =
+    problemRules.shape === undefined
+      ? undefined
+      : doom.slideShape(fold, slide, layers, { ...problemRules.shape, spare: spareIn(fold) })
   const own = personsOwn(held)
   const band = shape?.band != null && !own ? [shape.band] : []
   const figures = shape === undefined || own ? [] : headlineProblems(fold, slide, layers, shape, look)
