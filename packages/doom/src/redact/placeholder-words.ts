@@ -44,7 +44,7 @@ const enclosedLetter = (grapheme: string): boolean => {
   return enclosedLetters.some(([from, to]) => code >= from && code <= to)
 }
 
-function kindOf(grapheme: string): Kind {
+function kindRead(grapheme: string): Kind {
   if (enclosedLetter(grapheme)) return "latin"
   if (decimal.test(grapheme)) return "digit"
   if (numeral.test(grapheme)) return "numeral"
@@ -55,6 +55,11 @@ function kindOf(grapheme: string): Kind {
   if (plain === "" || !kept.test(plain)) return "dropped"
   return "other"
 }
+
+const asciiKinds = Array.from({ length: 128 }, (_, code) => kindRead(String.fromCharCode(code)))
+
+const kindOf = (grapheme: string): Kind =>
+  grapheme.length === 1 && grapheme.charCodeAt(0) < 128 ? asciiKinds[grapheme.charCodeAt(0)]! : kindRead(grapheme)
 
 export const needsPlaceholder = (chars: string): boolean =>
   [...graphemes(chars)].some(({ segment }) => kindOf(segment) !== "other")

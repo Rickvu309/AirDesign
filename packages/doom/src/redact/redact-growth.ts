@@ -6,6 +6,7 @@ import type { Doom, NodeId, Text } from "../model/index.js"
 
 const slack = 0.5
 const textsPerStep = 500
+const laidChars = 200_000
 
 type Look = { readonly measure: Measure; readonly rules: ProblemRules }
 
@@ -40,7 +41,11 @@ export function overflowsOf(doom: Doom, slide: NodeId, measure: Measure, rules: 
   }
 }
 
+const heavy = (doom: Doom, slide: NodeId): boolean =>
+  descendantsOf(doom, slide).reduce((sum, node) => sum + (propOf(node, "text")?.chars.length ?? 0), 0) > laidChars
+
 export function* laidOut(doom: Doom, slide: NodeId, options: Look): Generator<void, Laid> {
+  if (heavy(doom, slide)) return { boxes: new Map(), needs: new Map() }
   const boxes = solveLayout(doom, slide, options.measure)
   yield
   const overflows = yield* overflowsSteps(doom, slide, options.measure, options.rules, boxes)
@@ -65,6 +70,10 @@ export function* grownTexts(
 ): Generator<void, ReadonlySet<NodeId>> {
   const grown = new Set<NodeId>()
   for (const slide of slides) {
+    if (heavy(source, slide) || heavy(redacted, slide)) {
+      yield
+      continue
+    }
     const was = before.get(slide)!
     const now = yield* laidOut(redacted, slide, options)
     for (const [at, node] of descendantsOf(redacted, slide).entries()) {

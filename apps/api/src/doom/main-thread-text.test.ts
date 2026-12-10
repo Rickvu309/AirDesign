@@ -3,6 +3,7 @@ import { foldToJson } from "@airdesign/doom/testing"
 import { blocks } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
+import { pageIcons } from "../platform/site-icons.js"
 import { agentOn, box, deck } from "./testing/heavy-slides.js"
 
 const bound = 2_000
@@ -28,6 +29,26 @@ const timed = async <T>(work: () => Promise<T>) => {
   const { user, system } = process.threadCpuUsage(before)
   return { result, ms: (user + system) / 1000 }
 }
+
+const cpuMs = (work: () => unknown) => {
+  const before = process.threadCpuUsage()
+  work()
+  const { user, system } = process.threadCpuUsage(before)
+  return (user + system) / 1000
+}
+
+const doubling = (most: number, steps: number, work: (size: number) => unknown) => {
+  for (let step = steps; step >= 0; step -= 1) {
+    const size = Math.floor(most / 2 ** step)
+    expect(
+      cpuMs(() => work(size)),
+      `at ${String(size)}`,
+    ).toBeLessThan(bound)
+  }
+}
+
+const svgWith = (head: string, tail: string, fill: string) => (size: number) =>
+  doom.acceptedMedia(new TextEncoder().encode(`${head}${fill.repeat(Math.floor(size / fill.length))}${tail}`))
 
 type Stored = {
   readonly nodes: Record<string, Record<string, unknown> & { text?: { chars: string } }>
@@ -107,4 +128,43 @@ describe("text a person or agent writes cannot hold the main thread", () => {
       expect((await timed(() => run(script).catch(() => undefined))).ms).toBeLessThan(bound)
     },
   )
+
+  it("answers a failed script of 25,000 lines that each start with a parenthesis", async () => {
+    const { run } = await agentOn(() => deck([]))
+    for (let lines = 1_562; lines <= 25_000; lines *= 2) {
+      const { result, ms } = await timed(() => run(`{${"\n(a)".repeat(lines - 1)}`).catch(String))
+      expect(result).toContain("Nothing landed")
+      expect(ms, `at ${String(lines)} lines`).toBeLessThan(bound)
+    }
+  }, 300_000)
+})
+
+describe("bytes from a picture or a site cannot hold the main thread", () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg"'
+  const most = doom.limits.svgBytes - 200
+
+  it.for([
+    ["a width of digits", `${svg} viewBox="0 0 1 1" width="`, '!"/>', "1"],
+    ["a width of spaces", `${svg} viewBox="0 0 1 1" width="1`, '!"/>', " "],
+    ["a fill of words", `${svg} width="1" height="1" fill="`, '"/>', "a-"],
+    ["a style sheet of rules", `${svg} width="1" height="1"><style>`, "</style></svg>", "@a"],
+  ] as const)("cleans a picture with %s up to its limit", { timeout: 300_000 }, ([, head, tail, fill]) => {
+    doubling(most, 6, svgWith(head, tail, fill))
+  })
+
+  it.for([
+    ["opened link tags", "<link", ""],
+    ["one link tag of attributes", "<link", ' rel="'],
+    ["link tags with long sizes", '<link rel="icon" href="/a.png" sizes="', "1"],
+  ] as const)("reads a site page of %s up to its limit", { timeout: 300_000 }, ([, open, unit]) => {
+    const base = new URL("https://example.test/")
+    doubling(600_000, 6, (size) =>
+      pageIcons(
+        unit === ""
+          ? open.repeat(Math.floor(size / open.length))
+          : `${open}${unit.repeat(Math.floor(size / unit.length))}`,
+        base,
+      ),
+    )
+  })
 })

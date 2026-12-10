@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto"
+import { monitorEventLoopDelay } from "node:perf_hooks"
 
 import * as doom from "@airdesign/doom"
 import { type CorpusDeck, foldToJson, privacyCorpus, seededDraw, testTheme } from "@airdesign/doom/testing"
@@ -243,6 +244,24 @@ describe("redacting a deck into a template", () => {
     )
     expect(p95).toBeLessThan(6_000)
   })
+
+  it("never holds the main thread two seconds while it redacts a slide of long texts", async () => {
+    const words = "Revenue grew 12% at acme.io in Q3. "
+    const chars = words.repeat(Math.floor(7_900 / words.length))
+    const slide = Array.from({ length: 100 }, (_, at) => ({
+      type: "shape" as const,
+      props: {
+        box: { x: at * 10, y: at * 10, w: 400, h: 200, rotation: 0, flipH: false, flipV: false },
+        text: doom.textFromMarkdown(`${chars}${String(at)}`, "body"),
+      },
+    }))
+    const source = doom.doomFromTree({ theme: testTheme, slides: [{ children: slide }] }).doom
+    const stall = monitorEventLoopDelay({ resolution: 10 })
+    stall.enable()
+    await redacted(host(undefined), await account(), source, options)
+    stall.disable()
+    expect(stall.max / 1e6).toBeLessThan(2_000)
+  }, 300_000)
 
   it("rebuilds every kit chart from placeholder data, keeping none of its labels, values or drawn shares", async () => {
     const size = { w: 1920, h: 1080 }

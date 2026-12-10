@@ -22,6 +22,14 @@ it("reads icon links, touch icons and the manifest from a home page", () => {
   ])
 })
 
+it("skips a link tag longer than a few kilobytes and reads the icons after it", () => {
+  const found = pageIcons(
+    `<link rel="icon" href="/big.png" title="${"x".repeat(5_000)}"><link rel="icon" href="/f.png">`,
+    base,
+  )
+  expect(found.icons).toEqual([{ href: "https://brand.example.com/f.png", vector: false, touch: false, size: 0 }])
+})
+
 it("reads manifest icons and skips ones that are not https", () => {
   const icons = manifestIcons(
     JSON.stringify({ icons: [{ src: "/i512.png", sizes: "512x512" }, { src: "http://x.example/i.png" }, { src: 3 }] }),
