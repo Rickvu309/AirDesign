@@ -21,7 +21,7 @@ docker compose up
 
 Open http://localhost:3000 and sign in with any email address.
 
-It needs Docker with Compose 2.24 or later, on x86 or ARM. The image is about IMAGE_SIZE and the product uses about MEMORY of memory.
+It needs Docker with Compose 2.24 or later, on x86 or ARM. The image is about 580 MB, and the product uses about 370 MB of memory.
 
 Settings go in a `.env` file beside `compose.yaml`; [`.env.example`](.env.example) lists them all. If port 3000 is taken, set `PORT`. For Aira, set `AIRA_ANTHROPIC_KEY`. On your own domain, set `PUBLIC_ORIGIN`, `SMTP_URL` and `SMTP_FROM`, and put a TLS proxy in front of it.
 
