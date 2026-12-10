@@ -4,6 +4,7 @@ import { childrenOf, type TemplateNode } from "../tree/index.js"
 import { BlockPropertyError } from "../tree/index.js"
 import { slideLineProblems } from "../catalog/slide-line-problems.js"
 import { blockDefinitions, resolvedTree } from "../catalog/index.js"
+import { accentBars } from "../accent-bars.js"
 import { iconProblems } from "../icon-problems.js"
 import { markProblems } from "../mark-problems.js"
 import { kitFor, parts } from "../parts/index.js"
@@ -66,6 +67,7 @@ function findingsOf({ fold, slide, layers }: Drawn, measure: doom.Measure): read
     ...doom.slideLayoutProblems(fold, slide, layers, measure, problemRules),
     ...slideLineProblems(fold, layers),
     ...iconProblems(fold, [slide]),
+    ...accentBars(layers, doom.deckOf(fold).theme, doom.deckOf(fold).size),
     ...markProblems(
       fold,
       doom.descendantsOf(fold, slide).flatMap(({ id: node }) => {

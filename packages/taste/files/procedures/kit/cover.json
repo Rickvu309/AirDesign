@@ -30,36 +30,6 @@
   "children": [
     {
       "type": "shape",
-      "name": "Mark",
-      "props": {
-        "geometry": {
-          "kind": "rect"
-        },
-        "box": {
-          "x": 0,
-          "y": 0,
-          "w": "{sizing.accent.w}",
-          "h": "{sizing.accent.h}",
-          "rotation": 0,
-          "flipH": false,
-          "flipV": false
-        },
-        "sizing": {
-          "w": "fixed",
-          "h": "fixed"
-        },
-        "fills": [
-          {
-            "kind": "solid",
-            "color": {
-              "var": "accent1"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "shape",
       "name": "Title",
       "props": {
         "geometry": {

@@ -1,6 +1,6 @@
 {
   "block": "customer-quote",
-  "definition": "sha256:4536d7cdcf80d132182106ab2f3606d8899bc383e75a5aa14e1c72748f7e54b3",
+  "definition": "sha256:60c3f2b000074b311915a9d0828578e3b2b9c518e4b8183f0d8329ea3543f14f",
   "checklist": "sha256:30089190dda4eccc88d7d1313312802d79181d3c8a704115ec2164d2b8b18197",
   "judge": {
     "vendor": "anthropic",
@@ -8,54 +8,112 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:eb5465cf202395e1e4f144976f025c1bba58be1c569cff793ca75fb1b2633afe"
+    "house": "sha256:f94dd3181a56ed876d45deb20958bc569f8797f6da2f53ac7afa536557134349"
   },
   "answers": {
     "house": {
       "customer-quote-attributed": {
         "answer": "yes",
-        "evidence": "The quote is attributed to Christina Koch, 'Artemis II mission specialist, NASA', giving name, role and organisation."
+        "evidence": "The quote is attributed to Christina Koch, Artemis II mission specialist, NASA."
       },
       "customer-quote-brief": {
         "answer": "yes",
-        "evidence": "One sentence, 'Basically Orion is kind of like our RV, you could say, on these deep space missions.', over two lines."
+        "evidence": "One sentence of about 15 words on two lines, 'Basically Orion is kind of like our RV...'."
       },
       "customer-quote-evidence": {
         "answer": "yes",
-        "evidence": "An astronaut's own words back the headline 'Astronauts treat Orion as their home on deep space missions', so it works as evidence."
+        "evidence": "It is an astronaut's own voice backing the headline that astronauts treat Orion as home, not decorative text."
       },
       "customer-quote-real-portrait": {
         "answer": "yes",
-        "evidence": "The circle holds a studio portrait of the astronaut in an orange suit, not a stock or composite image."
+        "evidence": "A photographic portrait of the named astronaut in a flight suit, with natural lighting."
       },
       "customer-quote-avatar-shape": {
         "answer": "yes",
-        "evidence": "The person's photo is cropped to a circle at the left."
+        "evidence": "The person's portrait is cropped in a circle at the left."
       },
       "customer-quote-attribution-below": {
         "answer": "yes",
-        "evidence": "The name sits directly under the quote in smaller bold dark text, and the role below it is lighter grey regular."
+        "evidence": "The name is directly under the quote in bold dark text and the smaller role line is grey; both are smaller than the quote."
       },
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No exhibit labels; the slide is a headline, a portrait and one quote."
+        "evidence": "No exhibit labels; the slide is a single portrait with a quote and attribution."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels are present: the slide shows one circular portrait beside a single quote by Christina Koch."
+        "evidence": "No exhibit labels: the slide shows one circular portrait of Christina Koch beside her quote and a name and role caption."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is one portrait, one ruled quote block and an attribution."
+        "evidence": "No horizontal bars or category labels; one quote beside a round portrait."
       },
       "label-contrast": {
         "answer": "n/a",
-        "evidence": "No exhibit labels exist: the only text is the headline, the quote and the name and role beneath it."
+        "evidence": "No exhibit labels; the grey role caption is the only secondary text and is not a chart label."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Astronauts treat Orion as their home on deep space missions' is bold dark navy text on white, far above 4.5:1."
+        "evidence": "Bold navy headline 'Astronauts treat Orion as their home...' on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4536d7cdcf80d132182106ab2f3606d8899bc383e75a5aa14e1c72748f7e54b3",
+      "checklist": "sha256:30089190dda4eccc88d7d1313312802d79181d3c8a704115ec2164d2b8b18197",
+      "images": {
+        "house": "sha256:eb5465cf202395e1e4f144976f025c1bba58be1c569cff793ca75fb1b2633afe"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "customer-quote-attributed": {
+            "answer": "yes",
+            "evidence": "The quote is attributed to Christina Koch, 'Artemis II mission specialist, NASA', giving name, role and organisation."
+          },
+          "customer-quote-brief": {
+            "answer": "yes",
+            "evidence": "One sentence, 'Basically Orion is kind of like our RV, you could say, on these deep space missions.', over two lines."
+          },
+          "customer-quote-evidence": {
+            "answer": "yes",
+            "evidence": "An astronaut's own words back the headline 'Astronauts treat Orion as their home on deep space missions', so it works as evidence."
+          },
+          "customer-quote-real-portrait": {
+            "answer": "yes",
+            "evidence": "The circle holds a studio portrait of the astronaut in an orange suit, not a stock or composite image."
+          },
+          "customer-quote-avatar-shape": {
+            "answer": "yes",
+            "evidence": "The person's photo is cropped to a circle at the left."
+          },
+          "customer-quote-attribution-below": {
+            "answer": "yes",
+            "evidence": "The name sits directly under the quote in smaller bold dark text, and the role below it is lighter grey regular."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; the slide is a headline, a portrait and one quote."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are present: the slide shows one circular portrait beside a single quote by Christina Koch."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is one portrait, one ruled quote block and an attribution."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist: the only text is the headline, the quote and the name and role beneath it."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Astronauts treat Orion as their home on deep space missions' is bold dark navy text on white, far above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

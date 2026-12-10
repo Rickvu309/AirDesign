@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import {
+  type AccentBar,
   type BrandProblem,
   type FigureProblem,
   type IconProblem,
@@ -26,6 +27,7 @@ export type Finding =
   | MarkProblem
   | PlaceholderProblem
   | ReturnType<typeof doom.shapeProblems>[number]
+  | AccentBar
   | DroppedEdits
 export type Problem = Finding & { readonly note: string }
 
@@ -106,6 +108,31 @@ function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overfl
     return `${node}: its words need ${String(need)} px of height and its box holds ${String(room)}, so they spill out; make the box at least ${String(need)} tall or cut words.`
   const resize = ellipsis === "w" ? " or make the box wider" : need > room ? " or make the box taller" : ""
   return `${node}: the label was shortened to fit. Use fewer words${resize}.`
+}
+
+const barPlace = {
+  slide: { top: "along the slide's top edge", left: "along the slide's left edge" },
+  card: { top: "along its card's top edge", left: "along its card's left edge" },
+  title: { top: "above the title", left: "beside the title" },
+  figure: { top: "above the figure", left: "beside the figure" },
+  quote: { top: "above the quote", left: "down the left of the quote" },
+  words: { top: "above the words", left: "down the left of the words" },
+} as const
+
+const barInstead = {
+  slide: "the slide needs no frame, so let the title open it.",
+  card: "to make the card stand out, give its fill a light tint of the accent instead.",
+  title: "if the title needs more weight, set it larger or bolder instead.",
+  figure: "if the figure needs more weight, set it larger or bolder instead.",
+  quote: "if the quote needs emphasis, set its words in bold instead.",
+  words: "if the words need emphasis, set them bolder instead, or leave them plain.",
+} as const
+
+function accentBarNote({ mark, side, on, coloured }: Extract<Finding, { code: "accent-bar" }>): string {
+  const tone = coloured ? "coloured" : "plain"
+  return mark === "stroke"
+    ? `its ${tone} stroke on the ${side} edge is decoration, not content. Take that stroke off; ${barInstead[on]}`
+    : `this thin ${coloured ? "coloured bar" : "rule"} ${barPlace[on][side]} is decoration, not content. Delete it; ${barInstead[on]}`
 }
 
 export function problemNote(fold: doom.Doom, problem: Finding): string {
@@ -195,6 +222,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return problem.to === "n/a"
         ? `${named(fold, node)}: a lone dash marks a missing value; write "n/a".`
         : `${named(fold, node)}: "${problem.words}" uses ${problem.count === 1 ? "a dash" : `${String(problem.count)} dashes`} as punctuation; write "${problem.to}", or use a colon, parentheses, two sentences, or "to" for a range.`
+    case "accent-bar":
+      return `${named(fold, node)}: ${accentBarNote(problem)}`
     case "middle-dot":
       return `${named(fold, node)}: "${problem.words}" joins labels with ${problem.count === 1 ? "a dot" : `${String(problem.count)} dots`}; write "${problem.to}", or put each label on its own line.`
   }

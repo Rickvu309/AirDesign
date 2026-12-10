@@ -1,6 +1,6 @@
 {
   "block": "problem-and-solution",
-  "definition": "sha256:801db34927f4f4d5a5e61f48c037c9996e77c235487bd5bf3ad0aa957ecbaa77",
+  "definition": "sha256:bd9abe422b1d07ff6cc3935fdf01d8fa3046c578387b1f2c63cef77768303843",
   "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
   "judge": {
     "vendor": "anthropic",
@@ -8,50 +8,104 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:4a5f071d385aeba4ecfb1ad499c3b68deb5c05e2e6c831db40eb469e38c51c87"
+    "house": "sha256:c3069f8cf0b8787d3d1921319697c1894f8affe8106edfd045bbb31940bb0d9f"
   },
   "answers": {
     "house": {
       "problem-solution-order": {
         "answer": "yes",
-        "evidence": "'The problem' is the left column and 'Our solution' the right column."
+        "evidence": "'The problem' is on the left and 'Our solution' on the right, with arrows pointing left to right."
       },
       "problem-solution-matching": {
         "answer": "yes",
-        "evidence": "Three arrows link each problem to the solution beside it, e.g. 14 minute wait to call-backs, in the same row order."
+        "evidence": "Three rows pair up level: 14-minute waits answered by call-backs, repeated bill questions by a bill explainer, triple re-keying by one case screen."
       },
       "problem-solution-sides": {
         "answer": "yes",
-        "evidence": "Both columns are the same width, about 776 px, under the short headings 'The problem' and 'Our solution'."
+        "evidence": "Both boxes are about 776px wide, each under a short heading, 'The problem' and 'Our solution'."
       },
       "problem-solution-specific": {
         "answer": "yes",
-        "evidence": "Problems carry figures: 'Callers wait 14 minutes at peak hours', '31% of calls repeat a question on a bill'."
+        "evidence": "The problems carry figures: callers wait 14 minutes at peak hours, 31% of calls repeat a bill question, agents re-key into three systems."
       },
       "problem-solution-accent": {
         "answer": "yes",
-        "evidence": "Only the solution boxes carry the blue top rule; problem boxes are plain grey."
+        "evidence": "Only the solution boxes are tinted blue; the problem boxes are neutral light grey."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black headings on white; body text near-black on pale grey."
+        "evidence": "Bold near-black headings on white, well above 4.5:1."
       },
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No chart labels; two columns of text boxes joined by arrows."
+        "evidence": "No exhibit labels; the slide has two headed columns of boxes joined by arrows."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: the slide has grey problem boxes and blue-ruled solution boxes, with no chart or axis to name."
+        "evidence": "No exhibit labels: the slide has grey problem boxes and blue solution boxes joined by arrows, with only two headings."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide has stacked text boxes joined by three arrows."
+        "evidence": "No horizontal bars or category labels; the boxes are text cards."
       },
       "label-contrast": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: only the headings The problem and Our solution and the box text appear, none of them chart labels."
+        "evidence": "No exhibit labels; the box text is dark on light grey or pale blue."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:801db34927f4f4d5a5e61f48c037c9996e77c235487bd5bf3ad0aa957ecbaa77",
+      "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
+      "images": {
+        "house": "sha256:4a5f071d385aeba4ecfb1ad499c3b68deb5c05e2e6c831db40eb469e38c51c87"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "problem-solution-order": {
+            "answer": "yes",
+            "evidence": "'The problem' is the left column and 'Our solution' the right column."
+          },
+          "problem-solution-matching": {
+            "answer": "yes",
+            "evidence": "Three arrows link each problem to the solution beside it, e.g. 14 minute wait to call-backs, in the same row order."
+          },
+          "problem-solution-sides": {
+            "answer": "yes",
+            "evidence": "Both columns are the same width, about 776 px, under the short headings 'The problem' and 'Our solution'."
+          },
+          "problem-solution-specific": {
+            "answer": "yes",
+            "evidence": "Problems carry figures: 'Callers wait 14 minutes at peak hours', '31% of calls repeat a question on a bill'."
+          },
+          "problem-solution-accent": {
+            "answer": "yes",
+            "evidence": "Only the solution boxes carry the blue top rule; problem boxes are plain grey."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black headings on white; body text near-black on pale grey."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels; two columns of text boxes joined by arrows."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the slide has grey problem boxes and blue-ruled solution boxes, with no chart or axis to name."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide has stacked text boxes joined by three arrows."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: only the headings The problem and Our solution and the box text appear, none of them chart labels."
+          }
+        }
+      }
+    }
+  ]
 }

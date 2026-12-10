@@ -1,6 +1,6 @@
 {
   "block": "comparison",
-  "definition": "sha256:00b17943703a754abe0084613ce44caac3d0eb737e33f23de5559b0f176f4257",
+  "definition": "sha256:39a71b5505be7ec15a0012d11e96d2c3293ebb835bf47244627eb1ddac03a7d1",
   "checklist": "sha256:e7f2248aa2b914201a956617f513b5bf574406fedf60d4b7926e7cb32ff483d5",
   "judge": {
     "vendor": "anthropic",
@@ -8,74 +8,152 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:9fcba95fd30ffe775a48854366915f2e5324ff35b15911a31bc164dbce964479"
+    "house": "sha256:d9101efc1984cacf3b90a545a8e50e8d2b579728f2253403906d805b4d8295a8"
   },
   "answers": {
     "house": {
       "comparison-subject-count": {
         "answer": "yes",
-        "evidence": "Only two subjects, Build and Buy, sit side by side."
+        "evidence": "Only two subjects, Build on the left and Buy on the right."
       },
       "comparison-column-heading": {
         "answer": "yes",
-        "evidence": "Each column opens with a bold heading, 'Build' and 'Buy', above its bullet points."
+        "evidence": "Bold headings 'Build' and 'Buy' sit above each column's three bullets and name the option."
       },
       "comparison-matching-points": {
         "answer": "yes",
-        "evidence": "Both columns cover duration (14 vs 5 months), three-year cost ($6.2M vs $8.9M) and roadmap ownership in the same order."
+        "evidence": "Both columns go time (14 vs 5 months), three-year cost ($6.2M vs $8.9M), then roadmap ownership (in house vs shared with vendor)."
       },
       "comparison-shared-columns": {
         "answer": "yes",
-        "evidence": "Two aligned columns share one grid: top rules, headings and three bullets line up row for row."
+        "evidence": "Two aligned columns on one grid, each topped by a horizontal rule, with bullets level across; no separate cards."
       },
       "comparison-same-parts": {
         "answer": "yes",
-        "evidence": "Each column has a top rule, a bold heading and three bullets; neither carries an extra box or picture."
+        "evidence": "Each column is rule, bold heading, three bullets; neither has an extra box or picture."
       },
       "comparison-heading-band": {
         "answer": "yes",
-        "evidence": "'Build' and 'Buy' headings sit on the same baseline below their rules, so both first bullets start at the same height."
+        "evidence": "'Build' and 'Buy' share one baseline just under the rules, and the first bullets 'Takes 14 months' / 'Takes 5 months' start level."
       },
       "comparison-one-accent": {
         "answer": "yes",
-        "evidence": "Build, the option the title favours, alone has a blue top rule; Buy has a thin grey rule."
+        "evidence": "Build, the option the header favours, alone gets the thick dark navy rule; Buy has a thin light grey rule."
       },
       "comparison-versus-order": {
         "answer": "n/a",
-        "evidence": "No current versus proposed state: the columns are two options, Build and Buy, compared on cost and time."
+        "evidence": "No current and proposed state: the slide compares two options, Build and Buy, headed only by those option names."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every bullet starts with a present-tense verb: 'Takes 14 months', 'Costs $6.2M...', 'Keeps the roadmap in house', 'Shares the roadmap...'."
+        "evidence": "Every bullet starts with a present-tense verb: Takes, Costs, Keeps / Takes, Costs, Shares."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not an ordered list: the bullets are parallel attributes (time, cost, roadmap) with no sequence or rank."
+        "evidence": "Not ordered: the three points are attributes (time, cost, roadmap) with no sequence, shown with bullet dots."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The unordered attribute points are marked with round bullet dots in both columns."
+        "evidence": "The unordered attributes under Build and Buy are marked with round bullet dots."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold headings 'Build' and 'Buy' introduce each list of three bullets."
+        "evidence": "The headings 'Build' and 'Buy' introduce each bullet list, under the slide title about saving $2.7M."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Bullets end cleanly, e.g. 'Takes 5 months' and 'Shares the roadmap with the vendor', with no trailing semicolons or 'and'."
+        "evidence": "Each bullet ends on its last word, e.g. 'Keeps the roadmap in house' and 'Shares the roadmap with the vendor' stop at 'house' and 'vendor'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: each bullet uses a plain black dot."
+        "evidence": "No icons on list items: each point uses a plain black bullet dot."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Bullet text is dark charcoal on a white background."
+        "evidence": "Bullet text is near-black navy on a plain white background, well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'Building saves $2.7M over three years' and column headings are bold navy on white."
+        "evidence": "Title 'Building saves $2.7M over three years' is bold dark navy on white, high contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:00b17943703a754abe0084613ce44caac3d0eb737e33f23de5559b0f176f4257",
+      "checklist": "sha256:e7f2248aa2b914201a956617f513b5bf574406fedf60d4b7926e7cb32ff483d5",
+      "images": {
+        "house": "sha256:9fcba95fd30ffe775a48854366915f2e5324ff35b15911a31bc164dbce964479"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "comparison-subject-count": {
+            "answer": "yes",
+            "evidence": "Only two subjects, Build and Buy, sit side by side."
+          },
+          "comparison-column-heading": {
+            "answer": "yes",
+            "evidence": "Each column opens with a bold heading, 'Build' and 'Buy', above its bullet points."
+          },
+          "comparison-matching-points": {
+            "answer": "yes",
+            "evidence": "Both columns cover duration (14 vs 5 months), three-year cost ($6.2M vs $8.9M) and roadmap ownership in the same order."
+          },
+          "comparison-shared-columns": {
+            "answer": "yes",
+            "evidence": "Two aligned columns share one grid: top rules, headings and three bullets line up row for row."
+          },
+          "comparison-same-parts": {
+            "answer": "yes",
+            "evidence": "Each column has a top rule, a bold heading and three bullets; neither carries an extra box or picture."
+          },
+          "comparison-heading-band": {
+            "answer": "yes",
+            "evidence": "'Build' and 'Buy' headings sit on the same baseline below their rules, so both first bullets start at the same height."
+          },
+          "comparison-one-accent": {
+            "answer": "yes",
+            "evidence": "Build, the option the title favours, alone has a blue top rule; Buy has a thin grey rule."
+          },
+          "comparison-versus-order": {
+            "answer": "n/a",
+            "evidence": "No current versus proposed state: the columns are two options, Build and Buy, compared on cost and time."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every bullet starts with a present-tense verb: 'Takes 14 months', 'Costs $6.2M...', 'Keeps the roadmap in house', 'Shares the roadmap...'."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not an ordered list: the bullets are parallel attributes (time, cost, roadmap) with no sequence or rank."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The unordered attribute points are marked with round bullet dots in both columns."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold headings 'Build' and 'Buy' introduce each list of three bullets."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Bullets end cleanly, e.g. 'Takes 5 months' and 'Shares the roadmap with the vendor', with no trailing semicolons or 'and'."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each bullet uses a plain black dot."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Bullet text is dark charcoal on a white background."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Building saves $2.7M over three years' and column headings are bold navy on white."
+          }
+        }
+      }
+    }
+  ]
 }

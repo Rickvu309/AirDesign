@@ -1,6 +1,6 @@
 {
   "block": "conversation",
-  "definition": "sha256:3e828a33abc5b1571254995bd1cf194b528430ad2db8287310dbad12a5ab3527",
+  "definition": "sha256:385611300f7eca9fb67541205ad47c29b3a0682e967a82f376213f821fc416f9",
   "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e2adb8e633a6474e22403f62aa385daa54ecd2fb41db9077d6bc69071046b23d"
+    "house": "sha256:8a4b7078a817499205ee08b7878539b04d6497262f30313488299bc639353dd5"
   },
   "answers": {
     "house": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "Each of the three turns opens with a bold name: Commander, Houston, Commander."
+        "evidence": "Each of the three grey/blue boxes opens with a bold name: Commander, Houston, Commander, so the exchange reads without colour or side."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "Turns stack top to bottom: 'I believe we've had a problem here', Houston's reply, then 'Houston, we've had a problem'."
+        "evidence": "Top to bottom: Commander 'I believe we've had a problem here', Houston 'Say again, please', then Commander 'Houston, we've had a problem', a natural sequence."
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "Only the final Commander turn has a blue rule across its top; the first two turns are plain grey."
+        "evidence": "Only the last Commander turn is shaded light blue, matching the title's point about reporting twice; the first two turns stay plain light grey."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "The narrator note is set in double parentheses and smaller grey type: '((Then reports a main B bus undervolt))'."
+        "evidence": "The added stage note '((Then reports a main B bus undervolt))' sits in double parentheses in smaller type inside the last turn, set apart from the spoken words."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "A line beneath the title says it is from the NASA Apollo 13 air-to-ground voice transcription, so it is marked as an actual excerpt."
+        "evidence": "The grey line under the title says it is from the NASA Apollo 13 Air-to-Ground Voice Transcription, April 1970, p. 160, so it is labelled as a real excerpt."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Two-line bold dark headline on white."
+        "evidence": "The headline 'Apollo 13 had to report its problem twice' is bold near-black on a white background, far above 4.5:1."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Names NASA's Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35."
+        "evidence": "The source names NASA's Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, page 160 and the GET time 02 07 55 20-35, a specific publication."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Medium-grey source text on white, readable though lighter than the headline."
+        "evidence": "The source text is mid-dark grey on white and clearly legible, roughly 6:1, above the 4.5:1 minimum."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each speaker label sits at the top of its own bubble, so it names who said that text."
+        "evidence": "The bold speaker names Commander and Houston at the top of each box clearly say who speaks that turn."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Speaker names Commander and Houston are the words used in the excerpt and title."
+        "evidence": "The labels Commander and Houston match the words in the dialogue, where the Commander says 'Houston' and Houston says 'This is Houston'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the slide shows three speech boxes."
+        "evidence": "No horizontal bars: the slide shows three stacked text boxes, the Commander boxes at the left edge and the Houston box indented to the right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold black speaker names on pale grey bubbles."
+        "evidence": "The bold near-black speaker names sit on light grey (#f2f4f5-like) or pale blue boxes, with contrast well above 4.5:1."
       }
     }
   },
@@ -143,6 +143,126 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Bold near-black speaker labels sit on pale grey bubbles (#f2f3f5-ish), well above 4.5:1; the greyer bracketed note in the last bubble is still dark enough on the light grey."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3e828a33abc5b1571254995bd1cf194b528430ad2db8287310dbad12a5ab3527",
+      "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+      "images": {
+        "house": "sha256:e2adb8e633a6474e22403f62aa385daa54ecd2fb41db9077d6bc69071046b23d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each of the three turns opens with a bold name: Commander, Houston, Commander."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Turns stack top to bottom: 'I believe we've had a problem here', Houston's reply, then 'Houston, we've had a problem'."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "Only the final Commander turn has a blue rule across its top; the first two turns are plain grey."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The narrator note is set in double parentheses and smaller grey type: '((Then reports a main B bus undervolt))'."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "A line beneath the title says it is from the NASA Apollo 13 air-to-ground voice transcription, so it is marked as an actual excerpt."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Two-line bold dark headline on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Names NASA's Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Medium-grey source text on white, readable though lighter than the headline."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each speaker label sits at the top of its own bubble, so it names who said that text."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Speaker names Commander and Houston are the words used in the excerpt and title."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the slide shows three speech boxes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold black speaker names on pale grey bubbles."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d38395c8fc54295f85b7c3d63caac97dce20e4b5c272191489e0f5f7c3f51180",
+      "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+      "images": {
+        "house": "sha256:57ae20d55328e38e2ef11a386c011d4746261473170be395c904624b5b0388a8"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each of the three turns opens with a bold name: Commander, Houston, Commander."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Turns run top to bottom: Commander's report, Houston's 'Say again, please', then Commander's repeat."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The headline says the problem was reported twice, and only the final Commander turn has a blue tint; the other two are plain light grey."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The non-spoken note '((Then reports a main B bus undervolt))' is in double parentheses, smaller and grey."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "A source line gives it as an actual NASA Apollo 13 air-to-ground voice transcription, April 1970."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold two-line navy headline 'Apollo 13 had to report its problem twice' is on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "It names the NASA Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20-35."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Mid-grey source text on white, about 6:1 or better, above the 4.5:1 minimum."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or diagram labels; the exhibit is a three-turn text exchange, and the speaker names are covered by the speaker rule."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; the slide shows only speaker names above the dialogue turns."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels; the slide shows stacked dialogue boxes."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; the speaker names are bold near-black on light grey boxes."
           }
         }
       }

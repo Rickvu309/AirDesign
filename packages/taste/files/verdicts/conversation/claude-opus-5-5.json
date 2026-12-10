@@ -1,6 +1,6 @@
 {
   "block": "conversation",
-  "definition": "sha256:3e828a33abc5b1571254995bd1cf194b528430ad2db8287310dbad12a5ab3527",
+  "definition": "sha256:385611300f7eca9fb67541205ad47c29b3a0682e967a82f376213f821fc416f9",
   "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
   "judge": {
     "vendor": "anthropic",
@@ -8,57 +8,57 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:e2adb8e633a6474e22403f62aa385daa54ecd2fb41db9077d6bc69071046b23d"
+    "house": "sha256:8a4b7078a817499205ee08b7878539b04d6497262f30313488299bc639353dd5"
   },
   "answers": {
     "house": {
       "conversation-speaker-each-turn": {
         "answer": "yes",
-        "evidence": "Each of the three grey bubbles opens with a bold role name: 'Commander', 'Houston', 'Commander'."
+        "evidence": "All three bubbles open with a bold speaker name: 'Commander', 'Houston', then 'Commander' again, so the exchange reads without relying on the indent or the blue fill."
       },
       "conversation-order": {
         "answer": "yes",
-        "evidence": "Turns stack top to bottom in spoken order: the first problem report, Houston's 'Say again, please.', then the repeated report."
+        "evidence": "Turns stack top to bottom in spoken order: Commander 'I believe we've had a problem here.', Houston 'Say again, please.', then Commander 'Houston, we've had a problem.'"
       },
       "conversation-focus": {
         "answer": "yes",
-        "evidence": "Only the third turn, the second 'Houston, we've had a problem.', carries a blue rule along its top edge; the other two bubbles are plain grey, matching the 'report its problem twice' headline."
+        "evidence": "The title's point is the repeated report; only the final Commander turn 'Houston, we've had a problem.' gets a light blue fill, while the first two turns stay in plain pale grey boxes."
       },
       "conversation-editor-marks": {
         "answer": "yes",
-        "evidence": "The described follow-on is set as '((Then reports a main B bus undervolt))' in double parentheses, smaller and grey, under the spoken line."
+        "evidence": "The described action '((Then reports a main B bus undervolt))' is wrapped in double parentheses and set in smaller type below the quoted words in the last bubble."
       },
       "conversation-provenance": {
         "answer": "yes",
-        "evidence": "The source line under the headline cites the NASA Apollo 13 Technical Air-to-Ground Voice Transcription with page and GET time, marking it as an actual excerpt."
+        "evidence": "The grey line under the title cites the NASA Apollo 13 Technical Air-to-Ground Voice Transcription, p. 160, GET 02 07 55 20-35, marking the turns as an actual transcript excerpt."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The two-line bold headline 'Apollo 13 had to report its problem twice' is dark navy on white."
+        "evidence": "The two-line title 'Apollo 13 had to report its problem twice' is bold near-black navy on a white background, far above 4.5:1."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "It names the exact document, 'NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20–35'."
+        "evidence": "The source names the exact document: NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, page 160, at ground elapsed time 02 07 55 20-35."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The source text is a mid-dark grey on white at body size, which clears 4.5:1."
+        "evidence": "The three-line source note is a medium-dark grey on white, roughly #5f-#66 grey, which clears 4.5:1 for its normal-size text."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each speaker label sits at the top-left inside the bubble it names, so the label clearly belongs to that turn."
+        "evidence": "Each speaker label sits inside the top-left of its own bubble, directly above the words it names, e.g. 'Houston' heads the indented 'This is Houston. Say again, please.' box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The label 'Houston' matches the word the speakers use in the turns ('This is Houston', 'Houston, we've had a problem')."
+        "evidence": "The labels use plain role names 'Commander' and 'Houston', and 'Houston' matches the term spoken in the turns themselves ('This is Houston', 'Houston, we've had a problem')."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is three staggered speech bubbles with speaker names."
+        "evidence": "No horizontal bars or category labels: the exhibit is three stacked dialogue bubbles, the Houston one indented to the right, each headed by a bold speaker name."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bold speaker names are near-black on the light grey bubble fill."
+        "evidence": "The bold near-black speaker names sit on pale grey (first two bubbles) and pale blue (last bubble) fills, both well above 4.5:1."
       }
     }
   },
@@ -143,6 +143,126 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Speaker names are dark navy bold on the light grey bubbles and quotes are dark text; the smallest text, the grey aside '((Then reports a main B bus undervolt))', is a medium-dark grey that remains legible on the pale fill."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3e828a33abc5b1571254995bd1cf194b528430ad2db8287310dbad12a5ab3527",
+      "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+      "images": {
+        "house": "sha256:e2adb8e633a6474e22403f62aa385daa54ecd2fb41db9077d6bc69071046b23d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each of the three grey bubbles opens with a bold role name: 'Commander', 'Houston', 'Commander'."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Turns stack top to bottom in spoken order: the first problem report, Houston's 'Say again, please.', then the repeated report."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "Only the third turn, the second 'Houston, we've had a problem.', carries a blue rule along its top edge; the other two bubbles are plain grey, matching the 'report its problem twice' headline."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The described follow-on is set as '((Then reports a main B bus undervolt))' in double parentheses, smaller and grey, under the spoken line."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "The source line under the headline cites the NASA Apollo 13 Technical Air-to-Ground Voice Transcription with page and GET time, marking it as an actual excerpt."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The two-line bold headline 'Apollo 13 had to report its problem twice' is dark navy on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "It names the exact document, 'NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20–35'."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The source text is a mid-dark grey on white at body size, which clears 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each speaker label sits at the top-left inside the bubble it names, so the label clearly belongs to that turn."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label 'Houston' matches the word the speakers use in the turns ('This is Houston', 'Houston, we've had a problem')."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is three staggered speech bubbles with speaker names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold speaker names are near-black on the light grey bubble fill."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:d38395c8fc54295f85b7c3d63caac97dce20e4b5c272191489e0f5f7c3f51180",
+      "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+      "images": {
+        "house": "sha256:57ae20d55328e38e2ef11a386c011d4746261473170be395c904624b5b0388a8"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "conversation-speaker-each-turn": {
+            "answer": "yes",
+            "evidence": "Each of the three turns has a bold role label: Commander, Houston, Commander."
+          },
+          "conversation-order": {
+            "answer": "yes",
+            "evidence": "Turns run top to bottom in spoken order: Commander's first report, Houston's 'Say again, please.', then Commander's repeat."
+          },
+          "conversation-focus": {
+            "answer": "yes",
+            "evidence": "The repeated report 'Houston, we've had a problem.' is shaded lavender while the other two turns stay plain light grey."
+          },
+          "conversation-editor-marks": {
+            "answer": "yes",
+            "evidence": "The described action '((Then reports a main B bus undervolt))' is in double parentheses, smaller grey type."
+          },
+          "conversation-provenance": {
+            "answer": "yes",
+            "evidence": "A source line cites the NASA Apollo 13 Technical Air-to-Ground Voice Transcription, marking it as an actual excerpt."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Apollo 13 had to report its problem twice' is bold dark navy on white."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source names NASA, Apollo 13 Technical Air-to-Ground Voice Transcription, April 1970, p. 160, GET 02 07 55 20–35."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Source line is mid-dark slate grey on white, roughly 5:1 or better."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Speaker labels 'Commander' and 'Houston' sit at the top inside the bubble they name."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label 'Houston' matches the word used in the dialogue ('This is Houston', 'Houston, we've had...'), and 'Commander' is plain role wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is three stacked dialogue bubbles with speaker names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black speaker labels on light grey and lavender bubble fills read at high contrast."
           }
         }
       }

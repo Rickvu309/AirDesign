@@ -1,6 +1,6 @@
 {
   "block": "quote-wall",
-  "definition": "sha256:6656a4a702d429766c3dcbad3762a76562b20a578456b798bf162be17c62586d",
+  "definition": "sha256:16bdd9b6ad8ff3852d685567c78361a09ce3a2543ae9ccf28fce5ada797c6588",
   "checklist": "sha256:53f003c494c3a0db18f2f3fee41fd7afef1f9ce022901af4986fa6c2d37cf6d7",
   "judge": {
     "vendor": "anthropic",
@@ -8,66 +8,136 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:1f247c8355711fb477572412b36d05e59bf1c2c3b536631f12590d644f0eeda1"
+    "house": "sha256:72d16a38f02c2043338dc468b1cd9583668444da817d740bfc47d5575e6e2b38"
   },
   "answers": {
     "house": {
       "quote-wall-one-point": {
         "answer": "yes",
-        "evidence": "All four quotes (taken from crewmates, team, debrief, work well) support the headline 'Training taught the Artemis II crew to work as a team'."
+        "evidence": "All four quotes from Artemis II crew members are about learning and working as a team, matching the headline 'Training taught the Artemis II crew to work as a team'."
       },
       "quote-wall-attributed": {
         "answer": "yes",
-        "evidence": "Each card gives a bold name and a lighter role beneath it: Reid Wiseman Commander, Christina Koch Mission specialist, Victor Glover Pilot, Jeremy Hansen Mission specialist."
+        "evidence": "Each card gives a bold name and a grey role under the quote: Reid Wiseman, Commander; Christina Koch, Mission specialist; Victor Glover, Pilot; Jeremy Hansen, Mission specialist."
       },
       "quote-wall-exact": {
         "answer": "yes",
-        "evidence": "The quotes are first-person spoken phrases in quotation marks, cut cleanly, and the source line names the podcast episodes they come from."
+        "evidence": "The quotes read as the speakers' own first-person words, trimmed to short passages and sourced to NASA's podcast, with no paraphrase."
       },
       "quote-wall-brief": {
         "answer": "yes",
-        "evidence": "Each quote is one sentence of one or two lines."
+        "evidence": "Each quote is one sentence of about 6-15 words."
       },
       "quote-wall-one-style": {
         "answer": "yes",
-        "evidence": "Four equal grey cards share one type size, a vertical rule and the same layout."
+        "evidence": "All four sit in identical light grey cards in a 2x2 grid with the same quote size and the same name and role styling."
       },
       "quote-wall-marks-inline": {
         "answer": "yes",
-        "evidence": "Quotation marks are ordinary curly marks at text size, with no big decorative glyphs."
+        "evidence": "Curly quotation marks are set inline at the text size; no large decorative glyphs."
       },
       "quote-wall-portraits-all-or-none": {
         "answer": "yes",
-        "evidence": "Every card has a small circular astronaut portrait at its left, with no gaps."
+        "evidence": "Every one of the four cards has a circular portrait photo at the left, so there are no gaps."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Training taught the Artemis II crew to work as a team' is bold dark navy on white with strong contrast."
+        "evidence": "Bold near-black navy headline on white."
       },
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No exhibit labels; each card holds a quote with its speaker's name and role."
+        "evidence": "No exhibit labels; the slide is four quote cards with name and role captions."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: the slide has four grey quote cards with portraits, and names and roles under the quotes."
+        "evidence": "No exhibit labels: the slide shows four grey quote cards with round portraits and name and role captions."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide is a two-by-two grid of quote cards."
+        "evidence": "No bars or category labels; it is a 2x2 grid of cards."
       },
       "label-contrast": {
         "answer": "n/a",
-        "evidence": "No exhibit labels are shown: the four grey cards hold quotes with names and roles, and a source line sits below them."
+        "evidence": "No exhibit labels; the role captions are grey on light grey cards but are attributions, not labels."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "'Source: NASA, Houston We Have a Podcast, episodes 283 and 417' names the series and episodes."
+        "evidence": "'Source: NASA, Houston We Have a Podcast, episodes 283 and 417' names the podcast and the episodes."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "The mid-grey source line on white is above 4.5:1."
+        "evidence": "Mid-grey source text on a white background, around 6:1, above the 4.5:1 minimum."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6656a4a702d429766c3dcbad3762a76562b20a578456b798bf162be17c62586d",
+      "checklist": "sha256:53f003c494c3a0db18f2f3fee41fd7afef1f9ce022901af4986fa6c2d37cf6d7",
+      "images": {
+        "house": "sha256:1f247c8355711fb477572412b36d05e59bf1c2c3b536631f12590d644f0eeda1"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "quote-wall-one-point": {
+            "answer": "yes",
+            "evidence": "All four quotes (taken from crewmates, team, debrief, work well) support the headline 'Training taught the Artemis II crew to work as a team'."
+          },
+          "quote-wall-attributed": {
+            "answer": "yes",
+            "evidence": "Each card gives a bold name and a lighter role beneath it: Reid Wiseman Commander, Christina Koch Mission specialist, Victor Glover Pilot, Jeremy Hansen Mission specialist."
+          },
+          "quote-wall-exact": {
+            "answer": "yes",
+            "evidence": "The quotes are first-person spoken phrases in quotation marks, cut cleanly, and the source line names the podcast episodes they come from."
+          },
+          "quote-wall-brief": {
+            "answer": "yes",
+            "evidence": "Each quote is one sentence of one or two lines."
+          },
+          "quote-wall-one-style": {
+            "answer": "yes",
+            "evidence": "Four equal grey cards share one type size, a vertical rule and the same layout."
+          },
+          "quote-wall-marks-inline": {
+            "answer": "yes",
+            "evidence": "Quotation marks are ordinary curly marks at text size, with no big decorative glyphs."
+          },
+          "quote-wall-portraits-all-or-none": {
+            "answer": "yes",
+            "evidence": "Every card has a small circular astronaut portrait at its left, with no gaps."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Training taught the Artemis II crew to work as a team' is bold dark navy on white with strong contrast."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; each card holds a quote with its speaker's name and role."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the slide has four grey quote cards with portraits, and names and roles under the quotes."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide is a two-by-two grid of quote cards."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels are shown: the four grey cards hold quotes with names and roles, and a source line sits below them."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "'Source: NASA, Houston We Have a Podcast, episodes 283 and 417' names the series and episodes."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "The mid-grey source line on white is above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

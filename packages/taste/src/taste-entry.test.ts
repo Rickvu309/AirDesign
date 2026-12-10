@@ -8,6 +8,7 @@ describe("the taste entry", () => {
   it("lists with a plural, reads with a singular and looks back with Of, and nothing else", () => {
     expect(Object.keys(taste).sort()).toEqual([
       "BlockPropertyError",
+      "accentBars",
       "accentContrast",
       "accentRatios",
       "balancedLogos",

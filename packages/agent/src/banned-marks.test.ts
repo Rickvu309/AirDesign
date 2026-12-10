@@ -112,3 +112,28 @@ describe("an agent that writes an em dash or a middle dot is told what to write 
     expect(after).toContain("East hub: 95")
   })
 })
+
+describe("an agent that draws an accent bar is told it is decoration, and nothing is refused", () => {
+  it("names a coloured bar on a card's top edge in the edit answer and in findings, and removing it clears both", async () => {
+    const run = agent(persons)
+    const { deck, slides } = await run("createDeck()")
+    const slide = String(slides[0])
+    const edit = await run(
+      [
+        `const card = insert({ parent: "${slide}", kind: "frame", name: "Card", box: { x: 160, y: 300, w: 600, h: 240 }, fill: "background2" })`,
+        `insert({ parent: card, kind: "shape", name: "Top bar", box: { x: 0, y: 0, w: 600, h: 4 }, fill: "accent1" })`,
+        `insert({ parent: card, kind: "text", name: "Figure", text: "Revenue grew 12%", box: { x: 24, y: 32, w: 500, h: 60 } })`,
+      ].join("\n"),
+      deck,
+    )
+    expect(edit.ok).not.toBe(false)
+    const named = (edit.problems as readonly Finding[]).find(({ code }) => code === "accent-bar")
+    expect(named?.note).toContain("is decoration, not content")
+    const found = (await run("findings()", deck)).result as { findings: readonly Finding[] }
+    expect(codes(found.findings)).toContain("accent-bar")
+    const removed = await run(`remove({ target: "${named!.node!}" })`, deck)
+    expect(codes(removed.problems)).not.toContain("accent-bar")
+    const after = (await run("findings()", deck)).result as { findings: readonly Finding[] }
+    expect(codes(after.findings)).not.toContain("accent-bar")
+  })
+})

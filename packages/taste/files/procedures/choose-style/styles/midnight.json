@@ -129,6 +129,7 @@
     "color.series.8": "#f48fb1",
     "color.series.9": "#d4c35a",
     "color.series.10": "#e08a4f",
+    "part.card.tint": "{opacity.200}",
     "radius.card": "{radius.xlarge}",
     "font.mono": "Source Code Pro",
     "color.rule": "background2+12",

@@ -21,38 +21,35 @@ export const quote = definePart({
   variants: emphases,
   settings: {
     sizes: { small: "regular", regular: "body", large: "heading" },
-    inset: "{part.quote.inset}",
     gap: "{part.quote.gap}",
   },
-  build: ({ name, words, person, role, size, emphasis, treatment, attribution }, { sizes, inset, gap }, kit) => {
+  build: ({ name, words, person, role, size, emphasis, treatment, attribution }, { sizes, gap }, kit) => {
     if (person.trim() === "" && role.trim() === "")
       throw new BlockPropertyError("person", "quote: name who said it, as a person, a role or both")
     const said = opening.test(words) ? words : `“${words.trim()}”`
     if (treatment === "excerpt")
       return kit.part("label", { name, text: joinLastWords(said), emphasis, size: "caption" })
-    return kit.part(
-      "rule",
-      { name, treatment: "quote", emphasis },
-      {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "column", gap, padding: { t: 0, r: 0, b: 0, l: inset }, align: "top-left" },
-        children: [
-          kit.part("caption", {
-            name: `${name} words`,
-            text: said,
-            emphasis: emphasis === "muted" ? "muted" : "default",
-            size: sizes[size],
-            lastWords: "together",
-            ink: "inherit",
-          }),
-          kit.part(attribution === "label" ? "label" : "caption", {
-            name: `${name} by`,
-            text: person,
-            detail: role,
-            size: "byline",
-          }),
-        ],
-      },
-    )
+    const place = {
+      sizing: { w: "fill", h: "hug" },
+      layout: { mode: "column", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+    } as const
+    const children = [
+      kit.part("caption", {
+        name: `${name} words`,
+        text: said,
+        emphasis: emphasis === "muted" ? "muted" : "default",
+        size: sizes[size],
+        lastWords: "together",
+        ink: "inherit",
+        weight: emphasis === "emphasised" ? "bold" : "regular",
+      }),
+      kit.part(attribution === "label" ? "label" : "caption", {
+        name: `${name} by`,
+        text: person,
+        detail: role,
+        size: "byline",
+      }),
+    ]
+    return { type: "frame", name, props: place, children }
   },
 })

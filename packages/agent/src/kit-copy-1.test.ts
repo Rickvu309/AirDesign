@@ -26,7 +26,7 @@ describe("copy from the kit", () => {
           ${look}
           const s = insert({ kind: "slide" })
           const [block] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 120 } })
-          ;({ s, block, lines: get({ target: block }).children.slice(1) })
+          ;({ s, block, lines: get({ target: block }).children })
         `,
       })
       expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
@@ -53,7 +53,7 @@ describe("copy from the kit", () => {
       script: `
         const s = insert({ kind: "slide" })
         const [block] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 120 } })
-        const [, title] = get({ target: block }).children
+        const [title] = get({ target: block }).children
         update({ target: title, text: "Revenue grew 18% on two new markets" })
         ;[block, title]
       `,
@@ -77,7 +77,7 @@ describe("copy from the kit", () => {
         const s = "${slides[0]}"
         const [top] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 120 } })
         const [low] = copy({ from: "kit/cover", parent: s, box: { x: 160, y: 600, w: 1200 } })
-        update({ target: get({ target: low }).children[1], text: "FY26 results" })
+        update({ target: get({ target: low }).children[0], text: "FY26 results" })
         ;[top, low]
       `,
     })

@@ -1,0 +1,46 @@
+{
+  "block": "conversation",
+  "definition": "sha256:d38395c8fc54295f85b7c3d63caac97dce20e4b5c272191489e0f5f7c3f51180",
+  "checklist": "sha256:af7b0b3e25500e266d43b8662876388565efcacad108c7cd9da1de10dd8576db",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-09",
+  "images": {
+    "house": "sha256:57ae20d55328e38e2ef11a386c011d4746261473170be395c904624b5b0388a8"
+  },
+  "answers": {
+    "house": {
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The bold 'Commander' label sits at the top of the first pale-gray box, directly naming the speaker of 'I believe we've had a problem here,' and 'Houston' heads the second box containing 'This is Houston. Say again, please.'"
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label 'Houston' uses the same plain word the dialogue itself uses in 'This is Houston. Say again, please.' and 'Houston, we've had a problem,' while the two 'Commander' labels plainly name the astronaut speaker of those lines rather than a code or call sign."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy 'Commander' and 'Houston' labels and the dark dialogue text stand out sharply on the pale-gray and pale-lavender speech boxes, and the gray source line remains clearly legible on the white slide background."
+      }
+    }
+  },
+  "decisions": {
+    "label-identifies-target": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Two of three judges, from two vendors, answered yes on the redrawn sheet"
+    },
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Two of three judges, from two vendors, answered yes on the redrawn sheet"
+    },
+    "label-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Two of three judges, from two vendors, answered yes on the redrawn sheet"
+    }
+  }
+}

@@ -7,16 +7,12 @@ export const rule = definePart({
   tier: "simple",
   props: {
     name: text("Rule"),
-    treatment: choice(["boundary", "table total", "table-divider", "quote"], "boundary"),
+    treatment: choice(["boundary", "table total", "table-divider"], "boundary"),
     side: choice(["top", "bottom"], "top"),
     emphasis,
   },
   variants: emphases,
   settings: {
-    quote: {
-      weight: "{part.rule.quote.weight}",
-      colors: { default: { var: "text2" }, emphasised: { var: "accent1" }, muted: "{part.rule.quote.color}" },
-    },
     tableDivider: { weight: "{part.rule.table.weight}", color: "{part.rule.table.color}" },
     total: { weight: "{part.rule.total.weight}", color: { var: "text" } },
     weight: {
@@ -24,20 +20,10 @@ export const rule = definePart({
       emphasised: "{part.rule.weight.emphasised}",
       muted: "{part.rule.weight.muted}",
     },
-    colors: { default: "text", emphasised: "accent1", muted: "text2" },
+    colors: { default: "text", emphasised: "text", muted: "text2" },
     faded: "{part.rule.faded}",
   },
-  build: ({ name, emphasis, side, treatment }, { weight, colors, faded, total, tableDivider, quote }, content) => {
-    if (treatment === "quote")
-      return {
-        type: "frame",
-        name,
-        props: {
-          strokes: [{ kind: "solid", color: quote.colors[emphasis] }],
-          stroke: { weight: quote.weight, align: "inside", dash: "solid", sides: { l: quote.weight } },
-        },
-        children: content,
-      }
+  build: ({ name, emphasis, side, treatment }, { weight, colors, faded, total, tableDivider }, content) => {
     if (treatment === "table-divider")
       return {
         type: "frame",

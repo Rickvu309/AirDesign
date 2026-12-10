@@ -107,7 +107,7 @@ export const conversation = defineBlock({
                               name: "Transcriber note",
                               text: `((${note.trim()}))`,
                               size: "caption",
-                              emphasis: "muted",
+                              emphasis: at === focused ? "default" : "muted",
                             }),
                           ]
                         : []),
