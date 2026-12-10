@@ -40,7 +40,7 @@ async function placed(mine: DoomDeck, theirs: DoomDeck) {
 it("detaches a block a tab resized inside while it still saw the block as detached and another tab relinked it", async () => {
   const { cut, mine, theirs } = await tabs(styled)
   const { root, child } = await placed(mine, theirs)
-  expect(theirs.push([{ node: root, prop: "opacity", value: 0.5 }]).ok).toBe(true)
+  expect(theirs.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
   expect(await theirs.sync()).toEqual({ ok: true })
   await mine.catchUp()
   expect(originOf(mine, root)).toBeUndefined()

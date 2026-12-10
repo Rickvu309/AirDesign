@@ -115,7 +115,7 @@ it("shows a waiting redraw of a block another tab detached as the server will ho
   expect(
     theirs.push([
       { node: root, prop: "box", value: sized(300) },
-      { node: root, prop: "opacity", value: 0.5 },
+      { node: root, prop: "radius", value: 12 },
     ]).ok,
   ).toBe(true)
   expect(await theirs.sync()).toEqual({ ok: true })
@@ -126,7 +126,7 @@ it("shows a waiting redraw of a block another tab detached as the server will ho
   open()
   await settled(mine, theirs)
   expect(doom.propOf(node(theirs, root), "box")?.w).toBe(300)
-  expect(doom.propOf(node(theirs, root), "opacity")).toBe(0.5)
+  expect(doom.propOf(node(theirs, root), "radius")).toBe(12)
   expect(wrote).toEqual([])
   expect(mine.notices().map((notice) => notice.refused)).toEqual(["stale"])
 })

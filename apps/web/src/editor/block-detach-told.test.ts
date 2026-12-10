@@ -92,11 +92,13 @@ it("tells a detach once, by the block's name, and its Undo relinks the block", a
   expect(shown).toEqual([])
   expect(linked(client.view())).toBe(true)
   client.push([{ node: bar, prop: "opacity", value: 0.5 }])
+  expect([shown, linked(client.view())]).toEqual([[], true])
+  client.push([{ node: bar, prop: "radius", value: 4 }])
   expect(shown).toEqual(["Stacked column"])
   expect(linked(client.view())).toBe(false)
   undo()
   expect(linked(client.view())).toBe(true)
-  expect(doom.propOf(client.view().nodes.get(bar), "opacity")).toBeUndefined()
+  expect(doom.propOf(client.view().nodes.get(bar), "radius")).toBeUndefined()
 })
 
 it("closes the notice at the next edit outside the detaching step, so its Undo never undoes a later edit", async () => {

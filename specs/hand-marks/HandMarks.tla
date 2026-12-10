@@ -1,11 +1,11 @@
 ---- MODULE HandMarks ----
 EXTENDS Naturals
-\* One layer inside a block drawn fresh, so its root carries hand.block. Its field f (a fill, or an opacity, whose mark
-\* format 6 reads and a writing tab sends beside it) shows what the block's
-\* drawing gives for its style s, Draw(s), unless it is marked: m is its hand.<field> cell. A hand write writes the
-\* field and its mark in one edit (settledStep and handWrites in packages/doom/src/model/linked-block.ts); a redraw
-\* (compileRebuild in packages/doom/src/intents/intent-rebuild.ts) keeps a marked field, draws an unmarked one, and
-\* never writes a mark. The server lands each edit whole. fBy and mBy name each cell's last writer; an undo puts back
+\* One layer inside a block drawn fresh, so its root carries hand.block. Its field f (a fill or an opacity) shows what
+\* the block's drawing gives for its style s, Draw(s), unless it is marked: m is its hand.<field> cell. A hand
+\* write writes the field and its mark in one edit (settledStep and handWrites in
+\* packages/doom/src/model/linked-block.ts); a redraw (compileRebuild in
+\* packages/doom/src/intents/intent-rebuild.ts) keeps a marked field, draws an unmarked one, and never writes a mark.
+\* The server lands each edit whole. fBy and mBy name each cell's last writer; an undo puts back
 \* a cell only while its own edit is still that cell's last writer (invert in packages/doom/src/history/invert.ts),
 \* and a mark only together with its field (marksWithFields in packages/doom/src/history/undo.ts). Tab A sets the
 \* field by hand (5) and may undo, then redo; a person's write needs nothing it saw, so its send at any point stands
