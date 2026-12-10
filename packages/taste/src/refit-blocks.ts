@@ -90,7 +90,8 @@ export function leastFit(
   const fitting: Size[] = []
   const failing: Size[] = []
   let roomy: boolean | undefined
-  return (asked, draws = { left: Infinity }, ratio = false) => {
+  let shown: Size | undefined
+  const search = (asked: Size, draws: Draws, ratio: boolean): Size & { readonly settled: boolean } => {
     let settled = true
     const fits = (w: number, h: number): boolean | undefined => {
       if (fitting.some((each) => w >= each.w && h >= each.h)) return true
@@ -104,9 +105,9 @@ export function leastFit(
       ;(fit ? fitting : failing).push({ w, h })
       return fit
     }
-    const least = (asked: number, at: (v: number) => boolean | undefined, most: number) => {
+    const least = (asked: number, at: (v: number) => boolean | undefined, most: number, known = most) => {
       if (asked >= most) return asked
-      let [low, high] = [0, most]
+      let [low, high] = [0, Math.min(most, known)]
       while (Math.floor((low + high) / 2) > low && high > asked) {
         const mid = Math.floor((low + high) / 2)
         const fit = at(mid)
@@ -126,9 +127,17 @@ export function leastFit(
       return { w, h: w === asked.w ? asked.h : along(w), settled }
     }
     const tall = Math.max(was.h, asked.h)
-    const w = sides.w ? least(asked.w, (at) => fits(at, tall), was.w) : asked.w
-    const h = sides.h ? least(asked.h, (at) => fits(w, at), Math.max(was.h, asked.h)) : asked.h
+    const knownW = Math.min(...fitting.flatMap((each) => (each.h <= tall ? [each.w] : [])))
+    const w = sides.w ? least(asked.w, (at) => fits(at, tall), was.w, knownW) : asked.w
+    const knownH = Math.min(...fitting.flatMap((each) => (each.w <= w ? [each.h] : [])))
+    const h = sides.h ? least(asked.h, (at) => fits(w, at), Math.max(was.h, asked.h), knownH) : asked.h
     return { w, h, settled }
+  }
+  return (asked, draws = { left: Infinity }, ratio = false) => {
+    const found = search(asked, draws, ratio)
+    if (found.settled) shown = found
+    if (found.settled || shown === undefined) return found
+    return { w: Math.max(asked.w, shown.w), h: Math.max(asked.h, shown.h), settled: false }
   }
 }
 

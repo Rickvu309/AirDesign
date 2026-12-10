@@ -72,6 +72,7 @@ type Drag = {
   readonly keys?: { readonly shiftKey?: boolean; readonly altKey?: boolean }
   readonly stop?: { readonly w: number }
   readonly frames?: number
+  readonly steps?: number
 }
 
 const pointOf = (box: doom.Props["box"], grip: string) => ({
@@ -107,15 +108,15 @@ async function dragged(start: ReturnType<typeof placed>, drag: Drag, ids: readon
     const to = drag.to(box)
     const press = (x: number, y: number, buttons: number) => ({ ...pointed(x, y, handle, buttons), ...drag.keys })
     pointer.down(press(from.x, from.y, 1))
-    const steps = drag.frames === undefined ? [0.25, 0.5, 0.75, 1] : [1]
-    for (const step of steps) {
+    const count = drag.steps ?? (drag.frames === undefined ? 4 : 1)
+    for (const step of Array.from({ length: count }, (_, at) => (at + 1) / count)) {
       pointer.move(press(from.x + (to.x - from.x) * step, from.y + (to.y - from.y) * step, 1))
       flush()
     }
     for (let rest = 0; rest < (drag.frames ?? 60); rest += 1) flush()
     const last = shown.findLast((preview) => preview !== null) ?? null
     pointer.up(press(to.x, to.y, 0))
-    return { box, last, pushed: pushed.flat() }
+    return { box, last, shown, pushed: pushed.flat() }
   } finally {
     await unmount()
   }
@@ -179,6 +180,20 @@ describe("a block dragged below the size its content fits", () => {
     to: (box) => ({ x: box.x + Math.round(box.w * 0.4), y: box.y + Math.round(box.h * 0.4) }),
     keys: { shiftKey: true },
   })
+
+  it("keeps a corner drag's outline from bouncing back while the search settles", async () => {
+    const { shown } = await dragged(placed("bar"), {
+      grip: "bottom-right",
+      to: (box) => ({ x: box.x + Math.round(box.w * 0.4), y: box.y + Math.round(box.h * 0.4) }),
+      steps: 30,
+      frames: 0,
+    })
+    const heights = shown.flatMap((preview) => (preview === null ? [] : [Number(preview.label?.split(" × ")[1])]))
+    const bounces = heights.filter(
+      (h, at) => at > 0 && at < heights.length - 1 && h > heights[at - 1]! + 4 && heights[at + 1]! < h - 4,
+    )
+    expect(bounces).toEqual([])
+  }, 30_000)
 
   it("holds the handle where it is when the block cannot shrink, and is refused once on release", async () => {
     const first = await dragged(column, {
