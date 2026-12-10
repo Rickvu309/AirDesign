@@ -21,7 +21,7 @@ vi.mock("../files/procedures/choose-style/styles/technical.json", async (origina
         "layout.region.columnWithLine.columnShare": 0.5,
         "layout.region.compositionBar.insideShare": 0.2,
         "layout.region.controlChart.limitMargin": 0.65,
-        "layout.region.divergingBar.regular.labelRoomShare": 0.05,
+        "layout.region.divergingBar.regular.labelRoomShare": 0.1,
         "layout.region.dotPlot.joinFromShare": 0.25,
         "layout.region.errorBarChart.pairShift": 0.28,
         "layout.region.financialTable.labelShare": 0.45,
@@ -103,6 +103,7 @@ const cases = [
   { name: "column-with-line", props: {} },
   { name: "composition-bar", props: {} },
   { name: "control-chart", props: {} },
+  { name: "diverging-bar", props: {} },
   { name: "dot-plot", props: {} },
   {
     name: "error-bar-chart",
