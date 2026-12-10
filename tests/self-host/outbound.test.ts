@@ -32,7 +32,7 @@ it("fails a second outside host, named from its lookup, and an address no lookup
   expect(hosts).toEqual(["34.120.1.1", "api.anthropic.com", "raw.githubusercontent.com"])
   expect(outboundVerdict(hosts)).toEqual({
     ok: false,
-    line: "outbound: the containers reached 34.120.1.1, api.anthropic.com, raw.githubusercontent.com, but a default start may reach exactly raw.githubusercontent.com",
+    line: "outbound: the running containers reached 34.120.1.1, api.anthropic.com, raw.githubusercontent.com, but a default start may reach exactly raw.githubusercontent.com",
   })
 })
 

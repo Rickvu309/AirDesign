@@ -52,7 +52,7 @@ export function outboundVerdict(hosts, allowed = allowedHosts) {
     ok: same,
     line: same
       ? `outbound: the running containers reached exactly these outside hosts: ${list(hosts)}`
-      : `outbound: the containers reached ${list(hosts)}, but a default start may reach exactly ${list(expected)}`,
+      : `outbound: the running containers reached ${list(hosts)}, but a default start may reach exactly ${list(expected)}`,
   }
 }
 
