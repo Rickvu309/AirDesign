@@ -1,6 +1,6 @@
 import { productVersion } from "./product-version.js"
 
-export type BuildStamp = { readonly version: string; readonly commit: string; readonly release: string }
+type BuildStamp = { readonly version: string; readonly commit: string; readonly release: string }
 
 const fullCommit = /^[0-9a-f]{40}$/
 
