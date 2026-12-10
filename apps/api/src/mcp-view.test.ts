@@ -6,6 +6,8 @@ import * as doom from "@airdesign/doom"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
+import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
+import { FontSource } from "./platform/font-source.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type OriginalUpload, type Sql } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
@@ -37,6 +39,7 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
       screenshotWait: 5_000,
       viewHold: 300,
       originals: store,
+      fonts: new FontSource(fontShelf(shelfFolder)),
       send: async (mail) => void mails.push(mail),
     })
     base = api.base
