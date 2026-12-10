@@ -37,7 +37,7 @@ async function opened(db: Pool, email: string): Promise<Walk> {
 }
 
 async function landed(walk: Walk, edit: Record<string, unknown>) {
-  const answer = await editDoom(walk.db, { deck: walk.deck, edit }, walk.email, undefined, true)
+  const answer = await editDoom(walk.db, { deck: walk.deck, edit }, walk.email, undefined, undefined, true)
   if (!answer.ok) throw new Error(`the edit was refused: ${JSON.stringify(answer)}`)
 }
 

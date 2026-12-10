@@ -2,7 +2,7 @@
   "check": "checks-server.md#history-trim",
   "covers": [
     {
-      "file": "apps/api/src/platform/migrations/0055-trim-old-history.ts",
+      "file": "apps/api/src/platform/migrations/0056-trim-old-history.ts",
       "names": ["sql"],
       "digest": "6f0a71783940",
       "blob": "982fa6a5eb187a23b1727ce4116f5628159b82fb"
