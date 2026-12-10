@@ -116,6 +116,8 @@ const frontmatter = ({ title, description, order }) => [
   "",
 ]
 
+const prose = (text) => String(text).replaceAll("<", "\\<")
+const valueOf = (text) => (/\s/.test(text) ? prose(text) : `\`${text}\``)
 const cell = (text) => String(text).replaceAll("|", "\\|").replaceAll("\n", " ")
 const yesNo = (value) => (value ? "yes" : "no")
 const table = (head, rows) => [
@@ -156,7 +158,7 @@ export function toolsPage({ tools, guides }) {
       "",
       `## ${name}`,
       "",
-      `**${title}.** ${description}`,
+      `**${prose(title)}.** ${prose(description)}`,
       "",
       "Input:",
       "",
@@ -171,7 +173,7 @@ export function toolsPage({ tools, guides }) {
     "",
     ...table(
       ["Guide", "When to read it"],
-      guides.map(({ name, description }) => [`\`${name}\``, description]),
+      guides.map(({ name, description }) => [`\`${name}\``, prose(description)]),
     ),
     ...source(["packages/catalog/src/catalog.ts", "packages/taste/files"]),
   ])
@@ -206,10 +208,10 @@ const settingLines = ({ name, what, shape, example, fallback, ownServer }) => [
   "",
   `### ${name}`,
   "",
-  what,
+  prose(what),
   "",
-  `- Value: ${shape}${example.startsWith("the output of ") ? `, such as ${example}` : `, such as \`${example}\``}.`,
-  ...(fallback === undefined ? [] : [`- Default: ${fallback}.`]),
+  `- Value: ${prose(shape)}${example.startsWith("the output of ") ? `, such as ${example}` : `, such as \`${example}\``}.`,
+  ...(fallback === undefined ? [] : [`- Default: ${valueOf(fallback)}.`]),
   ...(ownServer === undefined ? [] : [`- On your own server: \`${ownServer}\`.`]),
 ]
 
