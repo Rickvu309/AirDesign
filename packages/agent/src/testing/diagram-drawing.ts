@@ -3,6 +3,7 @@ import { expect } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
 import { memoryDecks } from "./memory-decks.js"
+import { fitMeasure } from "@airdesign/taste"
 import { testTheme } from "@airdesign/doom/testing"
 
 export type Point = { readonly x: number; readonly y: number }
@@ -11,11 +12,11 @@ type Answer = Record<string, any>
 
 export const styles = ["neutral", "consulting", "editorial", "midnight", "technical"] as const
 const start = () => doom.doomFromTree({ theme: testTheme, slides: [{ name: "Title", children: [] }] }).doom
-const estimate = doom.measureWith({})
+const fit = fitMeasure
 
 function agent() {
   const decks = memoryDecks(start)
-  const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
+  const host: DeckHost = { ...decks, measure: async () => ({ measure: fit, missing: new Map() }) }
   let minted = 0
   let calls = 0
   const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
@@ -55,7 +56,7 @@ export function picture(fold: doom.Doom, frame: doom.NodeId) {
     if (node.id !== frame) placed.push({ node, x, y })
     for (const kid of node.children) walk(kid, x + node.box.x, y + node.box.y)
   }
-  const top = flat(doom.resolveSlide(fold, slide, estimate)).find((each) => each.id === frame)!
+  const top = flat(doom.resolveSlide(fold, slide, fit)).find((each) => each.id === frame)!
   walk(top, 0, 0)
   const frames = new Map(
     placed.flatMap(({ node, x, y }) => {
@@ -138,7 +139,7 @@ function inkOf(fold: doom.Doom, roots: readonly doom.Resolved[]): Rect {
 export function inkBelow(fold: doom.Doom, slide: doom.NodeId, from: number): Rect {
   return inkOf(
     fold,
-    doom.resolveSlide(fold, slide, estimate).filter((each) => each.box.y >= from),
+    doom.resolveSlide(fold, slide, fit).filter((each) => each.box.y >= from),
   )
 }
 
