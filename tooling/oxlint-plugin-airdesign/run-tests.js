@@ -5,7 +5,11 @@ import { worktreeFiles } from "../shared/git-files.mjs"
 
 const root = path.resolve(import.meta.dirname, "../..")
 const plugin = "tooling/oxlint-plugin-airdesign"
-const files = worktreeFiles(root, [`:(glob)${plugin}/*.test.js`, `:(glob)${plugin}/rules/*.test.js`])
+const files = worktreeFiles(root, [
+  `:(glob)${plugin}/*.test.js`,
+  `:(glob)${plugin}/rules/*.test.js`,
+  `:(glob)${plugin}/rules/*/*.test.js`,
+])
 
 const run = (file) =>
   new Promise((resolve) => {

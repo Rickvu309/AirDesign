@@ -66,7 +66,7 @@ export const report = (result) => [
 export const ruleGaps = (root) => {
   const plugin = path.join(root, "tooling/oxlint-plugin-airdesign")
   const rulesDirectory = "tooling/oxlint-plugin-airdesign/rules"
-  const files = worktreeFiles(root, [`:(glob)${rulesDirectory}/*.js`])
+  const files = worktreeFiles(root, [`:(glob)${rulesDirectory}/*.js`, `:(glob)${rulesDirectory}/*/*.js`])
   if (files.length === 0) return []
   const index = fs.readFileSync(path.join(plugin, "index.js"), "utf8")
   const config = fs.readFileSync(path.join(plugin, "oxlintrc.json"), "utf8")
@@ -75,8 +75,9 @@ export const ruleGaps = (root) => {
   for (const file of files) {
     if (file.endsWith(".test.js")) continue
     const rule = path.basename(file, ".js")
-    if (!listed.has(`${rulesDirectory}/${rule}.test.js`)) gaps.push(`${rule} has no test`)
-    if (!index.includes(`./rules/${rule}.js`)) gaps.push(`${rule} is missing from index.js`)
+    const inRules = path.posix.relative(rulesDirectory, file).slice(0, -".js".length)
+    if (!listed.has(`${rulesDirectory}/${inRules}.test.js`)) gaps.push(`${rule} has no test`)
+    if (!index.includes(`./rules/${inRules}.js`)) gaps.push(`${rule} is missing from index.js`)
     if (!config.includes(`"airdesign/${rule}"`)) gaps.push(`${rule} is missing from oxlintrc.json`)
   }
   return gaps

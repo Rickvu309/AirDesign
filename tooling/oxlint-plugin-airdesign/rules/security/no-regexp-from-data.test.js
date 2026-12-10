@@ -1,4 +1,4 @@
-import { expectAccepts, expectRejects } from "../harness.js"
+import { expectAccepts, expectRejects } from "../../harness.js"
 
 const rule = { "airdesign/no-regexp-from-data": "error" }
 const message = "Build a RegExp only from literals and module constants"
