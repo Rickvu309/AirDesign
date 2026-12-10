@@ -4,7 +4,7 @@ import type { Work } from "./contact.js"
 import { type Found, atRest, linksOf, restProblems, sizesOf } from "./rest.js"
 import type { RoundPart, Scene, SolidPart } from "./scene.js"
 import { titleProblems, truthProblems } from "./truth.js"
-import { arrowProblems } from "./arrows.js"
+import { arrowProblems, flowProblems } from "./arrows.js"
 
 export type FigureProblem = Found & {
   readonly code:
@@ -18,6 +18,7 @@ export type FigureProblem = Found & {
     | "figure-near-miss"
     | "figure-title-part"
     | "figure-arrow-unseen"
+    | "figure-arrow-backward"
 }
 
 type Body = SolidPart | RoundPart
@@ -105,5 +106,6 @@ export function figureProblems(
     ...slabProblems(scene),
     ...titleProblems(scene, title),
     ...arrowProblems(scene.arrows, scene.camera, tally),
+    ...flowProblems(scene),
   ] as readonly FigureProblem[]
 }
