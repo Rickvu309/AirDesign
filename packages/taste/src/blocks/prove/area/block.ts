@@ -24,6 +24,7 @@ export const area = defineBlock({
   guidance:
     "Give more than five evenly spaced periods and up to four series that add up to a total, five for an ordered scale such as age bands; combine small series as Other. Values are zero or more. A null value needs a note saying why.",
   layout: "plot",
+  labelsApart: true,
   minimum: { w: "{sizing.area.minimum.w}", h: "{sizing.area.minimum.h}" },
   props: {
     title: text("Online grew to 45% of orders while store orders held flat", titleMeaning),

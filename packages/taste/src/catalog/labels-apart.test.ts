@@ -54,3 +54,62 @@ describe("column and waterfall refuse category labels that touch", () => {
     expect(block("waterfall", props, { ...standard, room: {} }).type).toBe("frame")
   })
 })
+
+describe("in House, period charts refuse period names that touch as Plex paints them", () => {
+  const house = { theme: style("house")!.theme, size: wide.size }
+  const years = (count: number) => Array.from({ length: count }, (_, at) => String(2000 + at))
+  const value = (at: number) => 10 + ((at * 37) % 23)
+  const cases = [
+    {
+      name: "line",
+      width: 680,
+      label: "Period",
+      props: { periods: years(10), series: [["Share", years(10).map((_, at) => value(at))]] },
+    },
+    {
+      name: "area",
+      width: 760,
+      label: "Period",
+      props: {
+        periods: years(12),
+        series: [
+          ["Online", years(12).map((_, at) => value(at))],
+          ["Store", years(12).map((_, at) => value(at + 3))],
+        ],
+      },
+    },
+    {
+      name: "stacked-column",
+      width: 680,
+      label: "Name",
+      props: {
+        periods: years(10),
+        parts: [
+          ["Cloud", years(10).map((_, at) => value(at))],
+          ["Licence", years(10).map((_, at) => value(at + 5))],
+        ],
+      },
+    },
+    {
+      name: "column-with-line",
+      width: 1040,
+      label: "Name",
+      props: {
+        periods: years(16),
+        columns: [["Revenue", years(16).map((_, at) => value(at) * 10)]],
+        line: [["Margin", years(16).map((_, at) => value(at + 2))]],
+      },
+    },
+  ]
+
+  it.for(cases)("refuses a $name whose years touch", ({ name, width, label, props }) => {
+    let refused: BlockPropertyError | undefined
+    try {
+      block(name, props, { ...house, room: { w: width, h: 680 } })
+    } catch (error) {
+      if (!(error instanceof BlockPropertyError)) throw error
+      refused = error
+    }
+    expect(refused?.message).toContain(`"${label}: 2000" touches "${label}: 2001"`)
+  })
+})

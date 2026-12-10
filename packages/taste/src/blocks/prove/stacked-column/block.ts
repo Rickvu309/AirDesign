@@ -51,6 +51,7 @@ export const stackedColumn = defineBlock({
   guidance:
     "Use at most four parts, five for an ordered scale such as age bands, and combine the rest as Other. When the title claims the sum of several parts, such as 71% who call it urgent or important, list those parts in focus, with the period it names when that is the last; the first by default. The chart leaves room beside it for a takeaway.",
   layout: "plot",
+  labelsApart: true,
   minimum: ({ variant }) => ({
     w: variant === "100%" ? "{sizing.stackedColumn.minimum.percent.w}" : "{sizing.stackedColumn.minimum.w}",
     h: "{sizing.stackedColumn.minimum.h}",

@@ -27,3 +27,14 @@ it("falls back to today's estimate for a font the served table does not hold", (
     for (const extra of [{}, { spans: [{ end: chars.length, bold: true }] }, { wrap: "words" as const }])
       expect(fitMeasure(text(chars, extra), unknown, 240)).toEqual(estimate(text(chars, extra), unknown, 240))
 })
+
+it("fits a House text with a character its fonts lack by the estimate, since a fallback font paints it", () => {
+  for (const chars of ["✓ Included in every plan", "Launch 🚀 in Q3", "Привет, partners", "Ω ratio by region"])
+    for (const extra of [{}, { wrap: "words" as const }])
+      expect(fitMeasure(text(chars, extra), house, 240)).toEqual(estimate(text(chars, extra), house, 240))
+})
+
+it("measures Vietnamese horn letters at IBM Plex Sans widths", () => {
+  const words = text("Tăng trưởng doanh thu của Hồ Chí Minh")
+  expect(fitMeasure(words, house, null).w).toBeLessThan(estimate(words, house, null).w * 0.95)
+})
