@@ -8,7 +8,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
-import { createDoom, editDoom, openDoom, sinceDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom, sinceDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 
 let admin = new Client()
@@ -49,7 +49,7 @@ async function stored(deck: string): Promise<doom.Doom> {
 
 async function sent(deck: string, writes: readonly unknown[]) {
   const edit = { once: `ends-${String((edits += 1))}`, author: { kind: "person", id: "tab-1" }, writes }
-  return editDoom(pool, { deck: deck as never, edit }, email)
+  return editDoom(pool, { deck: deck as never, edit }, byPerson(email))
 }
 
 async function send(deck: string, writes: readonly unknown[]) {

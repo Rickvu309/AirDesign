@@ -208,6 +208,32 @@ test("the boundary fixture runner ignores generated fixtures", () =>
     assert.match(dirty.stderr, /generated: missing TS2322/)
   }))
 
+test("a boundary fixture fails when a line it lists compiles", () =>
+  repo(({ root, git, put }) => {
+    const fixture = "tooling/boundary-fixtures/sample"
+    const runner = "tooling/boundaries/check-boundaries.mjs"
+    copied(root, runner)
+    copied(root, "tooling/shared/git-files.mjs")
+    fs.symlinkSync(path.resolve("node_modules"), path.join(root, "node_modules"), "dir")
+    put(".gitignore", "/node_modules/\n")
+    put(`${fixture}/tsconfig.json`, '{"files":["test.ts"]}')
+    put(`${fixture}/test.ts`, 'const wrong: number = "wrong"\nconst right: number = 1\n')
+    put(`${fixture}/expect.json`, '{"code":"TS2322","lines":[1]}')
+    git("add", "-f", "--", fixture)
+    const each = cli(root, runner)
+    assert.equal(each.status, 0, each.stderr)
+    put(`${fixture}/expect.json`, '{"code":"TS2322","lines":[1,2]}')
+    const compiled = cli(root, runner)
+    assert.equal(compiled.status, 1, compiled.stderr)
+    assert.match(compiled.stderr, /sample: line 2 compiled, expected an error on each/)
+    put("tooling/elsewhere.ts", 'export const one: number = 1\nexport const wrong: number = "wrong"\n')
+    put(`${fixture}/tsconfig.json`, '{"files":["test.ts","../../elsewhere.ts"]}')
+    git("add", "-f", "--", "tooling/elsewhere.ts")
+    const elsewhere = cli(root, runner)
+    assert.equal(elsewhere.status, 1, elsewhere.stderr)
+    assert.match(elsewhere.stderr, /sample: line 2 compiled, expected an error on each/)
+  }))
+
 test("workflow lint ignores generated workflows", () =>
   repo(({ root, git, put }) => {
     const generated = ".github/workflows/generated.yml"

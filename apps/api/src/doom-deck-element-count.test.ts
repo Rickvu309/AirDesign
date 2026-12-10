@@ -8,7 +8,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
-import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 
 let admin = new Client()
@@ -40,7 +40,7 @@ it("keeps the stored count equal to a recount when a frame of layers leaves the 
   await createDoom(pool, { deck: deck as never }, email)
   const lands = async (writes: readonly unknown[]) => {
     const edit = { once: `count-${String((edits += 1))}`, author: { kind: "person", id: "tab-1" }, writes }
-    const answer = await editDoom(pool, { deck: deck as never, edit }, email)
+    const answer = await editDoom(pool, { deck: deck as never, edit }, byPerson(email))
     if (!answer.ok) throw new Error(JSON.stringify(answer))
     const opened = await openDoom(pool, { deck: deck as never }, email)
     const fold = opened.ok ? doom.readFold(opened.fold) : undefined
@@ -98,14 +98,14 @@ it("writes no row for layers an edit made and removed, and refuses a create on a
         { node: frame, prop: "parent", value: null },
       ]),
     },
-    email,
+    byPerson(email),
   )
   expect(gone.ok).toBe(true)
   expect(await rows()).toBe(before)
   const again = await editDoom(
     pool,
     { deck: deck as never, edit: edit(`again-${deck}`, placed(startIds.slide, "slide", startIds.row)) },
-    email,
+    byPerson(email),
   )
   expect(again).toMatchObject({ ok: false, refusal: "edit", refused: "shape", node: startIds.slide, prop: "type" })
 })

@@ -6,7 +6,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
-import { createDoom, editDoom, openDoom, removeDeletedLayers } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom, removeDeletedLayers } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 
 let admin = new Client()
@@ -80,7 +80,7 @@ it("lands a block that names a definition the deck holds, and one naming a defin
   const landed = await editDoom(
     pool,
     { deck, edit: { once: "place", author: person, writes: placing(node, 1) } },
-    email,
+    byPerson(email),
   )
   expect(landed).toMatchObject({ ok: true })
   const fold = await opened(deck)
@@ -88,7 +88,7 @@ it("lands a block that names a definition the deck holds, and one naming a defin
   const missing = await editDoom(
     pool,
     { deck, edit: { once: "missing", author: person, writes: placing(doom.nodeId("t:901"), 3) } },
-    email,
+    byPerson(email),
   )
   expect(missing).toMatchObject({ ok: true })
   expect((await opened(deck)).nodes.get(doom.nodeId("t:901"))).not.toHaveProperty("origin")
@@ -109,7 +109,7 @@ it("stores a definition Doom's reader accepts exactly as sent, and refuses one i
           writes: [{ node: startIds.deck, prop: `definitions.deck/card@${String(v)}`, value: card(v, root) }],
         },
       },
-      email,
+      byPerson(email),
     )
   const before = await stored()
   expect(await define(4, { type: "circle", name: "Card" })).toMatchObject({
@@ -134,7 +134,7 @@ it("refuses a version on a block of ours and leaves the stored deck as it was", 
   const writes = placing(node, 2).map((write) =>
     write.prop === "origin" ? { ...write, value: { block: "statement", v: 2, props: { title: "Q3" } } } : write,
   )
-  const refused = await editDoom(pool, { deck, edit: { once: "versioned", author: person, writes } }, email)
+  const refused = await editDoom(pool, { deck, edit: { once: "versioned", author: person, writes } }, byPerson(email))
   expect(refused).toMatchObject({ ok: false, refused: "shape", node, prop: "origin" })
   expect(await stored()).toEqual(before)
 })
@@ -149,7 +149,7 @@ it("keeps a deleted block's layers for undo until the removal job takes them, an
   const deck = await deckHolding({ "deck/card@1": card(1) })
   const node = doom.nodeId("t:930")
   const edit = (once: string, writes: readonly doom.Write[]) =>
-    editDoom(pool, { deck, edit: { once, author: person, writes } }, email)
+    editDoom(pool, { deck, edit: { once, author: person, writes } }, byPerson(email))
   expect(await edit("place", placing(node, 1))).toMatchObject({ ok: true })
   expect(await edit("delete", [{ node, prop: "parent", value: null }])).toMatchObject({ ok: true })
   expect(named(await opened(deck))).toEqual([{ v: 1, shown: false }])

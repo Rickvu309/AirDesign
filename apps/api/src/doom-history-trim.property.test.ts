@@ -12,6 +12,7 @@ import { editDoom, runPositions } from "./doom/doom-deck.js"
 import { trimHistory } from "./doom/history-trim.js"
 import { startIds } from "./doom/doom-start.js"
 import type { Sql } from "./platform/pool.js"
+import { standIn } from "./testing/stand-in.js"
 
 const mails: Mail[] = []
 let base = ""
@@ -131,7 +132,7 @@ const steps = fc.array(
 async function landed(deck: string, edit: Record<string, unknown>) {
   const answer =
     (edit.author as doom.Author).kind === "agent"
-      ? await editDoom(decks, { deck: named(deck), edit }, owner.email)
+      ? await editDoom(decks, { deck: named(deck), edit }, standIn(owner.email, edit.author as doom.Author))
       : await post(doomRoutes.edit.path, { deck, edit })
   if (answer.ok !== true) throw new Error(JSON.stringify(answer))
 }

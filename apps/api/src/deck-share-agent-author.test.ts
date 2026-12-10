@@ -1,9 +1,11 @@
 import { doomRoutes, shareRoutes } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { editDoom } from "./doom/doom-deck.js"
+import { byAgent, editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
+import { agentKey } from "./oauth/agent-key.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+import { standIn } from "./testing/stand-in.js"
 
 let stack: SharingStack
 let owner: Person
@@ -21,7 +23,7 @@ beforeAll(async () => {
   const started = await editDoom(
     stack.deck,
     { deck: deck as never, edit: { once: "owner-run-start", author: ownerAgent, phase: "start", writes: [] } },
-    owner.email,
+    standIn(owner.email, ownerAgent),
   )
   expect(started.ok).toBe(true)
 })
@@ -56,4 +58,22 @@ it("lands no edit authored as an agent from a signed-in tab, so a collaborator c
   expect(await stack.edit(editor, deck, [{ node: startIds.title, prop: "box", value: box }])).toMatchObject({
     ok: true,
   })
+})
+
+it("lands no edit through the agent route that names another agent, so one account's agent cannot write as another's", async () => {
+  const before = await held()
+  const intruder = agentKey("grant", "intruder-grant")
+  for (const [once, edit] of [
+    ["named-stop", { phase: "stop" }],
+    ["named-add", { writes: [{ node: startIds.title, prop: "box", value: box }] }],
+    ["named-person", { author: { kind: "person", id: "tab" } }],
+  ] as const)
+    expect(
+      await editDoom(
+        stack.deck,
+        { deck: deck as never, edit: { once, author: ownerAgent, writes: [], ...edit } },
+        byAgent(editor.email, intruder),
+      ),
+    ).toMatchObject({ ok: false, refusal: "edit", refused: "shape" })
+  expect(await held()).toEqual(before)
 })

@@ -7,7 +7,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
-import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 
 let admin = new Client()
@@ -32,7 +32,7 @@ const layer = (round: number, at: number) => doom.nodeId(`t:${String(round * 100
 const box = { x: 0, y: 0, w: 100, h: 50, rotation: 0, flipH: false, flipV: false }
 
 async function edit(deck: never, once: string, writes: readonly doom.Write[]) {
-  const landed = await editDoom(pool, { deck, edit: { once, author: person, writes } }, email)
+  const landed = await editDoom(pool, { deck, edit: { once, author: person, writes } }, byPerson(email))
   if (!landed.ok) throw new Error(JSON.stringify(landed))
 }
 

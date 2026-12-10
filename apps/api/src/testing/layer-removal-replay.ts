@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto"
 import * as doom from "@airdesign/doom"
 import type { Pool, PoolClient } from "pg"
 
-import { createDoom, editDoom, removeDeletedLayers } from "../doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, removeDeletedLayers } from "../doom/doom-deck.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Sql } from "../platform/pool.js"
 import { pathsFrom, walks, type Graph, type SpecState } from "./spec-graph.js"
@@ -76,7 +76,7 @@ type Run = {
 }
 
 const send = (db: Sql, run: Run, once: string, writes: readonly doom.Write[]) =>
-  editDoom(db, { deck: run.deck as never, edit: { once, author: person, writes } }, run.email)
+  editDoom(db, { deck: run.deck as never, edit: { once, author: person, writes } }, byPerson(run.email))
 
 async function landed(run: Run, once: string, writes: readonly doom.Write[]) {
   const answer = await send(run.db, run, once, writes)

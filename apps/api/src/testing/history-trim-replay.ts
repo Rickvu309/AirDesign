@@ -6,6 +6,7 @@ import type { Pool } from "pg"
 import { createDoom, editDoom, runDoom, runPositions, sinceDoom } from "../doom/doom-deck.js"
 import { startIds } from "../doom/doom-start.js"
 import { pathsFrom, walks, type Graph, type SpecState } from "./spec-graph.js"
+import { standIn } from "./stand-in.js"
 
 const run = "run-1"
 const bound = 2
@@ -37,7 +38,8 @@ async function opened(db: Pool, email: string): Promise<Walk> {
 }
 
 async function landed(walk: Walk, edit: Record<string, unknown>) {
-  const answer = await editDoom(walk.db, { deck: walk.deck, edit }, walk.email, undefined, undefined, true)
+  const by = standIn(walk.email, edit.author as { readonly kind: string; readonly id: string })
+  const answer = await editDoom(walk.db, { deck: walk.deck, edit }, by, undefined, undefined, true)
   if (!answer.ok) throw new Error(`the edit was refused: ${JSON.stringify(answer)}`)
 }
 

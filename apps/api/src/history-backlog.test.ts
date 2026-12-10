@@ -10,6 +10,7 @@ import { postgresInfo } from "./testing/harness.js"
 import { createDoom, editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { trimBacklog, trimOff } from "./doom/history-backlog.js"
+import { standIn } from "./testing/stand-in.js"
 
 let admin = new Client()
 let decks: Sql = admin
@@ -46,7 +47,7 @@ async function agedDeck(order: string, edits: number) {
           writes: [{ node: startIds.title, prop: "name", value: `Title ${String(at)}` }],
         },
       },
-      email,
+      standIn(email, at === 0 ? agent : person),
     )
   await editDoom(
     decks,
@@ -54,7 +55,7 @@ async function agedDeck(order: string, edits: number) {
       deck: named.deck,
       edit: { once: "fresh", author: person, writes: [{ node: startIds.title, prop: "name", value: "Fresh" }] },
     },
-    email,
+    standIn(email, person),
   )
   await admin.query(
     "update deck.doom_edit set landed = now() - interval '9 days' where deck = $1 and once <> 'fresh'",

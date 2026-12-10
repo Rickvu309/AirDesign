@@ -3,7 +3,7 @@ import { doomRoutes, readDeckId, type DeckId, stampFormat, stampedFormat } from 
 import * as doom from "@airdesign/doom"
 import { beforeAll, describe, expect, it } from "vitest"
 
-import { editDoom } from "./doom/doom-deck.js"
+import { byPerson, editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
@@ -107,7 +107,7 @@ describe("an edit with a read base", () => {
     const prepared = editDoom(
       held.db,
       { deck, edit: { ...edit(rename("Prepared")), readBase: before.rev } },
-      owner.email,
+      byPerson(owner.email),
     )
     const awaitingWrite = await Promise.race([write.reached.then(() => true), prepared.then(() => false)])
     expect(awaitingWrite).toBe(true)

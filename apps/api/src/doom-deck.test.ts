@@ -12,6 +12,7 @@ import { heldQueries } from "./testing/held-queries.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { editDoom, spendOnce } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
+import { standIn } from "./testing/stand-in.js"
 
 const mails: Mail[] = []
 let base = ""
@@ -230,7 +231,7 @@ describe("an edit", () => {
           writes: [{ node: startIds.slide, prop: "name", value: "Late" }],
         },
       },
-      owner.email,
+      standIn(owner.email, { kind: "agent", id: "aira" }),
     )
     await write.reached
     expect(await spendOnce(decks, owner.email, deck, "cut")).toBeUndefined()

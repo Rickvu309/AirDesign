@@ -9,6 +9,7 @@ import { postgresInfo } from "./testing/harness.js"
 import { openPool, type Sql } from "./index.js"
 import { createDoom, editDoom, runPositions } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
+import { standIn } from "./testing/stand-in.js"
 
 const scannedSql = `
 with recursive positions as materialized (
@@ -112,7 +113,7 @@ async function randomHistory(seed: number, edits: number, people: boolean) {
       ? { kind: "person", id: "tab-1" }
       : { kind: "agent", id: "aira", run: `run-${String(run)}` }
     const edit = { once: `e${String(step)}`, author, writes, ...(starting ? { phase: "start" } : {}) }
-    const landed = await editDoom(pool, { deck, edit }, email)
+    const landed = await editDoom(pool, { deck, edit }, standIn(email, author))
     if (landed.ok) continue
     expect(landed).toMatchObject({ refusal: "edit" })
     parentOf.clear()

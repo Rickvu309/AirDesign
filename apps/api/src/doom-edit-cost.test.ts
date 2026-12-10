@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool, type Sql } from "./index.js"
-import { createDoom, editDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 
 type Traffic = { statements: number; rows: number; bytes: number }
@@ -80,7 +80,7 @@ async function boardOf(slides: number): Promise<{ deck: string; target: doom.Nod
         deck: deck as never,
         edit: { once: `board-${String(from)}`, author: person, writes: groups.slice(from, from + 5).flat() },
       },
-      email,
+      byPerson(email),
     )
     if (!landed.ok) throw new Error(JSON.stringify(landed))
   }
@@ -96,7 +96,7 @@ async function trafficOfOneEdit(slides: number): Promise<Traffic> {
       deck: deck as never,
       edit: { once: "move-one", author: person, writes: [{ node: target, prop: "name", value: "Moved" }] },
     },
-    email,
+    byPerson(email),
   )
   expect(landed.ok).toBe(true)
   return traffic
@@ -126,7 +126,7 @@ describe("what one edit reads and writes", () => {
         deck: deck as never,
         edit: { once: "rename", author: person, writes: [{ node: startIds.deck, prop: "name", value: "Named" }] },
       },
-      email,
+      byPerson(email),
     )
     expect(landed.ok).toBe(true)
     expect(traffic.bytes).toBeLessThan(40_000)

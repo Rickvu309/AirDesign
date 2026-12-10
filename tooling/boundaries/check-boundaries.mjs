@@ -35,13 +35,22 @@ const results = await Promise.all(
   names.map(async (name) => {
     const directory = path.join(fixturesDir, name)
     const expected = JSON.parse(await readFile(path.join(directory, "expect.json"), "utf8"))
-    return { name, code: expected.code, result: await compile(directory) }
+    return { name, code: expected.code, lines: expected.lines ?? [], result: await compile(directory) }
   }),
 )
 
 let failed = false
 
-for (const { name, code, result } of results) {
+const failedLines = (name, output) =>
+  new Set(
+    output
+      .split("\n")
+      .filter((line) => line.startsWith(`tooling/boundary-fixtures/${name}/`))
+      .flatMap((line) => /\((\d+),\d+\): error TS\d+/u.exec(line)?.[1] ?? [])
+      .map(Number),
+  )
+
+for (const { name, code, lines, result } of results) {
   const output = `${result.stdout ?? ""}\n${result.stderr ?? ""}`
   if (result.status === 0) {
     console.error(`${name}: compiled, expected ${code}`)
@@ -51,6 +60,13 @@ for (const { name, code, result } of results) {
   if (!new RegExp(`\\b${code}\\b`).test(output)) {
     console.error(`${name}: missing ${code}`)
     console.error(output.trim())
+    failed = true
+    continue
+  }
+  const failing = failedLines(name, output)
+  const compiled = lines.filter((line) => !failing.has(line))
+  if (compiled.length > 0) {
+    console.error(`${name}: line ${compiled.join(", ")} compiled, expected an error on each`)
     failed = true
     continue
   }

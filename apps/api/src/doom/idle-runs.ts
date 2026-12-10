@@ -2,6 +2,7 @@ import type { DeckId } from "@airdesign/catalog"
 
 import type { Sql } from "../platform/pool.js"
 import { editDoom } from "./doom-deck.js"
+import { bySweep } from "./edit-by.js"
 
 export const runIdle = 600_000
 
@@ -38,7 +39,7 @@ export async function endIdleRuns(db: Sql, before: Date): Promise<void> {
           phase: "stop",
         },
       },
-      each.owner,
+      bySweep(each.owner, each.run),
       (part) => part.runs.get(each.run)?.wrote === (each.wrote ?? 0),
     )
 }

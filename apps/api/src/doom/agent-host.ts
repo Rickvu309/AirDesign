@@ -33,6 +33,8 @@ import { imageUploadLink } from "./image-upload.js"
 import { dropMedia, keepMedia, storedMedia, storedPixelSize } from "./media.js"
 import { type RedactTemplate, findTemplates, getTemplate, useTemplate } from "./templates.js"
 import { agentSharing } from "./agent-sharing.js"
+import { byAgent } from "./edit-by.js"
+import type { AgentKey } from "../oauth/agent-key.js"
 import type { PeopleOf, Tell } from "./deck-share.js"
 
 const measureBudget = 2_500
@@ -159,10 +161,12 @@ type AgentHostDeps = {
   readonly decks?: DeckCache
   readonly deckCreated?: () => void
   readonly accountLimits?: AccountLimits | undefined
+  readonly agent: AgentKey
 }
 
 export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFeedback"> {
   const { deck: db, email, fonts } = deps
+  const editor = byAgent(email, deps.agent)
   const limits = accountLimitsOf(deps)
   const images: ImageStore = { stores: limits.stored, originals: deps.originals, net: deps.imageNet, logos: deps.logos }
   const shots = deps.screenshots
@@ -191,7 +195,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       const landed = await editDoom(
         client,
         { deck, edit: edit as unknown as Readonly<Record<string, unknown>> },
-        email,
+        editor,
         undefined,
         limits.stored,
       )

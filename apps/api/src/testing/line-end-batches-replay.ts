@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto"
 import * as doom from "@airdesign/doom"
 
-import { createDoom, editDoom, openDoom } from "../doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom } from "../doom/doom-deck.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Pool, PoolClient } from "pg"
 import { type Graph, type SpecState } from "./spec-graph.js"
@@ -98,7 +98,11 @@ async function stored({ db, email }: Replay, deck: string): Promise<doom.Doom> {
 }
 
 async function sent({ db, email }: Replay, deck: string, once: string, writes: readonly doom.Write[]) {
-  return editDoom(db, { deck: deck as never, edit: { once, author: { kind: "person", id: "replay" }, writes } }, email)
+  return editDoom(
+    db,
+    { deck: deck as never, edit: { once, author: { kind: "person", id: "replay" }, writes } },
+    byPerson(email),
+  )
 }
 
 async function seeded(replay: Replay, source: SpecState): Promise<string> {
