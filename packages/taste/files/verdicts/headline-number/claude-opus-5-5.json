@@ -1,53 +1,103 @@
 {
   "block": "headline-number",
-  "definition": "sha256:f283d5bcb914dff5bc4937574dda0fb7a965e1b0c450241eb3474da422192545",
-  "checklist": "sha256:728823459dd739cdda0d2b7921a85ab167fdf4f514d9d1ba61aec5aaf41c82fb",
+  "definition": "sha256:38ca4e94b5b5e80e54a571c96527160186381527aa2eef7064956cdc0fcea87c",
+  "checklist": "sha256:cc0c3edc9082d3e0756118253ed524515f2b8046d6ae6e80dd62f04499386366",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:a1eea9771052231f1ffbe678e4430d2c13aae59ff3678447575ca52812521c01"
+    "house": "sha256:79582f3bb7a9a85ac019b16604c056f15101d698b0afe00d754c455021a11dab"
   },
   "answers": {
     "house": {
       "headline-number-focal": {
         "answer": "yes",
-        "evidence": "The white '90%' sits at roughly three times the caption's size, about 90px tall against about 30px caption lines, so it reads first in the blue panel."
+        "evidence": "The blue \"90%\" is set at roughly three times the cap height of the three-line caption beneath it, so it is the first thing read on the otherwise empty white slide."
       },
       "headline-number-unit": {
         "answer": "yes",
-        "evidence": "The figure carries its unit on the number itself as a percent sign, '90%'."
+        "evidence": "The percent sign is attached to the figure itself (\"90%\"), and the caption names what it is a share of: middle-market buyout loans."
       },
       "headline-number-contrast": {
         "answer": "yes",
-        "evidence": "Both the '90%' and the two-line caption are pure white on a saturated royal blue (about #2454FF) ground, which reads as strong light-on-dark contrast."
+        "evidence": "A saturated medium-blue \"90%\" and a near-black caption both sit on plain white, and both read clearly with strong contrast."
       },
       "headline-number-pairing": {
         "answer": "yes",
-        "evidence": "The caption 'of middle-market buyout loans / came from direct lenders in 2024' starts about 35px under the '90%' and shares its left edge, while the panel's top and bottom edges are over 240px away."
+        "evidence": "The caption \"of middle-market buyout loans came from direct lenders in 2024\" starts just below the 90% and shares its left edge at about x=120. The gap is a few tens of pixels, far smaller than the distance to any slide edge."
       },
       "headline-number-plain": {
         "answer": "yes",
-        "evidence": "The panel is a single flat blue rectangle with sharp square corners and no accent strip, border, icon or second fill colour; it sits on the white slide."
+        "evidence": "The figure and caption sit directly on the white slide with no card, band, rule, border or icon. Only the 90% is coloured blue, and the caption is plain dark text."
       },
       "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels: the panel has no chart or marks to label, only a large '90%' figure with a two-line white caption under it."
+        "answer": "yes",
+        "evidence": "The caption under the number names exactly what 90% measures: middle-market buyout loans that came from direct lenders in 2024."
       },
       "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels to compare with the text: the slide shows only the '90%' headline and its sentence about direct lenders in 2024, with no chart."
+        "answer": "yes",
+        "evidence": "The caption uses everyday finance wording (\"middle-market buyout loans\", \"direct lenders\", \"in 2024\") with no codes or abbreviations, and no other text on the slide uses a different term for the same thing."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels: the left blue panel holds one number and caption, and the right two-thirds of the slide is empty white."
+        "evidence": "There are no horizontal bars or category labels. The slide shows only a single large blue 90% with a left-aligned three-line caption on white."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels such as axis, data or category labels; the only text is the white headline number and caption on the blue panel."
+        "answer": "yes",
+        "evidence": "The near-black caption on white is far above 4.5:1. The large medium-blue 90% on white also clears the 3:1 large-text threshold by eye."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f283d5bcb914dff5bc4937574dda0fb7a965e1b0c450241eb3474da422192545",
+      "checklist": "sha256:728823459dd739cdda0d2b7921a85ab167fdf4f514d9d1ba61aec5aaf41c82fb",
+      "images": {
+        "house": "sha256:a1eea9771052231f1ffbe678e4430d2c13aae59ff3678447575ca52812521c01"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "headline-number-focal": {
+            "answer": "yes",
+            "evidence": "The white '90%' sits at roughly three times the caption's size, about 90px tall against about 30px caption lines, so it reads first in the blue panel."
+          },
+          "headline-number-unit": {
+            "answer": "yes",
+            "evidence": "The figure carries its unit on the number itself as a percent sign, '90%'."
+          },
+          "headline-number-contrast": {
+            "answer": "yes",
+            "evidence": "Both the '90%' and the two-line caption are pure white on a saturated royal blue (about #2454FF) ground, which reads as strong light-on-dark contrast."
+          },
+          "headline-number-pairing": {
+            "answer": "yes",
+            "evidence": "The caption 'of middle-market buyout loans / came from direct lenders in 2024' starts about 35px under the '90%' and shares its left edge, while the panel's top and bottom edges are over 240px away."
+          },
+          "headline-number-plain": {
+            "answer": "yes",
+            "evidence": "The panel is a single flat blue rectangle with sharp square corners and no accent strip, border, icon or second fill colour; it sits on the white slide."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the panel has no chart or marks to label, only a large '90%' figure with a two-line white caption under it."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels to compare with the text: the slide shows only the '90%' headline and its sentence about direct lenders in 2024, with no chart."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels: the left blue panel holds one number and caption, and the right two-thirds of the slide is empty white."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels such as axis, data or category labels; the only text is the white headline number and caption on the blue panel."
+          }
+        }
+      }
+    }
+  ]
 }

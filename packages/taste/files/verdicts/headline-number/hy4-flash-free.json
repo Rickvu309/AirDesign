@@ -1,0 +1,46 @@
+{
+  "block": "headline-number",
+  "definition": "sha256:38ca4e94b5b5e80e54a571c96527160186381527aa2eef7064956cdc0fcea87c",
+  "checklist": "sha256:cc0c3edc9082d3e0756118253ed524515f2b8046d6ae6e80dd62f04499386366",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-10",
+  "images": {
+    "house": "sha256:79582f3bb7a9a85ac019b16604c056f15101d698b0afe00d754c455021a11dab"
+  },
+  "answers": {
+    "house": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit showing labels: this panel holds only a large blue '90%' and a three-line dark sentence about middle-market buyout loans, with no labelled chart."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels are present to match against the text: the image shows a blue '90%' headline over the words 'of middle-market buyout loans came from direct lenders in 2024'."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist here; the only text is the blue '90%' and a dark three-line statement on white, so there are no label boxes to check for AA contrast."
+      }
+    }
+  },
+  "decisions": {
+    "label-identifies-target": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "The words under the figure caption it; the sheet shows no exhibit with labels, so Sonnet and hy4's n/a stands over Opus's yes"
+    },
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "The words under the figure caption it; the sheet shows no exhibit with labels, so Sonnet and hy4's n/a stands over Opus's yes"
+    },
+    "label-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "The words under the figure caption it; the sheet shows no exhibit with labels, so Sonnet and hy4's n/a stands over Opus's yes"
+    }
+  }
+}
