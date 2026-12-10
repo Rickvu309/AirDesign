@@ -21,6 +21,10 @@ Before any setup, each arm's agent answers one short request in its own environm
 
 Exit 0 means done. 1 means something to act on: runs missing, a trial stopped by a limit, or an arm that differs from itself. 2 means a usage or setup error.
 
+## Replay before you pay
+
+`pnpm trial replay [folder] [--base <ref>] [--head <ref>]` replays the AirDesign calls of saved transcripts on two commits, with no model call and no connection past loopback, and says what moved: calls newly refused or accepted, answers whose words changed and by how many tokens, findings gained and lost, and slides whose drawing changed, with a sheet of base and head. Its verdict is `same`, `changed: look`, or `cannot be replayed past call N: needs a paid run`. With no folder it replays the fixed sample in `replay-sample`, which holds only tool calls; give it a trial folder such as `~/trials/<name>` to replay that trial's transcripts. It never says a change is better: it shows what the same calls now do, not what a model would now choose.
+
 ## How many runs
 
 A verdict needs 5 finished runs per arm; below that trial prints numbers and no verdict. At 5 runs per arm it finds only large changes. Plan 10 runs per arm to find a 25% change when the noise trial's spread (standard deviation over mean) is about 0.2, and 20 or more at 0.4. "No difference shown" never proves two arms the same.
@@ -54,7 +58,7 @@ pnpm trial judge ~/trials/exhibit-main --refs <folder> --cap 25
 pnpm trial show ~/trials/exhibit-main
 ```
 
-`judge` takes either one arm and a folder of reference pictures named `<brief>.png`, or two arms. For each brief and build it writes the pair to a fresh folder, then asks Opus and Sonnet in both orders with which slide the claim lands harder and faster. A brief counts when it wins most of its builds: for references, ours picked or tied; for two arms, the second arm beats the first, and a tie is no win. A build that finished with no picture loses to the other side, and a brief with a build that never finished is left out and named. A change is better when it beats main on at least 20 of 30 briefs.
+`judge` takes either one arm and a folder of reference pictures named `<brief>.png`, or two arms. For each brief and build it writes the pair to a fresh folder, then asks Opus and Sonnet in both orders with which slide the claim lands harder and faster. A pair is decided only when both display orders name the same slide; a split counts for neither side, and only a third judge read in both orders settles it (`judge <folder> --decides <answers.json>`). A brief counts when it wins most of its builds: for references, ours picked or tied; for two arms, the second arm beats the first, and a tie is no win. A build that finished with no picture loses to the other side, and a brief with a build that never finished is left out and named. A change is better when it beats main on at least 20 of 30 briefs.
 
 `--cap` is required. `judge` stops before the next call would pass it, counting every cost in the ledger it keeps in the trial folder. Each call is charged at least its estimate, before it is made, and one judge at a time holds the folder. `--dry` writes the pairs and prints the planned calls and cost, asking no model. The same command again asks only the calls still unanswered.
 

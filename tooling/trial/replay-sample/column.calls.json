@@ -1,0 +1,206 @@
+{
+  "name": "column",
+  "firstSeen": {
+    "m1awfzevci80": 15,
+    "m1rl4yw34q5r": 16
+  },
+  "calls": [
+    {
+      "tool": "get_app_state",
+      "input": {},
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "air-mode"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "execute"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "new-deck"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "add-exhibit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "final-check"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/jobs/trend"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "zero-baseline"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "one-accent"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "source-line"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "const a = find({ query: \"column chart with values under each column\", kind: \"block\" }); const b = find({ query: \"column chart\", kind: \"block\" }); JSON.stringify({a, b}).slice(0, 6000)",
+        "summary": "Find column chart block"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/column"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/column-with-line"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "createDeck({ name: \"Global buyout value 2005–2022\" })",
+        "summary": "Create new deck"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "slides": ["s:3"],
+      "style": "house"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "0711dd7262864fa171243efa52ccfa40",
+        "script": "const v = variables({});\nconst s = insert({ kind: \"slide\" });\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Global buyout value dropped by more than a third in 2022 to $654B\", box: { x: v[\"layout.margin.side\"], y: v[\"layout.region.title.y\"], w: v[\"layout.region.body.w\"], h: 120 } });\nconst years = [\"2005\",\"2006\",\"2007\",\"2008\",\"2009\",\"2010\",\"2011\",\"2012\",\"2013\",\"2014\",\"2015\",\"2016\",\"2017\",\"2018\",\"2019\",\"2020\",\"2021\",\"2022\"];\nconst vals = [293,724,691,190,89,220,228,217,293,298,369,336,428,482,480,499,1011,654];\nconst rows = years.map((y,i)=>[y, vals[i]]);\nconst col = insert({ parent: s, kind: \"block\", block: \"column\", rows, focus: \"2022\", title: \"\", subtitle: \"Global buyout deal value (excluding add-ons) by year, 2005–2022, $B\", source: \"\", suffix: \"\" });\nprint(col);\nconst g = get({ target: s });\nJSON.stringify({ s, col, layers: g.layers, problems: g.problems }).slice(0, 5000)",
+        "summary": "Add title and column block to new slide"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "runId": "r1awfzevci80"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "0711dd7262864fa171243efa52ccfa40",
+        "runId": "r1awfzevci80",
+        "script": "const s = \"m1awfzevci80:1\";\nupdate({ target: \"m1awfzevci80:3\", box: { x: 120, y: 280, w: 1232, h: 600 } });\nconst hn = insert({ parent: s, kind: \"block\", block: \"headline-number\", box: { x: 1400, y: 280, w: 400, h: 600 }, value: \"$654B\", words: \"Global buyout value in 2022, down from $1,011B in 2021\" });\nconst g = get({ target: s });\nconst names = g.nodes.filter(n => n.text && /^\\d{4}$/.test(n.text) && n.role !== undefined);\nJSON.stringify({ hn, count: names.length, sample: g.nodes.slice(0, 3).map(n=>({id:n.id, kind:n.kind, role:n.role, box:n.box, text:n.text})), problems: g.problems })",
+        "summary": "Resize chart, add headline number, read geometry"
+      },
+      "ok": true,
+      "rev": 3,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "runId": "r1awfzevci80"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "0711dd7262864fa171243efa52ccfa40",
+        "runId": "r1awfzevci80",
+        "script": "const d = get({});\nconst s = get({ target: \"m1awfzevci80:1\" });\nJSON.stringify({ slides: d.slides, layers: d.layers.slice(0, 3000), sNodes: s.nodes.length, sample: s.nodes.map(n=>n.id+\" \"+n.kind+\" \"+(n.role||\"\")+\" \"+(n.text||\"\")).slice(0,12) })",
+        "summary": "Inspect deck slides and nodes"
+      },
+      "ok": true,
+      "rev": 3,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "runId": "r1awfzevci80"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "0711dd7262864fa171243efa52ccfa40",
+        "runId": "r1awfzevci80",
+        "script": "const s = get({ target: \"m1awfzevci80:1\" });\nconst hits = s.nodes.filter(n => /654B|Global buyout value in 2022|headline/i.test((n.text||\"\")+\" \"+(n.role||\"\")));\nconst all = get({ find: \"654B\" });\nJSON.stringify({ hits: hits.map(n=>({id:n.id,kind:n.kind,box:n.box,text:n.text,role:n.role})), find: all, total: s.nodes.length, tail: s.nodes.slice(-6).map(n=>({id:n.id,kind:n.kind,box:n.box,text:n.text})) })",
+        "summary": "Locate headline-number layer"
+      },
+      "ok": true,
+      "rev": 3,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "runId": "r1awfzevci80"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "0711dd7262864fa171243efa52ccfa40",
+        "runId": "r1awfzevci80",
+        "script": "const s = \"m1awfzevci80:1\";\nconst plotX = 120, rowY = 916, band = 1232 / 18;\nconst sizes = [\"256\",\"494\",\"476\",\"165\",\"119\",\"229\",\"254\",\"216\",\"310\",\"303\",\"445\",\"520\",\"645\",\"732\",\"761\",\"819\",\"1,245\",\"964\"];\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Average deal size, $M\", box: { x: 120, y: 890, w: 600, h: 28 } });\nsizes.forEach((t, i) => {\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text\", align: \"center\", text: t, box: { x: plotX + band * i, y: rowY, w: band, h: 32 } });\n});\nremove({ target: \"s:3\" });\nconst g = get({ target: s });\nJSON.stringify({ slides: get({}).slides, problems: g.problems, n: g.nodes.length })",
+        "summary": "Add average deal size row, remove placeholder slide"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "runId": "r1awfzevci80"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "0711dd7262864fa171243efa52ccfa40",
+        "runId": "r1awfzevci80",
+        "script": "screenshot({ target: \"m1awfzevci80:1\" }); JSON.stringify(findings())",
+        "summary": "Screenshot slide and read findings"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "runId": "r1awfzevci80"
+    },
+    {
+      "tool": "stop_run",
+      "input": {
+        "deck": "0711dd7262864fa171243efa52ccfa40",
+        "runId": "r1awfzevci80"
+      },
+      "ok": true,
+      "rev": 5,
+      "deck": "0711dd7262864fa171243efa52ccfa40",
+      "runId": "r1awfzevci80"
+    }
+  ]
+}

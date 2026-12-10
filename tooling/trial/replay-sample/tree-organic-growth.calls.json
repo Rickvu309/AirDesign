@@ -1,0 +1,270 @@
+{
+  "name": "tree-organic-growth",
+  "firstSeen": {
+    "m0gweoruvm47": 25
+  },
+  "calls": [
+    {
+      "tool": "get_app_state",
+      "input": {},
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "air-mode"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "execute"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "new-deck"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "outline"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "add-exhibit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "action-title"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "final-check"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "find({ query: \"driver tree\" })",
+        "summary": "Find driver tree block"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/explain"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/jobs/breakdown"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/goal-tree"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/issue-tree"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "one-slide-one-claim"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "source-line"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/driver-equation"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "block-first"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "check-slide"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "choose-style"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "createDeck({ name: \"Organic growth: high-impact levers\", format: \"wide\" })",
+        "summary": "Create a 16:9 deck"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c",
+      "slides": ["s:3"],
+      "style": "house"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "script": "const v = variables({}); const keys = Object.keys(v).filter(k => k.startsWith(\"layout\") || k.startsWith(\"gap\") || k.startsWith(\"space\") || k.startsWith(\"text.\") || k.startsWith(\"radius\") || k.startsWith(\"stroke\")); const out = {}; keys.forEach(k => out[k] = v[k]); out",
+        "summary": "Read layout and text variables"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c"
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "look"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "readable-size"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "script": "const v = variables({}); ({ margin: v[\"layout.margin.side\"], titleY: v[\"layout.region.title.y\"], bodyY: v[\"layout.region.body.y\"], bodyH: v[\"layout.region.body.h\"], srcY: v[\"layout.region.source.y\"], text: { title: v[\"text.title\"], body: v[\"text.body\"], caption: v[\"text.caption\"], label: v[\"text.label\"], body2: v[\"text.body2\"] } })",
+        "summary": "Read key layout values"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "script": "const S = \"s:3\";\nremove({ targets: [\"s:4\", \"s:5\"] });\ninsert({ parent: S, kind: \"text\", textStyle: \"title\", text: \"Top firms focus on a few high-impact levers for organic growth\", box: { x: 120, y: 64, w: 1680, h: 130 }, alignV: \"top\" });\n\nconst groups = [\n  { lever: \"1\", acts: [\n    [\"1.1\", \"Invest in brand building to enhance trust and differentiation\", true],\n    [\"1.2\", \"Leverage GenAI for more systematic lead generation and digital go-to-market\", true],\n    [\"1.3\", \"Build systematic feeder funnels from adjacent business units or external partners\", false],\n    [\"1.4\", \"Strengthen systematic referrals via clients, employees and segment-specific partners\", false],\n    [\"1.5\", \"Establish a hook offering building on unique capabilities\", false],\n    [\"1.6\", \"Strengthen the regional footprint to boost client proximity\", false],\n    [\"1.7\", \"Modify advisor incentives to put stronger emphasis on net new assets\", false] ] },\n  { lever: \"2\", acts: [\n    [\"2.1\", \"Create data-driven product distribution systems to guide outreach with predictive insights\", true],\n    [\"2.2\", \"Engage the next generation of clients through joint coverage and a dedicated offering\", true],\n    [\"2.3\", \"Move toward holistic advice, building on a full client wealth view to drive product penetration\", false],\n    [\"2.4\", \"Increase client engagement with an omnichannel experience\", false] ] },\n  { lever: \"3\", acts: [\n    [\"3.1\", \"Create data-driven lead management systems to combat client churn\", true],\n    [\"3.2\", \"Deepen client relationships with proactive, tailored communication\", false] ] },\n  { lever: \"4\", acts: [\n    [\"4.1\", \"Develop state-of-the-art advisor tooling including the latest developments in GenAI\", true],\n    [\"4.2\", \"Focus on retention by sharpening the advisor value proposition\", false] ] }\n];\nconst names = [\"Client acquisition\", \"Share of wallet\", \"Asset retention\", \"Advisor retention\"];\nconst AX = 848, AW = 952;\nlet y = 232;\nconst spans = [];\ngroups.forEach((g, gi) => {\n  const first = y;\n  g.acts.forEach(([n, t, hi]) => {\n    const id = insert({ parent: S, kind: \"text\", textStyle: hi ? \"label\" : \"caption\", color: hi ? \"accent1\" : \"text\", text: `${n}  ${t}`, box: { x: AX, y, w: AW, h: 31 }, alignV: \"top\" });\n    const h = get({ target: id }).box.h;\n    g.ids = (g.ids || []).concat([id]);\n    y += h + 3;\n  });\n  spans.push({ first, last: y - 3 });\n  y += 12;\n});\nconst lever = groups.map((g, i) => {\n  const c = (spans[i].first + spans[i].last) / 2;\n  const id = insert({ parent: S, kind: \"shape\", shape: \"rect\", fill: \"accent1\", stroke: \"none\", text: `**${g.lever}  ${names[i]}**`, textStyle: \"caption\", color: \"background\", align: \"left\", alignV: \"center\", padding: 12, box: { x: 646, y: c - 40, w: 170, h: 80 } });\n  return { id, c };\n});\nconst mid = (a, b) => (a + b) / 2;\nconst genC = mid(lever[0].c, lever[1].c);\nconst prevC = mid(lever[2].c, lever[3].c);\nconst existC = mid(genC, prevC);\nconst newC = 300;\nconst rootC = mid(existC, newC);\nconst node = (x, w, c, h, fill, color, text) => insert({ parent: S, kind: \"shape\", shape: \"rect\", fill, stroke: \"none\", text, textStyle: \"caption\", color, align: \"left\", alignV: \"center\", padding: 12, box: { x, y: c - h / 2, w, h } });\nconst root = node(120, 130, rootC, 150, \"accent2\", \"background\", \"**Net new assets**\\n\\n**4%**\");\nconst nNew = node(282, 140, newC, 130, \"background2\", \"text\", \"**New advisors**\\n\\n**2%**\");\nconst exist = node(282, 140, existC, 140, \"background2\", \"text\", \"**Existing advisors**\\n\\n**2%**\");\nconst gen = node(454, 160, genC, 140, \"background2\", \"text\", \"**Generate inflows**\\n\\n**10%**\");\nconst prev = node(454, 160, prevC, 140, \"background2\", \"text\", \"**Prevent outflows**\\n\\n**−8%**\");\nconst link = (a, b) => insert({ parent: S, kind: \"line\", from: { layer: a, side: \"right\" }, to: { layer: b, side: \"left\" }, route: \"elbow\", stroke: \"text2\", strokeWidth: 2, arrow: \"none\" });\nlink(root, nNew); link(root, exist);\nlink(exist, gen); link(exist, prev);\nlink(gen, lever[0].id); link(gen, lever[1].id);\nlink(prev, lever[2].id); link(prev, lever[3].id);\ngroups.forEach((g, i) => g.ids.forEach(id => link(lever[i].id, id)));\ninsert({ parent: S, kind: \"shape\", shape: \"rect\", fill: \"accent1\", stroke: \"none\", box: { x: 120, y: 1000, w: 22, h: 22 } });\ninsert({ parent: S, kind: \"text\", textStyle: \"caption\", text: \"High-impact lever\", box: { x: 154, y: 994, w: 260, h: 34 } });\ninsert({ parent: S, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Percentages are illustrative, a typical industry observation\", box: { x: 440, y: 994, w: 1360, h: 34 } });\n({ bodyEnd: y, rootC, existC, genC, prevC, findings: get({ target: S }).problems })",
+        "summary": "Build the driver tree, actions, legend and title"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c",
+      "runId": "r0gweoruvm47"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "runId": "r0gweoruvm47",
+        "script": "screenshot({ target: \"s:3\" }); get({ target: \"s:3\" }).layers",
+        "summary": "Screenshot the slide"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c",
+      "runId": "r0gweoruvm47"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "runId": "r0gweoruvm47",
+        "script": "const N = \" \";\nupdate({ target: \"m0gweoruvm47:5\", text: \"1.4  Strengthen systematic referrals via clients, employees and segment-specific\" + N + \"partners\" });\nupdate({ target: \"m0gweoruvm47:10\", text: \"2.2  Engage the next generation of clients through joint coverage and a dedicated\" + N + \"offering\" });\nupdate({ target: \"m0gweoruvm47:11\", text: \"2.3  Move toward holistic advice, building on a full client wealth view to drive product\" + N + \"penetration\" });\nupdate({ target: \"m0gweoruvm47:15\", text: \"4.1  Develop state-of-the-art advisor tooling including the latest developments in\" + N + \"GenAI\" });\nupdate({ target: \"m0gweoruvm47:18\", text: \"**2  Share of\" + N + \"wallet**\" });\n[\"m0gweoruvm47:17\", \"m0gweoruvm47:18\", \"m0gweoruvm47:19\", \"m0gweoruvm47:20\"].forEach(t => update({ target: t, padding: 8 }));\nupdate({ target: \"m0gweoruvm47:22\", box: { y: 225, h: 150 } });\nget({ target: \"s:3\" }).problems",
+        "summary": "Fix widows, lever padding and New advisors height"
+      },
+      "ok": true,
+      "rev": 3,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c",
+      "runId": "r0gweoruvm47"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "runId": "r0gweoruvm47",
+        "script": "[\"m0gweoruvm47:23\", \"m0gweoruvm47:24\", \"m0gweoruvm47:25\"].forEach(t => { const b = get({ target: t }).box; update({ target: t, box: { y: b.y - 5, h: 150 } }); });\nscreenshot({ target: \"s:3\" });\nget({ target: \"s:3\" }).problems",
+        "summary": "Heighten the three level-2 and level-1 nodes"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c",
+      "runId": "r0gweoruvm47"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "runId": "r0gweoruvm47",
+        "script": "({ deckFindings: findings(), slides: get().slides })",
+        "summary": "Final check of deck findings"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c",
+      "runId": "r0gweoruvm47"
+    },
+    {
+      "tool": "stop_run",
+      "input": {
+        "deck": "796d0c9e00de21185fe7e990555a8f6c",
+        "runId": "r0gweoruvm47"
+      },
+      "ok": true,
+      "rev": 5,
+      "deck": "796d0c9e00de21185fe7e990555a8f6c",
+      "runId": "r0gweoruvm47"
+    }
+  ]
+}

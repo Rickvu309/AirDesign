@@ -1,0 +1,197 @@
+{
+  "name": "matrix-automatable-hours",
+  "firstSeen": {
+    "m0owq6ks8dbx": 12
+  },
+  "calls": [
+    {
+      "tool": "get_app_state",
+      "input": {},
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "air-mode"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "execute"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "new-deck"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "add-exhibit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "outline"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "final-check"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "createDeck({ name: \"Real estate and construction: automation potential\", format: \"wide\" })",
+        "summary": "Create new 16:9 deck"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "slides": ["s:3"],
+      "style": "house"
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "action-title"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "source-line"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "script": "const v = variables({});\nconst keys = Object.keys(v).filter(k => /layout|gap|space|sizing|text\\.(title|heading|body|caption|label|body2|bigNumber)$/.test(k));\nkeys.map(k => k + \"=\" + JSON.stringify(v[k])).join(\"\\n\")",
+        "summary": "Read layout variables"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "script": "const s = \"s:3\";\nupdate({ target: \"s:4\", text: \"People, agents, and robots all play significant roles in the real estate workforce of the future\", textStyle: \"title\", alignV: \"top\", box: { x: 120, y: 56, w: 1680, h: 140 } });\nupdate({ target: \"s:5\", text: \"Sector: real estate and construction\", textStyle: \"body\", color: \"text2\", box: { x: 120, y: 210, w: 1680, h: 44 } });\nconst T = (style, text, box, alignV = \"top\", color) => insert({ parent: s, kind: \"text\", textStyle: style, text, box, alignV, ...(color ? { color } : {}) });\nT(\"body2\", \"Technical automation potential of the US construction and real estate workforce, % of 2024 work hours\", { x: 120, y: 276, w: 1680, h: 40 });\n// main matrix: top row 216 high (46%), bottom row 254 high (54%); cell width = share * k / row height, k = 2635\nconst R = (fill, label, box, color) => insert({ parent: s, kind: \"shape\", shape: \"rect\", fill, box, text: label, textStyle: \"heading\", color, alignV: \"center\" });\nR(\"accent2\", \"12%\", { x: 639, y: 396, w: 146, h: 216 }, \"background\");\nR(\"accent2\", \"34%\", { x: 785, y: 396, w: 415, h: 216 }, \"background\");\nR(\"accent1\", \"41%\", { x: 360, y: 612, w: 425, h: 254 }, \"background\");\nR(\"accent1+60\", \"13%\", { x: 785, y: 612, w: 135, h: 254 }, \"text\");\n// column headers\nT(\"label\", \"**Only non-physical capabilities** required\", { x: 360, y: 326, w: 425, h: 60 }, \"bottom\");\nT(\"label\", \"**Physical and non-physical capabilities** required\", { x: 785, y: 326, w: 415, h: 60 }, \"bottom\");\n// row labels\nT(\"label\", \"**Not automatable**\", { x: 120, y: 396, w: 220, h: 216 }, \"center\");\nT(\"label\", \"**Automatable**\", { x: 120, y: 612, w: 220, h: 254 }, \"center\");\n// inset: overall US economy, top-right corner\nT(\"label\", \"Overall US economy\", { x: 1460, y: 350, w: 340, h: 36 }, \"bottom\");\nR(\"accent2\", \"21\", { x: 1534, y: 396, w: 130, h: 73 }, \"background\");\nR(\"accent2\", \"22\", { x: 1664, y: 396, w: 136, h: 73 }, \"background\");\nR(\"accent1\", \"44\", { x: 1460, y: 469, w: 204, h: 97 }, \"background\");\nR(\"accent1+60\", \"13\", { x: 1664, y: 469, w: 60, h: 97 }, \"text\");\n// legend\nT(\"label\", \"**Who does the work**\", { x: 1460, y: 600, w: 340, h: 32 }, \"center\");\nconst leg = [[\"accent2\", \"People\"], [\"accent1\", \"Agents\"], [\"accent1+60\", \"Robots\"]];\nleg.forEach(([f, l], i) => {\n  const y = 646 + i * 40;\n  insert({ parent: s, kind: \"shape\", shape: \"rect\", fill: f, box: { x: 1460, y: y + 4, w: 24, h: 24 } });\n  T(\"body2\", l, { x: 1498, y, w: 200, h: 32 }, \"center\");\n});\n// footnote and source\nT(\"caption\", \"Note: Automation potential is based on the current capabilities of technology to perform human work; the late scenario of expert estimates is shown; the early scenario of global automation potential ranges from 60 to 70% of current work hours.\", { x: 120, y: 900, w: 1680, h: 60 });\nT(\"caption\", \"Sources: National labour statistics; occupational and census surveys\", { x: 120, y: 978, w: 1680, h: 28 });\n\"ok\"",
+        "summary": "Build title, subtitle, matrix, inset, legend, footnote and source"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r0owq6ks8dbx"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "runId": "r0owq6ks8dbx",
+        "script": "screenshot({ target: \"s:3\" });\nconst g = get({ target: \"s:3\" });\ng.nodes.filter(n => n.id === \"m0owq6ks8dbx:6\" || n.kind === \"text\").map(n => n.id + \" \" + JSON.stringify(n.box) + \" \" + n.text).join(\"\\n\") + \"\\n\" + JSON.stringify(g.problems)",
+        "summary": "Screenshot slide and inspect the lone-word node"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r0owq6ks8dbx"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "runId": "r0owq6ks8dbx",
+        "script": "update({ target: \"m0owq6ks8dbx:6\", text: \"**Non-physical capabilities only**\" });\nscreenshot({ target: \"s:3\" });\nfindings()",
+        "summary": "Fix lone-word wrap in left column header and re-check"
+      },
+      "ok": true,
+      "rev": 3,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r0owq6ks8dbx"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "runId": "r0owq6ks8dbx",
+        "script": "update({ target: \"m0owq6ks8dbx:7\", text: \"**Physical and non-physical capabilities**\" });\nfindings()",
+        "summary": "Make right column header parallel with left and re-check"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r0owq6ks8dbx"
+    },
+    {
+      "tool": "stop_run",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "runId": "r0owq6ks8dbx"
+      },
+      "ok": true,
+      "rev": 5,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r0owq6ks8dbx"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "script": "update({ target: \"m0owq6ks8dbx:7\", box: { x: 785, y: 326, w: 463, h: 60 } });\nfindings()",
+        "summary": "Widen right column header to clear the lone-word wrap"
+      },
+      "ok": true,
+      "rev": 6,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r11c4isruwue"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "runId": "r11c4isruwue",
+        "script": "screenshot({ target: \"s:3\" });\n\"ok\"",
+        "summary": "Final visual check of the slide"
+      },
+      "ok": true,
+      "rev": 6,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r11c4isruwue"
+    },
+    {
+      "tool": "stop_run",
+      "input": {
+        "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+        "runId": "r11c4isruwue"
+      },
+      "ok": true,
+      "rev": 7,
+      "deck": "1d277ce77dd74116f637ec3d286cd8f8",
+      "runId": "r11c4isruwue"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "name": "area-cost-margins",
+  "firstSeen": {
+    "m243t2oa2ys2": 20,
+    "m0z8y2mxbpgt": 26
+  },
+  "calls": [
+    {
+      "tool": "get_app_state",
+      "input": {},
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "air-mode"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "execute"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "new-deck"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "add-exhibit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "outline"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "choose-style"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "action-title"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "block-first"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "find({ query: \"stacked area chart over time with totals\" })",
+        "summary": "Find a stacked area chart block"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/jobs/trend"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/area"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/jobs/breakdown"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "createDeck({ name: \"Asset manager cost margins by AuM band\", format: \"wide\" })",
+        "summary": "Create the new deck (16:9)"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "slides": ["s:3"],
+      "style": "house"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "script": "const s = insert({ kind: \"slide\", after: \"s:3\" });\nremove({ target: \"s:3\" });\nconst chart = insert({\n  parent: s,\n  kind: \"block\",\n  block: \"area\",\n  title: \"Size matters: the advantages of scale are evident in cost margins\",\n  subtitle: \"Asset managers' costs by value-chain step, basis points of AuM, by AuM size band\",\n  periods: [\"Under $50B\", \"$50B to $150B\", \"$150B to $300B\", \"$300B to $500B\", \"$500B to $750B\", \"$750B to $1T\", \"$1T to $1.25T\", \"Over $1.25T\"],\n  series: [\n    [\"IT\", [2.2, 1.9, 1.7, 2.3, 1.9, 1.6, 2.7, 1.7]],\n    [\"Operations\", [3.8, 3.0, 2.6, 2.9, 2.7, 1.8, 3.1, 1.4]],\n    [\"Sales and marketing\", [7.7, 3.5, 3.2, 3.6, 3.6, 3.0, 3.0, 2.4]],\n    [\"Business management and support\", [5.9, 4.1, 3.8, 3.7, 3.1, 3.1, 3.0, 2.5]],\n    [\"Investment management and trade execution\", [13.3, 7.9, 5.7, 7.0, 6.0, 3.6, 4.8, 3.3]]\n  ],\n  focus: \"Investment management and trade execution\",\n  scale: \"parts\",\n  note: \"\",\n  source: \"\"\n});\nconst g = get({ target: chart });\n({ id: chart, box: g.box, nodes: g.nodes, problems: g.problems, slide: s })",
+        "summary": "Add content slide, remove cover, place area block",
+        "runId": "run-area-1"
+      },
+      "ok": false
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "script": "const s = insert({ kind: \"slide\", after: \"s:3\" });\nremove({ target: \"s:3\" });\nconst chart = insert({\n  parent: s,\n  kind: \"block\",\n  block: \"area\",\n  title: \"Size matters: the advantages of scale are evident in cost margins\",\n  subtitle: \"Asset managers' costs by value-chain step, basis points of AuM, by AuM size band\",\n  periods: [\"Under $50B\", \"$50B to $150B\", \"$150B to $300B\", \"$300B to $500B\", \"$500B to $750B\", \"$750B to $1T\", \"$1T to $1.25T\", \"Over $1.25T\"],\n  series: [\n    [\"IT\", [2.2, 1.9, 1.7, 2.3, 1.9, 1.6, 2.7, 1.7]],\n    [\"Operations\", [3.8, 3.0, 2.6, 2.9, 2.7, 1.8, 3.1, 1.4]],\n    [\"Sales and marketing\", [7.7, 3.5, 3.2, 3.6, 3.6, 3.0, 3.0, 2.4]],\n    [\"Business management and support\", [5.9, 4.1, 3.8, 3.7, 3.1, 3.1, 3.0, 2.5]],\n    [\"Investment management and trade execution\", [13.3, 7.9, 5.7, 7.0, 6.0, 3.6, 4.8, 3.3]]\n  ],\n  focus: \"Investment management and trade execution\",\n  scale: \"ordered\",\n  note: \"\",\n  source: \"\"\n});\nconst g = get({ target: chart });\n({ id: chart, slide: s, box: g.box, nodes: g.nodes, problems: g.problems })",
+        "summary": "Add content slide, remove cover, place area block",
+        "runId": "run-area-2"
+      },
+      "ok": false
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "script": "const s = insert({ kind: \"slide\", after: \"s:3\" });\nremove({ target: \"s:3\" });\nconst chart = insert({\n  parent: s,\n  kind: \"block\",\n  block: \"area\",\n  title: \"Size matters: the advantages of scale are evident in cost margins\",\n  subtitle: \"Asset managers' costs by value-chain step, basis points of AuM, by AuM size band\",\n  periods: [\"<$50B\", \"$50–150B\", \"$150–300B\", \"$300–500B\", \"$500–750B\", \"$750B–1T\", \"$1–1.25T\", \">$1.25T\"],\n  series: [\n    [\"IT\", [2.2, 1.9, 1.7, 2.3, 1.9, 1.6, 2.7, 1.7]],\n    [\"Operations\", [3.8, 3.0, 2.6, 2.9, 2.7, 1.8, 3.1, 1.4]],\n    [\"Sales and marketing\", [7.7, 3.5, 3.2, 3.6, 3.6, 3.0, 3.0, 2.4]],\n    [\"Business management and support\", [5.9, 4.1, 3.8, 3.7, 3.1, 3.1, 3.0, 2.5]],\n    [\"Investment management and trade execution\", [13.3, 7.9, 5.7, 7.0, 6.0, 3.6, 4.8, 3.3]]\n  ],\n  focus: \"Investment management and trade execution\",\n  scale: \"ordered\",\n  note: \"\",\n  source: \"\"\n});\nconst g = get({ target: chart });\n({ id: chart, slide: s, box: g.box, nodes: g.nodes, problems: g.problems })",
+        "summary": "Retry area block with shorter period labels",
+        "runId": "run-area-3"
+      },
+      "ok": false
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "script": "const v = variables({});\n({ side: v[\"layout.margin.side\"], bodyY: v[\"layout.region.body.y\"], bodyH: v[\"layout.region.body.h\"], bodyW: v[\"layout.region.body.w\"], sourceY: v[\"layout.region.source.y\"], titleY: v[\"layout.region.title.y\"], stackW: v[\"layout.region.stack.w\"], gapSection: v[\"gap.section\"], gapGroup: v[\"gap.group\"] })",
+        "summary": "Read layout variables (no edit)",
+        "runId": "run-area-3"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "script": "const s = insert({ kind: \"slide\", after: \"s:3\" });\nremove({ target: \"s:3\" });\nconst chart = insert({\n  parent: s,\n  kind: \"block\",\n  block: \"area\",\n  box: { x: 120, y: 80, w: 1680, h: 880 },\n  title: \"Size matters: the advantages of scale are evident in cost margins\",\n  subtitle: \"Asset managers' costs by value-chain step, basis points of AuM, by AuM size band\",\n  periods: [\"<$50B\", \"$50–150B\", \"$150–300B\", \"$300–500B\", \"$500–750B\", \"$750B–1T\", \"$1–1.25T\", \">$1.25T\"],\n  series: [\n    [\"IT\", [2.2, 1.9, 1.7, 2.3, 1.9, 1.6, 2.7, 1.7]],\n    [\"Operations\", [3.8, 3.0, 2.6, 2.9, 2.7, 1.8, 3.1, 1.4]],\n    [\"Sales and marketing\", [7.7, 3.5, 3.2, 3.6, 3.6, 3.0, 3.0, 2.4]],\n    [\"Business management and support\", [5.9, 4.1, 3.8, 3.7, 3.1, 3.1, 3.0, 2.5]],\n    [\"Investment management and trade execution\", [13.3, 7.9, 5.7, 7.0, 6.0, 3.6, 4.8, 3.3]]\n  ],\n  focus: \"Investment management and trade execution\",\n  scale: \"ordered\",\n  note: \"\",\n  source: \"\"\n});\nconst g = get({ target: chart });\n({ slide: s, chart, box: g.box, nodes: g.nodes, problems: g.problems })",
+        "summary": "Add content slide, remove cover, place area block full width"
+      },
+      "ok": false
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "script": "const s = insert({ kind: \"slide\", after: \"s:3\" });\nremove({ target: \"s:3\" });\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Size matters: the advantages of scale are evident in cost margins\", box: { x: 120, y: 80, w: 1680, h: 120 } });\nconst chart = insert({\n  parent: s,\n  kind: \"block\",\n  block: \"area\",\n  box: { x: 120, y: 280, w: 1680, h: 680 },\n  title: \"\",\n  subtitle: \"Asset managers' costs by value-chain step, basis points of AuM, by AuM size band\",\n  periods: [\"<$50B\", \"$50–150B\", \"$150–300B\", \"$300–500B\", \"$500–750B\", \"$750B–1T\", \"$1–1.25T\", \">$1.25T\"],\n  series: [\n    [\"IT\", [2.2, 1.9, 1.7, 2.3, 1.9, 1.6, 2.7, 1.7]],\n    [\"Operations\", [3.8, 3.0, 2.6, 2.9, 2.7, 1.8, 3.1, 1.4]],\n    [\"Sales and marketing\", [7.7, 3.5, 3.2, 3.6, 3.6, 3.0, 3.0, 2.4]],\n    [\"Business management and support\", [5.9, 4.1, 3.8, 3.7, 3.1, 3.1, 3.0, 2.5]],\n    [\"Investment management and trade execution\", [13.3, 7.9, 5.7, 7.0, 6.0, 3.6, 4.8, 3.3]]\n  ],\n  focus: \"Investment management and trade execution\",\n  scale: \"ordered\",\n  note: \"\",\n  source: \"\"\n});\nconst g = get({ target: chart });\n({ slide: s, chart, box: g.box, nodes: g.nodes, problems: g.problems })",
+        "summary": "Add slide with claim title and area block in body"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "runId": "r243t2oa2ys2",
+        "script": "screenshot({ target: \"m243t2oa2ys2:1\" });\nconst g = get({ target: \"m243t2oa2ys2:6\" });\ng.nodes.filter(n => n.kind === \"path\").map(n => ({ id: n.id, fill: n.fill, box: n.box }))",
+        "summary": "Screenshot the slide to check stacking order"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "runId": "r243t2oa2ys2",
+        "script": "update({ target: \"m243t2oa2ys2:3\", props: { focus: \"\" } });\nscreenshot({ target: \"m243t2oa2ys2:1\" });\nconst g = get({ target: \"m243t2oa2ys2:3\" });\ng.problems",
+        "summary": "Set focus to default so IT sits at the bottom as briefed"
+      },
+      "ok": true,
+      "rev": 3,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "runId": "r243t2oa2ys2",
+        "script": "const s = \"m243t2oa2ys2:1\";\nconst X0 = 168.8, STEP = 1097.12 / 7, Y0 = 908.8, K = 13.764;\nconst xs = [0,1,2,3,4,5,6,7].map(i => X0 + i * STEP);\nconst vals = [\n  [2.2, 1.9, 1.7, 2.3, 1.9, 1.6, 2.7, 1.7],\n  [3.8, 3.0, 2.6, 2.9, 2.7, 1.8, 3.1, 1.4],\n  [7.7, 3.5, 3.2, 3.6, 3.6, 3.0, 3.0, 2.4],\n  [5.9, 4.1, 3.8, 3.7, 3.1, 3.1, 3.0, 2.5],\n  [13.3, 7.9, 5.7, 7.0, 6.0, 3.6, 4.8, 3.3]\n];\nconst totals = [32.9, 20.4, 17.0, 19.5, 17.3, 13.1, 16.6, 11.3];\nconst cum = i => { const c = [0]; for (let k = 0; k < 5; k++) c.push(c[k] + vals[k][i]); return c; };\nconst cumX = (k, x) => {\n  let i = Math.floor((x - X0) / STEP); if (i < 0) i = 0; if (i > 6) i = 6;\n  const t = (x - xs[i]) / STEP;\n  return (1 - t) * cum(i)[k] + t * cum(i + 1)[k];\n};\nconst Y = v => Y0 - v * K;\n// totals above each band\ntotals.forEach((t, i) => {\n  insert({ parent: s, kind: \"text\", textStyle: \"label\", text: t.toFixed(1), align: \"center\", box: { x: xs[i] - 40, y: Y(t) - 34, w: 80, h: 31.2 } });\n});\n// share labels on three bands\nconst share = [\n  { x: 215, k: 4, t: \"~40%\" }, { x: 215, k: 2, t: \"~25%\" }, { x: 215, k: 0, t: \"~5%\" },\n  { x: xs[3], k: 4, t: \"~35%\" }, { x: xs[3], k: 2, t: \"~20%\" }, { x: xs[3], k: 0, t: \"~15%\" },\n  { x: 1225, k: 4, t: \"~30%\" }, { x: 1225, k: 2, t: \"~20%\" }, { x: 1225, k: 0, t: \"~15%\" }\n];\nshare.forEach(sh => {\n  const mid = (cumX(sh.k, sh.x) + cumX(sh.k + 1, sh.x)) / 2;\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", text: sh.t, align: \"center\", color: sh.k === 0 ? \"background\" : \"text\", box: { x: sh.x - 40, y: Y(mid) - 15.6, w: 80, h: 31.2 } });\n});\n// brackets above the plot\nconst yRow = Y(36.5);\nconst brackets = [\n  { x1: xs[0], x2: xs[2] - 8, label: \"−45% to −55%\" },\n  { x1: xs[2] + 8, x2: xs[3] - 8, label: \"+15% to +20%\" },\n  { x1: xs[3] + 8, x2: xs[7], label: \"−40% to −45%\" }\n];\nbrackets.forEach(b => {\n  insert({ parent: s, kind: \"path\", box: { x: b.x1, y: yRow, w: b.x2 - b.x1, h: 8 }, d: \"M0,1 L0,0 L1,0 L1,1\", stroke: \"text\", strokeWidth: 2 });\n  const mid = (b.x1 + b.x2) / 2;\n  insert({ parent: s, kind: \"text\", textStyle: \"label\", text: b.label, align: \"center\", box: { x: mid - 110, y: yRow - 8 - 31.2, w: 220, h: 31.2 } });\n});\n// note\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", text: \"Note: Analysis covers traditional asset managers and excludes pure alternative players, which likely have higher cost margins.\", box: { x: 120, y: 990, w: 1680, h: 31.2 } });\n\"ok\"",
+        "summary": "Add totals, share labels, brackets and note over the chart"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "runId": "r243t2oa2ys2",
+        "script": "screenshot({ target: \"m243t2oa2ys2:1\" });\n\"checked\"",
+        "summary": "Screenshot the slide to check overlays"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "final-check"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "runId": "r243t2oa2ys2",
+        "script": "const d = get();\n({ slides: d.slides, problems: d.problems, layers: d.layers })",
+        "summary": "Read whole-deck problems and slide count"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "runId": "r243t2oa2ys2",
+        "script": "findings()",
+        "summary": "Run findings on the deck"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    },
+    {
+      "tool": "stop_run",
+      "input": {
+        "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+        "runId": "r243t2oa2ys2"
+      },
+      "ok": true,
+      "rev": 5,
+      "deck": "7df5b8a6c701ebb8aa56d0edd956adb5",
+      "runId": "r243t2oa2ys2"
+    }
+  ]
+}
