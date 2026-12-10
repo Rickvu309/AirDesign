@@ -21,8 +21,9 @@ begin
   delete from deck.template_share where email = address;
   delete from deck.deck_share where email = address
     or deck_id in (select id from deck.doom where owner = address);
-  update deck.invite_mail set owner = '' where owner = address;
-  delete from deck.invite_mail where email = address;
+  delete from deck.invite_mail
+    where email = address or (owner = address and sent_at < now() - interval '24 hours');
+  update deck.invite_mail set owner = '', target = '', email = '' where owner = address;
   delete from session.oauth_token where grant_id in (select id from session.oauth_grant where principal = address);
   delete from session.oauth_grant where principal = address;
   delete from session.access where email = address;
