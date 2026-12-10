@@ -13,6 +13,7 @@ Other companies' names, logos and marks in this repository are not under AGPL-3.
 - The OpenAI and Codex marks, owned by OpenAI: apps/web/src/decks/icon-paths.ts, apps/web/src/decks/agent-logos.ts, apps/web/src/connect/agent-marks.tsx, apps/web/src/settings/agent-tile.tsx, apps/web/src/decks/agent-promo.tsx, apps/site/src/landing/agents/agent-brand-logos.ts.
 - The Gemini mark, owned by Google: apps/web/src/components/ui/gemini-art.svg.
 - The Antigravity mark, owned by Google: apps/web/src/decks/antigravity-art.svg.
+- Logos of other projects and companies, used only by tests: tests/browser/fixtures/logo-astro.png, tests/browser/fixtures/logo-fast-check.png, tests/browser/fixtures/logo-fontsource.png, tests/browser/fixtures/logo-github.png, tests/browser/fixtures/logo-json-schema.png, tests/browser/fixtures/logo-lucide.png, tests/browser/fixtures/logo-node-js.png, tests/browser/fixtures/logo-pnpm.png, tests/browser/fixtures/logo-react.png, tests/browser/fixtures/logo-terrazzo.png, tests/browser/fixtures/logo-typescript.png, tests/browser/fixtures/logo-vite.png, tests/browser/fixtures/logo-vitest.png. Each one's owner, source and terms are in tests/browser/fixtures/sample-pictures.json.
 
 Third-party material in this repository keeps its own licence. Each entry names its files.
 

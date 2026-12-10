@@ -276,6 +276,21 @@ test("other companies' marks and the logo set are written out of both grants, in
   )
 })
 
+test("NOTICE names every logo picture the tests hold among the files with other companies' marks", () => {
+  const root = repo({ settings: answered() })
+  put(root, "tests/browser/fixtures/logo-react.png", "png")
+  put(root, "tests/browser/fixtures/logo-vite.png", "png")
+  put(root, "tests/browser/fixtures/harbour.jpg", "jpg")
+  writeLicence(root)
+  const notice = fs.readFileSync(path.join(root, "NOTICE"), "utf8")
+  const marks = notice.slice(notice.indexOf("These files hold them:"), notice.indexOf("Third-party material"))
+  assert.match(
+    marks,
+    /^- Logos of other projects and companies, used only by tests: tests\/browser\/fixtures\/logo-react\.png, tests\/browser\/fixtures\/logo-vite\.png\. Each one's owner, source and terms are in tests\/browser\/fixtures\/sample-pictures\.json\.$/m,
+  )
+  assert.doesNotMatch(marks, /harbour/)
+})
+
 test("drawn artwork that licence.json does not place fails the check, whether an SVG file or path data in code", () => {
   const root = repo({ settings: answered() })
   writeLicence(root)

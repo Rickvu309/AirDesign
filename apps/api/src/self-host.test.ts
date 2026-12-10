@@ -2,6 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
+import { productVersion } from "@airdesign/catalog"
 import { afterAll, describe, expect, it } from "vitest"
 import { parse } from "yaml"
 
@@ -99,6 +100,7 @@ describe("the start log", () => {
 
   it("ends with the address and how sign-in works without mail, and says how to turn Aira on", () => {
     expect(started({})).toEqual([
+      `AirDesign ${productVersion}`,
       "Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on.",
       "AirDesign is ready at http://localhost:3000. Sign in with any email address: no mail is sent, so the first account's link opens on the sign-in page, and every later link and code is printed here.",
     ])
@@ -112,7 +114,7 @@ describe("the start log", () => {
         SMTP_FROM: "a@example.com",
         AIRA_ANTHROPIC_KEY: "sk-ant-test",
       }),
-    ).toEqual(["AirDesign is ready at https://decks.example.com."])
+    ).toEqual([`AirDesign ${productVersion}`, "AirDesign is ready at https://decks.example.com."])
   })
 })
 
