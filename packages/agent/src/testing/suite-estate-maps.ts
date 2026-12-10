@@ -48,7 +48,8 @@ export const systemLandscapeScenario: Scenario = {
     const placed = texts(end)
     return (
       placed.filter(({ zone }) => zone).length === 2 &&
-      placed.some(({ text }) => text.includes("Owner to be agreed")) &&
+      placed.filter(({ text }) => text.includes("Owner: ")).length === 2 &&
+      !placed.some(({ text }) => /to\sbe\sagreed/u.test(text)) &&
       placed.some(({ text }) => text.includes("Owner: Network team")) &&
       placed.filter(({ line, text }) => line && text !== "").length === 2
     )
