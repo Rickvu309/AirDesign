@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto"
 
 import { mcpRoutes, oauthRoutes, signInRoutes } from "@airdesign/catalog"
 
-import { ask, askForm, cookieFrom, postgresInfo, serve, verifierPair } from "./harness.js"
+import { ask, browser, askForm, cookieFrom, postgresInfo, serve, verifierPair } from "./harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "../index.js"
 import { readSignInMail } from "../account/testing/read-sign-in-mail.js"
 
@@ -45,10 +45,11 @@ export type Account = { readonly email: string; readonly cookie: string }
 
 export async function account(): Promise<Account> {
   const email = `agents${randomBytes(5).toString("hex")}@example.com`
-  await ask(address.base, "POST", signInRoutes.email.path, { email })
+  const asker = browser()
+  await asker.ask(address.base, "POST", signInRoutes.email.path, { email })
   const mail = mails.find((sent) => sent.to === email)
   const { code } = readSignInMail(mail?.text ?? "")
-  const signed = await ask(address.base, "POST", signInRoutes.code.path, { email, code })
+  const signed = await asker.ask(address.base, "POST", signInRoutes.code.path, { email, code })
   const cookie = cookieFrom(signed.headers)
   if (cookie === undefined) throw new Error("cookie")
   return { email, cookie }

@@ -190,7 +190,13 @@ async function signIn(state, email = `verify${randomBytes(4).toString("hex")}@ex
   const mails = mailsIn(readFileSync(state.mail, "utf8"))
   const { readSignInMail } = await packageBuild(repo, "@airdesign/api", "account/testing/read-sign-in-mail.js")
   const { code } = readSignInMail(mails.filter((mail) => mail.to === email).at(-1)?.text ?? "")
-  const signed = await call(state.origin, signInRoutes.code.method, signInRoutes.code.path, { email, code })
+  const signed = await call(
+    state.origin,
+    signInRoutes.code.method,
+    signInRoutes.code.path,
+    { email, code },
+    asked.cookie,
+  )
   if (signed.status !== 200 || signed.cookie === undefined)
     throw new Error(`sign-in code answered ${String(signed.status)}`)
   const profile =

@@ -1,4 +1,4 @@
-import { signInRoutes } from "@airdesign/catalog"
+import { signInCookieName, signInRoutes } from "@airdesign/catalog"
 import { createHash, randomBytes } from "node:crypto"
 import { request, type IncomingHttpHeaders, type Server } from "node:http"
 import type { AddressInfo } from "node:net"
@@ -169,11 +169,53 @@ export async function askForm(
   return send(base, "POST", route, payload, "application/x-www-form-urlencoded", undefined, extra)
 }
 
+export type Browser = {
+  readonly ask: (
+    base: string,
+    method: string,
+    route: string,
+    body?: unknown,
+    extra?: Record<string, string>,
+  ) => Promise<Reply>
+  readonly cookie: () => string | undefined
+}
+
+export function browser(cookies: Record<string, string> = {}): Browser {
+  const kept = new Map<string, string>(Object.entries(cookies))
+  const cookie = () => (kept.size === 0 ? undefined : [...kept].map(([name, value]) => `${name}=${value}`).join("; "))
+  return {
+    cookie,
+    ask: async (base, method, route, body, extra) => {
+      const reply = await ask(base, method, route, body, cookie(), extra)
+      for (const line of reply.headers["set-cookie"] ?? []) {
+        const pair = line.split(";")[0] ?? ""
+        const split = pair.indexOf("=")
+        const name = pair.slice(0, split)
+        if (/Max-Age=0\b/i.test(line)) kept.delete(name)
+        else kept.set(name, pair.slice(split + 1))
+      }
+      return reply
+    },
+  }
+}
+
+export function askingBrowser(): Browser {
+  return browser({ [signInCookieName]: randomBytes(32).toString("base64url") })
+}
+
+export function askAs(person: () => Browser): typeof ask {
+  return (base, method, route, body, cookie, extra) =>
+    cookie === undefined
+      ? person().ask(base, method, route, body, extra)
+      : ask(base, method, route, body, cookie, extra)
+}
+
 export async function signInByCode(base: string, mails: readonly Mail[], email: string): Promise<string> {
   const index = mails.length
-  await ask(base, "POST", signInRoutes.email.path, { email })
+  const asking = browser()
+  await asking.ask(base, "POST", signInRoutes.email.path, { email })
   const { code } = readSignInMail(mails[index]?.text ?? "")
-  const signed = await ask(base, "POST", signInRoutes.code.path, { email, code })
+  const signed = await asking.ask(base, "POST", signInRoutes.code.path, { email, code })
   const cookie = cookieFrom(signed.headers)
   if (cookie === undefined) throw new Error("cookie")
   return cookie

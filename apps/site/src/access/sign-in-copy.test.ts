@@ -8,7 +8,12 @@ describe("signInCopy", () => {
   })
 
   it("tells a person what to do next in every refusal", () => {
-    for (const line of [signInCopy.emailRefused, signInCopy.emailFailed, signInCopy.codeRefused]) {
+    for (const line of [
+      signInCopy.emailRefused,
+      signInCopy.emailFailed,
+      signInCopy.emailBusy,
+      signInCopy.codeRefused,
+    ]) {
       expect(line).toMatch(/\b(use|try|enter)\b/i)
       expect(line).not.toMatch(/oops|sorry|invalid|your fault/i)
     }

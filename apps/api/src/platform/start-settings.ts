@@ -245,6 +245,12 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     return refusal("AIRA_USER_SECRET", "is missing while AIRA_ANTHROPIC_KEY is set")
   if (airaOn && airaSecret !== undefined && airaSecret.length < 32)
     return refusal("AIRA_USER_SECRET", "is shorter than 32 characters")
+  if (airaOn && countries && value(env, "FORWARD_SECRET") === undefined)
+    return refusal(
+      "AIRA_COUNTRY_CHECK",
+      "is on while FORWARD_SECRET is unset",
+      "set FORWARD_SECRET on the API and on the front server that passes the visitor country, or set AIRA_COUNTRY_CHECK to off",
+    )
   if (value(env, "POSTHOG_KEY") !== undefined && (airaSecret === undefined || airaSecret.length < 32))
     return refusal("AIRA_USER_SECRET", "is missing or shorter than 32 characters while POSTHOG_KEY is set")
   const messengerSecret = value(env, "INTERCOM_MESSENGER_SECRET")

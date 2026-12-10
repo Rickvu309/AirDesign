@@ -96,9 +96,16 @@ describe("production's variables as they are today", () => {
   })
 
   it("keeps the hosted Aira limits whichever optional production variable is missing", () => {
-    for (const name of ["FORWARD_SECRET", "API_HOSTS", "COOKIE_DOMAIN", "INTERNAL_EMAILS", "SMOKE_TOKEN"]) {
+    for (const name of ["API_HOSTS", "COOKIE_DOMAIN", "INTERNAL_EMAILS", "SMOKE_TOKEN"]) {
       const read = readStartSettings({ ...production, [name]: undefined })
       expect(read).toMatchObject({ aira: { limits: { allowance, countries: true } }, mail: { kind: "resend" } })
     }
+  })
+
+  it("refuses to start Aira's country check when FORWARD_SECRET is missing, rather than trusting any caller's country", () => {
+    const read = readStartSettings({ ...production, FORWARD_SECRET: undefined })
+    expect(read).toMatchObject({
+      refusal: expect.stringContaining("AIRA_COUNTRY_CHECK is on while FORWARD_SECRET is unset"),
+    })
   })
 })

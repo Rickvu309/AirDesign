@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders } from "node:http"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { deckRoutes, oauthRoutes, signInRoutes, signOutRoutes } from "@airdesign/catalog"
-import { ask, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
+import { ask, browser, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
@@ -29,9 +29,10 @@ describe("sign-out", () => {
 
   async function sign(account: string): Promise<{ readonly cookie: string; readonly header: string }> {
     const index = mails.length
-    await ask(base, "POST", signInRoutes.email.path, { email: account })
+    const asker = browser()
+    await asker.ask(base, "POST", signInRoutes.email.path, { email: account })
     const { code } = readSignInMail(mails[index]?.text ?? "")
-    const signed = await ask(base, "POST", signInRoutes.code.path, { email: account, code })
+    const signed = await asker.ask(base, "POST", signInRoutes.code.path, { email: account, code })
     const cookie = cookieFrom(signed.headers)
     const header = setCookie(signed.headers)
     if (cookie === undefined || header === "") throw new Error("cookie")
@@ -142,9 +143,10 @@ describe("sign-out", () => {
     })
     try {
       const email = address("domain")
-      await ask(served.base, "POST", signInRoutes.email.path, { email })
+      const asker = browser()
+      await asker.ask(served.base, "POST", signInRoutes.email.path, { email })
       const { code } = readSignInMail(sent[0]?.text ?? "")
-      const signed = await ask(served.base, "POST", signInRoutes.code.path, { email, code })
+      const signed = await asker.ask(served.base, "POST", signInRoutes.code.path, { email, code })
       const cookie = cookieFrom(signed.headers)
       const header = setCookie(signed.headers)
       if (cookie === undefined) throw new Error("cookie")

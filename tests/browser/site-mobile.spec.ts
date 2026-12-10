@@ -11,7 +11,16 @@ import {
 } from "../site-mobile/site-rules.ts"
 import { pagesIn, serveSite, signedOut, stylesOf, type ServedSite } from "./site-server.ts"
 
-const paths = ["/", "/sign-in", "/sign-in/check", "/sign-in/expired", "/privacy", "/terms", "/mcp"]
+const paths = [
+  "/",
+  "/sign-in",
+  "/sign-in/check",
+  "/sign-in/expired",
+  "/sign-in/elsewhere",
+  "/privacy",
+  "/terms",
+  "/mcp",
+]
 const phone = { width: 390, height: 844 }
 const widths = [{ width: 320, height: 568 }, phone, { width: 844, height: 390 }]
 
@@ -36,7 +45,7 @@ async function open(page: Page, path: string) {
 test("every built page keeps zoom on, reaches under the notch, answers the keyboard, and gates hover on a mouse", () => {
   const built = pagesIn(site.dist)
   expect(built.map((page) => page.path).sort()).toEqual(
-    ["/", "/mcp", "/privacy", "/sign-in", "/sign-in/check", "/sign-in/expired", "/terms"].sort(),
+    ["/", "/mcp", "/privacy", "/sign-in", "/sign-in/check", "/sign-in/elsewhere", "/sign-in/expired", "/terms"].sort(),
   )
   const findings = built.flatMap(({ path, html }) => {
     const css = stylesOf(site.dist, html)
@@ -76,7 +85,7 @@ test("every built page ships canonical, Open Graph, Twitter Card, crawl rules, a
       '<meta name="twitter:image" content="https://airdesign.app/og-image.png">',
     )
 
-    const shouldHide = path === "/sign-in/check" || path === "/sign-in/expired"
+    const shouldHide = ["/sign-in/check", "/sign-in/expired", "/sign-in/elsewhere"].includes(path)
     if (shouldHide) {
       expect(html, `${path} robots`).toContain('<meta name="robots" content="noindex, nofollow">')
     } else {

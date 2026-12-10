@@ -3,27 +3,33 @@ import { createHash, randomBytes, randomInt } from "node:crypto"
 import { signLink, type Sender } from "../platform/mail.js"
 import { signInMail } from "./sign-in-mail.js"
 import { type Sql, withLock } from "../platform/pool.js"
+import { mailboxOf } from "./sign-in-source.js"
+import { overMailLimit, type MailLimit } from "./mail-limit.js"
+
+function signInMailLimit(mailbox: string, source: string | undefined): MailLimit {
+  return {
+    table: "session.sent",
+    time: "issued",
+    keepMinutes: 24 * 60,
+    caps: [
+      { most: 2000, minutes: 60, over: "busy" },
+      { column: "source", value: source, most: 30, minutes: 60, over: "busy" },
+      { column: "mailbox", value: mailbox, most: 5, minutes: 15, over: "quiet" },
+    ],
+  }
+}
+const firstRunKey = "first account"
+const mailLockKey = "sign-in mail"
 
 const reserveSql = `
-with recent as (
-  select count(*)::int as total
-  from session.sent
-  where email = $1 and issued > now() - interval '15 minutes'
-), allowed as (
-  select $1::text as email
-  where (select total from recent) < 5
-), sent as (
-  insert into session.sent (email, code, token, issued, first)
-  select allowed.email, $2, $3, now(), $4
-  from allowed
-  returning id
-)
-select id::text as id from sent
+insert into session.sent (email, code, token, issued, first, browser, mailbox, source)
+values ($1, $2, $3, now(), $4, $5, $6, $7)
+returning id::text as id
 `
 
 const promoteSql = `
 with mine as (
-  select id, email, code, token, issued, first
+  select id, email, code, token, issued, first, browser
   from session.sent
   where id = $1::bigint
 ), newer as (
@@ -36,12 +42,13 @@ with mine as (
   set delivered = true
   where id = $1::bigint and not exists (select 1 from newer)
 )
-insert into session.code (email, code, token, issued, misses, first)
-select mine.email, mine.code, mine.token, mine.issued, 0, mine.first
+insert into session.code (email, code, token, issued, misses, first, browser)
+select mine.email, mine.code, mine.token, mine.issued, 0, mine.first, mine.browser
 from mine
 where not exists (select 1 from newer)
 on conflict (email) do update
-set code = excluded.code, token = excluded.token, issued = excluded.issued, misses = 0, first = excluded.first
+set code = excluded.code, token = excluded.token, issued = excluded.issued, first = excluded.first,
+  browser = excluded.browser
 `
 
 const makeAccountSql = `
@@ -49,14 +56,20 @@ const makeAccountSql = `
   on conflict (email) do nothing
   returning email`
 
+const missWindow = "interval '1 day'"
+const locked = `(misses >= 10 and missed > now() - ${missWindow})`
+const usable = (expires: string) => `issued > now() - make_interval(mins => ${expires})
+    and not (first and exists (select 1 from session.account))`
+const askedHere = (browser: string) => `(browser is null or coalesce(browser = ${browser}, false))`
+
 const acceptCodeSql = `
 with removed as (
   delete from session.code
   where email = $1
     and code = $2
-    and misses < 10
-    and issued > now() - make_interval(mins => $4)
-    and not (first and exists (select 1 from session.account))
+    and not ${locked}
+    and ${usable("$4")}
+    and ${askedHere("$5")}
   returning email
 ), fresh as (${makeAccountSql}), issued as (
   insert into session.access (token, email, issued)
@@ -64,14 +77,10 @@ with removed as (
   returning token, email
 ), missed as (
   update session.code
-  set misses = misses + 1
+  set misses = case when missed > now() - ${missWindow} then misses + 1 else 1 end,
+    missed = case when missed > now() - ${missWindow} then missed else now() end
   where email = $1
-    and (
-      code <> $2
-      or misses >= 10
-      or issued <= now() - make_interval(mins => $4)
-      or (first and exists (select 1 from session.account))
-    )
+    and not (code = $2 and not ${locked} and ${usable("$4")} and ${askedHere("$5")})
   returning email
 )
 select issued.email, exists (select 1 from fresh) as created from issued
@@ -81,8 +90,8 @@ const acceptLinkSql = `
 with removed as (
   delete from session.code
   where token = $1
-    and issued > now() - make_interval(mins => $3)
-    and not (first and exists (select 1 from session.account))
+    and ${usable("$3")}
+    and ${askedHere("$4")}
   returning email
 ), fresh as (${makeAccountSql}), issued as (
   insert into session.access (token, email, issued)
@@ -90,6 +99,10 @@ with removed as (
   returning token, email
 )
 select issued.email, exists (select 1 from fresh) as created from issued
+`
+
+const elsewhereSql = `
+select exists (select 1 from session.code where token = $1 and ${usable("$2")}) as elsewhere
 `
 
 export const signInMinutes = 15
@@ -117,20 +130,40 @@ export async function anyAccount(db: Sql): Promise<boolean> {
   return rows[0]?.any === true
 }
 
-export async function issueMail(
-  db: Sql,
-  email: string,
-  publicOrigin: string,
-  send: Sender,
-  first = false,
-): Promise<string | undefined> {
+export type MailAsk = {
+  readonly email: string
+  readonly browser: string
+  readonly source: string | undefined
+  readonly first: boolean
+}
+
+export type Issued = { readonly kind: "sent"; readonly link: string } | { readonly kind: "quiet" | "busy" }
+
+async function reserve(db: Sql, ask: MailAsk, code: string, token: string): Promise<string | "quiet" | "busy"> {
+  return withLock(db, mailLockKey, async (client) => {
+    await client.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [ask.email])
+    const mailbox = mailboxOf(ask.email)
+    const over = await overMailLimit(client, signInMailLimit(mailbox, ask.source))
+    if (over !== undefined) return over
+    const stored = await client.query<{ id: string }>(reserveSql, [
+      ask.email,
+      digest(code),
+      digest(token),
+      ask.first,
+      digest(ask.browser),
+      mailbox,
+      ask.source ?? null,
+    ])
+    return stored.rows[0]?.id ?? "busy"
+  })
+}
+
+export async function issueMail(db: Sql, ask: MailAsk, publicOrigin: string, send: Sender): Promise<Issued> {
   const code = newCode()
   const token = newToken()
-  const reserved = await withLock(db, email, async (client) => {
-    const stored = await client.query<{ id: string }>(reserveSql, [email, digest(code), digest(token), first])
-    return stored.rows[0]?.id
-  })
-  if (reserved === undefined) return undefined
+  const reserved = await reserve(db, ask, code, token)
+  if (reserved === "quiet" || reserved === "busy") return { kind: reserved }
+  const { email } = ask
   const link = signLink(publicOrigin, token)
   try {
     await send({ to: email, ...signInMail({ link, code, minutes: signInMinutes }) })
@@ -141,33 +174,47 @@ export async function issueMail(
   await withLock(db, email, async (client) => {
     await client.query(promoteSql, [reserved])
   })
-  return link
+  return { kind: "sent", link }
+}
+
+export function newBrowser(): string {
+  return newToken()
 }
 
 type Accepted = { readonly email: string; readonly created: boolean }
-
-const firstRunKey = "first account"
 
 function firstRun<T>(db: Sql, firstRunServer: boolean, run: (client: Sql) => Promise<T>): Promise<T> {
   return firstRunServer ? withLock(db, firstRunKey, run) : run(db)
 }
 
-export async function acceptCode(db: Sql, email: string, code: string, firstRunServer = false) {
+export async function acceptCode(
+  db: Sql,
+  { email, code, browser }: { readonly email: string; readonly code: string; readonly browser: string | undefined },
+  firstRunServer = false,
+) {
   const token = newToken()
+  const asked = browser === undefined ? null : digest(browser)
   const result = await firstRun(db, firstRunServer, (client) =>
-    client.query<Accepted>(acceptCodeSql, [email, digest(code), digest(token), signInMinutes]),
+    client.query<Accepted>(acceptCodeSql, [email, digest(code), digest(token), signInMinutes, asked]),
   )
   const accepted = result.rows[0]
   return accepted === undefined ? undefined : { ...accepted, token }
 }
 
-export async function acceptLink(db: Sql, linkToken: string, firstRunServer = false) {
+export async function acceptLink(
+  db: Sql,
+  { link, browser }: { readonly link: string; readonly browser: string | undefined },
+  firstRunServer = false,
+): Promise<(Accepted & { readonly token: string }) | "elsewhere" | undefined> {
   const token = newToken()
+  const asked = browser === undefined ? null : digest(browser)
   const result = await firstRun(db, firstRunServer, (client) =>
-    client.query<Accepted>(acceptLinkSql, [digest(linkToken), digest(token), signInMinutes]),
+    client.query<Accepted>(acceptLinkSql, [digest(link), digest(token), signInMinutes, asked]),
   )
   const accepted = result.rows[0]
-  return accepted === undefined ? undefined : { ...accepted, token }
+  if (accepted !== undefined) return { ...accepted, token }
+  const other = await db.query<{ elsewhere: boolean }>(elsewhereSql, [digest(link), signInMinutes])
+  return other.rows[0]?.elsewhere === true ? "elsewhere" : undefined
 }
 
 const smokeSessionSql = `

@@ -113,6 +113,17 @@ describe("forward secret protection", () => {
     expect(reply.json).toEqual({ ok: false, refusal: "country" })
   })
 
+  it("tells a direct caller without the secret that Aira is not offered where it says it is", async () => {
+    const account = await signIn(protectedBase)
+    const direct = await ask(protectedBase, "POST", "/aira/usage", {}, account.cookie, vietnam)
+    expect(direct.json).toMatchObject({ ok: true, available: false })
+    const vouched = await ask(protectedBase, "POST", "/aira/usage", {}, account.cookie, {
+      ...vietnam,
+      [forwardSecretHeader]: sharedSecret,
+    })
+    expect(vouched.json).toMatchObject({ ok: true, available: true })
+  })
+
   it("allows health check directly without forward secret", async () => {
     const reply = await ask(protectedBase, "GET", "/health", undefined)
     expect(reply.status).toBe(200)

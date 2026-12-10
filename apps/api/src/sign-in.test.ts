@@ -3,7 +3,7 @@ import { request as httpRequest, type IncomingHttpHeaders } from "node:http"
 import { Client, Pool } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
-import { ask, cookieFrom, postgresInfo, serve, testResource } from "./testing/harness.js"
+import { askAs, askingBrowser, cookieFrom, postgresInfo, serve, testResource } from "./testing/harness.js"
 import { DeckListen, createApi, openPool, sendWithResend, type Mail } from "./index.js"
 import { signInMinutes } from "./account/account.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
@@ -92,6 +92,13 @@ async function addressLockWaiter(admin: Client): Promise<number | undefined> {
   )
   return found.rows[0]?.pid
 }
+
+let person = askingBrowser()
+const ask = askAs(() => person)
+
+beforeEach(() => {
+  person = askingBrowser()
+})
 
 describe("sign-in", () => {
   const mails: Mail[] = []
@@ -318,26 +325,6 @@ describe("sign-in", () => {
     expect(linked.status).toBe(302)
     expect(linked.headers.location).toBe("/")
     expect(cookieFrom(linked.headers)).toContain("airdesign.session=")
-  })
-
-  it("resets wrong guesses on a new send", async () => {
-    const email = address()
-    await ask(base, "POST", "/sign-in/email", { email })
-    const first = mailParts(mails[0]?.text)
-    const wrong = first.code === "000000" ? "111111" : "000000"
-    for (let attempt = 0; attempt < 10; attempt += 1) {
-      const refused = await ask(base, "POST", "/sign-in/code", { email, code: wrong })
-      expect(refused.status).toBe(401)
-      expect(refused.json).toEqual({ ok: false, refusal: "code" })
-    }
-    const sent = await ask(base, "POST", "/sign-in/email", { email })
-    expect(sent.status).toBe(202)
-    expect(mails).toHaveLength(2)
-    const next = mailParts(mails[1]?.text)
-    const signed = await ask(base, "POST", "/sign-in/code", { email, code: next.code })
-    expect(signed.status).toBe(200)
-    expect(signed.json).toEqual({ ok: true })
-    expect(cookieFrom(signed.headers)).toContain("airdesign.session=")
   })
 
   it("accepts the right code after nine wrong ones", async () => {

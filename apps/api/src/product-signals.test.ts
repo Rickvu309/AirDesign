@@ -22,7 +22,7 @@ import { staleTurn } from "./aira/aira.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { createSignals } from "./signals/signals.js"
 import { Replay } from "./testing/aira-replay.js"
-import { ask, askForm, postgresInfo, serve, signInByCode, verifierPair } from "./testing/harness.js"
+import { ask, askForm, cookieFrom, postgresInfo, serve, signInByCode, verifierPair } from "./testing/harness.js"
 
 const secret = "test-user-secret-not-real-0123456789abcdef"
 const owner = "owner@example.com"
@@ -164,22 +164,23 @@ it("reports only the slide count and format for a signed-in export", async () =>
 it("counts the first verified code as a signup, once across sign-ins", async () => {
   const first = await post(signInRoutes.email, undefined, { email: owner })
   expect(first.status).toBe(202)
+  const asked = cookieFrom(first.headers)
   events("signed_up", owner, [])
   const { code } = readSignInMail(mails.at(-1)?.text ?? "")
-  expect((await post(signInRoutes.code, undefined, { email: owner, code })).status).toBe(200)
-  const again = await post(signInRoutes.email, undefined, { email: owner })
+  expect((await post(signInRoutes.code, asked, { email: owner, code })).status).toBe(200)
+  const again = await post(signInRoutes.email, asked, { email: owner })
   expect(again.json).toEqual(first.json)
   const nextCode = readSignInMail(mails.at(-1)?.text ?? "").code
-  expect((await post(signInRoutes.code, undefined, { email: owner, code: nextCode })).status).toBe(200)
+  expect((await post(signInRoutes.code, asked, { email: owner, code: nextCode })).status).toBe(200)
   events("signed_up", owner, [{}])
 })
 
 it("counts a new account verified by link only once", async () => {
   const email = "link@example.com"
-  await post(signInRoutes.email, undefined, { email })
+  const asked = cookieFrom((await post(signInRoutes.email, undefined, { email })).headers)
   const { link } = readSignInMail(mails.at(-1)?.text ?? "")
   const target = new URL(link)
-  expect((await ask(base, "GET", `${target.pathname}${target.search}`)).headers.location).toBe("/")
+  expect((await ask(base, "GET", `${target.pathname}${target.search}`, undefined, asked)).headers.location).toBe("/")
   await sign(email)
   events("signed_up", email, [{}])
 })

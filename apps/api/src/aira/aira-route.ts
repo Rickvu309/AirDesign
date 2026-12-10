@@ -4,7 +4,6 @@ import { airaRoutes, countryHeader, readStop } from "@airdesign/catalog"
 
 import { airaTurn, airaTurnCap, type AiraLine, type AiraSettings } from "./aira.js"
 import type { Closing } from "./aira-closing.js"
-import { filterForwardedHeaders } from "../platform/forward-secret.js"
 import type { JsonHttp } from "../platform/json-route.js"
 import type { Sql } from "../platform/pool.js"
 import { spendOnce } from "../doom/doom-deck.js"
@@ -60,7 +59,6 @@ export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): r
       cap: airaTurnCap,
       serve: async (visit) => {
         const { options, now, mint, req, res } = visit
-        filterForwardedHeaders(req.headers, options.forwardSecret)
         const signal = leftEarly(res)
         const signed = await http.signedJson(visit)
         if (signed === undefined) return

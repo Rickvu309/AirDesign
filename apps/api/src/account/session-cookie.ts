@@ -1,4 +1,4 @@
-import { accountCookieName, sessionCookieName } from "@airdesign/catalog"
+import { accountCookieName, sessionCookieName, signInCookieName } from "@airdesign/catalog"
 import { findAccess } from "./account.js"
 import type { Sql } from "../platform/pool.js"
 
@@ -22,6 +22,13 @@ export function sessionCookie(token: string, cookieDomain?: string): string {
 export function accountCookie(device: string, maxAge: number, cookieDomain?: string): string {
   return withDomain(
     `${accountCookieName}=${device}; Secure; SameSite=Lax; Path=/; Max-Age=${String(maxAge)}`,
+    cookieDomain,
+  )
+}
+
+export function signInCookie(browser: string, cookieDomain?: string): string {
+  return withDomain(
+    `${signInCookieName}=${browser}; HttpOnly; Secure; SameSite=Lax; Path=/sign-in; Max-Age=3600`,
     cookieDomain,
   )
 }

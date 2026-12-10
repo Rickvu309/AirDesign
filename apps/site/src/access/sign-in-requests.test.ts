@@ -2,7 +2,13 @@ import { createServer, type IncomingMessage, type Server } from "node:http"
 import type { AddressInfo } from "node:net"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { readPendingEmail, readPendingNext, rememberNextFromSearch, rememberPendingNext } from "./pending-sign-in-email"
-import { requestSignInEmail, startEmailSignIn, submitPendingCode, submitSignInCode } from "./sign-in-requests"
+import {
+  askForSignInEmail,
+  requestSignInEmail,
+  startEmailSignIn,
+  submitPendingCode,
+  submitSignInCode,
+} from "./sign-in-requests"
 
 type Received = { method: string | undefined; path: string | undefined; body: unknown }
 
@@ -66,6 +72,11 @@ describe("requestSignInEmail", () => {
       expect(await requestSignInEmail(api.base, "ada@example.com")).toBe("/sign-in/check")
     },
   )
+
+  it("says the sign-in mail is busy when the API caps it", async () => {
+    const api = await startApi(429, { ok: false, refusal: "busy" })
+    expect(await askForSignInEmail(api.base, "ada@example.com")).toEqual({ failure: "busy" })
+  })
 
   it.each([400, 500])("stays on the page on %i", async (status) => {
     const api = await startApi(status)

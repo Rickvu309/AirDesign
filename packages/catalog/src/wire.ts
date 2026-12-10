@@ -24,6 +24,8 @@ const portCap = 65_535
 
 export const sessionCookieName = "airdesign.session"
 export const accountCookieName = "airdesign.account"
+export const signInCookieName = "airdesign.sign-in"
+const signInCookiePattern = /^[A-Za-z0-9_-]{43}$/
 const accountKeyPattern = /^[0-9a-f]{32}$/
 
 export type FieldDetail = {
@@ -253,6 +255,11 @@ function readCookie(header: unknown, name: string): string | undefined {
 
 export function readSessionCookie(header: unknown): string | undefined {
   return readCookie(header, sessionCookieName)
+}
+
+export function readSignInCookie(header: unknown): string | undefined {
+  const key = readCookie(header, signInCookieName)
+  return key !== undefined && signInCookiePattern.test(key) ? key : undefined
 }
 
 export function readAccountCookie(header: unknown): string | undefined {

@@ -8,7 +8,7 @@ import os from "node:os"
 import path from "node:path"
 import { afterEach, beforeAll, describe, expect, it } from "vitest"
 
-import { ask, postgresInfo } from "./testing/harness.js"
+import { ask, cookieFrom, postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
@@ -461,11 +461,12 @@ describe("start entry", () => {
       const base = `http://127.0.0.1:${String(port)}`
       const response = await ask(base, "POST", "/sign-in/email", { email })
       expect(response.status).toBe(202)
+      expect(response.headers["set-cookie"]?.[0]).toContain("Domain=link.example")
       const posted = JSON.parse(await readFile(capture, "utf8")) as { readonly text: string }
       const { link } = readSignInMail(posted.text)
       expect(link.startsWith("https://link.example/sign-in/link?token=")).toBe(true)
       const url = new URL(link)
-      const opened = await ask(base, "GET", `${url.pathname}${url.search}`)
+      const opened = await ask(base, "GET", `${url.pathname}${url.search}`, undefined, cookieFrom(response.headers))
       expect(opened.status).toBe(302)
       expect(opened.headers.location).toBe("/")
       expect(opened.headers["set-cookie"]?.[0]).toContain("; Domain=link.example")

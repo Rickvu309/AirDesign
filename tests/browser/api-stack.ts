@@ -219,9 +219,10 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         toolBlocks: toolBlocker(origin, mcpRoutes.mcp.path),
         async signIn() {
           const email = `person${randomBytes(4).toString("hex")}@example.com`
-          expect((await post(signInRoutes.email.path, { email })).status).toBe(202)
+          const asked = await post(signInRoutes.email.path, { email })
+          expect(asked.status).toBe(202)
           const { code } = readSignInMail(mails.find((mail) => mail.to === email)?.text ?? "")
-          const signed = await post(signInRoutes.code.path, { email, code })
+          const signed = await post(signInRoutes.code.path, { email, code }, asked.cookie)
           expect(signed.status).toBe(200)
           if (signed.cookie === undefined) throw new Error("cookie")
           expect((await post(accountRoutes.name.path, { name: "Person" }, signed.cookie)).status).toBe(200)

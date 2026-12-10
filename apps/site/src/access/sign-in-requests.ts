@@ -18,7 +18,7 @@ async function postJson(apiBase: string, path: string, body: object): Promise<Re
   }
 }
 
-export type EmailFailure = "refused" | "failed"
+export type EmailFailure = "refused" | "busy" | "failed"
 
 function shownLink(body: unknown): string | undefined {
   if (typeof body !== "object" || body === null || !("link" in body) || typeof body.link !== "string") return undefined
@@ -42,7 +42,8 @@ export async function askForSignInEmail(
 ): Promise<{ readonly path: string } | { readonly failure: EmailFailure }> {
   const response = await postJson(apiBase, signInRoutes.email.path, { email })
   if (response?.status === 202) return { path: answerPath(await response.json().catch(() => null)) }
-  return { failure: response?.status === 400 ? "refused" : "failed" }
+  if (response?.status === 400) return { failure: "refused" }
+  return { failure: response?.status === 429 ? "busy" : "failed" }
 }
 
 export async function requestSignInEmail(apiBase: string, email: string): Promise<string | null> {

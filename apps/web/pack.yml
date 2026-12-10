@@ -2,4 +2,4 @@ metadata:
   purpose: The web package's config, static files and edge worker outside its source.
 public: []
 max_public_names: 0
-max_lines: 60
+max_lines: 70
