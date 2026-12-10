@@ -96,10 +96,6 @@ export function airaBackOn(when: string): string {
   return `Available again ${when}`
 }
 
-export function airaLimitBodyOn(when: string): string {
-  return `Your weekly usage resets ${when}. Ask again then.`
-}
-
 export function airaNewcomersBodyOn(when: string): string {
   return `New accounts can ask again ${when}. Until then, edit the deck yourself or with an agent you connect.`
 }

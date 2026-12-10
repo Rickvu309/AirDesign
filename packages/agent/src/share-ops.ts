@@ -25,6 +25,8 @@ const needsDeck = "Send deck, or call this with a deck open."
 const needsRole = 'A deck share needs role: "can-view" or "can-edit".'
 const noRole = "A template has one role, can use, so send no role."
 const notYou = "Share with someone other than the owner."
+const weekUsed =
+  "This account has hit this week's Aira limit, and making a template uses Aira. Its weekly usage resets on Monday at 00:00 UTC. Tell the person, and make the template then."
 const full = `This has reached the most people it can be shared with: ${String(templateLimits.people)}.`
 
 function aimed(ask: ShareAsk, open: DeckId | undefined): ShareAsk | string {
@@ -47,6 +49,7 @@ function refusedShare(failed: Extract<Shared, { ok: false }>) {
   if (failed.refusal === "owner") return refused("owner", { note: shareOwnerOnly })
   if (failed.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
   if (failed.refusal === "limit") return refused("limit", { note: full })
+  if (failed.refusal === "allowance") return refused("limit", { note: weekUsed })
   if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
   if (failed.refusal === "deck") return refused("deck")
   return refused("store")

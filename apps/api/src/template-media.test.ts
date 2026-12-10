@@ -91,21 +91,54 @@ it("keeps its images under the template's own keys when it publishes", async () 
   expect(stack.store.objects.has(key)).toBe(true)
 })
 
-it("stays listed and usable, images and all, after its source deck is trashed and deleted", async () => {
-  const { deck, template, sha } = await published()
+it("stays listed and usable while its deck is in the trash, and goes with its images when the deck is deleted for good", async () => {
+  const { deck, template, sha, key } = await published()
   await stack.post(deckRoutes.trash.path, { deck }, author)
   expect(await listed()).toContain(template)
-  expect((await stack.post(templateRoutes.use.path, { template }, reader)).ok).toBe(true)
+  const made = await stack.post(templateRoutes.use.path, { template }, reader)
+  expect(made.ok).toBe(true)
   await stack.post(deckRoutes.delete.path, { decks: [deck] }, author)
+  expect(await listed()).not.toContain(template)
+  expect(await stack.post(templateRoutes.get.path, { template }, author)).toEqual({ ok: false, refusal: "missing" })
+  expect(await stack.post(templateRoutes.use.path, { template }, reader)).toEqual({ ok: false, refusal: "missing" })
+  expect(await queued(key)).toBe(true)
+  expect(
+    (await stack.admin.query("select 1 from deck.template_media where template_id = $1", [template])).rows,
+  ).toEqual([])
   await stack.admin.query("update deck.original_delete set expires = now() - interval '1 second'")
   await drainOriginals(stack.admin, stack.store, { batch: 1000 })
-  expect(await listed()).toContain(template)
-  const made = await stack.post(templateRoutes.use.path, { template }, reader)
+  expect(stack.store.objects.has(key)).toBe(false)
   const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: sha }, reader)
   expect(Buffer.from(stack.store.get(read.url)).toString()).toContain("an image kept")
-  const mine = await stack.post(templateRoutes.get.path, { template }, author)
-  expect(mine.template).not.toHaveProperty("deck")
-  expect(await stack.post(templateRoutes.publish.path, { template }, author)).toEqual({ ok: false, refusal: "deck" })
+})
+
+it("counts a published template's images in its author's stored total until its deck is deleted for good", async () => {
+  const tight = await sharingStack({ accountLimits: { logoLookups: 120, decks: 10, stored: 100_000 } })
+  try {
+    const owner = await tight.person("counted")
+    const deck = await tight.deckOf(owner)
+    const sha = await tight.upload(owner, deck, Buffer.from(`counted ${"x".repeat(40_000)}`))
+    expect((await tight.paintImage(owner, deck, "p:1", sha)).ok).toBe(true)
+    const template = await tight.seedTemplate(deck, owner)
+    const more = Buffer.from(`more ${"y".repeat(15_000)}`)
+    const room = async () =>
+      tight.post(
+        deckRoutes.mediaUpload.path,
+        {
+          deck: await tight.deckOf(owner),
+          bytes: more.length,
+          sha256: createHash("sha256").update(more).digest("hex"),
+        },
+        owner,
+      )
+    expect((await tight.post(templateRoutes.publish.path, { template }, owner)).ok).toBe(true)
+    expect(await room()).toMatchObject({ ok: false })
+    await tight.post(deckRoutes.trash.path, { deck }, owner)
+    await tight.post(deckRoutes.delete.path, { decks: [deck] }, owner)
+    expect(await room()).toMatchObject({ ok: true })
+  } finally {
+    await tight.close()
+  }
 })
 
 it("refuses the whole use when one of its images is gone, making no deck and counting no use", async () => {

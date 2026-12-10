@@ -1,5 +1,5 @@
 layer: core
-max_public_names: 6
+max_public_names: 8
 max_lines: 130
 layout:
   - package.json

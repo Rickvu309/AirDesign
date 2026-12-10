@@ -58,33 +58,68 @@ function outermost(source: doom.Doom): readonly doom.Node[] {
   return found
 }
 
-export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
+export const rebuildMs = 10_000
+
+export const threadMs = (): number => {
+  const { user, system } = process.threadCpuUsage()
+  return (user + system) / 1_000
+}
+
+export function* rebuiltBlockSteps(
+  source: doom.Doom,
+  draw: doom.Draw,
+  cpu: () => number = threadMs,
+): Generator<void, doom.Doom> {
+  let used = 0
+  let since = cpu()
+  const spent = () => used + cpu() - since >= rebuildMs
+  function* handBack(): Generator<void, void> {
+    used += cpu() - since
+    yield
+    since = cpu()
+  }
   const { theme, size, values } = doom.deckOf(source)
   let minted = 0
   const mint = () => doom.nodeId(`kb:${String((minted += 1))}`)
   let view = source
   const landed = (once: string, writes: readonly doom.Write[]) =>
     doom.applyEdit(view, { once, author: rebuilder, writes, rev: doom.rev(view.rev + 1) })
-  const detached = (node: doom.Node): doom.Doom => {
-    const linked = [node, ...doom.descendantsOf(view, node.id)].filter((each) => doom.propOf(each, "origin"))
+  const detached = (nodes: readonly doom.Node[]): doom.Doom => {
+    const first = nodes[0]
+    if (first === undefined) return view
+    const linked = nodes.flatMap((node) =>
+      [node, ...doom.descendantsOf(view, node.id)].filter((each) => doom.propOf(each, "origin")),
+    )
     const plain = landed(
-      `detach-${node.id}`,
+      `detach-${first.id}`,
       linked.map((each) => ({ node: each.id, prop: "origin", value: null })),
     )
     if (!doom.isRefusal(plain)) return plain
-    const dropped = landed(`drop-${node.id}`, [{ node: node.id, prop: "parent", value: null }])
+    if (nodes.length > 1) {
+      for (const node of nodes) view = detached([node])
+      return view
+    }
+    const dropped = landed(`drop-${first.id}`, [{ node: first.id, prop: "parent", value: null }])
     return doom.isRefusal(dropped) ? view : dropped
   }
+  const unbuilt: doom.Node[] = []
   for (const node of outermost(source)) {
     const origin = doom.propOf(node, "origin")!
     const sample = sampleOf(origin.block)
+    if (spent()) {
+      unbuilt.push(node)
+      continue
+    }
+    yield* handBack()
     if (sample === undefined) {
-      view = detached(node)
+      view = detached([node])
       continue
     }
     const room = roomOfLayer(node)
     const rebuilt = view
     for (const props of [jittered(sample, draw, undefined), sample]) {
+      if (spent()) break
+      yield* handBack()
       try {
         const { base, next } = rebuildOf(origin, props, { theme, size, values, room })
         const landed = doom.intentWrites(view, [{ op: "rebuild", target: node.id, base, next }], {
@@ -104,7 +139,7 @@ export function rebuiltBlocks(source: doom.Doom, draw: doom.Draw): doom.Doom {
         continue
       }
     }
-    if (view === rebuilt) view = detached(node)
+    if (view === rebuilt) view = detached([node])
   }
-  return view
+  return detached(unbuilt)
 }

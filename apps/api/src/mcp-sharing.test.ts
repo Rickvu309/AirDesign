@@ -233,3 +233,55 @@ describe("an agent makes a template through airdesign_execute", () => {
     ).toBe(0)
   })
 })
+
+describe("making a template past this week's Aira limit", () => {
+  it("tells the person and their agent the limit Aira uses, and makes nothing", async () => {
+    let asked = 0
+    const spent = await sharingStack({
+      aira: {
+        on: true,
+        key: "test-key-not-real",
+        secret: undefined,
+        limits: { allowance: 1, countries: false },
+        transport: async () => {
+          throw new Error("no model in tests")
+        },
+        json: async () => {
+          asked += 1
+          return undefined
+        },
+      },
+    })
+    try {
+      const person = await spent.person("spent")
+      const deck = await spent.deckOf(person)
+      expect(await spent.post(templateRoutes.make.path, { deck, keepImages: false }, person)).toMatchObject({
+        ok: false,
+        refusal: "allowance",
+        resets: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/),
+      })
+      const client = new Client({ name: "airdesign-test", version: "0.0.0" })
+      await client.connect(
+        new StreamableHTTPClientTransport(new URL(`${spent.base}/mcp`), {
+          requestInit: { headers: { cookie: person.cookie } },
+        }),
+      )
+      const made = (
+        await client.callTool({ name: "airdesign_execute", arguments: { script: "makeTemplate({})", deck } })
+      ).structuredContent
+      await client.close()
+      expect(made).toMatchObject({
+        ok: false,
+        refusal: "limit",
+        note: expect.stringContaining("this week's Aira limit"),
+      })
+      expect(asked).toBe(0)
+      expect(
+        (await spent.admin.query("select count(*)::int as n from deck.template where owner = $1", [person.email]))
+          .rows[0].n,
+      ).toBe(0)
+    } finally {
+      await spent.close()
+    }
+  })
+})

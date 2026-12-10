@@ -259,7 +259,7 @@ describe("what a template hands out", () => {
     expect(await stack.retitle(stranger, made.deck, "Mine now")).toMatchObject({ ok: true, rev: 2 })
   })
 
-  it("copies the images into the new deck so deleting the source keeps them", async () => {
+  it("copies the images into the new deck so deleting the template's deck keeps them", async () => {
     const { deck, template } = await published("everyone")
     const made = await use(template, stranger)
     const account = createHash("sha256").update(stranger.email).digest("hex")
@@ -269,7 +269,7 @@ describe("what a template hands out", () => {
     await stack.post(deckRoutes.delete.path, { decks: [deck] }, author)
     await stack.admin.query("update deck.original_delete set expires = now() - interval '1 second'")
     await drainOriginals(stack.admin, stack.store, { batch: 1000 })
-    expect(await use(template, invited)).toMatchObject({ ok: true })
+    expect(await use(template, invited)).toEqual({ ok: false, refusal: "missing" })
     const read = await stack.post(deckRoutes.media.path, { deck: made.deck, sha256: imageSha }, stranger)
     expect(read).toMatchObject({ ok: true })
     expect(Buffer.from(stack.store.get(read.url))).toEqual(image)

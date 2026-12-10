@@ -33,6 +33,8 @@ type Counted = {
   readonly usOnly: boolean
 }
 
+export type Charge = Omit<Counted, "id">
+
 export type Command =
   | {
       readonly command: "reserve"
@@ -46,6 +48,7 @@ export type Command =
     }
   | ({ readonly command: "settle" } & Counted)
   | ({ readonly command: "stop" } & Counted)
+  | ({ readonly command: "charge" } & Charge)
   | { readonly command: "release"; readonly id: string }
   | { readonly command: "monday" }
   | { readonly command: "outside" }
@@ -75,7 +78,7 @@ function reserveCeiling(command: Extract<Command, { command: "reserve" }>): numb
   return inference(tokens, command.usOnly) + searchCharge(command.search, command.searchOn)
 }
 
-function settleCharge(command: Counted): number {
+export function chargeOf(command: Charge): number {
   const tokens =
     command.input * listPrice.input +
     command.output * listPrice.output +
@@ -103,7 +106,11 @@ export function usage(ledger: Ledger, command: Command, cap: number = allowance)
   if (command.command === "settle" || command.command === "stop") {
     if (ledger.open?.turn !== command.id) return refused(ledger)
     const most = command.command === "stop" ? ledger.open.hold : cap - ledger.spent
-    return accepted({ ...ledger, spent: ledger.spent + Math.min(settleCharge(command), most), open: null })
+    return accepted({ ...ledger, spent: ledger.spent + Math.min(chargeOf(command), most), open: null })
+  }
+  if (command.command === "charge") {
+    const room = Math.max(0, cap - ledger.spent - (ledger.open?.hold ?? 0))
+    return accepted({ ...ledger, spent: ledger.spent + Math.min(chargeOf(command), room) })
   }
   if (command.command === "release") {
     if (ledger.open?.turn !== command.id) return refused(ledger)

@@ -14,6 +14,7 @@ import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
 import { namedBytes, shownMedia } from "./media.js"
+import type { RedactTemplate } from "./redact-template.js"
 
 type Refused = {
   readonly ok: false
@@ -180,19 +181,6 @@ export async function templateOfDeck(db: Sql, parsed: { readonly deck: DeckId },
   return row === undefined ? refused("missing") : ({ ok: true, template: templateSummary(row, email) } as const)
 }
 
-type TemplateRedaction = {
-  readonly doom: doom.Doom
-  readonly name: string
-  readonly tags: readonly string[]
-  readonly slideOutline: readonly string[]
-}
-
-export type RedactTemplate = (
-  source: doom.Doom,
-  keepImages: boolean,
-  email: string,
-) => Promise<TemplateRedaction | "limit">
-
 export async function makeTemplate(
   db: Sql,
   parsed: { readonly deck: DeckId; readonly keepImages: boolean },
@@ -212,6 +200,7 @@ export async function makeTemplate(
   if (source === undefined) return refused("payload")
   const redaction = await made.redact(source, parsed.keepImages, email)
   if (redaction === "limit") return refused("limit")
+  if ("refusal" in redaction) return { ok: false, refusal: "allowance", resets: redaction.resets } as const
   const author = (await made.people([email])).get(email)
   const template = made.mint()
   const cloned = await cloneDeck(

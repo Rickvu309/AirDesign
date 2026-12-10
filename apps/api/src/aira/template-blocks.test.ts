@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { block, newDeckTheme } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
-import { rebuiltBlocks } from "./template-blocks.js"
+import { rebuildMs, rebuiltBlockSteps } from "./template-blocks.js"
 
 const size = { w: 1920, h: 1080 }
 const room = { w: 1400, h: 640 }
@@ -18,6 +18,29 @@ function deckHolding(name: string) {
     slides: [{ children: [{ ...tree, props: { ...props, origin } } as doom.TreeNode] }],
   }).doom
 }
+
+function rebuiltBlocks(source: doom.Doom, draw: doom.Draw, cpu?: () => number) {
+  const steps = rebuiltBlockSteps(source, draw, cpu)
+  let step = steps.next()
+  let turns = 0
+  while (step.done !== true) {
+    turns += 1
+    step = steps.next()
+  }
+  return Object.assign(step.value, { turns })
+}
+
+function planted(frames: number): doom.Doom {
+  return doom.doomFromTree({
+    theme: newDeckTheme,
+    size,
+    slides: Array.from({ length: frames }, (_, at) => ({
+      children: [block("bar", { title: `Kestrel ${String(at)}` }, { theme: newDeckTheme, size, room })],
+    })),
+  }).doom
+}
+
+const linkedIn = (fold: doom.Doom) => [...fold.nodes.values()].filter((node) => doom.propOf(node, "origin")).length
 
 const blockOn = (fold: doom.Doom) => doom.childrenOf(fold, doom.slidesOf(fold)[0]!.id)[0]
 
@@ -37,5 +60,38 @@ describe("rebuilding blocks for a template", () => {
     const after = rebuiltBlocks(saved, half)
     expect(doom.propOf(blockOn(after), "origin")?.block).toBe("bar")
     expect(JSON.stringify(doom.propOf(blockOn(after), "origin")?.props)).not.toContain("Kestrel")
+  })
+
+  it("stops rebuilding once its own work on the thread reaches the bound, and detaches the blocks left", () => {
+    for (const frames of [8, 16]) {
+      let now = 0
+      const cpu = () => (now += rebuildMs / 12)
+      const source = planted(frames)
+      expect(linkedIn(source)).toBe(frames)
+      const after = rebuiltBlocks(source, half, cpu)
+      const kept = linkedIn(after)
+      expect(kept).toBeGreaterThan(0)
+      expect(kept).toBeLessThan(5)
+      expect(after.turns).toBeLessThan(10)
+      expect(doom.slidesOf(after).map((slide) => doom.childrenOf(after, slide.id).length)).toEqual(
+        Array.from({ length: frames }, () => 1),
+      )
+    }
+  })
+
+  it("counts only its own stretches on the thread, not the work others do while it waits", () => {
+    let now = 0
+    const steps = rebuiltBlockSteps(planted(8), half, () => now)
+    let step = steps.next()
+    while (step.done !== true) {
+      now += rebuildMs
+      step = steps.next()
+    }
+    expect(linkedIn(step.value)).toBe(8)
+  })
+
+  it("hands the thread back before each block and each try", () => {
+    const saved = deckHolding("bar")
+    expect(rebuiltBlocks(saved, half).turns).toBe(2)
   })
 })

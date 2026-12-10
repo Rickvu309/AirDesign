@@ -14,6 +14,10 @@ export const othersSql = (deck: string) => `(select coalesce(${deck}.stored::num
 export const accountStoredSql = (account: string) => `(
   ${accountEditsSql(account)}
   + (select coalesce(sum(m.bytes), 0) from deck.media m where m.account = ${account})
+  + (select coalesce(sum(m.bytes), 0) from deck.template_media m join deck.template t on t.id = m.template_id
+     where t.owner = ${account})
+  + (select coalesce(sum(coalesce(pg_column_size(t.published_fold), 0) + coalesce(pg_column_size(t.preview_fold), 0)), 0)
+     from deck.template t where t.owner = ${account})
 )`
 
 export const chargedSql = (from: string, account: string, bytes: string) => `charged as (
