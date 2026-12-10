@@ -3,6 +3,7 @@ import fs from "node:fs"
 import { parse } from "yaml"
 import {
   addedRanges,
+  changedLineBudget,
   changedSources,
   coveredFolders,
   holdsNoCode,
@@ -11,6 +12,7 @@ import {
   raisedRecords,
   ratchetLines,
   ratchetVerdict,
+  sampledRanges,
   scoreOf,
   strykerOptions,
   testsFor,
@@ -74,6 +76,24 @@ same(
     ),
   ),
   { "packages/doom/src/a.ts": ["packages/doom/src/a.ts:3-4", "packages/doom/src/a.ts:20-20"] },
+)
+
+same(
+  "a change within the line budget is mutated whole",
+  sampledRanges(["packages/doom/src/a.ts:3-4", "packages/doom/src/b.ts:20-20"]),
+  { ranges: ["packages/doom/src/a.ts:3-4", "packages/doom/src/b.ts:20-20"], lines: 3 },
+)
+const wide = sampledRanges([`packages/doom/src/a.ts:1-${changedLineBudget * 3}`, "packages/doom/src/b.ts:1-30"])
+same(
+  "a change past the line budget is mutated on that many lines, spread evenly over every file, so its run ends inside the job's time limit",
+  [
+    wide.lines,
+    wide.kept,
+    wide.ranges.length,
+    wide.ranges[0],
+    wide.ranges.some((range) => range.startsWith("packages/doom/src/b.ts:")),
+  ],
+  [changedLineBudget * 3 + 30, changedLineBudget, changedLineBudget, "packages/doom/src/a.ts:1-1", true],
 )
 
 same(
