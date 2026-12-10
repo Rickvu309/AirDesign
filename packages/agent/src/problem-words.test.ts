@@ -114,7 +114,12 @@ describe("the agent words each problem Doom measures", () => {
     [
       "small text",
       { code: "small-text", node: id, size: 14, min: 20 },
-      "t:6: text at 14 px is under the 20 px a room can read on this slide.",
+      "t:6: its words are 14 px, under the 20 px a room can read; set size: 20.",
+    ],
+    [
+      "small text that wraps at the readable size",
+      { code: "small-text", node: id, size: 14, min: 20, wraps: { lines: 2, now: 1, wide: 212, keep: 14 } },
+      "t:6: its words are 14 px, under the 20 px a room can read; set size: 20. At 20 px they take 2 lines where they now take 1: widen its box to 212 px or cut them to about 14 characters.",
     ],
     [
       "a lone word a wider box keeps",

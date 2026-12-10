@@ -15,6 +15,8 @@ function mixed(text: string): number {
 
 export const shortHash = (text: string): string => mixed(text).toString(36).padStart(11, "0")
 
+export const madeInTab = (id: string): boolean => /^[0-9a-f]{10}:\d+$/.test(id)
+
 export type OnceIds = {
   readonly client: string
   readonly run: string

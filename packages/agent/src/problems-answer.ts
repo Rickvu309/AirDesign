@@ -6,6 +6,7 @@ import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
 import { type Turns, turns } from "./hand-back.js"
+import { madeInTab } from "./once-ids.js"
 import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, spoken, worded } from "./problem-words.js"
 
@@ -45,6 +46,7 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "line-corner",
   "rule-crosses-text",
   "low-contrast",
+  "empty-band",
 ])
 
 function namesOf(nodes: readonly doom.NodeId[]): string {
@@ -155,6 +157,8 @@ function heldOf(fold: doom.Doom, slide: doom.NodeId): SlideCheck["held"] {
   walk(slide)
   return held
 }
+
+const personsOwn = (held: SlideCheck["held"]) => held.some(([node]) => node !== undefined && madeInTab(node.id))
 
 function reachesOut(held: SlideCheck["held"]): boolean {
   const inside = new Set(held.flatMap(([node]) => (node === undefined ? [] : [node.id])))
@@ -292,14 +296,21 @@ async function checkSlide(
   const lines = lineProblems(fold, layers, "reported", { tally })
   spent(tally.work)
   if (tally.work > tally.limit) return dense
+  const shape = problemRules.shape === undefined ? undefined : doom.slideShape(fold, slide, layers, problemRules.shape)
+  const band = shape?.band != null && !personsOwn(held) ? [shape.band] : []
   return {
     look,
     held,
     boxes,
-    layout: [...laid.problems, ...lines, ...accentBars(layers, look.theme, look.size).filter(({ certain }) => certain)],
+    layout: [
+      ...band,
+      ...laid.problems,
+      ...lines,
+      ...accentBars(layers, look.theme, look.size).filter(({ certain }) => certain),
+    ],
     pictured: doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, problemRules, pictures.unread),
     unread: unread(),
-    ...(problemRules.shape === undefined ? {} : { shape: doom.slideShape(fold, slide, layers, problemRules.shape) }),
+    ...(shape === undefined ? {} : { shape }),
   }
 }
 

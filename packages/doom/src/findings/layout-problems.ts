@@ -1,6 +1,7 @@
 import { arrowLabelClearance } from "../layout/index.js"
 import { splitsWord } from "../layout/index.js"
 import { loneWordExtra } from "./lone-words.js"
+import { type SmallText, smallText } from "./small-text.js"
 import { charsByFace } from "../layout/index.js"
 import { deckOf } from "../model/index.js"
 import type { Doom, Write } from "../model/index.js"
@@ -38,7 +39,7 @@ export type LayoutProblem = { readonly node: NodeId } & (
   | { readonly code: "line-crosses-text"; readonly with: NodeId; readonly part?: "bar" }
   | { readonly code: "rule-crosses-text"; readonly with: NodeId }
   | { readonly code: "off-slide"; readonly past: number; readonly whole: boolean }
-  | { readonly code: "small-text"; readonly size: number; readonly min: number }
+  | Omit<SmallText, "node">
   | { readonly code: "lone-word"; readonly extra: number }
   | { readonly code: "broken-word"; readonly word: string }
   | { readonly code: "low-contrast"; readonly ratio: number; readonly min: number }
@@ -305,12 +306,12 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
     judgeLoneWords(slide, stored.id, text, node.text.lines, textArea(geometry, box.w, box.h).w)
     judgeBrokenWord(slide, stored.id, text, node.text.lines)
   }
-  const sizes = node.text.lines.flatMap((line) =>
-    line.runs.filter((run) => run.text.trim() !== "").map((run) => run.size),
-  )
-  const min = Math.round(onSlide(slide, slide.rules.readable))
-  const size = Math.min(...sizes)
-  if (sizes.length > 0 && size < min) slide.found.push({ code: "small-text", node: stored.id, size, min })
+  const width = measured ? textArea(geometry, box.w, box.h).w : null
+  const small = smallText(slide, stored.id, text, node.text.lines, {
+    min: Math.round(onSlide(slide, slide.rules.readable)),
+    width,
+  })
+  if (small !== undefined) slide.found.push(small)
 }
 
 function coversSlide(slide: Slide, top: Placed): boolean {

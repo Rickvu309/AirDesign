@@ -28,8 +28,10 @@ export type Finding =
   | PlaceholderProblem
   | ReturnType<typeof doom.shapeProblems>[number]
   | AccentBar
+  | Band
   | DroppedEdits
 export type Problem = Finding & { readonly note: string }
+type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
 function named(fold: doom.Doom, id: doom.NodeId): string {
   const label = doom.propOf(fold.nodes.get(id), "name")
@@ -135,6 +137,36 @@ function accentBarNote({ mark, side, on, coloured }: Extract<Finding, { code: "a
     : `this thin ${coloured ? "coloured bar" : "rule"} ${barPlace[on][side]} is decoration, not content. Delete it; ${barInstead[on]}`
 }
 
+const namedLayers = 3
+
+const boxed = ({ x, y, w, h }: Band["empty"]) =>
+  `{ x: ${String(x)}, y: ${String(y)}, w: ${String(w)}, h: ${String(h)} }`
+
+function bandNote(fold: doom.Doom, { node, empty, fix }: Band): string {
+  const said = `${slideNamed(fold, node)}: nothing sits in ${boxed(empty)}, a band over a quarter of the slide`
+  if (fix.kind === "box") {
+    const each = fix.boxes.map(({ node, box }) => `the box of ${named(fold, node)} to ${boxed(box)}`)
+    return `${said}; set ${each.join(" and ")}; a block fills the box it is given.`
+  }
+  if (fix.kind === "draw")
+    return `${said}; its layers take ${boxed(fix.from)}: draw them again across ${boxed(fix.box)}, the marks scaled to it and the words at their size.`
+  if (fix.kind === "move") {
+    const which =
+      fix.nodes.length <= namedLayers
+        ? fix.nodes.map((id) => named(fold, id)).join(", ")
+        : `its ${String(fix.nodes.length)} layers under the title`
+    return `${said}; move ${which} ${moved(fix.by)}, so they start at y ${String(fix.to)} in the middle of the body.`
+  }
+  return `${said}; put the takeaway or a second exhibit in that band.`
+}
+
+function smallNote(problem: Extract<Finding, { code: "small-text" }>): string {
+  const { node, size, min, wraps } = problem
+  const said = `${node}: its words are ${String(size)} px, under the ${String(min)} px a room can read; set size: ${String(min)}`
+  if (wraps === undefined) return `${said}.`
+  return `${said}. At ${String(min)} px they take ${counted(wraps.lines, "line")} where they now take ${String(wraps.now)}: widen its box to ${String(wraps.wide)} px or cut them to about ${counted(wraps.keep, "character")}.`
+}
+
 export function problemNote(fold: doom.Doom, problem: Finding): string {
   const { node } = problem
   if ("says" in problem) return `${onSlide(fold, node)}: ${problem.says}`
@@ -172,7 +204,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
         ? `${node}: it lies wholly off the slide, where no one sees it.`
         : `${node}: it runs ${String(problem.past)} px past the slide's edge, where the slide cuts it off.`
     case "small-text":
-      return `${node}: text at ${String(problem.size)} px is under the ${String(problem.min)} px a room can read on this slide.`
+      return smallNote(problem)
     case "lone-word":
       return problem.extra > 0
         ? `${node}: Shorten the text or widen its box by ${String(problem.extra)} px to keep the last word with the rest.`
@@ -196,7 +228,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
     case "placeholder":
       return `${onSlide(fold, node)}: "${problem.words}" is placeholder text that no one can send; write the real words in its place.`
     case "empty-band":
-      return `${slideNamed(fold, node)}: its content stops at y ${String(problem.from)} and leaves ${String(problem.to - problem.from)} px empty down to y ${String(problem.to)}; give the lowest block a box that reaches y ${String(problem.to)}, since a block fills the box it is given, or put a takeaway or a second exhibit in that band.`
+      return bandNote(fold, problem)
     case "squeezed-chart":
       return `${onSlide(fold, node)}: its marks stand ${String(problem.band)} px tall while the words under them take ${String(problem.under)} px; give the chart more height and move the long words beside it or into a note.`
     case "body-gap":

@@ -165,7 +165,7 @@ const honest: readonly (readonly [string, string])[] = [
   ],
   [
     "a strip of equal steps over long words, such as a legend or a track",
-    `${title("s", "Jobs by definition")}\n${columns(20, 0)}`,
+    `${title("s", "Jobs by definition")}\n${fill("s", 280, 360)}\n${columns(20, 0)}`,
   ],
   [
     "TBD in a sentence and in a table cell",
