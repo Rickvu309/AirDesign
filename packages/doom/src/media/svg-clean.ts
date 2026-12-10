@@ -429,7 +429,7 @@ const units: Readonly<Record<string, number>> = {
 }
 
 function length(value: string | undefined): number | undefined {
-  const found = /^\s*([+]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*([a-z]*)\s*$/i.exec(value ?? "")
+  const found = /^([+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)\s*([a-z]*)$/i.exec((value ?? "").trim())
   const unit = found === null ? undefined : units[found[2]!.toLowerCase()]
   const pixels = found === null || unit === undefined ? Number.NaN : Number(found[1]) * unit
   return Number.isFinite(pixels) && pixels > 0 ? pixels : undefined

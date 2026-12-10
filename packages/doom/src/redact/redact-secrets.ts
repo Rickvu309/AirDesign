@@ -38,12 +38,25 @@ function wordsIn(chars: string): readonly string[] {
 }
 
 export function secretsOf(given: readonly string[], reported: readonly string[], common: ReadonlySet<string>): Secrets {
+  const steps = secretsSteps(given, reported, common)
+  for (;;) {
+    const step = steps.next()
+    if (step.done === true) return step.value
+  }
+}
+
+export function* secretsSteps(
+  given: readonly string[],
+  reported: readonly string[],
+  common: ReadonlySet<string>,
+): Generator<void, Secrets> {
   const telling = (word: string): boolean => [...word].length >= 3 && !common.has(word.toLowerCase())
-  const sources = given.map(plainText)
   const words = new Set<string>()
   const numbers = new Set<string>()
   const runs = new Set<string>()
-  for (const chars of sources) {
+  for (const each of given) {
+    yield
+    const chars = plainText(each)
     for (const word of wordsIn(chars))
       for (const part of new Set([word, ...partsOf(word)])) if (telling(part)) words.add(part.toLowerCase())
     for (const token of chars.match(numberPattern) ?? []) if (digitsIn(token) >= 2) numbers.add(token)

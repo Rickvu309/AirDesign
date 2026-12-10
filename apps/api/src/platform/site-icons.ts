@@ -11,6 +11,7 @@ const leastIconSide = 64
 const pageCap = 600_000
 const manifestCap = 100_000
 const iconTries = 3
+const tagCap = 4_096
 
 type SiteIcon = {
   readonly href: string
@@ -56,10 +57,20 @@ function absolute(href: string, base: URL): string | undefined {
   return url.protocol === "https:" ? url.href : undefined
 }
 
+function* linkTags(html: string): Generator<string> {
+  const start = /<link\b/gi
+  for (let found = start.exec(html); found !== null; found = start.exec(html)) {
+    const end = html.indexOf(">", found.index)
+    if (end === -1) return
+    if (end - found.index <= tagCap) yield html.slice(found.index, end + 1)
+    start.lastIndex = end + 1
+  }
+}
+
 export function pageIcons(html: string, base: URL): { readonly icons: SiteIcon[]; readonly manifest?: string } {
   const icons: SiteIcon[] = []
   let manifest: string | undefined
-  for (const [tag] of html.matchAll(/<link\b[^>]*>/gi)) {
+  for (const tag of linkTags(html)) {
     const rel = attribute(tag, "rel")?.toLowerCase().split(/\s+/) ?? []
     const raw = attribute(tag, "href")
     const href = raw === undefined ? undefined : absolute(raw, base)

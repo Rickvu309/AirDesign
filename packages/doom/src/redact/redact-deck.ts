@@ -15,7 +15,7 @@ import { type Laid, grownTexts, laidOut } from "./redact-growth.js"
 import type { Bound, NodeType, PropName } from "../model/index.js"
 import type { Theme } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
-import { type Secrets, fitsName, fitsPart, leaks, secretsOf } from "./redact-secrets.js"
+import { type Secrets, fitsName, fitsPart, leaks, secretsSteps } from "./redact-secrets.js"
 import {
   type Draw,
   type PlaceholderVocabulary,
@@ -161,8 +161,12 @@ export function redactable(doom: Doom): Redactable {
   }
 }
 
-export function redactSecrets(source: Redactable, reported: readonly string[], common: readonly string[]): Secrets {
-  return secretsOf(
+export function* redactSecrets(
+  source: Redactable,
+  reported: readonly string[],
+  common: readonly string[],
+): Generator<void, Secrets> {
+  return yield* secretsSteps(
     [
       source.deck,
       ...source.names.map(({ name }) => name),
@@ -416,7 +420,7 @@ function planOf(
   }
 }
 
-function writesOf(plan: Plan, stages: ReadonlyMap<NodeId, number>): readonly Write[] {
+function* writesOf(plan: Plan, stages: ReadonlyMap<NodeId, number>): Generator<void, readonly Write[]> {
   const nodes = liveTree(plan.source)
   const live = new Set(nodes.map((node) => node.id))
   const writes: Write[] = []
@@ -432,6 +436,7 @@ function writesOf(plan: Plan, stages: ReadonlyMap<NodeId, number>): readonly Wri
       if (redacted !== undefined && prop === "values") writes.push(...valueCells(node.id, redacted as DeckValues))
       else if (redacted !== undefined) writes.push({ node: node.id, prop: prop as Write["prop"], value: redacted })
     }
+    if (propOf(node, "text") !== undefined) yield
   }
   return writes
 }
@@ -446,8 +451,8 @@ function landed(writes: readonly Write[], options: RedactOptions) {
   return { doom, writes }
 }
 
-function built(plan: Plan, stages: ReadonlyMap<NodeId, number>, options: RedactOptions) {
-  return landed(writesOf(plan, stages), options)
+function* built(plan: Plan, stages: ReadonlyMap<NodeId, number>, options: RedactOptions) {
+  return landed(yield* writesOf(plan, stages), options)
 }
 
 export function redactDeck(source: Doom, offered: Placeholders, options: RedactOptions): Redacted {
@@ -464,13 +469,12 @@ export function* redactDeckSteps(
   options: RedactOptions,
 ): Generator<void, Redacted> {
   const redactabled = redactable(source)
-  const secrets = redactSecrets(redactabled, offered.sensitive, options.vocabulary.common)
-  const accepted = new Set(
-    redactabled.texts.flatMap(({ node, paragraphs }) =>
-      offeredFits(paragraphs, offered.texts.get(node), secrets) ? [node] : [],
-    ),
-  )
-  yield
+  const secrets = yield* redactSecrets(redactabled, offered.sensitive, options.vocabulary.common)
+  const accepted = new Set<NodeId>()
+  for (const { node, paragraphs } of redactabled.texts) {
+    if (offeredFits(paragraphs, offered.texts.get(node), secrets)) accepted.add(node)
+    yield
+  }
   const plan = planOf(source, offered, secrets, accepted, options)
   const stages = new Map<NodeId, number>(
     redactabled.texts.map(({ node }) => [node, accepted.has(node) ? 0 : 1] as const),
@@ -480,7 +484,7 @@ export function* redactDeckSteps(
     before.set(slide, yield* laidOut(source, slide, options))
     yield
   }
-  let result = built(plan, stages, options)
+  let result = yield* built(plan, stages, options)
   yield
   for (let round = 0; round <= shares.length; round += 1) {
     const grown = [...(yield* grownTexts(source, before, result.doom, liveSlides(result.doom), options))].filter(
@@ -488,7 +492,7 @@ export function* redactDeckSteps(
     )
     if (grown.length === 0) break
     for (const node of grown) stages.set(node, (stages.get(node) ?? 0) + 1)
-    result = built(plan, stages, options)
+    result = yield* built(plan, stages, options)
     yield
   }
   const fresh = freshIds(result.writes, liveTree(source), options.draw)
