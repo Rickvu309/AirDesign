@@ -16,8 +16,8 @@
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["completedEdit", "detachingWrites"],
-      "digest": "28d13114cc26",
-      "blob": "170f457aa22ecb6debf8c15cf525fc1eda1c1d07"
+      "digest": "2b166f5cc3a8",
+      "blob": "b89274162a10f55036f1ca3e1d558489f1ccac30"
     }
   ]
 }
