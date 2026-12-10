@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { foldToJson } from "@airdesign/doom/testing"
+import { blocks } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { agentOn, box, deck } from "./testing/heavy-slides.js"
@@ -71,4 +72,39 @@ describe("text a person or agent writes cannot hold the main thread", () => {
     decks.set(id, unmarkedWith(fold, drawn, `${chains(20)} \u00b7 x`))
     expect((await timed(() => run(`update({ target: "${block}", props: { label: "Note" } })`))).ms).toBeLessThan(bound)
   }, 120_000)
+
+  const gap = " ".repeat(7_900)
+  type Props = Record<string, unknown>
+  const lines = (props: Props, field: string, write: (line: Props) => Props) =>
+    (props[field] as readonly Props[]).map(write)
+  const spaced: Record<string, (props: Props) => Props> = {
+    "cost-benefit": (props) => ({
+      benefits: lines(props, "benefits", (line) => ({ ...line, range: `${String(line.amount)}${gap}x` })),
+      costs: lines(props, "costs", (line) => ({ ...line, range: `${String(line.amount)}${gap}x` })),
+    }),
+    "data-partitioning": (props) => ({
+      hot: [],
+      ranges: lines(props, "ranges", (range) => ({ ...range, label: `${String(range.label)}${gap}-x` })),
+    }),
+    "system-context": (props) => ({
+      neighbours: lines(props, "neighbours", (each) => ({ ...each, interaction: `Uses${gap}books in` })),
+    }),
+  }
+
+  it.for(Object.entries(spaced))(
+    "answers an insert of %s whose texts hold long runs of spaces",
+    { timeout: 120_000 },
+    async ([name, change]) => {
+      const props = Object.fromEntries(
+        Object.entries(blocks().find((each) => each.name === name)!.props).map(([key, { default: value }]) => [
+          key,
+          value,
+        ]),
+      )
+      const { run } = await agentOn(() => deck([]))
+      const fields = JSON.stringify({ ...props, ...change(props) })
+      const script = `insert({ kind: "block", block: "${name}", parent: get().slides[0], ...${fields} })`
+      expect((await timed(() => run(script).catch(() => undefined))).ms).toBeLessThan(bound)
+    },
+  )
 })
