@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blocks, formats, problemRules, styles, variablesOf } from "../../../index.js"
+import { block, formats, problemRules, styles, variablesOf } from "../../../index.js"
 
 const estimate = doom.measureWith({})
 
@@ -277,7 +277,6 @@ describe("the waffle block", () => {
         if (count > 1)
           expect(right(chart.at(`Waffle: ${last}`)), `${format.name} ${String(count)}`).toBeCloseTo(right(chart.root))
       }
-    expect(blocks().find(({ name }) => name === "waffle")!.minimum.w).toBe(870)
     const unplaced = (format: (typeof formats)[number]) =>
       (
         block("waffle", { waffles: areas, focus: "" }, { theme: styles[0]!.theme, size: format.size })

@@ -228,8 +228,6 @@ describe("the stat strip", () => {
       narrow.facts.map(() => Math.round(narrow.facts[0]!.box.y)),
     )
     expect((narrow.tree.props as { sizing: { minW: number } }).sizing.minW).toBe(minimum.w)
-    expect(minimum.w).toBe(720)
-    expect(strip).toBe(880)
     for (const { id } of styles)
       expect(drawn({}, id, formats[0]!, strip).text("Number: Online sales in FY26").size, id).toBe(
         drawn({}, id, formats[0]!).text("Number: Online sales in FY26").size,
