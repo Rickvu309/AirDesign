@@ -8,7 +8,12 @@ import { parse } from "yaml"
 
 import type { IncomingMessage } from "node:http"
 
-import { machineAddresses, peerHeaders, selfHostEnvironment } from "./platform/self-host-environment.js"
+import {
+  machineAddresses,
+  peerHeaders,
+  selfHostEnvironment,
+  selfHostRefusal,
+} from "./platform/self-host-environment.js"
 import { readStartSettings } from "./platform/start-settings.js"
 import { readyLines } from "./self-host-lines.js"
 import { localAsk } from "./sign-in-link.js"
@@ -60,6 +65,44 @@ describe("the container's settings", () => {
     const env = selfHostEnvironment({ ADMIN_DATABASE_URL: admin, FILES_FOLDER: path.join(folder, "c/files") })
     const read = readStartSettings({ ...env, AIRA_ANTHROPIC_KEY: "sk-ant-test" })
     expect("aira" in read && read.aira.on).toBe(true)
+  })
+})
+
+describe("a start the container refuses before it reads the settings", () => {
+  const container = { PATH: "/usr/local/bin", HOSTNAME: "a1b2c3", NODE_VERSION: "24.11.0", YARN_VERSION: "1.22.22" }
+  const refused = (env: Record<string, string>) =>
+    selfHostRefusal(
+      selfHostEnvironment({ ...container, FILES_FOLDER: path.join(folder, "e/files"), ...env }, { random }),
+    )?.refusal
+
+  it("names the admin address a self-hoster sets when no database is given, not a role it makes", () => {
+    expect(refused({})).toBe(
+      "ADMIN_DATABASE_URL is missing: set it to a Postgres superuser address, such as postgres://postgres:password@localhost:5432/airdesign.",
+    )
+  })
+
+  it("names a misspelled setting and the one it was meant to be", () => {
+    expect(refused({ ADMIN_DATABASE_URL: admin, PUBLC_ORIGIN: "https://decks.example.com" })).toBe(
+      "PUBLC_ORIGIN is not a setting AirDesign reads: rename it to PUBLIC_ORIGIN, or remove it.",
+    )
+    expect(refused({ ADMIN_DATABASE_URL: admin, SMTP_FORM: "a@example.com" })).toBe(
+      "SMTP_FORM is not a setting AirDesign reads: rename it to SMTP_FROM, or remove it.",
+    )
+    expect(refused({ ADMIN_DATABASE_URL: admin, AIRA_KEY: "sk-ant-test" })).toBe(
+      "AIRA_KEY is not a setting AirDesign reads: rename it to AIRA_ANTHROPIC_KEY, or remove it.",
+    )
+  })
+
+  it("starts beside the platform's own variables and the Anthropic SDK's", () => {
+    expect(
+      refused({
+        ADMIN_DATABASE_URL: admin,
+        NODE_OPTIONS: "--max-old-space-size=512",
+        ANTHROPIC_LOG: "debug",
+        SENTRY_RELEASE: "1",
+        RAILWAY_SERVICE_NAME: "api",
+      }),
+    ).toBeUndefined()
   })
 })
 

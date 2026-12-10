@@ -8,7 +8,7 @@ order: 6
 
 AirDesign reads these 51 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
 
-Outside compose, 2 settings default to the hosted service's values: `AIRA_WEEKLY_ALLOWANCE` is `4` and `AIRA_COUNTRY_CHECK` is `on`. Set `AIRA_WEEKLY_ALLOWANCE=off` and `AIRA_COUNTRY_CHECK=off` to turn them off, as compose does.
+Some default to the hosted service's values: `AIRA_WEEKLY_ALLOWANCE` is `4`, `AIRA_WEEKLY_CEILING` is `200` and `AIRA_COUNTRY_CHECK` is `on`. On your own server set `AIRA_WEEKLY_ALLOWANCE=off`, `AIRA_WEEKLY_CEILING=off` and `AIRA_COUNTRY_CHECK=off`. A copy of `.env.example` already does, and compose sets `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself.
 
 A setting marked "Hosted service only" matters only to studio.airdesign.app: `RAILWAY_ENVIRONMENT_NAME`, `RAILWAY_GIT_COMMIT_SHA` and `SMOKE_TOKEN`.
 

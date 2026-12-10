@@ -2,7 +2,8 @@ import { randomBytes } from "node:crypto"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
-import type { SettingName } from "./settings-table.js"
+import { readBootstrapSettings, type StartRefusal } from "./start-settings.js"
+import { settings, type SettingName } from "./settings-table.js"
 
 type Environment = Readonly<Record<string, string | undefined>>
 
@@ -81,4 +82,54 @@ export function selfHostEnvironment(env: Environment, options: SelfHostOptions =
     FILES_FOLDER: filesFolder,
     AIRA_USER_SECRET: given(env, "AIRA_USER_SECRET") ?? keptSecret(secretFile, random),
   }
+}
+
+const names = settings.map((each) => each.name)
+const families = [
+  "AIRA",
+  "PUBLIC",
+  "SITE",
+  "SMTP",
+  "RESEND",
+  "FONT",
+  "FILES",
+  "R2",
+  "POSTHOG",
+  "LINEAR",
+  "INTERCOM",
+  "INVITE",
+  "ACCOUNT",
+  "LOGO",
+  "MCP",
+]
+
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, at) => at)
+  for (const [i, letter] of [...a].entries()) {
+    const next = [i + 1]
+    for (const [j, other] of [...b].entries())
+      next.push(Math.min((row[j + 1] ?? 0) + 1, (next[j] ?? 0) + 1, (row[j] ?? 0) + (letter === other ? 0 : 1)))
+    row = next
+  }
+  return row[b.length] ?? 0
+}
+
+function nearest(name: string): string {
+  const words = name.split("_")
+  const shared = (other: string) => other.split("_").filter((word) => words.includes(word)).length
+  return [...names].sort((a, b) => shared(b) - shared(a) || distance(name, a) - distance(name, b))[0] ?? ""
+}
+
+function misspelled(name: string): boolean {
+  if ((names as readonly string[]).includes(name)) return false
+  if (families.includes(name.split("_")[0] ?? "")) return true
+  return names.some((each) => each.length >= 8 && distance(name, each) <= 2)
+}
+
+export function selfHostRefusal(env: Environment): StartRefusal | undefined {
+  const stray = Object.keys(env).find(misspelled)
+  if (stray !== undefined)
+    return { refusal: `${stray} is not a setting AirDesign reads: rename it to ${nearest(stray)}, or remove it.` }
+  const bootstrap = readBootstrapSettings(env)
+  return "refusal" in bootstrap ? bootstrap : undefined
 }

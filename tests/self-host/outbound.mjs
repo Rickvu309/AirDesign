@@ -13,16 +13,20 @@ export function readCapture(text) {
     const found = line.exec(each)
     if (found === null) continue
     const [, from, fromPort, to, toPort, rest] = found
-    if (toPort === "53") {
-      const question = /^(\d+)\+? .*?(?:A|AAAA|HTTPS|SVCB)\? ([^ ]+?)\.? \(/.exec(rest)
-      if (question === null) continue
-      const name = question[2].toLowerCase()
-      asked.push({ from, name })
-      questions.set(`${from}.${fromPort}#${question[1]}`, name)
-    } else if (fromPort === "53") {
+    if (fromPort === "53") {
       const name = questions.get(`${to}.${toPort}#${/^(\d+)/.exec(rest)?.[1] ?? ""}`)
       for (const [, address] of rest.matchAll(/ (?:A|AAAA) ([0-9a-f.:]+)/g)) named.set(address, name ?? address)
-    } else if (/Flags \[S\]/.test(rest)) opened.push({ from, to, port: Number(toPort) })
+      continue
+    }
+    if (toPort === "53") {
+      const question = /^(\d+)\+? .*?(?:A|AAAA|HTTPS|SVCB)\? ([^ ]+?)\.? \(/.exec(rest)
+      if (question !== null) {
+        asked.push({ from, name: question[2].toLowerCase() })
+        questions.set(`${from}.${fromPort}#${question[1]}`, question[2].toLowerCase())
+      }
+      continue
+    }
+    if (/Flags \[S\]/.test(rest) || !/Flags \[/.test(rest)) opened.push({ from, to, port: Number(toPort) })
   }
   return { asked, named, opened }
 }
@@ -47,7 +51,7 @@ export function outboundVerdict(hosts, allowed = allowedHosts) {
   return {
     ok: same,
     line: same
-      ? `outbound: the containers reached exactly these outside hosts during the whole walk: ${list(hosts)}`
+      ? `outbound: the running containers reached exactly these outside hosts: ${list(hosts)}`
       : `outbound: the containers reached ${list(hosts)}, but a default start may reach exactly ${list(expected)}`,
   }
 }
@@ -72,7 +76,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const hosts = contactedHosts(read, sources, resolved)
   const verdict = outboundVerdict(hosts)
   process.stdout.write(
-    `outbound: ${String(read.opened.filter((each) => sources.includes(each.from)).length)} connections opened by the containers, measured from packets on this machine\n${verdict.line}\n`,
+    `outbound: ${String(read.opened.filter((each) => sources.includes(each.from)).length)} TCP connections and UDP packets sent by the running containers, over IPv4 and IPv6, measured from packets on this machine; the image build is not counted, since it downloads the base images and packages\n${verdict.line}\n`,
   )
   process.exitCode = verdict.ok ? 0 : 1
 }
