@@ -78,8 +78,14 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
       const { contents } = await app.readResource({ uri: "ui://airdesign/deck-v2.html" })
       expect((contents[0] as { text: string }).text).toContain('data-origin="https://app.example"')
       const { tools } = await agent.listTools()
-      const execute = tools.find((tool) => tool.name === "airdesign_execute")
-      expect(execute?._meta?.ui).toEqual({ resourceUri: "ui://airdesign/deck-v2.html" })
+      const shown = tools.filter(
+        (tool) => (tool._meta?.ui as { visibility?: unknown } | undefined)?.visibility === undefined,
+      )
+      expect(shown.filter((tool) => tool._meta?.ui !== undefined).map((tool) => tool.name)).toEqual([
+        "airdesign_stop_run",
+      ])
+      const stop = tools.find((tool) => tool.name === "airdesign_stop_run")
+      expect(stop?._meta?.ui).toEqual({ resourceUri: "ui://airdesign/deck-v2.html" })
     } finally {
       await agent.close()
       await app.close()
@@ -125,30 +131,25 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
     }
   })
 
-  it("waits for a view that is still opening before it says no painter holds the deck", async () => {
+  it("answers a screenshot of a deck no view shows without waiting for one to open, though the chat showed another deck", async () => {
     const { agent, app, deck } = await started()
     try {
-      const opened = (await app.callTool({ name: viewTools.open, arguments: { deck } })).structuredContent as Opened
-      const fold = doom.readFold(opened.fold)!
-      const [slide] = doom.slidesOf(fold).map((each) => each.id)
-      const key = createHash("sha256").update(doom.slideKeyText(fold, slide!)).digest("hex")
-      const asked = agent.callTool({
+      await app.callTool({ name: viewTools.open, arguments: { deck } })
+      const made = await agent.callTool({
         name: "airdesign_execute",
-        arguments: { deck, script: `screenshot({ target: ${JSON.stringify(slide)} })` },
+        arguments: { script: 'createDeck({ name: "Unseen" })' },
       })
-      await new Promise((resolve) => setTimeout(resolve, 500))
-      const held = await app.callTool({ name: viewTools.since, arguments: { deck, rev: opened.rev, wait: true } })
-      expect(held.structuredContent).toMatchObject({ ok: true, deck, screenshots: true })
-      await app.callTool({
-        name: viewTools.screenshots,
-        arguments: {
-          deck,
-          rev: opened.rev,
-          screenshots: { keys: [{ slide, key }], images: [{ slide, key, type: "image/jpeg", data: shot }] },
-        },
+      const { deck: unseen } = made.structuredContent as { deck: string }
+      const opened = (await agent.callTool({ name: viewTools.open, arguments: { deck: unseen } }))
+        .structuredContent as Opened
+      const [slide] = doom.slidesOf(doom.readFold(opened.fold)!).map((each) => each.id)
+      const asked = performance.now()
+      const answer = await agent.callTool({
+        name: "airdesign_execute",
+        arguments: { deck: unseen, script: `screenshot({ target: ${JSON.stringify(slide)} })` },
       })
-      const answer = await asked
-      expect(answer.structuredContent).toMatchObject({ ok: true, screenshots: [slide] })
+      expect(answer.structuredContent).toMatchObject({ ok: true, deck: unseen })
+      expect(performance.now() - asked).toBeLessThan(3_000)
     } finally {
       await agent.close()
       await app.close()

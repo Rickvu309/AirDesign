@@ -66,7 +66,7 @@ describe("projectTools", () => {
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: false,
-      view: true,
+      view: false,
     })
   })
 
@@ -82,12 +82,12 @@ describe("projectTools", () => {
     })
   })
 
-  it("shows the deck view for execute and get_app_state only", () => {
+  it("shows the deck view only when a run finishes, so a chat draws one card for a run", () => {
     expect(
       projectTools(catalog)
         .filter((tool) => tool.view)
         .map((tool) => tool.name),
-    ).toEqual(["airdesign_execute", "airdesign_get_app_state"])
+    ).toEqual(["airdesign_stop_run"])
   })
 
   it("describes guides, runs and edits with the agent's glossary words", () => {
