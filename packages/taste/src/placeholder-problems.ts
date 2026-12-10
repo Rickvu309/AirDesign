@@ -163,9 +163,14 @@ const placeholders: readonly ((chars: string) => Found | undefined)[] = [
   ),
 ]
 
-function shown(chars: string, { at, words, key = { at, length: 0 } }: Found): string {
+function shown(chars: string, { at, words, key }: Found): string {
   if (words.length <= 2 * around) return words
-  const { start, end } = excerpt(chars, key.at, key.length)
+  const printed = words.trimStart()
+  const { start, end } = excerpt(
+    chars,
+    key?.at ?? at + words.length - printed.length,
+    key?.length ?? Math.min(around, printed.length),
+  )
   return chars.slice(Math.max(start, at), Math.min(end, at + words.length)).trim()
 }
 

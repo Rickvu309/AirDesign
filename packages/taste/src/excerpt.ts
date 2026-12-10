@@ -1,10 +1,17 @@
 export const around = 40
 
 const insideCharacter = /[\p{M}\udc00-\udfff]/u
+const longestCharacter = 32
 
 function whole(chars: string, at: number, step: 1 | -1): number {
   let edge = at
-  while (edge > 0 && edge < chars.length && insideCharacter.test(chars[edge]!)) edge += step
+  while (
+    edge > 0 &&
+    edge < chars.length &&
+    Math.abs(edge - at) < longestCharacter &&
+    insideCharacter.test(chars[edge]!)
+  )
+    edge += step
   return edge
 }
 
