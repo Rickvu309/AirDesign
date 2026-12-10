@@ -7,6 +7,7 @@ export const signedInAccount = {
 export const connectPermissions = ["Read and edit all your decks"] as const
 export const connectAbility = "This agent will be able to"
 export const connectLoading = "Loading connection request…"
+export const allowNeedsMove = "For safety, move the pointer, then click Allow."
 
 export const claudeConnect = {
   title: "Claude wants to use AirDesign",

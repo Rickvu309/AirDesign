@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 
 export const settleMs = 500
 
@@ -13,6 +13,7 @@ function meant(event: Event): boolean {
 
 export function useArmedAllow(onAllow: (() => void) | undefined, wait = settleMs) {
   const [settled, setSettled] = useState(false)
+  const [refused, setRefused] = useState(false)
   const ready = useRef(false)
   const moved = useRef(false)
 
@@ -57,8 +58,10 @@ export function useArmedAllow(onAllow: (() => void) | undefined, wait = settleMs
 
   return {
     settled,
-    allow: () => {
-      if (ready.current && moved.current) onAllow?.()
+    refused,
+    allow: (event: MouseEvent) => {
+      if (ready.current && (moved.current || event.detail === 0)) onAllow?.()
+      else setRefused(true)
     },
   }
 }
