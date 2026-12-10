@@ -10,7 +10,7 @@ import {
 } from "@airdesign/doom"
 
 import { definitionNamed, leastBox, widthToHold } from "./catalog/index.js"
-import { claimOf, type Figure, figuresIn, sameFigure } from "./title-figures.js"
+import { claimOf, type Figure, figuresIn, roundsTo, sameFigure } from "./title-figures.js"
 import { variablesOf } from "./variables/index.js"
 
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -134,11 +134,12 @@ function panelProblems(
     const figure = figuresIn(value, true)[0]
     if (figure === undefined) return []
     const node = id as NodeId
-    if (!claims.some((claim) => sameFigure(claim, figure))) return [{ code: "panel-number" as const, node, value }]
+    if (!claims.some((claim) => sameFigure(claim, figure) || roundsTo(figure, claim)))
+      return [{ code: "panel-number" as const, node, value }]
     const labels = said
       .filter(({ top }) => top !== id)
       .flatMap(({ words }) => figuresIn(words, true).filter(({ unit }) => unit !== "" && unit === figure.unit))
-    if (labels.some((label) => sameFigure(label, figure))) return []
+    if (labels.some((label) => roundsTo(label, figure))) return []
     const near = labels.find((label) => Math.abs(Math.abs(label.value) - Math.abs(figure.value)) <= figure.step)
     return near === undefined ? [] : [{ code: "panel-number" as const, node, value, near: near.said }]
   })

@@ -159,5 +159,11 @@ export function sameFigure(a: Figure, b: Figure): boolean {
   return worded === undefined ? apart <= 1e-9 * Math.abs(a.value) : apart <= wordSlack * worded.value
 }
 
+export function roundsTo(figure: Figure, to: Figure): boolean {
+  if (figure.unit !== to.unit) return false
+  const rounded = Math.round(Math.abs(figure.value) / to.step) * to.step
+  return Math.abs(rounded - Math.abs(to.value)) <= to.step * 1e-6
+}
+
 export const claimOf = (figures: readonly Figure[]): Figure | undefined =>
   figures.find(({ words }) => !words) ?? figures[0]
