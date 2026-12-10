@@ -97,6 +97,7 @@
     "layout.region.treemap.smallestShare": 0.03,
     "layout.region.line.zoomRoom": 0.25,
     "layout.region.line.zoomShare": 0.5,
+    "layout.region.line.valueRoom": 0.16,
     "layout.region.twoMeasures.nearShare": 0.2,
     "layout.region.waterfall.breakRoom": 0.5,
     "layout.region.waterfall.breakShare": 0.4,

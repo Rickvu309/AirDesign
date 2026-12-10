@@ -108,7 +108,7 @@ export const line = defineBlock({
       : niceTicks(values)
     const last = periods.length - 1
     const across = (i: number) => i / last
-    const top = valueRoom(printed !== "ends", ticks.low, ticks.high)
+    const top = valueRoom(printed !== "ends", ticks.low, ticks.high, kit.number("{layout.region.line.valueRoom}"))
     const down = (value: number) => (top - value) / (top - ticks.low)
     const paired = given.length === 2 && given.every(([, each]) => each[last] !== null)
     const [first, other] = given.toSorted(([a], [b]) => Number(b === lead) - Number(a === lead))
@@ -122,7 +122,7 @@ export const line = defineBlock({
         {
           sizing: { w: "fill", h: "fill" },
           x: { kind: "linear", min: 0, max: last },
-          y: { kind: "linear", min: ticks.low, max: valueRoom(printed !== "ends", ticks.low, ticks.high) },
+          y: { kind: "linear", min: ticks.low, max: top },
         },
         [
           chartValueAxis(ticks, kit, zoomed ? ticks.low : undefined, printed === "ends" ? "nonzero" : "none"),
