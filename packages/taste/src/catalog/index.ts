@@ -467,10 +467,13 @@ export function leastBox(name: string, raw: unknown, deck: Deck): { readonly w: 
   return resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit, raw), variables)
 }
 
-export function faultAt(origin: Props["origin"], deck: Deck, room: Room): string | undefined {
+export function faultAt(origin: Props["origin"], deck: Deck, room: Room, held?: Props["sizing"]): string | undefined {
   const definition = definitionOf(origin.block)
   try {
-    return measured(drawnAt(origin, deck, room).tree, room, deck, definition, room.h).fault
+    const { tree } = drawnAt(origin, deck, room)
+    const props = tree.props as Settable
+    const placed = held === undefined ? tree : { ...tree, props: { ...props, sizing: { ...props.sizing!, ...held } } }
+    return measured(placed, room, deck, definition, room.h).fault
   } catch (error) {
     if (error instanceof BlockPropertyError) return error.message
     throw error
