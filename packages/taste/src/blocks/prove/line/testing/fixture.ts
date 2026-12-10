@@ -10,15 +10,11 @@ export const line = {
   },
   fixtureVariants: {
     values: {
-      title: "European providers' share of Europe's cloud market fell from 27% to 13%",
-      subtitle: "Share of Europe's cloud infrastructure market, European and US providers, 2017–2025, %",
+      title: "European providers' share of Europe's cloud market halved to 14% since 2017",
+      subtitle: "Share of European providers in Europe's cloud infrastructure market, 2017–2025, %",
       source: "AirDesign, cloud market share dataset (illustrative)",
       periods: ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
-      series: [
-        ["European providers", [27, 22, 18, 16, 15, 15, 13, 15, 14]],
-        ["US providers", [55, 61, 64, 66, 68, 70, 71, 71, 72]],
-      ],
-      focus: "European providers",
+      series: [["European providers", [27, 22, 18, 16, 15, 15, 13, 15, 14]]],
       suffix: "%",
       marker: "",
       markerLabel: "",

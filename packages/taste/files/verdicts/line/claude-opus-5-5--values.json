@@ -1,0 +1,126 @@
+{
+  "block": "line",
+  "variant": "values",
+  "definition": "sha256:0a28c0e6232f19edcc46bd3c05337ac7e2ba467b3e014a3e7b283da36a749eaa",
+  "checklist": "sha256:1aec38c36a38b7361c6c5196c14043253fbcbac31b8829ed1dce90e616427100",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-10",
+  "images": {
+    "house": "sha256:859c493d7a540277459eb42c3509ff5227641a9441b1b60470d5521d592e7b6c"
+  },
+  "answers": {
+    "house": {
+      "line-enough-points": {
+        "answer": "yes",
+        "evidence": "The single blue line runs through nine yearly values, 2017 to 2025, with a bend at each year."
+      },
+      "line-count": {
+        "answer": "yes",
+        "evidence": "Only one line is drawn, the blue European providers share; there are no other series."
+      },
+      "line-end-labels": {
+        "answer": "yes",
+        "evidence": "The line is named at its right end after 2025: bold '14%' followed by 'European providers'."
+      },
+      "line-gaps": {
+        "answer": "n/a",
+        "evidence": "No missing value: the blue line is continuous through every year from 2017 to 2025, with a value at each tick."
+      },
+      "line-markers": {
+        "answer": "yes",
+        "evidence": "The line is a plain thin blue stroke whose nine evenly spaced yearly points show only as bends, e.g. the dip at 2023 and rise at 2024."
+      },
+      "line-dashes": {
+        "answer": "n/a",
+        "evidence": "No dashed or dotted lines: the only line is a solid blue stroke from 2017 to 2025."
+      },
+      "line-stepped": {
+        "answer": "n/a",
+        "evidence": "No value changing at set moments: the line shows a market share measured yearly, drawn with sloped segments between years."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "'European providers' sits directly at the line's right end, and 27% and 13% sit beside the 2017 start and 2023 low points."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The line label 'European providers' repeats the term used in the title and subtitle ('European providers' share')."
+      },
+      "label-horizontal": {
+        "answer": "yes",
+        "evidence": "All labels, the 27%, 13% and '14% European providers' labels plus year and axis ticks, are set horizontally."
+      },
+      "label-long-category": {
+        "answer": "n/a",
+        "evidence": "No very long category name: the categories are short year ticks 2017–2025 and the series name is two words."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is a single blue line over years, labelled at its end."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The series label and value labels are near-black text on a plain white background, well above 4.5:1."
+      },
+      "value-label-exterior-bar": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the values 27%, 13% and 14% label points on a line chart."
+      },
+      "value-label-exterior-column": {
+        "answer": "n/a",
+        "evidence": "No vertical columns: the chart is one blue line with three point labels."
+      },
+      "value-label-variance": {
+        "answer": "n/a",
+        "evidence": "No variance marks: there are no delta bars or pins, only a share line with point labels."
+      },
+      "value-label-selective-line": {
+        "answer": "yes",
+        "evidence": "Only three points are labelled: the 27% 2017 start and high, the 13% 2023 low, and the 14% 2025 end value that the title cites."
+      },
+      "value-label-negative-format": {
+        "answer": "n/a",
+        "evidence": "No negative values: shares range from 13% to 27% on a 0–30 axis."
+      },
+      "value-label-number-precision": {
+        "answer": "n/a",
+        "evidence": "No value labels longer than three digits: the labels are the two-digit percentages 27%, 13% and 14%."
+      },
+      "value-label-contrast": {
+        "answer": "yes",
+        "evidence": "Value labels 27%, 13% and bold 14% are dark near-black text on white, comfortably over 4.5:1."
+      },
+      "header-present": {
+        "answer": "yes",
+        "evidence": "A bold dark title at top left reads 'European providers' share of Europe's cloud market halved to 14% since 2017'."
+      },
+      "header-finding": {
+        "answer": "yes",
+        "evidence": "The headline states the finding the line shows: the share fell from 27% in 2017 to 14% in 2025, roughly halved."
+      },
+      "header-statistical-context": {
+        "answer": "yes",
+        "evidence": "The subtitle gives the measure (share of European providers, %), coverage (Europe's cloud infrastructure market) and period (2017–2025)."
+      },
+      "header-financial-subject": {
+        "answer": "yes",
+        "evidence": "Title and subtitle name the unit (European providers in Europe's cloud infrastructure market), measure with unit (share, %) and period 2017–2025."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is bold dark navy on white and the subtitle a mid-dark grey on white, both clearly legible above 4.5:1."
+      },
+      "source-line-specific": {
+        "answer": "yes",
+        "evidence": "The source line names a particular dataset: 'Source: AirDesign, cloud market share dataset (illustrative)'."
+      },
+      "source-line-contrast": {
+        "answer": "yes",
+        "evidence": "The source line is mid-dark grey text on a white background below the axis, legible at roughly 5:1 or better."
+      }
+    }
+  }
+}
