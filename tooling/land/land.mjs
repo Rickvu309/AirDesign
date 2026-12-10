@@ -34,12 +34,12 @@ import { restoredLimit, staleFault, staleFiles } from "../land-pull/stale-tree.m
 import { sweepPull } from "../worktrees/sweep.mjs"
 import { titleAdvice, titleLimit, titleVerdict } from "../shared/title.mjs"
 
-const valueFlags = ["--pr", "--title", "--body-file"]
+const valueFlags = ["--pr", "--head", "--title", "--body-file"]
 const switchFlags = ["--status", "--watch", "--check", "--no-follow", "--help", "-h"]
 
 export const usage = [
   "usage: pnpm land [--title <text> --body-file <path>] [--no-follow] [--check]",
-  "       pnpm land --watch [--pr <number>]",
+  "       pnpm land --watch [--pr <number> [--head <reviewed sha>]]",
   "       pnpm land --status [--pr <number>]",
   "       pnpm land --help",
 ]
@@ -70,6 +70,7 @@ export const parseArgs = (argv) => {
     checkOnly: switched.has("--check"),
     follow: !switched.has("--no-follow"),
     pr: pr === undefined ? undefined : Number(pr),
+    head: values.get("--head"),
     title: values.get("--title"),
     bodyFile: values.get("--body-file"),
   }
@@ -91,14 +92,46 @@ const findPull = ({ gh, branch, number }) => {
           "--state",
           "open",
           "--json",
-          "number,baseRefName,url,title,body",
+          "number,baseRefName,url,title,body,headRefOid,isCrossRepository",
           "--limit",
-          "1",
+          "100",
         ])
-      : gh(["pr", "view", String(number), "--json", "number,baseRefName,url,headRefName"])
+      : gh(["pr", "view", String(number), "--json", "number,baseRefName,url,headRefName,headRefOid,isCrossRepository"])
   const parsed = JSON.parse(succeeds(found, "could not read the pull request"))
-  return number === undefined ? parsed[0] : parsed
+  return number === undefined ? parsed.find((pull) => pull.isCrossRepository === false) : parsed
 }
+
+const short = (sha) => String(sha).slice(0, 7)
+
+const reviewedHead = ({ pull, head, stop }) => {
+  if (pull.isCrossRepository === false && head === undefined) return undefined
+  if (head === undefined)
+    stop(
+      "head",
+      `pull request ${pull.number} comes from a fork, so land merges it only at the head you reviewed. Read gh pr diff ${pull.number}, then run pnpm land --watch --pr ${pull.number} --head <the full SHA you reviewed>; its head is ${pull.headRefOid} now.`,
+    )
+  if (head !== pull.headRefOid)
+    stop(
+      "head",
+      `pull request ${pull.number} is at ${short(pull.headRefOid)}, not the reviewed ${short(head)}. Review the new head, then run pnpm land --watch --pr ${pull.number} --head <its full SHA>.`,
+    )
+  return head
+}
+
+const atHead =
+  ({ pinned, number, say, merge }) =>
+  async (pull) => {
+    const wrong = baseFault(number, pull.base)
+    if (wrong !== undefined) {
+      say(`follow: pull request ${number} did not merge: ${wrong}`)
+      return 1
+    }
+    if (pinned === undefined || pull.head === pinned) return merge(pull)
+    say(
+      `follow: pull request ${number} did not merge: its head moved from the reviewed ${short(pinned)} to ${short(pull.head)}. Review the new head, then run pnpm land --watch --pr ${number} --head <its full SHA>.`,
+    )
+    return 1
+  }
 
 class Stop extends Error {}
 
@@ -147,7 +180,7 @@ export const land = async (ctx) => {
     ).trim()
   const recheck = (asked) => ctx.recheck({ ...asked, repository })
   let mergedHead
-  const followed = (number, branch) =>
+  const followed = (number, branch, pinned) =>
     followPull({
       number,
       branch,
@@ -160,14 +193,14 @@ export const land = async (ctx) => {
       say,
       interval: ctx.interval,
       limitMs: ctx.limitMs,
-      merge: mergeAfterRecheck({ recheck, gh, read, repository, number, say }),
+      merge: atHead({ pinned, number, say, merge: mergeAfterRecheck({ recheck, gh, read, repository, number, say }) }),
       onMerged: (sha) => {
         mergedHead = sha
       },
     })
-  const follow = async (number, branch) => {
+  const follow = async (number, branch, pinned) => {
     mergedHead = undefined
-    const code = await followed(number, branch)
+    const code = await followed(number, branch, pinned)
     if (code === 0)
       (ctx.sweepPull ?? sweepPull)({
         root: ctx.root,
@@ -198,8 +231,9 @@ export const land = async (ctx) => {
           line("status", each)
         return 0
       }
-      return await follow(pull.number, branch)
+      return await follow(pull.number, branch, reviewedHead({ pull, head: args.head, stop }))
     }
+    if (args.head !== undefined) stop("head", "--head pins the reviewed head of pnpm land --watch --pr <number>.")
     const branch = ownBranch
     if (branch === "main" || branch === "HEAD")
       stop("branch", `you are on ${branch}. Land from the branch of your pull request.`)

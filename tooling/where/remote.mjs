@@ -7,7 +7,8 @@ import { failedJobLogs } from "../shared/job-logs.mjs"
 
 export class SetupError extends Error {}
 
-const pullFields = "number,url,title,state,headRefOid,headRefName,createdAt,closedAt,mergedAt,mergeable,isDraft,body"
+const pullFields =
+  "number,url,title,state,headRefOid,headRefName,createdAt,closedAt,mergedAt,mergeable,isDraft,body,isCrossRepository"
 const runFields =
   "[.workflow_runs[] | {id, head: .head_sha, attempt: .run_attempt, status, conclusion, event, createdAt: .created_at, startedAt: .run_started_at, updatedAt: .updated_at}]"
 const redConclusions = new Set(["failure", "timed_out", "startup_failure"])
@@ -53,7 +54,7 @@ const pullOf = (raw) => ({
 export const pullArgs = ({ repository, branch, number }) =>
   number !== undefined
     ? ["pr", "view", String(number), "--repo", repository, "--json", pullFields]
-    : ["pr", "list", "--repo", repository, "--head", branch, "--state", "all", "--json", pullFields, "--limit", "1"]
+    : ["pr", "list", "--repo", repository, "--head", branch, "--state", "all", "--json", pullFields]
 
 export const findPull = ({ gh, repository, branch, number }) => {
   const answer = JSON.parse(
@@ -63,7 +64,7 @@ export const findPull = ({ gh, repository, branch, number }) => {
       number === undefined ? `the pull request of ${branch}` : `pull request ${number}`,
     ),
   )
-  const raw = number === undefined ? answer[0] : answer
+  const raw = number === undefined ? answer.find((each) => each.isCrossRepository === false) : answer
   return raw === undefined ? undefined : pullOf(raw)
 }
 

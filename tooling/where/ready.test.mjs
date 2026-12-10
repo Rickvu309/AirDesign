@@ -38,7 +38,8 @@ const forge = (answers) => {
       at += 1
       return ok(JSON.stringify(answer))
     }
-    if (said.startsWith("pr list")) return ok(JSON.stringify([{ number: 41, headRefName: "stage-columns" }]))
+    if (said.startsWith("pr list"))
+      return ok(JSON.stringify([{ number: 41, headRefName: "stage-columns", isCrossRepository: false }]))
     if (said.includes("/actions/jobs/7/logs")) return ok(fixture("unit-job-verdict-ceiling.log"))
     if (said.includes("/actions/jobs/9/logs")) return ok("2026-12-09T03:00:00Z ##[group]Run node x.mjs\n")
     return { status: 1, stdout: "", stderr: `no recorded answer for gh ${said}` }

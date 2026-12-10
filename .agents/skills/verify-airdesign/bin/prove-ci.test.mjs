@@ -68,6 +68,7 @@ const github = ({ pulls, contexts = [], pullHead = head, jobs = [], fail, state 
               createdAt: "2026-12-07T02:00:00Z",
               closedAt: null,
               mergeable: "MERGEABLE",
+              isCrossRepository: false,
             },
           ],
         ),

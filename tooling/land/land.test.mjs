@@ -42,7 +42,11 @@ const wrongBase = harness({
 })
 wrongBase.context.gh = ((original) => (command, input) => {
   if (command[0] === "pr" && command[1] === "list" && wrongBase.edits.length > 0) {
-    return ok(JSON.stringify([{ number: 403, baseRefName: "main", url: "u", title: "Add land", body: "## Proof\n" }]))
+    return ok(
+      JSON.stringify([
+        { number: 403, baseRefName: "main", url: "u", title: "Add land", body: "## Proof\n", isCrossRepository: false },
+      ]),
+    )
   }
   return original(command, input)
 })(wrongBase.context.gh)
@@ -255,7 +259,7 @@ same("--check needs no title", await harness({ pull: null, args: ["--check"] }).
 const created = harness({ pull: null, args: ["--title", "Add land", "--body-file", "/tmp/body.md", "--no-follow"] })
 created.context.gh = ((original) => (command) => {
   if (command[0] === "pr" && command[1] === "list" && created.log.some((line) => line.startsWith("gh pr create"))) {
-    return ok(JSON.stringify([{ number: 394, baseRefName: "main", url: "u" }]))
+    return ok(JSON.stringify([{ number: 394, baseRefName: "main", url: "u", isCrossRepository: false }]))
   }
   return original(command)
 })(created.context.gh)
@@ -449,7 +453,7 @@ const early = harness({
 })
 early.context.gh = ((original) => (command) => {
   if (command[0] === "pr" && command[1] === "list" && early.log.some((line) => line.startsWith("gh pr create"))) {
-    return ok(JSON.stringify([{ number: 394, baseRefName: "main", url: "u" }]))
+    return ok(JSON.stringify([{ number: 394, baseRefName: "main", url: "u", isCrossRepository: false }]))
   }
   return original(command)
 })(early.context.gh)

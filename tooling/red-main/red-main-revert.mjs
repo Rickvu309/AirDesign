@@ -17,6 +17,8 @@ import { drillBranch, finishDrill, removeDrillBranch } from "./red-main-drill.mj
 export const branchPrefix = "red-main/revert-"
 export const revertBranch = (sha) => `${branchPrefix}${sha}`
 
+const ownPulls = (listed) => JSON.parse(listed || "[]").filter((pull) => pull.isCrossRepository === false)
+
 const lines = (answer) => (answer.status === 0 ? answer.stdout.split("\n").filter((line) => line !== "") : [])
 
 const mainCommits = (io) => {
@@ -154,9 +156,9 @@ const openRevert = ({ repository, io, decision, event, say, drill }) => {
     "--state",
     "all",
     "--json",
-    "number,state,url,headRefOid",
+    "number,state,url,headRefOid,isCrossRepository",
   ])
-  const [pull] = known.status === 0 ? JSON.parse(known.stdout || "[]") : []
+  const [pull] = known.status === 0 ? ownPulls(known.stdout) : []
   if (drill && (known.status !== 0 || pull !== undefined))
     return fail(`could not establish that ${branch} has no pull request: ${pull?.url ?? known.stderr.trim()}`)
   if (pull?.state === "OPEN") {
@@ -280,8 +282,8 @@ const closeFixedForward = ({ repository, io, state, green, races }) => {
     "--json",
     "number,headRefName,isCrossRepository",
   ])
-  const pulls = listed.status === 0 ? JSON.parse(listed.stdout || "[]") : []
-  for (const pull of pulls.filter((each) => each.headRefName.startsWith(branchPrefix) && !each.isCrossRepository)) {
+  const pulls = listed.status === 0 ? ownPulls(listed.stdout) : []
+  for (const pull of pulls.filter((each) => each.headRefName.startsWith(branchPrefix))) {
     const target = pull.headRefName.slice(branchPrefix.length)
     if (newerGreen({ runs: [green], commits: state.commits, target }) !== undefined)
       closeRevert({ repository, io, number: pull.number, green, raceUrls: recorded.urls })
@@ -334,8 +336,8 @@ const followRevert = ({ repository, io, event, say }) => {
     "--json",
     "number,headRefOid,isCrossRepository",
   ])
-  const [pull] = listed.status === 0 ? JSON.parse(listed.stdout || "[]") : []
-  if (pull === undefined || pull.isCrossRepository || pull.headRefOid !== event.sha)
+  const [pull] = listed.status === 0 ? ownPulls(listed.stdout) : []
+  if (pull === undefined || pull.headRefOid !== event.sha)
     return say(`no open revert from this repository has head ${event.sha}`)
   const number = String(pull.number)
   const state = mainState({ repository, io })

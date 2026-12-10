@@ -25,6 +25,7 @@ const pull = (fields = {}) => ({
   closedAt: null,
   mergedAt: null,
   mergeable: "MERGEABLE",
+  isCrossRepository: false,
   ...fields,
 })
 
