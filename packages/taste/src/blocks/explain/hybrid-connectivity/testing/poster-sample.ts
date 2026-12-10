@@ -15,7 +15,7 @@ export const hybridConnectivityPoster: Sample = {
   elements: [
     part("Core router", "On-premises", "Router", "Cisco ASR", "Primary edge", "router"),
     part("VPN device", "On-premises", "Gateway", "FortiGate", "Backup edge", "shield"),
-    part("Direct Connect router", "Equinix DC2", "Router", "Equinix", "Hands off to AWS", "router"),
+    part("Edge router", "Equinix DC2", "Router", "Equinix", "Hands off to AWS", "router"),
     part("Direct Connect gateway", "Transit hub", "Gateway", "AWS", "Ends the circuit", "aws/direct-connect"),
     part("Transit gateway", "Transit hub", "Gateway", "AWS", "Routes networks", "aws/transit-gateway"),
     part("VPN gateway", "Transit hub", "Gateway", "AWS", "Ends the tunnels", "aws/site-to-site-vpn"),
@@ -32,12 +32,12 @@ export const hybridConnectivityPoster: Sample = {
   links: [
     {
       from: "Core router",
-      to: "Direct Connect router",
+      to: "Edge router",
       says: "Carries normal traffic",
       over: "Direct Connect circuit, 10 Gbps",
     },
     {
-      from: "Direct Connect router",
+      from: "Edge router",
       to: "Direct Connect gateway",
       says: "Hands traffic to AWS",
       over: "Private virtual interface, 10 Gbps",
@@ -48,5 +48,5 @@ export const hybridConnectivityPoster: Sample = {
     { from: "VPN device", to: "VPN gateway", says: "Takes over on failure", over: "IPsec VPN, 1.25 Gbps/tunnel" },
     { from: "VPN gateway", to: "Transit gateway", says: "Reaches the hub", over: "Tunnel attachment" },
   ],
-  path: ["Core router", "Direct Connect router", "Direct Connect gateway", "Transit gateway"],
+  path: ["Core router", "Edge router", "Direct Connect gateway", "Transit gateway"],
 }

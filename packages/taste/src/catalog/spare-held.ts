@@ -5,7 +5,6 @@ import {
   type TreeNode,
   childrenOf as layersIn,
   deckOf,
-  measureWith,
   propOf,
   resolveSlide,
 } from "@airdesign/doom"
@@ -13,10 +12,9 @@ import {
 import { definitionNamed } from "./block-names.js"
 import { drawnAt } from "./index.js"
 import { laidOut } from "./laid-out.js"
+import { fitMeasure } from "../variables/index.js"
 
 type Settable = Exclude<NonNullable<TreeNode["props"]>, (...args: never[]) => unknown>
-
-const estimate = measureWith({})
 
 type Spot = { readonly x: number; readonly y: number; readonly w: number }
 
@@ -34,7 +32,7 @@ export function spareHeld(fold: Doom, parent: NodeId, at?: Spot) {
     if (!fills) return []
     const plain = drawnAt(origin, deck, { w: box.w }).tree
     const { doom: laid, slides } = laidOut(origin.block, plainAt(plain), deck)
-    const [drawn] = resolveSlide(laid, slides[0]!, estimate)
+    const [drawn] = resolveSlide(laid, slides[0]!, fitMeasure)
     const h = drawn === undefined ? box.h : Math.ceil(drawn.box.h)
     if (h >= box.h || (at !== undefined && box.y + h > at.y)) return []
     return [{ target: node.id, y: box.y, h }]

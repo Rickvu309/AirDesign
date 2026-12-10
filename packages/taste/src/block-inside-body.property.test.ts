@@ -2,10 +2,10 @@ import * as doom from "@airdesign/doom"
 import fc from "fast-check"
 import { expect, it } from "vitest"
 
-import { BlockPropertyError, block, blocks, formats, problemRules, styles, variablesOf } from "./index.js"
+import { block, BlockPropertyError, blocks, fitMeasure, formats, problemRules, styles, variablesOf } from "./index.js"
 import { sampleOf } from "./testing/samples.js"
 
-const estimate = doom.measureWith({})
+const fit = fitMeasure
 const names = blocks().map(({ name }) => name)
 const looks = styles.flatMap(({ id, theme }) =>
   formats.map(({ name, size }) => ({ look: `${id} / ${name}`, theme, size })),
@@ -52,9 +52,9 @@ function outcome({
   const own = tree.props as doom.Props
   const placed = { ...tree, props: { ...own, box: { ...own.box, x: body.x, y: body.y, ...room } } }
   const { doom: fold, slides } = doom.doomFromTree({ theme, size, slides: [{ name: where, children: [placed] }] })
-  const [drawn] = doom.resolveSlide(fold, slides[0]!, estimate)
+  const [drawn] = doom.resolveSlide(fold, slides[0]!, fit)
   const problems = doom
-    .layoutProblems(fold, slides, estimate, problemRules)
+    .layoutProblems(fold, slides, fit, problemRules)
     .filter(({ code }) => code !== "low-contrast" && code !== "small-text")
     .map(({ code, node }) => `${code} at ${doom.propOf(fold.nodes.get(node), "name") ?? node}`)
   return {

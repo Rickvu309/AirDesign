@@ -9,7 +9,7 @@ import {
   bodyOf,
   built,
   decks,
-  estimate,
+  fit,
   faultsOf,
   landed,
   onSlide,
@@ -21,7 +21,7 @@ import {
 } from "./shared.js"
 
 const paintedSize = (fold: doom.Doom, slide: doom.NodeId) => {
-  const [root] = doom.resolveSlide(fold, slide, estimate)
+  const [root] = doom.resolveSlide(fold, slide, fit)
   return { w: Math.round(root!.box.w), h: Math.round(root!.box.h) }
 }
 

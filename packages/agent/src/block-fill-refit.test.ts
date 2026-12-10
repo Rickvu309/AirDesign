@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { style } from "@airdesign/taste"
+import { fitMeasure, style } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type Session } from "./index.js"
@@ -23,11 +23,11 @@ function agent() {
   }
 }
 
-const estimate = doom.measureWith({})
+const fit = fitMeasure
 
 function drawnBlock(fold: doom.Doom, id: doom.NodeId) {
   const slide = doom.slidesOf(fold)[0]!.id
-  const root = doom.resolveSlide(fold, slide, estimate).find((layer) => layer.id === id)!
+  const root = doom.resolveSlide(fold, slide, fit).find((layer) => layer.id === id)!
   const lowest = (node: doom.Resolved, top: number): number =>
     Math.max(top + node.box.h, ...node.children.map((child) => lowest(child, top + child.box.y)))
   return { h: root.box.h, reach: Math.max(...root.children.map((child) => lowest(child, child.box.y))) }

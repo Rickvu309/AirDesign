@@ -1,12 +1,12 @@
 import * as doom from "@airdesign/doom"
 import { starts } from "@airdesign/doom/testing"
-import { blocks, formats, newDeckTheme, styles, variablesOf, type Need } from "@airdesign/taste"
+import { blocks, fitMeasure, formats, type Need, newDeckTheme, styles, variablesOf } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
 import { memoryDecks } from "./memory-decks.js"
 
-const estimate = doom.measureWith({})
+const fit = fitMeasure
 
 export const ignoringEmptyPictures = (problems: readonly { readonly code: string }[]) =>
   problems.filter(({ code }) => code !== "missing-image")
@@ -16,7 +16,7 @@ export function agent(size: doom.Props["size"], initial?: ReadonlyMap<string, do
     () => doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ name: "Title", children: [] }] }).doom,
     initial,
   )
-  const host: DeckHost = { ...decks, measure: async () => ({ measure: estimate, missing: new Map() }) }
+  const host: DeckHost = { ...decks, measure: async () => ({ measure: fit, missing: new Map() }) }
   let minted = 0
   let calls = 0
   const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
@@ -52,7 +52,7 @@ export function storeTheme(decks: Map<unknown, doom.Doom>, deck: string, theme: 
   const landing = doom.land(fold, [{ node: doom.deckNode(fold)!.id, prop: "theme", value: theme }], {
     author: { kind: "person", id: "person" },
     once: `theme-${once}`,
-    measure: estimate,
+    measure: fit,
     starts,
   })
   if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
@@ -130,7 +130,7 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
             const node = doom.nodeId(id)
             const slide = doom.slideOf(fold!, node)
             expect(slide).toBeDefined()
-            const { w, h } = doom.solveLayout(fold!, slide!, estimate).get(node)!
+            const { w, h } = doom.solveLayout(fold!, slide!, fit).get(node)!
             const at = `${["minimum", "default", "1.5x"][index]} at ${String(w)} × ${String(h)} px`
             if (index === 2 && (growth.w !== large.w || growth.h !== large.h))
               await annotate(`${at} (capped by slide room)`)

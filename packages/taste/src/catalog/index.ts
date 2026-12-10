@@ -6,7 +6,6 @@ import {
   type TreeNode,
   type Variables,
   boundValue,
-  measureWith,
   numberVariable,
   resolveSlide,
   resolveVariables,
@@ -23,7 +22,7 @@ import type { TemplateNode } from "../tree/index.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem } from "../pieces.js"
 import { limitOf } from "./block-room.js"
-import { newDeckTheme } from "../variables/index.js"
+import { fitMeasure, newDeckTheme } from "../variables/index.js"
 import { baseVariables, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
 import { widthThatFits } from "./width-that-fits.js"
@@ -148,8 +147,6 @@ type Deck = {
 }
 type Definition = (typeof definitions)[number]
 
-const estimate = measureWith({})
-
 function resolvedWith(owner: string, frame: TemplateNode, variables: Variables): TreeNode {
   checkJoins(frame)
   const partBindings: Readonly<Record<string, string | undefined>> | undefined = definitionNamed(owner)?.partBindings
@@ -221,7 +218,7 @@ function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Dec
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = laidOut(definition.name, placed, { theme, size })
   spendBuild(laidSteps(fold))
-  const [drawn] = resolveSlide(fold, slides[0]!, estimate)
+  const [drawn] = resolveSlide(fold, slides[0]!, fitMeasure)
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
   return {
     ...laid,

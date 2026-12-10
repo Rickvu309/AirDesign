@@ -206,6 +206,15 @@ it("sets tabular figures at the width of zero and carries them to the painted ru
   expect(width(proportional, plain, null).lines[0]!.runs[0]).not.toHaveProperty("figures")
 })
 
+it("sets tabular figures at the face's own tabular widths where it names them", () => {
+  const width = measureWith({
+    Inter: { ascent: 1, descent: 0, advances: { "0": 0.6, "1": 0.3, ".": 0.25 }, tabular: { "1": 0.5, ".": 0.3 } },
+  })
+  const tabular = words("11.10", { spans: [{ end: 5, figures: "tabular" }] })
+  expect(width(tabular, plain, null).w).toBeCloseTo(20 * (0.5 * 3 + 0.3 + 0.6))
+  expect(width(words("11.10"), plain, null).w).toBeCloseTo(20 * (0.3 * 3 + 0.25 + 0.6))
+})
+
 it("keeps a padded word on one line at the width it measured for itself, whatever engine lays it out", () => {
   const tag = words("Low", { padding: { t: 0, r: 12, b: 0, l: 12 } })
   const own = strictMeasure(tag, plain, null)

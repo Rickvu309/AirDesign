@@ -20,6 +20,7 @@ describe("the taste entry", () => {
       "brandProblems",
       "figureProblems",
       "findKinds",
+      "fitMeasure",
       "formats",
       "guide",
       "guides",

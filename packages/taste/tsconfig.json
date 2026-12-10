@@ -22,7 +22,8 @@
     "files/procedures/choose-style/styles/*.json",
     "files/maps/*.json",
     "files/variables/**/*.json",
-    "files/blocks/*.json"
+    "files/blocks/*.json",
+    "files/fonts/*.json"
   ],
   "references": [{ "path": "../doom" }, { "path": "../fonts" }]
 }
