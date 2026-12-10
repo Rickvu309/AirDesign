@@ -1,6 +1,9 @@
+import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
-import { printsOtherNumber } from "./stale-numbers.js"
+import { block, formats, styles } from "./index.js"
+import { printsOtherNumber, staleNumbers } from "./stale-numbers.js"
+import { textsOf, typedOver } from "./testing/hand-edits.js"
 
 it.each([
   ["431 tỷ", "431"],
@@ -27,4 +30,50 @@ it.each([
   ["$64M", "59"],
 ])("reads %j as printing another number than %j", (kept, data) => {
   expect(printsOtherNumber(kept, data)).toBe(true)
+})
+
+const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
+
+function fresh(name: string, props: object): doom.Doom {
+  const tree = block(name, props, deck)
+  const marked = { ...tree, props: { ...(tree.props as object), hand: { block: true } } } as doom.TreeNode
+  return doom.doomFromTree({ ...deck, slides: [{ name, children: [marked] }] }).doom
+}
+
+const bridge = {
+  start: ["FY25", 58],
+  steps: [
+    ["Price", 14],
+    ["Volume", 11],
+    ["Rent", -9],
+  ],
+  end: "FY26",
+}
+const propsOf = (name: string) => (name === "waterfall" ? bridge : {})
+
+const staleOf = (fold: doom.Doom) =>
+  staleNumbers(
+    fold,
+    doom.slidesOf(fold).map(({ id }) => id),
+  ).map(({ kept, data }) => [kept, data])
+
+it.each([
+  ["waterfall", "74", "80", [["80", "74"]]],
+  ["stacked-column", "122", "130", [["130", "122"]]],
+  ["stacked-column", "122", "0.12K", []],
+  ["line", "4.0", "4.2", [["4.2", "4.0"]]],
+  ["line", "+1.2 pts", "+1.5 pts", [["+1.5 pts", "+1.2 pts"]]],
+  ["line", "4.5 Pilot stores", "Pilot stores, 4.5", []],
+  ["stacked-column", "Cloud", "Cloud 2", []],
+  ["waterfall", "Cash fell to $52M by September on outflows in May and July", "Cash fell to $40M", []],
+])("in a %s, reads %j typed as %j", (name, shown, typed, found) => {
+  expect(staleOf(typedOver(fresh(name, propsOf(name)), shown, typed))).toEqual(found)
+})
+
+it("says nothing of a retyped number in a block saved before marks, which carries none", () => {
+  const tree = block("waterfall", bridge, deck)
+  const retyped = JSON.parse(JSON.stringify(tree).replace('"chars":"74"', '"chars":"80"')) as doom.TreeNode
+  const fold = doom.doomFromTree({ ...deck, slides: [{ name: "old", children: [retyped] }] }).doom
+  expect(textsOf(fold)).toContain("80")
+  expect(staleOf(fold)).toEqual([])
 })
