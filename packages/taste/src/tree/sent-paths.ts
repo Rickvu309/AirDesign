@@ -1,5 +1,6 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
+import { quote } from "./deck-words.js"
 import { fixedFacts } from "./fixed-facts.js"
 
 export type Step = string | number
@@ -86,7 +87,7 @@ const fewer = (note: string) =>
 
 export function clipped(note: string, sent: unknown): string {
   const long = textLeaves(sent)
-    .flatMap(({ text }) => [text, text.trim(), text.trim().replace(/\s+/gu, " ")])
+    .flatMap(({ text }) => [text, text.trim(), text.trim().replace(/\s+/gu, " "), quote(text).slice(1, -1)])
     .filter((text) => [...text].length > most)
     .toSorted((left, right) => right.length - left.length)
   return fewer(long.reduce((said, text) => (said.includes(text) ? said.replaceAll(text, shortened(text)) : said), note))

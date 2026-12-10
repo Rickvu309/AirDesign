@@ -194,7 +194,7 @@ describe("a fix line applied as written clears its finding and raises no other",
     expect(named, JSON.stringify(before)).toBeDefined()
     const ids = Object.fromEntries([
       ...before.findings.flatMap((each) => (each.name === undefined ? [] : [[each.name, each.node!] as const])),
-      ...[...named!.note.matchAll(/(\w+) \(([^)]+:\d+)\)/g)].map(([, name, node]) => [name!, node!] as const),
+      ...[...named!.note.matchAll(/"?(\w+)"? \(([^)]+:\d+)\)/g)].map(([, name, node]) => [name!, node!] as const),
     ])
     const applied = await run(`${fix(named!.note, ids)}\nfindings({ target: "${slide}" })`, id)
     const after = applied.result as Found
