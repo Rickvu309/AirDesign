@@ -20,6 +20,7 @@ assert.deepEqual(
     [1, "/\\s*(.*)$/u"],
     [2, "/x+y/i"],
     [3, "/^z$/"],
+    [4, "unread new RegExp(name)"],
     [5, "/k/y"],
   ],
 )
@@ -111,11 +112,30 @@ const built = [
   'const a = new RegExp(both, "u")',
   'const b = new RegExp(lead + "x")',
   "function f(name) { return new RegExp(`${lead}${name}`) }",
+  'const units = ["kWh|W", "ms|s"].join("|")',
+  'const c = new RegExp(String.raw`(\\d+)\\s?(?:${units})`, "gu")',
+  'const d = new RegExp(["a", lead].join(""))',
+  'const e = new RegExp(`(?:${names.join("|")})`)',
 ].join("\n")
 assert.deepEqual(
   regexSites("packages/taste/src/y.ts", built).map((site) => [site.line, patternKey(site)]),
   [
     [4, "/\\s*([\\p{L}-]+)/u"],
     [5, "/\\s*x/"],
+    [6, "unread new RegExp(`${lead}${name}`)"],
+    [8, "/(\\d+)\\s?(?:kWh|W|ms|s)/u"],
+    [9, "/a\\s*/"],
+    [10, 'unread new RegExp(`(?:${names.join("|")})`)'],
   ],
 )
+
+assert.deepEqual(
+  faultsOf({
+    sites: [{ file: "apps/api/src/e.ts", line: 2, unread: "new RegExp(x)" }],
+    verdicts: { "unread new RegExp(x)": "unread" },
+    reached,
+    held: {},
+  }).map((fault) => fault.where),
+  ["apps/api/src/e.ts:2 unread new RegExp(x)"],
+)
+assert.equal((await verdictsOf(["unread new RegExp(x)"], {})).verdicts["unread new RegExp(x)"], "unread")

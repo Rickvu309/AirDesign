@@ -65,8 +65,23 @@ const moduleConstants = (program) => {
   return found
 }
 
+const isJoin = (node) =>
+  node.type === "CallExpression" &&
+  node.callee.type === "MemberExpression" &&
+  !node.callee.computed &&
+  node.callee.property.type === "Identifier" &&
+  node.callee.property.name === "join" &&
+  node.arguments.length === 1
+
 export const constantResolver = (program) => {
   const constants = moduleConstants(program)
+  const listOf = (node, seen) => {
+    if (node?.type === "Identifier" && constants.has(node.name) && !seen.has(node.name))
+      return listOf(constants.get(node.name), new Set([...seen, node.name]))
+    if (node?.type !== "ArrayExpression") return undefined
+    const items = node.elements.map((element) => resolve(element, seen))
+    return items.some((item) => item === undefined) ? undefined : items
+  }
   const resolve = (node, seen = new Set()) => {
     if (node === undefined || node === null) return undefined
     if (node.type === "Literal" && typeof node.value === "string") return node.value
@@ -82,6 +97,11 @@ export const constantResolver = (program) => {
     if (node.type === "Identifier" && constants.has(node.name) && !seen.has(node.name))
       return resolve(constants.get(node.name), new Set([...seen, node.name]))
     if (node.type === "TSAsExpression" || node.type === "ParenthesizedExpression") return resolve(node.expression, seen)
+    if (isJoin(node)) {
+      const items = listOf(node.callee.object, seen)
+      const separator = resolve(node.arguments[0], seen)
+      return items === undefined || separator === undefined ? undefined : items.join(separator)
+    }
     return undefined
   }
   return resolve
@@ -120,8 +140,9 @@ export const regexSites = (file, source) => {
     } else if (isRegExpCall(node)) {
       const pattern = constantText(node.arguments[0])
       const flags = node.arguments.length > 1 ? constantText(node.arguments[1]) : ""
-      if (pattern !== undefined && flags !== undefined)
-        sites.push({ file, line: lineOf(starts, node.start), source: pattern, flags })
+      const line = lineOf(starts, node.start)
+      if (pattern !== undefined && flags !== undefined) sites.push({ file, line, source: pattern, flags })
+      else sites.push({ file, line, unread: source.slice(node.start, node.end).replace(/\s+/g, " ") })
     }
     for (const key in node) if (key !== "parent") visit(node[key])
   }
@@ -132,4 +153,5 @@ export const regexSites = (file, source) => {
 export const productRegexSites = (root) =>
   productFiles(root).flatMap((file) => regexSites(file, fs.readFileSync(path.join(root, file), "utf8")))
 
-export const patternKey = ({ source, flags }) => `/${source}/${[...flags].filter((flag) => flag !== "g").join("")}`
+export const patternKey = ({ source, flags, unread }) =>
+  unread === undefined ? `/${source}/${[...flags].filter((flag) => flag !== "g").join("")}` : `unread ${unread}`

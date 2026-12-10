@@ -25,6 +25,7 @@ const split = (key) => {
 }
 
 export const recheckKey = async (key) => {
+  if (!key.startsWith("/")) return { verdict: "unread" }
   const { source, flags } = split(key)
   try {
     const result = await check(source, flags, { timeout: checkMilliseconds, randomSeed: 0 })
@@ -64,6 +65,9 @@ export const attackShape = (attack) =>
 
 const fixAdvice =
   "Rewrite it so no two neighbouring parts can match the same characters (write `\\s*(?!\\s)(.*)` for `\\s*(.*)`, `[^\\s/]\\S*` for `[^\\s/]+\\S*`), or read the text with indexOf"
+
+const unreadAdvice =
+  "Build it from literals, String.raw text, module constants and constant arrays joined with a literal, so this check can read it, or read the text with indexOf"
 
 export const faultsOf = ({ sites, verdicts, reached, held }) => {
   const faults = []
@@ -126,6 +130,8 @@ export const regexBound = async (root, env = process.env) => {
   const faults = faultsOf({ sites, verdicts, reached, held: bound.held })
   const explained = await Promise.all(
     faults.map(async (fault) => {
+      if (fault.verdict === "unread")
+        return `${fault.where} is built from values this check cannot read, so nobody checked how it backtracks. ${unreadAdvice}.`
       const { attack } = await recheckKey(fault.key)
       return `${fault.where} is ${fault.verdict}: an input of ${attackShape(attack)} makes it backtrack. ${fixAdvice}.`
     }),
