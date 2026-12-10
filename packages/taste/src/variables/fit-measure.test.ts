@@ -1,0 +1,29 @@
+import { type Text, type Theme, measureWith } from "@airdesign/doom"
+import { expect, it } from "vitest"
+import { fitMeasure } from "./fit-measure.js"
+import { style } from "./styles.js"
+
+const house = style("house")!.theme
+const unknown: Theme = { ...house, fonts: { heading: "Grotesk Nobody Serves", body: "Grotesk Nobody Serves" } }
+const estimate = measureWith({})
+const text = (chars: string, extra: Partial<Text> = {}): Text => ({
+  chars,
+  spans: [],
+  paras: [{}],
+  style: "body",
+  resize: "height",
+  alignV: "top",
+  ...extra,
+})
+
+it("measures House's words at IBM Plex Sans widths, not the estimate's", () => {
+  const words = text("Wholesale, retail and direct channels")
+  expect(fitMeasure(words, house, null).w).toBeCloseTo(528.7, 0)
+  expect(estimate(words, house, null).w).toBeGreaterThan(fitMeasure(words, house, null).w * 1.1)
+})
+
+it("falls back to today's estimate for a font the served table does not hold", () => {
+  for (const chars of ["Wholesale, retail and direct channels", "$18.4M", "AVERAGE TICKET SIZE"])
+    for (const extra of [{}, { spans: [{ end: chars.length, bold: true }] }, { wrap: "words" as const }])
+      expect(fitMeasure(text(chars, extra), unknown, 240)).toEqual(estimate(text(chars, extra), unknown, 240))
+})

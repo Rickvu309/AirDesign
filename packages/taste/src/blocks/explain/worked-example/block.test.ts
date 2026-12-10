@@ -1,5 +1,6 @@
 import { expect, it } from "vitest"
-import { block, formats, styles } from "../../../index.js"
+import * as doom from "@airdesign/doom"
+import { block, fitMeasure, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
 import { workedExample } from "./testing/measure.js"
 
@@ -29,4 +30,36 @@ it("supports two to six operations, explicit continuation and a discussion step"
   expect(() => draw({ steps: [...steps, ...steps, ...steps, ...steps] })).toThrow(/steps.*continuation/i)
   expect(() => draw({ steps: [{ ...steps[0], equation: "x + 4 = 27 ÷ 3\n= 9" }, steps[1]] })).not.toThrow()
   expect(() => draw({ steps: [{ ...steps[0], equation: " " }, steps[1]] })).toThrow(/steps.*continuation/i)
+})
+
+it("draws a four-step binary search an agent was refused for, now that its words are measured as House paints them", () => {
+  const house = style("house")!.theme
+  const variables = variablesOf(house, format.size)
+  const tree = block(
+    "worked-example",
+    {
+      heading: "Binary search finds 80 by halving the range",
+      problem: "Sorted list of 16 values: 2, 5, 9, 14, 21, 26, 30, 37, 41, 48, 52, 60, 66, 71, 80, 85. Find 80.",
+      steps: [
+        { equation: "Range 1–16: 16 values", operation: "Middle is value 8, which is 37. 80 is larger, so keep 9–16" },
+        { equation: "Range 9–16: 8 values", operation: "Middle is value 12, which is 60. 80 is larger, so keep 13–16" },
+        {
+          equation: "Range 13–16: 4 values",
+          operation: "Middle is value 14, which is 71. 80 is larger, so keep 15–16",
+        },
+        { equation: "Range 15–16: 2 values", operation: "Middle is value 15, which is 80. Found in 4 checks" },
+      ],
+      check: "16 → 8 → 4 → 2 values. Worst case for 16 values is 5 checks, down to one value.",
+    },
+    { theme: house, size: format.size },
+  )
+  const box = (tree.props as { box: doom.Box }).box
+  const grown = doom.doomFromTree({
+    theme: house,
+    size: format.size,
+    slides: [{ children: [{ ...tree, props: { ...(tree.props as object), box: { ...box, x: 0, y: 0 } } }] }],
+  })
+  const [root] = doom.resolveSlide(grown.doom, grown.slides[0]!, fitMeasure)
+  expect(root!.box.h).toBeLessThanOrEqual(Number(variables["layout.region.body.h"]))
+  expect(doom.layoutProblems(grown.doom, grown.slides, fitMeasure, problemRules)).toEqual([])
 })

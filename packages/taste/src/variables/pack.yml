@@ -3,11 +3,12 @@ enforce_folder_privacy: true
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 24
-max_lines: 520
+max_public_names: 25
+max_lines: 546
 layout: ["*.ts"]
 door:
   index.ts:
+    fit-measure.ts: [fitMeasure]
     needs.ts: [Need, needs]
     package-files.ts: [filesDir, fs, nodePath]
     styles.ts:

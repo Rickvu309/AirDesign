@@ -323,6 +323,7 @@ function measureOnce(widths: FontWidths, probe: MeasureProbe | undefined, layout
         const rawSample =
           item.char.length === 1 && item.char.charCodeAt(0) < 128 ? item.char : item.char.normalize("NFC")
         const measured =
+          (look.figures === "tabular" ? face?.tabular?.[sample] : undefined) ??
           (look.figures === "tabular" && sample.length === 1 && sample >= "0" && sample <= "9"
             ? face?.advances["0"]
             : undefined) ??

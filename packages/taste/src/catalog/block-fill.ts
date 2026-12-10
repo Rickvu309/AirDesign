@@ -3,13 +3,13 @@ import {
   type Resolved,
   type Theme,
   type TreeNode,
-  measureWith,
   resolveSlide,
   slideLayoutProblems,
 } from "@airdesign/doom"
 
 import fills from "../../files/blocks/fill.json" with { type: "json" }
 import { problemRules } from "../problem-rules.js"
+import { fitMeasure } from "../variables/index.js"
 import { laidOut } from "./laid-out.js"
 import { type StyleSize, zoomed } from "./block-zoom.js"
 
@@ -39,7 +39,7 @@ export function fillSortOf(name: string, layout: keyof typeof fills.byLayout): F
   return fills.byLayout[layout] as FillSort
 }
 
-const estimate = measureWith({})
+const fit = fitMeasure
 const propsOf = (node: TreeNode) => (node.props ?? {}) as Settable
 const modeOf = (node: TreeNode) => propsOf(node).layout?.mode ?? "none"
 const across = (mode: string) => mode === "row" || mode === "grid"
@@ -58,9 +58,9 @@ function placed(tree: TreeNode, deck: Deck, room: Room) {
   const props = propsOf(tree)
   const box = { ...props.box!, x: 0, y: 0, ...(room.w === undefined ? {} : { w: room.w }) }
   const { doom, slides } = laidOut("fill", { ...tree, props: { ...props, box } }, deck)
-  const [drawn] = resolveSlide(doom, slides[0]!, estimate)
+  const [drawn] = resolveSlide(doom, slides[0]!, fit)
   const faults = () =>
-    [...new Set(slideLayoutProblems(doom, slides[0]!, [drawn!], estimate, problemRules).map(({ code }) => code))]
+    [...new Set(slideLayoutProblems(doom, slides[0]!, [drawn!], fit, problemRules).map(({ code }) => code))]
       .sort()
       .join(",")
   return { drawn: drawn!, faults }

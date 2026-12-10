@@ -15,3 +15,4 @@ export {
   styles,
 } from "./styles.js"
 export { type Format, baseVariables, formats, variableLayersOf, variablesOf } from "./variables.js"
+export { fitMeasure } from "./fit-measure.js"

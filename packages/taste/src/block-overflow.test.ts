@@ -1,14 +1,24 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { BlockPropertyError, block, blockOf, blocks, formats, problemRules, styles, variablesOf } from "./index.js"
+import {
+  block,
+  blockOf,
+  BlockPropertyError,
+  blocks,
+  fitMeasure,
+  formats,
+  problemRules,
+  styles,
+  variablesOf,
+} from "./index.js"
 import { blockDefinitions } from "./catalog/index.js"
 import { kitFor } from "./parts/index.js"
 
 type Value = unknown
 type Deck = { readonly theme: doom.Theme; readonly size: doom.Props["size"] }
 
-const estimate = doom.measureWith({})
+const fit = fitMeasure
 const hasLetter = (said: string) => /\p{L}/u.test(said)
 
 function strings(value: Value, change: (said: string) => string): Value {
@@ -93,8 +103,8 @@ function placed(name: string, props: Value, deck: Deck): Outcome {
     ...deck,
     slides: [{ name: "Stress", children: [{ ...tree, props: { ...own, box: { ...own.box, ...at, ...room } } }] }],
   })
-  const [drawn] = doom.resolveSlide(fold, slides[0]!, estimate)
-  const problems = doom.layoutProblems(fold, slides, estimate, problemRules).map(({ code, node }) => {
+  const [drawn] = doom.resolveSlide(fold, slides[0]!, fit)
+  const problems = doom.layoutProblems(fold, slides, fit, problemRules).map(({ code, node }) => {
     const named = doom.propOf(fold.nodes.get(node), "name") ?? node
     return `${code} at ${named}`
   })

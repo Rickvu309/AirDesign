@@ -7,6 +7,7 @@ export type FontFace = {
   readonly ascent: number
   readonly descent: number
   readonly advances: Readonly<Record<string, number>>
+  readonly tabular?: Readonly<Record<string, number>>
   readonly trackedKerning?: Readonly<Record<string, number>>
   readonly kerning?: Readonly<Record<string, number>>
 }

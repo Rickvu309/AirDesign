@@ -3,6 +3,7 @@ import {
   BlockPropertyError,
   block,
   blockOf,
+  fitMeasure,
   formats,
   placementRules,
   problemRules,
@@ -26,8 +27,8 @@ export type Schema = NonNullable<ReturnType<typeof blockProving.schemaOf>>
 export type Property = Schema[string]
 export type Room = Partial<Pick<doom.Props["box"], "w" | "h">>
 
-export const estimate = doom.measureWith({})
-export const house = style("consulting")!.theme
+export const fit = fitMeasure
+export const house = style("house")!.theme
 export const decks = formats.map(({ name, size }) => ({ format: name, deck: { theme: house, size } }))
 const faultCodes = new Set(["overlap", "small-text", "overflow", "off-slide"])
 
@@ -113,10 +114,10 @@ function spillOf(fold: doom.Doom, root: doom.Resolved): string | undefined {
 }
 
 export function faultsOf(fold: doom.Doom, slide: doom.NodeId): readonly string[] {
-  const painted = doom.resolveSlide(fold, slide, estimate)
+  const painted = doom.resolveSlide(fold, slide, fit)
   const spill = painted[0] === undefined ? undefined : spillOf(fold, painted[0])
   const found = doom
-    .slideLayoutProblems(fold, slide, painted, estimate, problemRules)
+    .slideLayoutProblems(fold, slide, painted, fit, problemRules)
     .filter(({ code }) => faultCodes.has(code))
     .map(
       (problem) =>
@@ -139,7 +140,7 @@ export function landed(fold: doom.Doom, intent: doom.Intent, author: doom.Author
     mint,
     placement: placementRules,
     starts: startRules,
-    measure: estimate,
+    measure: fit,
   })
   if (doom.isRefusal(compiled)) return short(compiled)
   const once = `prove-${String((edits += 1))}`
@@ -147,7 +148,7 @@ export function landed(fold: doom.Doom, intent: doom.Intent, author: doom.Author
     author: author.kind === "agent" ? { ...author, run: once } : author,
     ...(author.kind === "agent" ? { phase: "start" as const } : {}),
     once,
-    measure: estimate,
+    measure: fit,
     starts: startRules,
     refit: refitBlocks,
     variables: variablesOf,
@@ -164,7 +165,7 @@ export function undone(before: doom.Doom, landing: Landing): doom.Doom | string 
     {
       author,
       once: `prove-${String((edits += 1))}`,
-      measure: estimate,
+      measure: fit,
       owned: new Set([after.rev]),
       variables: variablesOf,
     },

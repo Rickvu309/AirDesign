@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blocks, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
+import { block, blocks, fitMeasure, formats, problemRules, style, styles, variablesOf } from "../../../index.js"
 
 const estimate = doom.measureWith({})
 const least = blocks().find(({ name }) => name === "options-table")!.minimum.w
@@ -170,4 +170,54 @@ describe("the options table", () => {
     expect(tall).toMatchObject({ field: "box" })
     expect(tall.message).toMatch(/Keep the criteria that decide on this slide/)
   })
+})
+
+it("draws a four-option table an agent was refused for, now that its words are measured as House paints them", () => {
+  const { theme } = style("house")!
+  const format = formats[0]!
+  const variables = variablesOf(theme, format.size)
+  const rows = [
+    [
+      "Criterion",
+      "Owner-surrendered puppy",
+      "Owner-surrendered adult dog (excluding puppies)",
+      "Over-the-counter stray",
+    ],
+    [
+      "Risk of transferring an owned animal",
+      "+ No or minimal risk of being reclaimed as a lost dog",
+      "+ No or minimal risk of being reclaimed as a lost dog",
+      "− Turned-in strays are potentially lost or escaped; high risk of being reclaimed as a lost dog",
+    ],
+    [
+      "Potential for adoption",
+      "+ Perceived as easier to adopt; more likely to be accepted by partners",
+      "! Varies widely with health status and age",
+      "− Potentially roaming or feral, with little previous vet care; likely needs significant vet care before adoption",
+    ],
+    [
+      "Overall prioritization",
+      "+ Prioritize healthy and treatable dogs for rapid redirection",
+      "+ Prioritize healthy dogs for rapid redirection",
+      "− Do not prioritize for rapid redirection",
+    ],
+  ]
+  const w = Number(variables["layout.region.body.w"])
+  const tree = block("options-table", { rows, focus: "" }, { theme, size: format.size, room: { w } })
+  const box = (tree.props as { box: doom.Box }).box
+  const at = { x: Number(variables["layout.margin.side"]), y: Number(variables["layout.region.body.y"]) }
+  const grown = doom.doomFromTree({
+    theme,
+    size: format.size,
+    slides: [{ children: [{ ...tree, props: { ...(tree.props as object), box: { ...box, ...at, w } } }] }],
+  })
+  const [root] = doom.resolveSlide(grown.doom, grown.slides[0]!, fitMeasure)
+  expect(root!.box.h).toBeLessThanOrEqual(Number(variables["layout.region.body.h"]))
+  expect(doom.layoutProblems(grown.doom, grown.slides, fitMeasure, problemRules)).toEqual([])
+})
+
+it("draws in a font the served widths do not hold, fitting it by the estimate as before", () => {
+  const house = style("house")!.theme
+  const theme = { ...house, fonts: { heading: "Grotesk Nobody Serves", body: "Grotesk Nobody Serves" } }
+  expect(() => block("options-table", {}, { theme, size: formats[0]!.size })).not.toThrow()
 })
