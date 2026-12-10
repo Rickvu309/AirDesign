@@ -93,6 +93,8 @@ door:
         completedEdit,
         keptByHand,
         keptByMark,
+        blockMark,
+        handOf,
         doomFaces,
         emptyDoom,
         familyOf,
