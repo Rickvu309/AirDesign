@@ -116,6 +116,34 @@ const fresh = insert({ kind: "block", block: "ranked-list", parent: b, rows: ${r
   })
 
   it.each([
+    ["the whole body, as a block saved centred before anchoring", 'h: v["layout.region.body.h"]'],
+    ["a height the agent chose", "h: 400"],
+  ])("given %s, stays where it is drawn through a data change", async (_name, height) => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "house" })')).fields
+    const answer = await by.execute(
+      `const v = variables({})
+const s = insert({ kind: "slide" })
+${titled}const b = insert({ kind: "block", parent: s, ${strip}, box: { x: v["layout.margin.side"], y: v["layout.region.body.y"], w: v["layout.region.body.w"], ${height} } })
+;({ s, b, box: get({ target: b }).box })`,
+      deck,
+    )
+    expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+    const { s, b, box } = answer.fields.result as { s: doom.NodeId; b: doom.NodeId; box: Box }
+    const inkTop = () => {
+      const root = doom.resolveSlide(by.saved(), s, doom.measureWith({})).find((layer) => layer.id === b)!
+      return root.box.y + Math.min(...root.children.map(({ box: { y } }) => y))
+    }
+    const before = inkTop()
+    const changed = await by.execute(
+      `update({ target: "${b}", props: { figures: [{ figure: "19 h", label: "End to end, for one batch" }, { figure: "2,400 L", label: "Liquid per batch" }, { figure: "92%", label: "Yield" }] } })\n;get({ target: "${b}" }).box`,
+      deck,
+    )
+    expect(changed.fields.result).toEqual(box)
+    expect(Math.abs(inkTop() - before)).toBeLessThan(2)
+  })
+
+  it.each([
     ["process-flow", flow, ""],
     ["stat-strip", strip, ""],
     ["pros-and-cons", 'block: "pros-and-cons"', tall],
