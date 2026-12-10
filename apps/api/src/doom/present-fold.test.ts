@@ -133,3 +133,15 @@ it("leaves the deck's own values out, since every layer already holds the value 
   expect(doom.propOf(shown.nodes.get(startIds.title), "radius")).toBe(14)
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"values"')
 })
+
+it("leaves out the marks of fields set by hand, which paint nothing and only an editor reads", () => {
+  const block = doom.nodeId("b:1")
+  const source = landed(deck(), [
+    { node: block, prop: "hand.block" as never, value: true },
+    { node: block, prop: "hand.opacity" as never, value: true },
+  ])
+  const shown = presentFold(source)!
+  expect(doom.propOf(source.nodes.get(block), "hand")).toEqual({ block: true, opacity: true })
+  expect(doom.propOf(shown.nodes.get(block), "hand")).toBeUndefined()
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"hand"')
+})
