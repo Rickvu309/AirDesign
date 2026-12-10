@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto"
 import { expect, type Browser, type Page } from "@playwright/test"
 import { sharedDeckCopy } from "../../apps/web/src/copy/shared-deck-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
+import { orderKeyBetween } from "../../packages/doom/src/index.ts"
 import { openEditor, savedSlides } from "./editor-deck"
 
 const catalog = () => import("../../packages/catalog/src/index.ts")
@@ -88,4 +90,42 @@ test("a signed-out guest gets only a sign-in ask for a private deck, and a view 
   await expect(stage).not.toContainText(sharedDeckCopy.sharedToEdit(named))
   if (named !== null) await expect(stage).toContainText(sharedDeckCopy.sharedBy(named))
   await expect(phone.getByRole("link", { name: sharedDeckCopy.signIn, exact: true })).toBeVisible()
+})
+
+test("a guest of a deck holding a picture that only opens with comments sees its slides without holding the server", async ({
+  page,
+  context,
+  stack,
+  browser,
+  baseURL,
+}) => {
+  const { deckRoutes, doomRoutes, guestRoutes } = await catalog()
+  const owner = await openEditor(page, context, stack)
+  const bytes = new TextEncoder().encode(`${"<!---->".repeat(27)}<rect/>`)
+  const sha256 = createHash("sha256").update(bytes).digest("hex")
+  const signed = (
+    await stack.post(deckRoutes.mediaUpload.path, { deck: owner.deck, bytes: bytes.length, sha256 }, owner.cookie)
+  ).json as { readonly url: string; readonly headers: Record<string, string> }
+  stack.originals.put(signed.url, bytes, signed.headers)
+  const box = { x: 100, y: 100, w: 400, h: 400, rotation: 0, flipH: false, flipV: false }
+  const writes = [
+    { node: "p:1", prop: "type", value: "shape" },
+    { node: "p:1", prop: "parent", value: { id: owner.slide, at: orderKeyBetween(null, null) } },
+    { node: "p:1", prop: "box", value: box },
+    { node: "p:1", prop: "fills", value: [{ kind: "image", asset: sha256, fit: "fill" }] },
+  ]
+  const edit = { once: `comments-${owner.deck}`, author: { kind: "person", id: "tab" }, writes }
+  expect((await stack.post(doomRoutes.edit.path, { deck: owner.deck, edit }, owner.cookie)).json.ok).toBe(true)
+  await linked(stack, owner.deck, owner.cookie, "everyone", "can-view")
+
+  const visitor = await signedOut(browser, stack, baseURL)
+  const picture = visitor.waitForResponse((response) => response.url().includes(guestRoutes.media.path))
+  const before = process.threadCpuUsage()
+  await visitor.goto(`/s/${owner.deck}`)
+  expect((await picture).status()).toBe(404)
+  await expect(visitor.locator("[data-shared-position]")).toHaveText(sharedDeckCopy.counter(1, 1))
+  await page.reload()
+  await expect(page.locator("[data-editor-ready]")).toBeVisible()
+  const spent = process.threadCpuUsage(before)
+  expect((spent.user + spent.system) / 1e6).toBeLessThan(2)
 })
