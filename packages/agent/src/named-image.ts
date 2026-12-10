@@ -4,7 +4,7 @@ import * as doom from "@airdesign/doom"
 import { told, type Answer } from "./answer.js"
 import { imagesPerCall } from "./budget.js"
 
-export type ImageRefusal =
+type ImageRefusal =
   | "address"
   | "private"
   | "unreachable"

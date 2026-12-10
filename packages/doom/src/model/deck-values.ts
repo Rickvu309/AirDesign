@@ -12,9 +12,9 @@ const namePattern = /^[a-z][a-zA-Z0-9]*(\.[a-zA-Z0-9-]{1,40}){1,5}$/
 const writePrefix = "values."
 const themeHeld = /^(color\.palette\.|font\.(heading|body)$|text\.|leading\.|tracking\.|shadow\.)/
 
-export type ValueNameFault = "name" | "theme" | "category"
+type ValueNameFault = "name" | "theme" | "category"
 
-export function valueNameFault(name: string): ValueNameFault | undefined {
+function valueNameFault(name: string): ValueNameFault | undefined {
   if (name.length > valueLimits.name || !namePattern.test(name) || Object.hasOwn(oldVariableNames, name)) return "name"
   if (themeHeld.test(name)) return "theme"
   return categoryOf(name) === undefined ? "category" : undefined
@@ -34,7 +34,7 @@ export const valueWriteKey = (name: string): ValueWriteKey => `${writePrefix}${n
 export const valueCells = (node: NodeId, values: DeckValues): Write[] =>
   Object.entries(values).map(([name, value]) => ({ node, prop: valueWriteKey(name), value }))
 
-export type ValueFault = ValueNameFault | "kind"
+type ValueFault = ValueNameFault | "kind"
 
 export const valueFault = (name: string, value: unknown): ValueFault | undefined =>
   valueNameFault(name) ?? (value === null || fitsVariable(name, value) ? undefined : "kind")

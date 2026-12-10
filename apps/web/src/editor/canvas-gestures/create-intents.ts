@@ -6,7 +6,7 @@ import { placementRules } from "@airdesign/taste"
 export type Drawn = "frame" | "rectangle" | "ellipse" | "line" | "arrow" | `preset:${string}`
 type Size = { readonly w: number; readonly h: number }
 
-export const drawnNames: Readonly<Record<string, string>> = {
+const drawnNames: Readonly<Record<string, string>> = {
   frame: "Frame",
   rectangle: "Rectangle",
   ellipse: "Ellipse",
@@ -94,7 +94,7 @@ export function drawIntent(drawing: Drawing): doom.Intent {
   return { op: "insert", kind: "shape", parent, name, box, shape, fill: quiet }
 }
 
-export function centeredIn(inside: Size, size: Size): { readonly x: number; readonly y: number } {
+function centeredIn(inside: Size, size: Size): { readonly x: number; readonly y: number } {
   return { x: Math.round((inside.w - size.w) / 2), y: Math.round((inside.h - size.h) / 2) }
 }
 

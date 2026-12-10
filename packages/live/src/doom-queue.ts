@@ -21,7 +21,7 @@ export function readGap(fold: doom.Doom, { edit, afterRead }: Queued): string | 
   return afterRead.find((once, index) => fold.onces.get(once) !== base + index + 1)
 }
 
-export type Reworks = (once: string) => boolean
+type Reworks = (once: string) => boolean
 
 const reworksNone: Reworks = () => false
 

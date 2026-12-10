@@ -4,7 +4,7 @@ import { fixedFacts } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { type Box, placed } from "../../../families/services/index.js"
 
-export type Leader = { readonly key: string; readonly from: number; readonly to: number }
+type Leader = { readonly key: string; readonly from: number; readonly to: number }
 type Gutter = { readonly start: number; readonly end: number; readonly margin: number; readonly weight: number }
 
 const across: Point[] = [
@@ -16,7 +16,7 @@ const down: Point[] = [
   [fixedFacts.half, 1],
 ]
 
-export function laneOf(leaders: readonly Leader[], gutter: Gutter): readonly number[] {
+function laneOf(leaders: readonly Leader[], gutter: Gutter): readonly number[] {
   const lower = leaders.filter(({ from, to }) => to > from)
   const upper = leaders.filter(({ from, to }) => to < from)
   const left = gutter.start + gutter.margin

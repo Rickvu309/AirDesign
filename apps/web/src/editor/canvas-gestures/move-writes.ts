@@ -56,7 +56,7 @@ export function moveWrites(
   })
 }
 
-export type MoveInput = {
+type MoveInput = {
   readonly view: doom.Doom
   readonly geometry: SlideGeometry
   readonly ids: readonly doom.NodeId[]

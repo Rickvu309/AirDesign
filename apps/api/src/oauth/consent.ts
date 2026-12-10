@@ -10,13 +10,13 @@ import { ownResource, readUrl } from "../platform/resource.js"
 import { newSecret } from "../platform/secrets.js"
 import type { Track } from "../signals/signals.js"
 
-export const codeLifetime = 600_000
+const codeLifetime = 600_000
 
 type ClientRequest = Extract<ReturnType<typeof readClientRequest>, { ok: true }>
 type ApprovalRequest = Extract<ReturnType<typeof readApprovalRequest>, { ok: true }>
 type Refusal = "client" | "redirect" | "resource"
 
-export type ConsentHost = {
+type ConsentHost = {
   readonly db: Sql
   readonly clients: ClientDocuments
   readonly own: string

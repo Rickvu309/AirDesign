@@ -9,10 +9,10 @@ const events = {
   "message end": { stage: "end", mark: "sent envelope" },
 } as const
 
-export const eventKinds = Object.keys(events) as (keyof typeof events)[]
-export const gatewayKinds = ["exclusive", "parallel"] as const
+const eventKinds = Object.keys(events) as (keyof typeof events)[]
+const gatewayKinds = ["exclusive", "parallel"] as const
 export const processKinds = ["task", ...eventKinds, ...gatewayKinds] as const
-export type ProcessKind = (typeof processKinds)[number]
+type ProcessKind = (typeof processKinds)[number]
 
 export function eventOf(kind: ProcessKind) {
   if (kind === "task" || kind === "exclusive" || kind === "parallel") return undefined

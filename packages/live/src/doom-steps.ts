@@ -48,7 +48,7 @@ export function topStep(
   return at === undefined ? "nothing" : "changed"
 }
 
-export function keepRecentSteps(steps: Step[], since: number): void {
+function keepRecentSteps(steps: Step[], since: number): void {
   const kept = steps.filter((step) => step.made >= since)
   steps.splice(0, steps.length, ...kept)
 }

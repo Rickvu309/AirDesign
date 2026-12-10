@@ -14,7 +14,7 @@ export function ceilingOf(settings: { readonly limits?: AiraLimits } | undefined
   return (settings?.limits ?? hostedLimits).ceiling ?? Number.POSITIVE_INFINITY
 }
 
-export const supportedCountries: ReadonlySet<string> = new Set(
+const supportedCountries: ReadonlySet<string> = new Set(
   (
     "AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CO KM CG CD " +
     "CR CI HR CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID " +

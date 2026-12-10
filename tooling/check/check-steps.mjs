@@ -163,7 +163,7 @@ const rows = [
     preflight: true,
     gate: { order: 1 },
   },
-  { name: "dead-code", kind: "report", command: "pnpm", args: ["dead-code"] },
+  { name: "dead-code", kind: "rule", command: "pnpm", args: ["dead-code", "--check"] },
   { name: "dead-copy", kind: "rule", command: "pnpm", args: ["dead-code", "--copy"] },
   { name: "actionlint", kind: "rule", command: "node", args: ["tooling/ci/actionlint.mjs"], gate: { order: 17 } },
   {

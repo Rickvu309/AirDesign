@@ -68,7 +68,7 @@ export type TextSession = {
   step(kind: "undo" | "redo"): void
 }
 
-export type Caret = { readonly anchor: number; readonly focus: number }
+type Caret = { readonly anchor: number; readonly focus: number }
 
 const idle = 700
 const estimate = doom.measureWith({})

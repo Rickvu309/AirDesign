@@ -1,7 +1,7 @@
 import { escaped } from "../platform/mail.js"
 import { mailDark, mailLight, mailRadius } from "./sign-in-mail-art.js"
 
-export type SignInMailInput = { readonly link: string; readonly code: string; readonly minutes: number }
+type SignInMailInput = { readonly link: string; readonly code: string; readonly minutes: number }
 export type SignInMail = { readonly subject: string; readonly text: string; readonly html: string }
 
 const english = new Intl.PluralRules("en")

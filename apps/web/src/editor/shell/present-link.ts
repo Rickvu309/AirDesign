@@ -27,7 +27,7 @@ async function turned(deck: string, on: boolean): Promise<string | null | undefi
   }
 }
 
-export const presentUrl = (token: string) => `${window.location.origin}${presentPagePath(token)}`
+const presentUrl = (token: string) => `${window.location.origin}${presentPagePath(token)}`
 
 function writeLater(url: Promise<string | undefined>) {
   const clipboard = typeof navigator === "undefined" ? undefined : navigator.clipboard

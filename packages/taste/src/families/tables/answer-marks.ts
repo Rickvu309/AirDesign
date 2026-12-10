@@ -5,7 +5,7 @@ import type { states } from "../../parts/index.js"
 
 export const answers = ["has", "partly", "lacks", "unknown"] as const
 export type Answer = (typeof answers)[number]
-export type AnswerWords = Readonly<Record<Answer, string>>
+type AnswerWords = Readonly<Record<Answer, string>>
 
 const said: Readonly<Record<string, Answer>> = {
   yes: "has",

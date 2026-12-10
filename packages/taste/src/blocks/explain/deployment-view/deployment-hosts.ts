@@ -12,7 +12,7 @@ export type Instance = Item<"name" | "host" | "type" | "technology" | "each", "i
 const environments = /\b(?:production|prod|staging|development|dev|test|testing|uat|qa|sandbox|live)\b/i
 const clusterInternals = /\b(?:pods?|control plane|kubelet|namespaces?|etcd|label selector)\b/i
 
-export const headingOf = ({ name, count }: Pick<Host, "name" | "count">) =>
+const headingOf = ({ name, count }: Pick<Host, "name" | "count">) =>
   count.trim() === "" ? name.trim() : `${name.trim()} ×${count.trim()}`
 
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)

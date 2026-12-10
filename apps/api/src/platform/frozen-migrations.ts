@@ -15,7 +15,7 @@ export function readFrozenMigrations(file: string | URL = defaultFrozenMigration
   return JSON.parse(readFileSync(file, "utf8")) as FrozenMigration[]
 }
 
-export function appendFrozenMigrations(
+function appendFrozenMigrations(
   current: readonly Migration[],
   recorded: readonly FrozenMigration[],
 ): FrozenMigration[] {

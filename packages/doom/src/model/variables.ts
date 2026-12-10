@@ -15,7 +15,7 @@ type Kind =
   | "fraction"
   | "numbers"
 
-export type VariableScope =
+type VariableScope =
   | "fill"
   | "stroke"
   | "text"

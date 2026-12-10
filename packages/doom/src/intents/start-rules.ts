@@ -2,7 +2,7 @@ import type { DeckLook } from "../model/index.js"
 import type { Intent } from "./intent-read.js"
 import type { LayerKind } from "../model/index.js"
 
-export type StartContent = Omit<
+type StartContent = Omit<
   Extract<Intent, { readonly op: "insert"; readonly kind: LayerKind } | { readonly op: "paste" }>,
   "parent"
 >

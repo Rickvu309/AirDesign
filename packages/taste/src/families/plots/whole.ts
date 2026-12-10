@@ -12,7 +12,7 @@ export type Part = {
   readonly to: number
 }
 
-export type Whole = { readonly parts: readonly Part[]; readonly note: string }
+type Whole = { readonly parts: readonly Part[]; readonly note: string }
 
 export function wholeOf(
   block: string,

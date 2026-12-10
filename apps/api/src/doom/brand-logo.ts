@@ -30,7 +30,7 @@ export type LogoFinder = {
   readonly admit?: () => Promise<boolean>
 }
 
-export const coldWait = 1_800
+const coldWait = 1_800
 const shown = 4
 const keptHit = 30 * 24 * 60 * 60 * 1000
 const keptMiss = 24 * 60 * 60 * 1000

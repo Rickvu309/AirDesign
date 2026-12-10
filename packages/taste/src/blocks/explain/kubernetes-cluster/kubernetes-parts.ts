@@ -32,10 +32,10 @@ const kinds: Readonly<Record<string, string>> = {
   cronjob: "k8s/cronjob",
 }
 
-export const controlPlane = "Control plane"
-export const servicesColumn = "Services"
-export const podsOf = (workload: string) => `${workload.trim()} Pods`
-export const namespaceOf = (namespace: string) => `${namespace.trim()} namespace`
+const controlPlane = "Control plane"
+const servicesColumn = "Services"
+const podsOf = (workload: string) => `${workload.trim()} Pods`
+const namespaceOf = (namespace: string) => `${namespace.trim()} namespace`
 const roleIcon = (role: string) => (/\betcd\b/i.test(role) ? "k8s/etcd" : "k8s/control-plane")
 const replicasOf = (count: string) => `${count.trim()} desired ${count.trim() === "1" ? "replica" : "replicas"}`
 

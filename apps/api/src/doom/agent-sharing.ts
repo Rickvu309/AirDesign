@@ -15,7 +15,7 @@ import {
   unshareTemplate,
 } from "./templates.js"
 
-export type SharingDeps = {
+type SharingDeps = {
   readonly db: Sql
   readonly email: string
   readonly people: PeopleOf

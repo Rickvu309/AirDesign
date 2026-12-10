@@ -75,7 +75,7 @@ function addSlide(draft: Draft, { group, after }: InsertSlide): NodeId {
   return slide
 }
 
-export type SlideWhere = { readonly group?: SlideGroup; readonly after?: NodeId | null; readonly before?: NodeId }
+type SlideWhere = { readonly group?: SlideGroup; readonly after?: NodeId | null; readonly before?: NodeId }
 
 function moveGroup(draft: Draft, group: NodeId, { after, before, group: asked }: SlideWhere): void {
   if (asked !== undefined) stop("shape", group, "group", "unknown")

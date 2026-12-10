@@ -2,7 +2,7 @@ import { choice, field, flag, number } from "./intent-fields.js"
 import type { Px } from "./paint.js"
 import { integer, literal, object } from "./read-kit.js"
 
-export type SlideTransition = {
+type SlideTransition = {
   readonly kind: "none" | "fade" | "push" | "smartMove"
   readonly ms: number
 }

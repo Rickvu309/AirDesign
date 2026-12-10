@@ -10,7 +10,7 @@ const gutter = "{space.150}" as const
 
 export type Dated = { readonly at: number; readonly words: string }
 export type Span = { readonly from: number; readonly to: number }
-export type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>
+type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>
 export type Room = { readonly room: Span; readonly align: "left" | "center" | "right" }
 
 export function monthOrQuarter(given: string): Dated | undefined {

@@ -387,7 +387,7 @@ function sameTexts(before: doom.Doom, after: doom.Doom): boolean {
   return true
 }
 
-export type LocaleSource = { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }
+type LocaleSource = { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }
 
 function keepsLocale(value: doom.Doom, { before, writes }: LocaleSource): boolean {
   if (doom.deckNode(before) !== doom.deckNode(value)) return false

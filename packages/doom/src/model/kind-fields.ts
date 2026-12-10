@@ -86,7 +86,7 @@ const listed = {
 }
 
 export type LookField = (typeof listed)[NodeKind][number]
-export const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = listed
+const kindFields: Readonly<Record<NodeKind, readonly LookField[]>> = listed
 
 const heldOnly: ReadonlySet<LookField> = new Set(["insert"])
 

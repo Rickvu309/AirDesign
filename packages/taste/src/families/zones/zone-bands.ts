@@ -215,7 +215,7 @@ const at = (x: number, y: number, w: number, h: number): Place => ({
   absolute: true,
 })
 
-export type BandRect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+type BandRect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 function crossedSides(name: string, zoneSides: ReadonlyMap<string, Gutter>, ancestors: BandAncestors) {
   const around = ancestors.get(name)

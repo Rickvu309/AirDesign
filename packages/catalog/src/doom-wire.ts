@@ -96,7 +96,7 @@ const nodeInput = z.string().transform((raw, ctx) => {
   return z.NEVER
 })
 
-export const readDoomOpen = readInput(
+const readDoomOpen = readInput(
   z.strictObject({
     deck: deckInput,
     trashed: z.literal(true).optional(),
@@ -121,14 +121,14 @@ export const readDoomSince = readInput(
   inputRefusal,
 )
 
-export const readDoomRun = readInput(
+const readDoomRun = readInput(
   z.strictObject({ deck: deckInput, run: z.string().min(1).max(limits.clientName) }),
   inputRefusal,
 )
 
 export const runTimesLimit = 100
 
-export const readDoomRuns = readInput(
+const readDoomRuns = readInput(
   z.strictObject({
     deck: deckInput,
     runs: z.array(z.string().min(1).max(limits.clientName)).max(runTimesLimit).readonly(),

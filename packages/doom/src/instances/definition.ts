@@ -77,7 +77,7 @@ export type RepeatNode = { readonly $repeat: string; readonly key: "."; readonly
 
 export type DefinitionNode = LayerNode | PartNode | RepeatNode
 
-export type Variants = Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>>
+type Variants = Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, unknown>>>>>>
 
 export type Definition = {
   readonly definition: string

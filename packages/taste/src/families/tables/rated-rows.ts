@@ -8,13 +8,13 @@ import { type Column, gridOf, stacked } from "./table-layout.js"
 const gutter = "{space.200}"
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 
-export type RatedRow = {
+type RatedRow = {
   readonly claim: string
   readonly detail: string
   readonly rating: string
   readonly mark?: (typeof states)[number]
 }
-export type Heads = readonly [claim: string, detail: string, rating: string]
+type Heads = readonly [claim: string, detail: string, rating: string]
 
 const padding = (col: number, kind: "head" | "body") =>
   ({ t: kind === "head" ? gutter : "{space.150}", r: gutter, b: "{space.150}", l: col === 0 ? 0 : gutter }) as const

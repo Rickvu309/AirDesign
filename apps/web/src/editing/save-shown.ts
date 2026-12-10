@@ -3,7 +3,7 @@ import { useEffect, useSyncExternalStore } from "react"
 import { productCopy } from "@/copy/product-copy"
 
 export type SaveStatus = "saved" | "saving" | "offline" | "unreached" | "unsaved"
-export type SaveNotice = "storage-failed" | "set-aside" | "set-aside-one" | "set-aside-too-large"
+type SaveNotice = "storage-failed" | "set-aside" | "set-aside-one" | "set-aside-too-large"
 export type Saving = { readonly status: DeckStatus; readonly online: boolean }
 export type SaveShown = { readonly notice: SaveNotice | null; readonly save: SaveStatus }
 

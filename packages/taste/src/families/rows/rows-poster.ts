@@ -1,7 +1,7 @@
 import { choice } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 
-export const rowsSizes = ["auto", "slide", "poster"] as const
+const rowsSizes = ["auto", "slide", "poster"] as const
 export type RowsSize = (typeof rowsSizes)[number]
 export type RowsForm = "slide" | "poster"
 
@@ -10,7 +10,7 @@ export const rowsSize = () => choice(rowsSizes, "auto")
 export const rowsFormOf = (size: RowsSize, fitsSlide: boolean): "poster" | undefined =>
   size === "poster" || (size === "auto" && !fitsSlide) ? "poster" : undefined
 
-export function posterRoom(kit: Kit) {
+function posterRoom(kit: Kit) {
   return { w: kit.number("{sizing.zonePoster.w}"), h: kit.number("{sizing.rowsPoster.h}") }
 }
 

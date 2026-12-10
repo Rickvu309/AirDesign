@@ -18,7 +18,7 @@ export type AssetSource = {
   readonly url: (bytes: Uint8Array, type: string) => string
 }
 
-export const deviceAssets: AssetSource = {
+const deviceAssets: AssetSource = {
   read: readMedia,
   url: (bytes, type) => URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type })),
 }

@@ -7,7 +7,7 @@ export const screenshotType = "image/jpeg"
 
 export type SlideKey = { readonly slide: NodeId; readonly key: string }
 
-export type SlideScreenshot = SlideKey & {
+type SlideScreenshot = SlideKey & {
   readonly type: typeof screenshotType
   readonly data: string
 }

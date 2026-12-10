@@ -6,7 +6,7 @@ export type MarkupElement = {
 
 export type MarkupNode = MarkupElement | { readonly text: string }
 
-export type MarkupBounds = { readonly elements: number; readonly depth: number }
+type MarkupBounds = { readonly elements: number; readonly depth: number }
 
 export type MarkupRefusal = "type" | "size"
 
@@ -186,7 +186,7 @@ export function readMarkup(text: string, bounds: MarkupBounds): MarkupElement | 
   return root !== undefined && open.length === 0 ? root : "type"
 }
 
-export const escaped = (text: string): string =>
+const escaped = (text: string): string =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")
 
 export function writeMarkup(element: MarkupElement): string {

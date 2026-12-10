@@ -33,7 +33,7 @@ export function useKeptPanel(deck: string, shown?: ShownPanel): [ShownPanel, (pa
   ]
 }
 
-export type PanelView = "slides" | "grid"
+type PanelView = "slides" | "grid"
 
 function storedOpen(view: PanelView): string {
   return `airdesign.panel-open.${view}`

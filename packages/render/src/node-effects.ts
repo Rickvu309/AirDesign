@@ -2,9 +2,9 @@ import * as doom from "@airdesign/doom"
 import type { CSSProperties } from "react"
 
 type Effect = doom.ResolvedEffect
-export type Shadow = Extract<Effect, { color: string }>
+type Shadow = Extract<Effect, { color: string }>
 
-export const withOpacity = (hex: string, opacity: number): string => {
+const withOpacity = (hex: string, opacity: number): string => {
   const [r, g, b] = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16))
   return `rgb(${String(r)} ${String(g)} ${String(b)} / ${String(opacity)})`
 }

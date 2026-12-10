@@ -1,4 +1,4 @@
-export type ActionsLayout = {
+type ActionsLayout = {
   readonly rows: number
   readonly icons: number
   readonly columns: number

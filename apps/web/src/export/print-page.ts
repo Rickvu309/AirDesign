@@ -1,4 +1,4 @@
-export type SlideSize = { readonly w: number; readonly h: number }
+type SlideSize = { readonly w: number; readonly h: number }
 
 export const printWidth = 1280
 

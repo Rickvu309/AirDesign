@@ -31,7 +31,7 @@ export function posterSizes(kit: Kit) {
 }
 
 export type PosterSizes = ReturnType<typeof posterSizes>
-export type Step = { readonly says?: string; readonly over: string; readonly words?: string }
+type Step = { readonly says?: string; readonly over: string; readonly words?: string }
 type Refuse = (field: string, note: string) => never
 
 const fixed = { w: "fixed", h: "fixed" } as const

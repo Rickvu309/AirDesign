@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-export type Toggle = "hidden" | "locked" | "mask"
+type Toggle = "hidden" | "locked" | "mask"
 
 export function togglable(view: doom.Doom, ids: readonly doom.NodeId[]): readonly doom.NodeId[] {
   return ids.filter((id) => {

@@ -6,7 +6,7 @@ export type FontFamily = {
   readonly notice: string
 }
 
-export type CatalogFile = { readonly revision: string; readonly families: readonly FontFamily[] }
+type CatalogFile = { readonly revision: string; readonly families: readonly FontFamily[] }
 
 export type FontCatalog = {
   readonly revision: string

@@ -5,7 +5,7 @@ export type ColorRow = { readonly hex: string; readonly color: doom.Color }
 
 type Scope = { readonly slide: doom.NodeId; readonly ids: readonly doom.NodeId[] }
 
-export function nodesInScope(view: doom.Doom, scope: Scope): readonly doom.NodeId[] {
+function nodesInScope(view: doom.Doom, scope: Scope): readonly doom.NodeId[] {
   const roots = scope.ids.length === 0 ? [scope.slide] : scope.ids
   const found: doom.NodeId[] = []
   const seen = new Set<doom.NodeId>()

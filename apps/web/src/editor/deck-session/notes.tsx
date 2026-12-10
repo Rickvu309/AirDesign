@@ -15,7 +15,7 @@ export function notesOf(view: doom.Doom, slide: doom.NodeId): string {
 
 type Draft = { readonly slide: doom.NodeId; readonly text: string }
 
-export function DoomNotes(props: {
+function DoomNotes(props: {
   readonly client: EditorClient
   readonly notes: string
   readonly slide: doom.NodeId

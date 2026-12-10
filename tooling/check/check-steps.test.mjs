@@ -44,7 +44,7 @@ for (const ci of [false, true]) {
   const commands = checkSteps.stagesFor("source", ci).flatMap((stage) => stage.flatMap(stepsOf))
   assert.ok(
     commands.some(
-      ([name, command, args]) => name === "dead-code" && command === "pnpm" && args.join(" ") === "dead-code",
+      ([name, command, args]) => name === "dead-code" && command === "pnpm" && args.join(" ") === "dead-code --check",
     ),
   )
   assert.ok(

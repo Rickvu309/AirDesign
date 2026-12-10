@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react"
 
-export const compactQuery = "(width < 80rem)"
-export const fingerQuery = "(pointer: coarse)"
+const compactQuery = "(width < 80rem)"
+const fingerQuery = "(pointer: coarse)"
 
 function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(

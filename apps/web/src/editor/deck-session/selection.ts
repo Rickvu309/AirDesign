@@ -6,7 +6,7 @@ export type Selection = { readonly ids: readonly doom.NodeId[]; readonly inside:
 
 export const noSelection: Selection = { ids: [], inside: null }
 
-export type Locked = (id: doom.NodeId) => boolean
+type Locked = (id: doom.NodeId) => boolean
 
 function insideOf(chain: readonly Placed[], unit: Placed): doom.NodeId | null {
   const index = chain.indexOf(unit)

@@ -4,7 +4,7 @@ import type { Point, SlideGeometry } from "@/editing/slide-geometry"
 
 export type GridPart = "number" | "live" | "picture"
 
-export type GridRoute = "slide" | "edit" | "canvas"
+type GridRoute = "slide" | "edit" | "canvas"
 
 export function gridRoute(part: GridPart, element: boolean, small: boolean): GridRoute {
   if (part === "number" || small) return "slide"

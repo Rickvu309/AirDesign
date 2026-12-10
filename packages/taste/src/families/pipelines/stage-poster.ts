@@ -30,7 +30,7 @@ export type StagePoster = {
   readonly lanes: ReadonlyMap<string, readonly Channel[]>
 }
 
-export type PosterLook = { readonly outline?: false; readonly focusWeight?: `{${string}}` }
+type PosterLook = { readonly outline?: false; readonly focusWeight?: `{${string}}` }
 
 function lookOf(
   { tone, emphasis }: ReturnType<NonNullable<StageLayoutInput["cardStyle"]>>,

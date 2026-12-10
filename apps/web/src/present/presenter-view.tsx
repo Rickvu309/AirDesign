@@ -7,7 +7,7 @@ import { focusOnOpen } from "@/present/present-focus"
 import { EndOfDeck } from "@/present/present-show"
 import { FittedSlide, StageButton, StageTextButton, type SlidePaint } from "@/present/present-stage"
 
-export type PresenterViewProps = {
+type PresenterViewProps = {
   readonly title: string
   readonly count: number
   readonly at: number

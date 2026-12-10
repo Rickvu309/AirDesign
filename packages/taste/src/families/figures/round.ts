@@ -47,7 +47,7 @@ export const unit = (a: Point): Point => scaled(a, 1 / (Math.hypot(...a) || 1))
 const lerp = (a: Point, b: Point, t: number): Point => add(a, scaled(sub(b, a), t))
 const reflect = (x: Point, m: Point): Point => sub(x, scaled(m, 2 * dot(x, m)))
 
-export const radialOf = (station: Station, angle: number): Point =>
+const radialOf = (station: Station, angle: number): Point =>
   add(scaled(station.u, Math.cos(angle)), scaled(station.v, Math.sin(angle)))
 
 export function pointOf(station: Station, angle: number): Point {
@@ -115,7 +115,7 @@ function polytope(all: readonly Station[]) {
   return { points, planes, bounds }
 }
 
-export function roundOf(
+function roundOf(
   part: RoundPart,
   name: string,
   stations: readonly Station[],

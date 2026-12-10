@@ -1,4 +1,4 @@
-export type Sfnt = { readonly view: DataView; readonly tables: ReadonlyMap<string, number> }
+type Sfnt = { readonly view: DataView; readonly tables: ReadonlyMap<string, number> }
 
 export type FontMetrics = {
   readonly unitsPerEm: number

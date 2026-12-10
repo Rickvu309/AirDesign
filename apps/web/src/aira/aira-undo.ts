@@ -1,7 +1,7 @@
 import type { UndoStays } from "@airdesign/catalog"
 import { type AiraChat, airaStep } from "./aira-loop"
 
-export type RunUndone = (UndoStays & { readonly undone: boolean }) | "refused" | "failed" | "size" | "expired"
+type RunUndone = (UndoStays & { readonly undone: boolean }) | "refused" | "failed" | "size" | "expired"
 export type UndoRun = (deck: string, run: string) => Promise<RunUndone>
 
 export async function undoExchange(chat: AiraChat, exchange: number, undo: UndoRun): Promise<AiraChat | undefined> {

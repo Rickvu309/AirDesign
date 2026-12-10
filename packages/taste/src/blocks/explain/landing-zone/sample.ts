@@ -1,5 +1,5 @@
 export type Group = { readonly name: string; readonly parent?: string }
-export type AccountKind = "shared" | "workload"
+type AccountKind = "shared" | "workload"
 export type Account = {
   readonly name: string
   readonly group: string

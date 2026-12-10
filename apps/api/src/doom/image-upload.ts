@@ -16,7 +16,7 @@ export type UploadLink =
   | { readonly ok: true; readonly url: string; readonly expires: string }
   | { readonly ok: false; readonly refusal: "owner" }
 
-export type Uploaded = { readonly status: number; readonly body: Readonly<Record<string, unknown>> }
+type Uploaded = { readonly status: number; readonly body: Readonly<Record<string, unknown>> }
 
 const mintSql = `
 with expired as (
@@ -53,7 +53,7 @@ const refusedUpload = (status: number, refusal: string, note: string): Uploaded 
 
 const notUsed = (reason: string) => `The file was not stored because ${reason}`
 
-export async function uploadImage(
+async function uploadImage(
   db: Sql,
   token: string | null,
   body: () => Promise<Uint8Array | undefined>,

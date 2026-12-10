@@ -4,7 +4,7 @@ import sharp from "sharp"
 import { expect, it } from "vitest"
 
 import { logoDevLogo } from "./logo-dev.js"
-import { art } from "./logo-color-art.js"
+import { art } from "./testing/logo-color-art.js"
 import type { PinnedNet, Resolved } from "./pinned-net.js"
 
 const recorded = readFileSync(new URL("./logo-dev-deere.json", import.meta.url))

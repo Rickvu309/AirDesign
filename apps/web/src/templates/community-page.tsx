@@ -93,7 +93,7 @@ export function TemplateCard({ template, tab }: { readonly template: ListedTempl
 
 export const templateGrid = "grid grid-cols-4 gap-4 max-xl:grid-cols-3 max-md:grid-cols-1"
 
-export function TemplateGridSkeleton({ className }: { readonly className?: string }) {
+function TemplateGridSkeleton({ className }: { readonly className?: string }) {
   return (
     <div className={cn(templateGrid, className)} data-loading="true" aria-busy="true">
       {[0, 1, 2, 3].map((key) => (
@@ -115,7 +115,7 @@ export function TemplateGridSkeleton({ className }: { readonly className?: strin
   )
 }
 
-export type CommunityPools = Readonly<Partial<Record<CommunityTab, TemplatePage>>>
+type CommunityPools = Readonly<Partial<Record<CommunityTab, TemplatePage>>>
 
 export function CommunityView({
   initialTab = "explore",
@@ -316,12 +316,12 @@ function countOf(page: TemplatePage | undefined): string | undefined {
 
 const communityTabs: readonly CommunityTab[] = ["explore", "shared", "mine"]
 
-export function communityTabAt(search: string): CommunityTab {
+function communityTabAt(search: string): CommunityTab {
   const asked = new URLSearchParams(search).get("tab")
   return communityTabs.find((tab) => tab === asked) ?? "explore"
 }
 
-export function communityTabPath(tab: CommunityTab): string {
+function communityTabPath(tab: CommunityTab): string {
   return tab === "explore" ? templatePaths.community : `${templatePaths.community}?tab=${tab}`
 }
 

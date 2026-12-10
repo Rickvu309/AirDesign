@@ -1,7 +1,7 @@
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef } from "react"
 
-export type PresentFrom = "first" | "current"
+type PresentFrom = "first" | "current"
 
 function field(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false

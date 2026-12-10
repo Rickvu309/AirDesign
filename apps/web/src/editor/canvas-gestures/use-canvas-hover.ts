@@ -5,7 +5,7 @@ import { unitOf } from "../deck-session/index"
 import type { Placed, SlideGeometry } from "@/editing/slide-geometry"
 import type { PointerArgs } from "./use-canvas-pointer"
 
-export type HoverPoint = Pick<ReactPointerEvent, "clientX" | "clientY" | "metaKey" | "ctrlKey">
+type HoverPoint = Pick<ReactPointerEvent, "clientX" | "clientY" | "metaKey" | "ctrlKey">
 
 export function useCanvasHover({
   latest,

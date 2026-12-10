@@ -115,7 +115,7 @@ export function lostEnds(before: Tree, after: Nodes, writes: readonly Write[]): 
 const deadIn = (nodes: Nodes, end: End): end is Extract<End, { node: NodeId }> =>
   "node" in end && !onDeck(nodes, end.node)
 
-export function deadLines(before: Tree, after: Tree, writes: readonly Write[]): readonly NodeId[] {
+function deadLines(before: Tree, after: Tree, writes: readonly Write[]): readonly NodeId[] {
   const drawn = writes.flatMap((write) => (write.prop === "parent" || write.prop === "geometry" ? [write.node] : []))
   const lost = lostEnds(before, after.nodes, writes).map((each) => each.line)
   return [...new Set([...drawn, ...linesBack(before.nodes, after, writes), ...lost])].filter((id) => {

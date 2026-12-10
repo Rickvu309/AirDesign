@@ -3,8 +3,8 @@ import { definePart } from "../define-part.js"
 import { originBox } from "../../tree/index.js"
 
 export const reached = ["done", "planned"] as const
-export const markerShapes = ["dot", "diamond"] as const
-export const markerSizes = ["small", "large"] as const
+const markerShapes = ["dot", "diamond"] as const
+const markerSizes = ["small", "large"] as const
 
 export const milestone = definePart({
   name: "milestone",

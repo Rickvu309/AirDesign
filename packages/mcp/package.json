@@ -20,7 +20,6 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.4.0",
-    "ajv": "8.20.0",
     "oxlint": "^1.90.0",
     "typescript": "catalog:"
   },

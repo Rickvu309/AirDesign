@@ -2,7 +2,7 @@ import { lineArrowheads, type Refusal } from "@airdesign/doom"
 
 type Expectation = NonNullable<Refusal["expect"]>
 
-export const fieldForms = {
+const fieldForms = {
   "node-id": "1 to 16 of a-z or 0-9, a colon, then 1 to 12 digits.",
   "node-id-or-null": "A node id, or null.",
   "theme-color": "A theme colour, lighter or darker by a percent, or #rrggbb.",

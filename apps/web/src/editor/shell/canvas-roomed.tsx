@@ -4,7 +4,7 @@ import { percentOf, scaleOf, type Size, type Zoom } from "../canvas-gestures/ind
 import type { CanvasMeasured, CanvasRoom } from "./use-canvas-room"
 import { useWatchedValue } from "./watched"
 
-export type RoomView = {
+type RoomView = {
   readonly measured: CanvasMeasured
   readonly room: SlideSize
   readonly fit: Size

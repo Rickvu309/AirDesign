@@ -61,7 +61,7 @@ function replacedValues(cells: readonly doom.Replaced[]): readonly doom.Replaced
   return cells.filter(({ node, key, rev }) => key === "parent" || rev !== null || !added.has(node))
 }
 
-export type UndoneTurn = {
+type UndoneTurn = {
   readonly edit: doom.Landed
   readonly replaced: readonly doom.Replaced[]
   readonly inserts: readonly doom.Landed[]

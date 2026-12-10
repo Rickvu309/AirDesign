@@ -5,7 +5,7 @@ import { paintFrames, settle } from "./paint-frames"
 
 export class PictureFontError extends Error {}
 
-export type PaintedPicture = { readonly image: HTMLImageElement; readonly width: number; readonly height: number }
+type PaintedPicture = { readonly image: HTMLImageElement; readonly width: number; readonly height: number }
 
 function blobDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {

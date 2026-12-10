@@ -12,7 +12,7 @@ export type Attachment = {
   readonly source: SourceBlock
 }
 
-export type FileRefusal = "type" | "size" | "budget" | "count" | "no-text" | "unreadable"
+type FileRefusal = "type" | "size" | "budget" | "count" | "no-text" | "unreadable"
 
 export const attachmentFileBytes = 12_000_000
 export const attachmentAccept = ".pdf,.txt,.md,.markdown,.csv,.png,.jpg,.jpeg,.webp"

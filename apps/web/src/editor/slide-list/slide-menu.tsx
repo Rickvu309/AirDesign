@@ -145,7 +145,7 @@ export const SlideMenu = memo(function SlideMenu({
   )
 })
 
-export function SlideMenuRows({
+function SlideMenuRows({
   index,
   count,
   onChoose,
@@ -173,7 +173,7 @@ export function SlideMenuRows({
   ))
 }
 
-export function SlideSkipItem({
+function SlideSkipItem({
   skipped,
   onSkip,
   count = 1,

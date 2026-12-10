@@ -61,7 +61,7 @@ export function peerHeaders(machine: ReadonlySet<string>, address: string | unde
   return machine.has(peer) ? {} : { "x-forwarded-for": peer }
 }
 
-export type SelfHostOptions = { readonly random?: (bytes: number) => string }
+type SelfHostOptions = { readonly random?: (bytes: number) => string }
 
 export function selfHostEnvironment(env: Environment, options: SelfHostOptions = {}): Environment {
   const random = options.random ?? ((bytes: number) => randomBytes(bytes).toString("hex"))

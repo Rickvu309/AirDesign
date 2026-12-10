@@ -6,7 +6,7 @@ import type { Bounds } from "./prisms.js"
 import { exact, fail, listed } from "./scene-read.js"
 import type { Part, Scene, Tone, Triple } from "./scene.js"
 
-export type Motion = "move" | "turn" | "through"
+type Motion = "move" | "turn" | "through"
 export type Way = { readonly axis: 0 | 1 | 2 | "along"; readonly sign: -1 | 0 | 1 }
 export type Arrow = {
   readonly name: string
@@ -17,7 +17,7 @@ export type Arrow = {
   readonly motion: Motion
   readonly way: Way
 }
-export type Host = { readonly bounds: Bounds; readonly route?: readonly Point[] }
+type Host = { readonly bounds: Bounds; readonly route?: readonly Point[] }
 export type ArrowShape = { readonly outline: readonly Flat[]; readonly tips: readonly Flat[]; readonly middle: Flat }
 
 const motions = ["move", "turn", "through"] as const

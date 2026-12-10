@@ -8,14 +8,14 @@ export type Pointer = { readonly name: string; readonly commit: string; readonly
 export type Size = { readonly w: number; readonly h: number }
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type Side = "t" | "b"
-export type Link = {
+type Link = {
   readonly from: string
   readonly to: string
   readonly order: number
   readonly kind: "track" | "fork" | "merge"
   readonly side: Side | null
 }
-export type Spacing = {
+type Spacing = {
   readonly commit: Size
   readonly gap: number
   readonly pitch: number
@@ -26,7 +26,7 @@ export type Spacing = {
   readonly markGap: number
   readonly clearance: number
 }
-export type Measures = {
+type Measures = {
   readonly name: (track: number) => Size
   readonly pointer: (pointer: Pointer) => Size
   readonly mark: (order: number) => Size

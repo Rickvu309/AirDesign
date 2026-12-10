@@ -40,9 +40,9 @@ export function colorXml(hex: string, alpha: number): string {
     : `<a:srgbClr val="${value}"><a:alpha val="${fraction(alpha)}"/></a:srgbClr>`
 }
 
-export const solidXml = (hex: string, alpha: number): string => `<a:solidFill>${colorXml(hex, alpha)}</a:solidFill>`
+const solidXml = (hex: string, alpha: number): string => `<a:solidFill>${colorXml(hex, alpha)}</a:solidFill>`
 
-export function gradientXml(paint: Extract<doom.ResolvedPaint, { kind: "gradient" }>, alpha: number): string {
+function gradientXml(paint: Extract<doom.ResolvedPaint, { kind: "gradient" }>, alpha: number): string {
   const radial = paint.shape === "radial"
   const reach = radial ? Math.SQRT1_2 : 1
   const stops = paint.stops.map((stop) => ({ at: stop.at * reach, color: stop.color }))
@@ -66,7 +66,7 @@ export function paintXml(paint: doom.ResolvedPaint | undefined, alpha: number, p
 
 const dashes = { solid: "solid", dash: "dash", dot: "sysDot" } as const
 
-export type Ends = { readonly head?: string; readonly tail?: string }
+type Ends = { readonly head?: string; readonly tail?: string }
 
 export function strokeXml(
   paint: doom.ResolvedPaint | undefined,

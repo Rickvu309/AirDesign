@@ -33,7 +33,6 @@
     "@airdesign/fonts": "workspace:*"
   },
   "devDependencies": {
-    "@terrazzo/parser": "2.11.0",
     "oxlint": "^1.90.0",
     "typescript": "catalog:"
   }

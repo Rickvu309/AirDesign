@@ -15,7 +15,7 @@ export type PresentDeck = {
   readonly kept?: boolean
 }
 
-export type Clock = { readonly since: number | null; readonly banked: number }
+type Clock = { readonly since: number | null; readonly banked: number }
 
 export type Present = {
   readonly show: Show | null

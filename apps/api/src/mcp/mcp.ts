@@ -5,7 +5,7 @@ import type { DeckHost, Session } from "@airdesign/agent"
 import { createServerHandler, type Origins, serverCard, type ViewHost } from "@airdesign/mcp"
 import { hostHeaderValidation, originValidation, toNodeHandler } from "@modelcontextprotocol/node"
 
-export type McpMount = {
+type McpMount = {
   readonly hosts: readonly string[]
   readonly origins: Origins
   readonly bodyCap: number

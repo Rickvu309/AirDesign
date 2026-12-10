@@ -46,12 +46,12 @@ export type SavedChat = {
 
 export type SaveQueue = { readonly writing: boolean; readonly next: readonly SavedChat[] }
 
-export type SaveEvent = { readonly type: "changed"; readonly chat: SavedChat } | { readonly type: "written" }
+type SaveEvent = { readonly type: "changed"; readonly chat: SavedChat } | { readonly type: "written" }
 
 export const chatsKept = 20
 export const chatBytes = 262_144
 export const leftOut = "Left out to save space on this device."
-export const closedAnswer = "The page closed before this call finished. Read the deck before you rely on it."
+const closedAnswer = "The page closed before this call finished. Read the deck before you rely on it."
 
 const titleLength = 120
 const ends: ReadonlySet<string> = new Set<AiraEnd>([

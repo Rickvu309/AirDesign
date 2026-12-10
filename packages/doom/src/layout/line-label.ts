@@ -7,7 +7,7 @@ import type { Plate, Point, ResolvedText } from "../model/index.js"
 import type { Text, TextStyleName } from "../model/index.js"
 import type { Theme } from "../model/index.js"
 
-export const labelPad = 4
+const labelPad = 4
 export const labelStyle: TextStyleName = "caption"
 
 const lengthOf = (from: Point, to: Point) => Math.hypot(to.x - from.x, to.y - from.y)
@@ -62,7 +62,7 @@ export function spotCrossing(spots: readonly Point[], guide: Channel): Point | u
 
 type Size = { readonly w: number; readonly h: number }
 
-export const plateSize = (words: Size): Size => ({ w: words.w + 2 * labelPad, h: words.h + 2 * labelPad })
+const plateSize = (words: Size): Size => ({ w: words.w + 2 * labelPad, h: words.h + 2 * labelPad })
 
 export function platesOf(
   lines: readonly Node[],

@@ -1,7 +1,7 @@
 import type { LayoutProps } from "../../tree/index.js"
 
 export type Span = { readonly from: number; readonly to: number }
-export type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>
+type Cell = (span: Span) => NonNullable<LayoutProps["cell"]>
 export type Places = { readonly cell: Cell; readonly tick: (edge: number) => NonNullable<LayoutProps["cell"]> }
 
 export function timeColumns(spans: readonly Span[], total: number, ticks: readonly number[] = []) {

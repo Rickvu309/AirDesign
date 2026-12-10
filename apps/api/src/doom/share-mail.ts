@@ -3,7 +3,7 @@ import { hostedInviteMails, type InviteMails } from "../platform/mail-limit.js"
 import type { Tell } from "./deck-share.js"
 import { button, card, edge, ink, page, quiet, white } from "./share-mail-art.js"
 
-export type ShareInvite = {
+type ShareInvite = {
   readonly kind: "deck" | "template"
   readonly by: string
   readonly name: string
@@ -24,7 +24,7 @@ const copy = {
   wordmark: "AirDesign",
 } as const
 
-export function shareMail(to: string, invite: ShareInvite): Mail {
+function shareMail(to: string, invite: ShareInvite): Mail {
   const by = invite.by.trim() === "" ? copy.someone : invite.by
   const subject = copy.subject(by, invite.name)
   const body = invite.kind === "deck" ? copy.deckBody : copy.templateBody

@@ -53,17 +53,17 @@ const copiesTogether = 8
 export type Held = { readonly key: string; readonly sha256: string; readonly bytes: number }
 type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" | "limit" }
 
-export type CloneFrom = {
+type CloneFrom = {
   readonly fold: doom.Doom
   readonly media: (assets: readonly string[]) => Promise<readonly Held[]>
 }
-export type CloneInto = {
+type CloneInto = {
   readonly deck: DeckId
   readonly email: string
   readonly name?: string | undefined
   readonly room?: () => Promise<boolean>
 }
-export type CloneFor =
+type CloneFor =
   | { readonly used: string }
   | {
       readonly made: {

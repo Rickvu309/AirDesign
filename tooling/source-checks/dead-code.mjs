@@ -1,79 +1,23 @@
-import { copyCompilerHost, copyReaders, readersOf, unusedCopy } from "./dead-copy.mjs"
+import { copyCompilerHost, copyReaders, unusedCopy } from "./dead/copy.mjs"
+import { ceiling, keptFile, report } from "./dead/report.mjs"
+import { git, pageScriptsOf, roles, ruleTestsOf, scannedFiles } from "./dead/roles.mjs"
 import { importsOf } from "../gate/related-tests.mjs"
-import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-const code = /\.(ts|tsx|mts|mjs|js)$/
-const scanned = [
-  /^apps\/(web|api|site)\/(src|worker|scripts)\//,
-  /^apps\/web\/vite\.config\.ts$/,
-  /^packages\/[^/]+\/(src|scripts)\//,
-  /^packages\/[^/]+\/[^/]+\.mjs$/,
-  /^tests\//,
-  /^scripts\//,
-  /^vitest\.config\.mts$/,
-  /^\.agents\/skills\//,
-]
-const sourceReadingTests = ["apps/web/src/editor/color-parity.test.ts", "tests/spec-replay.test.ts"]
+const ts = createRequire(import.meta.url)("typescript-api")
 
-const git = (root, args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean)
+const namedFile =
+  /(?<!(?:import\s*\(|from|require\s*\()\s*)["'`](?:[^"'`\s]*\/)?([a-z0-9]+(?:-[a-z0-9]+)+)\.(?:js|ts|tsx|mjs)["'`]/g
 
-export const scannedFiles = (root) =>
-  git(root, ["ls-files", "--cached", "--others", "--exclude-standard"]).filter(
-    (file) =>
-      code.test(file) &&
-      !file.includes("node_modules") &&
-      !file.includes("/dist/") &&
-      scanned.some((pattern) => pattern.test(file)) &&
-      fs.existsSync(path.join(root, file)),
-  )
-
-const ruleTestsOf = (root) => {
-  const tests = new Set(sourceReadingTests)
-  for (const rule of git(root, ["ls-files", "*.rule.md"]))
-    for (const extension of [".test.ts", ".test.tsx"]) {
-      const test = rule.replace(/\.rule\.md$/, extension)
-      if (fs.existsSync(path.join(root, test))) tests.add(test)
-    }
-  return tests
-}
-
-const pageScriptsOf = (root) =>
+const namedStems = (root, files) =>
   new Set(
-    git(root, ["ls-files", "--cached", "--others", "--exclude-standard", "apps/*/*.html"]).flatMap((page) =>
-      [...fs.readFileSync(path.join(root, page), "utf8").matchAll(/<script[^>]*\ssrc="\/([^"]+)"/g)].map(
-        ([, source]) => `${path.dirname(page)}/${source}`,
-      ),
+    files.flatMap((file) =>
+      [...fs.readFileSync(path.join(root, file), "utf8").matchAll(namedFile)].map(([, stem]) => stem),
     ),
   )
-
-export const roles = (ruleTests, pageScripts = new Set()) => {
-  const isTest = (file) =>
-    !file.startsWith("tests/browser/") &&
-    !ruleTests.has(file) &&
-    (/\.(test|spec)\.[a-z]+$/.test(file) || file.includes("/testing/"))
-  const isProduct = (file) =>
-    !isTest(file) &&
-    (file.startsWith("apps/") || file.startsWith("packages/")) &&
-    !/\/scripts\//.test(file) &&
-    !/^packages\/[^/]+\/[^/]+\.mjs$/.test(file)
-  const isRoot = (file) =>
-    !isTest(file) &&
-    (!isProduct(file) ||
-      ruleTests.has(file) ||
-      pageScripts.has(file) ||
-      file.endsWith("-screens.tsx") ||
-      file.startsWith("apps/web/worker/") ||
-      file === "apps/web/vite.config.ts" ||
-      file.startsWith("apps/site/") ||
-      /^apps\/api\/src\/[^/]+\.ts$/.test(file))
-  return { isTest, isProduct, isRoot }
-}
-
-const ts = createRequire(import.meta.url)("typescript-api")
 
 const packagePaths = (root) => {
   const paths = {}
@@ -84,7 +28,7 @@ const packagePaths = (root) => {
       if (!key.startsWith("./") || key.includes("*")) continue
       const target = typeof value === "string" ? value : value?.import
       if (typeof target !== "string" || !target.startsWith("./dist/") || !target.endsWith(".js")) continue
-      const stem = target.slice("./dist/".length, -".js".length)
+      const stem = target.slice("./dist/".length, -".js".length).replace(/^src\//, "")
       const relative = [".ts", ".tsx"]
         .map((extension) => `${folder}/src/${stem}${extension}`)
         .find((file) => fs.existsSync(path.join(root, file)))
@@ -183,15 +127,12 @@ const followAlias = (checker, symbol) => {
   return followed
 }
 
-const loadedPathsOf = (root, file, written, folderLoads) => {
+const loadedPathsOf = (root, file, written, folderLoads, templated) => {
   const folder = path.dirname(path.join(root, file))
-  for (const candidate of [
-    written,
-    written.replace(/\.js$/, ".ts"),
-    written.replace(/\.js$/, ".tsx"),
-    `${written}.ts`,
-    `${written}.tsx`,
-  ]) {
+  const candidates = templated
+    ? [".ts", ".tsx", ".mjs", ".js"].map((extension) => `${written}${extension}`)
+    : [written, written.replace(/\.js$/, ".ts"), written.replace(/\.js$/, ".tsx"), `${written}.ts`, `${written}.tsx`]
+  for (const candidate of candidates) {
     const full = candidate.startsWith("@/")
       ? path.join(root, "apps/web/src", candidate.slice(2))
       : path.resolve(folder, candidate)
@@ -203,9 +144,9 @@ const loadedPathsOf = (root, file, written, folderLoads) => {
 }
 
 const loaded = new Map()
-const loadedPaths = (root, file, written, folderLoads) => {
-  const key = [root, path.dirname(file), written, folderLoads].join("\0")
-  if (!loaded.has(key)) loaded.set(key, loadedPathsOf(root, file, written, folderLoads))
+const loadedPaths = (root, file, written, folderLoads, templated) => {
+  const key = [root, path.dirname(file), written, folderLoads, templated].join("\0")
+  if (!loaded.has(key)) loaded.set(key, loadedPathsOf(root, file, written, folderLoads, templated))
   return loaded.get(key)
 }
 
@@ -239,6 +180,32 @@ const link = ({ checker, root, units, byFile, unitOf }) => {
       if (target && target !== unit && !ts.isImportDeclaration(target.node)) unit.edges.add(target.id)
     }
   }
+  const linkFile = (unit, file, names) => {
+    const list = byFile.get(file) ?? []
+    const wanted = (target) => names === undefined || target.names.some((name) => names.includes(name))
+    for (const target of list)
+      if (isBody(target.node) && target !== unit && (target.declaration ? target.exported && wanted(target) : true))
+        unit.edges.add(target.id)
+    const symbol = list[0] && checker.getSymbolAtLocation(list[0].source)
+    for (const exported of symbol ? checker.getExportsOfModule(symbol) : [])
+      if (names === undefined || names.includes(exported.name)) linkTo(unit, followAlias(checker, exported))
+  }
+  const linkWhole = (unit, symbol, names) => {
+    for (const declaration of symbol?.declarations ?? [])
+      if (ts.isSourceFile(declaration)) linkFile(unit, path.relative(root, declaration.fileName), names)
+  }
+  const importedNames = (call) => {
+    let up = call.parent
+    if (up && ts.isAwaitExpression(up)) up = up.parent
+    if (!up || !ts.isVariableDeclaration(up) || !ts.isObjectBindingPattern(up.name)) return undefined
+    if (up.name.elements.some((element) => element.dotDotDotToken)) return undefined
+    return up.name.elements.map((element) => (element.propertyName ?? element.name).text)
+  }
+  const readsWhole = (node, followed) =>
+    followed?.flags & ts.SymbolFlags.ValueModule &&
+    !(ts.isPropertyAccessExpression(node.parent) && node.parent.expression === node) &&
+    !(ts.isQualifiedName(node.parent) && node.parent.left === node) &&
+    !(ts.isTypeQueryNode(node.parent) && node.parent.exprName === node)
   for (const unit of units) {
     if (ts.isImportDeclaration(unit.node)) continue
     const visit = (node) => {
@@ -249,13 +216,23 @@ const link = ({ checker, root, units, byFile, unitOf }) => {
         const followed = followAlias(checker, symbol)
         linkTo(unit, followed)
         if (symbol !== followed) linkTo(unit, symbol)
+        if (readsWhole(node, followed)) linkWhole(unit, followed)
       }
+      const importsModule =
+        ts.isCallExpression(node) &&
+        (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
+          (ts.isIdentifier(node.expression) && node.expression.text === "require")) &&
+        node.arguments[0] &&
+        ts.isStringLiteralLike(node.arguments[0])
+      const dynamicNames =
+        importsModule && node.expression.kind === ts.SyntaxKind.ImportKeyword ? importedNames(node) : undefined
+      if (importsModule) linkWhole(unit, checker.getSymbolAtLocation(node.arguments[0]), dynamicNames)
       const urlOf = ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "URL"
       const written = (ts.isCallExpression(node) || urlOf) && node.arguments?.[0]
-      if (written && ts.isStringLiteralLike(written) && /^(\.{1,2}\/|@\/)/.test(written.text))
-        for (const file of loadedPaths(root, unit.file, written.text, urlOf))
-          for (const target of byFile.get(file) ?? [])
-            if (isBody(target.node) && (target.exported || !target.declaration)) unit.edges.add(target.id)
+      const templated = urlOf && written && ts.isTemplateExpression(written)
+      const text = templated ? written.head.text : written && ts.isStringLiteralLike(written) ? written.text : undefined
+      if (text !== undefined && /^(\.{1,2}\/|@\/)/.test(text))
+        for (const file of loadedPaths(root, unit.file, text, urlOf, templated)) linkFile(unit, file, dynamicNames)
       ts.forEachChild(node, visit)
     }
     visit(unit.node)
@@ -349,7 +326,22 @@ export const deadCode = (root, files = scannedFiles(root)) => {
     for (const unit of list) {
       if (isRoot(file) && isBody(unit.node)) reach(unit, undefined)
     }
-  for (const unit of distRootsOf({ checker, program, root, files, byFile, unitOf, isScript })) reach(unit, undefined)
+  const rootRead = new Set()
+  for (const unit of distRootsOf({ checker, program, root, files, byFile, unitOf, isScript })) {
+    rootRead.add(unit.id)
+    reach(unit, undefined)
+  }
+  const named = namedStems(
+    root,
+    files.filter((file) => isScript(file) || file === "apps/web/vite.config.ts"),
+  )
+  for (const [file, list] of byFile)
+    if (isProduct(file) && named.has(path.basename(file).replace(/\.[a-z]+$/, "")))
+      for (const unit of list)
+        if (isBody(unit.node)) {
+          rootRead.add(unit.id)
+          reach(unit, undefined)
+        }
   while (queue.length > 0) {
     const unit = queue.pop()
     if (!opened.has(unit.file)) {
@@ -359,6 +351,18 @@ export const deadCode = (root, files = scannedFiles(root)) => {
     for (const edge of unit.edges) reach(units.get(edge), unit.id)
   }
 
+  const coveredNames = new Set(
+    git(root, ["ls-files", "--cached", "--others", "--exclude-standard", "specs/*/covers.json"]).flatMap((file) =>
+      (JSON.parse(fs.readFileSync(path.join(root, file), "utf8")).covers ?? []).flatMap((each) =>
+        (each.names ?? []).map((name) => `${each.file}#${name}`),
+      ),
+    ),
+  )
+  const doorNames = new Set(
+    git(root, ["ls-files", "--cached", "--others", "--exclude-standard", "*pack.yml"]).flatMap(
+      (file) => fs.readFileSync(path.join(root, file), "utf8").match(/[A-Za-z_$][A-Za-z0-9_$]*/g) ?? [],
+    ),
+  )
   const deadFiles = []
   const deadUnits = []
   const testsFor = []
@@ -375,6 +379,7 @@ export const deadCode = (root, files = scannedFiles(root)) => {
       continue
     }
     for (const unit of dead) {
+      if (unit.names.some((name) => coveredNames.has(`${file}#${name}`))) continue
       const line = lineOf(unit, unit.node.getStart(unit.source))
       const entry = { file, names: unit.names, line, lines: lineOf(unit, unit.node.getEnd()) - line + 1, tests: [] }
       deadUnits.push(entry)
@@ -382,12 +387,28 @@ export const deadCode = (root, files = scannedFiles(root)) => {
     }
   }
 
-  const deadList = testsFor.flatMap(([, dead]) => dead)
-  const global = deadList.some((unit) => !ts.isExternalModule(unit.source) || ts.isModuleDeclaration(unit.node))
-  const near = readersOf(importsOf(root, files), new Set(deadList.map((unit) => unit.file)))
-  const testFiles = new Set([...byFile.keys()].filter((file) => isTest(file) && (global || near.has(file))))
-  const testUnits = [...units.values()].filter((unit) => testFiles.has(unit.file))
+  const testUnits = [...units.values()].filter((unit) => isTest(unit.file))
   link({ ...linked, units: testUnits })
+
+  const readers = new Map()
+  for (const unit of units.values()) {
+    if (!isBody(unit.node) && !(ts.isExportDeclaration(unit.node) && isRoot(unit.file) && isProduct(unit.file)))
+      continue
+    for (const edge of unit.edges)
+      if (units.get(edge).file !== unit.file) readers.set(edge, (readers.get(edge) ?? 0) + 1)
+  }
+  const unusedExports = []
+  for (const [file, list] of byFile) {
+    if (!isProduct(file) || isRoot(file) || file.endsWith(".d.ts")) continue
+    for (const unit of list) {
+      if (!unit.exported || !unit.declaration || !reached.has(unit.id) || readers.has(unit.id) || rootRead.has(unit.id))
+        continue
+      if (unit.names.length === 0 || unit.names.includes("default")) continue
+      if (unit.names.some((name) => doorNames.has(name) || coveredNames.has(`${file}#${name}`))) continue
+      const line = lineOf(unit, unit.node.getStart(unit.source))
+      unusedExports.push({ file, names: unit.names, line, lines: lineOf(unit, unit.node.getEnd()) - line + 1 })
+    }
+  }
 
   const testUsers = new Map()
   for (const unit of testUnits)
@@ -406,44 +427,7 @@ export const deadCode = (root, files = scannedFiles(root)) => {
     }
     return chain
   }
-  return { deadFiles, deadUnits, chainTo }
-}
-
-export const areaOf = (file) => file.split("/").slice(0, 2).join("/")
-
-export const summary = ({ deadFiles, deadUnits }) => {
-  const areas = new Map()
-  const areaFor = (file) => {
-    const key = areaOf(file)
-    if (!areas.has(key)) areas.set(key, { files: 0, fileLines: 0, units: 0, unitLines: 0 })
-    return areas.get(key)
-  }
-  for (const each of deadFiles) {
-    areaFor(each.file).files++
-    areaFor(each.file).fileLines += each.lines
-  }
-  for (const each of deadUnits) {
-    areaFor(each.file).units++
-    areaFor(each.file).unitLines += each.lines
-  }
-  return new Map([...areas].sort(([a], [b]) => a.localeCompare(b)))
-}
-
-const covered = (tests) => (tests.length === 0 ? "" : `  (only tests: ${tests.join(", ")})`)
-
-export const report = (dead) => {
-  const lines = ["Dead files:"]
-  for (const each of dead.deadFiles) lines.push(`  ${each.file} (${each.lines} lines)${covered(each.tests)}`)
-  lines.push("Dead declarations:")
-  for (const each of dead.deadUnits)
-    lines.push(
-      `  ${each.file}:${each.line} ${each.names.join(", ") || "statement"} (${each.lines} lines)${covered(each.tests)}`,
-    )
-  lines.push("By area: files (lines), declarations (lines)")
-  for (const [area, counts] of summary(dead))
-    lines.push(`  ${area}: ${counts.files} (${counts.fileLines}), ${counts.units} (${counts.unitLines})`)
-  lines.push(`${dead.deadFiles.length} dead files, ${dead.deadUnits.length} dead declarations`)
-  return lines.join("\n")
+  return { deadFiles, deadUnits, unusedExports, chainTo }
 }
 
 const flagValue = (argv, flag) => {
@@ -461,9 +445,22 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(unread.length === 0 ? 0 : 1)
   }
   const dead = deadCode(root)
+  if (argv.includes("--check")) {
+    const { fresh, stale, unexplained } = ceiling(dead, JSON.parse(fs.readFileSync(path.join(root, keptFile), "utf8")))
+    const faults = [...fresh, ...stale, ...unexplained]
+    for (const fault of faults) console.error(fault)
+    if (faults.length > 0) process.exit(1)
+    console.log(
+      `${dead.deadFiles.length} dead files, ${dead.deadUnits.length} dead declarations and ${dead.unusedExports.length} unused exports, each kept for a reason in ${keptFile}`,
+    )
+    process.exit(0)
+  }
   const json = flagValue(argv, "--json")
   if (json)
-    fs.writeFileSync(json, `${JSON.stringify({ deadFiles: dead.deadFiles, deadUnits: dead.deadUnits }, null, 1)}\n`)
+    fs.writeFileSync(
+      json,
+      `${JSON.stringify({ deadFiles: dead.deadFiles, deadUnits: dead.deadUnits, unusedExports: dead.unusedExports }, null, 1)}\n`,
+    )
   const why = flagValue(argv, "--why")
   if (why) {
     const [file, name] = why.split("#")

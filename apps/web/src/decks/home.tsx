@@ -97,7 +97,7 @@ function previewHeight(section: HomeSection, mobile: boolean) {
   return section === "trash" ? "h-34" : undefined
 }
 
-export type HomeSection = "recents" | "all-decks" | "trash"
+type HomeSection = "recents" | "all-decks" | "trash"
 
 const sectionPaths: Record<HomeSection, string> = { recents: "/", "all-decks": "/all", trash: "/trash" }
 

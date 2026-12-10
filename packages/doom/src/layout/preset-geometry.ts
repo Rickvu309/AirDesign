@@ -190,7 +190,7 @@ const boxSpots: Readonly<Record<Site, Point>> = {
   c: { x: 0.5, y: 0.5 },
 }
 
-export function presetSites(shaped: Shaped | null | undefined, w: number, h: number): readonly Point[] {
+function presetSites(shaped: Shaped | null | undefined, w: number, h: number): readonly Point[] {
   const rule = ruleOf(shaped)
   const value = rule?.sites === undefined ? null : guidesOf(rule, w, h, shaped?.adjust ?? [])
   if (rule?.sites === undefined || value === null) return []
@@ -262,7 +262,7 @@ export function presetHolds(
   return paths.some((path) => (path.fill && inside(path.rings, at)) || (path.stroke && near(path.rings, at, reach)))
 }
 
-export type Rings = readonly (readonly Point[])[]
+type Rings = readonly (readonly Point[])[]
 
 const roundSteps = 32
 

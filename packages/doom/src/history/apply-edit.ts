@@ -319,7 +319,7 @@ function keepLiveEnds(work: Working, doom: Doom, landed: Landed): void {
 }
 
 export { type Counts, countsOf, hasDeck }
-export type Known = {
+type Known = {
   readonly accepting?: boolean
   readonly counts: () => Counts
   readonly deck: () => boolean

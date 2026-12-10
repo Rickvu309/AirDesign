@@ -12,7 +12,7 @@ export const flowTones = ["accent1", "accent2", "accent3", "accent4", "accent5",
 
 export const kinds = ["step", "decision", "start", "end"] as const
 
-export const outlines = ["solid", "dashed"] as const
+const outlines = ["solid", "dashed"] as const
 
 export const lightNode = { color: "accent1", opacity: "{part.node.done}", weight: "{part.node.weight}" } as const
 

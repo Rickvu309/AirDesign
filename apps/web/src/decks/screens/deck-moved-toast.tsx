@@ -33,7 +33,7 @@ export function MovedToast({
   )
 }
 
-export const stillMovedToastOptions = {
+const stillMovedToastOptions = {
   unstyled: true,
   className: "!animate-none",
   style: { left: 0, width: pageToastWidth, opacity: 1, transform: "translateY(0)", transition: "none" },

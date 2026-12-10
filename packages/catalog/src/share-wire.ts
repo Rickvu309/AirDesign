@@ -10,7 +10,7 @@ import { type DeckId, deckInput, deckPattern, emailInput, inputRefusal, readInpu
 export const deckRoles = ["can-view", "can-edit"] as const
 export const linkAccesses = ["restricted", "everyone"] as const
 export const templateVisibilities = ["restricted", "everyone", "community"] as const
-export const inviteMails = ["sent", "held"] as const
+const inviteMails = ["sent", "held"] as const
 export const templateScopes = ["mine", "shared", "community"] as const
 export const templateLimits = { name: 100, description: 500, tags: 8, tag: 24, page: 60, people: 100 } as const
 

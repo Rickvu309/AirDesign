@@ -24,7 +24,7 @@ export type IntentEdit = {
   readonly problems: readonly ThemeProblem[]
   readonly droppedEdits: readonly NodeId[]
 }
-export type EditBy = {
+type EditBy = {
   readonly author: Author
   readonly once: string
   readonly mint: () => NodeId
@@ -202,7 +202,7 @@ export type IntentWrites = {
   readonly after: Doom
   readonly droppedEdits: readonly NodeId[]
 }
-export type WritesBy = Pick<EditBy, "mint" | "placement" | "starts" | "boxes" | "pictures" | "measure">
+type WritesBy = Pick<EditBy, "mint" | "placement" | "starts" | "boxes" | "pictures" | "measure">
 
 const compiler: Author = { kind: "person", id: "intent" }
 
@@ -230,7 +230,7 @@ export function intentWrites(doom: Doom, intents: readonly Intent[], by: WritesB
   return { writes, after, droppedEdits: droppedEditsOf(writes) }
 }
 
-export function* intentSteps(
+function* intentSteps(
   doom: Doom,
   intents: readonly Intent[],
   by: EditBy,

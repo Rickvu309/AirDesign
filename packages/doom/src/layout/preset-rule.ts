@@ -20,7 +20,7 @@ const printed = (number: number) => String(Math.round(number * 1_000_000) / 1_00
 
 type Spot = { readonly x: number; readonly y: number }
 
-export type Traced = { readonly d: string; readonly rings: readonly (readonly Spot[])[] }
+type Traced = { readonly d: string; readonly rings: readonly (readonly Spot[])[] }
 
 const curveSteps = 8
 

@@ -9,7 +9,7 @@ export type Answer = {
   readonly screenshots: readonly string[]
 }
 
-export const refusalWords = {
+const refusalWords = {
   field:
     "A field is missing, unknown or the wrong form. Send only the fields the input schema lists, each in its described form.",
   deck: "This session can reach no deck with this id. airdesign_get_app_state lists the decks you own.",
@@ -32,7 +32,7 @@ export const refusalWords = {
     "A frame you set to layout none holds words AirDesign could not measure, so its layers could not stay where they are painted, and nothing landed. If the answer names characters, set those layers in a font AirDesign serves that covers them; otherwise send the call again.",
 } as const satisfies Partial<Record<EditRefusal, string>>
 
-export type Refused = keyof typeof refusalWords
+type Refused = keyof typeof refusalWords
 
 const doomCodes = {
   shape: "field",

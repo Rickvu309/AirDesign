@@ -8,7 +8,7 @@ import { stagePoster } from "./stage-poster.js"
 import type { Refuse, ZonePart } from "../zones/index.js"
 import type { ZoneLink } from "../zones/index.js"
 
-export const stageSizes = ["auto", "slide", "poster"] as const
+const stageSizes = ["auto", "slide", "poster"] as const
 export const stageSize = choice(stageSizes, "auto")
 
 type Limits = { readonly stages: number; readonly across: number; readonly elements: number; readonly links: number }

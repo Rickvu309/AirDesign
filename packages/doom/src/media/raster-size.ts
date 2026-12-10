@@ -2,7 +2,7 @@ import { limits } from "../model/index.js"
 
 export type PixelSize = { readonly width: number; readonly height: number }
 
-export type RasterType = "image/png" | "image/jpeg" | "image/gif" | "image/webp"
+type RasterType = "image/png" | "image/jpeg" | "image/gif" | "image/webp"
 
 const signatures: readonly (readonly [RasterType, readonly number[]])[] = [
   ["image/png", [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]],

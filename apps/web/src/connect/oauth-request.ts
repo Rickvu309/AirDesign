@@ -1,5 +1,5 @@
-export type OAuthError = "unsupported_response_type" | "invalid_request" | "access_denied"
-export type OAuthRequestError = Exclude<OAuthError, "access_denied">
+type OAuthError = "unsupported_response_type" | "invalid_request" | "access_denied"
+type OAuthRequestError = Exclude<OAuthError, "access_denied">
 
 export function authorizationError(parameters: URLSearchParams): OAuthRequestError | null {
   if (parameters.get("response_type") !== "code") return "unsupported_response_type"

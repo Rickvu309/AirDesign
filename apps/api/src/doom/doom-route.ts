@@ -132,7 +132,7 @@ async function keptScreenshots(
   return { ok: true, deck: parsed.deck, missing: options.screenshots.wantedAmong(shelf, missing) }
 }
 
-export const viewHold = 25_000
+const viewHold = 25_000
 
 const personAuthored = (edit: Readonly<Record<string, unknown>>) => {
   const author: unknown = edit.author

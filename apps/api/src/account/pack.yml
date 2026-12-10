@@ -25,5 +25,5 @@ owns_tables:
   - session.code
   - session.sent
   - session.caller_log
-max_public_names: 50
+max_public_names: 42
 max_lines: 1290

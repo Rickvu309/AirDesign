@@ -26,7 +26,7 @@ type Exports = {
 
 export type Axes = readonly (readonly [string, number])[]
 
-export type Subset = {
+type Subset = {
   readonly bytes: Uint8Array
   readonly metrics: FontMetrics
   readonly glyphs: ReadonlyMap<number, number>

@@ -12,7 +12,7 @@ export type Backing = {
   readonly alpha: number
 }
 
-export type InkLine = { readonly ink: Rect; readonly runs: readonly ResolvedRun[] }
+type InkLine = { readonly ink: Rect; readonly runs: readonly ResolvedRun[] }
 
 const white: Rgb = [255, 255, 255]
 const edge = 3

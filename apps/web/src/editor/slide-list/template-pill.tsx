@@ -6,7 +6,7 @@ import { cn } from "@/lib/class-names"
 
 export type PillLine = "head" | "island"
 
-export type PillFit = "full" | "word" | "none"
+type PillFit = "full" | "word" | "none"
 
 const pillGap = 12
 

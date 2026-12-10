@@ -5,8 +5,8 @@ import { tones } from "../node-words.js"
 import { textLayer } from "../text-layer.js"
 import { originBox } from "../../tree/index.js"
 
-export const tails = ["notched", "flat"] as const
-export const chevronHeights = ["regular", "short"] as const
+const tails = ["notched", "flat"] as const
+const chevronHeights = ["regular", "short"] as const
 
 export const chevron = definePart({
   name: "chevron",

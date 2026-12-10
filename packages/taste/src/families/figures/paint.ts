@@ -17,7 +17,7 @@ import { arrowShape, hostOf } from "./arrows.js"
 
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 type Color = { readonly var: "text" | "text2" | "accent1" | "background"; readonly tint?: number }
-export type Alias = `{${string}}`
+type Alias = `{${string}}`
 export type Look = { readonly fills: readonly Fill[]; readonly strokes: readonly Fill[]; readonly weight: Alias }
 type Drawn = {
   readonly name: string
@@ -28,7 +28,7 @@ type Drawn = {
   readonly clear?: true
   readonly anchor?: Flat
 }
-export type FigureRoom = {
+type FigureRoom = {
   readonly w: number
   readonly h: number
   readonly pad: number

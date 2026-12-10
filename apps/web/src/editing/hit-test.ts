@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { type Silhouette } from "@airdesign/render"
 import { apply, invert, type Placed, type Point } from "./slide-geometry"
 
-export type Skip = (id: doom.NodeId) => boolean
+type Skip = (id: doom.NodeId) => boolean
 
 function paints(node: doom.Resolved): boolean {
   if (node.fills.length > 0 || node.strokes.length > 0) return true

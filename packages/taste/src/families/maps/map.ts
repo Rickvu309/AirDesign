@@ -6,7 +6,7 @@ import type { RampFill } from "../../tree/index.js"
 import { chartHeader } from "../charts/index.js"
 
 export const geography = ["uk", "countries"] as const
-export type Geography = (typeof geography)[number]
+type Geography = (typeof geography)[number]
 
 const outlines = {
   uk: new Map(ukRegions.map((region) => [region.code, region])),

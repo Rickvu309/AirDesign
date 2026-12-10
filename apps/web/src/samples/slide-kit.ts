@@ -58,7 +58,7 @@ type Look = {
   readonly lineHeight?: number
 }
 
-export function textOf(parts: string | readonly Part[], look: Look = {}): doom.Text {
+function textOf(parts: string | readonly Part[], look: Look = {}): doom.Text {
   const list: readonly Part[] = typeof parts === "string" ? [{ text: parts }] : parts
   const chars = list.map((part) => part.text).join("")
   let end = 0

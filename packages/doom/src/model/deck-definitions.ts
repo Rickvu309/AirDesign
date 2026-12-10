@@ -63,7 +63,7 @@ function jsonSize(raw: unknown, depth: number, size: number, strict: boolean): n
   return size
 }
 
-export function entryBytes(value: JsonObject): number {
+function entryBytes(value: JsonObject): number {
   const known = sizes.get(value)
   if (known !== undefined) return known
   const size = jsonSize(value, 0, 0, true)

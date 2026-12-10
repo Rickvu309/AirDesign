@@ -131,7 +131,7 @@ export async function anyAccount(db: Sql): Promise<boolean> {
   return rows[0]?.any === true
 }
 
-export type MailAsk = {
+type MailAsk = {
   readonly email: string
   readonly browser: string
   readonly source: string | undefined

@@ -12,7 +12,7 @@ export const DottedBorder = createLucideIcon("DottedBorder", [
   ["rect", { ...borderOutline, strokeDasharray: "0 2.75" }],
 ])
 
-export const PatternFill = createLucideIcon("PatternFill", [
+const PatternFill = createLucideIcon("PatternFill", [
   ["rect", { x: 4, y: 3, width: 16, height: 18, rx: 1, key: "edge" }],
   [
     "path",
@@ -25,12 +25,12 @@ export const PatternFill = createLucideIcon("PatternFill", [
   ],
 ])
 
-export const SolidFill = createLucideIcon("SolidFill", [
+const SolidFill = createLucideIcon("SolidFill", [
   ["rect", { x: 3, y: 3, width: 18, height: 18, rx: 2, key: "edge" }],
   ["rect", { x: 6, y: 6, width: 12, height: 12, rx: 0.5, fill: "currentColor", fillOpacity: 0.35, key: "fill" }],
 ])
 
-export const GradientFill = createLucideIcon("GradientFill", [
+const GradientFill = createLucideIcon("GradientFill", [
   ["rect", { x: 3, y: 3, width: 18, height: 18, rx: 2, key: "edge" }],
   ...[0, 1, 2, 3].flatMap((row) =>
     [0, 1, 2, 3]
@@ -79,9 +79,9 @@ export const AlignBottomEdge = createLucideIcon("AlignBottomEdge", [
   ["path", { d: "M8 4v12M16 10v6", strokeWidth: 3, key: "bars" }],
 ])
 
-export const NoneFill = createLucideIcon("NoneFill", [["path", { d: "M3 12h18", key: "none" }]])
+const NoneFill = createLucideIcon("NoneFill", [["path", { d: "M3 12h18", key: "none" }]])
 
-export const ImageFill = createLucideIcon("ImageFill", [
+const ImageFill = createLucideIcon("ImageFill", [
   ["rect", { x: 3, y: 3, width: 18, height: 18, rx: 2, key: "edge" }],
   ["circle", { cx: 17, cy: 7, r: 1.5, key: "sun" }],
   ["path", { d: "M5 16l5-5 6 6", key: "mountain" }],

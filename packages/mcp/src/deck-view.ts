@@ -8,7 +8,7 @@ export type ViewHost = {
   readonly media: (body: unknown) => Promise<unknown>
 }
 
-export const deckViewUri = "ui://airdesign/deck-v2.html"
+const deckViewUri = "ui://airdesign/deck-v2.html"
 
 const previousDeckViewUri = "ui://airdesign/deck.html"
 

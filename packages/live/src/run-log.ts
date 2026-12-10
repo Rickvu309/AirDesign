@@ -5,7 +5,7 @@ import { offline } from "./doom-reach.js"
 import { writtenNodes } from "./open-ask.js"
 import type { WatchedRun } from "./watched-runs.js"
 
-export async function runInLog(
+async function runInLog(
   remote: DoomRemote,
   deck: DeckId,
   viewOf: () => doom.Doom,

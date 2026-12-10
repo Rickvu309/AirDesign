@@ -32,7 +32,7 @@ const spareIn = (fold: doom.Doom) => (node: doom.NodeId, box: { x: number; y: nu
 }
 
 export type Layout = "measured" | "untouched" | "fault" | Unmeasured
-export type Heavy = {
+type Heavy = {
   readonly slide: doom.NodeId
   readonly texts?: number
   readonly chars?: number

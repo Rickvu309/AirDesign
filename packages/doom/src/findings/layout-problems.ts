@@ -337,7 +337,7 @@ function judgeEdges(slide: Slide, top: Placed): void {
   slide.found.push({ code: "off-slide", node: top.node.id as NodeId, past, whole })
 }
 
-export type LayoutCheck = { readonly limit?: number; readonly everyPair?: boolean; readonly fits?: boolean }
+type LayoutCheck = { readonly limit?: number; readonly everyPair?: boolean; readonly fits?: boolean }
 export type LayoutChecked = { readonly problems: readonly LayoutProblem[] | "stopped"; readonly work: number }
 
 export function slideLayoutChecked(

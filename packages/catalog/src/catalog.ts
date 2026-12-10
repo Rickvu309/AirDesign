@@ -17,7 +17,7 @@ type OpDetails = {
   readonly openWorld?: true
 }
 
-export type OpRow = OpDetails & {
+type OpRow = OpDetails & {
   readonly title: string
   readonly description: string
   readonly read: WireReader
