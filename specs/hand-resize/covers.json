@@ -4,8 +4,8 @@
     {
       "file": "packages/taste/src/refit-blocks.ts",
       "names": ["refitBlocks"],
-      "digest": "72d03795a71d",
-      "blob": "5f957c9e75f071fbad34056fea986255e956773d"
+      "digest": "76b6e139e69f",
+      "blob": "9cd05523a6f859a08a92a8b8cf7a9b9f2b406fa2"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
@@ -17,7 +17,7 @@
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["handWrites"],
       "digest": "391c4e304188",
-      "blob": "75d2af084151ab009564726804b73448ad4c887e"
+      "blob": "b89274162a10f55036f1ca3e1d558489f1ccac30"
     }
   ]
 }
