@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: mutation-score-${{ github.sha }}
@@ -38,6 +39,7 @@ jobs:
       - name: Hold each changed core file's mutation score at its record
         env:
           BEFORE: ${{ github.event.before }}
+          MUTATION_SCORE_REPORT: ${{ runner.temp }}/mutation-score.md
         run: |
           base="$BEFORE"
           if ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=HEAD^1; fi
@@ -48,3 +50,13 @@ jobs:
           elif [ "$code" -ne 0 ]; then
             exit "$code"
           fi
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RED_TITLE: mutation score fell
+          REPORT: ${{ runner.temp }}/mutation-score.md
+        run: |
+          RED_BODY="$(cat "$REPORT" 2>/dev/null || echo "mutation-score failed before it judged a record.")
+          $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          export RED_BODY
+          bash tooling/red-main/red-main.sh
