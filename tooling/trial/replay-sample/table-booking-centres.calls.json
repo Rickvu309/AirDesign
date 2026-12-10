@@ -111,209 +111,209 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\nconst keys = Object.keys(v).filter(k => k.startsWith(\"layout\") || k.startsWith(\"gap\") || k.startsWith(\"space\") || k.startsWith(\"text.\") || k.startsWith(\"sizing\"));\nconst out = {};\nkeys.forEach(k => out[k] = v[k]);\nJSON.stringify({keys: keys, out: out, colors: v.colors}).slice(0, 15000);",
         "summary": "Read house layout variables"
       },
       "ok": true,
       "rev": 1,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\nconst pick = [\"layout.margin.side\",\"layout.region.title.y\",\"layout.region.body.y\",\"layout.region.body.h\",\"layout.region.body.w\",\"layout.region.source.y\",\"gap.related\",\"gap.group\",\"gap.section\",\"space.100\",\"space.200\",\"space.150\",\"layout.quality.minContrast\",\"text.title\",\"text.body\",\"text.caption\",\"text.label\",\"text.body2\",\"text.heading\"];\nconst o = {}; pick.forEach(k => o[k] = v[k]);\nJSON.stringify(o);",
         "summary": "Read specific layout values"
       },
       "ok": true,
       "rev": 1,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "script": "const s = insert({ kind: \"slide\", after: \"s:3\" });\nconst X0 = 120, W = 1680;\nconst cols = { name: [120, 380], rank: [500, 190], gB: [690, 170], gP: [860, 150], s24: [1010, 150], s29: [1160, 150], cagr: [1310, 150], reg: [1460, 340] };\nconst rowY = (i) => 348 + i * 44;\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Hong Kong has the largest absolute growth as a booking center, while Singapore and the UAE have the highest percentage growth\", box: { x: X0, y: 80, w: W, h: 130 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Cross-border booking centers, ranked by 2024 size\", box: { x: X0, y: 232, w: 1000, h: 30 } });\n// legend\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"accent1+85\", box: { x: 1270, y: 236, w: 24, h: 20 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Growth market\", box: { x: 1302, y: 232, w: 170, h: 30 } });\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"background2\", box: { x: 1490, y: 236, w: 24, h: 20 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Mature market\", box: { x: 1522, y: 232, w: 180, h: 30 } });\n// header\nconst heads = [\n  [\"name\", \"Booking center\", \"left\"],\n  [\"rank\", \"Rank 2019 → 2024 → 2029\", \"center\"],\n  [\"gB\", \"Growth 2023–24, $B\", \"left\"],\n  [\"gP\", \"Growth 2023–24, %\", \"left\"],\n  [\"s24\", \"Size 2024, $T\", \"left\"],\n  [\"s29\", \"Size 2029, $T\", \"left\"],\n  [\"cagr\", \"CAGR 2024–29, %\", \"left\"],\n  [\"reg\", \"Top source region, 2024\", \"left\"]\n];\nheads.forEach(([k, t, al]) => {\n  const [x, w] = cols[k];\n  insert({ parent: s, kind: \"text\", textStyle: \"label\", color: \"text2\", text: t, alignV: \"bottom\", align: al, box: { x: x + 12, y: 280, w: w - 24, h: 60 } });\n});\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"text\", box: { x: X0, y: 344, w: W, h: 2 } });\n// rows\nconst rows = [\n  [\"Switzerland\", \"m\", \"– → 1 → 2\", \"154\", \"6.0\", \"2.7\", \"3.4\", \"4.6\", \"Western Europe\"],\n  [\"Hong Kong\", \"g\", \"– → 2 → 1\", \"231\", \"9.6\", \"2.7\", \"3.6\", \"6.3\", \"Asia-Pacific excluding Japan\"],\n  [\"Singapore\", \"g\", \"– → 3 → 3\", \"204\", \"11.9\", \"1.9\", \"2.8\", \"7.6\", \"Asia-Pacific excluding Japan\"],\n  [\"US\", \"m\", \"– → 4 → 4\", \"144\", \"10.9\", \"1.5\", \"1.8\", \"4.2\", \"Latin America\"],\n  [\"UK mainland\", \"m\", \"– → 5 → 5\", \"73\", \"8.1\", \"1.0\", \"1.1\", \"3.2\", \"Western Europe\"],\n  [\"Channel Islands and Isle of Man\", \"m\", \"– → 6 → 7\", \"52\", \"7.8\", \"0.7\", \"0.8\", \"2.5\", \"Western Europe\"],\n  [\"United Arab Emirates\", \"g\", \"– → 7 → 6\", \"65\", \"11.1\", \"0.7\", \"0.9\", \"6.6\", \"Middle East and Africa\"],\n  [\"Luxembourg\", \"m\", \"– → 8 → 8\", \"44\", \"8.1\", \"0.6\", \"0.7\", \"3.3\", \"Western Europe\"],\n  [\"Cayman Islands\", \"m\", \"– → 9 → 9=\", \"37\", \"8.3\", \"0.5\", \"0.5\", \"2.4\", \"North America\"],\n  [\"Bahamas\", \"m\", \"– → 10 → 9=\", \"34\", \"8.7\", \"0.4\", \"0.5\", \"2.8\", \"North America\"],\n  [\"Others\", \"o\", \"–\", \"119\", \"6.9\", \"1.8\", \"2.3\", \"4.2\", \"–\"]\n];\nrows.forEach((r, i) => {\n  const y = rowY(i);\n  const fill = r[1] === \"g\" ? \"accent1+85\" : (r[1] === \"m\" ? \"background2\" : null);\n  if (fill) insert({ parent: s, kind: \"shape\", shape: \"rect\", fill, box: { x: X0, y, w: W, h: 44 } });\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text\", text: r[0], alignV: \"center\", box: { x: cols.name[0] + 12, y, w: cols.name[1] - 24, h: 44 } });\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text\", text: r[2], alignV: \"center\", align: \"center\", box: { x: cols.rank[0] + 4, y, w: cols.rank[1] - 8, h: 44 } });\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: r[8], alignV: \"center\", box: { x: cols.reg[0] + 12, y, w: cols.reg[1] - 24, h: 44 } });\n});\n// total\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"text\", box: { x: X0, y: 836, w: W, h: 2 } });\nconst ty = 840;\ninsert({ parent: s, kind: \"text\", textStyle: \"label\", color: \"text\", text: \"Total\", alignV: \"center\", box: { x: cols.name[0] + 12, y: ty, w: cols.name[1] - 24, h: 44 } });\n// remove cover slide\nremove({ target: \"s:3\" });\ns",
         "summary": "Create content slide: title, legend, header, row labels, tints"
       },
       "ok": true,
       "rev": 2,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const g = get({ target: \"m1e53xieu1li:1\" });\ng.nodes.slice(0, 30).map(n => `${n.id} ${n.kind} ${n.box.x},${n.box.y} ${n.box.w}x${n.box.h} ${n.text ? n.text.slice(0,30) : \"\"}`).join(\"\\n\");",
         "summary": "Inspect new slide layers"
       },
       "ok": true,
       "rev": 2,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const old = \"m1e53xieu1li:1\";\nconst s = insert({ kind: \"slide\", after: old });\nconst X0 = 120, W = 1680;\nconst C = { name: [120, 380], rank: [500, 200], gB: [700, 160], gP: [860, 150], s24: [1010, 140], s29: [1150, 140], cagr: [1290, 140], reg: [1430, 370] };\nconst HDR_BOTTOM = 342, RULE1 = 346, ROW0 = 350, RH = 44;\nconst rowY = (i) => ROW0 + i * RH;\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Hong Kong has the largest absolute growth as a booking center, while Singapore and the UAE have the highest percentage growth\", box: { x: X0, y: 80, w: W, h: 130 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Cross-border booking centers, ranked by 2024 size\", box: { x: X0, y: 222, w: 1000, h: 31 } });\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"accent1+85\", box: { x: 1270, y: 227, w: 24, h: 20 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Growth market\", box: { x: 1302, y: 222, w: 170, h: 31 } });\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"background2\", box: { x: 1490, y: 227, w: 24, h: 20 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Mature market\", box: { x: 1522, y: 222, w: 180, h: 31 } });\n// header, bottom-aligned to the rule\nconst heads = [\n  [\"name\", \"Booking center\", \"left\"],\n  [\"rank\", \"Rank 2019 → 2024 → 2029\", \"center\"],\n  [\"gB\", \"Growth 2023–24, $B\", \"left\"],\n  [\"gP\", \"Growth 2023–24, %\", \"left\"],\n  [\"s24\", \"Size 2024, $T\", \"left\"],\n  [\"s29\", \"Size 2029, $T\", \"left\"],\n  [\"cagr\", \"CAGR 2024–29, %\", \"left\"],\n  [\"reg\", \"Top source region, 2024\", \"left\"]\n];\nheads.forEach(([k, t, al]) => {\n  const [x, w] = C[k];\n  const id = insert({ parent: s, kind: \"text\", textStyle: \"label\", color: \"text2\", text: t, align: al, box: { x: x + 12, y: 256, w: w - 24, h: 86 } });\n  const h = get({ target: id }).box.h;\n  update({ target: id, box: { y: HDR_BOTTOM - h } });\n});\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"text\", box: { x: X0, y: RULE1, w: W, h: 2 } });\nconst rows = [\n  [\"Switzerland\", \"m\", \"– → 1 → 2\", \"Western Europe\"],\n  [\"Hong Kong\", \"g\", \"– → 2 → 1\", \"Asia-Pacific excluding Japan\"],\n  [\"Singapore\", \"g\", \"– → 3 → 3\", \"Asia-Pacific excluding Japan\"],\n  [\"US\", \"m\", \"– → 4 → 4\", \"Latin America\"],\n  [\"UK mainland\", \"m\", \"– → 5 → 5\", \"Western Europe\"],\n  [\"Channel Islands and Isle of Man\", \"m\", \"– → 6 → 7\", \"Western Europe\"],\n  [\"United Arab Emirates\", \"g\", \"– → 7 → 6\", \"Middle East and Africa\"],\n  [\"Luxembourg\", \"m\", \"– → 8 → 8\", \"Western Europe\"],\n  [\"Cayman Islands\", \"m\", \"– → 9 → 9=\", \"North America\"],\n  [\"Bahamas\", \"m\", \"– → 10 → 9=\", \"North America\"],\n  [\"Others\", \"o\", \"–\", \"–\"]\n];\nrows.forEach((r, i) => {\n  const y = rowY(i);\n  const fill = r[1] === \"g\" ? \"accent1+85\" : (r[1] === \"m\" ? \"background2\" : null);\n  if (fill) insert({ parent: s, kind: \"shape\", shape: \"rect\", fill, box: { x: X0, y, w: W, h: RH } });\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text\", text: r[0], alignV: \"center\", box: { x: C.name[0] + 12, y, w: C.name[1] - 24, h: RH } });\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text\", text: r[2], alignV: \"center\", align: \"center\", box: { x: C.rank[0] + 4, y, w: C.rank[1] - 8, h: RH } });\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: r[3], alignV: \"center\", box: { x: C.reg[0] + 12, y, w: C.reg[1] - 24, h: RH } });\n});\nconst TR = rowY(11) + 4; // total rule\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"text\", box: { x: X0, y: TR, w: W, h: 2 } });\nconst ty = TR + 4;\nconst tot = [[\"name\", \"Total\"], [\"gB\", \"1,157\"], [\"gP\", \"8.7\"], [\"s24\", \"14.4\"], [\"s29\", \"18.4\"], [\"cagr\", \"5.0\"]];\ntot.forEach(([k, t]) => {\n  const [x, w] = C[k];\n  insert({ parent: s, kind: \"text\", textStyle: \"label\", color: \"text\", text: t, alignV: \"center\", align: k === \"name\" ? \"left\" : \"center\", box: { x: k === \"name\" ? x + 12 : x + 8, y: ty, w: k === \"name\" ? w - 24 : w - 16, h: RH } });\n});\nremove({ target: old });\nJSON.stringify({ slide: s, totalRuleY: TR, totalY: ty });",
         "summary": "Rebuild content slide with two-tier spacing, rows, and total"
       },
       "ok": true,
       "rev": 3,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const g = get({ target: \"m1upxr6jboij:1\" });\nconst lines = g.nodes.slice(0, 16).map(n => `${n.id} ${n.kind} ${n.box.x},${n.box.y} ${n.box.w}x${n.box.h} ${n.text ? n.text.slice(0,26) : \"\"}`);\nJSON.stringify({ probs: g.problems, lines: lines, slides: get().slides });",
         "summary": "Check new slide problems and header positions"
       },
       "ok": true,
       "rev": 3,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const s = \"m1upxr6jboij:1\";\nconst RH = 44, ROW0 = 350;\nconst rowY = (i) => ROW0 + i * RH;\nconst LABEL_W = 60, GAP = 8, PAD = 12, BAR_H = 12;\nconst bars = (x, cellW, vals, labels, hi, maxVal) => {\n  const maxLen = cellW - PAD - GAP - LABEL_W - 4;\n  vals.forEach((v, i) => {\n    const y = rowY(i);\n    const len = Math.max(2, Math.round(maxLen * v / maxVal));\n    insert({ parent: s, kind: \"shape\", shape: \"rect\", fill: hi.includes(i) ? \"accent1\" : \"accent5\", box: { x: x + PAD, y: y + (RH - BAR_H) / 2, w: len, h: BAR_H } });\n    insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text\", text: labels[i], alignV: \"center\", box: { x: x + PAD + len + GAP, y, w: LABEL_W, h: RH } });\n  });\n};\n// Growth, $B (col x 700, w 160)\nconst gB = [154, 231, 204, 144, 73, 52, 65, 44, 37, 34, 119];\nbars(700, 160, gB, gB.map(String), [1], 231);\n// Growth, % (col x 860, w 150)\nconst gP = [6.0, 9.6, 11.9, 10.9, 8.1, 7.8, 11.1, 8.1, 8.3, 8.7, 6.9];\nbars(860, 150, gP, gP.map(v => v.toFixed(1)), [2, 6], 11.9);\n// notes and source\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Note: Local-currency wealth converted to US dollars at year-end exchange rates for all periods. Values may not sum due to rounding. 2019 ranks are not in the source data except for the UAE, which was below Luxembourg. Growth markets shaded blue, mature markets grey; Others not classified. Highlighted bars mark the claims in the title.\", box: { x: 120, y: 902, w: 1680, h: 62 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: \"Source: Booking center dataset provided for this analysis, 2019–2029\", box: { x: 120, y: 990, w: 1680, h: 31 } });\n\"ok\"",
         "summary": "Add growth bars, note and source line"
       },
       "ok": true,
       "rev": 4,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const s = \"m1upxr6jboij:1\";\nconst RH = 44, ROW0 = 350;\nconst rowY = (i) => ROW0 + i * RH;\nconst LABEL_W = 60, GAP = 8, PAD = 12, BAR_H = 12;\nconst bars = (x, cellW, vals, labels, hi, maxVal) => {\n  const maxLen = cellW - PAD - GAP - LABEL_W - 4;\n  vals.forEach((v, i) => {\n    const y = rowY(i);\n    const len = Math.max(2, Math.round(maxLen * v / maxVal));\n    insert({ parent: s, kind: \"shape\", shape: \"rect\", fill: hi.includes(i) ? \"accent1\" : \"accent5\", box: { x: x + PAD, y: y + (RH - BAR_H) / 2, w: len, h: BAR_H } });\n    insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text\", text: labels[i], alignV: \"center\", box: { x: x + PAD + len + GAP, y, w: LABEL_W, h: RH } });\n  });\n};\nconst s24 = [2.7, 2.7, 1.9, 1.5, 1.0, 0.7, 0.7, 0.6, 0.5, 0.4, 1.8];\nconst s29 = [3.4, 3.6, 2.8, 1.8, 1.1, 0.8, 0.9, 0.7, 0.5, 0.5, 2.3];\nconst cg = [4.6, 6.3, 7.6, 4.2, 3.2, 2.5, 6.6, 3.3, 2.4, 2.8, 4.2];\nbars(1010, 140, s24, s24.map(v => v.toFixed(1)), [], 3.6);\nbars(1150, 140, s29, s29.map(v => v.toFixed(1)), [], 3.6);\nbars(1290, 140, cg, cg.map(v => v.toFixed(1)), [], 7.6);\n\"ok\"",
         "summary": "Add size and CAGR bars"
       },
       "ok": true,
       "rev": 5,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "screenshot({ target: \"m1upxr6jboij:1\" });\nJSON.stringify({ f: findings(), slides: get().slides });",
         "summary": "Screenshot slide and run findings"
       },
       "ok": true,
       "rev": 5,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const s = \"m1upxr6jboij:1\";\nconst hits = get({ find: \"Channel Islands\" });\nconst g = get({ target: s });\nconst grey = g.nodes.filter(n => n.kind === \"shape\" && n.fill === \"background2\").map(n => n.id);\nconst note = g.nodes.filter(n => n.kind === \"text\" && n.text && n.text.startsWith(\"Note:\")).map(n => n.id);\nJSON.stringify({ hits: hits, grey: grey, note: note, sample: g.nodes.filter(n => n.text && n.text.startsWith(\"Channel\")).map(n => ({ id: n.id, box: n.box })) });",
         "summary": "Locate layers to fix"
       },
       "ok": true,
       "rev": 5,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const s = \"m1upxr6jboij:1\";\nconst g = get({ target: s });\nconst greys = g.nodes.filter(n => n.kind === \"shape\" && n.fill === \"background2\").map(n => n.id);\ngreys.forEach(id => update({ target: id, fill: \"background2-10\" }));\nconst name = g.nodes.find(n => n.text === \"Channel Islands and Isle of Man\");\nupdate({ target: name.id, box: { w: 368 } });\nconst note = g.nodes.find(n => n.text && n.text.startsWith(\"Note:\"));\nupdate({ target: note.id, text: \"Note: Local-currency wealth converted to US dollars at year-end exchange rates for all periods. Values may not sum due to rounding. 2019 ranks are not in the source data except for the UAE, which was below Luxembourg. Growth markets shaded blue; mature markets grey; Others not classified.\", box: { y: 896, h: 62 } });\ngreys.length;",
         "summary": "Darken mature tint, fix name wrap, tighten note"
       },
       "ok": true,
       "rev": 6,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const s = \"m1upxr6jboij:1\";\nconst g = get({ target: s });\nconst greys = g.nodes.filter(n => n.kind === \"shape\" && n.fill === \"background2-10\").map(n => n.id);\ngreys.forEach(id => update({ target: id, fill: \"background2\" }));\ngreys.length;",
         "summary": "Revert mature tint for contrast"
       },
       "ok": true,
       "rev": 7,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "screenshot({ target: \"m1upxr6jboij:1\" });\nJSON.stringify({ f: findings() });",
         "summary": "Re-check slide visually and with findings"
       },
       "ok": true,
       "rev": 7,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "const s = \"m1upxr6jboij:1\";\nconst name = get({ target: s }).nodes.find(n => n.text === \"Channel Islands and Isle of Man\");\nupdate({ target: name.id, box: { x: 132, y: 570, w: 372, h: 44 } });\nconst after = get({ target: name.id });\nJSON.stringify({ box: after.box, problems: after.problems });",
         "summary": "Align Channel Islands name to its row"
       },
       "ok": true,
       "rev": 8,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li",
         "script": "screenshot({ target: \"m1upxr6jboij:1\" });\nJSON.stringify({ f: findings(), slides: get().slides });",
         "summary": "Final visual and findings check"
       },
       "ok": true,
       "rev": 8,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+        "deck": "recorded-deck",
         "runId": "r1e53xieu1li"
       },
       "ok": true,
       "rev": 9,
-      "deck": "1aae13ceffd1bf617d9261fb2a55cca9",
+      "deck": "recorded-deck",
       "runId": "r1e53xieu1li"
     }
   ]

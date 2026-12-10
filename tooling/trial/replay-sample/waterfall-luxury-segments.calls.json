@@ -93,37 +93,37 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "script": "const v = variables({}); const keys = Object.keys(v).filter(k => /layout|gap|space|text\\.(title|subtitle|body|caption|label|heading|bigNumber)/.test(k)); const out = {}; keys.forEach(k => out[k] = v[k]); out",
         "summary": "Read layout variables"
       },
       "ok": true,
       "rev": 1,
-      "deck": "70710529577eab502666b585df378132"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "script": "const v = variables({}); const pick = {}; [\"layout.margin.side\",\"layout.margin.top\",\"layout.margin.bottom\",\"layout.region.title.y\",\"layout.region.title.h\",\"layout.region.body.y\",\"layout.region.body.h\",\"layout.region.source.y\",\"layout.region.headlineNumber.w\",\"text.title\",\"text.subtitle\",\"text.body\",\"text.body2\",\"text.caption\",\"text.label\",\"text.bigNumber\",\"text.display\",\"text.heading\"].forEach(k => pick[k] = v[k]); const s = insert({ kind: \"slide\" }); remove({ target: \"s:3\" }); ({ pick, s, slides: get().slides })",
         "summary": "Read key layout tokens and add a content slide"
       },
       "ok": true,
       "rev": 2,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "const s = \"m0yvpfsvx28v:1\";\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Luxury markets 2025: tectonic shifts under the surface of stable performance\", box: { x: 120, y: 80, w: 1680, h: 130 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"body2\", color: \"text2\", text: \"Experiences sustaining momentum amid goods decline\", box: { x: 120, y: 218, w: 1680, h: 44 } });\nconst wf = insert({ parent: s, kind: \"block\", block: \"waterfall\", box: { x: 320, y: 290, w: 1120, h: 460 }, title: \"\", subtitle: \"Global luxury market by segment, 2025 estimate, €B\", start: [\"Personal luxury goods\", 358], steps: [[\"Luxury cars\", 545], [\"Luxury hospitality\", 251], [\"Fine wines and spirits\", 93], [\"Gourmet food and fine dining\", 74], [\"High-quality design furniture and homeware\", 51], [\"Fine art\", 31], [\"Private jets and yachts\", 34], [\"Luxury cruises\", 6]], subtotals: [], end: \"Total 2025E\", change: \"\", suffix: \"\", source: \"\" });\nconst g = get({ target: wf });\n({ wf, nodes: g.nodes, problems: g.problems })",
         "summary": "Add title, subtitle and the waterfall block"
@@ -133,20 +133,20 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "const s = \"m0yvpfsvx28v:1\";\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Luxury markets 2025: tectonic shifts under the surface of stable performance\", box: { x: 120, y: 80, w: 1680, h: 130 } });\ninsert({ parent: s, kind: \"text\", textStyle: \"body2\", color: \"text2\", text: \"Experiences sustaining momentum amid goods decline\", box: { x: 120, y: 218, w: 1680, h: 44 } });\nconst wf = insert({ parent: s, kind: \"block\", block: \"waterfall\", box: { x: 120, y: 290, w: 1400, h: 460 }, title: \"\", subtitle: \"Global luxury market by segment, 2025 estimate, €B\", start: [\"Personal luxury goods\", 358], steps: [[\"Luxury cars\", 545], [\"Luxury hospitality\", 251], [\"Fine wines and spirits\", 93], [\"Gourmet food and fine dining\", 74], [\"High-quality design furniture and homeware\", 51], [\"Fine art\", 31], [\"Private jets and yachts\", 34], [\"Luxury cruises\", 6]], subtotals: [], end: \"Total 2025E\", change: \"\", suffix: \"\", source: \"\" });\nconst g = get({ target: wf });\n({ wf, nodes: g.nodes.map(n => ({ id: n.id, kind: n.kind, role: n.role, box: n.box, text: n.text })), problems: g.problems })",
         "summary": "Add title, subtitle and the waterfall block"
       },
       "ok": true,
       "rev": 3,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "const s = \"m0yvpfsvx28v:1\";\nconst icons = [\"lucide/shopping-bag\",\"lucide/car\",\"lucide/hotel\",\"lucide/wine\",\"lucide/utensils\",\"lucide/sofa\",\"lucide/palette\",\"lucide/plane\",\"lucide/ship\"];\nconst cur = [\"−2%\",\"−6%\",\"+3%\",\"−5%\",\"+5%\",\"+1%\",\"−9%\",\"+9%\",\"+10%\"];\nconst con = [\"0%\",\"−4%\",\"+5%\",\"−2%\",\"+7%\",\"+3%\",\"−7%\",\"+11%\",\"+12%\"];\nconst y19 = [\"+25 to 27%\",\"−2 to 0%\",\"+21 to 23%\",\"+22 to 24%\",\"+39 to 41%\",\"+21 to 23%\",\"−17 to −15%\",\"+43 to 45%\",\"+150 to 160%\"];\nconst rows = [{ y: 826, style: \"label\", vals: cur }, { y: 862, style: \"caption\", vals: con }, { y: 898, style: \"caption\", vals: y19 }];\nconst made = [];\nfor (let i = 0; i < 9; i++) {\n  const cx = 120 + 140 * i;\n  made.push(insert({ parent: s, kind: \"picture\", icon: icons[i], box: { x: cx + 52, y: 778, w: 36, h: 36 } }));\n  rows.forEach(r => made.push(insert({ parent: s, kind: \"text\", textStyle: r.style, text: r.vals[i], align: \"center\", box: { x: cx, y: r.y, w: 140, h: 32 } })));\n}\nrows.forEach((r, j) => {\n  const labels = [\"YoY, current FX\", \"YoY, constant FX\", \"vs. 2019\"];\n  made.push(insert({ parent: s, kind: \"text\", textStyle: j === 0 ? \"label\" : \"caption\", color: \"text2\", text: labels[j], box: { x: 1560, y: r.y, w: 240, h: 32 } }));\n});\nmade.push(insert({ parent: s, kind: \"text\", textStyle: \"label\", text: \"Total 2025E growth\", box: { x: 1560, y: 330, w: 240, h: 32 } }));\nconst panel = [[\"−3 to −1%\", \"vs. 2024, current FX\"], [\"−1 to +1%\", \"vs. 2024, constant FX\"], [\"+12 to 14%\", \"vs. 2019\"]];\npanel.forEach((p, k) => {\n  const y = 380 + k * 120;\n  made.push(insert({ parent: s, kind: \"text\", textStyle: \"heading\", text: p[0], box: { x: 1560, y, w: 240, h: 52 } }));\n  made.push(insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: p[1], box: { x: 1560, y: y + 52, w: 240, h: 32 } }));\n});\nconst g = get({ target: s });\n({ made: made.length, problems: g.problems })",
         "summary": "Add segment icons, growth band and total growth panel"
@@ -156,66 +156,66 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "const s = \"m0yvpfsvx28v:1\";\nconst i1 = insert({ parent: s, kind: \"icon\", icon: \"lucide/car\", box: { x: 172, y: 778, w: 36, h: 36 } });\n({ i1, got: get({ target: i1 }) })",
         "summary": "Probe how to insert an icon layer"
       },
       "ok": true,
       "rev": 4,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "const s = \"m0yvpfsvx28v:1\";\nremove({ target: \"m0jfl19vtbzr:1\" });\nconst icons = [\"lucide/shopping-bag\",\"lucide/car\",\"lucide/hotel\",\"lucide/wine\",\"lucide/utensils\",\"lucide/sofa\",\"lucide/palette\",\"lucide/plane\",\"lucide/ship\"];\nconst cur = [\"−2%\",\"−6%\",\"+3%\",\"−5%\",\"+5%\",\"+1%\",\"−9%\",\"+9%\",\"+10%\"];\nconst con = [\"0%\",\"−4%\",\"+5%\",\"−2%\",\"+7%\",\"+3%\",\"−7%\",\"+11%\",\"+12%\"];\nconst y19 = [\"+25 to 27%\",\"−2 to 0%\",\"+21 to 23%\",\"+22 to 24%\",\"+39 to 41%\",\"+21 to 23%\",\"−17 to −15%\",\"+43 to 45%\",\"+150 to 160%\"];\nconst rows = [{ y: 826, style: \"label\", vals: cur }, { y: 862, style: \"caption\", vals: con }, { y: 898, style: \"caption\", vals: y19 }];\nconst made = [];\nfor (let i = 0; i < 9; i++) {\n  const cx = 120 + 140 * i;\n  if (i > 0) made.push(insert({ parent: s, kind: \"icon\", icon: icons[i], stroke: \"text2\", box: { x: cx + 52, y: 778, w: 36, h: 36 } }));\n  rows.forEach(r => made.push(insert({ parent: s, kind: \"text\", textStyle: r.style, text: r.vals[i], align: \"center\", box: { x: cx, y: r.y, w: 140, h: 32 } })));\n}\nrows.forEach((r, j) => {\n  const labels = [\"YoY, current FX\", \"YoY, constant FX\", \"vs. 2019\"];\n  made.push(insert({ parent: s, kind: \"text\", textStyle: j === 0 ? \"label\" : \"caption\", color: \"text2\", text: labels[j], box: { x: 1560, y: r.y, w: 240, h: 32 } }));\n});\nmade.push(insert({ parent: s, kind: \"text\", textStyle: \"label\", text: \"Total 2025E growth\", box: { x: 1560, y: 330, w: 240, h: 32 } }));\nconst panel = [[\"−3 to −1%\", \"vs. 2024, current FX\"], [\"−1 to +1%\", \"vs. 2024, constant FX\"], [\"+12 to 14%\", \"vs. 2019\"]];\npanel.forEach((p, k) => {\n  const y = 380 + k * 120;\n  made.push(insert({ parent: s, kind: \"text\", textStyle: \"heading\", text: p[0], box: { x: 1560, y, w: 240, h: 52 } }));\n  made.push(insert({ parent: s, kind: \"text\", textStyle: \"caption\", color: \"text2\", text: p[1], box: { x: 1560, y: y + 52, w: 240, h: 32 } }));\n});\nconst g = get({ target: s });\n({ made: made.length, problems: g.problems.map(p => ({ c: p.code, n: p.node, note: p.note })) })",
         "summary": "Add icons, growth band rows, and total growth panel"
       },
       "ok": true,
       "rev": 5,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "const s = \"m0yvpfsvx28v:1\";\nconst g = get({ target: s });\nconst ids = [\"m12l8nlf850r:27\",\"m12l8nlf850r:35\",\"m1z3ftw4wmxn:1\"];\nconst out = g.nodes.filter(n => ids.includes(n.id)).map(n => ({ id: n.id, text: n.text, box: n.box }));\nconst texts = g.nodes.filter(n => n.kind === \"text\").map(n => `${n.id}|${n.text}|${n.box.x},${n.box.y},${n.box.w}x${n.box.h}`);\n({ out, texts })",
         "summary": "Identify layers with lone-word problems"
       },
       "ok": true,
       "rev": 5,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "const s = \"m0yvpfsvx28v:1\";\ninsert({ parent: s, kind: \"icon\", icon: \"lucide/shopping-bag\", stroke: \"text2\", box: { x: 172, y: 778, w: 36, h: 36 } });\nupdate({ target: \"m12l8nlf850r:27\", text: \"−17 to −15%\" });\nupdate({ target: \"m12l8nlf850r:35\", text: \"+150 to 160%\" });\nupdate({ target: \"m1z3ftw4wmxn:1\", box: { w: 1440 } });\nconst g = get({ target: s });\n({ problems: g.problems.map(p => ({ c: p.code, n: p.node })) })",
         "summary": "Fix first icon, wrapping figures and title width"
       },
       "ok": true,
       "rev": 6,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "screenshot({ target: \"m0yvpfsvx28v:1\" }); \"ok\"",
         "summary": "Screenshot the slide to check it"
       },
       "ok": true,
       "rev": 6,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
@@ -228,38 +228,38 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "update({ target: \"m1z3ftw4wmxn:44\", text: \"**1,443**\" });\nconst f = findings();\n({ f })",
         "summary": "Format total as 1,443 and read the deck findings"
       },
       "ok": true,
       "rev": 7,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v",
         "script": "get({ find: \"1,443\" }).layers || get({ find: \"1,443\" })",
         "summary": "Confirm the total label reads 1,443"
       },
       "ok": true,
       "rev": 7,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "70710529577eab502666b585df378132",
+        "deck": "recorded-deck",
         "runId": "r0yvpfsvx28v"
       },
       "ok": true,
       "rev": 8,
-      "deck": "70710529577eab502666b585df378132",
+      "deck": "recorded-deck",
       "runId": "r0yvpfsvx28v"
     }
   ]

@@ -124,36 +124,36 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\nconst ic = icons({ query: \"brain\" });\nconst ic2 = icons({ query: \"server\" });\nconst ic3 = icons({ query: \"users\" });\n({ size: v.sizes, margin: v[\"layout.margin.side\"], body: v[\"layout.region.body\"], title: v[\"layout.region.title\"], src: v[\"layout.region.source\"], txt: { title: v[\"text.title\"], body: v[\"text.body\"], caption: v[\"text.caption\"], label: v[\"text.label\"], heading: v[\"text.heading\"], body2: v[\"text.body2\"] }, ic, ic2, ic3, gap: v[\"gap.group\"], vars: Object.keys(v).filter(k=>k.startsWith(\"layout\")||k.startsWith(\"space\")||k.startsWith(\"gap\")) })",
         "summary": "Read layout variables and icon names"
       },
       "ok": true,
       "rev": 1,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\n({ titleY: v[\"layout.region.title.y\"], bodyY: v[\"layout.region.body.y\"], bodyH: v[\"layout.region.body.h\"], bodyW: v[\"layout.region.body.w\"], srcY: v[\"layout.region.source.y\"], gapRelated: v[\"gap.related\"], gapSection: v[\"gap.section\"], sp200: v[\"space.200\"], sp100: v[\"space.100\"], sp400: v[\"space.400\"], titleLH: v[\"text.title\"].fontSize, label: v[\"text.label\"].fontSize, body2: v[\"text.body2\"].fontSize, caption: v[\"text.caption\"].fontSize, capStyle: v[\"text.caption\"].fontWeight })",
         "summary": "Read key layout region values"
       },
       "ok": true,
       "rev": 1,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "runId": "build1",
         "script": "const s = insert({ kind: \"slide\" });\nconst T = (style, text, box, o = {}) => insert({ parent: s, kind: \"text\", textStyle: style, text, box, alignV: o.alignV || \"top\", color: o.color || \"text\" });\nconst R = (fill, box) => insert({ parent: s, kind: \"shape\", shape: \"rect\", fill, box });\n\n// Title (the claim)\nT(\"title\", \"The biggest challenges relate to people and processes, such as prioritizing opportunities and establishing ROI\", { x: 120, y: 80, w: 1680, h: 150 });\n\n// LEFT: 10-20-70 focus areas\nT(\"label\", \"Share of effort by focus area, 10-20-70 model\", { x: 120, y: 280, w: 400, h: 40 }, { color: \"text2\" });\nconst focus = [\n  { name: \"Algorithms\", share: 10, col: \"accent5\", icon: \"lucide/brain-circuit\" },\n  { name: \"Technology\", share: 20, col: \"accent3\", icon: \"lucide/server\" },\n  { name: \"People and processes\", share: 70, col: \"accent1\", icon: \"lucide/users\" }\n];\nfocus.forEach((f, i) => {\n  const y0 = 340 + i * 186;\n  insert({ parent: s, kind: \"icon\", icon: f.icon, color: f.col, box: { x: 120, y: y0 + 4, w: 64, h: 64 } });\n  T(\"body2\", `**${f.name}**`, { x: 200, y: y0 + 4, w: 320, h: 40 });\n  T(\"heading\", `${f.share}% of effort`, { x: 200, y: y0 + 44, w: 320, h: 56 }, { color: f.col });\n  R(\"background2\", { x: 120, y: y0 + 116, w: 400, h: 22 });\n  R(f.col, { x: 120, y: y0 + 116, w: Math.round(400 * f.share / 100), h: 22 });\n});\n\n// RIGHT: grouped horizontal bars, axis 20 to 70\nT(\"label\", \"Key challenges, % of respondents citing each, by focus area\", { x: 556, y: 280, w: 1244, h: 40 }, { color: \"text2\" });\nconst groups = [\n  { name: \"Algorithms\", col: \"accent5\", items: [[\"Lack of accurate or reliable models\", 48], [\"Lack of access to high-quality data\", 43]] },\n  { name: \"Technology\", col: \"accent3\", items: [[\"Difficulty integrating with existing IT systems\", 56], [\"IT budgets limiting investments in AI\", 48], [\"Difficulty ensuring security and compliance\", 46], [\"Expensive scaling due to high model run costs\", 37]] },\n  { name: \"People and processes\", col: \"accent1\", items: [[\"Difficulty establishing ROI on identified opportunities\", 66], [\"Difficulty prioritizing opportunities against other concerns\", 59], [\"Difficulty making a business case for scaling initiatives\", 56], [\"Difficulty realizing cost takeout or savings\", 54], [\"Resistance and fear that AI will impact jobs\", 48], [\"Lack of a clear AI case for change\", 42], [\"Difficulty measuring predetermined KPIs\", 38], [\"Lack of leadership alignment and communications\", 37], [\"Difficulty reimagining workflows and processes\", 37], [\"Insufficient AI literacy\", 37], [\"Lack of specialized AI engineers\", 37]] }\n];\nconst P = 32, G = 24, BAR = 20;\nconst bx = 556, labelX = 728, labelW = 700, x0 = 1446, k = 290 / 50; // px per % point, axis 20..70\nlet y = 340;\ngroups.forEach((g) => {\n  const gStart = y, gH = g.items.length * P;\n  g.items.forEach(([name, val], j) => {\n    const ry = y + j * P;\n    T(\"caption\", name, { x: labelX, y: ry, w: labelW, h: P }, { alignV: \"center\" });\n    R(g.col, { x: x0, y: ry + (P - BAR) / 2, w: Math.round((val - 20) * k), h: BAR });\n    T(\"caption\", `${val}%`, { x: x0 + Math.round((val - 20) * k) + 8, y: ry, w: 80, h: P }, { alignV: \"center\" });\n  });\n  // bracket around the group\n  R(g.col, { x: bx, y: gStart + 4, w: 3, h: gH - 8 });\n  R(g.col, { x: bx, y: gStart + 4, w: 12, h: 3 });\n  R(g.col, { x: bx, y: gStart + gH - 7, w: 12, h: 3 });\n  T(\"label\", g.name, { x: 580, y: gStart, w: 130, h: gH }, { alignV: \"center\", color: g.col });\n  y = gStart + gH + G;\n});\n// axis\nconst axisY = y - G + 6;\nR(\"text2\", { x: x0, y: axisY, w: 290, h: 2 });\n[20, 30, 40, 50, 60, 70].forEach((t) => {\n  const tx = x0 + Math.round((t - 20) * k);\n  T(\"caption\", `${t}`, { x: tx - 24, y: axisY + 8, w: 48, h: 28 }, { color: \"text2\" });\n});\n\n// Source\nT(\"caption\", \"Source: Global survey, n = 1,000. Note: bar axis begins at 20%.\", { x: 120, y: 990, w: 1680, h: 30 }, { color: \"text2\" });\n\n// remove the original cover slide, keep the new one\nremove({ target: \"s:3\" });\n({ slide: s, yEnd: y - G })",
         "summary": "Build the one-slide exhibit"
@@ -163,32 +163,32 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "script": "const s = insert({ kind: \"slide\" });\nconst T = (style, text, box, o = {}) => insert({ parent: s, kind: \"text\", textStyle: style, text, box, alignV: o.alignV || \"top\", color: o.color || \"text\" });\nconst R = (fill, box) => insert({ parent: s, kind: \"shape\", shape: \"rect\", fill, box });\n\nT(\"title\", \"The biggest challenges relate to people and processes, such as prioritizing opportunities and establishing ROI\", { x: 120, y: 80, w: 1680, h: 150 });\n\nT(\"label\", \"Share of effort by focus area, 10-20-70 model\", { x: 120, y: 280, w: 400, h: 40 }, { color: \"text2\" });\nconst focus = [\n  { name: \"Algorithms\", share: 10, col: \"accent5\", icon: \"lucide/brain-circuit\" },\n  { name: \"Technology\", share: 20, col: \"accent3\", icon: \"lucide/server\" },\n  { name: \"People and processes\", share: 70, col: \"accent1\", icon: \"lucide/users\" }\n];\nfocus.forEach((f, i) => {\n  const y0 = 340 + i * 186;\n  insert({ parent: s, kind: \"icon\", icon: f.icon, stroke: f.col, strokeWidth: 2, box: { x: 120, y: y0 + 4, w: 64, h: 64 } });\n  T(\"body2\", `**${f.name}**`, { x: 200, y: y0 + 4, w: 320, h: 40 });\n  T(\"heading\", `${f.share}% of effort`, { x: 200, y: y0 + 44, w: 320, h: 56 }, { color: f.col });\n  R(\"background2\", { x: 120, y: y0 + 116, w: 400, h: 22 });\n  R(f.col, { x: 120, y: y0 + 116, w: Math.round(400 * f.share / 100), h: 22 });\n});\n\nT(\"label\", \"Key challenges, % of respondents citing each, by focus area\", { x: 556, y: 280, w: 1244, h: 40 }, { color: \"text2\" });\nconst groups = [\n  { name: \"Algorithms\", col: \"accent5\", items: [[\"Lack of accurate or reliable models\", 48], [\"Lack of access to high-quality data\", 43]] },\n  { name: \"Technology\", col: \"accent3\", items: [[\"Difficulty integrating with existing IT systems\", 56], [\"IT budgets limiting investments in AI\", 48], [\"Difficulty ensuring security and compliance\", 46], [\"Expensive scaling due to high model run costs\", 37]] },\n  { name: \"People and processes\", col: \"accent1\", items: [[\"Difficulty establishing ROI on identified opportunities\", 66], [\"Difficulty prioritizing opportunities against other concerns\", 59], [\"Difficulty making a business case for scaling initiatives\", 56], [\"Difficulty realizing cost takeout or savings\", 54], [\"Resistance and fear that AI will impact jobs\", 48], [\"Lack of a clear AI case for change\", 42], [\"Difficulty measuring predetermined KPIs\", 38], [\"Lack of leadership alignment and communications\", 37], [\"Difficulty reimagining workflows and processes\", 37], [\"Insufficient AI literacy\", 37], [\"Lack of specialized AI engineers\", 37]] }\n];\nconst P = 32, G = 24, BAR = 20;\nconst bx = 556, labelX = 728, labelW = 700, x0 = 1446, k = 290 / 50;\nlet y = 340;\ngroups.forEach((g) => {\n  const gStart = y, gH = g.items.length * P;\n  g.items.forEach(([name, val], j) => {\n    const ry = y + j * P;\n    T(\"caption\", name, { x: labelX, y: ry, w: labelW, h: P }, { alignV: \"center\" });\n    const bw = Math.round((val - 20) * k);\n    R(g.col, { x: x0, y: ry + (P - BAR) / 2, w: bw, h: BAR });\n    T(\"caption\", `${val}%`, { x: x0 + bw + 8, y: ry, w: 80, h: P }, { alignV: \"center\" });\n  });\n  R(g.col, { x: bx, y: gStart + 4, w: 3, h: gH - 8 });\n  R(g.col, { x: bx, y: gStart + 4, w: 12, h: 3 });\n  R(g.col, { x: bx, y: gStart + gH - 7, w: 12, h: 3 });\n  T(\"label\", g.name, { x: 580, y: gStart, w: 130, h: gH }, { alignV: \"center\", color: g.col });\n  y = gStart + gH + G;\n});\nconst axisY = y - G + 6;\nR(\"text2\", { x: x0, y: axisY, w: 290, h: 2 });\n[20, 30, 40, 50, 60, 70].forEach((t) => {\n  const tx = x0 + Math.round((t - 20) * k);\n  T(\"caption\", `${t}`, { x: tx - 24, y: axisY + 8, w: 48, h: 28 }, { color: \"text2\" });\n});\n\nT(\"caption\", \"Source: Global survey, n = 1,000. Note: bar axis begins at 20%.\", { x: 120, y: 990, w: 1680, h: 30 }, { color: \"text2\" });\n\nremove({ target: \"s:3\" });\n({ slide: s, yEnd: y - G })",
         "summary": "Build the one-slide exhibit"
       },
       "ok": true,
       "rev": 2,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+      "deck": "recorded-deck",
       "runId": "r1yphuy1qjpr"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "runId": "r1yphuy1qjpr",
         "script": "screenshot({ target: \"m1yphuy1qjpr:1\" });\nget({ target: \"m1yphuy1qjpr:1\" }).problems",
         "summary": "Screenshot the slide to check it"
       },
       "ok": true,
       "rev": 2,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+      "deck": "recorded-deck",
       "runId": "r1yphuy1qjpr"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "runId": "r1yphuy1qjpr",
         "script": "const hdr = find({ find: \"Share of effort by focus area\" });\nconst id = get({ find: \"Share of effort by focus area\" }).layers;\nupdate({ target: \"m1yphuy1qjpr:2\", text: \"Share of effort, 10-20-70 model\" });\nget({ target: \"m1yphuy1qjpr:2\" }).box",
         "summary": "Shorten the left panel header to one line"
@@ -198,38 +198,38 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "runId": "r1yphuy1qjpr",
         "script": "update({ target: \"m1yphuy1qjpr:3\", text: \"Share of effort, 10-20-70 model\" });\nconst b = get({ target: \"m1yphuy1qjpr:3\" });\n({ text: b.text, box: b.box, problems: b.problems })",
         "summary": "Shorten the left panel header to one line"
       },
       "ok": true,
       "rev": 3,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+      "deck": "recorded-deck",
       "runId": "r1yphuy1qjpr"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "runId": "r1yphuy1qjpr",
         "script": "const d = get();\n({ slides: d.slides, count: Array.isArray(d.slides) ? d.slides.length : null, problems: d.problems })",
         "summary": "Confirm the deck has one slide"
       },
       "ok": true,
       "rev": 3,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+      "deck": "recorded-deck",
       "runId": "r1yphuy1qjpr"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+        "deck": "recorded-deck",
         "runId": "r1yphuy1qjpr"
       },
       "ok": true,
       "rev": 4,
-      "deck": "fa51663cac3444f8f4c7b0a27ff7395d",
+      "deck": "recorded-deck",
       "runId": "r1yphuy1qjpr"
     }
   ]

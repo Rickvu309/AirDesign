@@ -185,10 +185,19 @@ const byTool = (reworded: readonly Reworded[]): string =>
     })
     .join("; ")
 
-export type ReplayReport = { readonly text: string; readonly diff: string; readonly verdict: string }
+export type ReplayReport = {
+  readonly text: string
+  readonly diff: string
+  readonly verdict: string
+  readonly notCompared: string
+}
+
+export const notComparedFile = "not-compared.txt"
 
 export const limitWords =
   "A replay shows what the same calls now do, not what a model would now choose: it never says a change is better. A transcript that stops needs a paid run (pnpm trial run) to say what an agent does next."
+
+const changes = (each: Compared) => each.reworded.length + each.gained.length + each.lost.length + each.slides.length
 
 export const reportOf = (
   compared: readonly Compared[],
@@ -198,7 +207,7 @@ export const reportOf = (
   const stopped = compared.filter((each) => each.stop?.kind === "head")
   const stale = compared.filter((each) => each.stop !== undefined && each.stop.kind !== "head")
   const followed = compared.filter((each) => each.stop === undefined)
-  const changed = followed.filter((each) => verdictOf(each) === "changed: look")
+  const changed = compared.filter((each) => each.stop?.kind !== "head" && changes(each) > 0)
   const reworded = compared.flatMap((each) => each.reworded)
   const refused = stopped.filter((each) => each.stop?.kind === "head" && each.stop.refused)
   const accepted = stopped.filter((each) => each.stop?.kind === "head" && !each.stop.refused)
@@ -210,15 +219,22 @@ export const reportOf = (
       ? `cannot be replayed past a call in ${plural(stopped.length, "transcript")}: needs a paid run`
       : changed.length > 0
         ? "changed: look"
-        : "same"
+        : followed.length === 0
+          ? `nothing compared: none of the ${plural(compared.length, "transcript")} replays to its end on base`
+          : stale.length > 0
+            ? `no change in the ${followed.length} of ${plural(compared.length, "transcript")} compared; ${stale.length} could not be compared, so this is no verdict on them`
+            : "same"
   const lines = [
     `trial replay: base ${sides.base}, head ${sides.head}`,
     `verdict: ${verdict}`,
-    "",
-    `${plural(compared.length, "transcript")}, ${plural(
+    `compared to the end on both sides: ${followed.length} of ${plural(compared.length, "transcript")} (${plural(
       compared.reduce((sum, each) => sum + each.calls, 0),
       "call",
-    )}: ${followed.length} followed to the end, ${stopped.length} stopped by the change, ${stale.length} that no longer replay on base`,
+    )}); stopped by the change: ${stopped.length}; not compared: ${stale.length}${
+      stale.length === 0 ? "" : ` (no longer replay on base as recorded, named in ${notComparedFile})`
+    }`,
+    limitWords,
+    "",
     `calls newly refused: ${refused.length}; newly accepted: ${accepted.length}`,
     `answers whose words changed: ${reworded.length}, ${signed(reworded.reduce((sum, each) => sum + each.tokens, 0))} tokens in all${
       reworded.length === 0 ? "" : ` (${byTool(reworded)})`
@@ -229,10 +245,10 @@ export const reportOf = (
     )}`,
     `findings gained: ${gained.length === 0 ? "none" : tally(gained)}`,
     `findings lost: ${lost.length === 0 ? "none" : tally(lost)}`,
-    "",
-    limitWords,
   ]
-  const detail = compared.filter((each) => !stale.includes(each) && verdictOf(each) !== "same")
+  const detail = compared.filter((each) =>
+    stale.includes(each) ? each.reworded.length > 0 : verdictOf(each) !== "same",
+  )
   if (detail.length > 0) lines.push("", "by transcript:")
   for (const each of detail) {
     lines.push(`${each.name}: ${verdictOf(each)}`)
@@ -267,5 +283,6 @@ export const reportOf = (
       ),
     )
     .join("\n")
-  return { text: `${lines.join("\n")}\n`, diff, verdict }
+  const notCompared = stale.map((each) => `${each.name}: ${verdictOf(each)}\n`).join("")
+  return { text: `${lines.join("\n")}\n`, diff, verdict, notCompared }
 }

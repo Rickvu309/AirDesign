@@ -131,14 +131,14 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\nconst left = v[\"layout.margin.side\"];\nconst width = v[\"layout.region.body.w\"];\nconst gutter = v[\"gap.section\"];\nconst half = Math.round(width / 2);\nconst lineH = (style) => Math.ceil(v[`text.${style}`].fontSize * v[`text.${style}`].lineHeight);\nconst s = insert({ kind: \"slide\", after: \"s:3\" });\nremove({ target: \"s:3\" });\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"At the same time, European AI hosting options remain dominated by hyperscalers\", box: { x: left, y: v[\"layout.region.title.y\"], w: width, h: lineH(\"title\") * 2 } });\nconst chartW = half - Math.round(gutter / 2);\ninsert({ parent: s, kind: \"block\", block: \"line\",\n  box: { x: left, y: v[\"layout.region.body.y\"], w: chartW, h: v[\"layout.region.body.h\"] },\n  title: \"\",\n  subtitle: \"Market share of European cloud providers in Europe's cloud infrastructure market, 2017–2025, % (approximate)\",\n  periods: [\"2017\",\"2018\",\"2019\",\"2020\",\"2021\",\"2022\",\"2023\",\"2024\",\"2025\"],\n  series: [[\"European cloud providers\", [27,22,18,16,15,15,14,15,14]]],\n  focus: \"European cloud providers\",\n  marker: \"\",\n  markerLabel: \"\",\n  suffix: \"%\",\n  source: \"\"\n});\nconst panelX = left + half + Math.round(gutter / 2);\nconst panelW = width - (half + Math.round(gutter / 2));\nconst panel = [\n  \"**4 main areas of concerns raised in Europe**\",\n  \"**Exposure to extraterritorial law**\\n\\nUS-based hyperscalers create legal uncertainty under EU data protection rules, as laws such as the US CLOUD Act impose conflicting obligations.\",\n  \"**Operational**\\n\\nRunning systems on a foreign provider means a service could be shut down or its service level reduced depending on geopolitics.\",\n  \"**Financial**\\n\\nOne-sided cost increases by large software vendors, or potential tariffs, raise IT costs, which cloud providers pass on as higher prices.\",\n  \"**Macroeconomic**\\n\\nOver €200bn of European tech spend goes to US tech companies.\"\n].join(\"\\n\\n\");\ninsert({ parent: s, kind: \"text\", textStyle: \"body\", text: panel, box: { x: panelX, y: v[\"layout.region.body.y\"], w: panelW, h: v[\"layout.region.body.h\"] } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", text: \"Source: market research firm\", box: { x: left, y: v[\"layout.region.source.y\"], w: width, h: lineH(\"caption\") } });\n({ slide: s, check: get({ target: s }).problems })",
         "summary": "Build the single content slide: title, line chart, text panel, source"
       },
@@ -147,130 +147,130 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\nconst left = v[\"layout.margin.side\"];\nconst width = v[\"layout.region.body.w\"];\nconst gutter = v[\"gap.section\"];\nconst chartW = Math.round(width * 0.6);\nconst lineH = (style) => Math.ceil(v[`text.${style}`].fontSize * v[`text.${style}`].lineHeight);\nconst s = insert({ kind: \"slide\", after: \"s:3\" });\nremove({ target: \"s:3\" });\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"At the same time, European AI hosting options remain dominated by hyperscalers\", box: { x: left, y: v[\"layout.region.title.y\"], w: width, h: lineH(\"title\") * 2 } });\ninsert({ parent: s, kind: \"block\", block: \"line\",\n  box: { x: left, y: v[\"layout.region.body.y\"], w: chartW, h: v[\"layout.region.body.h\"] },\n  title: \"\",\n  subtitle: \"Market share of European cloud providers in Europe's cloud infrastructure market, 2017–2025, % (approximate)\",\n  periods: [\"2017\",\"2018\",\"2019\",\"2020\",\"2021\",\"2022\",\"2023\",\"2024\",\"2025\"],\n  series: [[\"European cloud providers\", [27,22,18,16,15,15,14,15,14]]],\n  focus: \"European cloud providers\",\n  marker: \"\",\n  markerLabel: \"\",\n  suffix: \"%\",\n  source: \"\"\n});\nconst panelX = left + chartW + gutter;\nconst panelW = width - chartW - gutter;\nconst panel = [\n  \"**4 main areas of concerns raised in Europe**\",\n  \"**Exposure to extraterritorial law**\\n\\nUS-based hyperscalers create legal uncertainty under EU data protection rules, as laws such as the US CLOUD Act impose conflicting obligations.\",\n  \"**Operational**\\n\\nRunning systems on a foreign provider means a service could be shut down or its service level reduced depending on geopolitics.\",\n  \"**Financial**\\n\\nOne-sided cost increases by large software vendors, or potential tariffs, raise IT costs, which cloud providers pass on as higher prices.\",\n  \"**Macroeconomic**\\n\\nOver €200bn of European tech spend goes to US tech companies.\"\n].join(\"\\n\\n\");\ninsert({ parent: s, kind: \"text\", textStyle: \"body\", text: panel, box: { x: panelX, y: v[\"layout.region.body.y\"], w: panelW, h: v[\"layout.region.body.h\"] } });\ninsert({ parent: s, kind: \"text\", textStyle: \"caption\", text: \"Source: market research firm\", box: { x: left, y: v[\"layout.region.source.y\"], w: width, h: lineH(\"caption\") } });\n({ slide: s, check: get({ target: s }).problems })",
         "summary": "Rebuild slide with wider chart so nine periods fit"
       },
       "ok": true,
       "rev": 2,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "const s = get({ target: \"m0d614crom14:1\" });\ns.nodes.map(n => ({ id: n.id, kind: n.kind, role: n.role, box: n.box, text: n.text && n.text.slice(0, 40) }))",
         "summary": "Inspect slide layers to locate the flagged nodes"
       },
       "ok": true,
       "rev": 2,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "const v = variables({});\nconst s = \"m0d614crom14:1\";\nupdate({ target: \"m0d614crom14:2\", box: { w: 1240 } });\nconst panel = [\n  \"**4 main areas of concerns raised in Europe**\",\n  \"**Exposure to extraterritorial law**\\nUS hyperscalers create legal uncertainty under EU data protection rules, as laws such as the US CLOUD Act impose conflicting obligations.\",\n  \"**Operational**\\nDependence on a foreign provider means a system could be shut down or see reduced service levels for geopolitical reasons.\",\n  \"**Financial**\\nOne-sided cost rises by large software vendors, and tariffs, raise IT costs that cloud providers pass on as higher prices.\",\n  \"**Macroeconomic**\\nOver €200bn of European tech spend goes to US tech companies.\"\n].join(\"\\n\\n\");\nupdate({ target: \"m0d614crom14:28\", textStyle: \"body2\", text: panel });\nget({ target: s }).problems",
         "summary": "Narrow title to balance its break; tighten the panel text to fit"
       },
       "ok": true,
       "rev": 3,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "const s = \"m0d614crom14:1\";\nconst chart = \"m0d614crom14:3\";\nconst vals = [27,22,18,16,15,15,14,15,14];\nconst yOf = (val) => 526.52 - (val - 10) * 25.6;\nconst x0 = 48.8, step = (654.688 - 48.8) / 8;\nremove({ target: \"m0d614crom14:27\" });\nvals.forEach((val, i) => {\n  const cx = x0 + i * step;\n  const y = yOf(val);\n  insert({ parent: chart, kind: \"text\", textStyle: \"label\", text: `${val}%`, alignV: \"bottom\", box: { x: cx - 32, y: y - 40, w: 64, h: 31.2 } });\n});\nget({ target: s }).problems",
         "summary": "Label every point on the line chart"
       },
       "ok": true,
       "rev": 4,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "get({ target: \"m0d614crom14:3\" }).nodes.map(n => ({ id: n.id, box: [Math.round(n.box.x), Math.round(n.box.y), Math.round(n.box.w), Math.round(n.box.h)], text: n.text && n.text.slice(0, 12) })).filter(n => n.text !== undefined)",
         "summary": "Check the chart's label positions"
       },
       "ok": true,
       "rev": 4,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "remove({ targets: [\"m0paimx9l0lh:1\",\"m0paimx9l0lh:2\",\"m0paimx9l0lh:3\",\"m0paimx9l0lh:4\",\"m0paimx9l0lh:5\",\"m0paimx9l0lh:6\",\"m0paimx9l0lh:7\",\"m0paimx9l0lh:8\",\"m0paimx9l0lh:9\"] });\nconst c = get({ target: \"m0d614crom14:3\" });\n({ box: c.box, kids: c.nodes.filter(n => n.text !== undefined).map(n => [n.id, Math.round(n.box.x), Math.round(n.box.y), n.text.slice(0, 8)]) })",
         "summary": "Remove the mis-placed labels and check the chart is restored"
       },
       "ok": true,
       "rev": 5,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "const s = \"m0d614crom14:1\";\nconst vals = [27,22,18,16,15,15,14,15,14];\nconst yOf = (val) => 280 + 526.52 - (val - 10) * 25.6;\nconst x0 = 120 + 48.8, step = (978.8 - 48.8) / 8;\nvals.forEach((val, i) => {\n  const cx = x0 + i * step;\n  insert({ parent: s, kind: \"text\", textStyle: \"label\", text: `${val}%`, alignV: \"bottom\", box: { x: Math.round(cx - 32), y: Math.round(yOf(val) - 40), w: 64, h: 31 } });\n});\nget({ target: s }).problems",
         "summary": "Add a value label above each point on the slide"
       },
       "ok": true,
       "rev": 6,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "screenshot({ target: \"m0d614crom14:1\" });\nget({ target: \"m0d614crom14:1\" }).nodes.filter(n => n.text !== undefined).map(n => [n.id, Math.round(n.box.x), Math.round(n.box.y), Math.round(n.box.w), Math.round(n.box.h), n.text.slice(0, 10)])",
         "summary": "Screenshot the slide to check the chart and labels"
       },
       "ok": true,
       "rev": 6,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "const s = \"m0d614crom14:1\";\nremove({ targets: [\"m20kihss9xi9:1\",\"m20kihss9xi9:2\",\"m20kihss9xi9:3\",\"m20kihss9xi9:4\",\"m20kihss9xi9:5\",\"m20kihss9xi9:6\",\"m20kihss9xi9:7\",\"m20kihss9xi9:8\",\"m20kihss9xi9:9\"] });\nconst vals = [27,22,18,16,15,15,14,15,14];\nconst yOf = (val) => 397 + (30 - val) * 25.5;\nconst x0 = 168, step = (1098 - 168) / 8;\nvals.forEach((val, i) => {\n  const cx = x0 + i * step;\n  const below = val <= 15;\n  const y = below ? yOf(val) + 9 : yOf(val) - 39;\n  insert({ parent: s, kind: \"text\", textStyle: \"label\", text: `${val}%`, alignV: \"top\", box: { x: Math.round(cx - 32), y: Math.round(y), w: 64, h: 31 } });\n});\nscreenshot({ target: s });\nget({ target: s }).problems",
         "summary": "Reposition the point labels to match the plotted points"
       },
       "ok": true,
       "rev": 7,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "const s = \"m0d614crom14:1\";\nconst nodes = get({ target: s }).nodes.filter(n => [\"22%\",\"18%\",\"16%\"].includes(n.text));\nnodes.forEach(n => update({ target: n.id, box: { x: Math.round(n.box.x + 36) } }));\nscreenshot({ target: s });\nget({ target: s }).problems",
         "summary": "Nudge the three descending-line labels clear of the line"
       },
       "ok": true,
       "rev": 8,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
@@ -283,25 +283,25 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14",
         "script": "findings()",
         "summary": "Run the deck-wide findings check before finishing"
       },
       "ok": true,
       "rev": 8,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+        "deck": "recorded-deck",
         "runId": "r0d614crom14"
       },
       "ok": true,
       "rev": 9,
-      "deck": "bdb06aaa2c7d7cf39074485e2df8c4c1",
+      "deck": "recorded-deck",
       "runId": "r0d614crom14"
     }
   ]

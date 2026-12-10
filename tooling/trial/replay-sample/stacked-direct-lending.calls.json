@@ -95,82 +95,82 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "09d3c97ff36463900b6b5b2c664678de",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "09d3c97ff36463900b6b5b2c664678de",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\nconst s = \"s:3\";\nconst keys = [\"layout.margin.side\",\"layout.region.title.y\",\"layout.region.body.y\",\"layout.region.body.h\",\"layout.region.stack.w\",\"layout.region.headlineNumber.w\",\"layout.region.source.y\",\"layout.region.title.h\",\"text.title\"];\nconst out = {};\nkeys.forEach(k => out[k] = v[k]);\nprint(JSON.stringify(out));\nconst names = Object.keys(v).filter(k => k.startsWith(\"layout.region\")).slice(0,60);\nprint(JSON.stringify(names));\n",
         "summary": "Read layout variables"
       },
       "ok": true,
       "rev": 1,
-      "deck": "09d3c97ff36463900b6b5b2c664678de"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "09d3c97ff36463900b6b5b2c664678de",
+        "deck": "recorded-deck",
         "runId": "build-1",
         "script": "const v = variables({});\nconst s = \"s:3\";\nconst side = v[\"layout.margin.side\"];\nconst W = 1920 - 2 * side;\nremove({ targets: [\"s:4\", \"s:5\"] });\nconst title = insert({ parent: s, kind: \"text\", textStyle: \"title\", alignV: \"top\", text: \"Direct lending continued its robust growth in 2024, providing 90% of middle-market buyout financing by the end of the year\", box: { x: side, y: v[\"layout.region.title.y\"], w: W, h: 200 } });\nconst bodyY = v[\"layout.region.body.y\"];\nconst bodyH = v[\"layout.region.body.h\"];\nconst hw = v[\"layout.region.headlineNumber.w\"];\nconst headline = insert({ parent: s, kind: \"block\", block: \"headline-number\", box: { x: side + W - hw, y: bodyY, w: hw, h: bodyH }, value: \"90%\", words: \"of middle-market buyout loans came from direct lenders in 2024\" });\nconst chart = insert({ parent: s, kind: \"block\", block: \"stacked-column\", box: { x: side, y: bodyY, w: W - hw - 40, h: bodyH }, title: \"\", subtitle: \"Share of US middle-market leveraged buyout loan issuance by debt type, %, 2014 to 2024\", periods: [\"2014\",\"2015\",\"2016\",\"2017\",\"2018\",\"2019\",\"2020\",\"2021\",\"2022\",\"2023\",\"2024\"], parts: [[\"Direct lending\", [36,51,56,49,63,58,66,75,80,80,90]], [\"Syndicated debt\", [64,49,44,51,37,42,34,25,20,20,10]]], suffix: \"%\", variant: \"100%\", source: \"Note: Middle market covers issuers with revenues under $500 million and a total loan package under $500 million. Direct lending includes nonsyndicated facilities, club lending among them. Source: loan market data provider\" });\nprint(JSON.stringify({title, headline, chart}));\nfindings({ target: s });\n",
         "summary": "Build title, 100% stacked chart and headline number"
       },
       "ok": true,
       "rev": 2,
-      "deck": "09d3c97ff36463900b6b5b2c664678de",
+      "deck": "recorded-deck",
       "runId": "r1ug4pfaknti"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "09d3c97ff36463900b6b5b2c664678de",
+        "deck": "recorded-deck",
         "runId": "r1ug4pfaknti",
         "script": "screenshot({ target: \"s:3\" });\nget({ target: \"s:3\" }).nodes.map(n => ({id: n.id, kind: n.kind, box: n.box, text: n.text}));\n",
         "summary": "Screenshot slide to review"
       },
       "ok": true,
       "rev": 2,
-      "deck": "09d3c97ff36463900b6b5b2c664678de",
+      "deck": "recorded-deck",
       "runId": "r1ug4pfaknti"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "09d3c97ff36463900b6b5b2c664678de",
+        "deck": "recorded-deck",
         "runId": "r1ug4pfaknti",
         "script": "update({ target: \"m1ug4pfaknti:5\", props: { source: \"loan market data provider. Middle market: issuers with revenues under $500 million and a total loan package under $500 million. Direct lending includes nonsyndicated facilities, club lending among them\" } });\nfindings({ target: \"s:3\" });\n",
         "summary": "Fix source line to avoid doubled Source label"
       },
       "ok": true,
       "rev": 3,
-      "deck": "09d3c97ff36463900b6b5b2c664678de",
+      "deck": "recorded-deck",
       "runId": "r1ug4pfaknti"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "09d3c97ff36463900b6b5b2c664678de",
+        "deck": "recorded-deck",
         "runId": "r1ug4pfaknti",
         "script": "screenshot({ target: \"s:3\" });\nfinal = findings();\nfinal;\n",
         "summary": "Re-screenshot and run deck final check"
       },
       "ok": true,
       "rev": 3,
-      "deck": "09d3c97ff36463900b6b5b2c664678de",
+      "deck": "recorded-deck",
       "runId": "r1ug4pfaknti"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "09d3c97ff36463900b6b5b2c664678de",
+        "deck": "recorded-deck",
         "runId": "r1ug4pfaknti"
       },
       "ok": true,
       "rev": 4,
-      "deck": "09d3c97ff36463900b6b5b2c664678de",
+      "deck": "recorded-deck",
       "runId": "r1ug4pfaknti"
     }
   ]

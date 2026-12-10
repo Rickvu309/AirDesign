@@ -131,26 +131,26 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+        "deck": "recorded-deck",
         "summary": "Add content slide with title and group 1 strip",
         "script": "const v = variables({});\nconst left = v[\"layout.margin.side\"];\nconst width = v[\"layout.region.body.w\"];\nconst s = insert({ kind: \"slide\" });\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"GenAI is already having a transformative effect on many industries and is being prioritized by executives\", alignV: \"top\", box: { x: left, y: v[\"layout.region.title.y\"], w: width, h: 200 } });\nconst lbl1 = insert({ parent: s, kind: \"text\", textStyle: \"heading\", text: \"The new technology's impact across industries\", box: { x: left, y: v[\"layout.region.body.y\"], w: width, h: 60 } });\nconst strip1 = insert({ parent: s, kind: \"block\", block: \"stat-strip\", box: { x: left, y: v[\"layout.region.body.y\"] + 100, w: width }, focus: \"\", figures: [\n  { figure: \"~88%\", label: \"Technology: software developers reporting higher productivity with a GenAI code assistant\", icon: \"\" },\n  { figure: \"21 days\", label: \"Biopharma: GenAI time to identify a novel lung-disease drug candidate, vs. years traditionally\", icon: \"\" },\n  { figure: \"~30%\", label: \"Insurance: reduction in customer service costs for platforms using GenAI\", icon: \"\" },\n  { figure: \"1.5x\", label: \"Retail: conversion rate increase from automated on-model image generation\", icon: \"\" }\n] });\nconst del = remove({ target: \"s:3\" });\nprint(JSON.stringify({ v: [v[\"layout.margin.side\"], v[\"layout.region.title.y\"], v[\"layout.region.body.y\"], v[\"layout.region.body.h\"], v[\"layout.region.source.y\"], v[\"gap.group\"], v[\"gap.section\"], v[\"layout.region.body.w\"]] }));\nget({ target: s }).problems.concat([]);\n({ slide: s, strip1, lbl1, nodes: get({ target: strip1 }).box });"
       },
       "ok": true,
       "rev": 2,
-      "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+      "deck": "recorded-deck",
       "runId": "r19gpyr7bjle"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+        "deck": "recorded-deck",
         "runId": "r19gpyr7bjle",
         "summary": "Tighten group 1 labels and test strip heights",
         "script": "const v = variables({});\nconst left = v[\"layout.margin.side\"];\nconst width = v[\"layout.region.body.w\"];\nconst s = \"m19gpyr7bjle:1\";\nconst strip1 = \"m19gpyr7bjle:4\";\nconst strip2 = insert({ parent: s, kind: \"block\", block: \"stat-strip\", box: { x: left, y: 700, w: width }, focus: \"\", figures: [\n  { figure: \"$20B+\", label: \"Committed VC funding for GenAI in the last three years alone\", icon: \"\" },\n  { figure: \"67%\", label: \"Senior IT leaders prioritizing GenAI within the next 18 months\", icon: \"\" },\n  { figure: \"45%\", label: \"Executive leaders whose investment rose after a chat assistant\", icon: \"\" }\n] });\nupdate({ target: strip1, figures: [\n  { figure: \"~88%\", label: \"Software developers report higher productivity\", icon: \"\" },\n  { figure: \"21 days\", label: \"To find a novel lung-disease drug candidate, vs. years\", icon: \"\" },\n  { figure: \"~30%\", label: \"Lower customer service costs for insurance platforms\", icon: \"\" },\n  { figure: \"1.5x\", label: \"Retailer conversion rate lift from on-model images\", icon: \"\" }\n] });\n({ s1: get({ target: strip1 }).box, s2: get({ target: strip2 }).box, strip2 });"
@@ -160,40 +160,40 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+        "deck": "recorded-deck",
         "runId": "r19gpyr7bjle",
         "summary": "Tighten group 1 labels and add group 2 strip",
         "script": "const v = variables({});\nconst left = v[\"layout.margin.side\"];\nconst width = v[\"layout.region.body.w\"];\nconst s = \"m19gpyr7bjle:1\";\nconst strip1 = \"m19gpyr7bjle:4\";\nupdate({ target: strip1, props: { figures: [\n  { figure: \"~88%\", label: \"Software developers report higher productivity\", icon: \"\" },\n  { figure: \"21 days\", label: \"To find a novel lung-disease drug candidate, vs. years\", icon: \"\" },\n  { figure: \"~30%\", label: \"Lower customer service costs for insurance platforms\", icon: \"\" },\n  { figure: \"1.5x\", label: \"Retailer conversion rate lift from on-model images\", icon: \"\" }\n] } });\nconst strip2 = insert({ parent: s, kind: \"block\", block: \"stat-strip\", box: { x: left, y: 700, w: width }, focus: \"\", figures: [\n  { figure: \"$20B+\", label: \"Committed VC funding for GenAI in the last three years alone\", icon: \"\" },\n  { figure: \"67%\", label: \"Senior IT leaders prioritizing GenAI within the next 18 months\", icon: \"\" },\n  { figure: \"45%\", label: \"Executive leaders whose investment rose after a chat assistant\", icon: \"\" }\n] });\n({ s1: get({ target: strip1 }).box, s2: get({ target: strip2 }).box, strip2 });"
       },
       "ok": true,
       "rev": 3,
-      "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+      "deck": "recorded-deck",
       "runId": "r19gpyr7bjle"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+        "deck": "recorded-deck",
         "runId": "r19gpyr7bjle",
         "summary": "Lay out group labels, strips and source line",
         "script": "const v = variables({});\nconst left = v[\"layout.margin.side\"];\nconst width = v[\"layout.region.body.w\"];\nconst s = \"m19gpyr7bjle:1\";\nconst strip1 = \"m19gpyr7bjle:4\";\nconst lbl1 = \"m19gpyr7bjle:3\";\nconst strip2 = \"m2c3xk2h0jyd:13\";\nupdate({ target: lbl1, box: { x: left, y: 280, w: width, h: 50 } });\nupdate({ target: strip1, box: { x: left, y: 345 } });\nconst lbl2 = insert({ parent: s, kind: \"text\", textStyle: \"heading\", text: \"Likely to see rapid adoption and massive investment\", box: { x: left, y: 650, w: width, h: 50 } });\nupdate({ target: strip2, box: { x: left, y: 700 } });\nconst src = insert({ parent: s, kind: \"text\", textStyle: \"caption\", text: \"Sources: industry surveys, journal articles and venture databases\", box: { x: left, y: v[\"layout.region.source.y\"], w: width, h: 40 } });\nconst t = get({ target: s });\n({ title: t.nodes.filter(n => n.role === \"title\" || n.textStyle === \"title\").map(n => n.box), children: t.nodes.map(n => [n.id, n.kind, n.box.y, n.box.h]), problems: t.problems });"
       },
       "ok": true,
       "rev": 4,
-      "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+      "deck": "recorded-deck",
       "runId": "r19gpyr7bjle"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+        "deck": "recorded-deck",
         "runId": "r19gpyr7bjle",
         "summary": "Screenshot the slide and check the deck",
         "script": "const s = \"m19gpyr7bjle:1\";\nscreenshot({ target: s });\nconst d = get();\n({ slides: d.slides, problems: d.problems, layers: d.layers });"
       },
       "ok": true,
       "rev": 4,
-      "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+      "deck": "recorded-deck",
       "runId": "r19gpyr7bjle"
     },
     {
@@ -206,25 +206,25 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+        "deck": "recorded-deck",
         "runId": "r19gpyr7bjle",
         "summary": "Run final findings check",
         "script": "findings();"
       },
       "ok": true,
       "rev": 4,
-      "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+      "deck": "recorded-deck",
       "runId": "r19gpyr7bjle"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+        "deck": "recorded-deck",
         "runId": "r19gpyr7bjle"
       },
       "ok": true,
       "rev": 5,
-      "deck": "86e1138bbf5f6532a54cae65f742ce5d",
+      "deck": "recorded-deck",
       "runId": "r19gpyr7bjle"
     }
   ]
