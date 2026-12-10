@@ -16,8 +16,8 @@
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "d28e4c3c5b90",
-      "blob": "962e9940f7c0026bef2e92af4d0fb0ab9841e529"
+      "digest": "4d7ac3a5fe94",
+      "blob": "86d91fc04d73eb6e40a479c37874c3fe336a8e58"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",
