@@ -1,6 +1,6 @@
 import * as Sentry from "@sentry/node"
 import { afterEach, expect, it, vi } from "vitest"
-import { startSentry } from "./sentry.js"
+import { sentryCollects, startSentry } from "./sentry.js"
 
 vi.mock("@sentry/node", async (actual) => ({ ...(await actual<typeof Sentry>()), init: vi.fn() }))
 
@@ -21,7 +21,7 @@ it("stays off without a DSN", () => {
   expect(Sentry.init).not.toHaveBeenCalled()
 })
 
-it("starts in development with every trace and Sentry's full default data", () => {
+it("starts in development with every trace, and collects no bodies, prompts, tool arguments, cookies or headers", () => {
   startSentry({ dsn, environment: "development", release: undefined })
   expect(Sentry.init).toHaveBeenCalledOnce()
   expect(started()).toMatchObject({
@@ -30,7 +30,15 @@ it("starts in development with every trace and Sentry's full default data", () =
     tracesSampleRate: 1,
   })
   expect(started()).not.toHaveProperty("release")
-  expect(started()).not.toHaveProperty("dataCollection")
+  expect(started().dataCollection).toBe(sentryCollects)
+  expect(sentryCollects).toMatchObject({
+    cookies: false,
+    httpHeaders: false,
+    httpBodies: [],
+    genAI: { inputs: false, outputs: false },
+    mcp: { inputs: false, outputs: false },
+    stackFrameVariables: false,
+  })
 })
 
 it("samples a tenth of production traces and names the release by commit", () => {

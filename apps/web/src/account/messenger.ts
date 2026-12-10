@@ -106,8 +106,8 @@ export function showMessenger(): void {
   booted?.show()
 }
 
-export function updateMessenger(): void {
-  booted?.update({ last_request_at: Math.floor(Date.now() / 1000) })
+export function updateMessenger(shown: boolean): void {
+  if (shown) booted?.update({ last_request_at: Math.floor(Date.now() / 1000) })
 }
 
 function cookieDomains(hostname: string): readonly string[] {

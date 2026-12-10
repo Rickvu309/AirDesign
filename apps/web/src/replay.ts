@@ -1,3 +1,4 @@
+import { scrubbedText } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import type { PostHogConfig } from "posthog-js"
 
@@ -8,7 +9,14 @@ const media = ["img", "image", "picture", "svg", "video", "audio", "canvas", "ob
 const wordAttributes = new Set(["title", "placeholder", "alt", "value", "label", "content"])
 
 const maskWords = (name: string, value: string) =>
-  wordAttributes.has(name) || name.startsWith("aria-") || name.startsWith("data-") ? "*".repeat(value.length) : value
+  wordAttributes.has(name) || name.startsWith("aria-") || name.startsWith("data-")
+    ? "*".repeat(value.length)
+    : scrubbedText(value)
+
+const scrubbedProperties = (properties: Readonly<Record<string, unknown>>) =>
+  Object.fromEntries(
+    Object.entries(properties).map(([name, value]) => [name, typeof value === "string" ? scrubbedText(value) : value]),
+  )
 
 export const replayOptions = {
   api_host: "https://e.airdesign.app",
@@ -16,7 +24,8 @@ export const replayOptions = {
   persistence: "sessionStorage",
   person_profiles: "identified_only",
   loaded: (client) => client.register({ $geoip_disable: true }),
-  before_send: (event) => (event?.event === "$snapshot" ? event : null),
+  before_send: (event) =>
+    event?.event === "$snapshot" ? { ...event, properties: scrubbedProperties(event.properties) } : null,
   disable_session_recording: false,
   disable_external_dependency_loading: true,
   advanced_disable_feature_flags: true,
@@ -41,6 +50,7 @@ export const replayOptions = {
     recordHeaders: false,
     recordBody: false,
     recordCrossOriginIframes: false,
+    maskCapturedNetworkRequestFn: (request) => ({ ...request, name: scrubbedText(request.name) }),
   },
 } satisfies Partial<PostHogConfig>
 
