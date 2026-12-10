@@ -44,7 +44,8 @@ export function startSentry(
     tracesSampleRate: MODE === "production" ? 0.1 : 1,
     tracePropagationTargets: [/^\//],
     ...sentryScrubbing,
-    integrations: [
+    integrations: (defaults) => [
+      ...defaults.filter(({ name }) => name !== "BrowserSession"),
       ...sentryScrubbing.integrations,
       Sentry.browserTracingIntegration({
         beforeStartSpan: (span) => ({ ...span, name: scrubbedText(span.name) }),
