@@ -16,7 +16,7 @@ export async function openDoomDeck(remote: DoomRemote, deck: string, options: Do
 async function start(remote: DoomRemote, raw: string, how: "create" | "open", options: DoomOptions): Promise<Opened> {
   const id = readDeckId(raw)
   if (!id.ok) return { ok: false, refusal: "deck" }
-  const storage = options.storage ?? deviceStorage(id.deck)
+  const storage = options.storage ?? deviceStorage(id.deck, options.now)
   const kept = await storage.read().catch(() => undefined)
   if (how === "open" && kept?.fold !== undefined)
     return {

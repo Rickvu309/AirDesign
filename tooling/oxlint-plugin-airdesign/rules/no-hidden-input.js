@@ -20,10 +20,15 @@ const modules = new Set(["os", "node:os", "crypto", "node:crypto"])
 
 const filenameOf = (context) => String(context.filename ?? context.getFilename?.() ?? "").replaceAll("\\", "/")
 
-const applies = (filename) => {
-  if (filename.includes(".test.") || filename.includes(".spec.")) return false
-  return /\/(?:packages|apps)\/[^/]+\/(?:src|worker)\//u.test(filename)
+const productPath = (filename) => {
+  if (filename.includes(".test.") || filename.includes(".spec.")) return undefined
+  return /(?:^|\/)((?:packages|apps)\/[^/]+\/(?:src|worker)\/.*)$/u.exec(filename)?.[1]
 }
+
+const syncedCore = (file) => file.startsWith("packages/doom/") || file.startsWith("packages/live/")
+
+const lower = (file, count) =>
+  `${file} reads the clock, randomness or the temp folder ${String(count)} times now. Lower its count under no-hidden-input "kept" in tooling/oxlint-plugin-airdesign/oxlintrc.json to ${String(count)}${count === 0 ? ", or remove the entry" : ""}.`
 
 const keyName = (node, computed) => {
   if (!computed && node?.type === "Identifier") return node.name
@@ -47,16 +52,31 @@ const rule = {
   meta: {
     type: "problem",
     docs: {
-      description: "Reject reading the clock, randomness or the shared temp folder in product code.",
+      description:
+        "Reject reading the clock, randomness or the shared temp folder in product code, beyond a file's kept count that only goes down, and always in packages/doom and packages/live.",
     },
+    schema: [
+      {
+        type: "object",
+        properties: { kept: { type: "object", additionalProperties: { type: "integer" } } },
+        additionalProperties: false,
+      },
+    ],
   },
   create(context) {
-    if (!applies(filenameOf(context))) return {}
+    const file = productPath(filenameOf(context))
+    if (file === undefined) return {}
+    const allowed = syncedCore(file) ? 0 : (context.options?.[0]?.kept?.[file] ?? 0)
     const imported = new Map()
+    const found = []
     const report = (node, message) => {
-      if (!seam(node)) context.report({ node, message })
+      if (!seam(node)) found.push({ node, message })
     }
     return {
+      "Program:exit"(node) {
+        if (found.length > allowed) for (const each of found) context.report(each)
+        else if (found.length < allowed) context.report({ node, message: lower(file, found.length) })
+      },
       ImportDeclaration(node) {
         if (!modules.has(node.source.value)) return
         for (const specifier of node.specifiers) {
@@ -84,15 +104,14 @@ const rule = {
         const object = nameOf(node.init)
         for (const property of node.id.properties) {
           const message = members[`${object}.${keyName(property.key, property.computed === true)}`]
-          if (message !== undefined) context.report({ node: property, message })
+          if (message !== undefined) found.push({ node: property, message })
         }
       },
       CallExpression(node) {
-        if (nameOf(node.callee) === "Date") context.report({ node, message: clockMessage })
+        if (nameOf(node.callee) === "Date") found.push({ node, message: clockMessage })
       },
       NewExpression(node) {
-        if (nameOf(node.callee) === "Date" && node.arguments.length === 0)
-          context.report({ node, message: clockMessage })
+        if (nameOf(node.callee) === "Date" && node.arguments.length === 0) found.push({ node, message: clockMessage })
       },
     }
   },

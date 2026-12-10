@@ -15,6 +15,7 @@ type Following = {
   readonly failing?: () => boolean
   readonly role?: () => "owner" | "can-edit" | "can-view" | undefined
   readonly pause?: ((ms: number, signal?: AbortSignal) => Promise<void>) | undefined
+  readonly now?: () => number
 }
 
 const retryMilliseconds = 2_000
@@ -45,6 +46,7 @@ export function followDoom({
   failing = () => false,
   role = () => undefined,
   pause = waitFor,
+  now = Date.now,
 }: Following) {
   let held: AbortController | undefined
   const selectionChanged = Symbol()
@@ -57,7 +59,7 @@ export function followDoom({
   }
 
   let screenshotsUntil = 0
-  const screenshotsWanted = () => Date.now() < screenshotsUntil
+  const screenshotsWanted = () => now() < screenshotsUntil
 
   let caught = revision()
 
@@ -110,7 +112,7 @@ export function followDoom({
         if (!wait) caught = doom.rev(Math.max(revision(), answer.rev))
         wait = true
         if (answer.screenshots === true) {
-          screenshotsUntil = Date.now() + screenshotsWantedMilliseconds
+          screenshotsUntil = now() + screenshotsWantedMilliseconds
           tell()
         }
         send?.()

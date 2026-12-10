@@ -103,7 +103,7 @@ function readQueued(raw: unknown): Queued | undefined {
   return { ...queued, afterRead }
 }
 
-export function deviceStorage(deck: string): DoomStorage {
+export function deviceStorage(deck: string, now: () => number = Date.now): DoomStorage {
   const prefix = doomQueuePrefix(deck)
   const rows = new Map<string, { readonly key: string; readonly queued: Queued }>()
   let latest = 0
@@ -113,7 +113,7 @@ export function deviceStorage(deck: string): DoomStorage {
   let unsure = false
 
   const keyFor = (once: string): string => {
-    latest = Math.max(Date.now(), latest + 1)
+    latest = Math.max(now(), latest + 1)
     return `${prefix}${latest.toString(36).padStart(stampLength, "0")}\u0004${once}`
   }
 

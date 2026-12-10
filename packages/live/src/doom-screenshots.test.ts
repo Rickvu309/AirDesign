@@ -52,24 +52,19 @@ describe("a deck learns that an agent wants screenshots from its held catch-up",
       },
     }
     let now = 10_000
-    const spy = vi.spyOn(Date, "now").mockImplementation(() => now)
-    try {
-      const opened = await createDoomDeck(remote, "deck1", { storage: memoryStorage() })
-      if (!opened.ok) throw new Error("open")
-      expect(opened.deck.screenshotsWanted()).toBe(false)
-      let told = 0
-      opened.deck.subscribe(() => (told += 1))
-      const stop = new AbortController()
-      const following = opened.deck.follow(stop.signal)
-      await vi.waitFor(() => expect(opened.deck.screenshotsWanted()).toBe(true))
-      expect(told).toBeGreaterThan(0)
-      now += screenshotsWantedMilliseconds + 1
-      expect(opened.deck.screenshotsWanted()).toBe(false)
-      stop.abort()
-      await following
-    } finally {
-      spy.mockRestore()
-    }
+    const opened = await createDoomDeck(remote, "deck1", { storage: memoryStorage(), now: () => now })
+    if (!opened.ok) throw new Error("open")
+    expect(opened.deck.screenshotsWanted()).toBe(false)
+    let told = 0
+    opened.deck.subscribe(() => (told += 1))
+    const stop = new AbortController()
+    const following = opened.deck.follow(stop.signal)
+    await vi.waitFor(() => expect(opened.deck.screenshotsWanted()).toBe(true))
+    expect(told).toBeGreaterThan(0)
+    now += screenshotsWantedMilliseconds + 1
+    expect(opened.deck.screenshotsWanted()).toBe(false)
+    stop.abort()
+    await following
   })
 
   it("says it is already painting for an agent in each catch-up until the window ends, so the server does not tell it again", async () => {
@@ -90,20 +85,15 @@ describe("a deck learns that an agent wants screenshots from its held catch-up",
       },
     }
     const now = 10_000
-    const spy = vi.spyOn(Date, "now").mockImplementation(() => now)
-    try {
-      const opened = await createDoomDeck(remote, "deck1", { storage: memoryStorage() })
-      if (!opened.ok) throw new Error("open")
-      const before = bodies.length
-      const stop = new AbortController()
-      const following = opened.deck.follow(stop.signal)
-      await vi.waitFor(() => expect(bodies.length).toBeGreaterThanOrEqual(before + 4))
-      const followed = bodies.slice(before)
-      expect(followed.map((body) => body.screenshots === true)).toEqual([false, false, true, true])
-      stop.abort()
-      await following
-    } finally {
-      spy.mockRestore()
-    }
+    const opened = await createDoomDeck(remote, "deck1", { storage: memoryStorage(), now: () => now })
+    if (!opened.ok) throw new Error("open")
+    const before = bodies.length
+    const stop = new AbortController()
+    const following = opened.deck.follow(stop.signal)
+    await vi.waitFor(() => expect(bodies.length).toBeGreaterThanOrEqual(before + 4))
+    const followed = bodies.slice(before)
+    expect(followed.map((body) => body.screenshots === true)).toEqual([false, false, true, true])
+    stop.abort()
+    await following
   })
 })

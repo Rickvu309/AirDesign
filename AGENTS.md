@@ -127,6 +127,6 @@ Most changes need no doc. Agents read the code.
 - Charts and diagrams are blocks built from ordinary layers, never a special node kind.
 - Extend before you build a parallel version. Remove dead code before you add new code. A guard is a fix only when the state it handles is legitimate; otherwise fix the first place that went wrong.
 - No comments. The gate refuses each one (`no-comments`).
-- Product code takes the clock, random ids and temp folders as options (`no-hidden-input`, a warning for now). Colours come from theme tokens, never raw hex (`no-raw`).
+- Product code takes the clock, random ids and temp folders as options (`no-hidden-input`: an error in `packages/doom` and `packages/live`, a per-file count elsewhere that only goes down). Colours come from theme tokens, never raw hex (`no-raw`).
 - Reduced motion shows the finished state.
 - Tests assert what a person or agent can observe. No blind waits and no retries (`no-blind-wait`).
