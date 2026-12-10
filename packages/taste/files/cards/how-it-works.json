@@ -5,14 +5,12 @@
   "job": "Explain something simply to an audience meeting it for the first time: three to five numbered steps in a row, each with a short label and a line or two saying what happens, and an icon where one helps. Use it to make a thing understandable, not to specify a procedure.",
   "references": [
     {
-      "title": "UK Growth Gateway, Masterclass: Fundraising in Africa",
-      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "title": "A consulting firm's published deck",
       "page": 39,
       "what was measured": "Printed slide 38, how to work an investor event in three numbered steps: Before the event, During the event, After the event, each with three captioned cards beneath it and one calendar icon leading the row. Source page [960.0, 540.0] pt fitted at 2.000 px/pt to 1920 x 1080 px, no letterbox. Step columns [189.5, 371.4, 670.9, 979.5], [719.4, ...], [1249.3, 371.4, 1730.7, 979.5], each 481.4 px wide; marker badges 53.7 px at centres 430.2, 960.1, 1490.1; step label type 31.9 px. Measured marker-size 1.683 em, marker-pitch 9.85 and step-span 80.2."
     },
     {
-      "title": "UK Growth Gateway, Masterclass: Fundraising in Africa",
-      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "title": "A consulting firm's published deck",
       "page": 42,
       "what was measured": "Printed slide 41, cold outreach in four numbered steps: Find the right investors, Draft a cold email, Follow up (don't spam), Track & optimise, each with three captioned cards beneath it and one envelope icon leading the row. Same page geometry as printed slide 38. Step columns [189.5, 371.4, 564.3, 979.5] and three more, each 374.8 px wide; marker badges 53.7 px at centres 376.9, 795.8, 1214.7, 1633.6; step label type 31.9 px. Measured marker-size 1.683 em, marker-pitch 7.79 and step-span 85.0."
     },

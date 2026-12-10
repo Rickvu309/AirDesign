@@ -127,7 +127,7 @@
     },
     {
       "case": "Who sees which step matters (front stage and back stage)",
-      "expected": "Keep the lanes and order them customer, front stage, back stage, support, as a service blueprint does (NNSB)."
+      "expected": "Keep the lanes and order them customer, front stage, back stage, support, as a service blueprint does."
     }
   ],
   "measures": [

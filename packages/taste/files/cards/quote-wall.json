@@ -157,7 +157,7 @@
       "min": 0.8,
       "max": 1.29,
       "unit": "ratio",
-      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. the AAR p. 54 is left out: it attributes by a colour key only."
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. The AAR p. 54 is left out: it attributes by a colour key only."
     }
   ]
 }

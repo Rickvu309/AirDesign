@@ -8,6 +8,7 @@ const self = fileURLToPath(import.meta.url)
 const hashesFile = path.join(path.dirname(self), "firm-names.json")
 const word = /[\p{L}\p{N}]+(?:&(?![\p{L}\p{N}]))?/gu
 const hashOf = (salt, text) => createHash("sha256").update(`${salt}\n${text}`).digest("hex").slice(0, 20)
+const plain = (text) => (/[^\x00-\x7f]/.test(text) ? text.normalize("NFKD").replace(/[\p{M}\p{Cf}]/gu, "") : text)
 const sorted = (salt, list) => [...new Set(list.map((text) => hashOf(salt, text)))].sort()
 
 export function hashNames(lines, salt) {
@@ -49,7 +50,8 @@ export function nameFinder({ salt, words, starts, runs }) {
     }
     return -1
   }
-  return (file, source) => {
+  return (file, text) => {
+    const source = plain(text)
     const list = source.match(word) ?? []
     const hits = []
     for (let at = 0; at < list.length; at++) if (endOf(list, at) >= 0) hits.push([at, endOf(list, at)])
@@ -71,7 +73,8 @@ export function scanNames(root, hashes) {
   const faultsIn = nameFinder(hashes)
   return worktreeFiles(root).flatMap((file) => {
     const bytes = fs.readFileSync(path.join(root, file))
-    return bytes.subarray(0, 8000).includes(0) ? [] : faultsIn(file, bytes.toString("utf8"))
+    const named = faultsIn(file, file).map((fault) => fault.replace(/:1: /, ": its name "))
+    return [...named, ...(bytes.subarray(0, 8000).includes(0) ? [] : faultsIn(file, bytes.toString("utf8")))]
   })
 }
 
