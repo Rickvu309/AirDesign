@@ -3,7 +3,7 @@ import { type Flat, type Point, type View, dot, project, toward, viewOf } from "
 import type { Camera } from "./camera.js"
 import type { Bounds } from "./prisms.js"
 import { exact, fail, listed } from "./scene-read.js"
-import type { Part, Tone, Triple } from "./scene.js"
+import type { Part, Scene, Tone, Triple } from "./scene.js"
 
 export type Motion = "move" | "turn" | "through"
 export type Way = { readonly axis: 0 | 1 | 2 | "along"; readonly sign: -1 | 0 | 1 }
@@ -244,6 +244,38 @@ export function arrowProblems(
           motion === "turn"
             ? `"${name}" turns round the ${axis} axis, which lies across the view, so its arc is seen edge-on.${fix}`
             : `"${name}" points along ${axis}, straight at the reader, so it shows as a dot.${fix}`,
+      },
+    ]
+  })
+}
+
+const inward = /\b(in|inlet|intake|suction|supply|feed)\b/i
+const outward = /\b(out|outlet|discharge|exhaust|spout|drain)\b/i
+
+export function flowProblems(scene: Scene): readonly { code: string; says: string }[] {
+  const middles = scene.parts.flatMap((part) =>
+    part.kind === "box"
+      ? [add(part.at, scale(part.size, 1 / 2))]
+      : part.kind === "cylinder"
+        ? [add(part.at, [0, 0, part.height / 2])]
+        : [],
+  )
+  if (middles.length === 0) return []
+  const centre = scale(middles.reduce(add), 1 / middles.length)
+  const away = (point: Point) => Math.hypot(...sub(point, centre))
+  return scene.arrows.flatMap(({ name, on, way }) => {
+    const pipe = scene.parts.find((part) => part.name === on)
+    if (way.axis !== "along" || pipe?.kind !== "pipe") return []
+    const words = `${name} ${on}`
+    const [isIn, isOut] = [inward.test(words), outward.test(words)]
+    if (isIn === isOut) return []
+    const [from, to] = way.sign > 0 ? [pipe.points[0]!, pipe.points.at(-1)!] : [pipe.points.at(-1)!, pipe.points[0]!]
+    if (Math.abs(away(to) - away(from)) <= pipe.radius || away(to) < away(from) === isIn) return []
+    const flip = way.sign > 0 ? "back" : "forward"
+    return [
+      {
+        code: "figure-arrow-backward",
+        says: `"${name}" is named for flow ${isIn ? "into" : "out of"} the machine, but it runs ${isIn ? "away from" : "toward"} it along "${on}": forward runs from a pipe's first point to its last. Set its move to "${flip}" with update({ target: figure, props: { parts } }).`,
       },
     ]
   })

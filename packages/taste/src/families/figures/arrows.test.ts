@@ -308,6 +308,40 @@ describe("figure arrows", () => {
     }
   })
 
+  it("finds a pipe arrow that runs against its in or out name, and the way its fix line names clears it", () => {
+    const line = stand.map((part) => (part.name === "Feed" ? { ...part, name: "Line" } : part))
+    const codes = (arrow: Raw) =>
+      figureProblems(readScene({ ...scene([]), parts: [...line, arrow] }), { tail: 0.2, dot: 0.18 })
+        .filter(({ code }) => code === "figure-arrow-backward")
+        .map(({ says }) => says)
+    for (const name of ["Inlet flow", "Water out"]) {
+      const found = ["forward", "back"].map((move) => codes({ name, kind: "arrow", on: "Line", move }))
+      expect(found.filter((each) => each.length > 0)).toHaveLength(1)
+      const [said] = found.find((each) => each.length > 0)!
+      const flip = /move to "(\w+)"/.exec(said!)![1]
+      expect(codes({ name, kind: "arrow", on: "Line", move: flip })).toEqual([])
+    }
+    expect(codes({ name: "Flow", kind: "arrow", on: "Line", move: "back" })).toEqual([])
+    expect(codes({ name: "Flow", kind: "arrow", on: "Line", move: "forward" })).toEqual([])
+    const drop = {
+      name: "Top inlet",
+      kind: "pipe",
+      tone: "subject",
+      radius: 3,
+      points: [
+        [0, -30, 100],
+        [0, -30, 60],
+      ],
+    }
+    const dropped = (move: string) =>
+      figureProblems(
+        readScene({ ...scene([]), parts: [...line, drop, { name: "In", kind: "arrow", on: "Top inlet", move }] }),
+        { tail: 0.2, dot: 0.18 },
+      ).filter(({ code }) => code === "figure-arrow-backward")
+    expect(dropped("forward")).toEqual([])
+    expect(dropped("back")).toHaveLength(1)
+  })
+
   it("draws a ghost part as its outline only, so a label behind it still shows", () => {
     const parts = (tone: string) => [
       box("Base", [-60, -40, 0], [120, 80, 8], { tone: "base" }),
