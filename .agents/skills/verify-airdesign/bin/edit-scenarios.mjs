@@ -317,4 +317,17 @@ export const scenarios = [
     ],
     expect: [{ shown: "run-0", onHead: true }],
   },
+  {
+    name: "an agent releases a recolour by hand while another tab redraws the block",
+    steps: [
+      ["a", "paste"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["b", "recolour"],
+      ["agent", "release"],
+      ["a", "redraw"],
+      ["b", "catchUp"],
+    ],
+    expect: [{ released: "fills" }, { linked: true }],
+  },
 ]

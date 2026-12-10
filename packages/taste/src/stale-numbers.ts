@@ -24,7 +24,8 @@ export type StaleNumber = {
 }
 
 type Origin = Props["origin"]
-type Figure = { readonly values: readonly number[]; readonly step: number; readonly percent: boolean }
+type Reading = { readonly value: number; readonly step: number }
+type Figure = { readonly readings: readonly Reading[]; readonly percent: boolean }
 
 const scales: Readonly<Record<string, number>> = { k: 1e3, K: 1e3, M: 1e6, B: 1e9, bn: 1e9, tn: 1e12 }
 const figure = /([-+−]?)(\d[\d.,]*\d|\d)(?:\s?(bn|tn|[kKMB])(?![\p{L}]))?(\s?%)?/gu
@@ -47,23 +48,21 @@ export function figuresIn(words: string): readonly Figure[] {
     const signed = sign === "-" || sign === "−" ? -1 : 1
     const read = readings(digits!)
     if (read.length === 0) return []
-    return [
-      {
-        values: read.map(({ value }) => signed * value * by),
-        step: Math.max(...read.map(({ places }) => 10 ** -places * by)),
-        percent: percent !== undefined,
-      },
-    ]
+    const scaled = (times: number) =>
+      read.map(({ value, places }) => ({ value: signed * value * times, step: 10 ** -places * times }))
+    return [{ readings: by === 1 ? scaled(1) : [...scaled(by), ...scaled(1)], percent: percent !== undefined }]
   })
 }
 
+const near = (a: Reading, b: Reading) => Math.abs(a.value - b.value) <= (Math.max(a.step, b.step) / 2) * (1 + 1e-9)
+
 function sameFigure(one: Figure, two: Figure): boolean {
-  const near = (a: number, b: number, step: number) => Math.abs(a - b) <= (step / 2) * (1 + 1e-9)
-  const step = Math.max(one.step, two.step)
-  if (one.percent === two.percent) return one.values.some((a) => two.values.some((b) => near(a, b, step)))
   const [percent, share] = one.percent ? [one, two] : [two, one]
-  const shareStep = Math.max(percent.step, share.step * 100)
-  return percent.values.some((p) => share.values.some((s) => near(p, s, step) || near(p, s * 100, shareStep)))
+  const shares =
+    one.percent === two.percent
+      ? share.readings
+      : [...share.readings, ...share.readings.map(({ value, step }) => ({ value: value * 100, step: step * 100 }))]
+  return percent.readings.some((a) => shares.some((b) => near(a, b)))
 }
 
 const unmatched = (from: readonly Figure[], against: readonly Figure[]) =>
@@ -168,9 +167,9 @@ function changeFor(
   if (was.length !== 1 || now.length !== 1) return undefined
   const wanted = now[0]!
   const leaves = numbersIn(origin.props, "", [], []).filter(({ value }) =>
-    sameFigure(was[0]!, { values: [value], step: 0, percent: false }),
+    sameFigure(was[0]!, { readings: [{ value, step: 0 }], percent: false }),
   )
-  const values = [...new Set(wanted.values.flatMap((value) => [value, value / 100, value / 1e3, value / 1e6]))]
+  const values = [...new Set(wanted.readings.flatMap(({ value }) => [value, value / 100, value / 1e3, value / 1e6]))]
   let tries = 0
   for (const leaf of leaves)
     for (const value of values) {

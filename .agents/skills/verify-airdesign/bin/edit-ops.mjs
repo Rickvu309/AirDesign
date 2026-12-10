@@ -222,6 +222,17 @@ const agent = {
         S.doom.nodeId(`agent${String(world.step)}:${String((minted += 1))}`),
       )
     }),
+  release: (world) =>
+    agentLand(world, `run-${String(world.step)}`, (fold, S) => {
+      const root = blockRoot(S, fold)
+      const node = world.recoloured?.node
+      const made = root === undefined || node === undefined ? undefined : S.blocks.released?.(fold, root, node)
+      if (made === undefined) return undefined
+      let minted = 0
+      return S.blocks.intentWrites(fold, made, () =>
+        S.doom.nodeId(`agent${String(world.step)}:${String((minted += 1))}`),
+      )
+    }),
   values: (world) =>
     agentLand(world, `run-${String(world.step)}`, (_fold, S) => [
       { node: S.deck.deckNode, prop: "values.radius.card", value: 13 + world.step },

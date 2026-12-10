@@ -45,7 +45,12 @@ export function findingKinds(): readonly string[] {
   return [...new Set(kinds)].sort()
 }
 
-export type Slide = { readonly name: string; readonly script: string; readonly finds?: readonly string[] }
+export type Slide = {
+  readonly name: string
+  readonly script: string
+  readonly then?: string
+  readonly finds?: readonly string[]
+}
 
 export function corpus(): readonly (Slide & { readonly file: string })[] {
   return readdirSync(corpusFolder)
@@ -70,6 +75,7 @@ const title = (s, words) => text(s, "title", words, across(v["layout.region.titl
 const source = (s, words = "Source: FY26 segment report") => text(s, "caption", words, across(v["layout.region.source.y"], lineH("caption")))
 const block = (s, name, props = {}, at = {}) => insert({ kind: "block", block: name, parent: s, box: { x: left, y: v["layout.region.body.y"], ...at }, ...props })
 const fill = (s, box, color = "accent1") => insert({ parent: s, kind: "shape", fill: color, box })
+const layer = (name) => get().layers.split("\\n").find((line) => line.includes(\`name="\${name}"\`)).trim().split(" ")[0]
 const sharpPhoto = "${"a".repeat(64)}"
 const smallPhoto = "${"b".repeat(64)}"
 `
@@ -192,7 +198,9 @@ export async function corpusDeck(style = "consulting"): Promise<Reader> {
   return readerOn(style, open, deck!)
 }
 
-export async function slideFindings(script: string, style = "consulting"): Promise<Heard> {
+export async function slideFindings(script: string, style = "consulting", then?: string): Promise<Heard> {
   const read = await corpusDeck(style)
-  return read(`${prelude}\n${script}`)
+  const placed = await read(`${prelude}\n${script}`)
+  if (then === undefined || "refused" in placed) return placed
+  return read(`${prelude}\n${then}`)
 }

@@ -6,6 +6,8 @@ const steps = {
   RunUndo: "the agent's run is undone",
   HoldSwitch: "tab B works out a style switch from what it sees",
   SendSwitch: "B's style switch reaches the server",
+  Release: "an agent releases the marked field back to the block",
+  ReleaseUndo: "the agent's release is undone",
 }
 
 const shown = (f) => (f === 5 ? "A's value" : f === 7 ? "the agent's value" : `style ${String(f - 10)}'s drawing`)

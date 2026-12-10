@@ -12,6 +12,7 @@ it.each([
   ["431 (+12% on plan)", "431"],
   ["n/a", "431"],
   ["1.350", "1,350"],
+  ["$59M", "59"],
 ])("reads %j as printing the number in %j", (kept, data) => {
   expect(printsOtherNumber(kept, data)).toBe(false)
 })
@@ -23,6 +24,7 @@ it.each([
   ["45%", "0.52"],
   ["Tăng trưởng +70%", "+64%"],
   ["-5", "5"],
+  ["$64M", "59"],
 ])("reads %j as printing another number than %j", (kept, data) => {
   expect(printsOtherNumber(kept, data)).toBe(true)
 })

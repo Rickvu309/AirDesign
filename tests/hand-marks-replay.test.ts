@@ -67,6 +67,7 @@ type World = {
   a?: Step
   aUndone?: Step
   run?: Step
+  released?: Step
   held?: readonly doom.Write[]
 }
 
@@ -115,6 +116,25 @@ function switched(world: World): readonly doom.Write[] {
   return made.writes
 }
 
+function release(world: World): Step {
+  const s = styleOf(world)
+  const made = doom.intentWrites(
+    world.server,
+    [
+      {
+        op: "rebuild",
+        target: world.root,
+        base: drawing(s),
+        next: drawing(s),
+        release: { node: world.bar, fields: ["fills"] },
+      },
+    ],
+    { mint: () => doom.nodeId(`r:${String((world.turn += 1))}`), placement: placementRules, starts: startRules },
+  )
+  if ("refused" in made) throw new Error(JSON.stringify(made))
+  return landed(world, made.writes, agent)
+}
+
 function act(world: World, action: string): World {
   if (action === "Send") {
     const a = landed(world, field.set(world.bar, 5), tabA)
@@ -133,6 +153,11 @@ function act(world: World, action: string): World {
     return { ...world, server: after(world, run), run }
   }
   if (action === "RunUndo") return { ...world, server: after(world, undone(world, world.run!, agent)) }
+  if (action === "Release") {
+    const released = release(world)
+    return { ...world, server: after(world, released), released }
+  }
+  if (action === "ReleaseUndo") return { ...world, server: after(world, undone(world, world.released!, agent)) }
   if (action === "HoldSwitch") return { ...world, held: switched(world) }
   if (action === "SendSwitch") {
     const send = (writes: readonly doom.Write[]) => {
