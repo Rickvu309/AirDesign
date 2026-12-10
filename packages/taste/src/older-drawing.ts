@@ -5,6 +5,45 @@ const joins = [", ", ": ", "; ", " of ", " to ", " by ", " for ", " from the "]
 const number = /\d[\d,]*(?:\.\d+)?/gu
 const numberAt = /\d[\d,]*(?:\.\d+)?/uy
 const flat = (chars: string) => chars.replace(/\u00a0/gu, " ")
+const standIns: ReadonlySet<string> = new Set([
+  "n/a",
+  "None",
+  "Unknown",
+  "TBD",
+  "To be agreed",
+  "To be confirmed",
+  "To be decided",
+  "To be defined",
+  "Owner to be agreed",
+  "Date to be agreed",
+  "Result to be agreed",
+  "Response to be agreed",
+  "Criteria to be agreed",
+  "Accountable to be agreed",
+  "Decision maker to be confirmed",
+  "Status to be confirmed",
+  "Mitigation to be defined",
+  "Test to be defined",
+  "Measure to be set",
+  "To move up: To be defined",
+  "No baseline yet",
+  "No data yet",
+  "Not assessed",
+  "Not yet assessed",
+  "Not yet costed",
+  "Not yet known",
+  "Not yet researched",
+  "Speaker unknown",
+])
+const renamed: ReadonlyMap<string, string> = new Map([["End to be confirmed", "Estimated end"]])
+const standing = (part: string) => !standIns.has(part.trim())
+const withoutStandIns = (chars: string) =>
+  chars
+    .split("\n")
+    .filter(standing)
+    .map((line) => line.split(", ").filter(standing).join(", "))
+    .join("\n")
+    .trim()
 
 type Step = { readonly said: string } | { readonly number: true } | { readonly either: readonly string[] }
 
@@ -82,11 +121,17 @@ const roundsTo = (saved: string, drawn: string) => {
 const kept = (parts: readonly string[]) =>
   parts.length > 1 && zeroAmount.test(parts.at(-1)!) ? parts.slice(0, -1) : parts
 
-export const olderDrawing = (saved: string, drawn: string) => {
-  const [was, now] = [flat(saved).trim(), flat(drawn).trim()]
-  if (loneDash.test(was)) return now === "n/a"
+const reprinted = (was: string, now: string) => {
   const parts = was.split(retired)
   if (parts.length < 2 || parts.some((part) => part === "")) return false
   const shown = kept(parts)
   return printed(shown, now) && roundsTo(shown.join(" "), now)
+}
+
+export const olderDrawing = (saved: string, drawn: string) => {
+  const [was, now] = [flat(saved).trim(), flat(drawn).trim()]
+  if (loneDash.test(was)) return now === "n/a" || now === ""
+  if (renamed.get(was) === now) return true
+  const bare = withoutStandIns(was)
+  return bare === was ? reprinted(was, now) : bare === now || reprinted(bare, now)
 }
