@@ -5,23 +5,23 @@ description: "AirDesign's way of making slides. Read it before any deck work: it
 
 # Air mode
 
-Read a guide with `airdesign_read_skill({ name })` when its trigger below fires, not all of them up front.
+Each line below carries its rule; the guides it names hold more detail. Read your playbook, `execute`, `kit`, `kit/jobs` and the `kit/<block>` page of each block you place, all in as few turns as you can, and open another guide only when its line here leaves you unsure. Read a guide with `airdesign_read_skill({ name })`.
 
 ## Non-negotiables
 
 - Match the request to its playbook: a new deck from a brief, notes or data → `new-deck`; a template the person names → `from-template`; changes to named slides → `edit-slides`; data to show on a slide → `add-exhibit`; brand, colours, fonts or style → `restyle`; a deck to fix, tidy or shorten → `redesign-deck`; a deck to check → `review-deck`. When unsure, use `new-deck`.
-- Before placing anything in a new or rebuilt deck, run `outline`. While building or changing a slide, run `check-slide` after each block. Before `airdesign_stop_run`, run `final-check`.
-- A deck that asks a decider to approve, choose or fund → `answer-first`, `no-option-left-out`, `end-on-the-ask`. Lead with what this decider weighs: return for finance, customers for product, risk for operations.
-- A readout of what happened and why → `compare-to-something`, `control-comparison`. Misses read as plainly as wins.
-- A design or plan for engineers → `plain-words`. Show an unfamiliar system as its parts before any conclusion, and name units, versions and conditions.
+- Before placing anything in a new or rebuilt deck, run `outline`. While building or changing a slide, run `check-slide` after each block. Before `airdesign_stop_run`, run `final-check`. `new-deck` carries all three, so a new deck needs no other read for them.
+- A deck that asks a decider to approve, choose or fund → the answer and the ask on the first content slide, every option including doing nothing with why it lost, and the ask or next steps last, never a recap (`answer-first`, `no-option-left-out`, `end-on-the-ask`). Lead with what this decider weighs: return for finance, customers for product, risk for operations.
+- A readout of what happened and why → each figure beside its target, benchmark or history, and a cause claimed only against a like group that did not get the change (`compare-to-something`, `control-comparison`). Misses read as plainly as wins.
+- A design or plan for engineers → define each term and acronym once, two clauses a sentence at most (`plain-words`). Show an unfamiliar system as its parts before any conclusion, and name units, versions and conditions.
 - A talk presented live → `live-or-read-alone`. Three pillars of equal rank, previewed early.
-- A title → `action-title`, `title-length`. A slide's points → `body-length`.
-- A figure → `compare-to-something`, `source-line`, `one-figure-one-value`. A total, percentage or difference → `recompute-totals`. Material that carries its own model or plan → `test-the-numbers`.
+- A title → one short sentence stating the claim its evidence proves (`action-title`, `title-length`). A slide's points → few and short (`body-length`).
+- A figure → beside something to compare it to, reading the same everywhere it appears (`compare-to-something`, `source-line`, `one-figure-one-value`). A total, percentage or difference → recompute it and print only figures the material gives or that add up exactly from them (`recompute-totals`). Material that carries its own model or plan → `test-the-numbers`.
 - Print only the sources and figures the material gives. With no source given, leave the source line out; never write a stand-in such as "[to be confirmed]".
-- A chart → `zero-baseline`, `one-accent`. A claim that one thing caused another → `control-comparison`.
+- A chart → bars start at zero, and one accent: name the figure the title claims in the block's `focus` (`zero-baseline`, `one-accent`). A claim that one thing caused another → `control-comparison`.
 - How something works, a mechanism, or an idea to make physical → `figure`: a real machine in 3D.
-- A slide to build → `block-first`, `kit`. A logo, photo, screen or service the material names → `show-the-real-thing`.
-- A deck the person already made → `keep-the-persons-work`.
+- A slide to build → a `kit` block when one fits, layers only when none does (`block-first`). A logo, photo, screen or service the material names → show it: a logo as `brand:<domain>`, a photo by its https address, a service icon from `icons({ query })` (`show-the-real-thing`).
+- A deck the person already made → change only what was asked, and leave its style, words and figures as they are (`keep-the-persons-work`).
 - Words and marks on a slide → never an em dash or a middle dot (use a comma, a colon, parentheses, a new sentence or a line break, and n/a for a missing value); no coloured bar on the top or left edge of a card, callout, quote, title or slide, no rule down the left of a quote, no short rule above a title: give emphasis by weight, space, a light accent tint on the card, or the signal colour on the one figure that matters.
 
 ## Principles

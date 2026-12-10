@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest"
 import { blocks, guide, guides, needs } from "./index.js"
 import { definitions } from "./catalog/block-list.js"
 import { families } from "./families/kit/index.js"
-import { jobMap } from "./families/kit/index.js"
+import { jobMap, slideJobDescriptions } from "./families/kit/index.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()
@@ -90,6 +90,15 @@ describe("guides", () => {
     expect(page?.description).toBe(description)
     const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
     expect(lines).toEqual(definitions.filter((block) => block.family === family).map(blockLine))
+  })
+
+  it("names on one page every slide job and the blocks that do it, so one read replaces a page per job", () => {
+    const page = guide("kit/jobs")
+    const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
+    expect(lines.map((line) => /^- `([a-z-]+)`/.exec(line)?.[1])).toEqual(Object.keys(slideJobDescriptions))
+    expect(lines.find((line) => line.startsWith("- `comparison`"))).toMatch(/ Blocks: bar, .*\bcolumn\b/)
+    expect(lines.find((line) => line.startsWith("- `breakdown`"))).toMatch(/\bwaterfall\b/)
+    expect(Buffer.byteLength(page?.markdown ?? "")).toBeLessThan(6_000)
   })
 
   it("lists the bar and options table on their needs' pages", () => {

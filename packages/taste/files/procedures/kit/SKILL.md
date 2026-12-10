@@ -7,11 +7,11 @@ description: "Run when choosing a block for a slide: editable blocks by job, wit
 
 ## Find by words
 
-`find({ query, kind? })` in `airdesign_execute`, with no deck id needed, finds one block for one slide by words, such as `find({ query: "funnel with stages" })`. To plan a whole deck, read the pages below once instead. It searches blocks, kit pieces, styles and guides. Each of up to 5 hits in `found` gives its `name`, what it is `for`, the call to `use` with every prop it takes, a block's `guide` with each prop's shape, and a piece's `size`. The last hit is the best of another kind when one covers half your words. Pick by `for`, not by order; `more` counts the rest. When `next` says no hit covers half your words, take a hit only if its `for` fits, and otherwise read the pages below. `kind` is `block`, `piece`, `style` or `guide`.
+`find({ query, kind? })` in `airdesign_execute`, with no deck id needed, finds one block for one slide by words, such as `find({ query: "funnel with stages" })`. It searches blocks, kit pieces, styles and guides. Each of up to 5 hits in `found` gives its `name`, what it is `for`, the call to `use` with every prop it takes, a block's `guide` with each prop's shape, and a piece's `size`. The last hit is the best of another kind when one covers half your words. Pick by `for`, not by order; `more` counts the rest. When `next` says no hit covers half your words, take a hit only if its `for` fits, and otherwise read the pages below. `kind` is `block`, `piece`, `style` or `guide`.
 
 ## Choose by slide job
 
-Read `airdesign_read_skill({ name: "kit/jobs/<job>" })` for every block that does the job, grouped by the evidence each shows, and two filled examples. Pick the block that fits your evidence and label lengths.
+Read `airdesign_read_skill({ name: "kit/jobs" })` once for every job below with the names of its blocks, and pick each slide's block there. Read `kit/jobs/<job>` only when no name fits: it groups the job's blocks by the evidence each shows, with two filled examples.
 
 {{jobs}}
 
