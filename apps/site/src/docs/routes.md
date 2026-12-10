@@ -8,87 +8,87 @@ order: 5
 
 The AirDesign server answers these 77 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
 
-Each route was called once with no sign-in. Yes: it answered 401, and the editor signs in with a session cookie, an agent with its MCP sign-in. Link or token: it answered 403 or 404, because it needs the share link, file address, upload link or operator token it was handed.
+Sign-in yes: the route answers 401 without the editor's session cookie or an agent's MCP sign-in. Link or token: it answers 403 or 404 without the share link, file address, upload link or operator token it was handed.
 
-| Method | Path | Needs sign-in |
+| Method | Sign-in | Path |
 | --- | --- | --- |
-| GET | `/fonts/family` | no |
-| GET | `/fonts/file` | no |
-| GET | `/.well-known/oauth-protected-resource` | no |
-| GET | `/.well-known/oauth-protected-resource/mcp` | no |
-| GET | `/.well-known/oauth-authorization-server` | no |
-| GET | `/health` | no |
-| GET | `/version` | no |
-| POST | `/smoke/session` | link or token |
-| any | `/mcp` | yes |
-| any | `/mcp/server-card` | no |
-| POST | `/decks/images/upload` | link or token |
-| POST | `/aira/turn` | yes |
-| POST | `/aira/stop` | yes |
-| POST | `/aira/usage` | yes |
-| POST | `/feedback` | yes |
-| POST | `/aira/credits` | yes |
-| POST | `/aira/credits/reset` | yes |
-| POST | `/aira/credits/waitlist` | yes |
-| POST | `/aira/credits/auto-reset` | yes |
-| POST | `/oauth/register` | no |
-| POST | `/oauth/client` | yes |
-| POST | `/oauth/approve` | yes |
-| POST | `/oauth/token` | no |
-| POST | `/oauth/revoke` | no |
-| POST | `/sign-in/email` | no |
-| POST | `/sign-in/code` | no |
-| GET | `/sign-in/link` | no |
-| POST | `/decks/export` | yes |
-| any | `/files` | link or token |
-| POST | `/crash` | yes |
-| GET | `/intercom/token` | yes |
-| POST | `/decks/list` | yes |
-| POST | `/decks/star` | yes |
-| POST | `/decks/trash` | yes |
-| POST | `/decks/restore` | yes |
-| POST | `/decks/delete` | yes |
-| POST | `/decks/media/upload` | yes |
-| POST | `/decks/media` | yes |
-| POST | `/doom/create` | yes |
-| POST | `/doom/open` | yes |
-| POST | `/doom/edit` | yes |
-| POST | `/doom/screenshots` | yes |
-| POST | `/doom/run` | yes |
-| POST | `/doom/runs` | yes |
-| POST | `/doom/since` | yes |
-| POST | `/logos/find` | yes |
-| POST | `/decks/share/people` | yes |
-| POST | `/decks/share/set` | yes |
-| POST | `/decks/share/remove` | yes |
-| POST | `/decks/share/link` | yes |
-| POST | `/decks/shared` | yes |
-| POST | `/templates/get` | yes |
-| POST | `/templates/of-deck` | yes |
-| POST | `/templates/make` | yes |
-| POST | `/templates/list` | yes |
-| POST | `/templates/visibility` | yes |
-| POST | `/templates/people` | yes |
-| POST | `/templates/share` | yes |
-| POST | `/templates/unshare` | yes |
-| POST | `/templates/publish` | yes |
-| POST | `/templates/use` | yes |
-| POST | `/templates/preview` | yes |
-| GET | `/templates/media` | yes |
-| POST | `/templates/published` | yes |
-| POST | `/decks/share/present` | yes |
-| GET | `/decks/present/fold` | link or token |
-| GET | `/decks/present/media` | link or token |
-| GET | `/decks/guest/fold` | link or token |
-| GET | `/decks/guest/media` | link or token |
-| POST | `/account/profile` | yes |
-| POST | `/account/name` | yes |
-| POST | `/account/format` | yes |
-| POST | `/account/delete` | yes |
-| POST | `/account/agents` | yes |
-| POST | `/account/agents/revoke` | yes |
-| POST | `/creators/profile` | yes |
-| POST | `/sign-out` | no |
+| GET | no | `/fonts/family` |
+| GET | no | `/fonts/file` |
+| GET | no | `/.well-known/oauth-protected-resource` |
+| GET | no | `/.well-known/oauth-protected-resource/mcp` |
+| GET | no | `/.well-known/oauth-authorization-server` |
+| GET | no | `/health` |
+| GET | no | `/version` |
+| POST | link or token | `/smoke/session` |
+| any | yes | `/mcp` |
+| any | no | `/mcp/server-card` |
+| POST | link or token | `/decks/images/upload` |
+| POST | yes | `/aira/turn` |
+| POST | yes | `/aira/stop` |
+| POST | yes | `/aira/usage` |
+| POST | yes | `/feedback` |
+| POST | yes | `/aira/credits` |
+| POST | yes | `/aira/credits/reset` |
+| POST | yes | `/aira/credits/waitlist` |
+| POST | yes | `/aira/credits/auto-reset` |
+| POST | no | `/oauth/register` |
+| POST | yes | `/oauth/client` |
+| POST | yes | `/oauth/approve` |
+| POST | no | `/oauth/token` |
+| POST | no | `/oauth/revoke` |
+| POST | no | `/sign-in/email` |
+| POST | no | `/sign-in/code` |
+| GET | no | `/sign-in/link` |
+| POST | yes | `/decks/export` |
+| any | link or token | `/files` |
+| POST | yes | `/crash` |
+| GET | yes | `/intercom/token` |
+| POST | yes | `/decks/list` |
+| POST | yes | `/decks/star` |
+| POST | yes | `/decks/trash` |
+| POST | yes | `/decks/restore` |
+| POST | yes | `/decks/delete` |
+| POST | yes | `/decks/media/upload` |
+| POST | yes | `/decks/media` |
+| POST | yes | `/doom/create` |
+| POST | yes | `/doom/open` |
+| POST | yes | `/doom/edit` |
+| POST | yes | `/doom/screenshots` |
+| POST | yes | `/doom/run` |
+| POST | yes | `/doom/runs` |
+| POST | yes | `/doom/since` |
+| POST | yes | `/logos/find` |
+| POST | yes | `/decks/share/people` |
+| POST | yes | `/decks/share/set` |
+| POST | yes | `/decks/share/remove` |
+| POST | yes | `/decks/share/link` |
+| POST | yes | `/decks/shared` |
+| POST | yes | `/templates/get` |
+| POST | yes | `/templates/of-deck` |
+| POST | yes | `/templates/make` |
+| POST | yes | `/templates/list` |
+| POST | yes | `/templates/visibility` |
+| POST | yes | `/templates/people` |
+| POST | yes | `/templates/share` |
+| POST | yes | `/templates/unshare` |
+| POST | yes | `/templates/publish` |
+| POST | yes | `/templates/use` |
+| POST | yes | `/templates/preview` |
+| GET | yes | `/templates/media` |
+| POST | yes | `/templates/published` |
+| POST | yes | `/decks/share/present` |
+| GET | link or token | `/decks/present/fold` |
+| GET | link or token | `/decks/present/media` |
+| GET | link or token | `/decks/guest/fold` |
+| GET | link or token | `/decks/guest/media` |
+| POST | yes | `/account/profile` |
+| POST | yes | `/account/name` |
+| POST | yes | `/account/format` |
+| POST | yes | `/account/delete` |
+| POST | yes | `/account/agents` |
+| POST | yes | `/account/agents/revoke` |
+| POST | yes | `/creators/profile` |
+| POST | no | `/sign-out` |
 
 ## Source
 

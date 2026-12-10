@@ -129,7 +129,16 @@ const frontmatter = ({ title, description, order }) => [
 const prose = (text) => String(text).replaceAll("<", "\\<")
 const valueOf = (text) => (/\s/.test(text) ? prose(text) : `\`${text}\``)
 const cell = (text) => String(text).replaceAll("|", "\\|").replaceAll("\n", " ")
-const yesNo = (value) => (value ? "yes" : "no")
+const hintNames = [
+  ["readOnlyHint", "read only"],
+  ["destructiveHint", "destructive"],
+  ["idempotentHint", "idempotent"],
+  ["openWorldHint", "open world"],
+]
+const hintsOf = (annotations) => {
+  const held = hintNames.filter(([key]) => annotations[key]).map(([, words]) => words)
+  return held.length === 0 ? "none" : held.join(", ")
+}
 const table = (head, rows) => [
   `| ${head.join(" | ")} |`,
   `| ${head.map(() => "---").join(" | ")} |`,
@@ -159,14 +168,8 @@ export function toolsPage({ tools, appTools, guides }) {
     `The server also lists ${listed(appTools.map((name) => `\`${name}\``))} for the deck view in your chat. They are marked for the app only, so your agent does not see them.`,
     "",
     ...table(
-      ["Tool", "Read only", "Destructive", "Idempotent", "Open world"],
-      tools.map(({ name, annotations }) => [
-        `\`${name}\``,
-        yesNo(annotations.readOnlyHint),
-        yesNo(annotations.destructiveHint),
-        yesNo(annotations.idempotentHint),
-        yesNo(annotations.openWorldHint),
-      ]),
+      ["Tool", "Hints"],
+      tools.map(({ name, annotations }) => [`\`${name}\``, hintsOf(annotations)]),
     ),
     ...tools.flatMap(({ name, title, description, inputSchema }) => [
       "",
@@ -204,11 +207,11 @@ export function routesPage({ routes }) {
     "",
     `The AirDesign server answers these ${String(routes.length)} routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.`,
     "",
-    "Each route was called once with no sign-in. Yes: it answered 401, and the editor signs in with a session cookie, an agent with its MCP sign-in. Link or token: it answered 403 or 404, because it needs the share link, file address, upload link or operator token it was handed.",
+    "Sign-in yes: the route answers 401 without the editor's session cookie or an agent's MCP sign-in. Link or token: it answers 403 or 404 without the share link, file address, upload link or operator token it was handed.",
     "",
     ...table(
-      ["Method", "Path", "Needs sign-in"],
-      routes.map(({ method, path: route, signIn }) => [method, `\`${route}\``, signIn]),
+      ["Method", "Sign-in", "Path"],
+      routes.map(({ method, path: route, signIn }) => [method, signIn, `\`${route}\``]),
     ),
     ...source(["apps/api/src/server.ts"]),
   ])
