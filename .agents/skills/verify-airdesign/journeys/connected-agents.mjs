@@ -5,7 +5,8 @@ import { expect } from "@playwright/test"
 const load = createRequire(import.meta.url)
 const { settingsCopy } = load("../../../../apps/web/src/copy/settings-copy.ts")
 const { productCopy } = load("../../../../apps/web/src/copy/product-copy.ts")
-const { connectAgentCopy, connectedOf } = load("../../../../apps/web/src/copy/connect-agent-copy.ts")
+const { connectAgentCopy, connectChoices, connectedOf } = load("../../../../apps/web/src/copy/connect-agent-copy.ts")
+const [claude, , , other] = connectChoices
 
 function pkce() {
   const verifier = randomBytes(32).toString("base64url")
@@ -77,14 +78,21 @@ export default async function drive({
   const mcpAddress = initial.json.mcp
   await page.getByRole("button", { name: connectAgentCopy.title }).click()
   const connect = page.getByRole("dialog", { name: connectAgentCopy.title })
-  await expect(connect.getByText(mcpAddress, { exact: true })).toBeVisible()
+  await expect(connect.getByRole("link", { name: claude.ways[0].open, exact: true })).toHaveAttribute(
+    "href",
+    `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AirDesign&connectorUrl=${encodeURIComponent(mcpAddress)}`,
+  )
   await capture("agents-connect")
 
+  await connect.getByRole("button", { name: other.name, exact: true }).click()
+  await expect(connect.getByText(mcpAddress, { exact: true })).toBeVisible()
   await connect.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(mcpAddress)
   await expect(connect.getByRole("button", { name: productCopy.done, exact: true })).toBeVisible()
   await capture("mcp-copied")
-  note(`opened the connect dialog from /settings/agents and copied MCP address ${mcpAddress}`)
+  note(
+    `opened the connect dialog from /settings/agents, read Claude's one link and copied MCP address ${mcpAddress} from Other`,
+  )
 
   const redirectUri = "https://claude.ai/api/mcp/auth_callback"
   const registered = await post(oauthRoutes.register, {

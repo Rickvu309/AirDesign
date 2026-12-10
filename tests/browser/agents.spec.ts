@@ -141,26 +141,33 @@ test("the connect dialog gives an app the address, Claude Code and Codex a termi
   let agents: AgentRow[] = []
   await listAgents(page, () => agents)
 
-  const { commandOf, setupPromptOf } = await import("../../apps/web/src/copy/connect-agent-lines")
+  const { claudeLinkOf, commandOf, setupPromptOf } = await import("../../apps/web/src/copy/connect-agent-lines")
   await page.goto("/settings/agents")
   await page.getByRole("button", { name: connectAgentCopy.title }).click()
   const dialog = connectDialog(page)
 
   await expect(dialog.getByRole("button", { name: claude.name, exact: true })).toHaveAttribute("aria-pressed", "true")
-  await expect(dialog.getByText(mcpAddress, { exact: true })).toBeVisible()
-  await expect(dialog.getByRole("link", { name: claudeApp.label })).toHaveAttribute("href", claudeApp.href)
-  await expect(dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true })).toHaveText("")
-  await dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(mcpAddress)
-  await expect(dialog.getByRole("button", { name: productCopy.done, exact: true })).toBeVisible()
-  await expect(dialog.getByRole("button", { name: productCopy.done, exact: true })).toHaveText("")
+  await expect(dialog.getByText(connectAgentCopy.linkStep, { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("link", { name: claudeApp, exact: true })).toHaveAttribute(
+    "href",
+    claudeLinkOf(mcpAddress),
+  )
+  await expect(dialog.getByRole("link", { name: claudeApp, exact: true })).toHaveAttribute("target", "_blank")
+  await expect(dialog.getByText(mcpAddress, { exact: true })).toHaveCount(0)
+  await expect(dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true })).toHaveCount(0)
 
   await dialog.getByRole("button", { name: settingsCopy.claudeCode, exact: true }).click()
   await expect(dialog.getByText(waitingOf(settingsCopy.claudeCode), { exact: true })).toBeVisible()
   await expect(dialog.getByText(connectAgentCopy.commandStep, { exact: true })).toBeVisible()
+  await expect(dialog.getByText(claude.ways[1].web.text, { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("link", { name: claude.ways[1].web.link, exact: true })).toHaveAttribute(
+    "href",
+    claudeLinkOf(mcpAddress),
+  )
   await expect(dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true })).toHaveText("")
   await dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(commandOf(claude.ways[1].id, mcpAddress))
+  await expect(dialog.getByRole("button", { name: productCopy.done, exact: true })).toBeVisible()
   await expect(dialog.getByRole("button", { name: productCopy.done, exact: true })).toHaveText("")
 
   await dialog.getByRole("button", { name: chatgpt.name, exact: true }).click()
@@ -168,6 +175,7 @@ test("the connect dialog gives an app the address, Claude Code and Codex a termi
   await expect(dialog.getByText(waitingOf(chatgpt.ways[1].name), { exact: true })).toBeVisible()
   await dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(commandOf(chatgpt.ways[1].id, mcpAddress))
+  await expect(dialog.getByRole("link", { name: claude.ways[1].web.link, exact: true })).toHaveCount(0)
 
   await dialog.getByRole("button", { name: gemini.name, exact: true }).click()
   await expect(dialog.getByRole("button", { name: gemini.ways[0].tab, exact: true })).toHaveAttribute(
@@ -184,6 +192,8 @@ test("the connect dialog gives an app the address, Claude Code and Codex a termi
   await dialog.getByRole("button", { name: other.name, exact: true }).click()
   await expect(dialog.getByText(mcpAddress, { exact: true })).toBeVisible()
   await expect(dialog.getByRole("link")).toHaveCount(0)
+  await dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(mcpAddress)
 
   agents = [
     {
@@ -257,7 +267,7 @@ test("a list answer that arrives late never replaces a newer one, so a connected
   await page.evaluate(() => window.dispatchEvent(new Event("focus")))
   await heldArrived
   await page.getByRole("button", { name: connectAgentCopy.title }).click()
-  await expect(connectDialog(page).getByText(mcpAddress, { exact: true })).toBeVisible()
+  await expect(connectDialog(page).getByRole("link", { name: claudeApp, exact: true })).toHaveAttribute("href", /mcp$/)
   agents = [
     {
       id: "grant-code",
@@ -319,7 +329,7 @@ test("the connect dialog asks for the list one request at a time and closes from
   await second
   await retry.click()
   release()
-  await expect(dialog.getByText(mcpAddress, { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("link", { name: claudeApp, exact: true })).toHaveAttribute("href", /mcp$/)
   expect(most).toBe(1)
 
   await dialog.getByRole("button", { name: productCopy.close, exact: true }).click()
@@ -368,7 +378,7 @@ test("renders empty, loading, failed, and signed-out states without a blank page
   await expect(dialog.getByRole("alert")).toHaveText(new RegExp(`^${connectAgentCopy.loadFailed}`))
   shouldFail = false
   await dialog.getByRole("button", { name: productCopy.payTryAgain, exact: true }).click()
-  await expect(dialog.getByText(mcpAddress, { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("link", { name: claudeApp, exact: true })).toHaveAttribute("href", /mcp$/)
   await page.keyboard.press("Escape")
 
   await expect(page.getByRole("heading", { name: settingsCopy.noAgents, exact: true })).toBeVisible()
@@ -383,6 +393,7 @@ test("a phone wraps the address only after a slash, never inside a word", async 
   )
   await page.goto("/settings/agents")
   await page.getByRole("button", { name: connectAgentCopy.title }).click()
+  await connectDialog(page).getByRole("button", { name: other.name, exact: true }).click()
   const shown = connectDialog(page).getByText(address, { exact: true })
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 800 })
@@ -435,6 +446,7 @@ test("selects the address and says how to copy it when clipboard access fails", 
 
   await page.getByRole("button", { name: connectAgentCopy.title }).click()
   const dialog = connectDialog(page)
+  await dialog.getByRole("button", { name: other.name, exact: true }).click()
   await expect(dialog.getByRole("status")).toHaveText("")
   await dialog.getByRole("button", { name: connectAgentCopy.copy, exact: true }).click()
   await expect(dialog.getByRole("button", { name: connectAgentCopy.copyFailed, exact: true })).toBeVisible()

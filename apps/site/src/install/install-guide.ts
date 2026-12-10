@@ -1,4 +1,4 @@
-import { installLinesOf, installPagePath, mcpAddressOf } from "@airdesign/catalog"
+import { claudeConnectLinkOf, installLinesOf, installPagePath, mcpAddressOf } from "@airdesign/catalog"
 import { canonicalUrlFor } from "../site/site-metadata"
 
 export const installPageUrl = canonicalUrlFor(installPagePath)
@@ -10,7 +10,12 @@ export const installCopy = {
   transport: "It is a remote MCP server over HTTP. You sign in with your browser, and there is no API key.",
 } as const
 
-type InstallStep = { readonly name: string; readonly note: string; readonly lines: readonly string[] }
+type InstallStep = {
+  readonly name: string
+  readonly note: string
+  readonly lines: readonly string[]
+  readonly link?: { readonly label: string; readonly href: string }
+}
 
 export function installStepsOf(appOrigin: string): {
   readonly address: string
@@ -21,8 +26,14 @@ export function installStepsOf(appOrigin: string): {
     address,
     steps: [
       {
+        name: "Claude",
+        note: "Open this link, add the connector, then connect it and allow Claude in your browser. AirDesign then works in the Claude app and in Claude Code, on the web too.",
+        lines: [],
+        link: { label: "Add AirDesign to Claude", href: claudeConnectLinkOf(address) },
+      },
+      {
         name: "Claude Code",
-        note: "Run both lines in your terminal. The second opens your browser so you can allow Claude Code. Then restart Claude Code if it is already open.",
+        note: "Run both lines in your terminal. The second opens your browser so you can allow Claude Code. Then restart Claude Code if it is already open. For Claude Code on the web, use the Claude link above instead, then start a new session.",
         lines: installLinesOf("claude-code", address),
       },
       {
@@ -59,6 +70,7 @@ export function renderLlmsTxt(appOrigin: string): string {
       `## ${step.name}`,
       "",
       step.note,
+      ...(step.link === undefined ? [] : ["", `[${step.link.label}](${step.link.href})`]),
       ...(step.lines.length === 0 ? [] : ["", "```sh", ...step.lines, "```"]),
     ]),
     "",

@@ -21,7 +21,7 @@ import {
   waitingOf,
   type ConnectWay,
 } from "@/copy/connect-agent-copy"
-import { commandOf, setupPromptOf } from "@/copy/connect-agent-lines"
+import { claudeLinkOf, commandOf, setupPromptOf } from "@/copy/connect-agent-lines"
 import { productCopy } from "@/copy/product-copy"
 import { AgentMark } from "@/decks/agent-mark"
 import { agentLabel, agentMark, type AgentListing, type ConnectedAgent } from "@/decks/connected-agent"
@@ -165,14 +165,50 @@ function runStepOf(way: Extract<ConnectWay, { kind: "command" | "prompt" }>, add
     : { title: promptStepOf(way.name), text: text(setupPromptOf(address)), label: connectAgentCopy.copyPrompt }
 }
 
+function WebHint({ web, href }: { web: { text: string; link: string }; href: string | undefined }) {
+  const [before, after] = web.text.split(web.link)
+  return (
+    <p className={cn(dense, "mt-2 text-muted-foreground")}>
+      {before}
+      <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-3 hover:text-foreground">
+        {web.link}
+      </a>
+      {after}
+    </p>
+  )
+}
+
 function Steps({ way, address }: { way: ConnectWay; address: string }) {
   const hint = cn(dense, "mt-0.5 text-muted-foreground")
+  const claude = address === "" ? undefined : claudeLinkOf(address)
+  if (way.kind === "install") {
+    return (
+      <ol className="mt-5 flex flex-col gap-5">
+        <Step index={1} title={connectAgentCopy.linkStep}>
+          <p className={hint}>{way.add}</p>
+          <a
+            href={claude}
+            target="_blank"
+            rel="noreferrer"
+            aria-disabled={claude === undefined}
+            className={cn(buttonVariants({ variant: "signature" }), "mt-2.5 px-3.5 aria-disabled:opacity-50")}
+          >
+            {way.open}
+          </a>
+        </Step>
+        <Step index={2} title={allowStepOf(way.name)}>
+          <p className={hint}>{way.allow}</p>
+        </Step>
+      </ol>
+    )
+  }
   if (way.kind !== "address") {
     const run = runStepOf(way, address)
     return (
       <ol className="mt-5 flex flex-col gap-5">
         <Step index={1} title={run.title}>
           <Copied key={way.id} text={run.text} label={run.label} look={way.kind} />
+          {way.kind === "command" && way.web ? <WebHint web={way.web} href={claude} /> : null}
         </Step>
         <Step index={2} title={allowStepOf(way.name)}>
           <p className={hint}>{way.allow}</p>

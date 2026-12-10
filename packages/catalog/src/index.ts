@@ -155,7 +155,7 @@ export { readAppState } from "./read-wire.js"
 export { screenshotBytes, screenshotType, type SlideScreenshots } from "./slide-screenshots-wire.js"
 
 export { mcpRoutes, oauthAuthorizePath, onceMeta, pendingFontsMeta, readOnce } from "./mcp-routes.js"
-export { installLinesOf, installPagePath, mcpAddressOf } from "./mcp-install.js"
+export { claudeConnectLinkOf, installLinesOf, installPagePath, mcpAddressOf } from "./mcp-install.js"
 
 export { fallbackFont, fontRoutes, resolveFont, servedFontName } from "@airdesign/fonts"
 

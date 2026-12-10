@@ -3,7 +3,7 @@ import { expect, type Page } from "@playwright/test"
 import { test } from "./deck-test"
 import { settingsCopy } from "../../apps/web/src/copy/settings-copy"
 import { accountCopy } from "../../apps/web/src/copy/account-copy"
-import { connectAgentCopy } from "../../apps/web/src/copy/connect-agent-copy"
+import { connectAgentCopy, connectChoices } from "../../apps/web/src/copy/connect-agent-copy"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { usageCopy } from "../../apps/web/src/copy/usage-copy"
 
@@ -92,7 +92,10 @@ test("the first-visit button opens Connect an agent over Home, and the Agents ta
   await connect.click()
 
   const dialog = page.getByRole("dialog", { name: connectAgentCopy.title })
-  await expect(dialog.getByText("https://mcp.airdesign.test/mcp", { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("link", { name: connectChoices[0].ways[0].open, exact: true })).toHaveAttribute(
+    "href",
+    /connectorUrl=https%3A%2F%2Fmcp\.airdesign\.test%2Fmcp$/,
+  )
   await expect(page).toHaveURL(/\/$/)
   await page.keyboard.press("Escape")
   await expect(dialog).toBeHidden()
