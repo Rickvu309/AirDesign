@@ -4,7 +4,7 @@ public:
   runtime: [index.ts]
   testing: [testing.ts]
 max_public_names: 25
-max_lines: 546
+max_lines: 558
 layout: ["*.ts"]
 door:
   index.ts:

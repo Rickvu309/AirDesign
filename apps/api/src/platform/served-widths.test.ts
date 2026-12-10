@@ -20,7 +20,11 @@ beforeAll(async () => {
 
 it("keeps the served widths taste fits blocks with equal to the served fonts", { timeout: 600_000 }, async () => {
   const made = await servedWidths(fonts)
-  if (process.env.SERVED_WIDTHS_WRITE === "1") writeFileSync(file, `${JSON.stringify(made)}\n`)
+  if (process.env.SERVED_WIDTHS_WRITE === "1")
+    writeFileSync(
+      file,
+      `${JSON.stringify(made).replace(/[^\u0020-\u007e]/gu, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)}\n`,
+    )
   expect(
     JSON.parse(readFileSync(file, "utf8")),
     "packages/taste/files/fonts/served-widths.json is stale: run SERVED_WIDTHS_WRITE=1 pnpm test:unit apps/api/src/platform/served-widths.test.ts",
