@@ -40,5 +40,13 @@
     "airdesign/no-route-literal": "error",
     "airdesign/no-stamp-literal": "error",
     "airdesign/no-wall-time-metrics": "error"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["**/apps/*/src/**", "**/packages/*/src/**"],
+      "rules": {
+        "airdesign/no-regexp-from-data": "error"
+      }
+    }
+  ]
 }

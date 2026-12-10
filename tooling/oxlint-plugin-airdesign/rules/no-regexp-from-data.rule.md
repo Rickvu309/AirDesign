@@ -1,0 +1,5 @@
+# A RegExp in product code is built only from literals and module constants
+
+`airdesign/no-regexp-from-data` fails a `new RegExp(...)` or `RegExp(...)` in `apps/*/src` and `packages/*/src` (tests and `testing` folders aside) whose pattern or flags read a parameter, a local value, a module `let` or a spread. A pattern built from text a person or agent wrote can backtrack without end, and escaping it does not bound its length. Literals, `String.raw` and template text, imports, module `const` values and globals pass, as does a callback over a module-level array that runs while the module loads (`["Thai", "Lao"].map((script) => new RegExp(...))`). A callback handed to anything else fails, because it may run later on request data.
+
+The fix the message names: compile each pattern once at module level (a table keyed by name, as `site-icons.ts` and `fonts/src/metadata.ts` do), or match the data with `indexOf`, `startsWith` or a `Set` (`renamedBy` in `packages/doom/src/history/rebuild-renames.ts`). `no-regexp-from-data.test.js` holds each case. `tooling/source-checks/regex-bound.rule.md` checks the patterns this rule lets through.

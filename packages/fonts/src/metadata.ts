@@ -6,8 +6,16 @@ export type FontFile = {
   readonly weight: string
 }
 
-function field(text: string, name: string): string | undefined {
-  return new RegExp(`(?:^|\\n)[ \t]*${name}: "([^"\\n]+)"`).exec(text)?.[1]
+const fields = {
+  name: /(?:^|\n)[ \t]*name: "([^"\n]+)"/,
+  license: /(?:^|\n)[ \t]*license: "([^"\n]+)"/,
+  tag: /(?:^|\n)[ \t]*tag: "([^"\n]+)"/,
+  filename: /(?:^|\n)[ \t]*filename: "([^"\n]+)"/,
+  style: /(?:^|\n)[ \t]*style: "([^"\n]+)"/,
+} as const
+
+function field(text: string, name: keyof typeof fields): string | undefined {
+  return fields[name].exec(text)?.[1]
 }
 
 function blocks(metadata: string, name: string): readonly string[] {

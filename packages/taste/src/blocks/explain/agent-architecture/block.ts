@@ -76,6 +76,12 @@ const agent = role(/^agent$/i)
 const capability = role(/^(model|tool|memory)$/i)
 const guardrail = role(/^guardrail$/i)
 const channel = role(/^channel$/i)
+const required = [
+  { kind: "Model", is: role(/^model$/i) },
+  { kind: "Tool", is: role(/^tool$/i) },
+  { kind: "Memory", is: role(/^memory$/i) },
+  { kind: "Guardrail", is: guardrail },
+] as const
 
 function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width: number, kit: Kit) {
   const agents = elements.filter(agent)
@@ -86,9 +92,8 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
   const [decider] = agents
   if (decider === undefined) refuse("elements", "name the one deciding part with type Agent")
   const one = decider!.name.trim()
-  for (const kind of ["Model", "Tool", "Memory", "Guardrail"])
-    if (!elements.some(role(new RegExp(`^${kind}$`, "i"))))
-      refuse("elements", `add the agent's ${kind.toLowerCase()} with type ${kind}`)
+  for (const { kind, is } of required)
+    if (!elements.some(is)) refuse("elements", `add the agent's ${kind.toLowerCase()} with type ${kind}`)
   const named = (name: string) => elements.find((part) => part.name.trim() === name.trim())
   const unknown = elements.find((part) => !agent(part) && !capability(part) && !guardrail(part) && !channel(part))
   if (unknown !== undefined)
