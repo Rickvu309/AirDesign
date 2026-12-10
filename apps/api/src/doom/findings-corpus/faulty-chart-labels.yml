@@ -17,5 +17,5 @@
     const s = slide()
     title(s, "Average deal size kept rising after the 2021 peak in deal value")
     block(s, "column", { title: "", subtitle: "Global buyout deal value, $B", rows: [["2019", 480], ["2020", 499], ["2021", 1011], ["2022", 654]], source: "Source: a deal data provider" }, { w: width, h: 520 })
-    text(s, "caption", "1,245", { x: left + 900, y: 830, w: 80, h: 32 }, { align: "right" })
-    text(s, "caption", "964", { x: left + 980, y: 830, w: 80, h: 32 }, { align: "left" })
+    text(s, "caption", (1245).toLocaleString("en"), { x: left + 900, y: 830, w: 80, h: 32 }, { align: "right" })
+    text(s, "caption", String(964), { x: left + 980, y: 830, w: 80, h: 32 }, { align: "left" })
