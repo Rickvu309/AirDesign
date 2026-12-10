@@ -47,7 +47,7 @@ const readBy = (tests) => `${tests.slice(0, 2).join(", ")}${tests.length > 2 ? `
 
 const fixFor = (tests) =>
   tests.length === 0
-    ? "Remove it, or use it."
+    ? "Remove it, or use it. If a later pull request will read it, add it in that pull request."
     : `Only tests read it (${readBy(tests)}). Remove it with its tests, move it under a testing folder, or use it in the product.`
 
 export const findings = ({ deadFiles, deadUnits, unusedExports }) =>
@@ -65,7 +65,7 @@ export const findings = ({ deadFiles, deadUnits, unusedExports }) =>
     ...unusedExports.flatMap((each) =>
       each.names.map((name) => [
         `${each.file}#${name}`,
-        `${each.file}:${each.line} ${name} is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it.`,
+        `${each.file}:${each.line} ${name} is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it. If a later pull request will read it, add it in that pull request.`,
       ]),
     ),
   ])

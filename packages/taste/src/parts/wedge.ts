@@ -8,7 +8,7 @@ const turn = Math.PI * 2
 
 export const turns = ["full", "half"] as const
 
-export type Turn = (typeof turns)[number]
+type Turn = (typeof turns)[number]
 
 const circles = {
   full: { start: 0, sweep: 1, rx: half, ry: half, cy: half },

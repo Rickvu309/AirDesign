@@ -75,7 +75,7 @@ export function fitAt(
 
 type Size = { readonly w: number; readonly h: number }
 
-export type Draws = { left: number }
+type Draws = { left: number }
 
 export function leastFit(
   fold: doom.Doom,

@@ -43,9 +43,9 @@ function readings(digits: string): readonly { readonly value: number; readonly p
   return [...read(",", "."), ...read(".", ",")].filter(({ value }) => Number.isFinite(value))
 }
 
-export const figuresRead = 64
+const figuresRead = 64
 
-export function figuresIn(words: string): readonly Figure[] {
+function figuresIn(words: string): readonly Figure[] {
   const out: Figure[] = []
   for (const found of words.matchAll(figure)) {
     if (out.length >= figuresRead) break

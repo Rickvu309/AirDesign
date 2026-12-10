@@ -1,6 +1,7 @@
 import { copyCompilerHost, copyReaders, unusedCopy } from "./dead/copy.mjs"
 import { ceiling, keptFile, report } from "./dead/report.mjs"
 import { git, pageScriptsOf, roles, ruleTestsOf, scannedFiles } from "./dead/roles.mjs"
+import { modulesIn, namedStems, readNames } from "./dead/script-reads.mjs"
 import { importsOf } from "../gate/related-tests.mjs"
 import fs from "node:fs"
 import { createRequire } from "node:module"
@@ -8,16 +9,6 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const ts = createRequire(import.meta.url)("typescript-api")
-
-const namedFile =
-  /(?<!(?:import\s*\(|from|require\s*\()\s*)["'`](?:[^"'`\s]*\/)?([a-z0-9]+(?:-[a-z0-9]+)+)\.(?:js|ts|tsx|mjs)["'`]/g
-
-const namedStems = (root, files) =>
-  new Set(
-    files.flatMap((file) =>
-      [...fs.readFileSync(path.join(root, file), "utf8").matchAll(namedFile)].map(([, stem]) => stem),
-    ),
-  )
 
 const packagePaths = (root) => {
   const paths = {}
@@ -173,7 +164,7 @@ const namesLocal = (node) => {
 
 const isBody = (node) => !ts.isImportDeclaration(node) && !ts.isExportDeclaration(node)
 
-const link = ({ checker, root, units, byFile, unitOf }) => {
+const link = ({ checker, root, units, byFile, unitOf, folders = true }) => {
   const linkTo = (unit, symbol) => {
     for (const declaration of symbol?.declarations ?? []) {
       const target = unitOf(declaration)
@@ -232,7 +223,8 @@ const link = ({ checker, root, units, byFile, unitOf }) => {
       const templated = urlOf && written && ts.isTemplateExpression(written)
       const text = templated ? written.head.text : written && ts.isStringLiteralLike(written) ? written.text : undefined
       if (text !== undefined && /^(\.{1,2}\/|@\/)/.test(text))
-        for (const file of loadedPaths(root, unit.file, text, urlOf, templated)) linkFile(unit, file, dynamicNames)
+        for (const file of loadedPaths(root, unit.file, text, urlOf && folders, templated))
+          linkFile(unit, file, dynamicNames)
       ts.forEachChild(node, visit)
     }
     visit(unit.node)
@@ -251,23 +243,6 @@ const workspaceFolders = (root) =>
         ]),
     ),
   )
-
-const readNames = (text) => {
-  const words = new Set()
-  for (const match of text.matchAll(/(?<!\.)\.([A-Za-z_$][A-Za-z0-9_$]*)/g)) words.add(match[1])
-  for (const match of text.matchAll(/\{([^}]+)\}\s*=\s*await\s+packageBuild\(/g))
-    for (const word of match[1].match(/[A-Za-z_$][A-Za-z0-9_$]*/g) ?? []) words.add(word)
-  return words
-}
-
-const modulesIn = (text, folders) => [
-  ...[...text.matchAll(/(packages|apps)\/([a-z-]+)\/dist\/([A-Za-z0-9_./-]+)\.js/g)].map(
-    ([, top, name, rest]) => `${top}/${name}/src/${rest}`,
-  ),
-  ...[...text.matchAll(/packageBuild\([^,()]+,\s*"(@airdesign\/[a-z-]+)"(?:,\s*"([A-Za-z0-9_./-]+)\.js")?/g)]
-    .filter(([, name]) => folders.has(name))
-    .map(([, name, file]) => `${folders.get(name)}/src/${file ?? "index"}`),
-]
 
 const distRootsOf = ({ checker, program, root, files, byFile, unitOf, isScript }) => {
   const folders = workspaceFolders(root)
@@ -388,7 +363,7 @@ export const deadCode = (root, files = scannedFiles(root)) => {
   }
 
   const testUnits = [...units.values()].filter((unit) => isTest(unit.file))
-  link({ ...linked, units: testUnits })
+  link({ ...linked, units: testUnits, folders: false })
 
   const readers = new Map()
   for (const unit of units.values()) {

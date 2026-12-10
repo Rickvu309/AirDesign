@@ -2,7 +2,7 @@ import { type Doom, type NodeId, type Write, propOf } from "@airdesign/doom"
 
 import { around, excerpt } from "./excerpt.js"
 
-export type MarkCode = "em-dash" | "middle-dot"
+type MarkCode = "em-dash" | "middle-dot"
 
 export type MarkProblem = {
   readonly node: NodeId
@@ -52,7 +52,7 @@ function marksOf(chars: string, code: MarkCode): readonly RegExpExecArray[] {
   return found
 }
 
-export const marksIn = (chars: string, code: MarkCode): number => marksOf(chars, code).length
+const marksIn = (chars: string, code: MarkCode): number => marksOf(chars, code).length
 
 function rewritten(words: string, code: MarkCode): string {
   if (code === "em-dash" && lone.test(words)) return "n/a"

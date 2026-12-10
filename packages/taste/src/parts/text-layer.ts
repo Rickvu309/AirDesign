@@ -14,7 +14,7 @@ type Words = {
   readonly align?: (typeof aligns)[number]
 }
 
-export type TextLook = {
+type TextLook = {
   readonly style: TextStyleName
   readonly color?: Span["color"] | `{${string}}`
   readonly case?: Span["case"]
