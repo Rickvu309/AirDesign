@@ -3,7 +3,7 @@ import { block, BlockPropertyError, spareHeld } from "@airdesign/taste"
 
 import { refused } from "../answer.js"
 import { blockPictures, expanded, roomOf } from "../block-edit.js"
-import { blockFreeBox, freeBelow, spareBack, underLayer } from "../block-free-box.js"
+import { blockFreeBox, freeBelow, spareBack, underTitle } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
 import { deckPicturesAndIcons, deckPlace, drawnFromDeck } from "../deck-redraw.js"
 import { blockIconRefusal } from "../icon-names.js"
@@ -74,7 +74,7 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
         ? first
         : free()
   if ("fields" in placed) at.refuse(placed)
-  const top = spot !== undefined ? underLayer(at.view, into.id, spot) : "top" in placed && placed.top === true
+  const top = spot !== undefined ? underTitle(at.view, into.id, spot) : "top" in placed && placed.top === true
   const reached =
     reach === undefined ? drawn(placed.box, "free" in placed ? placed.free : undefined, top) : tried(placed.box, top)
   const reachedSizing = (reached?.props as Partial<doom.Props> | undefined)?.sizing

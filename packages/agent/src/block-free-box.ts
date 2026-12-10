@@ -39,7 +39,7 @@ export function blockFreeBox(
       note: `${name} needs a free area at least ${String(least.w)} px wide${least.h === undefined ? "" : ` and ${String(least.h)} px tall`}, and this slide has ${area === undefined ? "none" : `${String(area.w)} by ${String(area.h)} px`}. Make room or give a box.`,
     })
   const wide = (box?.w ?? 0) > area.w
-  const above = underLayer(view, parent, { x: area.x, y: area.y, w: area.w })
+  const above = underTitle(view, parent, { x: area.x, y: area.y, w: area.w })
   return {
     box: { x: area.x, y: area.y, ...(wide ? { w: area.w } : {}), h: area.h },
     ...(sizing?.h === "hug" ? { free: area.h } : {}),
@@ -71,10 +71,11 @@ export function spareBack(view: doom.Doom, parent: doom.NodeId, spot: Required<O
   return { target: spare.target, h: Math.max(spare.h, Math.floor(spot.y - gap - spare.y)) }
 }
 
-export function underLayer(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): boolean {
+export function underTitle(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>): boolean {
   return doom.childrenOf(view, parent).some((node) => {
     const held = doom.propOf(node, "box")
-    return held !== undefined && held.y + held.h <= spot.y + 1 && held.x < spot.x + spot.w && spot.x < held.x + held.w
+    if (held === undefined || doom.propOf(node, "text")?.style !== "title") return false
+    return held.y + held.h <= spot.y + 1 && held.x < spot.x + spot.w && spot.x < held.x + held.w
   })
 }
 
@@ -83,7 +84,7 @@ export function redrawRoom(view: doom.Doom, node: doom.Node) {
   const parent = doom.parentOf(node)?.id
   const kept = { room: roomOfLayer(node), top: false }
   if (box === undefined || parent === undefined || doom.propOf(node, "hand")?.["box.h"] === true) return kept
-  if (view.nodes.get(parent)?.type !== "slide" || !underLayer(view, parent, box)) return kept
+  if (view.nodes.get(parent)?.type !== "slide" || !underTitle(view, parent, box)) return kept
   const reach = freeBelow(view, parent, box)
   return reach === undefined ? kept : { room: { w: box.w, h: reach }, top: true }
 }
