@@ -113,7 +113,8 @@ export function heldBy(
   const frame = (holding.frame ??= { left: draws, settled: true })
   Object.assign(frame, { left: draws, settled: true })
   holding.least = leastOf(input.view, input.ids, holding.grip, frame, holding.least)
-  return { ...transformedBy({ ...input, least: holding.least }), settling: !frame.settled }
+  const done = transformedBy({ ...input, least: holding.least })
+  return frame.settled ? { ...done, settling: false } : { ...done, landing: undefined, settling: true }
 }
 
 function leastOf(view: doom.Doom, ids: readonly doom.NodeId[], grip: TransformGrip, frame: Frame, was?: Least): Least {

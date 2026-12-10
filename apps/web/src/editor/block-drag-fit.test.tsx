@@ -219,7 +219,9 @@ describe("a block dragged below the size its content fits", () => {
       frames: 0,
     })
     expect(boxIn(last?.writes, column.root)).toMatchObject({ w: box.w, h: box.h })
-    expect(pushed).toEqual([])
+    const outcome = landed(column.view, pushed)
+    if (doom.isRefusal(outcome)) throw new Error(JSON.stringify(outcome))
+    expect(outcome.edit.writes).toEqual([])
   }, 30_000)
 
   it("holds a block whose stored height has a fraction at its stop, and lands what it showed", async () => {
