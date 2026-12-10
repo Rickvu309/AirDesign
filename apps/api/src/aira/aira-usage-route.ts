@@ -4,6 +4,7 @@ import { sessionJson, type AccountHttp, type AccountVisit } from "../account/acc
 import { airaOffered, hostedLimits } from "./aira-limits.js"
 import type { AiraSettings } from "./aira.js"
 import { readUsage } from "../usage/aira-ledger.js"
+import { vouchedByFront } from "../platform/forward-secret.js"
 
 type UsageVisit = AccountVisit & {
   readonly now: () => number
@@ -38,6 +39,7 @@ export function airaUsageRoute<Visit extends UsageVisit>(
         available: !limits.countries || airaOffered(visit.req.headers[countryHeader]),
         off: aira?.on !== true || aira.key === undefined,
         countryCheck: limits.countries,
+        frontVouched: vouchedByFront(visit.req.headers),
       })
     },
   }

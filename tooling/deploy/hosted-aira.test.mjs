@@ -1,4 +1,4 @@
-import { hostedAiraFaults } from "./hosted-aira.mjs"
+import { forwardedHeaderFaults, hostedAiraFaults } from "./hosted-aira.mjs"
 import { same } from "../shared/same.mjs"
 
 const hosted = { status: 200, json: { ok: true, usage: { used: 0, allowed: 4 }, available: true, countryCheck: true } }
@@ -50,4 +50,39 @@ same(
   [
     "The usage answer was refused with status 401, so the weekly cap and the country check could not be read. Check that the smoke session is still signed in.",
   ],
+)
+
+const vouched = { status: 200, json: { ok: true, frontVouched: true, available: true } }
+const refusedForgery = { status: 200, json: { ok: true, frontVouched: false, available: false } }
+
+same(
+  "a front the API believes and a forgery it does not has no fault",
+  forwardedHeaderFaults(vouched, refusedForgery),
+  [],
+)
+
+same(
+  "a front the API does not believe names the secret to check",
+  forwardedHeaderFaults({ status: 200, json: { ok: true, frontVouched: false } }, refusedForgery),
+  [
+    "The hosted API does not believe the visitor country its own front server passes on, so Aira serves no one. Check that FORWARD_SECRET on Railway is set and equals the web worker's FORWARD_SECRET.",
+  ],
+)
+
+same(
+  "an answer from an API that reports nothing about its front counts as not believed",
+  forwardedHeaderFaults({ status: 200, json: { ok: true } }, refusedForgery).length,
+  1,
+)
+
+same(
+  "a forged country that is believed is a fault",
+  forwardedHeaderFaults(vouched, { status: 200, json: { ok: true, frontVouched: true, available: true } }),
+  ["The hosted API believes a visitor country and address that a caller forged without the front server's secret."],
+)
+
+same(
+  "a refused forged request is named by its status",
+  forwardedHeaderFaults(vouched, { status: 401, json: { ok: false } }),
+  ["The forged usage answer was refused with status 401, so whether forged headers are believed could not be read."],
 )

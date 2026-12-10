@@ -162,18 +162,29 @@ describe("sign-in bound to the asking browser, with capped guesses and mail", ()
     expect((await person.ask(proxied, "GET", opened(mailTo(email).link))).headers.location).toBe("/")
   })
 
-  it("caps mail to one mailbox whatever its case, plus tags and dots", async () => {
+  it("caps mail to one mailbox whatever its case and plus tags, and Gmail's dots", async () => {
     const tag = randomBytes(4).toString("hex")
     const forms = [
-      `ann.lee${tag}@example.com`,
-      `annlee${tag}+deck@example.com`,
-      `ANN.LEE${tag}@example.com`,
-      `a.n.n.l.e.e${tag}+1@example.com`,
-      `annlee${tag}+2@example.com`,
-      `ann.lee${tag}+3@example.com`,
+      `ann.lee${tag}@gmail.com`,
+      `annlee${tag}+deck@gmail.com`,
+      `ANN.LEE${tag}@Gmail.com`,
+      `a.n.n.l.e.e${tag}+1@gmail.com`,
+      `annlee${tag}+2@gmail.com`,
+      `ann.lee${tag}+3@gmail.com`,
     ]
     for (const email of forms) expect((await askFor(browser(), email)).status).toBe(202)
     expect(mails).toHaveLength(5)
+  })
+
+  it("keeps two people whose company addresses differ only by a dot apart", async () => {
+    const tag = randomBytes(4).toString("hex")
+    for (let count = 0; count < 5; count += 1)
+      expect((await askFor(browser(), `ann.lee${tag}@corp.example`)).status).toBe(202)
+    expect((await askFor(browser(), `annlee${tag}@corp.example`)).status).toBe(202)
+    expect(mails.map((mail) => mail.to)).toEqual([
+      ...Array<string>(5).fill(`ann.lee${tag}@corp.example`),
+      `annlee${tag}@corp.example`,
+    ])
   })
 
   it("caps mail from one source the proxy vouches for, an IPv6 network as one source", async () => {
@@ -202,13 +213,17 @@ describe("sign-in bound to the asking browser, with capped guesses and mail", ()
     }
   })
 
-  it("caps all sign-in mail at 2,000 an hour, and keeps no send record past a day", async () => {
+  it("caps sign-in mail to addresses with no account at 2,000 an hour, never an account's own, and keeps no send record past a day", async () => {
     await sql(
       `insert into session.sent (email, code, token, issued, mailbox)
        select 'seed' || n || '@example.com', 'c', 't' || n, now(), 'seed' || n || '@example.com'
        from generate_series(1, 2000) n`,
     )
     expect((await askFor(browser(), address(), proxied, from("203.0.113.9"))).status).toBe(429)
+    const member = address("member")
+    await sql("insert into session.account (email) values ($1)", [member])
+    expect((await askFor(browser(), member, proxied, from("203.0.113.9"))).status).toBe(202)
+    await sql("delete from session.sent where email = $1", [member])
     await sql("update session.sent set issued = issued - interval '2 days'")
     expect((await askFor(browser(), address(), proxied, from("203.0.113.9"))).status).toBe(202)
     const client = new Client({ connectionString: admin })
