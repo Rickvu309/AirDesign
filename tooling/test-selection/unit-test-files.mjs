@@ -12,23 +12,27 @@ const unitGlobs = [
   ".agents/skills/**/*.test.mjs",
 ]
 
-export const testFilesByProject = (root) => {
-  const files = { unit: [], api: [], render: [] }
-  for (const file of worktreeFiles(
+export const projectOf = (file) => {
+  if (!unitGlobs.some((glob) => path.posix.matchesGlob(file, glob))) return undefined
+  if (file.split("/").some((part) => part === "node_modules" || part === "dist")) return undefined
+  if (file.startsWith("apps/api/")) return file.endsWith(".test.ts") ? "api" : undefined
+  if (file.startsWith("packages/render/")) return "render"
+  return file.startsWith("tests/browser/") ? undefined : "unit"
+}
+
+export const testFilesByProject = (
+  root,
+  files = worktreeFiles(
     root,
     unitGlobs.map((glob) => `:(glob)${glob}`),
-  )) {
-    if (!unitGlobs.some((glob) => path.posix.matchesGlob(file, glob))) continue
-    if (file.split("/").some((part) => part === "node_modules" || part === "dist")) continue
-    if (file.startsWith("apps/api/")) {
-      if (file.endsWith(".test.ts")) files.api.push(file)
-    } else if (file.startsWith("packages/render/")) {
-      files.render.push(file)
-    } else if (!file.startsWith("tests/browser/")) {
-      files.unit.push(file)
-    }
+  ),
+) => {
+  const byProject = { unit: [], api: [], render: [] }
+  for (const file of files) {
+    const project = projectOf(file)
+    if (project !== undefined) byProject[project].push(file)
   }
-  return files
+  return byProject
 }
 
 export const unitTestFiles = (root) => Object.values(testFilesByProject(root)).flat().sort()

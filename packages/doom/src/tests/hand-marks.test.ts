@@ -18,6 +18,7 @@ import {
   rev,
   slideClone,
   slideKeyText,
+  storedShape,
 } from "../index.js"
 import { measureWith } from "../index.js"
 import { noPlaceholders, redactDeck } from "../redact/index.js"
@@ -165,6 +166,38 @@ describe("marks of fields set by hand", () => {
     expect(stored(many).entry()).toMatchObject({ refused: "limit", field: "field64" })
     expect(stored(many).tab()).toBeUndefined()
     expect(stored(many).server()).toBeUndefined()
+  })
+
+  it.each([
+    ["text", "fills"],
+    ["a number", 5],
+    ["null", null],
+    ["true", true],
+  ])("refuses a stored hand that is %s rather than a map", (_, hand) => {
+    expect(stored(hand).entry()).toMatchObject({ refused: "shape" })
+    expect(stored(hand).tab()).toBeUndefined()
+    expect(stored(hand).server()).toBeUndefined()
+  })
+
+  it("refuses a write key that only looks like a mark, such as one with an underscore for the dot", () => {
+    const doom = sampleDeck()
+    const edit = readEdit(
+      wire({ once: "x", author: person, writes: [{ node: ids.title, prop: "hand_fills", value: true }] }),
+      doom,
+    )
+    expect(edit).toMatchObject({ refused: expect.anything() })
+  })
+
+  it("describes what a stored hand may hold, in order, so a change to the fields a hand edit keeps moves the deck format", () => {
+    const described = (storedShape() as { readonly props: Record<string, unknown> }).props.hand as {
+      readonly hand: { readonly fields: readonly string[]; readonly count: number; readonly mark: boolean }
+    }
+    const { fields, count, mark } = described.hand
+    expect(fields.length).toBeGreaterThan(20)
+    expect(fields).toEqual([...fields].sort())
+    for (const field of fields) expect(stored({ [field]: true }).tab(), field).toBeDefined()
+    expect(stored({ "box.z": true, [fields[0]!]: true }).tab()).toBeUndefined()
+    expect({ count, mark }).toEqual({ count: 64, mark: true })
   })
 
   it("refuses marks on a layer kind that cannot hold them", () => {

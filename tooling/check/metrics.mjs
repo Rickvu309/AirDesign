@@ -7,6 +7,7 @@ import { knowsMain } from "../gate/checked.mjs"
 import { titleLimit } from "../shared/title.mjs"
 import { readRun } from "../timings/vitest-metrics.mjs"
 import { worktreeFiles } from "../shared/git-files.mjs"
+import { scorePrefix } from "../vitest/check-mutation.mjs"
 
 export const browserFaults = (root) =>
   worktreeFiles(root, [":(glob)tests/**/*.spec.ts"]).reduce(
@@ -132,7 +133,14 @@ export const readMetrics = async (root, measuring = measures) => {
   for (const [name, metric] of Object.entries(recorded)) {
     if ("goal" in metric && !directions.has(metric.better))
       drift.push(`${name} has a goal and no direction. Record "better": "higher" or "lower" beside it in metrics.json.`)
-    if (name in measures || name in timedMetrics || name in timedOnCi || name in reportedMetrics || name in judgedBy)
+    if (
+      name in measures ||
+      name in timedMetrics ||
+      name in timedOnCi ||
+      name in reportedMetrics ||
+      name in judgedBy ||
+      name.startsWith(scorePrefix)
+    )
       continue
     if ("limit" in metric) drift.push(`${name} has a limit in metrics.json and no runner times it.`)
     else drift.push(`${name} is in metrics.json and nothing measures it.`)

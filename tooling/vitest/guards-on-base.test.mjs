@@ -13,8 +13,10 @@ import {
   nameStatus,
   planOf,
   sideOf,
+  summaryLines,
   touchedLines,
   touchedTests,
+  vitestReport,
 } from "./guards-on-base.mjs"
 
 same("a unit test is on the guard side", sideOf("packages/doom/src/tests/bound-back.test.ts"), "guard")
@@ -44,9 +46,25 @@ const diff = [
   "+",
   "@@ -40,3 +42,0 @@",
   "-  expect(gone).toBe(1)",
+  "+++ b/data.test.ts",
+  "@@ -7 +7 @@",
+  '-  const words = ["a"]',
+  '+  const words = ["a", "b"]',
+  "+++ b/expected.test.ts",
+  "@@ -12 +12 @@",
+  "-    .toBe(true)",
+  "+    .toBe(false)",
 ].join("\n")
 same("an import-only hunk and a pure deletion touch no test", touchedLines(diff).get("moved.test.ts"), [])
-same("an added assertion touches its lines", touchedLines(diff).get("edited.test.ts"), [[21, 22]])
+same("an added assertion touches its lines and changes what is expected", touchedLines(diff).get("edited.test.ts"), [
+  [21, 22, true],
+])
+same("new words in a test's data touch its lines and expect nothing new", touchedLines(diff).get("data.test.ts"), [
+  [7, 7],
+])
+same("a changed matcher on its own line changes what is expected", touchedLines(diff).get("expected.test.ts"), [
+  [12, 12, true],
+])
 
 same("a hunk inside the second test touches only it", touchedTests([5, 20, 40], [[21, 22]]), [20])
 same("a hunk above every test touches them all", touchedTests([5, 20, 40], [[1, 2]]), [5, 20, 40])
@@ -132,8 +150,18 @@ same(
   judgeVitest({ file: "x.test.ts", added: false, ranges: [[21, 22]] }, result({ assertionResults: cases })),
   {
     verdict: "unjudged",
-    why: "its 1 changed tests pass there and none is new, so it is an edit of tests that already held",
+    why: "its 1 changed tests pass there and none is new or changes what it expects, so it is an edit of tests that already held",
   },
+)
+same(
+  "an existing test whose expectation changed is judged like a new one, so passing there names it",
+  judgeVitest({ file: "x.test.ts", added: false, ranges: [[21, 22, true]] }, result({ assertionResults: cases })),
+  { verdict: "passes", why: "1 of its tests change what they expect, and they pass there" },
+)
+same(
+  "an existing test whose changed expectation fails there is a guard",
+  judgeVitest({ file: "x.test.ts", added: false, ranges: [[6, 6, true]] }, result({ assertionResults: cases })).verdict,
+  "fails",
 )
 same(
   "a gold line between two tests blames neither",
@@ -146,12 +174,55 @@ same(
   "fails",
 )
 same(
-  "a vitest run that hit its limit blames nobody",
+  "a vitest run that hung on the base fails there, since the hang it guards is there",
   judgeVitest(
     { file: "x.test.ts", added: true, ranges: [] },
-    { testResults: [{ name: "/x.test.ts", unjudged: "vitest ran past 1 s on the base, so it is not blamed" }] },
-  ).verdict,
-  "unjudged",
+    { testResults: [{ name: "/x.test.ts", hungAfter: 360 }] },
+  ),
+  {
+    verdict: "fails",
+    why: "it did not finish in 360 s there, so the hang or slowness it guards is on the base",
+  },
+)
+const runs = []
+const hangsWith = (hanging) => async (_folder, batch) => {
+  runs.push(batch)
+  return batch.includes(hanging)
+    ? batch.map((file) => ({ name: `/${file}`, hung: true }))
+    : batch.map((file) => ({ name: `/${file}`, status: "passed", assertionResults: [] }))
+}
+const hungBatch = await vitestReport(
+  "",
+  ["a.test.ts", "b.test.ts", "c.test.ts"],
+  360,
+  () => undefined,
+  hangsWith("b.test.ts"),
+)
+same(
+  "a batch that hangs runs each file alone, so only the file that hangs is read as failing there",
+  hungBatch.testResults.map((each) => [each.name, each.hungAfter ?? each.status]),
+  [
+    ["/a.test.ts", "passed"],
+    ["/b.test.ts", 360],
+    ["/c.test.ts", "passed"],
+  ],
+)
+same("the batch ran once together and then once per file", runs.length, 4)
+same(
+  "the job summary names every excuse used and every file not judged",
+  summaryLines([
+    { file: "a.test.ts", verdict: "fails", why: "1 of 1 tests fail there" },
+    { file: "b.test.ts", verdict: "excused", why: "characterises a sum with zero" },
+    { file: "c.spec.ts", verdict: "unjudged", why: "a browser or journey spec needs a built app" },
+  ]),
+  [
+    "## guards-on-base",
+    "",
+    "3 test files: 1 fail on the base, 0 pass there, 1 excused by a `Not a guard:` line, 1 not judged",
+    "",
+    "- Not a guard `b.test.ts`: characterises a sum with zero",
+    "- not judged `c.spec.ts`: a browser or journey spec needs a built app",
+  ],
 )
 same(
   "storm that breaks on the base names the first failure",
@@ -262,10 +333,12 @@ try {
   const started = Date.now()
   const slow = await check({ vitest: 1, storm: 1, script: 1 })
   same("a test that hangs on the base is stopped at its limit", Date.now() - started < 15000, true)
-  same("a test that hangs on the base is not blamed", slow.code, 0)
+  same("a test that hangs on the base is a guard", slow.code, 0)
   same(
-    "a test that hangs on the base says so",
-    slow.text.includes("not judged     tooling/demo/slow.test.mjs: it ran past 1 s on the base, so it is not blamed"),
+    "a test that hangs on the base is read as failing there",
+    slow.text.includes(
+      "fails on base  tooling/demo/slow.test.mjs: it did not finish in 1 s there, so the hang or slowness it guards is on the base",
+    ),
     true,
   )
 

@@ -40,6 +40,7 @@ const served = jobs.filter(({ steps }) => steps.some(needsPostgres))
 same("the jobs that run the database tests are found", served.map(({ name }) => name).sort(), [
   "ci.yml check",
   "journeys.yml journeys",
+  "mutation-score.yml mutation-score",
 ])
 for (const { name, steps } of served) {
   const at = steps.findIndex((step) => step.uses === action)

@@ -1,0 +1,50 @@
+name: mutation-score
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - packages/doom/src/**
+      - packages/live/src/**
+      - tooling/vitest/check-mutation.mjs
+      - tooling/vitest/mutation.vitest.config.mts
+      - .github/workflows/mutation-score.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mutation-score-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  mutation-score:
+    name: mutation-score
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/postgres
+      - uses: ./.github/actions/tla
+      - name: Hold each changed core file's mutation score at its record
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="$BEFORE"
+          if ! git cat-file -e "$base^{commit}" 2>/dev/null; then base=HEAD^1; fi
+          code=0
+          timeout --kill-after=30s 50m node tooling/vitest/check-mutation.mjs --ratchet "$base" || code=$?
+          if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
+            echo "::warning title=mutation-score::the score stopped at its 50 minute limit, so no record was judged."
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi

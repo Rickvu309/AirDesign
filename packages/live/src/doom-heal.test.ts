@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { style, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
 import { healEdit, healerOf } from "./doom-heal.js"
+import { offline } from "./doom-reach.js"
 import type { Synced } from "./doom-deck-types.js"
 import { at, card, deckNode, frame, start } from "./testing/offline-tabs.js"
 
@@ -108,4 +109,85 @@ it("heals a block's bound fields to an agent's deck value without unlinking the 
   ])
   expect([...healed.nodes.values()].filter((node) => "hand" in node)).toEqual([])
   expect(doom.staleBindings(healed, variablesOf(theme, wide, doom.deckOf(healed).values))).toEqual([])
+})
+
+function sending(answers: { send: () => Promise<{ ok: true; rev: number } | { ok: false }>; moves?: boolean }) {
+  let server = landed(bound, [{ node: deckNode, prop: "values.radius.card" as never, value: 30 }])
+  const seen = { pauses: [] as number[], kicks: 0, thrown: [] as string[] }
+  const healer = healerOf({
+    server: () => server,
+    edits: () => true,
+    waiting: () => false,
+    send: answers.send,
+    once: () => "heal",
+    author: { kind: "person", id: "t" },
+    reach: () => Promise.reject(new Error("gone")),
+    catchUp: () => {
+      if (answers.moves)
+        server = landed(server, [{ node: deckNode, prop: "name", value: `Deck ${String(server.rev)}` }])
+      return Promise.resolve()
+    },
+    thrown: (once) => {
+      seen.thrown.push(once)
+      return { ok: false } as unknown as Synced
+    },
+    pause: (ms) => {
+      seen.pauses.push(ms)
+      return Promise.resolve()
+    },
+    kick: () => {
+      seen.kicks += 1
+    },
+  })
+  return { seen, healer }
+}
+
+it("backs off from 100 ms, doubling to at most 800 ms, while other writers move the deck under a refused heal, and tries again after each pause", async () => {
+  const { seen, healer } = sending({ send: () => Promise.resolve({ ok: false }), moves: true })
+  for (let at = 0; at < 5; at += 1) {
+    await healer.heal()
+    await Promise.resolve()
+    await Promise.resolve()
+  }
+  expect(seen.pauses).toEqual([100, 200, 400, 800, 800])
+  expect(seen.kicks).toBe(5)
+  expect(healer.due()).toBe(true)
+})
+
+it("gives up after three heals refused at the same revision, until a look change owes one again", async () => {
+  const { healer } = sending({ send: () => Promise.resolve({ ok: false }) })
+  const owed = []
+  for (let at = 0; at < 3; at += 1) {
+    await healer.heal()
+    owed.push(healer.due())
+  }
+  expect(owed).toEqual([true, true, false])
+  healer.owe()
+  expect(healer.due()).toBe(true)
+})
+
+it("reports a heal whose send throws and owes it again, and is offline when an accepted heal's revision cannot be reached", async () => {
+  const thrown = sending({ send: () => Promise.reject(new Error("network")) })
+  await thrown.healer.heal()
+  expect(thrown.seen.thrown).toEqual(["heal"])
+  expect(thrown.healer.due()).toBe(true)
+  const accepted = sending({ send: () => Promise.resolve({ ok: true, rev: 99 }) })
+  expect(await accepted.healer.heal()).toBe(offline)
+})
+
+it("never owes a heal for the tab's own change of a binding, only another writer's", () => {
+  const { seen, healer } = counted(() => bound)
+  expect(healer.wanted()).toBe(false)
+  const rebind = (id: string) =>
+    ({
+      once: `b${id}`,
+      author: { kind: "person", id },
+      writes: [{ node: frame, prop: "bound", value: {} }],
+    }) as doom.Edit
+  healer.folded(bound, rebind("t"))
+  expect(healer.wanted()).toBe(false)
+  expect(seen.scans).toBe(1)
+  healer.folded(bound, rebind("o"))
+  expect(healer.wanted()).toBe(false)
+  expect(seen.scans).toBe(2)
 })
