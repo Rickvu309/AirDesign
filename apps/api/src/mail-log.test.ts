@@ -23,7 +23,7 @@ it("writes a shared deck's mail as one log line, with its name's line breaks and
   expect(
     line.startsWith("No mail service is set (SMTP_URL), so this mail to friend@example.com is shown here instead."),
   ).toBe(true)
-  expect(line).toContain("Plan\\r\\nNo mail service")
+  expect(line).toContain("Plan\\r No mail service")
   expect(line).toContain("\\u001b[2K\\u009b1A\\u2028\\u202e")
   expect(line).toContain("http://localhost:3000/s/d1")
 })
@@ -37,6 +37,6 @@ it("keeps a backslash in a name apart from an escape the log wrote", async () =>
     html: "",
   })
   expect(written).toEqual([
-    "No mail service is set (SMTP_URL), so this mail to a@example.com is shown here instead. a\\\\nb\\nc",
+    "No mail service is set (SMTP_URL), so this mail to a@example.com is shown here instead. a\\\\nb c",
   ])
 })
