@@ -33,6 +33,12 @@ const clear = 8
 const thin = 3
 const shared = 0.5
 const digit = /\p{Nd}/u
+const longest = 16
+const figure = /^[~≈<>+\-−–$€£¥(]{0,3}\p{Nd}[\p{Nd}\p{No}.,\u00a0 ]*[%x]?\p{L}{0,3}\)?$/u
+const isFigure = (words: string) => {
+  const said = words.trim()
+  return said.length <= longest && figure.test(said)
+}
 const exhibit = "prove"
 const pointValues: Readonly<Record<string, string>> = { line: 'props: { values: "all" }' }
 
@@ -167,14 +173,14 @@ type Touch = {
 
 function touching(said: readonly Said[]): readonly Touch[] {
   const found: Touch[] = []
-  const numbered = said.filter(({ words }) => digit.test(words))
+  const numbered = said.filter(({ words }) => isFigure(words))
   for (const [at, one] of numbered.entries())
     for (const two of numbered.slice(at + 1)) {
       if (one.block !== undefined && two.block !== undefined) continue
       for (const ink of one.inks)
         for (const near of two.inks) {
           const gap = gapOf(ink, near)
-          if (gap === undefined || gap >= apart) continue
+          if (gap === undefined || gap < 0 || gap >= apart) continue
           const handIsTwo = two.block === undefined
           found.push({
             hand: handIsTwo ? two : one,
@@ -211,7 +217,7 @@ function touchProblems(said: readonly Said[]): readonly LabelProblem[] {
     const key = [hand.id, other.id].sort().join(" ")
     if (reported.has(key)) return []
     reported.add(key)
-    const how = gap < 0 ? `run ${String(whole(-gap))} px into` : `come ${String(whole(gap))} px from`
+    const how = `come ${String(whole(gap))} px from`
     const x = moveFor(said, touch)
     const fix =
       x === undefined

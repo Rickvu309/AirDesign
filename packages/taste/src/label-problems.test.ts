@@ -101,6 +101,8 @@ describe("labels an agent types onto a chart", () => {
         words("Unit", "%", at(480, 600, 40, 32)),
         words("Top", "1,245", at(700, 500, 80, 32)),
         words("Under", "964", at(700, 532, 80, 32)),
+        words("Plan", "Enter Benelux in 2027", at(900, 500, 400, 32)),
+        words("Title", "Q3 plan", at(1150, 500, 200, 32)),
       ),
     ).toEqual([])
   })
