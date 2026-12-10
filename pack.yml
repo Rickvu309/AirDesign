@@ -10,7 +10,9 @@ layout:
   - .railway/railway.ts
   - AGENTS.md
   - CHECKS.md
+  - CODE_OF_CONDUCT.md
   - COMMANDS.md
+  - CONTRIBUTING.md
   - metrics.json
   - package.json
   - packwerk.yml
@@ -19,6 +21,8 @@ layout:
   - playwright.production.config.ts
   - pnpm-lock.yaml
   - pnpm-workspace.yaml
+  - README.md
+  - SECURITY.md
   - skiair.config.mjs
   - tsconfig.base.json
   - tsconfig.json
