@@ -28,6 +28,7 @@ describe("the taste entry", () => {
       "headlineProblems",
       "hitsOf",
       "iconProblems",
+      "leastFit",
       "lineProblems",
       "markProblems",
       "needs",

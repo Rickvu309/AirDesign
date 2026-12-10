@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { leastFit } from "@airdesign/taste"
 import { guidesAt, lineAt, nearestLine, reachOf, type Guide, type Line, type SnapTargets } from "./snapping"
 import {
   anchorOf,
@@ -7,6 +8,7 @@ import {
   resizeSelection,
   rotatedAngle,
   turned,
+  type Limits,
   type ResizeGrip,
   type RotateGrip,
   type TransformGrip,
@@ -33,12 +35,19 @@ export type TransformInput = {
   readonly snap: boolean
   readonly scale: number
   readonly size: { readonly w: number; readonly h: number }
+  readonly least?: Least
 }
+
+export type Least = ReadonlyMap<
+  doom.NodeId,
+  { readonly node: doom.Node; readonly least: (asked: { readonly w: number; readonly h: number }) => Limits }
+>
 
 export type Transformed = {
   readonly writes: readonly doom.Write[]
   readonly guides: readonly Guide[]
   readonly label: string | null
+  readonly landing?: readonly doom.Write[]
 }
 
 const nothing: Transformed = { writes: [], guides: [], label: null }
@@ -84,6 +93,60 @@ const startBox = (member: Member) => ({
 
 type Resized = { readonly frames: ReadonlyMap<doom.NodeId, Tilted>; readonly bounds: Bounds }
 
+const sidesOf = (grip: ResizeGrip) => ({
+  w: grip !== "top" && grip !== "bottom",
+  h: grip !== "left" && grip !== "right",
+})
+
+export type Frame = { left: number; settled: boolean }
+
+type Holding = { least?: Least; frame?: Frame; readonly grip: TransformGrip }
+
+export function heldBy(
+  holding: Holding,
+  draws: number,
+  input: Omit<TransformInput, "least">,
+): Transformed & { readonly settling: boolean } {
+  const frame = (holding.frame ??= { left: draws, settled: true })
+  Object.assign(frame, { left: draws, settled: true })
+  holding.least = leastOf(input.view, input.ids, holding.grip, frame, holding.least)
+  return { ...transformedBy({ ...input, least: holding.least }), settling: !frame.settled }
+}
+
+function leastOf(view: doom.Doom, ids: readonly doom.NodeId[], grip: TransformGrip, frame: Frame, was?: Least): Least {
+  if (grip === "move" || isRotateGrip(grip)) return new Map()
+  const sides = sidesOf(grip)
+  return new Map(
+    ids.flatMap((id) => {
+      const node = view.nodes.get(id)
+      const kept = was?.get(id)
+      if (node === undefined || kept?.node === node) return kept === undefined ? [] : [[id, kept] as const]
+      const fit = leastFit(view, id, sides)
+      if (fit === undefined) return []
+      const least = (asked: { readonly w: number; readonly h: number }) => {
+        const size = fit(asked, frame)
+        if (!size.settled) frame.settled = false
+        return { minW: size.w, minH: size.h }
+      }
+      return [[id, { node, least }] as const]
+    }),
+  )
+}
+
+function held(
+  view: doom.Doom,
+  id: doom.NodeId,
+  least: Least | undefined,
+  asked: { readonly w: number; readonly h: number } | undefined,
+): Limits {
+  const own = limitsOf(view, id)
+  const fit = asked === undefined ? undefined : least?.get(id)?.least(asked)
+  if (fit === undefined) return own
+  const most = (a: number | undefined, b: number | undefined) =>
+    a === undefined ? b : b === undefined ? a : Math.max(a, b)
+  return { ...own, minW: most(own.minW, fit.minW), minH: most(own.minH, fit.minH) }
+}
+
 function resized(
   view: doom.Doom,
   members: readonly Member[],
@@ -91,11 +154,27 @@ function resized(
   dx: number,
   dy: number,
   modifiers: { readonly keepRatio: boolean; readonly fromCenter: boolean },
+  least?: Least,
+): Resized {
+  const free = freelyResized(view, members, grip, dx, dy, modifiers)
+  if (least === undefined || least.size === 0) return free
+  const sizes = new Map([...free.frames].map(([id, frame]) => [id, { w: Math.round(frame.w), h: Math.round(frame.h) }]))
+  return freelyResized(view, members, grip, dx, dy, modifiers, (id) => held(view, id, least, sizes.get(id)))
+}
+
+function freelyResized(
+  view: doom.Doom,
+  members: readonly Member[],
+  grip: ResizeGrip,
+  dx: number,
+  dy: number,
+  modifiers: { readonly keepRatio: boolean; readonly fromCenter: boolean },
+  limits: (id: doom.NodeId) => Limits = (id) => limitsOf(view, id),
 ): Resized {
   const frames = new Map<doom.NodeId, Tilted>()
   const [only] = members
   if (members.length === 1 && only !== undefined) {
-    const box = resizeBox(startBox(only), grip, dx, dy, modifiers, only.rotation, limitsOf(view, only.id))
+    const box = resizeBox(startBox(only), grip, dx, dy, modifiers, only.rotation, limits(only.id))
     frames.set(only.id, {
       center: { x: box.x + box.w / 2, y: box.y + box.h / 2 },
       w: box.w,
@@ -106,7 +185,7 @@ function resized(
     const starts = new Map(
       members.map((member) => [
         member.id,
-        { box: startBox(member), rotation: member.rotation, limits: limitsOf(view, member.id) },
+        { box: startBox(member), rotation: member.rotation, limits: limits(member.id) },
       ]),
     )
     for (const [id, box] of resizeSelection(starts, grip, dx, dy, modifiers).boxes) {
@@ -148,7 +227,7 @@ function keepsRatio(input: TransformInput, members: readonly Member[]): boolean 
 
 function snappedResize(input: TransformInput, members: readonly Member[], grip: ResizeGrip, by: Point) {
   const modifiers = { keepRatio: keepsRatio(input, members), fromCenter: input.fromCenter }
-  const base = resized(input.view, members, grip, by.x, by.y, modifiers)
+  const base = resized(input.view, members, grip, by.x, by.y, modifiers, input.least)
   const upright = members.every((member) => normalizeDegrees(member.rotation) === 0)
   if (!input.snap || modifiers.keepRatio || !upright) return { ...base, guides: [] as readonly Guide[] }
   const { sx, sy } = gripSigns(grip)
@@ -169,13 +248,14 @@ function snappedResize(input: TransformInput, members: readonly Member[], grip: 
       by.x + (axis === "x" ? 1 : 0),
       by.y + (axis === "y" ? 1 : 0),
       modifiers,
+      input.least,
     )
     const slope = lineAt(probe.bounds, axis, found.line) - lineAt(base.bounds, axis, found.line)
     if (slope === 0) continue
     next = { ...next, [axis]: next[axis] + found.offset / slope }
     held[axis].push(found.line)
   }
-  const final = resized(input.view, members, grip, next.x, next.y, modifiers)
+  const final = resized(input.view, members, grip, next.x, next.y, modifiers, input.least)
   return { ...final, guides: guidesAt(final.bounds, targets, { x: held.x, y: held.y, spacing: false }) }
 }
 
@@ -286,14 +366,27 @@ export function transformedBy(input: TransformInput): Transformed {
   }
   const grip = input.grip as ResizeGrip
   const by = { x: input.at.x - input.origin.x, y: input.at.y - input.origin.y }
-  const moved = snappedResize(input, members, grip, by)
   const anchor = anchorOf(grip, input.fromCenter)
   const scaling = (member: Member): Scaling => ({
     keepRatio: keepsRatio(input, members),
     anchor: members.length === 1 ? anchor : turned(anchor, -member.rotation),
   })
-  const writes = members.flatMap((member) => placedWrites(input, member, moved.frames.get(member.id)!, scaling(member)))
+  const placed = (moved: Resized) =>
+    members.flatMap((member) => placedWrites(input, member, moved.frames.get(member.id)!, scaling(member)))
+  const moved = snappedResize(input, members, grip, by)
+  const writes = placed(moved)
   const w = Math.round(moved.bounds.right - moved.bounds.left)
   const h = Math.round(moved.bounds.bottom - moved.bounds.top)
-  return { writes, guides: moved.guides, label: `${String(w)} × ${String(h)}` }
+  const shown = { writes, guides: moved.guides, label: `${String(w)} × ${String(h)}` }
+  if (input.least === undefined || input.least.size === 0 || moves(input.view, writes)) return shown
+  const free = placed(snappedResize({ ...input, least: undefined }, members, grip, by))
+  return moves(input.view, free) ? { ...shown, landing: free } : shown
+}
+
+function moves(view: doom.Doom, writes: readonly doom.Write[]): boolean {
+  return writes.some((write) => {
+    if (write.prop !== "box") return false
+    const [was, now] = [doom.propOf(view.nodes.get(write.node), "box"), write.value as doom.Props["box"]]
+    return was === undefined || was.x !== now.x || was.y !== now.y || was.w !== now.w || was.h !== now.h
+  })
 }
