@@ -82,13 +82,11 @@
   "wide": {
     "layout.region.assumptions.w": 1440,
     "layout.region.definition.w": 1320,
-    "layout.region.reading.w": 1040,
-    "layout.region.headlineNumber.w": 544
+    "layout.region.reading.w": 1040
   },
   "standard": {
     "layout.region.assumptions.w": 1120,
     "layout.region.definition.w": 1040,
-    "layout.region.reading.w": 832,
-    "layout.region.headlineNumber.w": 400
+    "layout.region.reading.w": 832
   }
 }
