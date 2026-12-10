@@ -6,6 +6,7 @@ import {
   changedLineBudget,
   changedSources,
   coveredFolders,
+  fellReport,
   holdsNoCode,
   linkedPaths,
   plantedLines,
@@ -235,4 +236,29 @@ same(
     "/.claude/skills/verify-airdesign",
   ),
   true,
+)
+
+same(
+  "a fallen score's report names the file, its record, its new score, each survivor and the command that scores it again",
+  fellReport({
+    rows: ratchetLines({
+      files: ["packages/doom/src/model/color.ts", "packages/doom/src/model/hand-marks.ts"],
+      scores: { "packages/doom/src/model/color.ts": 80, "packages/doom/src/model/hand-marks.ts": 90 },
+      metrics: {
+        "mutation-score packages/doom/src/model/color.ts": { now: 91.6 },
+        "mutation-score packages/doom/src/model/hand-marks.ts": { now: 86.9 },
+      },
+    }),
+    verdict: { fails: true, line: "packages/doom/src/model/color.ts fell below its record" },
+    survivors: ["survived packages/doom/src/model/color.ts:20  share <= 0.03928 -> false"],
+    files: ["packages/doom/src/model/color.ts", "packages/doom/src/model/hand-marks.ts"],
+  }),
+  [
+    "packages/doom/src/model/color.ts: score 80% is below its record of 91.6%",
+    "packages/doom/src/model/color.ts fell below its record",
+    "",
+    "survived packages/doom/src/model/color.ts:20  share <= 0.03928 -> false",
+    "",
+    "Reproduce the score with: pnpm check:mutation packages/doom/src/model/color.ts packages/doom/src/model/hand-marks.ts",
+  ],
 )

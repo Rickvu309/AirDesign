@@ -333,6 +333,15 @@ export const ratchetVerdict = ({ below, headSurvivors, baseSurvivors }) => {
   }
 }
 
+export const fellReport = ({ rows, verdict, survivors, files }) => [
+  ...rows.filter((row) => row.below).map((row) => row.line),
+  verdict.line,
+  "",
+  ...survivors,
+  "",
+  `Reproduce the score with: pnpm check:mutation ${files.join(" ")}`,
+]
+
 const onBase = async (at, base, files, run) => {
   const owners = [...new Set(files.map(packageOf))]
   const changed = at
@@ -375,6 +384,7 @@ export const ratchet = async (base, options) => {
   const head = await planted(at, held, held)
   if (head.fault !== undefined) {
     at.say(head.fault)
+    if (process.env.MUTATION_SCORE_REPORT) fs.writeFileSync(process.env.MUTATION_SCORE_REPORT, `${head.fault}\n`)
     return 1
   }
   report(at, head.mutants)
@@ -388,6 +398,19 @@ export const ratchet = async (base, options) => {
   const verdict = ratchetVerdict({ below, headSurvivors, baseSurvivors })
   const lines = [...rows.map((row) => row.line), verdict.line, `seconds ${Math.round((Date.now() - started) / 1000)}`]
   for (const line of lines) at.say(line)
+  if (verdict.fails && process.env.MUTATION_SCORE_REPORT)
+    fs.writeFileSync(
+      process.env.MUTATION_SCORE_REPORT,
+      `${fellReport({
+        rows,
+        verdict,
+        survivors: plantedLines(
+          head.mutants.filter((mutant) => below.includes(mutant.fileName)),
+          at.read,
+        ),
+        files: held,
+      }).join("\n")}\n`,
+    )
   if (process.env.GITHUB_STEP_SUMMARY)
     fs.appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
