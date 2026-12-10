@@ -32,3 +32,11 @@ export {
   zeroAxis,
 } from "./chart.js"
 export { sourceLine, sourceProperty } from "./source-line.js"
+export {
+  pointValueClash,
+  pointValueKits,
+  pointValues,
+  pointValuesProperty,
+  valueRoom,
+  valuesLeftOut,
+} from "./point-values.js"

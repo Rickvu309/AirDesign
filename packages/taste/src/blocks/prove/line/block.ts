@@ -6,6 +6,11 @@ import {
   lastOf,
   lit,
   chartTimeAxis,
+  pointValueClash,
+  pointValueKits,
+  pointValues,
+  pointValuesProperty,
+  valueRoom,
   shown,
   signed,
   subtitleMeaning,
@@ -22,7 +27,7 @@ export const line = defineBlock({
   evidence: ["One or more measures across many periods"],
   purpose: "Show a trend over many periods.",
   guidance:
-    'Give six periods or more and up to four series. A causal claim needs a matched control as a second series and a marker at the period the change began. Keep series names short so the end labels fit. Values far from zero zoom to a marked axis; give axis "zero" when the claim is about the level.',
+    'Give six periods or more and up to four series. A causal claim needs a matched control as a second series and a marker at the period the change began. Keep series names short so the end labels fit. Values far from zero zoom to a marked axis; give axis "zero" when the claim is about the level. For values at the points, set values "key" (first, highest, lowest) or "all" rather than drawing labels.',
   layout: "plot",
   labelsApart: true,
   minimum: { w: "{sizing.line.minimum.w}", h: "{sizing.line.minimum.h}" },
@@ -45,11 +50,27 @@ export const line = defineBlock({
     suffix: text("", suffixMeaning),
     gapSuffix: text(" pts", "text after the gap between two series' last values, such as pts"),
     axis: choice(["fit", "zero"], "fit"),
+    values: pointValuesProperty,
     source: sourceProperty,
   },
   variants: [],
+  fill: ({ values }, kit) => pointValueKits(values, kit),
+  clash: pointValueClash,
   build: (
-    { source, title, subtitle, periods, series: given, focus, marker, markerLabel, suffix, gapSuffix, axis },
+    {
+      source,
+      title,
+      subtitle,
+      periods,
+      series: given,
+      focus,
+      marker,
+      markerLabel,
+      suffix,
+      gapSuffix,
+      axis,
+      values: printed,
+    },
     kit,
   ) => {
     if (given.some(([, values]) => values.length !== periods.length))
@@ -87,7 +108,8 @@ export const line = defineBlock({
       : niceTicks(values)
     const last = periods.length - 1
     const across = (i: number) => i / last
-    const down = (value: number) => (ticks.high - value) / (ticks.high - ticks.low)
+    const top = valueRoom(printed !== "ends", ticks.low, ticks.high)
+    const down = (value: number) => (top - value) / (top - ticks.low)
     const paired = given.length === 2 && given.every(([, each]) => each[last] !== null)
     const [first, other] = given.toSorted(([a], [b]) => Number(b === lead) - Number(a === lead))
     const gap = paired ? { a: first![1][last]!, b: other![1][last]! } : undefined
@@ -100,10 +122,10 @@ export const line = defineBlock({
         {
           sizing: { w: "fill", h: "fill" },
           x: { kind: "linear", min: 0, max: last },
-          y: { kind: "linear", min: ticks.low, max: ticks.high },
+          y: { kind: "linear", min: ticks.low, max: valueRoom(printed !== "ends", ticks.low, ticks.high) },
         },
         [
-          chartValueAxis(ticks, kit, zoomed ? ticks.low : undefined),
+          chartValueAxis(ticks, kit, zoomed ? ticks.low : undefined, printed === "ends" ? "nonzero" : "none"),
           kit.part("value-axis", {
             side: "bottom",
             ticks: [],
@@ -154,6 +176,12 @@ export const line = defineBlock({
                   { plot: { x: last, y: [gap.b, gap.a] } },
                 ),
               ]),
+          ...pointValues(
+            given.map(([name, values], s) => ({ key: keys[s]!, values, emphasis: emphasis.mark(name) })),
+            (value) => shown(value, digits, suffix),
+            kit,
+            printed === "key" && lead !== "" ? keys[given.findIndex(([name]) => name === lead)] : undefined,
+          ),
           ...given.map(([name, values], s) =>
             kit.part(
               "value-label",

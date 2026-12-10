@@ -229,15 +229,16 @@ function measured(
   const laid = { doom: fold, drawn: drawn!, variables: variablesOf(theme, size, values) }
   return {
     ...laid,
-    fault: faultIn(
-      laid,
-      slides[0]!,
-      fillsOf(tree, definition),
-      definition.checkLines,
-      free,
-      labelGapOf(definition.labelsApart, theme),
-      asked,
-    ),
+    fault:
+      faultIn(
+        laid,
+        slides[0]!,
+        fillsOf(tree, definition),
+        definition.checkLines,
+        free,
+        labelGapOf(definition.labelsApart, theme),
+        asked,
+      ) ?? definition.clash?.(laid),
   }
 }
 

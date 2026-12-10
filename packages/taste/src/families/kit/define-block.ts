@@ -85,6 +85,7 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly fitNotes?: readonly string[]
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
   readonly fit?: (laid: Laid) => void
+  readonly clash?: (laid: Laid) => string | undefined
   readonly spacing?: Spacing
   readonly sketch?: (props: Values<S>, kit: Kit, theme: Theme, frame: Frame) => Sketch
 }
