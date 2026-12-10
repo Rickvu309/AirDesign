@@ -1,5 +1,5 @@
 import { sameValue } from "@airdesign/doom"
-import { BlockPropertyError, filled, items } from "../../../tree/index.js"
+import { BlockPropertyError, filled, items, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { linkKey } from "../../../families/labels/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -98,7 +98,7 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
   const named = (name: string) => elements.find((part) => part.name.trim() === name.trim())
   const unknown = elements.find((part) => !agent(part) && !capability(part) && !guardrail(part) && !channel(part))
   if (unknown !== undefined)
-    refuse("elements", `give ${unknown.name} type Agent, Model, Tool, Memory, Guardrail or Channel`)
+    refuse("elements", `give ${quote(unknown.name)} type Agent, Model, Tool, Memory, Guardrail or Channel`)
   if (elements.filter(channel).length > 1) refuse("elements", "give one Channel: the app the prompt comes from")
   if (elements.some(channel) && kit.number("{sizing.agentArchitecture.entry}") === 0)
     refuse(
@@ -109,20 +109,20 @@ function system(elements: readonly ZonePart[], flows: readonly ZoneLink[], width
   for (const part of elements.filter(capability)) {
     const name = part.name.trim()
     const used = joins(one, name) || (role(/^memory$/i)(part) && joins(name, one))
-    if (!used) refuse("links", `link ${one} to ${part.name} to show the access it uses`)
+    if (!used) refuse("links", `link ${one} to ${quote(part.name)} to show the access it uses`)
   }
   for (const part of elements.filter(role(/^tool$/i)))
-    if (!joins(part.name.trim(), one)) refuse("links", `return the result of ${part.name} to ${one}`)
+    if (!joins(part.name.trim(), one)) refuse("links", `return the result of ${quote(part.name)} to ${quote(one)}`)
   for (const part of elements.filter(guardrail))
     if (!flows.some(({ from, to }) => [from.trim(), to.trim()].includes(part.name.trim())))
-      refuse("links", `put ${part.name} on the exchange it checks`)
+      refuse("links", `put ${quote(part.name)} on the exchange it checks`)
   for (const part of elements.filter(channel))
     if (
       !flows.some(
         ({ from, to }) => from.trim() === part.name.trim() && named(to) !== undefined && guardrail(named(to)!),
       )
     )
-      refuse("links", `link ${part.name} to the guardrail to show the prompt it sends`)
+      refuse("links", `link ${quote(part.name)} to the guardrail to show the prompt it sends`)
   for (const { from, to } of flows) {
     const ends = [named(from), named(to)]
     if (ends.every((end) => end !== undefined && capability(end)))

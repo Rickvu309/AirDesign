@@ -1,4 +1,4 @@
-import { counts, type Property } from "../../../tree/index.js"
+import { counts, type Property, quote } from "../../../tree/index.js"
 import { type Device, type Mount, edgeDevices } from "./sample.js"
 import { isRecord, isWords, refuser } from "../../../families/services/index.js"
 
@@ -80,7 +80,10 @@ export function checked(height: number, face: string, list: readonly Device[]) {
     for (let unit = item.start; unit < item.start + item.units; unit += 1) {
       const other = owner.get(unit)
       if (other !== undefined)
-        refuse("devices", `${other.name.trim()} and ${name} both use unit ${String(unit)}: give each unit one item`)
+        refuse(
+          "devices",
+          `${quote(other.name)} and ${quote(name)} both use unit ${String(unit)}: give each unit one item`,
+        )
       owner.set(unit, item)
     }
   }

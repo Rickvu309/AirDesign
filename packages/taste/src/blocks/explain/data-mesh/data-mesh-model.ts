@@ -97,7 +97,7 @@ export function meshOf(
       if (entry === undefined || entry.owner.trim() === "" || entry.port.trim() === "")
         refuse(
           "products",
-          `give ${product.name.trim()} its owner and port in products, such as { name, owner: "Order team", port: "Athena table: orders" }. Without owners and ports it is ${hubAndSpoke}`,
+          `give ${quote(product.name)} its owner and port in products, such as { name, owner: "Order team", port: "Athena table: orders" }. Without owners and ports it is ${hubAndSpoke}`,
         )
       domains.push({ name, icon: group.icon, source, product, owner: entry.owner.trim(), port: entry.port.trim() })
     } else
@@ -108,7 +108,7 @@ export function meshOf(
           if (owner === "")
             refuse(
               "consumers",
-              `give ${part.name.trim()} its owner team in consumers, such as { name, owner: "Marketing team" }`,
+              `give ${quote(part.name)} its owner team in consumers, such as { name, owner: "Marketing team" }`,
             )
           return { ...part, does: [`Owner: ${owner}`, part.does.trim()].filter((line) => line !== "").join("\n") }
         }),
@@ -127,7 +127,7 @@ export function meshOf(
   )
   if (strayOwner !== undefined) refuse("consumers", `${strayOwner.name.trim()} names no consumer part`)
   const stray = products.find(({ name }) => !domains.some(({ product }) => said(product.name) === said(name)))
-  if (stray !== undefined) refuse("products", `${stray.name.trim()} names no data product part`)
+  if (stray !== undefined) refuse("products", `${quote(stray.name)} names no data product part`)
   const hub = hubs[0]!
   const reads = readsOf(links, domains, consumers, hub.catalogue)
   return { domains, hub, platform: planes[0]!, consumers, reads }
@@ -167,7 +167,7 @@ function readsOf(
   if (missing !== undefined)
     refuse(
       "links",
-      `register ${missing.product.name.trim()} in the catalogue: link it to ${catalogue.name.trim()} over "registers"`,
+      `register ${quote(missing.product.name)} in the catalogue: link it to ${quote(catalogue.name)} over "registers"`,
     )
   if (reads.length === 0)
     refuse("links", "give at least one consumer reading a product through its port, apart from catalogue registration")

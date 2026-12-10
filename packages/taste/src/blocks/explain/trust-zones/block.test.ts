@@ -50,7 +50,7 @@ it("asks for a gate at each crossing and the traffic it allows", () => {
     /Azure Virtual Machines to Azure Private Link crosses into Data with no gate/,
   )
   const silent = elements.map((part) => (part.name === "Application Gateway" ? { ...part, does: "" } : part))
-  expect(() => block(name, { elements: silent }, deck)).toThrow(/Application Gateway guards a crossing/)
+  expect(() => block(name, { elements: silent }, deck)).toThrow(/"Application Gateway" guards a crossing/)
   expect(() => block(name, { denied: "" }, deck)).toThrow(/all other traffic/)
 })
 

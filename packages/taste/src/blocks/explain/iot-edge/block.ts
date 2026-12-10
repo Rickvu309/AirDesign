@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, filled, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, filled, items, text, quote } from "../../../tree/index.js"
 import { type LayoutFrame, noPadding } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { joinLastWords } from "../../../tree/index.js"
@@ -110,7 +110,7 @@ function fleet(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
     refuse("links", "link at least two parts with type Device group to the gateway, with the device protocol in over")
   for (const part of gateways)
     if (part.does.trim() === "")
-      refuse("elements", `name what ${part.name} buffers in does, such as Buffers 24 hours of readings`)
+      refuse("elements", `name what ${quote(part.name)} buffers in does, such as Buffers 24 hours of readings`)
   if (!flows.some(({ from, to }) => is(from, gateway) && is(to, ingestion)))
     refuse("links", "link the gateway to the cloud part with type Ingestion, with the uplink in over")
 }

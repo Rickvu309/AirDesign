@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, counts, items, text, quote } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
@@ -83,9 +83,13 @@ function policy(
   const zoneOf = new Map(elements.map(({ name, zone }) => [name.trim(), zone.trim()]))
   const stray = elements.find(({ zone }) => !named.includes(zone.trim()))
   if (stray !== undefined)
-    refuse("elements", `${stray.name} sits in ${stray.zone}, which is no zone: add it to zones, or fix its spelling`)
+    refuse(
+      "elements",
+      `${quote(stray.name)} sits in ${quote(stray.zone)}, which is no zone: add it to zones, or fix its spelling`,
+    )
   const empty = named.find((zone) => !elements.some((each) => each.zone.trim() === zone))
-  if (empty !== undefined) refuse("zones", `${empty} holds no part: put its gate or a part in it, or drop the zone`)
+  if (empty !== undefined)
+    refuse("zones", `${quote(empty)} holds no part: put its gate or a part in it, or drop the zone`)
   const byName = new Map(elements.map((each) => [each.name.trim(), each]))
   const crossings = links.filter(({ from, to }) => zoneOf.get(from) !== zoneOf.get(to))
   if (crossings.length === 0) refuse("links", "link parts across at least one zone boundary, through a gate")
@@ -100,7 +104,7 @@ function policy(
     if (control.does.trim().split(/\s+/).length < 2)
       refuse(
         "elements",
-        `${control.name} guards a crossing: say in its does what it allows, such as "Allows HTTPS from the internet"`,
+        `${quote(control.name)} guards a crossing: say in its does what it allows, such as "Allows HTTPS from the internet"`,
       )
   }
   if (denied.trim().split(/\s+/).length < 2)

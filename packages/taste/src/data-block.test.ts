@@ -94,7 +94,7 @@ const built = (title: string) => spanned.build({ title }, kitFor(spanned))
 
 describe("a tree drawn from data goes through Doom's readers before it is used", () => {
   it("passes a title Doom reads on to taste's rule that a block draws text through a part", () => {
-    expect(() => built("Why now")).toThrow("Title: draw shape with a part")
+    expect(() => built("Why now")).toThrow('"Title": draw shape with a part')
   })
 
   it.each([

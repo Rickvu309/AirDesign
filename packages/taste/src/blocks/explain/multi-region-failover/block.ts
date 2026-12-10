@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
@@ -67,7 +67,10 @@ function failover(
     refuse("primary", `${zonal} names an availability zone: for zones in one region, use high-availability`)
   const stray = elements.find((part) => zoneOf(part) !== "" && !regions.includes(zoneOf(part)))
   if (stray !== undefined)
-    refuse("elements", `${stray.name} sits in ${zoneOf(stray)}: put each regional part in ${primary} or ${standby}`)
+    refuse(
+      "elements",
+      `${quote(stray.name)} sits in ${quote(zoneOf(stray))}: put each regional part in ${quote(primary)} or ${quote(standby)}`,
+    )
   const regionOf = new Map(
     elements.flatMap((part) => (zoneOf(part) === "" ? [] : [[part.name, zoneOf(part)] as const])),
   )
@@ -190,7 +193,7 @@ export const multiRegionFailover = defineBlock({
       if (links.length > poster.links) cut("links", `the poster takes up to ${String(poster.links)} links`)
       const empty = elements.find(({ does }) => does.trim() === "")
       if (empty !== undefined)
-        refuse("elements", `give ${empty.name} a does line, such as "Serves shop traffic": poster cards show it`)
+        refuse("elements", `give ${quote(empty.name)} a does line, such as "Serves shop traffic": poster cards show it`)
       const unsaid = links.find(
         ({ from, to, says = "" }) =>
           path.some((name, at) => name === to && path[at - 1] === from) && says.trim() === "",

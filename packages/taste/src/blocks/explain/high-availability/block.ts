@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, items, names, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
@@ -71,7 +71,10 @@ function availability(
   const banded = elements.filter((part) => zoneOf(part) !== "")
   const stray = banded.find((part) => !zones.includes(zoneOf(part)))
   if (stray !== undefined)
-    refuse("elements", `${stray.name} sits in ${zoneOf(stray)}, which is no zone: add it to zones, or fix its spelling`)
+    refuse(
+      "elements",
+      `${quote(stray.name)} sits in ${quote(zoneOf(stray))}, which is no zone: add it to zones, or fix its spelling`,
+    )
   const roles = [...new Set(banded.map(({ layer }) => layer.trim()))]
   if (roles.length === 0) refuse("elements", "put the mirrored parts in zones, one per zone for each role")
   for (const role of roles)

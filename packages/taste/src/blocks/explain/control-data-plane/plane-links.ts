@@ -1,4 +1,11 @@
-import { type Child, drawBlock, type LayoutFrame, type TemplateNode, type TemplateProps } from "../../../tree/index.js"
+import {
+  type Child,
+  drawBlock,
+  type LayoutFrame,
+  type TemplateNode,
+  type TemplateProps,
+  quote,
+} from "../../../tree/index.js"
 import { keysFor, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -34,7 +41,7 @@ export type Heavy = Required<Pick<TemplateProps, "stroke" | "strokes">>
 
 function restyled(node: TemplateNode, { dash, heavy }: Look, request: Heavy): Child {
   const stroke = node.props?.stroke
-  if (typeof stroke !== "object") throw new Error(`${node.name} needs a stroke`)
+  if (typeof stroke !== "object") throw new Error(`${quote(node.name)} needs a stroke`)
   const { type, name, props, children } = node
   return drawBlock({
     type,

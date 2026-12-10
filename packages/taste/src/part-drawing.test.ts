@@ -398,12 +398,12 @@ describe("layers come from parts or explicit block drawings", () => {
       ...chevron,
       props: { ...chevron.props, geometry: { kind: "preset", name: "chevron" } },
     } as const
-    expect(() => checkLayout(withGeometry)).toThrow("Step: draw geometry with a part")
+    expect(() => checkLayout(withGeometry)).toThrow('"Step": draw geometry with a part')
     const drawn = drawBlock(withGeometry)
     expect(() => checkLayout(drawn)).not.toThrow()
     expect(partNamesOf(drawn)).toEqual(["chevron"])
     expect(() => checkLayout(drawBlock({ ...drawn, props: { ...drawn.props, fills: [] } }))).toThrow(
-      "Step: draw fills with a part",
+      '"Step": draw fills with a part',
     )
   })
 
@@ -423,7 +423,7 @@ describe("layers come from parts or explicit block drawings", () => {
       props: { layout: column, strokes } as never,
       children: [],
     }))
-    expect(() => drawn.build({}, kit)).toThrow("Pair: draw strokes with a part")
+    expect(() => drawn.build({}, kit)).toThrow('"Pair": draw strokes with a part')
   })
 })
 
@@ -442,7 +442,7 @@ describe("legend samples", () => {
       ...label!,
       props: { ...label!.props, fills: [{ kind: "solid", color: { var: "background" } }] },
     } as const
-    expect(() => checkLayout(painted)).toThrow("Series: North: draw fills with a part")
+    expect(() => checkLayout(painted)).toThrow('"Series: North": draw fills with a part')
   })
 
   it("pairs a flat swatch or a reused mark with each label", () => {

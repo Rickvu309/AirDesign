@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -27,8 +27,6 @@ type Mark = {
   readonly change?: string
 }
 
-const named = (words: string) => JSON.stringify(words)
-
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `history-timeline: ${note}`)
 }
@@ -47,7 +45,7 @@ function dateOf(field: string, date: string, what: string): Dated {
     periodOf(given) ??
     refuse(
       field,
-      `${what} is dated ${named(date)}; give ${formats}. When the exact date is not known, give the period it falls in`,
+      `${what} is dated ${quote(date)}; give ${formats}. When the exact date is not known, give the period it falls in`,
     )
   )
 }
@@ -63,22 +61,22 @@ function marksOf(events: readonly Event[], today: string): readonly Mark[] {
   const present = dateOf("today", today, "today")
   const dated = events.map(({ date, event, change }, at) => {
     if (event.trim() === "") refuse("events", `name event ${String(at + 1)}`)
-    if (change.trim() === "") refuse("events", `say what changed or was gained at ${named(event)}`)
-    return { ...dateOf("events", date, named(event)), event, change }
+    if (change.trim() === "") refuse("events", `say what changed or was gained at ${quote(event)}`)
+    return { ...dateOf("events", date, quote(event)), event, change }
   })
   for (const [at, each] of dated.entries()) {
     const before = dated[at - 1]
     if (before !== undefined && each.at <= before.at)
       refuse(
         "events",
-        `${named(each.event)} is dated ${named(each.words)}, which is not after ${named(before.words)}; list the events in date order, earliest first, one event per date`,
+        `${quote(each.event)} is dated ${quote(each.words)}, which is not after ${quote(before.words)}; list the events in date order, earliest first, one event per date`,
       )
   }
   const last = dated.at(-1)!
   if (last.at >= present.at)
     refuse(
       "events",
-      `${named(last.event)} is dated ${named(last.words)}, which is not before today, ${named(present.words)}; a history shows past events only, so use a timeline for past and planned events, or milestones for planned ones`,
+      `${quote(last.event)} is dated ${quote(last.words)}, which is not before today, ${quote(present.words)}; a history shows past events only, so use a timeline for past and planned events, or milestones for planned ones`,
     )
   const first = dated[0]!.at
   const keys = keysOf(dated.map(({ event }) => event))

@@ -1,4 +1,4 @@
-import { fixedFacts } from "../../../tree/index.js"
+import { fixedFacts, quote } from "../../../tree/index.js"
 import { BlockPropertyError, counts, items, names, text } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -84,7 +84,7 @@ function mesh(elements: readonly ZonePart[], links: readonly ZoneLink[], path: r
     pairOf.set(pair.proxy, pair)
   }
   const stray = inLayer(proxies).find((each) => !pods.includes(zoneOf(each)))
-  if (stray !== undefined) refuse("elements", `${stray.name} sits in a pod with no workload: pair it with one`)
+  if (stray !== undefined) refuse("elements", `${quote(stray.name)} sits in a pod with no workload: pair it with one`)
   const isProxy = (name: string) => [...pairOf.values()].some(({ proxy }) => proxy === name)
   for (const { from, to, over } of links) {
     const ends = [from.trim(), to.trim()]

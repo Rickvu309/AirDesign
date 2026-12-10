@@ -73,8 +73,8 @@ describe("data-mesh", () => {
     [{ hub: "Catalogue", spokes: ["Orders", "Customers"] }, "use hub-and-spoke"],
     [{ stages: ["Raw", "Clean", "Curated"] }, "use data-pipeline"],
     [{ elements: retailElements, zones: retailZones, links: retailLinks }, "use hub-and-spoke"],
-    [{ ...sample, products: retailProducts.slice(1) }, "give Orders its owner and port"],
-    [{ ...sample, links: retailLinks.slice(1) }, "register Orders in the catalogue"],
+    [{ ...sample, products: retailProducts.slice(1) }, 'give "Orders" its owner and port'],
+    [{ ...sample, links: retailLinks.slice(1) }, 'register "Orders" in the catalogue'],
     [
       {
         ...sample,
@@ -85,7 +85,7 @@ describe("data-mesh", () => {
       },
       "give at least one consumer",
     ],
-    [{ ...sample, consumers: [] }, "give Marketing analytics its owner team"],
+    [{ ...sample, consumers: [] }, 'give "Marketing analytics" its owner team'],
     [
       { ...sample, links: [...retailLinks.slice(0, 2), { from: "Orders", to: "Marketing analytics", over: "SQL" }] },
       "set over to its port",

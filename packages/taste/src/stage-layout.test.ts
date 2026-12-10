@@ -128,7 +128,7 @@ describe("stage columns", () => {
   it("refuses a drop inside one lane", () => {
     const stacked = [...parts, { ...parts[0]!, name: "Refunds" }]
     expect(() => stageLayout({ parts: stacked, links: [link("Orders", "Refunds")], refuse, drops: true }, kit)).toThrow(
-      "Orders to Refunds: a link inside one stage joins a card to the card straight below it. Best: leave Refunds out, with every link to it, and name it in the does of Orders. Or put Refunds in lane Secondary, the lane after Orders",
+      'Orders to Refunds: a link inside one stage joins a card to the card straight below it. Best: leave "Refunds" out, with every link to it, and name it in the does of "Orders". Or put "Refunds" in lane Secondary, the lane after "Orders"',
     )
   })
 
@@ -200,8 +200,8 @@ describe("stage columns", () => {
 
   it("names the card to move when a loop starts or ends above another card", () => {
     const oneLane = parts.map((part) => ({ ...part, lane: "" }))
-    expect(() => drawing([link("Check schema", "Returns")], oneLane)).toThrow(/move Check schema.*bottom/)
-    expect(() => drawing([link("Check keys", "Orders")], oneLane)).toThrow(/move Orders.*bottom/)
+    expect(() => drawing([link("Check schema", "Returns")], oneLane)).toThrow(/move "Check schema".*bottom/)
+    expect(() => drawing([link("Check keys", "Orders")], oneLane)).toThrow(/move "Orders".*bottom/)
   })
 
   it("asks what a link moves when says is only a verb", () => {
@@ -349,7 +349,7 @@ describe("stage columns", () => {
   it("keeps the turn and level-return rules for layouts without turns", () => {
     expect(() => drawing(loopLinks, loop)).toThrow(/Registry to Endpoint.*neighbouring stages/)
     expect(() => drawing([link("Endpoint", "Trainer", "Drift alert")], loop, { turns: true })).toThrow(
-      /move Trainer.*bottom/,
+      /move "Trainer".*bottom/,
     )
   })
 

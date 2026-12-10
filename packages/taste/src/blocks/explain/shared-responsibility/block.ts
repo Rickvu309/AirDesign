@@ -1,4 +1,4 @@
-import { counts, filled, keysOf, names, text, type Point, type Property } from "../../../tree/index.js"
+import { counts, filled, keysOf, names, text, type Point, type Property, quote } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { azureLayers, azureModels, azureProvider, azureSubtitle, azureTitle, type Layer, type Owner } from "./sample.js"
@@ -58,7 +58,7 @@ function checkInput(raw: unknown) {
     if (!Array.isArray(given) || given.length !== models)
       refuse(
         "layers",
-        `give ${String(layer.name)} one owner for each of the ${String(models)} models: customer, shared or provider`,
+        `give ${quote(String(layer.name))} one owner for each of the ${String(models)} models: customer, shared or provider`,
       )
   }
 }

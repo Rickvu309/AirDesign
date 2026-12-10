@@ -173,7 +173,7 @@ export function returnWires(loops: readonly Link[], x: (cell: Cell, port: number
     .sort((a, b) => a.right - a.left - (b.right - b.left))
   for (const one of returns)
     if (returns.some((other) => one.left < other.left && other.left < one.right && one.right < other.right))
-      refuse("links", `${one.name} would cross another return: split the feedback paths over two slides`)
+      refuse("links", `${quote(one.name)} would cross another return: split the feedback paths over two slides`)
   return returns
 }
 

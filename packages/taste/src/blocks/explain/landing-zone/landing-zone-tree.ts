@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, counts, keysOf, quote } from "../../../tree/index.js"
 import type { Account, Group, Guardrail } from "./sample.js"
 
 export const slide = counts({ groups: 3, ranks: 1, accounts: 6, controls: 9 })
@@ -81,7 +81,7 @@ export function treeOf(
   const placedAccounts: { account: Account; scope: Scope }[] = []
   for (const account of accountList) {
     if (!groupList.some(({ name }) => said(name) === said(account.group)))
-      refuse("accounts", `${account.name.trim()} is in ${account.group.trim()}, which names no group`)
+      refuse("accounts", `${quote(account.name)} is in ${quote(account.group)}, which names no group`)
   }
   for (const { group, scope } of placed) {
     const children = groupList.filter(({ parent }) => parent !== undefined && said(parent) === said(group.name))
@@ -122,7 +122,7 @@ export function treeOf(
         found.push({ name: rail.name.trim(), scope, confirmed: rail.confirmed !== false })
     const own = placedAccounts.find((each) => each.scope === scope)
     for (const name of own?.account.controls ?? []) {
-      if (name.trim() === "") refuse("accounts", `name every control on ${scope.name}`)
+      if (name.trim() === "") refuse("accounts", `name every control on ${quote(scope.name)}`)
       found.push({ name: name.trim(), scope, confirmed: true })
     }
   }

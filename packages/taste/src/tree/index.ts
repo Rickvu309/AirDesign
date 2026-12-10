@@ -83,11 +83,10 @@ export {
   withinBudget,
 } from "./build-budget.js"
 export { codeExcerpt, codeLineLimit, codeLines } from "./code-property.js"
-export { quote, quotedChars, verbatim } from "./deck-words.js"
 export { decimalPlaces } from "./decimal-places.js"
+export { type Said, bare, figureWords, joined, quote, quotedChars, say, verbatim } from "./deck-words.js"
 export { fixedFacts } from "./fixed-facts.js"
 export { joinLastWords } from "./last-words.js"
-export { spellingDistance } from "./spelling.js"
 export {
   type MapBounds,
   type MapRegion,
@@ -116,3 +115,4 @@ export {
 } from "./ramps.js"
 export { clipped } from "./sent-paths.js"
 export { sentRefusal } from "./sent-refusal.js"
+export { spellingDistance } from "./spelling.js"

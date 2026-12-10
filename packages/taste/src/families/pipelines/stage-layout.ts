@@ -1,4 +1,4 @@
-import type { Child, LayoutFrame, Place } from "../../tree/index.js"
+import { type Child, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { level, stacked, stageTurns, turnLinks } from "./stage-turns.js"
 import { cardHeightOf, type CardStyle, stageCard } from "./stage-card.js"
@@ -113,7 +113,7 @@ export function stageGrid({
       for (const { stage, row, slot, part } of [from, to].filter((cell) => cell.frame !== true)) {
         const column = cells[stage]!
         if (slot < column[row]!.length - 1 || column.slice(row + 1).some((cell) => cell.length > 0))
-          refuse("links", `${name}: move ${part.name} to the bottom of its stage so the return clears the cards`)
+          refuse("links", `${name}: move ${quote(part.name)} to the bottom of its stage so the return clears the cards`)
       }
     if (says.trim().split(/\s+/).length < 2)
       refuse("links", `${name}: use two words or more in says to name what moves or changes, such as "Reads sales"`)

@@ -58,7 +58,10 @@ export function bandsOf(
     const name = bandName(part)
     if (name === "") continue
     if (!named.includes(name))
-      refuse("elements", `${part.name} names an unknown zone ${quote(name)}: add it to zones, or fix its spelling`)
+      refuse(
+        "elements",
+        `${quote(part.name)} names an unknown zone ${quote(name)}: add it to zones, or fix its spelling`,
+      )
     const ranks = ranksByBand.get(name) ?? new Set()
     ranks.add(rankOf.get(part.name)!)
     ranksByBand.set(name, ranks)
