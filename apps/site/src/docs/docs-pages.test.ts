@@ -5,6 +5,7 @@ import { canonicalUrlFor, pageMetadata } from "../site/site-metadata"
 import { docsPageOf, docsPages, readableMarkdown } from "./docs-pages"
 
 const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8")
+const walk = readFileSync(new URL("../../../../tests/self-host/walk.sh", import.meta.url), "utf8")
 const shellBlock = (markdown: string) => /```sh\n([\s\S]*?)```/.exec(markdown)?.[1]
 
 it("opens with three doors, for a person, an agent and a developer, and links every other docs page", () => {
@@ -15,10 +16,14 @@ it("opens with three doors, for a person, an agent and a developer, and links ev
     expect(entry, `${page.route} is not linked from the docs entry page`).toContain(`](${page.route}/)`)
 })
 
-it("runs it yourself with the README's own command", () => {
+it("runs it yourself with the README's own command, the one the self-host walk runs", () => {
   const command = shellBlock(readme.slice(readme.indexOf("## Run it yourself")))
   expect(command).toContain("docker compose up")
   expect(shellBlock(docsPageOf("/docs/developer")?.markdown ?? "")).toBe(command)
+  const walked = /^start="(.+)"$/m.exec(walk)?.[1]
+  expect(command?.trim().split("\n").at(-1), "the README's last line is the command tests/self-host/walk.sh runs").toBe(
+    walked,
+  )
 })
 
 it("signs in a second account the way the README says", () => {

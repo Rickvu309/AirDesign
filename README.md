@@ -23,7 +23,7 @@ Open http://localhost:3000 and sign in with any email address. The first account
 
 It needs Docker with Compose 2.24 or later, on x86 or ARM. The image is about 580 MB, and the product uses about 370 MB of memory.
 
-Settings go in a `.env` file beside `compose.yaml`; [`.env.example`](.env.example) lists them all. If port 3000 is taken, set `PORT`. For Aira, set `AIRA_ANTHROPIC_KEY`. It fetches fonts from Google Fonts' files on GitHub; `FONT_LIBRARY=off` keeps to the two bundled families. On your own domain, set `PUBLIC_ORIGIN`, `SMTP_URL` and `SMTP_FROM`, and put a TLS proxy in front of it.
+Settings go in a `.env` file beside `compose.yaml`; [`.env.example`](.env.example) lists them all. If port 3000 is taken, set `PORT`. For Aira, set `AIRA_ANTHROPIC_KEY`; Aira then also reaches Anthropic's API, or the address in `ANTHROPIC_BASE_URL`. A missing or wrong setting stops the start with one sentence that names it and what to put there. A default start reaches exactly one outside host, raw.githubusercontent.com, for the Google Fonts files a deck names, and `FONT_LIBRARY=off` keeps to the two bundled families and reaches none; [`self-host-outbound.test.ts`](apps/api/src/self-host-outbound.test.ts) and the [`self-host` walk](.github/workflows/self-host.yml) check this on every change. On your own domain, set `PUBLIC_ORIGIN`, `SMTP_URL` and `SMTP_FROM`, and put a TLS proxy in front of it.
 
 ## What it can do today
 

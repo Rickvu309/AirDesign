@@ -19,8 +19,13 @@ same(
     "apps/api/src/platform/settings-table.ts",
     "apps/api/src/platform/start-settings.ts",
     "tests/self-host/walk.sh",
+    "README.md",
+    "apps/site/src/docs/developer.md",
+    ".env.example",
+    "tooling/regen/env-example.mjs",
+    ".github/actions/self-host-walk/action.yml",
   ].map(walks),
-  [true, true, true, true, true, true, true, true],
+  Array.from({ length: 13 }, () => true),
 )
 same("other api code does not walk the self-host image", walks("apps/api/src/aira/aira.ts"), false)
 same(

@@ -6,35 +6,50 @@ const line = /\bIP6? ([0-9a-f.:]+)\.(\d+) > ([0-9a-f.:]+)\.(\d+): (.*)$/
 
 export function readCapture(text) {
   const asked = []
-  const answers = new Set()
+  const questions = new Map()
+  const named = new Map()
   const opened = []
   for (const each of text.split("\n")) {
     const found = line.exec(each)
     if (found === null) continue
     const [, from, fromPort, to, toPort, rest] = found
     if (toPort === "53") {
-      const question = / (?:A|AAAA|HTTPS|SVCB)\? ([^ ]+?)\.? \(/.exec(rest)
-      if (question !== null) asked.push({ from, name: question[1].toLowerCase() })
+      const question = /^(\d+)\+? .*?(?:A|AAAA|HTTPS|SVCB)\? ([^ ]+?)\.? \(/.exec(rest)
+      if (question === null) continue
+      const name = question[2].toLowerCase()
+      asked.push({ from, name })
+      questions.set(`${from}.${fromPort}#${question[1]}`, name)
     } else if (fromPort === "53") {
-      for (const [, address] of rest.matchAll(/ (?:A|AAAA) ([0-9a-f.:]+)/g)) answers.add(address)
+      const name = questions.get(`${to}.${toPort}#${/^(\d+)/.exec(rest)?.[1] ?? ""}`)
+      for (const [, address] of rest.matchAll(/ (?:A|AAAA) ([0-9a-f.:]+)/g)) named.set(address, name ?? address)
     } else if (/Flags \[S\]/.test(rest)) opened.push({ from, to, port: Number(toPort) })
   }
-  return { asked, answers, opened }
+  return { asked, named, opened }
 }
 
-export function strayRequests({ asked, answers, opened }, sources, allowed, resolved = []) {
+export function contactedHosts({ asked, named, opened }, sources, resolved = new Map()) {
   const ours = new Set(sources)
   const subnet = (address) =>
     sources.some((source) => source.split(".").slice(0, 2).join(".") === address.split(".").slice(0, 2).join("."))
-  const reachable = new Set([...answers, ...resolved])
-  return [
-    ...asked
-      .filter((each) => ours.has(each.from) && !allowed.includes(each.name))
-      .map((each) => `asked for ${each.name}`),
+  const hosts = [
+    ...asked.filter((each) => ours.has(each.from)).map((each) => each.name),
     ...opened
-      .filter((each) => ours.has(each.from) && !subnet(each.to) && !reachable.has(each.to))
-      .map((each) => `opened ${each.to}:${String(each.port)}`),
+      .filter((each) => ours.has(each.from) && !subnet(each.to))
+      .map((each) => named.get(each.to) ?? resolved.get(each.to) ?? each.to),
   ]
+  return [...new Set(hosts)].sort()
+}
+
+export function outboundVerdict(hosts, allowed = allowedHosts) {
+  const expected = [...allowed].sort()
+  const same = hosts.length === expected.length && hosts.every((host, at) => host === expected[at])
+  const list = (names) => (names.length === 0 ? "none" : names.join(", "))
+  return {
+    ok: same,
+    line: same
+      ? `outbound: the containers reached exactly these outside hosts during the whole walk: ${list(hosts)}`
+      : `outbound: the containers reached ${list(hosts)}, but a default start may reach exactly ${list(expected)}`,
+  }
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
@@ -44,17 +59,20 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     stdio: ["ignore", "pipe", "ignore"],
     maxBuffer: 512 * 1024 * 1024,
   })
-  const resolved = allowedHosts.flatMap((host) =>
-    execFileSync("getent", ["ahosts", host], { encoding: "utf8" })
-      .split("\n")
-      .map((row) => row.split(/\s+/)[0])
-      .filter(Boolean),
+  const resolved = new Map(
+    allowedHosts.flatMap((host) =>
+      execFileSync("getent", ["ahosts", host], { encoding: "utf8" })
+        .split("\n")
+        .map((row) => row.split(/\s+/)[0])
+        .filter(Boolean)
+        .map((address) => [address, host]),
+    ),
   )
   const read = readCapture(text)
-  const stray = strayRequests(read, sources, allowedHosts, resolved)
+  const hosts = contactedHosts(read, sources, resolved)
+  const verdict = outboundVerdict(hosts)
   process.stdout.write(
-    `outbound: ${String(read.asked.filter((each) => sources.includes(each.from)).length)} name lookups and ${String(read.opened.filter((each) => sources.includes(each.from)).length)} connections from the containers, allowed hosts ${allowedHosts.join(", ")}\n`,
+    `outbound: ${String(read.opened.filter((each) => sources.includes(each.from)).length)} connections opened by the containers, measured from packets on this machine\n${verdict.line}\n`,
   )
-  for (const each of stray) process.stdout.write(`outbound: ${each}\n`)
-  process.exitCode = stray.length === 0 ? 0 : 1
+  process.exitCode = verdict.ok ? 0 : 1
 }

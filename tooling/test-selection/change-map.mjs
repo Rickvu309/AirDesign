@@ -45,6 +45,11 @@ const selfHostWalks = [
   /^apps\/api\/src\/(?:front|self-host|self-host-lines|sign-in-link|start-api)\.ts$/,
   /^apps\/api\/src\/platform\/(?:self-host-environment|settings-table|start-settings|provision)\.ts$/,
   /^tests\/self-host\//,
+  /^README\.md$/,
+  /^apps\/site\/src\/docs\/developer\.md$/,
+  /^\.env\.example$/,
+  /^tooling\/regen\/env-example\.mjs$/,
+  /^\.github\/actions\/self-host-walk\//,
 ]
 
 const sharedTestSetup = ["vitest.config.mts"]

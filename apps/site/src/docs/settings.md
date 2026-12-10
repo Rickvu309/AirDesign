@@ -8,6 +8,10 @@ order: 6
 
 AirDesign reads these 51 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
 
+Outside compose, 2 settings default to the hosted service's values: `AIRA_WEEKLY_ALLOWANCE` is `4` and `AIRA_COUNTRY_CHECK` is `on`. Set `AIRA_WEEKLY_ALLOWANCE=off` and `AIRA_COUNTRY_CHECK=off` to turn them off, as compose does.
+
+A setting marked "Hosted service only" matters only to studio.airdesign.app: `RAILWAY_ENVIRONMENT_NAME`, `RAILWAY_GIT_COMMIT_SHA` and `SMOKE_TOKEN`.
+
 ## Database
 
 ### ADMIN_DATABASE_URL
@@ -285,6 +289,7 @@ The environment name errors are filed under in Sentry.
 
 - Value: an environment name, such as `production`.
 - Default: `development`.
+- Hosted service only: studio.airdesign.app uses it. Leave it unset on your own server.
 
 ### RAILWAY_GIT_COMMIT_SHA
 
@@ -292,6 +297,7 @@ The commit /health and Sentry report.
 
 - Value: a commit hash, such as `4acc95d3ec`.
 - Default: `none`.
+- Hosted service only: studio.airdesign.app uses it. Leave it unset on your own server.
 
 ### LINEAR_API_KEY
 
@@ -351,6 +357,7 @@ Lets a deploy check open a test session.
 
 - Value: a long random value, such as the output of openssl rand -hex 32.
 - Default: `off`.
+- Hosted service only: studio.airdesign.app uses it. Leave it unset on your own server.
 
 ## Development
 

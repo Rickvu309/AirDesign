@@ -6,6 +6,7 @@ services:
       context: .
       dockerfile: self-host.Dockerfile
     image: airdesign:local
+    pull_policy: build
     restart: unless-stopped
     ports:
       - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
