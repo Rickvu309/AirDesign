@@ -165,7 +165,7 @@ describe("container parts", () => {
         props: { strokes: rule.props?.strokes ?? [], layout: column } as never,
         children: [label],
       }),
-    ).toThrow("KPI: draw strokes with a part")
+    ).toThrow('"KPI": draw strokes with a part')
   })
 
   it("holds a block's layout and parts inside a container part's own frame", () => {
@@ -207,7 +207,7 @@ describe("container parts", () => {
 
   it("refuses content in a part that holds none, and drawing in the content it holds", () => {
     expect(() => kit.part("caption", {}, { children: [label] })).toThrow("sample: caption holds no content")
-    expect(() => kit.part("rule", {}, { fills: [], children: [] } as never)).toThrow("rule: draw fills with a part")
+    expect(() => kit.part("rule", {}, { fills: [], children: [] } as never)).toThrow('"rule": draw fills with a part')
     expect(() => kit.part("caption", {}, { layout: column })).toThrow("sample: caption holds no content")
   })
 })

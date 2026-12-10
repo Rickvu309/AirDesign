@@ -1,4 +1,14 @@
-import { BlockPropertyError, choice, type Emphasis, focusIn, items, names, text, keysOf } from "../../../tree/index.js"
+import {
+  BlockPropertyError,
+  choice,
+  type Emphasis,
+  focusIn,
+  items,
+  names,
+  text,
+  keysOf,
+  quote,
+} from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -90,7 +100,7 @@ export const roadmap = defineBlock({
     if (stray !== undefined)
       throw new BlockPropertyError(
         "items",
-        `roadmap: ${JSON.stringify(stray.label)} names the theme ${JSON.stringify(stray.theme)}; give one of ${themes.map((each) => JSON.stringify(each)).join(", ")}`,
+        `roadmap: ${quote(stray.label)} names the theme ${quote(stray.theme)}; give one of ${themes.map(quote).join(", ")}`,
       )
     const empty = themes.find((theme) => !given.some((item) => item.theme === theme))
     if (empty !== undefined)
@@ -102,8 +112,7 @@ export const roadmap = defineBlock({
     const dated = given.map((item, at) => {
       const start = monthOf("roadmap", "items", item.start)
       const end = monthOf("roadmap", "items", item.end) + 1
-      if (end <= start)
-        throw new BlockPropertyError("items", `roadmap: ${JSON.stringify(item.label)} ends before it starts`)
+      if (end <= start) throw new BlockPropertyError("items", `roadmap: ${quote(item.label)} ends before it starts`)
       return { ...item, key: itemKeys[at]!, start, end, light: lightOf(focus, item.label) }
     })
     const milestoneKeys = keysOf(milestones.map(({ label }) => label))

@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -8,7 +8,6 @@ type Work = Item<"state" | "name", "owner" | "tag">
 
 const boardRules = counts({ fewest: 3, most: 5, cards: 5 })
 const whole = /^\d+$/u
-const quoted = (said: string) => JSON.stringify(said)
 
 function headingOf(state: State, count: number): string {
   const limit = (state.limit ?? "").trim()
@@ -16,7 +15,7 @@ function headingOf(state: State, count: number): string {
   if (!whole.test(limit) || Number(limit) === 0)
     throw new BlockPropertyError(
       "states",
-      `kanban: give the limit of ${quoted(state.name)} as a whole number of cards, such as 3, or leave it out.`,
+      `kanban: give the limit of ${quote(state.name)} as a whole number of cards, such as 3, or leave it out.`,
     )
   return `${state.name}: ${String(count)} of ${limit}`
 }
@@ -110,7 +109,7 @@ export const kanban = defineBlock({
     if (stray !== undefined)
       throw new BlockPropertyError(
         "cards",
-        `kanban: ${quoted(stray.name)} is in the state ${quoted(stray.state)}; give one of ${names.map(quoted).join(", ")}.`,
+        `kanban: ${quote(stray.name)} is in the state ${quote(stray.state)}; give one of ${names.map(quote).join(", ")}.`,
       )
     const unnamed = cards.find(({ name }) => name.trim() === "")
     if (unnamed !== undefined) throw new BlockPropertyError("cards", "kanban: name every card's work item.")
@@ -123,7 +122,7 @@ export const kanban = defineBlock({
       if (held.length > boardRules.cards)
         throw new BlockPropertyError(
           "cards",
-          `kanban: ${quoted(state.name)} holds ${String(held.length)} cards; show at most five a state and count the rest in the heading.`,
+          `kanban: ${quote(state.name)} holds ${String(held.length)} cards; show at most five a state and count the rest in the heading.`,
         )
       return kit.part(
         "titled-box",

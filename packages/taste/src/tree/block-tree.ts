@@ -8,6 +8,7 @@ import {
   type PartDrawing,
   type PartNode,
 } from "./part-node.js"
+import { quote } from "./deck-words.js"
 
 export { isPart, partNamesOf, type PartNode } from "./part-node.js"
 
@@ -52,21 +53,21 @@ export type LayoutFrame = {
 export type Place = LayoutProps & { readonly children?: readonly Child[] }
 
 function checkDrawing(node: TemplateNode, drawing: PartDrawing): void {
-  if (node.type !== drawing.type) throw new Error(`${node.name}: draw ${node.type} with a part`)
+  if (node.type !== drawing.type) throw new Error(`${quote(node.name)}: draw ${node.type} with a part`)
   const nodeProps = (node.props ?? {}) as Readonly<Record<string, unknown>>
   const drawnProps = drawing.props
   const allowGeometry = blockDrawing in node
   for (const key in nodeProps) {
     if (!Object.hasOwn(nodeProps, key) || placing.has(key) || (key === "geometry" && allowGeometry)) continue
-    if (!sameValue(nodeProps[key], drawnProps[key])) throw new Error(`${node.name}: draw ${key} with a part`)
+    if (!sameValue(nodeProps[key], drawnProps[key])) throw new Error(`${quote(node.name)}: draw ${key} with a part`)
   }
   for (const key in drawnProps) {
     if (!Object.hasOwn(drawnProps, key) || placing.has(key) || (key === "geometry" && allowGeometry)) continue
     if (!Object.hasOwn(nodeProps, key) && drawnProps[key] !== undefined)
-      throw new Error(`${node.name}: draw ${key} with a part`)
+      throw new Error(`${quote(node.name)}: draw ${key} with a part`)
   }
   const children = node.children ?? []
-  if (children.length !== drawing.children.length) throw new Error(`${node.name}: draw children with a part`)
+  if (children.length !== drawing.children.length) throw new Error(`${quote(node.name)}: draw children with a part`)
   for (let at = 0; at < children.length; at += 1) checkDrawing(children[at]!, drawing.children[at]!)
 }
 
@@ -75,7 +76,7 @@ export function checkLayout(node: Child): void {
   if (blockDrawing in node) return
   const type: string = node.type
   const drawn = type === "frame" ? Object.keys(node.props ?? {}).find((key) => !placing.has(key)) : type
-  if (drawn !== undefined) throw new Error(`${node.name}: draw ${drawn} with a part`)
+  if (drawn !== undefined) throw new Error(`${quote(node.name)}: draw ${drawn} with a part`)
   node.children.forEach(checkLayout)
 }
 
@@ -93,7 +94,8 @@ export function childrenOf(node: TemplateNode): readonly TemplateNode[] {
   const children = node.children ?? []
   if (!children.some((child) => child[plotPartNode])) return children
   const { layout } = node.props ?? {}
-  if (typeof layout !== "object" || layout.mode !== "plot") throw new Error(`${node.name}: place plot parts in a plot`)
+  if (typeof layout !== "object" || layout.mode !== "plot")
+    throw new Error(`${quote(node.name)}: place plot parts in a plot`)
   return children.flatMap((child) => (child[plotPartNode] ? (child.children ?? []) : [child]))
 }
 

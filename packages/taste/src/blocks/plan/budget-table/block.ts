@@ -1,4 +1,4 @@
-import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts } from "../../../tree/index.js"
+import { BlockPropertyError, gridMost, keysOf, list, text, type Values, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -95,7 +95,7 @@ function groupsOf(rows: BudgetProps["rows"], body: readonly (readonly string[])[
   if (empty !== undefined)
     throw new BlockPropertyError(
       "rows",
-      `budget-table: the group ${JSON.stringify(empty.name)} has no cost lines; give it some or leave it out.`,
+      `budget-table: the group ${quote(empty.name)} has no cost lines; give it some or leave it out.`,
     )
   return groups
 }

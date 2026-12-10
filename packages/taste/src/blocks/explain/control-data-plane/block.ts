@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, items, names, text } from "../../../tree/index.js"
+import { BlockPropertyError, counts, items, names, text, quote } from "../../../tree/index.js"
 import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
@@ -61,7 +61,8 @@ function twoPlanes(elements: readonly ZonePart[], planes: readonly string[], lin
   const [control, data] = planes as [string, string]
   const first = elements[0]!.layer.trim()
   const stray = elements.find((each) => !planes.includes(zoneOf(each)))
-  if (stray !== undefined) refuse("elements", `${stray.name} needs its plane in zone: ${control} or ${data}`)
+  if (stray !== undefined)
+    refuse("elements", `${quote(stray.name)} needs its plane in zone: ${quote(control)} or ${quote(data)}`)
   const planeOf = new Map(elements.map((each) => [each.name.trim(), zoneOf(each)]))
   const inPlane = (plane: string) => (name: string) => planeOf.get(name.trim()) === plane
   const people = new Set(elements.filter((each) => each.layer.trim() === first).map(({ name }) => name.trim()))

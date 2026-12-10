@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, filled, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, filled, items, text, quote } from "../../../tree/index.js"
 import { drawBlock, type LayoutFrame, noPadding } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { joinLastWords } from "../../../tree/index.js"
@@ -135,7 +135,8 @@ function roles(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   const stores = elements.filter(memory)
   if (stores.length !== 1) refuse("elements", "name exactly one store with type Shared memory")
   const other = elements.find((part) => !specialist(part) && !orchestrator(part) && !memory(part))
-  if (other !== undefined) refuse("elements", `give ${other.name} type Specialist agent, Orchestrator or Shared memory`)
+  if (other !== undefined)
+    refuse("elements", `give ${quote(other.name)} type Specialist agent, Orchestrator or Shared memory`)
   const [lead] = leads as [ZonePart]
   const [store] = stores as [ZonePart]
   const joins = (a: string, b: string) => flows.some(({ from, to }) => from.trim() === a && to.trim() === b)

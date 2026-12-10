@@ -7,6 +7,7 @@ import {
   keysOf,
   text,
   counts,
+  quote,
 } from "../../../tree/index.js"
 import { drawBlock, type Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -15,7 +16,6 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 5 })
 const amount = /\d[\d,]*(?:\.\d+)?/u
-const quoted = (said: string) => JSON.stringify(said)
 
 const linesOf = (words: string) =>
   words
@@ -95,13 +95,13 @@ export const tiers = defineBlock({
     if (wanted !== "" && !levels.some(({ name }) => name.trim() === wanted))
       throw new BlockPropertyError(
         "pick",
-        `tiers: pick names no level. Give one of ${levels.map(({ name }) => quoted(name)).join(", ")}, or "" for none.`,
+        `tiers: pick names no level. Give one of ${levels.map(({ name }) => quote(name)).join(", ")}, or "" for none.`,
       )
     const unpriced = levels.find(({ price }) => price.trim() === "")
     if (unpriced !== undefined)
       throw new BlockPropertyError(
         "tiers",
-        `tiers: ${quoted(unpriced.name)} has no price. Write its price on the shared unit, $0 for a free level, or Custom where sales quotes it.`,
+        `tiers: ${quote(unpriced.name)} has no price. Write its price on the shared unit, $0 for a free level, or Custom where sales quotes it.`,
       )
     if (!inOrder(levels.map(({ price }) => valueOf(price))))
       throw new BlockPropertyError(
@@ -112,7 +112,7 @@ export const tiers = defineBlock({
     if (empty !== undefined)
       throw new BlockPropertyError(
         "tiers",
-        `tiers: ${quoted(empty.name)} lists nothing it adds. Give one line for each thing it adds over the level before.`,
+        `tiers: ${quote(empty.name)} lists nothing it adds. Give one line for each thing it adds over the level before.`,
       )
     const keys = keysOf(
       levels.map(({ name }) => name),

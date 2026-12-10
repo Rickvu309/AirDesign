@@ -1,4 +1,4 @@
-import { BlockPropertyError, keysOf, names, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, keysOf, names, text, counts, quote } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import {
   columnFrame,
@@ -290,13 +290,16 @@ export const locationMap = defineBlock({
     for (const site of known) {
       const [, x, y] = site.point
       if (Math.abs(x) > fixedFacts.longitudeLimitDegrees || Math.abs(y) > fixedFacts.latitudeLimitDegrees)
-        throw new BlockPropertyError("items", `location-map: give ${site.name} a valid WGS84 longitude and latitude.`)
+        throw new BlockPropertyError(
+          "items",
+          `location-map: give ${quote(site.name)} a valid WGS84 longitude and latitude.`,
+        )
       if (!insetSites.includes(site.name) && contains(bounds, site.point)) main.push(site)
       else if (insetBounds !== undefined && contains(insetBounds, site.point)) inset.push(site)
       else
         throw new BlockPropertyError(
           "items",
-          `location-map: ${site.name} is outside its view. Supply outline codes for an inset that contains it.`,
+          `location-map: ${quote(site.name)} is outside its view. Supply outline codes for an inset that contains it.`,
         )
     }
 

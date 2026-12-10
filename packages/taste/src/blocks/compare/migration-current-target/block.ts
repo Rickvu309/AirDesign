@@ -104,11 +104,14 @@ export function pairingOf(
     for (const part of list) {
       const id = part.id.trim()
       if (id === "" || id.length > limits.id)
-        refuse(field, `give ${part.name} a short stable ID of up to ${String(limits.id)} characters, such as 1`)
+        refuse(field, `give ${quote(part.name)} a short stable ID of up to ${String(limits.id)} characters, such as 1`)
       if (seen.has(id)) refuse(field, `${id} appears twice in ${panel}: give each part its own ID`)
       seen.add(id)
       if (!named.includes(part.zone.trim()))
-        refuse(field, `${part.name} sits in ${part.zone}, which is no zone: add it to zones, or fix its spelling`)
+        refuse(
+          field,
+          `${quote(part.name)} sits in ${quote(part.zone)}, which is no zone: add it to zones, or fix its spelling`,
+        )
       const marks = statusOf(part.status, field)
       if (panel === "Current" && marks.includes("Added")) refuse(field, `${id} is Added, so it belongs only in target`)
       if (panel === "Target" && marks.includes("Removed"))

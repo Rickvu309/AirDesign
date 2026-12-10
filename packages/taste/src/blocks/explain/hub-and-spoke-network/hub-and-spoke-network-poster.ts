@@ -1,4 +1,4 @@
-import { counts } from "../../../tree/index.js"
+import { counts, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
@@ -30,7 +30,7 @@ export function hubPoster(
   if (links.length > poster.links) split("links", `the poster takes up to ${String(poster.links)} links`)
   const empty = elements.find(({ does }) => does.trim() === "")
   if (empty !== undefined)
-    refuse("elements", `give ${empty.name} a does line, such as "Inspects spoke traffic": poster cards show it`)
+    refuse("elements", `give ${quote(empty.name)} a does line, such as "Inspects spoke traffic": poster cards show it`)
   const unsaid = links.find(
     ({ from, to, says }) => path.slice(1).some((next, at) => path[at] === from && next === to) && !says?.trim(),
   )

@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, text, quote } from "../../../tree/index.js"
 import { drawBlock, noPadding } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { linkKey } from "../../../families/labels/index.js"
@@ -101,10 +101,10 @@ function lifecycle(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
   if (!elements.some(training)) refuse("elements", "add the Training part that retraining returns to")
   for (const part of elements.filter(dataset))
     if (!version.test(`${part.name} ${part.does}`))
-      refuse("elements", `name the version of ${part.name}, such as Churn data v12`)
+      refuse("elements", `name the version of ${quote(part.name)}, such as Churn data v12`)
   for (const part of elements.filter(registry))
     if (part.does.trim() === "")
-      refuse("elements", `name where ${part.name} keeps the model in does, such as churn-prod workspace`)
+      refuse("elements", `name where ${quote(part.name)} keeps the model in does, such as churn-prod workspace`)
   const lanes = [...new Set(elements.map(({ lane = "" }) => lane.trim()))]
   if (lanes.length !== 2 || lanes.includes(""))
     refuse("elements", "put every part in one of two lanes: development first, then production")

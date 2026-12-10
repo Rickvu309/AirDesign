@@ -1,6 +1,7 @@
 import type { Kit } from "../../parts/index.js"
 import type { Cell } from "./stage-wires.js"
 import type { Refuse } from "../zones/index.js"
+import { quote } from "../../tree/index.js"
 
 type Drop = { readonly name: string; readonly from: Cell; readonly to: Cell }
 
@@ -10,12 +11,12 @@ export function checkDrop({ name, from, to }: Drop, cells: readonly (readonly (r
   const lane = cells
     .map((rows) => rows[from.row + 1]?.[0]?.part.lane?.trim())
     .find((each) => each !== undefined && each !== "")
-  const leave = `leave ${to.part.name} out, with every link to it, and name it in the does of ${from.part.name}`
+  const leave = `leave ${quote(to.part.name)} out, with every link to it, and name it in the does of ${quote(from.part.name)}`
   refuse(
     "links",
     lane === undefined
-      ? `${name}: a link inside one stage joins a card to the card straight below it, and ${from.part.name} has no lane below. Best: ${leave}. Or put ${to.part.name} in the next stage`
-      : `${name}: a link inside one stage joins a card to the card straight below it. Best: ${leave}. Or put ${to.part.name} in lane ${lane}, the lane after ${from.part.name}, listed before the other parts of that lane in elements`,
+      ? `${name}: a link inside one stage joins a card to the card straight below it, and ${quote(from.part.name)} has no lane below. Best: ${leave}. Or put ${quote(to.part.name)} in the next stage`
+      : `${name}: a link inside one stage joins a card to the card straight below it. Best: ${leave}. Or put ${quote(to.part.name)} in lane ${lane}, the lane after ${quote(from.part.name)}, listed before the other parts of that lane in elements`,
   )
 }
 

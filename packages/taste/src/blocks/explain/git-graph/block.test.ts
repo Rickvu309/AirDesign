@@ -68,10 +68,10 @@ it("refuses a history without a fork and a merge and names timeline", () => {
 it("refuses an ambiguous history", () => {
   const [root, fix, next, merge] = small.commits
   expect(() => draw({ ...small, commits: [root, fix, next, { ...merge, parents: "77c2a05 0000000" }] })).toThrow(
-    /list parent 0000000 before 4b1e9d0/u,
+    /list parent "0000000" before "4b1e9d0"/u,
   )
   expect(() => draw({ ...small, commits: [root, fix, next, { ...merge, parents: "d93f0e1 77c2a05" }] })).toThrow(
-    /77c2a05 as the first parent of 4b1e9d0/u,
+    /"77c2a05" as the first parent of "4b1e9d0"/u,
   )
   expect(() => draw({ ...small, commits: [root, fix, { ...next, id: "d93f0e1aa" }, merge] })).toThrow(/first seven/u)
   expect(() => draw({ ...small, commits: [root, { ...fix, id: "xyz" }, next, merge] })).toThrow(/hex/u)

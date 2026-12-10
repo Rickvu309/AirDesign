@@ -66,7 +66,7 @@ function failoverPage(
   const cut = (field: string, reason: string): never => refuse(field, `${reason}. To fit it, ${split}`)
   const empty = parts.find(({ does }) => does.trim() === "")
   if (empty !== undefined)
-    refuse("elements", `give ${empty.name} a does line, such as ${quote(job)}: poster cards show it`)
+    refuse("elements", `give ${quote(empty.name)} a does line, such as ${quote(job)}: poster cards show it`)
   const onPath = ({ from, to }: ZoneLink) => path.slice(1).some((next, at) => path[at] === from && next === to)
   const unsaid = links.find((link) => onPath(link) && saysOf(link) === "")
   if (unsaid !== undefined)

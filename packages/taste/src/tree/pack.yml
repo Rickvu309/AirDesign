@@ -87,7 +87,7 @@ door:
     build-budget.ts:
       [BuildBudgetError, buildSteps, givenProps, spendBuild, stepsLeft, stepsOf, unlessSpent, withinBudget]
     code-property.ts: [codeExcerpt, codeLineLimit, codeLines]
-    deck-words.ts: [quote, quotedChars, verbatim]
+    deck-words.ts: [bare, figureWords, joined, quote, quotedChars, say, Said, verbatim]
     decimal-places.ts: [decimalPlaces]
     fixed-facts.ts: [fixedFacts]
     last-words.ts: [joinLastWords]

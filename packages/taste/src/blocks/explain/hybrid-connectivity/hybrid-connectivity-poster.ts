@@ -80,7 +80,7 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     if (![...homeOf.values()].includes(name.trim())) refuse("elements", `give ${quote(name)} a part. ${alternative}`)
   const empty = ordered.find(({ does }) => does.trim() === "")
   if (empty !== undefined)
-    refuse("elements", `give ${empty.name} a does line, such as "Primary route to AWS": poster cards show it`)
+    refuse("elements", `give ${quote(empty.name)} a does line, such as "Primary route to AWS": poster cards show it`)
   const byName = new Map(ordered.map((part) => [part.name.trim(), part]))
   const transport = links.filter(({ from, to }) => {
     for (const name of [from, to])

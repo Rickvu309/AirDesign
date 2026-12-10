@@ -98,11 +98,11 @@ export function readProcess(input: Values<typeof processProps>) {
       !steps.some(({ kind }) => eventOf(kind)?.stage === "start") ||
       !steps.some(({ kind }) => eventOf(kind)?.stage === "end")
     )
-      refuse("nodes", `give the ${pool.name} process a start and end event`)
+      refuse("nodes", `give the ${quote(pool.name)} process a start and end event`)
     if (new Set(steps.map(({ row, column }) => `${row},${column}`)).size !== steps.length)
-      refuse("nodes", `use each row and column position once in ${pool.name}`)
+      refuse("nodes", `use each row and column position once in ${quote(pool.name)}`)
     const rows = Math.max(...steps.map(({ row }) => row + 1))
-    if (!steps.some(({ row }) => row === 0)) refuse("nodes", `begin ${pool.name} in row 1`)
+    if (!steps.some(({ row }) => row === 0)) refuse("nodes", `begin ${quote(pool.name)} in row 1`)
     for (const node of steps) {
       const incoming = flows.filter(({ to }) => to === node).length
       const outgoing = flows.filter(({ from }) => from === node).length

@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, items, keysOf, text, type Property } from "../../../tree/index.js"
+import { BlockPropertyError, counts, items, keysOf, text, type Property, quote } from "../../../tree/index.js"
 import { drawBlock, type Child, type LayoutFrame, type Place } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import type { MapBounds, MapRegion } from "../../../tree/index.js"
@@ -106,9 +106,9 @@ function sitesOf(parts: readonly ZonePart[], positions: Positions, showBadges: b
   }
   const keys = keysOf(names)
   return parts.map((part, index) => {
-    if (!isRole(part.type)) refuse("parts", `give ${part.name} type viewer, pop, regional-cache or origin`)
+    if (!isRole(part.type)) refuse("parts", `give ${quote(part.name)} type viewer, pop, regional-cache or origin`)
     const point = Object.hasOwn(positions, part.name) ? positions[part.name] : undefined
-    if (point === undefined) refuse("coordinates", `give WGS84 coordinates for ${part.name}`)
+    if (point === undefined) refuse("coordinates", `give WGS84 coordinates for ${quote(part.name)}`)
     const [x, y] = point
     const icon = showBadges ? (part.icon ?? "") : ""
     const badge =
@@ -146,7 +146,7 @@ function legsOf(links: readonly ZoneLink[], sites: readonly Site[]): readonly Le
   if (!legs.some(({ start }) => start.type === "viewer")) refuse("links", "show a viewer reaching a point of presence")
   for (const site of sites.filter(({ type }) => type === "regional-cache")) {
     if (!legs.some(({ end }) => end === site) || !seen.has(site.name))
-      refuse("links", `route through ${site.name} from a point of presence to an origin`)
+      refuse("links", `route through ${quote(site.name)} from a point of presence to an origin`)
   }
   return legs
 }
@@ -204,13 +204,13 @@ function markedSites(
   })
   for (const [index, { site, rect }] of markers.entries()) {
     if (markers.slice(index + 1).some(({ rect: other }) => overlaps(rect, other)))
-      refuse("coordinates", `separate the markers near ${site.name} or split the map into regional routes`)
+      refuse("coordinates", `separate the markers near ${quote(site.name)} or split the map into regional routes`)
     if (
       routes.some(
         ({ leg: { from, to }, start, end }) => from !== site.name && to !== site.name && crosses(start, end, rect),
       )
     )
-      refuse("links", `a leg passes behind ${site.name}. Split the map into regional routes`)
+      refuse("links", `a leg passes behind ${quote(site.name)}. Split the map into regional routes`)
   }
   const occupied = markers.map(({ rect }) => rect)
   const labels: { readonly choices: readonly Rect[]; readonly draw: (place: Place) => Child }[] = []
