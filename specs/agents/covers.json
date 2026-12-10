@@ -22,14 +22,14 @@
     {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
-      "digest": "3819d5fa90f6",
-      "blob": "a319e11e6a10be6aa0e6f70606f9855ac620454b"
+      "digest": "b91459ac86cb",
+      "blob": "0bfae0e290bbcb9a173df03f7fc7a43842e42c49"
     },
     {
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
       "digest": "826b7030aa34",
-      "blob": "078324b4cdba2f0ae1385eeb17fe32640d057ab3"
+      "blob": "3632e5234984fade9be481ebbdbbe2b1c1cf1e32"
     },
     {
       "file": "packages/agent/src/call-tool.ts",
@@ -40,8 +40,8 @@
     {
       "file": "packages/doom/src/intents/intent-edit.ts",
       "names": ["intentSession"],
-      "digest": "144edca8462a",
-      "blob": "6dd909164c395903f7bc3a4163e0f2988858f87f"
+      "digest": "edaddd4dba01",
+      "blob": "c2a3ad9ffc3abe31bfa96371b22a7a244e162c93"
     },
     {
       "file": "packages/doom/src/history/run-guard.ts",
