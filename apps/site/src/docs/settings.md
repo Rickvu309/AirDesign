@@ -47,21 +47,21 @@ The role that tells open tabs when a deck changes.
 The port the server listens on.
 
 - Value: a port number from 1 to 65535, such as `3000`.
-- Default: 3000.
+- Default: `3000`.
 
 ### PUBLIC_ORIGIN
 
 The address people open. Sign-in links, the MCP address and every OAuth address are built from it. Behind a proxy that ends TLS, give the https address people see.
 
 - Value: the address people open, starting with https:// (http:// only on localhost), such as `https://decks.example.com`.
-- Default: http://localhost:<PORT>.
+- Default: `http://localhost:<PORT>`.
 
 ### SITE_ORIGIN
 
 The address of the sign-in pages.
 
 - Value: an address starting with https:// (http:// only on localhost), such as `https://decks.example.com`.
-- Default: PUBLIC_ORIGIN.
+- Default: `PUBLIC_ORIGIN`.
 
 ### MCP_RESOURCE
 
@@ -111,7 +111,7 @@ The sender of mail sent through SMTP_URL.
 Sends mail through Resend instead of SMTP.
 
 - Value: a Resend API key, such as `re_your_key`.
-- Default: off.
+- Default: `off`.
 
 ### RESEND_FROM
 
@@ -133,14 +133,14 @@ The folder that keeps uploaded pictures and downloaded fonts when no bucket is s
 Downloads a font a deck names from the Google Fonts files on raw.githubusercontent.com and keeps it in the file store. off keeps to the two bundled families, and other fonts fall back to them.
 
 - Value: on or off, such as `off`.
-- Default: on.
+- Default: `on`.
 
 ### R2_ACCOUNT_ID
 
 Keeps files in a Cloudflare R2 bucket instead of FILES_FOLDER. Set all four R2 settings or none.
 
 - Value: your Cloudflare account id, such as `your-account-id`.
-- Default: off.
+- Default: `off`.
 
 ### R2_ACCESS_KEY_ID
 
@@ -181,21 +181,21 @@ A secret that turns each account into an id that Anthropic, PostHog and Intercom
 The Claude model Aira uses.
 
 - Value: a Claude model id, such as `claude-opus-5-5`.
-- Default: claude-sonnet-5-5.
+- Default: `claude-sonnet-5-5`.
 
 ### ANTHROPIC_BASE_URL
 
 Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it.
 
 - Value: an https address, such as `https://llm-proxy.example.com`.
-- Default: https://api.anthropic.com.
+- Default: `https://api.anthropic.com`.
 
 ### AIRA_WEEKLY_ALLOWANCE
 
 Caps what each account spends on Aira's model each week, in US dollars, reset every Monday. With nothing set the cap is 4 dollars, the hosted service's own cap, so a server that sets nothing never spends without a limit. On your own server set off for no cap, or your own amount.
 
 - Value: an amount of US dollars, or off, such as `off`.
-- Default: 4.
+- Default: `4`.
 - On your own server: `off`.
 
 ### AIRA_COUNTRY_CHECK
@@ -203,7 +203,7 @@ Caps what each account spends on Aira's model each week, in US dollars, reset ev
 on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends with FORWARD_SECRET. With nothing set the check is on, as on the hosted service, and a visitor whose country is not known, as every visitor is without FORWARD_SECRET, cannot use Aira. On your own server set off.
 
 - Value: on or off, such as `off`.
-- Default: on.
+- Default: `on`.
 - On your own server: `off`.
 
 ### AIRA
@@ -220,42 +220,42 @@ Turns Aira off while keeping its key.
 Sends product events to PostHog.
 
 - Value: a PostHog project key, such as `phc_your_key`.
-- Default: off.
+- Default: `off`.
 
 ### POSTHOG_HOST
 
 The PostHog address events go to.
 
 - Value: an https address, such as `https://us.i.posthog.com`.
-- Default: https://us.i.posthog.com.
+- Default: `https://us.i.posthog.com`.
 
 ### INTERNAL_EMAILS
 
 Accounts whose events PostHog marks as your team's, separated by commas.
 
 - Value: mail addresses separated by commas, such as `you@example.com`.
-- Default: none.
+- Default: `none`.
 
 ### SENTRY_DSN
 
 Reports server errors to Sentry.
 
 - Value: a Sentry DSN, such as `https://key@o0.ingest.sentry.io/0`.
-- Default: off.
+- Default: `off`.
 
 ### RAILWAY_ENVIRONMENT_NAME
 
 The environment name errors are filed under in Sentry.
 
 - Value: an environment name, such as `production`.
-- Default: development.
+- Default: `development`.
 
 ### RAILWAY_GIT_COMMIT_SHA
 
 The commit /health and Sentry report.
 
 - Value: a commit hash, such as `4acc95d3ec`.
-- Default: none.
+- Default: `none`.
 
 ### LINEAR_API_KEY
 
@@ -293,21 +293,21 @@ The Linear label for feedback from agents.
 Adds Logo.dev to brand logo search. Without it, search uses the bundled logos and each brand's own site.
 
 - Value: a Logo.dev secret key, such as `sk_your_key`.
-- Default: off.
+- Default: `off`.
 
 ### INTERCOM_MESSENGER_SECRET
 
 Signs people into the Intercom support chat. It also needs AIRA_USER_SECRET and a web build with an Intercom app id.
 
 - Value: an Intercom Messenger secret, such as `your-messenger-secret`.
-- Default: off.
+- Default: `off`.
 
 ### SMOKE_TOKEN
 
 Lets a deploy check open a test session.
 
 - Value: a long random value, such as the output of openssl rand -hex 32.
-- Default: off.
+- Default: `off`.
 
 ## Development
 
@@ -316,14 +316,14 @@ Lets a deploy check open a test session.
 Set to development to allow the font layout comparison below.
 
 - Value: development or production, such as `development`.
-- Default: production.
+- Default: `production`.
 
 ### AIRDESIGN_COMPARE_FONT_LAYOUT
 
 Logs how served fonts measure against the bundled layout, in development only.
 
 - Value: 1 or 0, such as `1`.
-- Default: 0.
+- Default: `0`.
 
 ## Source
 
