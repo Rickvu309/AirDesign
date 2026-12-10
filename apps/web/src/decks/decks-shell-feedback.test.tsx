@@ -27,6 +27,7 @@ for (const [name, value] of Object.entries({
 
 const { createRoot } = await import("react-dom/client")
 const { DecksShell } = await import("./decks-shell")
+const { productVersion } = await import("@airdesign/catalog")
 
 afterAll(() => {
   vi.unstubAllGlobals()
@@ -62,6 +63,35 @@ it("opens Send feedback from the signed-in account menu", async () => {
     expect(window.document.querySelector("[role='dialog'] [data-slot='dialog-title']")?.textContent).toBe(
       "Send feedback",
     )
+  } finally {
+    await act(async () => root.unmount())
+  }
+})
+
+it("ends the signed-in account menu with the version this app was built at, as a quiet line and not an action", async () => {
+  const host = window.document.body.firstElementChild
+  if (!host) throw new Error("missing host")
+  const root = createRoot(host)
+  try {
+    await act(async () =>
+      root.render(
+        <DecksShell account={{ email: "person@example.com" }} onSignOut={() => {}}>
+          <p>content</p>
+        </DecksShell>,
+      ),
+    )
+    const trigger = host.querySelector<HTMLButtonElement>("[data-slot='dropdown-menu-trigger']")
+    if (!trigger) throw new Error("missing account trigger")
+    await act(async () => {
+      trigger.dispatchEvent(
+        new window.PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "mouse" }),
+      )
+      trigger.dispatchEvent(new window.MouseEvent("mousedown", { bubbles: true, cancelable: true, button: 0 }))
+    })
+    const line = window.document.querySelector<HTMLElement>("[data-product-version]")
+    expect(line?.textContent).toBe(`Version ${productVersion}`)
+    expect(line?.closest("[role='menuitem']")).toBeNull()
+    expect(line?.parentElement?.lastElementChild).toBe(line)
   } finally {
     await act(async () => root.unmount())
   }

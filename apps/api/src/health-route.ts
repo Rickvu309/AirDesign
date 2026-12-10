@@ -19,3 +19,6 @@ export const healthRoutes = [
       sendJson(res, 200, { version: productVersion, commit: options.commit ?? "unknown" }),
   },
 ]
+
+export const startedLine = ({ port, commit }: { readonly port: number; readonly commit?: string | undefined }) =>
+  `AirDesign ${productVersion}${commit === undefined ? "" : ` (commit ${commit})`} is listening on port ${String(port)}\n`

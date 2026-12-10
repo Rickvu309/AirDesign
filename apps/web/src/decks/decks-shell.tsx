@@ -1,3 +1,4 @@
+import { productVersion } from "@airdesign/catalog"
 import { useAccountProfile } from "@/account/account-profile"
 import { FeedbackDialog } from "@/account/feedback-dialog"
 import { showMessenger } from "@/account/messenger"
@@ -208,6 +209,12 @@ export function DecksShell({
                   {feedbackCopy.title}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={onSignOut}>{settingsCopy.signOut}</DropdownMenuItem>
+                <p
+                  data-product-version
+                  className="px-2 pt-1.5 pb-1 text-[length:var(--type-caption)] leading-[var(--leading-body)] text-faint"
+                >
+                  {settingsCopy.version(productVersion)}
+                </p>
               </DropdownMenuContent>
             </DropdownMenu>
           </>

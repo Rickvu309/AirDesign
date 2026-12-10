@@ -14,3 +14,13 @@ it("loads Sentry before the API in the Railway start command", () => {
     'start: "node --enable-source-maps --import ./apps/api/dist/instrument.js apps/api/dist/start.js"',
   )
 })
+
+it("names the version and commit it runs when it starts listening, so a person who runs it can tell what they run", async () => {
+  const { productVersion } = await import("@airdesign/catalog")
+  const { startedLine } = await import("./health-route.js")
+  expect(startedLine({ port: 8787, commit: "4acc95d3ec" })).toBe(
+    `AirDesign ${productVersion} (commit 4acc95d3ec) is listening on port 8787\n`,
+  )
+  expect(startedLine({ port: 8787 })).toBe(`AirDesign ${productVersion} is listening on port 8787\n`)
+  expect(read("apps/api/src/start.ts")).toContain("process.stdout.write(startedLine({ port, commit }))")
+})

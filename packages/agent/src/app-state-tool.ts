@@ -1,4 +1,4 @@
-import { readAppState } from "@airdesign/catalog"
+import { productVersion, readAppState } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { answered, hostRefused, refused, type Answer } from "./answer.js"
@@ -26,6 +26,7 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
     ok: true,
     decks,
     openDeck,
+    version: productVersion,
     ...(listed.next === undefined ? {} : { next: listed.next }),
   })
 }

@@ -8,6 +8,7 @@ import { DeckListen } from "./platform/listen.js"
 import { sendWithResend } from "./platform/mail.js"
 import { openPool } from "./platform/pool.js"
 import { createApi } from "./server.js"
+import { startedLine } from "./health-route.js"
 import { readStartSettings } from "./platform/start-settings.js"
 import { drainOriginals } from "./doom/original.js"
 import { removeDeletedLayers } from "./doom/doom-deck.js"
@@ -146,4 +147,4 @@ function stop(): void {
 
 process.on("SIGTERM", stop)
 process.on("SIGINT", stop)
-server.listen(port, "0.0.0.0")
+server.listen(port, "0.0.0.0", () => process.stdout.write(startedLine({ port, commit })))
