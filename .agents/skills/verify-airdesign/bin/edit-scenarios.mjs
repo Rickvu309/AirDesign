@@ -260,4 +260,16 @@ export const scenarios = [
     ],
     expect: [{ linked: true }],
   },
+  {
+    name: "a person drags a block whose drawing follows its width, and the save takes the redraw",
+    steps: [
+      ["a", "paste"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["a", "resizeBlock"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+    ],
+    expect: [{ linked: true, landed: true }],
+  },
 ]

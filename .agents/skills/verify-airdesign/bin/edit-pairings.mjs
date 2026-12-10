@@ -71,6 +71,8 @@ export function faultsOf(scenario, result, S) {
       faults.push(`the recolour by hand was lost (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
     if (each.linked === true && S.blocks.blockRoots(result.end.fold).length === 0)
       faults.push("the block lost its link")
+    const refused = (result.log ?? []).filter((line) => line.includes("(refused:"))
+    if (each.landed === true && refused.length > 0) faults.push(`a step was refused: ${refused[0]}`)
   }
   return faults
 }

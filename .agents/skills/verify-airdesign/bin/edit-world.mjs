@@ -78,6 +78,7 @@ async function openTab(world, name, code, how) {
     client: name,
     storage,
     pause: () => Promise.resolve(),
+    refit: code.taste.refitBlocks,
   })
   if (!opened.ok) throw new Error(`tab ${name} could not open on ${code.label}: ${JSON.stringify(opened)}`)
   return { name, code, gate, deck: opened.deck }
