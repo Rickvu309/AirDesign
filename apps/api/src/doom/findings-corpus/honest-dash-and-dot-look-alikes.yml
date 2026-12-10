@@ -1,7 +1,7 @@
 - name: an unspaced en dash in a range of years
   script: |
     const s = slide()
-    title(s, "Revenue doubled over 2016\u20132025")
+    title(s, "Revenue grew in every year of 2016\u20132025")
     block(s, "column")
     source(s)
 - name: hyphenated words and a minus sign

@@ -10,6 +10,9 @@
 - block: figure-panels
   finds: missing-image
   because: Placed with no picture, it keeps an empty frame for one, and the finding rightly asks for it.
+- block: headline-number
+  finds: panel-number
+  because: Its sample figure, 90%, is not the figure of the sweep's title, and the finding rightly asks for the title's figure.
 - block: hero-picture
   finds: missing-image
   because: Placed with no picture, it keeps an empty frame for one, and the finding rightly asks for it.

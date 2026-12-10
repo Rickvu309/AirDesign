@@ -1,0 +1,48 @@
+- name: a title claiming a percent over a column chart with nothing large
+  finds:
+    - title-number
+  script: |
+    const s = slide()
+    title(s, "Cloud spend per employee rose 38% in 2025")
+    block(s, "column", { title: "", rows: [["2020", 2410], ["2021", 2620], ["2022", 2790], ["2023", 2900], ["2024", 3040], ["2025", 4200]] }, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a title claiming twice over columns drawn by hand
+  finds:
+    - title-number
+  script: |
+    const s = slide()
+    title(s, "Automated warehouses ship twice as many orders per worker")
+    const values = [41, 44, 52, 61, 77, 84]
+    values.forEach((value, at) => {
+      const tall = 560 * value / 100
+      fill(s, { x: 160 + at * 280, y: 900 - tall, w: 200, h: tall }, at === 5 ? "accent1" : "background2")
+      text(s, "label", String(value), { x: 160 + at * 280, y: 860 - tall, w: 200, h: 32 }, { align: "center" })
+      text(s, "label", String(2019 + at), { x: 160 + at * 280, y: 912, w: 200, h: 32 }, { align: "center" })
+    })
+    source(s)
+- name: a title with two figures over a line chart
+  finds:
+    - title-number
+  script: |
+    const s = slide()
+    title(s, "Electric cars reached 22% of new car sales in Europe, more than twice the US share")
+    block(s, "line", { title: "" }, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a headline number one rounding step from the bar beside it
+  finds:
+    - panel-number
+  script: |
+    const s = slide()
+    title(s, "Direct lenders provided 90% of buyout loans in 2024")
+    block(s, "column", { title: "", suffix: "%", rows: [["2021", 71], ["2022", 80], ["2023", 84], ["2024", 89]] }, { w: 1088, h: v["layout.region.body.h"] })
+    block(s, "headline-number", { value: "90%", words: "of middle-market buyouts were financed by direct lenders" }, { x: left + 1136, w: 544, h: v["layout.region.body.h"] })
+    source(s)
+- name: a headline number the title does not claim
+  finds:
+    - panel-number
+  script: |
+    const s = slide()
+    title(s, "Direct lenders now finance most middle-market buyouts")
+    block(s, "column", { title: "", suffix: "%", rows: [["2021", 71], ["2022", 80], ["2023", 84], ["2024", 90]] }, { w: 1088, h: v["layout.region.body.h"] })
+    block(s, "headline-number", { value: "90%", words: "of middle-market buyouts were financed by direct lenders" }, { x: left + 1136, w: 544, h: v["layout.region.body.h"] })
+    source(s)
