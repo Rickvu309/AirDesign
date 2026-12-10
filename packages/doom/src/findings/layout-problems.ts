@@ -309,7 +309,7 @@ function judgeOwn(slide: Slide, node: Resolved, box: Rect, measured: boolean): v
   const width = measured ? textArea(geometry, box.w, box.h).w : null
   const small = smallText(slide, stored.id, text, node.text.lines, {
     min: Math.round(onSlide(slide, slide.rules.readable)),
-    width,
+    room: width === null ? null : { width, reach: width + slide.size.w - right(box) },
   })
   if (small !== undefined) slide.found.push(small)
 }
