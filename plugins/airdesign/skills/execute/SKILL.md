@@ -5,7 +5,7 @@ description: "Run before your first `airdesign_execute` call: how to read and ch
 
 # Reading and changing decks with `airdesign_execute`
 
-`airdesign_execute` runs one JavaScript script against one deck. Send `{ deck, script, runId? }`. When the script ends, its deck edits land as one edit and one undo step. If it throws, no deck edit lands; share and template calls apply as they run.
+`airdesign_execute` runs one JavaScript script against one deck. Send `{ deck, script, runId? }`. When the script ends, its deck edits land as one edit and one undo step. If it throws, no deck edit lands; sharing and template calls apply as they run.
 
 ## Create a deck
 
@@ -25,7 +25,7 @@ One script can find and use a template: `const [found] = templates({ query: "pit
 
 ## Share
 
-Owner only; `deck` defaults to the open deck: `people({ deck? })`, `share({ deck?, email, role })` with `role` `can-view` or `can-edit`, `shareLink({ deck?, access, role })` with `access` `restricted` or `everyone`, `unshare({ deck?, email })`, `presentLink({ deck?, on })`: `true` answers `{ url }`, where anyone watches the slideshow without signing in; `false` turns it off. For a template: `people({ template })`, `share({ template, email })`, `unshare({ template, email })`, `templateAccess({ template, visibility })`, `publishTemplate({ template, name?, description?, tags?, visibility? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
+Only the person lets more people see a deck or template, in the editor: `share({ deck?, email, role })`, `shareLink` to `everyone`, `presentLink({ on: true })` and a wider `templateAccess` or `publishTemplate` visibility are refused. Owner only; `deck` defaults to the open deck: `people({ deck? })`, `unshare({ deck?, email })`, `shareLink({ deck?, access: "restricted", role })`, `presentLink({ deck?, on: false })`. For a template: `people({ template })`, `unshare({ template, email })`, `templateAccess({ template, visibility: "restricted" })`, `publishTemplate({ template, name?, description?, tags? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
 
 ## The script
 
