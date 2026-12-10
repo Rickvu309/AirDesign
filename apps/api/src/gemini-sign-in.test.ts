@@ -1,4 +1,4 @@
-import { accountRoutes, mcpRoutes, oauthRoutes } from "@airdesign/catalog"
+import { accountRoutes, mcpRoutes, oauthRoutes, productVersion } from "@airdesign/catalog"
 import { Client, StreamableHTTPClientTransport, extractResourceMetadataUrl } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
@@ -189,7 +189,13 @@ it("signs Gemini in from HEAD /mcp to revoke, and keeps it connected across refr
   expect(third.refresh).toBe(first.refresh)
   expect(new Set([first.access, second.access, third.access]).size).toBe(3)
 
-  const empty = { ok: true, decks: [], openDeck: null, note: "No deck is open in an AirDesign tab." }
+  const empty = {
+    ok: true,
+    decks: [],
+    openDeck: null,
+    version: productVersion,
+    note: "No deck is open in an AirDesign tab.",
+  }
   for (const access of [first.access, second.access, third.access]) {
     expect(await listedDecks(access)).toEqual(empty)
   }

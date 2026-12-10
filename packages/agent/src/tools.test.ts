@@ -1,4 +1,4 @@
-import { catalog, projectTools } from "@airdesign/catalog"
+import { catalog, productVersion, projectTools } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
@@ -87,7 +87,7 @@ describe("createDeck and get_app_state", () => {
     expect(by.decks.decks.size).toBe(1)
   })
 
-  it("lists the decks with id, name and rev", async () => {
+  it("lists the decks with id, name and rev, and names the version of AirDesign that answered", async () => {
     const by = agent()
     const made = await created(by)
     const listed = await by.call("get_app_state", {})
@@ -95,6 +95,7 @@ describe("createDeck and get_app_state", () => {
       ok: true,
       decks: [{ deck: made.deck, name: "Blank deck", rev: made.rev }],
       openDeck: null,
+      version: productVersion,
       note: "No deck is open in an AirDesign tab.",
     })
   })

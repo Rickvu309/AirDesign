@@ -7,6 +7,7 @@ import {
   extractResourceMetadataUrl,
 } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
+import { productVersion } from "@airdesign/catalog"
 import { ask, askForm, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
@@ -212,6 +213,7 @@ it("discovers authorization from only the MCP address and calls a tool with its 
       ok: true,
       decks: [{ deck: "discovery", name: "Blank deck", rev: 1 }],
       openDeck: null,
+      version: productVersion,
       note: "No deck is open in an AirDesign tab.",
     })
     const read = await sdk.callTool({ name: "airdesign_execute", arguments: { deck: "discovery", script: "get()" } })

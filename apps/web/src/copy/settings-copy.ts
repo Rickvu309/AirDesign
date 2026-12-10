@@ -12,6 +12,7 @@ export const settingsCopy = {
   signedIn: "Signed in with email",
   signOut: "Sign out",
   deleteAccount: "Delete account",
+  version: (version: string) => `Version ${version}`,
   preferences: "Preferences",
   slideSize: "Slide size",
   slideSizeBody: "For new decks",
