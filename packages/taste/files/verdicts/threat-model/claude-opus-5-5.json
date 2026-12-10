@@ -1,7 +1,7 @@
 {
   "block": "threat-model",
   "definition": "sha256:92e95f4ead4edd4ec80e4e216702743ec39399910b68aa2abb01b23d3f13d074",
-  "checklist": "sha256:808b5435da38b2044a093043ff7ff883bfb8de63a808c819867e9bb1298e4779",
+  "checklist": "sha256:65283be26533de8eac7879a61221ff54c019b0bca403ae13683cd64e3f429bf9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -14,55 +14,55 @@
     "house": {
       "threat-model-diagram": {
         "answer": "yes",
-        "evidence": "Rectangles Mobile app and Payment provider, ovals 1.0 Checkout / 2.0 Payments / 3.0 Fulfilment, parallel-line store Order records, and labelled arrows, all keyed below the drawing."
+        "evidence": "Rectangles hold the external entities Mobile app and Payment provider, ovals hold numbered processes 1.0 Checkout, 2.0 Payments and 3.0 Fulfilment, parallel lines hold the Order records store, and labelled arrows carry flows, all inside the Public internet / Payments network scope."
       },
       "threat-model-trust-change": {
         "answer": "yes",
-        "evidence": "A blue dashed line splits 'Public internet' from 'Payments network'; Checkout request, Charge request and Payment webhook visibly cross it."
+        "evidence": "A single blue dashed vertical line splits Public internet from Payments network, and exactly three flows visibly cross it: Checkout request, Charge request and Payment webhook."
       },
       "threat-model-threat-target": {
         "answer": "yes",
-        "evidence": "Pin 1 sits where Checkout request crosses the boundary, 2 on the Payment webhook, 3 on the 1.0 Checkout oval, 4 on the Order records store."
+        "evidence": "Pin 1 sits where Checkout request crosses the boundary, pin 2 where Payment webhook crosses it, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store, so each threat has an identifiable target."
       },
       "threat-model-pin-key": {
         "answer": "yes",
-        "evidence": "Four black discs 1-4 in the drawing match four numbered key entries on the right, each pin touching its one flow, process or store."
+        "evidence": "The four navy discs numbered 1-4 in the drawing each match one key entry on the right (Information disclosure, Spoofing, Denial of service, Repudiation), and each disc sits on its flow crossing, oval or store line."
       },
       "threat-model-stride": {
         "answer": "yes",
-        "evidence": "Each entry has a bold STRIDE category and a consequence: Information disclosure/card data exposed, Spoofing/forged webhook, Denial of service/bots flood checkout, Repudiation/no audit trail."
+        "evidence": "Every key entry leads with a bold STRIDE category and a target-specific failure: card data exposed on checkout request, forged webhook marks order paid, bots flood checkout, edits to order records leave no audit trail."
       },
       "threat-model-response": {
-        "answer": "no",
-        "evidence": "Threats 1-3 each have a 'Mitigate:' line, but entry 4 Repudiation shows only 'Edits leave no audit trail' with no 'not yet mitigated' note; only the title says so."
+        "answer": "yes",
+        "evidence": "Threats 1-3 carry concrete 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title says 'Only the threat to Order records still lacks a mitigation'."
       },
       "threat-model-notation-key": {
         "answer": "yes",
-        "evidence": "The grey key below explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, every notation used, and repeats no in-place label."
+        "evidence": "The grey key under the drawing explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, covering every shape and mark used, and it repeats none of the in-place names like Checkout or Order records."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Flow labels such as 'Charge order' and 'Order row' sit beside their single arrows, and zone labels sit above their side of the dashed boundary."
+        "evidence": "Each flow label sits directly beside its arrow (Charge request above the upper return arrow, Payment webhook below the lower one, Order row beside the vertical arrow) and entity names sit inside their shapes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Order records' is exactly the data store's label, and threat 3's 'checkout' matches the 1.0 Checkout process."
+        "evidence": "The title's 'Order records' matches the store label, and key entries reuse diagram terms such as 'webhook' and 'checkout' for the Payment webhook flow and 1.0 Checkout process."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a data-flow diagram of boxes, ovals and arrows with a numbered threat key."
+        "evidence": "No horizontal bars: the exhibit is a data flow diagram of rectangles, ovals and arrows with labels placed beside flows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels are spelled out in full, e.g. 'Payment webhook', 'Denial of service', 'Information disclosure'; no abbreviations like DoS or DFD are introduced."
+        "evidence": "Labels are spelled out in full words such as Payment provider, Fulfilment, Order records and Payment webhook; no abbreviation appears, only process numbers like 1.0."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Flow and node labels are dark navy on white, zone and key text a dark grey on white, and pin numbers white on near-black discs, all above 4.5:1."
+        "evidence": "Diagram labels are near-black on white, and the lighter grey zone names and notation key are still a dark mid-grey on white that reads well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is near-black navy on white, far above 4.5:1."
+        "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is dark navy on a plain white background, far above AA for large text."
       }
     }
   },
@@ -191,6 +191,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Headline 'Only the threat to Order records still lacks a mitigation' is bold near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:92e95f4ead4edd4ec80e4e216702743ec39399910b68aa2abb01b23d3f13d074",
+      "checklist": "sha256:808b5435da38b2044a093043ff7ff883bfb8de63a808c819867e9bb1298e4779",
+      "images": {
+        "house": "sha256:16e187ed2edb3e27a01ebcf922776b7bf6ad96da6917a85391af94c35ab6c167"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "threat-model-diagram": {
+            "answer": "yes",
+            "evidence": "Rectangles Mobile app and Payment provider, ovals 1.0 Checkout / 2.0 Payments / 3.0 Fulfilment, parallel-line store Order records, and labelled arrows, all keyed below the drawing."
+          },
+          "threat-model-trust-change": {
+            "answer": "yes",
+            "evidence": "A blue dashed line splits 'Public internet' from 'Payments network'; Checkout request, Charge request and Payment webhook visibly cross it."
+          },
+          "threat-model-threat-target": {
+            "answer": "yes",
+            "evidence": "Pin 1 sits where Checkout request crosses the boundary, 2 on the Payment webhook, 3 on the 1.0 Checkout oval, 4 on the Order records store."
+          },
+          "threat-model-pin-key": {
+            "answer": "yes",
+            "evidence": "Four black discs 1-4 in the drawing match four numbered key entries on the right, each pin touching its one flow, process or store."
+          },
+          "threat-model-stride": {
+            "answer": "yes",
+            "evidence": "Each entry has a bold STRIDE category and a consequence: Information disclosure/card data exposed, Spoofing/forged webhook, Denial of service/bots flood checkout, Repudiation/no audit trail."
+          },
+          "threat-model-response": {
+            "answer": "no",
+            "evidence": "Threats 1-3 each have a 'Mitigate:' line, but entry 4 Repudiation shows only 'Edits leave no audit trail' with no 'not yet mitigated' note; only the title says so."
+          },
+          "threat-model-notation-key": {
+            "answer": "yes",
+            "evidence": "The grey key below explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, every notation used, and repeats no in-place label."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Flow labels such as 'Charge order' and 'Order row' sit beside their single arrows, and zone labels sit above their side of the dashed boundary."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Order records' is exactly the data store's label, and threat 3's 'checkout' matches the 1.0 Checkout process."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a data-flow diagram of boxes, ovals and arrows with a numbered threat key."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are spelled out in full, e.g. 'Payment webhook', 'Denial of service', 'Information disclosure'; no abbreviations like DoS or DFD are introduced."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Flow and node labels are dark navy on white, zone and key text a dark grey on white, and pin numbers white on near-black discs, all above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is near-black navy on white, far above 4.5:1."
           }
         }
       }
