@@ -39,7 +39,11 @@ const stepsOf = (scenario, pairing) =>
     ? scenario.steps.flatMap(([who, op, arg]) => (reloads.has(op) ? [[who, "sync"]] : [[who, op, arg]]))
     : scenario.steps
 
-export function faultsOf(scenario, result, S) {
+const allHead = (pairing) =>
+  pairing === undefined ||
+  (pairing.kind === "pair" && [pairing.a, pairing.after, pairing.b, pairing.s].every((side) => side === "head"))
+
+export function faultsOf(scenario, result, S, pairing) {
   if (result.threw !== undefined) return [`threw: ${result.threw}`]
   const faults = []
   for (const [name, tab] of Object.entries(result.end.tabs)) {
@@ -51,6 +55,7 @@ export function faultsOf(scenario, result, S) {
   }
   if (result.end.twice.length > 0) faults.push(`stored twice: ${result.end.twice.join(", ")}`)
   for (const each of scenario.expect ?? []) {
+    if (each.onHead === true && !allHead(pairing)) continue
     const node = each.node === undefined ? undefined : result.end.fold.nodes.get(S.deck[each.node])
     const bound = S.doom.propOf(node, "bound") ?? {}
     if (each.bound !== undefined && !(each.bound in bound))
@@ -128,7 +133,7 @@ export async function runPairings(trees, chosen, only) {
         pairing: label,
         kind: pairing.kind,
         code: pairing,
-        faults: faultsOf(scenario, result, result.S),
+        faults: faultsOf(scenario, result, result.S, pairing),
         nodes: result.end?.nodes,
         log: result.log,
         sent: result.end?.sent,
