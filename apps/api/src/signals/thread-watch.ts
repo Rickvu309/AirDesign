@@ -1,13 +1,13 @@
 import { monitorEventLoopDelay } from "node:perf_hooks"
 
-export type ThreadMinute = {
+type ThreadMinute = {
   readonly worst_ms: number
   readonly p50_ms: number
   readonly p99_ms: number
   readonly held: number
 }
 
-export type ThreadHold = {
+type ThreadHold = {
   readonly held_ms: number
   readonly route: string
   readonly tool: string
@@ -35,7 +35,7 @@ type Options = {
   readonly bound?: number
 }
 
-export const threadBound = 2_000
+const threadBound = 2_000
 
 const milliseconds = (nanoseconds: number) => Math.round(nanoseconds / 1e6)
 
