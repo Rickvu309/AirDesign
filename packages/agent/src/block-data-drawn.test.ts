@@ -4,6 +4,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 
 import { callTool, type Answer, type Session } from "./index.js"
+import { layoutWords } from "./problems-answer.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const tools = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<string, string>
@@ -133,4 +134,14 @@ it("tells an agent that moves a bar that the chart let go of its data", async ()
   expect(found?.node).toBe(block)
   expect(found?.note).toContain("box of")
   expect(found?.note).toContain(`update({ target: "${block}", props })`)
+})
+
+it("says which slides kept numbers typed by hand that went unchecked against their data", () => {
+  const said = layoutWords({
+    problems: [],
+    layout: "measured",
+    heavy: [{ slide: "s:1" as doom.NodeId, numbers: true }],
+  })
+  expect(said.join(" ")).toContain("Numbers typed by hand into charts went unchecked against their data on s:1")
+  expect(said.join(" ")).not.toContain("The layout went unchecked")
 })

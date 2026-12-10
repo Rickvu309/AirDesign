@@ -43,20 +43,25 @@ function readings(digits: string): readonly { readonly value: number; readonly p
   return [...read(",", "."), ...read(".", ",")].filter(({ value }) => Number.isFinite(value))
 }
 
+export const figuresRead = 64
+
 export function figuresIn(words: string): readonly Figure[] {
-  return [...words.matchAll(figure)].flatMap((found) => {
+  const out: Figure[] = []
+  for (const found of words.matchAll(figure)) {
+    if (out.length >= figuresRead) break
     const [whole, sign, digits, scale, percent] = found
     const by = scale === undefined ? 1 : scales[scale]!
     const bracketed = sign === "" && words[found.index - 1] === "(" && words[found.index + whole.length] === ")"
     const signs = sign === "-" || sign === "−" ? [-1] : bracketed ? [-1, 1] : [1]
     const read = readings(digits!)
-    if (read.length === 0) return []
+    if (read.length === 0) continue
     const scaled = (times: number) =>
       signs.flatMap((signed) =>
         read.map(({ value, places }) => ({ value: signed * value * times, step: 10 ** -places * times })),
       )
-    return [{ readings: by === 1 ? scaled(1) : [...scaled(by), ...scaled(1)], percent: percent !== undefined }]
-  })
+    out.push({ readings: by === 1 ? scaled(1) : [...scaled(by), ...scaled(1)], percent: percent !== undefined })
+  }
+  return out
 }
 
 const near = (a: Reading, b: Reading) => Math.abs(a.value - b.value) <= (Math.max(a.step, b.step) / 2) * (1 + 1e-9)
@@ -96,29 +101,49 @@ const charsOf = (node: TreeNode | undefined): string | undefined =>
   (node?.props as { readonly text?: { readonly chars: string } } | undefined)?.text?.chars
 
 type Look = ReturnType<typeof deckOf>
-type Drawn = { readonly look: Look; readonly w?: number; readonly h?: number; readonly tree: TreeNode | undefined }
+type Room = ReturnType<typeof roomOfLayer>
+type Change = StaleNumber["change"]
+type Drawn = {
+  readonly look: Look
+  readonly w?: number
+  readonly h?: number
+  readonly tree: TreeNode | undefined
+  readonly changes: Map<string, Change | null>
+}
 const drawings = new WeakMap<object, Drawn>()
 
-function drawingOf(doom: Doom, root: Node, origin: Origin): TreeNode | undefined {
+export const drawsPerCheck = 8
+
+type Check = { draws: number; readonly unchecked: Set<NodeId> }
+
+function draw(check: Check, origin: Origin, look: Look, room: Room): TreeNode | undefined | "spent" {
+  if (check.draws >= drawsPerCheck) return "spent"
+  check.draws += 1
+  try {
+    return drawnAt(origin, look, room).tree
+  } catch {
+    return undefined
+  }
+}
+
+function drawingOf(check: Check, doom: Doom, root: Node, origin: Origin): Drawn | "spent" {
   const look = deckOf(doom)
   const room = roomOfLayer(root)
   const held = drawings.get(origin)
-  const same =
+  if (
     held !== undefined &&
     held.w === room.w &&
     held.h === room.h &&
     held.look.theme === look.theme &&
     held.look.size === look.size &&
     held.look.values === look.values
-  if (same) return held.tree
-  let tree: TreeNode | undefined
-  try {
-    tree = drawnAt(origin, look, room).tree
-  } catch {
-    tree = undefined
-  }
-  drawings.set(origin, { look, ...room, tree })
-  return tree
+  )
+    return held
+  const tree = draw(check, origin, look, room)
+  if (tree === "spent") return "spent"
+  const made = { look, ...room, tree, changes: new Map<string, Change | null>() }
+  drawings.set(origin, made)
+  return made
 }
 
 function namesFrom(doom: Doom, root: NodeId, node: Node): readonly string[] | undefined {
@@ -159,79 +184,116 @@ function withLeaf(value: unknown, key: readonly (string | number)[], to: number)
   return { ...held, [first!]: withLeaf(held[first!], rest, to) }
 }
 
-const triesAt = 12
+const apart = (value: number, from: number) => Math.abs(value - from) / Math.max(Math.abs(from), Number.MIN_VALUE)
 
-function changeFor(
+function searched(
+  check: Check,
   doom: Doom,
   root: Node,
   origin: Origin,
   names: readonly string[],
   kept: string,
   data: string,
-): StaleNumber["change"] {
+): Change | "spent" {
   const [typed, drawn] = [figuresIn(kept), figuresIn(data)]
   const was = unmatched(drawn, typed)
   const now = unmatched(typed, drawn)
   if (was.length !== 1 || now.length !== 1) return undefined
-  const wanted = now[0]!
   const leaves = numbersIn(origin.props, "", [], []).filter(({ value }) =>
     sameFigure(was[0]!, { readings: [{ value, step: 0 }], percent: false }),
   )
-  const values = [...new Set(wanted.readings.flatMap(({ value }) => [value, value / 100, value / 1e3, value / 1e6]))]
-  let tries = 0
-  for (const leaf of leaves)
-    for (const value of values) {
-      if ((tries += 1) > triesAt) return undefined
-      const props = withLeaf(origin.props, leaf.key, value) as Origin["props"]
-      let words: string | undefined
-      try {
-        words = charsOf(drawnBy(drawnAt({ ...origin, props }, deckOf(doom), roomOfLayer(root)).tree, names))
-      } catch {
-        words = undefined
-      }
-      if (words !== undefined && !printsOtherNumber(kept, words) && unmatched(typed, figuresIn(words)).length === 0)
-        return { path: leaf.path, value }
-    }
-  return undefined
+  if (leaves.length !== 1) return undefined
+  const leaf = leaves[0]!
+  const value = now[0]!.readings
+    .flatMap((reading) => [reading.value, reading.value / 100, reading.value / 1e3, reading.value / 1e6])
+    .reduce((best, each) => (apart(each, leaf.value) < apart(best, leaf.value) ? each : best))
+  const props = withLeaf(origin.props, leaf.key, value) as Origin["props"]
+  const tree = draw(check, { ...origin, props }, deckOf(doom), roomOfLayer(root))
+  if (tree === "spent") return "spent"
+  const words = charsOf(drawnBy(tree, names))
+  if (words === undefined || printsOtherNumber(kept, words) || unmatched(typed, figuresIn(words)).length > 0)
+    return undefined
+  return { path: leaf.path, value }
 }
 
-function staleIn(doom: Doom, root: Node, origin: Origin): readonly StaleNumber[] {
+function changeFor(
+  check: Check,
+  doom: Doom,
+  root: Node,
+  origin: Origin,
+  drawn: Drawn,
+  names: readonly string[],
+  kept: string,
+  data: string,
+): Change {
+  const key = `${names.join("\n")}\n${kept}`
+  const held = drawn.changes.get(key)
+  if (held !== undefined) return held ?? undefined
+  const found = searched(check, doom, root, origin, names, kept, data)
+  if (found === "spent") return undefined
+  drawn.changes.set(key, found ?? null)
+  return found
+}
+
+type Found = {
+  readonly node: Node
+  readonly root: Node
+  readonly origin: Origin
+  readonly drawn: Drawn
+  readonly names: readonly string[]
+  readonly kept: string
+  readonly data: string
+}
+
+function staleIn(check: Check, slide: NodeId, doom: Doom, root: Node, origin: Origin): readonly Found[] {
   const marked = descendantsOf(doom, root.id).filter(
-    (node) => handOf(node)["text.chars"] === true && propOf(node, "hidden") !== true,
+    (node) =>
+      handOf(node)["text.chars"] === true &&
+      propOf(node, "hidden") !== true &&
+      figuresIn(propOf(node, "text")?.chars ?? "").length > 0,
   )
   if (marked.length === 0) return []
-  const tree = drawingOf(doom, root, origin)
-  if (tree === undefined) return []
+  const drawn = drawingOf(check, doom, root, origin)
+  if (drawn === "spent") {
+    check.unchecked.add(slide)
+    return []
+  }
+  if (drawn.tree === undefined) return []
   const own = wordsIn(origin.props, new Set())
   return marked.flatMap((node) => {
     const names = namesFrom(doom, root.id, node)
-    const data = names === undefined ? undefined : charsOf(drawnBy(tree, names))
+    const data = names === undefined ? undefined : charsOf(drawnBy(drawn.tree, names))
     const kept = propOf(node, "text")?.chars
     if (names === undefined || data === undefined || kept === undefined || own.has(plain(data))) return []
-    if (!printsOtherNumber(kept, data)) return []
-    const change = changeFor(doom, root, origin, names, kept, data)
-    return [
-      {
+    return printsOtherNumber(kept, data) ? [{ node, root, origin, drawn, names, kept, data }] : []
+  })
+}
+
+export type StaleNumbers = { readonly found: readonly StaleNumber[]; readonly unchecked: readonly NodeId[] }
+
+export function staleNumbers(doom: Doom, slides: readonly NodeId[]): StaleNumbers {
+  const check: Check = { draws: 0, unchecked: new Set() }
+  const found: Found[] = []
+  const walk = (slide: NodeId, id: NodeId) => {
+    for (const child of childrenOf(doom, id)) {
+      const origin = propOf(child, "origin")
+      if (origin === undefined) walk(slide, child.id)
+      else if (!origin.block.startsWith("deck/")) found.push(...staleIn(check, slide, doom, child, origin))
+    }
+  }
+  for (const slide of slides) walk(slide, slide)
+  return {
+    found: found.map(({ node, root, origin, drawn, names, kept, data }) => {
+      const change = changeFor(check, doom, root, origin, drawn, names, kept, data)
+      return {
         node: node.id,
         code: "stale-number" as const,
         block: root.id,
         kept: plain(kept),
         data: plain(data),
         ...(change === undefined ? {} : { change }),
-      },
-    ]
-  })
-}
-
-export function staleNumbers(doom: Doom, slides: readonly NodeId[]): readonly StaleNumber[] {
-  const found: StaleNumber[] = []
-  const walk = (id: NodeId) => {
-    for (const child of childrenOf(doom, id)) {
-      const origin = propOf(child, "origin")
-      if (origin === undefined) walk(child.id)
-      else if (!origin.block.startsWith("deck/")) found.push(...staleIn(doom, child, origin))
-    }
+      }
+    }),
+    unchecked: [...check.unchecked],
   }
-  slides.forEach(walk)
-  return found
 }

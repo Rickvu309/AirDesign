@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
-import { block, formats, styles } from "./index.js"
-import { printsOtherNumber, staleNumbers } from "./stale-numbers.js"
-import { textsOf, typedOver } from "./testing/hand-edits.js"
+import { block, formats, startRules, styles, variablesOf } from "./index.js"
+import { drawsPerCheck, printsOtherNumber, staleNumbers } from "./stale-numbers.js"
+import { measure, textsOf, typedOver } from "./testing/hand-edits.js"
 
 it.each([
   ["431 tỷ", "431"],
@@ -59,7 +59,7 @@ const staleOf = (fold: doom.Doom) =>
   staleNumbers(
     fold,
     doom.slidesOf(fold).map(({ id }) => id),
-  ).map(({ kept, data }) => [kept, data])
+  ).found.map(({ kept, data }) => [kept, data])
 
 it.each([
   ["waterfall", "74", "80", [["80", "74"]]],
@@ -80,4 +80,36 @@ it("says nothing of a retyped number in a block saved before marks, which carrie
   const fold = doom.doomFromTree({ ...deck, slides: [{ name: "old", children: [retyped] }] }).doom
   expect(textsOf(fold)).toContain("80")
   expect(staleOf(fold)).toEqual([])
+})
+
+it("draws a few blocks in one check, names the slide it left, and goes on from there the next time", () => {
+  const charts = Array.from({ length: 12 }, (_, at) => {
+    const tree = block("column", { rows: [["Q1", 101 + at]] }, deck)
+    return { ...tree, props: { ...(tree.props as object), hand: { block: true } } } as doom.TreeNode
+  })
+  let fold = doom.doomFromTree({
+    ...deck,
+    slides: charts.map((chart, at) => ({ name: `S${String(at)}`, children: [chart] })),
+  }).doom
+  for (let at = 0; at < charts.length; at += 1) {
+    const label = [...fold.nodes.values()].find((node) => doom.propOf(node, "text")?.chars === String(101 + at))!
+    const text = doom.propOf(label, "text")!
+    const typed = { ...text, chars: String(201 + at), spans: text.spans.map((span) => ({ ...span, end: 3 })) }
+    const landing = doom.land(fold, [{ node: label.id, prop: "text", value: typed }], {
+      author: { kind: "person", id: "many" },
+      once: `many-${String(at)}`,
+      measure,
+      starts: startRules,
+      variables: variablesOf,
+    })
+    if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+    fold = landing.after
+  }
+  const slides = doom.slidesOf(fold).map(({ id }) => id)
+  const first = staleNumbers(fold, slides)
+  expect(first.found).toHaveLength(drawsPerCheck)
+  expect(first.unchecked).toEqual(slides.slice(drawsPerCheck))
+  const next = staleNumbers(fold, slides)
+  expect(next.found).toHaveLength(charts.length)
+  expect(next.unchecked).toEqual([])
 })
