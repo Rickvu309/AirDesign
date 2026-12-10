@@ -1,5 +1,5 @@
 import { expect, it } from "vitest"
-import { presentMediaPath, presentPagePath } from "./share-wire.js"
+import { guestFoldPath, guestMediaPath, presentMediaPath, presentPagePath, templateMediaPath } from "./share-wire.js"
 import { scrubbed, scrubbedText } from "./telemetry-scrub.js"
 
 const token = "Qx7_kP2mZr9aBcDeFgHiJk"
@@ -17,7 +17,7 @@ it("hides sign-in and upload tokens, signed storage addresses and authorization 
     "https://studio.airdesign.app/sign-in/link?token=[Filtered]",
   )
   expect(scrubbedText("/decks/images/upload?token=zzzzzzzz then /s/deck-1?view=grid")).toBe(
-    "/decks/images/upload?token=[Filtered] then /s/deck-1?view=grid",
+    "/decks/images/upload?token=[Filtered] then /s/[Filtered]?view=grid",
   )
   expect(scrubbedText("https://r2.example/media/a?X-Amz-Credential=c&X-Amz-Signature=s&expires=1")).toBe(
     "https://r2.example/media/a?X-Amz-Credential=[Filtered]&X-Amz-Signature=[Filtered]&expires=1",
@@ -46,4 +46,43 @@ it("walks plain objects and arrays, hides values under secret names, and leaves 
     contexts: { when: kept },
   })
   expect(JSON.stringify(clean)).not.toContain(token)
+})
+
+it("hides the id of a deck or template in every address that opens it for anyone the link reaches, and keeps the route", () => {
+  const deck = "kV3pQ9xZ2mLw7RtYb8NcJd4F"
+  const template = "t9Hs2LmQ7xWv"
+  const sha = "c".repeat(64)
+  const seen = [
+    `https://studio.airdesign.app/s/${deck}`,
+    `https://studio.airdesign.app/s/${deck}?slide=3#grid`,
+    `https://studio.airdesign.app/t/${template}`,
+    `GET ${guestFoldPath(deck)}`,
+    `GET ${guestMediaPath(deck, sha)}`,
+    `GET ${templateMediaPath(template, sha)}`,
+    `https://studio.airdesign.app/deck-view.html?deck=${deck}`,
+    `Could not open /s/${deck}.`,
+  ].map(scrubbedText)
+  expect(seen).toEqual([
+    "https://studio.airdesign.app/s/[Filtered]",
+    "https://studio.airdesign.app/s/[Filtered]?slide=3#grid",
+    "https://studio.airdesign.app/t/[Filtered]",
+    "GET /decks/guest/fold?deck=[Filtered]",
+    `GET /decks/guest/media?deck=[Filtered]&sha256=${sha}`,
+    `GET /templates/media?template=[Filtered]&sha256=${sha}`,
+    "https://studio.airdesign.app/deck-view.html?deck=[Filtered]",
+    "Could not open /s/[Filtered].",
+  ])
+  const event = scrubbed({ request: { data: { deck, template, sha256: sha } }, tags: { route: "/s/:deck" } })
+  expect(event).toEqual({
+    request: { data: { deck: "[Filtered]", template: "[Filtered]", sha256: sha } },
+    tags: { route: "/s/:deck" },
+  })
+  expect(JSON.stringify([seen, event])).not.toMatch(new RegExp(`${deck}|${template}`))
+})
+
+it("leaves other paths that hold an s or t segment and other query keys alone", () => {
+  expect(scrubbedText("/screens/s53-01-templates-community-explore?decks=2&tab=mine")).toBe(
+    "/screens/s53-01-templates-community-explore?decks=2&tab=mine",
+  )
+  expect(scrubbedText("/community /u/ana-lee /p")).toBe("/community /u/ana-lee /p")
 })

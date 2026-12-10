@@ -134,3 +134,20 @@ it("hides a present link's token in every address a recording keeps", async () =
     properties: { $current_url: "https://studio.airdesign.app/p/[Filtered]", $snapshot_bytes: 12 },
   })
 })
+
+it("hides the id of a deck or template open to everyone on the link in every address a recording keeps", async () => {
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, production)
+  const { config } = options()
+  const deck = "kV3pQ9xZ2mLw7RtYb8NcJd4F"
+  const page = `https://studio.airdesign.app/s/${deck}`
+  const recording = config.session_recording ?? {}
+  expect(recording.maskCapturedNetworkRequestFn?.({ name: `/decks/guest/fold?deck=${deck}` } as never)).toEqual({
+    name: "/decks/guest/fold?deck=[Filtered]",
+  })
+  expect(recording.maskAttributeFn?.("href", "/t/t9Hs2LmQ7xWv", {} as HTMLElement)).toBe("/t/[Filtered]")
+  const send = config.before_send
+  if (typeof send !== "function") throw new Error("replay must keep one before_send")
+  expect(send({ uuid: "1", event: "$snapshot", properties: { $current_url: page } } as never)).toMatchObject({
+    properties: { $current_url: "https://studio.airdesign.app/s/[Filtered]" },
+  })
+})

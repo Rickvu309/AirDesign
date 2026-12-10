@@ -1,9 +1,10 @@
 const scrubbedValue = "[Filtered]"
 
-const secretKey = /token|secret|password|passwd|cookie|authorization|credential|signature|session/i
+const secretKey = /token|secret|password|passwd|cookie|authorization|credential|signature|session|^deck$|^template$/i
 const secretName =
-  /token|secret|password|passwd|cookie|authorization|credential|signature|session|code|state|key|^sig$/i
+  /token|secret|password|passwd|cookie|authorization|credential|signature|session|code|state|key|^sig$|^deck$|^template$/i
 const presentPath = /(\/p\/)[A-Za-z0-9_-]{8,64}/g
+const linkPath = /(\/[st]\/)[A-Za-z0-9_-]{1,64}(?![A-Za-z0-9_-])/g
 const secretParam = /([?&#;]([A-Za-z0-9_.-]+)=)([^&#\s"'<>]*)/g
 const scheme = /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi
 const deepest = 24
@@ -11,6 +12,7 @@ const deepest = 24
 export function scrubbedText(text: string): string {
   return text
     .replace(presentPath, `$1${scrubbedValue}`)
+    .replace(linkPath, `$1${scrubbedValue}`)
     .replace(secretParam, (whole, head: string, name: string) =>
       secretName.test(name) ? `${head}${scrubbedValue}` : whole,
     )
