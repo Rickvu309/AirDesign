@@ -26,7 +26,7 @@ function flowDrawn(drawing: Drawing, steps: readonly Step[], focus: string) {
     expect(hows[at]!.box.y, box.name).toBeGreaterThan(box.box.y + box.box.h)
     expect(hows[at]!.color, box.name).toContain("text2")
     const current = steps.findIndex((step) => step.name === focus)
-    expect(box.fill, box.name).toContain(at <= current ? "accent1" : "background2")
+    expect(box.fill, box.name).toContain(at === current ? "accent1" : "background2")
     expect(box.stroke.includes("accent1"), box.name).toBe(at === current)
     expect(box.color, box.name).not.toContain("background")
   }
@@ -42,7 +42,7 @@ const longSteps = (count: number): readonly Step[] =>
 
 describe("the process flow block", () => {
   for (const style of styles)
-    it(`draws its sample in ${style}: steps in one row, attached arrows in order, done steps light and the current one outlined in the accent`, async () => {
+    it(`draws its sample in ${style}: steps in one row, attached arrows in order, only the focus step light and outlined in the accent`, async () => {
       flowDrawn(await clean(style, blockScript("process-flow")), sampleSteps, sampleFocus)
     })
 

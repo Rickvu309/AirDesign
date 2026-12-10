@@ -415,7 +415,7 @@ export function routeLinks<L extends PosterLink>(
         }),
       ].map(({ at }) => at)
       const plate = kit.number("{space.100}")
-      const silent = number === 0 && over.trim() === unlabelled
+      const silent = number === 0 && (over.trim() === "" || over.trim() === unlabelled)
       const labelSize =
         number > 0
           ? { w: badgeSide, h: badgeSide }

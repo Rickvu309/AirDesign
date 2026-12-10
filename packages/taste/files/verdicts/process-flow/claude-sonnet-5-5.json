@@ -1,53 +1,151 @@
 {
   "block": "process-flow",
-  "definition": "sha256:62140f21afcb4076f1fcc00cf628b038bac1fe8a9982ceccab1c83a601e420b8",
-  "checklist": "sha256:c5004a52c132e79de7b8dc88c081089c3e9c9255e65ca805ec61e00b8eb49ead",
+  "definition": "sha256:198ea942e9dd6efa803a464cb1b79f9b7b724ea6f0ff565214810ffeb82ec6f6",
+  "checklist": "sha256:09ad6893da14822daf7a9368fa4fa7a7f1b06032e50a382e1102ea31daf877b7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:dc47c344c23b67eb8113a08b70e05c20d2d712fc7d3db66fec4be5db66f7cefb"
+    "house": "sha256:fe186a9f74dd7297db5ae60276944e3895a2f09cd1fc8a3dfd3af048e1fd8a67"
   },
   "answers": {
     "house": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+        "evidence": "Four boxes are shown: Take the order, Pick and pack, Hand to carrier, Deliver, within the 3 to 10 range."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "An order must be taken before it is picked, handed to a carrier and delivered; arrows enforce the sequence."
+        "evidence": "An order fulfilment sequence: an order must be taken before it is picked, handed to a carrier and delivered, linked by arrows."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "All four boxes sit in one row with arrows pointing left to right."
+        "evidence": "All three arrows point right, so the four boxes run left to right on one row."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "Verb-led short names 'Take the order', 'Pick and pack', 'Hand to carrier', 'Deliver' each fit on one line."
+        "evidence": "Headings are short imperative verb phrases (Take the order, Pick and pack, Hand to carrier, Deliver), each on one line inside its box."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "Pick and pack has a blue outline and tint with 'Current' in blue; 'Done' step is light blue tinted; the 'Upcoming' grey boxes remain readable dark text."
+        "evidence": "'Pick and pack' alone has a light blue fill and bright blue outline, while the other three boxes are identical pale grey with dark legible text."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "Only one link style: three identical thin grey arrows between the four boxes, so no key is needed."
+        "evidence": "Only one link style: every connector is the same thin grey line with a solid arrowhead between the grey and blue boxes, so no key is needed."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "The four boxes share one row at the same height and each arrow touches the next box."
+        "evidence": "The four boxes share the same top and bottom (about y=501 to 637) and equal widths, with an arrow joining each pair."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each grey description, such as 'Two carriers, one daily pickup', sits directly beneath its own box and within that box's width."
+        "evidence": "Each caption sits directly below its box and within its width, e.g. 'Warehouse team, within two hours' under Pick and pack and 'Next day for 94% of parcels' under Deliver."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black step names on pale blue or light grey fills give high contrast."
+        "evidence": "Bold near-black headings sit on pale grey boxes and on the light blue 'Pick and pack' box, giving high contrast well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:62140f21afcb4076f1fcc00cf628b038bac1fe8a9982ceccab1c83a601e420b8",
+      "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
+      "images": {
+        "house": "sha256:dc47c344c23b67eb8113a08b70e05c20d2d712fc7d3db66fec4be5db66f7cefb"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "An order must be taken before it is picked, handed to a carrier and delivered; arrows enforce the sequence."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "All four boxes sit in one row with arrows pointing left to right."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "Verb-led short names 'Take the order', 'Pick and pack', 'Hand to carrier', 'Deliver' each fit on one line."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "Pick and pack has a blue outline and tint with 'Current' in blue; 'Done' step is light blue tinted; the 'Upcoming' grey boxes remain readable dark text."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "Only one link style: three identical thin grey arrows between the four boxes, so no key is needed."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "The four boxes share one row at the same height and each arrow touches the next box."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each grey description, such as 'Two carriers, one daily pickup', sits directly beneath its own box and within that box's width."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black step names on pale blue or light grey fills give high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:198ea942e9dd6efa803a464cb1b79f9b7b724ea6f0ff565214810ffeb82ec6f6",
+      "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
+      "images": {
+        "house": "sha256:fe186a9f74dd7297db5ae60276944e3895a2f09cd1fc8a3dfd3af048e1fd8a67"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps are shown: Take the order, Pick and pack, Hand to carrier, Deliver."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "An order must be taken before it is picked, handed to a carrier and delivered, so the sequence is fixed."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "All three arrows point right, so the flow runs left to right on a single row."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "All four headings are short verb phrases ('Take the order', 'Pick and pack', 'Hand to carrier', 'Deliver') and each sits on one line."
+          },
+          "process-current-step": {
+            "answer": "no",
+            "evidence": "Pick and pack is picked out with a blue outline and tint, but the completed step 'Take the order' carries no completed mark and looks like the pending grey boxes."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "No second link style: all three links are the same thin grey arrow, so no key is needed."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "Four boxes of equal height and width sit on one row, each joined to the next by a short arrow."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each grey detail note, such as 'Warehouse team, within two hours', sits directly under its own box and stays within that box's width."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black step names sit on light grey or pale blue fills, giving very high contrast."
+          }
+        }
+      }
+    }
+  ]
 }

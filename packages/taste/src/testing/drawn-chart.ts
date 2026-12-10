@@ -12,13 +12,21 @@ export const centre = (box: Box) => box.x + box.w / 2
 export const bold = (text: doom.Text) => text.spans.some((span) => span.bold === true)
 export const accent = { kind: "solid", color: { var: "accent1" } }
 
-export function drawn(name: string, props: object, style = "consulting") {
+export function drawn(name: string, props: object, style = "consulting", w?: number) {
   const { theme } = styles.find(({ id }) => id === style)!
   const { size } = formats[0]!
+  const tree = block(name, props, { theme, size, room: w === undefined ? {} : { w } })
+  const placed: typeof tree =
+    w === undefined
+      ? tree
+      : ({
+          ...tree,
+          props: { ...(tree.props as object), box: { ...(tree.props as { box: object }).box, w } },
+        } as typeof tree)
   const grown = doom.doomFromTree({
     theme,
     size,
-    slides: [{ children: [block(name, props, { theme, size })] }],
+    slides: [{ children: [placed] }],
   })
   const slide = grown.slides[0]!
   const boxes = doom.solveLayout(grown.doom, slide, estimate)

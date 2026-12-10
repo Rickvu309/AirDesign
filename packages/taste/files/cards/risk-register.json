@@ -113,7 +113,7 @@
     },
     {
       "case": "A risk with no owner or rating yet",
-      "expected": "Print \"Owner to be agreed\" or \"Not yet rated\" in the cell; never leave it blank, which reads as no risk."
+      "expected": "Print \"Not yet rated\" for a missing rating, which reads as no risk when blank. Leave a missing owner or response blank, and drop the column when no risk has one. Never print a stand-in such as \"to be agreed\"."
     },
     {
       "case": "Ratings shown by colour",

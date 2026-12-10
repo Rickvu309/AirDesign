@@ -4,6 +4,8 @@ import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { type CardText, protocolWord } from "../labels/index.js"
+import { spreadEnds } from "./zone-spread.js"
+export { linkRoom } from "./zone-link-room.js"
 
 export type ZoneLink = Item<"from" | "to" | "over", "says" | "protocolMeaning">
 export type Channel = NonNullable<Extract<Geometry, { kind: "line" }>["channels"]>[number]
@@ -45,28 +47,17 @@ export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, 
   return links.map(({ from, to, over, says }) => ({
     from,
     to,
-    label: says?.trim() ? `${says.trim()} ${protocolWord(over, cards)}` : over.trim(),
+    label: !says?.trim()
+      ? over.trim()
+      : over.trim() === ""
+        ? says.trim()
+        : `${says.trim()} ${protocolWord(over, cards)}`,
     start: rankOf.get(from)!,
     end: rankOf.get(to)!,
   }))
 }
 
 export type Cable = ReturnType<typeof connect>[number]
-
-export function linkRoom(cables: readonly Cable[], step: number, kit: Kit) {
-  let long = 0
-  const labels = new Map<number, number>()
-  for (const { start, end, label } of cables) {
-    if (Math.abs(start - end) !== 1) {
-      long += 1
-      continue
-    }
-    const rank = Math.min(start, end)
-    const width = Math.ceil(kit.labelSize(label, "caption").w) + step
-    labels.set(rank, Math.max(width, labels.get(rank) ?? 0))
-  }
-  return { labels, top: long === 0 ? 0 : step * (long + 1) }
-}
 
 function nested(
   users: readonly number[],
@@ -130,7 +121,9 @@ export function zoneArrows(
     step,
     stacked,
     emphasised = [],
+    spread = false,
   }: {
+    readonly spread?: boolean
     readonly cables: readonly Cable[]
     readonly parts: readonly { readonly name: string; readonly layer: string }[]
     readonly layers: readonly string[]
@@ -198,9 +191,9 @@ export function zoneArrows(
       ...(emphasised.some((name, at) => name === to && emphasised[at - 1] === from) ? { emphasis: "emphasised" } : {}),
     })
     let channels = routed?.[index]
-    if (channels === undefined) return arrow
     const fromAlong = along(from, start, end, index)
     const toAlong = along(to, end, start, index)
+    if (channels === undefined) return spread ? spreadEnds(arrow, fromAlong, toAlong) : arrow
     const sameRow = Math.abs(start - end) === 1 && rows.get(from) === rows.get(to)
     const departure = fromAlong ?? (sameRow ? toAlong : undefined) ?? fixedFacts.half
     const landing = toAlong ?? (sameRow ? fromAlong : undefined) ?? fixedFacts.half

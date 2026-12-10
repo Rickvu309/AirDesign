@@ -314,3 +314,49 @@ export function lineProblems(
   }
   return problems
 }
+
+const runAlong = (one: Segment, other: Segment, least: number) => {
+  const flat = ([a, b]: Segment) => Math.abs(a.y - b.y) <= tolerance
+  const upright = ([a, b]: Segment) => Math.abs(a.x - b.x) <= tolerance
+  const shared = (a0: number, a1: number, b0: number, b1: number) =>
+    Math.min(Math.max(a0, a1), Math.max(b0, b1)) - Math.max(Math.min(a0, a1), Math.min(b0, b1))
+  if (flat(one) && flat(other) && Math.abs(one[0].y - other[0].y) <= tolerance)
+    return shared(one[0].x, one[1].x, other[0].x, other[1].x) > least
+  if (upright(one) && upright(other) && Math.abs(one[0].x - other[0].x) <= tolerance)
+    return shared(one[0].y, one[1].y, other[0].y, other[1].y) > least
+  return false
+}
+
+const onSegment = (point: Point, [a, b]: Segment) =>
+  point.x >= Math.min(a.x, b.x) - tolerance &&
+  point.x <= Math.max(a.x, b.x) + tolerance &&
+  point.y >= Math.min(a.y, b.y) - tolerance &&
+  point.y <= Math.max(a.y, b.y) + tolerance &&
+  Math.abs((b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x)) <=
+    tolerance * Math.hypot(b.x - a.x, b.y - a.y)
+
+const bendsTouch = (points: readonly Point[], segments: readonly Segment[]) =>
+  points.slice(1, -1).some((point) => segments.some((segment) => onSegment(point, segment)))
+
+export function linesRunningTogether(
+  doom: Doom,
+  layers: readonly Resolved[],
+  least: number,
+): readonly (readonly [NodeId, NodeId])[] {
+  const routes = geometryOf(doom, layers).lines.map((line) => ({
+    id: line.id,
+    points: line.points,
+    segments: segmentsOf(line.points),
+  }))
+  return routes.flatMap((line, at) =>
+    routes
+      .slice(at + 1)
+      .filter(
+        (other) =>
+          bendsTouch(line.points, other.segments) ||
+          bendsTouch(other.points, line.segments) ||
+          line.segments.some((one) => other.segments.some((two) => runAlong(one, two, least))),
+      )
+      .map((other) => [line.id, other.id] as const),
+  )
+}

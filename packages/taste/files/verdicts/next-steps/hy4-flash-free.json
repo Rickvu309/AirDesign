@@ -1,0 +1,46 @@
+{
+  "block": "next-steps",
+  "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
+  "checklist": "sha256:071c732a8445c123e5105e6831f59aaa2d7f87d9feaf097355f533186862f8db",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-10",
+  "images": {
+    "house": "sha256:5fb0eaf276095b16614f21812243967f3af15ca2dd53852fc55736b3de02bf88"
+  },
+  "answers": {
+    "house": {
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels: the slide shows five numbered action steps with owner names and dates, with no chart label pointing at a target."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels exist; the slide contains step text, owner names and dates only, so there is no label term to match against exhibit wording."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "There are no exhibit labels to check; the visible text is step, owner and date text on white, not labelled chart elements."
+      }
+    }
+  },
+  "decisions": {
+    "label-identifies-target": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Opus and Sonnet split yes against n/a on a label rule for text this change only rewrapped or removed"
+    },
+    "label-plain-terms": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Opus and Sonnet split yes against n/a on a label rule for text this change only rewrapped or removed"
+    },
+    "label-contrast": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Opus and Sonnet split yes against n/a on a label rule for text this change only rewrapped or removed"
+    }
+  }
+}

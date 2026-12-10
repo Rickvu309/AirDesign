@@ -186,7 +186,7 @@ describe("the architecture block", () => {
     const said = async (system: Partial<System>) =>
       refused(blockScript("architecture", { ...sample, ...system, size: "slide" }))
     expect(await said({ links: [...sample.links, link("Web shop", "Ledger")] })).toContain(
-      "Web shop to Ledger must join neighbouring layers",
+      "would touch and read as one line",
     )
     expect(await said({ links: [...sample.links, link("Orders API", "Mobile app", "Sends receipts")] })).toContain(
       "Mobile app and Orders API link both ways",
@@ -196,9 +196,6 @@ describe("the architecture block", () => {
     )
     expect(await said({ links: [{ from: "Web shop", to: "Orders API", over: "HTTPS" } as Link] })).toContain(
       "say what the link does in two words or more",
-    )
-    expect(await said({ links: [link("Web shop", "Orders API", "Places orders", "")] })).toContain(
-      "name how it travels",
     )
     expect(await said({ path: ["Web shop", "Ledger"] })).toContain(
       "the path takes Web shop to Ledger, which no link joins",

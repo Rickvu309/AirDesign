@@ -9,6 +9,7 @@ export {
   chartValueAxis,
   conciseTotal,
   conciseValue,
+  seriesFigures,
   countValue,
   digitsOf,
   focusMeaning,

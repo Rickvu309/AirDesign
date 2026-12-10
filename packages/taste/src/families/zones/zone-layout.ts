@@ -21,6 +21,8 @@ import { type Dash, dashedLines } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
 import { checkPath } from "./zone-path.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
+import { checkLinks } from "./zone-check-links.js"
+export { checkLinks } from "./zone-check-links.js"
 
 export type { ZoneLink } from "./zone-links.js"
 export type ZoneStep = Item<"from" | "to" | "does">
@@ -57,49 +59,6 @@ export function layersOf(
   const clash = named.find((name) => layers.includes(name))
   if (clash !== undefined) refuse("elements", layerClash(clash, elements, [...named, ...layers]))
   return layers
-}
-
-export function checkLinks(
-  links: readonly ZoneLink[],
-  rankOf: ReadonlyMap<string, number>,
-  {
-    zoned,
-    neighboursOnly,
-    next,
-    sameLayer = false,
-    refuse,
-    replies = false,
-  }: {
-    readonly zoned: boolean
-    readonly neighboursOnly: boolean
-    readonly next?: ReadonlyMap<string, string>
-    readonly sameLayer?: boolean
-    readonly refuse: Refuse
-    readonly replies?: boolean
-  },
-): void {
-  const joined = links.map(({ from, to }) => `${from} to ${to}`)
-  const repeated = twice(joined)
-  if (repeated !== undefined) refuse("links", `${repeated} is linked twice: say both in one label`)
-  const both = links.find(({ from, to }) => joined.includes(`${to} to ${from}`))
-  if (!replies && both !== undefined)
-    refuse(
-      "links",
-      `${both.from} and ${both.to} link both ways: keep the link from the part that calls, and say the reply in its label, such as "Charges cards, gets receipts"`,
-    )
-  for (const { from, to, says = "", over } of links) {
-    const start = rankOf.get(from) ?? refuse("links", `${from} is no part: add it to elements, or fix its spelling`)
-    const end = rankOf.get(to) ?? refuse("links", `${to} is no part: add it to elements, or fix its spelling`)
-    const beside =
-      start === end
-        ? next?.get(from) === to || next?.get(to) === from || (sameLayer && !neighboursOnly)
-        : !neighboursOnly || Math.abs(start - end) === 1
-    if (!beside)
-      refuse("links", `${from} to ${to} must join neighbouring layers: move a part to the layer next to the other`)
-    if ((!zoned || says.trim() !== "") && says.trim().split(/\s+/).length < 2)
-      refuse("links", `${from} to ${to}: say what the link does in two words or more, such as "Places orders"`)
-    if (over.trim() === "") refuse("links", `${from} to ${to}: name how it travels, such as HTTPS, SQL or events`)
-  }
 }
 
 export function ranksOf(parts: readonly ZonePart[], layers: readonly string[]): ReadonlyMap<string, number> {
@@ -321,8 +280,14 @@ export function zoneLayout(
     shaded = [],
     frame,
     poster = {},
+    needsOver = true,
+    headRoom = 0,
+    spreadPorts = false,
     refuse,
   }: {
+    readonly needsOver?: boolean
+    readonly headRoom?: number
+    readonly spreadPorts?: boolean
     readonly poster?: PosterOptions
     readonly parts: readonly ZonePart[]
     readonly zones: readonly Zone[]
@@ -361,6 +326,7 @@ export function zoneLayout(
     next,
     sameLayer: form === "poster",
     refuse,
+    needsOver,
   })
   checkPath(path, links, refuse)
   const zoned = zonesOf(
@@ -414,7 +380,7 @@ export function zoneLayout(
   const cables = connect(links, rankOf, cards)
   const across = cables.filter(({ start, end }) => start !== end)
   const vertical = cables.filter(({ start, end }) => start === end)
-  const { labels, top } = linkRoom(across, step, kit)
+  const { labels, top } = linkRoom(across, step, kit, headRoom)
   let roomy: ReadonlyMap<number, number> =
     bands.length === 0
       ? labels
@@ -482,6 +448,7 @@ export function zoneLayout(
         columns,
         step,
         emphasised: emphasisePath ? path : [],
+        spread: spreadPorts,
         stacked:
           stacks === undefined
             ? undefined

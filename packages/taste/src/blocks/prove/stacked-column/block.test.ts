@@ -101,6 +101,67 @@ describe("the stacked column block", () => {
     expect(chart.text("Total: 2026").chars).toBe("2.31")
   })
 
+  it("prints totals in the segments' own unit and precision, never abbreviating plain numbers", () => {
+    const periods = ["2022", "2023", "2024", "2025", "2026"]
+    const chart = drawn("stacked-column", {
+      subtitle: "Revenue by segment, VND billion",
+      periods,
+      parts: [
+        ["Retail", [520, 600, 680, 750, 830]],
+        ["Wholesale", [330, 380, 420, 470, 520]],
+      ],
+      focus: "Retail",
+    })
+    expect(chart.text("Value: Retail in 2022").chars).toBe("520")
+    const totals = periods.flatMap((period) =>
+      chart.has(`Total: ${period}`) ? [chart.text(`Total: ${period}`).chars] : [],
+    )
+    expect(totals).toEqual(
+      ["850", "980", "1,100", "1,220", "1,350"].filter((_, at) => chart.has(`Total: ${periods[at]!}`)),
+    )
+    expect(totals.join(" ")).not.toMatch(/K/)
+    const millions = drawn("stacked-column", {
+      periods: ["2025", "2026"],
+      parts: [
+        ["Cloud", [1_100_000, 1_220_000]],
+        ["Retail", [900_000, 1_000_000]],
+      ],
+    })
+    expect(["2025", "2026"].map((period) => millions.text(`Total: ${period}`).chars)).toEqual(["2.00M", "2.22M"])
+  })
+
+  it("prints each total as the sum of its printed segments, in their unit and decimals", () => {
+    const cases = [
+      {
+        parts: [
+          ["Cloud", [600_000, 500_000]],
+          ["Retail", [450_000, 400_000]],
+        ],
+        totals: ["1,050K", "900K"],
+      },
+      {
+        parts: [
+          ["Cloud", [6_300, 6_000]],
+          ["Retail", [2_600, 2_500]],
+          ["Other", [2_080, 2_000]],
+        ],
+        totals: ["10.98K", "10.50K"],
+      },
+      {
+        parts: [
+          ["Cloud", [630, 600]],
+          ["Retail", [260, 250]],
+          ["Other", [208, 200]],
+        ],
+        totals: ["1,098", "1,050"],
+      },
+    ]
+    for (const { parts, totals } of cases) {
+      const chart = drawn("stacked-column", { periods: ["2025", "2026"], parts, focus: "Cloud" })
+      expect(["2025", "2026"].map((period) => chart.text(`Total: ${period}`).chars)).toEqual(totals)
+    }
+  })
+
   it("refuses one part, six parts, a negative or missing value and a focus that is not a part", () => {
     expect(() => drawn("stacked-column", { parts: [["Cloud", [1, 2, 3, 4, 5]]] })).toThrow(
       /stacked-column: parts must be a list of 2 to 5/,

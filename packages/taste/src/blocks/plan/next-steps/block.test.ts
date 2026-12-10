@@ -95,7 +95,7 @@ describe("next steps", () => {
           const words = named(row, "Words")!
           const meta = named(row, "Meta")!
           const action = firstLine(named(words, "Action")!, row.box.y + words.box.y)
-          for (const said of ["Owner", "Date"]) {
+          for (const said of ["Owner", "Date"].filter((name) => named(meta, name) !== undefined)) {
             const beside = firstLine(named(meta, said)!, row.box.y + meta.box.y)
             expect({ size: beside.size, font: beside.font }, `${said} ${id} ${format.name}`).toEqual({
               size: action.size,
@@ -107,10 +107,21 @@ describe("next steps", () => {
       }
   })
 
-  it("prints the owner and the date that are still to be agreed instead of leaving them blank", () => {
-    const { root, named, wordsOf } = drawn({ steps: [step({ owner: "", date: "" })] })
-    const only = named(named(root, "Steps")!, "Step: Sign the agencies")!
-    expect((named(only, "Meta")!.children ?? []).map(wordsOf)).toEqual(["Owner to be agreed", "Date to be agreed"])
+  it("prints no stand-in for an owner or a date that is empty, and no owner or date at all when no step has one", () => {
+    const meta = (steps: readonly object[]) => {
+      const { root, named, nameOf, wordsOf } = drawn({ steps })
+      return named(root, "Steps")!.children.map((each) =>
+        (named(each, "Meta")?.children ?? []).map((child) => `${nameOf(child)}: ${wordsOf(child)}`),
+      )
+    }
+    expect(meta([step({ owner: "", date: "" }), step({ step: "Brief the board", owner: "", date: "" })])).toEqual([
+      [],
+      [],
+    ])
+    expect(meta([step({ owner: "" }), step({ step: "Brief the board", date: "" })])).toEqual([
+      ["Date: 15 Jan 2027"],
+      ["Owner: Jonas"],
+    ])
   })
 
   it("reads the lines under a step as its sub-points, one level deep", () => {
