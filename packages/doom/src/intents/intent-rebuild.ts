@@ -13,7 +13,13 @@ import { drawnFresh, handOf, handWriteKey, heldByMark, keptByHand } from "../mod
 import type { Bound, PropName, Props } from "../model/index.js"
 import type { Text } from "../model/index.js"
 
-type Tree = { readonly doom: Doom; readonly root: Node; readonly keys: ReadonlyMap<string, Node> }
+type Tree = {
+  readonly doom: Doom
+  readonly root: Node
+  readonly keys: ReadonlyMap<string, Node>
+  readonly paths: ReadonlyMap<NodeId, readonly string[]>
+  readonly was: ReadonlyMap<NodeId, readonly string[]>
+}
 type Pair = {
   readonly current: Node | undefined
   readonly base: Node | undefined
@@ -54,6 +60,8 @@ function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
   const grown = grownPiece(draft, piece, field)
   const root = childrenOf(grown.doom, grown.slides[0]!)[0]!
   const keys = new Map<string, Node>()
+  const paths = new Map<NodeId, readonly string[]>([[root.id, []]])
+  const was = new Map<NodeId, readonly string[]>()
   const walk = (node: Node, template: TreeNode): void => {
     const children = childrenOf(grown.doom, node.id)
     const names = new Set(children.map(nameOf))
@@ -65,11 +73,19 @@ function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
         if (keys.has(part.key)) stop("shape", undefined, field, "form", { code: "valid-piece" })
         keys.set(part.key, child)
       }
+      paths.set(child.id, [...paths.get(node.id)!, nameOf(child)!])
+      if (part.was !== undefined) was.set(child.id, part.was)
       walk(child, part)
     })
   }
   walk(root, piece)
-  return { doom: grown.doom, root, keys }
+  return { doom: grown.doom, root, keys, paths, was }
+}
+
+function layerAt(doom: Doom, root: Node, names: readonly string[]): Node | undefined {
+  let at: Node | undefined = root
+  for (const name of names) at = at && childrenOf(doom, at.id).find((child) => nameOf(child) === name)
+  return at
 }
 
 function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): ReadonlyMap<NodeId, KeyMatch> {
@@ -305,6 +321,12 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
             continue
           }
         }
+      }
+      const older = next.was.get(child.id)
+      const old = older === undefined ? undefined : layerAt(draft.doom, target, older)
+      if (old?.type === child.type && !kept.has(old.id) && !reserved.has(old.id)) {
+        pair(old, layerAt(base.doom, base.root, next.paths.get(child.id)!), child)
+        continue
       }
       pair(undefined, undefined, child)
     }

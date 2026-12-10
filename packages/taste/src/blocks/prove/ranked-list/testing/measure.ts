@@ -2,7 +2,7 @@ import { isText, type Layer } from "../../../../testing/layers.js"
 import { median, itemsOf } from "../../../../testing/measures/marks.js"
 
 const pitches = (layers: readonly Layer[]) => {
-  const tops = itemsOf(layers, "Track")
+  const tops = itemsOf(layers, "Bar")
     .map(({ box }) => box.y)
     .toSorted((a, b) => a - b)
   return tops.slice(1).map((top, at) => top - tops[at]!)

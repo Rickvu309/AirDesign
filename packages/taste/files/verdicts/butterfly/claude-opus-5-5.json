@@ -1,105 +1,207 @@
 {
   "block": "butterfly",
-  "definition": "sha256:1556c1903b6977a1c563d6426a8a6769ed749d9a2c64325adfb91466a0ae7fe4",
+  "definition": "sha256:426685a30ddf8ad67c6cc54e751b4900d15d64854449a69d0e0f50e12cbc750c",
   "checklist": "sha256:2af8d130f71968652343d8ef6a045b8e635074e67ae2f6f52303cf0c0178cec6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:350686d4d176369b54582bf4e331303b85e7cfffbc59bf4d42c7fb027f773bf8"
+    "house": "sha256:60380ec359e813eb9128cad8f19bf68f41ca44d1cca50ddad670fdbe55df7e45"
   },
   "answers": {
     "house": {
       "bfly-two-groups": {
         "answer": "yes",
-        "evidence": "Exactly two halves, headed 'Female' (left, bright blue) and 'Male' (right, navy), over one list of four classes."
+        "evidence": "Exactly two groups, headed 'Female' on the left half and 'Male' on the right half, share one list of four rows: First class, Second class, Third class, Crew."
       },
       "bfly-one-scale": {
         "answer": "yes",
-        "evidence": "Bar lengths are proportional on both sides: Female 42% and Male 50% bars scale at the same pixels per point."
+        "evidence": "Both halves draw to one scale: Male 10% bars are about a third the length of Female 31%, and Male 50% Crew reaches about as far right as Female 42% Third class reaches left, scaled by value."
       },
       "bfly-shared-zero": {
         "answer": "yes",
-        "evidence": "Halves meet at one thin centre line; class names sit at the far left outer edge, not in a gap."
+        "evidence": "Bright-blue Female bars and navy Male bars meet at one thin vertical zero line in the middle; the class names sit right-aligned at the far left edge, outside the bars, with no central gap."
       },
       "bfly-order": {
         "answer": "yes",
-        "evidence": "Categories follow natural order First, Second, Third class, then Crew."
+        "evidence": "Rows follow the natural class sequence First, Second, Third, then Crew last, rather than being sorted by either half's values."
       },
       "bfly-even-bands": {
         "answer": "n/a",
-        "evidence": "Categories are not numeric bands: they are ticket classes and crew status."
+        "evidence": "No numeric bands: the categories are ticket classes and crew status (First class, Second class, Third class, Crew), not age or other number ranges."
       },
       "bfly-shares-for-unequal-groups": {
         "answer": "yes",
-        "evidence": "Bars show share of each sex (percentages such as 31%, 50%), per the subtitle 'share of each sex'."
+        "evidence": "Bars are labelled as percentages (e.g. Female 42% Third class, Male 50% Crew) and the subtitle says 'share of each sex', so the unequal-size groups are compared as shares, not counts."
       },
       "bfly-amounts-not-rates": {
         "answer": "yes",
-        "evidence": "Values are shares that make up each sex's total (female 31+23+42+5), not rates."
+        "evidence": "Values are each sex's distribution across classes (Female 31/23/42/5%, summing near 100%), shares of the group, not per-1,000 rates."
       },
       "bfly-single-bars": {
         "answer": "yes",
-        "evidence": "One plain bar per class per half; only two colours, bright blue for Female and navy for Male."
+        "evidence": "Each half has one plain unsegmented bar per row: bright blue for Female, dark navy for Male, only two colours in the block."
       },
       "bfly-shape-not-gap": {
         "answer": "yes",
-        "evidence": "Title contrasts the overall distribution: females spread across classes, males clustered in crew and third class."
+        "evidence": "Title 'Females were spread across passenger classes, while males clustered in crew and third class' describes each sex's overall distribution, not per-row gaps."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Class names on each row and Female/Male headers over each half identify every bar."
+        "evidence": "Each class name sits on the same row as its pair of bars, each percentage sits at its own bar end, and 'Female'/'Male' headers sit directly above their halves."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Female'/'Male' and 'Crew', 'Third class' match the title's 'Females', 'males', 'crew and third class'."
+        "evidence": "Row labels 'First class', 'Third class', 'Crew' match the title's 'third class'/'crew' and the subtitle's 'ticket class or crew status'; 'Female'/'Male' match 'Females'/'males' in the title."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Class names, half headers and percentages are horizontal."
+        "evidence": "All text, the class names, Female/Male headers and the percentages like 31% and 50%, runs horizontally; nothing is rotated."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: the butterfly rows are labelled with short class names, 'First class' through 'Crew', left of the blue Female bars."
+        "evidence": "No very long category name: the longest is 'Second class', two short words that fit beside the bars without truncation."
       },
       "label-bar-category-alignment": {
         "answer": "yes",
-        "evidence": "First class, Second class, Third class and Crew are right-aligned to a common edge."
+        "evidence": "The four category labels First class, Second class, Third class and Crew are right-aligned to a common right edge left of the chart."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Class names and headers are near-black on white."
+        "evidence": "Category names and the bold Female/Male headers are near-black text on the plain white background, well above 4.5:1."
       },
       "value-label-contrast": {
         "answer": "yes",
-        "evidence": "Percentages are black on white just outside each bar end."
+        "evidence": "Percentage labels such as 42%, 5% and 50% are dark near-black text set outside the bar ends on white, not on the blue fills, so contrast is high."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "Bold title 'Females were spread across passenger classes, while males clustered in crew and third class'."
+        "evidence": "A bold dark headline sits top-left: 'Females were spread across passenger classes, while males clustered in crew and third class'."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "Male bars peak at Crew 50% and Third 29%, female bars spread 31/23/42%, matching the title."
+        "evidence": "Headline states the visible finding: female shares are spread (31/23/42%) while male shares pile into Crew 50% and Third class 29%."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "Subtitle gives coverage (people aboard the Titanic), period (April 1912) and measure (share of each sex)."
+        "evidence": "Subtitle 'People aboard the Titanic, April 1912, by sex and ticket class or crew status, share of each sex' gives population/coverage, period and measure."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The long two-clause title about females and males is bold near-black on white; the 'share of each sex' subtitle is dark grey and clearly legible."
+        "evidence": "Headline is bold near-black on white; the subtitle is a mid-dark slate grey on white that reads clearly, at large size, above AA thresholds."
       },
       "source-line-specific": {
         "answer": "yes",
-        "evidence": "Source cites 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+        "evidence": "Source line names 'British Board of Trade inquiry (1912), Titanic table in R datasets', a specific inquiry and dataset."
       },
       "source-line-contrast": {
         "answer": "yes",
-        "evidence": "Under the Crew row, the Board of Trade source and the 'may not sum to 100%' note are dark grey on white, above 4.5:1."
+        "evidence": "Source line and the rounding note below it are a medium slate grey on white, darker than light grey and legible at about 4.5:1 or better."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:1556c1903b6977a1c563d6426a8a6769ed749d9a2c64325adfb91466a0ae7fe4",
+      "checklist": "sha256:2af8d130f71968652343d8ef6a045b8e635074e67ae2f6f52303cf0c0178cec6",
+      "images": {
+        "house": "sha256:350686d4d176369b54582bf4e331303b85e7cfffbc59bf4d42c7fb027f773bf8"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "bfly-two-groups": {
+            "answer": "yes",
+            "evidence": "Exactly two halves, headed 'Female' (left, bright blue) and 'Male' (right, navy), over one list of four classes."
+          },
+          "bfly-one-scale": {
+            "answer": "yes",
+            "evidence": "Bar lengths are proportional on both sides: Female 42% and Male 50% bars scale at the same pixels per point."
+          },
+          "bfly-shared-zero": {
+            "answer": "yes",
+            "evidence": "Halves meet at one thin centre line; class names sit at the far left outer edge, not in a gap."
+          },
+          "bfly-order": {
+            "answer": "yes",
+            "evidence": "Categories follow natural order First, Second, Third class, then Crew."
+          },
+          "bfly-even-bands": {
+            "answer": "n/a",
+            "evidence": "Categories are not numeric bands: they are ticket classes and crew status."
+          },
+          "bfly-shares-for-unequal-groups": {
+            "answer": "yes",
+            "evidence": "Bars show share of each sex (percentages such as 31%, 50%), per the subtitle 'share of each sex'."
+          },
+          "bfly-amounts-not-rates": {
+            "answer": "yes",
+            "evidence": "Values are shares that make up each sex's total (female 31+23+42+5), not rates."
+          },
+          "bfly-single-bars": {
+            "answer": "yes",
+            "evidence": "One plain bar per class per half; only two colours, bright blue for Female and navy for Male."
+          },
+          "bfly-shape-not-gap": {
+            "answer": "yes",
+            "evidence": "Title contrasts the overall distribution: females spread across classes, males clustered in crew and third class."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Class names on each row and Female/Male headers over each half identify every bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Female'/'Male' and 'Crew', 'Third class' match the title's 'Females', 'males', 'crew and third class'."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Class names, half headers and percentages are horizontal."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: the butterfly rows are labelled with short class names, 'First class' through 'Crew', left of the blue Female bars."
+          },
+          "label-bar-category-alignment": {
+            "answer": "yes",
+            "evidence": "First class, Second class, Third class and Crew are right-aligned to a common edge."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Class names and headers are near-black on white."
+          },
+          "value-label-contrast": {
+            "answer": "yes",
+            "evidence": "Percentages are black on white just outside each bar end."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "Bold title 'Females were spread across passenger classes, while males clustered in crew and third class'."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "Male bars peak at Crew 50% and Third 29%, female bars spread 31/23/42%, matching the title."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "Subtitle gives coverage (people aboard the Titanic), period (April 1912) and measure (share of each sex)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The long two-clause title about females and males is bold near-black on white; the 'share of each sex' subtitle is dark grey and clearly legible."
+          },
+          "source-line-specific": {
+            "answer": "yes",
+            "evidence": "Source cites 'British Board of Trade inquiry (1912), Titanic table in R datasets'."
+          },
+          "source-line-contrast": {
+            "answer": "yes",
+            "evidence": "Under the Crew row, the Board of Trade source and the 'may not sum to 100%' note are dark grey on white, above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

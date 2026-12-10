@@ -36,3 +36,25 @@ export function scaleColumn(
     children,
   )
 }
+
+export type RowStack = {
+  readonly height: number
+  readonly y: { readonly kind: "linear"; readonly min: 0; readonly max: number }
+  readonly at: (row: number) => number
+  readonly across: (row: number, thickness: number) => readonly [number, number]
+}
+
+export function rowStack(heights: readonly number[], gap: number, before: (row: number) => number = () => 0): RowStack {
+  const tops = heights.reduce<readonly number[]>(
+    (done, _, row) => [...done, row === 0 ? before(0) : done[row - 1]! + heights[row - 1]! + gap + before(row)],
+    [],
+  )
+  const height = Math.max(1, (tops.at(-1) ?? 0) + (heights.at(-1) ?? 0))
+  const at = (row: number) => height - tops[row]! - heights[row]! / 2
+  return {
+    height,
+    y: { kind: "linear", min: 0, max: height },
+    at,
+    across: (row, thickness) => [at(row) - thickness / 2, at(row) + thickness / 2],
+  }
+}

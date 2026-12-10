@@ -1,5 +1,5 @@
 import { BlockPropertyError, names, type Series, series, text, keysOf, counts } from "../../../tree/index.js"
-import { type Child, gridFrame, noPadding, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
+import { type Child, noPadding, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import {
   chartFrame,
@@ -11,6 +11,7 @@ import {
   titleMeaning,
 } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { type RowStack, rowStack } from "../../../families/plots/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 
 const rules = counts({ fewest: 3, most: 20 })
@@ -18,53 +19,40 @@ const noData = "No data"
 const sides = ["left", "right"] as const
 type Side = (typeof sides)[number]
 
-type Align = "bottom-right" | "bottom-left" | "center-right"
+type Half = { readonly side: Side; readonly group: string; readonly key: string; readonly row: number }
 
-const gutters: readonly { readonly r?: "{space.200}"; readonly l?: "{space.200}" }[] = [
-  { r: "{space.200}" },
-  { r: "{space.200}" },
-  { l: "{space.200}" },
-]
+const olderPlace = (frame: string, layer: string) => ["Plot", frame, layer]
 
-const holder = (name: string, row: number, col: number, align: Align, children: readonly Child[]): Child => ({
-  type: "frame",
-  name,
-  props: {
-    cell: { row, col },
-    sizing: { w: col === 0 ? "fixed" : "fill", h: "hug", minH: "{sizing.row}" },
-    layout: { mode: "row", gap: 0, padding: { ...noPadding, ...gutters[col] }, align },
-    ...(col === 0 ? { box: originBox("{layout.region.barNames.w}", 0) } : {}),
-  },
-  children,
-})
-
-function halfOf(kit: Kit, side: Side, key: string, row: number, value: number | null, ceiling: number, words: string) {
+function halfOf(kit: Kit, { side, group, key, row }: Half, rows: RowStack, value: number | null, words: string) {
   const sign = side === "left" ? -1 : 1
-  return plotFrame(
-    `${side === "left" ? "Left" : "Right"}: ${key}`,
-    {
-      cell: { row, col: side === "left" ? 1 : 2 },
-      sizing: { w: "fill", h: "fill" },
-      x: side === "left" ? { kind: "linear", min: -ceiling, max: 0 } : { kind: "linear", min: 0, max: ceiling },
-      y: { kind: "band", count: 1, share: 1, max: "{chart.rankBar}" },
-    },
-    [
-      ...(value === null || value === 0
-        ? []
-        : [
-            kit.part(
+  const half = `${side === "left" ? "Left" : "Right"}: ${key}`
+  return [
+    ...(value === null || value === 0
+      ? []
+      : [
+          {
+            ...kit.part(
               "bar",
-              { name: "Bar", orientation: "horizontal", tone: side === "left" ? "accent" : "pair" },
-              { plot: { x: side === "left" ? [-value, 0] : [0, value], y: 0 } },
+              { name: `Bar: ${group}: ${key}`, orientation: "horizontal", tone: side === "left" ? "accent" : "pair" },
+              {
+                plot: {
+                  x: side === "left" ? [-value, 0] : [0, value],
+                  y: rows.across(row, kit.number("{chart.rankBar}")),
+                },
+              },
             ),
-          ]),
-      kit.part(
+            was: olderPlace(half, "Bar"),
+          },
+        ]),
+    {
+      ...kit.part(
         "value-label",
-        { name: "Value", text: words, emphasis: value === null ? "muted" : "default", side },
-        { plot: { x: sign * (value ?? 0), y: 0 } },
+        { name: `Value: ${group}: ${key}`, text: words, emphasis: value === null ? "muted" : "default", side },
+        { plot: { x: sign * (value ?? 0), y: rows.at(row) } },
       ),
-    ],
-  ) satisfies Child
+      was: olderPlace(half, "Value"),
+    },
+  ] satisfies readonly Child[]
 }
 
 function readRows(groups: readonly string[], given: readonly Series[]) {
@@ -141,45 +129,78 @@ export const butterfly = defineBlock({
     )
     const groupKeys = keysOf(groups, (at) => `Group ${String(at + 1)}`)
     const words = (value: number | null) => (value === null ? noData : shown(value, digits, suffix))
+    const nameWidth = kit.number("{layout.region.barNames.w}") - kit.number("{space.200}")
+    const least = kit.number("{sizing.row}")
+    const heights = [
+      Math.max(least, ...groups.map((group) => kit.labelSize(group, "label").h)),
+      ...shownRows.map(([name]) => Math.max(least, kit.labelSize(name, "caption", nameWidth).h)),
+    ]
+    const rows = rowStack(heights, 0)
     return chartFrame(
       "Butterfly",
       "{layout.region.body.w}",
       { title, subtitle, source, sourceBeforeNote: true },
-      gridFrame(
-        "Plot",
-        {
-          sizing: { w: "fill", h: "hug" },
-          columns: ["hug", { fr: 1 }, { fr: 1 }],
-          rows: [...shownRows, null].map(() => "hug" as const),
-        },
-        [
-          holder("Groups", 0, 0, "bottom-right", []),
-          ...sides.map((side, at) =>
-            holder(`Group: ${groupKeys[at]!}`, 0, at + 1, side === "left" ? "bottom-right" : "bottom-left", [
-              kit.part("label", {
-                name: "Group name",
-                text: groups[at]!,
-                size: "small",
-                align: side === "left" ? "right" : "left",
-              }),
-            ]),
-          ),
-          ...shownRows.flatMap(([name, pair], at) => {
-            const key = keys[at]!
-            return [
-              holder(`Name: ${key}`, at + 1, 0, "center-right", [
-                kit.part("label", { name: "Name", text: name, size: "caption", align: "right" }),
-              ]),
-              ...sides.map((side, place) =>
-                halfOf(kit, side, key, at + 1, pair[place] ?? null, ceiling, words(pair[place] ?? null)),
+      rowFrame("Plot", { sizing: { w: "fill", h: "hug" } }, [
+        plotFrame(
+          "Names",
+          {
+            box: originBox("{layout.region.barNames.w}", rows.height),
+            sizing: { w: "fixed", h: "fixed" },
+            x: { kind: "linear", min: 0, max: 1 },
+            y: rows.y,
+            padding: { ...noPadding, r: "{space.200}" },
+          },
+          shownRows.map(([name], at) => ({
+            ...kit.part(
+              "label",
+              { name: `Name: ${keys[at]!}`, text: name, size: "caption", align: "right" },
+              { sizing: { w: "fill", h: "hug" }, plot: { x: [0, 1], y: rows.at(at + 1) } },
+            ),
+            was: olderPlace(`Name: ${keys[at]!}`, "Name"),
+          })),
+        ),
+        plotFrame(
+          "Halves",
+          {
+            box: originBox(0, rows.height),
+            sizing: { w: "fill", h: "fixed" },
+            x: { kind: "linear", min: -ceiling, max: ceiling },
+            y: rows.y,
+          },
+          [
+            ...sides.map((side, at) => ({
+              ...kit.part(
+                "label",
+                { name: `Group: ${groupKeys[at]!}`, text: groups[at]!, size: "small", side },
+                {
+                  plot: {
+                    x: 0,
+                    y: rows.across(0, heights[0]!)[0],
+                    align: side === "left" ? "bottom-right" : "bottom-left",
+                  },
+                },
               ),
-            ]
-          }),
-          rowFrame("Zero", { cell: { row: 1, col: 2, rowSpan: shownRows.length }, sizing: { w: "fill", h: "fill" } }, [
-            kit.part("reference-line", { name: "Zero line", orientation: "vertical" }),
-          ]),
-        ],
-      ),
+              was: olderPlace(`Group: ${groupKeys[at]!}`, "Group name"),
+            })),
+            ...shownRows.flatMap(([, pair], at) =>
+              sides.flatMap((side, place) =>
+                halfOf(
+                  kit,
+                  { side, group: groupKeys[place]!, key: keys[at]!, row: at + 1 },
+                  rows,
+                  pair[place] ?? null,
+                  words(pair[place] ?? null),
+                ),
+              ),
+            ),
+            kit.part(
+              "reference-line",
+              { name: "Zero line", orientation: "vertical" },
+              { plot: { x: 0, y: [0, rows.across(1, heights[1]!)[1]] } },
+            ),
+          ],
+        ),
+      ]),
       kit,
       note,
     )

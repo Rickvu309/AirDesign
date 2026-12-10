@@ -25,6 +25,7 @@ export type TreeNode = {
   readonly type: "frame" | "shape"
   readonly name?: string
   readonly key?: string
+  readonly was?: readonly string[]
   readonly props?: Made<Settable>
   readonly children?: readonly TreeNode[]
 }

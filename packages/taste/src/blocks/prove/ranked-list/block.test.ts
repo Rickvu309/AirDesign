@@ -60,13 +60,14 @@ const cities = {
 }
 
 const right = (box: Box) => box.x + box.w
+const middle = (box: Box) => box.y + box.h / 2
 
 describe("the ranked list block", () => {
   it("runs the rows from the largest down, numbering each one from the top", () => {
     const map = drawn(cities)
     expect(map.down("Name")).toEqual(["London", "Paris", "Berlin", "Madrid", "Milan"])
     expect(map.down("Rank")).toEqual(["1", "2", "3", "4", "5"])
-    expect(map.at("Item: Paris").y).toBeGreaterThan(map.at("Item: London").y)
+    expect(map.at("Bar: Paris").y).toBeGreaterThan(map.at("Bar: London").y)
     expect(map.problems()).toEqual([])
   })
 
@@ -116,7 +117,7 @@ describe("the ranked list block", () => {
     expect(map.text("Value: Lisbon")).toBe("n/a")
     expect(map.has("Bar: Lisbon")).toBe(false)
     expect(map.at("Value: London").x).toBeGreaterThanOrEqual(right(map.at("Bar: London")))
-    expect(right(map.at("Value: London"))).toBeLessThanOrEqual(right(map.at("Track: London")) + 0.01)
+    expect(right(map.at("Value: London"))).toBeLessThanOrEqual(right(map.at("Bars")) + 0.01)
   })
 
   it("right-aligns the names against the bars in a column beside their rank, under a third of the width", () => {
@@ -128,9 +129,9 @@ describe("the ranked list block", () => {
     ])
     expect(right(map.at("Name: London"))).toBeCloseTo(right(map.at("Name: Milan")))
     expect(map.at("Rank: London").x).toBeCloseTo(map.at("Rank: Milan").x)
-    expect(right(map.at("Name: London"))).toBeLessThanOrEqual(map.at("Track: London").x)
-    expect(map.at("Track: London").x).toBeCloseTo(map.at("Track: Milan").x)
-    expect((map.at("Track: London").x - map.at("Rows").x) / map.at("Rows").w).toBeLessThan(1 / 3)
+    expect(right(map.at("Name: London"))).toBeLessThanOrEqual(map.at("Bar: London").x)
+    expect(map.at("Bar: London").x).toBeCloseTo(map.at("Bar: Milan").x)
+    expect((map.at("Bar: London").x - map.at("Rows").x) / map.at("Rows").w).toBeLessThan(1 / 3)
   })
 
   it("wraps a long name on its word boundaries and grows that row, keeping the bars on one scale", () => {
@@ -145,12 +146,12 @@ describe("the ranked list block", () => {
     })
     const greater = "Greater London and the South East"
     expect(map.at(`Name: ${greater}`).h).toBeGreaterThan(map.at("Name: Paris").h)
-    expect(map.at("Item: Paris").y - map.at(`Item: ${greater}`).y).toBeGreaterThan(
-      map.at("Item: Berlin").y - map.at("Item: Paris").y,
+    expect(middle(map.at("Bar: Paris")) - middle(map.at(`Bar: ${greater}`))).toBeGreaterThan(
+      middle(map.at("Bar: Berlin")) - middle(map.at("Bar: Paris")),
     )
     expect(map.at(`Bar: ${greater}`).x).toBeCloseTo(map.at("Bar: Berlin").x)
     expect(map.at(`Bar: ${greater}`).h).toBeCloseTo(map.at("Bar: Berlin").h)
-    expect(map.at("Track: Paris").x).toBeGreaterThan(drawn(cities).at("Track: Paris").x)
+    expect(map.at("Bar: Paris").x).toBeGreaterThan(drawn(cities).at("Bar: Paris").x)
     expect(map.problems()).toEqual([])
   })
 
@@ -180,7 +181,7 @@ describe("the ranked list block", () => {
 
   it("draws its default top ten inside a slide's body, at a pitch and bar thickness its card allows", () => {
     const map = drawn({})
-    const pitch = map.at("Item: Paris").y - map.at("Item: London").y
+    const pitch = map.at("Bar: Paris").y - map.at("Bar: London").y
     const bar = map.at("Bar: London").h
     expect(map.text("Value: Copenhagen")).toBe("47")
     expect(pitch / 24).toBeGreaterThanOrEqual(1.59)
@@ -197,7 +198,7 @@ describe("the ranked list block", () => {
     const unit = map.at("Bar: London").w / 412
     expect(map.at("Bar: Paris").w).toBeCloseTo(196 * unit)
     expect(map.at("Bar: Copenhagen").w).toBeCloseTo(47 * unit)
-    expect(right(map.at("Value: London"))).toBeLessThanOrEqual(right(map.at("Track: London")) + 0.01)
+    expect(right(map.at("Value: London"))).toBeLessThanOrEqual(right(map.at("Bars")) + 0.01)
   })
 
   it.each([
