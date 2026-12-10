@@ -6,6 +6,7 @@ It fails on:
 
 - an exponential pattern anywhere in product code;
 - a polynomial pattern, or one `recheck` cannot decide, in code the API reaches and not held under its file in `held`;
+- a `RegExp` call in code the API reaches whose text the reader cannot fold (it folds literals, `String.raw`, module constants and constant arrays joined with a literal), unless held, since nothing else would check it;
 - a held entry that `origin/main`'s `held` does not have, so the list only shrinks.
 
 Each failure names the file, line and pattern, the shape of the text that makes it backtrack (a prefix, the part repeated, a suffix, never a ready attack), and how to rewrite it. When the test says patterns were checked live, run `AIRDESIGN_REGEX_WRITE=1 pnpm test:unit tests/regex-bound.test.ts`: it rewrites the file with the new verdicts and drops held entries that were fixed or removed. A pattern fixed by another pull request leaves a stale held entry, which fails nothing.
