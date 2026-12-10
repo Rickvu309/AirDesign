@@ -15,7 +15,11 @@ export function detachedBlocks(before: doom.Doom, writes: readonly doom.Write[])
     if (doom.propOf(before.nodes.get(write.node), "origin") === undefined) return []
     const inside = new Set(doom.descendantsOf(before, write.node).map(({ id }) => id))
     const cause = writes.find(
-      (each) => inside.has(each.node) && each.prop !== "type" && !doom.keptByHand(each.prop, false),
+      (each) =>
+        inside.has(each.node) &&
+        each.prop !== "type" &&
+        !(each.prop === "parent" && each.value === null) &&
+        !doom.keptByHand(each.prop, false),
     )
     if (cause === undefined) return []
     return [
