@@ -112,7 +112,7 @@ export const settings = [
   {
     name: "FORWARD_SECRET",
     group: "Address",
-    what: "A secret the front server sends, so the API trusts the visitor country and address it passes on. The address caps sign-in mail per visitor; without the secret, the API counts the address that connects to it, unless that is this machine or Aira's country check is on.",
+    what: "A secret the front server sends, so the API trusts the visitor country and address it passes on. The address caps sign-in mail and agent registrations per visitor; without the secret, the API counts the address that connects to it, unless that is this machine or Aira's country check is on. The self-host image makes one at each start for its own front, which passes on the address that connected; behind your own proxy, set it and have the proxy send it with the visitor's address, or every visitor counts as the proxy.",
     shape: "a long random value",
     example: "the output of openssl rand -hex 32",
     fallback:

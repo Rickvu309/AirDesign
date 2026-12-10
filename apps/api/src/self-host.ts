@@ -54,7 +54,8 @@ const door = {
   apiPaths: new Set(routes.map((route) => route.path)),
   api: {
     port: await listen(running.server, 0, "127.0.0.1"),
-    headers: (req: IncomingMessage) => peerHeaders(machine, req.socket.remoteAddress),
+    headers: (req: IncomingMessage) =>
+      peerHeaders(machine, settings.forwardSecret ?? "", req.socket.remoteAddress, req.headers),
   },
 }
 const front = createServer((req, res) => serveFront(door, req, res))

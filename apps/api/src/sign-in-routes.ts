@@ -53,7 +53,7 @@ async function emailRoute<Visit extends SignInVisit>(json: Json<Visit>, visit: V
   const ask = { email: parsed.email, browser, source: sourceOf(req, options.forwardSecret), first }
   const issued = await issueMail(options.session, ask, options.publicOrigin, options.send)
   const cookies = [signInCookie(browser, options.cookieDomain)]
-  if (issued.kind === "busy") sendJson(res, 429, { ok: false, refusal: "busy" }, cookies)
+  if (issued.kind === "busy") sendJson(res, 429, { ok: false, refusal: "busy", minutes: issued.minutes }, cookies)
   else sendJson(res, 202, emailAnswer(local, first, issued.kind === "sent" ? issued.link : undefined), cookies)
 }
 

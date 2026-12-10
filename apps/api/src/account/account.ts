@@ -5,20 +5,33 @@ import { signInMail } from "./sign-in-mail.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { mailboxOf, overMailLimit, type MailCap, type MailLimit } from "../platform/mail-limit.js"
 
-function signInMailLimit(mailbox: string, source: string | undefined, known: boolean): MailLimit {
-  const everyone: readonly MailCap[] = known ? [] : [{ most: 2000, minutes: 60, over: "busy" }]
-  return {
-    table: "session.sent",
-    time: "issued",
-    keepMinutes: 24 * 60,
-    caps: [
-      ...everyone,
-      { column: "source", value: source, most: 30, minutes: 60, over: "busy" },
-      { column: "mailbox", value: mailbox, most: 5, minutes: 15, over: "quiet" },
-    ],
-  }
+type Asker = { readonly known: boolean; readonly proven: boolean }
+
+function signInMailLimit(mailbox: string, source: string | undefined, browser: string, asker: Asker): MailLimit {
+  const caps: readonly MailCap[] = asker.proven
+    ? [{ column: "mailbox || ' ' || browser", value: `${mailbox} ${browser}`, most: 5, minutes: 15, over: "busy" }]
+    : [
+        ...(asker.known ? [] : [{ most: 2000, minutes: 60, over: "busy" } as const]),
+        { column: "source", value: source, most: 200, minutes: 60, over: "busy" },
+        {
+          column: "mailbox || ' ' || coalesce(source, '')",
+          value: `${mailbox} ${source ?? ""}`,
+          most: 5,
+          minutes: 15,
+          over: "busy",
+        },
+        { column: "mailbox", value: mailbox, most: 40, minutes: 60, over: "busy" },
+      ]
+  return { table: "session.sent", time: "issued", keepMinutes: 24 * 60, caps }
 }
-const knownSql = "select exists (select 1 from session.account where email = $1) as known"
+const askerSql = `
+select exists (select 1 from session.account where email = $1) as known,
+  exists (select 1 from session.account where email = $1 and $2 = any(browsers)) as proven
+`
+const rememberSql = `
+update session.account set browsers = (array[$2] || array_remove(browsers, $2))[1:20]
+where email = $1
+`
 const firstRunKey = "first account"
 const mailLockKey = "sign-in mail"
 
@@ -138,25 +151,28 @@ type MailAsk = {
   readonly first: boolean
 }
 
-export type Issued = { readonly kind: "sent"; readonly link: string } | { readonly kind: "quiet" | "busy" }
+export type Busy = { readonly kind: "busy"; readonly minutes: number }
+export type Issued = { readonly kind: "sent"; readonly link: string } | Busy
 
-async function reserve(db: Sql, ask: MailAsk, code: string, token: string): Promise<string | "quiet" | "busy"> {
+async function reserve(db: Sql, ask: MailAsk, code: string, token: string): Promise<string | Busy> {
   return withLock(db, mailLockKey, async (client) => {
     await client.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [ask.email])
     const mailbox = mailboxOf(ask.email)
-    const { rows } = await client.query<{ known: boolean }>(knownSql, [ask.email])
-    const over = await overMailLimit(client, signInMailLimit(mailbox, ask.source, rows[0]?.known === true))
-    if (over !== undefined) return over
+    const browser = digest(ask.browser)
+    const { rows } = await client.query<Asker>(askerSql, [ask.email, browser])
+    const asker = { known: rows[0]?.known === true, proven: rows[0]?.proven === true }
+    const over = await overMailLimit(client, signInMailLimit(mailbox, ask.source, browser, asker))
+    if (over !== undefined) return { kind: "busy", minutes: over.minutes }
     const stored = await client.query<{ id: string }>(reserveSql, [
       ask.email,
       digest(code),
       digest(token),
       ask.first,
-      digest(ask.browser),
+      browser,
       mailbox,
       ask.source ?? null,
     ])
-    return stored.rows[0]?.id ?? "busy"
+    return stored.rows[0]?.id ?? { kind: "busy", minutes: 1 }
   })
 }
 
@@ -164,7 +180,7 @@ export async function issueMail(db: Sql, ask: MailAsk, publicOrigin: string, sen
   const code = newCode()
   const token = newToken()
   const reserved = await reserve(db, ask, code, token)
-  if (reserved === "quiet" || reserved === "busy") return { kind: reserved }
+  if (typeof reserved !== "string") return reserved
   const { email } = ask
   const link = signLink(publicOrigin, token)
   try {
@@ -185,6 +201,10 @@ export function newBrowser(): string {
 
 type Accepted = { readonly email: string; readonly created: boolean }
 
+async function rememberBrowser(db: Sql, email: string, browser: string | null): Promise<void> {
+  if (browser !== null) await db.query(rememberSql, [email, browser])
+}
+
 function firstRun<T>(db: Sql, firstRunServer: boolean, run: (client: Sql) => Promise<T>): Promise<T> {
   return firstRunServer ? withLock(db, firstRunKey, run) : run(db)
 }
@@ -200,7 +220,9 @@ export async function acceptCode(
     client.query<Accepted>(acceptCodeSql, [email, digest(code), digest(token), signInMinutes, asked]),
   )
   const accepted = result.rows[0]
-  return accepted === undefined ? undefined : { ...accepted, token }
+  if (accepted === undefined) return undefined
+  await rememberBrowser(db, accepted.email, asked)
+  return { ...accepted, token }
 }
 
 export async function acceptLink(
@@ -214,7 +236,10 @@ export async function acceptLink(
     client.query<Accepted>(acceptLinkSql, [digest(link), digest(token), signInMinutes, asked]),
   )
   const accepted = result.rows[0]
-  if (accepted !== undefined) return { ...accepted, token }
+  if (accepted !== undefined) {
+    await rememberBrowser(db, accepted.email, asked)
+    return { ...accepted, token }
+  }
   const other = await db.query<{ elsewhere: boolean }>(elsewhereSql, [digest(link), signInMinutes])
   return other.rows[0]?.elsewhere === true ? "elsewhere" : undefined
 }

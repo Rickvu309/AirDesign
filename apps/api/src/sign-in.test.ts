@@ -458,8 +458,7 @@ describe("sign-in", () => {
     const email = address()
     for (let attempt = 0; attempt < 6; attempt += 1) {
       const response = await ask(base, "POST", "/sign-in/email", { email })
-      expect(response.status).toBe(202)
-      expect(response.json).toEqual({ ok: true })
+      expect(response.json).toEqual(attempt < 5 ? { ok: true } : { ok: false, refusal: "busy", minutes: 15 })
     }
     expect(mails).toHaveLength(5)
     const mailed = mailParts(mails[4]?.text)
@@ -513,10 +512,7 @@ describe("sign-in", () => {
     }
     if (!released) throw new Error("the sends did not wait")
     const done = await Promise.all([left, right])
-    for (const response of done) {
-      expect(response.status).toBe(202)
-      expect(response.json).toEqual({ ok: true })
-    }
+    expect(done.map((response) => response.status).sort()).toEqual([202, 429])
     expect(mails).toHaveLength(5)
     const counted = await session.query<{ total: number }>(
       "select count(*)::int as total from session.sent where email = $1 and issued > now() - interval '15 minutes'",
@@ -531,8 +527,7 @@ describe("sign-in", () => {
       const response = await ask(base, "POST", "/sign-in/email", { email })
       expect(response.status).toBe(202)
     }
-    const blocked = await ask(base, "POST", "/sign-in/email", { email })
-    expect(blocked.status).toBe(202)
+    await ask(base, "POST", "/sign-in/email", { email })
     expect(mails).toHaveLength(5)
     const fifth = mailParts(mails[4]?.text)
     await ageIssued(
@@ -540,7 +535,7 @@ describe("sign-in", () => {
       email,
     )
     const inside = await ask(base, "POST", "/sign-in/email", { email })
-    expect(inside.status).toBe(202)
+    expect(inside.json).toEqual({ ok: false, refusal: "busy", minutes: 1 })
     expect(mails).toHaveLength(5)
     await ageIssued(
       "update session.sent set issued = now() - interval '15 minutes 30 seconds' where email = $1 and issued = (select min(issued) from session.sent where email = $1)",
@@ -964,10 +959,7 @@ describe("sign-in", () => {
         const burst = await Promise.all(
           Array.from({ length: 6 }, () => ask(served.base, "POST", "/sign-in/email", { email })),
         )
-        for (const response of burst) {
-          expect(response.status).toBe(202)
-          expect(response.json).toEqual({ ok: true })
-        }
+        expect(burst.map((response) => response.status).sort()).toEqual([202, 429, 429, 429, 429, 429])
         expect(sent.filter((mail) => mail.to === email)).toHaveLength(5)
         const counted = await wide.query<{ total: number }>(
           "select count(*)::int as total from session.sent where email = $1 and issued > now() - interval '15 minutes'",

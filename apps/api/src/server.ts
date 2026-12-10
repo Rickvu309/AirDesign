@@ -29,6 +29,7 @@ import { airaRouteList } from "./aira/aira-route.js"
 import { creditsRouteList } from "./usage/credits-route.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
 import { readRegistration, registerClient } from "./oauth/clients.js"
+import { sourceOf } from "./account/sign-in-source.js"
 import { ClientDocuments } from "./oauth/cimd.js"
 import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
@@ -273,7 +274,7 @@ async function registerRoute(visit: Visit): Promise<void> {
     sendJson(visit.res, 400, { error: parsed.refusal })
     return
   }
-  const answer = await registerClient(visit.options.session, parsed)
+  const answer = await registerClient(visit.options.session, parsed, sourceOf(visit.req, visit.options.forwardSecret))
   sendJson(visit.res, answer.status, answer.body)
 }
 

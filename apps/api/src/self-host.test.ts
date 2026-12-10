@@ -115,7 +115,7 @@ describe("who gets the sign-in link inside the container", () => {
   const machine = machineAddresses(routeTable)
   const asked = (peer: string) =>
     localAsk({ showSignInLink: true, publicOrigin: "http://localhost:3000" }, {
-      headers: { host: "localhost:3000", ...peerHeaders(machine, peer) },
+      headers: { host: "localhost:3000", ...peerHeaders(machine, "front-secret", peer) },
     } as IncomingMessage)
 
   it("reads this machine as loopback and the gateway Docker's published port comes through", () => {

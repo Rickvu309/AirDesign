@@ -2,13 +2,12 @@ import { createServer, type IncomingMessage, type Server } from "node:http"
 import type { AddressInfo } from "node:net"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { readPendingEmail, readPendingNext, rememberNextFromSearch, rememberPendingNext } from "./pending-sign-in-email"
-import {
-  askForSignInEmail,
-  requestSignInEmail,
-  startEmailSignIn,
-  submitPendingCode,
-  submitSignInCode,
-} from "./sign-in-requests"
+import { askForSignInEmail, startEmailSignIn, submitPendingCode, submitSignInCode } from "./sign-in-requests"
+
+async function requestSignInEmail(apiBase: string, email: string): Promise<string | null> {
+  const asked = await askForSignInEmail(apiBase, email)
+  return "path" in asked ? asked.path : null
+}
 
 type Received = { method: string | undefined; path: string | undefined; body: unknown }
 
@@ -73,9 +72,12 @@ describe("requestSignInEmail", () => {
     },
   )
 
-  it("says the sign-in mail is busy when the API caps it", async () => {
+  it("says the sign-in mail is busy when the API caps it, with the minutes to wait when the API gives them", async () => {
     const api = await startApi(429, { ok: false, refusal: "busy" })
     expect(await askForSignInEmail(api.base, "ada@example.com")).toEqual({ failure: "busy" })
+    await new Promise<void>((resolve) => (server ? server.close(() => resolve()) : resolve()))
+    const timed = await startApi(429, { ok: false, refusal: "busy", minutes: 12 })
+    expect(await askForSignInEmail(timed.base, "ada@example.com")).toEqual({ failure: "busy", minutes: 12 })
   })
 
   it.each([400, 500])("stays on the page on %i", async (status) => {

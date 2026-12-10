@@ -96,8 +96,10 @@ export class ClientDocuments {
     this.net = net
   }
 
-  async client(db: Sql, id: string, now: number): Promise<Client | undefined> {
+  async client(db: Sql, id: string, now: number, admit: () => Promise<boolean>): Promise<Client | undefined | "limit"> {
     if (!id.startsWith("https://") || (this.freshUntil.get(id) ?? 0) > now) return readClient(db, id)
+    if (clientAddress(id) === null) return undefined
+    if (!(await admit())) return "limit"
     const fetchedDocument = await fetchClientDocument(id, this.net)
     if (!fetchedDocument.ok) return undefined
     const client = { id, name: fetchedDocument.name, redirectUris: fetchedDocument.redirectUris }

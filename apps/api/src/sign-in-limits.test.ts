@@ -91,12 +91,19 @@ describe("sign-in bound to the asking browser, with capped guesses and mail", ()
 
   const wrongFor = (code: string) => (code === "000000" ? "111111" : "000000")
 
-  it("sets a short sign-in cookie that only the sign-in routes read", async () => {
+  it("sets a lasting sign-in cookie that only the sign-in routes read", async () => {
     const asked = await askFor(browser(), address())
     expect(asked.status).toBe(202)
     const set = asked.headers["set-cookie"]?.[0] ?? ""
     expect(set).toMatch(/^airdesign\.sign-in=[A-Za-z0-9_-]{43};/)
-    for (const part of ["HttpOnly", "Secure", "SameSite=Lax", "Path=/sign-in", "Max-Age=3600", "Domain=app.example"])
+    for (const part of [
+      "HttpOnly",
+      "Secure",
+      "SameSite=Lax",
+      "Path=/sign-in",
+      "Max-Age=34560000",
+      "Domain=app.example",
+    ])
       expect(set).toContain(part)
   })
 
@@ -172,8 +179,69 @@ describe("sign-in bound to the asking browser, with capped guesses and mail", ()
       `annlee${tag}+2@gmail.com`,
       `ann.lee${tag}+3@gmail.com`,
     ]
-    for (const email of forms) expect((await askFor(browser(), email)).status).toBe(202)
+    for (const email of forms.slice(0, 5)) expect((await askFor(browser(), email)).status).toBe(202)
+    const refused = await askFor(browser(), forms[5] ?? "")
+    expect(refused.status).toBe(429)
+    expect(refused.json).toEqual({ ok: false, refusal: "busy", minutes: 15 })
     expect(mails).toHaveLength(5)
+  })
+
+  async function signedInBrowser(email: string, extra?: Record<string, string>): Promise<Browser> {
+    const person = browser()
+    await askFor(person, email, proxied, extra)
+    expect((await person.ask(proxied, "POST", "/sign-in/code", { email, code: mailTo(email).code })).status).toBe(200)
+    return person
+  }
+
+  async function strangersFill(mailbox: string, email: string): Promise<void> {
+    await sql(
+      `insert into session.sent (email, code, token, issued, mailbox, browser, source)
+       select $1, 'c', 't' || n || $2, now(), $2, 'stranger' || n, case when n <= 5 then null else '198.51.100.' || n end
+       from generate_series(1, 40) n`,
+      [email, mailbox],
+    )
+  }
+
+  it("never lets strangers' asks for an address stop the person's own browser that signed in there before", async () => {
+    const tag = randomBytes(4).toString("hex")
+    const email = `ann.lee${tag}@gmail.com`
+    const person = await signedInBrowser(email)
+    await strangersFill(`annlee${tag}@gmail.com`, email)
+    expect((await askFor(browser(), `annlee${tag}+x@gmail.com`)).status).toBe(429)
+    mails.length = 0
+    const own = await askFor(person, email)
+    expect(own.status).toBe(202)
+    expect(mails.map((mail) => mail.to)).toEqual([email])
+    expect((await person.ask(proxied, "GET", opened(mailTo(email).link))).headers.location).toBe("/")
+  })
+
+  it("gives the person's own browser five mails in fifteen minutes of its own, then says when to try again", async () => {
+    const email = address()
+    const person = await signedInBrowser(email)
+    for (let count = 0; count < 4; count += 1) expect((await askFor(person, email)).status).toBe(202)
+    const capped = await askFor(person, email)
+    expect(capped.status).toBe(429)
+    expect(capped.json).toEqual({ ok: false, refusal: "busy", minutes: 15 })
+    expect((await askFor(browser(), email, proxied, from("203.0.113.40"))).status).toBe(202)
+  })
+
+  it("counts a stranger's asks for an address per visitor, so a new device elsewhere still gets its mail", async () => {
+    const email = address()
+    for (let count = 0; count < 5; count += 1)
+      expect((await askFor(browser(), email, proxied, from("198.51.100.20"))).status).toBe(202)
+    expect((await askFor(browser(), email, proxied, from("198.51.100.20"))).status).toBe(429)
+    mails.length = 0
+    expect((await askFor(browser(), email, proxied, from("203.0.113.30"))).status).toBe(202)
+    expect(mails.map((mail) => mail.to)).toEqual([email])
+  })
+
+  it("caps mail to one mailbox from every visitor together at forty an hour, and says so", async () => {
+    const email = address()
+    await strangersFill(email, email)
+    const capped = await askFor(browser(), email, proxied, from("203.0.113.31"))
+    expect(capped.status).toBe(429)
+    expect(capped.json).toMatchObject({ ok: false, refusal: "busy", minutes: 60 })
+    expect(mails).toHaveLength(0)
   })
 
   it("refuses to start a sign-in from another site's page or a form post, and sends no mail", async () => {
@@ -210,15 +278,19 @@ describe("sign-in bound to the asking browser, with capped guesses and mail", ()
     ])
   })
 
-  it("caps mail from one source the proxy vouches for, an IPv6 network as one source", async () => {
-    for (let count = 0; count < 30; count += 1)
-      expect((await askFor(browser(), address(), proxied, from("2001:db8:5:7::1"))).status).toBe(202)
+  it("caps mail from one source the proxy vouches for at 200 an hour, an IPv6 network as one source", async () => {
+    await sql(
+      `insert into session.sent (email, code, token, issued, mailbox, source)
+       select 'office' || n || '@example.com', 'c', 'o' || n, now(), 'office' || n || '@example.com', '2001:db8:5:7::/64'
+       from generate_series(1, 199) n`,
+    )
+    expect((await askFor(browser(), address(), proxied, from("2001:db8:5:7::1"))).status).toBe(202)
     const capped = await askFor(browser(), address(), proxied, from("2001:db8:5:7:ffff::9"))
     expect(capped.status).toBe(429)
-    expect(capped.json).toEqual({ ok: false, refusal: "busy" })
+    expect(capped.json).toEqual({ ok: false, refusal: "busy", minutes: 60 })
     expect((await askFor(browser(), address(), proxied, from("2001:db8:5:8::1"))).status).toBe(202)
     expect((await askFor(browser(), address(), proxied, from("203.0.113.7"))).status).toBe(202)
-    expect(mails).toHaveLength(32)
+    expect(mails).toHaveLength(3)
   })
 
   it("takes a visitor address only from the proxy that holds the secret, and no loopback peer as a source", async () => {

@@ -233,6 +233,19 @@ describe("a client named by its metadata document", () => {
     expect(await works(pairOf(await rotate(clientId, pair.refresh)).access)).toBe(true)
   })
 
+  it("fetches at most twenty new client documents an hour for one account, and never refuses another account", async () => {
+    const cookie = await sign()
+    for (let count = 0; count < 20; count += 1) expect((await describeFor(cookie, documentAt())).status).toBe(200)
+    const id = documentAt()
+    const refused = await describeFor(cookie, id)
+    expect(refused.status).toBe(429)
+    expect(refused.json).toEqual({ ok: false, refusal: "limit" })
+    expect(asks(id)).toBe(0)
+    expect((await describeFor(await sign(), id)).status).toBe(200)
+    clock += 3_600_000
+    expect((await describeFor(cookie, documentAt())).status).toBe(200)
+  })
+
   it("never fetches a document at the token endpoint", async () => {
     const clientId = documentAt()
     const reply = await exchange(clientId, "code", verifierPair().verifier)

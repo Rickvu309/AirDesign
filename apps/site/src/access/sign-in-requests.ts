@@ -20,6 +20,14 @@ async function postJson(apiBase: string, path: string, body: object): Promise<Re
 
 export type EmailFailure = "refused" | "busy" | "failed"
 
+function waitMinutes(body: unknown): number | undefined {
+  if (typeof body !== "object" || body === null || !("minutes" in body)) return undefined
+  const { minutes } = body
+  return typeof minutes === "number" && Number.isInteger(minutes) && minutes > 0 && minutes <= 1440
+    ? minutes
+    : undefined
+}
+
 function shownLink(body: unknown): string | undefined {
   if (typeof body !== "object" || body === null || !("link" in body) || typeof body.link !== "string") return undefined
   try {
@@ -39,16 +47,13 @@ function answerPath(body: unknown): string {
 export async function askForSignInEmail(
   apiBase: string,
   email: string,
-): Promise<{ readonly path: string } | { readonly failure: EmailFailure }> {
+): Promise<{ readonly path: string } | { readonly failure: EmailFailure; readonly minutes?: number }> {
   const response = await postJson(apiBase, signInRoutes.email.path, { email })
   if (response?.status === 202) return { path: answerPath(await response.json().catch(() => null)) }
   if (response?.status === 400) return { failure: "refused" }
-  return { failure: response?.status === 429 ? "busy" : "failed" }
-}
-
-export async function requestSignInEmail(apiBase: string, email: string): Promise<string | null> {
-  const asked = await askForSignInEmail(apiBase, email)
-  return "path" in asked ? asked.path : null
+  if (response?.status !== 429) return { failure: "failed" }
+  const minutes = waitMinutes(await response.json().catch(() => null))
+  return minutes === undefined ? { failure: "busy" } : { failure: "busy", minutes }
 }
 
 export async function submitSignInCode(
@@ -68,7 +73,7 @@ export async function startEmailSignIn(
   apiBase: string,
   email: string,
   go: (path: string) => void,
-  onFail: (failure: EmailFailure) => void = () => undefined,
+  onFail: (failure: EmailFailure, minutes?: number) => void = () => undefined,
 ): Promise<void> {
   if (emailInFlight) {
     return
@@ -86,7 +91,7 @@ export async function startEmailSignIn(
       go(asked.path)
       return
     }
-    onFail(asked.failure)
+    onFail(asked.failure, asked.minutes)
   } finally {
     emailInFlight = false
   }

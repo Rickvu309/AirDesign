@@ -27,7 +27,7 @@ import { signInCopy } from "../sign-in-copy";
 
 <script>
   import { readPendingEmail, rememberNextFromSearch } from "../pending-sign-in-email";
-  import { signInCopy } from "../sign-in-copy";
+  import { emailBusyFor, signInCopy } from "../sign-in-copy";
   import { clearSignInFailure, showSignInFailure } from "../sign-in-failure";
   import { startEmailSignIn } from "../sign-in-requests";
 
@@ -55,11 +55,11 @@ import { signInCopy } from "../sign-in-copy";
     button.disabled = true;
     button.dataset.pending = "";
     label.textContent = signInCopy.sendingEmail;
-    await startEmailSignIn("", email, (path) => location.assign(path), (why) => {
+    await startEmailSignIn("", email, (path) => location.assign(path), (why, minutes) => {
       button.disabled = false;
       delete button.dataset.pending;
       label.textContent = "Continue with email";
-      const copy = { refused: signInCopy.emailRefused, busy: signInCopy.emailBusy, failed: signInCopy.emailFailed };
+      const copy = { refused: signInCopy.emailRefused, busy: emailBusyFor(minutes), failed: signInCopy.emailFailed };
       showSignInFailure(failure, emailInput, copy[why]);
     });
   });

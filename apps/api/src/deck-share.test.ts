@@ -156,8 +156,8 @@ describe("a deck shared by email", () => {
     const busy = await stack.person("busy")
     const deck = await stack.deckOf(busy)
     await stack.admin.query(
-      `insert into deck.invite_mail (owner, target, email, sent_at)
-      select $1, 'elsewhere', 'filler' || n || '@example.com', now() from generate_series(1, 50) n`,
+      `insert into deck.invite_mail (owner, target, email, sent_at, sender)
+      select $1, 'elsewhere', 'filler' || n || '@example.com', now(), $1 from generate_series(1, 50) n`,
       [busy.email],
     )
     const invitee = stack.emailOf("late")
@@ -190,8 +190,8 @@ describe("a deck shared by email", () => {
     const busy = await stack.person("racer")
     const deck = await stack.deckOf(busy)
     await stack.admin.query(
-      `insert into deck.invite_mail (owner, target, email, sent_at)
-      select $1, 'elsewhere', 'filler' || n || '@example.com', now() from generate_series(1, 40) n`,
+      `insert into deck.invite_mail (owner, target, email, sent_at, sender)
+      select $1, 'elsewhere', 'filler' || n || '@example.com', now(), $1 from generate_series(1, 40) n`,
       [busy.email],
     )
     const answers = await Promise.all(
