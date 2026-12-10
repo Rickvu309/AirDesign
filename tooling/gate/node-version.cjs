@@ -24,7 +24,7 @@ const pinFaults = ({ nodeVersion, dockerfile, engines }) => {
   const pinned = nodeVersion.trim().replace(/^v/, "")
   if (!/^\d+\.\d+\.\d+$/.test(pinned))
     return [
-      `.node-version says ${pinned}, so ci and the hosting platform take the newest release of it. Pin an exact version such as 24.22.3.`,
+      `.node-version says ${pinned}, so ci and the deploy job take the newest release of it. Pin an exact version such as 24.22.3.`,
     ]
   const images = [...dockerfile.matchAll(/^FROM node:([^\s-]+)/gm)].map((match) => match[1])
   return [
