@@ -1,7 +1,7 @@
 {
   "block": "next-steps",
   "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
-  "checklist": "sha256:071c732a8445c123e5105e6831f59aaa2d7f87d9feaf097355f533186862f8db",
+  "checklist": "sha256:d47fd48990d2abc6654c24a75c2196c1ba6b8488a1851c39a2ce060d5fb594f8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -14,75 +14,75 @@
     "house": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "All five steps open with an imperative verb in the same form: Sign, Size, Price, Bring, Appoint."
+        "evidence": "All five steps open with an imperative verb plus object: Sign, Size, Price, Bring, Appoint."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps are shown, within the 3 to 7 range."
+        "evidence": "Exactly five numbered steps (1-5), matching the title 'Five steps set up the Benelux launch by March'."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Steps 1-4 show owners Jonas, Ana, Lea, Ana with dates 15 Jan to 26 Feb 2027; step 5 (Appoint the Benelux country manager) leaves the owner slot empty with no 'TBD' placeholder, date 12 Mar 2027."
+        "evidence": "Steps 1-4 show owners Jonas, Ana, Lea, Ana with dates; step 5 'Appoint the Benelux country manager' leaves the owner slot empty beside 12 Mar 2027, with no placeholder text."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "Steps are concrete start-up actions (sign staffing agencies, size demand, price store leases, take plan to board, appoint manager), not restated recommendations."
+        "evidence": "Steps are concrete starting actions dated Jan-Mar 2027 (sign staffing agencies, size demand, price ten store leases), not restated recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Only step 2 has sub-points: a single grey bullet 'Use the Nordic pilot's basket data', with no deeper nesting."
+        "evidence": "Only step 2 has a sub-point, a single grey bullet 'Use the Nordic pilot's basket data', with no deeper nesting."
       },
       "next-steps-groups": {
         "answer": "n/a",
-        "evidence": "No steps owned by different organisations: every owner is an individual first name (Jonas, Ana, Lea) in one ungrouped numbered list."
+        "evidence": "No steps owned by different organisations: every owner is an individual first name (Jonas, Ana, Lea) in one ungrouped list."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Owner name and date labels sit on the same baseline as each step's text, so each label clearly belongs to its row's step."
+        "evidence": "Owner name and date labels sit on the same baseline as their step in a right-hand column, e.g. 'Lea 12 Feb 2027' level with 'Price the first ten store leases'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels are plain first names and dates like '29 Jan 2027'; the title's 'Benelux launch' matches the 'Benelux' wording used in steps 1 and 5."
+        "evidence": "Labels are plain first names and spelled-out dates like '29 Jan 2027'; no codes or jargon differ from the step text."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a numbered text list with owner and date columns on the right."
+        "evidence": "No horizontal bars: the exhibit is a numbered text list with owner and date columns at right."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Owner names are near-black on white and dates are a mid-dark slate grey on white, both clearly readable at body size."
+        "evidence": "Owner names are near-black and dates mid-dark grey on a plain white background, both clearly readable at large size."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Each item is verb + object (+ qualifier), e.g. 'Price the first ten store leases', 'Bring the launch plan to the board'."
+        "evidence": "Each step follows verb + object form, e.g. 'Price the first ten store leases', 'Bring the launch plan to the board'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Steps run in date order from 15 Jan to 12 Mar 2027 and are numbered 1-5 in dark navy filled circles."
+        "evidence": "Steps are in date order 15 Jan to 12 Mar 2027 and numbered 1-5 in navy filled circles."
       },
       "list-item-unordered": {
         "answer": "n/a",
-        "evidence": "The list is not unordered: its steps are sequenced by date and carry numbers 1 to 5 rather than bullets."
+        "evidence": "Not unordered: the steps are a dated sequence marked with numbers 1-5 rather than bullets."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The bold heading 'Five steps set up the Benelux launch by March' introduces the list."
+        "evidence": "Bold heading 'Five steps set up the Benelux launch by March' introduces the list."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The one bullet item, 'Use the Nordic pilot's basket data', ends with no semicolon, comma or conjunction; the numbered steps also end bare."
+        "evidence": "The single grey bullet under step 2 reads 'Use the Nordic pilot's basket data' and ends cleanly on the word 'data'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: each step is led by a plain number (1-5) in an identical dark circle."
+        "evidence": "No icons on list items: each step is led by an identical navy circle holding its number 1-5."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Step text is dark navy on white; the sub-bullet is a darker slate grey on white, still well above body-text contrast needs."
+        "evidence": "Step text is dark navy on white; the grey sub-bullet 'Use the Nordic pilot's basket data' is mid-grey on white and still strongly legible."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heading is large bold dark navy on a plain white background, very high contrast."
+        "evidence": "Header 'Five steps set up the Benelux launch by March' is bold dark navy on white, very high contrast."
       }
     }
   },
@@ -279,6 +279,90 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold near-black heading sits on a white background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
+      "checklist": "sha256:071c732a8445c123e5105e6831f59aaa2d7f87d9feaf097355f533186862f8db",
+      "images": {
+        "house": "sha256:5fb0eaf276095b16614f21812243967f3af15ca2dd53852fc55736b3de02bf88"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "next-steps-verb-first": {
+            "answer": "yes",
+            "evidence": "All five steps open with an imperative verb in the same form: Sign, Size, Price, Bring, Appoint."
+          },
+          "next-steps-count": {
+            "answer": "yes",
+            "evidence": "Five numbered steps are shown, within the 3 to 7 range."
+          },
+          "next-steps-who-when": {
+            "answer": "yes",
+            "evidence": "Steps 1-4 show owners Jonas, Ana, Lea, Ana with dates 15 Jan to 26 Feb 2027; step 5 (Appoint the Benelux country manager) leaves the owner slot empty with no 'TBD' placeholder, date 12 Mar 2027."
+          },
+          "next-steps-immediate": {
+            "answer": "yes",
+            "evidence": "Steps are concrete start-up actions (sign staffing agencies, size demand, price store leases, take plan to board, appoint manager), not restated recommendations."
+          },
+          "next-steps-one-level": {
+            "answer": "yes",
+            "evidence": "Only step 2 has sub-points: a single grey bullet 'Use the Nordic pilot's basket data', with no deeper nesting."
+          },
+          "next-steps-groups": {
+            "answer": "n/a",
+            "evidence": "No steps owned by different organisations: every owner is an individual first name (Jonas, Ana, Lea) in one ungrouped numbered list."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Owner name and date labels sit on the same baseline as each step's text, so each label clearly belongs to its row's step."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels are plain first names and dates like '29 Jan 2027'; the title's 'Benelux launch' matches the 'Benelux' wording used in steps 1 and 5."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a numbered text list with owner and date columns on the right."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Owner names are near-black on white and dates are a mid-dark slate grey on white, both clearly readable at body size."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Each item is verb + object (+ qualifier), e.g. 'Price the first ten store leases', 'Bring the launch plan to the board'."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Steps run in date order from 15 Jan to 12 Mar 2027 and are numbered 1-5 in dark navy filled circles."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is not unordered: its steps are sequenced by date and carry numbers 1 to 5 rather than bullets."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The bold heading 'Five steps set up the Benelux launch by March' introduces the list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The one bullet item, 'Use the Nordic pilot's basket data', ends with no semicolon, comma or conjunction; the numbered steps also end bare."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: each step is led by a plain number (1-5) in an identical dark circle."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Step text is dark navy on white; the sub-bullet is a darker slate grey on white, still well above body-text contrast needs."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heading is large bold dark navy on a plain white background, very high contrast."
           }
         }
       }

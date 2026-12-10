@@ -1,7 +1,7 @@
 {
   "block": "next-steps",
   "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
-  "checklist": "sha256:071c732a8445c123e5105e6831f59aaa2d7f87d9feaf097355f533186862f8db",
+  "checklist": "sha256:d47fd48990d2abc6654c24a75c2196c1ba6b8488a1851c39a2ce060d5fb594f8",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
@@ -12,35 +12,104 @@
   },
   "answers": {
     "house": {
+      "next-steps-verb-first": {
+        "answer": "yes",
+        "evidence": "Steps 1-5 all open with the same bare imperative form: Sign the two Benelux staffing agencies, Size demand by city and income band, Price the first ten store leases, Bring the launch plan to the board, Appoint the Benelux country manager."
+      },
+      "next-steps-count": {
+        "answer": "yes",
+        "evidence": "Exactly five numbered steps in filled dark circles (1-5) sit under the heading 'Five steps set up the Benelux launch by March', inside the 3-7 range."
+      },
+      "next-steps-who-when": {
+        "answer": "yes",
+        "evidence": "Steps 1-4 carry owners Jonas, Ana, Lea and Ana with dates 15 Jan, 29 Jan, 12 Feb and 26 Feb 2027; step 5 leaves the owner slot blank beside 12 Mar 2027, and no 'to be agreed' stand-in appears."
+      },
+      "next-steps-immediate": {
+        "answer": "yes",
+        "evidence": "The entries are starting actions such as signing the two staffing agencies, sizing demand by city and income band, pricing the first ten store leases and appointing the country manager, not restated deck recommendations."
+      },
+      "next-steps-one-level": {
+        "answer": "yes",
+        "evidence": "Only step 2 has a sub-point, a single bullet 'Use the Nordic pilot's basket data'; no step nests a second level beneath a first."
+      },
+      "next-steps-groups": {
+        "answer": "n/a",
+        "evidence": "No steps owned by different organisations: the five steps are attributed to individuals Jonas, Ana and Lea beside their dates, with no client or project-team group labels."
+      },
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: the slide shows five numbered action steps with owner names and dates, with no chart label pointing at a target."
+        "evidence": "No exhibit with labels: the slide is a text list of five numbered steps with owner names and dates on white, with no chart labels whose target needs identifying."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels exist; the slide contains step text, owner names and dates only, so there is no label term to match against exhibit wording."
+        "evidence": "No exhibit with labels: the only text is the heading, five step sentences, the sub-bullet and the owner/date entries, so there is no labelled chart term to match to exhibit wording."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars or category labels: the content is five numbered step lines with names and dates, with no bar chart whose label boxes could share a right edge."
       },
       "label-contrast": {
         "answer": "n/a",
-        "evidence": "There are no exhibit labels to check; the visible text is step, owner and date text on white, not labelled chart elements."
+        "evidence": "No exhibit with labels: the visible elements are a heading, step text, a sub-bullet and owner/date entries on white, so there are no exhibit labels to check; that text is dark navy or grey."
+      },
+      "list-item-parallel": {
+        "answer": "yes",
+        "evidence": "All five same-level steps follow imperative verb plus object: Sign the two Benelux staffing agencies, Size demand by city and income band, Price the first ten store leases, Bring the launch plan to the board, Appoint the Benelux country manager."
+      },
+      "list-item-numbering": {
+        "answer": "yes",
+        "evidence": "The steps are sequential and numbered 1 through 5 in dark filled circles, making the order of the five actions explicit."
+      },
+      "list-item-unordered": {
+        "answer": "n/a",
+        "evidence": "No unordered entries: all five steps are sequenced 1-5 in numbered circles, and the sole bullet is a sub-point under step 2 rather than an unordered main list."
+      },
+      "list-item-lead-in": {
+        "answer": "yes",
+        "evidence": "The bold heading 'Five steps set up the Benelux launch by March' introduces the numbered steps listed beneath it."
+      },
+      "list-item-terminators": {
+        "answer": "yes",
+        "evidence": "The single bullet item, 'Use the Nordic pilot's basket data' under step 2, ends without a trailing semicolon, comma or conjunction."
+      },
+      "list-item-icon-consistency": {
+        "answer": "n/a",
+        "evidence": "No icons on list items: the five steps are led by numbered circles 1-5 and the sub-point by a plain dot, with no pictorial icons whose change could convey meaning."
+      },
+      "list-item-contrast": {
+        "answer": "yes",
+        "evidence": "The near-black navy step text, the grey owner and date entries (Jonas, 15 Jan 2027 and similar) and the grey sub-bullet all read clearly against the plain white background."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold near-black heading 'Five steps set up the Benelux launch by March' sits directly on the white slide with strong, easily legible contrast."
       }
     }
   },
-  "decisions": {
-    "label-identifies-target": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
-      "reason": "Opus and Sonnet split yes against n/a on a label rule for text this change only rewrapped or removed"
-    },
-    "label-plain-terms": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
-      "reason": "Opus and Sonnet split yes against n/a on a label rule for text this change only rewrapped or removed"
-    },
-    "label-contrast": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
-      "reason": "Opus and Sonnet split yes against n/a on a label rule for text this change only rewrapped or removed"
+  "history": [
+    {
+      "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
+      "checklist": "sha256:071c732a8445c123e5105e6831f59aaa2d7f87d9feaf097355f533186862f8db",
+      "images": {
+        "house": "sha256:5fb0eaf276095b16614f21812243967f3af15ca2dd53852fc55736b3de02bf88"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the slide shows five numbered action steps with owner names and dates, with no chart label pointing at a target."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels exist; the slide contains step text, owner names and dates only, so there is no label term to match against exhibit wording."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "There are no exhibit labels to check; the visible text is step, owner and date text on white, not labelled chart elements."
+          }
+        }
+      }
     }
-  }
+  ]
 }
