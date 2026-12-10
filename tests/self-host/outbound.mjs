@@ -42,6 +42,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const text = execFileSync("tcpdump", ["-nn", "-r", capture], {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "ignore"],
+    maxBuffer: 512 * 1024 * 1024,
   })
   const resolved = allowedHosts.flatMap((host) =>
     execFileSync("getent", ["ahosts", host], { encoding: "utf8" })
