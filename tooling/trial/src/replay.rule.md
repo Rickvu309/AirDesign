@@ -1,4 +1,5 @@
 # Replay first, pay second: a change to a guide, a finding, a block or a tool answer runs `pnpm trial replay` before any paid `pnpm trial run`
 
 Replay for nothing whenever the question is what the same calls now do: refusals, answer words and tokens, findings and drawings, in minutes with no model and no connection past loopback (`tooling/trial/src/replay-compare.test.ts`, `replay-record.test.ts`, `replay-worker.test.ts`).
+Measure a pull request with `--pr <number>`, which takes the commit before its first commit as the base, since a landed commit's parent is the pull request's own previous commit; a `--base` inside the head's own pull request is refused, and the verdict is "same" only when every transcript replayed to its end on both sides, otherwise it says how many were not compared (`tooling/trial/src/replay.test.ts`).
 Pay for a trial run only when the replay says "cannot be replayed past call N: needs a paid run", or when the question is what a model would now choose, which no replay can answer; a paid pair judge counts a pair only when both display orders agree (`judge.rule.md`).

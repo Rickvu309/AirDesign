@@ -21,7 +21,7 @@ import {
   type Ask,
 } from "./judge.ts"
 import { askWith } from "./judge-ask.ts"
-import { commitOf, mergeBase, runReplay, type Side } from "./replay.ts"
+import { commitOf, gitHistory, runReplay, sidesOf } from "./replay.ts"
 import { physical, runners } from "./runner.ts"
 import { removeLeftFolders } from "./scratch.ts"
 import { tally, type Tally } from "./tally.ts"
@@ -84,7 +84,12 @@ options:
   --cap <usd>          judge: the most it may spend on judges, its ledger included; it stops before a call would pass it
   --refs <dir>         judge: a folder of reference pictures named <brief>.png, kept outside the repository
   --dry, --dry-run     judge: write the pairs and print the planned calls and cost, asking no model
-  --base <ref>         replay: the commit to compare against (default: where HEAD left origin/main)
+  --pr <number>        replay: measure a pull request: its merge commit (or open head) against the commit
+                       before its first commit, which GitHub names; landed commits are rebased, so a merge
+                       commit's parent is the pull request's own previous commit and never its base
+  --base <ref>         replay: the commit to compare against (default: before the pull request --head came
+                       from when it is on main, else where the head left origin/main); a base inside the
+                       head's own pull request is refused
   --head <ref>         replay: the commit to measure (default: this work tree, uncommitted changes included)
   --jobs <n>           replay: transcripts replayed at once on each side (default 4)
   --json               machine-readable output
@@ -109,6 +114,7 @@ const parse = (args: readonly string[]) =>
       briefs: { type: "string" },
       base: { type: "string" },
       head: { type: "string" },
+      pr: { type: "string" },
       jobs: { type: "string", default: "4" },
       decides: { type: "string" },
       json: { type: "boolean", default: false },
@@ -338,19 +344,15 @@ const defaultLock = async (job: string) => {
 
 const replay = async (target: string | undefined, values: Values, io: Io, cwd: string, options: CliOptions) => {
   const repo = execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd, encoding: "utf8" }).trim()
-  const sideOf = (ref: string): Side => {
-    const commit = commitOf(repo, ref)
-    return { label: commit.startsWith(ref) ? commit.slice(0, 12) : `${ref} ${commit.slice(0, 12)}`, commit }
-  }
-  const head: Side =
-    values.head === undefined
-      ? { label: `this work tree on ${commitOf(repo, "HEAD").slice(0, 12)}` }
-      : sideOf(values.head)
-  const forkPoint = (): Side => {
-    const fork = mergeBase(repo, "origin/main")
-    return { label: `origin/main fork point ${fork.slice(0, 12)}`, commit: fork }
-  }
-  const base = values.base === undefined ? forkPoint() : sideOf(values.base)
+  const { base, head } = sidesOf(
+    {
+      ...(values.pr === undefined ? {} : { pr: count(values.pr, "--pr", 1) }),
+      ...(values.base === undefined ? {} : { base: values.base }),
+      ...(values.head === undefined ? {} : { head: values.head }),
+    },
+    gitHistory(repo),
+    commitOf(repo, "HEAD"),
+  )
   const report = await runReplay({
     source: path.resolve(cwd, target ?? sampleFolder),
     out: path.resolve(cwd, values.out ?? path.join(os.homedir(), "trials", `replay-${path.basename(repo)}`)),

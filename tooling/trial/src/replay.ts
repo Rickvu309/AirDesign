@@ -2,7 +2,7 @@ import { createCanvas, loadImage, type Image } from "@napi-rs/canvas"
 import { execFileSync, spawn } from "node:child_process"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
-import { compareOne, reportOf, type Compared, type ReplayReport } from "./replay-compare.ts"
+import { compareOne, notComparedFile, reportOf, type Compared, type ReplayReport } from "./replay-compare.ts"
 import { readRecorded, type Recorded } from "./replay-record.ts"
 import { replayedFile, type Replayed } from "./replay-worker.ts"
 import { removeTree } from "./scratch.ts"
@@ -32,7 +32,107 @@ export const commitOf = (repo: string, ref: string): string => {
   }
 }
 
-export const mergeBase = (repo: string, ref: string): string => git(repo, ["merge-base", ref, "HEAD"])
+export type History = {
+  readonly commitOf: (ref: string) => string
+  readonly onMain: (commit: string) => boolean
+  readonly parent: (commit: string) => string
+  readonly forkPoint: (commit: string) => string
+  readonly pullsOf: (commit: string) => readonly number[]
+  readonly pull: (pr: number) => { readonly merged?: string; readonly head: string }
+}
+
+export type Asked = { readonly pr?: number; readonly base?: string; readonly head?: string }
+
+const short = (commit: string) => commit.slice(0, 12)
+
+const beforePull = (history: History, pr: number, from: string): string => {
+  let at = from
+  for (let step = 0; step < 500; step++) {
+    if (!history.pullsOf(at).includes(pr)) return at
+    at = history.parent(at)
+  }
+  throw new SetupError(`could not find where pull request ${pr} starts on main; give --base yourself`)
+}
+
+const pullsOn = (history: History, commit: string): readonly number[] =>
+  history.onMain(commit) ? history.pullsOf(commit) : []
+
+export const sidesOf = (asked: Asked, history: History, tree: string): { readonly base: Side; readonly head: Side } => {
+  if (asked.pr !== undefined) {
+    if (asked.base !== undefined || asked.head !== undefined)
+      throw new SetupError("--pr picks both sides itself; leave out --base and --head")
+    const pull = history.pull(asked.pr)
+    if (pull.merged !== undefined) {
+      const merged = history.commitOf(pull.merged)
+      const before = beforePull(history, asked.pr, merged)
+      return {
+        base: { label: `before pull request ${asked.pr} ${short(before)}`, commit: before },
+        head: { label: `pull request ${asked.pr} merged ${short(merged)}`, commit: merged },
+      }
+    }
+    const head = history.commitOf(pull.head)
+    const fork = history.forkPoint(head)
+    return {
+      base: { label: `origin/main fork point ${short(fork)}`, commit: fork },
+      head: { label: `pull request ${asked.pr} head ${short(head)}`, commit: head },
+    }
+  }
+  const sideOf = (ref: string): Side => {
+    const commit = history.commitOf(ref)
+    return { label: commit.startsWith(ref) ? short(commit) : `${ref} ${short(commit)}`, commit }
+  }
+  const head: Side = asked.head === undefined ? { label: `this work tree on ${short(tree)}` } : sideOf(asked.head)
+  const headCommit = head.commit ?? tree
+  const headPulls = asked.head === undefined ? [] : pullsOn(history, headCommit)
+  if (asked.base === undefined) {
+    if (headPulls.length === 1) {
+      const before = beforePull(history, headPulls[0]!, headCommit)
+      return { base: { label: `before pull request ${headPulls[0]} ${short(before)}`, commit: before }, head }
+    }
+    const fork = history.forkPoint(headCommit)
+    return { base: { label: `origin/main fork point ${short(fork)}`, commit: fork }, head }
+  }
+  const base = sideOf(asked.base)
+  const shared = pullsOn(history, base.commit!).find((pr) => pullsOn(history, headCommit).includes(pr))
+  if (shared !== undefined)
+    throw new SetupError(
+      `--base ${asked.base} is inside pull request ${shared}, the same one as the head, so the replay would miss what came before it; its base is ${short(beforePull(history, shared, headCommit))}: run with --pr ${shared}`,
+    )
+  return { base, head }
+}
+
+export const gitHistory = (repo: string): History => ({
+  commitOf: (ref) => commitOf(repo, ref),
+  onMain: (commit) => {
+    try {
+      git(repo, ["merge-base", "--is-ancestor", commit, "origin/main"])
+      return true
+    } catch {
+      return false
+    }
+  },
+  parent: (commit) => git(repo, ["rev-parse", `${commit}^1`]),
+  forkPoint: (commit) => git(repo, ["merge-base", "origin/main", commit]),
+  pullsOf: (commit) =>
+    JSON.parse(
+      execFileSync(
+        "gh",
+        ["api", `repos/{owner}/{repo}/commits/${commit}/pulls`, "--jq", "[.[] | select(.merged_at != null) | .number]"],
+        { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
+      ),
+    ) as number[],
+  pull: (pr) => {
+    const read = JSON.parse(
+      execFileSync("gh", ["pr", "view", String(pr), "--json", "mergeCommit,headRefOid"], {
+        cwd: repo,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      }),
+    ) as { mergeCommit?: { oid?: string } | null; headRefOid: string }
+    const merged = read.mergeCommit?.oid
+    return merged === undefined ? { head: read.headRefOid } : { merged, head: read.headRefOid }
+  },
+})
 
 const workerFile = path.join(import.meta.dirname, "replay-worker.ts")
 
@@ -124,6 +224,10 @@ export const pixelsApart = async (base: string | undefined, head: string | undef
   const now = readFileSync(head)
   if (was.equals(now)) return 0
   if (base.endsWith(".txt") || head.endsWith(".txt")) return 1
+  return Math.max(1, await pixelsOver(was, now))
+}
+
+const pixelsOver = async (was: Buffer, now: Buffer): Promise<number> => {
   const [a, b] = await Promise.all([loadImage(was), loadImage(now)])
   if (a.width !== b.width || a.height !== b.height) return Math.max(a.width * a.height, b.width * b.height)
   const pixels = (image: Image) => {
@@ -231,6 +335,7 @@ export const runReplay = async (options: ReplayOptions): Promise<ReplayReport> =
     })
     writeFileSync(path.join(options.out, "report.txt"), report.text)
     writeFileSync(path.join(options.out, "answers.diff"), report.diff)
+    writeFileSync(path.join(options.out, notComparedFile), report.notCompared)
     return report
   } finally {
     for (const folder of made) {

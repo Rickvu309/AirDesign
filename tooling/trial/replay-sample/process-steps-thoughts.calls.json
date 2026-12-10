@@ -80,94 +80,94 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "61ff9efdc847ab158deddc4efffa3690",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "61ff9efdc847ab158deddc4efffa3690",
+        "deck": "recorded-deck",
         "script": "const v = variables({}); const keys = Object.keys(v).filter(k => k.startsWith(\"layout\") || k.startsWith(\"gap\") || k.startsWith(\"space\") || k.startsWith(\"text.\") || k.startsWith(\"radius\") || k.startsWith(\"stroke\")); const out = {}; keys.forEach(k => out[k] = v[k]); out",
         "summary": "Read layout and text variables"
       },
       "ok": true,
       "rev": 1,
-      "deck": "61ff9efdc847ab158deddc4efffa3690"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "61ff9efdc847ab158deddc4efffa3690",
+        "deck": "recorded-deck",
         "script": "const v = variables({});\nconst Ty = v[\"layout.region.title.y\"] ?? 120;\nconst s = insert({ kind: \"slide\" });\ninsert({ parent: s, kind: \"text\", textStyle: \"title\", text: \"Domains can be broken down into simple parts: steps and thoughts\", box: { x: 120, y: Ty, w: 1680, h: 72 } });\nconst rect = (x, y, w, h, fill, extra = {}) => insert({ parent: s, kind: \"shape\", shape: \"rect\", fill, box: { x, y, w, h }, ...extra });\nconst txt = (style, text, x, y, w, h, extra = {}) => insert({ parent: s, kind: \"text\", textStyle: style, text, box: { x, y, w, h }, ...extra });\n// definition panel\nrect(120, 276, 336, 680, \"background2\");\ntxt(\"body\", \"**Steps vs. thoughts definition**\", 144, 300, 288, 80, { alignV: \"bottom\" });\nrect(144, 388, 288, 2, \"text\");\ntxt(\"caption\", \"**Step**: simple tasks that an agentic AI user can automate, for example pull this field from an accounting system or log this result in our CRM.\", 144, 420, 288, 220);\ntxt(\"caption\", \"**Thought**: complex actions requiring judgment, taste or creativity that need a human in the loop, for example make a qualitative choice or pick sets of creative content.\", 144, 668, 288, 240);\n// phase headings and rules\n[[\"**Detect**\", 496, 158], [\"**Diagnose**\", 690, 716], [\"**Resolve**\", 1442, 158], [\"**Close the loop**\", 1636, 158]].forEach(([t, x, w]) => {\n  txt(\"body\", t, x, 300, w, 80, { alignV: \"bottom\" });\n  rect(x, 388, w, 2, \"text\");\n});\n// boxes: label chip, description beneath\nconst chip = (label, x, y, thought) => insert({ parent: s, kind: \"shape\", shape: \"rect\", fill: thought ? \"accent1\" : \"background2\", box: { x, y, w: 158, h: 44 }, text: `**${label}**`, textStyle: \"label\", color: thought ? \"background\" : \"text\", alignV: \"center\" });\nconst desc = (text, x, y) => txt(\"caption\", text, x, y, 158, 124);\n// Detect\nchip(\"Step\", 496, 596, false); desc(\"Detect issue signals (tour time, NPS, social, call)\", 496, 648);\n// Diagnose\nchip(\"Step\", 690, 596, false); desc(\"Pull context (tours, contact history, prior issues)\", 690, 648);\nconst parTops = [412, 596, 780];\nparTops.forEach((t, i) => { chip(\"Step\", 876, t, false); desc(`Draft remedy option ${i + 1} with policy guardrails`, 876, t + 52); });\nchip(\"Step\", 1062, 596, false); desc(\"Route for approval (if needed)\", 1062, 648);\nchip(\"Thought\", 1248, 596, true); desc(\"Judgment on exception, gesture, discretion\", 1248, 648);\n// Resolve\nchip(\"Step\", 1442, 596, false); desc(\"Execute remedy and notify stakeholders\", 1442, 648);\n// Close the loop\nchip(\"Step\", 1636, 484, false); desc(\"Confirm resolution with client\", 1636, 536);\nchip(\"Step\", 1636, 672, false); desc(\"Log and learn (root cause, prevention)\", 1636, 724);\n// connectors\nconst ln = (x1, y1, x2, y2, route) => insert({ parent: s, kind: \"line\", from: { x: x1, y: y1 }, to: { x: x2, y: y2 }, route, arrow: true });\nln(654, 618, 690, 618);\nln(848, 618, 876, 434, \"elbow\"); ln(848, 618, 876, 618); ln(848, 618, 876, 802, \"elbow\");\nln(1034, 434, 1062, 618, \"elbow\"); ln(1034, 618, 1062, 618); ln(1034, 802, 1062, 618, \"elbow\");\nln(1220, 618, 1248, 618);\nln(1406, 618, 1442, 618);\nln(1600, 618, 1636, 506, \"elbow\");\nln(1658, 632, 1658, 672);\nln(1327, 772, 1327, 800);\n// callout from the thought\ninsert({ parent: s, kind: \"shape\", shape: \"rect\", fill: \"background\", stroke: \"accent1\", strokeWidth: 2, box: { x: 1248, y: 800, w: 352, h: 72 }, text: \"As data improves, some thoughts become steps\", textStyle: \"caption\", color: \"accent1\", alignV: \"center\" });\nremove({ target: \"s:3\" });\ns",
         "summary": "Build the exhibit slide and remove the placeholder title slide"
       },
       "ok": true,
       "rev": 2,
-      "deck": "61ff9efdc847ab158deddc4efffa3690",
+      "deck": "recorded-deck",
       "runId": "r2fk4p36borp"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "61ff9efdc847ab158deddc4efffa3690",
+        "deck": "recorded-deck",
         "runId": "r2fk4p36borp",
         "script": "const s = \"m2fk4p36borp:1\";\nconst g = get({ target: s });\nconst lines = g.nodes.filter(n => [\"m2fk4p36borp:4\",\"m2fk4p36borp:14\",\"m2fk4p36borp:19\",\"m2fk4p36borp:27\"].includes(n.id)).map(n => ({ id: n.id, text: n.text, box: n.box, style: n.textStyle }));\nscreenshot({ target: s });\nlines",
         "summary": "Screenshot slide and inspect flagged layers"
       },
       "ok": true,
       "rev": 2,
-      "deck": "61ff9efdc847ab158deddc4efffa3690",
+      "deck": "recorded-deck",
       "runId": "r2fk4p36borp"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "61ff9efdc847ab158deddc4efffa3690",
+        "deck": "recorded-deck",
         "runId": "r2fk4p36borp",
         "script": "const nb = \" \";\nupdate({ target: \"m2fk4p36borp:4\", text: `**Steps vs. thoughts${nb}definition**` });\nupdate({ target: \"m2fk4p36borp:14\", text: `**Close**  \\n**the${nb}loop**` });\nupdate({ target: \"m2fk4p36borp:19\", text: `Pull context (tours, contact history, prior${nb}issues)` });\nupdate({ target: \"m2fk4p36borp:27\", text: `Route for approval (if${nb}needed)` });\nconst s = \"m2fk4p36borp:1\";\nscreenshot({ target: s });\nget({ target: s }).problems",
         "summary": "Fix lone-word wrapping on four text layers"
       },
       "ok": true,
       "rev": 3,
-      "deck": "61ff9efdc847ab158deddc4efffa3690",
+      "deck": "recorded-deck",
       "runId": "r2fk4p36borp"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "61ff9efdc847ab158deddc4efffa3690",
+        "deck": "recorded-deck",
         "runId": "r2fk4p36borp",
         "script": "const s = \"m2fk4p36borp:1\";\nconst lines = get({ target: s }).nodes.filter(n => n.kind === \"line\" && n.box.x >= 840 && n.box.x <= 1070);\nif (lines.length !== 6) throw new Error(\"expected 6 fan lines, found \" + lines.length + \": \" + JSON.stringify(lines.map(n => [n.id, n.box])));\nlines.forEach(n => remove({ target: n.id }));\nconst ln = (x1, y1, x2, y2, arrow = false) => insert({ parent: s, kind: \"line\", from: { x: x1, y: y1 }, to: { x: x2, y: y2 }, arrow });\n// fan out from Pull context to three parallel steps\nln(848, 618, 862, 618);\nln(862, 434, 862, 802);\nln(862, 434, 876, 434, true);\nln(862, 618, 876, 618, true);\nln(862, 802, 876, 802, true);\n// join the three parallel steps into Route for approval\nln(1034, 434, 1048, 434);\nln(1034, 802, 1048, 802);\nln(1034, 618, 1048, 618);\nln(1048, 434, 1048, 802);\nln(1048, 618, 1062, 618, true);\nscreenshot({ target: s });\nget({ target: s }).problems",
         "summary": "Redraw the diagnose fan-out and join as clean straight segments"
       },
       "ok": true,
       "rev": 4,
-      "deck": "61ff9efdc847ab158deddc4efffa3690",
+      "deck": "recorded-deck",
       "runId": "r2fk4p36borp"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "61ff9efdc847ab158deddc4efffa3690",
+        "deck": "recorded-deck",
         "runId": "r2fk4p36borp",
         "script": "({ findings: findings(), slides: get().slides })",
         "summary": "Run final checks and confirm one slide"
       },
       "ok": true,
       "rev": 4,
-      "deck": "61ff9efdc847ab158deddc4efffa3690",
+      "deck": "recorded-deck",
       "runId": "r2fk4p36borp"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "61ff9efdc847ab158deddc4efffa3690",
+        "deck": "recorded-deck",
         "runId": "r2fk4p36borp"
       },
       "ok": true,
       "rev": 5,
-      "deck": "61ff9efdc847ab158deddc4efffa3690",
+      "deck": "recorded-deck",
       "runId": "r2fk4p36borp"
     }
   ]

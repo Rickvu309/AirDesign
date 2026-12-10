@@ -81,96 +81,96 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "71550bd5a840bd797e766e490d29936e",
+        "deck": "recorded-deck",
         "script": "const S = insert({ kind: \"slide\" });\nconst T = (style, text, box, alignV = \"top\") => insert({ parent: S, kind: \"text\", textStyle: style, text, box, alignV });\nconst R = (box, fill) => insert({ parent: S, kind: \"shape\", shape: \"rect\", fill, box });\nconst L = (from, to) => insert({ parent: S, kind: \"line\", from, to, arrow: true });\n\nT(\"title\", \"Mapping products and workflows into four strategic scenarios helps software-as-a-service (SaaS) executives set offensive and defensive priorities\", { x: 120, y: 40, w: 1680, h: 190 });\nT(\"body2\", \"**Potential for AI to automate a SaaS user task**\", { x: 120, y: 250, w: 1000, h: 44 });\n\n// Legend\nR({ x: 1560, y: 264, w: 22, h: 22 }, \"text2\");\nT(\"caption\", \"SaaS\", { x: 1592, y: 256, w: 80, h: 36 });\nR({ x: 1690, y: 264, w: 22, h: 22 }, \"accent1\");\nT(\"caption\", \"AI\", { x: 1722, y: 256, w: 80, h: 36 });\n\n// Vertical driver box and axis\nR({ x: 120, y: 320, w: 350, h: 480 }, \"background2\");\nT(\"caption\", \"**What pushes a task up**\\n\\n- High-volume, repetitive tasks\\n- Low contextual knowledge\\n- Low process variability\\n- Multistep human workflow\\n- High data availability\\n- Low risk of error\", { x: 140, y: 340, w: 310, h: 440 });\nL({ x: 500, y: 800 }, { x: 500, y: 320 });\nT(\"caption\", \"AI replaces human\", { x: 512, y: 316, w: 140, h: 60 });\nT(\"caption\", \"AI assists human\", { x: 512, y: 724, w: 140, h: 76 }, \"bottom\");\n\n// Quadrants\nconst quads = [\n  { qx: 660, qy: 320, name: \"AI outshines SaaS: gold mines\", seg: [[50, \"text2\", \"SaaS\"], [100, \"accent1\", \"AI\"]] },\n  { qx: 1236, qy: 320, name: \"AI cannibalizes SaaS: battlegrounds\", seg: [[6, \"text2\", \"SaaS\"], [114, \"accent1\", \"AI\"]] },\n  { qx: 660, qy: 566, name: \"AI enhances SaaS: core strongholds\", seg: [[84, \"text2\", \"SaaS\"], [16, \"accent1\", \"AI\"]] },\n  { qx: 1236, qy: 566, name: \"Spending compresses: open doors\", seg: [[30, \"accent1\", \"AI\"]] }\n];\nfor (const q of quads) {\n  R({ x: q.qx, y: q.qy, w: 564, h: 234 }, \"background2\");\n  T(\"body2\", \"**\" + q.name + \"**\", { x: q.qx + 24, y: q.qy + 16, w: 520, h: 44 });\n  let cursor = q.qy + 234 - 20;\n  for (const [v, fill, label] of q.seg) {\n    const top = cursor - v;\n    R({ x: q.qx + 24, y: top, w: 70, h: v }, fill);\n    T(\"caption\", label, { x: q.qx + 108, y: top + v / 2 - 16, w: 120, h: 32 });\n    cursor = top;\n  }\n}\n\n// Horizontal axis and driver box\nL({ x: 660, y: 812 }, { x: 1800, y: 812 });\nT(\"caption\", \"Low AI penetration\", { x: 660, y: 822, w: 240, h: 36 });\nT(\"body2\", \"**Potential for AI to penetrate the SaaS workflow**\", { x: 900, y: 818, w: 660, h: 44 });\nT(\"caption\", \"High AI penetration\", { x: 1600, y: 822, w: 200, h: 36 });\nR({ x: 660, y: 868, w: 1140, h: 166 }, \"background2\");\nT(\"body2\", \"**What pushes a workflow right**\", { x: 684, y: 880, w: 1092, h: 40 });\nT(\"caption\", \"- High external visibility of SaaS\\n- Robust industry standards\\n- Limited proprietary data depth\", { x: 684, y: 930, w: 520, h: 96 });\nT(\"caption\", \"- Low switching or network costs\\n- Fewer regulatory certifications\\n- High agent-protocol maturity\", { x: 1236, y: 930, w: 540, h: 96 });\n\nT(\"caption\", \"Note: Columns are illustrative and not to scale; they show no values.\", { x: 660, y: 1046, w: 1140, h: 28 });\n\nremove({ target: \"s:3\" });\nS",
         "summary": "Build the 2x2 matrix slide and remove the default slide"
       },
       "ok": true,
       "rev": 2,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "runId": "r1tabm54sbys"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "71550bd5a840bd797e766e490d29936e",
+        "deck": "recorded-deck",
         "runId": "r1tabm54sbys",
         "script": "const s = \"m1tabm54sbys:1\"; [get({ target: s }).nodes.map(n => [n.id, n.kind, n.text ? n.text.slice(0, 30) : \"\", JSON.stringify(n.box)].join(\" | \")).join(\"\\n\"), screenshot({ target: s }) && 1]",
         "summary": "Read node ids and screenshot the new slide"
       },
       "ok": true,
       "rev": 2,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "runId": "r1tabm54sbys"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "71550bd5a840bd797e766e490d29936e",
+        "deck": "recorded-deck",
         "runId": "r1tabm54sbys",
         "script": "update({ target: \"m1tabm54sbys:38\", box: { x: 1560, y: 822, w: 240 } });\nupdate({ target: \"m1tabm54sbys:37\", box: { x: 880, y: 818, w: 660 } });\nupdate({ target: \"m1tabm54sbys:9\", box: { x: 140, y: 340, w: 330 } });\n[get({ target: \"m1tabm54sbys:1\" }).problems, get().slides]",
         "summary": "Fix the wrapped axis label and check problems"
       },
       "ok": true,
       "rev": 3,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "runId": "r1tabm54sbys"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "71550bd5a840bd797e766e490d29936e",
+        "deck": "recorded-deck",
         "runId": "r1tabm54sbys",
         "script": "update({ target: \"m1tabm54sbys:2\", box: { w: 1400 } });\nupdate({ target: \"m1tabm54sbys:9\", box: { w: 316 } });\n[get({ target: \"m1tabm54sbys:1\" }).problems]",
         "summary": "Rebalance title wrap and bullet box"
       },
       "ok": true,
       "rev": 4,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "runId": "r1tabm54sbys"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "71550bd5a840bd797e766e490d29936e",
+        "deck": "recorded-deck",
         "runId": "r1tabm54sbys",
         "script": "screenshot({ target: \"m1tabm54sbys:1\" }); get({ target: \"m1tabm54sbys:1\" }).problems",
         "summary": "Screenshot the slide after fixes"
       },
       "ok": true,
       "rev": 4,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "runId": "r1tabm54sbys"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "71550bd5a840bd797e766e490d29936e",
+        "deck": "recorded-deck",
         "runId": "r1tabm54sbys",
         "script": "findings()",
         "summary": "Run final deck findings check"
       },
       "ok": true,
       "rev": 4,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "runId": "r1tabm54sbys"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "71550bd5a840bd797e766e490d29936e",
+        "deck": "recorded-deck",
         "runId": "r1tabm54sbys"
       },
       "ok": true,
       "rev": 5,
-      "deck": "71550bd5a840bd797e766e490d29936e",
+      "deck": "recorded-deck",
       "runId": "r1tabm54sbys"
     }
   ]

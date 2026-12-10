@@ -81,7 +81,7 @@
       },
       "ok": true,
       "rev": 1,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "slides": ["s:3"],
       "style": "house"
     },
@@ -95,18 +95,18 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "script": "const r = {};\nfor (const q of [\"trending up\", \"chart line\", \"landmark\", \"percent\", \"lightbulb\", \"users\", \"dollar\", \"building\"]) { r[q] = icons({ query: q, pack: \"lucide\" }); }\nprint(JSON.stringify(r).slice(0, 4000));\n1;",
         "summary": "Read look fields and search for icons"
       },
       "ok": true,
       "rev": 1,
-      "deck": "31178667f0069c99152496e3de5fe0ec"
+      "deck": "recorded-deck"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "ai-leaders-build-1",
         "script": "const s = \"s:3\";\nremove({ targets: [\"s:4\", \"s:5\"] });\nconst T = (textStyle, text, box, o = {}) => insert({ parent: s, kind: \"text\", textStyle, text, box, ...o });\nconst L = (from, to, stroke, strokeWidth, dash) => insert({ parent: s, kind: \"line\", from, to, stroke, strokeWidth, dash: dash || \"solid\" });\n\n// Title (the claim)\nT(\"title\", \"Leaders have built the capabilities needed to implement AI at scale, reaping diverse benefits over less mature companies\", { x: 120, y: 80, w: 1680, h: 200 }, { alignV: \"top\" });\n\n// Panel headers\nT(\"body2\", \"**Companies by AI maturity score** (~1,000 companies)\", { x: 120, y: 296, w: 1000, h: 36 });\nT(\"body2\", \"**Value achieved** by leaders over the others\", { x: 1200, y: 296, w: 600, h: 36 });\nL({ x: 1160, y: 300 }, { x: 1160, y: 960 }, \"background2-40\", 1.5);\n\n// Plot geometry\nconst px0 = 160, pw = 940, py0 = 420, ph = 200, py1 = py0 + ph;\nconst X = (p) => px0 + (pw * p) / 100;\nconst Y = (f) => py1 - ph * f;\n\n// S-curve value function (Hermite interpolation through knots)\nconst P = [0, 10, 25, 35, 50, 62, 75, 88, 95, 100];\nconst V = [0.02, 0.07, 0.20, 0.42, 0.68, 0.76, 0.81, 0.85, 0.89, 0.96];\nconst n = P.length;\nconst m = P.map((_, k) => {\n  if (k === 0) return (V[1] - V[0]) / (P[1] - P[0]);\n  if (k === n - 1) return (V[n - 1] - V[n - 2]) / (P[n - 1] - P[n - 2]);\n  return (V[k + 1] - V[k - 1]) / (P[k + 1] - P[k - 1]);\n});\nconst f = (p) => {\n  let i = 0;\n  while (i < n - 2 && p > P[i + 1]) i++;\n  const h = P[i + 1] - P[i];\n  const t = (p - P[i]) / h;\n  const h00 = 2 * t ** 3 - 3 * t ** 2 + 1, h10 = t ** 3 - 2 * t ** 2 + t;\n  const h01 = -2 * t ** 3 + 3 * t ** 2, h11 = t ** 3 - t ** 2;\n  return h00 * V[i] + h10 * h * m[i] + h01 * V[i + 1] + h11 * h * m[i + 1];\n};\nconst seg = (a, b) => {\n  const pts = [];\n  for (let p = a; p <= b; p += 1) pts.push({ x: X(p), y: Y(f(p)) });\n  const xs = pts.map((q) => q.x), ys = pts.map((q) => q.y);\n  const box = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };\n  const d = pts.map((q, j) => (j ? \"L\" : \"M\") + ((q.x - box.x) / box.w).toFixed(4) + \" \" + ((q.y - box.y) / box.h).toFixed(4)).join(\" \");\n  return { d, box };\n};\n\n// Axes\nL({ x: px0, y: py0 }, { x: px0, y: py1 }, \"text2\", 1.5);\nL({ x: px0, y: py1 }, { x: px0 + pw, y: py1 }, \"text2\", 1.5);\nT(\"caption\", \"AI maturity score\", { x: 20, y: 502, w: 200, h: 36 }, { alignV: \"center\", align: \"center\", color: \"text2\", rotation: -90 });\n[0, 25, 50, 75, 100].forEach((p) => T(\"caption\", String(p), { x: X(p) - 30, y: py1 + 8, w: 60, h: 30 }, { align: \"center\", color: \"text2\" }));\nT(\"caption\", \"Percentile of companies ranked by AI maturity score\", { x: px0, y: py1 + 42, w: pw, h: 30 }, { align: \"center\", color: \"text2\" });\n\n// Dashed stage boundaries at 25, 50, 75\n[25, 50, 75].forEach((p) => L({ x: X(p), y: py0 }, { x: X(p), y: py1 }, \"text2\", 2, \"dash\"));\n\n// S-curve, grey below the 50th percentile, accent above it (leaders)\nconst a = seg(0, 50), b = seg(50, 100);\ninsert({ parent: s, kind: \"path\", d: a.d, box: a.box, fill: \"none\", stroke: \"text2\", strokeWidth: 6 });\ninsert({ parent: s, kind: \"path\", d: b.d, box: b.box, fill: \"none\", stroke: \"accent1\", strokeWidth: 6 });\n\n// Stage headers and descriptions\nconst stages = [\n  { name: \"AI stagnating\", share: \"25%\", desc: \"Taking minimal or no AI action, lacking foundational capabilities and not generating value\", lead: false },\n  { name: \"AI emerging\", share: \"49%\", desc: \"Have developed foundational capabilities and started initial experimentation but are struggling to scale and generate value\", lead: false },\n  { name: \"AI scaling\", share: \"22%\", desc: \"Have developed an AI strategy and advanced capabilities, scaling them effectively while starting to generate value\", lead: true },\n  { name: \"AI future-built\", share: \"4%\", desc: \"At the forefront of AI innovation, systematically building cutting-edge AI capabilities across functions and consistently generating substantial value\", lead: true },\n];\nstages.forEach((st, i) => {\n  const x = px0 + 235 * i + 8;\n  T(\"body2\", `**${st.name}**\\n\\n${st.share} of companies`, { x, y: 340, w: 219, h: 72 }, { color: st.lead ? \"accent1\" : \"text2\" });\n  T(\"caption\", st.desc, { x, y: 712, w: 219, h: 240 }, { color: \"text\" });\n});\n\n// Value achieved rows\nconst rows = [\n  { icon: \"lucide/trending-up\", num: \"+50%\", label: \"**Revenue:** higher revenue growth (3-year average)\" },\n  { icon: \"lucide/chart-line\", num: \"+60%\", label: \"**Total shareholder return:** higher 3-year TSR\" },\n  { icon: \"lucide/percent\", num: \"+40%\", label: \"**Returns:** higher return on invested capital (3-year average)\" },\n  { icon: \"lucide/lightbulb\", num: \"1.9x\", label: \"**Innovation:** more patents\" },\n  { icon: \"lucide/users\", num: \"1.4x\", label: \"**Employee satisfaction:** better overall employer-review score\" },\n];\nrows.forEach((r, i) => {\n  const y0 = 350 + i * 120;\n  insert({ parent: s, kind: \"icon\", icon: r.icon, box: { x: 1200, y: y0 + 12, w: 48, h: 48 }, fill: \"accent1\" });\n  T(\"heading\", `**${r.num}**`, { x: 1270, y: y0, w: 200, h: 70 }, { color: \"accent1\" });\n  T(\"body2\", r.label, { x: 1480, y: y0 + 4, w: 320, h: 110 }, { color: \"text\" });\n  if (i < rows.length - 1) L({ x: 1200, y: y0 + 110 }, { x: 1800, y: y0 + 110 }, \"background2-40\", 1.5);\n});\n\n// Note line\nT(\"caption\", \"Leaders are AI scaling and AI future-built companies; the others are AI stagnating and AI emerging companies.\", { x: 120, y: 990, w: 1680, h: 30 }, { color: \"text2\" });\n1;",
         "summary": "Build the single slide: claim title, S-curve with stages, value panel"
@@ -116,128 +116,128 @@
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "script": "const s = \"s:3\";\nremove({ targets: [\"s:4\", \"s:5\"] });\nconst T = (textStyle, text, box, o = {}) => insert({ parent: s, kind: \"text\", textStyle, text, box, ...o });\nconst L = (from, to, stroke, strokeWidth, dash) => insert({ parent: s, kind: \"line\", from, to, stroke, strokeWidth, dash: dash || \"solid\" });\n\n// Title (the claim)\nT(\"title\", \"Leaders have built the capabilities needed to implement AI at scale, reaping diverse benefits over less mature companies\", { x: 120, y: 80, w: 1680, h: 200 }, { alignV: \"top\" });\n\n// Panel headers\nT(\"body2\", \"**Companies by AI maturity score** (~1,000 companies)\", { x: 120, y: 296, w: 1000, h: 36 });\nT(\"body2\", \"**Value achieved** by leaders over the others\", { x: 1200, y: 296, w: 600, h: 36 });\nL({ x: 1160, y: 300 }, { x: 1160, y: 960 }, \"background2-40\", 1.5);\n\n// Plot geometry\nconst px0 = 160, pw = 940, py0 = 420, ph = 200, py1 = py0 + ph;\nconst X = (p) => px0 + (pw * p) / 100;\nconst Y = (f) => py1 - ph * f;\n\n// S-curve value function (Hermite interpolation through knots)\nconst P = [0, 10, 25, 35, 50, 62, 75, 88, 95, 100];\nconst V = [0.02, 0.07, 0.20, 0.42, 0.68, 0.76, 0.81, 0.85, 0.89, 0.96];\nconst n = P.length;\nconst m = P.map((_, k) => {\n  if (k === 0) return (V[1] - V[0]) / (P[1] - P[0]);\n  if (k === n - 1) return (V[n - 1] - V[n - 2]) / (P[n - 1] - P[n - 2]);\n  return (V[k + 1] - V[k - 1]) / (P[k + 1] - P[k - 1]);\n});\nconst f = (p) => {\n  let i = 0;\n  while (i < n - 2 && p > P[i + 1]) i++;\n  const h = P[i + 1] - P[i];\n  const t = (p - P[i]) / h;\n  const h00 = 2 * t ** 3 - 3 * t ** 2 + 1, h10 = t ** 3 - 2 * t ** 2 + t;\n  const h01 = -2 * t ** 3 + 3 * t ** 2, h11 = t ** 3 - t ** 2;\n  return h00 * V[i] + h10 * h * m[i] + h01 * V[i + 1] + h11 * h * m[i + 1];\n};\nconst seg = (a, b) => {\n  const pts = [];\n  for (let p = a; p <= b; p += 1) pts.push({ x: X(p), y: Y(f(p)) });\n  const xs = pts.map((q) => q.x), ys = pts.map((q) => q.y);\n  const box = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };\n  const d = pts.map((q, j) => (j ? \"L\" : \"M\") + ((q.x - box.x) / box.w).toFixed(4) + \" \" + ((q.y - box.y) / box.h).toFixed(4)).join(\" \");\n  return { d, box };\n};\n\n// Axes\nL({ x: px0, y: py0 }, { x: px0, y: py1 }, \"text2\", 1.5);\nL({ x: px0, y: py1 }, { x: px0 + pw, y: py1 }, \"text2\", 1.5);\nT(\"caption\", \"AI maturity score\", { x: 20, y: 502, w: 200, h: 36 }, { alignV: \"center\", align: \"center\", color: \"text2\", rotation: -90 });\n[0, 25, 50, 75, 100].forEach((p) => T(\"caption\", String(p), { x: X(p) - 30, y: py1 + 8, w: 60, h: 30 }, { align: \"center\", color: \"text2\" }));\nT(\"caption\", \"Percentile of companies ranked by AI maturity score\", { x: px0, y: py1 + 42, w: pw, h: 30 }, { align: \"center\", color: \"text2\" });\n\n// Dashed stage boundaries at 25, 50, 75\n[25, 50, 75].forEach((p) => L({ x: X(p), y: py0 }, { x: X(p), y: py1 }, \"text2\", 2, \"dash\"));\n\n// S-curve, grey below the 50th percentile, accent above it (leaders)\nconst a = seg(0, 50), b = seg(50, 100);\ninsert({ parent: s, kind: \"path\", d: a.d, box: a.box, fill: \"none\", stroke: \"text2\", strokeWidth: 6 });\ninsert({ parent: s, kind: \"path\", d: b.d, box: b.box, fill: \"none\", stroke: \"accent1\", strokeWidth: 6 });\n\n// Stage headers and descriptions\nconst stages = [\n  { name: \"AI stagnating\", share: \"25%\", desc: \"Taking minimal or no AI action, lacking foundational capabilities and not generating value\", lead: false },\n  { name: \"AI emerging\", share: \"49%\", desc: \"Have developed foundational capabilities and started initial experimentation but are struggling to scale and generate value\", lead: false },\n  { name: \"AI scaling\", share: \"22%\", desc: \"Have developed an AI strategy and advanced capabilities, scaling them effectively while starting to generate value\", lead: true },\n  { name: \"AI future-built\", share: \"4%\", desc: \"At the forefront of AI innovation, systematically building cutting-edge AI capabilities across functions and consistently generating substantial value\", lead: true },\n];\nstages.forEach((st, i) => {\n  const x = px0 + 235 * i + 8;\n  T(\"body2\", `**${st.name}**\\n\\n${st.share} of companies`, { x, y: 340, w: 219, h: 72 }, { color: st.lead ? \"accent1\" : \"text2\" });\n  T(\"caption\", st.desc, { x, y: 712, w: 219, h: 240 }, { color: \"text\" });\n});\n\n// Value achieved rows\nconst rows = [\n  { icon: \"lucide/trending-up\", num: \"+50%\", label: \"**Revenue:** higher revenue growth (3-year average)\" },\n  { icon: \"lucide/chart-line\", num: \"+60%\", label: \"**Total shareholder return:** higher 3-year TSR\" },\n  { icon: \"lucide/percent\", num: \"+40%\", label: \"**Returns:** higher return on invested capital (3-year average)\" },\n  { icon: \"lucide/lightbulb\", num: \"1.9x\", label: \"**Innovation:** more patents\" },\n  { icon: \"lucide/users\", num: \"1.4x\", label: \"**Employee satisfaction:** better overall employer-review score\" },\n];\nrows.forEach((r, i) => {\n  const y0 = 350 + i * 120;\n  insert({ parent: s, kind: \"icon\", icon: r.icon, box: { x: 1200, y: y0 + 12, w: 48, h: 48 }, stroke: \"accent1\", strokeWidth: 2 });\n  T(\"heading\", `**${r.num}**`, { x: 1270, y: y0, w: 200, h: 70 }, { color: \"accent1\" });\n  T(\"body2\", r.label, { x: 1480, y: y0 + 4, w: 320, h: 110 }, { color: \"text\" });\n  if (i < rows.length - 1) L({ x: 1200, y: y0 + 110 }, { x: 1800, y: y0 + 110 }, \"background2-40\", 1.5);\n});\n\n// Note line\nT(\"caption\", \"Leaders are AI scaling and AI future-built companies; the others are AI stagnating and AI emerging companies.\", { x: 120, y: 990, w: 1680, h: 30 }, { color: \"text2\" });\n1;",
         "summary": "Build the single slide: claim title, S-curve with stages, value panel"
       },
       "ok": true,
       "rev": 2,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "const g = get({ target: \"s:3\" });\nscreenshot({ target: \"s:3\" });\ng.nodes.map(n => `${n.id} ${n.kind} @${Math.round(n.box.x)},${Math.round(n.box.y)} ${Math.round(n.box.w)}x${Math.round(n.box.h)} ${(n.text||\"\").slice(0,30)}`).join(\"\\n\");",
         "summary": "Screenshot slide and list its layers"
       },
       "ok": true,
       "rev": 2,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "const s = \"s:3\";\nconst id = (n) => `m1g64tbhrirm:${n}`;\nconst stages = [\n  { n: 19, name: \"AI stagnating\", share: \"25% of companies\", lead: false },\n  { n: 21, name: \"AI emerging\", share: \"49% of companies\", lead: false },\n  { n: 23, name: \"AI scaling\", share: \"22% of companies\", lead: true },\n  { n: 25, name: \"AI future-built\", share: \"4% of companies\", lead: true },\n];\nstages.forEach((st, i) => {\n  const x = 160 + 235 * i + 8;\n  update({ target: id(st.n), text: `**${st.name}**`, box: { x, y: 336, w: 219, h: 40 } });\n  insert({ parent: s, kind: \"text\", textStyle: \"caption\", text: st.share, box: { x, y: 374, w: 219, h: 30 }, color: st.lead ? \"accent1\" : \"text2\" });\n});\n[20, 22, 24, 26].forEach((n) => update({ target: id(n), box: { y: 698 } }));\n[28, 32, 36, 40, 44].forEach((n) => update({ target: id(n), box: { w: 150 } }));\n[29, 33, 37, 41, 45].forEach((n) => update({ target: id(n), box: { x: 1440, w: 360 } }));\n1;",
         "summary": "Fix stage headers, description positions and value-row widths"
       },
       "ok": true,
       "rev": 3,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "const id = (n) => `m1g64tbhrirm:${n}`;\nupdate({ target: id(22), text: \"Have developed foundational capabilities and started initial experimentation but are struggling to scale and generate value\" });\n[29, 33, 37, 41, 45].forEach((n) => update({ target: id(n), box: { x: 1430, w: 370 } }));\n1;",
         "summary": "Fix remaining lone-word and label wrapping"
       },
       "ok": true,
       "rev": 4,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "update({ target: \"m1g64tbhrirm:37\", text: \"**Returns:** higher return on invested capital (3-year average)\" });\n1;",
         "summary": "Keep the Returns label on two lines"
       },
       "ok": true,
       "rev": 5,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "screenshot({ target: \"s:3\" });\n1;",
         "summary": "Screenshot to check the layout"
       },
       "ok": true,
       "rev": 5,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "[[29, 350], [33, 470], [37, 590], [41, 710], [45, 830]].forEach(([n, y]) => update({ target: `m1g64tbhrirm:${n}`, box: { y, h: 104 } }));\n1;",
         "summary": "Align value labels to their rows so the Returns label clears the rule"
       },
       "ok": true,
       "rev": 6,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "update({ target: \"m1g64tbhrirm:37\", box: { h: 116 } });\nupdate({ target: \"m1g64tbhrirm:45\", box: { h: 116 } });\nremove({ targets: [\"m1g64tbhrirm:38\"] });\ninsert({ parent: \"s:3\", kind: \"line\", from: { x: 1200, y: 714 }, to: { x: 1800, y: 714 }, stroke: \"background2-40\", strokeWidth: 1.5, dash: \"solid\" });\n1;",
         "summary": "Give the Returns label room and move its divider below it"
       },
       "ok": true,
       "rev": 7,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "execute",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm",
         "script": "screenshot({ target: \"s:3\" });\nconst f = findings();\nJSON.stringify({ clean: f.clean, note: f.note, count: (f.findings||[]).length, more: f.more });",
         "summary": "Final screenshot and findings check"
       },
       "ok": true,
       "rev": 7,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     },
     {
       "tool": "stop_run",
       "input": {
-        "deck": "31178667f0069c99152496e3de5fe0ec",
+        "deck": "recorded-deck",
         "runId": "r1g64tbhrirm"
       },
       "ok": true,
       "rev": 8,
-      "deck": "31178667f0069c99152496e3de5fe0ec",
+      "deck": "recorded-deck",
       "runId": "r1g64tbhrirm"
     }
   ]
