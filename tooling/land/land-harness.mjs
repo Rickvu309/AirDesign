@@ -17,6 +17,8 @@ export const mainRules = (required = ["ci"]) => ({ refUpdateRule: { requiredStat
 
 const checkRun = [{ __typename: "CheckRun", name: "ci", conclusion: null, status: "IN_PROGRESS" }]
 
+const fromGitHub = (pull) => ({ isCrossRepository: false, ...pull })
+
 export const pullAnswer = ({
   armed = false,
   merged = false,
@@ -56,7 +58,9 @@ export const harness = (options = {}) => {
       url: "https://github.com/Rickvu309/AirDesign/pull/394",
       title: "Add pnpm land",
       body: "## Proof\n\nRan it.\n",
+      headRefOid: "aaaa1111",
     },
+    pulls = pull === null ? [] : [pull],
     bodyText = "**Now:** A.\n**Proof:** Ran it.\n",
     conflicts = "",
     behind = "0",
@@ -128,14 +132,14 @@ export const harness = (options = {}) => {
       edits.push({ path: command.find((word) => word.startsWith("repos/")), fields: JSON.parse(input) })
       return ok("{}")
     }
-    if (command[0] === "pr" && command[1] === "list") return ok(pull === null ? "[]" : JSON.stringify([pull]))
-    if (command[0] === "pr" && command[1] === "view") return ok(JSON.stringify(pull))
+    if (command[0] === "pr" && command[1] === "list") return ok(JSON.stringify(pulls.map(fromGitHub)))
+    if (command[0] === "pr" && command[1] === "view") return ok(JSON.stringify(fromGitHub(pull)))
     if (command[0] === "pr" && command[1] === "create") return ok("https://github.com/Rickvu309/AirDesign/pull/394\n")
     if (command[0] === "pr" && command[1] === "merge") return ok()
     if (command[0] === "api" && command[1]?.endsWith("/git/ref/heads/main"))
       return ok(`${mainHeads[Math.min(mainAt++, mainHeads.length - 1)]}\n`)
     if (command[0] === "run" && command[1] === "view") return ok(fixture("vitest-failed.log"))
-    if (command[1] === "--paginate" && command[2]?.includes("/issues/394/comments?")) return ok("")
+    if (command[1] === "--paginate" && /\/issues\/\d+\/comments\?/.test(command[2] ?? "")) return ok("")
     if (command[1]?.includes("/actions/workflows/")) return ok("[]")
     if (command[1]?.endsWith("/artifacts")) return ok("")
     throw new Error(`unexpected ${command.join(" ")}`)

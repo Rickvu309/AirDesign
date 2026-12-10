@@ -1,0 +1,3 @@
+# Automation that finds a pull request by its branch name takes one from this repository, and merges a fork's pull request only into main at the head someone reviewed
+
+`gh pr list --head <branch>` also lists a fork's pull request with the same branch name, newest first. `pnpm land`, `pnpm where` and the red-main bot keep only pull requests whose `isCrossRepository` is false. `pnpm land --watch --pr <n>` on a fork's pull request needs `--head <the reviewed SHA>`, and every merge land makes stops when the base is not main. `.github/workflows/red-main-revert.yml` starts no job for ci on a fork's pull request. `tooling/land/land-fork.test.mjs`, `tooling/where/remote.test.mjs` and `tooling/red-main/red-main-revert.test.mjs` hold it.

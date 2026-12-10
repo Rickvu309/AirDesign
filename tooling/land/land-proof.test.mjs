@@ -19,7 +19,9 @@ const landWith = async ({ body, pullBody, changedFiles = "", args = ["--check"] 
     throw new Error(`unexpected git ${command.join(" ")}`)
   }
   const pull =
-    pullBody === undefined ? [] : [{ number: 7, baseRefName: "main", url: "u", title: "Add land", body: pullBody }]
+    pullBody === undefined
+      ? []
+      : [{ number: 7, baseRefName: "main", url: "u", title: "Add land", body: pullBody, isCrossRepository: false }]
   const gh = (command) => {
     if (command[0] === "pr" && command[1] === "list") return ok(JSON.stringify(pull))
     throw new Error(`unexpected gh ${command.join(" ")}`)

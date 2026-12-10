@@ -244,7 +244,7 @@ same("it says so on the main is red issue", said.at(-1).includes(revertBranch(fi
 
 const again = recorder([
   ...mainUpTo(real, "7fe766e"),
-  [/^owner pr list/, () => ok(JSON.stringify([{ number: 1200, state: "OPEN", url: "u" }]))],
+  [/^owner pr list/, () => ok(JSON.stringify([{ number: 1200, state: "OPEN", url: "u", isCrossRepository: false }]))],
 ])
 await redMainBot({
   repository,
@@ -317,6 +317,36 @@ same(
   "a fork's branch with the revert name is never merged",
   forked.calls.some((call) => call.who === "owner"),
   false,
+)
+
+const forkHead = "e".repeat(40)
+const redPush = upTo(real, "9089b2f").at(-1)
+const named = recorder([
+  [
+    /^gh run list .*--branch red-main\/revert-/,
+    () => ok(JSON.stringify([{ databaseId: 9, headSha: forkHead, status: "completed", conclusion: "success" }])),
+  ],
+  [
+    /^owner pr list/,
+    () =>
+      ok(
+        JSON.stringify([
+          { number: 1201, state: "OPEN", url: "fork", headRefOid: forkHead, isCrossRepository: true },
+          { number: 1190, state: "CLOSED", url: "old-fork", headRefOid: forkHead, isCrossRepository: true },
+        ]),
+      ),
+  ],
+  ...mainUpTo(real, "9089b2f"),
+])
+await redMainBot({
+  repository,
+  event: { id: redPush.id, event: "push", branch: "main", sha: redPush.sha, conclusion: "failure" },
+  io: io(named),
+})
+same(
+  "a fork's pull request named like the revert, with green ci, is never merged on a red push: the bot opens its own",
+  named.calls.filter((call) => call.who === "owner").map((call) => call.args.slice(0, 2).join(" ")),
+  ["pr list", "pr create"],
 )
 
 const green = recorder([
@@ -415,6 +445,13 @@ same("a dispatch names a drill SHA or a red run to rerun", Object.keys(workflow.
   "drill_sha",
   "rerun_run",
 ])
+same(
+  "ci on a fork's pull request never starts the job that holds the owner's token",
+  workflow.jobs["red-main-revert"].if.includes(
+    "(github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)",
+  ),
+  true,
+)
 same(
   "a drill reverts only from main, and only with a drill SHA",
   workflow.jobs["red-main-revert"].if.includes("github.ref == 'refs/heads/main' && inputs.drill_sha != ''"),

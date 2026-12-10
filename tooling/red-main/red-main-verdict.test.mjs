@@ -194,7 +194,15 @@ same(
 const confirmedPush = recorder([
   revertCi("success"),
   ...twiceMain,
-  [/^owner pr list/, () => ok(JSON.stringify([{ number: 1073, state: "OPEN", url: "u", headRefOid: "f".repeat(40) }]))],
+  [
+    /^owner pr list/,
+    () =>
+      ok(
+        JSON.stringify([
+          { number: 1073, state: "OPEN", url: "u", headRefOid: "f".repeat(40), isCrossRepository: false },
+        ]),
+      ),
+  ],
 ])
 await redMainBot({
   repository,
@@ -209,7 +217,15 @@ same(
 const confirmedPending = recorder([
   revertCi("in_progress"),
   ...twiceMain,
-  [/^owner pr list/, () => ok(JSON.stringify([{ number: 1073, state: "OPEN", url: "u", headRefOid: "f".repeat(40) }]))],
+  [
+    /^owner pr list/,
+    () =>
+      ok(
+        JSON.stringify([
+          { number: 1073, state: "OPEN", url: "u", headRefOid: "f".repeat(40), isCrossRepository: false },
+        ]),
+      ),
+  ],
 ])
 await redMainBot({
   repository,
