@@ -249,10 +249,18 @@ function plainAt(origin: Props["origin"], deck: Deck, room: Room) {
   const definition = definitionOf(origin.block)
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const width = definition.fitWidth === true ? room.w : undefined
-  return {
-    definition,
-    plain: drawing(definition, origin.props, deck)(form, width, undefined, heightOf(definition, room)),
-  }
+  const height = heightOf(definition, room)
+  const draw = drawing(definition, origin.props, deck)
+  const level =
+    definition.clash === undefined || draw.levels === 1
+      ? undefined
+      : firstFilled(
+          draw.levels - 1,
+          room,
+          (at) => draw(form, width, at, height),
+          (tree) => measured(tree, room, deck, definition),
+        )?.level
+  return { definition, plain: draw(form, width, level, height) }
 }
 
 export function drawnAt(origin: Props["origin"], deck: Deck, room: Room) {

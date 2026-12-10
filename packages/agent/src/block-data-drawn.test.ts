@@ -25,7 +25,10 @@ const rows = (last: number) => [
   ["Q4 26", last],
 ]
 
-async function chart() {
+const columnBlock = `block: "column", rows: ${JSON.stringify(rows(59))}`
+const lineBlock = `block: "line", periods: ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], series: [["Share", [27, 22, 18, 16, 15, 15, 13, 15, 14]]], suffix: "%", values: "all"`
+
+async function chart(placing = columnBlock) {
   const decks = memoryDecks(start)
   let minted = 0
   let calls = 0
@@ -46,7 +49,7 @@ async function chart() {
     }
   }
   const placed = await run(
-    `const s = get().slides[0]; insert({ kind: "block", block: "column", parent: s, box: { x: 120, y: 240 }, rows: ${JSON.stringify(rows(59))} })`,
+    `const s = get().slides[0]; insert({ kind: "block", parent: s, box: { x: 120, y: 240 }, ${placing} })`,
   )
   const block = placed.result as string
   const listing = async () => (await run("get({ target: get().slides[0] }).layers")).result as string
@@ -126,6 +129,20 @@ it("releases a kept label in one undoable edit that prints the data again", asyn
   })
   expect(refused.ok).toBe(false)
   expect(JSON.stringify(refused.fields)).toContain("keeps no field by hand")
+})
+
+it("keeps a line's retyped point value through a data change, names it, and releases it to the data", async () => {
+  const { run, named, block } = await chart(lineBlock)
+  const label = await named("Point value: Share 4")
+  const typed = await run(`update({ target: "${label}", text: "17%" })`)
+  expect(stale(typed.problems).map(({ node }) => node)).toEqual([label])
+  const moved = await run(
+    `update({ target: "${block}", props: { series: [["Share", [27, 22, 18, 19, 15, 15, 13, 15, 14]]] } })`,
+  )
+  expect(moved.problems.map(({ code }) => code)).not.toContain("block-edits-dropped")
+  expect(stale(moved.problems)[0]?.note).toContain('gives "19%"')
+  await run(`update({ target: "${label}", release: ["text"] })`)
+  expect(((await run(`get({ target: "${label}" }).layers`)).result as string).split("\n")[0]).toMatch(/text="19%"$/u)
 })
 
 it("tells an agent that moves a bar that the chart let go of its data", async () => {
