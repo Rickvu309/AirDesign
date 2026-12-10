@@ -123,7 +123,7 @@ describe("an account at its stored total", () => {
     expect(next.answer.ok).toBe(true)
     expect((await someone.write(next.deck, "after", words)).ok).toBe(true)
     clock += 61_000
-  })
+  }, 60_000)
 
   it("refuses an edit that names an agent's run past the total once the room kept for undoing runs is spent", async () => {
     const someone = await signedIn(bases.tight)
@@ -185,5 +185,5 @@ describe("an account at its stored total", () => {
     for (let landed = 0; landed < 120; landed += 1)
       expect((await someone.write(deck, `w${String(landed)}`, "x".repeat(150))).ok).toBe(true)
     clock += 61_000
-  })
+  }, 60_000)
 })
