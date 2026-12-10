@@ -27,7 +27,7 @@ import {
   uniformAlign,
   uniformColor,
 } from "@airdesign/doom"
-import { verbatim } from "@airdesign/taste"
+import { valuesNote, verbatim } from "@airdesign/taste"
 
 type Line = Extract<Geometry, { kind: "line" }>
 
@@ -204,7 +204,7 @@ const inert = (words: string) =>
     (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`,
   )
 
-function blockWords(node: Node): readonly string[] {
+function blockWords(doom: Doom, node: Node): readonly string[] {
   const origin = propOf(node, "origin")
   if (origin === undefined) return []
   const props = inert(verbatim(origin.props))
@@ -214,6 +214,7 @@ function blockWords(node: Node): readonly string[] {
     `block=${name.length <= blockShown && !/\s/u.test(name) ? name : verbatim(name.slice(0, blockShown))}`,
     `props=${shown}`,
     `(its layers draw from props: change its data with update({ target: ${verbatim(node.id)}, props }))`,
+    ...[valuesNote(doom, node.id)].flatMap((note) => (note === undefined ? [] : [note])),
   ]
 }
 
@@ -288,7 +289,7 @@ function lineOf(
   const role = propOf(node, "role")
   const kind = `${layerKind(node)}${role === undefined ? "" : `:${role}`}`
   const place = placeWords(doom, node, boxes)
-  return `${"  ".repeat(depth)}${[node.id, kind, ...(place === undefined ? [] : [place]), ...looksOf(node, node.id === detail), ...blockWords(node)].join(" ")}`
+  return `${"  ".repeat(depth)}${[node.id, kind, ...(place === undefined ? [] : [place]), ...looksOf(node, node.id === detail), ...blockWords(doom, node)].join(" ")}`
 }
 
 function walk(

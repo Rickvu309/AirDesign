@@ -16,7 +16,7 @@ visible_to:
     packages/taste/src/families/rows,
   ]
 public: [index.ts]
-max_public_names: 36
+max_public_names: 39
 max_lines: 450
 layout: ["*.ts"]
 door:
@@ -55,4 +55,5 @@ door:
         withTitle,
         zeroAxis,
       ]
+    point-values.ts: [pointValueClash, pointValueKits, pointValues, pointValuesProperty, valueRoom, valuesLeftOut]
     source-line.ts: [sourceLine, sourceProperty]

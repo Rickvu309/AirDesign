@@ -46,12 +46,12 @@ export const axisTicks = (ticks: Ticks, zoomed = false) =>
     gridlineName: `${zoomed ? "Zoomed gridline" : "Gridline"} ${String(i + 1)}`,
   }))
 
-export const chartValueAxis = (ticks: Ticks, kit: Kit, floor?: number) =>
+export const chartValueAxis = (ticks: Ticks, kit: Kit, floor?: number, gridlines: "nonzero" | "none" = "nonzero") =>
   kit.part("value-axis", {
     ticks: axisTicks(ticks, floor !== undefined).map((tick) =>
-      tick.at === floor ? { ...tick, gridline: false } : tick,
+      tick.at === floor || gridlines === "none" ? { ...tick, gridline: false } : tick,
     ),
-    gridlines: "nonzero",
+    gridlines,
     emphasis: "muted",
   })
 
