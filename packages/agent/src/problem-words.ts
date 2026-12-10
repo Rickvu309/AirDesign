@@ -177,7 +177,7 @@ function bandNote(fold: doom.Doom, { node, empty, fix }: Band): string {
         : `its ${String(fix.nodes.length)} layers under the title`
     return `${said}; move ${which} ${moved(fix.by)}, so they start at y ${String(fix.to)} in the middle of the body.`
   }
-  return `${said}; keep what is above it where it is and insert a second exhibit with that box, which it fills.`
+  return `${said}; keep what is above it where it is and insert a second exhibit with that box, which it fills. Give it something the slide does not show yet, not the same figures again.`
 }
 
 function titleNumberNote(
