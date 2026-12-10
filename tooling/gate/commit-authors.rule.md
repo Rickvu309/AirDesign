@@ -1,3 +1,3 @@
-# A commit is authored by the owner and has no `Co-authored-by` trailer or AI attribution line; a PR body or agent comment has no "Generated with", "responding on behalf of" or sol-loop review line
+# A commit is authored by the person who made it, never a bot or an agent's own address, and has no `Co-authored-by` trailer or AI attribution line; a PR body or agent comment has no "Generated with", "responding on behalf of" or sol-loop review line
 
-`tooling/gate/commit-authors.mjs` refuses the commit. `pnpm land` refuses that line in a body file or an open pull request before the gate and names it. `verify-airdesign comment` refuses a comment that carries one
+`tooling/gate/commit-authors.mjs` refuses the commit. Any person may author one, so an outside contributor's pull request is judged on its change. A machine author is a name or address with `[bot]`, GitHub's Copilot address, or a no-reply, agent or bot address at an AI vendor. `pnpm land` refuses that line in a body file or an open pull request before the gate and names it. `verify-airdesign comment` refuses a comment that carries one
