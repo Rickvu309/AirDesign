@@ -7,6 +7,7 @@ import { sourceOnly } from "./tooling/vitest/source-only.mjs"
 import LongestFirst from "./tooling/timings/vitest-longest-first.mjs"
 import { enforceLocalVitestGuard, localVitestMaxWorkers } from "./tooling/vitest/local-vitest-guard.mjs"
 import { testFilesByProject } from "./tooling/test-selection/unit-test-files.mjs"
+import { localChange, localStyles } from "./tooling/test-selection/style-sweep.mjs"
 
 requirePinnedNode()
 
@@ -15,6 +16,8 @@ const testFiles = testFilesByProject(root)
 enforceLocalVitestGuard({ root, files: Object.values(testFiles).flat() })
 const maxWorkers = localVitestMaxWorkers()
 const commit = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).stdout?.trim() ?? ""
+const styles = localStyles({ changed: () => localChange(root) })
+if (styles.said !== undefined) console.error(styles.said)
 
 const alias = [
   {
@@ -58,7 +61,7 @@ export default defineConfig({
     ...(maxWorkers === undefined ? {} : { maxWorkers }),
     sequence: { sequencer: LongestFirst },
     allowOnly: !process.env.CI,
-    env: commit === "" ? {} : { [commitVariable]: commit },
+    env: { ...(commit === "" ? {} : { [commitVariable]: commit }), ...styles.env },
     setupFiles: [
       "tooling/vitest/vitest-clean-environment.mjs",
       "tooling/vitest/vitest-no-network.mjs",
