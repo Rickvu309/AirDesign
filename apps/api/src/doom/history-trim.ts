@@ -72,9 +72,11 @@ type Old = { readonly kind: string | null; readonly rows: string; readonly bytes
 const counted = (old: Old | undefined) =>
   `${old?.rows ?? "0"} rows ${old?.bytes ?? "0"} bytes ${old?.decks ?? "0"} decks`
 
-export function oldHistoryLine(rows: readonly Old[]): string {
+export function oldHistoryLine(rows: readonly Old[]): string | undefined {
+  const all = rows.find((row) => row.kind === null)
+  if (Number(all?.rows ?? 0) === 0) return undefined
   const each = kinds.map((kind) => `${kind} ${counted(rows.find((row) => row.kind === kind))}`)
-  return `History older than ${String(limits.undoDays)} days, kept while trimming is off: ${each.join(", ")}, in all ${counted(rows.find((row) => row.kind === null))}`
+  return `History older than ${String(limits.undoDays)} days, kept while trimming is off: ${each.join(", ")}, in all ${counted(all)}`
 }
 
 export const oldHistoryStopped = (milliseconds: number) =>
@@ -92,7 +94,8 @@ export async function countOldHistory(url: string, write: (line: string) => void
   client.on("error", () => undefined)
   try {
     await client.connect()
-    write(oldHistoryLine((await client.query<Old>(oldSql, [limits.undoDays])).rows))
+    const line = oldHistoryLine((await client.query<Old>(oldSql, [limits.undoDays])).rows)
+    if (line !== undefined) write(line)
   } catch (error) {
     write(cancelled(error) ? oldHistoryStopped(milliseconds) : oldHistoryFailed)
   } finally {
