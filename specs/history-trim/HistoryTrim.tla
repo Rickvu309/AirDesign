@@ -1,6 +1,6 @@
 ---- MODULE HistoryTrim ----
 \* Trimming a deck's saved edit history older than 7 days (deck.trim_history in
-\* apps/api/src/platform/migrations/0054-trim-old-history.ts, ridden by trimAfterSave in
+\* apps/api/src/platform/migrations/0055-trim-old-history.ts, ridden by trimAfterSave in
 \* apps/api/src/doom/history-trim.ts after each save) against every reader of the deck's edit rows.
 \* Edits are numbered from 1 in the order they land. One agent's run wrote edit e when bit e - 1 of run is set; a
 \* person wrote the rest.

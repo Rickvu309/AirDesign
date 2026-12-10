@@ -16,8 +16,8 @@
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "56c74a3cbca9",
-      "blob": "2e0786ca56a7429f972b924f84ef6545de630aa4"
+      "digest": "f6dcf7729e89",
+      "blob": "e34609b4112d18629dbcd50e8d109d494253593a"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
@@ -35,13 +35,13 @@
       "file": "apps/api/src/doom/doom-route.ts",
       "names": ["doomViewHost"],
       "digest": "b57184cb5626",
-      "blob": "153090efd966bc2ab90943dbb67e4f3033cfe372"
+      "blob": "683ffb152a1844ef66ac254474543615bf1c9b7f"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["createDoom", "openDoom", "editDoom", "sinceDoom", "runDoom", "runPositions", "doomRev", "spendOnce"],
-      "digest": "80e1b86394c4",
-      "blob": "c9d3076a9c455f40bc14509c16cd6cc6a7877238"
+      "digest": "9d033a707278",
+      "blob": "8a52576c136c6b43b728e179dfc4ad4171916c37"
     },
     {
       "file": "apps/api/src/doom/media.ts",
