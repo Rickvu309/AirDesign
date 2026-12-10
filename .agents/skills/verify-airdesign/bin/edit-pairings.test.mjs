@@ -101,6 +101,38 @@ describe("the pairings box", () => {
     expect(judge(rows(same, same))).toEqual({ failed: [], notes: [], runs: 4 })
   })
 
+  it("reads a scenario main's code refuses as expected only where main runs and every fault is a refusal", () => {
+    const fade = { node: "w:6", opacity: 0.25 }
+    expect(
+      faultsOf({ expect: [{ kept: "opacity" }] }, { ...ended(), faded: { ...fade, refused: "shape" } }, S),
+    ).toEqual(["the opacity and its mark were refused (shape)"])
+    expect(faultsOf({ expect: [{ kept: "opacity" }] }, { ...ended(), faded: fade }, S)).toEqual([
+      "the opacity set with its mark was lost (opacity undefined)",
+    ])
+    const refused = (code, faults) => ({ ...row("s", code), older: "refuses", faults })
+    const mixed = { kind: "pair", a: "main", after: "main", b: "head", s: "head", control: false }
+    const verdict = judge([
+      refused(mixed, ["tab a cannot read the server's deck", "tab a has 1 edits left waiting (set-aside)"]),
+      refused({ kind: "roll", from: "head", to: "main" }, ["threw: main cannot read the deck head stored"]),
+      refused(pure("main", false), ["the opacity and its mark were refused (shape)"]),
+      refused(pure("head", false), ["tab a cannot read the server's deck"]),
+      refused(mixed, ["tab a cannot read the server's deck", "the opacity set with its mark was lost (opacity 1)"]),
+      { ...row("t", mixed), faults: ["tab a cannot read the server's deck"] },
+    ])
+    expect(verdict.expected.map((each) => each.pairing)).toEqual([
+      "a m, b h, server h",
+      "a m, b h, server h",
+      "head everywhere, then main everywhere with an edit waiting",
+      "a m, b m, server m",
+    ])
+    expect(verdict.failed.map((each) => `${each.scenario} | ${each.pairing}: ${each.fault}`)).toEqual([
+      "s | a h, b h, server h: tab a cannot read the server's deck",
+      "s | a m, b h, server h: tab a cannot read the server's deck",
+      "s | a m, b h, server h: the opacity set with its mark was lost (opacity 1)",
+      "t | a m, b h, server h: tab a cannot read the server's deck",
+    ])
+  })
+
   it("compares what a person sees: a deleted layer and revisions are left out", () => {
     const shown = visible({ rev: 9, onces: { a: 1 }, revs: {}, nodes: { b: { rev: 3, x: 1 }, a: { parent: null } } })
     expect(shown).toEqual({ nodes: { b: { x: 1 } } })
@@ -157,5 +189,17 @@ describe("the pairings box's table", () => {
       "1 failures in 15 scenarios in 190 runs\n  undo | a h, b m, server m: frame lost its radius style link\n    steps: a undo",
     )
     expect(failed.rerun).toBe("pnpm prove --set EDITS --only pairings --scenario 'undo'")
+  })
+
+  it("passes a run main's code refuses as its scenario expects, and prints each refusal under expected", () => {
+    const expected = [{ scenario: "plant", pairing: "a m, b m, server m", fault: "the mark was refused (shape)" }]
+    expect(readPairings({ ...answer([]), expected }, () => "")).toEqual({
+      status: "PASS",
+      evidence: [
+        "15 scenarios in 190 runs: every pairing ends equal, nothing lost, stored twice or waiting",
+        "  expected: 1 refusals by main's code, which cannot read what their scenario stores",
+        "    plant | a m, b m, server m: the mark was refused (shape)",
+      ].join("\n"),
+    })
   })
 })

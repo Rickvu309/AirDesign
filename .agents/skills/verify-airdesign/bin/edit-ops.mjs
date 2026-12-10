@@ -197,8 +197,8 @@ const agent = {
         ? undefined
         : [root, ...(world.extra ?? [])].map((node) => ({ node, prop: "opacity", value: 0.5 }))
     }),
-  fade: (world) =>
-    agentLand(world, `run-${String(world.step)}`, (fold, S) => {
+  fade: async (world) => {
+    const done = await agentLand(world, `run-${String(world.step)}`, (fold, S) => {
       const root = blockRoot(S, fold)
       const kid =
         root === undefined ? undefined : S.doom.descendantsOf(fold, root).find((each) => each.type === "shape")
@@ -208,7 +208,10 @@ const agent = {
         { node: kid.id, prop: "opacity", value: 0.25 },
         { node: kid.id, prop: "hand.opacity", value: true },
       ]
-    }),
+    })
+    if (done.ok === false && world.faded !== undefined) world.faded = { ...world.faded, refused: done.why }
+    return done
+  },
   redraw: (world) =>
     agentLand(world, `run-${String(world.step)}`, (fold, S) => {
       const root = blockRoot(S, fold)
