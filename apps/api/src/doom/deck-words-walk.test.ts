@@ -36,7 +36,20 @@ function seeded(script: string, figure: boolean): { readonly script: string; rea
 
 type Heard = { readonly path: string; readonly words: string }
 
-const dataFields = new Set(["name", "text", "words", "to", "word", "label", "value", "title", "subtitle", "chars"])
+const dataFields = new Set([
+  "name",
+  "text",
+  "words",
+  "to",
+  "word",
+  "label",
+  "value",
+  "title",
+  "subtitle",
+  "chars",
+  "kept",
+  "data",
+])
 const ownOutput = new Set(["logs", "result"])
 
 function spliced(value: unknown, written: ReadonlySet<string>, path = "", key = ""): readonly Heard[] {
@@ -75,9 +88,10 @@ const kinds = findingKinds()
 
 type Walked = { readonly answers: readonly Record<string, unknown>[]; readonly all: ReadonlySet<string> }
 
-async function walkOnce(script: string): Promise<Walked> {
+async function walkOnce(script: string, then: string | undefined): Promise<Walked> {
   const call = walker()
   const { script: written, written: words } = seeded(`${prelude}\n${script}`, script.includes('"figure"'))
+  const after = then === undefined ? undefined : seeded(`${prelude}\n${then}`, false)
   const deckName = `Plan${forged}`
   const made = await call("execute", {
     script: `createDeck({ style: "consulting", name: ${JSON.stringify(deckName)} })`,
@@ -86,22 +100,24 @@ async function walkOnce(script: string): Promise<Walked> {
   const answers = [
     made,
     await call("execute", { deck, script: `${written}\n;findings()` }),
+    ...(after === undefined ? [] : [await call("execute", { deck, script: `${after.script}\n;findings()` })]),
     await call("execute", { deck, script: "findings()" }),
     await call("execute", { deck, script: "get()" }),
     await call("execute", { deck, script: 'get({ find: "now call" })' }),
     await call("execute", { deck, script: "get().slides.map((slide) => get({ target: slide }))" }),
     await call("get_app_state", {}),
   ]
-  return { answers, all: new Set([...words, deckName]) }
+  return { answers, all: new Set([...words, ...(after?.written ?? []), deckName]) }
 }
 
 const walks = new Map<string, Promise<Walked>>()
 
-function walked(script: string): Promise<Walked> {
-  const known = walks.get(script)
+function walked({ script, then }: { readonly script: string; readonly then?: string }): Promise<Walked> {
+  const key = `${script}\n${then ?? ""}`
+  const known = walks.get(key)
   if (known !== undefined) return known
-  const started = walkOnce(script)
-  walks.set(script, started)
+  const started = walkOnce(script, then)
+  walks.set(key, started)
   return started
 }
 
@@ -110,14 +126,14 @@ beforeAll(async () => {
 })
 
 describe("words a deck's author wrote reach an agent only marked as data", () => {
-  it.for(faulty)("$name", { timeout: 60_000 }, async ({ script }) => {
-    const { answers, all } = await walked(script)
+  it.for(faulty)("$name", { timeout: 60_000 }, async (slide) => {
+    const { answers, all } = await walked(slide)
     expect(answers.flatMap((answer) => spliced(answer, all))).toEqual([])
   })
 
   it("heard every finding kind with the author's words in place", { timeout: 600_000 }, async () => {
     const heard = new Set<string>()
-    for (const { script } of faulty) for (const code of codes((await walked(script)).answers)) heard.add(code)
+    for (const slide of faulty) for (const code of codes((await walked(slide)).answers)) heard.add(code)
     expect(kinds.filter((kind) => !heard.has(kind))).toEqual([])
   })
 })
