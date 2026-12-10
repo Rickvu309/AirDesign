@@ -100,7 +100,6 @@ test("a signed-out guest's tab stays quick on a deck whose pictures were planted
   baseURL,
   stack,
 }) => {
-  test.setTimeout(60_000)
   const { guestRoutes } = await catalog()
   const owner = await stack.signIn()
   const pictures = hostilePictures()
@@ -119,21 +118,18 @@ test("a signed-out guest's tab stays quick on a deck whose pictures were planted
       () => answers.set(url.searchParams.get("sha256") ?? "", { status: response.status(), body: "" }),
     )
   })
-  const started = Date.now()
+  const cdp = await context.newCDPSession(visitor)
+  await cdp.send("Performance.enable", { timeDomain: "threadTicks" })
   await visitor.goto(`/s/${deck}`)
   await expect(visitor.locator('[data-present-page="stage"]')).toBeVisible()
   await expect.poll(() => answers.size).toBe(4)
-  const asked = Date.now()
   expect(await visitor.evaluate(() => document.title)).not.toBe("run")
-  expect(Date.now() - asked).toBeLessThan(1_000)
-  expect(Date.now() - started).toBeLessThan(20_000)
   const answered = (name: string) => answers.get(hashes[name] ?? "")
   expect(answered("scripted")?.status).toBe(200)
   expect(answered("scripted")?.body).not.toMatch(/script|onload|outside\.example/)
   for (const name of ["fanOut", "raster", "embedded"]) expect([name, answered(name)?.status]).toEqual([name, 404])
-  const cdp = await context.newCDPSession(visitor)
-  const metrics = (await cdp.send("Performance.enable"), await cdp.send("Performance.getMetrics")).metrics
-  const heap = metrics.find((metric) => metric.name === "JSHeapUsedSize")?.value ?? 0
-  expect(heap).toBeLessThan(200_000_000)
+  const metrics = new Map((await cdp.send("Performance.getMetrics")).metrics.map((each) => [each.name, each.value]))
+  expect(metrics.get("TaskDuration")).toBeLessThan(5)
+  expect(metrics.get("JSHeapUsedSize")).toBeLessThan(200_000_000)
   await context.close()
 })
