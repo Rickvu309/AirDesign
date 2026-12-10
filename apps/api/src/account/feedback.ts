@@ -57,7 +57,7 @@ export class FeedbackReports {
     this.requested = true
     if (this.running) return
     this.running = true
-    void this.drain(this.options.send)
+    this.drain(this.options.send).catch(() => console.error("Feedback retry failed"))
   }
 
   private async drain(send: FeedbackSender): Promise<void> {
@@ -66,8 +66,6 @@ export class FeedbackReports {
         this.requested = false
         await forwardFeedback(this.options.db, send)
       }
-    } catch {
-      console.error("Feedback retry failed")
     } finally {
       this.running = false
     }

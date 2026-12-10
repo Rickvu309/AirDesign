@@ -41,16 +41,12 @@ export async function drainOriginals(
   options: { readonly owner?: string; readonly batch?: number } = {},
 ): Promise<void> {
   if (store === undefined) return
-  try {
-    const result = await db.query<{ key: string }>(
-      `select key from deck.original_delete
-       where $1::text is null or owner = $1 order by attempted, key limit $2`,
-      [options.owner ?? null, options.batch ?? 100],
-    )
-    const keys = result.rows.map((row) => row.key)
-    for (let start = 0; start < keys.length; start += together)
-      await drainSome(db, store, keys.slice(start, start + together))
-  } catch {
-    process.stderr.write("api original drain failed\n")
-  }
+  const result = await db.query<{ key: string }>(
+    `select key from deck.original_delete
+     where $1::text is null or owner = $1 order by attempted, key limit $2`,
+    [options.owner ?? null, options.batch ?? 100],
+  )
+  const keys = result.rows.map((row) => row.key)
+  for (let start = 0; start < keys.length; start += together)
+    await drainSome(db, store, keys.slice(start, start + together))
 }

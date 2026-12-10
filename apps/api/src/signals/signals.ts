@@ -220,6 +220,7 @@ export function exitOnCrash(signals: Signals, exit: (code: number) => void = pro
     Sentry.captureException(error)
     if (exiting) return
     exiting = true
-    void Promise.allSettled([signals.drain(), Sentry.flush(sendBound)]).finally(() => exit(1))
+    const leave = () => exit(1)
+    Promise.allSettled([signals.drain(), Sentry.flush(sendBound)]).then(leave, leave)
   }
 }

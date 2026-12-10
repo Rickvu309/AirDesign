@@ -155,7 +155,9 @@ export function startApi(
   })
 
   function drain(): void {
-    void drainOriginals(deck, originals, { batch: 1000 })
+    drainOriginals(deck, originals, { batch: 1000 }).catch(() => {
+      write("stderr", "api original drain failed")
+    })
     removeDeletedLayers(deck).catch(() => {
       write("stderr", "api deleted layers failed")
     })

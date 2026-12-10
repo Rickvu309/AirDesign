@@ -432,10 +432,10 @@ export const routes: readonly Route[] = [
 
 const unwatched: Work = { named: () => undefined, done: () => undefined }
 
-async function handle(context: Context): Promise<void> {
+function handle(context: Context): void {
   const { req, res } = context
   let name = "request"
-  try {
+  const serve = async (): Promise<void> => {
     const url = readTarget(req.url)
     const route = routes.find(
       (candidate) =>
@@ -456,9 +456,10 @@ async function handle(context: Context): Promise<void> {
     } finally {
       work.done()
     }
-  } catch (error) {
-    answerThrow(context, name, error)
   }
+  serve().catch((error: unknown) => {
+    answerThrow(context, name, error)
+  })
 }
 
 export function createApi(given: ApiOptions): Server {
@@ -493,7 +494,7 @@ export function createApi(given: ApiOptions): Server {
   const mint = options.mint ?? randomUUID
   void options.listen.open().catch(() => undefined)
   const server = createServer((req, res) => {
-    void handle({ options, now, mint, req, res })
+    handle({ options, now, mint, req, res })
   })
   startBackgroundJobs(server, {
     session: options.session,

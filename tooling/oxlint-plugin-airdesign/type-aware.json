@@ -13,7 +13,23 @@
       "files": ["**/apps/*/src/**", "**/packages/*/src/**"],
       "rules": {
         "typescript/no-floating-promises": "error",
-        "typescript/switch-exhaustiveness-check": ["error", { "considerDefaultExhaustiveForUnions": true }]
+        "typescript/switch-exhaustiveness-check": [
+          "error",
+          {
+            "considerDefaultExhaustiveForUnions": true
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/apps/api/src/**"],
+      "rules": {
+        "typescript/no-floating-promises": [
+          "error",
+          {
+            "ignoreVoid": false
+          }
+        ]
       }
     },
     {

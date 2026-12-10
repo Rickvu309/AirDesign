@@ -289,11 +289,14 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         ),
       )
     }),
-    images: (deck, names) => {
+    images: async (deck, names) => {
       const found = storedImages(db, deck, email, names, images, (sha256) => freshOf(deck).add(sha256))
       fetching.add(found)
-      void found.finally(() => fetching.delete(found))
-      return found
+      try {
+        return await found
+      } finally {
+        fetching.delete(found)
+      }
     },
     uploadLink: async (deck) => {
       try {
