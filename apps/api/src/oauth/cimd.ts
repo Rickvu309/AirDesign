@@ -50,7 +50,7 @@ function parsed(bytes: Uint8Array): unknown {
 const refused = (refusal: DocumentRefusal): FetchedDocument => ({ ok: false, refusal })
 
 async function fetched(url: URL, net: PinnedNet, cap: number, signal: AbortSignal): Promise<FetchedDocument> {
-  const at = await pinnedAddress(url, net)
+  const at = await pinnedAddress(url, net, signal)
   if (typeof at === "string") return refused(at)
   const answer = await net.get(url, at, signal)
   if (answer.status !== 200) {

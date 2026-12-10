@@ -26,6 +26,7 @@ const upstream = `https://raw.githubusercontent.com/google/fonts/${fontRevision}
 const prefix = `fonts/${fontRevision}`
 const maximumFile = 32 * 1024 * 1024
 const bytesHeld = 64 * 1024 * 1024
+export const fontLoadsAtOnce = 4
 const localFaces: Readonly<Record<string, readonly FontFile[]>> = {
   "Liberation Sans Narrow": [
     { file: "LiberationSansNarrow-Regular.ttf", style: "normal", weight: "400" },
@@ -46,6 +47,8 @@ export class FontSource {
   private readonly budget: number
   private readonly held = new Map<string, { readonly bytes: Promise<Buffer>; size: number }>()
   private heldBytes = 0
+  private loading = 0
+  private readonly queued: (() => void)[] = []
 
   constructor(store: FontStore | undefined, network: typeof fetch = fetch, budget = bytesHeld) {
     this.store = store
@@ -82,7 +85,7 @@ export class FontSource {
       this.held.set(key, found)
       return found.bytes
     }
-    const entry = { bytes: this.load(family, file), size: 0 }
+    const entry = { bytes: this.gated(() => this.load(family, file)), size: 0 }
     this.held.set(key, entry)
     entry.bytes.then(
       (bytes) => {
@@ -98,6 +101,18 @@ export class FontSource {
       () => this.held.delete(key),
     )
     return entry.bytes
+  }
+
+  private async gated(load: () => Promise<Buffer>): Promise<Buffer> {
+    if (this.loading < fontLoadsAtOnce) this.loading += 1
+    else await new Promise<void>((given) => this.queued.push(given))
+    try {
+      return await load()
+    } finally {
+      const next = this.queued.shift()
+      if (next === undefined) this.loading -= 1
+      else next()
+    }
   }
 
   private async load(family: FontFamily, file: string): Promise<Buffer> {

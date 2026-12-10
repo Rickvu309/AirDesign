@@ -1,6 +1,16 @@
-import { type AcceptedMedia, type Hex, acceptedMedia, inkBox, inkDrawSize, svgToInk } from "@airdesign/doom"
+import {
+  type AcceptedMedia,
+  type Hex,
+  acceptedMedia,
+  inkBox,
+  inkDrawSize,
+  mediaTypeOf,
+  svgToInk,
+} from "@airdesign/doom"
 import { brandColor } from "@airdesign/taste"
 import type { Sharp } from "sharp"
+
+import { drawSvg } from "./svg-draw.js"
 
 const decoder = async () => (await import("sharp")).default
 
@@ -13,11 +23,11 @@ async function alphaOf(drawn: Sharp) {
 }
 
 async function cutVector(taken: AcceptedMedia): Promise<AcceptedMedia> {
-  const sharp = await decoder()
   const size = inkDrawSize(taken)
-  const drawn = await alphaOf(
-    sharp(taken.bytes, { density: (72 * size.width) / taken.width }).resize(size.width, size.height),
-  )
+  const ask = { bytes: taken.bytes, density: (72 * size.width) / taken.width, ...size, fit: "fill" } as const
+  const painted = await drawSvg(ask)
+  if (painted === undefined) throw new Error("svg")
+  const drawn = { ink: inkBox(painted.rgba, painted.width, painted.height, 4), ...painted }
   if (drawn.ink === null || whole(drawn.ink, drawn.width, drawn.height)) return taken
   const again = acceptedMedia(svgToInk(taken.bytes, drawn.ink, drawn))
   return typeof again === "string" ? taken : again
@@ -42,6 +52,10 @@ export async function cutToInk(taken: AcceptedMedia): Promise<AcceptedMedia> {
 const colorSide = 160
 
 export async function inkColor(bytes: Uint8Array): Promise<Hex | undefined> {
+  if (mediaTypeOf(bytes) === "image/svg+xml") {
+    const drawn = await drawSvg({ bytes, density: 144, width: colorSide, height: colorSide, fit: "inside" })
+    return drawn === undefined ? undefined : brandColor(drawn.rgba, 4)
+  }
   const sharp = await decoder()
   const { data } = await sharp(bytes, { density: 144 })
     .resize(colorSide, colorSide, { fit: "inside" })

@@ -1,9 +1,13 @@
+import { createSocket } from "node:dgram"
+import { readFile } from "node:fs/promises"
+import { fileURLToPath } from "node:url"
 import { activeParts, logoCorpus } from "@airdesign/doom/testing"
 import { inkBox } from "@airdesign/doom"
 import sharp from "sharp"
 import { describe, expect, it } from "vitest"
-import { fetchImage, imageAddress } from "./image-fetch.js"
-import { publicAddress, type PinnedNet, type Resolved } from "./pinned-net.js"
+import { fetchImage, imageAddress, readImage } from "./image-fetch.js"
+import { svgLimits } from "./svg-draw.js"
+import { pinnedNet, publicAddress, type PinnedNet, type Resolved } from "./pinned-net.js"
 
 function png(width: number, height: number): Uint8Array {
   const bytes = new Uint8Array(24)
@@ -181,6 +185,38 @@ describe("fetching an image an agent names", () => {
       refusal: "timeout",
     })
   })
+
+  it("stops waiting when the name server does not answer in time", async () => {
+    const silent: PinnedNet = {
+      resolve: () => new Promise(() => {}),
+      get: async () => {
+        throw new Error("never reached")
+      },
+    }
+    expect(await fetchImage("https://blackhole.example.com/a.png", silent, { wait: 20 })).toEqual({
+      ok: false,
+      refusal: "timeout",
+    })
+  })
+
+  it("asks a name server that never answers without holding a thread other work waits on", async () => {
+    const server = createSocket("udp4")
+    await new Promise<void>((done) => server.bind(0, "127.0.0.1", done))
+    const silent = pinnedNet("image/png", "test", [`127.0.0.1:${String(server.address().port)}`])
+    try {
+      const started = performance.now()
+      const asked = Array.from({ length: 8 }, (_, at) =>
+        fetchImage(`https://host${String(at)}.blackhole.example.com/a.png`, silent, { wait: 300 }),
+      )
+      const read = performance.now()
+      await readFile(fileURLToPath(import.meta.url))
+      expect(performance.now() - read).toBeLessThan(250)
+      for (const answer of await Promise.all(asked)) expect(answer).toEqual({ ok: false, refusal: "timeout" })
+      expect(performance.now() - started).toBeLessThan(1_500)
+    } finally {
+      server.close()
+    }
+  })
 })
 
 const corpus = await logoCorpus()
@@ -247,4 +283,20 @@ describe("the logo corpus fetched by an agent", () => {
       else expect(["type", "size"]).toContain(fetched.refusal)
     },
   )
+})
+
+describe("an SVG that takes long to draw", () => {
+  it("is refused within the drawing bound, while four of them leave the server's other work free", async () => {
+    const heavy = new TextEncoder().encode(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048"><defs><filter id="f" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="400"/><feMorphology operator="erode" radius="500"/><feConvolveMatrix order="9" kernelMatrix="${Array(81).fill(1).join(" ")}"/></filter></defs><rect x="10" y="10" width="2000" height="2000" filter="url(#f)"/></svg>`,
+    )
+    const started = performance.now()
+    const drawn = Array.from({ length: 4 }, () => readImage(heavy))
+    await new Promise((done) => setTimeout(done, 500))
+    const read = performance.now()
+    await readFile(fileURLToPath(import.meta.url))
+    expect(performance.now() - read).toBeLessThan(250)
+    for (const answer of await Promise.all(drawn)) expect(answer).toEqual({ ok: false, refusal: "type" })
+    expect(performance.now() - started).toBeLessThan(4 * (svgLimits.ms + 1_000))
+  }, 30_000)
 })
