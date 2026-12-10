@@ -122,6 +122,25 @@ const person = {
     world.recoloured = { node: kid.id, fills }
     return pushed(tab.deck.push([{ node: kid.id, prop: "fills", value: fills }]))
   },
+  fade: (tab, world) => {
+    const view = tab.deck.view()
+    const root = blockRoot(tab.code, view)
+    const kid =
+      root === undefined ? undefined : tab.code.doom.descendantsOf(view, root).find((each) => each.type === "shape")
+    if (kid === undefined) return { ok: false, why: "no block" }
+    world.faded = { node: kid.id, opacity: 0.4 }
+    return pushed(tab.deck.push([{ node: kid.id, prop: "opacity", value: 0.4 }]))
+  },
+  unfade: (tab, world) =>
+    world.faded === undefined
+      ? { ok: false, why: "nothing faded" }
+      : pushed(tab.deck.push([{ node: world.faded.node, prop: "parent", value: null }])),
+  detachBlock: (tab) => {
+    const root = blockRoot(tab.code, tab.deck.view())
+    return root === undefined
+      ? { ok: false, why: "no block" }
+      : pushed(tab.deck.push([{ node: root, prop: "origin", value: null }]))
+  },
   dim: (tab) => {
     const root = blockRoot(tab.code, tab.deck.view())
     return root === undefined

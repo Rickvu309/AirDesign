@@ -10,8 +10,6 @@ function blocksAbove(view: doom.Doom, id: doom.NodeId): readonly doom.NodeId[] {
   return roots
 }
 
-export const insideBlock = (view: doom.Doom, id: doom.NodeId): boolean => blocksAbove(view, id).length > 0
-
 export function blockName(view: doom.Doom, root: doom.NodeId): string {
   const block = doom.propOf(view.nodes.get(root), "origin")?.block ?? ""
   const words = block.replace(/^deck\//, "").replaceAll("-", " ")

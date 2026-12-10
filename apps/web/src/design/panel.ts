@@ -89,7 +89,6 @@ export type PanelSection = {
   readonly trait: SectionName
   readonly label: string | null
   readonly strips: readonly (readonly PanelControl[])[]
-  readonly note?: string
 }
 
 export type PanelModel = {
@@ -161,10 +160,7 @@ export function panelOfMany(models: readonly [PanelModel, ...PanelModel[]]): Pan
       const each = present(found.map((section) => section.strips.flat().find(({ field }) => field === control.field)))
       return each === null ? [] : [manyControl(each, control)]
     })
-    const note = found.find((section) => section.note !== undefined)?.note
-    return controls.length === 0
-      ? []
-      : [{ ...lead, strips: arrange(lead.trait, controls), ...(note === undefined ? {} : { note }) }]
+    return controls.length === 0 ? [] : [{ ...lead, strips: arrange(lead.trait, controls) }]
   })
   const [first, ...rest] = models
   return { node: (rest.at(-1) ?? first).node, nodes, kind: "many", selectionKinds, sections }

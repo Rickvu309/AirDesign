@@ -1,4 +1,4 @@
-export { insideBlock, selectionBlock } from "./block-link.js"
+export { selectionBlock } from "./block-link.js"
 export { useDeckBlocks } from "./deck-blocks.js"
 export { deckName, renameDeck } from "./deck-name-edit.js"
 export { DeckTitleEdit } from "./deck-title-edit.js"

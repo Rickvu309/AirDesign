@@ -185,6 +185,7 @@ export const keptNames: Readonly<Record<string, string>> = {
   fills: "fill",
   strokes: "stroke",
   hidden: "hidden",
+  opacity: "opacity",
 }
 
 function keptWords(node: Node): string | undefined {
