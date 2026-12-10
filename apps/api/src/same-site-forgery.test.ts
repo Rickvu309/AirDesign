@@ -1,12 +1,4 @@
-import {
-  deckRoutes,
-  doomRoutes,
-  imageUploadPath,
-  mcpRoutes,
-  oauthRoutes,
-  shareRoutes,
-  signInRoutes,
-} from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, mcpRoutes, shareRoutes } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { startIds } from "./doom/doom-start.js"
@@ -124,30 +116,20 @@ it("accepts the app's pages on the sign-in origin and refuses an origin the sett
   expect((await deckRow(deck))?.trashed).toBeNull()
 })
 
-const takesNoSessionCookie = {
-  signInMailToATypedAddress: signInRoutes.email.path,
-  agentServersRegisterByDynamicRegistration: oauthRoutes.register.path,
-  agentServersTradeCodesForTokens: oauthRoutes.token.path,
-  agentServersRevokeTheirTokens: oauthRoutes.revoke.path,
-  uploadsCarryASignedAddress: imageUploadPath,
-  signedFileAddressesOfASelfHostWithoutABucket: "/files",
-  bearerProtectedDeploymentSmokeSession: "/smoke/session",
-  publicServerCard: mcpRoutes.serverCard.path,
-}
-
-const checksOriginItself = { mcpServerRefusesOriginsItDoesNotServe: mcpRoutes.mcp.path }
-
-it("refuses a same-site page on every route that changes something for a session cookie", async () => {
-  const itself: readonly string[] = Object.values(checksOriginItself)
-  const exempt: readonly string[] = [...Object.values(takesNoSessionCookie), ...itself]
-  const changing = routes.filter((route) => route.method !== "GET")
-  expect(exempt.filter((path) => !changing.some((route) => route.path === path))).toEqual([])
-  for (const path of itself) expect((await forged(path, {})).status).toBe(403)
+it("refuses a same-site page on every route that declares its caller to be our own page and changes something", async () => {
+  const fromOwnPage = routes.filter((route) => route.caller === "own-page" && route.method !== "GET")
+  expect(fromOwnPage.length).toBeGreaterThan(40)
   const answers: Record<string, unknown> = {}
-  for (const route of changing.filter(({ path }) => !exempt.includes(path))) {
+  for (const route of fromOwnPage) {
     const answer = await forged(route.path, {})
     answers[route.path] = { status: answer.status, body: await answer.json().catch(() => undefined) }
   }
   const refused = { status: 403, body: { ok: false, refusal: "origin" } }
   expect(answers).toEqual(Object.fromEntries(Object.keys(answers).map((path) => [path, refused])))
+})
+
+it("refuses an origin it does not serve on the agent route, which declares OAuth clients its callers", async () => {
+  const agents = routes.filter((route) => route.caller === "oauth-client" && route.method === "any")
+  expect(agents.map((route) => route.path)).toEqual([mcpRoutes.mcp.path])
+  for (const route of agents) expect((await forged(route.path, {})).status).toBe(403)
 })

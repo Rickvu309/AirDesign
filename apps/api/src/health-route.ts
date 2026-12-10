@@ -9,11 +9,13 @@ type HealthVisit = { readonly options: { readonly commit?: string | undefined };
 export const healthRoutes = [
   {
     method: "GET" as const,
+    caller: "anyone" as const,
     path: "/health",
     serve: async ({ res }: HealthVisit) => sendJson(res, 200, { ok: true }),
   },
   {
     method: "GET" as const,
+    caller: "anyone" as const,
     path: "/version",
     serve: async ({ options, res }: HealthVisit) =>
       sendJson(res, 200, { version: productVersion, commit: options.commit ?? "unknown" }),

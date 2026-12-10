@@ -8,6 +8,7 @@ export type SignedJson = { readonly email: string; readonly raw: unknown }
 
 export type PostRoute<Visit> = {
   readonly method: "POST"
+  readonly caller: "own-page"
   readonly path: string
   readonly serve: (visit: Visit) => Promise<void>
 }

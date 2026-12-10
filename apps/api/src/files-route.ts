@@ -63,4 +63,10 @@ async function serveFiles({ options, req, res, query, body }: FilesVisit): Promi
   answer(res, 200, "")
 }
 
-export const filesRoute = { method: "any", path: filesPath, serve: serveFiles, cap: limits.media } as const
+export const filesRoute = {
+  method: "any",
+  caller: "anyone",
+  path: filesPath,
+  serve: serveFiles,
+  cap: limits.media,
+} as const

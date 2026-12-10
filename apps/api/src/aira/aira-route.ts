@@ -46,6 +46,7 @@ async function streamLines(res: ServerResponse, lines: AsyncIterable<AiraLine>):
 
 type AiraServed<Visit> = {
   readonly method: "POST"
+  readonly caller: "own-page"
   readonly path: string
   readonly cap?: number
   readonly serve: (visit: Visit) => Promise<void>
@@ -55,6 +56,7 @@ export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): r
   return [
     {
       method: "POST",
+      caller: "own-page",
       path: airaRoutes.turn.path,
       cap: airaTurnCap,
       serve: async (visit) => {
@@ -78,6 +80,7 @@ export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): r
     },
     {
       method: "POST",
+      caller: "own-page",
       path: airaRoutes.stop.path,
       serve: async (visit) => {
         const signed = await http.signedJson(visit)

@@ -1,0 +1,5 @@
+# Every API route declares who may call it, and a route that says our own page refuses a post from any other page
+
+`Route` in `apps/api/src/server.ts` requires `caller`: `"own-page"` (a browser on the app's own origin, signed in or signing in), `"oauth-client"` (an agent with a bearer token) or `"anyone"` (public reads, signed addresses, a sign-in mail to a typed address, client registration). A route without it does not compile, and every route factory's own type names the callers it may hold. The server serves only the `routes` table, so no route escapes the declaration.
+
+`apps/api/src/same-site-forgery.test.ts` walks the table: every route that declares `"own-page"` and changes something answers a post from a same-site page with 403 `origin`, through `ownPage` in `apps/api/src/own-page.ts`, and the agent route, which declares OAuth clients, refuses an origin it does not serve. Declaring `"own-page"` on a reader that does not call `ownPage` fails the walk, so a declaration cannot claim more than the reader holds.

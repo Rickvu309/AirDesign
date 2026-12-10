@@ -12,6 +12,7 @@ type CreditsVisit = AccountVisit & {
 export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<Visit>) {
   return Object.entries(creditsRoutes).map(([name, route]) => ({
     method: route.method,
+    caller: "own-page" as const,
     path: route.path,
     serve: async (visit: Visit) => {
       const session = await sessionJson(http, visit)

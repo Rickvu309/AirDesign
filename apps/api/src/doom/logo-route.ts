@@ -14,6 +14,7 @@ type LogoVisit = {
 export function logoRoute<Visit extends LogoVisit>(http: JsonHttp<Visit>, finder: (visit: Visit) => LogoFinder) {
   return {
     method: "POST" as const,
+    caller: "own-page" as const,
     path: logoRoutes.find.path,
     serve: async (visit: Visit) => {
       const signed = await http.signedJson(visit)

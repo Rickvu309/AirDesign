@@ -15,11 +15,13 @@ export function airaUsageRoute<Visit extends UsageVisit>(
   http: AccountHttp<Visit>,
 ): {
   readonly method: "POST"
+  readonly caller: "own-page"
   readonly path: typeof airaRoutes.usage.path
   readonly serve: (visit: Visit) => Promise<void>
 } {
   return {
     method: airaRoutes.usage.method,
+    caller: "own-page",
     path: airaRoutes.usage.path,
     serve: async (visit) => {
       const session = await sessionJson(http, visit)

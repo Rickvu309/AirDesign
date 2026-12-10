@@ -95,8 +95,11 @@ type Visit = Context & {
 
 type Serve = (visit: Visit) => Promise<void>
 
+export type RouteCaller = "own-page" | "oauth-client" | "anyone"
+
 export type Route = {
   readonly method: "GET" | "POST" | "any"
+  readonly caller: RouteCaller
   readonly path: string
   readonly serve: Serve
   readonly cap?: number
@@ -192,6 +195,7 @@ function jsonRoute<Read extends Reader>(
 ): PostRoute<Visit> {
   return {
     method: "POST",
+    caller: "own-page",
     path: served.path,
     serve: async (visit) => {
       const signed = await signedJson(visit)
@@ -380,22 +384,22 @@ const http = { ownPage, signedIn, signedJson, jsonRoute, answerSize, sendJson, c
 
 export const routes: readonly Route[] = [
   ...fontRouteList,
-  { method: "GET", path: mcpRoutes.resourceMetadata.path, serve: resourceMetadataRoute },
-  { method: "GET", path: mcpRoutes.resourceMetadataByPath.path, serve: resourceMetadataRoute },
-  { method: "GET", path: mcpRoutes.authorizationMetadata.path, serve: authorizationMetadataRoute },
+  { method: "GET", caller: "anyone", path: mcpRoutes.resourceMetadata.path, serve: resourceMetadataRoute },
+  { method: "GET", caller: "anyone", path: mcpRoutes.resourceMetadataByPath.path, serve: resourceMetadataRoute },
+  { method: "GET", caller: "anyone", path: mcpRoutes.authorizationMetadata.path, serve: authorizationMetadataRoute },
   ...healthRoutes,
-  { method: "POST", path: "/smoke/session", serve: smokeRoute },
-  { method: "any", path: mcpRoutes.mcp.path, serve: mcpRoute },
-  { method: "any", path: mcpRoutes.serverCard.path, serve: serverCardRoute },
+  { method: "POST", caller: "anyone", path: "/smoke/session", serve: smokeRoute },
+  { method: "any", caller: "oauth-client", path: mcpRoutes.mcp.path, serve: mcpRoute },
+  { method: "any", caller: "anyone", path: mcpRoutes.serverCard.path, serve: serverCardRoute },
   imageUploadRoute(sendJson),
   ...airaRouteList(http),
   airaUsageRoute(http),
   feedbackHttp(http),
   ...creditsRouteList(http),
-  { method: "POST", path: oauthRoutes.register.path, serve: registerRoute },
+  { method: "POST", caller: "anyone", path: oauthRoutes.register.path, serve: registerRoute },
   ...oauthConsentRoutes(http),
-  { method: "POST", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
-  { method: "POST", path: oauthRoutes.revoke.path, serve: revokeRoute, cap: limits.form },
+  { method: "POST", caller: "oauth-client", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
+  { method: "POST", caller: "oauth-client", path: oauthRoutes.revoke.path, serve: revokeRoute, cap: limits.form },
   ...signInRouteList(jsonBody),
   exportRoute(http),
   filesRoute,
