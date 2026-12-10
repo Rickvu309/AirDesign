@@ -2,7 +2,7 @@
 
 After: slide-background
 
-`tests/browser/editor-slides.spec.ts`, `editor-slides-transform.spec.ts`, `editor-presenting.spec.ts` and `editor-slide-address.spec.ts` hold slide commands, the show and the slide address.
+`tests/browser/editor-slides.spec.ts`, `editor-slides-transform.spec.ts`, `editor-presenting.spec.ts` and `editor-slide-address.spec.ts` hold slide commands, the show and the slide address; journey `present-guest` copies the present link and has a guest on a slow link turn a figure and page to the end.
 
 ## Gotchas
 

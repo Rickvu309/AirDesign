@@ -16,7 +16,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Deck view](./deck-view.md): `chat-deck-view`, `deck-view`, `mobile-deck-view`
 - [Grid view](./grid-view.md)
 - [Deck names, search and All decks](./deck-names.md): `deck-list-trash`
-- [Keep edits on the device and paint from it](./keep-typed-text.md)
+- [Keep edits on the device and paint from it](./keep-typed-text.md): `tabs-offline`
 - [Zoom and pan the slide](./navigate-zoom-pan.md)
 - [Move and resize an element](./move-resize.md)
 - [Select layers on a slide](./canvas-select.md)
@@ -29,8 +29,8 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Connectors and diagrams](./connector-diagram.md)
 - [Set an element's design from the Design panel](./design-panel.md)
 - [Set a slide's background](./slide-background.md)
-- [Slide commands and Present](./slide-commands.md)
-- [Undo and redo the person's edits](./person-undo.md): `block-round-trip`, `calendar-undo`
+- [Slide commands and Present](./slide-commands.md): `present-guest`
+- [Undo and redo the person's edits](./person-undo.md): `block-round-trip`, `calendar-undo`, `chart-by-hand`
 - [Speaker notes](./speaker-notes.md)
 - [Slide paint](./slide-paint.md): `path-paint`, `path-seams`
 - [Slide size](./slide-size.md): `slide-size`
@@ -40,7 +40,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Send feedback](./send-feedback.md): `send-feedback`
 - [Delete account](./delete-account.md)
 - [Ask Aira through the server](./aira-turn.md): `aira-panel`
-- [Connected agents](./connected-agents.md): `connected-agents`, `consulting-mcp`, `execute-agent`
+- [Connected agents](./connected-agents.md): `connected-agents`, `consulting-mcp`, `execute-agent`, `hostile-content`
 - [Ask Aira in the Agent panel](./aira-panel.md): `aira-attachments`, `aira-chat-context`, `aira-panel`, `aira-resume`, `aira-review`, `aira-run-views`, `aira-unplanned-check`
 - [Agent recipes and kit pieces](./agent-recipes.md)
 - [Usage page](./usage-page.md): `usage-page`
