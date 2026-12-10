@@ -1,7 +1,7 @@
 import { readDeckId, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { blocks, formats, pieces, problemRules, styles, type Need } from "@airdesign/taste"
+import { blocks, fitMeasure, formats, pieces, problemRules, styles, type Need } from "@airdesign/taste"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -12,7 +12,7 @@ const wide = formats.find(({ name }) => name === "wide")!.size
 const standard = formats.find(({ name }) => name === "standard")!.size
 const start = (size: doom.Props["size"]) => () =>
   doom.doomFromTree({ theme: testTheme, size, slides: [{ name: "Title", children: [] }] }).doom
-const estimate = doom.measureWith({})
+const fit = fitMeasure
 
 type Look = {
   readonly label: string
@@ -41,7 +41,7 @@ let hosts = 0
 
 function hostFor(decks: ReturnType<typeof memoryDecks>): DeckHost {
   hosts += 1
-  return { ...decks, account: `fit${String(hosts)}`, measure: async () => ({ measure: estimate, missing: new Map() }) }
+  return { ...decks, account: `fit${String(hosts)}`, measure: async () => ({ measure: fit, missing: new Map() }) }
 }
 
 async function execute(host: DeckHost, script: string, deck?: DeckId) {
@@ -58,7 +58,7 @@ async function execute(host: DeckHost, script: string, deck?: DeckId) {
 
 const problemNotes = (fold: doom.Doom) => {
   const slides = doom.slidesOf(fold).map((slide) => slide.id)
-  return worded(fold, doom.layoutProblems(fold, slides, estimate, problemRules)).map((problem) => problem.note)
+  return worded(fold, doom.layoutProblems(fold, slides, fit, problemRules)).map((problem) => problem.note)
 }
 
 type Base = { readonly deck: DeckId; readonly slide: string; readonly fold: doom.Doom }
