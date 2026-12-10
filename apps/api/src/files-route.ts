@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
-import { limits } from "@airdesign/doom"
+import { cleanedMedia, limits } from "@airdesign/doom"
 
 import { FolderOriginalStore, filesPath } from "./platform/folder-original-store.js"
 import { savedAsFile, type OriginalStore } from "./platform/original-store.js"
@@ -48,6 +48,10 @@ async function serveFiles({ options, req, res, query, body }: FilesVisit): Promi
   }
   if (req.headers["if-none-match"] !== "*" || sent.byteLength !== permit.bytes) {
     answer(res, 400, "This upload does not match its upload address.")
+    return
+  }
+  if (cleanedMedia(sent) === null) {
+    answer(res, 415, "This file is not a picture AirDesign can show, or it is over 40 megapixels.")
     return
   }
   if (!(await store.create(permit.key, sent))) {

@@ -10,6 +10,17 @@ import { bodyOnce } from "./request-body.js"
 
 const origin = "http://localhost:3000"
 const key = "media/0f/deck-1/abc"
+const picture = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
+
+function pngHeader(width: number, height: number): Buffer {
+  const header = Buffer.alloc(33)
+  header.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52])
+  header.writeUInt32BE(width, 16)
+  header.writeUInt32BE(height, 20)
+  header[24] = 8
+  header[25] = 6
+  return header
+}
 const folders: string[] = []
 const servers: Server[] = []
 
@@ -51,20 +62,35 @@ describe("the /files route", () => {
   it("stores an upload once at its signed size and serves it back as a download", async () => {
     const store = new FolderOriginalStore(folder(), origin)
     const base = await served(store)
-    const upload = await store.upload(key, 5)
-    expect(upload.headers).toEqual({ "content-length": "5", "if-none-match": "*" })
+    const upload = await store.upload(key, picture.length)
+    expect(upload.headers).toEqual({ "content-length": String(picture.length), "if-none-match": "*" })
     const put = (body: string, headers: Record<string, string> = { "if-none-match": "*" }) =>
       fetch(moved(upload.url, base), { method: "PUT", headers, body })
-    expect((await put("toolong")).status).toBe(400)
-    expect((await put("hello", {})).status).toBe(400)
-    expect((await put("hello")).status).toBe(200)
-    expect((await put("other")).status).toBe(412)
+    expect((await put(`${picture} `)).status).toBe(400)
+    expect((await put(picture, {})).status).toBe(400)
+    expect((await put(picture)).status).toBe(200)
+    expect((await put(picture.replace("1", "2"))).status).toBe(412)
     const download = await fetch(moved((await store.download(key)).url, base))
     expect(download.status).toBe(200)
     expect(download.headers.get("content-disposition")).toBe("attachment")
     expect(download.headers.get("content-type")).toBe("application/octet-stream")
     expect(download.headers.get("content-security-policy")).toBe("default-src 'none'; sandbox")
-    expect(await download.text()).toBe("hello")
+    expect(await download.text()).toBe(picture)
+  })
+
+  it("refuses a file that is not a picture, or one whose header declares more than forty megapixels", async () => {
+    const store = new FolderOriginalStore(folder(), origin)
+    const base = await served(store)
+    const put = async (body: Buffer) =>
+      fetch(moved((await store.upload(key, body.length)).url, base), {
+        method: "PUT",
+        headers: { "if-none-match": "*" },
+        body: new Uint8Array(body),
+      })
+    expect((await put(Buffer.from("hello"))).status).toBe(415)
+    expect((await put(pngHeader(30_000, 30_000))).status).toBe(415)
+    expect(await store.read(key)).toBeUndefined()
+    expect((await put(pngHeader(6_000, 4_000))).status).toBe(200)
   })
 
   it("refuses an address it did not sign, and a missing file", async () => {

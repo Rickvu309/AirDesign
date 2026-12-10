@@ -1,5 +1,5 @@
 import { limits } from "../model/index.js"
-import type { PixelSize } from "./media-bytes.js"
+import { type PixelSize, rasterSize } from "./raster-size.js"
 import { readMarkup, writeMarkup, type MarkupElement, type MarkupNode, type MarkupRefusal } from "./svg-markup.js"
 import { utf8Bytes, utf8Text } from "../model/index.js"
 
@@ -229,25 +229,56 @@ function safeSheet(css: string): boolean {
   return rules.every((rule) => rule === "media")
 }
 
-function kept(element: string, name: string, value: string): string | undefined {
+class Unsafe extends Error {}
+class Oversize extends Error {}
+
+type Embedded = { pixels: number }
+
+const base64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+const base64Values: ReadonlyMap<string, number> = new Map([...base64].map((letter, value) => [letter, value]))
+
+function embeddedSize(target: string): PixelSize | null {
+  const letters = target.slice(target.indexOf(",") + 1).replace(/[\s=]/g, "")
+  const bytes = new Uint8Array(Math.floor((letters.length * 3) / 4))
+  let held = 0
+  let bits = 0
+  let at = 0
+  for (const letter of letters) {
+    held = ((held << 6) | (base64Values.get(letter) ?? 0)) & 0xffffff
+    bits += 6
+    if (bits < 8) continue
+    bits -= 8
+    bytes[at++] = (held >> bits) & 0xff
+  }
+  return rasterSize(bytes)
+}
+
+function measured(target: string, embedded: Embedded): string | undefined {
+  const size = embeddedSize(target)
+  if (size === null) return undefined
+  embedded.pixels += size.width * size.height
+  if (embedded.pixels > limits.pixels) throw new Oversize()
+  return target
+}
+
+function kept(element: string, name: string, value: string, embedded: Embedded): string | undefined {
   const local = name === "xlink:href" ? "href" : name
   if (!attributes.has(local)) return undefined
   if (local === "href") {
     const target = value.trim()
-    return fragment.test(target) || (element === "image" && raster.test(target)) ? target : undefined
+    if (fragment.test(target)) return target
+    return element === "image" && raster.test(target) ? measured(target, embedded) : undefined
   }
   if (local === "style") return safeSheet(value) ? value : undefined
   return onlyFragments(value) ? value : undefined
 }
 
-class Unsafe extends Error {}
-
-function rebuilt(element: MarkupElement): MarkupElement | undefined {
+function rebuilt(element: MarkupElement, embedded: Embedded): MarkupElement | undefined {
   if (!elements.has(element.name)) return undefined
   const seen = new Set<string>()
   const attributes = element.attributes.flatMap(([name, value]): (readonly [string, string])[] => {
     const local = name === "xlink:href" ? "href" : name
-    const clean = seen.has(local) ? undefined : kept(element.name, name, value)
+    const clean = seen.has(local) ? undefined : kept(element.name, name, value, embedded)
     if (clean === undefined) return []
     seen.add(local)
     return [[local, clean]]
@@ -259,10 +290,72 @@ function rebuilt(element: MarkupElement): MarkupElement | undefined {
   }
   const children = element.children.flatMap((child): MarkupNode[] => {
     if ("text" in child) return worded.has(element.name) ? [child] : []
-    const made = rebuilt(child)
+    const made = rebuilt(child, embedded)
     return made === undefined ? [] : [made]
   })
   return { name: element.name, attributes, children }
+}
+
+const referenceHops = 16
+const paintOnly: ReadonlySet<string> = new Set([...paints, ...filterSteps])
+const urlTargets = /url\(\s*['"]?#([A-Za-z_][\w.:-]*)/g
+
+const elementsIn = (element: MarkupElement): MarkupElement[] =>
+  element.children.flatMap((child) => ("text" in child ? [] : [child]))
+
+function referenced(name: string, value: string): readonly string[] {
+  if (name === "href") return fragment.test(value) ? [value.slice(1)] : []
+  return [...value.matchAll(urlTargets)].map((found) => found[1]!)
+}
+
+function vertices(element: MarkupElement): number {
+  return Math.max(1, (attribute(element, "d") ?? attribute(element, "points") ?? "").match(/[\d.]+/g)?.length ?? 1)
+}
+
+type Drawn = { readonly drawn: number; readonly hops: number }
+
+function boundDrawing(root: MarkupElement): void {
+  const all: MarkupElement[] = []
+  const ids = new Map<string, MarkupElement>()
+  const visit = (element: MarkupElement) => {
+    all.push(element)
+    const id = attribute(element, "id")
+    if (id !== undefined && !ids.has(id)) ids.set(id, element)
+    elementsIn(element).forEach(visit)
+  }
+  visit(root)
+  const known = new Map<MarkupElement, Drawn | "open">()
+  const through = (id: string, hops: number, times: number, markerTimes: number): Drawn => {
+    const target = ids.get(id)
+    if (target === undefined || paintOnly.has(target.name)) return { drawn: 0, hops: 0 }
+    const found = count(target, hops + 1)
+    return { drawn: found.drawn * (target.name === "marker" ? markerTimes : times), hops: found.hops + 1 }
+  }
+  const count = (element: MarkupElement, hops: number): Drawn => {
+    const was = known.get(element)
+    if (was === "open" || hops + (was?.hops ?? 0) > referenceHops) throw new Oversize()
+    if (was !== undefined) return was
+    known.set(element, "open")
+    let drawn = 1
+    let deepest = 0
+    const add = (found: Drawn) => {
+      drawn += found.drawn
+      deepest = Math.max(deepest, found.hops)
+      if (drawn > limits.svgDrawn) throw new Oversize()
+    }
+    for (const child of elementsIn(element)) add(count(child, hops))
+    for (const [name, value] of element.attributes)
+      for (const id of referenced(name, value)) add(through(id, hops, 1, vertices(element)))
+    known.set(element, { drawn, hops: deepest })
+    return { drawn, hops: deepest }
+  }
+  let drawn = count(root, 0).drawn
+  const markerTimes = all.reduce((sum, element) => sum + vertices(element), 0)
+  for (const style of all.filter((element) => element.name === "style"))
+    for (const child of style.children)
+      for (const id of "text" in child ? referenced("style", child.text) : [])
+        drawn += through(id, 0, all.length, markerTimes).drawn
+  if (drawn > limits.svgDrawn) throw new Oversize()
 }
 
 const units: Readonly<Record<string, number>> = {
@@ -345,9 +438,11 @@ export function cleanSvg(bytes: Uint8Array): CleanSvg {
   if (typeof root === "string") return { ok: false, refusal: root }
   let clean: MarkupElement | undefined
   try {
-    clean = rebuilt(root)
+    clean = rebuilt(root, { pixels: 0 })
+    if (clean !== undefined) boundDrawing(clean)
   } catch (error) {
     if (error instanceof Unsafe) return { ok: false, refusal: "type" }
+    if (error instanceof Oversize) return { ok: false, refusal: "size" }
     throw error
   }
   const shaped = frame(root)

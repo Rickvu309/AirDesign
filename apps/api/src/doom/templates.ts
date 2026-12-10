@@ -13,6 +13,7 @@ import { type Sql, withLock } from "../platform/pool.js"
 import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck-clone.js"
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
+import { shownMedia } from "./media.js"
 
 type Refused = {
   readonly ok: false
@@ -503,5 +504,5 @@ export async function templateMediaBytes(
   if (store === undefined) return undefined
   const key = (await db.query<{ key: string }>(templateMediaReadSql, [parsed.template, parsed.sha256, email])).rows[0]
     ?.key
-  return key === undefined ? undefined : store.read(key)
+  return key === undefined ? undefined : shownMedia(await store.read(key))
 }

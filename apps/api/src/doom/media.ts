@@ -104,6 +104,9 @@ export async function dropMedia(db: Sql, deck: DeckId, sha256s: readonly string[
   if (sha256s.length > 0) await db.query(dropSql, [deck, sha256s, email])
 }
 
+export const shownMedia = (stored: Uint8Array | undefined): Uint8Array | undefined =>
+  stored === undefined ? undefined : (cleanedMedia(stored)?.bytes ?? undefined)
+
 export async function storedMedia(
   db: Sql,
   deck: DeckId,
@@ -111,8 +114,7 @@ export async function storedMedia(
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   const row = await held(db, deck, sha256)
-  const stored = row === undefined || store === undefined ? undefined : await store.read(row.key)
-  return stored === undefined ? undefined : (cleanedMedia(stored)?.bytes ?? undefined)
+  return shownMedia(row === undefined || store === undefined ? undefined : await store.read(row.key))
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }
