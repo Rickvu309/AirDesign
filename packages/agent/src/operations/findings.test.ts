@@ -72,6 +72,7 @@ describe("findings on a figure", () => {
       mark: 2,
     },
   ]
+  const pinned = JSON.stringify([{ on: "Plate", label: "Base plate" }])
   const figureFindings = (found: Record<string, any>) =>
     (found.result.findings as { code: string; note: string }[]).filter(({ code }) => code.startsWith("figure-"))
 
@@ -79,7 +80,7 @@ describe("findings on a figure", () => {
     const run = agent()
     const { deck, slides } = await run("createDeck()")
     const placed = await run(
-      `insert({ kind: "block", block: "figure", parent: "${String(slides[0])}", parts: ${JSON.stringify(parts(0.5))} })`,
+      `insert({ kind: "block", block: "figure", parent: "${String(slides[0])}", parts: ${JSON.stringify(parts(0.5))}, pins: ${pinned} })`,
       deck,
     )
     expect(placed).toMatchObject({ ok: true })
@@ -103,7 +104,10 @@ describe("findings on a figure", () => {
   it("checks a figure drawn apart before it is placed", async () => {
     const run = agent()
     const { deck } = await run("createDeck()")
-    const found = await run(`findings({ kind: "block", block: "figure", parts: ${JSON.stringify(parts(0.5))} })`, deck)
+    const found = await run(
+      `findings({ kind: "block", block: "figure", parts: ${JSON.stringify(parts(0.5))}, pins: ${pinned} })`,
+      deck,
+    )
     expect(figureFindings(found).map(({ code }) => code)).toEqual(["figure-hairline-gap"])
   })
 })

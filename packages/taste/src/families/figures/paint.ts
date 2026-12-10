@@ -288,7 +288,7 @@ export function sketchFigure(
       ? quietLine
       : seen.tone === "lit" || (scene.highlight === undefined && arrow.tone === "lit")
         ? toneLine.lit
-        : toneLine.subject
+        : toneLine.structure
     return [
       {
         name: arrow.name,

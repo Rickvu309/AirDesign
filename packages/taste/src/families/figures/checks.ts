@@ -5,6 +5,7 @@ import { type Found, atRest, linksOf, restProblems, sizesOf } from "./rest.js"
 import type { RoundPart, Scene, SolidPart } from "./scene.js"
 import { titleProblems, truthProblems } from "./truth.js"
 import { arrowProblems, flowProblems } from "./arrows.js"
+import { outsideProblems, standProblems } from "./stand.js"
 
 export type FigureProblem = Found & {
   readonly code:
@@ -19,6 +20,8 @@ export type FigureProblem = Found & {
     | "figure-title-part"
     | "figure-arrow-unseen"
     | "figure-arrow-backward"
+    | "figure-stand"
+    | "figure-arrows-outside"
 }
 
 type Body = SolidPart | RoundPart
@@ -107,5 +110,7 @@ export function figureProblems(
     ...titleProblems(scene, title),
     ...arrowProblems(scene.arrows, scene.camera, tally),
     ...flowProblems(scene),
+    ...standProblems(scene, cores, links, sizes, tally),
+    ...outsideProblems(scene),
   ] as readonly FigureProblem[]
 }

@@ -14,7 +14,7 @@ description: "Run when a slide explains how something works: draw a real machine
 
 ## Size it
 
-A figure is one mechanism in 40 to 80 parts, details included; up to about 120 when the machine has them. Under 40, add the missing real parts. For a vehicle, building or plant, draw the one assembly that carries the idea.
+A figure is one mechanism in 30 to 80 parts, details included; up to about 120 when the machine has them. Under 30, add the missing real parts. For a vehicle, building or plant, draw the one assembly that carries the idea.
 
 ## Truth first
 
@@ -26,17 +26,17 @@ Next, check how it works, and change the object until each holds:
 - Each moving part touches what drives it, what it drives and what holds it: a car hangs from a rope over its sheave, a rod ends on its crank pin, pads face the rotor they squeeze, a dial moves the part it sets.
 - The lit part is the one the title is about.
 - The working part shows. Inside a body, give the wall in front the tone `ghost`, drawn as its outline; under a lid, put the lid in a group and set `pose.apart`; behind another part, turn the camera.
-- Each motion shows: an `arrow` on every moving part and every pipe that carries something, the one the title claims `lit`.
+- Each motion shows: an `arrow` on every moving part and every pipe that carries something. The motion the title claims gets a `lit` arrow on the working part itself, not only on the pipes in and out.
 
 ## Parts list before geometry
 
-Grouped, each part resting on another: the base (plate, feet, corner screws, a ruler strip with ticks), the structure (posts, rails, frames, bridges), the mechanism (what moves and what carries it), the controls (knobs, cranks, a dial with ticks and a needle), and the one `lit` part the slide is about.
+Grouped, each part resting on another: the structure (posts, rails, frames, bridges), the mechanism (what moves and what carries it), the controls (knobs, cranks, a dial with ticks and a needle), and the one `lit` part the slide is about.
 
-Size the base to the machine: an empty plate shrinks it.
+No base plate, feet or ruler: a textbook draws the machine alone, standing on the ground.
 
 ## The world
 
-About one unit per millimetre of the real thing. x and y lie on the floor, z points up, and the base's top is z 0, with feet below it.
+About one unit per millimetre of the real thing. x and y lie on the floor, z points up, and the ground is z 0.
 
 - `box`: `at` is its lowest corner; `size` is [x, y, z]; `round` rounds its plan corners, `bevel` its top edge. Boxes never turn: build a slope or a spoke from small steps or ticks.
 - `cylinder`: always upright; `at` is the centre of its base.
@@ -54,9 +54,9 @@ Parts that come off together share a `group`. List each group once in `groups` w
 ## Craft rules
 
 - **Solids, never wireframes.** Give parts real thickness; only strips and plates on a face are under 1 unit.
-- **The tone ladder.** `base` for the plate, feet and floor, `structure` for posts, rails and frames, `subject` for the mechanism, `lit` for exactly one part, big enough to find at a glance. A detail is never `lit`: it takes `structure` on the lit part, else its solid's tone.
+- **The tone ladder.** `base` for a floor or wall the machine is fixed to, `structure` for posts, rails and frames, `subject` for the mechanism, `lit` for exactly one part, big enough to find at a glance. A detail is never `lit`: it takes `structure` on the lit part, else its solid's tone.
 - **Small, precise detail that belongs to a part.** Screws at corners, collars under posts, knurls where a hand turns, a dial where a value is read. A bare face is unfinished.
-- **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. Words go in `pins`.
+- **Every line ends on something.** Ticks live on a dial or a scale the machine has. Words go in `pins`.
 - **Parts meet flush, never sunk in.** Compute each position from the part it rests on, never by eye: a box's top is `at[2] + size[2]`, a cylinder's `at[2] + height`. Two walls of a tray run full length and the other two fit between them; a pipe starts at the face it meets. Meshing gears are cylinders whose centres sit the sum of their radii from each other. A shaft through a housing is the pieces that show; a plate with a hole is four plates around what passes. Nothing wraps a round part: a collar or washer stacks above or below it, and a ring, spring or sleeve takes the rod's place over its length.
 
 ## What the block cannot do yet
@@ -84,7 +84,7 @@ Each note holds one of these:
 
 ## A worked example
 
-A bench gear train, 44 parts and two arrows: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
+A bench gear train, 30 parts and two arrows: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
 
 ```
 const slide = insert({ kind: 'slide' });
@@ -93,7 +93,6 @@ const cyl = (name, tone, at, radius, height, more) => part(name, 'cylinder', ton
 const box = (name, tone, at, size, more) => part(name, 'box', tone, { at, size, ...more });
 const gears = { group: 'gears' };
 const top = { group: 'bridge' };
-const corners = (dx, dy) => [[-dx, -dy], [dx, -dy], [-dx, dy], [dx, dy]];
 insert({ parent: slide, kind: 'text', textStyle: 'title', text: 'Three turns of the crank make one turn of the wheel' });
 const figure = {
   camera: { azimuth: 125, elevation: 32 },
@@ -102,13 +101,6 @@ const figure = {
     { name: 'bridge', apart: [0, 0, 90] },
   ],
   parts: [
-    box('Base plate', 'base', [-90, -50, -8], [180, 100, 8], { round: 6, bevel: 1.5 }),
-    ...corners(78, 38).map(([x, y], i) => cyl(`Foot ${i + 1}`, 'base', [x, y, -12], 6, 4)),
-    ...corners(82, 42).map(([x, y], i) => cyl(`Corner screw ${i + 1}`, 'base', [x, y, 0], 2.5, 1)),
-    box('Ruler strip', 'base', [-74, 38, 0], [100, 6, 0.8], { round: 1 }),
-    part('Ruler ticks', 'ticks', 'base', { on: 'Ruler strip', at: [-72, 44, 0.8], axis: 'x', length: 96, every: 4, major: 5, mark: -1.5 }),
-    box('Label plate', 'base', [36, 36, 0], [36, 10, 0.8], { round: 1 }),
-    ...[39, 69].map((x, i) => cyl(`Label screw ${i + 1}`, 'base', [x, 41, 0.8], 1.2, 0.5)),
     cyl('Input pad', 'structure', [-36, 0, 0], 8, 4),
     cyl('Output pad', 'structure', [12, 0, 0], 10, 4),
     cyl('Input shaft low', 'structure', [-36, 0, 4], 3, 10, gears),

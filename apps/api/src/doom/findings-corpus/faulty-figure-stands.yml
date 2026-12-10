@@ -1,0 +1,16 @@
+- name: a figure gear train standing on a base plate with feet and a ruler
+  finds:
+    - figure-stand
+  script: |
+    const s = slide()
+    title(s, "The pinion turns the wheel three times slower")
+    block(s, "figure", {"title":"","subtitle":"","parts":[{"name":"Base plate","kind":"box","tone":"base","at":[-90,-50,0],"size":[180,100,8]},{"name":"Foot -80 0","kind":"cylinder","tone":"base","at":[-80,-40,-4],"radius":5,"height":4},{"name":"Foot -80 1","kind":"cylinder","tone":"base","at":[-80,40,-4],"radius":5,"height":4},{"name":"Foot 80 0","kind":"cylinder","tone":"base","at":[80,-40,-4],"radius":5,"height":4},{"name":"Foot 80 1","kind":"cylinder","tone":"base","at":[80,40,-4],"radius":5,"height":4},{"name":"Ruler strip","kind":"box","tone":"base","at":[-70,38,8],"size":[100,6,0.8]},{"name":"Ruler ticks","kind":"ticks","tone":"base","on":"Ruler strip","at":[-68,44,8.8],"axis":"x","length":96,"every":4,"mark":-1.5},{"name":"Input pad","kind":"cylinder","tone":"structure","at":[-36,0,8],"radius":8,"height":4},{"name":"Output pad","kind":"cylinder","tone":"structure","at":[12,0,8],"radius":10,"height":4},{"name":"Input shaft","kind":"cylinder","tone":"structure","at":[-36,0,12],"radius":3,"height":10},{"name":"Output shaft","kind":"cylinder","tone":"structure","at":[12,0,12],"radius":3,"height":10},{"name":"Pinion","kind":"cylinder","tone":"subject","at":[-36,0,22],"radius":12,"height":8},{"name":"Wheel","kind":"cylinder","tone":"lit","at":[12,0,22],"radius":36,"height":6},{"name":"Pinion cap","kind":"cylinder","tone":"structure","at":[-36,0,30],"radius":5,"height":3},{"name":"Wheel cap","kind":"cylinder","tone":"structure","at":[12,0,28],"radius":8,"height":3}]})
+    source(s)
+- name: a figure whose arrows show only the flow in and out
+  finds:
+    - figure-arrows-outside
+  script: |
+    const s = slide()
+    title(s, "Hot water in the tube heats the water around it")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":40,"elevation":30},"parts":[{"name":"Saddle 1","kind":"box","tone":"structure","at":[-80,-20,0],"size":[20,40,20]},{"name":"Saddle 2","kind":"box","tone":"structure","at":[60,-20,0],"size":[20,40,20]},{"name":"Tube","kind":"rod","tone":"lit","axis":"x","at":[-100,0,30],"length":200,"radius":6},{"name":"Hot in","kind":"pipe","tone":"subject","radius":4,"points":[[-140,0,30],[-100,0,30]]},{"name":"Hot out","kind":"pipe","tone":"subject","radius":4,"points":[[100,0,30],[140,0,30]]},{"name":"Shell","kind":"box","tone":"structure","at":[-60,-20,20],"size":[120,40,4]},{"name":"Nozzle","kind":"cylinder","tone":"structure","at":[0,14,24],"radius":5,"height":20},{"name":"Nozzle cap","kind":"cylinder","tone":"structure","at":[0,14,44],"radius":5,"height":3},{"name":"Flow in","kind":"arrow","on":"Hot in","move":"forward"},{"name":"Flow out","kind":"arrow","on":"Hot out","move":"forward"}]})
+    source(s)
