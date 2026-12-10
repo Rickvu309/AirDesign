@@ -123,7 +123,12 @@ function stepOf(num: string, scale: number): number {
   return 10 ** -decimals * scale
 }
 
+const anyDigit = /\d/u
+const anyLetter = /\p{L}/u
+
 export function figuresIn(text: string, given = false): readonly Figure[] {
+  const words = anyLetter.test(text) ? wordFigures(text) : []
+  if (!anyDigit.test(text)) return words
   const digits = [...text.matchAll(digitFigure)].flatMap((match) => {
     const { cur, num, scale, unit } = match.groups!
     const named = unit === undefined ? undefined : (units[unit.toLowerCase()] ?? unit)
@@ -142,7 +147,7 @@ export function figuresIn(text: string, given = false): readonly Figure[] {
       },
     ]
   })
-  return [...digits, ...wordFigures(text)].toSorted((a, b) => a.at - b.at).map(({ at: _, ...figure }) => figure)
+  return [...digits, ...words].toSorted((a, b) => a.at - b.at).map(({ at: _, ...figure }) => figure)
 }
 
 const wordSlack = 0.2

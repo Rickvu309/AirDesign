@@ -42,10 +42,11 @@ const handMarks = 3
 const handNumbers = 6
 const large = 2
 const year = /^(?:19|20)\d\d$/u
+const digit = /\d/u
 
 type Said = {
   readonly top: string
-  readonly figures: readonly Figure[]
+  readonly words: string
   readonly size: number
   readonly ink: Rect | null
 }
@@ -97,7 +98,7 @@ function readSlide(fold: Doom, layers: readonly Resolved[], skip: ReadonlySet<st
       if (style !== "title")
         said.push({
           top,
-          figures: figuresIn(lines.flatMap(({ runs }) => runs.map(({ text }) => text)).join(" "), true),
+          words: lines.flatMap(({ runs }) => runs.map(({ text }) => text)).join(" "),
           size: Math.max(...lines.flatMap(({ runs }) => runs.map(({ size }) => size))),
           ink: unionOf(lines.map((line) => ({ x: at.x + line.x, y: at.y + line.y, w: line.w, h: line.h }))),
         })
@@ -136,7 +137,7 @@ function panelProblems(
     if (!claims.some((claim) => sameFigure(claim, figure))) return [{ code: "panel-number" as const, node, value }]
     const labels = said
       .filter(({ top }) => top !== id)
-      .flatMap(({ figures }) => figures.filter(({ unit }) => unit !== "" && unit === figure.unit))
+      .flatMap(({ words }) => figuresIn(words, true).filter(({ unit }) => unit !== "" && unit === figure.unit))
     if (labels.some((label) => sameFigure(label, figure))) return []
     const near = labels.find((label) => Math.abs(Math.abs(label.value) - Math.abs(figure.value)) <= figure.step)
     return near === undefined ? [] : [{ code: "panel-number" as const, node, value, near: near.said }]
@@ -147,9 +148,9 @@ function shownLarge(claims: readonly Figure[], said: readonly Said[]): boolean {
   if (said.length === 0) return false
   const floor = large * median(said.map(({ size }) => size))
   return said.some(
-    ({ figures, size }) =>
+    ({ words, size }) =>
       size >= floor &&
-      figures.some(
+      figuresIn(words, true).some(
         (shown) => claims.some(({ unit }) => unit === shown.unit) || (shown.unit === "" && !year.test(shown.said)),
       ),
   )
@@ -158,7 +159,7 @@ function shownLarge(claims: readonly Figure[], said: readonly Said[]): boolean {
 const isExhibit = (items: readonly Item[], said: readonly Said[]) =>
   items.some(({ origin }) => origin !== undefined && definitionNamed(origin.block)?.need === exhibitNeed) ||
   (items.reduce((sum, { marks }) => sum + marks, 0) >= handMarks &&
-    said.filter(({ figures }) => figures.length > 0).length >= handNumbers)
+    said.filter(({ words }) => digit.test(words)).length >= handNumbers)
 
 export function headlineProblems(
   fold: Doom,
@@ -170,6 +171,8 @@ export function headlineProblems(
   const { title } = shape
   if (title === null) return []
   const claims = figuresIn(propOf(fold.nodes.get(title.node), "text")?.chars ?? "")
+  const paneled = layers.some(({ id }) => propOf(fold.nodes.get(id as NodeId), "origin")?.block === panelBlock)
+  if (claims.length === 0 && !paneled) return []
   const skip = new Set<string>([title.node, ...(shape.source === null ? [] : [shape.source.node])])
   const { said, items } = readSlide(fold, layers, skip)
   const content = items.filter(({ rect }) => rect.y >= title.bottom - 1)
@@ -178,6 +181,21 @@ export function headlineProblems(
   const claim = claimOf(claims)
   if (claim === undefined || shownLarge(claims, said) || !isExhibit(content, said)) return []
   return placed(slide, claim, content, shape, look)
+}
+
+const widths = new WeakMap<Theme, WeakMap<object, Map<string, number | undefined>>>()
+
+function heldWidth(
+  origin: Props["origin"],
+  look: Look,
+  room: { readonly w: number; readonly h: number },
+  widest: number,
+) {
+  const byTheme = widths.get(look.theme) ?? widths.set(look.theme, new WeakMap()).get(look.theme)!
+  const known = byTheme.get(origin) ?? byTheme.set(origin, new Map()).get(origin)!
+  const key = `${String(look.size.w)}/${String(room.w)}/${String(room.h)}/${String(widest)}`
+  if (!known.has(key)) known.set(key, widthToHold(origin, look, room, widest))
+  return known.get(key)
 }
 
 function placed(
@@ -206,7 +224,7 @@ function placed(
   if (held === null) return []
   const blocks = content.filter(({ origin }) => origin !== undefined)
   const chart = blocks.toSorted((a, b) => b.rect.w * b.rect.h - a.rect.w * a.rect.h)[0]
-  const w = chart?.origin === undefined ? split : widthToHold(chart.origin, look, { w: split, h }, widest)
+  const w = chart?.origin === undefined ? split : heldWidth(chart.origin, look, { w: split, h }, widest)
   if (w === undefined) return []
   const box = whole({ x: side, y: top, w, h })
   const panel = whole({ x: side + w + gap, y: top, w: bodyW - w - gap, h })
