@@ -33,7 +33,7 @@ const areaFiles = [
       /^apps\/api\/src\/(?:platform\/|start\.ts$|bootstrap\.ts$|instrument\.ts$)/,
       /(?:^|\/)migrations?\//,
       /^apps\/[^/]+\/worker\//,
-      /(?:^|\/)(?:Dockerfile|docker-compose[^/]*|wrangler\.[a-z]+)$/,
+      /(?:^|\/)(?:(?:[\w-]+\.)?Dockerfile|compose\.yaml|docker-compose[^/]*|wrangler\.[a-z]+)$/,
     ],
   },
   {

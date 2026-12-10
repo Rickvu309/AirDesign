@@ -2,7 +2,9 @@ name: airdesign
 
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: self-host.Dockerfile
     image: airdesign:local
     restart: unless-stopped
     ports:

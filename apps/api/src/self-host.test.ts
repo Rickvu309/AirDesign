@@ -123,7 +123,7 @@ describe("the compose file and the image", () => {
   const compose = parse(readFileSync(new URL("compose.yaml", root), "utf8")) as {
     services: Record<string, { ports?: string[]; environment?: Record<string, string>; command?: string[] }>
   }
-  const dockerfile = readFileSync(new URL("Dockerfile", root), "utf8")
+  const dockerfile = readFileSync(new URL("self-host.Dockerfile", root), "utf8")
 
   it("publishes the app on this machine's loopback only, and Postgres nowhere", () => {
     expect(compose.services.app?.ports).toEqual(["127.0.0.1:${PORT:-3000}:${PORT:-3000}"])

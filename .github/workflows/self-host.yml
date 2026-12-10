@@ -3,8 +3,8 @@ name: self-host
 on:
   pull_request:
     paths:
-      - Dockerfile
-      - .dockerignore
+      - self-host.Dockerfile
+      - self-host.Dockerfile.dockerignore
       - compose.yaml
       - apps/api/package.json
       - apps/api/src/front.ts
