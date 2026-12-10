@@ -403,18 +403,23 @@ export function jobGuide(name: string) {
 }
 
 export function jobIndex() {
-  const description = "Every slide job and the names of the blocks that do it."
-  const jobs = (Object.keys(jobEvidence) as SlideJob[]).map((job) => {
-    const names = [...new Set(jobEvidence[job].flatMap((evidence) => blocksFor(evidence).map(({ name }) => name)))]
-    return `- \`${job}\`. ${slideJobDescriptions[job]} Blocks: ${names.join(", ")}.`
-  })
+  const description = "Every slide job and, under each kind of evidence, the blocks that show it."
+  const jobs = (Object.keys(jobEvidence) as SlideJob[]).flatMap((job) => [
+    `- \`${job}\`. ${slideJobDescriptions[job]}`,
+    ...jobEvidence[job].map(
+      (evidence) =>
+        `  - ${evidence}: ${blocksFor(evidence)
+          .map(({ name }) => name)
+          .join(", ")}.`,
+    ),
+  ])
   return {
     description,
     markdown: [
       "# Jobs",
       "",
       description,
-      "Pick each slide's block from these names, then read `kit/<block>` for its properties. Read `kit/jobs/<job>` only when no name fits your evidence: it groups the job's blocks by the evidence each shows, with two filled examples.",
+      "Find the slide's job, then the line under it that names your evidence, and pick the block there that fits: a chart for figures across categories or periods, a table only when the reader must look up exact values. Then read `kit/<block>` for its properties. Read `kit/jobs/<job>` only when no line fits your evidence: it says what each block is for, with two filled examples.",
       "",
       ...jobs,
     ].join("\n"),

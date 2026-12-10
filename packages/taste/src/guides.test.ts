@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest"
 import { blocks, guide, guides, needs } from "./index.js"
 import { definitions } from "./catalog/block-list.js"
 import { families } from "./families/kit/index.js"
-import { jobMap, slideJobDescriptions } from "./families/kit/index.js"
+import { jobEvidence, jobMap, slideJobDescriptions } from "./families/kit/index.js"
 
 const filesDir = fileURLToPath(new URL("../files", import.meta.url))
 const blockCases = blocks()
@@ -92,13 +92,19 @@ describe("guides", () => {
     expect(lines).toEqual(definitions.filter((block) => block.family === family).map(blockLine))
   })
 
-  it("names on one page every slide job and the blocks that do it, so one read replaces a page per job", () => {
-    const page = guide("kit/jobs")
-    const lines = page?.markdown.split("\n").filter((line) => line.startsWith("- `")) ?? []
-    expect(lines.map((line) => /^- `([a-z-]+)`/.exec(line)?.[1])).toEqual(Object.keys(slideJobDescriptions))
-    expect(lines.find((line) => line.startsWith("- `comparison`"))).toMatch(/ Blocks: bar, .*\bcolumn\b/)
-    expect(lines.find((line) => line.startsWith("- `breakdown`"))).toMatch(/\bwaterfall\b/)
-    expect(Buffer.byteLength(page?.markdown ?? "")).toBeLessThan(6_000)
+  it("names on one page every slide job and, under each kind of evidence, the blocks that show it", () => {
+    const markdown = guide("kit/jobs")?.markdown ?? ""
+    const lines = markdown.split("\n")
+    expect(lines.filter((line) => line.startsWith("- `")).map((line) => /^- `([a-z-]+)`/.exec(line)?.[1])).toEqual(
+      Object.keys(slideJobDescriptions),
+    )
+    expect(lines).toContain(
+      "  - Volumes, their parts or a related rate over time: area, column-with-line, stacked-column.",
+    )
+    expect(lines.filter((line) => line.startsWith("  - ")).length).toBe(
+      Object.values(jobEvidence).reduce((count, evidence) => count + evidence.length, 0),
+    )
+    expect(Buffer.byteLength(markdown)).toBeLessThan(11_000)
   })
 
   it("lists the bar and options table on their needs' pages", () => {
@@ -233,15 +239,15 @@ describe("guides", () => {
   })
 
   it.each([
-    ["12 words or fewer", "title-length"],
-    ["40 words", "body-length"],
-    ["5 to 8 slides", "deck-length"],
-    ["zero baseline", "zero-baseline"],
-    ["re-add every total", "recompute-totals"],
-  ])("states the limit %j in the %s rule alone", (limit, owner) => {
+    ["12 words or fewer", ["air-mode", "title-length"]],
+    ["40 words", ["air-mode", "body-length"]],
+    ["5 to 8 slides", ["deck-length"]],
+    ["zero baseline", ["zero-baseline"]],
+    ["re-add every total", ["recompute-totals"]],
+  ])("states the limit %j in its rule, and only air-mode repeats it word for word", (limit, sayers) => {
     const saying = all
       .filter((each) => each.markdown.toLowerCase().includes(limit.toLowerCase()))
       .map((each) => each.name)
-    expect(saying).toEqual([owner])
+    expect(saying).toEqual(sayers)
   })
 })
