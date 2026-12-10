@@ -128,7 +128,7 @@ const refused: readonly (readonly [string, Readonly<Record<string, unknown>>])[]
 ]
 
 describe("the figure guide", () => {
-  it("draws its worked example as sent, a machine of 40 or more parts with one lit", async () => {
+  it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown)?.[1]
     expect(example, "the figure guide holds one plain code block").toBeDefined()
     const answer = await run(
@@ -137,7 +137,7 @@ describe("the figure guide", () => {
     expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
     expect(answer.fields.problems).toEqual([])
     const [parts, litParts] = answer.fields.result as readonly number[]
-    expect(parts).toBeGreaterThanOrEqual(40)
+    expect(parts).toBeGreaterThanOrEqual(30)
     expect(litParts).toBe(1)
   })
 

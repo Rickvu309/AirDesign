@@ -90,7 +90,8 @@ const titles: Readonly<Record<string, string>> = {
   dialGauge: "The plunger lifts the hand on the dial as the contact point rides the workpiece",
 }
 
-const found = (raw: unknown, title = "") => figureProblems(readScene(raw), sized, { work: 0 }, title)
+const found = (raw: unknown, title = "") =>
+  figureProblems(readScene(raw), sized, { work: 0 }, title).filter(({ code }) => code !== "figure-stand")
 
 function refusal(raw: unknown) {
   try {

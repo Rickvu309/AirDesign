@@ -195,7 +195,7 @@ describe("figure arrows", () => {
     const color = (sketch: typeof pieces, name: string) =>
       (sketch.find((piece) => piece.name === name)!.look.fills[0] as { color: { var: string } }).color.var
     expect(color(pieces, "Up")).toBe("accent1")
-    expect(color(pieces, "In")).toBe("text")
+    expect(color(pieces, "In")).toBe("text2")
     const lit = sketchFigure(readScene({ ...raw, highlight: "Feed" }), room).pieces
     expect(color(lit, "In")).toBe("accent1")
     expect(lit.find((piece) => piece.name === "Up")!.look.fills[0]).toMatchObject({ opacity: "{opacity.400}" })

@@ -18,7 +18,6 @@ const carRope = (x: number) => box("Car rope", [x, -1, 140], [2, 2, 120], "subje
 const lift = (rope: Raw): Scene => ({
   camera: { azimuth: 40, elevation: 25 },
   parts: [
-    box("Base plate", [-100, -50, -8], [200, 100, 8], "base"),
     ...[-90, 90].flatMap((x) => [-40, 40].map((y) => cyl(`Post ${String(x)} ${String(y)}`, [x, y, 0], 4, 300))),
     box("Top beam", [-100, -50, 300], [200, 100, 6]),
     box("Motor", [-20, -15, 306], [40, 30, 30], "subject"),
@@ -26,6 +25,7 @@ const lift = (rope: Raw): Scene => ({
     box("Cheek back", [-6, 8, 230], [12, 4, 70]),
     { name: "Sheave", kind: "rod", tone: "subject", axis: "y", at: [0, -8, 260], length: 16, radius: 30 },
     cyl("Car rail", [-45, -30, 0], 3, 300),
+    cyl("Car buffer", [-45, 0, 0], 6, 30),
     box("Car", [-60, -25, 60], [30, 50, 80], "subject"),
     box("Car shoe", [-48, -27, 100], [6, 2, 10]),
     rope,
@@ -42,7 +42,6 @@ export const looseRope = lift(carRope(-33))
 const gears = (pinion: number): Scene => ({
   camera: { azimuth: 125, elevation: 32 },
   parts: [
-    box("Base plate", [-90, -50, -8], [180, 100, 8], "base"),
     cyl("Input pad", [-36, 0, 0], 8, 4),
     cyl("Output pad", [12, 0, 0], 10, 4),
     cyl("Input shaft", [-36, 0, 4], 3, 10),
