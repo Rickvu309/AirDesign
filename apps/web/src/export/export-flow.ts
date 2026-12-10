@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { fellBackFonts } from "@airdesign/render"
+import { fellBackFonts, retryFallenFonts } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
 import { chosenSlides, firstChoice, type ExportChoice, type ExportFormat } from "@/export/export-choice"
@@ -56,6 +56,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     if (pages === null) return
     runs.current += 1
     setFailed(false)
+    retryFallenFonts(document)
     const started = { view: target.live.view(), slides: pages, run: runs.current, format: next.format }
     setPrinting(started)
     if (next.format === "png") void savePng(started)
