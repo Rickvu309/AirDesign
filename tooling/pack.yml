@@ -1,6 +1,7 @@
 metadata:
   purpose: Every developer tool and check, one folder per tool, with its tests and rules.
-public: []
+public:
+  - licence/licence.json
 max_public_names: 0
 max_lines: 0
 max_files: 45

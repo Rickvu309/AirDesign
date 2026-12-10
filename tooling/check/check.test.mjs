@@ -65,8 +65,8 @@ for (const part of checkSteps.parts()) {
     if (!everyCiStep.includes(name)) throw new Error(`the ${part} part names ${name}, which check does not run`)
   }
 }
-if (namesIn("scripts").toSorted().join() !== "script-tests,site-build,test-imports")
-  throw new Error("the scripts part must run test-imports, script-tests and site-build")
+if (namesIn("scripts").toSorted().join() !== "script-tests,site-brackets,site-build,test-imports")
+  throw new Error("the scripts part must run test-imports, script-tests, site-build and site-brackets")
 for (const name of ["unit-tests", "build", "metrics", "model-check", "typecheck"]) {
   if (!namesIn("source").includes(name)) throw new Error(`the source part must run ${name}`)
 }

@@ -27,6 +27,10 @@ const paths = [
   "/docs/tools",
   "/docs/routes",
   "/docs/settings",
+  "/pricing",
+  "/licence",
+  "/security",
+  "/enterprise",
 ]
 const phone = { width: 390, height: 844 }
 const widths = [{ width: 320, height: 568 }, phone, { width: 844, height: 390 }]

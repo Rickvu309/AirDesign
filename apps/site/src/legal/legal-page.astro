@@ -1,6 +1,6 @@
 ---
 import PlainPage from "../site/plain-page.astro";
-import { legalFacts } from "./legal-facts";
+import { legalSaid } from "./legal-facts";
 
 interface Props {
   route: "/privacy" | "/terms";
@@ -12,6 +12,6 @@ const { route, title } = Astro.props;
 
 <PlainPage route={route}>
   <h1>{title}</h1>
-  <p class="legal-updated">Last updated: {legalFacts.effectiveDate}</p>
+  <p class="legal-updated">{legalSaid.effectiveDate}</p>
   <slot />
 </PlainPage>

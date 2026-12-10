@@ -1,0 +1,12 @@
+---
+import PlanColumns from "../plans/plan-columns.astro";
+import PlainPage from "../site/plain-page.astro";
+---
+
+<PlainPage route="/pricing" wide>
+  <h1 class="section-title text-center">Plans.</h1>
+  <p class="section-lead text-center">Your own agent is free on every plan, and never counted.</p>
+  <div class="mt-12 flex w-full justify-center">
+    <PlanColumns />
+  </div>
+</PlainPage>

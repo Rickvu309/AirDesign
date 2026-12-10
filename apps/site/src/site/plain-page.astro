@@ -1,19 +1,15 @@
 ---
+import { footerLinks } from "./footer-links";
 import AirdesignMark from "./airdesign-mark.astro";
 import SiteDocument from "./site-document.astro";
 import type { PageRoute } from "./site-metadata";
 
 interface Props {
   route: PageRoute;
+  wide?: boolean;
 }
 
-const { route } = Astro.props;
-const links = [
-  { label: "Docs", href: "/docs" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-  { label: "Sign in", href: "/sign-in" },
-];
+const { route, wide = false } = Astro.props;
 ---
 
 <SiteDocument route={route}>
@@ -25,13 +21,13 @@ const links = [
       </a>
     </header>
     <main class="page-column pt-12 pb-24">
-      <article class="legal-text">
+      <article class:list={[wide ? "flex flex-col items-center" : "legal-text"]}>
         <slot />
       </article>
     </main>
     <footer class="mt-auto border-t border-border">
       <nav class="page-column flex flex-wrap items-center gap-x-3 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]" aria-label="Footer">
-        {links.map((link) => <a href={link.href} class="text-link touch-target px-2 first:-ml-2 text-[length:var(--type-dense)] text-muted-foreground">{link.label}</a>)}
+        {footerLinks.map((link) => <a href={link.href} class="text-link touch-target px-2 first:-ml-2 text-[length:var(--type-dense)] text-muted-foreground">{link.label}</a>)}
       </nav>
     </footer>
   </div>

@@ -24,6 +24,10 @@ export type SiteRoute =
   | "/privacy"
   | "/terms"
   | "/mcp"
+  | "/pricing"
+  | "/licence"
+  | "/security"
+  | "/enterprise"
 
 export type PageRoute = SiteRoute | DocsRoute
 
@@ -92,6 +96,34 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
     title: "Install the AirDesign MCP server for Claude Code and Codex",
     description:
       "Connect Claude Code, Codex, Antigravity or any MCP agent to AirDesign. A remote server over HTTP with browser sign-in and no API key.",
+  },
+  "/pricing": {
+    route: "/pricing",
+    indexable: true,
+    title: "AirDesign plans: Free, Pro and Enterprise",
+    description:
+      "What is free in AirDesign today, what Pro will add for $12 per editor a month, and what a company can arrange.",
+  },
+  "/licence": {
+    route: "/licence",
+    indexable: true,
+    title: "AirDesign licence in plain words",
+    description:
+      "What AGPL-3.0 asks of a company that runs AirDesign, what is under MIT, and when to ask for a commercial licence.",
+  },
+  "/security": {
+    route: "/security",
+    indexable: true,
+    title: "AirDesign security and data",
+    description:
+      "Where AirDesign keeps data, who processes it, what is recorded about agent edits, and how to report a fault.",
+  },
+  "/enterprise": {
+    route: "/enterprise",
+    indexable: true,
+    title: "AirDesign for companies",
+    description:
+      "Run AirDesign on your own server with your own model key today, and what a company can arrange with us.",
   },
 }
 

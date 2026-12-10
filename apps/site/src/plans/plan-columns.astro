@@ -1,0 +1,52 @@
+---
+import CheckIcon from "../site/check-icon.astro";
+import { arrangedHeading, plannedMark, plans } from "./plans";
+---
+
+<div class="grid w-full max-w-[1120px] gap-5 text-left md:grid-cols-3">
+  {
+    plans.map((plan) => {
+      const today = plan.features.filter((feature) => !feature.arranged);
+      const arranged = plan.features.filter((feature) => feature.arranged);
+      return (
+        <section class="flex flex-col gap-6 rounded-3xl bg-background p-7 shadow-[inset_0_0_0_1px_var(--sheet),0px_12px_40px_var(--black-5)]" aria-label={plan.name}>
+          <div class="flex flex-col gap-3">
+            <h3 class="text-[length:var(--type-title)] font-semibold">{plan.name}</h3>
+            <div class="flex min-h-12 items-end gap-2">
+              <span class:list={["leading-none font-semibold", plan.price.startsWith("$") ? "text-[48px] tracking-[-1.5px]" : "text-[32px] tracking-[-0.8px]"]}>{plan.price}</span>
+              {plan.unit && <span class="pb-1 text-[length:var(--type-section)] text-quiet">{plan.unit}</span>}
+            </div>
+            <p class="text-[length:var(--type-section)] text-quiet">{plan.note}</p>
+          </div>
+          <ul class="flex flex-col gap-3">
+            {today.map((feature) => (
+              <li class="flex items-start gap-2.5 text-[length:var(--type-section)] leading-snug">
+                <span class:list={["pt-0.5", feature.planned ? "text-quiet" : "text-primary"]}><CheckIcon size={15} /></span>
+                <span class:list={["flex-1", feature.planned && "text-muted-foreground"]}>{feature.words}</span>
+                {feature.planned && <span class="shrink-0 pt-0.5 text-[length:var(--type-caption)] text-quiet">{plannedMark}</span>}
+              </li>
+            ))}
+          </ul>
+          {arranged.length > 0 && (
+            <div class="flex flex-col gap-3">
+              <h4 class="text-[length:var(--type-caption)] font-semibold tracking-[0.6px] text-quiet uppercase">{arrangedHeading}</h4>
+              <ul class="flex flex-col gap-3">
+                {arranged.map((feature) => (
+                  <li class="text-[length:var(--type-section)] leading-snug text-muted-foreground">{feature.words}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div class="mt-auto flex flex-col gap-3 pt-2">
+            {plan.more && <a href={plan.more.href} class="text-link touch-target self-center text-[length:var(--type-dense)] text-muted-foreground underline underline-offset-2">{plan.more.label}</a>}
+            {plan.action ? (
+              <a href={plan.action.href} class:list={["h-11 rounded-[var(--shape-card)] px-4 text-[length:var(--type-section)]", plan.action.href.startsWith("mailto:") ? "touch-target pressable font-medium shadow-[inset_0_0_0_1px_var(--sheet)]" : "primary-button signature-button"]}>{plan.action.label}</a>
+            ) : (
+              <p class="flex h-11 items-center justify-center rounded-[var(--shape-card)] bg-[var(--navy-4)] text-[length:var(--type-section)] text-quiet">Not on sale yet</p>
+            )}
+          </div>
+        </section>
+      );
+    })
+  }
+</div>

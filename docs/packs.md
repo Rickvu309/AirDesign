@@ -515,5 +515,5 @@ flowchart TD
 | `scripts` | none | none | none | none | every pack |
 | `specs` | none | none | none | none | every pack |
 | `tests` | none | fixtures/aira-source.pdf | none | none | every pack |
-| `tooling` | none | none | none | none | every pack |
+| `tooling` | none | licence/licence.json | none | none | every pack |
 | `tooling/pdf` | none | font-shelf.mjs | none | none | every pack |
