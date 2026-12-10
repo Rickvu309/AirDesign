@@ -1,6 +1,6 @@
 import { type Text, type Theme, measureWith } from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { fitMeasure } from "./fit-measure.js"
+import { fitMeasure, labelMeasure } from "./fit-measure.js"
 import { style } from "./styles.js"
 
 const house = style("house")!.theme
@@ -37,4 +37,11 @@ it("fits a House text with a character its fonts lack by the estimate, since a f
 it("measures Vietnamese horn letters at IBM Plex Sans widths", () => {
   const words = text("Tăng trưởng doanh thu của Hồ Chí Minh")
   expect(fitMeasure(words, house, null).w).toBeLessThan(estimate(words, house, null).w * 0.95)
+})
+
+it("lays out a House label with a digit at least as wide as it paints, whatever words it carries", () => {
+  for (const chars of ["41%", "CAGR 12%", "FY2024E", "Above 50%", "NPS 72", "US$1.2bn", "Avg\n05–09"]) {
+    const label = text(chars, { style: "caption" })
+    expect(labelMeasure(label, house, null).w, chars).toBeGreaterThanOrEqual(fitMeasure(label, house, null).w)
+  }
 })

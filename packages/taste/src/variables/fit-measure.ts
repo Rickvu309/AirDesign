@@ -57,7 +57,7 @@ function inTable(text: Text): boolean {
 export const fitMeasure: Measure = (text, theme, width, fit) =>
   (inTable(text) ? table : estimate)(text, theme, width, fit)
 
-const numeric = (chars: string) => /\p{N}/u.test(chars) && (chars.match(/\p{L}/gu)?.length ?? 0) <= 2
+const numeric = (chars: string) => /\p{N}/u.test(chars)
 
 export const labelMeasure: Measure = (text, theme, width, fit) => {
   const guessed = estimate(text, theme, width, fit)
