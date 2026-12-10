@@ -37,6 +37,7 @@ export function airaUsageRoute<Visit extends UsageVisit>(
         usage,
         available: !limits.countries || airaOffered(visit.req.headers[countryHeader]),
         off: aira?.on !== true || aira.key === undefined,
+        countryCheck: limits.countries,
       })
     },
   }
