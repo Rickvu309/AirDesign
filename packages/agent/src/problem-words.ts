@@ -10,6 +10,8 @@ import {
   variablesOf,
 } from "@airdesign/taste"
 
+import { type BlockUnlinked, unlinkedNote } from "./block-unlinked.js"
+
 type DroppedEdits = {
   readonly code: "block-edits-dropped"
   readonly node: doom.NodeId
@@ -30,6 +32,7 @@ export type Finding =
   | AccentBar
   | Band
   | DroppedEdits
+  | BlockUnlinked
 export type Problem = Finding & { readonly note: string }
 type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
@@ -175,6 +178,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
   switch (problem.code) {
     case "block-edits-dropped":
       return "The block update removed layers with hand edits. Tell the person and offer to undo the update."
+    case "block-unlinked":
+      return unlinkedNote(fold, problem)
     case "overflow":
       return overflowNote(fold, problem)
     case "overlap": {
