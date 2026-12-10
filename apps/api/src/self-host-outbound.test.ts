@@ -82,7 +82,7 @@ async function walk(started: Started, base: string, lines: readonly string[]): P
   const asked = await ask(base, "POST", signInRoutes.email.path, { email })
   const link = new URL((asked.json as { link?: string }).link ?? loggedLink(lines, email))
   seen.push(link.href)
-  const opened = await ask(base, "GET", `${link.pathname}${link.search}`)
+  const opened = await ask(base, "GET", `${link.pathname}${link.search}`, undefined, cookieFrom(asked.headers))
   const cookie = cookieFrom(opened.headers) ?? ""
   expect(cookie).not.toBe("")
   const deck = `walk${randomBytes(4).toString("hex")}`

@@ -42,7 +42,7 @@ describe("site metadata", () => {
   })
 
   it("marks transactional sign-in states as non-indexable", () => {
-    const hidden: SiteRoute[] = ["/sign-in/check", "/sign-in/expired"]
+    const hidden: SiteRoute[] = ["/sign-in/check", "/sign-in/expired", "/sign-in/elsewhere"]
     for (const route of hidden) {
       expect(pageMetadata[route].indexable).toBe(false)
     }

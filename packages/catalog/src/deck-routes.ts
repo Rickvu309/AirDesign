@@ -190,6 +190,7 @@ export const airaRoutes = {
 
 export const countryHeader = "visitor-country"
 export const forwardSecretHeader = "forward-secret"
+export const visitorAddressHeader = "visitor-address"
 
 export const signInRoutes = {
   email: { path: "/sign-in/email", method: "POST" },
@@ -217,6 +218,8 @@ export const oauthRoutes = {
   client: { path: "/oauth/client", method: "POST" },
   approve: { path: "/oauth/approve", method: "POST" },
 } as const
+
+export const signInElsewherePath = "/sign-in/elsewhere"
 
 export const signInPaths: readonly string[] = Object.values(signInRoutes).map((route) => route.path)
 export const signOutPaths: readonly string[] = Object.values(signOutRoutes).map((route) => route.path)

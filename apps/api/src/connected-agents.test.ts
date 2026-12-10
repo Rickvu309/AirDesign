@@ -2,7 +2,16 @@ import { accountRoutes, mcpRoutes, oauthRoutes, signInRoutes } from "@airdesign/
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { ask, askForm, cookieFrom, postgresInfo, serve, testResource, verifierPair } from "./testing/harness.js"
+import {
+  ask,
+  browser,
+  askForm,
+  cookieFrom,
+  postgresInfo,
+  serve,
+  testResource,
+  verifierPair,
+} from "./testing/harness.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 import { geminiCallback, geminiRegistration } from "./oauth/testing/gemini-registration.js"
 
@@ -61,9 +70,10 @@ describe("connected agents routes", () => {
 
   async function signIn(email: string): Promise<string> {
     const index = mails.length
-    await ask(base, "POST", signInRoutes.email.path, { email })
+    const asker = browser()
+    await asker.ask(base, "POST", signInRoutes.email.path, { email })
     const { code } = readSignInMail(mails[index]?.text ?? "")
-    const signed = await ask(base, "POST", signInRoutes.code.path, { email, code })
+    const signed = await asker.ask(base, "POST", signInRoutes.code.path, { email, code })
     const cookie = cookieFrom(signed.headers)
     if (cookie === undefined) throw new Error("cookie")
     return cookie
@@ -274,9 +284,13 @@ describe("connected agents routes", () => {
       },
     })
     try {
-      await ask(custom.base, "POST", signInRoutes.email.path, { email: "resource@example.com" })
+      const asker = browser()
+      await asker.ask(custom.base, "POST", signInRoutes.email.path, { email: "resource@example.com" })
       const { code } = readSignInMail(localMails[0]?.text ?? "")
-      const signed = await ask(custom.base, "POST", signInRoutes.code.path, { email: "resource@example.com", code })
+      const signed = await asker.ask(custom.base, "POST", signInRoutes.code.path, {
+        email: "resource@example.com",
+        code,
+      })
       const cookie = cookieFrom(signed.headers)
       const listed = await ask(custom.base, "POST", accountRoutes.agents.path, {}, cookie)
       expect(listed.status).toBe(200)

@@ -6,29 +6,18 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { limits } from "@airdesign/doom"
 
 import {
-  signInRoutes,
   oauthRoutes,
   mcpRoutes,
   viewTools,
   readBearer,
-  readCode,
-  readEmail,
-  readLinkToken,
   readRevokeRequest,
   readAccountCookie,
   readSessionCookie,
   readTokenRequest,
   type FormPairs,
 } from "@airdesign/catalog"
-import {
-  acceptCode,
-  acceptLink,
-  accountPeople,
-  anyAccount,
-  findAccess,
-  issueMail,
-  openSmokeSession,
-} from "./account/account.js"
+import { accountPeople, findAccess, openSmokeSession } from "./account/account.js"
+import { filterForwardedHeaders } from "./platform/forward-secret.js"
 import { agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
 import { accountRouteList } from "./account/account-route.js"
@@ -62,14 +51,15 @@ import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
 import { logoFinder } from "./doom/brand-logo.js"
-import { sendJson, redirect, answerSize, notFound, answerNoRoute } from "./http-response.js"
+import { sendJson, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { answeredAtMcpDoor } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
 import { filesRoute } from "./files-route.js"
-import { emailAnswer, localAsk, requireLocalLink } from "./sign-in-link.js"
+import { requireLocalLink } from "./sign-in-link.js"
+import { signInRouteList } from "./sign-in-routes.js"
 import { crashReportRoute } from "./crash-route.js"
 import { answerThrow, rememberSignedIn } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
@@ -268,53 +258,6 @@ async function smokeRoute({ options, req, res, body }: Visit): Promise<void> {
   sendJson(res, 200, { ok: true }, await signedInCookies(options.session, options.cookieDomain, session))
 }
 
-async function emailRoute(visit: Visit): Promise<void> {
-  const parsed = await readJson(visit, readEmail)
-  if (parsed === undefined) return
-  if (!parsed.ok) {
-    sendJson(visit.res, 400, parsed)
-    return
-  }
-  const { options, req, res } = visit
-  const local = localAsk(options, req)
-  const first = local && !(await anyAccount(options.session))
-  const link = await issueMail(options.session, parsed.email, options.publicOrigin, options.send, first)
-  sendJson(res, 202, emailAnswer(local, first, link))
-}
-
-async function codeRoute(visit: Visit): Promise<void> {
-  const { options, res } = visit
-  const parsed = await readJson(visit, readCode)
-  if (parsed === undefined) return
-  if (!parsed.ok) {
-    sendJson(res, 400, parsed)
-    return
-  }
-  const session = await acceptCode(options.session, parsed.email, parsed.code, options.showSignInLink === true)
-  if (session === undefined) {
-    sendJson(res, 401, { ok: false, refusal: "code" })
-    return
-  }
-  if (session.created) options.track(session.email, { event: "signed_up", properties: {} })
-  sendJson(res, 200, { ok: true }, await signedInCookies(options.session, options.cookieDomain, session.token))
-}
-
-async function linkRoute({ options, query, res }: Visit): Promise<void> {
-  const token = readLinkToken(query.get("token"))
-  const expired = `${options.siteOrigin}/sign-in/expired`
-  if (token === undefined) {
-    redirect(res, expired)
-    return
-  }
-  const session = await acceptLink(options.session, token, options.showSignInLink === true)
-  if (session === undefined) {
-    redirect(res, expired)
-    return
-  }
-  if (session.created) options.track(session.email, { event: "signed_up", properties: {} })
-  redirect(res, "/", await signedInCookies(options.session, options.cookieDomain, session.token))
-}
-
 async function registerRoute(visit: Visit): Promise<void> {
   const parsed = await readJson(visit, readRegistration)
   if (parsed === undefined) return
@@ -450,9 +393,7 @@ export const routes: readonly Route[] = [
   ...oauthConsentRoutes(http),
   { method: "POST", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
   { method: "POST", path: oauthRoutes.revoke.path, serve: revokeRoute, cap: limits.form },
-  { method: "POST", path: signInRoutes.email.path, serve: emailRoute },
-  { method: "POST", path: signInRoutes.code.path, serve: codeRoute },
-  { method: "GET", path: signInRoutes.link.path, serve: linkRoute },
+  ...signInRouteList(jsonBody),
   exportRoute(http),
   filesRoute,
   crashReportRoute(http),
@@ -492,6 +433,7 @@ async function handle(context: Context): Promise<void> {
       answerNoRoute(res, url)
       return
     }
+    filterForwardedHeaders(req.headers, context.options.forwardSecret)
     name = `${route.method} ${route.path}`
     await route.serve({ ...context, name, query: url.searchParams, body })
   } catch (error) {

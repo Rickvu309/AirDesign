@@ -59,7 +59,8 @@ import { signInCopy } from "../sign-in-copy";
       button.disabled = false;
       delete button.dataset.pending;
       label.textContent = "Continue with email";
-      showSignInFailure(failure, emailInput, why === "refused" ? signInCopy.emailRefused : signInCopy.emailFailed);
+      const copy = { refused: signInCopy.emailRefused, busy: signInCopy.emailBusy, failed: signInCopy.emailFailed };
+      showSignInFailure(failure, emailInput, copy[why]);
     });
   });
 </script>

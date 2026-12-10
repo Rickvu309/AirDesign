@@ -342,12 +342,31 @@ describe("readStartSettings for Aira", () => {
   })
 
   it("turns Aira on with a key and a secret", () => {
+    const vouched = { FORWARD_SECRET: "shared-secret" }
     expect(
-      readStartSettings({ ...good, AIRA_ANTHROPIC_KEY: "test-key-not-real", AIRA_USER_SECRET: secret }),
+      readStartSettings({ ...good, ...vouched, AIRA_ANTHROPIC_KEY: "test-key-not-real", AIRA_USER_SECRET: secret }),
     ).toMatchObject({ aira: { on: true, key: "test-key-not-real", secret } })
     expect(
-      readStartSettings({ ...good, AIRA: "on", AIRA_ANTHROPIC_KEY: "test-key-not-real", AIRA_USER_SECRET: secret }),
+      readStartSettings({
+        ...good,
+        ...vouched,
+        AIRA: "on",
+        AIRA_ANTHROPIC_KEY: "test-key-not-real",
+        AIRA_USER_SECRET: secret,
+      }),
     ).toMatchObject({ aira: { on: true } })
+  })
+
+  it("refuses the country check while no front server vouches for the visitor country", () => {
+    const on = { AIRA_ANTHROPIC_KEY: "test-key-not-real", AIRA_USER_SECRET: secret }
+    expect(sentence(on)).toBe(
+      "AIRA_COUNTRY_CHECK is on while FORWARD_SECRET is unset: set FORWARD_SECRET on the API and on the front server that passes the visitor country, or set AIRA_COUNTRY_CHECK to off.",
+    )
+    expect(readStartSettings({ ...good, ...on, AIRA_COUNTRY_CHECK: "off" })).toMatchObject({
+      aira: { on: true, limits: { countries: false } },
+    })
+    expect(readStartSettings({ ...good, ...on, AIRA: "off" })).toMatchObject({ aira: { on: false } })
+    expect(readStartSettings(good)).toMatchObject({ aira: { on: false, limits: { countries: true } } })
   })
 
   it("refuses an unknown AIRA value and a missing or short secret when Aira is on", () => {

@@ -2,13 +2,20 @@ import { randomBytes } from "node:crypto"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
-import { ask, postgresInfo, serve } from "./testing/harness.js"
+import { askAs, askingBrowser, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, createApi, openPool } from "./index.js"
 import { logSender } from "./platform/mail.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
 const address = () => `person${randomBytes(4).toString("hex")}@example.com`
 const expired = "http://localhost:3000/sign-in/expired"
+
+let person = askingBrowser()
+const ask = askAs(() => person)
+
+beforeEach(() => {
+  person = askingBrowser()
+})
 
 describe("sign-in with no mail service", () => {
   const logged: string[] = []

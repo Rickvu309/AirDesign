@@ -5,6 +5,7 @@ import {
   productVersion,
   reloadHeader,
   reloadStamp,
+  visitorAddressHeader,
 } from "@airdesign/catalog"
 
 type Env = {
@@ -15,6 +16,12 @@ type Env = {
 }
 
 const wellKnown = "/.well-known/"
+
+function sameText(given: string, expected: string): boolean {
+  let differs = given.length ^ expected.length
+  for (let at = 0; at < expected.length; at += 1) differs |= (given.charCodeAt(at) || 0) ^ expected.charCodeAt(at)
+  return differs === 0
+}
 
 type Visit = Request & { cf?: { country?: unknown } }
 
@@ -31,10 +38,17 @@ export default {
     if (!env.API_ORIGIN) return new Response(null, { status: 503 })
     const destination = new URL(url.pathname + url.search, env.API_ORIGIN)
     const forwarded = new Request(destination, request)
+    const secret =
+      typeof env.FORWARD_SECRET === "string" && env.FORWARD_SECRET.length > 0 ? env.FORWARD_SECRET : undefined
+    const vouched = secret !== undefined && sameText(request.headers.get(forwardSecretHeader) ?? "", secret)
+    const visitor =
+      (vouched ? request.headers.get(visitorAddressHeader) : null) ?? request.headers.get("cf-connecting-ip")
     forwarded.headers.delete(countryHeader)
     forwarded.headers.delete(forwardSecretHeader)
-    if (typeof env.FORWARD_SECRET === "string" && env.FORWARD_SECRET.length > 0) {
-      forwarded.headers.set(forwardSecretHeader, env.FORWARD_SECRET)
+    forwarded.headers.delete(visitorAddressHeader)
+    if (secret !== undefined) {
+      forwarded.headers.set(forwardSecretHeader, secret)
+      if (visitor !== null) forwarded.headers.set(visitorAddressHeader, visitor)
     }
     const country = request.cf?.country
     if (typeof country === "string") forwarded.headers.set(countryHeader, country)

@@ -47,6 +47,7 @@ it("keeps the sign-in rules for any run of mails, failed mails, guesses, links a
   await fc.assert(
     fc.asyncProperty(fc.array(step, { minLength: 1, maxLength: 40 }), async (steps) => {
       const email = `rules${randomBytes(5).toString("hex")}@example.com`
+      const browser = randomBytes(32).toString("base64url")
       let now = 0
       const reserved: number[] = []
       const delivered: Sent[] = []
@@ -64,7 +65,8 @@ it("keeps the sign-in rules for any run of mails, failed mails, guesses, links a
         if (each.kind === "send") {
           const mails: Mail[] = []
           const roomy = reserved.filter((at) => now - at < 15).length < 5
-          const sent = issueMail(pool, email, "https://app.example", async (mail) => {
+          const ask = { email, browser, source: undefined, first: false }
+          const sent = issueMail(pool, ask, "https://app.example", async (mail) => {
             if (each.fails) throw new Error("mail down")
             mails.push(mail)
           })
@@ -76,7 +78,7 @@ it("keeps the sign-in rules for any run of mails, failed mails, guesses, links a
           const { code, link } = readSignInMail(mails[0].text)
           const token = new URL(link).searchParams.get("token") ?? ""
           delivered.push({ code, token, at: now })
-          live = { code, token, at: now, misses: 0 }
+          live = { code, token, at: now, misses: live?.misses ?? 0 }
           continue
         }
         const older = delivered.at(-2)
@@ -84,14 +86,14 @@ it("keeps the sign-in rules for any run of mails, failed mails, guesses, links a
         if (each.kind === "code") {
           const code = pick?.code ?? "000000"
           const works = live !== undefined && code === live.code && live.misses < 10 && now - live.at < 15
-          const accepted = await acceptCode(pool, email, code)
+          const accepted = await acceptCode(pool, { email, code, browser })
           expect(accepted?.email).toBe(works ? email : undefined)
           live = works ? undefined : live === undefined ? undefined : { ...live, misses: live.misses + 1 }
         } else {
           const token = pick?.token ?? "no-such-token"
           const works = live !== undefined && token === live.token && now - live.at < 15
-          const accepted = await acceptLink(pool, token)
-          expect(accepted?.email).toBe(works ? email : undefined)
+          const accepted = await acceptLink(pool, { link: token, browser })
+          expect(accepted === "elsewhere" ? undefined : accepted?.email).toBe(works ? email : undefined)
           if (works) live = undefined
         }
       }

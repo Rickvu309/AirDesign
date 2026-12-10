@@ -15,6 +15,7 @@ import {
   deckRoutes,
   feedbackRoute,
   forwardSecretHeader,
+  visitorAddressHeader,
   oauthRoutes,
   reloadHeader,
   reloadStamp,
@@ -29,6 +30,7 @@ type Seen = {
   contentType: string | undefined
   country: string | string[] | undefined
   forwardSecret: string | string[] | undefined
+  visitor?: string | string[] | undefined
   body: string
 }
 
@@ -55,6 +57,7 @@ beforeEach(async () => {
         contentType: request.headers["content-type"],
         country: request.headers[countryHeader],
         forwardSecret: request.headers[forwardSecretHeader],
+        visitor: request.headers[visitorAddressHeader],
         body: Buffer.concat(chunks).toString(),
       })
       if (request.url === "/aira/turn") {
@@ -258,6 +261,30 @@ describe("API forwarding", () => {
     })
     await worker.fetch(request, env())
     expect(seen[0]?.forwardSecret).toBeUndefined()
+  })
+
+  it("vouches for the visitor address Cloudflare saw, never one the visitor sent", async () => {
+    const request = new Request("https://example.com/sign-in/email", {
+      method: "POST",
+      headers: { "cf-connecting-ip": "203.0.113.5", [visitorAddressHeader]: "198.51.100.1" },
+    })
+    await worker.fetch(request, env({ FORWARD_SECRET: "worker-secret" }))
+    expect(seen[0]?.visitor).toBe("203.0.113.5")
+  })
+
+  it("keeps the visitor address our landing worker vouched for with the shared secret", async () => {
+    const vouched = (secret: string) =>
+      new Request("https://example.com/sign-in/email", {
+        method: "POST",
+        headers: {
+          "cf-connecting-ip": "2a06:98c0:3600::103",
+          [forwardSecretHeader]: secret,
+          [visitorAddressHeader]: "198.51.100.1",
+        },
+      })
+    await worker.fetch(vouched("worker-secret"), env({ FORWARD_SECRET: "worker-secret" }))
+    await worker.fetch(vouched("guessed-secret"), env({ FORWARD_SECRET: "worker-secret" }))
+    expect(seen.map((each) => each.visitor)).toEqual(["198.51.100.1", "2a06:98c0:3600::103"])
   })
 
   it("declares the forward secret in wrangler.jsonc for type generation without committing a value", () => {

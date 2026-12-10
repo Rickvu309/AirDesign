@@ -1,10 +1,17 @@
 import type { IncomingHttpHeaders } from "node:http"
 
-import { countryHeader, forwardSecretHeader } from "@airdesign/catalog"
+import { countryHeader, forwardSecretHeader, visitorAddressHeader } from "@airdesign/catalog"
 
 import { sameSecret } from "./secrets.js"
 
-const visitorHeaders = [countryHeader, "x-forwarded-for", "x-forwarded-host", "x-forwarded-proto", "forwarded"] as const
+const visitorHeaders = [
+  countryHeader,
+  visitorAddressHeader,
+  "x-forwarded-for",
+  "x-forwarded-host",
+  "x-forwarded-proto",
+  "forwarded",
+] as const
 
 export function filterForwardedHeaders(headers: IncomingHttpHeaders, forwardSecret: string | undefined): void {
   const given = headers[forwardSecretHeader]

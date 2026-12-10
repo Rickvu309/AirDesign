@@ -14,7 +14,15 @@ export const socialCard = {
 
 const organizationLogo = `${siteOrigin}/apple-touch-icon.png`
 
-export type SiteRoute = "/" | "/sign-in" | "/sign-in/check" | "/sign-in/expired" | "/privacy" | "/terms" | "/mcp"
+export type SiteRoute =
+  | "/"
+  | "/sign-in"
+  | "/sign-in/check"
+  | "/sign-in/expired"
+  | "/sign-in/elsewhere"
+  | "/privacy"
+  | "/terms"
+  | "/mcp"
 
 export type PageMetadata = {
   readonly route: SiteRoute
@@ -56,6 +64,12 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
     indexable: false,
     title: "This AirDesign sign-in link no longer works",
     description: "Request a new sign-in link to access your AirDesign account.",
+  },
+  "/sign-in/elsewhere": {
+    route: "/sign-in/elsewhere",
+    indexable: false,
+    title: "Finish signing in to AirDesign where you started",
+    description: "An AirDesign sign-in link works only in the browser that asked for it.",
   },
   "/privacy": {
     route: "/privacy",

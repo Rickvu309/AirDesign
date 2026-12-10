@@ -8,7 +8,7 @@ import {
 } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
 import { productVersion } from "@airdesign/catalog"
-import { ask, askForm, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
+import { ask, browser, askForm, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
@@ -158,8 +158,9 @@ it("discovers authorization from only the MCP address and calls a tool with its 
   const client = await registration.json()
   if (typeof client !== "object" || client === null || !("client_id" in client) || typeof client.client_id !== "string")
     throw new Error("client")
-  await ask(base, "POST", "/sign-in/email", { email: "discovery@example.com" })
-  const signed = await ask(base, "POST", "/sign-in/code", {
+  const asker = browser()
+  await asker.ask(base, "POST", "/sign-in/email", { email: "discovery@example.com" })
+  const signed = await asker.ask(base, "POST", "/sign-in/code", {
     email: "discovery@example.com",
     code: readSignInMail(mails[0]?.text ?? "").code,
   })

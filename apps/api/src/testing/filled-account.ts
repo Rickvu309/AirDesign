@@ -14,7 +14,7 @@ import {
   templateRoutes,
 } from "@airdesign/catalog"
 
-import { ask, askForm, cookieFrom, verifierPair } from "./harness.js"
+import { ask, browser, askForm, cookieFrom, verifierPair } from "./harness.js"
 import type { Mail, OriginalUpload, Sql } from "../index.js"
 import type { LocalOriginalStore } from "../platform/local-original-store.js"
 import { readSignInMail } from "../account/testing/read-sign-in-mail.js"
@@ -37,9 +37,10 @@ const sha256 = createHash("sha256").update(bytes).digest("hex")
 
 export async function signIn(served: Served, email: string): Promise<string> {
   const index = served.mails.length
-  await ask(served.base, "POST", signInRoutes.email.path, { email })
+  const asker = browser()
+  await asker.ask(served.base, "POST", signInRoutes.email.path, { email })
   const { code } = readSignInMail(served.mails[index]?.text ?? "")
-  const signed = await ask(served.base, "POST", signInRoutes.code.path, { email, code })
+  const signed = await asker.ask(served.base, "POST", signInRoutes.code.path, { email, code })
   const cookie = cookieFrom(signed.headers)
   if (cookie === undefined) throw new Error("cookie")
   return cookie
@@ -130,7 +131,8 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
   const asked = { deck: decks[0], messages: [{ role: "user", content: "Fuzz" }] }
   const turn = await ask(served.base, "POST", airaRoutes.turn.path, asked, cookie, { [countryHeader]: "VN" })
   if (turn.status !== 200) throw new Error(turn.text)
-  await ask(served.base, "POST", signInRoutes.email.path, { email })
+  const asker = browser()
+  await asker.ask(served.base, "POST", signInRoutes.email.path, { email })
   await sql.query("insert into session.credits (email, cents) values ($1, 500)", [email])
   await sql.query("insert into session.credit_history (email, once, at, cents) values ($1, 'reset', now(), -500)", [
     email,

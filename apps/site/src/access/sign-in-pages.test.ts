@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
-const pages = ["sign-in.astro", "sign-in/check.astro", "sign-in/expired.astro"]
+const pages = ["sign-in.astro", "sign-in/check.astro", "sign-in/expired.astro", "sign-in/elsewhere.astro"]
 
 function source(page: string): string {
   return readFileSync(new URL(`../pages/${page}`, import.meta.url), "utf8")
@@ -16,9 +16,12 @@ describe("sign-in pages", () => {
     expect(text).toContain("text-[26px]")
   })
 
-  it("keeps the expired page's copy free of blame and says what to do", () => {
-    const text = source("sign-in/expired.astro")
-    expect(text).toContain("Get a new link")
-    expect(text).not.toMatch(/oops|sorry|invalid|your fault/i)
-  })
+  it.each(["sign-in/expired.astro", "sign-in/elsewhere.astro"])(
+    "keeps %s free of blame and says what to do",
+    (page) => {
+      const text = source(page)
+      expect(text).toContain("Get a new link")
+      expect(text).not.toMatch(/oops|sorry|invalid|your fault/i)
+    },
+  )
 })

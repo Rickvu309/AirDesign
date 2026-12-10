@@ -111,10 +111,10 @@ export const settings = [
   {
     name: "FORWARD_SECRET",
     group: "Address",
-    what: "A secret the front server sends, so the API trusts the visitor country it passes on.",
+    what: "A secret the front server sends, so the API trusts the visitor country and address it passes on. The address caps sign-in mail per visitor; without the secret, the API counts the address that connects to it, unless that is this machine.",
     shape: "a long random value",
     example: "the output of openssl rand -hex 32",
-    fallback: "the visitor-country header is taken as each request sends it",
+    fallback: "no front server is trusted, and Aira's country check cannot be on",
     readBy: ["start"],
   },
   {
@@ -251,7 +251,7 @@ export const settings = [
   {
     name: "AIRA_COUNTRY_CHECK",
     group: "Aira",
-    what: "on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends. With nothing set the check is on, as on the hosted service, and a visitor whose request carries no country cannot use Aira. On your own server set off.",
+    what: "on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends with FORWARD_SECRET. With nothing set the check is on, as on the hosted service, a visitor whose request carries no country cannot use Aira, and start refuses Aira without FORWARD_SECRET. On your own server set off.",
     shape: "on or off",
     example: "off",
     fallback: "on",

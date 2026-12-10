@@ -3,7 +3,7 @@ import type { IncomingHttpHeaders } from "node:http"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { accountCookieName, accountRoutes, deckRoutes, signInRoutes, signOutRoutes } from "@airdesign/catalog"
-import { ask, postgresInfo, serve } from "./testing/harness.js"
+import { ask, browser, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
@@ -27,9 +27,10 @@ describe("account key", () => {
 
   async function sign(email: string): Promise<{ readonly cookie: string; readonly account: string }> {
     const index = mails.length
-    await ask(base, "POST", signInRoutes.email.path, { email })
+    const asker = browser()
+    await asker.ask(base, "POST", signInRoutes.email.path, { email })
     const { code } = readSignInMail(mails[index]?.text ?? "")
-    const signed = await ask(base, "POST", signInRoutes.code.path, { email, code })
+    const signed = await asker.ask(base, "POST", signInRoutes.code.path, { email, code })
     const cookie = signed.headers["set-cookie"]?.[0]?.split(";")[0]
     const account = accountHeader(signed.headers)
     if (cookie === undefined || account === undefined) throw new Error("cookie")
@@ -114,10 +115,11 @@ describe("account key", () => {
   it("sets the key when the sign-in link is followed", async () => {
     const email = address("link")
     const index = mails.length
-    await ask(base, "POST", signInRoutes.email.path, { email })
+    const asker = browser()
+    await asker.ask(base, "POST", signInRoutes.email.path, { email })
     const { link } = readSignInMail(mails[index]?.text ?? "")
     const token = new URL(link).searchParams.get("token") ?? ""
-    const followed = await ask(base, "GET", `${signInRoutes.link.path}?token=${encodeURIComponent(token)}`)
+    const followed = await asker.ask(base, "GET", `${signInRoutes.link.path}?token=${encodeURIComponent(token)}`)
     expect(followed.status).toBe(302)
     expect(keyOf(accountHeader(followed.headers))).toMatch(/^[0-9a-f]{32}$/)
   })

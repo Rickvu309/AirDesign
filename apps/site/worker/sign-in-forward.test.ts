@@ -7,13 +7,15 @@ const rootVersion = (
 ).version
 
 import worker, { signInPagePaths } from "./sign-in-forward.js"
-import { signInRoutes, signOutRoutes } from "@airdesign/catalog"
+import { forwardSecretHeader, signInRoutes, signOutRoutes, visitorAddressHeader } from "@airdesign/catalog"
 
 type Seen = {
   method: string | undefined
   url: string | undefined
   cookie: string | undefined
   contentType: string | undefined
+  forwardSecret?: string | string[] | undefined
+  visitor?: string | string[] | undefined
   body: string
 }
 
@@ -34,6 +36,8 @@ beforeEach(async () => {
         url: request.url,
         cookie: request.headers.cookie,
         contentType: request.headers["content-type"],
+        forwardSecret: request.headers[forwardSecretHeader],
+        visitor: request.headers[visitorAddressHeader],
         body: Buffer.concat(chunks).toString(),
       })
       if (request.url?.startsWith("/sign-in/link")) {
@@ -82,6 +86,24 @@ describe("sign-in forwarding", () => {
     expect(response.status).toBe(201)
     expect(await response.text()).toBe("saved")
     expect(response.headers.get("set-cookie")).toBe("airdesign.session=abc; Path=/")
+  })
+
+  it("passes the visitor address under the shared secret once the worker has the secret", async () => {
+    const asked = () =>
+      new Request("https://airdesign.app/sign-in/email", {
+        method: "POST",
+        headers: {
+          "cf-connecting-ip": "203.0.113.5",
+          [forwardSecretHeader]: "guess",
+          [visitorAddressHeader]: "1.2.3.4",
+        },
+      })
+    await worker.fetch(asked(), { API_ORIGIN: origin, ASSETS: assets, FORWARD_SECRET: "landing-secret" })
+    await worker.fetch(asked(), { API_ORIGIN: origin, ASSETS: assets })
+    expect(seen.map(({ forwardSecret, visitor }) => ({ forwardSecret, visitor }))).toEqual([
+      { forwardSecret: "landing-secret", visitor: "203.0.113.5" },
+      { forwardSecret: undefined, visitor: undefined },
+    ])
   })
 
   it("returns the link redirect and cookie without following it", async () => {

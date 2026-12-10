@@ -2,7 +2,14 @@ import { createReadStream, existsSync, readFileSync, realpathSync, statSync } fr
 import { request, type IncomingHttpHeaders, type IncomingMessage, type ServerResponse } from "node:http"
 import path from "node:path"
 
-import { countryHeader, forwardSecretHeader, oauthAuthorizePath, reloadHeader, reloadStamp } from "@airdesign/catalog"
+import {
+  countryHeader,
+  forwardSecretHeader,
+  oauthAuthorizePath,
+  reloadHeader,
+  reloadStamp,
+  visitorAddressHeader,
+} from "@airdesign/catalog"
 
 const types: Readonly<Record<string, string>> = {
   ".html": "text/html; charset=utf-8",
@@ -157,6 +164,7 @@ export function forwardToApi(door: ApiDoor, req: IncomingMessage, res: ServerRes
   const headers: IncomingHttpHeaders = { ...req.headers }
   delete headers[countryHeader]
   delete headers[forwardSecretHeader]
+  delete headers[visitorAddressHeader]
   const outgoing = request(
     {
       host: door.host ?? "127.0.0.1",

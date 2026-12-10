@@ -8,7 +8,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
 import { airaMaxTokens, airaSystem, settleTurn, staleTurn, type AiraSettings } from "./aira/aira.js"
 import { Replay } from "./testing/aira-replay.js"
-import { ask, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
+import { ask, browser, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 
@@ -105,9 +105,10 @@ beforeEach(() => {
 
 async function signIn(): Promise<Account> {
   const email = `aira${randomBytes(6).toString("hex")}@example.com`
-  await ask(main, "POST", signInRoutes.email.path, { email })
+  const asker = browser()
+  await asker.ask(main, "POST", signInRoutes.email.path, { email })
   const { code } = readSignInMail(mails.find((mail) => mail.to === email)?.text ?? "")
-  const response = await ask(main, "POST", signInRoutes.code.path, { email, code })
+  const response = await asker.ask(main, "POST", signInRoutes.code.path, { email, code })
   const cookie = cookieFrom(response.headers)
   if (cookie === undefined) throw new Error("cookie")
   return { email, cookie }

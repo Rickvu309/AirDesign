@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto"
 import { deckRoutes, doomRoutes, oauthRoutes, signInRoutes } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
-import { ask, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
+import { ask, browser, cookieFrom, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { routes } from "./server.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
@@ -44,9 +44,10 @@ beforeAll(async () => {
     await deck.end()
   }
   const email = `wire${randomBytes(6).toString("hex")}@example.com`
-  await ask(base, "POST", signInRoutes.email.path, { email })
+  const asker = browser()
+  await asker.ask(base, "POST", signInRoutes.email.path, { email })
   const { code } = readSignInMail(mails[0]?.text ?? "")
-  const response = await ask(base, "POST", signInRoutes.code.path, { email, code })
+  const response = await asker.ask(base, "POST", signInRoutes.code.path, { email, code })
   cookie = cookieFrom(response.headers) ?? ""
   if (cookie === "") throw new Error("cookie")
 })
