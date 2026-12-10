@@ -196,14 +196,22 @@ function keptWords(node: Node): string | undefined {
 }
 
 const propsShown = 800
+const blockShown = 80
+
+const inert = (words: string) =>
+  words.replace(
+    /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/gu,
+    (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  )
 
 function blockWords(node: Node): readonly string[] {
   const origin = propOf(node, "origin")
   if (origin === undefined) return []
-  const props = JSON.stringify(origin.props)
+  const props = inert(JSON.stringify(origin.props))
   const shown = props.length <= propsShown ? props : `get({ target: ${quoted(node.id)} }).origin.props`
+  const name = inert(origin.block)
   return [
-    `block=${origin.block}`,
+    `block=${name.length <= blockShown && !/\s/u.test(name) ? name : quoted(name.slice(0, blockShown))}`,
     `props=${shown}`,
     `(its layers draw from props: change its data with update({ target: ${quoted(node.id)}, props }))`,
   ]
