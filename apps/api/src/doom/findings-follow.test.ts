@@ -1,7 +1,15 @@
 import { loadFontLayout } from "@airdesign/fonts"
 import { beforeAll, describe, expect, it } from "vitest"
 
-import { corpus, corpusDeck, findingKinds, type Heard, prelude, type Said } from "./testing/findings-corpus.js"
+import {
+  corpus,
+  corpusDeck,
+  findingKinds,
+  type Heard,
+  prelude,
+  type Reader,
+  type Said,
+} from "./testing/findings-corpus.js"
 
 const id = /\b([a-z0-9]+:\d+)\b/
 const ids = (words: string) => [...words.matchAll(new RegExp(id, "g"))].map(([, each]) => each!)
@@ -81,6 +89,17 @@ const follow: Record<string, Follow | string> = {
       return `redraw("${slideOf(note)}", ${JSON.stringify(boxAt(note.slice(note.indexOf("again across"))))})`
     const [, way, px] = note.match(/move the body (down|up) (\d+) px/)!
     return `shift(bodyOf("${slideOf(note)}"), ${String(signed(way!, px!))})`
+  },
+  "title-number": ({ note }) => {
+    const insert = note.slice(note.indexOf("insert({")).replace(/\.$/, "")
+    const fit = note.match(/fit its layers from (\{.+?\}) into (\{.+?\}) with/)
+    if (fit !== null)
+      return `redraw("${slideOf(note)}", ${JSON.stringify(boxAt(fit[2]!))}, ${JSON.stringify(boxAt(fit[1]!))})\n${insert}`
+    const set = note.match(/set the box of (.+?) to (\{ x: -?\d+, y: -?\d+, w: \d+, h: \d+ \})(, fit the)?/)
+    if (set === null) return insert
+    return set[3] === undefined
+      ? `update({ target: "${ids(set[1]!).at(-1)!}", box: ${JSON.stringify(boxAt(set[2]!))} })\n${insert}`
+      : undefined
   },
   "source-moves": ({ node, note }) => {
     const [, way, px] = note.match(/move it (down|up) (\d+) px/)!
@@ -183,6 +202,7 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   },
   "low-contrast": "names no colour: the theme colour farthest from the fill is for the agent to pick",
   "brand-hue": "names a distance in hue, not a colour",
+  "panel-number": "asks the agent to pick which of two figures is wrong",
   "squeezed-chart": "asks for more height and for words moved, with no box",
   placeholder: "asks for the real words, which only the brief holds",
   overlap: "asks to move one layer clear of another, with no place",
@@ -209,11 +229,15 @@ const deepest = 3
 const keyOf = ({ code, node }: Said) => `${code} ${node ?? ""}`
 const saidOf = (said: Said) => `${keyOf(said)} ${said.note}`
 const shown = (said: Said) => `${said.code}: ${said.note}`
+const callOf = (said: Said, script: string) => {
+  const how = follow[said.code]
+  return typeof how === "function" ? how(said, script) : undefined
+}
 
-async function replay(script: string, calls: readonly string[]): Promise<Heard> {
-  const read = await corpusDeck()
-  let heard = await read(`${prelude}\n${script}`)
-  for (const call of calls) if (!("refused" in heard)) heard = await read(`${tools}${call}`)
+async function replay(built: Reader, calls: readonly string[]): Promise<Heard> {
+  const read = built.copy()
+  let heard: Heard = { refused: "no call" }
+  for (const call of calls) heard = await read(`${tools}${call}`)
   return heard
 }
 
@@ -222,7 +246,25 @@ const changed = (now: readonly Said[], then: readonly Said[], first: Said) => {
   return now.filter((each) => !was.has(saidOf(each)) && keyOf(each) !== keyOf(first))
 }
 
+async function stays(built: Reader, script: string, first: Said, calls: readonly string[], heard: Heard) {
+  let now = heard
+  let done = calls
+  for (;;) {
+    if ("refused" in now)
+      return [`${first.code}: its fix was refused after ${String(done.length - 1)} more: ${now.refused}`]
+    const again = now.found.find((each) => keyOf(each) === keyOf(first))
+    if (again === undefined) return []
+    const call = callOf(again, script)
+    if (call === undefined) return []
+    if (done.length >= deepest)
+      return [`${first.code} stays after following its fix ${String(done.length)} times: ${shown(again)}`]
+    done = [...done, call]
+    now = await replay(built, done)
+  }
+}
+
 async function backAgain(
+  built: Reader,
   script: string,
   first: Said,
   calls: readonly string[],
@@ -232,14 +274,16 @@ async function backAgain(
   if (calls.length >= deepest) return []
   const back: string[] = []
   for (const said of changed(seen, then, first)) {
-    const how = follow[said.code]
-    const call = typeof how === "function" ? how(said, script) : undefined
+    const call = callOf(said, script)
     if (call === undefined) continue
-    const heard = await replay(script, [...calls, call])
-    if ("refused" in heard) continue
+    const heard = await replay(built, [...calls, call])
+    if ("refused" in heard) {
+      back.push(`${said.code}: its fix was refused after following ${first.code}: ${heard.refused}`)
+      continue
+    }
     const again = heard.found.find((each) => keyOf(each) === keyOf(first))
     if (again !== undefined) back.push(`${first.code} came back after following ${said.code}: ${shown(again)}`)
-    else back.push(...(await backAgain(script, first, [...calls, call], heard.found, seen)))
+    else back.push(...(await backAgain(built, script, first, [...calls, call], heard.found, seen)))
   }
   return back
 }
@@ -254,16 +298,33 @@ describe("following a finding's fix raises no other finding", () => {
     expect(Object.keys(follow).filter((kind) => !kinds.includes(kind))).toEqual([])
   })
 
+  it.for(faulty.filter(({ finds }) => finds!.includes("empty-band")))(
+    "an edit to one slide words its band as findings() does: $name",
+    { timeout: 300_000 },
+    async ({ script }) => {
+      const built = await corpusDeck()
+      const before = await built(`${prelude}\n${script}`)
+      if ("refused" in before) throw new Error(before.refused)
+      for (const { node } of before.found.filter(({ code }) => code === "empty-band")) {
+        const heard =
+          await built.copy()(`const [first] = get({ target: "${node!}" }).nodes.filter((n) => n.parent === "${node!}" && n.textStyle !== "title" && n.textStyle !== "caption")
+update({ target: first.id, box: { y: first.box.y + 1 } })`)
+        if ("refused" in heard) throw new Error(heard.refused)
+        expect(heard.found.filter((each) => keyOf(each) === `empty-band ${node!}`).map(shown)).toHaveLength(1)
+      }
+    },
+  )
+
   it.for(faulty)("$name", { timeout: 300_000 }, async ({ file, name, script }) => {
-    const before = await replay(script, [])
+    const built = await corpusDeck()
+    const before = await built(`${prelude}\n${script}`)
     if ("refused" in before) throw new Error(`${file}: "${name}" was refused: ${before.refused}`)
     const had = new Set(before.found.map(keyOf))
     const raised: string[] = []
     for (const said of before.found) {
-      const how = follow[said.code]
-      const call = typeof how === "function" ? how(said, script) : undefined
+      const call = callOf(said, script)
       if (call === undefined) continue
-      const after = await replay(script, [call])
+      const after = await replay(built, [call])
       if ("refused" in after) {
         raised.push(`${said.code}: its fix was refused: ${after.refused}\n  fix: ${said.note}`)
         continue
@@ -272,8 +333,8 @@ describe("following a finding's fix raises no other finding", () => {
       const gap =
         said.code === "empty-band" ? after.found.filter((each) => keyOf(each) === `body-gap ${said.node!}`) : []
       const back = after.found.some((each) => keyOf(each) === keyOf(said))
-        ? []
-        : await backAgain(script, said, [call], after.found, before.found)
+        ? await stays(built, script, said, [call], after)
+        : await backAgain(built, script, said, [call], after.found, before.found)
       for (const each of [...fresh, ...gap]) raised.push(`${said.code} -> ${shown(each)}\n  fix: ${said.note}`)
       for (const each of back) raised.push(`${each}\n  fix: ${said.note}`)
     }
