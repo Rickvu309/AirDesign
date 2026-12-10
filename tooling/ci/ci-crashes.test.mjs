@@ -22,7 +22,7 @@ const exitOf = (code) =>
 
 same("a mutation run that finished passes its step", exitOf(0), 0)
 same("a mutation run that crashed fails its step", exitOf(1), 1)
-same("a mutation run that hit its time limit warns and passes", [exitOf(124), exitOf(137)], [0, 0])
+same("a mutation run that hit its time limit fails, so it never passes unread", [exitOf(124), exitOf(137)], [1, 1])
 
 const fixturePath = path.join(root, "tooling/land/land-fixtures/job-mutation-dry-run-timeout.log")
 const printing = (file, code) =>
@@ -39,7 +39,7 @@ const printing = (file, code) =>
     { encoding: "utf8" },
   )
 const timedOut = printing(fixturePath, 1)
-same("a first run of the tests that hit Stryker's time limit warns and passes", timedOut.status, 0)
+same("a first run of the tests that hit Stryker's time limit fails, so it never passes unread", timedOut.status, 1)
 same(
   "a first run that hit its time limit still prints what it found",
   timedOut.stdout.includes("Initial test run timed out!"),

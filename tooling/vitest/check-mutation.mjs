@@ -65,6 +65,21 @@ export const addedRanges = (diff) => {
   return ranges
 }
 
+export const changedLineBudget = 60
+
+export const sampledRanges = (ranges, budget = changedLineBudget) => {
+  const lines = ranges.flatMap((range) => {
+    const [, file, from, to] = /^(.*):(\d+)-(\d+)$/.exec(range)
+    return Array.from({ length: Number(to) - Number(from) + 1 }, (_, at) => `${file}:${Number(from) + at}`)
+  })
+  if (lines.length <= budget) return { ranges, lines: lines.length }
+  const kept = Array.from({ length: budget }, (_, at) => lines[Math.floor((at * lines.length) / budget)])
+  return { ranges: kept.map((line) => `${line}-${line.split(":").at(-1)}`), lines: lines.length, kept: budget }
+}
+
+export const sampledLine = ({ lines, kept }) =>
+  `${lines} changed lines are more than the ${changedLineBudget} this job plants faults in within its time limit, so it mutates ${kept} of them, spread evenly. The other lines are not planted. To score them all, run pnpm check:mutation <file>.`
+
 const packageOf = (file) => /^(?:packages|apps)\/[^/]+\//.exec(file)?.[0]
 
 export const testsFor = (files, { unitTests }, allTests) => {
@@ -265,11 +280,9 @@ export const reportChanged = async (base, options) => {
   }
   const ranges = addedRanges(at.git(["diff", "-U0", "--no-color", "--no-renames", `${base}...HEAD`, "--", ...files]))
   const started = Date.now()
-  const { mutants, fault } = await planted(
-    at,
-    files,
-    files.flatMap((file) => ranges.get(file) ?? []),
-  )
+  const sample = sampledRanges(files.flatMap((file) => ranges.get(file) ?? []))
+  if (sample.kept !== undefined) at.say(sampledLine(sample))
+  const { mutants, fault } = await planted(at, files, sample.ranges)
   if (fault !== undefined) {
     at.say(fault)
     return 1
