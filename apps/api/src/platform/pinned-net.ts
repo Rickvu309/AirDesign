@@ -1,4 +1,4 @@
-import { lookup } from "node:dns/promises"
+import { Resolver } from "node:dns/promises"
 import { request } from "node:https"
 import { BlockList, isIP } from "node:net"
 
@@ -13,7 +13,7 @@ type NetAnswer = {
 }
 
 export type PinnedNet = {
-  readonly resolve: (host: string) => Promise<readonly Resolved[]>
+  readonly resolve: (host: string, signal: AbortSignal) => Promise<readonly Resolved[]>
   readonly get: (
     url: URL,
     at: Resolved,
@@ -63,10 +63,26 @@ export function publicAddress(address: string): boolean {
   return !unreachable.check(address, family === 4 ? "ipv4" : "ipv6")
 }
 
-export async function pinnedAddress(url: URL, net: PinnedNet): Promise<Resolved | "private" | "unreachable"> {
+function untilAborted<Value>(asked: Promise<Value>, signal: AbortSignal): Promise<Value> {
+  return new Promise((done, failed) => {
+    const stop = () => failed(signal.reason)
+    if (signal.aborted) return stop()
+    signal.addEventListener("abort", stop, { once: true })
+    asked.then(done, failed).finally(() => signal.removeEventListener("abort", stop))
+  })
+}
+
+export async function pinnedAddress(
+  url: URL,
+  net: PinnedNet,
+  signal: AbortSignal,
+): Promise<Resolved | "private" | "unreachable"> {
   const host = url.hostname.replace(/^\[(.*)\]$/, "$1")
   const literal = isIP(host)
-  const found = literal === 0 ? await net.resolve(host) : [{ address: host, family: literal === 6 ? 6 : 4 } as const]
+  const found =
+    literal === 0
+      ? await untilAborted(net.resolve(host, signal), signal)
+      : [{ address: host, family: literal === 6 ? 6 : 4 } as const]
   const [first] = found
   if (first === undefined) return "unreachable"
   return found.every((each) => publicAddress(each.address)) ? first : "private"
@@ -101,13 +117,29 @@ function header(value: string | readonly string[] | undefined): string | undefin
 
 type Found = (error: Error | null, address: string | readonly Resolved[], family?: number) => void
 
-export function pinnedNet(accept: string, agent: string): PinnedNet {
+const nameWait = { timeout: 2_000, tries: 2 } as const
+
+async function resolved(host: string, signal: AbortSignal, servers: readonly string[] | undefined) {
+  const resolver = new Resolver(nameWait)
+  if (servers !== undefined) resolver.setServers(servers)
+  const cancel = () => resolver.cancel()
+  signal.addEventListener("abort", cancel, { once: true })
+  try {
+    const [v4, v6] = await Promise.allSettled([resolver.resolve4(host), resolver.resolve6(host)])
+    const found = [
+      ...(v4.status === "fulfilled" ? v4.value.map((address): Resolved => ({ address, family: 4 })) : []),
+      ...(v6.status === "fulfilled" ? v6.value.map((address): Resolved => ({ address, family: 6 })) : []),
+    ]
+    if (found.length === 0) throw new Error("unreachable")
+    return found
+  } finally {
+    signal.removeEventListener("abort", cancel)
+  }
+}
+
+export function pinnedNet(accept: string, agent: string, servers?: readonly string[]): PinnedNet {
   return {
-    resolve: async (host) =>
-      (await lookup(host, { all: true, verbatim: true })).map((each): Resolved => ({
-        address: each.address,
-        family: each.family === 6 ? 6 : 4,
-      })),
+    resolve: (host, signal) => resolved(host, signal, servers),
     get: (url, at, signal, headers = {}) =>
       new Promise((answered, failed) => {
         const pinnedLookup = (_host: string, options: { readonly all?: boolean }, found: Found) => {

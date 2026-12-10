@@ -1,5 +1,6 @@
+import { resolveFont } from "@airdesign/fonts"
 import { expect, it } from "vitest"
-import { FontSource } from "./font-source.js"
+import { FontSource, fontLoadsAtOnce } from "./font-source.js"
 import { LocalOriginalStore } from "./local-original-store.js"
 
 it("fetches each licensed family once, stores it and serves it after a restart", async () => {
@@ -139,4 +140,29 @@ it("lets go of the least recently used files past its memory budget", async () =
   expect(reads - before).toBe(0)
   await source.file("Lato", "Lato-Regular.ttf")
   expect(reads - before).toBe(1)
+})
+
+it("loads at most a few font files at once, so many asked families cannot hold more than the budget beside them", async () => {
+  let loading = 0
+  let most = 0
+  const families = ["Roboto", "Lato", "Montserrat", "Inter", "Open Sans", "Poppins", "Merriweather", "Oswald"]
+  const store = {
+    read: async (key: string) => {
+      loading += 1
+      most = Math.max(most, loading)
+      await new Promise((done) => setTimeout(done, 20))
+      loading -= 1
+      const family = families.map((name) => resolveFont(name)!).find((each) => key.includes(`/${each.folder}/`))
+      if (key.endsWith("METADATA.pb"))
+        return new TextEncoder().encode(
+          `name: "${family!.family}"\nlicense: "${family!.license}"\nfonts {\n style: "normal"\n weight: 400\n filename: "Face.ttf"\n}`,
+        )
+      return new Uint8Array(1_000_000)
+    },
+    write: async () => {},
+  }
+  const source = new FontSource(store, async () => new Response(null, { status: 500 }))
+  const answers = await Promise.all(families.map((family) => source.file(family, "Face.ttf")))
+  expect(answers.every((bytes) => bytes?.byteLength === 1_000_000)).toBe(true)
+  expect(most).toBeLessThanOrEqual(fontLoadsAtOnce)
 })

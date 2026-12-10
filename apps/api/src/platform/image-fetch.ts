@@ -47,7 +47,7 @@ async function fetchedBytes(
 ): Promise<FetchedBytes> {
   let url = start
   for (let hop = 0; hop <= redirects; hop += 1) {
-    const at = await pinnedAddress(url, net)
+    const at = await pinnedAddress(url, net, signal)
     if (typeof at === "string") return refused(at)
     const answer = await net.get(url, at, signal, headers)
     if (moved.has(answer.status) && answer.location !== undefined) {
