@@ -42,7 +42,7 @@ export class FolderOriginalStore implements OriginalStore {
     if (parts.length === 0 || !parts.every((part) => segment.test(part))) throw new Error("key")
     return path.join(
       this.folder,
-      ...parts.map((part) => part.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`)),
+      ...parts.map((part) => part.replace(/[A-Z_]/g, (letter) => `_${letter === "_" ? "_" : letter.toLowerCase()}`)),
     )
   }
 

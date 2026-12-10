@@ -98,7 +98,8 @@ it("keeps the shown slides and what paints them, nothing a presenter alone sees,
   expect(shown.revs.size).toBe(0)
   expect(shown.onces.size).toBe(0)
   expect(shown.runs.size).toBe(0)
-  expect(shown.nodes.get(startIds.title)).toEqual(source.nodes.get(startIds.title))
+  const { name: _name, ...title } = source.nodes.get(startIds.title) as doom.Node & { name?: unknown }
+  expect(shown.nodes.get(startIds.title)).toMatchObject(title)
   expect(shown.nodes.has(doom.nodeId("b:1"))).toBe(true)
 })
 
@@ -194,4 +195,29 @@ it("leaves out the marks of fields set by hand, which paint nothing and only an 
   expect(doom.propOf(source.nodes.get(block), "hand")).toEqual({ block: true, opacity: true })
   expect(doom.propOf(shown.nodes.get(block), "hand")).toBeUndefined()
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"hand"')
+})
+
+it("keeps no layer name a person chose, only which layers share one, and the names inside a figure", () => {
+  const privateName = "DRAFT do not show client X"
+  const node = doom.nodeId
+  const scene = { block: "figure", props: { camera: { azimuth: 30, elevation: 30 }, parts: [] } }
+  const source = landed(deck(), [
+    { node: startIds.title, prop: "name", value: privateName },
+    { node: startIds.title, prop: "bound", value: { radius: "radius.card" } },
+    { node: node("t:3"), prop: "type", value: "shape" },
+    { node: node("t:3"), prop: "parent", value: { id: node("k:3"), at: first } },
+    { node: node("t:3"), prop: "name", value: privateName },
+    { node: node("b:1"), prop: "origin", value: scene },
+    { node: node("b:1"), prop: "name", value: "Figure client X" },
+    { node: node("f:1"), prop: "type", value: "shape" },
+    { node: node("f:1"), prop: "parent", value: { id: node("b:1"), at: first } },
+    { node: node("f:1"), prop: "name", value: "Figure" },
+  ])
+  const shown = presentFold(source)!
+  const sent = JSON.stringify(doom.foldToJson(shown))
+  for (const words of [privateName, "client X", '"bound"']) expect(sent).not.toContain(words)
+  const nameOf = (id: doom.NodeId) => doom.propOf(shown.nodes.get(id), "name")
+  expect(nameOf(node("t:3"))).toBe(nameOf(startIds.title))
+  expect(nameOf(node("b:1"))).not.toBe(nameOf(startIds.title))
+  expect(nameOf(node("f:1"))).toBe("Figure")
 })

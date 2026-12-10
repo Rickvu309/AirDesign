@@ -127,7 +127,9 @@ export async function storedMedia(
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   const row = await held(db, deck, sha256)
-  return shownMedia(row === undefined || store === undefined ? undefined : namedBytes(await store.read(row.key), sha256))
+  return shownMedia(
+    row === undefined || store === undefined ? undefined : namedBytes(await store.read(row.key), sha256),
+  )
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }
