@@ -8,6 +8,8 @@ type Links = readonly (readonly number[])[]
 const inBlock =
   " with update({ target: figure, props }); nudging a drawn layer detaches the figure and silences its checks."
 
+const wordsIn = (text: string) => text.toLowerCase().match(/\p{L}{3,}/gu) ?? []
+
 const area = ({ bounds }: Core) => (bounds[0][1] - bounds[0][0]) * (bounds[1][1] - bounds[1][0])
 
 export function standProblems(
@@ -16,17 +18,20 @@ export function standProblems(
   links: Links,
   sizes: Sizes,
   tally: Work,
+  title: string,
 ): readonly Found[] {
   const { touch } = sizes
   const tones = new Map(scene.parts.map((part) => [part.name, part.tone]))
   const kept = new Set([...scene.pins.map(({ on }) => on), ...scene.arrows.map(({ on }) => on)])
+  const told = new Set(wordsIn(title))
+  const said = (name: string) => wordsIn(name).some((word) => told.has(word) || told.has(`${word}s`))
   const plain = (at: number) => tones.get(cores[at]!.name) === "base" && !kept.has(cores[at]!.name)
   const floor = Math.min(...cores.map(({ bounds }) => bounds[2][0]))
   const widest = Math.max(...cores.map(area))
   const found: Found[] = []
   cores.forEach((core, at) => {
     tally.work += links[at]!.length + 1
-    if (!plain(at) || area(core) < widest * f.standPlan) return
+    if (!plain(at) || said(core.name) || area(core) < widest * f.standPlan) return
     const [low, high] = core.bounds[2]
     const below = links[at]!.filter((next) => cores[next]!.bounds[2][1] <= low + touch)
     const above = links[at]!.filter((next) => cores[next]!.bounds[2][0] >= high - touch)
@@ -36,10 +41,13 @@ export function standProblems(
     if (above.filter((next) => !plain(next)).length < 2) return
     tally.work += cores.length
     if (cores.some((other, next) => !plain(next) && next !== at && other.bounds[2][0] < high - touch)) return
-    const helpers = links[at]!.filter(
-      (next) => plain(next) && links[next]!.every((other) => other === at || plain(other)),
-    )
-    const names = [core.name, ...new Set(helpers.map((next) => cores[next]!.name))]
+    const helpers = [at]
+    for (const here of helpers)
+      for (const next of links[here]!) {
+        tally.work += 1
+        if (!helpers.includes(next) && plain(next) && links[next]!.every(plain)) helpers.push(next)
+      }
+    const names = [...new Set(helpers.map((next) => cores[next]!.name))]
     const gone = new Set(names)
     const details = scene.parts.flatMap((part) => ("on" in part && gone.has(part.on) ? [part.name] : []))
     const all = [...names, ...details]

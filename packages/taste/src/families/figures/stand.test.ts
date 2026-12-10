@@ -50,7 +50,11 @@ const ticks = {
   every: 4,
   mark: -1.5,
 }
-const onPlate = { parts: [plate, ...feet, ruler, ticks, ...raised(gears)] }
+const tag = [
+  box("Label plate", [40, 36, 8], [36, 10, 0.8], "base"),
+  ...[43, 73].map((x, at) => cyl(`Label screw ${String(at)}`, [x, 41, 8.8], 1.2, 0.5, "base")),
+]
+const onPlate = { parts: [plate, ...feet, ruler, ticks, ...tag, ...raised(gears)] }
 
 const exchanger = (arrows: readonly Raw[]) => ({
   camera: { azimuth: 40, elevation: 30 },
@@ -89,7 +93,8 @@ const exchanger = (arrows: readonly Raw[]) => ({
 const portsOnly = exchanger([])
 const workShown = exchanger([{ name: "Heat flow", kind: "arrow", tone: "lit", on: "Tube", through: "+x" }])
 
-const codes = (raw: unknown) => figureProblems(readScene(raw), { tail: 0.2, dot: 0.18 }).map(({ code }) => code)
+const codes = (raw: unknown, title = "") =>
+  figureProblems(readScene(raw), { tail: 0.2, dot: 0.18 }, { work: 0 }, title).map(({ code }) => code)
 const says = (raw: unknown, code: string) =>
   figureProblems(readScene(raw), { tail: 0.2, dot: 0.18 }).find((each) => each.code === code)?.says ?? ""
 const removed = (raw: { readonly parts: readonly Raw[] }, says: string) => {
@@ -103,12 +108,14 @@ describe("a figure that stands on a plate", () => {
     const line = says(onPlate, "figure-stand")
     expect(line).toContain(`"Base plate" only holds the machine up`)
     expect(line).toContain("update({ target: figure, props })")
-    for (const name of ["Foot -80 0", "Ruler strip", "Ruler ticks"]) expect(line).toContain(`"${name}"`)
+    for (const name of ["Foot -80 0", "Ruler strip", "Ruler ticks", "Label screw 1"])
+      expect(line).toContain(`"${name}"`)
     expect(codes(removed(onPlate, line))).toEqual([])
   })
 
   it("keeps a plate the reader is told about, and the ground a well pipe goes below", () => {
     expect(codes({ ...onPlate, pins: [{ on: "Base plate", label: "Bench plate" }] })).toEqual([])
+    expect(codes(onPlate, "The pinion turns the wheel on its plate")).toEqual([])
     const well = {
       parts: [
         ...onPlate.parts,
