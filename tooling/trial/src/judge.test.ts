@@ -411,6 +411,60 @@ describe("judge", () => {
     expect(done.out).toContain("(1 not fully built or judged: table)")
   })
 
+  it("decides no pair for a judge that always prefers the left picture", async () => {
+    const { root, folder, refs } = trialFolder(["main"], ["column", "table", "waterfall"])
+    const left: Ask = async (call) => ({ pick: "A", reason: "left", costUsd: callEstimateUsd[call.model]! })
+    const done = await judge(root, left, "trial", "--refs", refs, "--cap", "25")
+    expect(done.out).toContain("0 of 9 pairs decided in both orders, 9 split")
+    expect(await show(root, folder)).toContain("main picked or tied on 0 of 3 briefs against the references")
+    const arms = trialFolder(["main", "change"], ["column", "table"])
+    const both = await judge(arms.root, left, "trial", "--cap", "25")
+    expect(both.out).toContain("0 of 6 pairs decided in both orders, 6 split")
+    expect(both.out).toContain("change beats main on 0 of 2 briefs")
+  })
+
+  it("decides every pair for a judge that names the same slide in both orders", async () => {
+    const { root } = trialFolder(["main", "change"], ["column", "table"])
+    const done = await judge(
+      root,
+      standIn(() => "second"),
+      "trial",
+      "--cap",
+      "25",
+    )
+    expect(done.out).toContain("6 of 6 pairs decided in both orders, 0 split")
+    expect(done.out).toContain("change beats main on 2 of 2 briefs")
+  })
+
+  it("settles a split only with a third judge read in both orders, by --decides", async () => {
+    const { root, folder } = trialFolder(["main", "change"], ["column"], 1)
+    const left: Ask = async (call) => ({ pick: "A", reason: "left", costUsd: callEstimateUsd[call.model]! })
+    const done = await judge(root, left, "trial", "--cap", "25")
+    expect(done.out).toContain("split: column-1")
+    const file = path.join(root, "third.json")
+    const write = (answers: unknown) =>
+      writeFileSync(file, JSON.stringify({ model: "hy4-flash-free", vendor: "tencent", answers }))
+    write({ "column-1": { ab: { pick: "B", reason: "right" } } })
+    expect((await judge(root, undefined, "trial", "--decides", file)).err).toContain("both orders")
+    write({ "column-2": { ab: { pick: "B", reason: "" }, ba: { pick: "A", reason: "" } } })
+    expect((await judge(root, undefined, "trial", "--decides", file)).err).toContain("not a split")
+    write({ "column-1": { ab: { pick: "A", reason: "" }, ba: { pick: "A", reason: "" } } })
+    const still = await judge(root, undefined, "trial", "--decides", file)
+    expect(still.code).toBe(0)
+    expect(await show(root, folder)).toContain("0 of 1 pairs decided in both orders, 1 split")
+    write({ "column-1": { ab: { pick: "B", reason: "right" }, ba: { pick: "A", reason: "right" } } })
+    expect((await judge(root, undefined, "trial", "--decides", file)).code).toBe(0)
+    const shown = await show(root, folder)
+    expect(shown).toContain("1 of 1 pairs decided in both orders, 0 split")
+    expect(shown).toContain("change beats main on 1 of 1 briefs")
+  })
+
+  it("says what a split is in its help", async () => {
+    const out: string[] = []
+    await runCli(["--help"], { out: (line) => out.push(line), err: () => {} })
+    expect(out.join("\n")).toContain("split: the two display orders named different slides")
+  })
+
   it("refuses references for two arms and wants them for one", async () => {
     const two = trialFolder(["main", "change"], ["column"])
     expect((await judge(two.root, undefined, "trial", "--refs", two.refs, "--cap", "1")).err).toContain("drop --refs")
@@ -424,8 +478,17 @@ describe("scoring", () => {
 
   it("weighs every answer by the side it names, not its letter", () => {
     expect(pairVerdict([answer("A", "ab"), answer("B", "ba")])).toBe("first")
-    expect(pairVerdict([answer("A", "ab"), answer("A", "ba")])).toBe("tie")
-    expect(pairVerdict([answer("B", "ab"), answer("tie", "ba"), answer("A", "ba"), answer("tie", "ab")])).toBe("second")
+    expect(pairVerdict([answer("tie", "ab"), answer("tie", "ba")])).toBe("tie")
+    expect(pairVerdict([answer("B", "ab"), answer("A", "ba"), answer("B", "ab"), answer("tie", "ba")])).toBe("second")
+  })
+
+  it("calls a pair split when its two display orders name different slides", () => {
+    expect(pairVerdict([answer("A", "ab"), answer("A", "ba")])).toBe("split")
+    expect(pairVerdict([answer("A", "ab"), answer("B", "ab"), answer("B", "ba"), answer("B", "ba")])).toBe("split")
+  })
+
+  it("refuses a verdict on a pair read in one order", () => {
+    expect(() => pairVerdict([answer("A", "ab"), answer("B", "ab")])).toThrow("both display orders")
   })
 
   it("leaves out a brief with an unanswered call", () => {
@@ -447,6 +510,8 @@ describe("scoring", () => {
       n: 0,
       m: 0,
       unjudged: ["column"],
+      splits: [],
+      judged: 0,
     })
   })
 })

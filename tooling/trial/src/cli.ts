@@ -1,4 +1,6 @@
+import { execFileSync } from "node:child_process"
 import { mkdirSync } from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 import { parseArgs } from "node:util"
@@ -6,8 +8,20 @@ import type { Clock } from "./attempt.ts"
 import { stopLeftScopes } from "./exec.ts"
 import { startOf, stopTrial } from "./stop.ts"
 import { formatTally } from "./format.ts"
-import { judgedRound, judgeModels, keepRound, roundOf, runJudge, scoreFolder, scoreLine, type Ask } from "./judge.ts"
+import {
+  judgedRound,
+  judgeModels,
+  keepRound,
+  recordDecider,
+  roundOf,
+  runJudge,
+  scoreFolder,
+  scoreLine,
+  splitLines,
+  type Ask,
+} from "./judge.ts"
 import { askWith } from "./judge-ask.ts"
+import { commitOf, mergeBase, runReplay, type Side } from "./replay.ts"
 import { physical, runners } from "./runner.ts"
 import { removeLeftFolders } from "./scratch.ts"
 import { tally, type Tally } from "./tally.ts"
@@ -32,6 +46,7 @@ export type CliOptions = {
   readonly now?: Clock
   readonly wiped?: readonly string[]
   readonly ask?: (task: Task) => Ask
+  readonly lock?: (job: string) => Promise<() => Promise<unknown>>
 }
 
 const wipedOnReboot = ["/tmp", "/var/tmp", "/dev/shm"]
@@ -47,7 +62,16 @@ commands:
   show <folder>                            tally a finished or stopped trial folder again, without running agents
   stop <folder>                            stop the trial running in <folder>: only the process its lock names, which stops its runs
   judge <folder> --cap <usd>               ask two judge models in both orders which exhibit lands its claim better:
-                                           one arm against --refs <dir>/<brief>.png, or the second arm against the first
+                                           one arm against --refs <dir>/<brief>.png, or the second arm against the first;
+                                           a pair is decided only when both orders name the same slide
+                                           split: the two display orders named different slides, so the pair counts for
+                                           neither side; only a third judge read in both orders (--decides) settles it
+  judge <folder> --decides <answers.json>  record a third judge's answers on split pairs, {model, vendor, answers:
+                                           {<pair>: {ab: {pick, reason}, ba: {pick, reason}}}}; it settles a pair only
+                                           when its own two orders agree, and asks no model
+  replay [folder]                          replay saved transcripts' tool calls on --base and --head with no model call,
+                                           and say what moved: refusals, answers, findings and drawings (default folder:
+                                           tooling/trial/replay-sample)
 
 A task file is code: trial runs its setup, checks, judge and agent command as you.
 
@@ -60,6 +84,9 @@ options:
   --cap <usd>          judge: the most it may spend on judges, its ledger included; it stops before a call would pass it
   --refs <dir>         judge: a folder of reference pictures named <brief>.png, kept outside the repository
   --dry, --dry-run     judge: write the pairs and print the planned calls and cost, asking no model
+  --base <ref>         replay: the commit to compare against (default: where HEAD left origin/main)
+  --head <ref>         replay: the commit to measure (default: this work tree, uncommitted changes included)
+  --jobs <n>           replay: transcripts replayed at once on each side (default 4)
   --json               machine-readable output
 
 exit: 0 done, 1 something to act on (runs missing, a stopped trial, an arm that differs from itself), 2 usage or setup error`
@@ -80,6 +107,10 @@ const parse = (args: readonly string[]) =>
       refs: { type: "string" },
       dry: { type: "boolean", default: false },
       briefs: { type: "string" },
+      base: { type: "string" },
+      head: { type: "string" },
+      jobs: { type: "string", default: "4" },
+      decides: { type: "string" },
       json: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
     },
@@ -257,6 +288,14 @@ const judge = async (
 ): Promise<number> => {
   const folder = path.resolve(cwd, target)
   const plan = readPlan(folder)
+  if (values.decides !== undefined) {
+    const round = judgedRound(folder)
+    if (round === undefined) throw new SetupError("--decides settles splits of a judged round; run trial judge first")
+    const settledPairs = recordDecider(folder, plan, round, path.resolve(cwd, values.decides))
+    const score = scoreFolder(folder, plan, round, judgeModels)
+    io.out([`recorded a third judge on ${settledPairs} split pairs`, scoreLine(score, round)].join("\n"))
+    return 0
+  }
   const cap = Number(values.cap)
   if (values.cap === undefined || !(Number.isFinite(cap) && cap > 0))
     throw new SetupError("judge needs --cap <dollars>, the most it may spend on judges, such as --cap 25")
@@ -281,10 +320,50 @@ const judge = async (
       : []),
     ...(result.stopped === undefined ? [] : [result.stopped]),
     scoreLine(score, round),
+    ...splitLines(folder, score),
   ]
   if (values.json) io.out(JSON.stringify({ folder, judge: result, score }, null, 2))
   else io.out(lines.join("\n"))
   return result.stopped === undefined ? 0 : 1
+}
+
+export const sampleFolder = path.join(import.meta.dirname, "..", "replay-sample")
+
+const defaultLock = async (job: string) => {
+  const lock = (await import(path.join(import.meta.dirname, "..", "..", "check", "machine-lock.mjs"))) as {
+    readonly takeMachineLock: (options: { readonly job: string }) => Promise<() => Promise<unknown>>
+  }
+  return lock.takeMachineLock({ job })
+}
+
+const replay = async (target: string | undefined, values: Values, io: Io, cwd: string, options: CliOptions) => {
+  const repo = execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd, encoding: "utf8" }).trim()
+  const sideOf = (ref: string): Side => {
+    const commit = commitOf(repo, ref)
+    return { label: commit.startsWith(ref) ? commit.slice(0, 12) : `${ref} ${commit.slice(0, 12)}`, commit }
+  }
+  const head: Side =
+    values.head === undefined
+      ? { label: `this work tree on ${commitOf(repo, "HEAD").slice(0, 12)}` }
+      : sideOf(values.head)
+  const forkPoint = (): Side => {
+    const fork = mergeBase(repo, "origin/main")
+    return { label: `origin/main fork point ${fork.slice(0, 12)}`, commit: fork }
+  }
+  const base = values.base === undefined ? forkPoint() : sideOf(values.base)
+  const report = await runReplay({
+    source: path.resolve(cwd, target ?? sampleFolder),
+    out: path.resolve(cwd, values.out ?? path.join(os.homedir(), "trials", `replay-${path.basename(repo)}`)),
+    repo,
+    base,
+    head,
+    jobs: count(values.jobs, "--jobs", 1),
+    say: (line) => io.err(line),
+    lock: options.lock ?? defaultLock,
+  })
+  if (values.json) io.out(JSON.stringify({ verdict: report.verdict, report: report.text }, null, 2))
+  else io.out(report.text.trimEnd())
+  return report.verdict === "same" ? 0 : 1
 }
 
 const fail = (io: Io, json: boolean, message: string, withUsage: boolean): number => {
@@ -310,9 +389,9 @@ export const runCli = async (args: readonly string[], io: Io, options: CliOption
   }
   if (
     command === undefined ||
-    target === undefined ||
+    (target === undefined && command !== "replay") ||
     extra.length > 0 ||
-    !["run", "noise", "show", "judge", "stop"].includes(command)
+    !["run", "noise", "show", "judge", "stop", "replay"].includes(command)
   )
     return fail(
       io,
@@ -322,6 +401,14 @@ export const runCli = async (args: readonly string[], io: Io, options: CliOption
         : `trial ${command} ${target ?? ""}`.trim() + " is not a command trial knows",
       true,
     )
+  if (command === "replay") {
+    try {
+      return await replay(target, values, io, cwd, options)
+    } catch (error) {
+      return fail(io, json, error instanceof Error ? error.message : String(error), false)
+    }
+  }
+  if (target === undefined) return fail(io, json, "trial needs a folder", true)
   if (command === "stop") {
     const { code, message } = await stopTrial(path.resolve(cwd, target), {
       startOf,

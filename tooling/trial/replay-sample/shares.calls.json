@@ -1,0 +1,284 @@
+{
+  "name": "shares",
+  "firstSeen": {
+    "m1z9w96o04dc": 10,
+    "m19akpscgulu": 12,
+    "m1uuh5nd2t1l": 16
+  },
+  "calls": [
+    {
+      "tool": "get_app_state",
+      "input": {},
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "air-mode"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "execute"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "new-deck"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "add-exhibit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "const a = find({ query: \"100% stacked column chart with groups and labels\" });\nconst b = find({ query: \"stacked column chart 100% share\" , kind: \"block\"});\nconst c = find({ query: \"chart\", kind: \"block\" });\n[a, b, c]",
+        "summary": "Find 100% stacked column chart block"
+      },
+      "ok": true
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "kit/stacked-column"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "script": "createDeck({ name: \"Sovereign AI priority\", format: \"wide\" })",
+        "summary": "Create 16:9 deck"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "slides": ["s:3"],
+      "style": "house"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "script": "const v = variables({});\nconst keys = Object.keys(v).filter(k => /^(layout\\.margin|layout\\.region\\.(title|body|source)|text\\.(title|body|caption|label|body2|heading)$|gap\\.|space\\.|radius)/.test(k));\nkeys.map(k => [k, v[k]])",
+        "summary": "Read layout and text variables"
+      },
+      "ok": true,
+      "rev": 1,
+      "deck": "93d3029583f397466456adaa69cd9dbb"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "script": "const S = insert({ kind: \"slide\" });\nremove({ target: \"s:3\" });\nconst T = (style, text, box, o) => insert(Object.assign({ parent: S, kind: \"text\", textStyle: style, text, box }, o || {}));\nT(\"title\", \"Sovereign AI is high on the global agenda\", { x: 120, y: 80, w: 1680, h: 65 });\nT(\"body2\", \"How pressing is the Sovereign AI need for you? (% of respondents)\", { x: 120, y: 180, w: 1300, h: 44 }, { color: \"text\" });\nconst cols = [\n  { name: \"All respondents\", n: 300, x: 120 },\n  { name: \"Middle East and Africa\", n: 54, x: 330 },\n  { name: \"Europe\", n: 112, x: 462 },\n  { name: \"Asia Pacific\", n: 99, x: 594 },\n  { name: \"North America\", n: 35, x: 726 },\n  { name: \"Enterprises\", n: 94, x: 936 },\n  { name: \"Investors\", n: 12, x: 1068 },\n  { name: \"Government\", n: 49, x: 1200 },\n  { name: \"Providers\", n: 145, x: 1332 }\n];\nfor (const c of cols) {\n  T(\"caption\", `n=${c.n}`, { x: c.x - 14, y: 250, w: 128, h: 30 }, { align: \"center\", color: \"text2\" });\n  T(\"caption\", c.name, { x: c.x - 14, y: 782, w: 128, h: 90 }, { align: \"center\", alignV: \"top\" });\n}\nconst groups = [\n  { t: \"Overall\", x: 120, w: 100 },\n  { t: \"By region\", x: 330, w: 496 },\n  { t: \"By stakeholder type\", x: 936, w: 496 }\n];\nfor (const g of groups) {\n  insert({ parent: S, kind: \"shape\", shape: \"rect\", fill: \"text2+60\", box: { x: g.x, y: 884, w: g.w, h: 2 } });\n  T(\"label\", g.t, { x: g.x, y: 894, w: g.w, h: 34 }, { align: \"center\" });\n}\nS",
+        "summary": "Add content slide, title, n labels, categories, group headers"
+      },
+      "ok": true,
+      "rev": 2,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst cats = { \"All respondents\": 120, \"Middle East and Africa\": 330, \"Europe\": 462, \"Asia Pacific\": 594, \"North America\": 726, \"Enterprises\": 936, \"Investors\": 1068, \"Government\": 1200, \"Providers\": 1332 };\nconst nodes = get({ target: S }).nodes;\nconst out = [];\nfor (const n of nodes) {\n  if (n.kind === \"text\" && cats[n.text] !== undefined) {\n    update({ target: n.id, box: { x: cats[n.text] + 50 - 75, y: 782, w: 150, h: 90 } });\n    out.push(n.text);\n  }\n}\nout",
+        "summary": "Widen category label boxes to stop word breaks"
+      },
+      "ok": true,
+      "rev": 3,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst top = 290, H = 480;\nconst fills = [\"accent1\", \"accent1+60\", \"text2+30\", \"text2+60\", \"text2+85\"];\nconst labelColor = [\"background\", \"text\", \"background\", \"text\", \"text\"];\nconst cols = [\n  { x: 120, v: [10, 61, 19, 8, 2] },\n  { x: 330, v: [19, 59, 19, 2, 2] },\n  { x: 462, v: [5, 63, 22, 9, 0] },\n  { x: 594, v: [11, 61, 17, 9, 2] },\n  { x: 726, v: [6, 60, 17, 9, 9] },\n  { x: 936, v: [9, 53, 26, 13, 0] },\n  { x: 1068, v: [8, 83, 8, 0, 0] },\n  { x: 1200, v: [16, 57, 20, 4, 2] },\n  { x: 1332, v: [8, 66, 16, 6, 3] }\n];\nlet rects = 0, labels = 0;\nfor (const c of cols) {\n  const total = c.v.reduce((a, b) => a + b, 0);\n  let cum = 0;\n  c.v.forEach((val, i) => {\n    if (val === 0) return;\n    const y0 = top + (cum / total) * H;\n    cum += val;\n    const y1 = top + (cum / total) * H;\n    const box = { x: c.x, y: y0, w: 100, h: y1 - y0 };\n    insert({ parent: S, kind: \"shape\", shape: \"rect\", fill: fills[i], box });\n    rects++;\n    if (val >= 5) {\n      insert({ parent: S, kind: \"text\", textStyle: \"label\", text: `${val}%`, box, alignV: \"center\", align: \"center\", color: labelColor[i] });\n      labels++;\n    }\n  });\n}\n[rects, labels]",
+        "summary": "Draw 100% stacked segments and value labels"
+      },
+      "ok": true,
+      "rev": 4,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst nodes = get({ target: S }).nodes;\nconst pick = nodes.filter(n => [\"m19akpscgulu:17\",\"m19akpscgulu:18\",\"m19akpscgulu:19\",\"m19akpscgulu:20\"].includes(n.id));\nconst acc = nodes.filter(n => n.kind === \"shape\" && n.fill === \"accent1\");\nacc.forEach(n => update({ target: n.id, fill: \"accent2\" }));\nconst lbl = nodes.filter(n => n.kind === \"text\" && n.color === \"background\" && n.box && n.box.y > 280 && n.box.y < 320);\n[pick, acc.length, lbl.map(n => [n.id, n.text, n.box.y])]",
+        "summary": "Inspect overlap; darken first series fill for contrast"
+      },
+      "ok": true,
+      "rev": 5,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nupdate({ target: \"m19akpscgulu:19\", box: { x: 462, y: 290, w: 100, h: 24.2 } });\nconst nodes = get({ target: S }).nodes;\nconst acc = nodes.filter(n => n.kind === \"shape\" && n.fill === \"accent2\").length;\nconst acc1 = nodes.filter(n => n.kind === \"shape\" && n.fill === \"accent1\").length;\n[acc, acc1, get({ target: \"m19akpscgulu:19\" }).box]",
+        "summary": "Fit 5% label to its segment; verify fills"
+      },
+      "ok": true,
+      "rev": 6,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst nodes = get({ target: S }).nodes;\nconst fix = nodes.filter(n => n.kind === \"text\" && n.color === \"background\" && /%$/.test(n.text) && n.box.y > 300);\nfix.forEach(n => update({ target: n.id, color: \"text\" }));\nupdate({ target: \"m19akpscgulu:19\", box: { x: 462, y: 287.7, w: 100, h: 28.8 } });\n[fix.length]",
+        "summary": "Fix label contrast on mid-tone segments"
+      },
+      "ok": true,
+      "rev": 7,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\ninsert({ parent: S, kind: \"shape\", shape: \"rect\", fill: \"background2\", box: { x: 1500, y: 290, w: 300, h: 230 } });\ninsert({ parent: S, kind: \"text\", textStyle: \"heading\", text: \"71%\", color: \"accent2\", box: { x: 1524, y: 312, w: 252, h: 52 } });\ninsert({ parent: S, kind: \"text\", textStyle: \"body2\", text: \"of CxOs consider it an existential concern or a strategic imperative\", color: \"text\", box: { x: 1524, y: 372, w: 252, h: 130 } });\nconst legend = [\n  [\"Existential concern\", \"accent2\"],\n  [\"Strategic imperative\", \"accent1+60\"],\n  [\"Competitive differentiator\", \"text2+30\"],\n  [\"Risk mitigation or compliance\", \"text2+60\"],\n  [\"Opportunistic\", \"text2+85\"]\n];\nlegend.forEach(([label, fill], i) => {\n  const y = 560 + i * 64;\n  insert({ parent: S, kind: \"shape\", shape: \"rect\", fill, box: { x: 1500, y: y + 17, w: 22, h: 22 } });\n  insert({ parent: S, kind: \"text\", textStyle: \"caption\", text: label, color: \"text\", alignV: \"center\", box: { x: 1534, y, w: 266, h: 56 } });\n});\ninsert({ parent: S, kind: \"text\", textStyle: \"caption\", text: \"Note: Figures may not sum to 100% due to rounding. Segments below 5% are not labelled.\", color: \"text2\", box: { x: 120, y: 990, w: 1680, h: 30 } });\n\"ok\"",
+        "summary": "Add callout, legend and rounding note"
+      },
+      "ok": true,
+      "rev": 8,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst nodes = get({ target: S }).nodes;\nconst body = nodes.find(n => n.id === \"m1uuh5nd2t1l:3\");\nupdate({ target: body.id, box: { x: 1524, y: 372, w: 252, h: 100 }, text: \"of CxOs consider it an existential concern or a strategic imperative\" });\nconst b = get({ target: body.id });\n[b.box, b.problems]",
+        "summary": "Tighten callout body box to clear overlap"
+      },
+      "ok": true,
+      "rev": 9,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst nodes = get({ target: S }).nodes;\nconst card = nodes.find(n => n.id === \"m1uuh5nd2t1l:1\");\nupdate({ target: card.id, box: { x: 1500, y: 290, w: 300, h: 270 } });\nupdate({ target: \"m1uuh5nd2t1l:3\", box: { x: 1524, y: 372, w: 252, h: 170 } });\nconst legendNodes = nodes.filter(n => n.id.startsWith(\"m1uuh5nd2t1l\") && n.box && n.box.x >= 1499 && n.box.y >= 555 && n.box.y < 900);\nlegendNodes.forEach(n => update({ target: n.id, box: { x: n.box.x, y: n.box.y + 30, w: n.box.w, h: n.box.h } }));\nconst after = get({ target: S });\n[legendNodes.length, after.problems]",
+        "summary": "Enlarge callout card and shift legend below it"
+      },
+      "ok": true,
+      "rev": 10,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst n = get({ target: \"m1uuh5nd2t1l:11\" });\nconst t = n.text;\nupdate({ target: n.id, text: t.replace(\" differentiator\", \"\\ndifferentiator\").replace(\" or compliance\", \"\\nor compliance\") });\nget({ target: S }).problems",
+        "summary": "Break legend label onto two lines"
+      },
+      "ok": false
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst n = get({ target: \"m1uuh5nd2t1l:11\" });\n[n.text, n.id, n.kind, Object.keys(n)]",
+        "summary": "Read node 11 to find the lone-word label"
+      },
+      "ok": true,
+      "rev": 10,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const S = \"m1z9w96o04dc:1\";\nconst nodes = get({ target: S }).nodes;\nconst legend = nodes.filter(n => n.kind === \"text\" && n.box && n.box.w === 266);\nconst out = legend.map(n => [n.id, n.text]);\nconst tgt = legend.find(n => n.id === \"m1uuh5nd2t1l:11\");\nif (tgt) {\n  const t = tgt.text;\n  let nt = t;\n  if (/Competitive differentiator/.test(t)) nt = \"Competitive\\ndifferentiator\";\n  if (/Risk mitigation or compliance/.test(t)) nt = \"Risk mitigation\\nor compliance\";\n  update({ target: tgt.id, text: nt });\n}\nout",
+        "summary": "Find legend labels and fix the lone-word wrap"
+      },
+      "ok": true,
+      "rev": 11,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "const d = get({});\nscreenshot({ target: \"m1z9w96o04dc:1\" });\n[d.slides, d.problems]",
+        "summary": "Screenshot slide and confirm one slide remains"
+      },
+      "ok": true,
+      "rev": 11,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "read_skill",
+      "input": {
+        "name": "final-check"
+      },
+      "ok": true
+    },
+    {
+      "tool": "execute",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc",
+        "script": "findings()",
+        "summary": "Run deck-wide final check"
+      },
+      "ok": true,
+      "rev": 11,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    },
+    {
+      "tool": "stop_run",
+      "input": {
+        "deck": "93d3029583f397466456adaa69cd9dbb",
+        "runId": "r1z9w96o04dc"
+      },
+      "ok": true,
+      "rev": 12,
+      "deck": "93d3029583f397466456adaa69cd9dbb",
+      "runId": "r1z9w96o04dc"
+    }
+  ]
+}

@@ -164,12 +164,15 @@ export const framed = async (file: string): Promise<Buffer> => {
   return canvas.toBuffer("image/png")
 }
 
+const pairFolder = (folder: string, id: string) =>
+  path.join(judgeDir(folder), "pairs", createHash("sha256").update(id).digest("hex").slice(0, 12))
+
 export const writePair = async (
   folder: string,
   call: Call,
   frames: Map<string, Promise<Buffer>> = new Map(),
 ): Promise<string> => {
-  const dir = path.join(judgeDir(folder), "pairs", createHash("sha256").update(call.id).digest("hex").slice(0, 12))
+  const dir = pairFolder(folder, call.id)
   removeTree(dir)
   mkdirSync(dir, { recursive: true })
   const [a, b] = call.order === "ab" ? [call.first, call.second] : [call.second, call.first]
@@ -314,17 +317,28 @@ const judgeLocked = async (folder: string, round: Round, options: JudgeOptions):
   return { ...base, spentUsd: spentUsd(folder), asked, failed }
 }
 
-export type Side = "first" | "second" | "tie"
+export type Side = "first" | "second" | "tie" | "split"
 
 export const sideOf = (answer: Pick, order: "ab" | "ba"): Side =>
   answer === "tie" ? "tie" : (answer === "A") === (order === "ab") ? "first" : "second"
 
-export const pairVerdict = (answers: readonly { readonly pick: Pick; readonly order: "ab" | "ba" }[]): Side => {
+type Read = { readonly pick: Pick; readonly order: "ab" | "ba" }
+
+const orderSide = (answers: readonly Read[]): Side => {
   const sum = answers.reduce((total, answer) => {
     const side = sideOf(answer.pick, answer.order)
     return total + (side === "first" ? 1 : side === "second" ? -1 : 0)
   }, 0)
   return sum > 0 ? "first" : sum < 0 ? "second" : "tie"
+}
+
+export const pairVerdict = (answers: readonly Read[]): Side => {
+  const ab = answers.filter((answer) => answer.order === "ab")
+  const ba = answers.filter((answer) => answer.order === "ba")
+  if (ab.length === 0 || ba.length === 0)
+    throw new SetupError("a pair has a verdict only when it was read in both display orders; ask the missing order")
+  const first = orderSide(ab)
+  return first === orderSide(ba) ? first : "split"
 }
 
 export type BriefScore = { readonly brief: string; readonly builds: readonly Side[]; readonly counts: boolean }
@@ -335,10 +349,19 @@ export type Score = {
   readonly n: number
   readonly m: number
   readonly unjudged: readonly string[]
+  readonly splits: readonly string[]
+  readonly judged: number
 }
 
 export const counts = (round: Round["kind"], side: Side): boolean =>
-  round === "reference" ? side !== "first" : side === "second"
+  round === "reference" ? side === "second" || side === "tie" : side === "second"
+
+const settled = (pair: string, models: readonly string[], answered: ReadonlyMap<string, Answered>): Side => {
+  const third = [...answered.values()].filter((answer) => answer.pair === pair && !models.includes(answer.model))
+  return third.some((answer) => answer.order === "ab") && third.some((answer) => answer.order === "ba")
+    ? pairVerdict(third)
+    : "split"
+}
 
 export const scoreRound = (
   round: Round["kind"],
@@ -350,16 +373,23 @@ export const scoreRound = (
   const briefs = [...new Set([...calls, ...decided].map((each) => each.brief).concat(open))]
   const scored: BriefScore[] = []
   const unjudged: string[] = []
+  const splits: string[] = []
+  const models = [...new Set(calls.map((call) => call.model))]
+  let pairs = 0
   for (const brief of briefs) {
     const mine = calls.filter((call) => call.brief === brief)
     if (open.includes(brief) || mine.some((call) => !answered.has(call.id))) {
       unjudged.push(brief)
       continue
     }
-    const judged = [...new Set(mine.map((call) => call.build))].map((build) => ({
-      build,
-      side: pairVerdict(mine.filter((call) => call.build === build).map((call) => answered.get(call.id)!)),
-    }))
+    const judged = [...new Set(mine.map((call) => call.build))].map((build) => {
+      const asked = mine.filter((call) => call.build === build)
+      const read = pairVerdict(asked.map((call) => answered.get(call.id)!))
+      const side = read === "split" ? settled(asked[0]!.pair, models, answered) : read
+      pairs++
+      if (side === "split") splits.push(asked[0]!.pair)
+      return { build, side }
+    })
     const builds = [...judged, ...decided.filter((each) => each.brief === brief)]
       .toSorted((a, b) => a.build - b.build)
       .map((each) => each.side)
@@ -372,6 +402,8 @@ export const scoreRound = (
     n: scored.filter((brief) => brief.counts).length,
     m: scored.length,
     unjudged,
+    splits,
+    judged: pairs,
   }
 }
 
@@ -382,9 +414,56 @@ export const scoreLine = (score: Score, round: Round): string => {
     round.kind === "reference"
       ? `${round.arm} picked or tied on ${score.n} of ${score.m} briefs against the references`
       : `${round.other} beats ${round.base} on ${score.n} of ${score.m} briefs${score.m === 0 ? "" : `; better needs at least ${barOf(score.m)} of ${score.m}, so ${score.n >= barOf(score.m) ? "it is better" : "not shown better"}`}`
+  const pairs = `${score.judged - score.splits.length} of ${score.judged} pairs decided in both orders, ${score.splits.length} split`
+  const line = `${pairs}; ${head}`
   return score.unjudged.length === 0
-    ? head
-    : `${head} (${score.unjudged.length} not fully built or judged: ${score.unjudged.join(", ")})`
+    ? line
+    : `${line} (${score.unjudged.length} not fully built or judged: ${score.unjudged.join(", ")})`
+}
+
+export const splitLines = (folder: string, score: Score): string[] =>
+  score.splits.map(
+    (pair) =>
+      `split: ${pair}, read in ${(["ab", "ba"] as const)
+        .map((order) => pairFolder(folder, `${pair}-${shortModel(judgeModels[0])}-${order}`))
+        .join(" and ")}`,
+  )
+
+type Third = { readonly pick: Pick; readonly reason?: string }
+
+export const recordDecider = (folder: string, plan: Plan, round: Round, file: string): number => {
+  const given = JSON.parse(readFileSync(file, "utf8")) as {
+    model?: string
+    vendor?: string
+    answers?: Record<string, { ab?: Third; ba?: Third }>
+  }
+  const { model = "", vendor = "", answers = {} } = given
+  try {
+    assertJudgeVendor({ model, vendor }, { recording: true })
+  } catch (error) {
+    throw new SetupError(`--decides: ${error instanceof Error ? error.message : String(error)}`)
+  }
+  if ((judgeModels as readonly string[]).includes(model))
+    throw new SetupError(`--decides takes a third judge; ${model} already judged every pair`)
+  const builds = buildsOf(plan, round, pictures(folder))
+  const calls = callsOf(builds.pairs, judgeModels)
+  const score = scoreRound(round.kind, calls, readAnswers(folder), builds.decided, builds.open)
+  for (const [pair, both] of Object.entries(answers)) {
+    if (!score.splits.includes(pair))
+      throw new SetupError(`--decides: ${pair} is not a split, so there is nothing to settle`)
+    for (const order of ["ab", "ba"] as const)
+      if (!["A", "B", "tie"].includes(both[order]?.pick ?? ""))
+        throw new SetupError(`--decides: ${pair} needs a pick of A, B or tie in both orders, ab and ba`)
+  }
+  for (const [pair, both] of Object.entries(answers))
+    for (const order of ["ab", "ba"] as const) {
+      const call = calls.find((each) => each.pair === pair && each.order === order)!
+      const id = `${pair}-${shortModel(model)}-${order}`
+      const answer = { ...call, id, model, pick: both[order]!.pick, reason: both[order]!.reason ?? "", costUsd: 0 }
+      mkdirSync(path.dirname(answerFile(folder, id)), { recursive: true })
+      writeFileSync(answerFile(folder, id), `${JSON.stringify(answer, null, 2)}\n`)
+    }
+  return Object.keys(answers).length
 }
 
 export const judgedRound = (folder: string): Round | undefined => {
