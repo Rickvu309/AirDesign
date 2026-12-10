@@ -197,7 +197,7 @@ export class ServerPictures {
         if (message.done === running.job.id) this.finish(running.job, message.made)
         return
       }
-      void this.answer(child, running.job, message.ask, message.question)
+      this.answer(child, running.job, message.ask, message.question)
     })
     const lost = (_code?: number | null, signal?: NodeJS.Signals | null) => {
       if (this.child !== child) return
@@ -220,13 +220,14 @@ export class ServerPictures {
     return `painting needed over ${counted(this.limits.memoryMb)} MB`
   }
 
-  private async answer(child: ChildProcess, job: Job, ask: number, question: Asked): Promise<void> {
-    let reply: ToPainter
-    try {
-      reply = { answer: ask, value: await this.asked(job.sources, question) }
-    } catch {
-      reply = { answer: ask, failed: true }
-    }
+  private answer(child: ChildProcess, job: Job, ask: number, question: Asked): void {
+    this.asked(job.sources, question).then(
+      (value) => this.reply(child, job, { answer: ask, value }),
+      () => this.reply(child, job, { answer: ask, failed: true }),
+    )
+  }
+
+  private reply(child: ChildProcess, job: Job, reply: ToPainter): void {
     this.replies = this.replies
       .then(() => new Promise((resolve) => setImmediate(resolve)))
       .then(() => {

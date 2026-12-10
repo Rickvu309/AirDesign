@@ -62,6 +62,17 @@ try {
   put(floating, "const load = async () => 1\nexport const refresh = () => {\n  void load()\n}\n")
   const marked = lint()
   assert.equal(marked.status, 0, marked.stdout + marked.stderr)
+  const server = "apps/api/src/refresh.ts"
+  put(server, "const load = async () => 1\nexport const refresh = () => {\n  void load()\n}\n")
+  const voided = lint()
+  assert.equal(voided.status, 1, voided.stdout + voided.stderr)
+  assert.match(voided.stdout + voided.stderr, /apps\/api\/src\/refresh\.ts.*no-floating-promises.*\.catch/s)
+  put(
+    server,
+    'const load = async () => 1\nexport const refresh = () => {\n  load().catch(() => process.stderr.write("api refresh failed\\n"))\n}\n',
+  )
+  const caught = lint()
+  assert.equal(caught.status, 0, caught.stdout + caught.stderr)
   put(
     "packages/doom/src/model/kinds.ts",
     'type Kind = "a" | "b"\nexport const name = (kind: Kind) => {\n  switch (kind) {\n    case "a":\n      return 1\n  }\n  return 0\n}\n',

@@ -114,18 +114,18 @@ function within<T>(work: Promise<T>, budget: number): Promise<T | "time"> {
   })
 }
 
+type Held = {
+  readonly result: Promise<Shaper | "unknown" | undefined>
+  shaper: Shaper | undefined
+  bytes: number
+  users: number
+}
+
 export class FontMetrics {
   private readonly fonts: Pick<FontSource, "family" | "file">
   private readonly probe: doom.MeasureProbe | undefined
   private readonly now: () => number
-  private readonly shapers = new Map<
-    string,
-    {
-      readonly result: Promise<Shaper | "unknown" | undefined>
-      bytes: number
-      users: number
-    }
-  >()
+  private readonly shapers = new Map<string, Held>()
   private bytes = 0
   private readonly failed = new Map<string, number>()
   private readonly loading = new Map<string, number>()
@@ -171,15 +171,29 @@ export class FontMetrics {
     return bytes === undefined || bytes.byteLength > bytesHeld ? undefined : shaperOf(bytes, chosen, weight)
   }
 
+  private async settle(key: string, face: doom.Face, held: () => Held): Promise<Shaper | "unknown" | undefined> {
+    const shaper = await this.load(face).catch(() => undefined)
+    const entry = held()
+    this.loading.delete(key)
+    if (shaper === undefined) {
+      this.shapers.delete(key)
+      this.failed.set(key, this.now())
+    } else {
+      entry.shaper = shaper === "unknown" ? undefined : shaper
+      entry.bytes = entry.shaper?.bytes ?? 0
+      this.bytes += entry.bytes
+      this.trim()
+    }
+    return shaper
+  }
+
   private trim(): void {
     for (const [key, cached] of this.shapers) {
       if (this.bytes <= bytesHeld && this.shapers.size <= facesHeld) break
       if (cached.users > 0 || this.loading.has(key)) continue
       this.shapers.delete(key)
       this.bytes -= cached.bytes
-      void cached.result.then((shaper) => {
-        if (shaper !== undefined && shaper !== "unknown") shaper.font.dispose()
-      })
+      cached.shaper?.font.dispose()
     }
   }
 
@@ -190,19 +204,8 @@ export class FontMetrics {
     let cached = this.shapers.get(key)
     if (cached === undefined) {
       this.loading.set(key, this.now())
-      const entry = { result: this.load(face).catch(() => undefined), bytes: 0, users: 0 }
+      const entry: Held = { result: this.settle(key, face, () => entry), shaper: undefined, bytes: 0, users: 0 }
       cached = entry
-      void entry.result.then((shaper) => {
-        this.loading.delete(key)
-        if (shaper === undefined) {
-          this.shapers.delete(key)
-          this.failed.set(key, this.now())
-        } else {
-          entry.bytes = shaper === "unknown" ? 0 : shaper.bytes
-          this.bytes += entry.bytes
-          this.trim()
-        }
-      })
     } else this.shapers.delete(key)
     this.shapers.set(key, cached)
     const held = cached

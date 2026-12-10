@@ -61,13 +61,15 @@ export class Closing {
     })
     const mark = (): void => {
       this.stopping.set(account, closed)
-      void this.mark(id)
+      this.mark(id).catch(() => process.stderr.write("api aira stop mark failed\n"))
     }
     if (signal.aborted) mark()
     else signal.addEventListener("abort", mark, { once: true })
     const named = ask === undefined ? undefined : `${account}\n${ask}`
     if (named !== undefined) this.asks.set(named, { stop, closed })
-    void this.watch(id, stop, AbortSignal.any([signal, finished.signal]))
+    this.watch(id, stop, AbortSignal.any([signal, finished.signal])).catch(() =>
+      process.stderr.write("api aira stop watch failed\n"),
+    )
     return {
       id,
       signal,
@@ -123,9 +125,7 @@ export class Closing {
   }
 
   private async mark(id: string): Promise<void> {
-    await this.shared.db
-      .query("update session.aira_ask set stopped = coalesce(stopped, now()) where id = $1", [id])
-      .catch(() => undefined)
+    await this.shared.db.query("update session.aira_ask set stopped = coalesce(stopped, now()) where id = $1", [id])
   }
 
   private async forget(id: string): Promise<void> {
@@ -139,19 +139,15 @@ export class Closing {
 
   private async watch(id: string, stop: AbortController, ended: AbortSignal): Promise<void> {
     const { db, listen } = this.shared
-    try {
-      while (!ended.aborted) {
-        const woken = listen.wait(ended, "aira")
-        await listen.ready()
-        const found = await db.query<{ stopped: boolean }>(stoppedSql, [id])
-        if (found.rows[0]?.stopped === true) {
-          stop.abort()
-          return
-        }
-        await woken
+    while (!ended.aborted) {
+      const woken = listen.wait(ended, "aira")
+      await listen.ready()
+      const found = await db.query<{ stopped: boolean }>(stoppedSql, [id])
+      if (found.rows[0]?.stopped === true) {
+        stop.abort()
+        return
       }
-    } catch {
-      return
+      await woken
     }
   }
 

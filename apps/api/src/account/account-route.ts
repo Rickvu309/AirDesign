@@ -59,7 +59,9 @@ async function deleteAccount<Visit extends AccountVisit>(http: AccountHttp<Visit
     return
   }
   await options.session.query("select session.delete_account($1)", [email])
-  await drainOriginals(options.deck, options.originals, { owner: email })
+  await drainOriginals(options.deck, options.originals, { owner: email }).catch(() =>
+    process.stderr.write("api original drain failed\n"),
+  )
   http.sendJson(res, 200, { ok: true }, http.clearSessionCookie(options.cookieDomain))
 }
 
