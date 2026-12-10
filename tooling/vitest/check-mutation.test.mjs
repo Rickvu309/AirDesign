@@ -5,23 +5,17 @@ import {
   addedRanges,
   changedSources,
   coveredFolders,
-  exportedNames,
   fellReport,
   holdsNoCode,
   linkedPaths,
-  namedTestLimit,
-  namingTests,
-  plantedLines,
-  pullRequestSeconds,
   raisedRecords,
   ratchetLines,
   ratchetVerdict,
-  scoreOf,
   strykerOptions,
   testsFor,
-  totalLine,
-  unplanted,
 } from "./check-mutation.mjs"
+import { plantedLines, pullRequestSeconds, scoreOf, totalLine, unplanted } from "./mutation-says.mjs"
+import { exportedNames, namedTestLimit, namingTests } from "./mutation-tests-chosen.mjs"
 import { streamed } from "./mutation-within.mjs"
 import { same } from "../shared/same.mjs"
 

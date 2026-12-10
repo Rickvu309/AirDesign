@@ -5,7 +5,20 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changeMap, readChangeGraph } from "../test-selection/change-map.mjs"
 import { fromLoad } from "./mutation-from-load.mjs"
+import {
+  nobodyNames,
+  nothingPlanted,
+  outOfTime,
+  plantedLines,
+  pullRequestSeconds,
+  scoreOf,
+  survivorCount,
+  totalLine,
+  unplanted,
+  untested,
+} from "./mutation-says.mjs"
 import { streamVariable } from "./mutation-stream.mjs"
+import { namingTests } from "./mutation-tests-chosen.mjs"
 import { runMutantsWithin } from "./mutation-within.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "../test-selection/unit-test-files.mjs"
 
@@ -15,7 +28,6 @@ export const coveredFolders = ["packages/doom/src", "packages/live/src"]
 export const mutationTestsVariable = "AIRDESIGN_MUTATION_TESTS"
 export const scorePrefix = "mutation-score "
 const workers = Math.max(1, Math.min(8, os.availableParallelism()))
-const listedSurvivors = 50
 const tsconfigStrykerCannotParseWithTypescript7 = "no-tsconfig-to-rewrite.json"
 const mutationConfig = "tooling/vitest/mutation.vitest.config.mts"
 const tempDir = ".stryker-tmp"
@@ -67,64 +79,6 @@ export const addedRanges = (diff) => {
   return ranges
 }
 
-export const pullRequestSeconds = 170
-export const namedTestLimit = 12
-
-const exportedName =
-  /export\s+(?:default\s+)?(?:async\s+)?(?:function\*?|const|let|var|class|enum)\s+([A-Za-z_$][\w$]*)|export\s*\{([^}]*)\}(?!\s*from)/g
-
-export const exportedNames = (source) => [
-  ...new Set(
-    [...source.matchAll(exportedName)].flatMap(([, one, list]) =>
-      one !== undefined
-        ? [one]
-        : list
-            .split(",")
-            .map((name) =>
-              name
-                .trim()
-                .split(/\s+as\s+/)
-                .at(-1),
-            )
-            .filter((name) => /^[A-Za-z_$][\w$]*$/.test(name ?? "")),
-    ),
-  ),
-]
-
-const wordsIn = (text) => new Set(text.match(/[A-Za-z_$][\w$]*/g))
-
-export const namingTests = ({ files, tests, read, seconds = {} }) => {
-  const names = [...new Set(files.flatMap((file) => exportedNames(read(file))))]
-  const stems = files.map((file) => path.posix.basename(file).replace(/\.tsx?$/, ""))
-  const ranked = tests
-    .flatMap((test) => {
-      let text
-      try {
-        text = read(test)
-      } catch {
-        return [{ test, rank: 0 }]
-      }
-      const words = wordsIn(text)
-      const named = names.filter((name) => words.has(name)).length
-      const beside = stems.some((stem) => path.posix.basename(test).startsWith(`${stem}.`))
-      return named > 0 || beside ? [{ test, rank: (beside ? names.length + 1 : 0) + named }] : []
-    })
-    .sort(
-      (left, right) =>
-        right.rank - left.rank ||
-        (seconds[left.test] ?? 1) - (seconds[right.test] ?? 1) ||
-        left.test.localeCompare(right.test),
-    )
-  return {
-    names,
-    named: ranked.length,
-    chosen: ranked
-      .slice(0, namedTestLimit)
-      .map(({ test }) => test)
-      .sort(),
-  }
-}
-
 const packageOf = (file) => /^(?:packages|apps)\/[^/]+\//.exec(file)?.[0]
 
 export const testsFor = (files, { unitTests }, allTests) => {
@@ -135,68 +89,6 @@ export const testsFor = (files, { unitTests }, allTests) => {
 }
 
 const selectTests = (files) => testsFor(files, changeMap(files, readChangeGraph(root)), unitTestFiles(root))
-
-const missed = (status) => status === "Survived" || status === "NoCoverage"
-const detected = (status) => status === "Killed" || status === "Timeout"
-
-export const scoreOf = (mutants) => {
-  const found = mutants.filter(({ status }) => detected(status)).length
-  const valid = found + mutants.filter(({ status }) => missed(status)).length
-  return valid === 0 ? undefined : Math.floor((found / valid) * 1000) / 10
-}
-
-export const totalLine = (mutants) => {
-  const count = (...statuses) => mutants.filter(({ status }) => statuses.includes(status)).length
-  const score = scoreOf(mutants)
-  return `mutants ${mutants.length}  killed ${count("Killed")}  survived ${count("Survived")}  no-coverage ${count("NoCoverage")}  timeout ${count("Timeout")}  errors ${count("CompileError", "RuntimeError")}  score ${score === undefined ? "none" : `${score}%`}`
-}
-
-const byPosition = (left, right) =>
-  left.fileName.localeCompare(right.fileName) ||
-  left.location.start.line - right.location.start.line ||
-  left.location.start.column - right.location.start.column ||
-  (left.replacement ?? "").localeCompare(right.replacement ?? "")
-
-const oneLine = (text) => text.replace(/\s+/g, " ").trim()
-
-export const plantedLines = (mutants, read) => {
-  const lines = new Map()
-  const linesOf = (file) => {
-    if (!lines.has(file)) lines.set(file, read(file).split("\n"))
-    return lines.get(file)
-  }
-  const original = ({ fileName, location: { start, end } }) => {
-    const text = linesOf(fileName).slice(start.line - 1, end.line)
-    text[text.length - 1] = text[text.length - 1].slice(0, end.column - 1)
-    text[0] = text[0].slice(start.column - 1)
-    return oneLine(text.join("\n"))
-  }
-  const survivors = mutants.filter(({ status }) => missed(status)).toSorted(byPosition)
-  const shown = survivors
-    .slice(0, listedSurvivors)
-    .map(
-      (mutant) =>
-        `survived ${mutant.fileName}:${mutant.location.start.line}  ${original(mutant)} -> ${oneLine(mutant.replacement ?? "")}${mutant.status === "NoCoverage" ? "  (no test in its own package runs this line; tests in other packages are not counted)" : ""}`,
-    )
-  return survivors.length > listedSurvivors ? [...shown, `and ${survivors.length - listedSurvivors} more`] : shown
-}
-
-export const nothingPlanted = (files) =>
-  `No mutant ran on ${files.join(" ")}, though they changed and hold code. That is a fault: a mutation check that plants nothing passes every weak test, so name the tests these files need in tooling/vitest/check-mutation.mjs, or fix why Stryker found none.`
-
-const ownPackages = (files) => [...new Set(files.map((file) => packageOf(file).slice(0, -1)))].join(" or ")
-
-export const nobodyNames = (files, names) =>
-  `No test in ${ownPackages(files)} names anything ${files.join(" ")} exports (${names.slice(0, 8).join(", ") || "it exports nothing"}), so no fault can be planted under a test. Mutation runs only each file's own package's tests; a test in another package that uses this code is not counted here. Add a test beside the code that calls it.`
-
-export const untested = (files, chosen) =>
-  `None of the ${chosen} tests in ${ownPackages(files)} that name what ${files.join(" ")} exports notices a fault planted in the changed lines: the score is 0%. Mutation runs only each file's own package's tests; a test in another package that uses this code is not counted here. Add a test beside the code that checks what it returns.`
-
-export const unplanted = ({ tested, planned, files, skipped }) =>
-  `planted ${tested} of the ${planned} mutants on the changed lines within ${pullRequestSeconds} s, the budget of this step${skipped.length === 0 ? "" : `; none planted in ${skipped.join(" ")}`}. To plant every one, run pnpm check:mutation ${files.join(" ")}`
-
-export const outOfTime = (files) =>
-  `No fault was planted on ${files.join(" ")} within ${pullRequestSeconds} s, the budget of this step: the first run of the chosen tests did not finish. That is a fault, since a check that plants nothing passes every weak test: lower namedTestLimit in tooling/vitest/check-mutation.mjs.`
 
 const streamPlugin = path.join(path.dirname(self), "mutation-stream.mjs")
 
@@ -437,8 +329,6 @@ export const ratchetLines = ({ files, scores, metrics }) =>
       }
     return { file, line: `${file}: score ${now}%, at its record` }
   })
-
-export const survivorCount = (mutants) => mutants.filter(({ status }) => missed(status)).length
 
 export const ratchetVerdict = ({ below, headSurvivors, baseSurvivors }) => {
   if (below.length === 0) return { fails: false, line: "every changed core file is at or above its record" }

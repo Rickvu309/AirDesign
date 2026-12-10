@@ -4,7 +4,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { same } from "../shared/same.mjs"
-import { pullRequestSeconds } from "../vitest/check-mutation.mjs"
+import { pullRequestSeconds } from "../vitest/mutation-says.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const workflowFile = path.join(root, ".github/workflows/ci.yml")
