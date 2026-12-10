@@ -4,7 +4,6 @@ import {
   type BrandProblem,
   type FigureProblem,
   type IconProblem,
-  type LabelProblem,
   type LineProblem,
   type MarkProblem,
   type PlaceholderProblem,
@@ -34,7 +33,6 @@ export type Finding =
   | BrandProblem
   | FigureProblem
   | IconProblem
-  | LabelProblem
   | LineProblem
   | MarkProblem
   | PlaceholderProblem

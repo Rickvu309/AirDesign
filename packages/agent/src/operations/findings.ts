@@ -27,8 +27,6 @@ const worstFirst = [
   "off-slide",
   "overflow",
   "overlap",
-  "numbers-touch",
-  "label-on-mark",
   "figure-sunk",
   "figure-unsupported",
   "figure-hairline-gap",
