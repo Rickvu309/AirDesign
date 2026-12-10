@@ -50,4 +50,5 @@ export type ApiOptions = {
   readonly crash?: ReportCrash
   readonly instrumentMcp?: InstrumentMcp
   readonly intercom?: IntercomSecrets
+  readonly trimHistory?: boolean
 }

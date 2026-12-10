@@ -77,6 +77,7 @@ type ServedOptions = ApiOptions & {
   readonly track: Track
   readonly countClient: CountClient
   readonly crash: ReportCrash
+  readonly trimHistory: boolean
 }
 
 type Context = {
@@ -468,6 +469,7 @@ export function createApi(given: ApiOptions): Server {
     track,
     countClient: clientCounter(track, given.now ?? Date.now),
     crash: given.crash ?? (() => undefined),
+    trimHistory: given.trimHistory ?? false,
   }
   if (given.recordFontComparison !== undefined) servedFontMetrics(options.fonts, given.recordFontComparison)
   requireOrigin("publicOrigin", options.publicOrigin)

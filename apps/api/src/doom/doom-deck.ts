@@ -217,6 +217,7 @@ export async function editDoom(
   email: string,
   still: (part: doom.Doom) => boolean = () => true,
   stores = Number.POSITIVE_INFINITY,
+  trim = false,
 ) {
   const { seeds, regrouped, removed: nulled, relinked } = seedsOf(parsed.edit)
   let removed = nulled
@@ -289,7 +290,7 @@ export async function editDoom(
         ])
       const wrote = await (inOpenTransaction(db) ? inTransaction(db, write) : write(db))
       if (wrote.rows.length > 0) {
-        await trimAfterSave(db, parsed.deck)
+        await trimAfterSave(db, parsed.deck, trim)
         return { ok: true, deck: parsed.deck, rev: landed.rev } as const
       }
     } catch (error) {

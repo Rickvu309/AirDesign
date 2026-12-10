@@ -1,6 +1,8 @@
 import { limits } from "@airdesign/doom"
-import { Pool } from "pg"
+import { Client, Pool } from "pg"
 import { inTransaction, type Sql } from "../platform/pool.js"
+
+export const historyTrimOn = false
 
 export const trimBound = { rows: 200, milliseconds: 250 } as const
 
@@ -42,8 +44,58 @@ export async function trimHistory(db: Sql, deck: string, until?: Date): Promise<
   })
 }
 
-export async function trimAfterSave(db: Sql, deck: string): Promise<void> {
-  if (!(db instanceof Pool)) return
-  const { rows } = await db.query<{ due: boolean }>(dueSql, [deck, limits.undoDays])
-  if (rows[0]?.due === true) await trimHistory(db, deck)
+const busy = (pool: Pool) => pool.waitingCount > 0 || (pool.idleCount === 0 && pool.totalCount >= pool.options.max)
+
+export async function trimAfterSave(db: Sql, deck: string, on: boolean): Promise<void> {
+  if (!on || !(db instanceof Pool) || busy(db)) return
+  try {
+    const { rows } = await db.query<{ due: boolean }>(dueSql, [deck, limits.undoDays])
+    if (rows[0]?.due === true) await trimHistory(db, deck)
+  } catch {
+    return
+  }
+}
+
+const kinds = ["agent edit", "person edit", "run undo"] as const
+
+const oldSql = `
+select case when e.edit ? 'runUndo' then 'run undo' when e.edit #>> '{author,kind}' = 'agent' then 'agent edit' else 'person edit' end as kind,
+  count(*)::text as rows,
+  coalesce(sum(pg_column_size(e.edit) + coalesce(pg_column_size(e.replaced), 0)), 0)::text as bytes,
+  count(distinct e.deck)::text as decks
+from deck.doom d join deck.doom_edit e on e.deck = d.id and e.rev > d.trimmed
+where e.landed < now() - make_interval(days => $1)
+group by grouping sets ((1), ())`
+
+type Old = { readonly kind: string | null; readonly rows: string; readonly bytes: string; readonly decks: string }
+
+const counted = (old: Old | undefined) =>
+  `${old?.rows ?? "0"} rows ${old?.bytes ?? "0"} bytes ${old?.decks ?? "0"} decks`
+
+export function oldHistoryLine(rows: readonly Old[]): string {
+  const each = kinds.map((kind) => `${kind} ${counted(rows.find((row) => row.kind === kind))}`)
+  return `History older than ${String(limits.undoDays)} days, kept while trimming is off: ${each.join(", ")}, in all ${counted(rows.find((row) => row.kind === null))}`
+}
+
+export const oldHistoryStopped = (milliseconds: number) =>
+  `History older than ${String(limits.undoDays)} days: not counted, the count stopped after ${String(milliseconds)} ms`
+
+export const oldHistoryFailed = `History older than ${String(limits.undoDays)} days: not counted, the database did not answer`
+
+export async function countOldHistory(url: string, write: (line: string) => void, milliseconds = 5000) {
+  const client = new Client({
+    connectionString: url,
+    application_name: "history-count",
+    statement_timeout: milliseconds,
+    connectionTimeoutMillis: milliseconds,
+  })
+  client.on("error", () => undefined)
+  try {
+    await client.connect()
+    write(oldHistoryLine((await client.query<Old>(oldSql, [limits.undoDays])).rows))
+  } catch (error) {
+    write(cancelled(error) ? oldHistoryStopped(milliseconds) : oldHistoryFailed)
+  } finally {
+    await client.end().catch(() => undefined)
+  }
 }

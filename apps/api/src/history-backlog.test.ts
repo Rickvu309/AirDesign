@@ -9,7 +9,7 @@ import type { Sql } from "./platform/pool.js"
 import { postgresInfo } from "./testing/harness.js"
 import { createDoom, editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
-import { trimBacklog } from "./doom/history-backlog.js"
+import { trimBacklog, trimOff } from "./doom/history-backlog.js"
 
 let admin = new Client()
 let decks: Sql = admin
@@ -63,9 +63,9 @@ async function agedDeck(order: string, edits: number) {
   return named.deck
 }
 
-const ran = async (options: { apply: boolean; rows: number }) => {
+const ran = async (options: { apply: boolean; rows: number }, on = true) => {
   const lines: string[] = []
-  await trimBacklog(decks, options, (line) => lines.push(line))
+  await trimBacklog(decks, { ...options, on }, (line) => lines.push(line))
   return lines
 }
 
@@ -96,4 +96,12 @@ it("counts in a dry run what a real run trims, trims within its row bound, and c
   expect((await ran({ apply: false, rows: 1 })).at(-1)).toBe("in all: 0 rows, 0.0 MB from 0 decks")
   for (const deck of [one, two])
     expect((await logged(deck)).filter(({ edit }) => edit.trimmed !== true).map(({ once }) => once)).toEqual(["fresh"])
+})
+
+it("refuses to apply while trimming is off, says why, and changes nothing", async () => {
+  const deck = await agedDeck("c", 2)
+  const before = await logged(deck)
+
+  expect(await ran({ apply: true, rows: 100 }, false)).toEqual([trimOff])
+  expect(await logged(deck)).toEqual(before)
 })

@@ -33,6 +33,7 @@ type DoomVisit = {
     readonly countClient: CountClient
     readonly originals?: OriginalStore | undefined
     readonly accountLimits?: AccountLimits
+    readonly trimHistory?: boolean | undefined
   }
   readonly req: IncomingMessage
   readonly res: ServerResponse
@@ -209,7 +210,14 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     deckRoute(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.edit, async (visit, parsed, email) =>
       personAuthored(parsed.edit)
-        ? editDoom(visit.options.deck, parsed, email, undefined, accountLimitsOf(visit.options).stored)
+        ? editDoom(
+            visit.options.deck,
+            parsed,
+            email,
+            undefined,
+            accountLimitsOf(visit.options).stored,
+            visit.options.trimHistory,
+          )
         : notPerson,
     ),
     deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),

@@ -4,6 +4,9 @@ import { historyToTrim, trimHistory, type Trimmed } from "./history-trim.js"
 
 const page = 500
 
+export const trimOff =
+  "Trimming is off in this build (historyTrimOn in apps/api/src/doom/history-trim.ts), so --apply changes nothing. Run without --apply to count."
+
 const dueSql = `
 select d.id from deck.doom d
 join deck.doom_edit e on e.deck = d.id and e.rev = d.trimmed + 1
@@ -51,9 +54,13 @@ async function* dueDecks(db: Sql): AsyncGenerator<string> {
 
 export async function trimBacklog(
   db: Sql,
-  options: { readonly apply: boolean; readonly rows: number },
+  options: { readonly apply: boolean; readonly rows: number; readonly on: boolean },
   write: (line: string) => void,
-): Promise<void> {
+): Promise<boolean> {
+  if (options.apply && !options.on) {
+    write(trimOff)
+    return false
+  }
   const totals: Totals = new Map()
   let decks = 0
   let rows = 0
@@ -79,4 +86,5 @@ export async function trimBacklog(
   }
   for (const line of table(totals, decks)) write(line)
   if (options.apply && rows >= options.rows) write("Stopped at the row bound. Run again to carry on.")
+  return true
 }
