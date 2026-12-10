@@ -215,6 +215,10 @@ const agent = {
     const run = world.runs.at(-1)
     return run === undefined ? { ok: false, why: "no agent run" } : agentUndo(world, run)
   },
+  redo: (world) => {
+    const run = world.runs.at(-1)
+    return run === undefined ? { ok: false, why: "no agent run" } : agentUndo(world, run, true)
+  },
 }
 
 export const opNames = { person: Object.keys(person), agent: Object.keys(agent) }

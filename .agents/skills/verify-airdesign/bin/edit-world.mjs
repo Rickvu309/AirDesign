@@ -177,7 +177,7 @@ export async function agentLand(world, run, writesOf) {
   return landed.ok ? { ok: true } : { ok: false, why: landed.refusal }
 }
 
-export async function agentUndo(world, run) {
+export async function agentUndo(world, run, redo = false) {
   const S = world.S
   const server = world.server
   const id = S.catalog.readDeckId(deckName)
@@ -208,7 +208,7 @@ export async function agentUndo(world, run) {
     })
   const undone = await S.agent.callTool(
     "airdesign_undo_run",
-    { deck: deckName, runId: run },
+    { deck: deckName, runId: run, ...(redo ? { redo: true } : {}) },
     { agent: "aira", mint: () => "undo-mint", once: `agent-undo-${String((world.agentOnces += 1))}` },
     host,
   )
