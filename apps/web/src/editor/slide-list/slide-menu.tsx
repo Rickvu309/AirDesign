@@ -4,7 +4,10 @@ import { slideListCopy } from "@/copy/slide-list-copy"
 import { EditorMenuRule } from "@/components/ui/editor-menu"
 import type { SlideKey } from "./slide-keys"
 
-const keys: Record<SlideKey, { readonly label: string; readonly shown: string; readonly shortcuts: string }> = {
+export const slideMenuKeys: Record<
+  SlideKey,
+  { readonly label: string; readonly shown: string; readonly shortcuts: string }
+> = {
   clone: { label: slideListCopy.duplicate, shown: slideListCopy.duplicateKey, shortcuts: "Control+D Meta+D" },
   remove: { label: slideListCopy.delete, shown: slideListCopy.deleteKey, shortcuts: "Delete Backspace" },
   up: {
@@ -159,13 +162,13 @@ export function SlideMenuRows({
     <DropdownMenuItem
       key={change}
       disabled={!(allowed?.(change) ?? slideChangeAllowed(change, index, count))}
-      aria-keyshortcuts={keys[change].shortcuts}
+      aria-keyshortcuts={slideMenuKeys[change].shortcuts}
       variant="editor"
       className="gap-5.5"
       onClick={() => onChoose(change)}
     >
-      <span className="min-w-0 flex-1">{labels?.[change] ?? keys[change].label}</span>
-      <span className="text-xs text-[var(--shortcut)]">{keys[change].shown}</span>
+      <span className="min-w-0 flex-1">{labels?.[change] ?? slideMenuKeys[change].label}</span>
+      <span className="text-xs text-[var(--shortcut)]">{slideMenuKeys[change].shown}</span>
     </DropdownMenuItem>
   ))
 }

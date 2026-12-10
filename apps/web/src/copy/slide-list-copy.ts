@@ -58,7 +58,7 @@ export const slideListCopy = {
   moveUp: "Move up",
   moveDown: "Move down",
   duplicateKey: "Ctrl+D",
-  deleteKey: "Delete",
+  deleteKey: "Backspace",
   moveUpKey: "Ctrl+[",
   moveDownKey: "Ctrl+]",
 } as const

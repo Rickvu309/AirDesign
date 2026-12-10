@@ -7,6 +7,7 @@ export const editorCopy = {
   designPanel: "Design",
   useAsMask: "Use as mask",
   removeMask: "Remove mask",
+  detachBlock: "Detach block",
   alignLeft: "Align left",
   alignCenter: "Align center",
   paintKinds: { image: "Image" },

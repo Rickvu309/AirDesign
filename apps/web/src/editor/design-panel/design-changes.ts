@@ -3,7 +3,7 @@ import { readStyleName } from "@airdesign/fonts"
 import type { PanelControl } from "@/design/panel"
 import { fitWrites } from "../canvas-gestures/index"
 import { alignWrites, distributeWrites, type AlignTo, type DistributeAcross } from "./design-align"
-import { defaultStroke, fillWrite, strokePaintWrite } from "./design-values"
+import { defaultStroke, fillWrite, strokePaintWrite, wholeFraction } from "./design-values"
 import { sizeFromHundredths, textWithWeight } from "./design-text-values"
 import { propOf } from "@airdesign/doom"
 import type { SlideGeometry } from "@/editing/slide-geometry"
@@ -198,6 +198,10 @@ function appearanceChange(context: ChangeContext, control: PanelControl, value: 
         const preset = shownShape(propOf(context.view.nodes.get(id), "geometry"))?.preset
         return preset === undefined ? undefined : shapeWrite({ preset, adjust: value })
       })
+    case "appearance.opacity":
+      return typeof value === "number" && value >= 0 && value <= wholeFraction
+        ? setEach(context, "opacity", () => value / wholeFraction)
+        : []
     case "box.align":
       return alignWrites(context.view, context.geometry, context.ids, value as AlignTo, context.size)
     case "box.distribute":

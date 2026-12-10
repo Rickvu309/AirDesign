@@ -17,6 +17,7 @@ import { PicturePreview } from "./picture-preview"
 import { BrandColor } from "./brand-color"
 import { pickPicture } from "./picture-picker"
 import { RemoveAutoLayoutButton } from "./remove-auto-layout"
+import { frameAction } from "./frame-action"
 import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
 import { storePicture, useShownPicture } from "../deck-session/index"
 import { nodeModel } from "./design-model"
@@ -105,8 +106,8 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
     })
   }
   const [only] = ids
-  const layout = only === undefined || ids.length !== 1 ? undefined : doom.propOf(view.nodes.get(only), "layout")
-  const autoLayout = layout !== undefined && layout.mode !== "none"
+  const action = only === undefined || ids.length !== 1 ? null : frameAction(view.nodes.get(only))
+  const autoLayout = action === "unframe"
   const fonts = autoLayout && only !== undefined ? bakeFontState(document, view, only) : "ready"
   const pictured =
     only === undefined
@@ -214,7 +215,13 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const layerName = ids.length === 1 ? name || panelTitle(model) : undefined
   const figure = ids.length === 1 ? figureAbove(view, only) : undefined
   const removeLayout =
-    autoLayout && only !== undefined ? (
+    action === "detach" && only !== undefined ? (
+      <RemoveAutoLayoutButton
+        detach
+        reason={undefined}
+        onRemove={() => client.push([{ node: only, prop: "origin", value: null }])}
+      />
+    ) : autoLayout && only !== undefined ? (
       <RemoveAutoLayoutButton
         reason={
           fonts === "pending" ? designCopy.layoutFontPending : measure === null ? designCopy.layoutMeasuring : undefined

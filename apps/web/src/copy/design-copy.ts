@@ -13,6 +13,8 @@ export const designCopy = {
   background: "Background",
   theme: "Theme",
   figure: "Figure",
+  appearance: "Appearance",
+  opacity: "Opacity",
   figureAngle: "Angle",
   figureApart: "Apart",
   figureRefused: "The figure can't be drawn in this pose. Try another angle or apart.",

@@ -112,6 +112,17 @@ it("closes the notice at the next edit outside the detaching step, so its Undo n
   expect(hidden()).toBe(1)
 })
 
+it("tells nothing when a person detaches a block on purpose, and Undo links it again", async () => {
+  const { client, shown } = await opened()
+  client.push([{ node: chart, prop: "origin", value: null }])
+  expect(linked(client.view())).toBe(false)
+  expect(shown).toEqual([])
+  client.undo()
+  expect(linked(client.view())).toBe(true)
+  client.redo()
+  expect(linked(client.view())).toBe(false)
+})
+
 it("tells nothing when the whole block moves, is deleted, or a layer outside it changes", async () => {
   const { client, shown } = await opened()
   client.push([{ node: chart, prop: "box", value: place(100) }])

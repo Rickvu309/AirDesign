@@ -133,7 +133,7 @@ export function hsvOf(hex: string): Hsv {
         : high === green
           ? (blue - red) / delta + 2
           : (red - green) / delta + 4
-  return { hue: Math.round(sector * 60), saturation: high === 0 ? 0 : delta / high, value: high }
+  return { hue: sector * 60, saturation: high === 0 ? 0 : delta / high, value: high }
 }
 
 export function shownName(value: doom.Color, templateColors: readonly Swatch[]): string {

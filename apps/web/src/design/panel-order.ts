@@ -5,14 +5,14 @@ export type PanelKind = "text" | "shape" | "picture" | "icon" | "connector" | "g
 type PanelSectionName = SectionName | "selectionColors" | "theme" | "background"
 
 export const panelOrder: Readonly<Record<PanelKind | "slide", readonly PanelSectionName[]>> = {
-  text: ["alignment", "text", "link", "textFill"],
-  shape: ["alignment", "fills", "border", "selectionColors", "geometry"],
-  picture: ["alignment", "pictureFill", "border"],
-  icon: ["alignment", "pictureFill"],
-  connector: ["alignment", "text", "border"],
-  group: ["alignment", "selectionColors"],
-  frame: ["alignment", "fills", "border", "selectionColors"],
-  many: ["alignment", "text", "textFill", "fills", "link", "border", "selectionColors"],
+  text: ["alignment", "appearance", "text", "link", "textFill"],
+  shape: ["alignment", "appearance", "fills", "border", "selectionColors", "geometry"],
+  picture: ["alignment", "appearance", "pictureFill", "border"],
+  icon: ["alignment", "appearance", "pictureFill"],
+  connector: ["alignment", "appearance", "text", "border"],
+  group: ["alignment", "appearance", "selectionColors"],
+  frame: ["alignment", "appearance", "fills", "border", "selectionColors"],
+  many: ["alignment", "appearance", "text", "textFill", "fills", "link", "border", "selectionColors"],
   slide: ["theme", "background", "selectionColors"],
 }
 

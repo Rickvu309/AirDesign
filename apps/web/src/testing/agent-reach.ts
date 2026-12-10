@@ -171,6 +171,12 @@ export const reach: Readonly<Record<string, Entry>> = {
   "panel:text.fill": { agent: "update.color", writes: "text", on: "card", props: ["text"] },
   "panel:textFill.value": { agent: "update.color", writes: "text", on: "words", props: ["text"] },
   "panel:textFill.value#tint": { agent: "update.color", writes: "text", on: "words", props: ["text"] },
+  "panel:appearance.opacity": { agent: "update.opacity", writes: "opacity", on: "card", props: ["opacity"] },
+  "menu:detach-block": {
+    owed: "an agent detaches a block only by editing a layer inside it; no word detaches it whole",
+    probe: { op: "update", target: "a:1", detach: true },
+    props: ["origin"],
+  },
   "panel:fills.paint": { agent: "update.fill", writes: "fills", on: "card", props: ["fills"] },
   "panel:fills.paint#gradient": { agent: "update.fill", writes: "fills", on: "card", props: ["fills"] },
   "panel:border.border": { agent: "update.dash", writes: "stroke", on: "card", props: ["strokes", "stroke"] },

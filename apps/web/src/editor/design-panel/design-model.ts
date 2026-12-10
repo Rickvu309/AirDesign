@@ -11,6 +11,8 @@ import { geometryCopy } from "@/copy/geometry-copy"
 import { linkCopy } from "@/copy/link-copy"
 import { shownShape } from "./design-shape-values"
 import { propOf } from "@airdesign/doom"
+import { designCopy } from "@/copy/design-copy"
+import { wholeFraction } from "./design-values"
 import type { LinkedWords } from "../text/index"
 
 export type ModelInput = {
@@ -76,6 +78,16 @@ function geometrySection(view: doom.Doom, id: doom.NodeId): PanelSection[] {
   return [{ trait: "geometry", label: geometryCopy.section, strips }]
 }
 
+const opacityDesc: Desc = { kind: "number", unit: "fraction", min: 0, max: wholeFraction }
+
+function appearanceSection(view: doom.Doom, id: doom.NodeId): PanelSection {
+  const held = propOf(view.nodes.get(id), "opacity") ?? 1
+  const opacity = doomControl({ trait: "appearance", field: "opacity" }, designCopy.opacity, opacityDesc, {
+    value: Math.round(held * wholeFraction),
+  })
+  return { trait: "appearance", label: designCopy.appearance, strips: [[opacity]] }
+}
+
 export function nodeModel(input: ModelInput): PanelModel {
   const { view, id } = input
   const kind = kindOf(view, id)
@@ -89,6 +101,7 @@ export function nodeModel(input: ModelInput): PanelModel {
     ...(layout !== undefined && layout.mode !== "none" ? { frame: "auto" as const } : {}),
     sections: [
       alignmentSection(),
+      appearanceSection(view, id),
       ...textSections(input, kind),
       ...fillSections(input, kind),
       ...(drawn ? borderSections(input, kind) : []),

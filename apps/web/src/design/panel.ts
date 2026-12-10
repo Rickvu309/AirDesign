@@ -11,6 +11,7 @@ export type { ControlKind } from "./panel-arrangement"
 
 export type SectionName =
   | "alignment"
+  | "appearance"
   | "box"
   | "text"
   | "textFill"
