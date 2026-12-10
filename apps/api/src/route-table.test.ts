@@ -57,10 +57,10 @@ describe("the route table is the only way in", () => {
     return handle
   }
 
-  const handleSource = `async function handle(context: Context): Promise<void> {
+  const handleSource = `function handle(context: Context): void {
   const { req, res } = context
   let name = "request"
-  try {
+  const serve = async (): Promise<void> => {
     const url = readTarget(req.url)
     const route = routes.find(
       (candidate) =>
@@ -81,9 +81,10 @@ describe("the route table is the only way in", () => {
     } finally {
       work.done()
     }
-  } catch (error) {
-    answerThrow(context, name, error)
   }
+  serve().catch((error: unknown) => {
+    answerThrow(context, name, error)
+  })
 }`
 
   it("handle dispatches from the table and has no other branch", async () => {
@@ -95,7 +96,7 @@ describe("the route table is the only way in", () => {
     const file = await parsedFile("server.ts")
     const calls = file.all.filter((node) => node.type === "CallExpression" && nameOf(node.callee) === "createServer")
     expect(calls.map((call) => squeezed(sourceOf(file, call)))).toEqual([
-      "createServer((req,res)=>{voidhandle({options,now,mint,req,res})})",
+      "createServer((req,res)=>{handle({options,now,mint,req,res})})",
     ])
   })
 

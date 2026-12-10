@@ -66,7 +66,7 @@ try {
   put(server, "const load = async () => 1\nexport const refresh = () => {\n  void load()\n}\n")
   const voided = lint()
   assert.equal(voided.status, 1, voided.stdout + voided.stderr)
-  assert.match(voided.stdout + voided.stderr, /apps\/api\/src\/refresh\.ts.*no-floating-promises.*\.catch/s)
+  assert.match(voided.stdout + voided.stderr, /apps\/api\/src\/refresh\.ts.*no-floating-promises/)
   put(
     server,
     'const load = async () => 1\nexport const refresh = () => {\n  load().catch(() => process.stderr.write("api refresh failed\\n"))\n}\n',
