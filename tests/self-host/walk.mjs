@@ -134,7 +134,7 @@ function loggedLink(address) {
     maxBuffer: 64 * 1024 * 1024,
   })
   const mail = (log.split(`this mail to ${address} is shown here instead.`).at(-1) ?? "").split("\n")[0] ?? ""
-  const link = mail.split("\\n").find((line) => line.trim().startsWith(`${origin}/`) && line.includes("?token="))
+  const link = mail.split(" ").find((line) => line.trim().startsWith(`${origin}/`) && line.includes("?token="))
   if (link === undefined) throw new Error(`the server log holds no sign-in link for ${address}`)
   return link.trim()
 }

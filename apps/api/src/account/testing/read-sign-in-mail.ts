@@ -13,5 +13,5 @@ export function readSignInMail(text: string): SignInMailParts {
 }
 
 export function readLoggedSignInMail(line: string): SignInMailParts {
-  return readSignInMail(line.slice(line.indexOf(" instead. ") + " instead. ".length).replaceAll("\\n", "\n"))
+  return readSignInMail(line.slice(line.indexOf(" instead. ") + " instead. ".length).replaceAll(" ", "\n"))
 }

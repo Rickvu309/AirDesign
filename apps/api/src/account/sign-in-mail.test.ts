@@ -4,6 +4,7 @@ import { signInMinutes } from "./account.js"
 import { mailDark, mailLight, mailRadius, type MailColors } from "./sign-in-mail-art.js"
 import { signInMail } from "./sign-in-mail.js"
 import { readSignInMail } from "./testing/read-sign-in-mail.js"
+import { logSender } from "../platform/mail.js"
 
 const link = "https://app.example/sign-in/link?token=Ab-c_9&x=<y>"
 const code = "048213"
@@ -163,4 +164,13 @@ describe("the sign-in mail", () => {
     expect(mailRadius.code).toBe(Math.round(radius * 1.4))
     expect(mailRadius.card).toBe(Math.round(radius * 1.8))
   })
+})
+
+it("keeps the code and link as whole words a person can copy from the log of a server with no mail service", async () => {
+  const written: string[] = []
+  await logSender((line) => written.push(line))({ to: "a@example.com", ...built })
+  expect(written).toHaveLength(1)
+  const words = (written[0] ?? "").split(" ")
+  expect(words).toContain(code)
+  expect(words).toContain(link)
 })

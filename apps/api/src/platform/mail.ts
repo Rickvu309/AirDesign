@@ -87,7 +87,7 @@ function logged(value: string): string {
 export function logSender(write: (line: string) => void): Sender {
   return async (mail) => {
     write(
-      `No mail service is set (SMTP_URL), so this mail to ${logged(mail.to)} is shown here instead. ${logged(mail.text)}`,
+      `No mail service is set (SMTP_URL), so this mail to ${logged(mail.to)} is shown here instead. ${logged(mail.text.trim().split(/\n+/).join(" "))}`,
     )
   }
 }
