@@ -82,6 +82,25 @@ describe("sign-in with no mail service", () => {
     expect((await ask(hidden, "POST", "/sign-in/email", { email: address() })).json).toEqual({ ok: true })
   })
 
+  it("never hands the link to a request a proxy forwarded, even with a local Host", async () => {
+    const { shown } = await servers()
+    const forwarded = [
+      { "x-forwarded-for": "203.0.113.9" },
+      { "x-forwarded-host": "decks.example.com" },
+      { forwarded: "for=203.0.113.9" },
+      { "x-real-ip": "203.0.113.9" },
+      { via: "1.1 proxy" },
+    ]
+    for (const headers of forwarded) {
+      const asked = await ask(shown, "POST", "/sign-in/email", { email: address() }, undefined, {
+        host: "localhost:3000",
+        ...headers,
+      })
+      expect(asked.status).toBe(202)
+      expect(asked.json).toEqual({ ok: true })
+    }
+  })
+
   it("refuses to show the link on a server whose address is not local", () => {
     if (shared === undefined) throw new Error("options")
     const options = { ...shared, siteOrigin: "https://decks.example.com", resource: "https://decks.example.com/mcp" }

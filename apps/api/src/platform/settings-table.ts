@@ -9,6 +9,7 @@ export type Setting = {
   readonly shape: string
   readonly example: string
   readonly fallback?: string
+  readonly ownServer?: string
   readonly readBy: readonly Reader[]
 }
 
@@ -113,13 +114,13 @@ export const settings = [
     what: "A secret the front server sends, so the API trusts the visitor country it passes on.",
     shape: "a long random value",
     example: "the output of openssl rand -hex 32",
-    fallback: "no visitor country is trusted",
+    fallback: "the visitor-country header is taken as each request sends it",
     readBy: ["start"],
   },
   {
     name: "SMTP_URL",
     group: "Mail",
-    what: "Sends sign-in and sharing mail through this SMTP server. With no mail service set, each mail is written to the server log, and when PUBLIC_ORIGIN is on localhost the sign-in page opens the link itself and the server listens on 127.0.0.1 only.",
+    what: "Sends sign-in and sharing mail through this SMTP server. With no mail service set, PUBLIC_ORIGIN must be on localhost: each mail is written to the server log, the sign-in page opens the link itself, and the server listens on 127.0.0.1 only. Never put a proxy in front of such a server.",
     shape: "an smtp:// or smtps:// address",
     example: "smtps://user:password@mail.example.com:465",
     fallback: "mail is written to the server log",
@@ -239,19 +240,21 @@ export const settings = [
   {
     name: "AIRA_WEEKLY_ALLOWANCE",
     group: "Aira",
-    what: "Caps what each account spends on Aira's model each week, in US dollars, reset every Monday.",
-    shape: "an amount of US dollars",
-    example: "4",
-    fallback: "no cap",
+    what: "Caps what each account spends on Aira's model each week, in US dollars, reset every Monday. With nothing set the cap is 4 dollars, the hosted service's own cap, so a server that sets nothing never spends without a limit. On your own server set off for no cap, or your own amount.",
+    shape: "an amount of US dollars, or off",
+    example: "off",
+    fallback: "4",
+    ownServer: "off",
     readBy: ["start"],
   },
   {
     name: "AIRA_COUNTRY_CHECK",
     group: "Aira",
-    what: "on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a trusted front server sends with FORWARD_SECRET.",
+    what: "on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends. With nothing set the check is on, as on the hosted service, and a visitor whose request carries no country cannot use Aira. On your own server set off.",
     shape: "on or off",
-    example: "on",
-    fallback: "off",
+    example: "off",
+    fallback: "on",
+    ownServer: "off",
     readBy: ["start"],
   },
   {
@@ -410,6 +413,7 @@ export type SettingName = (typeof settings)[number]["name"]
 const groups: readonly Group[] = ["Database", "Address", "Mail", "Files", "Aira", "Services", "Development"]
 
 function exampleLine(setting: Setting): string {
+  if (setting.ownServer !== undefined) return `${setting.name}=${setting.ownServer}`
   const line = `${setting.name}=${setting.example.startsWith("the output of ") ? "" : setting.example}`
   return setting.group === "Database" ? line : `# ${line}`
 }
@@ -423,7 +427,7 @@ function note(setting: Setting): string {
 export function envExample(): string {
   const lines = [
     "# Every setting AirDesign reads. Generated from apps/api/src/platform/settings-table.ts by pnpm regen.",
-    "# With only the database settings, AirDesign runs on http://localhost:3000 and calls no service of ours.",
+    "# With the database settings and the two Aira lines set to off, AirDesign runs on http://localhost:3000 and calls no service of ours.",
   ]
   for (const group of groups) {
     lines.push("", `# ${group}`)

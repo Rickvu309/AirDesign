@@ -133,9 +133,11 @@ function onOff(env: Environment, name: SettingName, fallback: boolean): boolean 
   return refusal(name, "is neither on nor off")
 }
 
+const hostedAllowance = "4"
+
 function weeklyAllowance(env: Environment): number | StartRefusal {
-  const text = value(env, "AIRA_WEEKLY_ALLOWANCE")
-  if (text === undefined) return Number.POSITIVE_INFINITY
+  const text = value(env, "AIRA_WEEKLY_ALLOWANCE") ?? hostedAllowance
+  if (text === "off") return Number.POSITIVE_INFINITY
   if (!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(text)) return refusal("AIRA_WEEKLY_ALLOWANCE", "is not an amount")
   return Math.round(Number(text) * 100) * 10_000_000
 }
@@ -229,7 +231,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (!["", "on", "off"].includes(airaState)) return refusal("AIRA", "is neither on nor off")
   const fontLibrary = onOff(env, "FONT_LIBRARY", true)
   if (typeof fontLibrary !== "boolean") return fontLibrary
-  const countries = onOff(env, "AIRA_COUNTRY_CHECK", false)
+  const countries = onOff(env, "AIRA_COUNTRY_CHECK", true)
   if (typeof countries !== "boolean") return countries
   const allowance = weeklyAllowance(env)
   if (typeof allowance !== "number") return allowance
@@ -246,7 +248,10 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (value(env, "POSTHOG_KEY") !== undefined && (airaSecret === undefined || airaSecret.length < 32))
     return refusal("AIRA_USER_SECRET", "is missing or shorter than 32 characters while POSTHOG_KEY is set")
   const messengerSecret = value(env, "INTERCOM_MESSENGER_SECRET")
-  const showSignInLink = mail.kind === "log" && isLocalHost(hostOf(publicOrigin))
+  const localOrigin = isLocalHost(hostOf(publicOrigin))
+  if (mail.kind === "log" && !localOrigin)
+    return refusal("SMTP_URL", "is missing while PUBLIC_ORIGIN is not on localhost")
+  const showSignInLink = mail.kind === "log"
   return {
     sessionUrl,
     deckUrl,
