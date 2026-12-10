@@ -39,7 +39,7 @@ import { faultIn, labelGapOf } from "./block-fault.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 import { fresh } from "./drawn-fresh.js"
-import { filled, fillSortOf, keepsType, spareOf } from "./block-fill.js"
+import { filled, fillSortOf, keepsType, leftOf } from "./block-fill.js"
 import { fillStops } from "./fill-stops.js"
 import { definitionOf } from "./block-lookup.js"
 import { sentWords } from "./sent-words.js"
@@ -260,10 +260,10 @@ export function drawnAt(origin: Props["origin"], deck: Deck, room: Room) {
   return { tree, fills: tree !== plain }
 }
 
-export function spareAt(origin: Props["origin"], deck: Deck, room: Room & { readonly h: number }): number {
+export function spareOf(origin: Props["origin"], deck: Deck, room: Room & { readonly h: number }): number {
   const { definition, plain } = plainAt(origin, deck, room)
   const stops = fillStops(deck, keepsType(definition.name))
-  return spareOf(plain, room, fillSortOf(definition.name, definition.layout), stops, deck)
+  return leftOf(plain, room, fillSortOf(definition.name, definition.layout), stops, deck)
 }
 
 function chooser(definition: Definition, draw: Draw, deck: Deck) {

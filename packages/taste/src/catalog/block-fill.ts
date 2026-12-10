@@ -275,6 +275,6 @@ export function filled(
   return held(grew, h, centre ? left / 2 : 0)
 }
 
-export function spareOf(tree: TreeNode, room: Room, sort: FillSort, stops: Stops, deck: Deck): number {
+export function leftOf(tree: TreeNode, room: Room, sort: FillSort, stops: Stops, deck: Deck): number {
   return fillPlan(tree, room, sort, stops, deck)?.left ?? 0
 }

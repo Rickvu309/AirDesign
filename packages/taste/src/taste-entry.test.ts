@@ -50,6 +50,7 @@ describe("the taste entry", () => {
       "slideStartWrites",
       "slideStarts",
       "spareHeld",
+      "spareOf",
       "staleNumbers",
       "startContent",
       "startRules",
