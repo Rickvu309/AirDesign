@@ -14,16 +14,33 @@ export const docsWrites = Object.values(referenceFiles)
 export const docsInputs = [
   "packages/catalog/src/**/*.ts",
   "packages/agent/src/**/*.ts",
+  "packages/mcp/src/**/*.ts",
   "packages/taste/files/**/SKILL.md",
   "apps/api/src/**/*.ts",
+  "compose.yaml",
   factsScript,
   "tooling/regen/site-docs.mjs",
 ]
 
-const sessionRefusal = { status: 401, refusal: "session" }
+const probeOptions = {
+  publicOrigin: "http://localhost",
+  siteOrigin: "http://localhost",
+  resource: "http://localhost/mcp",
+  countClient: () => () => undefined,
+  track: () => undefined,
+}
 
-export async function needsSession(route) {
-  const sent = { status: undefined, body: "" }
+export const signInOf = (status, path) => {
+  if (status === 401) return "yes"
+  if (status === 403 || status === 404) return "link or token"
+  if (status !== undefined && status < 500 && status !== 405) return "no"
+  throw new Error(
+    `${path} answered ${String(status)} to a call with no sign-in, which names no rule: teach signInOf in tooling/regen/site-docs.mjs what it means`,
+  )
+}
+
+export async function signInFor(route) {
+  const sent = { status: undefined }
   const headers = {}
   const res = {
     statusCode: 200,
@@ -31,23 +48,23 @@ export async function needsSession(route) {
     setHeader: (name, value) => {
       headers[name.toLowerCase()] = value
     },
+    setHeaders: (pairs) => {
+      for (const [name, value] of pairs) headers[name.toLowerCase()] = value
+    },
     getHeader: (name) => headers[name.toLowerCase()],
     writeHead(status) {
       sent.status = status
       return this
     },
-    write(chunk) {
-      sent.body += String(chunk)
-    },
-    end(chunk) {
-      if (chunk !== undefined) sent.body += String(chunk)
+    write() {},
+    end() {
       sent.status ??= this.statusCode
     },
     on() {},
     once() {},
   }
   const req = {
-    method: route.method === "any" ? "POST" : route.method,
+    method: route.method === "any" ? "GET" : route.method,
     url: route.path,
     headers: { host: "localhost" },
     socket: { remoteAddress: "127.0.0.1" },
@@ -55,7 +72,7 @@ export async function needsSession(route) {
     once() {},
   }
   const visit = {
-    options: {},
+    options: probeOptions,
     req,
     res,
     body: async () => ({ raw: {}, bytes: Buffer.alloc(0) }),
@@ -64,20 +81,11 @@ export async function needsSession(route) {
     now: 0,
     mint: () => "probe",
   }
-  try {
-    await route.serve(visit)
-  } catch {
-    return false
-  }
-  if (sent.status !== sessionRefusal.status) return false
-  try {
-    return JSON.parse(sent.body).refusal === sessionRefusal.refusal
-  } catch {
-    return false
-  }
+  await route.serve(visit)
+  return signInOf(sent.status, route.path)
 }
 
-export async function factsOf({ routes, tools, inputSchemaOf, guides, settings }) {
+export async function factsOf({ routes, tools, appTools, inputSchemaOf, guides, settings, composeSets }) {
   return {
     tools: tools.map((tool) => ({
       name: tool.name,
@@ -91,9 +99,10 @@ export async function factsOf({ routes, tools, inputSchemaOf, guides, settings }
       },
       inputSchema: inputSchemaOf(tool.op),
     })),
+    appTools,
     guides: guides.filter((guide) => guide.listed).map(({ name, description }) => ({ name, description })),
     routes: await Promise.all(
-      routes.map(async (route) => ({ method: route.method, path: route.path, session: await needsSession(route) })),
+      routes.map(async (route) => ({ method: route.method, path: route.path, signIn: await signInFor(route) })),
     ),
     settings: settings.map(({ name, group, what, shape, example, fallback, ownServer }) => ({
       name,
@@ -104,6 +113,7 @@ export async function factsOf({ routes, tools, inputSchemaOf, guides, settings }
       ...(fallback === undefined ? {} : { fallback }),
       ...(ownServer === undefined ? {} : { ownServer }),
     })),
+    composeSets,
   }
 }
 
@@ -125,24 +135,28 @@ const table = (head, rows) => [
   `| ${head.map(() => "---").join(" | ")} |`,
   ...rows.map((row) => `| ${row.map(cell).join(" | ")} |`),
 ]
+const listed = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`)
 const page = (lines) => `${lines.join("\n").replace(/\n{3,}/g, "\n\n")}\n`
 const source = (files) => [
   "",
   "## Source",
   "",
-  `Generated from ${files.map((file) => `\`${file}\``).join(" and ")} by \`${regenCommand}\`.`,
+  `Generated from ${listed(files.map((file) => `\`${file}\``))} by \`${regenCommand}\`.`,
 ]
 
-export function toolsPage({ tools, guides }) {
+export function toolsPage({ tools, appTools, guides }) {
   return page([
     ...frontmatter({
       title: "AirDesign MCP tools",
-      description: "Every tool the AirDesign MCP server lists, with what it does, its hints and its input.",
+      description:
+        "Every tool your agent gets from the AirDesign MCP server, with what it does, its hints and its input.",
       order: 4,
     }),
     "# MCP tools",
     "",
     `Your agent sees these ${String(tools.length)} tools once it is connected.`,
+    "",
+    `The server also lists ${listed(appTools.map((name) => `\`${name}\``))} for the deck view in your chat. They are marked for the app only, so your agent does not see them.`,
     "",
     ...table(
       ["Tool", "Read only", "Destructive", "Idempotent", "Open world"],
@@ -175,7 +189,7 @@ export function toolsPage({ tools, guides }) {
       ["Guide", "When to read it"],
       guides.map(({ name, description }) => [`\`${name}\``, prose(description)]),
     ),
-    ...source(["packages/catalog/src/catalog.ts", "packages/taste/files"]),
+    ...source(["packages/catalog/src/catalog.ts", "packages/mcp/src/deck-view.ts", "packages/taste/files"]),
   ])
 }
 
@@ -183,22 +197,18 @@ export function routesPage({ routes }) {
   return page([
     ...frontmatter({
       title: "AirDesign API routes",
-      description: "Every HTTP route the AirDesign server answers, and which need a signed-in session.",
+      description: "Every HTTP route the AirDesign server answers, and which need sign-in.",
       order: 5,
     }),
     "# API routes",
     "",
     `The AirDesign server answers these ${String(routes.length)} routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.`,
     "",
-    'A route that needs a session refuses a caller with no sign-in cookie with 401 and `"refusal": "session"`.',
+    "Each route was called once with no sign-in. Yes: it answered 401, and the editor signs in with a session cookie, an agent with its MCP sign-in. Link or token: it answered 403 or 404, because it needs the share link, file address, upload link or operator token it was handed.",
     "",
     ...table(
-      ["Method", "Path", "Needs a session"],
-      routes.map(({ method, path: route, session }) => [
-        method === "any" ? "any" : method,
-        `\`${route}\``,
-        yesNo(session),
-      ]),
+      ["Method", "Path", "Needs sign-in"],
+      routes.map(({ method, path: route, signIn }) => [method, `\`${route}\``, signIn]),
     ),
     ...source(["apps/api/src/server.ts"]),
   ])
@@ -215,7 +225,7 @@ const settingLines = ({ name, what, shape, example, fallback, ownServer }) => [
   ...(ownServer === undefined ? [] : [`- On your own server: \`${ownServer}\`.`]),
 ]
 
-export function settingsPage({ settings }) {
+export function settingsPage({ settings, composeSets }) {
   const groups = [...new Set(settings.map(({ group }) => group))]
   return page([
     ...frontmatter({
@@ -225,13 +235,13 @@ export function settingsPage({ settings }) {
     }),
     "# Self-host settings",
     "",
-    `AirDesign reads these ${String(settings.length)} settings. With \`docker compose\`, put any of them in a file named \`.env\` beside \`compose.yaml\`.`,
+    `AirDesign reads these ${String(settings.length)} settings. With \`docker compose\`, put them in a file named \`.env\` beside \`compose.yaml\`. Compose sets ${listed(composeSets.map((name) => `\`${name}\``))} itself, so \`.env\` cannot change them.`,
     ...groups.flatMap((group) => [
       "",
       `## ${group}`,
       ...settings.filter((each) => each.group === group).flatMap(settingLines),
     ]),
-    ...source(["apps/api/src/platform/settings-table.ts"]),
+    ...source(["apps/api/src/platform/settings-table.ts", "compose.yaml"]),
   ])
 }
 

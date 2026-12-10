@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process"
 import { readFileSync } from "node:fs"
-import { catalog, projectTools } from "@airdesign/catalog"
+import { catalog, projectTools, viewTools } from "@airdesign/catalog"
 import { guides } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
@@ -22,18 +22,22 @@ it(`keeps the docs pages for tools, routes and settings equal to the code (${com
   expect(check.status).toBe(0)
 }, 60_000)
 
-it("lists every route the server answers, and marks the ones that refuse a caller with no session", () => {
+it("lists every route the server answers, and marks what each needs from a caller", () => {
   const rows = page("routes")
   for (const route of routes) expect(rows).toContain(`| \`${route.path}\` |`)
   expect(rows).toContain("| POST | `/decks/list` | yes |")
   expect(rows).toContain("| POST | `/doom/edit` | yes |")
   expect(rows).toContain("| POST | `/sign-in/email` | no |")
   expect(rows).toContain("| GET | `/health` | no |")
+  expect(rows).toContain("| any | `/mcp` | yes |")
+  expect(rows).toContain("| POST | `/smoke/session` | link or token |")
+  expect(rows).toContain("| GET | `/decks/present/fold` | link or token |")
 })
 
 it("lists every tool with its title, every listed guide and every setting", () => {
   const tools = page("tools")
   for (const tool of projectTools(catalog)) expect(tools).toContain(`## ${tool.name}\n\n**${tool.title}.**`)
+  for (const name of Object.values(viewTools)) expect(tools).toContain(`\`${name}\``)
   for (const guide of guides().filter((each) => each.listed)) expect(tools).toContain(`| \`${guide.name}\` |`)
   const listed = page("settings")
   for (const setting of settings) expect(listed).toContain(`### ${setting.name}\n`)

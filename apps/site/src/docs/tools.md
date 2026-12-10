@@ -1,12 +1,14 @@
 ---
 title: "AirDesign MCP tools"
-description: "Every tool the AirDesign MCP server lists, with what it does, its hints and its input."
+description: "Every tool your agent gets from the AirDesign MCP server, with what it does, its hints and its input."
 order: 4
 ---
 
 # MCP tools
 
 Your agent sees these 7 tools once it is connected.
+
+The server also lists `airdesign_view_open`, `airdesign_view_since`, `airdesign_view_screenshots` and `airdesign_view_media` for the deck view in your chat. They are marked for the app only, so your agent does not see them.
 
 | Tool | Read only | Destructive | Idempotent | Open world |
 | --- | --- | --- | --- | --- |
@@ -212,4 +214,4 @@ Input:
 
 ## Source
 
-Generated from `packages/catalog/src/catalog.ts` and `packages/taste/files` by `pnpm regen --only site-docs`.
+Generated from `packages/catalog/src/catalog.ts`, `packages/mcp/src/deck-view.ts` and `packages/taste/files` by `pnpm regen --only site-docs`.
