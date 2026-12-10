@@ -5,7 +5,7 @@
   "job": "Show priorities by time horizon without promising dates: three columns, Now, Next and Later, each holding outcomes with their owning team.",
   "references": [
     {
-      "title": "NN/g Design Team, Example UX Roadmap: Customer Portal (in \"UX Roadmaps: Definition and Components\")",
+      "title": "A UX research firm's example UX roadmap for a customer portal (in its article on UX roadmaps)",
       "page": "Figure in the article, raster 1724 × 1294",
       "what was measured": "Read from an 800 px-wide copy and rounded. Three columns headed Now, Next and Future, split by vertical rules, two cards each; every card names its area, a theme, its outcome and the owning team as a tag. Header carries title, owner and date. Card columns x=47–248, 295–496, 543–745 (copy px). Measured columns=3, column-balance=0.995, gutter-to-column=0.23."
     },
@@ -25,7 +25,7 @@
       "id": "nnl-horizons",
       "rule": "Are the columns named for time horizons, nearest first from the left (Now, Next, Later or Future), rather than for dates?",
       "source": {
-        "id": "NNRM",
+        "id": "UXRM",
         "section": "Roadmap Structure and Primary Components: Time, three horizons, most typically three columns Now, Next and Future"
       },
       "basis": "standard"
@@ -34,7 +34,7 @@
       "id": "nnl-outcomes",
       "rule": "Is each item an outcome or a problem to solve, not a feature or a task?",
       "source": {
-        "id": "NNRM",
+        "id": "UXRM",
         "section": "Roadmap Structure and Primary Components: themes are problems to be solved; Conclusion: not a release plan"
       },
       "basis": "standard"
@@ -43,7 +43,7 @@
       "id": "nnl-owner",
       "rule": "Does each item name the team that owns it?",
       "source": {
-        "id": "NNRM",
+        "id": "UXRM",
         "section": "Roadmap Structure and Primary Components: theme formula, the person or team that will solve the problem"
       },
       "basis": "standard"
@@ -61,7 +61,7 @@
       "id": "nnl-detail-falls",
       "rule": "Is Now the most specific column and Later the broadest, with fewer and larger items further out?",
       "source": {
-        "id": "NNRM",
+        "id": "UXRM",
         "section": "Roadmap Structure and Primary Components: Now well-defined and more specific; Future most likely to change and ambiguous"
       },
       "basis": "standard"
@@ -79,7 +79,7 @@
       "id": "nnl-equal-columns",
       "rule": "Are the columns the same width, with the same heading band?",
       "source": {
-        "id": "REF-NNG-UX-ROADMAP-EXAMPLE",
+        "id": "REF-UX-ROADMAP-EXAMPLE",
         "section": "Example UX Roadmap, three equal columns. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"

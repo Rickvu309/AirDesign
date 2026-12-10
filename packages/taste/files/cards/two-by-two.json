@@ -25,7 +25,7 @@
       "id": "two-by-two-two-criteria",
       "rule": "Does the matrix sort its items on exactly two criteria, one per axis?",
       "source": {
-        "id": "NNPM",
+        "id": "UXPM",
         "section": "Adapting the Chart to Your Needs / Increase the number of criteria"
       },
       "basis": "standard"
@@ -35,7 +35,7 @@
       "rule": "If more than two criteria matter, are they split into pairs on separate matrices rather than added to this one through size, colour or a third axis?",
       "when": "more than two criteria",
       "source": {
-        "id": "NNPM",
+        "id": "UXPM",
         "section": "Adapting the Chart to Your Needs / Increase the number of criteria"
       },
       "basis": "standard"
@@ -44,7 +44,7 @@
       "id": "two-by-two-action-corner",
       "rule": "Does the top-right quadrant hold the items that call for action first: the best outcomes on a prioritisation matrix, the most severe risks on a risk matrix?",
       "source": {
-        "id": "NNPM",
+        "id": "UXPM",
         "section": "Adapting the Chart to Your Needs / Create multiple plots to compare across criteria (best items fall top right); SW-19 (most severe risks in the upper right-hand corner)"
       },
       "basis": "standard"
@@ -54,7 +54,7 @@
       "rule": "If the deck holds more than one matrix, does every matrix put the best outcome at the same end of each axis?",
       "when": "more than one matrix",
       "source": {
-        "id": "NNPM",
+        "id": "UXPM",
         "section": "Adapting the Chart to Your Needs / Create multiple plots to compare across criteria"
       },
       "basis": "standard"

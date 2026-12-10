@@ -27,7 +27,7 @@
       "id": "icon-grid-labelled",
       "rule": "Does every icon have a visible text label beside or under it, so the text carries the meaning and the icon only supports it?",
       "source": {
-        "id": "NNIC",
+        "id": "UXIC",
         "section": "Icons Need a Text Label"
       },
       "basis": "standard"
@@ -45,7 +45,7 @@
       "id": "icon-grid-fitting",
       "rule": "Does each icon picture its own item so a reader could guess it in a few seconds, with no icon used for two different items?",
       "source": {
-        "id": "NNIC",
+        "id": "UXIC",
         "section": "Keep the design simple and schematic; if an icon takes more than 5 seconds to think of, it will not carry the meaning"
       },
       "basis": "standard"

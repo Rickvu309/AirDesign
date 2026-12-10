@@ -2,7 +2,7 @@
   "block": "list",
   "variant": "bullet",
   "definition": "sha256:f6cf0906ff8c4027147a42290f97b02fd3763be5bd01710128b1f3237e8660fc",
-  "checklist": "sha256:fc3aba300e68b96b4581cfd3d333ffd1461c8dba62776fd0a8586e8653971376",
+  "checklist": "sha256:4f94928384073d5203f5c47b1b4c466735ff990f5b8e301ba65092c6f213d49f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

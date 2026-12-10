@@ -72,7 +72,7 @@
       "rule": "On a strategic UX roadmap, do the work themes name outcomes or problems the audience can understand at a glance?",
       "when": "a UX roadmap",
       "source": {
-        "id": "NNRM",
+        "id": "UXRM",
         "section": "Roadmaps vs. Similar Concepts / Roadmaps vs. Release Plans"
       },
       "basis": "standard"

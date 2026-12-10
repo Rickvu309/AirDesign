@@ -46,7 +46,7 @@
       "id": "hero-picture-relevant",
       "rule": "Is the picture about the headline's subject, a real place, product or person rather than a stock mood image?",
       "source": {
-        "id": "NNPH",
+        "id": "UXPH",
         "section": "Photos as content: decorative and stock images are ignored"
       },
       "basis": "standard"

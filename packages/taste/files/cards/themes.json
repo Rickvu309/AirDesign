@@ -25,7 +25,7 @@
       "id": "th-finding",
       "rule": "Is each theme named as a finding (what people believe, do or need), not a topic label such as ‘Communication’?",
       "source": {
-        "id": "NNTA",
+        "id": "UXTA",
         "section": "A theme is a description of a belief, practice, need, or another phenomenon that is discovered from the data"
       },
       "basis": "standard"
@@ -34,7 +34,7 @@
       "id": "th-quote",
       "rule": "Does each theme carry at least one direct quote from the people asked?",
       "source": {
-        "id": "NNJ",
+        "id": "UXJ",
         "section": "Mindsets are best shown as direct research quotes"
       },
       "basis": "standard"
@@ -43,7 +43,7 @@
       "id": "th-attributed",
       "rule": "Is each quote attributed to a role or group (never a private person's name), or does the slide say who was asked and how many?",
       "source": {
-        "id": "NNTA",
+        "id": "UXTA",
         "section": "Label data sources with the participant number or data type, for comparisons across participants and sources"
       },
       "basis": "standard"
@@ -79,7 +79,7 @@
       "id": "th-supported",
       "rule": "Is each theme shown as raised by more than one person (several quotes, or a count of who raised it)?",
       "source": {
-        "id": "NNTA",
+        "id": "UXTA",
         "section": "A theme emerges when related findings appear multiple times across participants or data sources"
       },
       "basis": "standard"

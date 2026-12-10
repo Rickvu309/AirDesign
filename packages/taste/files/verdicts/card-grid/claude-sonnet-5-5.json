@@ -1,7 +1,7 @@
 {
   "block": "card-grid",
   "definition": "sha256:6380d7d26f377447d3032ddb5a495e56861ba7c4df41bd2ee2f96b9216d73e3e",
-  "checklist": "sha256:ba5959252c754b239f510dd7cf86e47d3424d9df66d945e9f40b5e4d9815b7be",
+  "checklist": "sha256:74b49be9dede81aea45ca078b6cc8be070d95509df62a37c8f5de47d88154a17",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "before-and-after",
   "definition": "sha256:80458a29d3cfa95d8592f06a9307eae57b194ea08871a0485647e198046f9c03",
-  "checklist": "sha256:c592bc94ca373d5e9dbc0f6df0da9d107c6e5df0776731a31a4ec1d2cc88205b",
+  "checklist": "sha256:f3c0117ce9ec6cc9f4b097a9c9e151a6b3f591fc9018cff51f6c2aaff6e03db8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -38,7 +38,7 @@
       "id": "team-grid-real-portraits",
       "rule": "Does every person have a real portrait of that person, none a stock image, silhouette or empty frame?",
       "source": {
-        "id": "NNPH",
+        "id": "UXPH",
         "section": "People Photos = Good (If They're Real People): users ignore stock photos of generic people; executive portraits are looked at"
       },
       "basis": "standard"

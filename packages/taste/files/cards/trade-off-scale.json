@@ -34,7 +34,7 @@
       "id": "trade-off-scale-01",
       "rule": "Are the two ends labelled with the two competing priorities, as true opposites on one dimension, so moving toward one gives up the other?",
       "source": {
-        "id": "NNRS",
+        "id": "UXRS",
         "section": "Semantic differential (\"The two ends of the scale host antonym adjectives\"; \"The pair of adjectives are truly bipolar\")"
       },
       "basis": "standard"
@@ -43,7 +43,7 @@
       "id": "trade-off-scale-02",
       "rule": "Are both ends labelled in words, with any points between them left unlabelled, numbered or given a few named levels?",
       "source": {
-        "id": "NNRS",
+        "id": "UXRS",
         "section": "Semantic differential table (\"The two polar sides are labeled, but the options are typically not labeled, or are labeled only with numbers\")"
       },
       "basis": "standard"
@@ -63,7 +63,7 @@
       "when": "qualitative positions",
       "source": {
         "id": "W3-CS-TRADE-RISK",
-        "section": "AirDesign convention. NN/g notes intermediate points are hard to name; an ordering of named levels claims no numeric distance."
+        "section": "AirDesign convention. A UX research firm notes intermediate points are hard to name; an ordering of named levels claims no numeric distance."
       },
       "basis": "convention"
     },
@@ -88,7 +88,7 @@
     },
     {
       "case": "Largest supported set",
-      "expected": "One selected choice, with the two ends labelled and up to five named levels including the ends, or up to seven unlabelled points (NN/g: semantic differential scales typically have 7). Five named levels need the spectrum block’s measured 984 px."
+      "expected": "One selected choice, with the two ends labelled and up to five named levels including the ends, or up to seven unlabelled points (a UX research firm: semantic differential scales typically have 7). Five named levels need the spectrum block’s measured 984 px."
     },
     {
       "case": "Long names or labels",

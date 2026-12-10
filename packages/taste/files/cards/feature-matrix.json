@@ -30,7 +30,7 @@
       "id": "fm-products-as-columns",
       "rule": "Is each product a column headed by its name, with each feature named once at the left of its row?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Support Scannability: “Stick to the standard table layout: options as columns, attributes as rows, with row labels on the left and column labels above.” Observed in 4 of 4 references."
       },
       "basis": "standard"
@@ -40,7 +40,7 @@
       "rule": "Does the block hold at most eight products as columns?",
       "source": {
         "id": "REF-UKELEC",
-        "section": "Printed page 117, eight utilities as columns. The four references hold 4, 6, 5 and 8 product columns; one reference's second panel holds 10 with headers wrapped to four lines. NNCT sets 5 for a table that helps choose one product: see D-COMPARE-A-1."
+        "section": "Printed page 117, eight utilities as columns. The four references hold 4, 6, 5 and 8 product columns; one reference's second panel holds 10 with headers wrapped to four lines. UXCT sets 5 for a table that helps choose one product: see D-COMPARE-A-1."
       },
       "basis": "measured, no published source"
     },
@@ -48,7 +48,7 @@
       "id": "fm-every-cell-answered",
       "rule": "Does every cell give its product's answer, with “has”, “lacks” and “not known” told apart, with an empty cell meaning “lacks” only where the key or header says so?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent: “When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.”"
       },
       "basis": "standard"
@@ -75,7 +75,7 @@
       "id": "fm-rows-traceable",
       "rule": "Can a reader follow each feature across every product column, by a rule, a band or a clear gap between rows?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Support Scannability: “It's also important to clearly indicate rows so users can easily tell which attribute a cell refers to, especially when using symbols like checkmarks that can't stand alone.” and “Row borders, row shading, or extra spacing can help keep the rows distinct and separate.” Observed in 4 of 4 references."
       },
       "basis": "standard"
@@ -85,8 +85,8 @@
       "rule": "When the block holds more than ten features, are they grouped under named headings or a type column?",
       "when": "more than ten features",
       "source": {
-        "id": "REF-FSTC-INTL-2023",
-        "section": "Slide 18, 17 elements in three named groups. Observed in 3 of 4 references: 11 rows under one group band, 17 in three, 20 under a Type column, SOP then MTP); the fourth reference's 12 rows are ungrouped."
+        "id": "REF-TAX-CONFERENCE-2023",
+        "section": "Slide 18, 17 elements in three named groups. Observed in 3 of 4 references (11 rows under one group band, 17 in three, 20 under a Type column, SOP then MTP); the fourth reference's 12 rows are ungrouped."
       },
       "basis": "measured, no published source"
     },

@@ -44,7 +44,7 @@
       "id": "problem-solution-matching",
       "rule": "Does each solution point answer a problem point, level with it and in the same order?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best practices: be consistent, matching attributes in the same order"
       },
       "basis": "standard"

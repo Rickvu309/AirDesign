@@ -2,7 +2,7 @@
   "block": "comparison",
   "variant": "versus",
   "definition": "sha256:22d2b987e7bf1e85325fc188a02e006c3e700cf210643998694a4bb92d49fcda",
-  "checklist": "sha256:f71c9721c02f493fd63bffd40741513f246be61231a8e0577e82cc1f83157b22",
+  "checklist": "sha256:9c45658d2c45bc6e8e9e3b2df7f11962f96f5591a13d883c6c475ed9b920ebdd",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

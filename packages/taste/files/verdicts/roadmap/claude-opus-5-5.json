@@ -1,7 +1,7 @@
 {
   "block": "roadmap",
   "definition": "sha256:664cdc27c5fe36682857589f764be83c0759b987eab634e82bf2ebe1394c1250",
-  "checklist": "sha256:4ed335662095aee68a9be686d5cb1034008cdb254236ae8693f78520ff0b41d7",
+  "checklist": "sha256:39b9565f1d1f64a2e72201dddc75956b3750744409faab39b5c612ad5229d3f9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -44,7 +44,7 @@
       "id": "list-flat",
       "rule": "Is the list one level deep, or at most two levels with each level marked differently?",
       "source": {
-        "id": "NNBL",
+        "id": "UXBL",
         "section": "Avoid nesting; style each level differently if unavoidable"
       },
       "basis": "standard"
@@ -53,7 +53,7 @@
       "id": "list-similar-lengths",
       "rule": "Are the items of similar length, with no item more than twice as long as the shortest?",
       "source": {
-        "id": "NNBL",
+        "id": "UXBL",
         "section": "Keep items similar in length"
       },
       "basis": "standard"
@@ -62,7 +62,7 @@
       "id": "list-varied-starts",
       "rule": "Do the items start with different words, with leading articles dropped?",
       "source": {
-        "id": "NNBL",
+        "id": "UXBL",
         "section": "Do not start every item with the same word; drop articles"
       },
       "basis": "standard"

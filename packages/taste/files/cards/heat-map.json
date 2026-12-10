@@ -8,7 +8,7 @@
     {
       "title": "A consulting firm's published deck",
       "page": 13,
-      "what was measured": "Printed slide 12. Page [960, 540] pt fitted at 2 px/pt to 1920 x 1080. Four statements (rows) by seven countries (columns), share agreeing printed in every cell. Cells are circles 77.7 px across on a column pitch of 113.9 px and a row pitch of 141.2 px; values 32.0 px, 0.41 of the cell; row statements 26 px. Three colour steps, green below, grey near and red above the Total True-Luxury column, which stands apart uncoloured at 36 px. Columns grouped by outlook under tinted bands that carry the takeaway (China and Middle East optimistic; US, Japan and EU pessimistic)."
+      "what was measured": "Printed slide 12. Page [960, 540] pt fitted at 2 px/pt to 1920 x 1080. Four statements (rows) by seven countries (columns), share agreeing printed in every cell. Cells are circles 77.7 px across on a column pitch of 113.9 px and a row pitch of 141.2 px; values 32.0 px, 0.41 of the cell; row statements 26 px. Three colour steps, green below, grey near and red above the Total column, which stands apart uncoloured at 36 px. Columns grouped by outlook under tinted bands that carry the takeaway (China and Middle East optimistic; US, Japan and EU pessimistic)."
     },
     {
       "title": "A consulting firm's published deck",
@@ -83,7 +83,7 @@
       "rule": "If the grid shows a total row or column or a latest-value column, is it set apart from the coloured cells (left uncoloured, boxed or separated by a gap) so it does not take part in the scale?",
       "source": {
         "id": "REF-ALTAGAMMA-2023",
-        "section": "PDF p. 13, the Total True-Luxury column printed apart and uncoloured. Observed in 5 of 5 references (SDG Guide totals behind a gap, the SIEW CAGR column, the Guide to the Markets latest-value box)."
+        "section": "PDF p. 13, the Total column printed apart and uncoloured. Observed in 5 of 5 references (SDG report totals behind a gap, the SIEW CAGR column, the Guide to the Markets latest-value box)."
       },
       "basis": "references"
     },
@@ -92,7 +92,7 @@
       "rule": "When the title names some rows, columns or cells, are those set apart (outlined, banded, or the rest muted) so the eye lands on them first?",
       "when": "a title naming particular rows, columns or cells",
       "source": {
-        "id": "REF-SDG-GUIDE-2019",
+        "id": "REF-SDG-BUSINESS-2019",
         "section": "PDF p. 46, the two rows the title names keep their colours and the other eleven are faded; PDF p. 13 is the same grid with no focus. Observed in 2 of 5 references (also the Altagamma column bands); the rest carry no named subset."
       },
       "basis": "measured, no published source"
@@ -102,7 +102,7 @@
       "rule": "Does the grid hold at most about 16 rows and 20 named columns (a time axis may run longer), with larger sets split into named groups or across slides?",
       "source": {
         "id": "REF-GTM-US-2026Q4",
-        "section": "Printed page 50, 16 rows in four groups by about 79 quarters, the largest grid in the references; the SDG Guide grid is 13 rows by 17 columns."
+        "section": "Printed page 50, 16 rows in four groups by about 79 quarters, the largest grid in the references; the SDG report grid is 13 rows by 17 columns."
       },
       "basis": "measured, no published source"
     }
@@ -118,11 +118,11 @@
     },
     {
       "case": "The most items",
-      "expected": "Up to about 16 rows by 20 named columns with values printed, as in the SDG Guide (13 x 17). A time axis may run to about 80 periods as thin abutting cells with no values, as in the Guide to the Markets PMI grid. Beyond that, group the rows under named headings, split across slides, or use a calendar heat map or small multiples."
+      "expected": "Up to about 16 rows by 20 named columns with values printed, as in the SDG report (13 x 17). A time axis may run to about 80 periods as thin abutting cells with no values, as in the Guide to the Markets PMI grid. Beyond that, group the rows under named headings, split across slides, or use a calendar heat map or small multiples."
     },
     {
       "case": "Long row or column names",
-      "expected": "Wrap row names on word boundaries inside the label column, up to two lines, and let the row grow. Wrap column headers to at most three lines; when they are still too long, number the columns and name each number in a header tag or note, as the SDG Guide does. Never shrink names below the chart label size or rotate them."
+      "expected": "Wrap row names on word boundaries inside the label column, up to two lines, and let the row grow. Wrap column headers to at most three lines; when they are still too long, number the columns and name each number in a header tag or note, as the SDG report does. Never shrink names below the chart label size or rotate them."
     },
     {
       "case": "A missing value",
@@ -145,7 +145,7 @@
       "min": 0.41,
       "max": 0.48,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed range in the references that print values in the cells: Altagamma 32.0 / 77.7 = 0.41, SDG Guide 21.4 / 45.1 = 0.47 (pages 13 and 46), min rounded down and max rounded up. Thin: two decks; the SIEW and Guide to the Markets grids print no values in their cells, and cell gaps ran from 0 (Guide to the Markets) to 0.82 of the cell height (Altagamma), too wide a spread to set a range."
+      "basis": "Measured, no published source. Observed range in the references that print values in the cells: Altagamma 32.0 / 77.7 = 0.41, SDG report 21.4 / 45.1 = 0.47 (pages 13 and 46), min rounded down and max rounded up. Thin: two decks; the SIEW and Guide to the Markets grids print no values in their cells, and cell gaps ran from 0 (Guide to the Markets) to 0.82 of the cell height (Altagamma), too wide a spread to set a range."
     }
   ]
 }

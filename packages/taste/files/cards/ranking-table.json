@@ -7,7 +7,7 @@
     {
       "title": "A consulting firm's published deck",
       "page": 9,
-      "what was measured": "Printed page 7, “Ups and downs”: the top 20 clubs by 2020/21 revenue (€m), beside the previous year's top 20. Each row: the rank in a dark circle, an up, down or level arrow in a circle, the number of places moved (“(3)” for a fall, “0” for none, “n/a” and “new” for entrants), the revenue change, then the club name and revenue in a grey bar; a key at the foot names DFML position, Change on previous year, Number of positions changed and Revenue percentage movement. A4 page [595.3, 841.9] pt fitted to height at 1.2828 px/pt (763.7 × 1080). Left table x 43.6–343.9 px; circles 25.5 px, rank circles at x 43.6–69.1; name bar 160.0–343.9; rows 30.8 px apart (tops 320.7, 351.5, 382.3); names and rank numbers 10.9 px. Row pitch 2.83 em, rank size 1.00 × the name, 20 rows."
+      "what was measured": "Printed page 7, “Ups and downs”: the top 20 clubs by 2020/21 revenue (€m), beside the previous year's top 20. Each row: the rank in a dark circle, an up, down or level arrow in a circle, the number of places moved (“(3)” for a fall, “0” for none, “n/a” and “new” for entrants), the revenue change, then the club name and revenue in a grey bar; a key at the foot names the position, Change on previous year, Number of positions changed and Revenue percentage movement. A4 page [595.3, 841.9] pt fitted to height at 1.2828 px/pt (763.7 × 1080). Left table x 43.6–343.9 px; circles 25.5 px, rank circles at x 43.6–69.1; name bar 160.0–343.9; rows 30.8 px apart (tops 320.7, 351.5, 382.3); names and rank numbers 10.9 px. Row pitch 2.83 em, rank size 1.00 × the name, 20 rows."
     },
     {
       "title": "A consulting firm's published deck",
@@ -17,12 +17,12 @@
     {
       "title": "A consulting firm's published deck",
       "page": 1,
-      "what was measured": "Page 1, “Normalized index”: 40 markets in two panels of 20 (1–20, 21–40) with the columns Normalized ranking, Market, Previous ranking, Movement vs. previous (a green up triangle, an orange down triangle, a blue dot for no change) and RECAI ranking; no score is printed. Page [1218.9, 841.9] pt fitted to height at 1.2828 px/pt (1563.6 × 1080). Left panel x 46.2–555.7 px; triangles 12.1 × 10.5 px, dots 8.0 px; rows 30.9 px apart; names and ranks 14.1 px. Row pitch 2.19 em, rank size 1.00, 20 rows per panel."
+      "what was measured": "Page 1, “Normalized index”: 40 markets in two panels of 20 (1–20, 21–40) with the columns Normalized ranking, Market, Previous ranking, Movement vs. previous (a green up triangle, an orange down triangle, a blue dot for no change) and index ranking; no score is printed. Page [1218.9, 841.9] pt fitted to height at 1.2828 px/pt (1563.6 × 1080). Left panel x 46.2–555.7 px; triangles 12.1 × 10.5 px, dots 8.0 px; rows 30.9 px apart; names and ranks 14.1 px. Row pitch 2.19 em, rank size 1.00, 20 rows per panel."
     },
     {
       "title": "A consulting firm's published deck",
       "page": 2,
-      "what was measured": "Page 2, “RECAI 59 scores”: the top 20 of 40 markets with Rank, Previous rank, Movement on previous index (triangles and a dot), Market and Score, then nine technology scores under one band; measured the first five columns. Page [1190.6, 841.9] pt fitted to height at 1.2828 px/pt. Rank text from x 96.9, previous rank 173.3, market 385.5, score 556.0; rows 32.4 px apart (296 to 620 over ten rows); names and ranks 12.8 px. Row pitch 2.53 em, rank size 1.00, 20 rows."
+      "what was measured": "Page 2, the previous edition's scores: the top 20 of 40 markets with Rank, Previous rank, Movement on previous index (triangles and a dot), Market and Score, then nine technology scores under one band; measured the first five columns. Page [1190.6, 841.9] pt fitted to height at 1.2828 px/pt. Rank text from x 96.9, previous rank 173.3, market 385.5, score 556.0; rows 32.4 px apart (296 to 620 over ten rows); names and ranks 12.8 px. Row pitch 2.53 em, rank size 1.00, 20 rows."
     },
     {
       "title": "Brand Finance, Global 500 2024 (preview report)",
@@ -45,7 +45,7 @@
       "id": "rt-rank-number",
       "rule": "Does every row open with its rank number, in a column or marker of its own?",
       "source": {
-        "id": "REF-DFML-2022",
+        "id": "REF-CLUB-REVENUE-2022",
         "section": "Printed page 7, a rank circle at the start of every row. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -81,7 +81,7 @@
       "id": "rt-no-change-marked",
       "rule": "Is “no change” shown with a mark of its own, a level arrow, an equals sign, a dot or a 0, rather than an empty cell?",
       "source": {
-        "id": "REF-RECAI-63-NORMALIZED",
+        "id": "REF-RENEWABLES-RANKING-2024",
         "section": "Page 1, a blue dot for markets that held their rank. Observed in 5 of 5 references (a level arrow and 0, a dot, an equals sign)."
       },
       "basis": "references"
@@ -90,7 +90,7 @@
       "id": "rt-new-entry",
       "rule": "Is an item that was not in the previous edition marked “new” instead of being given a change?",
       "source": {
-        "id": "REF-DFML-2018",
+        "id": "REF-CLUB-REVENUE-2018",
         "section": "Printed page 7, “n/a” and “new” for Southampton, Napoli and Everton. Observed in the 2 references that hold entrants (both editions of one ranking); the other three show none."
       },
       "basis": "measured, no published source"

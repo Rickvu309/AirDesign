@@ -26,7 +26,7 @@
       "id": "pr-few",
       "rule": "Are there nine principles or fewer, three to five by default?",
       "source": {
-        "id": "NNDP",
+        "id": "UXDP",
         "section": "You shouldn't have too many: having 10 or more leads to many being forgotten"
       },
       "basis": "standard"
@@ -35,7 +35,7 @@
       "id": "pr-one-idea",
       "rule": "Does each principle hold one idea, not two joined by ‘and’?",
       "source": {
-        "id": "NNDP",
+        "id": "UXDP",
         "section": "Not conflict: each principle should be dedicated to one value only"
       },
       "basis": "standard"
@@ -44,7 +44,7 @@
       "id": "pr-name-short",
       "rule": "Is each principle's name short, about six words or fewer, and set apart from its explanation by weight, case or colour?",
       "source": {
-        "id": "NNDP",
+        "id": "UXDP",
         "section": "Be concise: keep it short and to the point, so it is easily understood, referenced and remembered"
       },
       "basis": "standard"
@@ -53,7 +53,7 @@
       "id": "pr-why",
       "rule": "Does each explanation say what the principle means in practice or why it matters?",
       "source": {
-        "id": "NNDP",
+        "id": "UXDP",
         "section": "Inspire empathy: a design principle should mention why that value is important"
       },
       "basis": "standard"
@@ -62,7 +62,7 @@
       "id": "pr-take-a-stand",
       "rule": "Does each principle choose a side someone could argue against, rather than a truism such as ‘Be excellent’?",
       "source": {
-        "id": "NNDP",
+        "id": "UXDP",
         "section": "Take a stand on which value is important; ambiguous principles could be interpreted differently"
       },
       "basis": "standard"
@@ -84,7 +84,7 @@
     },
     {
       "case": "Two principles and nine",
-      "expected": "Three to five is the default. Two read better as text columns; past nine the block is refused (NNDP): merge principles or split by area."
+      "expected": "Three to five is the default. Two read better as text columns; past nine the block is refused (UXDP): merge principles or split by area."
     },
     {
       "case": "A long name",
@@ -100,7 +100,7 @@
     },
     {
       "case": "Numbering",
-      "expected": "Number the principles by default so the audience can cite one (NNDP: ‘principle #3’); unnumbered is allowed, as all three references leave them unnumbered."
+      "expected": "Number the principles by default so the audience can cite one (UXDP: ‘principle #3’); unnumbered is allowed, as all three references leave them unnumbered."
     }
   ],
   "measures": [

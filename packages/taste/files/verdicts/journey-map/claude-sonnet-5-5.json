@@ -1,7 +1,7 @@
 {
   "block": "journey-map",
   "definition": "sha256:8853052ffd391a2a6e576cb6c5a0b48606f9effc0e1b7b9b9c0d36577c1eded9",
-  "checklist": "sha256:ee8f451712c361c4578f8e0490b7ace307644a09fbe7f52a384b19f017d790be",
+  "checklist": "sha256:69f5a9eb7515ab6005253ed2adc8b6b5e9b3ef1694899a639a14fd90433069ae",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

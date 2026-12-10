@@ -43,7 +43,7 @@
       "id": "tiers-at-most-five",
       "rule": "Does the block put at most five tiers side by side?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Use Comparison Tables for Up to 5 Items: \"If you can't keep a static table down to at most 5 comparable options, reconsider if it should be a static comparison table at all.\" Static Comparison Tables: \"Static comparison tables usually work well for membership levels or pricing packages.\" The references carry three or four."
       },
       "basis": "standard"
@@ -61,7 +61,7 @@
       "id": "tiers-same-price-unit",
       "rule": "Does every price carry the same unit and billing period, such as per user per month, so the prices compare directly?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent: \"When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.\" All four references print one unit under every price ('per user / month', '/line for 4 lines')."
       },
       "basis": "standard"

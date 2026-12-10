@@ -6,7 +6,7 @@
   "references": [
     {
       "title": "A UX research firm's article",
-      "what was measured": "NN/g, Rosa Cho / Company Investigator. Measure full profile including portrait, quote and role, goals, frustrations and tasks. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=0–1920, y=103–977 px."
+      "what was measured": "Rosa Cho / Company Investigator persona. Measure full profile including portrait, quote and role, goals, frustrations and tasks. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=0–1920, y=103–977 px."
     },
     {
       "title": "NetZeroCities, Design of Non-Mission City Portal UX and Customer Journey",
@@ -117,7 +117,7 @@
       "min": 15,
       "max": 23,
       "unit": "%",
-      "basis": "Measured, no published range. NN/g Rosa Cho figure: portrait about 137 px wide in the 720 px exhibit (19%). Four percentage points on either side allow the portrait and role line to share the introduction."
+      "basis": "Measured, no published range. Rosa Cho figure: portrait about 137 px wide in the 720 px exhibit (19%). Four percentage points on either side allow the portrait and role line to share the introduction."
     }
   ]
 }

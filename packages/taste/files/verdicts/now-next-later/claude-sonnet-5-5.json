@@ -1,7 +1,7 @@
 {
   "block": "now-next-later",
   "definition": "sha256:7b2a294648d0ba0a2a1f553b4352671c903a3b0c344c43bdd00176f65283a2ea",
-  "checklist": "sha256:82f606582092f11a3706cdf3c512c8ee1c489e0f1681089cfeccdffa2b3d161f",
+  "checklist": "sha256:1ba4b6c89a4fa851c663dc76e3ae69edc9c58b8742d28a9c0adfea7589676a7a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

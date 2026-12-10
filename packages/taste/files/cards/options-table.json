@@ -26,7 +26,7 @@
       "id": "options-grid",
       "rule": "Is each option a column, with the criterion named once at the left of the row that compares it?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Support Scannability"
       },
       "basis": "standard"
@@ -35,7 +35,7 @@
       "id": "options-shortlist",
       "rule": "Does the table put at most five options side by side?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Use Comparison Tables for Up to 5 Items"
       },
       "basis": "standard"
@@ -53,7 +53,7 @@
       "id": "options-distinct-rows",
       "rule": "Can a reader trace a criterion across every option by following an unbroken row boundary or a clear band of spacing?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Support Scannability"
       },
       "basis": "standard"
@@ -62,7 +62,7 @@
       "id": "options-complete-comparison",
       "rule": "Can a reader tell the result or its availability for every option on every criterion, including gaps in the evidence?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent"
       },
       "basis": "standard"
