@@ -83,6 +83,7 @@ export function faultsOf(scenario, result, S, pairing) {
       faults.push(`the opacity set with its mark was lost (opacity ${String(S.doom.propOf(faded, "opacity"))})`)
     if (
       each.released === "fills" &&
+      result.released === true &&
       (S.doom.propOf(layer, "hand")?.fills === true || S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
     )
       faults.push(`the released recolour still holds (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
@@ -119,7 +120,14 @@ export async function play(trees, scenario, pairing, layers) {
     log.push(`roll to ${pairing.to} with a's typing waiting`)
   }
   await settle(world)
-  return { log, end: await outcome(world), S: world.S, recoloured: world.recoloured, faded: world.faded }
+  return {
+    log,
+    end: await outcome(world),
+    S: world.S,
+    recoloured: world.recoloured,
+    faded: world.faded,
+    released: world.released,
+  }
 }
 
 export async function runPairings(trees, chosen, only) {
