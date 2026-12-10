@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { expectAccepts, expectRejects } from "../harness.js"
 
 const rule = { "airdesign/no-hidden-input": "error" }
@@ -141,3 +142,50 @@ expectAccepts(
   `import os from "node:os"\nexport const root = () => os.tmpdir()\n`,
   rule,
 )
+const kept = (file, count) => ({ "airdesign/no-hidden-input": ["error", { kept: { [file]: count } }] })
+expectAccepts(
+  "a file under its kept count stays while the apps are fixed",
+  "apps/web/src/present/use-present.ts",
+  `export const at = () => Date.now()\n`,
+  kept("apps/web/src/present/use-present.ts", 1),
+)
+expectRejects(
+  "a file past its kept count fails on each read",
+  "apps/web/src/present/use-present.ts",
+  `export const at = () => Date.now()\nexport const pick = () => Math.random()\n`,
+  kept("apps/web/src/present/use-present.ts", 1),
+  random,
+)
+expectRejects(
+  "a kept count above the reads must come down",
+  "apps/web/src/present/use-present.ts",
+  `export const at = () => Date.now()\n`,
+  kept("apps/web/src/present/use-present.ts", 2),
+  'apps/web/src/present/use-present.ts reads the clock, randomness or the temp folder 1 times now. Lower its count under no-hidden-input "kept" in tooling/oxlint-plugin-airdesign/oxlintrc.json to 1.',
+)
+expectRejects(
+  "doom-storage.ts ordered queued edits on the device by Date.now, so a replay stored other keys; the synced core keeps no count",
+  "packages/live/src/doom-storage.ts",
+  `let latest = 0\nexport const keyFor = (once) => \`\${String((latest = Math.max(Date.now(), latest + 1)))}\${once}\`\n`,
+  kept("packages/live/src/doom-storage.ts", 1),
+  clock,
+)
+expectRejects(
+  "a temp folder in packages/doom fails with no count to hide it",
+  "packages/doom/src/scratch.ts",
+  `import os from "node:os"\nexport const folder = () => os.tmpdir()\n`,
+  kept("packages/doom/src/scratch.ts", 1),
+  folder,
+)
+
+const ceiling = 37
+const counts = JSON.parse(readFileSync(new URL("../oxlintrc.json", import.meta.url), "utf8")).rules[
+  "airdesign/no-hidden-input"
+][1].kept
+const total = Object.values(counts).reduce((sum, count) => sum + count, 0)
+if (total > ceiling || Object.keys(counts).some((file) => /^packages\/(doom|live)\//.test(file))) {
+  console.error(
+    `no-hidden-input keeps ${String(total)} reads in oxlintrc.json, over its ceiling of ${String(ceiling)}, or keeps one in packages/doom or packages/live. Take the clock, randomness or folder as an option instead of raising a count.`,
+  )
+  process.exitCode = 1
+}

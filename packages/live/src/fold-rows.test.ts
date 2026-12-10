@@ -226,3 +226,27 @@ describe("a landed edit whose once starts with the last code unit", () => {
     expect((await deviceStorage("edge").read())!.fold!.onces.get("\uffffz")).toBe(fold.rev)
   })
 })
+
+describe("a queued edit's place on the device", () => {
+  beforeEach(installIndexedDb)
+  afterEach(deleteDatabase)
+
+  it("comes from the clock the deck is given, so a replay with one clock stores the same keys", async () => {
+    const grown = boardOf(1)
+    const { queued } = renames(grown.doom, grown.ids["0.0"]!, "Kept offline")
+    const keys = async (deck: string) => {
+      await deviceStorage(deck, () => 1_000).write({ queue: [queued] })
+      return (await readRange(doomQueuePrefix(deck))).map(({ key }) => key.slice(doomQueuePrefix(deck).length))
+    }
+    expect(await keys("clocked")).toEqual([`${(1_000).toString(36).padStart(11, "0")}\u0004${queued.edit.once}`])
+    await deviceStorage("clocked-open").write({ fold: grown.doom, queue: [], role: "owner" })
+    const opened = await openDoomDeck(offline, "clocked-open", { client: "a", now: () => 2_000 })
+    if (!opened.ok) throw new Error("the device copy opens offline")
+    const pushed = opened.deck.push([{ node: grown.ids["0.0"]!, prop: "name", value: "Typed offline" }])
+    if ("saved" in pushed) await pushed.saved.catch(() => undefined)
+    const [kept] = await readRange(doomQueuePrefix("clocked-open"))
+    expect(kept!.key.slice(doomQueuePrefix("clocked-open").length, -1 - opened.deck.pending()[0]!.once.length)).toBe(
+      (2_000).toString(36).padStart(11, "0"),
+    )
+  })
+})

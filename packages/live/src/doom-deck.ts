@@ -535,6 +535,7 @@ export function connected(
     apply,
     tell,
     pause: options.pause,
+    now: clock,
     role: () => role,
     send: () => {
       if (queue.length > 0 && !link.halted()) void sync()
