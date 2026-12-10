@@ -5,7 +5,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 export const quoteRules = counts({ mostWords: 43 })
 
-const severalQuotes = /[”"»]\s*\S{0,2}\s+[“"«]/u
+const severalQuotes = /[”"»](?:\s*\S{1,2})?\s+[“"«]/u
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `customer-quote: ${note}`)
 }

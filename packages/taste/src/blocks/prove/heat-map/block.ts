@@ -35,7 +35,7 @@ const looks = {
 type Look = (typeof looks)[keyof typeof looks]
 const unitWords = /^(?:%|pts?|pp|count|number|people|hours?|days?|minutes?|miles?|km|kg|tonnes?|[$£€¥][kmb]?n?)$/iu
 const unitOf = (name: string) => {
-  const said = /\(([^()]+)\)\s*$/u.exec(name)?.[1]?.trim() ?? /,\s*([^,]+)$/u.exec(name)?.[1]?.trim()
+  const said = /\(([^()]+)\)\s*$/u.exec(name)?.[1]?.trim() ?? /,([^,]+)$/u.exec(name)?.[1]?.trim()
   return said !== undefined && unitWords.test(said) ? said : undefined
 }
 

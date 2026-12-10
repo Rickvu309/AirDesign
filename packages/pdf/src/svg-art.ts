@@ -77,7 +77,7 @@ const fraction = (value: unknown, fallback: number): number => {
 
 export function parseTransform(value: unknown): Matrix {
   let matrix = identity
-  for (const [, name, args] of (text(value) ?? "").matchAll(/(\w+)\s*\(([^)]*)\)/g)) {
+  for (const [, name, args] of (text(value) ?? "").matchAll(/(?<!\w)(\w+)\s*\(([^)]*)\)/g)) {
     const v = (args ?? "")
       .split(/[\s,]+/)
       .filter((part) => part !== "")
@@ -128,7 +128,7 @@ type Ink =
 export function parseColor(raw: string | undefined, current: string | undefined): Ink {
   const value = (raw ?? "").trim()
   if (value === "" || value === "none" || value === "transparent") return { kind: "none" }
-  const url = /^url\(\s*['"]?#([^'")]+)['"]?\s*\)/.exec(value)
+  const url = /^url\(\s*['"]?#([^'")]+)(?:['"]\s*)?\)/.exec(value)
   if (url !== null) return { kind: "url", id: url[1]! }
   if (value === "currentColor")
     return current === undefined || current === "currentColor"
@@ -263,7 +263,7 @@ export function mapOps(ops: string, [a, b, c, d, e, f]: Matrix): string {
   return out.join(" ")
 }
 
-const urlOf = (value: unknown) => /^url\(\s*['"]?#([^'")]+)['"]?\s*\)/.exec(text(value) ?? "")?.[1]
+const urlOf = (value: unknown) => /^url\(\s*['"]?#([^'")]+)(?:['"]\s*)?\)/.exec(text(value) ?? "")?.[1]
 
 type Stop = { readonly at: number; readonly hex: doom.Hex; readonly alpha: number }
 

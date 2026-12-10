@@ -15,6 +15,14 @@ packageExtensions:
   "@astrojs/astro2tsx":
     dependencies:
       "@emnapi/runtime": "1.11.3"
+  "eslint-plugin-regexp":
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+  "@eslint-community/eslint-utils":
+    peerDependenciesMeta:
+      eslint:
+        optional: true
 
 minimumReleaseAgeExclude:
   - "ts-packwerk"

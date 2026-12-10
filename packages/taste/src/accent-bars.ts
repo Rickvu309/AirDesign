@@ -117,7 +117,7 @@ const overlaps = (from: number, size: number, start: number, length: number) =>
   Math.min(from + size, start + length) - Math.max(from, start) > 0
 
 const opensQuote = (words: string) => /^\s*["“”„«»‘’'‚「『]/u.test(words)
-const figure = (words: string) => /^\s*[-+−]?[$€£¥]?\d[\d.,\s]*[%xX]?\s*[a-zA-Z]{0,3}\s*$/u.test(words)
+const figure = (words: string) => /^\s*[-+−]?[$€£¥]?\d[\d.,\s]*(?:[%xX]\s*)?(?:[a-zA-Z]{1,3}\s*)?$/u.test(words)
 
 type Look = { readonly accents: ReadonlySet<string>; readonly heading: number; readonly slide: Rect }
 

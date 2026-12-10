@@ -12,7 +12,7 @@ type Piece = { readonly text: string; readonly look: Look }
 type Flag = "bold" | "italic"
 
 const plain: Look = { bold: false, italic: false, underline: false, strike: false }
-const listLine = /^( *)([-*+]|\d+\.) +(.*)$/
+const listLine = /^( *)([-*+]|\d+\.) +(?! )(.*)$/
 const escapable = /[!-/:-@[-`{-~ ]/
 const maxLevel = 8
 

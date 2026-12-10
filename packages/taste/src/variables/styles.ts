@@ -131,7 +131,7 @@ export type StyleText = {
   readonly parameters: readonly { readonly name: string; readonly description: string }[]
 }
 
-const parameterPattern = /^- `([^`]+)`:\s*(.+)$/
+const parameterPattern = /^- `([^`]+)`:\s*(\S.*|.)$/
 
 function summaryOf(markdown: string): string {
   for (const line of markdown.split(/\r?\n/)) {

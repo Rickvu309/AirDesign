@@ -227,7 +227,7 @@ const marks: Readonly<Record<string, (typeof states)[number]>> = {
   "!": "caution",
   "=": "neutral",
 }
-const marked = /^([-+−!=])(?:\s+(.*))?$/u
+const marked = /^([-+−!=])(?:\s+(?!\s)(.*))?$/u
 const notAssessed = "Not assessed"
 const gutter = "{space.200}"
 
