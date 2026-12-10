@@ -15,6 +15,7 @@ export const designCopy = {
   figure: "Figure",
   appearance: "Appearance",
   opacity: "Opacity",
+  opacityDetaches: "Changing opacity detaches the block from its data.",
   figureAngle: "Angle",
   figureApart: "Apart",
   figureRefused: "The figure can't be drawn in this pose. Try another angle or apart.",

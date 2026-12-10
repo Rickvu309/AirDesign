@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { panelOfMany, type PanelControl, type PanelModel } from "@/design/panel"
 import { propOf } from "@airdesign/doom"
+import { designCopy } from "@/copy/design-copy"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 import { changeWrites, type ChangeContext } from "./design-panel/index"
 import { nodeModel } from "./design-panel/index"
@@ -11,6 +12,12 @@ const built = grow([
   { type: "shape", name: "faded", props: { box: spot(100, 100, 200, 100), fills: solid, opacity: 0.46 } },
   { type: "shape", name: "plain", props: { box: spot(400, 100, 200, 100), fills: solid } },
   { type: "frame", name: "empty", props: { box: spot(700, 100, 200, 100) }, children: [] },
+  {
+    type: "frame",
+    name: "chart",
+    props: { box: spot(100, 400, 400, 200), origin: { block: "column", props: {} } },
+    children: [{ type: "shape", name: "bar", props: { box: spot(100, 400, 40, 200), fills: solid, opacity: 0.46 } }],
+  },
 ])
 const { ids, view, geometry } = built
 const id = (name: string) => ids[name]!
@@ -43,6 +50,14 @@ describe("a layer's opacity", () => {
   it("shows mixed for a selection whose opacities differ", () => {
     const many = panelOfMany([modelOf("faded"), modelOf("plain")])
     expect(opacity(many)).toMatchObject({ mixed: true, value: undefined })
+  })
+
+  it("says before the change that setting it on a block or a layer inside one detaches the block", () => {
+    const note = (model: PanelModel) => model.sections.find((section) => section.trait === "appearance")?.note
+    expect(note(modelOf("bar"))).toBe(designCopy.opacityDetaches)
+    expect(note(modelOf("chart"))).toBe(designCopy.opacityDetaches)
+    expect(note(modelOf("plain"))).toBeUndefined()
+    expect(note(panelOfMany([modelOf("plain"), modelOf("bar")]))).toBe(designCopy.opacityDetaches)
   })
 
   it("writes what the person sets, on every selected layer", () => {
