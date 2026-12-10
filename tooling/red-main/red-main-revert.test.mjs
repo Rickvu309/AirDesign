@@ -22,6 +22,8 @@ import {
   same,
   short,
   upTo,
+  revertRuns,
+  revertRunsPattern,
 } from "./red-main-replay.mjs"
 import { redMainBot, revertBranch } from "./red-main-revert.mjs"
 import { revertPull } from "./red-main-revert-report.mjs"
@@ -328,10 +330,7 @@ same(
 const forkHead = "e".repeat(40)
 const redPush = upTo(real, "9089b2f").at(-1)
 const named = recorder([
-  [
-    /^gh run list .*--branch red-main\/revert-/,
-    () => ok(JSON.stringify([{ databaseId: 9, headSha: forkHead, status: "completed", conclusion: "success" }])),
-  ],
+  [revertRunsPattern, () => revertRuns([{ id: 9, head: forkHead, conclusion: "success" }])],
   [
     /^owner api repos\/\S+\/pulls\?head=/,
     () =>

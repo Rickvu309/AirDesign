@@ -21,6 +21,10 @@ const unrelatedCommit = [
   "",
 ].join("\n")
 
+const ourRepository = 1442933337
+const number = 970
+const mainAt = { "2026-11-20T03:31:16Z": tested }
+
 const replay = ({
   main = shortcuts,
   moved = shortcutsCommit,
@@ -31,6 +35,10 @@ const replay = ({
       branch: "t3/canvas-duplicate-layers-figma",
       head,
       createdAt: "2026-11-20T03:31:16Z",
+      conclusion: "success",
+      repository: ourRepository,
+      headRepository: ourRepository,
+      pulls: [{ number, base: ourRepository }],
     },
   ],
   conflicts = "",
@@ -58,7 +66,8 @@ const replay = ({
   const gh = (command) => {
     log.push(`gh ${command.join(" ")}`)
     if (command[1].includes("/actions/workflows/ci.yml/runs?head_sha=")) return ok(JSON.stringify(runs))
-    if (command[1].includes("/commits?sha=main&until=")) return ok(`${tested}\n`)
+    const until = /\/commits\?sha=main&until=([^&]+)/.exec(command[1])?.[1]
+    if (until !== undefined) return ok(`${mainAt[decodeURIComponent(until)] ?? main}\n`)
     throw new Error(`unexpected gh ${command.join(" ")}`)
   }
   const run = () =>
@@ -67,6 +76,7 @@ const replay = ({
       gh,
       repository: "Rickvu309/AirDesign",
       head,
+      number,
       gate: async (asked) => {
         gated.push(asked)
         clock += 64300
@@ -237,3 +247,48 @@ same(
 )
 same("a pull request with no drawn file does not ask for the drawings", elsewhere.gated[0].drawings, false)
 same("nor does one whose main gained nothing drawn", quiet.gated[0].drawings, false)
+
+const ownRun = {
+  id: 44668286213,
+  event: "pull_request",
+  branch: "t3/canvas-duplicate-layers-figma",
+  head,
+  createdAt: "2026-11-20T03:31:16Z",
+  conclusion: "success",
+  repository: ourRepository,
+  headRepository: ourRepository,
+  pulls: [{ number, base: ourRepository }],
+}
+const after = { createdAt: "2026-11-21T09:00:00Z" }
+const planted = [
+  [
+    "a fork's run awaiting approval",
+    { ...ownRun, ...after, id: 1, conclusion: "action_required", headRepository: 99, pulls: [] },
+  ],
+  ["a fork's passing run", { ...ownRun, ...after, id: 2, headRepository: 99, pulls: [] }],
+  [
+    "a fork's run that names a pull request of the fork",
+    { ...ownRun, ...after, id: 3, headRepository: 99, pulls: [{ number, base: 99 }] },
+  ],
+  [
+    "a run of another pull request on this head",
+    { ...ownRun, ...after, id: 4, pulls: [{ number: 971, base: ourRepository }] },
+  ],
+  ["a failed run of this pull request", { ...ownRun, ...after, id: 5, conclusion: "failure" }],
+]
+for (const [what, run] of planted) {
+  const fooled = replay({ runs: [run, ownRun] })
+  const checked = await fooled.run()
+  same(
+    `${what}, newer than main's newest commit, does not stand in for this pull request's ci: the recheck still runs`,
+    [fooled.gated.length, checked.lines[0]?.includes("ci run 44668286213")],
+    [1, true],
+  )
+}
+const forkOnly = replay({ runs: [{ ...ownRun, ...after, id: 2, headRepository: 99, pulls: [] }] })
+await forkOnly.run()
+same(
+  "with only a fork's run on the head, the merge base stands in and the recheck runs",
+  [forkOnly.log.some((line) => line.startsWith("git merge-base")), forkOnly.gated.length],
+  [true, 1],
+)

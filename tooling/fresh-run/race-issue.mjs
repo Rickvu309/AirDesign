@@ -66,22 +66,27 @@ const raceComment = ({ test, excerpt, commit, seen }) =>
 
 const said = (answer) => (answer.stderr || answer.stdout).trim()
 
+export const workflowBot = "github-actions[bot]"
+const writers = new Set(["OWNER", "MEMBER", "COLLABORATOR"])
+const ours = (issue) => !issue.pull && (issue.author === workflowBot || writers.has(issue.association))
+
+export const openIssuesArgs = (repository) => [
+  "api",
+  "--paginate",
+  `repos/${repository}/issues?state=open&per_page=100`,
+  "--jq",
+  ".[] | {number, title, url: .html_url, author: .user.login, association: .author_association, pull: (.pull_request != null)}",
+]
+
 export const openIssues = ({ gh, repository }) => {
-  const listed = gh([
-    "issue",
-    "list",
-    "--repo",
-    repository,
-    "--state",
-    "open",
-    "--limit",
-    "1000",
-    "--json",
-    "number,title,url",
-  ])
+  const listed = gh(openIssuesArgs(repository))
   if (listed.status !== 0) return { why: `the open issues could not be read: ${said(listed)}` }
   try {
-    return { open: JSON.parse(listed.stdout) }
+    const issues = listed.stdout
+      .split("\n")
+      .filter((line) => line.trim() !== "")
+      .map((line) => JSON.parse(line))
+    return { open: issues.filter(ours) }
   } catch {
     return { why: "the open issues could not be read: gh answered no JSON" }
   }

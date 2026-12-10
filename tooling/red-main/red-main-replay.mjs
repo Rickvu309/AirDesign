@@ -3,6 +3,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { failureLines } from "../land-follow/land-report.mjs"
 import { decide } from "./red-main-verdict.mjs"
+import { openIssuesPattern } from "../fresh-run/open-issues-fake.mjs"
 
 export const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -88,15 +89,28 @@ const asRuns = (runs) =>
   JSON.stringify(
     runs.map((run) => ({ databaseId: run.id, headSha: run.sha, status: run.status, conclusion: run.conclusion })),
   )
+export const ourRepositoryId = 1442933337
+export const revertRunsPattern = /^gh api repos\/\S+\/actions\/workflows\/ci\.yml\/runs\?branch=red-main%2Frevert-/
+export const revertRuns = (runs) =>
+  ok(
+    JSON.stringify(
+      runs.map((run) => ({
+        repository: ourRepositoryId,
+        headRepository: ourRepositoryId,
+        status: "completed",
+        ...run,
+      })),
+    ),
+  )
 export const revertCi = (conclusion) => [
-  /^gh run list .*--branch red-main\/revert-/,
-  () => ok(JSON.stringify([{ databaseId: 9, headSha: "f".repeat(40), status: "completed", conclusion }])),
+  revertRunsPattern,
+  () => revertRuns([{ id: 9, head: "f".repeat(40), conclusion }]),
 ]
 export const mainWith = (window, runs) => [
   [/^git rev-list --first-parent/, () => ok([...window.commits].reverse().join("\n"))],
   [/^gh run list/, () => ok(asRuns(runs))],
   [/^git diff --name-only/, (args) => ok(filesBetween(window.commits)(args.at(-2), args.at(-1)).join("\n"))],
-  [/^gh issue list/, () => ok("[]")],
+  [openIssuesPattern, () => ok("")],
   [/^gh api graphql/, () => ok(JSON.stringify({ data: { search: { nodes: [] } } }))],
   [
     /^gh api repos\/Rickvu309\/AirDesign\/commits\/\w+\/pulls/,
