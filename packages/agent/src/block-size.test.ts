@@ -99,9 +99,10 @@ describe("a block without a box", () => {
   beforeAll(async () => {
     created = await by.made()
   })
-  const titled = (slide: string) => `
+  const claims: Readonly<Record<string, string>> = { "headline-number": "Lenders gave 90% of buyout loans" }
+  const titled = (slide: string, block = "") => `
     const v = variables({})
-    const title = insert({ kind: "text", parent: "${slide}", text: "A title", textStyle: "title" })
+    const title = insert({ kind: "text", parent: "${slide}", text: "${claims[block] ?? "A title"}", textStyle: "title" })
     const body = { x: v["layout.margin.side"], w: v["layout.region.body.w"], bottom: v["layout.region.body.y"] + v["layout.region.body.h"] }
     const under = get({ target: title }).box
     body.y = under.y + under.h
@@ -113,7 +114,7 @@ describe("a block without a box", () => {
       const { deck, slides } = created
       const answer = await by.execute(
         `
-      ${titled(slides[0]!)}
+      ${titled(slides[0]!, block)}
       const sized = insert({ kind: "block", block: "${block}", parent: "${slides[0]}", box: { x: body.x, y: body.y } })
       const { w, h } = get({ target: sized }).box
       remove({ target: sized })
