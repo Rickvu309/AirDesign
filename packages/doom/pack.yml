@@ -250,7 +250,6 @@ door:
         Pressed,
         Refit,
         Replaced,
-        Redoing,
         RunEdit,
         RunTurn,
         TreeNode,

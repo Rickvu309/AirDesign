@@ -7,7 +7,6 @@ export const agentRunsCopy = {
   undoing: "Undoing",
   redoing: "Redoing",
   undoRefused: "Unable to undo. Something it changed was changed again after its edit.",
-  nothingLeft: "Unable to undo. Everything it changed was changed or deleted since.",
   undoFailed: "Unable to undo. Check your connection and try again.",
   redoFailed: "Unable to redo. Check your connection and try again.",
   redoTooOld: (days: number) => `Unable to redo. Redo reaches back ${String(days)} days, and this undo is older.`,
