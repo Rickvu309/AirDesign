@@ -42,6 +42,7 @@ describe("the taste entry", () => {
       "placementRules",
       "problemRules",
       "propsAt",
+      "quote",
       "readableAccent",
       "rebuildOf",
       "refitBlocks",
@@ -63,6 +64,7 @@ describe("the taste entry", () => {
       "tokenLayerOf",
       "tokensOf",
       "variablesOf",
+      "verbatim",
       "weakOf",
     ])
     const named: readonly [

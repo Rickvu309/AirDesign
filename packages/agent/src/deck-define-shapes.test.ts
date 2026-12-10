@@ -144,7 +144,7 @@ define({ name: "twin-card", target: card, slots: { a, b } })`,
   )
   expect(twins.ok).toBe(false)
   expect(twins.fields.note).toMatch(
-    /Card holds two layers named Text, \S+ and \S+\. Rename one with update\(\{ target: "\S+", name \}\), or mark them as rows\./,
+    /"Card" holds two layers named "Text", \S+ and \S+\. Rename one with update\(\{ target: "\S+", name \}\), or mark them as rows\./,
   )
 })
 
@@ -157,7 +157,7 @@ it("refuses to save a text layer as a block, and says to put it in a frame", asy
   )
   expect(answer.ok).toBe(false)
   expect(answer.fields.note).toContain(
-    "A saved block's root is a frame, and Words is not. Put it in a frame and save the frame.",
+    'A saved block\'s root is a frame, and "Words" is not. Put it in a frame and save the frame.',
   )
   expect(doom.propOf(doom.deckNode(by.decks.get(deck)!), "definitions")).toBeUndefined()
 })
