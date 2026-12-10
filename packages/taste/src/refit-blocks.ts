@@ -81,7 +81,7 @@ export function leastFit(
   fold: doom.Doom,
   id: doom.NodeId,
   sides: { readonly w: boolean; readonly h: boolean },
-): ((asked: Size, draws?: Draws) => Size & { readonly settled: boolean }) | undefined {
+): ((asked: Size, draws?: Draws, ratio?: boolean) => Size & { readonly settled: boolean }) | undefined {
   const sizing: doom.Props["sizing"] = doom.propOf(fold.nodes.get(id), "sizing") ?? { w: "fixed", h: "fixed" }
   const held: doom.Props["sizing"] = { ...sizing, w: sides.w ? "fixed" : sizing.w, h: sides.h ? "fixed" : sizing.h }
   const test = fitTest(fold, id, held)
@@ -90,7 +90,7 @@ export function leastFit(
   const fitting: Size[] = []
   const failing: Size[] = []
   let roomy: boolean | undefined
-  return (asked, draws = { left: Infinity }) => {
+  return (asked, draws = { left: Infinity }, ratio = false) => {
     let settled = true
     const fits = (w: number, h: number): boolean | undefined => {
       if (fitting.some((each) => w >= each.w && h >= each.h)) return true
@@ -107,7 +107,7 @@ export function leastFit(
     const least = (asked: number, at: (v: number) => boolean | undefined, most: number) => {
       if (asked >= most) return asked
       let [low, high] = [0, most]
-      while (high - low > 1 && high > asked) {
+      while (Math.floor((low + high) / 2) > low && high > asked) {
         const mid = Math.floor((low + high) / 2)
         const fit = at(mid)
         if (fit === undefined) return high
@@ -120,6 +120,11 @@ export function leastFit(
     if (roomy === false) return { ...asked, settled }
     const start = { w: sides.w ? Math.max(asked.w, was.w) : asked.w, h: sides.h ? Math.max(asked.h, was.h) : asked.h }
     if (roomy === undefined) return { ...start, settled: false }
+    if (ratio && asked.w > 0) {
+      const along = (w: number) => Math.round((w * asked.h) / asked.w)
+      const w = least(asked.w, (at) => fits(at, along(at)), was.w)
+      return { w, h: w === asked.w ? asked.h : along(w), settled }
+    }
     const tall = Math.max(was.h, asked.h)
     const w = sides.w ? least(asked.w, (at) => fits(at, tall), was.w) : asked.w
     const h = sides.h ? least(asked.h, (at) => fits(w, at), Math.max(was.h, asked.h)) : asked.h

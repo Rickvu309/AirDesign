@@ -418,6 +418,7 @@ export function useCanvasPointer(args: PointerArgs) {
       if (!a.client.push(done.writes).ok && done.copies !== null) a.onSelection(gesture.selected)
       return
     }
+    if (done.landing !== undefined && done.settling === true) return
     a.client.push(done.landing ?? done.writes)
   }
 
