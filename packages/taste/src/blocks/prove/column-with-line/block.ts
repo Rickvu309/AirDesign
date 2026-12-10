@@ -41,6 +41,7 @@ export const columnWithLine = defineBlock({
   guidance:
     'Give 3 to 20 periods, one column series and one line series in different units, each named with its measure and unit, such as "Revenue, $M". A second line goes to a second chart on the same periods. A null value needs a note saying why.',
   layout: "plot",
+  labelsApart: true,
   minimum: { w: "{sizing.columnWithLine.minimum.w}", h: "{sizing.columnWithLine.minimum.h}" },
   props: {
     title: text("Revenue grew 86% since 2018 as operating margin recovered to 18.9%", titleMeaning),

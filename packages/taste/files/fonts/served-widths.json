@@ -1,6 +1,6 @@
 {
   "scale": 10000,
-  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſ‐‑‒–—―‖‗‘’‚‛“”„‟†‡•‣․‥…‧‰‱′″‴‵‶‷‸‹›€™←↑→↓↔↕−ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ",
+  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŉŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſƠơƯư‐‑‒–—―‖‗‘’‚‛“”„‟†‡•‣․‥…‧‰‱′″‴‵‶‷‸‹›€™←↑→↓↔↕−ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ",
   "faces": {
     "IBM Plex Sans": {
       "a": 10250,
@@ -23,15 +23,15 @@
         2740, 5010, 3580, 5080, 2780, 7070, 5680, 7070, 5680, 7070, 5680, 8110, 7070, 5680, 7080, 5600, 7080, 5600,
         7080, 5600, 9850, 9310, 6400, 3670, 6400, 3670, 6400, 3670, 5810, 4870, 5810, 4870, 5810, 4870, 5810, 4870,
         5720, 3510, 5720, 3510, 5820, 3570, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680,
-        8910, 7680, 5930, 4990, 5930, 5800, 4640, 5800, 4640, 5800, 4640, 2780, 3990, 3990, 5880, 5880, 7800, 10000,
-        4720, 4720, 2730, 2730, 2740, 4720, 4750, 4740, 4750, 4720, 5520, 5520, 3960, 4720, 4720, 4720, 8030, 4720,
-        13060, 4720, 2420, 4190, 4720, 4720, 4720, 4720, 4720, 3040, 3040, 6250, 6580, 8200, 8200, 8200, 8200, 8200,
-        8200, 6000, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340,
-        6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 5830, 5490, 5830, 5490, 5830, 5490, 5830, 5490, 5830, 5490,
-        5830, 5490, 5830, 5490, 5830, 5490, 4000, 2500, 4000, 2500, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600,
-        7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 6780, 5680,
-        6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 5930, 4990, 5930, 4990, 5930, 4990,
-        5930, 4990
+        8910, 7680, 5930, 4990, 5930, 5800, 4640, 5800, 4640, 5800, 4640, 2780, 7080, 5600, 6780, 5680, 3990, 3990,
+        5880, 5880, 7800, 10000, 4720, 4720, 2730, 2730, 2740, 4720, 4750, 4740, 4750, 4720, 5520, 5520, 3960, 4720,
+        4720, 4720, 8030, 4720, 13060, 4720, 2420, 4190, 4720, 4720, 4720, 4720, 4720, 3040, 3040, 6250, 6580, 8200,
+        8200, 8200, 8200, 8200, 8200, 6000, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340,
+        6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 6410, 5340, 5830, 5490, 5830, 5490, 5830, 5490,
+        5830, 5490, 5830, 5490, 5830, 5490, 5830, 5490, 5830, 5490, 4000, 2500, 4000, 2500, 7080, 5600, 7080, 5600,
+        7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600, 7080, 5600,
+        7080, 5600, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 6780, 5680, 5930, 4990,
+        5930, 4990, 5930, 4990, 5930, 4990
       ],
       "p": "\",\".\"A\"C\"G\"J\"O\"Q\"T\"V\"W\"Y\"Z\"c\"d\"e\"o\"q\"v\"w\"x\"y\"z%\"%'%*&T&V&W&Y&c&d&e&o&q&t&v&w&y','.'A'C'G'J'O'Q'T'V'W'Y'Z'c'd'e'o'q'v'w'x'y'z(T(V(W(X(Y(g(j(y*,*.*A*C*G*J*O*Q*T*V*W*Y*Z*c*d*e*o*q*v*w*x*y*z,\",',*,?,A,C,G,O,Q,T,U,V,W,X,Y,Z,a,c,d,e,f,g,o,q,t,u,v,w,y,z-A-C-G-I-J-O-Q-S-T-V-W-X-Y-Z-c-d-e-o-q-v-w-x-y-z.\".'.*.?.A.C.G.O.Q.T.U.V.W.X.Y.Z.a.c.d.e.f.g.o.q.t.u.v.w.y.z///A/C/G/O/Q/S/T/V/W/Y/a/c/d/e/g/o/q:T:V:X:Y;T;V;X;Y?,?.?A?V?W@A@I@J@S@T@V@W@X@Y@Z@x@y@zA\"A&A'A*A,A-A.A?A@AAACAGAJAOAQATAUAVAWAXAYA_AaAtAvAwAyAzB,B.B/BABJBTBVBWBXBYB_BfBgBtBvBwBxByC\"C&C'C*C-C@CCCGCOCQCWCYC_D\"D'D*D,D-D.D/DADJDTDVDXDYDZD_E&E@EJEVEYEcEdEeEgEoEqF\"F&F'F)F*F,F.F/F?F@FAFCFGFJFOFQF_FaFcFdFeFfFgFjFmFnFoFpFqFrFsFtFuFvFwFxFyFzG\"G'G*G-GTGVGWGXGYI&I-I@ITI_IcIdIeIoIqJ,J.J/JAJJJXJ_K\"K&K'K)K*K,K-K.K@KCKGKJKOKQKSKTKVKWKYKaKcKdKeKfKgKmKnKoKpKqKrKtKuKvKwKxKyKzL\"L&L'L*L,L-L.L/L?L@LALCLGLOLQLTLULVLWLYL_LaLcLdLeLoLqLtLuLvLwLxLyLzO\"O'O*O,O-O.O/OAOJOTOVOXOYOZO_P\"P&P'P*P,P.P/P@PAPJPWPXPZP_PaPcPdPePgPmPnPoPpPqPrPsPwPxQ\"Q'Q*Q,Q-Q.Q/QAQJQTQVQXQYQZQ_R&R-R/R@RCRGRJRORQRTRURVRWRYRaRcRdReRgRoRqRyS-S/SSSTSWSYS_T\"T&T'T)T*T,T-T.T/T:T;T@TATCTGTITJTOTQTSTTTVTWTYT_TaTcTdTeTfTgTmTnToTpTqTrTsTuTvTwTxTyTzU,U.U/UAUJU_UgUwV\"V&V'V)V*V,V-V.V/V:V;V?V@VAVCVGVJVOVQVSVTVVVWVYV_VaVcVdVeVgVmVnVoVpVqVrVsVuVvVwVxVyVzW\"W&W'W)W*W,W-W.W/W?W@WAWJWTWVWWWYW_WaWcWdWeWgWmWnWoWpWqWrWsWuWwWxWzX&X,X-X.X:X;X?X@XAXCXGXJXOXQX_XaXcXdXeXoXqXsXtXuXvXwXyXzY\"Y&Y'Y)Y*Y,Y-Y.Y/Y:Y;Y?Y@YAYCYGYJYOYQYSYTYVYWY_YaYbYcYdYeYfYgYhYiYjYkYmYnYoYpYqYrYsYtYuYvYwYxYyYzZ\"Z&Z'Z)Z*Z,Z-Z.Z@ZCZGZOZQZ_ZcZeZoZtZuZy[j_A_C_G_I_J_O_Q_S_T_U_V_W_X_Y_Z_a_c_d_e_f_g_j_l_o_p_q_s_t_u_v_w_x_y_za\"a'a*a,a-a.a/aAaTaVaYaZa_avawayb\"b'b*b,b-b.bIbTbVbWbXbYb_bfbtbvbwbxbybzc&c/cAcJcScTcVcWcYcZc_cccdcecgcocqe\"e'e*e,e-e.eIeSeTeVeWeXeYeZe_evewexeyezf!f\"f&f'f)f*f,f.f/f?fAfCfGfJfOfQfTfVfWfXfYfZf]f_fcfdfefgfifofqfvfyf}g\"g'g)g*g,g.g/g@gAgCgGgJgOgQgTgVgXgYgZg]g_gagcgdgegggjgogqgugwgyg}h\"h'h*hThVhWhYhvhwhyiJiYjTjVjWjYk&k-k@kAkCkGkJkOkQkSkTkVkWkYkZk_kakckdkekgkokqksktkukvl,l-l.lAlTlVlXlYlZl_llltlvlwlym\"m'm*mTmVmWmYmvmwmyn\"n'n*nTnVnWnYnvnwnyo\"o'o*o,o-o.oIoToVoWoXoYoZo_ofovowoxoyozp\"p'p*p,p-p.pIpTpVpWpXpYp_pfptpvpwpxpypzqTqVqWqYr\"r&r'r*r,r-r.r/rArCrGrJrOrQrSrTrWrXrYrZr_rarcrdrerfrgrorqrtrvrwrys\"s&s's*s,s-s.sAsJsTsVsXsYs_sfsgssstsvswsxsyszt&t-t@tAtTtYt]t_tctdtetftgtotqttt}uTuVuYv\"v&v'v*v,v-v.v/vAvTvVvYv_vavcvdvevgvovqvtw\"w&w'w*w,w-w.wAwTwVwWwYw_wawcwdwewgwowqwsx\"x&x'x*x-x@xTxVxWxYx_xcxdxexoxqxsy\"y&y'y*y,y-y.y/y@yAyJyTyVyYy_yaycydyeyfygyoyqysz\"z&z'z*z,z-z.z@zAzTzVzWzXzYz_zczdzezozq{jÀÁÁÂÂÃÃÄÄÅÅÆßàçèþÿÿĀĀāāĂĂăăĄĄąĒēĔĕĖėĘęĚěĝĞğĠġĢĨĩĪīĬĭŒœřŚšŢţŤťŦŴŵŵŶŶŷŷŸẠạạẢẢảảẤẤấấẦẦầầẨẨẩẩẪẪẫẫẬẬậậẮẮắắẰẰằằẲẲẳẳẴẴẵẵẶẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệệỈỲỳỳỴỴỵỵỶỶỷỷỸỸỹ’‚”„",
       "k": [
@@ -124,15 +124,15 @@
         3350, 5210, 4210, 5310, 3030, 7190, 5880, 7190, 5880, 7190, 5880, 8640, 7190, 5880, 7120, 5630, 7120, 5630,
         7120, 5630, 9940, 9100, 6640, 3930, 6640, 3930, 6640, 3930, 6110, 4990, 6110, 4990, 6110, 4990, 6110, 4990,
         5800, 3740, 5800, 3770, 5900, 3810, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880,
-        9490, 8190, 6320, 5240, 6320, 5990, 5020, 5990, 5020, 5990, 5020, 3020, 4020, 4020, 5880, 5880, 7800, 10000,
-        4720, 4720, 2920, 2920, 2950, 4720, 5170, 5170, 5200, 4720, 5310, 5450, 4200, 4720, 4720, 4720, 8690, 4720,
-        13600, 4720, 2600, 4710, 4720, 4720, 4720, 4720, 4720, 3130, 3130, 6260, 6270, 8760, 8760, 8760, 8760, 8760,
-        8760, 6000, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590,
-        6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580,
-        6000, 5580, 6000, 5580, 6000, 5580, 4230, 2750, 4230, 2750, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630,
-        7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 6890, 5880,
-        6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6320, 5240, 6320, 5240, 6320, 5240,
-        6320, 5240
+        9490, 8190, 6320, 5240, 6320, 5990, 5020, 5990, 5020, 5990, 5020, 3020, 7120, 5630, 6890, 5880, 4020, 4020,
+        5880, 5880, 7800, 10000, 4720, 4720, 2920, 2920, 2950, 4720, 5170, 5170, 5200, 4720, 5310, 5450, 4200, 4720,
+        4720, 4720, 8690, 4720, 13600, 4720, 2600, 4710, 4720, 4720, 4720, 4720, 4720, 3130, 3130, 6260, 6270, 8760,
+        8760, 8760, 8760, 8760, 8760, 6000, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590,
+        6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6000, 5580, 6000, 5580, 6000, 5580,
+        6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580, 4230, 2750, 4230, 2750, 7120, 5630, 7120, 5630,
+        7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630,
+        7120, 5630, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6320, 5240,
+        6320, 5240, 6320, 5240, 6320, 5240
       ],
       "p": "\",\".\"A\"C\"G\"J\"O\"Q\"T\"V\"W\"Y\"Z\"c\"d\"e\"o\"q\"v\"w\"x\"y\"z%\"%'%*&A&S&T&V&W&Y&Z&a&c&d&e&o&q&t&v&w&y','.'A'C'G'J'O'Q'T'V'W'Y'Z'c'd'e'o'q'v'w'x'y'z(T(V(W(X(Y(g(j(y*,*.*A*C*G*J*O*Q*T*V*W*Y*Z*c*d*e*o*q*v*w*x*y*z,\",',*,?,A,C,G,O,Q,T,U,V,W,X,Y,Z,a,c,d,e,f,g,o,q,t,u,v,w,y,z-A-C-G-I-J-O-Q-S-T-V-W-X-Y-Z-c-d-e-o-q-s-v-w-x-y-z.\".'.*.?.A.C.G.O.Q.T.U.V.W.X.Y.Z.a.c.d.e.f.g.o.q.t.u.v.w.y.z///A/C/G/O/Q/S/T/V/W/Y/a/c/d/e/g/m/n/o/q/r:T:V:X:Y;T;V;X;Y?,?.?A?V?W@A@I@J@S@T@V@W@X@Y@Z@g@w@x@y@zA\"A&A'A*A,A-A.A?A@AAACAGAJAOAQATAUAVAWAXAYA_AaAtAvAwAyAzB,B.B/BABJBTBVBWBXBYB_BfBgBtBvBwBxByC\"C&C'C*C-C/C@CACCCGCOCQCWCXCYC_D\"D'D*D,D-D.D/DADJDTDVDWDXDYDZD_E&E@EJEVEYEcEdEeEgEoEqF\"F&F'F)F*F,F.F/F?F@FAFCFGFJFOFQF_FaFcFdFeFfFgFjFmFnFoFpFqFrFsFtFuFvFwFxFyFzG\"G'G*G-GJGTGVGWGXGYI&I-I@ITI_IcIdIeIoIqIsIvIyJ,J.J/JAJJJXJ_K\"K&K'K)K*K,K-K.K@KCKGKJKOKQKSKTKVKWKYKaKcKdKeKfKgKlKmKnKoKpKqKrKtKuKvKwKxKyKzL\"L&L'L*L,L-L.L/L?L@LALCLGLOLQLTLULVLWLYL_LaLcLdLeLoLqLtLuLvLwLxLyLzO\"O&O'O*O,O-O.O/OAOJOSOTOVOWOXOYOZO_P\"P&P'P*P,P.P/P@PAPJPSPVPWPXPYPZP_PaPcPdPePgPmPnPoPpPqPrPsPwPxQ\"Q&Q'Q*Q,Q-Q.Q/QAQJQSQTQVQWQXQYQZQ_R&R-R/R@RCRGRJRORQRTRURVRWRYRaRcRdReRgRoRqRyS&S-S/S@SSSTSVSWSYS_StT\"T&T'T)T*T,T-T.T/T:T;T@TATCTGTITJTOTQTSTTTVTWTYT_TaTcTdTeTfTgTmTnToTpTqTrTsTuTvTwTxTyTzU&U,U.U/UAUJU_UgUwV\"V&V'V)V*V,V-V.V/V:V;V?V@VAVCVGVJVOVQVSVTVVVWVYVZV_VaVcVdVeVgVjVmVnVoVpVqVrVsVuVvVwVxVyVzW\"W&W'W)W*W,W-W.W/W?W@WAWCWGWJWOWQWTWVWWWYWZW_WaWcWdWeWgWjWmWnWoWpWqWrWsWuWwWxWzX&X,X-X.X:X;X?X@XAXCXGXJXOXQX_XaXcXdXeXoXqXsXtXuXvXwXyXzY\"Y&Y'Y)Y*Y,Y-Y.Y/Y:Y;Y?Y@YAYCYGYJYOYQYSYTYVYWY_YaYbYcYdYeYfYgYhYiYjYkYmYnYoYpYqYrYsYtYuYvYwYxYyYzZ\"Z&Z'Z)Z*Z,Z-Z.Z@ZCZGZJZOZQZVZWZYZ_ZcZdZeZoZqZtZuZy[j_A_C_G_I_J_O_Q_S_T_U_V_W_X_Y_Z_a_c_d_e_f_g_j_l_o_p_q_s_t_u_v_w_x_y_za\"a'a*a,a-a.a/aAaTaVaWaYaZa_atavawayb\"b'b*b,b-b.bIbTbVbWbXbYbZb_bfbtbvbwbxbybzc&c/cAcJcScTcVcWcYcZc_cccdcecgcocqe\"e'e*e,e-e.eIeSeTeVeWeXeYeZe_evewexeyezf!f\"f&f'f)f*f,f.f/f?fAfCfGfJfOfQfTfVfWfXfYfZf]f_fcfdfefffgfifofqfvfyf}g\"g&g'g)g*g,g.g/g@gAgCgGgJgOgQgTgVgXgYgZg]g_gagcgdgegggjgogqgugwgyg}h\"h'h*hThVhWhYhvhwhyiJiYjTjVjWjYk&k-k@kAkCkGkJkOkQkSkTkVkWkYkZk_kakckdkekgkokqksktkukvkwkyl,l-l.lAlJlTlVlXlYlZl_llltlvlwlylzm\"m'm*mTmVmWmYmvmwmyn\"n'n*nTnVnWnYnvnwnyo\"o'o*o,o-o.oIoToVoWoXoYoZo_ofotovowoxoyozp\"p'p*p,p-p.pIpTpVpWpXpYpZp_pfptpvpwpxpypzqTqVqWqYr\"r&r'r*r,r-r.r/rArCrGrJrOrQrSrTrWrXrYrZr_rarcrdrerfrgrorqrtrvrwrys\"s&s's*s,s-s.sJsTsVsXsYs_sfsgssstsvswsxsyszt&t-t@tAtTtYt]t_tctdtetftgtotqttt}uTuVuWuYv\"v&v'v*v,v-v.v/vAvIvJvTvVvYv_vavcvdvevfvgvovqvsvtvzw\"w&w'w*w,w-w.w@wAwJwTwVwWwYw_wawcwdwewgwowqwsx\"x&x'x*x-x@xJxTxVxWxYx_xcxdxexoxqxsy\"y&y'y*y,y-y.y/y@yAyIyJyTyVyYy_yaycydyeyfygyoyqysyzz\"z&z'z*z,z-z.z@zAzTzVzWzXzYz_zczdzezozq{jÀÁÁÂÂÃÃÄÄÅÅÆßàçèþÿÿĀĀāāĂĂăăĄĄąĒēĔĕĖėĘęĚěĝĞğĠġĢĨĩĪīĬĭŒœřŚšŢţŤťŦųŴŴŵŵŶŶŷŷŸẠạạẢẢảảẤẤấấẦẦầầẨẨẩẩẪẪẫẫẬẬậậẮẮắắẰẰằằẲẲẳẳẴẴẵẵẶẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệệỈỲỳỳỴỴỵỵỶỶỷỷỸỸỹ’‚”„",
       "k": [
@@ -228,15 +228,15 @@
         3350, 5210, 4210, 5310, 3030, 7190, 5880, 7190, 5880, 7190, 5880, 8640, 7190, 5880, 7120, 5630, 7120, 5630,
         7120, 5630, 9940, 9100, 6640, 3930, 6640, 3930, 6640, 3930, 6110, 4990, 6110, 4990, 6110, 4990, 6110, 4990,
         5800, 3740, 5800, 3770, 5900, 3810, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880,
-        9490, 8190, 6320, 5240, 6320, 5990, 5020, 5990, 5020, 5990, 5020, 3020, 4020, 4020, 5880, 5880, 7800, 10000,
-        4720, 4720, 2920, 2920, 2950, 4720, 5170, 5170, 5200, 4720, 5310, 5450, 4200, 4720, 4720, 4720, 8690, 4720,
-        13600, 4720, 2600, 4710, 4720, 4720, 4720, 4720, 4720, 3130, 3130, 6260, 6270, 8760, 8760, 8760, 8760, 8760,
-        8760, 6000, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590,
-        6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580,
-        6000, 5580, 6000, 5580, 6000, 5580, 4230, 2750, 4230, 2750, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630,
-        7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 6890, 5880,
-        6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6320, 5240, 6320, 5240, 6320, 5240,
-        6320, 5240
+        9490, 8190, 6320, 5240, 6320, 5990, 5020, 5990, 5020, 5990, 5020, 3020, 7120, 5630, 6890, 5880, 4020, 4020,
+        5880, 5880, 7800, 10000, 4720, 4720, 2920, 2920, 2950, 4720, 5170, 5170, 5200, 4720, 5310, 5450, 4200, 4720,
+        4720, 4720, 8690, 4720, 13600, 4720, 2600, 4710, 4720, 4720, 4720, 4720, 4720, 3130, 3130, 6260, 6270, 8760,
+        8760, 8760, 8760, 8760, 8760, 6000, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590,
+        6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6720, 5590, 6000, 5580, 6000, 5580, 6000, 5580,
+        6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580, 6000, 5580, 4230, 2750, 4230, 2750, 7120, 5630, 7120, 5630,
+        7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630, 7120, 5630,
+        7120, 5630, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6890, 5880, 6320, 5240,
+        6320, 5240, 6320, 5240, 6320, 5240
       ],
       "p": "\",\".\"A\"C\"G\"J\"O\"Q\"T\"V\"W\"Y\"Z\"c\"d\"e\"o\"q\"v\"w\"x\"y\"z%\"%'%*&A&S&T&V&W&Y&Z&a&c&d&e&o&q&t&v&w&y','.'A'C'G'J'O'Q'T'V'W'Y'Z'c'd'e'o'q'v'w'x'y'z(T(V(W(X(Y(g(j(y*,*.*A*C*G*J*O*Q*T*V*W*Y*Z*c*d*e*o*q*v*w*x*y*z,\",',*,?,A,C,G,O,Q,T,U,V,W,X,Y,Z,a,c,d,e,f,g,o,q,t,u,v,w,y,z-A-C-G-I-J-O-Q-S-T-V-W-X-Y-Z-c-d-e-o-q-s-v-w-x-y-z.\".'.*.?.A.C.G.O.Q.T.U.V.W.X.Y.Z.a.c.d.e.f.g.o.q.t.u.v.w.y.z///A/C/G/O/Q/S/T/V/W/Y/a/c/d/e/g/m/n/o/q/r:T:V:X:Y;T;V;X;Y?,?.?A?V?W@A@I@J@S@T@V@W@X@Y@Z@g@w@x@y@zA\"A&A'A*A,A-A.A?A@AAACAGAJAOAQATAUAVAWAXAYA_AaAtAvAwAyAzB,B.B/BABJBTBVBWBXBYB_BfBgBtBvBwBxByC\"C&C'C*C-C/C@CACCCGCOCQCWCXCYC_D\"D'D*D,D-D.D/DADJDTDVDWDXDYDZD_E&E@EJEVEYEcEdEeEgEoEqF\"F&F'F)F*F,F.F/F?F@FAFCFGFJFOFQF_FaFcFdFeFfFgFjFmFnFoFpFqFrFsFtFuFvFwFxFyFzG\"G'G*G-GJGTGVGWGXGYI&I-I@ITI_IcIdIeIoIqIsIvIyJ,J.J/JAJJJXJ_K\"K&K'K)K*K,K-K.K@KCKGKJKOKQKSKTKVKWKYKaKcKdKeKfKgKlKmKnKoKpKqKrKtKuKvKwKxKyKzL\"L&L'L*L,L-L.L/L?L@LALCLGLOLQLTLULVLWLYL_LaLcLdLeLoLqLtLuLvLwLxLyLzO\"O&O'O*O,O-O.O/OAOJOSOTOVOWOXOYOZO_P\"P&P'P*P,P.P/P@PAPJPSPVPWPXPYPZP_PaPcPdPePgPmPnPoPpPqPrPsPwPxQ\"Q&Q'Q*Q,Q-Q.Q/QAQJQSQTQVQWQXQYQZQ_R&R-R/R@RCRGRJRORQRTRURVRWRYRaRcRdReRgRoRqRyS&S-S/S@SSSTSVSWSYS_StT\"T&T'T)T*T,T-T.T/T:T;T@TATCTGTITJTOTQTSTTTVTWTYT_TaTcTdTeTfTgTmTnToTpTqTrTsTuTvTwTxTyTzU&U,U.U/UAUJU_UgUwV\"V&V'V)V*V,V-V.V/V:V;V?V@VAVCVGVJVOVQVSVTVVVWVYVZV_VaVcVdVeVgVjVmVnVoVpVqVrVsVuVvVwVxVyVzW\"W&W'W)W*W,W-W.W/W?W@WAWCWGWJWOWQWTWVWWWYWZW_WaWcWdWeWgWjWmWnWoWpWqWrWsWuWwWxWzX&X,X-X.X:X;X?X@XAXCXGXJXOXQX_XaXcXdXeXoXqXsXtXuXvXwXyXzY\"Y&Y'Y)Y*Y,Y-Y.Y/Y:Y;Y?Y@YAYCYGYJYOYQYSYTYVYWY_YaYbYcYdYeYfYgYhYiYjYkYmYnYoYpYqYrYsYtYuYvYwYxYyYzZ\"Z&Z'Z)Z*Z,Z-Z.Z@ZCZGZJZOZQZVZWZYZ_ZcZdZeZoZqZtZuZy[j_A_C_G_I_J_O_Q_S_T_U_V_W_X_Y_Z_a_c_d_e_f_g_j_l_o_p_q_s_t_u_v_w_x_y_za\"a'a*a,a-a.a/aAaTaVaWaYaZa_atavawayb\"b'b*b,b-b.bIbTbVbWbXbYbZb_bfbtbvbwbxbybzc&c/cAcJcScTcVcWcYcZc_cccdcecgcocqe\"e'e*e,e-e.eIeSeTeVeWeXeYeZe_evewexeyezf!f\"f&f'f)f*f,f.f/f?fAfCfGfJfOfQfTfVfWfXfYfZf]f_fcfdfefffgfifofqfvfyf}g\"g&g'g)g*g,g.g/g@gAgCgGgJgOgQgTgVgXgYgZg]g_gagcgdgegggjgogqgugwgyg}h\"h'h*hThVhWhYhvhwhyiJiYjTjVjWjYk&k-k@kAkCkGkJkOkQkSkTkVkWkYkZk_kakckdkekgkokqksktkukvkwkyl,l-l.lAlJlTlVlXlYlZl_llltlvlwlylzm\"m'm*mTmVmWmYmvmwmyn\"n'n*nTnVnWnYnvnwnyo\"o'o*o,o-o.oIoToVoWoXoYoZo_ofotovowoxoyozp\"p'p*p,p-p.pIpTpVpWpXpYpZp_pfptpvpwpxpypzqTqVqWqYr\"r&r'r*r,r-r.r/rArCrGrJrOrQrSrTrWrXrYrZr_rarcrdrerfrgrorqrtrvrwrys\"s&s's*s,s-s.sJsTsVsXsYs_sfsgssstsvswsxsyszt&t-t@tAtTtYt]t_tctdtetftgtotqttt}uTuVuWuYv\"v&v'v*v,v-v.v/vAvIvJvTvVvYv_vavcvdvevfvgvovqvsvtvzw\"w&w'w*w,w-w.w@wAwJwTwVwWwYw_wawcwdwewgwowqwsx\"x&x'x*x-x@xJxTxVxWxYx_xcxdxexoxqxsy\"y&y'y*y,y-y.y/y@yAyIyJyTyVyYy_yaycydyeyfygyoyqysyzz\"z&z'z*z,z-z.z@zAzTzVzWzXzYz_zczdzezozq{jÀÁÁÂÂÃÃÄÄÅÅÆßàçèþÿÿĀĀāāĂĂăăĄĄąĒēĔĕĖėĘęĚěĝĞğĠġĢĨĩĪīĬĭŒœřŚšŢţŤťŦųŴŴŵŵŶŶŷŷŸẠạạẢẢảảẤẤấấẦẦầầẨẨẩẩẪẪẫẫẬẬậậẮẮắắẰẰằằẲẲẳẳẴẴẵẵẶẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệệỈỲỳỳỴỴỵỵỶỶỷỷỸỸỹ’‚”„",
       "k": [
@@ -332,15 +332,15 @@
         3600, 5300, 4480, 5400, 3140, 7240, 5960, 7240, 5960, 7240, 5960, 8860, 7240, 5960, 7140, 5640, 7140, 5640,
         7140, 5640, 9980, 9010, 6740, 4040, 6740, 4040, 6740, 4040, 6240, 5040, 6240, 5040, 6240, 5040, 6240, 5040,
         5840, 3830, 5840, 3880, 5940, 3910, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960,
-        9730, 8410, 6490, 5340, 6490, 6070, 5180, 6070, 5180, 6070, 5180, 3120, 4030, 4030, 5880, 5880, 7800, 10000,
-        4720, 4720, 3000, 3000, 3040, 4720, 5350, 5350, 5390, 4720, 5220, 5420, 4300, 4720, 4720, 4720, 8970, 4720,
-        13820, 4720, 2680, 4930, 4720, 4720, 4720, 4720, 4720, 3170, 3170, 6270, 6140, 9000, 9000, 9000, 9000, 9000,
-        9000, 6000, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690,
-        6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6070, 5620, 6070, 5620, 6070, 5620, 6070, 5620, 6070, 5620,
-        6070, 5620, 6070, 5620, 6070, 5620, 4320, 2860, 4320, 2860, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640,
-        7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 6940, 5960,
-        6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6490, 5340, 6490, 5340, 6490, 5340,
-        6490, 5340
+        9730, 8410, 6490, 5340, 6490, 6070, 5180, 6070, 5180, 6070, 5180, 3120, 7140, 5640, 6940, 5960, 4030, 4030,
+        5880, 5880, 7800, 10000, 4720, 4720, 3000, 3000, 3040, 4720, 5350, 5350, 5390, 4720, 5220, 5420, 4300, 4720,
+        4720, 4720, 8970, 4720, 13820, 4720, 2680, 4930, 4720, 4720, 4720, 4720, 4720, 3170, 3170, 6270, 6140, 9000,
+        9000, 9000, 9000, 9000, 9000, 6000, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690,
+        6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6850, 5690, 6070, 5620, 6070, 5620, 6070, 5620,
+        6070, 5620, 6070, 5620, 6070, 5620, 6070, 5620, 6070, 5620, 4320, 2860, 4320, 2860, 7140, 5640, 7140, 5640,
+        7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640, 7140, 5640,
+        7140, 5640, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6940, 5960, 6490, 5340,
+        6490, 5340, 6490, 5340, 6490, 5340
       ],
       "p": "\",\".\"A\"C\"G\"J\"O\"Q\"T\"V\"W\"Y\"c\"d\"e\"o\"q\"v\"w\"y\"z%\"%'%*&A&S&T&V&W&Y&Z&a&c&d&e&o&q&v&w&y','.'A'C'G'J'O'Q'T'V'W'Y'c'd'e'o'q'v'w'y'z(T(V(W(X(Y(g(j*,*.*A*C*G*J*O*Q*T*V*W*Y*c*d*e*o*q*v*w*y*z,\",',*,?,A,C,G,O,Q,T,U,V,W,X,Y,Z,a,c,d,e,f,o,q,t,u,v,w,y,z-A-C-G-I-J-O-Q-S-T-V-W-X-Y-Z-c-d-e-o-q-s-v-w-x-y-z.\".'.*.?.A.C.G.O.Q.T.U.V.W.X.Y.Z.a.c.d.e.f.o.q.t.u.v.w.y.z///A/C/G/O/Q/S/T/V/W/Y/a/c/d/e/g/m/n/o/q/r:T:V:X:Y;T;V;X;Y?,?.?A?V?W@A@I@J@S@T@V@W@X@Y@Z@g@w@x@y@zA\"A&A'A*A,A-A.A?A@AAACAGAJAOAQATAUAVAWAXAYA_AaAtAvAwAyAzB,B.B/BABJBTBVBWBXBYB_BfBgBtBvBwBxByC&C-C/C@CACCCGCOCQCXCYC_D\"D'D*D,D-D.D/DADJDTDVDWDXDYDZE&E@EJEcEdEeEgEoEqF\"F&F'F)F*F,F.F/F@FAFCFGFJFOFQF_FaFcFdFeFfFgFjFmFnFoFpFqFrFsFtFuFvFwFxFyFzG\"G'G*G-GJGTGVGWGXGYI-I@ITIcIdIeIoIqIsIvIyJ,J.J/JAJJJXJ_K\"K&K'K)K*K,K-K.K@KCKGKJKOKQKSKTKVKWKYKaKcKdKeKfKgKlKmKnKoKpKqKrKtKuKvKwKxKyKzL\"L&L'L*L,L-L.L/L?L@LALCLGLOLQLTLULVLWLYL_LaLcLdLeLoLqLtLuLvLwLxLyLzO\"O&O'O*O,O-O.O/OAOJOSOTOVOWOXOYOZO_P\"P&P'P*P,P.P/P@PAPJPSPVPWPXPYPZP_PaPcPdPePgPmPnPoPpPqPrPsPwPxQ\"Q&Q'Q*Q,Q-Q.Q/QAQJQSQTQVQWQXQYQZQ_R&R-R/R@RCRGRJRORQRTRURVRWRYRaRcRdReRgRoRqRyS&S-S/S@SSSTSVSWSYS_StT\"T&T'T)T*T,T-T.T/T:T;T@TATCTGTITJTOTQTSTTTVTWTYT_TaTcTdTeTfTgTmTnToTpTqTrTsTuTvTwTxTyTzU&U,U.U/UAUJU_UgV\"V&V'V)V*V,V-V.V/V:V;V?V@VAVCVGVJVOVQVSVTVVVWVZV_VaVcVdVeVgVjVmVnVoVpVqVrVsVuVvVwVxVyVzW\"W&W'W)W*W,W-W.W/W@WAWCWGWJWOWQWTWVWWWZW_WaWcWdWeWgWjWmWnWoWpWqWrWsWuWwWxWzX&X,X-X.X:X;X?X@XAXCXGXJXOXQX_XaXcXdXeXoXqXsXtXuXvXwXyXzY\"Y&Y'Y)Y*Y,Y-Y.Y/Y:Y;Y@YAYCYGYJYOYQYSYTY_YaYbYcYdYeYfYgYhYiYjYkYmYnYoYpYqYrYsYtYuYvYwYxYyYzZ\"Z&Z'Z)Z*Z,Z-Z.Z@ZCZGZJZOZQZVZWZYZ_ZcZdZeZoZqZtZuZy[j_A_C_G_J_O_Q_S_T_U_V_W_X_Y_Z_a_c_d_e_f_g_j_l_o_p_q_s_t_u_v_w_x_y_za\"a'a*a,a-a.a/aAaTaVaWaYaZa_atavawayb\"b'b*b,b-b.bIbTbVbWbXbYbZb_bfbtbvbwbxbybzc/cAcJcTcVcWcYcZc_cccdcecocqe\"e'e*e,e-e.eIeSeTeVeWeXeYeZe_evewexeyezf!f\"f&f'f)f*f,f.f/f?fAfCfGfJfOfQfTfVfWfXfYfZf]f_fcfdfefffgfofqfvfyf}g\"g&g'g)g*g,g.g/gAgJgTgVgXgYgZg]g_gagcgdgegggjgogqgugyg}h\"h'h*hThVhWhYhvhwhyiJiYjTjVjWk&k-k@kAkCkGkJkOkQkSkTkVkWkYkZk_kckdkekokqksktkukvkwkyl,l-l.lAlJlTlVlXlYlZl_llltlvlwlylzm\"m'm*mTmVmWmYmvmwmyn\"n'n*nTnVnWnYnvnwnyo\"o'o*o,o-o.oIoToVoWoXoYoZo_ofotovowoxoyozp\"p'p*p,p-p.pIpTpVpWpXpYpZp_pfptpvpwpxpypzqTqVqWqYr\"r&r'r*r,r.r/rArCrGrJrOrQrSrTrXrYrZr_rarcrdrerfrgrorqrtrvrwrys\"s's*s,s.sAsJsTsVsXsYs_sfssstsvswsxsyszt&t-tAtTtYt_tctdtetotqttuTuVuWuYv\"v&v'v*v,v-v.v/vAvIvJvTvVvYv_vavcvdvevfvgvovqvsvzw\"w&w'w*w,w-w.w@wAwJwTwVwWwYw_wawcwdwewgwowqwsx&x-x@xJxTxVxWxYx_xcxdxexoxqxsy\"y&y'y*y,y-y.y/y@yAyIyJyTyVyYy_yaycydyeyfygyoyqysyzz\"z&z'z*z,z-z.z@zAzTzVzWzXzYz_zczdzezozq{jÀÁÁÂÂÃÃÄÄÅÅÆßàçèþÿÿĀĀāāĂĂăăĄĄąĒēĔĕĖėĘęĚěĨĩĪīĬĭŒœřŚšŢţŤťŦųŴŴŵŵŶŶŷŷŸẠạạẢẢảảẤẤấấẦẦầầẨẨẩẩẪẪẫẫẬẬậậẮẮắắẰẰằằẲẲẳẳẴẴẵẵẶẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệệỈỲỳỳỴỴỵỵỶỶỷỷỸỸỹ’‚”„",
       "k": [
@@ -442,7 +442,7 @@
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
-        6000, 6000
+        6000, 6000, 6000, 6000, 6000, 6000
       ],
       "p": "",
       "k": []
@@ -476,7 +476,7 @@
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
-        6000, 6000
+        6000, 6000, 6000, 6000, 6000, 6000
       ],
       "p": "",
       "k": []
@@ -510,7 +510,7 @@
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
-        6000, 6000
+        6000, 6000, 6000, 6000, 6000, 6000
       ],
       "p": "",
       "k": []
@@ -544,7 +544,7 @@
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
         6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000, 6000,
-        6000, 6000
+        6000, 6000, 6000, 6000, 6000, 6000
       ],
       "p": "",
       "k": []
