@@ -7,9 +7,10 @@ EXTENDS Naturals
 \* packages/doom/src/intents/intent-rebuild.ts) keeps a marked field, draws an unmarked one, and never writes a mark.
 \* The server lands each edit whole. fBy and mBy name each cell's last writer; an undo puts back
 \* a cell only while its own edit is still that cell's last writer (invert in packages/doom/src/history/invert.ts),
-\* and a mark only together with its field (marksWithFields in packages/doom/src/history/undo.ts). Tab A sets the
-\* field by hand (5) and may undo, then redo; a person's write needs nothing it saw, so its send at any point stands
-\* for an offline tab replaying it. An agent run sets it (7) and may be undone. Tab B works out a style switch from
+\* and a mark only while no other edit wrote its field since (marksWithFields in packages/doom/src/history/undo.ts).
+\* Tab A sets the field by hand (5) and may undo, then redo; a person's write needs nothing it saw, so its send at any
+\* point stands for an offline tab replaying it. An agent run sets it (7) and may be undone.
+\* Tab B works out a style switch from
 \* what it saw and sends it later. A redraw writes an unmarked field against the revision it read, so a switch that
 \* writes the field after it moved is refused and worked out again on the server's state; one that saw the field
 \* marked writes nothing to it and lands as it is. An agent may release a marked field (update with release in

@@ -116,12 +116,15 @@ function inverse(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): Undon
   return { writes: onStandingOnly(fold, undoable.pressed, owned), ...nothingStays, last: fold }
 }
 
-function marksWithFields(writes: readonly Write[]): readonly Write[] {
+function marksWithFields(fold: Doom, writes: readonly Write[]): readonly Write[] {
   const fields = new Set(writes.map(({ node, prop }) => `${node}/${prop}`))
   return writes.filter(({ node, prop }) => {
     if (!isHandWriteKey(prop)) return true
     const field = handFieldOf(prop)
-    return field === blockMark || fields.has(`${node}/${field.split(".")[0]!}`)
+    if (field === blockMark) return true
+    const held = field.split(".")[0] as WriteKey
+    const revs = fold.revs.get(node)
+    return fields.has(`${node}/${held}`) || (revs?.get(held) ?? 0) <= (revs?.get(prop) ?? 0)
   })
 }
 
@@ -132,7 +135,7 @@ export function undo(fold: Doom, undoable: Undoable, by: UndoBy): Undoing | Refu
   const edit: Edit = {
     once: by.once,
     author: by.author,
-    writes: freeLineEnds(fold, marksWithFields(inverted), by.measure, fold, last).map((write) =>
+    writes: freeLineEnds(fold, marksWithFields(fold, inverted), by.measure, fold, last).map((write) =>
       blockRead(fold, write),
     ),
     ...(by.readBase === undefined ? {} : { readBase: by.readBase }),

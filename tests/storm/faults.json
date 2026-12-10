@@ -820,6 +820,23 @@
           0, 0, 0, 0, 0, 0, 603187, 938578
         ]
       }
+    },
+    {
+      "id": "run-undo-keeps-opacity-mark-set-back",
+      "rule": "run-undo-restores",
+      "field": "hand.opacity",
+      "says": "An agent call changed a chart's data, which drew a bar's opacity anew, then set that opacity back to what it was, so its edit marked the opacity without changing it. Undoing the run kept the mark, because an undo put a mark back only beside its field.",
+      "trace": {
+        "mix": "values",
+        "steps": 41,
+        "actors": ["a", "b", "agent"],
+        "draws": [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 484352, 148430, 0, 0, 0, 810950, 440174, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 484147,
+          94597, 0, 0, 0, 265585, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 579425, 610299, 564831, 264999, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 971908, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 368028, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 708441, 0, 473492, 0, 0, 0, 0, 0, 0, 0, 27543, 629278, 11208
+        ]
+      }
     }
   ]
 }
