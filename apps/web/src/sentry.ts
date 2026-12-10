@@ -1,3 +1,4 @@
+import { scrubbed, scrubbedText } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import type { RootOptions } from "react-dom/client"
 
@@ -6,6 +7,23 @@ type Reports = Record<"onUncaughtError" | "onCaughtError" | "onRecoverableError"
 type ErrorOptions = Required<Pick<RootOptions, "onUncaughtError" | "onCaughtError" | "onRecoverableError">>
 
 const productionHost = "studio.airdesign.app"
+
+const scrubbedTrace = {
+  name: "ScrubbedTrace",
+  setup: (client) => {
+    client.on("createDsc", (trace) => {
+      if (trace.transaction !== undefined) trace.transaction = scrubbedText(trace.transaction)
+    })
+  },
+} satisfies Parameters<typeof Sentry.addIntegration>[0]
+
+export const sentryScrubbing = {
+  integrations: [scrubbedTrace],
+  dataCollection: { cookies: false, httpHeaders: false, httpBodies: [], stackFrameVariables: false },
+  beforeSend: (event) => scrubbed(event),
+  beforeSendSpan: (span) => scrubbed(span),
+  beforeBreadcrumb: (crumb) => (crumb.category === "console" ? null : scrubbed(crumb)),
+} satisfies Sentry.BrowserOptions
 
 export function startSentry(
   { MODE, VITE_SENTRY_DSN }: Settings,
@@ -17,9 +35,15 @@ export function startSentry(
     dsn: VITE_SENTRY_DSN,
     environment: MODE,
     initialScope: { tags: { automated: String(browser.webdriver) } },
-    integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: MODE === "production" ? 0.1 : 1,
     tracePropagationTargets: [/^\//],
+    ...sentryScrubbing,
+    integrations: [
+      ...sentryScrubbing.integrations,
+      Sentry.browserTracingIntegration({
+        beforeStartSpan: (span) => ({ ...span, name: scrubbedText(span.name) }),
+      }),
+    ],
   })
 }
 

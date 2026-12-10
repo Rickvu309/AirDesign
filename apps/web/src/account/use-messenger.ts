@@ -21,8 +21,8 @@ export function useMessenger(path: string, on: boolean): void {
     return whenIdle(() => void startMessenger({ appId: buildSettings.intercomAppId, color: brandColor() }))
   }, [on])
   useEffect(() => {
-    updateMessenger()
-  }, [path])
+    updateMessenger(on)
+  }, [path, on])
 }
 
 export function useMessengerState() {

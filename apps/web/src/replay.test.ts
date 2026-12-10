@@ -103,3 +103,21 @@ it("tags every Sentry error with the PostHog replay of its session", async () =>
     posthog_replay: "https://us.posthog.com/project/phc_key/replay/session-1?t=12",
   })
 })
+
+it("hides a present link's token in every address a recording keeps", async () => {
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, production)
+  const { config } = options()
+  const token = "Qx7_kP2mZr9aBcDeFgHiJk"
+  const page = `https://studio.airdesign.app/p/${token}`
+  const recording = config.session_recording ?? {}
+  expect(recording.maskCapturedNetworkRequestFn?.({ name: page } as never)).toEqual({
+    name: "https://studio.airdesign.app/p/[Filtered]",
+  })
+  expect(recording.maskAttributeFn?.("href", `/p/${token}`, {} as HTMLElement)).toBe("/p/[Filtered]")
+  const snapshot = { uuid: "1", event: "$snapshot", properties: { $current_url: page, $snapshot_bytes: 12 } }
+  const send = config.before_send
+  if (typeof send !== "function") throw new Error("replay must keep one before_send")
+  expect(send(snapshot as never)).toMatchObject({
+    properties: { $current_url: "https://studio.airdesign.app/p/[Filtered]", $snapshot_bytes: 12 },
+  })
+})

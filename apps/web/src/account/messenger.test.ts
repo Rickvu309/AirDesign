@@ -102,7 +102,7 @@ it("boots the hidden-launcher Messenger with the signed token and the brand colo
 it("opens and updates the Messenger only once it has booted", async () => {
   const { sdk } = fakeSdk()
   showMessenger()
-  updateMessenger()
+  updateMessenger(true)
   await startMessenger({
     appId: "n4l1ah7n",
     color: "primary-strong",
@@ -110,9 +110,21 @@ it("opens and updates the Messenger only once it has booted", async () => {
     load: async () => sdk,
   })
   showMessenger()
-  updateMessenger()
+  updateMessenger(true)
   expect(sdk.show).toHaveBeenCalledOnce()
   expect(sdk.update).toHaveBeenCalledOnce()
+})
+
+it("tells Intercom nothing about a page it stays off on, such as a present link", async () => {
+  const { sdk } = fakeSdk()
+  await startMessenger({
+    appId: "n4l1ah7n",
+    color: "primary-strong",
+    send: answering(200, { token: "jwt" }),
+    load: async () => sdk,
+  })
+  updateMessenger(false)
+  expect(sdk.update).not.toHaveBeenCalled()
 })
 
 it("shuts the Messenger down and clears Intercom's cookies on sign-out", async () => {
