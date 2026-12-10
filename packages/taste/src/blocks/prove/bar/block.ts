@@ -147,11 +147,7 @@ export const bar = defineBlock({
     const nameBox: Place = wideChart
       ? { box: originBox(nameWidth, 0), sizing: { w: "fixed", h: "hug" } }
       : { sizing: { w: "hug", h: "hug", maxW: "{layout.region.barNames.w}" } }
-    const { scale, cut } = valueScale(shown, {
-      ratio: kit.number("{chart.cutRatio}"),
-      headroom: kit.number("{chart.cutHeadroom}"),
-    })
-    const reach = (value: number) => (cut === undefined ? value : Math.min(value, cut.top))
+    const { scale } = valueScale(shown)
     return chartFrame(
       "Bar chart",
       "{layout.region.bar.w}",
@@ -180,18 +176,9 @@ export const bar = defineBlock({
                     kit.part(
                       "bar",
                       { name: `Bar: ${key}`, emphasis: emphasis.mark(name), orientation: "horizontal" },
-                      { plot: { x: [0, reach(value)], y: i } },
+                      { plot: { x: [0, value], y: i } },
                     ),
                   ]),
-              ...(cut?.name === name
-                ? [
-                    kit.part(
-                      "axis-break",
-                      { name: `Axis break: ${key}`, orientation: "vertical" },
-                      { plot: { x: cut.at, y: i, align: "center-center" }, sizing: { w: "fixed", h: "fill" } },
-                    ),
-                  ]
-                : []),
               kit.part(
                 "value-label",
                 {
@@ -200,7 +187,7 @@ export const bar = defineBlock({
                   emphasis: emphasis.value(row),
                   side: left ? "left" : "right",
                 },
-                { plot: { x: reach(value ?? 0), y: i } },
+                { plot: { x: value ?? 0, y: i } },
               ),
             ]
           }),

@@ -109,6 +109,25 @@ const bars: Readonly<Record<string, { readonly rows: Rows; readonly focus: strin
     focus: "Search",
     suffix: "%",
   },
+  "one share dwarfs the rest": {
+    rows: [
+      ["HelloFresh", 58],
+      ["Marley Spoon", 14],
+      ["Gousto", 13],
+      ["Kochzauber", 9],
+      ["Other", 6],
+    ],
+    focus: "HelloFresh",
+    suffix: "%",
+  },
+  "a small bar in focus beside a giant": {
+    rows: [
+      ["Cloud", 940],
+      ["On premises", 4],
+      ["Edge", 1],
+    ],
+    focus: "Edge",
+  },
 }
 
 const columns: Readonly<Record<string, { readonly rows: Rows; readonly focus: string }>> = {

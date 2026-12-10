@@ -257,8 +257,6 @@
   "chart.barShare": 0.6,
   "chart.barMax": 64,
   "chart.columnMax": 200,
-  "chart.cutHeadroom": 1.3,
-  "chart.cutRatio": 3,
   "chart.stackShare": 0.65,
   "chart.stackMax": 200,
   "chart.rankBar": 32,
