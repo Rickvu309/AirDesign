@@ -22,6 +22,7 @@ it("names the doom paths the web worker forwards, apart from the deck paths", ()
     "/doom/since",
     "/doom/screenshots",
     "/doom/run",
+    "/doom/runs",
   ])
 })
 
