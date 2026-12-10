@@ -198,17 +198,22 @@ export const hostOf = (bounds: readonly Bounds[], route?: readonly Triple[], by:
 
 const seenFrom = (motion: Motion, share: number) => (motion === "turn" ? share >= f.edgeOn : share <= f.headOn)
 
-function nearestCamera(motion: Motion, axis: 0 | 1 | 2, camera: Camera, work: { work: number }): Camera {
+type Need = { readonly motion: Motion; readonly axis: 0 | 1 | 2 }
+
+const shows = (needs: readonly Need[], facing: Point) =>
+  needs.every(({ motion, axis }) => seenFrom(motion, Math.abs(facing[axis]!)))
+
+function nearestCamera(needs: readonly Need[], camera: Camera, work: { work: number }): Camera | undefined {
   let best: { readonly camera: Camera; readonly cost: number } | undefined
   for (let azimuth = -f.halfTurn; azimuth < f.halfTurn; azimuth += f.cameraStep)
     for (let elevation = f.lowestElevation; elevation <= f.highestElevation; elevation += f.cameraStep) {
-      work.work += 1
-      if (!seenFrom(motion, Math.abs(toward(viewOf({ azimuth, elevation }))[axis]!))) continue
+      work.work += needs.length
+      if (!shows(needs, toward(viewOf({ azimuth, elevation })))) continue
       const turned = Math.abs(((azimuth - camera.azimuth + f.azimuthLimit + f.halfTurn) % f.azimuthLimit) - f.halfTurn)
       const cost = turned + Math.abs(elevation - camera.elevation)
       if (best === undefined || cost < best.cost) best = { camera: { azimuth, elevation }, cost }
     }
-  return best?.camera ?? camera
+  return best?.camera
 }
 
 export function arrowProblems(
@@ -217,12 +222,20 @@ export function arrowProblems(
   work: { work: number } = { work: 0 },
 ): readonly { code: string; says: string }[] {
   const facing = toward(viewOf(camera))
+  const needs = [
+    ...new Map(
+      arrows.flatMap(({ motion, way: { axis } }) =>
+        axis === "along" ? [] : [[`${motion === "turn" ? "turn" : "move"} ${String(axis)}`, { motion, axis }] as const],
+      ),
+    ).values(),
+  ]
+  if (shows(needs, facing)) return []
+  const every = nearestCamera(needs, camera, work)
   return arrows.flatMap(({ name, motion, way }) => {
     if (way.axis === "along") return []
-    const share = Math.abs(facing[way.axis]!)
-    if (seenFrom(motion, share)) return []
+    if (seenFrom(motion, Math.abs(facing[way.axis]!))) return []
     const axis = "xyz"[way.axis]!
-    const { azimuth, elevation } = nearestCamera(motion, way.axis, camera, work)
+    const { azimuth, elevation } = every ?? nearestCamera([{ motion, axis: way.axis }], camera, work) ?? camera
     const fix = ` Set the figure's camera to { azimuth: ${String(azimuth)}, elevation: ${String(elevation)} } with update({ target: figure, props: { camera } }); nudging a drawn layer detaches the figure and silences its checks.`
     return [
       {
