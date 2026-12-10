@@ -177,5 +177,5 @@ export {
 export { redoChangedNote, redoTooOldNote, undoStaysNote, type UndoStays } from "./undo-copy.js"
 export { runUndoStays } from "./run-undo-stays.js"
 export { productVersion } from "./product-version.js"
-export { buildStamp, type BuildStamp } from "./build-stamp.js"
+export { buildStamp } from "./build-stamp.js"
 export { scrubbed, scrubbedText } from "./telemetry-scrub.js"
