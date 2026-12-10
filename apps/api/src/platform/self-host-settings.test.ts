@@ -138,15 +138,15 @@ describe("readStartSettings for Aira's model and limits", () => {
 })
 
 describe("readSentrySettings", () => {
-  it("reads the DSN, the environment and the release, and leaves Sentry off without a DSN", () => {
-    expect(readSentrySettings({})).toEqual({ dsn: undefined, environment: "development", release: undefined })
+  it("reads the DSN, the environment and the commit, and leaves Sentry off without a DSN", () => {
+    expect(readSentrySettings({})).toEqual({ dsn: undefined, environment: "development", commit: undefined })
     expect(readSentrySettings({ SENTRY_DSN: "", RAILWAY_ENVIRONMENT_NAME: "production" })).toMatchObject({
       dsn: undefined,
       environment: "production",
     })
     expect(
       readSentrySettings({ SENTRY_DSN: "https://k@o1.ingest.sentry.io/2", RAILWAY_GIT_COMMIT_SHA: "abc123" }),
-    ).toEqual({ dsn: "https://k@o1.ingest.sentry.io/2", environment: "development", release: "abc123" })
+    ).toEqual({ dsn: "https://k@o1.ingest.sentry.io/2", environment: "development", commit: "abc123" })
   })
 })
 

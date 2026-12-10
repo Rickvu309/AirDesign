@@ -14,6 +14,7 @@ import type { PinnedNet } from "./platform/pinned-net.js"
 import type { AccountLimits } from "./platform/account-limits.js"
 import type { Sql } from "./platform/pool.js"
 import type { InstrumentMcp, ReportCrash, Track } from "./signals/signals.js"
+import type { ThreadWatch } from "./signals/thread-watch.js"
 
 export type ApiOptions = {
   readonly session: Sql
@@ -49,6 +50,7 @@ export type ApiOptions = {
   readonly track?: Track
   readonly crash?: ReportCrash
   readonly instrumentMcp?: InstrumentMcp
+  readonly watch?: ThreadWatch
   readonly intercom?: IntercomSecrets
   readonly trimHistory?: boolean
 }

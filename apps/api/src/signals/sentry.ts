@@ -1,10 +1,10 @@
-import { scrubbed, scrubbedText } from "@airdesign/catalog"
+import { buildStamp, scrubbed, scrubbedText } from "@airdesign/catalog"
 import * as Sentry from "@sentry/node"
 
 type SentrySettings = {
   readonly dsn: string | undefined
   readonly environment: string
-  readonly release: string | undefined
+  readonly commit: string | undefined
 }
 
 const processCrashes = new Set(["OnUncaughtException", "OnUnhandledRejection"])
@@ -31,12 +31,14 @@ export const sentryCollects = {
   stackFrameVariables: false,
 } satisfies Sentry.NodeOptions["dataCollection"]
 
-export function startSentry({ dsn, environment, release }: SentrySettings): void {
+export function startSentry({ dsn, environment, commit }: SentrySettings): void {
   if (!dsn) return
+  const stamp = buildStamp(commit)
   Sentry.init({
     dsn,
     environment,
-    ...(release ? { release } : {}),
+    release: stamp.release,
+    initialScope: { tags: { commit: stamp.commit, version: stamp.version } },
     tracesSampleRate: environment === "production" ? 0.1 : 1,
     integrations: (defaults) => [...defaults.filter(({ name }) => !processCrashes.has(name)), scrubbedTrace],
     dataCollection: sentryCollects,

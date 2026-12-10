@@ -19,13 +19,17 @@ const answers = {
 }
 
 async function observed(name: string) {
-  const seen: Parameters<ToolCalled>[] = []
+  const seen: [string, ...Parameters<ReturnType<ToolCalled>>][] = []
+  const started: string[] = []
   let failed: unknown
   const server = new ObservedTools(
     { name: "observed", version: "0.0.0" },
     "",
     new Set(Object.keys(answers)),
-    (...given) => void seen.push(given),
+    (tool) => {
+      started.push(tool)
+      return (ok, refusal) => void seen.push([tool, ok, refusal])
+    },
   )
   for (const [tool, answer] of Object.entries(answers)) server.registerTool(tool, {}, () => answer)
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
@@ -38,7 +42,7 @@ async function observed(name: string) {
     await client.close()
     await server.close()
   }
-  return { seen, failed }
+  return { seen, started, failed }
 }
 
 it("passes the refusal code of a failed call and never its note", async () => {

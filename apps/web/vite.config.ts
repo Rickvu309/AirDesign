@@ -3,6 +3,7 @@ import path from "node:path"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
+import { builtCommit, gitIn } from "./build-commit.ts"
 
 const root = path.resolve(import.meta.dirname, "../..")
 const deckView = path.resolve(import.meta.dirname, "deck-view.html")
@@ -13,7 +14,10 @@ const fullBlockList = /\/packages\/taste\/dist\/src\/catalog\/(block-list|block-
 const blockChunk =
   /\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.json$|\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.js$/
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  define: {
+    "import.meta.env.VITE_COMMIT": JSON.stringify(command === "build" ? builtCommit(gitIn(root)) : "unknown"),
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -122,4 +126,4 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
-})
+}))

@@ -1,8 +1,12 @@
-import { scrubbed, scrubbedText } from "@airdesign/catalog"
+import { buildStamp, scrubbed, scrubbedText } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import type { RootOptions } from "react-dom/client"
 
-type Settings = { readonly MODE: string; readonly VITE_SENTRY_DSN?: string | undefined }
+type Settings = {
+  readonly MODE: string
+  readonly VITE_SENTRY_DSN?: string | undefined
+  readonly VITE_COMMIT?: string | undefined
+}
 type Reports = Record<"onUncaughtError" | "onCaughtError" | "onRecoverableError", (error: unknown) => void>
 type ErrorOptions = Required<Pick<RootOptions, "onUncaughtError" | "onCaughtError" | "onRecoverableError">>
 
@@ -26,15 +30,17 @@ export const sentryScrubbing = {
 } satisfies Sentry.BrowserOptions
 
 export function startSentry(
-  { MODE, VITE_SENTRY_DSN }: Settings,
+  { MODE, VITE_SENTRY_DSN, VITE_COMMIT }: Settings,
   browser: Pick<Navigator, "webdriver">,
   page: Pick<Location, "hostname">,
 ): void {
   if (!VITE_SENTRY_DSN || page.hostname !== productionHost) return
+  const stamp = buildStamp(VITE_COMMIT)
   Sentry.init({
     dsn: VITE_SENTRY_DSN,
     environment: MODE,
-    initialScope: { tags: { automated: String(browser.webdriver) } },
+    release: stamp.release,
+    initialScope: { tags: { automated: String(browser.webdriver), commit: stamp.commit, version: stamp.version } },
     tracesSampleRate: MODE === "production" ? 0.1 : 1,
     tracePropagationTargets: [/^\//],
     ...sentryScrubbing,

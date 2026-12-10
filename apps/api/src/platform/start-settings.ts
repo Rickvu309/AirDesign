@@ -389,7 +389,7 @@ export function readSetupSettings(env: Environment): { readonly migrator: string
 export type SentrySettings = {
   readonly dsn: string | undefined
   readonly environment: string
-  readonly release: string | undefined
+  readonly commit: string | undefined
 }
 
 export function readDeckDatabase(env: Environment): string | StartRefusal {
@@ -400,7 +400,7 @@ export function readSentrySettings(env: Environment): SentrySettings {
   return {
     dsn: value(env, "SENTRY_DSN"),
     environment: value(env, "RAILWAY_ENVIRONMENT_NAME") ?? "development",
-    release: value(env, "RAILWAY_GIT_COMMIT_SHA"),
+    commit: value(env, "RAILWAY_GIT_COMMIT_SHA"),
   }
 }
 

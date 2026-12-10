@@ -1,3 +1,4 @@
+import { productVersion } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import { act } from "react"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
@@ -14,6 +15,7 @@ vi.mock("@sentry/react", async (actual) => {
 })
 
 const dsn = "https://public@o1.ingest.us.sentry.io/2"
+const commit = "4acc95d3ec1b2a7f0e9d8c6b5a4f3e2d1c0b9a87"
 const person = { webdriver: false } as Navigator
 const agent = { webdriver: true } as Navigator
 const production = { hostname: "studio.airdesign.app" }
@@ -71,18 +73,18 @@ it("starts on the production host for an automated browser and tags it automated
 
 it("starts in production with a tenth of traces and records no replay", () => {
   vi.mocked(Sentry.init).mockImplementation(() => undefined)
-  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn }, person, production)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn, VITE_COMMIT: commit }, person, production)
   expect(Sentry.init).toHaveBeenCalledOnce()
   expect(started()).toMatchObject({
     dsn,
-    initialScope: { tags: { automated: "false" } },
+    release: `airdesign@${productVersion}+${commit}`,
+    initialScope: { tags: { automated: "false", commit, version: productVersion } },
     environment: "production",
     tracesSampleRate: 0.1,
     tracePropagationTargets: [/^\//],
   })
   expect(started()).not.toHaveProperty("replaysSessionSampleRate")
   expect(started()).not.toHaveProperty("replaysOnErrorSampleRate")
-  expect(started()).not.toHaveProperty("release")
   expect(started().dataCollection).toEqual({
     cookies: false,
     httpHeaders: false,
@@ -94,6 +96,15 @@ it("starts in production with a tenth of traces and records no replay", () => {
   expect(integrations.map(({ name }) => name)).toEqual(["ScrubbedTrace", "BrowserTracing"])
   expect(Sentry.lazyLoadIntegration).not.toHaveBeenCalled()
   expect(Sentry.addIntegration).not.toHaveBeenCalled()
+})
+
+it("names its release unknown rather than a wrong commit when the build named none", () => {
+  vi.mocked(Sentry.init).mockImplementation(() => undefined)
+  startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn, VITE_COMMIT: "unknown" }, person, production)
+  expect(started()).toMatchObject({
+    release: `airdesign@${productVersion}+unknown`,
+    initialScope: { tags: { commit: "unknown", version: productVersion } },
+  })
 })
 
 it("traces every development page load", () => {

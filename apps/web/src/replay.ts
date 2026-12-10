@@ -1,8 +1,12 @@
-import { scrubbedText } from "@airdesign/catalog"
+import { buildStamp, scrubbedText } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import type { PostHogConfig } from "posthog-js"
 
-type Settings = { readonly MODE: string; readonly VITE_POSTHOG_KEY?: string | undefined }
+type Settings = {
+  readonly MODE: string
+  readonly VITE_POSTHOG_KEY?: string | undefined
+  readonly VITE_COMMIT?: string | undefined
+}
 
 const productionHost = "studio.airdesign.app"
 const media = ["img", "image", "picture", "svg", "video", "audio", "canvas", "object", "embed", "iframe"]
@@ -23,7 +27,6 @@ export const replayOptions = {
   ui_host: "https://us.posthog.com",
   persistence: "sessionStorage",
   person_profiles: "identified_only",
-  loaded: (client) => client.register({ $geoip_disable: true }),
   before_send: (event) =>
     event?.event === "$snapshot" ? { ...event, properties: scrubbedProperties(event.properties) } : null,
   disable_session_recording: false,
@@ -55,13 +58,17 @@ export const replayOptions = {
 } satisfies Partial<PostHogConfig>
 
 export async function startReplay(
-  { MODE, VITE_POSTHOG_KEY }: Settings,
+  { MODE, VITE_POSTHOG_KEY, VITE_COMMIT }: Settings,
   browser: Pick<Navigator, "webdriver">,
   page: Pick<Location, "hostname">,
 ): Promise<void> {
   if (!VITE_POSTHOG_KEY || MODE !== "production" || browser.webdriver || page.hostname !== productionHost) return
   const [{ default: posthog }] = await Promise.all([import("posthog-js"), import("posthog-js/dist/posthog-recorder")])
-  posthog.init(VITE_POSTHOG_KEY, replayOptions)
+  const { commit, version } = buildStamp(VITE_COMMIT)
+  posthog.init(VITE_POSTHOG_KEY, {
+    ...replayOptions,
+    loaded: (client) => client.register({ $geoip_disable: true, commit, version }),
+  })
   Sentry.getGlobalScope().addEventProcessor((event) => ({
     ...event,
     tags: { ...event.tags, posthog_replay: posthog.get_session_replay_url({ withTimestamp: true }) },

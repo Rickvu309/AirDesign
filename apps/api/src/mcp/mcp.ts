@@ -10,7 +10,7 @@ export type McpMount = {
   readonly origins: Origins
   readonly bodyCap: number
   readonly fail: (error: unknown) => void
-  readonly toolCalled?: (tool: string, ok: boolean, refusal: string | undefined) => void
+  readonly toolCalled?: (tool: string) => (ok: boolean, refusal: string | undefined) => void
   readonly instrument?: (server: unknown) => void
 }
 

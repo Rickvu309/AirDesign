@@ -2,7 +2,7 @@ import { createServer, type Server } from "node:http"
 import type { AddressInfo } from "node:net"
 import { gunzipSync } from "node:zlib"
 import Anthropic from "@anthropic-ai/sdk"
-import { imageUploadUrl, presentPagePath } from "@airdesign/catalog"
+import { imageUploadUrl, presentPagePath, productVersion } from "@airdesign/catalog"
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client"
 import { McpServer } from "@modelcontextprotocol/server"
 import * as Sentry from "@sentry/node"
@@ -12,7 +12,7 @@ import { startSentry } from "./sentry.js"
 const presentToken = "Qx7_kP2mZr9aBcDeFgHiJk"
 const uploadToken = "uploadTokenOnlyTheAgentHolds42"
 const deckText = "Quarterly plan only the owner reads"
-const release = "release-under-test"
+const commit = "4acc95d3ec1b2a7f0e9d8c6b5a4f3e2d1c0b9a87"
 const received: string[] = []
 let receiver: Server
 let origin = ""
@@ -45,7 +45,7 @@ beforeAll(async () => {
   })
   await new Promise<void>((resolve) => receiver.listen(0, "127.0.0.1", resolve))
   origin = `http://127.0.0.1:${String((receiver.address() as AddressInfo).port)}`
-  startSentry({ dsn: `http://public@${origin.slice("http://".length)}/1`, environment: "development", release })
+  startSentry({ dsn: `http://public@${origin.slice("http://".length)}/1`, environment: "development", commit })
 })
 
 afterAll(async () => {
@@ -96,7 +96,7 @@ it("sends errors and traces with their release, and no token, sign-in link or de
   )
   await Sentry.flush(5_000)
   const sent = received.join("\n")
-  expect(sent).toContain(release)
+  expect(sent).toContain(`airdesign@${productVersion}+${commit}`)
   expect(sent).toContain("airdesign_execute")
   expect(sent).toContain("claude-haiku-5-5")
   expect(sent).toContain("/p/[Filtered]")
