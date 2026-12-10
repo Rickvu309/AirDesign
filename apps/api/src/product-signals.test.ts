@@ -7,6 +7,7 @@ import {
   airaRoutes,
   countryHeader,
   creditsRoutes,
+  productVersion,
   deckExportRoute,
   doomRoutes,
   mcpRoutes,
@@ -136,7 +137,14 @@ function events(
       event,
       distinct_id: createHmac("sha256", secret).update(email).digest("hex"),
       ...(timestamp === undefined ? {} : { timestamp }),
-      properties: { ...allowed, internal: email === owner, $process_person_profile: false, $geoip_disable: true },
+      properties: {
+        ...allowed,
+        commit: "unknown",
+        version: productVersion,
+        internal: email === owner,
+        $process_person_profile: false,
+        $geoip_disable: true,
+      },
     })),
   )
 }
