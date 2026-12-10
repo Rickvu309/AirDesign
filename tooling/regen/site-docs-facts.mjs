@@ -3,7 +3,7 @@ import { factsOf } from "./site-docs.mjs"
 
 await import("../../apps/api/src/source-hooks.ts")
 const { catalog, projectTools, toolInputSchema } = await import("@airdesign/catalog")
-const { guides } = await import("@airdesign/agent")
+const { guides } = await import("@airdesign/taste")
 const { routes } = await import("../../apps/api/src/server.ts")
 const { settings } = await import("../../apps/api/src/platform/settings-table.ts")
 
