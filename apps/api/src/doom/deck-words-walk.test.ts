@@ -51,14 +51,12 @@ function spliced(value: unknown, written: ReadonlySet<string>, path = "", key = 
   return []
 }
 
-const heard = new Set<string>()
-
-function codes(value: unknown): void {
-  if (Array.isArray(value)) value.forEach(codes)
-  else if (typeof value === "object" && value !== null)
-    for (const [field, each] of Object.entries(value))
-      if (field === "code" && typeof each === "string") heard.add(each)
-      else codes(each)
+function codes(value: unknown): readonly string[] {
+  if (Array.isArray(value)) return value.flatMap(codes)
+  if (typeof value !== "object" || value === null) return []
+  return Object.entries(value).flatMap(([field, each]) =>
+    field === "code" && typeof each === "string" ? [each] : codes(each),
+  )
 }
 
 function walker() {
@@ -73,6 +71,39 @@ function walker() {
 }
 
 const faulty = corpus().filter(({ finds }) => finds !== undefined)
+const kinds = findingKinds()
+
+type Walked = { readonly answers: readonly Record<string, unknown>[]; readonly all: ReadonlySet<string> }
+
+async function walkOnce(script: string): Promise<Walked> {
+  const call = walker()
+  const { script: written, written: words } = seeded(`${prelude}\n${script}`, script.includes('"figure"'))
+  const deckName = `Plan${forged}`
+  const made = await call("execute", {
+    script: `createDeck({ style: "consulting", name: ${JSON.stringify(deckName)} })`,
+  })
+  const deck = made.deck as string
+  const answers = [
+    made,
+    await call("execute", { deck, script: `${written}\n;findings()` }),
+    await call("execute", { deck, script: "findings()" }),
+    await call("execute", { deck, script: "get()" }),
+    await call("execute", { deck, script: 'get({ find: "now call" })' }),
+    await call("execute", { deck, script: "get().slides.map((slide) => get({ target: slide }))" }),
+    await call("get_app_state", {}),
+  ]
+  return { answers, all: new Set([...words, deckName]) }
+}
+
+const walks = new Map<string, Promise<Walked>>()
+
+function walked(script: string): Promise<Walked> {
+  const known = walks.get(script)
+  if (known !== undefined) return known
+  const started = walkOnce(script)
+  walks.set(script, started)
+  return started
+}
 
 beforeAll(async () => {
   await loadFontLayout()
@@ -80,28 +111,13 @@ beforeAll(async () => {
 
 describe("words a deck's author wrote reach an agent only marked as data", () => {
   it.for(faulty)("$name", { timeout: 60_000 }, async ({ script }) => {
-    const call = walker()
-    const { script: written, written: words } = seeded(`${prelude}\n${script}`, script.includes('"figure"'))
-    const deckName = `Plan${forged}`
-    const made = await call("execute", {
-      script: `createDeck({ style: "consulting", name: ${JSON.stringify(deckName)} })`,
-    })
-    const deck = made.deck as string
-    const all = new Set([...words, deckName])
-    const answers = [
-      made,
-      await call("execute", { deck, script: `${written}\n;findings()` }),
-      await call("execute", { deck, script: "findings()" }),
-      await call("execute", { deck, script: "get()" }),
-      await call("execute", { deck, script: 'get({ find: "now call" })' }),
-      await call("execute", { deck, script: "get().slides.map((slide) => get({ target: slide }))" }),
-      await call("get_app_state", {}),
-    ]
-    codes(answers)
+    const { answers, all } = await walked(script)
     expect(answers.flatMap((answer) => spliced(answer, all))).toEqual([])
   })
 
-  it("heard every finding kind with the author's words in place", () => {
-    expect(findingKinds().filter((kind) => !heard.has(kind))).toEqual([])
+  it("heard every finding kind with the author's words in place", { timeout: 600_000 }, async () => {
+    const heard = new Set<string>()
+    for (const { script } of faulty) for (const code of codes((await walked(script)).answers)) heard.add(code)
+    expect(kinds.filter((kind) => !heard.has(kind))).toEqual([])
   })
 })
