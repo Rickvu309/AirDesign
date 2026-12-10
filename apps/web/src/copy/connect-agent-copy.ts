@@ -8,6 +8,7 @@ export const connectAgentCopy = {
   copyFailed: "Unable to copy",
   copyManually: "Text selected. Copy it with your keyboard or selection menu.",
   addressStep: "Copy the address",
+  linkStep: "Add AirDesign to Claude",
   commandStep: "Run this in your terminal",
   loadFailed: "Unable to load your address. Check your connection and try again.",
   connectedBody: "It can read and edit all your decks.",
@@ -40,10 +41,19 @@ type AddressWay = {
   open?: { label: string; href: string }
 }
 
+type InstallWay = {
+  kind: "install"
+  id: "claude-app"
+  add: string
+  open: string
+  allow: string
+}
+
 type CommandWay = {
   kind: "command"
   id: "claude-code" | "codex"
   allow: string
+  web?: { text: string; link: string }
 }
 
 type PromptWay = {
@@ -52,7 +62,7 @@ type PromptWay = {
   allow: string
 }
 
-export type ConnectWay = (AddressWay | CommandWay | PromptWay) & {
+export type ConnectWay = (AddressWay | InstallWay | CommandWay | PromptWay) & {
   tab: string
   name: string
 }
@@ -76,9 +86,10 @@ export const connectChoices = [
         id: "claude-app",
         tab: "Claude app",
         name: "Claude",
-        kind: "address",
-        add: "Add it as a custom connector, then select Allow.",
-        open: { label: "Open Claude connectors", href: "https://claude.ai/customize/connectors" },
+        kind: "install",
+        add: "Claude opens with AirDesign filled in. Add the connector, then connect it.",
+        open: "Open Claude",
+        allow: "Your browser asks if Claude can use AirDesign. It then works in the Claude app and in Claude Code.",
       },
       {
         id: "claude-code",
@@ -87,6 +98,10 @@ export const connectChoices = [
         kind: "command",
         allow:
           "Your browser opens and asks if Claude Code can use AirDesign. Then restart Claude Code if it is already open.",
+        web: {
+          text: "For Claude Code on the web, add AirDesign to Claude instead, then start a new session.",
+          link: "add AirDesign to Claude",
+        },
       },
     ],
   },

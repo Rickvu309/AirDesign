@@ -17,6 +17,7 @@ const { address, steps } = installStepsOf(import.meta.env.PUBLIC_APP_ORIGIN);
       <>
         <h2>{step.name}</h2>
         <p>{step.note}</p>
+        {step.link && <p><a href={step.link.href}>{step.link.label}</a></p>}
         {step.lines.length > 0 && <InstallLines lines={step.lines} />}
       </>
     ))
