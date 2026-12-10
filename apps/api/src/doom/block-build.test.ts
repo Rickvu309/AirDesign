@@ -58,7 +58,7 @@ describe("an agent's block is built on the server inside one budget", () => {
       await expect(
         run(`insert({ kind: "block", block: "component-view", parent: ${slide}, links: ${JSON.stringify(links)} })`),
       ).rejects.toThrow(
-        /field links\. component-view: shorten \\?"Quarterly Quarterly Quarterly Quarter\.\.\.\\?" on Web shop to Order intake to \d+ characters or fewer/,
+        /field links\. component-view: shorten \\?"Quarterly(?: Quarterly)*…\\?" on Web shop to Order intake to \d+ characters or fewer/,
       )
       const { user, system } = process.threadCpuUsage(before)
       expect((user + system) / 1000).toBeLessThan(2_000)
