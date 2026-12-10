@@ -8,7 +8,7 @@ import { bundledBrands, bundledSet, type LogoSet } from "../platform/logo-set.js
 import type { PinnedNet } from "../platform/pinned-net.js"
 import type { Sql } from "../platform/pool.js"
 import { nodeNet } from "../platform/image-fetch.js"
-import { pageNet, siteIcons, type FoundIcon } from "../platform/site-icons.js"
+import { iconCap, pageNet, siteIcons, type FoundIcon } from "../platform/site-icons.js"
 
 export type Logo = Omit<LogoCandidate, "data"> & {
   readonly bytes: Uint8Array
@@ -28,12 +28,26 @@ export type LogoFinder = {
   readonly now?: () => number
   readonly wait?: number
   readonly admit?: () => Promise<boolean>
+  readonly kept?: number
 }
 
 const coldWait = 1_800
 const shown = 4
 const keptHit = 30 * 24 * 60 * 60 * 1000
 const keptMiss = 24 * 60 * 60 * 1000
+const keptFinds = 2_000
+
+const evictSql = `
+with gone as (
+  delete from deck.logo_find where key in (select key from deck.logo_find order by used desc, key offset $1)
+  returning key, found
+)
+delete from deck.logo_file f
+where f.sha256 in (select e ->> 'id' from gone cross join jsonb_array_elements(gone.found -> 'found') e)
+  and not exists (
+    select 1 from deck.logo_find k cross join jsonb_array_elements(k.found -> 'found') e
+    where e ->> 'id' = f.sha256 and k.key not in (select key from gone)
+  )`
 
 const sha = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
 
@@ -71,7 +85,10 @@ type FileRow = { type: string; bytes: Buffer; width: number; height: number; alp
 
 async function keptFind(db: Sql, key: string, now: number): Promise<Kept | undefined> {
   const row = (
-    await db.query<{ checked: Date; found: Kept }>("select checked, found from deck.logo_find where key = $1", [key])
+    await db.query<{ checked: Date; found: Kept }>(
+      "update deck.logo_find set used = $2 where key = $1 returning checked, found",
+      [key, new Date(now)],
+    )
   ).rows[0]
   if (row === undefined) return undefined
   const age = now - row.checked.getTime()
@@ -100,7 +117,14 @@ async function filesOf(db: Sql, found: readonly Found[]): Promise<Logo[] | undef
   return logos
 }
 
-async function keep(db: Sql, key: string, now: number, kept: Kept, icon?: FoundIcon & { readonly id: string }) {
+async function keep(
+  db: Sql,
+  key: string,
+  now: number,
+  most: number,
+  kept: Kept,
+  icon?: FoundIcon & { readonly id: string },
+) {
   if (icon !== undefined)
     await db.query(
       `insert into deck.logo_file (sha256, type, bytes, width, height, alpha) values ($1, $2, $3, $4, $5, $6)
@@ -108,10 +132,11 @@ async function keep(db: Sql, key: string, now: number, kept: Kept, icon?: FoundI
       [icon.id, icon.type, Buffer.from(icon.bytes), icon.width, icon.height, icon.alpha],
     )
   await db.query(
-    `insert into deck.logo_find (key, checked, found) values ($1, $2, $3)
-     on conflict (key) do update set checked = excluded.checked, found = excluded.found`,
+    `insert into deck.logo_find (key, checked, found, used) values ($1, $2, $3, $2)
+     on conflict (key) do update set checked = excluded.checked, found = excluded.found, used = excluded.used`,
     [key, new Date(now), JSON.stringify(kept)],
   )
+  await db.query(evictSql, [most])
 }
 
 async function upstream(query: BrandQuery & { readonly domain: string }, finder: LogoFinder, deadline: number) {
@@ -154,9 +179,11 @@ export async function findLogos(db: Sql, query: BrandQuery, finder: LogoFinder =
     if (logos !== undefined) return { ok: true, logos }
   }
   if (finder.admit !== undefined && !(await finder.admit())) return { ok: false, miss: "limit" }
-  const got = await upstream({ ...query, domain: query.domain }, finder, now + (finder.wait ?? coldWait))
+  const most = finder.kept ?? keptFinds
+  const fetched = await upstream({ ...query, domain: query.domain }, finder, now + (finder.wait ?? coldWait))
+  const got = typeof fetched !== "string" && fetched.icon.bytes.length > iconCap ? "none" : fetched
   if (typeof got === "string") {
-    await keep(db, query.key, now, { found: [], miss: got })
+    await keep(db, query.key, now, most, { found: [], miss: got })
     return { ok: false, miss: got }
   }
   const id = sha(got.icon.bytes)
@@ -167,7 +194,7 @@ export async function findLogos(db: Sql, query: BrandQuery, finder: LogoFinder =
     licence: got.licence,
     ...("color" in got ? { color: got.color } : {}),
   }
-  await keep(db, query.key, now, { found: [each] }, { ...got.icon, id })
+  await keep(db, query.key, now, most, { found: [each] }, { ...got.icon, id })
   const { bytes, type, width, height, alpha } = got.icon
   return { ok: true, logos: [{ ...each, kind: "icon", bytes, type, width, height, alpha }] }
 }

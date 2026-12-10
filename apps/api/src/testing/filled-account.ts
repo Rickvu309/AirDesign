@@ -169,6 +169,7 @@ export const accountTables = [
   ["deck.media", "deck = any($1::text[])", "decks"],
   ["deck.original_delete", "owner = $1", "email"],
   ["deck.image_upload", "email = $1", "email"],
+  ["deck.edit_bytes", "account = $1", "email"],
 ] as const
 
 export async function personalRows(sql: Sql, filled: Filled): Promise<Record<string, number>> {

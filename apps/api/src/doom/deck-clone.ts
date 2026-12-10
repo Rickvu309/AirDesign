@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
+import { chargedSql } from "./account-room.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { mediaKey } from "./media.js"
 
@@ -18,9 +19,10 @@ logged as (
 ),
 landed as (select id from inserted),
 written as (${writeNodesSql.replace("$NODES", "$8")}),
+${chargedSql("inserted", "$2", "octet_length($7::text)")},
 copied as (
-  insert into deck.media (key, deck, sha256, bytes)
-  select m.key, landed.id, m.sha256, m.bytes
+  insert into deck.media (key, deck, sha256, bytes, account)
+  select m.key, landed.id, m.sha256, m.bytes, $2
   from landed, jsonb_to_recordset($9::jsonb) as m(key text, sha256 text, bytes integer)
 ),
 used as (

@@ -17,10 +17,10 @@ with live as (
 ), held as (
   select coalesce(sum(bytes), 0) as total from deck.media where deck = $1
 ), account as (
-  select ${accountStoredSql("(select owner from deck.doom where id = $1)")} as total
+  select ${accountStoredSql("$2")} as total
 ), inserted as (
-  insert into deck.media (key, deck, sha256, bytes)
-  select $3::text, live.id, $4::text, $5::integer from live, held, account
+  insert into deck.media (key, deck, sha256, bytes, account)
+  select $3::text, live.id, $4::text, $5::integer, $2::text from live, held, account
   where held.total + $5::integer < $6::bigint and account.total + $5::integer <= $7::float8
   on conflict (deck, sha256) do nothing
   returning key, bytes
