@@ -357,6 +357,13 @@ const rows = [
     gate: { order: 25 },
   },
   {
+    name: "hosting-files",
+    kind: "rule",
+    command: "node",
+    args: ["tooling/source-checks/hosting-files.mjs"],
+    gate: { order: 26 },
+  },
+  {
     name: "licence-answers",
     kind: "rule",
     command: "node",

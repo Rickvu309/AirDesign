@@ -20,4 +20,34 @@ const requirePinnedNode = (running = process.version, folder = root) => {
   process.exit(1)
 }
 
-module.exports = { pinnedMajor, nodeMismatch, requirePinnedNode }
+const pinFaults = ({ nodeVersion, dockerfile, engines }) => {
+  const pinned = nodeVersion.trim().replace(/^v/, "")
+  if (!/^\d+\.\d+\.\d+$/.test(pinned))
+    return [
+      `.node-version says ${pinned}, so ci and the hosting platform take the newest release of it. Pin an exact version such as 24.22.3.`,
+    ]
+  const images = [...dockerfile.matchAll(/^FROM node:([^\s-]+)/gm)].map((match) => match[1])
+  return [
+    ...(images.length === 0 ? ["self-host.Dockerfile builds from no node image."] : []),
+    ...images
+      .filter((image) => image !== pinned)
+      .map(
+        (image) =>
+          `self-host.Dockerfile builds from node:${image}, but .node-version pins ${pinned}. Change both together.`,
+      ),
+    ...(engines === `${pinned.split(".")[0]}.x`
+      ? []
+      : [
+          `package.json engines.node is ${engines}, but .node-version pins ${pinned}. Write ${pinned.split(".")[0]}.x.`,
+        ]),
+  ]
+}
+
+const repoPinFaults = (folder = root) =>
+  pinFaults({
+    nodeVersion: fs.readFileSync(path.join(folder, ".node-version"), "utf8"),
+    dockerfile: fs.readFileSync(path.join(folder, "self-host.Dockerfile"), "utf8"),
+    engines: JSON.parse(fs.readFileSync(path.join(folder, "package.json"), "utf8")).engines?.node,
+  })
+
+module.exports = { pinnedMajor, nodeMismatch, requirePinnedNode, pinFaults, repoPinFaults }

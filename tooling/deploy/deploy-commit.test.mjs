@@ -1,4 +1,12 @@
-import { chooseDeploy, greenPushArgs, latestConclusions, pushGreen, versionLive, versionOf } from "./deploy-commit.mjs"
+import {
+  applyDeploy,
+  chooseDeploy,
+  greenPushArgs,
+  latestConclusions,
+  pushGreen,
+  versionLive,
+  versionOf,
+} from "./deploy-commit.mjs"
 import { same } from "../shared/same.mjs"
 
 const live = "aafecf80470182f85f59b888576180f6d8986cb8"
@@ -155,5 +163,76 @@ same(
 same("a version that does not answer is an error", versionLive({ status: 0 }), { error: "no answer" })
 same("a missing version is not a commit", versionLive({ status: 404 }), {})
 same("a version names the commit it serves", versionLive({ status: 200, json: { commit: settled } }), { live: settled })
+
+const pushes = () => ({ status: 0, stdout: "" })
+const stillServes = async () => older
+const verdictOf = (state, at) => async (deployed) => ({ state, ...(at ? { at } : {}), sha: deployed })
+
+same(
+  "an API build the platform failed ends the deploy red and says production kept the previous commit",
+  await applyDeploy({
+    sha: settled,
+    git: pushes,
+    platform: verdictOf("failure", "2026-12-10T13:07:16Z"),
+    live: stillServes,
+  }),
+  {
+    code: 1,
+    outputs: `verdict=failure\nline=The API deploy of ${settled.slice(0, 10)} failed on the platform at 20:07 ICT (failure), and production still serves the previous commit ${older.slice(0, 10)}.\n`,
+  },
+)
+same(
+  "a platform error ends the deploy red",
+  (await applyDeploy({ sha: settled, git: pushes, platform: verdictOf("error"), live: stillServes })).code,
+  1,
+)
+same(
+  "only a platform success marks the API deployed",
+  await applyDeploy({ sha: settled, git: pushes, platform: verdictOf("success"), live: stillServes }),
+  {
+    code: 0,
+    outputs: `verdict=success\nline=The platform deployed the API at ${settled.slice(0, 10)}.\ndeployed=true\n`,
+  },
+)
+const unknown = await applyDeploy({ sha: settled, git: pushes, platform: verdictOf("absent"), live: stillServes })
+same(
+  "no record is neither red nor deployed",
+  [unknown.code, unknown.outputs.includes("deployed=true"), unknown.outputs.split("\n")[0]],
+  [0, false, "verdict=absent"],
+)
+const pending = await applyDeploy({ sha: settled, git: pushes, platform: verdictOf("pending"), live: stillServes })
+same(
+  "a deploy with no verdict is neither red nor deployed",
+  [pending.code, pending.outputs.includes("deployed=true")],
+  [0, false],
+)
+
+const waitedOn = []
+await applyDeploy({
+  sha: settled,
+  git: (args) => {
+    if (args[0] === "push") return { status: 1, stdout: "" }
+    if (args[0] === "rev-parse") return { status: 0, stdout: `${buildOrder}\n` }
+    return { status: 0, stdout: "" }
+  },
+  platform: async (deployed) => {
+    waitedOn.push(deployed)
+    return { state: "success", sha: deployed }
+  },
+  live: stillServes,
+})
+same("a green branch already ahead waits on the commit green holds", waitedOn, [buildOrder])
+same(
+  "a push that fails is red without asking the platform",
+  (
+    await applyDeploy({
+      sha: settled,
+      git: () => ({ status: 1, stdout: "" }),
+      platform: verdictOf("success"),
+      live: stillServes,
+    })
+  ).code,
+  1,
+)
 
 console.log("deploy-commit tests passed")

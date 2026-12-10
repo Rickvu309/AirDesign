@@ -7,7 +7,7 @@ const wanted = "b".repeat(40)
 const newer = "c".repeat(40)
 const origin = "https://api.example"
 
-const production = ({ answers, contains = [] }) => {
+const production = ({ answers, contains = [], older: count = 3 }) => {
   let clock = 0
   const asked = []
   const waits = []
@@ -20,6 +20,8 @@ const production = ({ answers, contains = [] }) => {
     if (args[0] === "fetch") return { status: 0, stdout: "" }
     if (args[0] === "cat-file") return { status: [older, wanted, newer].some((sha) => args[2].startsWith(sha)) ? 0 : 1 }
     if (args[0] === "merge-base") return { status: contains.includes(args[3]) ? 0 : 1 }
+    if (args[0] === "rev-list")
+      return args[2] === `${older}..${wanted}` ? { status: 0, stdout: `${count}\n` } : { status: 0, stdout: "0\n" }
     throw new Error(`unexpected git ${args.join(" ")}`)
   }
   const wait = async (ms) => {
@@ -52,11 +54,15 @@ same(
   true,
 )
 
+const noRecord = () => ({ state: "absent" })
 const stuck = production({ answers: [older] })
 same(
-  "production still at an older commit after fifteen minutes fails and names both commits",
-  await deployedCommit({ origin, wanted, ...stuck }),
-  { ok: false, line: `production API still at ${older}, wanted ${wanted}` },
+  "production still at an older commit after fifteen minutes fails and says how far behind it is",
+  await deployedCommit({ origin, wanted, ...stuck, platform: noRecord }),
+  {
+    ok: false,
+    line: `After 15 minutes: production API still serves ${older.slice(0, 12)}, 3 commits older than ${wanted.slice(0, 12)}; the platform has no deployment record for ${wanted.slice(0, 12)}.`,
+  },
 )
 same(
   "it gives up after fifteen minutes",
@@ -67,9 +73,50 @@ same(
 const silent = production({ answers: [undefined] })
 same(
   "an API that never answers fails",
-  (await deployedCommit({ origin, wanted, ...silent })).line,
-  `production API still at no commit, wanted ${wanted}`,
+  (await deployedCommit({ origin, wanted, ...silent, platform: noRecord })).line,
+  `After 15 minutes: production API answers no commit; the platform has no deployment record for ${wanted.slice(0, 12)}.`,
 )
+
+const tenDecember = production({ answers: [wanted, older] })
+const recordsAsked = []
+same(
+  "the 10 December wait names the web app ahead of the API and the platform's failed deployment",
+  await deployedCommit({
+    origins: [
+      { origin: "https://studio.example", label: "web app" },
+      { origin, label: "production API" },
+    ],
+    wanted,
+    ...tenDecember,
+    read: async (url) => ({ status: 200, json: { commit: url.startsWith("https://studio") ? wanted : older } }),
+    platform: (sha) => {
+      recordsAsked.push(sha)
+      return { state: "failure", at: "2026-12-10T13:07:16Z" }
+    },
+  }),
+  {
+    ok: false,
+    line: `After 15 minutes: production API still serves ${older.slice(0, 12)}, 3 commits older than ${wanted.slice(0, 12)}; the web app already serves ${wanted.slice(0, 12)}, ahead of the production API; the platform's deployment record for ${wanted.slice(0, 12)} says failure at 20:07 ICT, so the API keeps its older commit until a later deploy succeeds.`,
+  },
+)
+same("it reads the platform's record for the wanted commit once, when it gives up", recordsAsked, [wanted])
+
+const webBehind = production({ answers: [older] })
+const notAsked = []
+same(
+  "a web app that is behind is named without asking the platform",
+  await deployedCommit({
+    origins: [{ origin: "https://studio.example", label: "web app" }],
+    wanted,
+    ...webBehind,
+    platform: (sha) => notAsked.push(sha),
+  }),
+  {
+    ok: false,
+    line: `After 15 minutes: web app still serves ${older.slice(0, 12)}, 3 commits older than ${wanted.slice(0, 12)}.`,
+  },
+)
+same("the platform is the API's, so a web wait never asks it", notAsked, [])
 
 const both = production({ answers: [older, wanted] })
 same(

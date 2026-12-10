@@ -12,6 +12,7 @@ on:
 permissions:
   actions: read
   contents: write
+  deployments: read
   issues: write
 
 jobs:
@@ -19,7 +20,7 @@ jobs:
     name: deploy ${{ matrix.app }}
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -83,9 +84,9 @@ jobs:
         continue-on-error: true
         env:
           SHA: ${{ steps.choose.outputs.sha }}
-        run: |
-          node tooling/deploy/deploy-commit.mjs --apply
-          echo "deployed=true" >> "$GITHUB_OUTPUT"
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node tooling/deploy/deploy-commit.mjs --apply >> "$GITHUB_OUTPUT"
       - id: record
         if: "matrix.app == 'web' && steps.choose.outputs.sha != ''"
         continue-on-error: true
@@ -112,7 +113,13 @@ jobs:
           OUTCOMES: checkout=${{ steps.checkout.outcome }} pnpm=${{ steps.pnpm.outcome }} node=${{ steps.node.outcome }} choose=${{ steps.choose.outcome }} commit=${{ steps.commit.outcome }} install=${{ steps.install.outcome }} deploy=${{ steps.deploy.outcome }} branch=${{ steps.branch.outcome }} record=${{ steps.record.outcome }} artifact=${{ steps.artifact.outcome }}
           APP: ${{ matrix.app }}
           WHAT: ${{ matrix.what }}
+          VERDICT: ${{ steps.branch.outputs.verdict }}
+          VERDICT_LINE: ${{ steps.branch.outputs.line }}
         run: |
+          if [ "$VERDICT" = "absent" ] || [ "$VERDICT" = "pending" ]; then
+            echo "::warning::$VERDICT_LINE"
+            exit 0
+          fi
           failed=""
           for outcome in $OUTCOMES; do
             case "$outcome" in
@@ -129,9 +136,19 @@ jobs:
             exit 0
           fi
           line="$WHAT deploy of $HEAD_SHA failed in:$failed. $RUN_URL"
+          if [ -n "$VERDICT_LINE" ]; then
+            line="$VERDICT_LINE $RUN_URL"
+          fi
           if [ -n "$open" ]; then
             gh issue comment "$open" --body "$line"
           else
             gh label create "$label" --description "$title" --color B60205 --force
             gh issue create --title "$title" --label "$label" --body "$line"
           fi
+      - id: verdict
+        if: steps.branch.outputs.verdict == 'failure' || steps.branch.outputs.verdict == 'error'
+        env:
+          VERDICT_LINE: ${{ steps.branch.outputs.line }}
+        run: |
+          echo "::error::$VERDICT_LINE"
+          exit 1

@@ -13,6 +13,7 @@ on:
 permissions:
   actions: read
   contents: read
+  deployments: read
   issues: write
 
 concurrency:
@@ -56,6 +57,8 @@ jobs:
       - name: wait for the deployed web app and API
         env:
           WANTED: ${{ steps.wanted.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: node tooling/deploy/production-commit.mjs "$WANTED" web api
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/playwright
