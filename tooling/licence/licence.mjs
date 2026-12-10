@@ -64,6 +64,23 @@ const logoSets = (root) =>
     ([name, source]) => `- ${name}, ${source.version}: ${source.terms ?? source.licence}`,
   )
 
+const testLogoFolder = "tests/browser/fixtures"
+
+const testLogos = (root) => {
+  const files = exists(root, testLogoFolder)
+    ? fs
+        .readdirSync(path.join(root, testLogoFolder))
+        .filter((name) => /^logo-.+\.png$/.test(name))
+        .sort()
+        .map((name) => `${testLogoFolder}/${name}`)
+    : []
+  return files.length === 0
+    ? []
+    : [
+        `- Logos of other projects and companies, used only by tests: ${files.join(", ")}. Each one's owner, source and terms are in ${testLogoFolder}/sample-pictures.json.`,
+      ]
+}
+
 const npmFonts = (root) =>
   ["apps/web", "apps/site"]
     .flatMap((app) =>
@@ -93,6 +110,7 @@ export const noticeText = (root, config) =>
     "Other companies' names, logos and marks in this repository are not under AGPL-3.0 or MIT. They belong to their owners, and these licences give no right to use them. These files hold them:",
     "",
     ...config.marks.map((mark) => `- ${mark.name}, owned by ${mark.owner}: ${mark.files.join(", ")}.`),
+    ...testLogos(root),
     "",
     "Third-party material in this repository keeps its own licence. Each entry names its files.",
     "",

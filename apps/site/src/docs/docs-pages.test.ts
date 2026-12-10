@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { expect, it } from "vitest"
 import { installStepsOf, renderLlmsTxt } from "../install/install-guide"
+import { canonicalUrlFor, pageMetadata } from "../site/site-metadata"
 import { docsPageOf, docsPages, readableMarkdown } from "./docs-pages"
 
 const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8")
@@ -49,6 +50,18 @@ it("lists every docs page in llms.txt, linked to its markdown", () => {
   const text = renderLlmsTxt("https://studio.airdesign.app")
   for (const page of docsPages)
     expect(text).toContain(`- [${page.title}](https://airdesign.app/docs/${page.slug}.md): ${page.description}`)
+})
+
+it("lists the pricing, licence, security and Enterprise pages in llms.txt", () => {
+  const text = renderLlmsTxt("https://studio.airdesign.app")
+  for (const route of ["/pricing", "/licence", "/security", "/enterprise"] as const) {
+    const page = pageMetadata[route]
+    expect(text).toContain(`- [${page.title}](${canonicalUrlFor(route)}): ${page.description}`)
+  }
+})
+
+it("links llms.txt from the docs entry page", () => {
+  expect(docsPageOf("/docs")?.markdown).toContain("](/llms.txt)")
 })
 
 it("serves markdown whose links leave the page whole for a reader with no site around it", () => {

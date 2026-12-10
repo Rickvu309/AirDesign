@@ -25,3 +25,4 @@ One command starts the whole product on your own machine.
 - [MCP tools](/docs/tools/): every tool your agent gets, with its input.
 - [API routes](/docs/routes/): every route the server answers.
 - [Self-host settings](/docs/settings/): every setting, what to put there and its default.
+- [llms.txt](/llms.txt): every page here as one list for your agent to read.
