@@ -211,7 +211,7 @@ export function DecksShell({
                 <DropdownMenuItem onClick={onSignOut}>{settingsCopy.signOut}</DropdownMenuItem>
                 <p
                   data-product-version
-                  className="px-2 pt-1.5 pb-1 text-[length:var(--type-caption)] leading-[var(--leading-body)] text-faint"
+                  className="px-2 pt-1.5 pb-1 text-[length:var(--type-caption)] leading-[var(--leading-body)] text-muted-foreground"
                 >
                   {settingsCopy.version(productVersion)}
                 </p>
