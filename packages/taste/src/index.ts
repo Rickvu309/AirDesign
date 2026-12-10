@@ -8,7 +8,7 @@ export {
   rebuildOf,
   roomOfLayer,
   sketchAt,
-  spareAt,
+  spareOf,
 } from "./catalog/index.js"
 export { spareHeld } from "./catalog/spare-held.js"
 export type { Sketch } from "./families/kit/index.js"

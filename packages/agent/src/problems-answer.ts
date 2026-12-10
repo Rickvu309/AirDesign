@@ -7,7 +7,7 @@ import {
   iconProblems,
   lineProblems,
   problemRules,
-  spareAt,
+  spareOf,
   staleNumbers,
 } from "@airdesign/taste"
 
@@ -24,7 +24,7 @@ const spareIn = (fold: doom.Doom) => (node: doom.NodeId, box: { x: number; y: nu
   const origin = doom.propOf(fold.nodes.get(node), "origin")
   if (origin === undefined) return 0
   try {
-    return spareAt(origin, doom.deckOf(fold), { w: box.w, h: box.h })
+    return spareOf(origin, doom.deckOf(fold), { w: box.w, h: box.h })
   } catch (error) {
     if (error instanceof doom.TreeRefused || error instanceof BlockPropertyError) return 0
     throw error
