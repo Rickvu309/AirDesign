@@ -1,0 +1,101 @@
+import { runTimesLimit, runUndoStays, type DeckId } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { variablesOf } from "@airdesign/taste"
+import type { Redoable, RedoneRun, Refused, Sent, TurnedRun } from "./doom-deck-types.js"
+import type { DoomRemote } from "./doom-remote.js"
+import { type runReader, runToUndo, undoneTurnOf } from "./run-log.js"
+import { pressedOn, type Pressed } from "./turn-replay.js"
+
+type Pushed = (Sent & { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }) | Refused
+
+type RunTurnsHost = {
+  readonly remote: DoomRemote
+  readonly deck: DeckId
+  readonly view: () => doom.Doom
+  readonly author: doom.Author
+  readonly nextOnce: () => string
+  readonly measure: () => doom.Measure
+  readonly catchUp: () => Promise<{ readonly ok: boolean }>
+  readonly hold: (nodes: readonly string[]) => Promise<boolean>
+  readonly server: () => doom.Doom
+  readonly readRun: ReturnType<typeof runReader>
+  readonly owned: () => ReadonlySet<doom.Rev>
+  readonly land: (now: doom.Doom, edit: doom.Edit, after: doom.Doom, pressed?: Pressed) => Pushed
+  readonly undone: (run: string, now: doom.Doom, pushed: Exclude<Pushed, Refused>, pressed: Pressed) => void
+  readonly redone: (run: string) => void
+}
+
+export function runTurnsOf(host: RunTurnsHost) {
+  const { remote, deck, view } = host
+
+  async function redoing(run: string): Promise<{ readonly now: doom.Doom; readonly redone: doom.Undoing } | RedoneRun> {
+    if (view().runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
+    if (!(await host.catchUp().catch(() => ({ ok: false }))).ok) return { ok: false, reason: "offline" }
+    const read = await undoneTurnOf(remote, deck, view, run, host.hold)
+    if (!read.ok) return read
+    const now = view()
+    if (now.runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
+    const redone = doom.redoRun(now, read.turn, {
+      author: host.author,
+      once: host.nextOnce(),
+      measure: host.measure(),
+      owned: new Set(),
+      runUndo: { run, undone: false },
+      variables: variablesOf,
+      readBase: now.rev,
+    })
+    if ("changed" in redone) return { ok: false, reason: "changed", changed: redone.changed }
+    if (doom.isRefusal(redone)) return { ok: false, reason: "refused", refused: redone }
+    return { now, redone }
+  }
+
+  return {
+    async undoRun(run: string): Promise<TurnedRun> {
+      const read = runToUndo(await host.readRun(run, view).catch(() => undefined), view(), run)
+      if (!read.ok) return read
+      const { edits, started } = read
+      const now = view()
+      const undoable = { run: edits, started }
+      const owned = host.owned()
+      const undone = doom.undo(now, undoable, {
+        author: host.author,
+        once: host.nextOnce(),
+        measure: host.measure(),
+        owned,
+        runUndo: { run, undone: true },
+        variables: variablesOf,
+        readBase: now.rev,
+      })
+      if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
+      const stays = runUndoStays(edits, undone, now, owned)
+      if (undone.edit.writes.length === 0)
+        return [...stays.kept, ...stays.left, ...stays.waiting].length === 0
+          ? { ok: false, reason: "nothing" }
+          : { ok: false, reason: "left", ...stays }
+      const pressed = pressedOn(host.server(), now, undone.edit.writes, [], undoable)
+      const pushed = host.land(now, undone.edit, undone.after, pressed)
+      if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
+      host.undone(run, now, pushed, pressed)
+      return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
+    },
+    async runTimes(runs: readonly string[]): Promise<ReadonlyMap<string, number> | undefined> {
+      if (runs.length === 0) return new Map()
+      const answer = await remote.runs?.({ deck, runs: runs.slice(0, runTimesLimit) }).catch(() => undefined)
+      return answer?.ok === true
+        ? new Map(Object.entries(answer.times).map(([run, at]) => [run, Date.parse(at)]))
+        : undefined
+    },
+    async redoable(run: string): Promise<Redoable> {
+      const found = await redoing(run)
+      return "redone" in found ? { ok: true } : found
+    },
+    async redoRun(run: string): Promise<RedoneRun> {
+      const found = await redoing(run)
+      if (!("redone" in found)) return found
+      const pushed = host.land(found.now, found.redone.edit, found.redone.after)
+      if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
+      host.redone(run)
+      return { ok: true, once: pushed.once, saved: pushed.saved }
+    },
+  }
+}

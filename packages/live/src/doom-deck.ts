@@ -1,4 +1,4 @@
-import { runTimesLimit, runUndoStays, type DeckId } from "@airdesign/catalog"
+import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
 import {
@@ -17,19 +17,7 @@ import {
   type Queued,
 } from "./doom-queue.js"
 import type { DoomRemote } from "./doom-remote.js"
-import type {
-  DeckRole,
-  DoomDeck,
-  DoomOptions,
-  Notice,
-  Redoable,
-  RedoneRun,
-  Refused,
-  Sent,
-  Synced,
-  Turned,
-  TurnedRun,
-} from "./doom-deck-types.js"
+import type { DeckRole, DoomDeck, DoomOptions, Notice, Refused, Sent, Synced, Turned } from "./doom-deck-types.js"
 import { catchDoom, foldCaught, followDoom, waitFor } from "./doom-follow.js"
 import { healerOf } from "./doom-heal.js"
 import { landRules } from "./land-rules.js"
@@ -42,7 +30,8 @@ import { statusOf, type DeckStatus } from "./doom-status.js"
 import { keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
 import { reopenGap } from "./reopen-gap.js"
-import { runReader, runToUndo, undoneTurnOf } from "./run-log.js"
+import { runReader } from "./run-log.js"
+import { runTurnsOf } from "./run-turns.js"
 import { runUndoReworker } from "./run-undo-rework.js"
 import { watchedRunsOf } from "./watched-runs.js"
 import {
@@ -465,87 +454,31 @@ export function connected(
     return { ok: true, once: pushed.once, saved: pushed.saved }
   }
 
-  async function undoRun(run: string): Promise<TurnedRun> {
-    const read = runToUndo(await readRun(run, view).catch(() => undefined), view(), run)
-    if (!read.ok) return read
-    const { edits, started } = read
-    const now = view()
-    const undoable = { run: edits, started }
-    const owned = ownedRevs(turned.keys())
-    const undone = doom.undo(now, undoable, {
-      author,
-      once: nextOnce(),
-      measure: measure(),
-      owned,
-      runUndo: { run, undone: true },
-      variables: variablesOf,
-      readBase: now.rev,
-    })
-    if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
-    const stays = runUndoStays(edits, undone, now, owned)
-    if (undone.edit.writes.length === 0)
-      return [...stays.kept, ...stays.left, ...stays.waiting].length === 0
-        ? { ok: false, reason: "nothing" }
-        : { ok: false, reason: "left", ...stays }
-    const pressed = pressedOn(server, now, undone.edit.writes, [], undoable)
-    const pushed = enqueue(now, undone.edit, () => undone.after, undefined, pressed)
-    if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
-    redoSteps.push({
-      onces: [pushed.once],
-      before: now,
-      writes: pushed.writes,
-      run,
-      made: clock(),
-    })
-    remember(turned, pushed.once, pressed)
-    healer.owe()
-    return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
-  }
-
-  async function redoing(run: string): Promise<{ readonly now: doom.Doom; readonly redone: doom.Undoing } | RedoneRun> {
-    if (view().runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
-    if (!(await catchUp().catch(() => ({ ok: false }))).ok) return { ok: false, reason: "offline" }
-    const read = await undoneTurnOf(remote, deck, view, run, resync)
-    if (!read.ok) return read
-    const now = view()
-    if (now.runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
-    const redone = doom.redoRun(now, read.turn, {
-      author,
-      once: nextOnce(),
-      measure: measure(),
-      owned: new Set(),
-      runUndo: { run, undone: false },
-      variables: variablesOf,
-      readBase: now.rev,
-    })
-    if ("changed" in redone) return { ok: false, reason: "changed", changed: redone.changed }
-    if (doom.isRefusal(redone)) return { ok: false, reason: "refused", refused: redone }
-    return { now, redone }
-  }
-
-  async function runTimes(runs: readonly string[]): Promise<ReadonlyMap<string, number> | undefined> {
-    if (runs.length === 0) return new Map()
-    const answer = await remote.runs?.({ deck, runs: runs.slice(0, runTimesLimit) }).catch(() => undefined)
-    return answer?.ok === true
-      ? new Map(Object.entries(answer.times).map(([run, at]) => [run, Date.parse(at)]))
-      : undefined
-  }
-
-  async function redoable(run: string): Promise<Redoable> {
-    const found = await redoing(run)
-    return "redone" in found ? { ok: true } : found
-  }
-
-  async function redoRun(run: string): Promise<RedoneRun> {
-    const found = await redoing(run)
-    if (!("redone" in found)) return found
-    const { now, redone } = found
-    const pushed = enqueue(now, redone.edit, () => redone.after)
-    if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
-    redoSteps = redoSteps.filter((step) => step.run !== run)
-    healer.owe()
-    return { ok: true, once: pushed.once, saved: pushed.saved }
-  }
+  const runTurns = runTurnsOf({
+    remote,
+    deck,
+    view,
+    server: () => server,
+    author,
+    nextOnce,
+    measure,
+    catchUp,
+    hold: resync,
+    readRun,
+    owned: () => ownedRevs(turned.keys()),
+    land: (now, edit, after, pressed) => {
+      const pushed = enqueue(now, edit, () => after, undefined, pressed)
+      if (pushed.ok) healer.owe()
+      return pushed
+    },
+    undone: (run, now, pushed, pressed) => {
+      redoSteps.push({ onces: [pushed.once], before: now, writes: pushed.writes, run, made: clock() })
+      remember(turned, pushed.once, pressed)
+    },
+    redone: (run) => {
+      redoSteps = redoSteps.filter((step) => step.run !== run)
+    },
+  })
 
   function push(asked: readonly doom.Write[], pushing?: Parameters<DoomDeck["push"]>[1]): ReturnType<DoomDeck["push"]> {
     if (!edits()) return { ok: true, unchanged: true }
@@ -633,10 +566,10 @@ export function connected(
     lost: () => lost,
     undo: () => (edits() ? turn(undoSteps, redoSteps) : { ok: false, reason: "nothing" }),
     redo: () => (edits() ? turn(redoSteps, undoSteps) : { ok: false, reason: "nothing" }),
-    undoRun: (run) => (edits() ? undoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
-    redoRun: (run) => (edits() ? redoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
-    runTimes,
-    redoable: (run) => (edits() ? redoable(run) : Promise.resolve({ ok: false, reason: "nothing" })),
+    undoRun: (run) => (edits() ? runTurns.undoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
+    redoRun: (run) => (edits() ? runTurns.redoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
+    runTimes: runTurns.runTimes,
+    redoable: (run) => (edits() ? runTurns.redoable(run) : Promise.resolve({ ok: false, reason: "nothing" })),
     sync,
     catchUp,
     ...following.shown,

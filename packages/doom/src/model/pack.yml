@@ -103,7 +103,7 @@ door:
     link.ts: [readLinkAddress, withScheme]
     linked-block.ts: [completedEdit, detachingWrites, freedSizing, handWrites, keptByHand]
     list-numbers.ts: [listNumbers]
-    live-runs.ts: [liveRuns, runsOf]
+    live-runs.ts: [ListedRun, liveRuns, runsOf]
     markdown.ts: [textFromMarkdown, textToMarkdown]
     matrix.ts: [Matrix, apply, artMatrix, boxMatrix, contentMatrix, fitShift, identity, invert, multiply, unfittedBox]
     notes-text.ts: [notesText]

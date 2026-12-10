@@ -102,15 +102,21 @@ function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
 function DropdownMenuLabel({
   className,
   inset,
+  variant = "default",
   ...props
 }: MenuPrimitive.GroupLabel.Props & {
   inset?: boolean
+  variant?: "default" | "caption"
 }) {
   return (
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn("px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7", className)}
+      className={cn(
+        "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
+        variant === "caption" && "text-[length:var(--type-caption)]",
+        className,
+      )}
       {...props}
     />
   )
@@ -126,7 +132,7 @@ function DropdownMenuItem({
   ...props
 }: MenuPrimitive.Item.Props & {
   inset?: boolean
-  variant?: "default" | "destructive" | "editor" | "editor-tall"
+  variant?: "default" | "destructive" | "editor" | "editor-tall" | "quiet"
 }) {
   return (
     <MenuPrimitive.Item
@@ -137,6 +143,7 @@ function DropdownMenuItem({
         "group/dropdown-menu-item relative flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-7 data-[variant=destructive]:text-danger-text data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-danger-text dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-danger-text",
         (variant === "editor" || variant === "editor-tall") && editorRow,
         variant === "editor-tall" && "h-auto items-start py-1.5",
+        variant === "quiet" && "px-1.5 text-xs text-muted-foreground",
         className,
       )}
       {...props}
