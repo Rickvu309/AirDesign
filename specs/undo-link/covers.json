@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "72eb7e44d38a",
-      "blob": "779958533619ab8901d0f65f055782328637c9eb"
+      "digest": "33f72a332bef",
+      "blob": "c12a4934bd46eaa79d446e8c6185618935a7e462"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
