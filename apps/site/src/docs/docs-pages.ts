@@ -13,8 +13,14 @@ const sources = import.meta.glob<string>("./*.md", { query: "?raw", import: "def
 
 const frontmatter = /^---\n([\s\S]*?)\n---\n+/
 
-function field(head: string, name: string, file: string): string {
-  const value = new RegExp(`^${name}: (.+)$`, "m").exec(head)?.[1]
+const fields = {
+  title: /^title: (.+)$/m,
+  description: /^description: (.+)$/m,
+  order: /^order: (.+)$/m,
+} as const
+
+function field(head: string, name: keyof typeof fields, file: string): string {
+  const value = fields[name].exec(head)?.[1]
   if (value === undefined) throw new Error(`${file} has no ${name} in its frontmatter`)
   return value.startsWith('"') ? (JSON.parse(value) as string) : value
 }
