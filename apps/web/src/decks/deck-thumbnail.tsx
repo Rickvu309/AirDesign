@@ -55,7 +55,7 @@ export function DeckThumbnail({
   deck: string
   rev: number
   name: string
-  inset?: number
+  inset?: number | undefined
 }) {
   const { frame, box } = usePreviewBox()
   return (

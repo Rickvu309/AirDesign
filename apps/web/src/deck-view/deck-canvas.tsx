@@ -143,7 +143,7 @@ export function DeckCanvas({
   const world = useRef<HTMLDivElement>(null)
   const camera = useRef<GridCamera>("fit")
   const latest = useRef({ layout, current, onScale, room: { width: 0, height: 0 }, origin: { x: 0, y: 0 } })
-  const timers = useRef<{ glide?: number; rest?: ReturnType<typeof setTimeout> }>({})
+  const timers = useRef<{ glide?: number | undefined; rest?: ReturnType<typeof setTimeout> }>({})
   const [painted, setPainted] = useState<ReadonlySet<doom.NodeId>>(new Set())
   const paintedNow = useRef(painted)
   const percent = useRef<number | null>(null)

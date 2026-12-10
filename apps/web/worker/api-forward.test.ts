@@ -344,10 +344,11 @@ describe("API forwarding", () => {
   })
 
   it.each([undefined, ""])("returns 503 when the API origin is absent or empty", async (apiOrigin) => {
-    const response = await worker.fetch(new Request("https://example.com/decks/list", { method: "POST" }), {
-      ...env(),
-      API_ORIGIN: apiOrigin,
-    })
+    const { API_ORIGIN: _given, ...unset } = env()
+    const response = await worker.fetch(
+      new Request("https://example.com/decks/list", { method: "POST" }),
+      apiOrigin === undefined ? unset : { ...unset, API_ORIGIN: apiOrigin },
+    )
     expect(response.status).toBe(503)
     expect(seen).toEqual([])
     expect(assets).toEqual([])

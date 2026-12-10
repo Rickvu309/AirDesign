@@ -99,7 +99,7 @@ export function NewSlideMenu({
   onChoose,
 }: {
   layouts: readonly LayoutChoice[]
-  source?: LayoutPictureSource
+  source?: LayoutPictureSource | undefined
   onChoose: (part: ListedStart) => void
 }) {
   const pictures = source?.pictures ?? null

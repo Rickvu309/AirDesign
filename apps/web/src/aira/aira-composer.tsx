@@ -19,7 +19,7 @@ const sendLook = cn("size-8 place-items-center rounded-full bg-white text-foregr
 type Morph = {
   readonly working: boolean
   readonly turn: number
-  readonly leaving?: "send" | "stop"
+  readonly leaving?: "send" | "stop" | undefined
   readonly instant?: true
 }
 

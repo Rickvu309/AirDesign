@@ -8,8 +8,8 @@ export function ViewSwitch({
   links,
 }: {
   active: "grid" | "list"
-  scope?: "recents" | "all"
-  links?: { grid: string; list: string }
+  scope?: "recents" | "all" | undefined
+  links?: { grid: string; list: string } | undefined
 }) {
   const gridHref = links?.grid ?? (scope === "recents" ? deckRoutes.recentsGrid : deckRoutes.allDecksGrid)
   const listHref = links?.list ?? (scope === "recents" ? deckRoutes.recentsList : deckRoutes.allDecksList)

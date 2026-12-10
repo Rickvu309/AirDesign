@@ -16,8 +16,8 @@ export function NotFound({
   live = false,
 }: {
   kind: NotFoundKind
-  account?: { email: string }
-  onSignOut?: () => void
+  account?: { email: string } | undefined
+  onSignOut?: (() => void) | undefined
   live?: boolean
 }) {
   return (

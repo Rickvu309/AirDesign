@@ -15,7 +15,7 @@ export function DescribeDeck({
   initial = "",
   onDescribe,
 }: {
-  readonly initial?: string
+  readonly initial?: string | undefined
   readonly onDescribe: (text: string) => void
 }) {
   const [text, setText] = useState(initial)

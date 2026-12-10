@@ -95,8 +95,8 @@ export function DoomCanvas(props: CanvasProps) {
   const anchor = useRef<ZoomAnchor | null>(null)
   const unmeasured = useRef<{
     readonly next: Zoom
-    readonly about?: { readonly clientX: number; readonly clientY: number }
-    readonly point?: Point
+    readonly about?: { readonly clientX: number; readonly clientY: number } | undefined
+    readonly point?: Point | undefined
   } | null>(null)
 
   const { size } = doom.deckOf(view)

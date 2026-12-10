@@ -32,13 +32,21 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+function present<T>(value: T | undefined, what: string): T {
+  if (value === undefined) throw new Error(`missing ${what}`)
+  return value
+}
+
 async function demoFixture(reducedMotion: boolean) {
   const jsdomName = "jsdom"
   const { JSDOM } = (await import(jsdomName)) as JsdomModule
   const markup = await readFile(new URL("./editor-demo-art.html", import.meta.url), "utf8")
   const tokens = await readFile(new URL("../../../../../packages/theme/src/tokens.css", import.meta.url), "utf8")
   const easeTokens = new Map(
-    Array.from(tokens.matchAll(/(--ease-[a-z]+): ([^;]+);/g), ([, name, value]): [string, string] => [name, value]),
+    Array.from(tokens.matchAll(/(--ease-[a-z]+): ([^;]+);/g), ([, name, value]): [string, string] => [
+      present(name, "ease name"),
+      present(value, "ease value"),
+    ]),
   )
   const dom = new JSDOM(`<div data-editor-demo>${markup}</div>`)
   const { document } = dom.window
@@ -112,8 +120,9 @@ function atMs(animation: RecordedAnimation, frame: Keyframe): number {
 
 function changes(animation: RecordedAnimation, property: string): Change[] {
   const frames = animation.keyframes.filter((frame) => frame[property] !== undefined)
-  return frames.slice(1).flatMap((frame, index) => {
-    const before = frames[index]
+  return frames.flatMap((frame, index) => {
+    const before = frames[index - 1]
+    if (before === undefined) return []
     const from = String(before[property])
     const to = String(frame[property])
     return from === to
@@ -185,14 +194,17 @@ describe("playEditorDemoAnimation", () => {
     const { partChanges } = await demoFixture(false)
     const lastAddedFirst = ["source", "table-row-0", "cagr-line", "bar-0-0", "answer-title", "user-message"]
     const exits = lastAddedFirst.map((part) => lastChangeTo(partChanges(part, "opacity"), "0"))
-    const gaps = exits.slice(1).map((exit, index) => exit.startMs - exits[index].startMs)
+    const gaps = exits.flatMap((exit, index) => {
+      const before = exits[index - 1]
+      return before === undefined ? [] : [exit.startMs - before.startMs]
+    })
     expect(gaps[0]).toBe(0)
     for (const gap of gaps.slice(1)) {
       expect(gap).toBeGreaterThanOrEqual(40)
       expect(gap).toBeLessThanOrEqual(80)
     }
     const resetEndMs = Math.max(...exits.map((exit) => exit.endMs))
-    expect(resetEndMs - exits[0].startMs).toBeLessThanOrEqual(500)
+    expect(resetEndMs - present(exits[0], "first exit").startMs).toBeLessThanOrEqual(500)
     for (const part of ["blank-stage", "composer-draft", "composer-placeholder"]) {
       expect(lastChangeTo(partChanges(part, "opacity"), "1").endMs).toBe(resetEndMs)
     }
@@ -201,7 +213,10 @@ describe("playEditorDemoAnimation", () => {
   it("starts the next action within a second of the reset ending", async () => {
     const { animationOf, partChanges, loopMs } = await demoFixture(false)
     const resetEndMs = lastChangeTo(partChanges("user-message", "opacity"), "0").endMs
-    const firstMoveMs = changes(animationOf("[data-demo-cursor]", "transform"), "transform")[0].startMs
+    const firstMoveMs = present(
+      changes(animationOf("[data-demo-cursor]", "transform"), "transform")[0],
+      "first move",
+    ).startMs
     expect(loopMs - resetEndMs + firstMoveMs).toBeLessThanOrEqual(1000)
   })
 
@@ -221,7 +236,7 @@ describe("playEditorDemoAnimation", () => {
       const dwellMs = press.startMs - (arrival?.endMs ?? Number.NaN)
       expect(dwellMs).toBeGreaterThanOrEqual(150)
       expect(dwellMs).toBeLessThanOrEqual(250)
-      const release = releases[index]
+      const release = present(releases[index], `release ${String(index)}`)
       expect(release.endMs - release.startMs).toBeGreaterThan(press.endMs - press.startMs)
       const departure = moves.find((move) => move.startMs >= press.startMs)
       expect(departure?.startMs).toBeGreaterThanOrEqual(release.endMs)
@@ -282,10 +297,10 @@ describe("playEditorDemoAnimation", () => {
 
     const points = Array.from(
       (head.getAttribute("d") ?? "").matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g),
-      ([, x, y]) => ({ x: Number.parseFloat(x), y: Number.parseFloat(y) }),
+      ([, x, y]) => ({ x: Number.parseFloat(present(x, "x")), y: Number.parseFloat(present(y, "y")) }),
     )
     expect(points).toHaveLength(3)
-    const tip = points[1]
+    const tip = present(points[1], "arrow tip")
     const total4 = boxOf("total-4")
     const bar4 = boxOf("bar-4-2")
     expect(tip.x).toBeLessThan(total4.left - 2)

@@ -97,7 +97,7 @@ it.each([
   for (const [rel, path, size] of [
     ["icon", "favicon-32.png", "32x32"],
     ["apple-touch-icon", "apple-touch-icon.png", "180x180"],
-  ]) {
+  ] as const) {
     expect(html).toMatch(new RegExp(`<link rel="${rel}"[^>]*sizes="${size}"[^>]*href="/${path}"`))
     const png = readPublic(path)
     expect(png.subarray(1, 4).toString()).toBe("PNG")

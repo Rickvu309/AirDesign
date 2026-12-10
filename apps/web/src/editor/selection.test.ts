@@ -184,58 +184,65 @@ describe("what a click reaches", () => {
 })
 
 describe("selecting", () => {
-  const { geometry, ids } = grow(tree)
+  const { geometry, layer } = grow(tree)
   const chainAt = (x: number, y: number) => hitChain(geometry.roots, { x, y }, 4)!
 
   it("selects the whole group on a first click and the layer inside after stepping in", () => {
     const first = picked(chainAt(450, 250), noSelection, { shift: false, deep: false })
-    expect(first).toEqual({ ids: [ids.group], inside: null })
+    expect(first).toEqual({ ids: [layer("group")], inside: null })
     const stepped = steppedIn(chainAt(450, 250), first)
-    expect(stepped).toEqual({ ids: [ids.left], inside: ids.group })
+    expect(stepped).toEqual({ ids: [layer("left")], inside: layer("group") })
   })
 
   it("selects a sibling directly once inside a group", () => {
-    const sibling = picked(chainAt(850, 250), { ids: [ids.left], inside: ids.group }, { shift: false, deep: false })
-    expect(sibling).toEqual({ ids: [ids.right], inside: ids.group })
+    const sibling = picked(
+      chainAt(850, 250),
+      { ids: [layer("left")], inside: layer("group") },
+      { shift: false, deep: false },
+    )
+    expect(sibling).toEqual({ ids: [layer("right")], inside: layer("group") })
   })
 
   it("deep select picks the layer inside at once and remembers its group", () => {
     expect(picked(chainAt(450, 250), noSelection, { shift: false, deep: true })).toEqual({
-      ids: [ids.left],
-      inside: ids.group,
+      ids: [layer("left")],
+      inside: layer("group"),
     })
   })
 
   it("adds and removes with Shift", () => {
     const one = picked(chainAt(60, 60), noSelection, { shift: false, deep: false })
     const two = picked(chainAt(450, 250), one, { shift: true, deep: false })
-    expect(two.ids).toEqual([ids.plain, ids.group])
-    expect(picked(chainAt(60, 60), two, { shift: true, deep: false }).ids).toEqual([ids.group])
+    expect(two.ids).toEqual([layer("plain"), layer("group")])
+    expect(picked(chainAt(60, 60), two, { shift: true, deep: false }).ids).toEqual([layer("group")])
   })
 
   it("steps out to the parent", () => {
-    expect(steppedOut(geometry, { ids: [ids.left], inside: ids.group })).toEqual({ ids: [ids.group], inside: null })
-    expect(steppedOut(geometry, { ids: [ids.plain], inside: null })).toEqual(noSelection)
+    expect(steppedOut(geometry, { ids: [layer("left")], inside: layer("group") })).toEqual({
+      ids: [layer("group")],
+      inside: null,
+    })
+    expect(steppedOut(geometry, { ids: [layer("plain")], inside: null })).toEqual(noSelection)
   })
 
   it("does not step into a layer that has nothing inside it", () => {
-    expect(steppedIn(chainAt(60, 60), { ids: [ids.plain], inside: null })).toBeNull()
+    expect(steppedIn(chainAt(60, 60), { ids: [layer("plain")], inside: null })).toBeNull()
   })
 
   it("marquee takes every top-level layer it touches, and the leaves with deep", () => {
     const rect = rectBetween({ x: 0, y: 0 }, { x: 1100, y: 600 })
     const shallow = marqueeSelection(geometry, rect, { deep: false, locked: () => false })
-    expect(shallow).toEqual([ids.plain, ids.group, ids.card])
+    expect(shallow).toEqual([layer("plain"), layer("group"), layer("card")])
     const deep = marqueeSelection(geometry, rectBetween({ x: 0, y: 0 }, { x: 1100, y: 600 }), {
       deep: true,
       locked: () => false,
     })
-    expect(deep).toEqual([ids.plain, ids.left, ids.right, ids.inside])
+    expect(deep).toEqual([layer("plain"), layer("left"), layer("right"), layer("inside")])
   })
 
   it("marquee leaves a locked layer out", () => {
     const rect = rectBetween({ x: 0, y: 0 }, { x: 200, y: 200 })
-    expect(marqueeSelection(geometry, rect, { deep: false, locked: (id) => id === ids.plain })).toEqual([])
+    expect(marqueeSelection(geometry, rect, { deep: false, locked: (id) => id === layer("plain") })).toEqual([])
   })
 
   it("selects a connector when the click or marquee reaches only its crow's foot", () => {
@@ -267,17 +274,29 @@ describe("selecting", () => {
 
   it("drops ids that are no longer on the slide", () => {
     const { geometry: smaller } = grow([tree[0]])
-    expect(kept({ ids: [ids.right], inside: ids.group }, smaller)).toEqual({ ids: [], inside: null })
-    expect(kept({ ids: [ids.plain, ids.right], inside: ids.group }, smaller)).toEqual({
-      ids: [ids.plain],
+    expect(kept({ ids: [layer("right")], inside: layer("group") }, smaller)).toEqual({ ids: [], inside: null })
+    expect(kept({ ids: [layer("plain"), layer("right")], inside: layer("group") }, smaller)).toEqual({
+      ids: [layer("plain")],
       inside: null,
     })
-    expect(kept({ ids: [ids.plain], inside: null }, geometry)).toEqual({ ids: [ids.plain], inside: null })
+    expect(kept({ ids: [layer("plain")], inside: null }, geometry)).toEqual({ ids: [layer("plain")], inside: null })
   })
 
   it("selects every layer beside the selection", () => {
-    expect(allIn(geometry, { ids: [ids.left], inside: ids.group }, () => false).ids).toEqual([ids.left, ids.right])
-    expect(allIn(geometry, noSelection, () => false).ids).toEqual([ids.plain, ids.group, ids.card, ids.hollow])
-    expect(allIn(geometry, noSelection, (id) => id === ids.card).ids).toEqual([ids.plain, ids.group, ids.hollow])
+    expect(allIn(geometry, { ids: [layer("left")], inside: layer("group") }, () => false).ids).toEqual([
+      layer("left"),
+      layer("right"),
+    ])
+    expect(allIn(geometry, noSelection, () => false).ids).toEqual([
+      layer("plain"),
+      layer("group"),
+      layer("card"),
+      layer("hollow"),
+    ])
+    expect(allIn(geometry, noSelection, (id) => id === layer("card")).ids).toEqual([
+      layer("plain"),
+      layer("group"),
+      layer("hollow"),
+    ])
   })
 })

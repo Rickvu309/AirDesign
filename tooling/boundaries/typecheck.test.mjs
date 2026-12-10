@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { worktreeFiles } from "../shared/git-files.mjs"
-import { leftOut, typecheckProjects } from "./typecheck.mjs"
+import { leftOut, looserThanBase, typecheckProjects } from "./typecheck.mjs"
 import { same } from "../shared/same.mjs"
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-typecheck-"))
@@ -66,8 +66,37 @@ try {
   same("a tooling project is built like a package", typecheckProjects(root).includes("./tooling/checker"), true)
   same("so its tsconfig and files are reached", leftOut(root, tracked), [])
 
+  const loose = (file, off) =>
+    `${file} builds with ${off} off, which tsconfig.base.json turns on. Add "extends": "../../tsconfig.base.json" and remove the override, then fix the errors it shows.`
+  same(
+    "a project that does not extend the base builds without its flags, and is named with the fix",
+    looserThanBase(root),
+    [
+      loose("apps/site/tsconfig.json", "strict"),
+      loose("apps/web/tsconfig.app.json", "strict"),
+      loose("tooling/checker/tsconfig.json", "strict"),
+    ],
+  )
+  write("apps/site/tsconfig.json", { extends: "../../tsconfig.base.json", compilerOptions: { noEmit: true } })
+  write("apps/web/tsconfig.app.json", {
+    extends: "../../tsconfig.base.json",
+    compilerOptions: { noEmit: true },
+    include: ["src"],
+  })
+  write("tooling/checker/tsconfig.json", { extends: "../../tsconfig.base.json", files: ["check.ts"] })
+  same("every project that builds files extends the base, so the base reaches them all", looserThanBase(root), [])
+  write("apps/web/tsconfig.app.json", {
+    extends: "../../tsconfig.base.json",
+    compilerOptions: { noEmit: true, strict: false },
+    include: ["src"],
+  })
+  same("a project that extends the base but turns a flag off is named", looserThanBase(root), [
+    loose("apps/web/tsconfig.app.json", "strict"),
+  ])
+
   const repo = path.resolve(import.meta.dirname, "..", "..")
   same("in the repo, pnpm typecheck reaches every tsconfig and TypeScript file", leftOut(repo, worktreeFiles(repo)), [])
+  same("in the repo, every project builds with every flag the base turns on", looserThanBase(repo), [])
 } finally {
   fs.rmSync(root, { recursive: true, force: true })
 }

@@ -35,7 +35,7 @@ export type TransformInput = {
   readonly snap: boolean
   readonly scale: number
   readonly size: { readonly w: number; readonly h: number }
-  readonly least?: Least
+  readonly least?: Least | undefined
 }
 
 export type Least = ReadonlyMap<
@@ -148,7 +148,9 @@ function held(
   if (fit === undefined) return own
   const most = (a: number | undefined, b: number | undefined) =>
     a === undefined ? b : b === undefined ? a : Math.max(a, b)
-  return { ...own, minW: most(own.minW, fit.minW), minH: most(own.minH, fit.minH) }
+  const minW = most(own.minW, fit.minW)
+  const minH = most(own.minH, fit.minH)
+  return { ...own, ...(minW === undefined ? {} : { minW }), ...(minH === undefined ? {} : { minH }) }
 }
 
 function resized(

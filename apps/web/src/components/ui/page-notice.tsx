@@ -60,6 +60,6 @@ export function showStatus(text: string, id?: ToastId, duration = Number.POSITIV
         </div>
       </div>
     ),
-    { ...fitToastOptions, id, duration },
+    { ...fitToastOptions, ...(id === undefined ? {} : { id }), duration },
   )
 }

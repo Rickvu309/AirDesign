@@ -14,7 +14,7 @@ export function TemplateSlideFrame({
   readonly slide: doom.NodeId
   readonly className?: string
   readonly rounded?: string
-  readonly assetUrl?: (asset: string) => string | undefined
+  readonly assetUrl?: ((asset: string) => string | undefined) | undefined
 }) {
   const host = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)

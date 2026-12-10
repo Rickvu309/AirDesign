@@ -484,7 +484,7 @@ export function Editor({
 }: {
   readonly id: string | null
   readonly open?: OpenOptions
-  readonly start?: EditorStart
+  readonly start?: EditorStart | undefined
 }) {
   const [request] = useState(() => (id === null ? peekFirstRequest() : undefined))
   const measuring = useRef<doom.Measure | null>(null)

@@ -37,7 +37,7 @@ const composerTallClip = "inset(-2px -2px -2px -2px round 13.89px)"
 const caretShowMs = 2420
 const typingStartMs = 2500
 const typingWindowMs = 3050
-const typingGapPattern = [34, 46, 28, 52, 38, 30, 44]
+const typingGapPattern = [34, 46, 28, 52, 38, 30, 44] as const
 const typingPauseCharacters = new Set([" ", ".", ",", "-"])
 const typingPauseExtraMs = 26
 
@@ -45,7 +45,8 @@ const agentStartMs = 6300
 const titleSwapStartMs = agentStartMs + 3000
 const titleSwapOutMs = 160
 const draftFrameStartMs = agentStartMs + 2200
-const columnStartsMs = [3500, 3610, 3710, 3795, 3865].map((ms) => agentStartMs + ms)
+const columnOffsetsMs = [3500, 3610, 3710, 3795, 3865] as const
+const columnStartsMs = columnOffsetsMs.map((ms) => agentStartMs + ms)
 const segmentOffsetsMs = [0, 90, 180]
 const columnGrowMs = 420
 const tableRowStartsMs = [5620, 5740, 5840].map((ms) => agentStartMs + ms)
@@ -60,7 +61,7 @@ const logReadDelayMs = 300
 const logSummaryDelayMs = 800
 const logBuiltDelayMs = 1750
 const logBuildingDelayMs = 2150
-const streamWordGapPattern = [70, 55, 85, 60, 95, 50, 75]
+const streamWordGapPattern = [70, 55, 85, 60, 95, 50, 75] as const
 const streamWordDurationMs = 200
 const shimmerSweepMs = 950
 const shimmerWidth = 72
@@ -118,7 +119,7 @@ const cues: DemoCue[] = [
   { part: "draft-frame", startMs: draftFrameStartMs, durationMs: 300, motion: "fade" },
   { part: "answer-title", startMs: titleSwapStartMs + 100, durationMs: 300, motion: "rise" },
   { part: "unit", startMs: titleSwapStartMs + 180, durationMs: 300, motion: "fade" },
-  { part: "legend", startMs: columnStartsMs[0], durationMs: 300, motion: "fade" },
+  { part: "legend", startMs: agentStartMs + columnOffsetsMs[0], durationMs: 300, motion: "fade" },
   ...columnStartsMs.flatMap((columnStartMs, column): DemoCue[] => [
     ...segmentOffsetsMs.map((offsetMs, segment): DemoCue => ({
       part: `bar-${column}-${segment}`,
@@ -215,16 +216,22 @@ function composerDraftKeyframes(easings: DemoEasings): Keyframe[] {
   ]
 }
 
-function typingTimesMs(characters: string[]): number[] {
-  const gaps = characters.map((character, index) => {
-    const gap = typingGapPattern[index % typingGapPattern.length]
-    return typingPauseCharacters.has(character) ? gap + typingPauseExtraMs : gap
+function cycled(pattern: readonly [number, ...number[]], index: number): number {
+  return pattern[index % pattern.length] ?? pattern[0]
+}
+
+type Typed = { readonly span: HTMLSpanElement; readonly typedMs: number }
+
+function typedSpans(spans: HTMLSpanElement[]): Typed[] {
+  const gaps = spans.map((span, index) => {
+    const gap = cycled(typingGapPattern, index)
+    return { span, gap: typingPauseCharacters.has(span.textContent ?? "") ? gap + typingPauseExtraMs : gap }
   })
-  const scale = typingWindowMs / gaps.reduce((total, gap) => total + gap, 0)
+  const scale = typingWindowMs / gaps.reduce((total, { gap }) => total + gap, 0)
   let elapsedMs = 0
-  return gaps.map((gap) => {
+  return gaps.map(({ span, gap }) => {
     elapsedMs += gap * scale
-    return typingStartMs + elapsedMs
+    return { span, typedMs: typingStartMs + elapsedMs }
   })
 }
 
@@ -250,20 +257,19 @@ function characterKeyframes(typedMs: number): Keyframe[] {
   ]
 }
 
-function caretKeyframes(spans: HTMLSpanElement[], typedTimesMs: number[]): Keyframe[] {
-  const lastSpan = spans[spans.length - 1]
+function caretKeyframes(first: HTMLSpanElement, last: HTMLSpanElement, typed: Typed[]): Keyframe[] {
   const caretAt = (span: HTMLSpanElement, side: "start" | "end") =>
     `translate(${span.offsetLeft + (side === "end" ? span.offsetWidth : 0)}px, ${span.offsetTop}px)`
-  const startTransform = caretAt(spans[0], "start")
-  const endTransform = caretAt(lastSpan, "end")
+  const startTransform = caretAt(first, "start")
+  const endTransform = caretAt(last, "end")
   return [
     { opacity: 0, transform: startTransform, offset: 0 },
     { opacity: 0, transform: startTransform, offset: offsetAt(caretShowMs), easing: "step-end" },
     { opacity: 1, transform: startTransform, offset: offsetAt(caretShowMs) },
-    ...spans.map((span, index): Keyframe => ({
+    ...typed.map(({ span, typedMs }): Keyframe => ({
       opacity: 1,
       transform: caretAt(span, "end"),
-      offset: offsetAt(typedTimesMs[index]),
+      offset: offsetAt(typedMs),
       easing: "step-end",
     })),
     { opacity: 1, transform: endTransform, offset: offsetAt(composerCollapseMs), easing: "step-end" },
@@ -306,7 +312,7 @@ function animateStreamedReply(demo: Element, easings: DemoEasings): Animation[] 
   let startMs = agentStartMs + logSummaryDelayMs
   return splitIntoWords(reply).map((word, index) => {
     const cue: DemoCue = { part: "log-summary", startMs, durationMs: streamWordDurationMs, motion: "rise" }
-    startMs += streamWordGapPattern[index % streamWordGapPattern.length]
+    startMs += cycled(streamWordGapPattern, index)
     return startPaused(word, cueKeyframes(cue, easings))
   })
 }
@@ -435,11 +441,15 @@ function animateTyping(demo: Element): Animation[] {
   if (!typing || !caret) {
     return []
   }
-  const spans = splitIntoCharacters(typing)
-  const typedTimesMs = typingTimesMs(spans.map((span) => span.textContent ?? ""))
+  const typed = typedSpans(splitIntoCharacters(typing))
+  const first = typed[0]
+  const last = typed.at(-1)
+  if (first === undefined || last === undefined) {
+    return []
+  }
   return [
-    ...spans.map((span, index) => startPaused(span, characterKeyframes(typedTimesMs[index]))),
-    startPaused(caret, caretKeyframes(spans, typedTimesMs)),
+    ...typed.map(({ span, typedMs }) => startPaused(span, characterKeyframes(typedMs))),
+    startPaused(caret, caretKeyframes(first.span, last.span, typed)),
   ]
 }
 
@@ -475,6 +485,7 @@ export async function playEditorDemoAnimation(demo: Element, pauseButton: HTMLBu
 
   new IntersectionObserver(
     ([entry]) => {
+      if (entry === undefined) return
       inView = entry.isIntersecting
       playWhenWanted()
     },

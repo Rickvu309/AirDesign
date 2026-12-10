@@ -22,18 +22,18 @@ export function DeckBrowser({
 }: {
   title: string
   active: DeckSection
-  view?: "grid" | "list"
-  scope?: "recents" | "all"
+  view?: "grid" | "list" | undefined
+  scope?: "recents" | "all" | undefined
   firstVisit?: boolean
-  newDeck?: NewDeckActions
+  newDeck?: NewDeckActions | undefined
   trailing?: ReactNode
   children: ReactNode
-  account?: { email: string }
-  links?: { grid: string; list: string }
-  onSignOut?: () => void
-  onNavigate?: (path: string) => void
-  search?: { value: string; onChange: (value: string) => void }
-  starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[]
+  account?: { email: string } | undefined
+  links?: { grid: string; list: string } | undefined
+  onSignOut?: (() => void) | undefined
+  onNavigate?: ((path: string) => void) | undefined
+  search?: { value: string; onChange: (value: string) => void } | undefined
+  starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[] | undefined
 }) {
   return (
     <div className="screen-frame reflow-frame">

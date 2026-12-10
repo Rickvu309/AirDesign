@@ -10,7 +10,7 @@ export function StatusPill({
   layout,
 }: {
   className?: string
-  style?: CSSProperties
+  style?: CSSProperties | undefined
   error?: boolean
   children: ReactNode
   layout?: "action" | "message"

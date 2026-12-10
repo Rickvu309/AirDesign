@@ -26,7 +26,7 @@ export function ApproveAgent({
   footer: string
   screenTitle: string
   account?: { initials: string; name?: string; email: string } | null
-  space?: { title: string; footer: string }
+  space?: { title: string; footer: string } | undefined
   onDeny?: () => void
   onAllow?: () => void
   onSwitch?: () => void

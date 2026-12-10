@@ -42,7 +42,7 @@ export function SlideItem({
   markWidth?: number
   onSkip?: ((skipped: boolean) => void) | undefined
   onSelect: (press: SlidePress) => void
-  onChoose?: (change: SlideKey) => void
+  onChoose?: ((change: SlideKey) => void) | undefined
   onKeyDown?: (event: KeyboardEvent<HTMLButtonElement>) => void
   onPointerDown?: ((event: PointerEvent<HTMLButtonElement>) => void) | undefined
   children: ReactNode

@@ -47,10 +47,16 @@ export function startSentry(
   })
 }
 
+function reported(report: (error: unknown) => void) {
+  const handle = Sentry.reactErrorHandler((error) => report(error))
+  return (error: unknown, { componentStack }: { readonly componentStack?: string | undefined }) =>
+    handle(error, componentStack === undefined ? {} : { componentStack })
+}
+
 export function withSentry({ onUncaughtError, onCaughtError, onRecoverableError }: Reports): ErrorOptions {
   return {
-    onUncaughtError: Sentry.reactErrorHandler((error) => onUncaughtError(error)),
-    onCaughtError: Sentry.reactErrorHandler((error) => onCaughtError(error)),
-    onRecoverableError: Sentry.reactErrorHandler((error) => onRecoverableError(error)),
+    onUncaughtError: reported(onUncaughtError),
+    onCaughtError: reported(onCaughtError),
+    onRecoverableError: reported(onRecoverableError),
   }
 }

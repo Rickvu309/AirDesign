@@ -36,7 +36,7 @@ const first: readonly NodeId[] = [1, 2, 3, 4, 5, 6].map((number) => nodeId(`n:${
 const copyOf = (id: NodeId | undefined): NodeId => nodeId(`c:${String(id).slice(2)}`)
 
 type Deck = {
-  other?: (order: readonly NodeId[]) => readonly NodeId[]
+  other?: ((order: readonly NodeId[]) => readonly NodeId[]) | undefined
   setIds: (ids: readonly NodeId[]) => void
   setCurrent: (index: number) => void
 }
