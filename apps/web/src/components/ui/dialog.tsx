@@ -171,8 +171,8 @@ function ConfirmationDialog({
   danger?: boolean
   className?: string
   children?: React.ReactNode
-  onCancel?: () => void
-  onConfirm?: () => void
+  onCancel?: (() => void) | undefined
+  onConfirm?: (() => void) | undefined
 }) {
   const cancel = React.useRef<HTMLButtonElement>(null)
   return (

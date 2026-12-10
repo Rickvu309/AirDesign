@@ -153,7 +153,7 @@ export function CommunityView({
     readonly id: CommunityTab
     readonly label: string
     readonly href: string
-    readonly count?: string
+    readonly count?: string | undefined
   }[] = [
     { id: "explore", label: templateCopy.explore, href: tabHref("explore") },
     { id: "shared", label: templateCopy.sharedWithYou, href: tabHref("shared"), count: countOf(pools.shared) },

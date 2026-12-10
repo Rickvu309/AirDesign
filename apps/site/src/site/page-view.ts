@@ -38,5 +38,5 @@ export const pageView: BeforeSendFn = ({ event, properties, timestamp, uuid }) =
     const value = allowed[key]
     if (typeof value === "string") allowed[key] = value.split(/[?#]/, 1)[0]
   }
-  return { event, properties: allowed, timestamp, uuid }
+  return { event, properties: allowed, ...(timestamp === undefined ? {} : { timestamp }), uuid }
 }

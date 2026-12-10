@@ -5,7 +5,7 @@ import type { SlideGeometry } from "@/editing/slide-geometry"
 export type IntentReading = {
   readonly mint?: () => doom.NodeId
   readonly geometry?: SlideGeometry
-  readonly measure?: doom.Measure | null
+  readonly measure?: doom.Measure | null | undefined
   readonly pictures?: ReadonlyMap<string, doom.Natural>
 }
 

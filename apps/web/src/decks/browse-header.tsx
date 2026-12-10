@@ -11,11 +11,11 @@ export function BrowseHeader({
   links,
 }: {
   title: string
-  view?: "grid" | "list"
-  scope?: "recents" | "all"
-  newDeck?: NewDeckActions
+  view?: "grid" | "list" | undefined
+  scope?: "recents" | "all" | undefined
+  newDeck?: NewDeckActions | undefined
   trailing?: ReactNode
-  links?: { grid: string; list: string }
+  links?: { grid: string; list: string } | undefined
 }) {
   return (
     <header

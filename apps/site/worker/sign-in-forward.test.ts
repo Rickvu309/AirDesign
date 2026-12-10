@@ -134,10 +134,10 @@ describe("sign-in forwarding", () => {
 
   it.each([undefined, ""])("answers 503 for the forwarded paths when the API origin is %j", async (apiOrigin) => {
     for (const path of ["/sign-in/email", "/sign-in/code", "/sign-in/link", "/sign-out"]) {
-      const response = await worker.fetch(new Request(`https://airdesign.app${path}`, { method: "POST" }), {
-        API_ORIGIN: apiOrigin,
-        ASSETS: assets,
-      })
+      const response = await worker.fetch(
+        new Request(`https://airdesign.app${path}`, { method: "POST" }),
+        apiOrigin === undefined ? { ASSETS: assets } : { API_ORIGIN: apiOrigin, ASSETS: assets },
+      )
       expect(response.status).toBe(503)
     }
     expect(seen).toEqual([])

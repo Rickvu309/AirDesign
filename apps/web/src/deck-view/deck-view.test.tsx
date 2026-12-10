@@ -235,7 +235,7 @@ it("opens the clicked tile and zooms its slide out of the tile", async () => {
 })
 
 it("opens the current tile with Enter from the stage", async () => {
-  await open({ slide: grown.slides[1] })
+  await open({ slide: grown.slides[1]! })
   find<HTMLElement>("main").focus()
   await key("Enter")
   expect(current()).toBe(grown.slides[1])

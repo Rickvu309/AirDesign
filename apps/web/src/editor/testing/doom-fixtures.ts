@@ -18,7 +18,12 @@ export function grow(children: readonly doom.TreeNode[]) {
   const grown = doom.doomFromTree({ theme: testTheme, slides: [{ children }] })
   const measure = doom.measureWith({})
   const geometry = geometryOf(doom.resolveSlide(grown.doom, grown.slides[0]!, measure))
-  return { ...grown, view: grown.doom, geometry, measure }
+  const layer = (name: string): doom.NodeId => {
+    const id = grown.ids[name]
+    if (id === undefined) throw new Error(`no layer named ${name}`)
+    return id
+  }
+  return { ...grown, view: grown.doom, geometry, measure, layer }
 }
 
 export function landed(view: doom.Doom, writes: readonly doom.Write[]): doom.Doom {

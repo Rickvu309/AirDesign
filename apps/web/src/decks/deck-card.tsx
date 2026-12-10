@@ -30,11 +30,11 @@ export function DeckCard({
   edited: string
   preview?: ReactNode
   action?: ReactNode
-  titleClassName?: string
+  titleClassName?: string | undefined
   editedClassName?: string
-  previewClassName?: string
-  href?: string
-  className?: string
+  previewClassName?: string | undefined
+  href?: string | undefined
+  className?: string | undefined
 }) {
   const title = useId()
   return (
@@ -79,7 +79,7 @@ export function DeckGrid({
   children,
   className,
   ...props
-}: { children: ReactNode; className?: string } & ComponentProps<"div">) {
+}: { children: ReactNode; className?: string | undefined } & ComponentProps<"div">) {
   return (
     <div className={cn("mt-8 grid max-w-292 grid-cols-4 gap-4 max-md:grid-cols-1", className)} {...props}>
       {children}

@@ -13,7 +13,7 @@ export function AiraStart({
   onNavigate,
 }: {
   account?: ShellAccount
-  initial?: string
+  initial?: string | undefined
   onDescribe: (text: string) => void
   onNavigate?: (path: string) => void
 }) {

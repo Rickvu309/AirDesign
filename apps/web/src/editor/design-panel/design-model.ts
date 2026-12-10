@@ -21,8 +21,8 @@ export type ModelInput = {
   readonly id: doom.NodeId
   readonly theme: doom.Theme
   readonly slides: readonly doom.NodeId[]
-  readonly words?: LinkedWords | null
-  readonly pictureAlpha?: boolean
+  readonly words?: LinkedWords | null | undefined
+  readonly pictureAlpha?: boolean | undefined
 }
 
 const alignments = ["left", "center", "right", "top", "middle", "bottom"]

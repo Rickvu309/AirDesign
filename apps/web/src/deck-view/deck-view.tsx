@@ -382,7 +382,7 @@ export function DeckView({
   readonly shown: Shown
   readonly remote: DoomRemote
   readonly shell?: Shell
-  readonly source?: AssetSource
+  readonly source?: AssetSource | undefined
 }) {
   const [attempt, setAttempt] = useState(0)
   return (

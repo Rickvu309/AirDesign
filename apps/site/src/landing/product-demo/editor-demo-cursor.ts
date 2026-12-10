@@ -14,6 +14,7 @@ const plusButton = { x: 975.5, y: 753 }
 const promptField = { x: 1040, y: 690 }
 const typingRestSpot = { x: 1172, y: 626 }
 const sendButton = { x: 1219, y: 753 }
+const cursorRestSpot = { x: 1120, y: 560 }
 const cursorStops: CursorStop[] = [
   { ms: 0, x: 600, y: 500 },
   { ms: 300, x: 600, y: 500 },
@@ -25,7 +26,7 @@ const cursorStops: CursorStop[] = [
   { ms: 5650, ...typingRestSpot },
   { ms: 5900, ...sendButton },
   { ms: 6420, ...sendButton },
-  { ms: 6950, x: 1120, y: 560 },
+  { ms: 6950, ...cursorRestSpot },
 ]
 const cursorPressesMs = [1320, 2360, 6080]
 const cursorPressDownMs = 80
@@ -43,8 +44,7 @@ export function cursorKeyframes(
   easings: CursorEasings,
 ): { move: Keyframe[]; opacity: Keyframe[]; press: Keyframe[] } {
   const offsetAt = (ms: number) => ms / loopMs
-  const lastStop = cursorStops[cursorStops.length - 1]
-  const move = [...cursorStops, { ...lastStop, ms: loopMs }].map(({ ms, x, y }) => ({
+  const move = [...cursorStops, { ms: loopMs, ...cursorRestSpot }].map(({ ms, x, y }) => ({
     transform: `translate(${x - cursorTip}px, ${y - cursorTip}px)`,
     offset: offsetAt(ms),
     easing: easings.travel,

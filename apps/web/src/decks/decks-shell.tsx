@@ -80,7 +80,13 @@ const accountButton = "flex h-8 w-full items-center gap-2 rounded-md px-2 text-l
 
 const unreadDot = "size-1.5 shrink-0 rounded-full bg-primary"
 
-function AccountFace({ account: realAccount, unread = false }: { account?: { email: string }; unread?: boolean }) {
+function AccountFace({
+  account: realAccount,
+  unread = false,
+}: {
+  account?: { email: string } | undefined
+  unread?: boolean
+}) {
   const profile = useAccountProfile()
   const name =
     realAccount === undefined
@@ -127,11 +133,11 @@ export function DecksShell({
   active?: DeckSection
   children: ReactNode
   firstVisit?: boolean
-  account?: { email: string }
-  onSignOut?: () => void
-  onNavigate?: (path: string) => void
-  search?: { value: string; onChange: (value: string) => void }
-  starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[]
+  account?: { email: string } | undefined
+  onSignOut?: (() => void) | undefined
+  onNavigate?: ((path: string) => void) | undefined
+  search?: { value: string; onChange: (value: string) => void } | undefined
+  starred?: readonly { readonly deck: string; readonly name: string; readonly doom?: object }[] | undefined
 }) {
   const profile = useAccountProfile()
   const messenger = useMessengerState()

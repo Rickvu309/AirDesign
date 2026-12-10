@@ -25,21 +25,42 @@ const configFileOf = (location) =>
 const reach = (root) => {
   const configs = new Set()
   const files = new Set()
+  const projects = new Map()
   const visit = (location) => {
     const config = configFileOf(location)
     if (configs.has(config) || !existsSync(config)) return
     configs.add(config)
     const parsed = ts.getParsedCommandLineOfConfigFile(config, {}, parseHost)
     if (parsed === undefined) return
+    projects.set(config, parsed)
     for (const extended of parsed.options.configFile?.extendedSourceFiles ?? []) configs.add(path.resolve(extended))
     for (const file of parsed.fileNames) files.add(path.resolve(file))
     for (const reference of parsed.projectReferences ?? []) visit(reference.path)
   }
   for (const project of typecheckProjects(root)) visit(path.join(root, project))
-  return { configs, files }
+  return { configs, files, projects }
 }
 
 const failsOnPurpose = (root, file) => existsSync(path.join(root, path.dirname(file), "expect.json"))
+
+export const baseConfig = "tsconfig.base.json"
+
+export const looserThanBase = (root) => {
+  const base = ts.readConfigFile(path.join(root, baseConfig), ts.sys.readFile).config?.compilerOptions ?? {}
+  const flags = Object.keys(base).filter((flag) => base[flag] === true)
+  const { projects } = reach(root)
+  return [...projects]
+    .filter(([config, parsed]) => parsed.fileNames.length > 0 && !failsOnPurpose(root, path.relative(root, config)))
+    .flatMap(([config, parsed]) => {
+      const off = flags.filter((flag) => parsed.options[flag] !== true)
+      if (off.length === 0) return []
+      const file = path.relative(root, config)
+      const extend = path.relative(path.dirname(config), path.join(root, baseConfig))
+      return [
+        `${file} builds with ${off.join(", ")} off, which ${baseConfig} turns on. Add "extends": "${extend}" and remove the override, then fix the errors it shows.`,
+      ]
+    })
+}
 
 export const leftOut = (root, tracked) => {
   const { configs, files } = reach(root)
@@ -61,6 +82,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error(
       `${missed.join("\n")}\nGive it a tsconfig.json under apps/ or packages/, or add it to the include of the root tsconfig.json.`,
     )
+    process.exit(1)
+  }
+  const looser = looserThanBase(root)
+  if (looser.length > 0) {
+    console.error(looser.join("\n"))
     process.exit(1)
   }
   const tsc = path.join(root, "node_modules", ".bin", "tsc")

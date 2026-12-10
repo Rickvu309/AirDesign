@@ -12,7 +12,7 @@ export function EditorMenuContent({
   children,
   className,
   ...place
-}: { children: ReactNode; className?: string } & Pick<
+}: { children: ReactNode; className?: string | undefined } & Pick<
   ComponentProps<typeof DropdownMenuContent>,
   "side" | "align" | "sideOffset" | "alignOffset" | "anchor" | "finalFocus"
 >) {

@@ -58,7 +58,7 @@ export function DesignSection({
   last?: boolean
   action?: ReactNode
   fold?: Fold | null
-  mark?: string
+  mark?: string | undefined
   children: ReactNode
 }) {
   const edge = last ? null : "border-b border-line"
@@ -101,7 +101,7 @@ function FoldedSection({
   edge: string | null
   action: ReactNode
   fold: Fold
-  mark?: string
+  mark?: string | undefined
   children: ReactNode
 }) {
   return (
@@ -242,8 +242,8 @@ export function ElementDesign({
   selectionColors?: ReactNode
   palette: Palette
   onChange: (control: PanelControl, value: unknown) => void
-  layerName?: string
-  onLayerName?: (name: string) => void
+  layerName?: string | undefined
+  onLayerName?: ((name: string) => void) | undefined
   block?: string | undefined
 }) {
   const folds = useFolds()

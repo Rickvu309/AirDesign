@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-function LineIcon({ className, children }: { readonly className?: string; readonly children: ReactNode }) {
+function LineIcon({ className, children }: { readonly className?: string | undefined; readonly children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -19,7 +19,7 @@ function LineIcon({ className, children }: { readonly className?: string; readon
   )
 }
 
-export function LinkIcon({ className }: { readonly className?: string }) {
+export function LinkIcon({ className }: { readonly className?: string | undefined }) {
   return (
     <LineIcon className={className}>
       <path d="M9 17H7A5 5 0 0 1 7 7h2" />
@@ -29,7 +29,7 @@ export function LinkIcon({ className }: { readonly className?: string }) {
   )
 }
 
-export function LockIcon({ className }: { readonly className?: string }) {
+export function LockIcon({ className }: { readonly className?: string | undefined }) {
   return (
     <LineIcon className={className}>
       <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
@@ -38,7 +38,7 @@ export function LockIcon({ className }: { readonly className?: string }) {
   )
 }
 
-export function GlobeIcon({ className }: { readonly className?: string }) {
+export function GlobeIcon({ className }: { readonly className?: string | undefined }) {
   return (
     <LineIcon className={className}>
       <circle cx="12" cy="12" r="10" />
@@ -48,7 +48,7 @@ export function GlobeIcon({ className }: { readonly className?: string }) {
   )
 }
 
-export function BackArrowIcon({ className }: { readonly className?: string }) {
+export function BackArrowIcon({ className }: { readonly className?: string | undefined }) {
   return (
     <LineIcon className={className}>
       <path d="m12 19-7-7 7-7" />

@@ -28,8 +28,8 @@ const tree = [
 ] as const
 
 describe("what each placed layer reveals and paints through", () => {
-  const { geometry, ids } = grow(tree)
-  const placed = (name: keyof typeof ids) => geometry.byId.get(ids[name])!
+  const { geometry, layer } = grow(tree)
+  const placed = (name: string) => geometry.byId.get(layer(name))!
 
   it("gives a mask its own outline and the layers above it that outline", () => {
     expect(placed("round").reveals?.d).toBe("M0 100A100 100 0 1 0 200 100A100 100 0 1 0 0 100Z")
