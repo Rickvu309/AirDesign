@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process"
 import { writeSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { awaitPlatform, platformLine } from "./platform-deploy.mjs"
 import { fetched, liveCommitOf } from "./smoke.mjs"
 
 const hex = /^[0-9a-f]{40}$/
@@ -55,10 +56,32 @@ export function greenPushArgs(sha) {
   return ["push", "origin", `${sha}:refs/heads/${deployBranch}`]
 }
 
+export const verdictOutputs = ({ state }, line) =>
+  `verdict=${state}\nline=${line.replaceAll("\n", " ")}\n${state === "success" ? "deployed=true\n" : ""}`
+
+export async function applyDeploy({ sha, git, platform, live }) {
+  const pushed = pushGreen(git, sha)
+  if (!pushed.ok)
+    return {
+      code: 1,
+      outputs: verdictOutputs({ state: "push" }, `Pushing ${sha.slice(0, 10)} to ${deployBranch} failed.`),
+    }
+  const deployed = pushed.ahead ? (pushed.tip ?? sha) : sha
+  const verdict = await platform(deployed)
+  const line = platformLine(verdict, deployed, verdict.state === "success" ? undefined : await live())
+  return {
+    code: verdict.state === "failure" || verdict.state === "error" ? 1 : 0,
+    outputs: verdictOutputs(verdict, line),
+  }
+}
+
 export function pushGreen(git, sha) {
   if (git(greenPushArgs(sha)).status === 0) return { ok: true }
   git(["fetch", "--quiet", "origin", deployBranch])
-  if (git(["merge-base", "--is-ancestor", sha, `origin/${deployBranch}`]).status === 0) return { ok: true, ahead: true }
+  if (git(["merge-base", "--is-ancestor", sha, `origin/${deployBranch}`]).status === 0) {
+    const tip = git(["rev-parse", "--verify", "--quiet", `origin/${deployBranch}`]).stdout.trim()
+    return hex.test(tip) ? { ok: true, ahead: true, tip } : { ok: true, ahead: true }
+  }
   return { ok: false }
 }
 
@@ -90,15 +113,7 @@ const pushRuns = (repository) => {
   return JSON.parse(answer.stdout || "[]")
 }
 
-const greenCommit = () => {
-  if (git(["fetch", "--quiet", "origin", deployBranch]).status !== 0) return undefined
-  const parsed = git(["rev-parse", "--verify", "--quiet", `origin/${deployBranch}`])
-  const sha = parsed.status === 0 ? parsed.stdout.trim() : ""
-  return hex.test(sha) ? sha : undefined
-}
-
 const appLive = async (app) => {
-  if (app === "api") return { live: greenCommit() }
   const read = versionLive(await fetched(`${versionOf[app]}/version`))
   if (read.error !== undefined) return read
   return { live: read.live }
@@ -128,7 +143,15 @@ if (isMain) {
         console.error("the deploy commit is missing")
         return 1
       }
-      return pushGreen(git, sha).ok ? 0 : 1
+      const applied = await applyDeploy({
+        sha,
+        git,
+        platform: (deployed) => awaitPlatform({ sha: deployed }),
+        live: async () => versionLive(await fetched(`${versionOf.api}/version`)).live,
+      })
+      writeSync(1, applied.outputs)
+      console.error(applied.outputs)
+      return applied.code
     }
     const app = process.env.APP ?? ""
     if (versionOf[app] === undefined) {

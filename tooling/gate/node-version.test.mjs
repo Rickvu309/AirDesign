@@ -5,7 +5,7 @@ import os from "node:os"
 import path from "node:path"
 import test from "node:test"
 import { fileURLToPath } from "node:url"
-import { nodeMismatch, pinnedMajor } from "./node-version.cjs"
+import { nodeMismatch, pinFaults, pinnedMajor, repoPinFaults } from "./node-version.cjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const pin = pinnedMajor(root)
@@ -52,6 +52,28 @@ test("another major is refused with the fix named", () => {
 
 test("the pin is the major in .node-version", () => {
   assert.match(pin, /^\d+$/)
+})
+
+test(".node-version, self-host.Dockerfile and package.json engines name one Node", () => {
+  assert.deepEqual(repoPinFaults(root), [])
+})
+
+test("a pin that floats, an image that differs or engines of another major is refused", () => {
+  const dockerfile = "FROM node:24.22.3-bookworm-slim AS build\nRUN true\nFROM node:24.22.3-bookworm-slim\n"
+  assert.deepEqual(pinFaults({ nodeVersion: "24.22.3\n", dockerfile, engines: "24.x" }), [])
+  assert.match(
+    pinFaults({ nodeVersion: "24\n", dockerfile, engines: "24.x" })[0],
+    /takes the newest release|take the newest release/,
+  )
+  assert.deepEqual(
+    pinFaults({
+      nodeVersion: "24.22.3",
+      dockerfile: dockerfile.replace("24.22.3-bookworm-slim\n", "24.24.0-bookworm-slim\n"),
+      engines: "24.x",
+    }),
+    ["self-host.Dockerfile builds from node:24.24.0, but .node-version pins 24.22.3. Change both together."],
+  )
+  assert.match(pinFaults({ nodeVersion: "24.22.3", dockerfile, engines: "26.x" })[0], /engines\.node is 26\.x/)
 })
 
 test("a v-prefixed pin names its major", () => {

@@ -20,7 +20,7 @@ runs:
       id: chromium
       with:
         path: ~/.cache/ms-playwright
-        key: playwright-chromium-shell-${{ runner.os }}-${{ steps.version.outputs.version }}
+        key: playwright-chromium-shell-${{ runner.os }}-${{ runner.arch }}-${{ steps.version.outputs.version }}
     - if: inputs.chromium == 'true' && steps.chromium.outputs.cache-hit != 'true'
       shell: bash
       run: pnpm exec playwright install --only-shell chromium

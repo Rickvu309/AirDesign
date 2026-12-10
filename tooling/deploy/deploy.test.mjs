@@ -24,10 +24,42 @@ const steps = workflow
   .split(/^ {6}- /m)
   .slice(1)
 same("the job has steps", steps.length > 0, true)
-for (const step of steps) {
+for (const step of steps.filter((step) => !step.startsWith("id: verdict"))) {
   same(`the step cannot fail the job: ${step.split("\n")[0]}`, step.includes("continue-on-error: true"), true)
 }
-same("the job stops itself after fifteen minutes", /^ {4}timeout-minutes: 15$/m.test(workflow), true)
+const verdictStep = steps.find((step) => step.startsWith("id: verdict"))
+same(
+  "the job ends red, last, only when the platform failed the API deploy",
+  [
+    steps.at(-1) === verdictStep,
+    verdictStep?.includes("if: steps.branch.outputs.verdict == 'failure' || steps.branch.outputs.verdict == 'error'"),
+    verdictStep?.includes("exit 1"),
+  ],
+  [true, true, true],
+)
+same(
+  "the alarm files the platform's sentence and leaves an unknown verdict as a warning",
+  [
+    workflow.includes('line="$VERDICT_LINE $RUN_URL"'),
+    /if \[ "\$VERDICT" = "absent" \] \|\| \[ "\$VERDICT" = "pending" \]; then\n\s+echo "::warning::\$VERDICT_LINE"\n\s+exit 0/.test(
+      workflow,
+    ),
+  ],
+  [true, true],
+)
+same(
+  "the API step marks itself deployed only from the platform's success",
+  [
+    steps.find((step) => step.startsWith("id: branch"))?.includes("deployed=true"),
+    workflow.includes('run: node tooling/deploy/deploy-commit.mjs --apply >> "$GITHUB_OUTPUT"'),
+  ],
+  [false, true],
+)
+same(
+  "the job stops itself after twenty-five minutes, room for the platform's verdict",
+  /^ {4}timeout-minutes: 25$/m.test(workflow),
+  true,
+)
 same(
   "the workflow runs after ci completes on main",
   /^ {2}workflow_run:\n {4}workflows:\n {6}- ci\n {4}types:\n {6}- completed\n {4}branches:\n {6}- main$/m.test(
@@ -55,8 +87,8 @@ same(
   true,
 )
 same(
-  "the workflow reads actions, writes the green branch and writes issues",
-  /^permissions:\n {2}actions: read\n {2}contents: write\n {2}issues: write$/m.test(workflow),
+  "the workflow reads actions, writes the green branch, reads the platform's deployment records and writes issues",
+  /^permissions:\n {2}actions: read\n {2}contents: write\n {2}deployments: read\n {2}issues: write$/m.test(workflow),
   true,
 )
 same(
@@ -168,6 +200,11 @@ same(
   ["${{ steps.wanted.outputs.sha }}", 'node tooling/deploy/production-commit.mjs "$WANTED" web api', false],
 )
 same("the journey can read the deploy run's artifact", journey.permissions.actions, "read")
+same(
+  "the wait can read the platform's deployment record with the workflow's own token",
+  [journey.permissions.deployments, journeySteps[waitStep].env?.GH_TOKEN],
+  ["read", "${{ github.token }}"],
+)
 same("deploys in a row queue their journeys", journey.concurrency, {
   group: "production-journey",
   "cancel-in-progress": false,
