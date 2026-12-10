@@ -43,11 +43,11 @@ const block = (value: string): doom.TreeNode => ({
 
 async function tabs() {
   const remote: DoomRemote = memoryDoomRemote(start)
-  const cut = { off: false }
+  const cut = { off: false, sends: false }
   const reachable =
-    <A extends unknown[], R>(call: (...args: A) => Promise<R>) =>
+    <A extends unknown[], R>(call: (...args: A) => Promise<R>, sending = false) =>
     async (...args: A) => {
-      if (cut.off) throw new TypeError("offline")
+      if (cut.off || (sending && cut.sends)) throw new TypeError("offline")
       return call(...args)
     }
   const join = async (client: string, how: "create" | "open", through: DoomRemote) => {
@@ -63,7 +63,7 @@ async function tabs() {
   }
   const behind = await join("a", "create", {
     ...remote,
-    edit: reachable((...args: Parameters<DoomRemote["edit"]>) => remote.edit(...args)),
+    edit: reachable((...args: Parameters<DoomRemote["edit"]>) => remote.edit(...args), true),
     since: reachable((...args: Parameters<DoomRemote["since"]>) => remote.since(...args)),
   })
   const ahead = await join("b", "open", remote)
@@ -157,6 +157,82 @@ it("links a block again when a tab undoes its own unlink and no other tab touche
   await settle(behind, ahead)
   expect(doom.propOf(ahead.view().nodes.get(root), "origin")).toBeUndefined()
   expect(behind.undo().ok).toBe(true)
+  await settle(behind, ahead)
+  expect(doom.propOf(ahead.view().nodes.get(root), "origin")).toEqual({ block: "kpi", props: { value: "42 m" } })
+})
+
+const inside: Readonly<Record<string, (label: doom.NodeId) => readonly doom.Write[]>> = {
+  resizes: (label) => [{ node: label, prop: "box", value: { ...box(0, 100), w: 500 } }],
+  moves: (label) => [{ node: label, prop: "box", value: box(90, 140) }],
+  dims: (label) => [{ node: label, prop: "opacity", value: 0.4 }],
+  "does nothing to": () => [],
+}
+
+it.each([
+  ["resizes", 1],
+  ["resizes", 3],
+  ["moves", 1],
+  ["dims", 2],
+  ["does nothing to", 1],
+  ["does nothing to", 3],
+] as const)(
+  "an undo of an unlink made offline links the block again only when no other tab changed a layer inside it: the other tab %s a layer, behind %i queued undos",
+  async (change, steps) => {
+    const { cut, behind, ahead } = await tabs()
+    expect(behind.push(written(behind, { op: "paste", piece: block("42 m"), parent: slide })).ok).toBe(true)
+    await settle(behind, ahead)
+    const root = doom.childrenOf(ahead.view(), slide).at(-1)!.id
+    const value = named(ahead.view(), root, "Value").id
+    const label = named(ahead.view(), root, "Label").id
+    for (let step = 1; step <= steps; step += 1) {
+      expect(behind.push([{ node: value, prop: "box", value: box(40 * step, 0) }]).ok).toBe(true)
+      await settle(behind, ahead)
+    }
+    const theirs = inside[change]!(label)
+
+    cut.off = true
+    for (let step = 1; step <= steps; step += 1) expect(behind.undo().ok).toBe(true)
+    expect(doom.propOf(behind.view().nodes.get(root), "origin")).toEqual({ block: "kpi", props: { value: "42 m" } })
+    if (theirs.length > 0) expect(ahead.push(theirs).ok).toBe(true)
+    expect(await ahead.sync()).toEqual({ ok: true })
+    cut.off = false
+    await settle(behind, ahead)
+
+    const shown = ahead.view()
+    expect(doom.propOf(shown.nodes.get(value), "box")).toEqual(box(0, 0))
+    for (const write of theirs) expect(doom.propOf(shown.nodes.get(label), write.prop as "box")).toEqual(write.value)
+    expect(doom.propOf(shown.nodes.get(root), "origin")).toEqual(
+      theirs.length > 0 ? undefined : { block: "kpi", props: { value: "42 m" } },
+    )
+    expect(behind.notices()).toEqual([])
+  },
+)
+
+it("keeps showing queued undos that link a block again while their sends wait and the tab catches up with another tab's edit elsewhere", async () => {
+  const { cut, behind, ahead } = await tabs()
+  expect(behind.push(written(behind, { op: "paste", piece: block("42 m"), parent: slide })).ok).toBe(true)
+  await settle(behind, ahead)
+  const root = doom.childrenOf(ahead.view(), slide).at(-1)!.id
+  const value = named(ahead.view(), root, "Value").id
+  for (let step = 1; step <= 2; step += 1) {
+    expect(behind.push([{ node: value, prop: "box", value: box(40 * step, 0) }]).ok).toBe(true)
+    await settle(behind, ahead)
+  }
+  cut.sends = true
+  expect(behind.undo().ok).toBe(true)
+  expect(behind.undo().ok).toBe(true)
+  expect(
+    ahead.push([
+      { node: neighbour, prop: "type", value: "shape" },
+      { node: neighbour, prop: "parent", value: at(slide) },
+    ]).ok,
+  ).toBe(true)
+  expect(await ahead.sync()).toEqual({ ok: true })
+  await behind.catchUp()
+  expect(doom.parentOf(behind.view().nodes.get(neighbour))?.id).toBe(slide)
+  expect(doom.propOf(behind.view().nodes.get(value), "box")).toEqual(box(0, 0))
+  expect(doom.propOf(behind.view().nodes.get(root), "origin")).toEqual({ block: "kpi", props: { value: "42 m" } })
+  cut.sends = false
   await settle(behind, ahead)
   expect(doom.propOf(ahead.view().nodes.get(root), "origin")).toEqual({ block: "kpi", props: { value: "42 m" } })
 })

@@ -1,4 +1,5 @@
 import { applyEdit } from "./apply-edit.js"
+import { blockRead } from "./link-back.js"
 import { parentOf } from "../model/index.js"
 import { rev } from "../model/index.js"
 import { parentLanding } from "../model/index.js"
@@ -15,7 +16,7 @@ export function onTop(view: Doom, edit: Edit): Edit {
       const deleted = parentOf(view.nodes.get(sent.node)) === null
       if (sent.prop === "parent" && deleted && sentBase === undefined) return write
       if (sent.prop === "parent" && deleted && parentLanding(view, edit.writes, sent) !== "restore") return sent
-      return { ...write, base: was }
+      return blockRead(view, { ...write, base: was })
     }),
   }
 }

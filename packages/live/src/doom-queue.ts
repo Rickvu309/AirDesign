@@ -167,7 +167,13 @@ export function queueEditOn(
   const after: (string | null)[] = []
   const writes: doom.Write[] = []
   for (const write of edit.writes) {
-    const read = write.base ?? (compareAndSet(write.prop) ? view.revs.get(write.node)?.get(write.prop) : undefined)
+    const held = view.revs.get(write.node)?.get(write.prop)
+    const asRead = held === undefined ? undefined : { ...write, base: held }
+    const block = asRead === undefined ? undefined : doom.blockRead(view, asRead, server.rev)
+    const read =
+      block !== undefined && block !== asRead
+        ? block.base
+        : (write.base ?? (compareAndSet(write.prop) ? held : undefined))
     if (read === undefined) {
       after.push(null)
       writes.push(withoutBase(write))

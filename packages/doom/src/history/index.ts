@@ -16,6 +16,7 @@ export { type Replaced, type RunEdit, type Undone, invertRun, readRunEdit, repla
 export { invert } from "./invert.js"
 export { type LandBy, type Landing, type Refit, land, landCompiled, landOn, refitOver, settledStep } from "./land.js"
 export { lineEndsBack } from "./line-ends-back.js"
+export { blockRead } from "./link-back.js"
 export { deckPictures, imageAssets, liveClone, slideClone } from "./live-clone.js"
 export { leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots } from "./lost-ends.js"
 export { moveToSlide, slidePlace } from "./move-to-slide.js"

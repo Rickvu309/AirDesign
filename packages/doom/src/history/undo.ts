@@ -10,7 +10,7 @@ import { type RunEdit, type Undone, invertRun, valueIn } from "./invert-run.js"
 import { type LinkedBefore, keepsLink } from "./undo-keeps-link.js"
 import { landOn } from "./land.js"
 import { lineEndsBack } from "./line-ends-back.js"
-import { linkKeptOff } from "./link-back.js"
+import { blockRead, linkKeptOff } from "./link-back.js"
 import type { Measure } from "../layout/index.js"
 import { type Refusal, isRefusal } from "../model/index.js"
 import { type LayerPositions, onStandingLayers } from "./standing-layers.js"
@@ -132,7 +132,9 @@ export function undo(fold: Doom, undoable: Undoable, by: UndoBy): Undoing | Refu
   const edit: Edit = {
     once: by.once,
     author: by.author,
-    writes: freeLineEnds(fold, marksWithFields(inverted), by.measure, fold, last),
+    writes: freeLineEnds(fold, marksWithFields(inverted), by.measure, fold, last).map((write) =>
+      blockRead(fold, write),
+    ),
     ...(by.readBase === undefined ? {} : { readBase: by.readBase }),
     ...(by.runUndo === undefined ? {} : { runUndo: by.runUndo }),
   }

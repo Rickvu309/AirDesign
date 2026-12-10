@@ -11,7 +11,11 @@
 \* packages/doom/src/model/linked-block.ts, called by `editDoom` in apps/api/src/doom/doom-deck.ts).
 \* An undo sent after its step landed is worked out again from what the server held just before that step, so it
 \* puts back the server's link, not the one the tab showed. It writes the link only while the step is the link's
-\* last writer. A queued data change read the link the tab's undo showed: it lands only while that undo is still the
+\* last writer. An undo that links the block again carries the newest revision of the block it read, counting only
+\* what the server had confirmed (`blockRead` in packages/doom/src/history/link-back.ts, `queueEditOn` in
+\* packages/live/src/doom-queue.ts); the server refuses it as stale when a layer inside changed after that read
+\* (`relinkedOver`, called by `write` in packages/doom/src/history/apply-edit.ts), and the tab catches up and works
+\* the undo out again, which leaves the block unlinked. A queued data change read the link the tab's undo showed: it lands only while that undo is still the
 \* link's last writer and put back the link the tab showed. Otherwise it is refused and the person is told.
 \* link is what the server holds: 0 unlinked, 1 linked to the first data, 2 linked to the changed data. by is the
 \* link's last writer: 0 the file, 1 the person's unlink, 2 their undo, 3 their data change, 4 the other tab's unlink,
@@ -24,8 +28,7 @@
 \* vReshaped once the tab has caught up with that. knew is what the tab knew of it when its undo landed: an undo
 \* that knew leaves the block unlinked. overLink is TRUE once that resize landed on a linked block.
 \* Out of scope: redo, other layers and props, and refusals other than a stale link. The other tab's look and its
-\* other writes inside the block are in `tests/block-links-tabs.test.ts`. UndoLink.known.cfg holds the case the tab
-\* cannot see: the other tab's resize lands after the tab caught up from its unlink and before its undo lands.
+\* other writes inside the block are in `tests/block-links-tabs.test.ts`.
 EXTENDS Naturals, Sequences
 
 VARIABLES link, by, before, moved, vLink, vBy, vBefore, vMoved, online, wentOff, made, queue, other, changed, told,
@@ -47,14 +50,15 @@ Init ==
   /\ resized = FALSE /\ vReshaped = FALSE /\ knew = FALSE /\ overLink = FALSE
 
 \* What the server does with the person's step e when it arrives. The undo writes the link back only while the
-\* unlink is its last writer, and links the block only when the tab, when it worked the undo out, knew of no change
-\* inside the block since.
+\* unlink is its last writer, and links the block only when no change inside it landed since: one the tab knew of
+\* keeps the link off where the undo is worked out, and one it did not refuses the undo, which the tab works out
+\* again once it has caught up.
 Land(e) ==
   CASE e = 1 -> /\ moved' = 1 /\ link' = 0 /\ by' = 1 /\ before' = link
                 /\ UNCHANGED <<changed, told, knew>>
-    [] e = 2 -> /\ moved' = 0 /\ knew' = vReshaped
-                /\ link' = (IF by = 1 /\ (~vReshaped \/ before = 0) THEN before ELSE link)
-                /\ by' = (IF by = 1 /\ (~vReshaped \/ before = 0) THEN 2 ELSE by)
+    [] e = 2 -> /\ moved' = 0 /\ knew' = resized
+                /\ link' = (IF by = 1 /\ (~resized \/ before = 0) THEN before ELSE link)
+                /\ by' = (IF by = 1 /\ (~resized \/ before = 0) THEN 2 ELSE by)
                 /\ UNCHANGED <<before, changed, told>>
     [] OTHER -> IF by = 2 /\ link = 1
                   THEN /\ link' = 2 /\ by' = 3 /\ changed' = TRUE /\ UNCHANGED <<moved, before, told, knew>>
@@ -136,8 +140,9 @@ NoLinkBack == Settled /\ other => link = 0
 \* change can redraw that change away.
 NoLinkOverSeenReshape == Settled /\ knew => link = 0
 
-\* Every undo after the other tab's change inside the block leaves it unlinked. It fails when that change lands after
-\* the tab caught up from its unlink and before its undo lands (UndoLink.known.cfg).
+\* Every undo after the other tab's change inside the block leaves it unlinked, also when that change lands after the
+\* tab caught up from its unlink and before its undo lands. It fails when the server links the block as the undo was
+\* sent.
 NoLinkOverReshape == Settled /\ resized /\ made >= 2 => link = 0
 
 \* With no other tab in the way, the undo links the block again and puts the layer back, and the data change lands.

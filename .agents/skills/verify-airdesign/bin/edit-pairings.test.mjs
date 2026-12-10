@@ -101,6 +101,18 @@ describe("the pairings box", () => {
     expect(judge(rows(same, same))).toEqual({ failed: [], notes: [], runs: 4 })
   })
 
+  it("judges a fix the server holds only where the server runs head's code", () => {
+    const lost = { ...ended(), reshaped: { node: "w:6", box: { w: 9 } } }
+    const kept = [{ kept: "box", onHeadServer: true }]
+    const S = { deck: {}, doom: { propOf: (node, prop) => node?.[prop], sameValue: (one, two) => one === two } }
+    const wanted = ["the other tab's resize inside the block was lost (box undefined)"]
+    const mixed = (s) => ({ kind: "pair", a: "main", after: "main", b: "main", s, control: false })
+    expect(faultsOf({ expect: kept }, lost, S, mixed("head"))).toEqual(wanted)
+    expect(faultsOf({ expect: kept }, lost, S)).toEqual(wanted)
+    expect(faultsOf({ expect: kept }, lost, S, mixed("main"))).toEqual([])
+    expect(faultsOf({ expect: kept }, lost, S, { kind: "roll", from: "main", to: "head" })).toEqual([])
+  })
+
   it("reads a scenario main's code refuses as expected only where main runs and every fault is a refusal", () => {
     const fade = { node: "w:6", opacity: 0.25 }
     expect(

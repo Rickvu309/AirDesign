@@ -35,6 +35,7 @@ export {
   type Undoing,
   type Undone,
   applyEdit,
+  blockRead,
   copiedMove,
   countsOf,
   deckNameFollows,

@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import { blockCopy, editorCopy } from "../../apps/web/src/copy/editor-copy"
-import { test, type Stack } from "./api-stack"
+import { forward, signInBrowser, test, type Stack } from "./api-stack"
 import { accent, landNodes, openEditor, savedNode, selectedIds, spot, type Opened } from "./editor-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
@@ -111,4 +111,61 @@ test("Undo on the detach notice relinks the block, and the agent's data change r
   const changed = await execute(stack, opened, `update({ target: "${chart}", props: { title: "Sales by market" } })`)
   expect(changed.ok, JSON.stringify(changed)).not.toBe(false)
   await expect(page.locator("[data-slide-box]").getByText("Sales by market")).toBeVisible()
+})
+
+test("an undo made offline does not link a block again over another tab's resize inside it, so the next data change keeps the resize", async ({
+  page,
+  context,
+  browser,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  const { chart, bar, other } = await placeBar(stack, opened)
+  await openDesign(page)
+  await pickLayer(page, bar, true)
+  await page.keyboard.press("Delete")
+  await expect.poll(() => linked(stack, opened, chart)).toBe(false)
+
+  const elsewhere = await browser.newContext({ viewport: { width: 1600, height: 1000 } })
+  await signInBrowser(elsewhere, opened.cookie)
+  const tab = await elsewhere.newPage()
+  await forward(tab, stack)
+  await tab.goto(`/s/${opened.deck}`)
+  await tab.locator("[data-editor-ready]").waitFor()
+  await expect(tab.locator(`[data-slide-box] [data-node="${bar}"]`)).toHaveCount(0)
+
+  let offline = true
+  await page.route(
+    (url) => url.pathname.startsWith("/doom/"),
+    (route) => (offline ? route.abort("internetdisconnected") : route.fallback()),
+  )
+  await context.setOffline(true)
+  await page.keyboard.press("ControlOrMeta+z")
+  await expect(page.locator(`[data-slide-box] [data-node="${bar}"]`)).toBeAttached()
+
+  const layer = async () => {
+    const { rev: _rev, ...held } = (await savedNode(stack, opened, other)) ?? {}
+    return held
+  }
+  const was = await layer()
+  await pickLayer(tab, other, true)
+  const grip = await tab.locator('[data-grip="right"]').boundingBox()
+  if (grip === null) throw new Error("no grip")
+  await tab.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2)
+  await tab.mouse.down()
+  await tab.mouse.move(grip.x + grip.width / 2 + 40, grip.y + grip.height / 2, { steps: 8 })
+  await tab.mouse.up()
+  await expect.poll(layer).not.toEqual(was)
+  const resized = await layer()
+  await elsewhere.close()
+
+  offline = false
+  await context.setOffline(false)
+  await expect.poll(async () => (await savedNode(stack, opened, bar))?.parent ?? null).not.toBeNull()
+  expect(await linked(stack, opened, chart)).toBe(false)
+  await pickLayer(page, bar, true)
+  await expect(mark(page)).toHaveCount(0)
+  const refused = await execute(stack, opened, `update({ target: "${chart}", props: { title: "Sales" } })`)
+  expect(JSON.stringify(refused)).toContain("detached")
+  expect(await layer()).toEqual(resized)
 })
