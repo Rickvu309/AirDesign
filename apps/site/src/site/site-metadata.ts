@@ -46,7 +46,7 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
     indexable: true,
     title: "AirDesign: free AI deck design with Aira, Claude and Codex",
     description:
-      "Create clear decks fast with Aira, Claude, or Codex over MCP. Free unlimited decks, browser slide editing, and PDF export.",
+      "Create clear decks fast with Aira, Claude, or Codex over MCP. Free to use, with slide editing in the browser and PDF, PNG and PowerPoint export.",
     shareTitle: "AirDesign: free AI deck design",
     shareDescription:
       "So clear the CEO puts the phone down. Build decks with Aira, Claude, or Codex and export to PDF for free.",
