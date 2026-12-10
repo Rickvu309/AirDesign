@@ -21,11 +21,11 @@ it("hands other packs only the Doom names they import", () => {
     `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies DeckDefinitions DeckLook DeckValues
     Defaults Definition Direction Doom Draw Edit Effect End Expectation Face FaceNeeds FadeStep FontFace FontWidths
     Geometry Grown Hex ImageCrop ImagePaint InstanceFault Intent IntentEdit IntentRefusal IntentSession IntentWrites
-    LandBy Landed Layer LayerPositions Layout LayoutProblem Matrix Measure MeasureLayout MeasureProbe MediaType
+    LandBy Landed Layer LayerPositions Layout LayoutProblem ListedRun Matrix Measure MeasureLayout MeasureProbe MediaType
     MissingGlyphs Natural Node NodeId NodeKind NodeType OrderKey Outline Paint Para Paragraphs Parts PictureProblem
     PixelSize PlacedBox Placeholder PlaceholderVocabulary Placeholders PlacementRules Point Pressed ProblemRules PropName
     Props RedactName RedactText Redactable Refit Refusal Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine
-    ResolvedPaint ResolvedRun Rev RevisionKey Rgb RunEdit Secrets Sides Site SlideContent Slot Span StartRules StrokeStyle
+    ResolvedPaint ResolvedRun Rev RevisionKey Rgb RunEdit RunTurn Secrets Sides Site SlideContent Slot Span StartRules StrokeStyle
     TableGeometry TableKind Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable
     Undoing Undone VariableLayer Variables Write WriteKey acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead
     artMatrix bakeLayout bakeTextLayers bindable boundValue bytesOf categoryOf channels charsByFace childrenOf
@@ -40,9 +40,9 @@ it("hands other packs only the Doom names they import", () => {
     oldVariableNames onDeck onTop orderKeyBetween outlineOf ownsArt paintedFace paletteColorVars paraWrite paragraphAligns
     parentOf parseTheme pasteWrites pathFadeSteps pathSegments pictureFit pictureProblems placeArrowheads placeBox
     presetHolds presetOutline propOf props readColor readDefinition readDefinitionKey readEdit readFold readIntent readLanded
-    readLinkAddress readNodeId readRunEdit readRuns readStoredNode reboundWrites redactDeck redactDeckSteps redactable refitBox refusalKinds
+    readLinkAddress readNodeId readRunEdit readRunTurn readRuns readStoredNode reboundWrites redactDeck redactDeckSteps redactable redoRun refitBox refusalKinds
     reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveSlideChecked resolveSlideSteps resolveVariables restyles returningRoots rev revsToJson
-    roundedRectPath routeDistance routeSpots runsToJson sameColor sameValue shapeNames shapeProblems siblingOrder siteSpot
+    roundedRectPath routeDistance routeSpots runsOf runsToJson sameColor sameValue shapeNames shapeProblems siblingOrder siteSpot
     slideBackground slideClone slideGroups slideKeyText slideLayoutChecked slideLayoutProblems slideOf slideShape slidesOf solveLayout spotAlong
     staleBindings storedFace storedShape strokeDash styleWrite svgToInk textArea textFont textFromMarkdown textLimits
     textLooks textToMarkdown themeProblems themeVariables tinted touchedSlides undo unfittedBox uniformAlign uniformColor
