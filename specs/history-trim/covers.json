@@ -2,7 +2,7 @@
   "check": "checks-server.md#history-trim",
   "covers": [
     {
-      "file": "apps/api/src/platform/migrations/0054-trim-old-history.ts",
+      "file": "apps/api/src/platform/migrations/0055-trim-old-history.ts",
       "names": ["sql"],
       "digest": "6f0a71783940",
       "blob": "982fa6a5eb187a23b1727ce4116f5628159b82fb"
@@ -10,14 +10,14 @@
     {
       "file": "apps/api/src/doom/history-trim.ts",
       "names": ["trimHistory", "trimAfterSave"],
-      "digest": "b91077111cb7",
-      "blob": "6991e56e76ffea5d3ec3730356778e942fa42378"
+      "digest": "a71e3ef5e0a3",
+      "blob": "48bcbbef78e464ff7506de416514f723af64f1d6"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["sinceSql", "sinceDoom", "editDoom"],
-      "digest": "3da2d3ed3680",
-      "blob": "c9d3076a9c455f40bc14509c16cd6cc6a7877238"
+      "digest": "0aaf3297783a",
+      "blob": "8a52576c136c6b43b728e179dfc4ad4171916c37"
     },
     {
       "file": "apps/api/src/doom/doom-run-record.ts",

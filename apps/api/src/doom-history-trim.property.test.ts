@@ -29,6 +29,8 @@ const frames = [doom.nodeId("p:1"), doom.nodeId("p:2")]
 const layers = [startIds.title, ...frames]
 const ages = ["1 day", "6 days 23 hours", "7 days 1 minute", "8 days", "30 days"]
 const place = (id: doom.NodeId) => ({ id, at: doom.orderKeyBetween(null, null) })
+const second = doom.nodeId("q:1")
+const holders = [startIds.slide, second, ...frames]
 
 beforeAll(async () => {
   const info = await postgresInfo()
@@ -91,12 +93,14 @@ const named = (deck: string): DeckId => {
 type Step =
   | { readonly kind: "move"; readonly layer: number; readonly x: number }
   | { readonly kind: "nest"; readonly into: number }
+  | { readonly kind: "drop"; readonly back: boolean }
   | {
       readonly kind: "run"
       readonly layer: number
       readonly x: number
       readonly more: boolean
       readonly insert: boolean
+      readonly hop: boolean
     }
   | { readonly kind: "turn"; readonly run: number; readonly redo: boolean }
   | { readonly kind: "age"; readonly share: number; readonly days: number }
@@ -104,13 +108,15 @@ type Step =
 const steps = fc.array(
   fc.oneof(
     fc.record({ kind: fc.constant("move" as const), layer: fc.nat(2), x: fc.integer({ min: 0, max: 900 }) }),
-    fc.record({ kind: fc.constant("nest" as const), into: fc.nat(2) }),
+    fc.record({ kind: fc.constant("nest" as const), into: fc.nat(3) }),
+    fc.record({ kind: fc.constant("drop" as const), back: fc.boolean() }),
     fc.record({
       kind: fc.constant("run" as const),
       layer: fc.nat(2),
       x: fc.integer({ min: 0, max: 900 }),
       more: fc.boolean(),
       insert: fc.boolean(),
+      hop: fc.boolean(),
     }),
     fc.record({ kind: fc.constant("turn" as const), run: fc.nat(5), redo: fc.boolean() }),
     fc.record({
@@ -144,11 +150,19 @@ async function seeded() {
   await landed(deck, {
     once: "frames",
     author: person,
-    writes: frames.flatMap((frame, at) => [
-      { node: frame, prop: "type", value: "frame" },
-      { node: frame, prop: "parent", value: place(startIds.slide) },
-      { node: frame, prop: "box", value: box(at * 300, at * 15) },
-    ]),
+    writes: [
+      { node: second, prop: "type", value: "slide" },
+      {
+        node: second,
+        prop: "parent",
+        value: { id: startIds.row, at: doom.orderKeyBetween(place(startIds.row).at, null) },
+      },
+      ...frames.flatMap((frame, at) => [
+        { node: frame, prop: "type", value: "frame" },
+        { node: frame, prop: "parent", value: place(startIds.slide) },
+        { node: frame, prop: "box", value: box(at * 300, at * 15) },
+      ]),
+    ],
   })
   return deck
 }
@@ -165,7 +179,13 @@ async function play(deck: string, history: readonly Step[], runs: string[]) {
       await landed(deck, {
         once: `nest-${String(at)}`,
         author: person,
-        writes: [{ node: startIds.title, prop: "parent", value: place([startIds.slide, ...frames][step.into]!) }],
+        writes: [{ node: startIds.title, prop: "parent", value: place(holders[step.into]!) }],
+      })
+    else if (step.kind === "drop")
+      await landed(deck, {
+        once: `drop-${String(at)}`,
+        author: person,
+        writes: [{ node: startIds.subtitle, prop: "parent", value: step.back ? place(startIds.slide) : null }],
       })
     else if (step.kind === "run") {
       const run = `run-${String(at)}`
@@ -177,12 +197,13 @@ async function play(deck: string, history: readonly Step[], runs: string[]) {
         phase: "start",
         writes: [{ node: layers[step.layer]!, prop: "box", value: box(step.x) }],
       })
-      if (step.more || step.insert)
+      if (step.more || step.insert || step.hop)
         await landed(deck, {
           once: `${run}-2`,
           author,
           writes: [
             ...(step.more ? [{ node: layers[(step.layer + 1) % 3]!, prop: "box", value: box(step.x + 7) }] : []),
+            ...(step.hop ? [{ node: startIds.title, prop: "parent", value: place(second) }] : []),
             ...(step.insert
               ? [
                   { node: inserted, prop: "type", value: "frame" },
