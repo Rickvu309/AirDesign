@@ -28,7 +28,7 @@ export type ThreadWatch = {
 type Item = { readonly route: string; tool: string; readonly at: number }
 
 type Options = {
-  readonly now: () => number
+  readonly clock?: { readonly now: () => number }
   readonly cpu: () => number
   readonly minute: (numbers: ThreadMinute) => void
   readonly held: (hold: ThreadHold) => void
@@ -44,7 +44,7 @@ const resolution = 20
 const milliseconds = (nanoseconds: number) => Math.max(0, Math.round(nanoseconds / 1e6) - resolution)
 
 export function watchThread({
-  now,
+  clock = performance,
   cpu,
   minute,
   held,
@@ -52,6 +52,7 @@ export function watchThread({
   tick = 250,
   bound = threadBound,
 }: Options): ThreadWatch {
+  const now = () => clock.now()
   const delay = monitorEventLoopDelay({ resolution })
   delay.enable()
   const running = new Set<Item>()

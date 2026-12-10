@@ -30,7 +30,7 @@ it("names the route and tool that held the thread past the bound, and not work t
   const holds: ThreadHold[] = []
   const reported = new Promise<void>((resolve) => {
     watch = watchThread({
-      now,
+      clock: { now },
       cpu,
       bound: 300,
       tick: 20,
@@ -63,7 +63,7 @@ it("reports each minute's worst and its percentiles in whole milliseconds, nothi
   const holds: ThreadHold[] = []
   const reported = new Promise<void>((resolve) => {
     watch = watchThread({
-      now,
+      clock: { now },
       cpu,
       bound: 300,
       tick: 20,
@@ -90,7 +90,7 @@ it("counts a hold in its minute and starts the next minute clean", async () => {
   const minutes: ThreadMinute[] = []
   const reported = new Promise<void>((resolve) => {
     watch = watchThread({
-      now,
+      clock: { now },
       cpu,
       bound: 200,
       tick: 20,
@@ -114,7 +114,7 @@ it("says when the thread did no work through a hold, as when the machine left th
   const shifted = { by: 0 }
   const reported = new Promise<void>((resolve) => {
     watch = watchThread({
-      now: () => now() + shifted.by,
+      clock: { now: () => now() + shifted.by },
       cpu,
       bound: 300,
       tick: 20,
