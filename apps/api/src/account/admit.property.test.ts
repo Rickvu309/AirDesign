@@ -9,13 +9,25 @@ const limits = {
   turn: [120, 300_000],
   template: [10, 3_600_000],
   logo: [120, 3_600_000],
+  client: [20, 3_600_000],
 } as const
 const accountTools = 300
 
 type Ask = { readonly kind: LimitKind; readonly agent: string; readonly after: number }
 
 const ask: fc.Arbitrary<Ask> = fc.record({
-  kind: fc.constantFrom<LimitKind>("deck", "tool", "tool", "tool", "tool", "tool", "turn", "template", "logo"),
+  kind: fc.constantFrom<LimitKind>(
+    "deck",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "turn",
+    "template",
+    "logo",
+    "client",
+  ),
   agent: fc.constantFrom("a", "b", "c", "d"),
   after: fc.oneof(
     { weight: 300, arbitrary: fc.integer({ min: 0, max: 10 }) },

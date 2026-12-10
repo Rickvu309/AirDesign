@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { signInCopy } from "./sign-in-copy"
+import { emailBusyFor, signInCopy } from "./sign-in-copy"
 
 describe("signInCopy", () => {
   it("shows an example address for a refusal and a retry for a send failure", () => {
@@ -12,10 +12,19 @@ describe("signInCopy", () => {
       signInCopy.emailRefused,
       signInCopy.emailFailed,
       signInCopy.emailBusy,
+      emailBusyFor(15),
       signInCopy.codeRefused,
     ]) {
       expect(line).toMatch(/\b(use|try|enter)\b/i)
       expect(line).not.toMatch(/oops|sorry|invalid|your fault/i)
     }
+  })
+
+  it("says how many minutes to wait when the sign-in mail is held back", () => {
+    expect([emailBusyFor(15), emailBusyFor(1), emailBusyFor(undefined)]).toEqual([
+      "Email not sent. Try again in 15 minutes.",
+      "Email not sent. Try again in 1 minute.",
+      "Email not sent. Try again in a few minutes.",
+    ])
   })
 })

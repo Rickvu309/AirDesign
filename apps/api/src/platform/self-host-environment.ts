@@ -1,7 +1,11 @@
 import { randomBytes } from "node:crypto"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import type { IncomingHttpHeaders } from "node:http"
 import path from "node:path"
 
+import { forwardSecretHeader, visitorAddressHeader } from "@airdesign/catalog"
+
+import { sameSecret } from "./secrets.js"
 import { readBootstrapSettings, type StartRefusal } from "./start-settings.js"
 import { settings, type SettingName } from "./settings-table.js"
 
@@ -56,9 +60,20 @@ export function machineAddresses(routeTable: string): ReadonlySet<string> {
   return new Set(["127.0.0.1", "::1", ...gateways.filter((each) => each !== "0.0.0.0")])
 }
 
-export function peerHeaders(machine: ReadonlySet<string>, address: string | undefined): Record<string, string> {
+export function peerHeaders(
+  machine: ReadonlySet<string>,
+  secret: string,
+  address: string | undefined,
+  given: IncomingHttpHeaders = {},
+): Record<string, string> {
   const peer = (address ?? "").replace(/^::ffff:/, "")
-  return machine.has(peer) ? {} : { "x-forwarded-for": peer }
+  const sent = given[forwardSecretHeader]
+  const relayed = typeof sent === "string" && sameSecret(sent, secret) ? given[visitorAddressHeader] : undefined
+  return {
+    [forwardSecretHeader]: secret,
+    [visitorAddressHeader]: typeof relayed === "string" ? relayed : peer,
+    ...(machine.has(peer) ? {} : { "x-forwarded-for": peer }),
+  }
 }
 
 type SelfHostOptions = { readonly random?: (bytes: number) => string }
@@ -81,6 +96,7 @@ export function selfHostEnvironment(env: Environment, options: SelfHostOptions =
     ...roles,
     FILES_FOLDER: filesFolder,
     AIRA_USER_SECRET: given(env, "AIRA_USER_SECRET") ?? keptSecret(secretFile, random),
+    FORWARD_SECRET: given(env, "FORWARD_SECRET") ?? random(secretLength / 2),
   }
 }
 

@@ -2,6 +2,21 @@ import type { Sql } from "./pool.js"
 
 const sameDomain: Readonly<Record<string, string>> = { "googlemail.com": "gmail.com" }
 
+export const publicMailProviders: ReadonlySet<string> = new Set([
+  "gmail.com",
+  "outlook.com",
+  "hotmail.com",
+  "live.com",
+  "msn.com",
+  "icloud.com",
+  "me.com",
+  "mac.com",
+  "proton.me",
+  "protonmail.com",
+  "pm.me",
+  "fastmail.com",
+])
+
 export function mailboxOf(email: string): string {
   const at = email.lastIndexOf("@")
   const written = email.slice(at + 1).toLowerCase()
@@ -29,18 +44,23 @@ export type MailLimit = {
   readonly caps: readonly MailCap[]
 }
 
-export async function overMailLimit(client: Sql, limit: MailLimit): Promise<"quiet" | "busy" | undefined> {
+export type OverLimit = { readonly over: "quiet" | "busy"; readonly minutes: number }
+
+export async function overMailLimit(client: Sql, limit: MailLimit): Promise<OverLimit | undefined> {
   const { table, time } = limit
   await client.query(`delete from ${table} where ${time} < now() - make_interval(mins => $1)`, [limit.keepMinutes])
   for (const cap of limit.caps) {
     if (cap.column !== undefined && cap.value === undefined) continue
-    const scoped = cap.column === undefined ? "" : `${cap.column} = $2 and `
-    const values = cap.column === undefined ? [cap.minutes] : [cap.minutes, cap.value]
-    const { rows } = await client.query<{ count: number }>(
-      `select count(*)::int as count from ${table} where ${scoped}${time} > now() - make_interval(mins => $1)`,
+    const scoped = cap.column === undefined ? "" : `${cap.column} = $3 and `
+    const values = cap.column === undefined ? [cap.minutes, cap.most - 1] : [cap.minutes, cap.most - 1, cap.value]
+    const { rows } = await client.query<{ minutes: number }>(
+      `select greatest(1, ceil(extract(epoch from ${time} + make_interval(mins => $1) - now()) / 60))::int as minutes
+       from ${table} where ${scoped}${time} > now() - make_interval(mins => $1)
+       order by ${time} desc offset $2 limit 1`,
       values,
     )
-    if ((rows[0]?.count ?? 0) >= cap.most) return cap.over
+    const oldest = rows[0]
+    if (oldest !== undefined) return { over: cap.over, minutes: oldest.minutes }
   }
   return undefined
 }

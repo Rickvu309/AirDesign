@@ -90,7 +90,7 @@ Shares the sign-in cookie with every host under this domain.
 
 ### FORWARD_SECRET
 
-A secret the front server sends, so the API trusts the visitor country and address it passes on. The address caps sign-in mail per visitor; without the secret, the API counts the address that connects to it, unless that is this machine or Aira's country check is on.
+A secret the front server sends, so the API trusts the visitor country and address it passes on. The address caps sign-in mail and agent registrations per visitor; without the secret, the API counts the address that connects to it, unless that is this machine or Aira's country check is on. The self-host image makes one at each start for its own front, which passes on the address that connected; behind your own proxy, set it and have the proxy send it with the visitor's address, or every visitor counts as the proxy.
 
 - Value: a long random value, such as the output of openssl rand -hex 32.
 - Default: no front server is trusted: with Aira's country check on, no visitor's country is known, so Aira serves no one.

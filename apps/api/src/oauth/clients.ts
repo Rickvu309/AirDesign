@@ -98,22 +98,26 @@ export function readRegistration(
 }
 
 const registrationsPerHour = 1000
+const registrationsPerSourceHour = 60
 
 const recentRegistrationsSql = `
-select count(*)::int as count from session.oauth_client
+select count(*)::int as everyone, count(*) filter (where coalesce(source, '') = $1)::int as caller
+from session.oauth_client
 where id not like 'https://%' and registered > now() - interval '1 hour'
 `
 
-export async function registerClient(db: Sql, metadata: Registration): Promise<Answer> {
+export async function registerClient(db: Sql, metadata: Registration, source: string | undefined): Promise<Answer> {
   const id = randomUUID()
   const stored = await withLock(db, "client registration", async (client) => {
     await client.query("select session.sweep_unused_clients()")
-    const { rows } = await client.query<{ count: number }>(recentRegistrationsSql)
-    if ((rows[0]?.count ?? 0) >= registrationsPerHour) return false
-    await client.query("insert into session.oauth_client (id, name, redirect_uris) values ($1, $2, $3)", [
+    const { rows } = await client.query<{ everyone: number; caller: number }>(recentRegistrationsSql, [source ?? ""])
+    const counted = rows[0] ?? { everyone: 0, caller: 0 }
+    if (counted.caller >= registrationsPerSourceHour || counted.everyone >= registrationsPerHour) return false
+    await client.query("insert into session.oauth_client (id, name, redirect_uris, source) values ($1, $2, $3, $4)", [
       id,
       metadata.name,
       metadata.redirectUris,
+      source ?? null,
     ])
     return true
   })
@@ -134,7 +138,7 @@ export async function registerClient(db: Sql, metadata: Registration): Promise<A
 export async function saveClient(db: Sql, client: Client): Promise<void> {
   await db.query(
     `insert into session.oauth_client (id, name, redirect_uris) values ($1, $2, $3)
-     on conflict (id) do update set name = excluded.name, redirect_uris = excluded.redirect_uris`,
+     on conflict (id) do update set name = excluded.name, redirect_uris = excluded.redirect_uris, registered = now()`,
     [client.id, client.name, client.redirectUris],
   )
 }

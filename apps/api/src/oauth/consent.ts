@@ -16,11 +16,12 @@ type ClientRequest = Extract<ReturnType<typeof readClientRequest>, { ok: true }>
 type ApprovalRequest = Extract<ReturnType<typeof readApprovalRequest>, { ok: true }>
 type Refusal = "client" | "redirect" | "resource"
 
-type ConsentHost = {
+export type ConsentHost = {
   readonly db: Sql
   readonly clients: ClientDocuments
   readonly own: string
   readonly now: number
+  readonly admit: () => Promise<boolean>
 }
 
 function refusal(refused: Refusal): Answer {
@@ -31,7 +32,8 @@ async function checkedClient(
   host: ConsentHost,
   request: ClientRequest,
 ): Promise<{ readonly client: Client; readonly redirectUri: string; readonly target: URL } | Answer> {
-  const client = await host.clients.client(host.db, request.clientId, host.now)
+  const client = await host.clients.client(host.db, request.clientId, host.now, host.admit)
+  if (client === "limit") return { status: 429, body: { ok: false, refusal: "limit" } }
   if (client === undefined) return refusal("client")
   if (!registeredRedirect(client.redirectUris, request.redirectUri)) return refusal("redirect")
   const target = readUrl(request.redirectUri)

@@ -26,9 +26,11 @@ export function accountCookie(device: string, maxAge: number, cookieDomain?: str
   )
 }
 
+const browserKeptSeconds = 34_560_000
+
 export function signInCookie(browser: string, cookieDomain?: string): string {
   return withDomain(
-    `${signInCookieName}=${browser}; HttpOnly; Secure; SameSite=Lax; Path=/sign-in; Max-Age=3600`,
+    `${signInCookieName}=${browser}; HttpOnly; Secure; SameSite=Lax; Path=/sign-in; Max-Age=${String(browserKeptSeconds)}`,
     cookieDomain,
   )
 }

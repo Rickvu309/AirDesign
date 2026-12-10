@@ -1,6 +1,12 @@
 import { templateLimits, type DeckId } from "@airdesign/catalog"
 
-import { mailboxOf, overMailLimit, type InviteMails, type MailLimit } from "../platform/mail-limit.js"
+import {
+  mailboxOf,
+  overMailLimit,
+  publicMailProviders,
+  type InviteMails,
+  type MailLimit,
+} from "../platform/mail-limit.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { type DeckRole, deckRole } from "./deck-access.js"
 
@@ -15,10 +21,12 @@ export type Tell = {
 
 type Invitee = "can-view" | "can-edit"
 
-const perOwner = 50
+const perSender = 50
+const perCompany = 500
 const day = 24 * 60
 
-function inviteLimit(owner: string, mailbox: string, caps: InviteMails): MailLimit {
+function inviteLimit(sender: string, mailbox: string, caps: InviteMails): MailLimit {
+  const domain = sender.slice(sender.lastIndexOf("@") + 1)
   return {
     table: "deck.invite_mail",
     time: "sent_at",
@@ -26,14 +34,21 @@ function inviteLimit(owner: string, mailbox: string, caps: InviteMails): MailLim
     caps: [
       { most: caps.perDay, minutes: day, over: "busy" },
       { column: "mailbox", value: mailbox, most: caps.perAddress, minutes: day, over: "quiet" },
-      { column: "owner", value: owner, most: perOwner, minutes: day, over: "quiet" },
+      { column: "sender", value: sender, most: perSender, minutes: day, over: "quiet" },
+      {
+        column: "split_part(sender, '@', 2)",
+        value: publicMailProviders.has(domain) ? undefined : domain,
+        most: perCompany,
+        minutes: day,
+        over: "quiet",
+      },
     ],
   }
 }
 
 const inviteMailSql = `
-insert into deck.invite_mail (owner, target, email, mailbox)
-select $1, $2, $3, $4
+insert into deck.invite_mail (owner, target, email, mailbox, sender)
+select $1, $2, $3, $4, $5
 where not exists (
     select 1 from deck.invite_mail where target = $2 and email = $3 and sent_at > now() - interval '24 hours'
   )
@@ -42,9 +57,10 @@ returning email`
 export async function inviteOnce(db: Sql, owner: string, to: string, invite: Invite, tell: Tell) {
   const target = `${invite.kind}:${invite.id}`
   const mailbox = mailboxOf(to)
+  const sender = mailboxOf(owner)
   const logged = await withLock(db, "invite-mail", async (client) => {
-    if ((await overMailLimit(client, inviteLimit(owner, mailbox, tell.caps))) !== undefined) return 0
-    return (await client.query(inviteMailSql, [owner, target, to, mailbox])).rows.length
+    if ((await overMailLimit(client, inviteLimit(sender, mailbox, tell.caps))) !== undefined) return 0
+    return (await client.query(inviteMailSql, [owner, target, to, mailbox, sender])).rows.length
   })
   if (logged === 0) return { invite: "held" } as const
   await tell.mail(to, invite)

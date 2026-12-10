@@ -1,4 +1,4 @@
-export type LimitKind = "deck" | "tool" | "turn" | "template" | "logo"
+export type LimitKind = "deck" | "tool" | "turn" | "template" | "logo" | "client"
 
 export type CallerLog = {
   readonly events: readonly { readonly kind: LimitKind; readonly at: number; readonly agent?: string }[]
@@ -11,6 +11,7 @@ type AdmissionText =
   | `One hundred twenty turns in five minutes. The next turn can start in ${string} seconds.`
   | `Ten new templates in one hour. The next template can start in ${string} seconds.`
   | `${string} new brand lookups in one hour. The next lookup can run in ${string} seconds.`
+  | `Twenty new agent connections in one hour. The next can start in ${string} seconds.`
 
 export type Admission =
   | { readonly ok: true; readonly log: CallerLog }
@@ -22,6 +23,7 @@ const limitOf = {
   turn: 120,
   template: 10,
   logo: 120,
+  client: 20,
 } as const
 
 const accountTools = 300
@@ -32,6 +34,7 @@ const windowOf = {
   turn: 300_000,
   template: 3_600_000,
   logo: 3_600_000,
+  client: 3_600_000,
 } as const
 
 export function emptyLog(): CallerLog {
@@ -53,6 +56,7 @@ function sentence(kind: LimitKind, now: number, resetsAt: number, account: boole
   if (kind === "deck") return `Five decks in one minute. The next deck can open in ${seconds} seconds.`
   if (kind === "tool") return `Ninety tool calls in five minutes. The next tool call can run in ${seconds} seconds.`
   if (kind === "template") return `Ten new templates in one hour. The next template can start in ${seconds} seconds.`
+  if (kind === "client") return `Twenty new agent connections in one hour. The next can start in ${seconds} seconds.`
   return `One hundred twenty turns in five minutes. The next turn can start in ${seconds} seconds.`
 }
 
