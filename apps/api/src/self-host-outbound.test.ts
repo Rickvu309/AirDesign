@@ -18,7 +18,7 @@ import {
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, askForm, cookieFrom, postgresInfo, verifierPair } from "./testing/harness.js"
-import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
+import { readLoggedSignInMail } from "./account/testing/read-sign-in-mail.js"
 import { startApi, type Started } from "./start-api.js"
 import { envExample, settings } from "./platform/settings-table.js"
 
@@ -72,7 +72,7 @@ const links = (value: unknown): string[] =>
 
 function loggedLink(lines: readonly string[], email: string): string {
   const mail = lines.findLast((line) => line.includes(`this mail to ${email} is shown here`)) ?? ""
-  return readSignInMail(mail.slice(mail.indexOf("\n") + 1)).link
+  return readLoggedSignInMail(mail).link
 }
 
 async function walk(started: Started, base: string, lines: readonly string[]): Promise<readonly string[]> {

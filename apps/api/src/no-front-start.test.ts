@@ -8,7 +8,7 @@ import { airaRoutes, countryHeader, forwardSecretHeader, signInRoutes, visitorAd
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { browser, postgresInfo } from "./testing/harness.js"
-import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
+import { readLoggedSignInMail } from "./account/testing/read-sign-in-mail.js"
 import { noFrontLine } from "./platform/start-settings.js"
 import { startApi, type Started } from "./start-api.js"
 
@@ -50,7 +50,7 @@ describe("an API started with the country check on and no FORWARD_SECRET", () =>
     const person = browser()
     await person.ask(base, "POST", signInRoutes.email.path, { email })
     const logged = lines.findLast(({ line }) => line.includes(`this mail to ${email} is shown here`))?.line ?? ""
-    const { code } = readSignInMail(logged.slice(logged.indexOf("\n") + 1))
+    const { code } = readLoggedSignInMail(logged)
     const signed = await person.ask(base, "POST", signInRoutes.code.path, { email, code })
     expect(signed.status).toBe(200)
     const forged = {

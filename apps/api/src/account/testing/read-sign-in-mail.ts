@@ -11,3 +11,7 @@ export function readSignInMail(text: string): SignInMailParts {
   }
   return { link, code }
 }
+
+export function readLoggedSignInMail(line: string): SignInMailParts {
+  return readSignInMail(line.slice(line.indexOf(" instead. ") + " instead. ".length).replaceAll("\\n", "\n"))
+}

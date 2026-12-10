@@ -5,7 +5,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 import { askAs, askingBrowser, postgresInfo, serve } from "./testing/harness.js"
 import { DeckListen, createApi, openPool } from "./index.js"
 import { logSender } from "./platform/mail.js"
-import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
+import { readLoggedSignInMail } from "./account/testing/read-sign-in-mail.js"
 
 const address = () => `person${randomBytes(4).toString("hex")}@example.com`
 const expired = "http://localhost:3000/sign-in/expired"
@@ -74,7 +74,7 @@ describe("sign-in with no mail service", () => {
 
   function loggedMail(email: string): { readonly link: string; readonly code: string } {
     const line = logged.findLast((each) => each.includes(email)) ?? ""
-    return readSignInMail(line.slice(line.indexOf(" instead. ") + 10).replaceAll("\\n", "\n"))
+    return readLoggedSignInMail(line)
   }
 
   async function open(base: string, link: string) {
