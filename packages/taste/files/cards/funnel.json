@@ -5,20 +5,17 @@
   "job": "Stages that narrow, each holding what is left after the stage before it. Use it to show drop-off through stages the same set passes through; use a process flow when nothing is lost between steps, and a pyramid when the tiers are levels rather than survivors. A selection funnel that counts what it screens, as in a medical or science deck, gives the count at every stage and the count dropped at every step; a qualitative screen names each stage's criterion and why items fell out, and may leave the counts out.",
   "references": [
     {
-      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic Final Report",
-      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Printed slide 7, a three-tier cone (Long list of ideas, High potential options, Final options) fed by three input labels at the left and read by a bulleted note column at the right, ending in an arrow to \"UNC to select strategies\". The page is stored rotated 90 degrees, so the drawn boxes are transposed. Source page [765.9, 585.9] pt after rotation, fitted at 1.8434 px/pt. Tier cross-axis extents 816.6, 577.2 and 348.4 px; tier depths 177.2, 167.6 and 170.0 px; tier labels 36.8 px, note column 29.5 px. Measured narrowing 0.427, tier-depth ratio 0.946 and stage-label-size 36.8 px."
     },
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 28,
       "what was measured": "Printed slide 28, the \"Technology & innovation funnel, by stage of company\" running left to right as four segments of one cone (Idea generation / R&D, Commercialization, Start-up / early stage, Growth) with a bulleted column under each. Source page [705.6, 529.2] pt, fitted at 2.0408 px/pt and letterboxed to 1440 x 1080 px. Stage cross-axis extents 144.0, 102.1, 72.2 and 49.2 px; stage depths 201.8, 247.9, 246.4 and 220.9 px; stage labels 22.5 px. No counts are shown at any stage. Measured narrowing 0.342, tier-depth ratio 0.814 and stage-label-size 22.5 px."
     },
     {
-      "title": "Boston Consulting Group for the Danish Ministry of the Interior and Health, Budgetanalyse af ISM: afrapportering om drift (Spor B)",
-      "url": "https://ism.dk/Media/638694109870493245/ISM-Budgetanalyse-Spor-B-afrapportering.pdf",
+      "title": "A consulting firm's published deck",
       "page": 120,
       "what was measured": "Printed slide 119, a four-stage screening funnel (1. frasortering, 2. frasortering, 3. frasortering, Fokus) drawn as four trapezoid segments narrowing left to right, each over a named criterion and a paragraph saying what it removes. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Segment cross-axis extents 166.1, 129.6, 93.9 and 60.2 px; segment depths 408.0, 403.3, 396.3 and 358.4 px; stage labels 28.1 px, body 24.2 px. No counts are shown at any stage. Measured narrowing 0.362, tier-depth ratio 0.878 and stage-label-size 28.1 px."
     }
@@ -73,7 +70,7 @@
       "id": "funnel-three-stages",
       "rule": "Does the funnel show at least 3 stages?",
       "source": {
-        "id": "REF-BAIN-UNIVERSITY-OF-NORTH-CAROLINA-AT-CHAPEL-HILL-COST-DIAGNOSTIC-FINAL-REPORT-SUMMARY",
+        "id": "REF-UNIVERSITY-OF-NORTH-CAROLINA-AT-CHAPEL-HILL-COST-DIAGNOSTIC-FINAL-REPORT-SUMMARY",
         "section": "Printed slide 7, three tiers; the other two references use four. Observed in 3 of 3 references; a single drop is one comparison, not a funnel."
       },
       "basis": "measured, no published source"
@@ -82,7 +79,7 @@
       "id": "funnel-equal-depth",
       "rule": "Does every stage get about the same depth along the funnel, so no stage is squeezed because its tier is narrow?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "Printed slide 28, stage depths 201.8 to 247.9 px while the cross-axis falls from 144.0 to 49.2 px. Observed in 3 of 3 references, ratio 0.81 to 0.95."
       },
       "basis": "measured, no published source"
@@ -150,7 +147,7 @@
       "what": "Shallowest stage over deepest stage, measured along the funnel's axis",
       "how": "Measure each stage's extent along the axis of the funnel. Divide the smallest by the largest.",
       "min": 0.81,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references; every one keeps the stage depths near equal while the cross-axis falls by two thirds. The maximum is the ratio's own ceiling of 1.0, not the references' 0.946: the rule asks for about the same depth, and equal depth is the rule's ideal that hand-drawn references fall just short of."
     },

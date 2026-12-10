@@ -175,6 +175,8 @@ if (!stepsWhen(true).includes("doom-never-knows")) throw new Error("ci must run 
 if (warns("doom-never-knows")) throw new Error("doom-never-knows blocks from the start")
 if (!everyStep.includes("banned-marks") || warns("banned-marks"))
   throw new Error("banned-marks blocks: the owner bans the marks, and a warning is only a request")
+if (!everyStep.includes("firm-names") || warns("firm-names"))
+  throw new Error("firm-names blocks: the owner bans firm names in the tree, and a warning is only a request")
 
 const warningSteps = [
   "conflict-markers",

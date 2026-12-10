@@ -5,14 +5,12 @@
   "job": "Sort the items of one scope into Must have, Should have, Could have and Won't have this time, so the reader sees what is guaranteed, what may slip and what is out of scope for the named release or period.",
   "references": [
     {
-      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "\"Project scope covered back-office functions, not front-line\": two equal columns headed In-scope and Out-of-scope, the in-scope column holding 12 functions of which 8 carry a star for deep-dive support, explained in a key at the foot; the out-of-scope column holds 6 functions. Source page [756.1, 540.0] pt fitted at 2.0 px/pt to 1512.2 x 1080 px. Heading boxes [121.9, 191.2, 730.4, 253.8] and [781.9, 191.0, 1390.3, 253.5], each 608.5 px wide, headings 28.1 px; items 24.0 px; stars 30.2 x 27.9 px. Measured bucket-balance 100.0."
     },
     {
-      "title": "McKinsey for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK",
-      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "\"The scope of the project was very focused\": a Scope box beside the objectives, holding an In scope group of 4 items, the first in bold, above an Out of scope group of 8 items. Source page [705.6, 529.2] pt fitted at 2.0408 px/pt to 1440 x 1080 px. Scope box [612.5, 177.3, 1416.3, 1042.1], 803.8 px wide, header band 57.4 px; group headings In scope [625.3, 247.4, 713.2, 271.6] and Out of scope [625.3, 582.9, 755.3, 607.1] at 20.3 px bold; items 26.4 px. Both groups share the box width. Measured bucket-balance 100.0."
     },
@@ -73,7 +71,7 @@
       "id": "priority-buckets-order",
       "rule": "Do the buckets run from Must to Won't in reading order, left to right or top to bottom, with the out-of-scope bucket last?",
       "source": {
-        "id": "REF-BCG-NYCHA",
+        "id": "REF-NYCHA",
         "section": "Printed slide 6, In-scope left of Out-of-scope. Measured in 3 of 3 references: the DECC slide puts In scope above Out of scope, the Vincent disc runs Must, Should, Could, Won't in reading order."
       },
       "basis": "measured, no published source"
@@ -99,7 +97,7 @@
     },
     {
       "case": "The most items",
-      "expected": "Hold up to eight one-line items a bucket inside the 680 px body. Above that, group items into named themes or move the detail to a backup slide; the BCG reference lists 12 in-scope functions only by setting its text at 24 px."
+      "expected": "Hold up to eight one-line items a bucket inside the 680 px body. Above that, group items into named themes or move the detail to a backup slide; one reference lists 12 in-scope functions only by setting its text at 24 px."
     },
     {
       "case": "Long item names",
@@ -123,10 +121,10 @@
       "id": "priority-buckets-balance",
       "what": "Width of the narrowest bucket against the widest",
       "how": "Take each bucket's box or heading width. Divide the narrowest by the widest. Multiply by 100.",
-      "min": 99.0,
-      "max": 100.0,
+      "min": 99,
+      "max": 100,
       "unit": "%",
-      "basis": "Measured, no published source. Observed 100.0 in all 3 references (BCG NYCHA columns 608.5 px each, McKinsey DECC groups sharing one box, City of Vincent boxes 328.7 px each). The minimum is set one point below to absorb sub-pixel rounding of equal columns. Thin: three references, none a full MoSCoW sort of real items."
+      "basis": "Measured, no published source. Observed 100.0 in all 3 references (NYCHA columns 608.5 px each, DECC groups sharing one box, City of Vincent boxes 328.7 px each). The minimum is set one point below to absorb sub-pixel rounding of equal columns. Thin: three references, none a full MoSCoW sort of real items."
     }
   ]
 }

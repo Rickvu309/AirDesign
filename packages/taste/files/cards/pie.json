@@ -7,32 +7,27 @@
   "job": "Wedges of a whole, with the donut as a variant. Use it to show two to five parts of one total when one part dominates.",
   "references": [
     {
-      "title": "BCG, Business ecosystems in chemicals, EPCA 57th Annual Meeting, 2023",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). One pie of three slices, “New unicorns 2015-2021”: 57%, 23%, 20%, the largest starting at 12 o’clock and running clockwise. Pie box [1366.0, 541.5, 1717.5, 885.0], diameter 351.5 px = 32.5% of slide height. Values printed inside every slice; a three-entry key below. Measured slices=3, diameter=32.5%."
     },
     {
-      "title": "McKinsey Global Institute, A blueprint for addressing the global affordable housing challenge, CAMACOL 2015",
-      "url": "https://www.fiic.la/Documentos/Congreso%20CAMACOL%202015/MGI%20AH%20Camacol_Jan%20Mischke.pdf",
+      "title": "A consulting firm's published deck",
       "page": 20,
       "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt, a 1440 px wide canvas). One pie of two slices, “Share of unregistered urban land, developing economies, %”: 70 and 30, 70 starting at 12 o’clock clockwise. Diameter 407.2 px = 37.7% of slide height. Both slices named and valued directly, no key. Measured slices=2, diameter=37.7%."
     },
     {
-      "title": "McKinsey Global Institute for UNCTAD, Investment and industrial policy: a perspective on the future, 2018",
-      "url": "https://unctad.org/system/files/non-official-document/tdb65pt2_item5_presentation_LKrstic_en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 18,
       "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt, a 1440 px wide canvas). Donut “Hosting location of top 1 million websites, 2013”: 42, 31, 12, 15, largest first from 12 o’clock clockwise. Outer diameter 307.7 px = 28.5% of slide height; hole a white circle 138.4 px, inner/outer 0.45. Centre holds the whole: “100% = 1 million websites”. Values 24.5 px beside each slice; names in a shared key. Measured slices=4, diameter=28.5%, hole=0.45."
     },
     {
-      "title": "BCG and Ipsos, The end of management as we know it?, 2019",
-      "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2019-09/bcg_theendofmanagement.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Donut “Managers (%)”: 41, 30, 29, largest first from 12 o’clock clockwise. Outer diameter 419.3 px = 38.8% of slide height; inner/outer 0.41 from the ring geometry. Centre names the whole, “Western countries” (36 px); values 32 px beside each slice; names in a key shared with the bars on the right. Measured slices=3, diameter=38.8%, hole=0.41."
     },
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 45,
       "what was measured": "Fitted to height at 2 px/pt (page [780, 540] pt). Donut of complaint types: 30%, 25%, 15%, 10%, 10%, 10%, largest first from 12 o’clock clockwise. Outer diameter 362.8 px = 33.6% of slide height; hole a white circle 135.5 px, inner/outer 0.37; empty centre. Values 19.9 px outside each slice; names in a two-column key below. Six slices, so this reference breaks the slice limit below. Measured slices=6, diameter=33.6%, hole=0.37."
     }
@@ -87,7 +82,7 @@
       "id": "pie-values",
       "rule": "Is every slice’s value printed on or beside it?",
       "source": {
-        "id": "REF-BCG-EPCA-2023",
+        "id": "REF-EPCA-2023",
         "section": "PDF p. 3, values inside every slice. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -97,7 +92,7 @@
       "variants": ["donut"],
       "rule": "Does the header or the donut centre say what the whole is (the total, its unit and period)?",
       "source": {
-        "id": "REF-MCK-UNCTAD-2018",
+        "id": "REF-UNCTAD-2018",
         "section": "PDF p. 18, “100% = 1 million websites” in the centre. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -119,7 +114,7 @@
     },
     {
       "case": "Two slices",
-      "expected": "Draw both slices and name both directly, as in the McKinsey housing pie. If one share against the rest is the point, a share box is the simpler block."
+      "expected": "Draw both slices and name both directly, as in the housing pie. If one share against the rest is the point, a share box is the simpler block."
     },
     {
       "case": "Six or more parts",
@@ -154,7 +149,7 @@
       "min": 28.4,
       "max": 38.9,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five exhibits from four firms (BCG twice, McKinsey twice). Raw 28.5% to 38.8%."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five exhibits from four decks (two of them twice). Raw 28.5% to 38.8%."
     },
     {
       "id": "pie-donut-hole",
@@ -164,7 +159,7 @@
       "min": 0.37,
       "max": 0.45,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three donut exhibits (McKinsey, BCG, BCG)."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three donut exhibits from three decks."
     }
   ]
 }

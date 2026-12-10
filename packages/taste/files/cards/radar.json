@@ -38,7 +38,7 @@
       "id": "radar-order",
       "rule": "Are the spokes in an order that makes sense to the reader (related criteria side by side, or a stated sequence), the same order for every profile?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Magnitude / Radar chart (\"make sure they are organised in a way that makes sense to reader\")"
       },
       "basis": "standard"

@@ -5,32 +5,27 @@
   "job": "Weigh one subject by setting the points for it against the points against it, each side named and marked, so the reader sees the balance without totting it up.",
   "references": [
     {
-      "title": "McKinsey for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK",
-      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "title": "A consulting firm's published deck",
       "page": 108,
       "what was measured": "Printed slide 107, Advantages and disadvantages of energy markets with forward reserve requirements. Source page [705.6, 529.2] pt, fitted at 2.041 px/pt. Two heading bands [19.1, 153.6, 703.8, 222.2] and [719.4, 153.6, 1404.1, 222.2], each 684.7 x 68.6. Six bullets on the Advantages side, four on the Disadvantages side. Measured side-balance=100.0, side-item-balance=66.7."
     },
     {
-      "title": "McKinsey for the Danish Energy Agency, Forsyningssektorens effektiviseringspotentiale",
-      "url": "https://ens.dk/media/1853/download",
+      "title": "A consulting firm's published deck",
       "page": 47,
       "what was measured": "Printed slide 47, four water-sector initiatives as rows with Fordele and Ulemper as two of five columns. Source page [705.6, 529.2] pt, fitted at 2.041 px/pt. Column rules under the headings: Fordele 491.0 to 809.2 (318.2 wide), Ulemper 820.2 to 1138.3 (318.1 wide). Two bullets each in the one row that carries both. Three rows replace the Fordele and Ulemper cells with a grey band reading \"Se separat beskrivelse ... side 25/26/28\": [490.8, 491.8, 1138.3, 511.3] covers exactly those two columns, the other two bands run wider. Measured side-balance=100.0, side-item-balance=100.0."
     },
     {
-      "title": "McKinsey for the Danish Energy Agency, Forsyningssektorens effektiviseringspotentiale",
-      "url": "https://ens.dk/media/1853/download",
+      "title": "A consulting firm's published deck",
       "page": 24,
       "what was measured": "Printed slide 24, one initiative with Fordele above Potentielle ulemper inside one box, each group named by a rotated side label in a tinted band. Source page [705.6, 529.2] pt, fitted at 2.041 px/pt. Label bands [37.2, 393.3, 93.1, 558.4] and [37.2, 578.9, 93.1, 990.4], both 55.8 wide. No per-side column box, so the sides were measured on their item boxes: Fordele 112.8 to 789.1 (676.3), Ulemper 112.8 to 807.9 (695.1). Two items above, four below. Measured side-balance=97.3, side-item-balance=50.0."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 56,
       "what was measured": "Printed slide 54, Each structure has different pros and cons, four governance options as rows against three dimensions as columns. Source page [780.1, 540.0] pt, fitted at 2.000 px/pt. Sixteen green ticks and eleven red crosses, every mark drawn at 26.0 x 28.8 px. The two sides are interleaved inside each cell, so side-balance was not measured. Measured side-item-balance=68.8."
     },
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of the Interior and Health, ISM Budgetanalyse Spor B afrapportering",
-      "url": "https://ism.dk/Media/638694109870493245/ISM-Budgetanalyse-Spor-B-afrapportering.pdf",
+      "title": "A consulting firm's published deck",
       "page": 54,
       "what was measured": "Printed slide 53, two scenarios for BENCH's organisation, every item led by a plus or a minus badge. Source page [960.0, 540.0] pt, fitted at 2.000 px/pt. Badges all 27.3 x 27.3 px, seven filled (0.24, 0.68, 0.57) for plus and three filled (0.4, 0.06, 0.19) for minus. The two sides are interleaved inside each scenario column, so side-balance was not measured. Measured side-item-balance=42.9."
     }
@@ -40,7 +35,7 @@
       "id": "pros-and-cons-one-subject",
       "rule": "Do both sides weigh the same subject, with that subject named once in the title or in a row label rather than repeated inside the items?",
       "source": {
-        "id": "REF-MCK-UKELEC",
+        "id": "REF-UKELEC",
         "section": "Printed slide 107. Observed in 5 of 5 references: the subject is carried by the title or by a row label, never by the items."
       },
       "basis": "references"
@@ -49,8 +44,8 @@
       "id": "pros-and-cons-subjects-become-rows",
       "rule": "If more than one subject is weighed, does each subject get its own row with its own for and against, rather than several subjects sharing one pair of lists?",
       "source": {
-        "id": "REF-MCK-DK-SUPPLY",
-        "section": "Printed slide 47, four initiatives as rows. Observed in 2 of 5 references, the other being the BCG Dallas slide; of the three references that weigh more than one subject, the ISM slide sets its two scenarios side by side as columns."
+        "id": "REF-DK-SUPPLY",
+        "section": "Printed slide 47, four initiatives as rows. Observed in 2 of 5 references, the other being the Dallas slide; of the three references that weigh more than one subject, the ISM slide sets its two scenarios side by side as columns."
       },
       "basis": "measured, no published source"
     },
@@ -58,7 +53,7 @@
       "id": "pros-and-cons-both-sides-present",
       "rule": "Does every subject show both sides, with an explicit note where a side has nothing, rather than a blank?",
       "source": {
-        "id": "REF-MCK-DK-SUPPLY",
+        "id": "REF-DK-SUPPLY",
         "section": "Printed slide 47, the three initiatives assessed elsewhere replace both cells with a band naming the page (\"Se separat beskrivelse ... side 25/26/28\"). Observed in 5 of 5 references: every subject shows both sides or a note in their place, and no side is left blank."
       },
       "basis": "references"
@@ -95,8 +90,8 @@
       "id": "pros-and-cons-parallel-headings",
       "rule": "Are the two side headings a matched opposite pair in parallel structure, such as advantages and disadvantages, rather than two labels drawn from different ideas?",
       "source": {
-        "id": "REF-MCK-UKELEC",
-        "section": "Printed slide 107, Advantages and Disadvantages. Observed in 3 of 5 references, every reference that heads its sides: Fordele and Ulemper on McKinsey Denmark slide 47, Fordele and Potentielle ulemper on slide 24. The two BCG references head no sides. USWDS asks for parallel headings inside an icon list, not for a pair of side headings, so it is not the source."
+        "id": "REF-UKELEC",
+        "section": "Printed slide 107, Advantages and Disadvantages. Observed in 3 of 5 references, every reference that heads its sides: Fordele and Ulemper on Denmark slide 47, Fordele and Potentielle ulemper on slide 24. The two client references head no sides. USWDS asks for parallel headings inside an icon list, not for a pair of side headings, so it is not the source."
       },
       "basis": "measured, no published source"
     },
@@ -104,7 +99,7 @@
       "id": "pros-and-cons-for-first",
       "rule": "Does the for side come first, left of or above the against side?",
       "source": {
-        "id": "REF-MCK-UKELEC",
+        "id": "REF-UKELEC",
         "section": "Printed slide 107. Observed in 3 of 3 references that separate the sides; the other two interleave the sides and mark each item instead."
       },
       "basis": "measured, no published source"
@@ -150,8 +145,8 @@
       "id": "pros-and-cons-side-balance",
       "what": "Narrower side's width relative to the wider side's",
       "how": "Take each side's column box. Where no box is drawn, take the union of that side's item boxes. Divide the narrower width by the wider. Multiply by 100.",
-      "min": 97.0,
-      "max": 100.0,
+      "min": 97,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min-max from 3 measured PDF pages in 2 published decks. Each reference gives the page and sampled geometry. The 97.3 low end is the stacked variant, which draws no per-side box. The two references that interleave the sides are left out."
     },
@@ -159,10 +154,10 @@
       "id": "pros-and-cons-side-item-balance",
       "what": "Item count on the shorter side relative to the longer side",
       "how": "Count the items on each side. Divide the smaller count by the larger. Multiply by 100.",
-      "min": 50.0,
-      "max": 100.0,
+      "min": 50,
+      "max": 100,
       "unit": "%",
-      "basis": "Observed min-max from 3 measured PDF pages in 2 published decks. Each reference gives the page and sampled counts. The 50.0 low end is two points for and four against on slide 24. The two BCG references interleave the sides and pool several subjects in one grid, the options table form (D43); per subject they run 20.0 to 66.7, so they are left out. A side with nothing on it scores 0 and fails, which is the one-sided advocacy this measure is for."
+      "basis": "Observed min-max from 3 measured PDF pages in 2 published decks. Each reference gives the page and sampled counts. The 50.0 low end is two points for and four against on slide 24. The two client references interleave the sides and pool several subjects in one grid, the options table form (D43); per subject they run 20.0 to 66.7, so they are left out. A side with nothing on it scores 0 and fails, which is the one-sided advocacy this measure is for."
     }
   ]
 }

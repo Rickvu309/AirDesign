@@ -113,7 +113,7 @@
       "id": "threat-model-name-ink",
       "what": "Sample DFD name ink height",
       "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Read the height of the visible glyphs in one sample element name, excluding its icon, ID and second line. This is ink height.",
-      "min": 9.0,
+      "min": 9,
       "max": 28.4,
       "unit": "px",
       "basis": "Measured, no published source. Microsoft TMT 9.00 px, OWASP 18.42 px, MSDN 28.31 px. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
@@ -122,7 +122,7 @@
       "id": "threat-model-link-gap",
       "what": "Sample horizontal gap between elements on a flow",
       "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Take the clear distance along the stated horizontal or vertical axis between the two sampled shape outlines, ignoring the link stroke.",
-      "min": 142.0,
+      "min": 142,
       "max": 347.8,
       "unit": "px",
       "basis": "Measured, no published source. Microsoft TMT 142.07 and 154.08 px, MSDN 186.07 px, OWASP 331.60 and 347.72 px. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
@@ -131,7 +131,7 @@
       "id": "threat-model-boundary-clearance",
       "what": "Sample clearance from a trust line to the receiving element",
       "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Measure along the illustrated flow axis from the trust line to the nearest edge of the named receiving shape.",
-      "min": 109.0,
+      "min": 109,
       "max": 147.4,
       "unit": "px",
       "basis": "Measured, no published source. MSDN boundary-to-Collection and Analysis about 109.2 px and OWASP boundary-to-Web Servlet about 147.4 px. These are line clearances. No reference has a closed trust-zone shape to measure for padding. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."

@@ -17,8 +17,7 @@
       "what was measured": "Printed slide 72, left half \"Customer segments\": four tiers (Enterprise 100+, Mid-market, Small business, Self-employed) inside a white outline triangle, with a DIY to Expertise arrow axis under the base. Page [960, 540] pt at 2 px/pt. Apex triangle 145.4 x 126.6 px, tiers 294.8, 439.6 and 600.6 px wide, all 125.7 to 126.6 px deep (ratio 0.993). Tier names 28.0 px with 22.0 px sub-lines; the apex name is set at 22.0 px in three short lines."
     },
     {
-      "title": "Bain & Company, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 117,
       "what was measured": "Printed slide 117, \"Performance management is an issue affecting all levels of the organization\": an inverted four-tier pyramid, Institution at the wide top to Individuals at the narrow bottom, each tier holding a one-sentence finding, with an arrow to a conclusion line under it. Page [792, 612] pt, fitted at 1.7647 px/pt. Tiers 1315.5, 1110.5, 922.9 and 729.7 px wide and 145.3, 135.5, 129.6, 132.5 px deep (depth ratio 0.892); gaps about 16 px; tier text 28.4 px."
     },
@@ -29,8 +28,7 @@
       "what was measured": "Slide 26, \"Strategy to create unique value to SSAB's customers\", left exhibit: a four-tier product pyramid (Niche, Advanced, High-performance, Standard) with an upward arrow and product names beside each tier. Page [960, 540] pt at 2 px/pt. Apex triangle 156.5 x 125.9 px, tiers 313.0, 474.5 and 626.0 px wide, all 125.9 to 126.0 px deep (ratio 1.0); tier names 28.1 px with 24.0 px descriptors, side labels 19.9 px."
     },
     {
-      "title": "BCG x Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 46,
       "what was measured": "Slide 45, left exhibit: three customer clusters as a stepped pyramid (Beyond Money, Top absolute & entry absolute, Aspirational) on a vertical \"Spend per client\" axis, each tier's name and size printed beside it. Page [960, 540] pt at 2 px/pt. Tiers 237.2, 360.5 and 404.6 px wide, 165.9 to 166.8 px deep (ratio 0.995); stack y=413.6 to 982.0; side names 28.0 px."
     }
@@ -50,7 +48,7 @@
       "rule": "Does the block say what the order means, by an axis or arrow beside the tiers or by its title (for example \"spend per client rises to the top\")?",
       "source": {
         "id": "REF-INTUIT-INVESTOR-DAY-2023",
-        "section": "Slide 72 draws a DIY to Expertise axis; Altagamma slide 45 a \"Spend per client\" axis; SSAB slide 26 an upward arrow; Bain slide 117 states \"affecting all levels\" in the title. Observed in 4 of 5 references (Intuit slide 14 leaves the order to the tier names)"
+        "section": "Slide 72 draws a DIY to Expertise axis; Altagamma slide 45 a \"Spend per client\" axis; SSAB slide 26 an upward arrow; a client deck's slide 117 states \"affecting all levels\" in the title. Observed in 4 of 5 references (Intuit slide 14 leaves the order to the tier names)"
       },
       "basis": "references"
     },
@@ -58,7 +56,7 @@
       "id": "pyramid-width-is-shape",
       "rule": "Is each tier's width only the shape of the pyramid, with any quantity a tier stands for written as a label rather than shown by the tier's width?",
       "source": {
-        "id": "REF-BCG-ALTAGAMMA-2023",
+        "id": "REF-ALTAGAMMA-2023",
         "section": "Slide 45 prints 2-3M, ~20M and ~350M customers beside tiers that step at a steady rate; Intuit slide 72 prints 0, 0-9, 10-100 and 100+ employees on evenly stepped tiers; the other three carry no quantities. Observed in 5 of 5 references"
       },
       "basis": "references"
@@ -77,7 +75,7 @@
       "rule": "Does every tier get about the same depth, so the narrow tiers are not squeezed and the top tier is as tall as the others?",
       "source": {
         "id": "REF-SSAB-CMD-2025",
-        "section": "Tier depth ratio 0.89 to 1.0 in all five references (SSAB 125.9-126.0 px, Intuit 104.5-106.0 px, Bain 129.6-145.3 px). Observed in 5 of 5 references"
+        "section": "Tier depth ratio 0.89 to 1.0 in all five references (SSAB 125.9-126.0 px, Intuit 104.5-106.0 px, client deck 129.6-145.3 px). Observed in 5 of 5 references"
       },
       "basis": "references"
     },
@@ -85,8 +83,8 @@
       "id": "pyramid-names-same-size",
       "rule": "Does every tier carry its name at one size, inside its tier or beside it on one side, with no name shrunk or clipped to fit the narrow top?",
       "source": {
-        "id": "REF-BAIN-UC-BERKELEY-2010",
-        "section": "Bain slide 117 sets every tier at 28.4 px, Intuit slide 14 at 24.0 px including the apex, SSAB at 28.1 px, Altagamma beside the tiers at 28.0 px; Intuit slide 72 drops its apex name to 22.0 px. Observed in 4 of 5 references"
+        "id": "REF-UC-BERKELEY-2010",
+        "section": "Client deck slide 117 sets every tier at 28.4 px, Intuit slide 14 at 24.0 px including the apex, SSAB at 28.1 px, Altagamma beside the tiers at 28.0 px; Intuit slide 72 drops its apex name to 22.0 px. Observed in 4 of 5 references"
       },
       "basis": "references"
     },
@@ -140,9 +138,9 @@
       "what": "How even the tier depths are",
       "how": "Divide the smallest tier height by the largest tier height.",
       "min": 0.89,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in the five references: 0.892 (Bain slide 117) to 1.0 (SSAB slide 26)."
+      "basis": "Measured, no published source. Observed min-max in the five references: 0.892 (client deck slide 117) to 1.0 (SSAB slide 26)."
     },
     {
       "id": "pyramid-tier-count",
@@ -157,10 +155,10 @@
       "id": "pyramid-name-size",
       "what": "Tier name size",
       "how": "Take the most common tier name size after fitting the slide proportionally to 1920 x 1080.",
-      "min": 24.0,
+      "min": 24,
       "max": 28.5,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min-max in the five references: 24.0 px (Intuit slide 14) to 28.4 px (Bain slide 117), max rounded up."
+      "basis": "Measured, no published source. Observed min-max in the five references: 24.0 px (Intuit slide 14) to 28.4 px (client deck slide 117), max rounded up."
     }
   ]
 }

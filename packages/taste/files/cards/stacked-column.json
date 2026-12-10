@@ -6,32 +6,27 @@
   "job": "Columns split into parts; 100% as a variant. Use it when showing totals and what they are made of.",
   "references": [
     {
-      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Global private capital dry powder 2005–2022, 18 stacks of 9 touching segments, buyout on the baseline in accent, key at the right. Segments 48.0 px wide at a pitch of 72.0 px. Fill 66.7%. Run 1262.0 px, tallest stack 453.2 px, aspect 2.78."
     },
     {
-      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Buyout-backed exit value 2005–2022, 18 stacks of 3 segments, key below. Columns 58–60 px at a pitch of 88.0 px. Fill 68.2%. Run 1560.0 px, tallest 519.2 px, aspect 3.00."
     },
     {
-      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 12,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). 100% variant: buyout funds by fundraising outcome 2017–2022, 6 stacks of 3 segments. Columns 132.0 px at a pitch of 198.0 px. Fill 66.7%. Run 1124.0 px, height 573.3 px, aspect 1.96."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations, 2016",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 19,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Outcomes for dogs entering DAS 2011–2016, 6 stacks of 5 segments with totals above and segment shares inside. Columns 108–110 px at a pitch of 176.0 px. Fill 62.5%. Run 986.0 px, tallest 408.0 px, aspect 2.42."
     },
     {
-      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). 100% variant: how pressing sovereign AI is, by region and stakeholder, 9 stacks of 3–5 segments with n above each. Columns 96–102 px at a median pitch of 140.0 px. Fill 72.9%. Run 1406.0 px, height 470.8 px, aspect 2.99."
     }
@@ -148,14 +143,14 @@
       "min": 62.5,
       "max": 72.9,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five exhibits from three decks (Bain, BCG, McKinsey), two of them 100% variants."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five exhibits from three decks (three client decks), two of them 100% variants."
     },
     {
       "id": "stack-aspect",
       "what": "Width of the column run relative to the tallest stack",
       "how": "Divide the x-span from the first stack’s left edge to the last stack’s right edge by the tallest stack height.",
       "min": 1.96,
-      "max": 3.0,
+      "max": 3,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five exhibits, 6 to 18 stacks each."
     }

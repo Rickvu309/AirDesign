@@ -2,7 +2,7 @@
   "block": "org-chart",
   "variant": "comparison",
   "definition": "sha256:f0a848a0f22177557cab8188e1c745f466ffc7e4147740420e299685d12dad47",
-  "checklist": "sha256:672ec0ac6cbc069d8cfedbd2310d3e8696f083b61a6291f51b410bee7b19f55a",
+  "checklist": "sha256:ba7a5839bbab534401a190b2d4de96f78209a24ed097d2871d6d990ed0fb9713",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

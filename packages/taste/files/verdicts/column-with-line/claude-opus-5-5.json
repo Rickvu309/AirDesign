@@ -1,7 +1,7 @@
 {
   "block": "column-with-line",
   "definition": "sha256:814b2411766db06927e465f7f3820892918dee381c0d3856efb2f82020578b6a",
-  "checklist": "sha256:fce791607a6b86d4d1a8a2571ce12f6291eec8c8edccb75450ea82cda583d1d6",
+  "checklist": "sha256:46500ebb06d0a590756c47a0ce3b31567755e253169f29a3f7f6690b668d8e9f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

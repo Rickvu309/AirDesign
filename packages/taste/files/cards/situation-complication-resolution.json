@@ -5,20 +5,17 @@
   "job": "Open an argument in three parts read in order: where we are, what has changed or is at risk, and what we propose to do.",
   "references": [
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Executive summary in three labelled rows: “Vicious Economic Cycle” (the situation and what drives it), “Promising Future” (what Lebanon should do), “Focused Approach” (how). Labels in accent 36.7 px with an icon each in a left column x 28–217 px; text x 406–1419 px at 43.3 px with key phrases in accent. Page [706, 529] pt, k=2.041. Words per part 35, 30, 46. Measured scr-parts=3, scr-label-ratio=0.85."
     },
     {
-      "title": "McKinsey at the World Materials Forum, Challenges in Mining: Scarcity or Opportunity? (2015)",
-      "url": "https://worldmaterialsforum.com/files/downloads/5-Rare_20Raw_20Material_20Issues.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Executive summary written in situation, complication, resolution order without labels: forces at work and falling productivity (situation and complication), then companies turning to technology and the examples that prove it (resolution, the longest part). Page [706, 529] pt, k=2.041. Bullets x 43–1380 px at 35.8 px. Measured scr-parts=3, scr-label-ratio=null (no labels)."
     },
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 34,
       "what was measured": "Three equal columns read left to right under coloured headers “Where we were”, “Where we are”, “Where we aspire to be”, each with a quoted one-line name and five points; the last column is set apart by a yellow header. A then-now-next sequence, measured for its three-part geometry. Page [792, 612] pt, k=1.765. Columns x 64–450, 489–879, 932–1327 px; headers 35.2 px, text 31.8 px. Words per column 23, 25, 32. Measured scr-parts=3, scr-label-ratio=1.11."
     }
@@ -91,7 +88,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 632 px, the rows form: a label column of 219 px (“What has changed” in Inter Bold 24 px), a 24 px gap, and a text column holding the narrowest expert part line, 24 characters (Bain for UC Berkeley p. 34, about 330 px in Inter 28 px), inside 28 px insets. The three-columns form needs 1260 px (three 386 px boxes, each 330 px of text in 28 px insets, and two 51 px arrow gutters) and is drawn only in boxes that wide. A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 632 px, the rows form: a label column of 219 px (“What has changed” in Inter Bold 24 px), a 24 px gap, and a text column holding the narrowest expert part line, 24 characters (UC Berkeley p. 34, about 330 px in Inter 28 px), inside 28 px insets. The three-columns form needs 1260 px (three 386 px boxes, each 330 px of text in 28 px insets, and two 51 px arrow gutters) and is drawn only in boxes that wide. A smaller box is refused with the minimum named."
     },
     {
       "case": "A part with several points",

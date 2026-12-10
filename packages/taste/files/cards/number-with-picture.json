@@ -5,20 +5,17 @@
   "job": "One big figure beside a picture. Use it to give a figure a human face.",
   "references": [
     {
-      "title": "McKinsey, Brazil Digital Report (webinar)",
-      "url": "https://assets.ctfassets.net/ws3ue388i71x/rgMP6ZtBa56TKYnrL7VLJ/c5438055755c274fdb565d0ee30d51f7/Brazil_Digital_Report_-_Webinar_V8__3_.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “54%” at 132 px with its label “of Brazilian start-ups begin their businesses with the founders, family and friends funding” beside a full-height photo of a founder; the figure sits on dark background to the right of the person, not over his face. Photo visible 1080 px high; picture height 8.18 figure sizes."
     },
     {
-      "title": "McKinsey Global Institute, Outperformers: high-growth emerging economies and the companies that propel them, PIIE 2018",
-      "url": "https://www.piie.com/sites/default/files/documents/madgavkar20181017ppt.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Fitted proportionally at 2.04 px/pt (page [940.9, 529.2] pt). “4:1” with its label “Reliance Jio’s capital investment by quarter outpaces its next largest competitor” beside a 431 × 796 px photo of the Jio phone the figure is about, with a market-share chart at the right and a photo credit in the source line. The figure is drawn as a picture, not text, so its size was not measured."
     },
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Four figures (72%, 65%, 75%, 62%) at 80 px, each on its own darkened photo tile of 537 × 256 px with its label inside the tile. Picture height 3.20 figure sizes."
     },
@@ -80,7 +77,7 @@
       "id": "npic-clear-subject",
       "rule": "Does the figure stay clear of the picture’s subject (faces, the product), sitting beside it or on a plain or darkened area?",
       "source": {
-        "id": "REF-MCK-BRAZIL-DIGITAL",
+        "id": "REF-BRAZIL-DIGITAL",
         "section": "PDF p. 17, figure beside the founder, not over his face. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -102,7 +99,7 @@
     },
     {
       "case": "Two figures",
-      "expected": "Give each figure its own picture tile, as BCG does, or one picture with both figures stacked beside it; never two figures over one subject’s face."
+      "expected": "Give each figure its own picture tile, as one reference does, or one picture with both figures stacked beside it; never two figures over one subject’s face."
     },
     {
       "case": "More than four figures",
@@ -126,10 +123,10 @@
       "id": "npic-figure-size",
       "what": "Figure font size",
       "how": "Read the figure text layer’s font size at 1920 × 1080.",
-      "min": 80.0,
-      "max": 132.0,
+      "min": 80,
+      "max": 132,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits (McKinsey, BCG, GFG); the McKinsey “4:1” is a picture and was not measured."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits (two client decks, GFG); one deck's “4:1” is a picture and was not measured."
     },
     {
       "id": "npic-picture-ratio",

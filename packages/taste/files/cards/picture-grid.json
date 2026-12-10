@@ -5,14 +5,12 @@
   "job": "Show a set of examples as equal picture tiles, each with its label. Use it when several pictures together make the point.",
   "references": [
     {
-      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
-      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "Why containerization matters: three street photos (rats, pedestrian obstruction, dirty streets) under a paragraph. Page 960x540 pt, k=2. Tiles [36,509,632,952], [664,509,1259,951], [1287,509,1883,952], each about 596x442; gutters 32 and 28 px. Bold Arial 28.1 px label ABOVE each tile, 14 px in from the tile edge. Measured grid-tile-count=3, grid-columns=3, grid-gutter-share=5.0, grid-tile-balance=99.8, grid-caption-size=28.1."
     },
     {
-      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 16,
       "what was measured": "Key trends in the industry: three landscape photos (retail investing, energy transition, Web 3), each with a bold label above (red tick at left) and a three-line paragraph below. Page 960x540 pt, k=2. Tiles [66,335,655,689], [671,335,1260,689], [1276,336,1866,689], 589x354; gutters 16 px. Label 40.1 px bold above; body 31.9 px below. Measured grid-tile-count=3, grid-columns=3, grid-gutter-share=2.7, grid-tile-balance=99.7, grid-caption-size=40.1 (label; body 31.9)."
     },
@@ -29,8 +27,7 @@
       "what was measured": "What does Machine Vision achieve: four photos (inspection, automation, optimization, digitalization), each with a navy label band and a grey description panel. Page 960x540 pt, k=2. Tiles 419 px wide at x 80, 525, 970, 1415; gutters 25-26 px. Photos visible 419x280 above a navy band [618..730] carrying a 31.9 px label in lime; 24 px description below. Measured grid-tile-count=4, grid-columns=4, grid-gutter-share=6.1, grid-tile-balance=100 (visible photo; raw image boxes 92.3), grid-caption-size=31.9."
     },
     {
-      "title": "Deloitte for New Mexico State University, Staffing Study: Opportunities for Cost Reduction (2015)",
-      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "title": "A consulting firm's published deck",
       "page": 19,
       "what was measured": "How to read this document: four page thumbnails in a 2x2 grid, each with a two-line grey explanation underneath. Page 720x540 pt (4:3), k=2, canvas 1440x1080. Framed thumbnails 426x320 at x 168 and 813, y 129 and 586; column gap 219 px, row gap 137 px. Caption 18 px grey, centred under each tile. Measured grid-tile-count=4, grid-columns=2, grid-gutter-share=51.4 (row gap 32.2), grid-tile-balance=100, grid-caption-size=18.0."
     }
@@ -131,14 +128,14 @@
       "min": 2.7,
       "max": 6.4,
       "unit": "%",
-      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Deloitte NMSU p. 19 is left out of this measure: its tiles are framed page thumbnails 51.4% apart, a different job."
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. NMSU p. 19 is left out of this measure: its tiles are framed page thumbnails 51.4% apart, a different job."
     },
     {
       "id": "picture-grid-tile-balance",
       "what": "Smallest tile relative to the largest",
       "how": "Divide the smallest tile's area by the largest tile's area. Multiply by 100.",
       "min": 99.7,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
     },
@@ -146,7 +143,7 @@
       "id": "picture-grid-caption-size",
       "what": "Tile label or caption size",
       "how": "Read each tile label or caption text layer's font size on a 1920 × 1080 slide.",
-      "min": 18.0,
+      "min": 18,
       "max": 40.1,
       "unit": "px",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."

@@ -16,8 +16,7 @@
       "what was measured": "Four-phase Solution SVG, artboard 617.47 × 564.87, fit 1.912×. Measured on its 874 × 800 raster equivalent, fit 1.35×. Client app ink 15 → 20.3 px. The phase-one Client app and façade boxes have a vertical gap y109–138 → 39.2 px. The client and façade repeat in several phases while the legacy system contracts and disappears. The phase panels are visually grouped without enclosing frames, so zone padding is unmeasured."
     },
     {
-      "title": "Boston Consulting Group, Building a Medtech GenAI Platform",
-      "url": "https://media-publications.bcg.com/Building-a-Medtech-GenAI-Platform.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "Exhibit 1, printed p. 2. The 595.28 × 841.89 pt PDF page fits at 1.283 px/pt. On the 566 × 800 full-page grid, fit 1.35×: Data Platform ink 7 → 9.5 px, gap between the facing edges of the applications panels x205–320 → 155.3 px, and target Applications frame to first band x320–324 → 5.4 px. Draws aligned functional bands with impacts and marks the new model layer. It covers a technology stack rather than a migration route."
     },
@@ -43,7 +42,7 @@
       "rule": "Are Current and Target titled separately, with the same functional zones occupying matching positions in both panels?",
       "source": {
         "id": "G4-DELIVERY-AZURE-MAINFRAME",
-        "section": "Mainframe architecture and Refactored Azure architecture, two views of the same workload with workflows A–H and the refactored workflow. BCG Exhibit 1 (PDF p. 3) puts Traditional Tech Stack and GenAI Tech Stack side by side with the same bands in matching rows. The matched zone positions in one pair of panels are the A1 convention."
+        "section": "Mainframe architecture and Refactored Azure architecture, two views of the same workload with workflows A–H and the refactored workflow. A medtech report's Exhibit 1 (PDF p. 3) puts Traditional Tech Stack and GenAI Tech Stack side by side with the same bands in matching rows. The matched zone positions in one pair of panels are the A1 convention."
       },
       "basis": "convention"
     },
@@ -61,7 +60,7 @@
       "rule": "Does each part carry a keyed change mark using Kept, Moved, Replaced, Added or Removed as applicable?",
       "source": {
         "id": "G4-DELIVERY-AZURE-STRANGLER",
-        "section": "Solution, phases 1–4 and drawing (“incrementally shifts requests from the legacy system to the new system”; “decommission the legacy system”; “You remove the façade”). BCG Exhibit 1 marks bands New and Impacted between the paired stacks. The five keyed statuses are the settled A1 convention."
+        "section": "Solution, phases 1–4 and drawing (“incrementally shifts requests from the legacy system to the new system”; “decommission the legacy system”; “You remove the façade”). The medtech report's Exhibit 1 marks bands New and Impacted between the paired stacks. The five keyed statuses are the settled A1 convention."
       },
       "basis": "convention"
     },
@@ -69,7 +68,7 @@
       "id": "migration-current-target-added-and-removed",
       "rule": "For added and removed parts, can you tell from the relevant panel and its mark whether each part appears only in the target or only in the current state?",
       "source": {
-        "id": "G4-DELIVERY-BCG-MEDTECH",
+        "id": "G4-DELIVERY-MEDTECH",
         "section": "Exhibit 1, PDF p. 3 (printed p. 2), marks the target-only Model/AI layer New. Azure Strangler Fig / Solution, last step (“You remove the façade”), shows a current-only part removed. A1 makes the two states explicit."
       },
       "basis": "convention"
@@ -131,7 +130,7 @@
       "min": 19,
       "max": 156,
       "unit": "px",
-      "basis": "Measured, no published source. The source and target mainframe gutters, Strangler adjacent box gap, BCG corresponding panel gap and Microsoft boundary gap give 23.0, 19.4, 39.2, 155.3 and 57.0 px."
+      "basis": "Measured, no published source. The source and target mainframe gutters, Strangler adjacent box gap, medtech report corresponding panel gap and Microsoft boundary gap give 23.0, 19.4, 39.2, 155.3 and 57.0 px."
     },
     {
       "id": "migration-current-target-zone-padding",

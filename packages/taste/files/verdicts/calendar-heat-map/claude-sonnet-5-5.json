@@ -1,7 +1,7 @@
 {
   "block": "calendar-heat-map",
   "definition": "sha256:ae894d3939f740ca84b0cc629d7fae18c7abbedf4c2f099aa52327a989f66fb5",
-  "checklist": "sha256:d32ff2e63492b05f81a511f37e685b5bea484011f0b35b6ff734ece0155db0ef",
+  "checklist": "sha256:4ccad42231a47b8435d39a16de47ff1c3894be09bfd119ace881e19e4bfb7ac1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

@@ -6,20 +6,17 @@
   "job": "Columns for one measure and a line for another. Use it to relate a quantity to a rate.",
   "references": [
     {
-      "title": "Bain & Company, 2023 Global Private Equity Report, roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Global buyout fund capital contributions and distributions”, 2005 to Q3 2022: distributions up and contributions down as columns from one zero line, net cash flow as a red line, all in $B on one axis, key at the right. 20 periods, columns 52.1 px on a 78 px pitch, fill 66.8%."
     },
     {
-      "title": "McKinsey Global Institute for UNCTAD, Investment and industrial policy: a perspective on the future, 2018",
-      "url": "https://unctad.org/system/files/non-official-document/tdb65pt2_item5_presentation_LKrstic_en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt, a 1440 px wide canvas). “Flows of goods, services, and finance, 1980–2017, $ trillion” as stacked columns with “All flows as % of GDP” as a line above them, every column and point labelled, no value axes, key at top right naming both measures and units. Columns 27.4 px on a 36 px pitch, fill 76.2%; line stroke 3.2 px."
     },
     {
-      "title": "KPMG, Pulse of Fintech H1’21",
-      "url": "https://assets.kpmg.com/content/dam/kpmg/xx/pdf/2021/08/pulse-of-fintech-h1.pdf",
+      "title": "A consulting firm's published deck",
       "page": 45,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Total investment activity (VC, PE and M&A) in fintech in EMEA, 2018–2021”: deal value ($B, left axis) as columns, deal count (right axis) as a line, both series labelled, key below naming both. 12 columns 33.1 px on a 53 px pitch, fill 62.5%; line stroke 2.9 px."
     },
@@ -71,7 +68,7 @@
       "id": "combo-one-line",
       "rule": "Is there one line over the columns?",
       "source": {
-        "id": "REF-KPMG-FINTECH-H1-2021",
+        "id": "REF-FINTECH-H1-2021",
         "section": "PDF p. 45, one deal-count line. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -80,7 +77,7 @@
       "id": "combo-names-units",
       "rule": "Are both measures named with their units, in the header, the key or at the series?",
       "source": {
-        "id": "REF-MCK-UNCTAD-2018",
+        "id": "REF-UNCTAD-2018",
         "section": "PDF p. 3, key names “All flows as % of GDP” beside the $ trillion columns. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -115,7 +112,7 @@
     },
     {
       "case": "Twenty or more periods",
-      "expected": "Keep every period while columns stay wider than their gaps (fill at least 62.5%); past that, label only the line’s first, last, highest and lowest points, as McKinsey does over 38 years."
+      "expected": "Keep every period while columns stay wider than their gaps (fill at least 62.5%); past that, label only the line’s first, last, highest and lowest points, as one reference does over 38 years."
     },
     {
       "case": "Two lines or more",
@@ -131,7 +128,7 @@
     },
     {
       "case": "Negative columns",
-      "expected": "Draw them down from the zero line, as Bain does; the line keeps its own labelled axis."
+      "expected": "Draw them down from the zero line, as one reference does; the line keeps its own labelled axis."
     }
   ],
   "measures": [
@@ -142,7 +139,7 @@
       "min": 62.5,
       "max": 76.2,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three vector exhibits (Bain, McKinsey, KPMG); the NHS chart is a picture."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three vector exhibits from three decks; the NHS chart is a picture."
     },
     {
       "id": "combo-line-stroke",
@@ -151,7 +148,7 @@
       "min": 2.9,
       "max": 3.2,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Two exhibits (McKinsey, KPMG); Bain draws its line as a filled shape. Thin evidence."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Two exhibits; the third deck draws its line as a filled shape. Thin evidence."
     }
   ]
 }

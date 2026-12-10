@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { writeVersion } from "../regen/product-version.mjs"
+import { namesFirm } from "../source-checks/firm-names.mjs"
 import {
   bump,
   changelogFile,
@@ -190,7 +191,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const [part, version] = process.argv.slice(2)
   try {
     if (part === "notes") process.stdout.write(notes(root, version))
-    else process.stdout.write(`${nextSteps(release({ root, part, now: new Date() }))}\n`)
+    else process.stdout.write(`${nextSteps(release({ root, part, now: new Date(), namesFirm: namesFirm() }))}\n`)
   } catch (error) {
     if (!(error instanceof ReleaseRefusal)) throw error
     process.stderr.write(`release: ${error.message}\n`)

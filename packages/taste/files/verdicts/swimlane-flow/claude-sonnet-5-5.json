@@ -1,7 +1,7 @@
 {
   "block": "swimlane-flow",
   "definition": "sha256:73f5b806a391665a8b1e63a3250281765edfb5915d67c9779a0633293253459e",
-  "checklist": "sha256:e9fd698bbd2e2c266c75f72509e57ed29ad021b61b85a191258a72e038947a8e",
+  "checklist": "sha256:fa310cd80970ac60ad6743d45d7c3482ec4cf5cdb2180d643cb19610db981ff4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

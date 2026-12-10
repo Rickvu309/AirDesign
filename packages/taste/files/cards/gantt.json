@@ -5,32 +5,27 @@
   "job": "Show a detailed schedule: one task per row, each with a bar from its start to its end on a shared calendar, milestones as points and, when reporting, a line at today. Use it when the reader needs to see each task's dates. A roadmap shows what is delivered per period by theme, workstreams show one lane per team, and milestones show key dates only.",
   "references": [
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling del 2, \"Plan for implementering af Bedre kommercielle indkøb\"",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 53,
       "what was measured": "Printed slide 52. Page [780, 540] pt fitted at 2.000 px/pt (vector). Two labelled groups (Optimering af vilkår, Proaktiv kontrakt- og leverandørstyring), 14 task rows plus two \"Indfasning af potentiale\" rows with Harvey-ball milestones; 20 quarter columns over five years; a legend for bar types. Task name column x=72.8-483.7 px, calendar x=483.7-1365.0 px (the right-hand \"Netto potentiale\" column excluded). Row pitch 27.0 px, task names 18.0 px, bars 18.2 px high. Measured name-share=31.8%, row-pitch=1.50 label sizes, task-rows=14."
     },
     {
-      "title": "McKinsey & Company with Danish partners, SDG Guide for Business Leaders (2019), \"In order to track and control the new initiatives, draw up a timeline and appoint a person in charge of each initiative\"",
-      "url": "https://vl.dk/wp-content/uploads/2019/06/McKinsey-SDG-Practical-Guide.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "Page [720, 405] pt fitted at 2.667 px/pt (vector), a published worked example (Palsgaard). Three initiatives as group headings, three tasks each; months Jun-Jan; deadlines as diamonds with their dates; a \"Today: June 6\" line down the calendar; a Responsible column. Name column x=414.1-947.5 px, calendar x=947.5-1556.2 px (Responsible column excluded). Row pitch 49.85 px, task names 29.4 px, process lines 8.0 px, diamonds 29.4 px. Measured name-share=46.7%, row-pitch=1.70 label sizes, task-rows=9."
     },
     {
-      "title": "McKinsey & Company for the New Jersey Economic Development Authority, Economic Impact Consulting Services for COVID-19 (29 April 2020), Exhibit 1 \"Proposed workstreams, activities, and timing options\"",
-      "url": "https://nj.gov/covid19oversight/transparency/contracts/pdfs/eda_mckinsey.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Page [612, 792] pt fitted at 1.364 px/pt (vector exhibit in a portrait proposal). Twelve numbered activities under three workstream heading bars, months May-Dec 2020, colour-coded option bars with a key. Activity column x=104.0-464.6 px, calendar x=464.6-740.6 px. Single-line row pitch 13.0 px, activity text 9.3 px, bars 4.3 px. Measured name-share=56.6%, row-pitch=1.40 label sizes, task-rows=12."
     },
     {
-      "title": "BCG, Proposal for Spend Analysis and Procurement Consulting Services, Commonwealth of Virginia (16 May 2022), Figure 31 \"Detailed Workplan - Phase 1\"",
-      "url": "https://bloximages.newyork1.vip.townnews.com/richmond.com/content/tncms/assets/v3/editorial/0/07/007c62da-5bcc-517c-88b6-438aff9f5bbf/638a6fc44b48c.pdf.pdf",
+      "title": "A consulting firm's published deck",
       "page": 45,
       "what was measured": "Printed page 32, an embedded raster (1319 x 742 px) read from 150 and 300 dpi renders; estimated. Eleven numbered requirements (1a-1k), six 15-day columns, bars as shaded cells filling the row, bi-weekly status updates as triangles and three key deliverables as stars below. Name column about 428 and calendar about 592 render px wide; row pitch about 69 px at 300 dpi against an estimated 31 px type size. Measured name-share=42.0% (estimated), row-pitch=2.2 label sizes (estimated), task-rows=11."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018), \"Gantt Chart for Tripoli Outsourcing park\"",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 1272,
       "what was measured": "Page [705.6, 529.2] pt fitted at 2.041 px/pt (vector), marked \"Very preliminary\" and carrying the dated working-copy watermark allowed by D35. Fifteen activities in four blocks separated by heavy rules, weekly columns Aug-Jan, three workshops as diamonds with labels, a Responsible column. Activity column x=27.6-549.3 px, calendar x=549.3-1230.9 px (Responsible column excluded). Single-line row pitch 41.0 px, activity text 18.4 px, bars 6.1 px. Measured name-share=43.4%, row-pitch=2.23 label sizes, task-rows=15."
     }
@@ -40,7 +35,7 @@
       "id": "gantt-one-task-per-row",
       "rule": "Does each row hold exactly one task, with its name at the left and its bar or milestone on the same row?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017-PART2",
+        "id": "REF-DEFENCE-2017-PART2",
         "section": "Printed slide 52, one activity and one bar per row. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -67,7 +62,7 @@
       "id": "gantt-even-calendar",
       "rule": "Is the calendar one continuous run of equal periods with no gaps, so that every bar's start, end and length can be read as dates?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "Report page 1272, equal weekly columns Aug-Jan. Observed in 5 of 5 references; D15 sets positions proportional to elapsed time."
       },
       "basis": "references"
@@ -76,7 +71,7 @@
       "id": "gantt-grouped",
       "rule": "When there are more than about seven tasks, are they split into groups (workstreams or phases) by a heading or a rule?",
       "source": {
-        "id": "REF-MCK-NJ-EDA-2020",
+        "id": "REF-NJ-EDA-2020",
         "section": "Exhibit 1, three workstream heading bars over twelve activities. Observed in 4 of 5 references (the Virginia figure lists eleven tasks in one group)."
       },
       "basis": "references"
@@ -95,7 +90,7 @@
       "id": "gantt-row-limit",
       "rule": "Does the block hold at most 15 task rows, with a longer plan split across slides or rolled up?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "Report page 1272, fifteen activities. Observed in 5 of 5 references (9 to 15 task rows)."
       },
       "basis": "references"

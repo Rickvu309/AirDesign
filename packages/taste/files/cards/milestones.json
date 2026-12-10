@@ -5,21 +5,18 @@
   "job": "Show only the key dates of a plan as markers on one track, each with its date and name. Use a timeline for a history of events and a roadmap when durations and workstreams matter.",
   "references": [
     {
-      "title": "BCG, Growth Gateway masterclass: Fundraising in Africa (UK Government Growth Gateway), \"Strategic milestones\"",
-      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Five stage milestones (Seed, Series A, Series B, Series C/D/E, Growth) as 117.7 px circles on one rising track, labels above, stage activities and required milestones in rows below. Track x=450.7–1821.0 px; block from the row labels at x=79.7 to 1821.0 px. Marker centres 308.6 px apart, evenly spaced (stages, not dates). Labels 28.1 px. Measured markers=5, track-span=78.7%."
     },
     {
-      "title": "PwC, e-mobility in India: recent activity in battery manufacturing (published in Slideworks' timeline examples)",
-      "url": "https://slideworks-cms.imgix.net/image_355_9725a8dba3.png",
-      "page": "A slide of the PwC e-mobility Point of View (page number not legible), published as an image in Slideworks' timeline article",
+      "title": "A consulting firm's published deck",
+      "page": "A slide of an e-mobility point of view (page number not legible), published as an image in a slide template vendor's timeline article",
       "what was measured": "Raster 2798 × 1573, read from a 640 px-wide copy and rounded. Nine numbered circle markers on one dated axis (October 2018 to January 2021) ending in a double chevron, a month-and-year date and a boxed description at every marker, alternating above and below. Axis about 93% of the block width. Measured markers=9, track-span about 93%."
     },
     {
-      "title": "Bread Financial, investor presentation 2022, \"Milestone Events\" (published in Slideworks' timeline examples)",
-      "url": "https://slideworks-cms.imgix.net/image_354_62109c9072.png",
-      "page": "Slide 3, published as an image in Slideworks' timeline article",
+      "title": "A slide template vendor's article",
+      "page": "Slide 3, published as an image in a slide template vendor's timeline article",
       "what was measured": "Raster 2552 × 1433, read from a 640 px-wide copy and rounded. Ten milestones over 2020–2022 on one arrow track that carries only the years; each milestone a logo or picture with a short caption, five above and five below. Track spans nearly the whole block. Measured markers=10, track-span about 98%."
     }
   ],
@@ -28,7 +25,7 @@
       "id": "milestones-one-track",
       "rule": "Do all milestones sit on one track in date order, earliest at the left?",
       "source": {
-        "id": "REF-BCG-GROWTH-GATEWAY-2025",
+        "id": "REF-GROWTH-GATEWAY-2025",
         "section": "P. 10, five milestones on one track. Observed in 3 of 3 references; the timeline card holds the same rule for events."
       },
       "basis": "measured, no published source"
@@ -55,8 +52,8 @@
       "id": "milestones-date-at-marker",
       "rule": "If milestones are dated, can each one's date or period be read at its marker or directly above it on the track?",
       "source": {
-        "id": "REF-PWC-SW17-BATTERY",
-        "section": "A date at every marker. Observed in both dated references (PwC, Bread Financial)."
+        "id": "REF-SW17-BATTERY",
+        "section": "A date at every marker. Observed in both dated references (e-mobility, Bread Financial)."
       },
       "basis": "measured, no published source"
     },
@@ -120,7 +117,7 @@
       "what": "Track length over block width",
       "how": "Measure the track from its first to its last drawn point, including an end arrow. Divide by the union width of all the block's layers. Multiply by 100.",
       "min": 78.7,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Measured, no published source. One vector value (78.7%, with row labels at the left) and two raster estimates (about 93% and 98%), rounded up to 100."
     }

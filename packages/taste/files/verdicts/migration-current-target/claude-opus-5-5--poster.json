@@ -2,7 +2,7 @@
   "block": "migration-current-target",
   "variant": "poster",
   "definition": "sha256:815adc5a04e6f492daad3b2a63c66d7f33ee6fcbee8ae9abdaa1bf11fc9eaf18",
-  "checklist": "sha256:73f02f18ef571707b6a452fedc12682f85faa27f68ef71c43eb5088f637d8d7e",
+  "checklist": "sha256:d9c453c3590f1b1d1fba9dbffd62f91a8857b53ab21dcada85dd63224a27d050",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -5,32 +5,27 @@
   "job": "Show one subject in two states, as it is now and as it will be, side by side under headings that name each state, with the change marked between them. Use it when the point is what a change does to the same thing.",
   "references": [
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 39,
       "what was measured": "Printed slide 37, four aspects of field collection, each a row with a From... box and a ...To box joined by a grey arrow in the gutter. Source page [780.1, 540.0] pt fitted at 2.000 px/pt to 1560.2 x 1080 px. Before box [507.2, 348.6, 937.1, 449.6] and after box [1058.3, 348.6, 1488.2, 449.6], each 429.9 x 101.0; arrow [977.9, 344.3, 1019.9, 457.5], 42.0 px wide. Measured panel-balance 100.0 and gutter-share 12.4."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 42,
       "what was measured": "Printed slide 40, three aspects of community collaboration on the same From.../...To template, the first row carrying a screenshot of today's Facebook page against a screenshot of the proposed open-data map. Same page geometry and the same box and arrow sizes as printed slide 37 (429.9 x 101.0 boxes, 42.0 px arrows), with the rows at y 329.3, 635.2 and 801.4; the screenshots sit below each state's box, the after side a stack of two. Measured panel-balance 100.0 and gutter-share 12.4."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 43,
       "what was measured": "Printed slide 41, five governance changes on the same From.../...To template, the most pairs of the five references. Same page geometry; pair boxes at y 348.6, 483.5, 618.3, 748.9 and 888.1, each 429.9 x 101.0, with the before box of a pair offset up to 9.3 px from its after box. Measured panel-balance 100.0 and gutter-share 12.4."
     },
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 74,
       "what was measured": "Printed slide 74, \"Gap exists between current state and future vision for IT\": four aspects as rows under the headings Where we are and Where we want to be, each row a named aspect tile, an illustration, the present text, a yellow arrow and the target text, split by dashed row rules. Source page [792.0, 612.0] pt fitted at 1.7647 px/pt to 1397.6 x 1080 px. Heading boxes [346.4, 189.7, 796.2, 269.8] and [815.7, 189.7, 1342.2, 269.8]; row arrows [778.9, 325.7, 830.1, 409.6] and three more, each 51.2 px wide. Measured panel-balance 85.4 and gutter-share 2.0."
     },
     {
-      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 36,
       "what was measured": "Printed slide 35, three functions as rows under Current state (as of 4/2011) and Recommended future state, each row opening with a function name in its own left column and an arrow in the gutter. Source page [756.1, 540.0] pt fitted at 2.000 px/pt to 1512.2 x 1080 px. Heading boxes [232.7, 164.9, 786.6, 227.9] and [838.5, 164.9, 1483.0, 227.9]; row name column [34.3, 241.8, 211.3, 563.6]; gutter arrows [797.8, 250.6, 838.5, 563.6], 40.7 px wide. Measured panel-balance 85.9 and gutter-share 4.2."
     }
@@ -40,7 +35,7 @@
       "id": "before-after-same-subject",
       "rule": "Are both sides the same subject in two states, rather than two different things or two competing proposals?",
       "source": {
-        "id": "REF-BCG-DALLAS",
+        "id": "REF-DALLAS",
         "section": "Printed slides 37, 40 and 41, each row the same activity before and after. Observed in 5 of 5 references. Two different options go to the comparison block."
       },
       "basis": "references"
@@ -49,7 +44,7 @@
       "id": "before-after-state-order",
       "rule": "Does the present or earlier state sit left of the later state, with each heading naming its state and, where it matters, its date?",
       "source": {
-        "id": "REF-BCG-NYCHA",
+        "id": "REF-NYCHA",
         "section": "Printed slide 35, Current state (as of 4/2011) left and Recommended future state right. Observed in 5 of 5 references: From.../...To on the three Dallas slides, Where we are / Where we want to be on the Berkeley slide, Current state (as of 4/2011) / Recommended future state on the NYCHA slide."
       },
       "basis": "references"
@@ -85,7 +80,7 @@
       "id": "before-after-paired-rows",
       "rule": "When several aspects change, is each one its own row with its before and its after on one line, rather than two free-running lists the reader must align?",
       "source": {
-        "id": "REF-BAIN-UC-BERKELEY-2010",
+        "id": "REF-UC-BERKELEY-2010",
         "section": "Printed slide 74, four named aspects as rows split by dashed rules. Observed in 5 of 5 references, which carry 3 to 5 rows."
       },
       "basis": "references"
@@ -140,9 +135,9 @@
       "what": "Narrower state panel width relative to the wider",
       "how": "Take each state's heading or panel box width, excluding any row-name column at the left. Divide the narrower by the wider. Multiply by 100.",
       "min": 85.4,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references across three published decks. The 100.0 end is the three Dallas slides, which draw both panels from one template; the 85.4 end is a Bain slide whose future-state heading runs wider than its current-state heading."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references across three published decks. The 100.0 end is the three Dallas slides, which draw both panels from one template; the 85.4 end is a UC Berkeley slide whose future-state heading runs wider than its current-state heading."
     },
     {
       "id": "before-after-gutter-share",

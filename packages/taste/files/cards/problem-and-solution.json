@@ -5,32 +5,27 @@
   "job": "Frame what is being solved: the problem on the left and the answer on the right, point against point.",
   "references": [
     {
-      "title": "BCG Henderson Institute at the EPCA Annual Meeting, Ecosystems in chemicals (2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 15,
       "what was measured": "From/to. Two equal green boxes (750 px each at 160 and 1012 px) headed \"Competition\" and \"Collaboration\" (56 px bold), four 48 px words or phrases in each, a chevron arrow in the 102 px gap. 960x540 pt, k=2.0. Block 160-1762 px. Measured ps-side-balance=100, ps-points=4..4, ps-gutter-share=6.4, ps-connector=arrow."
     },
     {
-      "title": "BCG for the UK Growth Gateway, Fundraising in Africa masterclass (2025)",
-      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Issue/response beside a chart. Left column \"The reality is...\" (rules 897-1316 px, 419 px), right filled panel \"What this mean for you\" (rules 1316-1821 px, 505 px), three rows each; every right row starts with a small navy chevron on the boundary. Headers 36 px bold, text 28.1 px. 960x540 pt, k=2.0. Rules abut; gap between left text (ends 1309) and right text (starts 1399) is 90 px over a 924 px block. Measured ps-side-balance=83.0, ps-points=3..3, ps-gutter-share=9.7 (text gap; 0 between rules), ps-connector=arrow (per-row chevrons)."
     },
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 16,
       "what was measured": "Findings/recommendations. Two filled panels, \"Key findings\" (blue, 637 px) and \"Recommendations\" (yellow, 619 px), 20 px apart, 31.8 px bold headers, 28.4 px bullets with bold key phrases; a down arrow under both points to the savings line. 792x612 pt, k=1.765. Block 60-1336 px. Measured ps-side-balance=97.2, ps-points=4..5, ps-gutter-share=1.6, ps-connector=nothing (between the sides)."
     },
     {
-      "title": "McKinsey at Swiss Fund Day 2024, Creating value with GenAI in asset management",
-      "url": "https://www.swissfundday.ch/wp-content/uploads/2024/09/Swiss-Fund-Day-2024-Creating-value-with-GenAI-in-Asset-Management-Henning-Soller-Maximilian-Fiedler.pdf",
+      "title": "A consulting firm's published deck",
       "page": 19,
       "what was measured": "Fears/how to address, as a ruled table. Problem side = fear label (31.9 px bold) + description (28.1 px), x 87-1006 px; solution side \"How to address\" bullets (28.1 px), x 1083-1836 px; three rows split by full-width rules. 960x540 pt, k=2.0. Measured ps-side-balance=81.9, ps-points=3..7 (3 fears; 7 actions, 2-3 per row), ps-gutter-share=4.4, ps-connector=nothing."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 42,
       "what was measured": "From/to. Under \"From...\" and \"...To\" labels, three grey boxes per side (430 px wide at 507 and 1058 px, 101 px tall) with 28.1 px text, chevron arrows in the 121 px gap; an initiatives column sits to the left. 780x540 pt, k=2.0. Block 507-1488 px. Measured ps-side-balance=100, ps-points=3..3, ps-gutter-share=12.3, ps-connector=arrow."
     }
@@ -58,7 +53,7 @@
       "id": "problem-solution-sides",
       "rule": "Are the two sides close in width (the narrower at least four fifths of the wider), each under a short heading that names its role?",
       "source": {
-        "id": "REF-BCG-EPCA-CHEMICALS-2023",
+        "id": "REF-EPCA-CHEMICALS-2023",
         "section": "PDF p. 15, 'Competition' and 'Collaboration' at equal width. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -85,7 +80,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 1160 × 420 px: two sides of 430 px with an arrow gutter, three rows of 101 px (BCG Dallas p. 42), widened because at 1100 px the sample runs 739 px tall in consulting, past the slide's 680 px body. A smaller box is refused with the minimum named."
+      "expected": "Declared minimum 1160 × 420 px: two sides of 430 px with an arrow gutter, three rows of 101 px (Dallas p. 42), widened because at 1100 px the sample runs 739 px tall in consulting, past the slide's 680 px body. A smaller box is refused with the minimum named."
     },
     {
       "case": "One point and five points per side",
@@ -110,7 +105,7 @@
       "what": "Narrower side relative to the wider",
       "how": "Divide the narrower side's width by the wider side's width. Multiply by 100.",
       "min": 81.9,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
     },

@@ -5,26 +5,22 @@
   "job": "Make one claim and back it with three (at most four) supporting points in equal columns beneath it.",
   "references": [
     {
-      "title": "McKinsey at Swiss Fund Day 2024, Creating value with GenAI in asset management",
-      "url": "https://www.swissfundday.ch/wp-content/uploads/2024/09/Swiss-Fund-Day-2024-Creating-value-with-GenAI-in-Asset-Management-Henning-Soller-Maximilian-Fiedler.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Message is the title \"Much of the generative AI value comes from the 4 C's\" (50 px bold). Four columns divided by thin vertical rules, each icon + 36 px bold heading + 28.1 px bullets + a 56 px stat. 960x540 pt, k=2.0. Text columns start at 87, 537, 986, 1436 px (pitch 449-450); widest lines 398, 385, 392, 401 px; block 87-1837 px. Narrowest gap between a column's longest line and the next column is 52 px. Measured mws-support-count=4, mws-message-ratio=1.39, mws-column-balance=96.0, mws-gutter-share=3.0."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 24,
       "what was measured": "Message is the title \"Existing DAS organization structure negatively impacts its resourcing, communication, execution and accountability\" (48.3 px bold). Three numbered header boxes 386 px wide at 283, 692, 1100 px (gaps 22 px), 31.7 px bold headings, with bold findings under each marked by red cross or green tick. 780x540 pt, k=2.0. Block 283-1486 px. Measured mws-support-count=3, mws-message-ratio=1.52, mws-column-balance=100, mws-gutter-share=1.8."
     },
     {
-      "title": "McKinsey, Crafting AI for Luxury Real Estate, Luxury Market Summit 2026",
-      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "Three equal blue cards 535 px wide at 85, 691, 1297 px (gaps 71 px), each icon + 88.1 px serif word (\"Trust\", \"Time\", \"Humans\") + 48 px tagline. The message sits under the cards as two 64.1 px lines (\"The question isn't adoption... It's trusted execution, at scale, without brand dilution.\"). 960x540 pt, k=2.0. Block 85-1832 px. Measured mws-support-count=3, mws-message-ratio=0.73 (support words are larger than the message), mws-column-balance=100, mws-gutter-share=4.1."
     },
     {
-      "title": "BCG Henderson Institute at the EPCA Annual Meeting, Ecosystems in chemicals (2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Message is the title \"Ecosystem business models have strong benefits\" (68 px). Three white circles 336 px wide at 203, 788, 1372 px (gaps 249 px), each with a green icon, and a 48 px two-line label under it; no body text. 960x540 pt, k=2.0. Block 203-1708 px. Measured mws-support-count=3, mws-message-ratio=1.42, mws-column-balance=100, mws-gutter-share=16.5."
     }
@@ -89,7 +85,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 1200 × 540 px: three columns of 386 px with 22 px gutters (BCG Dallas p. 24, the narrowest measured) under a two-line message. A smaller box is refused with the minimum named."
+      "expected": "Declared minimum 1200 × 540 px: three columns of 386 px with 22 px gutters (Dallas p. 24, the narrowest measured) under a two-line message. A smaller box is refused with the minimum named."
     },
     {
       "case": "Two supports and four supports",
@@ -125,14 +121,14 @@
       "min": 1.39,
       "max": 1.52,
       "unit": "ratio",
-      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. McKinsey Luxury p. 3 is left out: it inverts the order, with three large words as supports and the message as a closing line (0.73)."
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Luxury p. 3 is left out: it inverts the order, with three large words as supports and the message as a closing line (0.73)."
     },
     {
       "id": "message-support-balance",
       "what": "Narrowest support column relative to the widest",
       "how": "Divide the narrowest support column width by the widest. Multiply by 100.",
-      "min": 96.0,
-      "max": 100.0,
+      "min": 96,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
     },

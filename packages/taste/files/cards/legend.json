@@ -4,14 +4,12 @@
   "job": "The key that says which colour or shape is which series.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 23,
       "what was measured": "Key entry “F-Series”. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bbox [439.646, 460.485, 474.664, 473.453], font 9.96 pt, swatch bbox [416.76, 463.68, 435.6, 471.36]. Measured type-size=19.920, swatch-gap=0.312."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 20,
       "what was measured": "Key entry “C/C Industries”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. text bbox [180.52, 423.192, 246.606, 434.364], font 10.02 pt, swatch bbox [162.37, 422.75, 176.495, 433.25]. Measured type-size=20.040, swatch-gap=0.360."
     },
@@ -118,7 +116,7 @@
       "what": "Key label font size",
       "how": "Read the text layer font size at 1920 × 1080 after fitting the slide.",
       "min": 19.92,
-      "max": 24.0,
+      "max": 24,
       "unit": "px",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
     },

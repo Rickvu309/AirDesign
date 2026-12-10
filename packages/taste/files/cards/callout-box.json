@@ -5,20 +5,17 @@
   "job": "Flag a caveat or a key fact the audience must not miss: a short note in a box beside the content it qualifies, with an optional icon.",
   "references": [
     {
-      "title": "BCG for the Hewlett Foundation, The Open Educational Resources Ecosystem (2013)",
-      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "A dark green box under the slide's grid: “Important to note that ‘wins’ towards other visions of success should still be seen as progress” in white bold 31.9 px, centred, no icon. Page [756, 540] pt, k=2.0. Box x 288–1224, y 928–1012 px; text starts 33 px inside the box. 16 words. Measured cb-width-share=61.9, cb-words=16, cb-text-size=31.9, cb-icon-ratio=null, cb-inset-ratio=1.03."
     },
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 142,
       "what was measured": "“Notes and caveats on data used”: a light blue box at the top holds the lead “Goal was to develop a decisionable factbase” (28.4 px bold) and three caveats (24.6 px), above the detailed notes. Page [792, 612] pt, k=1.765. Box x 47–1349, y 194–434 px; text 7 px inside. 47 words. Measured cb-width-share=93.1, cb-words=47, cb-text-size=24.6, cb-icon-ratio=null, cb-inset-ratio=0.25."
     },
     {
-      "title": "Accenture, 2021 P&C Underwriting Survey",
-      "url": "https://riskandinsurance.com/wp-content/uploads/2021/12/TI-Accenture_PC_Underwriter_Survey-_vf.pdf",
+      "title": "A consulting firm's published deck",
       "page": 46,
       "what was measured": "A purple “Remarks” box under a stacked-bar chart: “Large levels of ‘don’t knows’: +25%” and one more remark, 22.1 px white, lead 24 px bold. Page [960, 540] pt, k=2.0. Box x 109–1843, y 893–1028 px (an image fill); lead 19 px inside. 14 words. Measured cb-width-share=90.3, cb-words=14, cb-text-size=22.1, cb-icon-ratio=null, cb-inset-ratio=0.79."
     }
@@ -55,7 +52,7 @@
       "id": "cb-beside-content",
       "rule": "Does the box sit next to the content it qualifies (above, below or beside it), never alone on the slide?",
       "source": {
-        "id": "REF-BCG-OER",
+        "id": "REF-OER",
         "section": "PDF p. 3, the box sits under the grid it qualifies. Observed in 3 of 3 references (below a grid, above notes, below a chart)."
       },
       "basis": "measured, no published source"
@@ -102,7 +99,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 624 px, half the 4:3 box. The note needs 48 px icon, 16 px gap and 28 px insets either side around a 35-character line (Accenture 2021 p. 46, the shortest expert line) at the text size, 485 px in Inter 28 px: 605 px. A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 624 px, half the 4:3 box. The note needs 48 px icon, 16 px gap and 28 px insets either side around a 35-character line (a 2021 network report p. 46, the shortest expert line) at the text size, 485 px in Inter 28 px: 605 px. A smaller box is refused with the minimum named."
     },
     {
       "case": "Two or three notes",
@@ -130,8 +127,8 @@
       "id": "cb-width-share",
       "what": "Box width relative to the slide",
       "how": "Divide the box width by the slide width. Multiply by 100.",
-      "min": 61.0,
-      "max": 94.0,
+      "min": 61,
+      "max": 94,
       "unit": "%",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry."
     },
@@ -139,8 +136,8 @@
       "id": "cb-text-size",
       "what": "Note text size",
       "how": "Read the note text layer font size on a 1920 × 1080 canvas.",
-      "min": 22.0,
-      "max": 32.0,
+      "min": 22,
+      "max": 32,
       "unit": "px",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry."
     },

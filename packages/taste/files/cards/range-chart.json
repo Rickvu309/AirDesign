@@ -44,7 +44,7 @@
       "id": "range-chart-intervals",
       "rule": "Does each method occupy its own row with one bar from its low to its high?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Distribution / Dot plot (\"A simple way of showing the change or range (min/max) of data across multiple categories\"); Financial Edge, The Football Field, one horizontal bar per method"
       },
       "basis": "standard"

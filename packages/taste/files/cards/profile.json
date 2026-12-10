@@ -23,10 +23,9 @@
       "what was measured": "Page 960 x 540 pt, fit scale 2.0. Subsidiary profile: nine figures in a loose grid, each value in Arial 48 px with its label after or below it in 28.1 px (24-32 px): 10,000 customers, 1,050 employees in 7 countries, 0.0 LTIF R12, >95% delivery accuracy, 800 kton delivered, 23% Nordic market share, 40 locations, 9 processing centers; three small photos (184-233 px wide, 192-196 px tall) beside facts and a Nordic map 622 x 630 px at right. Name in the title 'Tibnor at a glance' (96 px) with a 32 px descriptor. Measured profile-facts=9, profile-name-size=96 (title), profile-fact-size=48, profile-label-ratio=0.59, profile-photo-share=31 (tallest photo 196 / block 630; the map is full block height)."
     },
     {
-      "title": "BCG at EPCA 2023 (chemicals ecosystems session), 'Your speakers today'",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 2,
-      "what was measured": "Page 960 x 540 pt, fit scale 2.0. Two person profiles side by side; measured the left one (Balazs Zoletnik). Circle headshot 262 px with a green ring, then the name in Trebuchet Bold 31.9 px green, role 'Partner' and office 'BCG Budapest' in 24 px, then a bold 24 px 'Expertise' label over two short paragraphs in 24 px. Facts counted: role, office, expertise. Measured profile-facts=3, profile-name-size=31.9, profile-fact-size=24, profile-label-ratio=1.0 (bold), profile-photo-share=39.5 (262 / 664)."
+      "what was measured": "Page 960 x 540 pt, fit scale 2.0. Two person profiles side by side; measured the left one (Balazs Zoletnik). Circle headshot 262 px with a green ring, then the name in Trebuchet Bold 31.9 px green, role 'Partner' and office 'Budapest' in 24 px, then a bold 24 px 'Expertise' label over two short paragraphs in 24 px. Facts counted: role, office, expertise. Measured profile-facts=3, profile-name-size=31.9, profile-fact-size=24, profile-label-ratio=1.0 (bold), profile-photo-share=39.5 (262 / 664)."
     },
     {
       "title": "Five Flute, pitch deck team slide (company-shared, shown in TechCrunch 'team slide')",
@@ -103,7 +102,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 400 × 560 px: a 160 px circle photo, the name at 32 px and three facts at 24 px with their labels in one column (BCG at EPCA 2023 p. 2 fits a person profile in 380 × 664 px). A company profile with figures at 36-48 px needs 720 × 560 px. A smaller box is refused with the minimum named."
+      "expected": "Declared minimum 400 × 560 px: a 160 px circle photo, the name at 32 px and three facts at 24 px with their labels in one column (EPCA 2023 p. 2 fits a person profile in 380 × 664 px). A company profile with figures at 36-48 px needs 720 × 560 px. A smaller box is refused with the minimum named."
     },
     {
       "case": "Three facts and nine facts",
@@ -140,8 +139,8 @@
       "id": "profile-fact-size",
       "what": "Fact value size",
       "how": "Read a fact value text layer's font size on a 1920 × 1080 slide.",
-      "min": 24.0,
-      "max": 48.0,
+      "min": 24,
+      "max": 48,
       "unit": "px",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
     },
@@ -150,7 +149,7 @@
       "what": "Label size relative to its value",
       "how": "Divide the label text size by its value text size.",
       "min": 0.58,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
     }

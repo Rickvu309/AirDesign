@@ -5,20 +5,17 @@
   "job": "Show what will be delivered in each period. Group time spans into themes on a shared horizontal timeline and mark important delivery points where dates are known.",
   "references": [
     {
-      "title": "BCG Germany, BdB proposal: Time and milestone planning",
-      "url": "https://slideworks-cms.imgix.net/image_308_2391058129.png",
+      "title": "A consulting firm's published deck",
       "page": 85,
-      "what was measured": "Printed slide 85, published as Slideworks’ BCG Germany example. Nine week columns, five named workstream bands and a separate milestone area. Measured source raster using the workstream label edge and excluding the capacity column at right and milestone lanes below. Content starts at x=133, timeline x=691–1561, dated header y=242–272 and workstream body bottom y=905 (px). Measured timeline width share 60.9% and time header height share 4.5%."
+      "what was measured": "Printed slide 85, published as a slide template vendor's Germany example. Nine week columns, five named workstream bands and a separate milestone area. Measured source raster using the workstream label edge and excluding the capacity column at right and milestone lanes below. Content starts at x=133, timeline x=691–1561, dated header y=242–272 and workstream body bottom y=905 (px). Measured timeline width share 60.9% and time header height share 4.5%."
     },
     {
-      "title": "Bain, High-level implementation roadmap with priorities",
-      "url": "https://slideworks-cms.imgix.net/image_300_8eeb50fc28.png",
-      "page": "Unnumbered exhibit in Slideworks’ roadmap examples",
-      "what was measured": "Published Bain slide crop with eight quarters, ten workstream bands and a priority key. Measured the source raster and excluded the key below. Original deck page number is unavailable. Content starts at x=20, timeline x=309–1558, dated header y=39–110 and workstream body bottom y=754 (px). Measured timeline width share 81.2% and time header height share 9.9%."
+      "title": "A consulting firm's published deck",
+      "page": "Unnumbered exhibit in a slide template vendor's roadmap examples",
+      "what was measured": "Published slide crop with eight quarters, ten workstream bands and a priority key. Measured the source raster and excluded the key below. Original deck page number is unavailable. Content starts at x=20, timeline x=309–1558, dated header y=39–110 and workstream body bottom y=754 (px). Measured timeline width share 81.2% and time header height share 9.9%."
     },
     {
-      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
-      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "title": "A consulting firm's published deck",
       "page": 27,
       "what was measured": "Exhibit 17 on printed p. 26. A detailed implementation schedule with 24 month columns, two delivery phase bands and two go-live markers. Measured the rendered schedule only. This is the dense end of the sample. Content starts at x=72, timeline x=214–540, dated header y=261–285 and workstream body bottom y=643 (PDF pt). Measured timeline width share 69.7% and time header height share 6.3%."
     }
@@ -28,7 +25,7 @@
       "id": "roadmap-common-time",
       "rule": "Do all workstreams share one labelled, left-to-right timeline, so a reader can trace the same period vertically through the exhibit?",
       "source": {
-        "id": "REF-BCG-BDB-ROADMAP",
+        "id": "REF-BDB-ROADMAP",
         "section": "Printed slide 85, week columns and aligned workstreams. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -37,7 +34,7 @@
       "id": "roadmap-workstream-membership",
       "rule": "Can each duration bar be assigned to one named workstream or delivery phase by its row alignment and band boundaries?",
       "source": {
-        "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
+        "id": "REF-IMPLEMENTATION-ROADMAP",
         "section": "Unnumbered slide, ten named workstream bands. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -46,7 +43,7 @@
       "id": "roadmap-parallel-work",
       "rule": "If activities overlap in time, are their bars in distinct rows or subrows so the overlapping periods are visible?",
       "source": {
-        "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
+        "id": "REF-IMPLEMENTATION-ROADMAP",
         "section": "Unnumbered slide, concurrent sales, pricing and procurement activities. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -65,7 +62,7 @@
       "rule": "If the header shows broader periods above smaller periods, do their boundaries line up with the smaller periods they contain?",
       "when": "broader periods above smaller periods",
       "source": {
-        "id": "REF-BAIN-IMPLEMENTATION-ROADMAP",
+        "id": "REF-IMPLEMENTATION-ROADMAP",
         "section": "Unnumbered slide, each year covers four aligned quarters. Observed in the dated reference with nested periods."
       },
       "basis": "measured, no published source"
@@ -115,7 +112,7 @@
       "min": 60.9,
       "max": 81.2,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three dated implementation exhibits. Unnumbered Bain reference is an exhibit crop."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three dated implementation exhibits. The unnumbered reference is an exhibit crop."
     },
     {
       "id": "roadmap-time-header-height-share",

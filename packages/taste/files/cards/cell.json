@@ -4,8 +4,7 @@
   "job": "One position in a table, holding text, a number or a mark.",
   "references": [
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "First two numeric cells in one column, “$22.7b” and “222k”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. text bboxes [124.1, 311.972, 157.306, 323.144] and [124.1, 336.492, 148.546, 347.664], first font 10.02 pt. Measured type-size=20.040, row-pitch=2.447."
     },

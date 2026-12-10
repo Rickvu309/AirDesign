@@ -116,8 +116,8 @@
       "id": "risk-matrix-band-count",
       "what": "Rated bands on each matrix axis",
       "how": "Count the labelled likelihood columns and impact rows. A 4 × 4 matrix contributes 4 on each axis.",
-      "min": 4.0,
-      "max": 5.0,
+      "min": 4,
+      "max": 5,
       "unit": "count",
       "basis": "Measured, no published source. Values are 5 for both UK National Risk Register exhibits and the NASA scorecard, and 4 for City of London. Use the governing scale where it differs."
     },

@@ -1,7 +1,7 @@
 {
   "block": "agenda",
   "definition": "sha256:27e4c0cfc96cb2763b15217aa59bf2d2a33a4aa4af14494eb7feaf2648800377",
-  "checklist": "sha256:8f7960b98076555800764fa4de328a657b1b0a90198b2b32ca81ad0bb5977795",
+  "checklist": "sha256:f58335010bba208505872fe83fcdaf9f324064a5df07384c6b7891aaf5f5821c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

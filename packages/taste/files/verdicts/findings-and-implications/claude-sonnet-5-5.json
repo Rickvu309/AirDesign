@@ -1,7 +1,7 @@
 {
   "block": "findings-and-implications",
   "definition": "sha256:546056dafc2b792c03babaa76964cc7a73428d65be4b124e8586be90b6e57899",
-  "checklist": "sha256:4853b7e1b1f3ed141e7b28b1995743be2aa45598bc788e727e6b0459666eda78",
+  "checklist": "sha256:5e3714abaf50db9464f99a14017843362ba39434717cd90558686c5c2ab7c664",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

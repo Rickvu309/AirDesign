@@ -5,8 +5,7 @@
   "job": "One hub with items around it and a link from each to the hub. Use it when one thing connects, serves or draws on many and the items around it have no order; use a cycle when the items follow each other, a stakeholder map when the items relate to each other, and architecture when the links carry calls or data between parts.",
   "references": [
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 767,
       "what was measured": "Printed slide 767, \"Industrial subsector were prioritized based on assessment of four primary dimensions\": a ringed hub (Prioritization of industrial sectors) with four equal icon circles at the corners, each pointing into the hub with an arrowhead, and each dimension named beside its circle with its measure under it. Page [705.6, 529.2] pt, fitted at 2.0408 px/pt and letterboxed to 1440 x 1080. Hub ring 264.7 px, spoke circles 140.6 px each (hub-to-spoke 1.88); dimension names 36.7 px, measures 28.7 px, hub text 24.5 px."
     },
@@ -17,8 +16,7 @@
       "what was measured": "Printed slide 72, right half \"Needs served by our platform\": a circular hub (\"The source of truth, powered by data & AI\") with seven equal pill labels on its rim (Get customers, Get paid, Get capital, Pay workers, Get work done, Be compliant & organized, Access advice), no arrows. Page [960, 540] pt at 2 px/pt. Hub 477.4 px, pills 221.7 x 57.5 px each (hub-to-spoke 2.15); pill labels 22.0 px, hub text 32.0 px."
     },
     {
-      "title": "BCG, Ecosystems in chemicals: A largely untapped potential (EPCA Annual Meeting, 2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 21,
       "what was measured": "Printed slide 20, \"Ecosystem mapping of partnerships\": an orchestrator hub (Recycling ecosystem Orchestrator) in a wheel of fourteen partner segments, grouped and named in three arcs (Waste collection, Recycling and end-use, Functional) with leader lines to group names at 48.0 px. Page [960, 540] pt at 2 px/pt. Hub circle 228.2 px; the wheel spans x=552.9 to 1284.7 (731.8 px); segment labels 28.1 px and smaller; 14 spokes in 3 named groups, the largest group 6."
     }
@@ -28,8 +26,8 @@
       "id": "hub-one-hub",
       "rule": "Is there exactly one hub, drawn larger than any item around it, that every item links to?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
-        "section": "Slide 767 hub ring 264.7 px against 140.6 px spokes; Intuit hub 477.4 px against 221.7 px pills; BCG EPCA hub at the centre of the wheel. Observed in 3 of 3 references"
+        "id": "REF-LEBANON-2018",
+        "section": "Slide 767 hub ring 264.7 px against 140.6 px spokes; Intuit hub 477.4 px against 221.7 px pills; EPCA hub at the centre of the wheel. Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -38,7 +36,7 @@
       "rule": "Does the hub name what the items share (the thing that connects, serves or draws on them) rather than being one of the items?",
       "source": {
         "id": "REF-INTUIT-INVESTOR-DAY-2023",
-        "section": "Hubs read \"Powered by data & AI\" (Intuit), \"Prioritization of industrial sectors\" (McKinsey), \"Recycling ecosystem Orchestrator\" (BCG). Observed in 3 of 3 references"
+        "section": "Hubs read \"Powered by data & AI\" (Intuit), \"Prioritization of industrial sectors\" (Lebanon), \"Recycling ecosystem Orchestrator\" (EPCA). Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -46,8 +44,8 @@
       "id": "hub-no-sequence",
       "rule": "Do the items carry no numbers, letters or arrows between them that would make one read as first or next?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
-        "section": "None of the three references numbers its items or links them to each other; McKinsey slide 767 letters nothing and points every arrow into the hub. Observed in 3 of 3 references. A loop of ordered steps is the cycle block (NES-PDSA)"
+        "id": "REF-LEBANON-2018",
+        "section": "None of the three references numbers its items or links them to each other; Lebanon slide 767 letters nothing and points every arrow into the hub. Observed in 3 of 3 references. A loop of ordered steps is the cycle block (NES-PDSA)"
       },
       "basis": "measured, no published source"
     },
@@ -55,7 +53,7 @@
       "id": "hub-equal-items",
       "rule": "Are all items the same shape and size, with one drawn differently only when it is the focus?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "Four spoke circles all 140.6 px; Intuit's seven pills all 221.7 x 57.5 px. Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
@@ -64,8 +62,8 @@
       "id": "hub-item-count",
       "rule": "Does the block show at least 3 and at most 8 items, or group more than 8 under named groups?",
       "source": {
-        "id": "REF-BCG-EPCA-CHEMICALS-2023",
-        "section": "Item counts 4 (McKinsey) and 7 (Intuit); BCG EPCA's 14 partners sit in 3 named groups"
+        "id": "REF-EPCA-CHEMICALS-2023",
+        "section": "Item counts 4 (Lebanon) and 7 (Intuit); EPCA's 14 partners sit in 3 named groups"
       },
       "basis": "measured, no published source"
     },
@@ -75,7 +73,7 @@
       "when": "arrowheads on the links",
       "source": {
         "id": "C4C",
-        "section": "Elements and General / \"Do you understand the meaning of all arrow heads?\"; McKinsey slide 767 points all four dimensions into the hub"
+        "section": "Elements and General / \"Do you understand the meaning of all arrow heads?\"; Lebanon slide 767 points all four dimensions into the hub"
       },
       "basis": "standard"
     },
@@ -92,7 +90,7 @@
   "range": [
     {
       "case": "Smallest box, 820 x 470 px",
-      "expected": "Fit a hub and six items, each item a name and a two-line detail, and refuse a smaller box naming the minimum. Derived: an item is 240 px wide and 140 px tall (one 28 px name line and two 24 px detail lines with padding, as McKinsey slide 767 sets name and measure); three items in a column on each side are 3 x 140 + 2 x 24 = 468 px tall; a 240 px hub with 48 px gaps on each side makes 240 + 2 x (48 + 240) = 816 px wide."
+      "expected": "Fit a hub and six items, each item a name and a two-line detail, and refuse a smaller box naming the minimum. Derived: an item is 240 px wide and 140 px tall (one 28 px name line and two 24 px detail lines with padding, as Lebanon slide 767 sets name and measure); three items in a column on each side are 3 x 140 + 2 x 24 = 468 px tall; a 240 px hub with 48 px gaps on each side makes 240 + 2 x (48 + 240) = 816 px wide."
     },
     {
       "case": "Two items",
@@ -100,7 +98,7 @@
     },
     {
       "case": "Nine or more items",
-      "expected": "Group them under three to five named groups around the hub, as BCG's ecosystem wheel does, or use a list or table."
+      "expected": "Group them under three to five named groups around the hub, as the EPCA ecosystem wheel does, or use a list or table."
     },
     {
       "case": "Long item names",
@@ -127,7 +125,7 @@
       "min": 1.88,
       "max": 2.16,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed in the cited exhibits: 1.88 (McKinsey slide 767) and 2.15 (Intuit slide 72); BCG's wheel has segments, not item boxes, and is left out."
+      "basis": "Measured, no published source. Observed in the cited exhibits: 1.88 (Lebanon slide 767) and 2.15 (Intuit slide 72); the EPCA wheel has segments, not item boxes, and is left out."
     },
     {
       "id": "hub-item-count",
@@ -136,7 +134,7 @@
       "min": 4,
       "max": 7,
       "unit": "count",
-      "basis": "Measured, no published source. Observed in the cited exhibits: 4 and 7; the grouped BCG wheel holds 14 in 3 groups."
+      "basis": "Measured, no published source. Observed in the cited exhibits: 4 and 7; the grouped EPCA wheel holds 14 in 3 groups."
     }
   ]
 }

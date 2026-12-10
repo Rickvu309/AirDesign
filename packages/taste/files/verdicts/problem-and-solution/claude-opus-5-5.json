@@ -1,7 +1,7 @@
 {
   "block": "problem-and-solution",
   "definition": "sha256:bd9abe422b1d07ff6cc3935fdf01d8fa3046c578387b1f2c63cef77768303843",
-  "checklist": "sha256:a3f0632032668659cb0302b8fbc15c402408a1fc7e8952292223bf2a4dcfff4f",
+  "checklist": "sha256:c24b656475cf561cc7faf6c197a958733bf3814aba12ddd1f49cf0c27534afa4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

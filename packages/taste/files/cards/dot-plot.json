@@ -18,14 +18,12 @@
       "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). A dumbbell, women against men, by investable assets. Dots 8.2 px on a 14.9 px pitch (55.0%), joined by a 2.7 px grey line; rows in their natural order; key below; values at both dots (9.5 px). Chart 567.0 px wide."
     },
     {
-      "title": "McKinsey & Company and LeanIn.Org, Women in the Workplace 2023",
-      "url": "https://wiw-report.s3.amazonaws.com/Women_in_the_Workplace_2023.pdf",
+      "title": "A consulting firm's published deck",
       "page": 40,
       "what was measured": "Fitted to height at 1.36 px/pt (page [612, 792] pt). A dumbbell, top-performing companies against all others, on a 0 to 100 scale 495 px wide. Dots 8.1 px on about 54.2 px pitch (15.0%), joined by a 1.0 px line; rows grouped by theme; key at the top; values printed bold at 12.3 px. Chart 750.7 px wide."
     },
     {
-      "title": "Accenture, Accelerating global companies toward net zero by 2050, 2022",
-      "url": "https://www.accenture.com/content/dam/accenture/final/capabilities/strategy-and-consulting/strategy/document/Accenture-Net-Zero-By-2050-Global-Report-2022.pdf",
+      "title": "A consulting firm's published deck",
       "page": 20,
       "what was measured": "Page drawn at 1920 × 1080 (1 px/pt). Net zero year by industry, projected against target, one column per industry on a 2035 to 2065 scale. Dots 16.1 px on a 75.2 px category pitch (21.4%), joined by thin grey lines; industries sorted by projected year; a dashed 2050 line named “After 2050”; key below; no values printed."
     },
@@ -86,7 +84,7 @@
       "id": "dot-range-or-change",
       "rule": "Does the message compare values, gaps or ranges across rows (not a single total, not a trend through time)?",
       "source": {
-        "id": "FT-VV-EN",
+        "id": "CHART-CHOOSER-EN",
         "section": "Ranking / Dot plot: “a simple way of showing the change or range (min/max) of data across multiple categories”"
       },
       "basis": "standard"
@@ -136,7 +134,7 @@
       "id": "dot-row-fill",
       "what": "Dot diameter as a share of the row pitch",
       "how": "Divide the dot diameter by the median distance between neighbouring row centres inside a group. Multiply by 100.",
-      "min": 15.0,
+      "min": 15,
       "max": 60.9,
       "unit": "%",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Dumbbells with values printed on the row run sparser than qualitative scales."

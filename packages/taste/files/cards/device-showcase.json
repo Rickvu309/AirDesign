@@ -150,7 +150,7 @@
       "what": "Smallest device of a kind relative to the largest",
       "how": "For devices of one kind, divide the smallest frame height by the largest. Multiply by 100.",
       "min": 84.7,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. Below 100 only in the overlapping depth form (Uber p. 35, Intuit p. 117) and the slightly smaller third screen of Pinterest p. 32."
     },
@@ -168,7 +168,7 @@
       "what": "Device label size",
       "how": "Read the label text layer's font size on a 1920 × 1080 slide.",
       "min": 28.6,
-      "max": 48.0,
+      "max": 48,
       "unit": "px",
       "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Uber raster pages estimated from cap height / 0.70 (about ±10%). Intuit p. 117 has no per-screen labels."
     }

@@ -2,7 +2,7 @@
   "block": "radar",
   "variant": "legend",
   "definition": "sha256:1243bdba55e8c77c161d9a8ab0f4f5d772d316b562db02897f751d9f349ae1aa",
-  "checklist": "sha256:014b4aca8bf48c28087c5c10d32c17e0a35c02fdcf69b2d6b0b21e59336b0447",
+  "checklist": "sha256:aaec86232706851aa8325b3c500aea00581bedc81befce548861fe139d6d79ee",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

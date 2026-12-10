@@ -6,20 +6,17 @@
   "job": "Vertical bars, one per item or period; grouped as a variant. Use it when comparing a few items or periods.",
   "references": [
     {
-      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 5,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Global buyout deal value 2005–2022, 18 columns, the last in accent. Columns 58.4 px wide at a pitch of 87.7 px. Span x=254.7–1802.8 px, tallest column 449.6 px. Fill 66.6%, aspect 3.44."
     },
     {
-      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Left panel, syndicated LBO loan issuance 2012–2022, 11 columns, the last in accent. Columns 46.6 px at a pitch of 69.9 px. Span x=155.3–900.8 px, tallest 420.7 px. Fill 66.7%, aspect 1.77."
     },
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 22,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Revenue of 13 companies ranked largest first, Ford in accent. Columns 78.0 px at a pitch of 124.8 px. Span x=263.3–1716.0 px, tallest 387.4 px. Fill 62.5%, aspect 3.75."
     },
@@ -163,7 +160,7 @@
       "min": 57.1,
       "max": 66.7,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits from three decks (Bain, BCG, NVIDIA). Agrees with AF-C’s gap narrower than a column."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits from three decks (two client reports, NVIDIA). Agrees with AF-C’s gap narrower than a column."
     },
     {
       "id": "column-aspect",

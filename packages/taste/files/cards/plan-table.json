@@ -5,20 +5,17 @@
   "job": "List who does what by when. Each row is one action with its owner, its date or time window and, when it is tracked, its status.",
   "references": [
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: council deck",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 33,
       "what was measured": "Council deck slide 31, actions grouped by the body that owns them, owner labels in a filled left column and actions in outlined rows separated by space. Source page [780.0, 540.0] pt, fitted at 2.462 px/pt. Table x=36.0–722.1 pt, owner column 140.2 pt, action column 545.9 pt, six rows. Measured action-width-share=79.6, meta-column-share=20.4 (owner)."
     },
     {
-      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic Final Report Summary",
-      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "Options 2 of 4: area, opportunity actions, estimated annual value and estimated timing per row. Page rotated 90 degrees, source [765.9, 585.9] pt as viewed, fitted at 2.507 px/pt. Header boxes as viewed: area x=57–175, opportunity 183.5–517.7, value 525.1–631.7, timing 639.2–745.9 pt. Measured action-width-share=48.5, meta-column-share=15.5 (timing)."
     },
     {
-      "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction Report",
-      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "title": "A consulting firm's published deck",
       "page": 32,
       "what was measured": "HR key opportunities: number, opportunity name, description, category, timeline with its windows defined in the header, potential impact. Source page [720.0, 540.0] pt, fitted at 2.667 px/pt. Header cells x=7.2–715.2 pt: name 88.6 and description 252.7 pt, timeline 128.8 pt. Measured action-width-share=48.2, meta-column-share=18.2 (timeline)."
     }
@@ -83,7 +80,7 @@
       "id": "plan-action-widest",
       "rule": "Is the action column wider than every owner, date and status column?",
       "source": {
-        "id": "REF-BCG-DALLAS",
+        "id": "REF-DALLAS",
         "section": "Council deck slide 31, PDF p. 33. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"

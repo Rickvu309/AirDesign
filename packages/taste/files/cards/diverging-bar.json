@@ -6,8 +6,7 @@
   "job": "Stacked bars centred on a middle line, negative answers to the left and positive to the right. Use it for survey answers on one ordered scale, from disagree to agree.",
   "references": [
     {
-      "title": "L.E.K. Consulting, 2018 Manufacturing Priorities Survey",
-      "url": "https://www.lek.com/sites/default/files/insights/pdf-attachments/Manufacturing-2018-Survey.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "Fitted to height at 1.76 px/pt (page [792, 612] pt). “Manufacturers’ preferred strategy for the IoT market”, percentage of respondents, eight rows (Overall first, set apart by a dashed rule). Four answers, three “follow” segments left of a middle line at x 1124.7 px and one “lead” segment right of it, named “Follow | Lead” in arrows above. Bars 37.7 px on a 56.6 px pitch (66.6%); 30 of 30 segments carry a value (15.9 px), the two thinnest outside the bar; key in scale order below. Chart 846 px wide."
     },
@@ -29,7 +28,7 @@
       "id": "diverging-one-ordered-scale",
       "rule": "Are the segments the answers to one ordered scale (disagree to agree, unfavourable to favourable), with the negative answers left of the middle line and the positive ones right of it?",
       "source": {
-        "id": "FT-VV-EN",
+        "id": "CHART-CHOOSER-EN",
         "section": "Deviation / Diverging stacked bar: “perfect for presenting survey results which involve sentiment (eg disagree/neutral/agree)”"
       },
       "basis": "standard"
@@ -108,11 +107,11 @@
     },
     {
       "case": "A segment too thin for its label",
-      "expected": "Put the value outside the bar end or leave it off below 3%, as L.E.K. does; never overlap the next segment."
+      "expected": "Put the value outside the bar end or leave it off below 3%, as one reference does; never overlap the next segment."
     },
     {
       "case": "A row with nothing on one side",
-      "expected": "Draw the row ending at the middle line and print 0% on the empty side if the message needs it (L.E.K.'s automotive row)."
+      "expected": "Draw the row ending at the middle line and print 0% on the empty side if the message needs it (the automotive row in one reference)."
     },
     {
       "case": "A seven-point scale",
@@ -138,7 +137,7 @@
       "what": "Share of non-zero segments that carry a value label",
       "how": "Count the segments with a value label inside or beside them. Divide by the number of non-zero segments. Multiply by 100.",
       "min": 67.8,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Thin evidence."
     }

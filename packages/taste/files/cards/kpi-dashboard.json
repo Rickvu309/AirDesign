@@ -5,8 +5,7 @@
   "job": "A grid of three to twelve tiles, each a measure with its current figure, its change and a small chart of its history, with a status mark only where a measure needs attention. Use it to give the status of one objective or area at a glance. For one to four headline figures use KPI or KPI with trend; for three to five equal facts without history use stat strip; for many measures as rows use sparkline table; for ratings of a field use scorecard.",
   "references": [
     {
-      "title": "McKinsey & Company, COVID-19: Briefing materials, Global health and crisis response (March 2020)",
-      "url": "https://confimprese.it/wp-content/uploads/2020/04/Mckinsey-Covid-19.pdf.pdf.pdf",
+      "title": "A consulting firm's published deck",
       "page": 49,
       "what was measured": "“COVID-19 Leading indicator dashboard for China”: three panels (Hubei impact, China economic restart, China consumer confidence) split by vertical rules at x 619.7 and 1273.4, each with a 22.1 px bold heading, a question, a status figure in accent blue at 24 px (“Late Q2”, “Late Q1”, “Q2”) and its small charts. Page [960, 540] pt fitted at 2 px/pt. Panel widths 532.3, 653.7 and 559.2 px, one height (y 227.0-971.3): largest over smallest area 1.23. “Current as of March 25, 2020” once at the top right. Chart types differ from panel to panel (circles, paired bars)."
     },
@@ -151,10 +150,10 @@
       "id": "dash-tile-size-ratio",
       "what": "Largest tile against the smallest",
       "how": "Take the drawn box (frame, fill or rule-bounded panel) of every tile. Divide the largest area by the smallest.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.23,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in the 4 cited exhibits, max rounded up: 1.00 (Global Fashion Group), 1.10 (Ashford), 1.17 (Sandwell and West Birmingham), 1.23 (McKinsey, three panels of unequal width)."
+      "basis": "Measured, no published source. Observed min-max in the 4 cited exhibits, max rounded up: 1.00 (Global Fashion Group), 1.10 (Ashford), 1.17 (Sandwell and West Birmingham), 1.23 (a client deck, three panels of unequal width)."
     },
     {
       "id": "dash-tile-gap",
@@ -163,7 +162,7 @@
       "min": 0.02,
       "max": 0.11,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in 3 of the 4 cited exhibits, min rounded down and max rounded up: 0.022 (Sandwell and West Birmingham), 0.026 (Ashford), 0.10 (Global Fashion Group). The McKinsey panels are split by rules, not gaps. Thin: no reference sets a large figure in every tile, so the figure size has no measured range on this card."
+      "basis": "Measured, no published source. Observed min-max in 3 of the 4 cited exhibits, min rounded down and max rounded up: 0.022 (Sandwell and West Birmingham), 0.026 (Ashford), 0.10 (Global Fashion Group). The client deck's panels are split by rules, not gaps. Thin: no reference sets a large figure in every tile, so the figure size has no measured range on this card."
     }
   ]
 }

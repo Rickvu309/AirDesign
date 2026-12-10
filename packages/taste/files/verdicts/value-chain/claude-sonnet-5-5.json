@@ -1,7 +1,7 @@
 {
   "block": "value-chain",
   "definition": "sha256:dd3e735038d09ea3ab6db6ee3315e0977014a1fc6ddb70aeceb353875bb704dc",
-  "checklist": "sha256:a5bb7384eaef81a98f571aa7347358e0db3b56c33159810dd1969aea0d8c8c40",
+  "checklist": "sha256:3ff9d6651c7b4b8be5ae561ad95f90e4a98da0eeae068d22edfce68ad5d5a3f7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

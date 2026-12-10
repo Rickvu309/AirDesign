@@ -5,32 +5,27 @@
   "job": "Show how something is done as steps in a fixed order, each joined to the next in one direction. Chevrons are a variant. Use it when the order of the steps is the point.",
   "references": [
     {
-      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "Printed slide 5, five numbered chevron phases under two grouping bands, with durations and activity boxes below each step. Source page [756.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=55.6–710.2 pt, each 138.0–138.1 pt wide and 40.7 pt high; the detail boxes below share each step's left and right edges. Measured row span 86.6% of the content width, step width ratio 1.000 and step height 81.4 px."
     },
     {
-      "title": "Bain, Syracuse University Diagnostic Report",
-      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 4,
       "what was measured": "Three unnumbered phase chevrons (Diagnostic, Detailed Solution Design, Implementation) with bullets under each and the first phase in the accent colour. Source page [720.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=23.5–710.8 pt; first pentagon 218.6 pt wide, the two chevrons 251.7 pt wide, all 70.3 pt high. Measured row span 95.5%, step width ratio 0.869 and step height 140.6 px."
     },
     {
-      "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction Report",
-      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Four step chevrons (Step 1 to Step 4) under three phase chevrons, with a bulleted column below each step between dashed dividers. Measured the step row only. Source page [720.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=40.5–666.5 pt, widths 156.8, 162.0, 156.8 and 172.7 pt, all 45.0 pt high. Measured row span 86.9%, step width ratio 0.908 and step height 90.0 px."
     },
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 63,
       "what was measured": "Printed slide 62, six numbered chevron steps of a spend-cube analysis with bullets under each; the sixth, ongoing step is drawn white with a dashed outline. Source page [780.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=36.0–748.2 pt, each 128.1 pt wide and 42.0 pt high. Measured row span 91.3%, step width ratio 1.000 and step height 84.0 px."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (council deck)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 34,
       "what was measured": "Printed slide 32 of the council deck, three next-step chevrons (Assign ownership, Start small, Track progress) with a text column under each. Source page [780.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Step shapes x=36.0–755.2 pt, each 247.5–247.6 pt wide and 42.0 pt high. Measured row span 92.2%, step width ratio 1.000 and step height 84.0 px."
     }
@@ -97,7 +92,7 @@
       "variants": ["chevron"],
       "rule": "Do all steps sit on one row (or one column when vertical) with the same height, each touching or pointing at the next?",
       "source": {
-        "id": "REF-BCG-NYCHA",
+        "id": "REF-NYCHA",
         "section": "Printed slide 5, five chevrons on one baseline. Observed in 5 of 5 references."
       },
       "basis": "measured, no published source"
@@ -106,7 +101,7 @@
       "id": "process-detail-column",
       "rule": "Does each step's detail sit directly under (or beside, when vertical) its own step, within that step's width, so the reader can tell which step it explains?",
       "source": {
-        "id": "REF-DELOITTE-NMSU",
+        "id": "REF-NMSU",
         "section": "PDF p. 7, a bulleted column under each step between dividers. Observed in 5 of 5 references."
       },
       "basis": "measured, no published source"
@@ -135,7 +130,7 @@
     },
     {
       "case": "One step is the focus",
-      "expected": "Emphasise that step with the accent and keep the others in the default look, as in the Bain reference."
+      "expected": "Emphasise that step with the accent and keep the others in the default look, as in one reference."
     }
   ],
   "measures": [
@@ -153,7 +148,7 @@
       "what": "Narrowest step width over widest step width",
       "how": "Read the outer box width of every step shape in one row. Divide the smallest by the largest.",
       "min": 0.869,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five references; the low end is a first pentagon narrower than the chevrons after it, three of five are exactly equal."
     },

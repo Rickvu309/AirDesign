@@ -6,32 +6,27 @@
   "job": "One bar split into the parts of a whole. Use it to show a single breakdown without a full chart.",
   "references": [
     {
-      "title": "McKinsey Global Institute, A future that works: AI, automation, employment, and productivity, 2017",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/170622-slides-manyika.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Fitted proportionally at 2.04 px/pt (page [940.9, 529.2] pt). One 100% bar “Time spent in all US occupations, %” split into seven activity segments (7, 14, 16, 12, 17, 16, 18) in a fixed activity order, names below, values 29.2 px inside. Bar [245.6, 564.0, 1580.1, 660.3], 1334.5 × 96.4 px. Thickness 3.30 value sizes, length 69.5% of slide width."
     },
     {
-      "title": "Accenture for thinktv, The Moneyball Moment for Marketing in Canada, 2019",
-      "url": "https://thinktv.ca/wp-content/uploads/2019/03/Accenture-Presentation-Feb-25.pdf",
+      "title": "A consulting firm's published deck",
       "page": 5,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). One bar of media spend split into nine segments under three bracketed groups (TV 42%, digital 40%, other 18%), values 22.1 px inside, names 24 px below. Bar [120.0, 804.0, 1837.4, 914.9], 1717.4 × 110.9 px. Thickness 5.02 value sizes, length 89.4% of slide width. Nine segments, grouped to three named groups."
     },
     {
-      "title": "IACPM and McKinsey, Gen AI in Credit Portfolio Management webinar, 2025",
-      "url": "https://iacpm.org/wp-content/uploads/2025/03/IACPM-McKinsey-Gen-AI-Webinar-2025.pdf",
+      "title": "A consulting firm's published deck",
       "page": 2,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). One bar “Expectation of CROs from NA in Oct 2023” split 20, 40, 20, 20 in time order, names above, values 28.1 px inside. Bar [84.8, 840.0, 1777.4, 913.7], 1692.6 × 73.7 px. Thickness 2.62 value sizes, length 88.2% of slide width."
     },
     {
-      "title": "Accenture, 2021 P&C Underwriting Survey",
-      "url": "https://riskandinsurance.com/wp-content/uploads/2021/12/TI-Accenture_PC_Underwriter_Survey-_vf.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Respondents’ profile: one bar “Average account premium (USD)” split 26%, 24%, 29%, 21% in size-band order, values 24 px inside, names in a key below in the same order. Bar [595.7, 289.7, 1182.0, 421.2], 586.3 × 131.5 px. Thickness 5.48 value sizes, length 30.5% of slide width."
     },
     {
-      "title": "KPMG, GenAI Survey – 2024 key insights",
-      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2024/kpmg-genai-survey-august-2024.pdf",
+      "title": "A consulting firm's published deck",
       "page": 12,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). One bar “Anticipated impact of AI regulations” split 2%, 60%, 39% (low, medium, high), values 24 px, the 2% value outside its sliver, names in a key below. Bar [100.8, 397.7, 895.4, 454.8], 794.6 × 57.1 px. Thickness 2.38 value sizes, length 41.4% of slide width."
     }
@@ -86,7 +81,7 @@
       "id": "comp-values",
       "rule": "Is every segment’s value printed inside it, or beside it when the segment is too thin?",
       "source": {
-        "id": "REF-MCK-MGI-AUTOMATION-2017",
+        "id": "REF-AUTOMATION-2017",
         "section": "PDF p. 14, a value inside every segment. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -121,7 +116,7 @@
     },
     {
       "case": "Seven or more parts",
-      "expected": "Group them under at most four named groups (as Accenture’s media split does) or combine the smallest into “Other”, placed last. With no honest grouping, refuse and send the data to a bar block."
+      "expected": "Group them under at most four named groups (as one reference's media split does) or combine the smallest into “Other”, placed last. With no honest grouping, refuse and send the data to a bar block."
     },
     {
       "case": "Long part names",
@@ -129,7 +124,7 @@
     },
     {
       "case": "A segment under 3%",
-      "expected": "Keep a visible sliver and print its value outside the bar, as the KPMG 2% does."
+      "expected": "Keep a visible sliver and print its value outside the bar, as one reference's 2% does."
     },
     {
       "case": "A missing part",
@@ -152,7 +147,7 @@
       "min": 2.37,
       "max": 5.48,
       "unit": "value sizes",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five horizontal exhibits (McKinsey twice, Accenture twice, KPMG)."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five horizontal exhibits (two decks twice each, a third once)."
     },
     {
       "id": "comp-length",

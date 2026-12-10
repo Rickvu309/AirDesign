@@ -1,7 +1,7 @@
 {
   "block": "budget-table",
   "definition": "sha256:1a9f34a6c9550c300037e1467aaafc53823cd1ac99681dd708e37c6f723fb2c1",
-  "checklist": "sha256:337736175547d1ac3b9327f0fc890e46beb3405e83d989f97031f941aeabfc43",
+  "checklist": "sha256:61220d682d231d00568ad3d1934a4f7ba675ba6bb8746de1a7c8cf50abddc52f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

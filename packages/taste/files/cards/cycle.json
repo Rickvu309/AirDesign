@@ -5,20 +5,17 @@
   "job": "Steps around a closed loop that return to the start. Use it when the process repeats or reinforces itself, so that the last step feeds the first; use a process flow when the steps run once from start to end.",
   "references": [
     {
-      "title": "BCG, Ecosystems in chemicals: A largely untapped potential (EPCA Annual Meeting, Vienna, 2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Printed slide 9, three named flywheel loops (network effects, learning effects, economies of scale) sharing seven node boxes, joined by straight arrows along each row and curved return arcs at the two sides, with a three-icon key above. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Node boxes 276.7 x 101.8 px, node labels 28.1 px, loop names 31.9 px, return arcs 74.8 x 201.5 px. The learning loop runs x=724.8 to 1806.4 (1081.6 px) and y=344.3 to 621.2 (276.9 px). Measured step-label-size 28.1 px and loop aspect 3.91; this loop has no hub."
     },
     {
-      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 35,
       "what was measured": "Printed slide 35, four named causes set around a yellow hub (Inefficient procurement spending) and joined by four curved arrows running clockwise, inside a ring band that names the surrounding environment (not steps). Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt. Loop union of the four arrows and four step labels x=335.4 to 1036.4 and y=338.8 to 875.0 (701.0 x 536.2 px); arrow shapes 128.3 x 202.9 to 237.6 x 92.8 px; hub ellipse 302.4 x 196.5 px; step labels 28.4 px. The environment ring (1021.6 x 791.2 px) is left out of the union. Measured label-to-loop 0.0405, loop aspect 1.31 and hub share 0.431."
     },
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "Printed slide 11, \"The Lebanese economic model seem to be stuck in a vicious circle\": seven lettered steps (A1 to C3), each a badge, a bold step name and evidence bullets, set clockwise around a ring of seven red arrow segments; the last step ends \"perpetuating the cycle of …\" and feeds the first. The centre holds a picture, not a named hub. Source page [705.6, 529.2] pt, fitted at 2.0408 px/pt and letterboxed to 1440 x 1080 px. Badges 39.9 x 39.9 px, step text 24.5 px, ring of arrows 402.8 x 408.6 px; loop union of the seven step blocks and the arrows x=12.0 to 1430.4 and y=153.1 to 1011.0 (1418.4 x 858.0 px). Measured label-to-loop 0.0173 and loop aspect 1.65; no hub."
     }
@@ -82,7 +79,7 @@
       "id": "cycle-equal-steps",
       "rule": "Do all steps get the same shape, size and weight, with a step drawn differently only when it is the focus?",
       "source": {
-        "id": "REF-BCG-EPCA-2023",
+        "id": "REF-EPCA-2023",
         "section": "Printed slide 9, seven node boxes all 276.7 x 101.8 px with labels at one size; Berkeley's four arrows share one shape and 28.4 px labels; Lebanon's seven badges are 39.9 px with step text at 24.5 px. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -91,7 +88,7 @@
       "id": "cycle-hub-names-the-loop",
       "rule": "If the loop has a hub, does the hub name the loop's subject or result rather than hold one of the steps?",
       "source": {
-        "id": "REF-BAIN-UC-BERKELEY-2010",
+        "id": "REF-UC-BERKELEY-2010",
         "section": "Printed slide 35, hub reads \"Inefficient procurement spending\" while the four steps sit around it. Observed in the one reference with a named hub; the Lebanon ring holds a picture and the flywheel has no hub."
       },
       "basis": "measured, no published source"

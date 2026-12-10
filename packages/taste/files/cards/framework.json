@@ -5,8 +5,7 @@
   "job": "A named model applied to a subject: one box per element of the model, in the model's own order, each saying what that element finds for the subject. Use it when a known model (7S, PESTLE, RIIO, a firm's own strategy framework) organises the analysis; use SWOT for strengths, weaknesses, opportunities and threats, a two-by-two for two criteria, and a list when the elements are not a model.",
   "references": [
     {
-      "title": "McKinsey & Company for the Danish Ministry of Energy, Forsyningssektorens effektiviseringspotentiale (2016)",
-      "url": "https://ens.dk/media/1853/download",
+      "title": "A consulting firm's published deck",
       "page": 158,
       "what was measured": "Printed slide 158, \"RIIO fastsætter en priskontrol med incitamenter ...\": Ofgem's RIIO model (Revenue = Incentives + Innovation + Outputs) as four element rows (Indtægter, Output, Incitamenter, Innovation) joined by = and + signs, each with a description column and an effect column. Page [705.6, 529.2] pt at 2.0408 px/pt. Element label boxes 119.5 px wide and 137.2 to 239.5 px tall (balance 0.57); text 16.2 and 20.6 px (a read document)."
     },
@@ -17,8 +16,7 @@
       "what was measured": "Slide 42, \"Guided by the Ambition 2030 framework, ERGO will contribute ...\": the group's named framework as four element rows (Financial ambition, Capital management ambition, Non-financial ambition, Enabler) with three or four initiatives each, pointing to four stakeholder groups. Page [720, 405] pt, fitted at 2.6667 px/pt. Element rows 126.8 to 127.0 px tall (balance 1.0); text 24.0 px."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 866,
       "what was measured": "Printed slide 866, \"A country's digital strategy typically revolves across three key pillars with overarching enablers\": three equal pillars (A Digital producer, B Digital economy, C Digital government) with icon diamonds and descriptions, and one enabler band (D Environment & enablers) across the bottom. Page [705.6, 529.2] pt at 2.0408 px/pt. Pillar shapes 200.8 x 200.8 px each (balance 1.0); enabler band 1323.4 x 158.0 px; pillar names 36.7 to 40.9 px."
     }
@@ -29,7 +27,7 @@
       "rule": "Does the block name the model it applies, in its title or header, so the reader knows which framework the boxes come from?",
       "source": {
         "id": "REF-MUNICHRE-AMBITION-2030-INVESTOR-DAY-2025",
-        "section": "\"Ambition 2030 framework\" in the title (Munich Re), \"RIIO\" in the title (McKinsey), \"three key pillars with overarching enablers\" (McKinsey Lebanon). Observed in 3 of 3 references"
+        "section": "\"Ambition 2030 framework\" in the title (Munich Re), \"RIIO\" in the title (an electricity review), \"three key pillars with overarching enablers\" (Lebanon). Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -37,7 +35,7 @@
       "id": "framework-all-elements",
       "rule": "Does the block show every element of the model, with none dropped or merged?",
       "source": {
-        "id": "REF-MCK-DK-SUPPLY",
+        "id": "REF-DK-SUPPLY",
         "section": "All four RIIO terms, all four Ambition 2030 elements and all four Lebanon pillars and enablers are drawn; the SWOT card's rule that all four groups appear (CTB-SWOT) is the same rule for one named model. Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
@@ -46,7 +44,7 @@
       "id": "framework-model-order",
       "rule": "Are the elements in the model's own order and arrangement (its equation, layers or reading order), not re-sorted?",
       "source": {
-        "id": "REF-MCK-DK-SUPPLY",
+        "id": "REF-DK-SUPPLY",
         "section": "RIIO keeps its equation order with = and + between rows; Lebanon keeps pillars A to C with enablers D underneath. Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
@@ -64,7 +62,7 @@
       "id": "framework-applied",
       "rule": "Does every box say what that element finds or requires for this subject, rather than defining the element in general?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "Lebanon's pillars describe Lebanon's digital producer, economy and government; Munich Re's rows list ERGO's own initiatives; RIIO's rows state the regulation's terms. Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
@@ -74,7 +72,7 @@
       "rule": "If one element spans all the others (an enabler or foundation), is it drawn as one band across them rather than as a peer box?",
       "when": "an element spanning the others",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "Enablers as a full-width band under the three pillars (Lebanon); \"Enabler\" as a row of equal weight (Munich Re). Observed in 1 of 3 references"
       },
       "basis": "measured, no published source"
@@ -129,7 +127,7 @@
       "what": "How even the element boxes are",
       "how": "Divide the smallest element box's area (or the length along the shared axis) by the largest.",
       "min": 0.57,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min-max in the cited exhibits: 0.57 (RIIO rows sized by content) to 1.0 (Munich Re, Lebanon)."
     }

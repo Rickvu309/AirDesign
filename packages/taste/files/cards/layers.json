@@ -5,20 +5,17 @@
   "job": "Named bands stacked on top of each other, each resting on the one below. Use it to show what sits on what; use architecture when the point is which part calls which, and a process flow when the bands are steps in time.",
   "references": [
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 118,
       "what was measured": "Printed slide 117, three named bands (Military systems layer, Application layer, Infrastructure layer) holding the named systems that sit in each, under a row of six enabler columns; the band names sit at the left, outside the bands. Source page [780.0, 540.0] pt, fitted at 2 px/pt and letterboxed to 1560 x 1080 px. Bands x=456.5-1488.2 (1031.7 px wide); band extents y=445.7-627.8 (182.1 px), 637.9-794.8 (156.9 px) and 804.9-972.5 (167.6 px); gaps 10.1 px; band names 28.1 px, items inside about 24 px (drawn as images); a light grey wedge behind the names runs the height of the stack from x=68.2, so the block union starts there. Measured band-span 72.7%, band-height ratio 0.862 and band-name-size 28.1 px."
     },
     {
-      "title": "McKinsey, Sovereign AI (Cambridge Judge Business School talk, 2026)",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "title": "A consulting firm's published deck",
       "page": 12,
       "what was measured": "Printed slide 12, three named bands (Applications & Use Cases, Models Data & Tooling, Infrastructure & Compute) crossed by four themed columns, so each cell says what that theme means at that layer. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Bands 1745.3 x 160.2 px at y=432.2, 611.6 and 791.0; gaps 19.2 px; band names 31.9 px set inside the band at its left, cell text 28.1 px. Measured band-span 100%, band-height ratio 1.000 and band-name-size 31.9 px."
     },
     {
-      "title": "McKinsey, AI for Luxury Real Estate (Luxury Market Summit 2026)",
-      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Printed slide 9, four named bands (Client engagement, Field execution, Commercial engine, Enterprise services) each built from two rows of domain tiles in one colour, with an upward arrow at the far left showing the stack. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Tiles x=460.0-1832.6 (1372.6 px); band extents y=234.6-413.5 (178.9 px), 427.1-606.7 (179.6 px), 620.4-799.2 (178.8 px) and 812.9-977.0 (164.1 px); gaps 13.6 to 13.7 px; band names 28.1 px at the left, tile text 24.0 px; block union starts at the arrow, x=87.4. Measured band-span 78.6%, band-height ratio 0.914 and band-name-size 28.1 px."
     },
@@ -97,7 +94,7 @@
       "id": "layers-foundation-at-the-bottom",
       "rule": "Is the band that everything else rests on drawn at the bottom?",
       "source": {
-        "id": "REF-MCK-SOVEREIGN-AI-2026",
+        "id": "REF-SOVEREIGN-AI-2026",
         "section": "Printed slide 12, Infrastructure & Compute at the bottom and Applications at the top; the defence deck, the luxury deck and the OSDI deck do the same. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -106,7 +103,7 @@
       "id": "layers-names-in-one-place",
       "rule": "Do all band names sit on the same side of the stack, at one type size, larger than the text inside the bands?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017-PART2",
+        "id": "REF-DEFENCE-2017-PART2",
         "section": "Printed slide 117, three names at the left at 28.1 px over items at about 24 px. Names on one side at one size in 4 of 4 references; larger than the text inside the bands in 3 of 4 (the OSDI bands hold no text besides their names)."
       },
       "basis": "measured, no published source"
@@ -156,7 +153,7 @@
       "what": "Width of the bands relative to the whole block",
       "how": "Take the union width of the bands. Divide it by the union width of the block, including the band names and any arrow or bracket beside the stack, then multiply by 100.",
       "min": 72.6,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references: the two that keep the names outside the bands give 72.7% (a wedge beside the names) and 78.6% (an arrow beside the names), the two that set the names inside give 100%."
     },
@@ -165,7 +162,7 @@
       "what": "Shortest band over tallest band",
       "how": "Measure each band from the top of its first row to the bottom of its last. Divide the smallest height by the largest.",
       "min": 0.55,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references; the low end is a band holding two rows of disks beside two single-row bands, and one deck keeps all bands exactly equal."
     },
@@ -174,7 +171,7 @@
       "what": "Type size of the band names",
       "how": "Read the font size of the band name text after fitting the slide proportionally to 1920 x 1080.",
       "min": 28.1,
-      "max": 36.0,
+      "max": 36,
       "unit": "px",
       "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four references; in all of them the band name is larger than the text inside the band, by 3.8 to 4.1 px in the three decks with text inside the bands."
     }

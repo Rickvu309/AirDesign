@@ -1,7 +1,7 @@
 {
   "block": "cost-benefit",
   "definition": "sha256:bea84810cfb71a01d2e15f47cd837b619b4d370e763cd99d77e944cbe7ae5910",
-  "checklist": "sha256:9c038c48d2386165758bb94503e0eba4eaba1bea7438bce91afd99bac88a9485",
+  "checklist": "sha256:80fa458abac959559db2eb43f70140f11ff38592c85bda6859caa1cefbbf7a3c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

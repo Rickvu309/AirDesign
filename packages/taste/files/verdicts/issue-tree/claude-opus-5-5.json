@@ -1,7 +1,7 @@
 {
   "block": "issue-tree",
   "definition": "sha256:bda2fdfb2c9e041395f58e68cdd6ddd19e035d6692510fd314e611f73fa0edba",
-  "checklist": "sha256:96c97551452011d5a6daf4994f952345eacda6148f256f555beb78a97a6b29cf",
+  "checklist": "sha256:a382951e1270c4dd0bd3b1fc70e229a2dca70c809e53c7c68509b5cd9c38772c",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

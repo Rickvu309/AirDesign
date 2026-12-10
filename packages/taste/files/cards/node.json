@@ -4,20 +4,17 @@
   "job": "A box, circle or diamond that stands for one thing in a diagram.",
   "references": [
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "Diagram node “Evidence”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. label bbox [321.82, 170.768, 383.206, 186.356], node bbox [300.16, 162.704, 404.89, 193.98]. Measured label-width-share=0.586, label-height-share=0.498."
     },
     {
-      "title": "Bain, Syracuse University Diagnostic Report",
-      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 18,
       "what was measured": "Diagram node “Generate resources to support vision”. Source page [720.0, 540.0] pt, fitted at 2 px/pt. label bbox [264.74, 154.475, 457.218, 195.527], node bbox [249.34, 132.409, 466.84, 217.67]. Measured label-width-share=0.885, label-height-share=0.481."
     },
     {
-      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic Final Report Summary",
-      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Diagram node “Admin Support”. Source page [765.875, 585.875] pt, fitted at 1.843 px/pt. label bbox [72.078, 295.838, 222.551, 320.093], node bbox [33.198, 280.457, 261.438, 335.717]. Measured label-width-share=0.659, label-height-share=0.439."
     }

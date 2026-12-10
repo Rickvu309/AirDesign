@@ -71,7 +71,7 @@
       "id": "sankey-trace",
       "rule": "Can each named ribbon be followed from its origin to its eventual outcome, without being lost where ribbons cross or pass near nodes?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Flow / Sankey (\"good for tracing the eventual outcome of a complex process\"); Eurostat Introduction (\"combined, split and traced through a series of events or stages\")"
       },
       "basis": "standard"

@@ -138,8 +138,8 @@
       "id": "tiers-card-balance",
       "what": "Narrowest tier card width relative to the widest",
       "how": "Take each tier's card or column box width. Divide the narrowest by the widest. Multiply by 100.",
-      "min": 99.0,
-      "max": 100.0,
+      "min": 99,
+      "max": 100,
       "unit": "%",
       "basis": "Measured, no published source. Observed min-max in 4 references (one print brochure, three pricing pages). The 99.0 end is Slack's raised Business+ card, 3 px wider than the rest."
     },
@@ -156,7 +156,7 @@
       "id": "tiers-price-to-name",
       "what": "Price figure size relative to the tier name",
       "how": "Divide the font size of a paid tier's price figure by the font size of its tier name.",
-      "min": 1.0,
+      "min": 1,
       "max": 2.3,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed 1.00 (GitHub, Verizon), 1.67 (Jira) and 2.22 (Slack) in 4 references, max rounded up. The price is never smaller than the name."

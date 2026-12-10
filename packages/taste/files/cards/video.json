@@ -120,7 +120,7 @@
       "what": "Frame width relative to the slide",
       "how": "Divide the poster frame layer's width by the slide width. Multiply by 100.",
       "min": 72.8,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up: the clip is the slide."
     },
@@ -137,8 +137,8 @@
       "id": "video-play-share",
       "what": "Play mark size relative to the frame",
       "how": "Divide the play mark layer's diameter by the frame height. Multiply by 100.",
-      "min": 12.0,
-      "max": 20.0,
+      "min": 12,
+      "max": 20,
       "unit": "%",
       "basis": "Convention, no published source: large enough to read as a control, small enough to leave the subject clear."
     }

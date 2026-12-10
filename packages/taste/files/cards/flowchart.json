@@ -5,26 +5,22 @@
   "job": "Show a procedure that branches: steps and yes-or-no decisions joined by arrows, with loops back where work repeats. Use it when the reader must follow what happens next under each condition, not just the order of the steps.",
   "references": [
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA support functions: key findings and recommendations",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Printed slide 16, the tenant interview process: five swimlanes (Applicant, Call center, Intake/Planning, Eligibility, Screening), rectangles for steps, diamonds for the four decisions, each decision exit labelled Yes or No, two loop-back arrows, and a row of potential outcomes with a timeline band beneath. Source page [756.1, 540.0] pt, fitted at 2.000 px/pt to 1512 x 1080 and letterboxed on a 1920 x 1080 slide. Step rectangles 144.0 x 72.0 px (one wide step 336.0; the 492.0 px boxes are outcome boxes), decision diamonds 132.0 x 71.8 px, lane name boxes 168.0 px wide at x=30.5. Flow shapes span x=216.2 to 1428.2. Smallest gap between two linked shapes 11.9 px (Eligible? to Issue notice); node text 19.9 px. Measured flow span 80.15% and decision-to-step width ratio 0.917."
     },
     {
-      "title": "Deloitte, Accelerated Access Review: mapping the UK pathway, Regulation: Detailed Pathway",
-      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "title": "A consulting firm's published deck",
       "page": 28,
       "what was measured": "Printed slide 28, the regulatory route to market access: four decision diamonds (Is EMA approval mandatory? Which procedure for market access application? Approved by CHMP for market access? Approved by MHRA for market access?), two grouped procedure boxes each holding a step chain, and two end circles reading Approved for market access, with a key for the three product classes drawn as line colours and a duration scale beneath. Source page [720.0, 540.0] pt, fitted at 2.000 px/pt to 1440 x 1080. Step markers are circles 35.6 px across, decision diamonds 62.2 to 62.5 px, node labels 12.1 px. Twelve step circles; gaps between neighbouring circles on a line 86.8 to 111.9 px. Shapes span x=147.7 to 1319.3. Measured flow span 81.4% and decision-to-step width ratio 1.747 (1.756 with the widest diamond)."
     },
     {
-      "title": "Deloitte, Accelerated Access Review: mapping the UK pathway, Development: Detailed Pathway",
-      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "title": "A consulting firm's published deck",
       "page": 47,
       "what was measured": "Printed slide 47, the development pathway: a lower primary line of named steps with two Go / No Go decision diamonds, an upper clinical-testing branch inside a labelled boundary with its own decision and a marked loop, and a dashed tie from each primary step to a restated label beneath. Source page [720.0, 540.0] pt, fitted at 2.000 px/pt to 1440 x 1080. Step circles 34.6 px across (the 56.4 px circle at the top right is the section icon, not a step), decision diamonds 60.5 to 60.8 px; the two Go / No Go diamonds on the primary line carry no exit labels, node labels 11.5 px. Twenty-four step circles; gaps between neighbouring circles on a line 43.7 to 195.7 px. Shapes span x=79.5 to 1348.7 (x=60.9 is the key swatch, excluded). Measured flow span 88.14% and decision-to-step width ratio 1.749 (1.757 with the widest diamond)."
     },
     {
-      "title": "Deloitte, Accelerated Access Review: mapping the UK pathway, National Reimbursement: Detailed Pathway",
-      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "title": "A consulting firm's published deck",
       "page": 33,
       "what was measured": "Printed slide 33, the densest of the three pathways: twelve decision diamonds, eleven of them with Yes and No on their exits (the vaccines-line JCVI decision has no exit labels), four grouped appraisal routes in labelled boundaries, a separate vaccines line, and a key of three line colours. Source page [720.0, 540.0] pt, fitted at 2.000 px/pt to 1440 x 1080. Step circles 21.3 px across, decision diamonds 37.2 to 37.5 px, node labels 11.3 px. Forty-one step circles; gaps between neighbouring circles on a line 28.2 to 154.7 px. Shapes span x=62.1 to 1278.0. Measured flow span 84.4% and decision-to-step width ratio 1.746 (1.761 with the widest diamond)."
     }
@@ -98,7 +94,7 @@
       "id": "flowchart-routing",
       "rule": "Do links travel through the spaces between nodes, so no link passes through an unrelated node and no label sits on top of another?",
       "source": {
-        "id": "REF-BCG-NYCHA",
+        "id": "REF-NYCHA",
         "section": "Printed slide 16, loop-back arrows routed around the step row. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -107,7 +103,7 @@
       "id": "flowchart-primary-line",
       "rule": "Do the nodes of the main path sit on one shared baseline (one shared column when vertical), with branches leaving it above or below?",
       "source": {
-        "id": "REF-DELOITTE-AAR-UK",
+        "id": "REF-AAR-UK",
         "section": "PDF pp. 28, 33 and 47, a primary line of step markers with branch routes above and below. Observed in 3 of 4 references; the NYCHA swimlane flow moves its main path between lanes."
       },
       "basis": "measured, no published source"
@@ -116,7 +112,7 @@
   "range": [
     {
       "case": "Smallest box, 1024 x 640 px",
-      "expected": "Below 1024 px wide a decision and its two labelled exits cannot sit side by side without the labels touching. The narrowest flow measured spans 1171.5 px (Deloitte p. 28) and the widest 1269.2 px (Deloitte p. 47), so 1024 px is already under every reference; refuse a narrower box and name the minimum."
+      "expected": "Below 1024 px wide a decision and its two labelled exits cannot sit side by side without the labels touching. The narrowest flow measured spans 1171.5 px (pathways report p. 28) and the widest 1269.2 px (pathways report p. 47), so 1024 px is already under every reference; refuse a narrower box and name the minimum."
     },
     {
       "case": "Two steps and no decision",
@@ -124,7 +120,7 @@
     },
     {
       "case": "More than twelve nodes or more than four decisions",
-      "expected": "Group the steps into named phases inside boundaries and keep one decision per phase, as in the Deloitte pathways, or split the procedure across slides at a decision. Above six nodes in a row, run the flow top to bottom."
+      "expected": "Group the steps into named phases inside boundaries and keep one decision per phase, as in the pathways report, or split the procedure across slides at a decision. Above six nodes in a row, run the flow top to bottom."
     },
     {
       "case": "A long step name or a long exit label",
@@ -151,7 +147,7 @@
       "min": 80.1,
       "max": 88.2,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four branching flows from two published client decks, one consulting council deck and three pages of one government-commissioned mapping deck. The low end is the swimlane flow, whose lane name column is excluded. Values: 80.15 (NYCHA), 81.36 (Deloitte p. 28), 84.44 (p. 33), 88.14 (p. 47)."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Four branching flows from two published client decks, one consulting council deck and three pages of one government-commissioned mapping deck. The low end is the swimlane flow, whose lane name column is excluded. Values: 80.15 (NYCHA), 81.36 (pathways report p. 28), 84.44 (p. 33), 88.14 (p. 47)."
     },
     {
       "id": "flowchart-decision-to-step-ratio",

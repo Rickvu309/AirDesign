@@ -5,20 +5,17 @@
   "job": "Show what is being tested: each hypothesis as a claim that could turn out false, what would prove or disprove it, and where its test stands.",
   "references": [
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System final report (2011)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 39,
       "what was measured": "“Overview of key hypothesis on efficiency”: seven numbered hypotheses grouped by lever type, each one line, with a “Strength of hypothesis” column of quarter-filled circles. Page [842, 595] pt rotated, k=1.815. Hypotheses x 339–1296 px at 29.1 px; status column x 1289–1452 px of a block x 114–1459 px (12.1%). Longest hypothesis 20 words. Measured hy-count=7, hy-words-max=20, hy-evidence-words-max=null (no evidence column)."
     },
     {
-      "title": "Bain for Con Edison, Business Cost Optimization working session (2018, filed in NY PSC cases 18-E-0067 and 18-G-0068)",
-      "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B28377242-96DA-4009-A14C-4CEE4F0D89BE%7D",
+      "title": "A consulting firm's published deck",
       "page": 33,
-      "what was measured": "Working-session slide under a four-step strip (Develop hypothesis, Test with data, Design solution, Implement) with the first step marked: the hypothesis “Opportunity to improve the scheduling and work plan process to increase execution efficiency” in a box at left (27.6 px), and at right “What data could we use to validate / demonstrate this opportunity?” with three tests and three data sources. A client deliverable filed publicly by the client; carries Bain's confidentiality legend. Page [792, 612] pt rotated, k=1.765. Measured hy-count=1, hy-words-max=13, hy-evidence-words-max=21."
+      "what was measured": "Working-session slide under a four-step strip (Develop hypothesis, Test with data, Design solution, Implement) with the first step marked: the hypothesis “Opportunity to improve the scheduling and work plan process to increase execution efficiency” in a box at left (27.6 px), and at right “What data could we use to validate / demonstrate this opportunity?” with three tests and three data sources. A client deliverable filed publicly by the client; carries the firm's confidentiality legend. Page [792, 612] pt rotated, k=1.765. Measured hy-count=1, hy-words-max=13, hy-evidence-words-max=21."
     },
     {
-      "title": "Bain for Con Edison, Business Cost Optimization working session (2018, filed in NY PSC cases 18-E-0067 and 18-G-0068)",
-      "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B28377242-96DA-4009-A14C-4CEE4F0D89BE%7D",
+      "title": "A consulting firm's published deck",
       "page": 41,
       "what was measured": "Five hypotheses from earlier work, each a named area and an “Opportunity to …” sentence (19.4 px), beside a column of hypothesized actions (16.6 px); the four-step strip runs down the left. Page [792, 612] pt rotated, k=1.765. Hypotheses x 332–821 px. Longest hypothesis 15 words. Measured hy-count=5, hy-words-max=15, hy-evidence-words-max=null (actions, not tests)."
     }
@@ -82,11 +79,11 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 1080 px: a hypothesis box holding the narrowest expert hypothesis line, 26 characters (Bain for Con Edison p. 33, 370 px in Inter Bold 28 px) inside 28 px insets, a 24 px gap, a test column holding a 31-character line (Bain p. 33, 416 px in Inter 28 px), a 24 px gap and a 183 px status tag (“Not yet tested”, 165 px, with padding). A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 1080 px: a hypothesis box holding the narrowest expert hypothesis line, 26 characters (Con Edison p. 33, 370 px in Inter Bold 28 px) inside 28 px insets, a 24 px gap, a test column holding a 31-character line (Con Edison p. 33, 416 px in Inter 28 px), a 24 px gap and a 183 px status tag (“Not yet tested”, 165 px, with padding). A smaller box is refused with the minimum named."
     },
     {
       "case": "One hypothesis and seven",
-      "expected": "One hypothesis takes a large box with its tests listed beside it (Bain p. 33). Two to seven take one row each (BCG Iceland p. 39). Past seven, refuse and point to the issue tree block, which breaks a question into hypotheses."
+      "expected": "One hypothesis takes a large box with its tests listed beside it (Con Edison p. 33). Two to seven take one row each (Iceland p. 39). Past seven, refuse and point to the issue tree block, which breaks a question into hypotheses."
     },
     {
       "case": "A hypothesis with no test yet",
@@ -98,7 +95,7 @@
     },
     {
       "case": "Strength instead of status",
-      "expected": "A rated strength (BCG Iceland p. 39) is allowed in the status column when its key is shown on the slide."
+      "expected": "A rated strength (Iceland p. 39) is allowed in the status column when its key is shown on the slide."
     },
     {
       "case": "A finished test",

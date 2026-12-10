@@ -1,7 +1,7 @@
 {
   "block": "candlestick",
   "definition": "sha256:5fcf62f7661914467e83a63d12d78243edf6eef34ea1435d898e7b6c084c14ee",
-  "checklist": "sha256:eb63b7d5e763a65cbdec37391f903da9a7b1a331e96ba95a3b575c2001c52c87",
+  "checklist": "sha256:964ed928fa3ea39f07d1cf4316bfd7b602eb211022365f70e0665a9df33e67ce",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

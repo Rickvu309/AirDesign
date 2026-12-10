@@ -1,7 +1,7 @@
 {
   "block": "process-flow",
   "definition": "sha256:62140f21afcb4076f1fcc00cf628b038bac1fe8a9982ceccab1c83a601e420b8",
-  "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
+  "checklist": "sha256:c5004a52c132e79de7b8dc88c081089c3e9c9255e65ca805ec61e00b8eb49ead",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

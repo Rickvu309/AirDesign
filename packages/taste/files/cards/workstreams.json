@@ -5,26 +5,22 @@
   "job": "Show parallel work: one lane per team, unit or owner across a shared time axis, with that team's pieces of work as bars in its lane and hand-offs between teams as markers. Use it when the point is who works on what at the same time. A roadmap groups deliverables by theme per period, and a Gantt gives every task its own row.",
   "references": [
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling del 1, \"Indfasningen af nyordningen skal ses i et samlet perspektiv\"",
-      "url": "https://fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-1-budgetanalyse-af-det-operative-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Printed slide 12. Page [780, 540] pt fitted at 2.000 px/pt (vector). Six lanes, one per unit (Udvikling, Hæren, Flyvevåbnet, Skole, Søværnet, SOKOM, the last redacted), each a grey label box with its activities and bars; 20 quarter columns 2018-2022; completion triangles at bar ends. Lane label x=40.2-182.7 px, activity text x=187.5-708.7 px, calendar x=708.7-1448.2 px; bars 11.2 px high at a 22.3 px row pitch, text 18.0 px. Measured lane-label-share=10.1%, time-share=52.5%, lanes=6."
     },
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling del 2, \"Process will come in waves\"",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 112,
       "what was measured": "Printed slide 111. Page [780, 540] pt fitted at 2.000 px/pt (vector). Eleven lanes, one per IT area (IT enablers, Radar and sensors, Simulators ... Network), tinted in three families, two or three levers per lane each with its own bar; a preparation column and years 2017-2022; a savings column at the right. Lane label x=45.8-153.5 px, lever text x=156.0-858.2 px, time area x=858.2-1374.0 px (savings column excluded); bars 18.2 px. Measured lane-label-share=8.1%, time-share=38.8%, lanes=11."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018), \"Proposed timeline of next steps\"",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 1139,
       "what was measured": "Page [705.6, 529.2] pt fitted at 2.041 px/pt (vector), marked \"Preliminary\" with the working-copy watermark allowed by D35. Three green lanes (Interim Economic Team Set-Up, Interim Economic Team Operation, PMDU Set-Up) holding 3, 5 and 3 activities, months Nov 2018-Dec 2019, a Responsible column. Lane label x=26.9-156.2 px, calendar x=656.8-1192.4 px (Responsible column excluded); bars 6.1 px. Measured lane-label-share=11.1%, time-share=46.0%, lanes=3."
     },
     {
-      "title": "McKinsey & Company for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK (2012), \"Current and planned policies span all 3 sectors with 7 key mechanisms\"",
-      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "title": "A consulting firm's published deck",
       "page": 24,
       "what was measured": "Printed page 23. Page [705.6, 529.2] pt fitted at 2.041 px/pt (vector). Three lanes, one per sector with its demand (Residential, Services, Industrial), six or seven policy bars per lane labelled inside the bar, a 2007-2020 axis and a colour key with a dashed style for policies under review. Lane label x=32.7-230.1 px, time area x=284.9-1051.8 px; bars 30.6 px at a 35.7 px pitch, labels 24.5 px. Measured lane-label-share=19.4%, time-share=75.3%, lanes=3."
     }
@@ -52,7 +48,7 @@
       "id": "workstreams-shared-axis",
       "rule": "Do all lanes share one time axis of equal periods, so the same date sits at the same x in every lane?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017-PART1",
+        "id": "REF-DEFENCE-2017-PART1",
         "section": "Printed slide 12, one quarter grid across six lanes. Observed in 4 of 4 references; D15 sets positions proportional to elapsed time."
       },
       "basis": "references"
@@ -61,7 +57,7 @@
       "id": "workstreams-bar-in-one-lane",
       "rule": "Does every bar sit wholly inside one lane, so each piece of work has exactly one team?",
       "source": {
-        "id": "REF-MCK-UKELEC",
+        "id": "REF-UKELEC",
         "section": "Printed page 23, policy bars repeated per sector rather than spanning lanes. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -70,7 +66,7 @@
       "id": "workstreams-parallel-rows",
       "rule": "When a team does two things at once, are their bars on separate rows inside its lane, so no bar hides another?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017-PART2",
+        "id": "REF-DEFENCE-2017-PART2",
         "section": "Printed slide 111, two or three levers per lane each on its own row. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -88,7 +84,7 @@
       "id": "workstreams-lane-count",
       "rule": "Does the block hold 2 to 6 lanes, with more teams grouped into families?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "Report page 1139, three lanes. Observed in 3 of 4 references (3, 3 and 6 lanes); the fourth tints eleven lanes into three families."
       },
       "basis": "measured, no published source"
@@ -114,7 +110,7 @@
     },
     {
       "case": "Six lanes (the most)",
-      "expected": "Six lanes of up to two rows at the tightest pitch (1.4 label sizes = 33.6 px, 12 px lane padding) take 6 x 79 = 475 px + 47 px header = 522 px, inside the body. Refuse a seventh lane: group teams into families (as the BCG IT lanes do) or split across slides with the same axis."
+      "expected": "Six lanes of up to two rows at the tightest pitch (1.4 label sizes = 33.6 px, 12 px lane padding) take 6 x 79 = 475 px + 47 px header = 522 px, inside the body. Refuse a seventh lane: group teams into families (as the IT lanes do) or split across slides with the same axis."
     },
     {
       "case": "A long team name or a bar too short for its label",

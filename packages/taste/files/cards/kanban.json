@@ -5,8 +5,7 @@
   "job": "Show work in progress: one column per state of the workflow, from started to finished, with each work item as a card in the column of its current state. Use it to report where current work stands. Now next later shows outcomes by time horizon, a roadmap shows dates, and a checklist shows done and not done.",
   "references": [
     {
-      "title": "Florian Höcherl (Roland Berger), Kanban, Scrum and other tools for agile and hybrid project management, J. Boye Aarhus 2017, Kanban in deadline driven projects",
-      "url": "https://static1.squarespace.com/static/5b7bbb93b27e3939ab06ae13/t/5dd4ee3ff85d225a6165168b/1574235722258/Florian%2BHoecherl-kanban-scrum-boye17.pdf",
+      "title": "A consulting firm's published deck",
       "page": 19,
       "what was measured": "Page [959.88, 540.12] pt fit at 1.9996 px/pt. Raster photograph at [499.61, 135.55, 898.63, 434.82] pt, right-hand snapshot only. Counted four vertical header regions across its top: To Do, In Progress, On Hold, Done. Priority and Design Feedback needed are subsections, not extra columns. State count 4."
     },
@@ -122,7 +121,7 @@
       "unit": "count",
       "min": 3,
       "max": 6,
-      "basis": "Measured, no published source. e-TECH 3, Roland Berger 4, SSOE 6 including archive. The product limit of five columns is a presentation convention."
+      "basis": "Measured, no published source. e-TECH 3, a supplier study 4, SSOE 6 including archive. The product limit of five columns is a presentation convention."
     }
   ]
 }

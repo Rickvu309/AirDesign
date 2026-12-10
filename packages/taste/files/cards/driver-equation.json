@@ -5,26 +5,22 @@
   "job": "Show what a number is made of. Input terms joined by arithmetic signs build up to one result, so the reader sees each driver and how they combine.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Three multiplied terms (~17M x 26–35% x 2.1–2.4) with the result 13M centred below a circled equals sign. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Term boxes (value, name and note unioned) x 69.8–198.5, 254.9–405.9 and 479.0–619.6 pt; circled operators 25.5 pt wide at x 207.7–233.2 and 430.7–456.2, y 94.2–119.8, inside the value band y 72.4–130.9. Measured operator-term-width-share=0.198, term-width-evenness=0.852, operator-centring-offset=0.245, term-count=3."
     },
     {
-      "title": "Sonos, investor presentation: New core TAM framing, as reproduced in Slideworks’ market sizing examples",
-      "url": "https://slideworks-cms.imgix.net/sonos_market_sizing_a3e9c6c6a3.png",
-      "page": "Unnumbered investor slide in Slideworks’ market sizing article",
+      "title": "A slide template vendor's article",
+      "page": "Unnumbered investor slide in a slide template vendor's market sizing article",
       "what was measured": "Two added terms ($22bn + $5bn) with the result $27bn centred below an equals sign. Raster 1921 x 1080 px, read as 1920 x 1080. Ink boxes: term 1 x 1104–1310, term 2 x 1409–1627, plus sign x 1331–1390 y 393–451, values y 359–418, result value x 1281–1463 y 638–697. Measured operator-term-width-share=0.286, term-width-evenness=0.945, operator-centring-offset=0.017, term-count=2."
     },
     {
-      "title": "Accenture Strategy for thinktv, The Moneyball Moment for Marketing in Canada",
-      "url": "https://thinktv.ca/wp-content/uploads/2019/03/Accenture-Presentation-Feb-25.pdf",
+      "title": "A consulting firm's published deck",
       "page": 22,
       "what was measured": "Definitional sum: Linear TV + Ad-Supported LFVC = Multiplatform TV, result at right after an equals sign. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Term boxes x 39.7–292.4 and 292.4–545.1 pt (abutting, y 157.0–285.1); circled plus x 272.5–312.4 y 201.1–240.7; equals glyph x 592.4–611.1. Measured operator-term-width-share=0.158, term-width-evenness=1.000, operator-centring-offset=0.001, term-count=2."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Scope equation: embedded jobs + creative and cultural industries = the counted economy, drawn as two headed columns joined by a plus and an equals sign with the merged set at right. Source page [780.0, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Term header boxes x 39.6–272.8 and 334.7–579.2 pt; plus text box x 295.4–329.9; equals x 589.1–623.7; result icon x 642.6–715.4. Measured operator-term-width-share=0.148, term-width-evenness=0.954, operator-centring-offset=0.258, term-count=2."
     }
@@ -34,7 +30,7 @@
       "id": "de-single-result",
       "rule": "Is there exactly one equals sign, leading from the input terms to a single result?",
       "source": {
-        "id": "REF-BCG-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
+        "id": "REF-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
         "section": "PDF p. 9, one circled equals sign above the 13M result. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -43,7 +39,7 @@
       "id": "de-arithmetic-signs",
       "rule": "Is every join between two input terms an arithmetic sign (+, −, × or ÷) rather than an arrow, line or chevron?",
       "source": {
-        "id": "REF-ACCENTURE-MONEYBALL",
+        "id": "REF-MONEYBALL",
         "section": "PDF p. 22, circled plus between the two term boxes. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -52,7 +48,7 @@
       "id": "de-sign-in-band",
       "rule": "Does each operator sit vertically within the band of the terms it joins, so terms and signs read as one line?",
       "source": {
-        "id": "REF-BCG-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
+        "id": "REF-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
         "section": "PDF p. 9, operators at y 94.2–119.8 inside the value band y 72.4–130.9. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -70,7 +66,7 @@
       "id": "de-term-same-form",
       "rule": "Do all input terms share one form, with the same parts in the same order and the same type size for their values or names?",
       "source": {
-        "id": "REF-BCG-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
+        "id": "REF-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
         "section": "PDF p. 9, each term is value, name, then basis note at the same sizes. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -79,7 +75,7 @@
       "id": "de-term-named",
       "rule": "Does each input term name what it counts beside its value, so the reader can tell which driver each number is?",
       "source": {
-        "id": "REF-BCG-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
         "section": "PDF p. 7, each column carries its own heading. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -158,7 +154,7 @@
       "what": "How evenly wide the input terms are",
       "how": "Divide the narrowest input term box width by the widest input term box width.",
       "min": 0.852,
-      "max": 1.0,
+      "max": 1,
       "unit": "proportion",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits; the low end is Ford, where one value is a wide range."
     },
@@ -166,7 +162,7 @@
       "id": "operator-centring-offset",
       "what": "How far an operator sits from the middle of the gutter it fills",
       "how": "For each operator between two terms, take the distance from its centre x to the midpoint between the facing term box edges, divided by the operator width. Report the largest on the block.",
-      "min": 0.0,
+      "min": 0,
       "max": 0.258,
       "unit": "proportion of operator width",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded from 0.001. Four exhibits."

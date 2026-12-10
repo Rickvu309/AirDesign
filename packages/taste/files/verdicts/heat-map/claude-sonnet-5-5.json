@@ -1,7 +1,7 @@
 {
   "block": "heat-map",
   "definition": "sha256:1e287794d6dc637f92aaca2e1386acaa45a9333d87f8005fdc1439af1f50bd5f",
-  "checklist": "sha256:1e122af1beb0a4136666dafc6112029a5081da561c36ea6cc797746e3308ac3e",
+  "checklist": "sha256:9138bdc008e210f466b995641a558c05e4dcc8b472cd2260d4463d2badcc3dea",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

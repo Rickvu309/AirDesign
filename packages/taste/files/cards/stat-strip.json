@@ -5,20 +5,17 @@
   "job": "A row of three to five figures, each with an icon and a label. Use it when several headline facts carry equal weight.",
   "references": [
     {
-      "title": "BCG, Business ecosystems in chemicals, EPCA 57th Annual Meeting, 2023",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). A row of three facts across the top, each an icon (about 82 px, one set, two greens) at the left of a figure headline at 36 px (“7 out of the Top10”, “59% of Top100 companies”, “43% of new unicorns”) and a two-line label at 28.1 px. Equal columns, a rule under each. Figure-to-label ratio 1.28. Three figures."
     },
     {
-      "title": "Accenture, Investor and Analyst Conference 2022, CFO slides",
-      "url": "https://investor.accenture.com/~/media/Files/A/Accenture-IR-V3/events-and-presentations/accenture-investor-and-analyst-conference-cfo-slides.pdf",
+      "title": "A consulting firm's published deck",
       "page": 16,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Communities & Sustainability”: three figures in a row, “2M”, “$54M”, “70%”, at 96 px, each with a label at 28.1 px beneath, no icons. Figure-to-label ratio 3.42. Three figures."
     },
     {
-      "title": "Accenture, Accelerating global companies toward net zero by 2050, 2022",
-      "url": "https://www.accenture.com/content/dam/accenture/final/capabilities/strategy-and-consulting/strategy/document/Accenture-Net-Zero-By-2050-Global-Report-2022.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Page is 1920 × 1080 pt, measured at 1 px/pt. “Transition momentum is building”: four figures in a row, “91%”, “23%”, “$130 trillion”, “410%”, at 91.3 px, each with a three-line label at 16.1 px and a footnote letter tying it to its source. No icons. Figure-to-label ratio 5.67. Four figures."
     },
@@ -34,7 +31,7 @@
       "id": "strip-count",
       "rule": "Does the strip hold three to five figures?",
       "source": {
-        "id": "REF-ACCENTURE-NETZERO-2022",
+        "id": "REF-NETZERO-2022",
         "section": "PDF p. 7, four figures. Observed three to four figures in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -131,10 +128,10 @@
       "id": "strip-figure-size",
       "what": "Figure font size",
       "how": "Read each figure text layer’s font size at 1920 × 1080.",
-      "min": 36.0,
-      "max": 96.0,
+      "min": 36,
+      "max": 96,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Four exhibits from three firms (BCG, Accenture twice, Essex County Council). The two 36 px strips are headline-style facts with icons; the two large strips have no icons."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Four exhibits from three sources (two decks, one of them twice, and Essex County Council). The two 36 px strips are headline-style facts with icons; the two large strips have no icons."
     },
     {
       "id": "strip-figure-label-ratio",

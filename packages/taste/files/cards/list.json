@@ -5,32 +5,27 @@
   "job": "List several points of equal weight, as bullets or, in the numbered variant, as numbers when order or count matters.",
   "references": [
     {
-      "title": "BCG for the UK Growth Gateway, Fundraising in Africa masterclass (2025)",
-      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "title": "A consulting firm's published deck",
       "page": 34,
       "what was measured": "Numbered. Section label left (\"Data room best practices\"); nine items in the right column, each a 48 px navy circle with a number and 31.9 px regular text, one or two lines. 960x540 pt, k=2.0. Column from marker left 705 to longest line 1753 px. Words 17, 5, 7, 9, 6, 7, 16, 4, 13. Measured list-count=9, list-words=4..17, list-width-share=54.6."
     },
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 15,
       "what was measured": "Numbered. Under an intro bullet, five items \"1. Procurement\" to \"5. Student services\" in 28.4 px bold, then a lettered pair A/B. 792x612 pt, k=1.765. The text frame runs 78 to 1323 px; the numbered items themselves end at 973 px (44.1%). Words 1, 5, 1, 2, 2. Measured list-count=5, list-words=1..5, list-width-share=64.9 (frame)."
     },
     {
-      "title": "Deloitte for the Town of Tillsonburg, IT Strategic Review council update (2014)",
-      "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Bulleted. Intro paragraph, then four bullets, each a bold lead (\"Security and network vulnerability\") followed by a dash and one to three explanatory sentences, all 23.8 px. 792x612 pt, k=1.765. Column 113 to 1279 px. Whole-item words 20, 53, 52, 56 (bold leads 4, 4, 8, 2). Measured list-count=4, list-words=20..56, list-width-share=60.7."
     },
     {
-      "title": "KPMG, 2023 Financial Services Tax Conference: Increased scrutiny of taxpayers' worldwide taxation",
-      "url": "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2023/FSTC-international-tax-7.12.23.pdf",
+      "title": "A consulting firm's published deck",
       "page": 32,
       "what was measured": "Bulleted. Title (88 px bold condensed) over nine one-line bullets at 36 px, three of them bold for emphasis. 960x540 pt, k=2.0. Column from bullet 171 to longest line 1560 px. Words 8, 8, 7, 12, 6, 12, 8, 6, 6. Measured list-count=9, list-words=6..12, list-width-share=72.3."
     },
     {
-      "title": "BCG Henderson Institute at the EPCA Annual Meeting, Ecosystems in chemicals (2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 16,
       "what was measured": "Bulleted with icons. Title \"Summary: New rules of strategy in an ecosystem world\"; six one-line items at 48 px, each with a small vector icon as marker and key phrases in green. 960x540 pt, k=2.0. Column from icon 121 to longest line 1813 px. Words 7, 10, 10, 9, 8, 8. Measured list-count=6, list-words=7..10, list-width-share=88.1."
     }

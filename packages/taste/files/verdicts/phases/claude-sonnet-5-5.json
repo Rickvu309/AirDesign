@@ -1,7 +1,7 @@
 {
   "block": "phases",
   "definition": "sha256:460350f66ac87669979121ccfbf505e655feb62212b83c0fa35dba893ef8af8c",
-  "checklist": "sha256:8fa978371109774897d46b5cb831c1f3066fd45cd7a5df84f7dddac5ec64aaed",
+  "checklist": "sha256:95fd94cb4e357c5a1d935fdfc2e55bf1123f8db59da4d9eee5497c8311596e1f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

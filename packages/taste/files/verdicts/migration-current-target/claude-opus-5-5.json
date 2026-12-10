@@ -1,7 +1,7 @@
 {
   "block": "migration-current-target",
   "definition": "sha256:61894841b09e28892449033381cde52a45f6415d5e48fe9ad304de59a950952f",
-  "checklist": "sha256:0a4bae33e8b76208da637144ec2f43976c8ac3a9340e97f6fbaf92f9220dfcda",
+  "checklist": "sha256:8a1810a8cd369b00cdd649ed2dda2a4d0d3b928973c65f9a2e09bb6afe84c072",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

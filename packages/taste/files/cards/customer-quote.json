@@ -23,14 +23,12 @@
       "what was measured": "Raster of slide 17, 2000 x 1125 px, fit scale 0.96. Article: https://techcrunch.com/?p=2353111. Four equal colour columns, each: customer logo in a black top band, a big stat (cap 58 raster = 80 px) and label, a left-aligned quote of 4-6 lines, caps bold name, smaller caps role (one wraps to 2 lines), then a 140 raster px circle headshot at the bottom. Font sizes from ink cap/ascender height / 0.70: quote 25 raster (line pitch 40) = 35.7 raster = 34 px; name caps 20 = 27 px; role caps 14 = 19 px. Quotes are 21, 17, 15 and 14 words. Measured quote-size=34, quote-words=16 (median of 4; range 14-21), quote-attribution-ratio=0.80 (role 0.56), quote-marks=inline at text size, quote-avatar=yes 3.9."
     },
     {
-      "title": "BCG for the Hewlett Foundation, The Open Education Resources Ecosystem",
-      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
-      "what was measured": "Page 756 x 540 pt, fit scale 2.0. Two columns: 'Key challenges' (green boxes) left, 'Supporting quotes' right with five quotes in grey filled callout boxes beside the challenge they support. Each quote Arial Italic 12 pt with key phrases in Bold Italic, straight quotation marks inline; attribution below the quote, right-aligned, '—Teacher' / '—Educator' / '—Content creator' in Arial regular 12 pt (role only, no name); source line 'BCG interviews'. Quotes are 17, 16, 21, 37 and 20 words. Measured quote-size=24, quote-words=20 (median of 5; range 16-37), quote-attribution-ratio=1.0, quote-marks=inline, quote-avatar=no."
+      "what was measured": "Page 756 x 540 pt, fit scale 2.0. Two columns: 'Key challenges' (green boxes) left, 'Supporting quotes' right with five quotes in grey filled callout boxes beside the challenge they support. Each quote Arial Italic 12 pt with key phrases in Bold Italic, straight quotation marks inline; attribution below the quote, right-aligned, '—Teacher' / '—Educator' / '—Content creator' in Arial regular 12 pt (role only, no name); source line naming the firm's interviews. Quotes are 17, 16, 21, 37 and 20 words. Measured quote-size=24, quote-words=20 (median of 5; range 16-37), quote-attribution-ratio=1.0, quote-marks=inline, quote-avatar=no."
     },
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System final report (extended version)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 48,
       "what was measured": "Page 842 x 595 pt (stored rotated 90, displays landscape), fit scale 1.815. Two columns: findings bullets left, 'Quotes for site visits' right with four quotes stacked, each centred in a light green callout box with a pointer down to its attribution; attribution is the role only ('Acute specialist', 'Chief medical officer', 'Doctor in Landspítali', 'Nurse in one region') in Arial Bold, centred below. Quote Arial 13.98 pt with straight quotation marks inline; role Arial Bold 13.98 pt. Quotes are 9, 12, 24 and 20 words. Measured quote-size=25.4, quote-words=16 (median of 4; range 9-24), quote-attribution-ratio=1.0 (bold), quote-marks=inline, quote-avatar=no."
     }
@@ -85,7 +83,7 @@
       "id": "customer-quote-attribution-below",
       "rule": "Does the attribution sit directly below its quote, no larger than the quote, with the name set apart from the role by weight or colour?",
       "source": {
-        "id": "REF-BCG-OER",
+        "id": "REF-OER",
         "section": "PDF p. 10, role under each quote at quote size. Observed in 5 of 5 references (below, ratio 0.46-1.0); name set apart in 3 of 3 that give a name."
       },
       "basis": "references"
@@ -94,7 +92,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 560 × 300 px: a quote of up to 24 words in four lines at 24 px with its attribution (BCG for Hewlett OER p. 10, quote boxes beside the findings they support). A smaller box is refused with the minimum named."
+      "expected": "Declared minimum 560 × 300 px: a quote of up to 24 words in four lines at 24 px with its attribution (Hewlett OER p. 10, quote boxes beside the findings they support). A smaller box is refused with the minimum named."
     },
     {
       "case": "A short quote and a long quote",
@@ -122,8 +120,8 @@
       "id": "customer-quote-size",
       "what": "Quote text size",
       "how": "Read the quote text layer's font size on a 1920 × 1080 slide.",
-      "min": 24.0,
-      "max": 61.0,
+      "min": 24,
+      "max": 61,
       "unit": "px",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. 43-61 px when one quote holds the slide; 24-34 px when the quote sits in a column beside findings. Raster pitch slides are estimated from ink height (about ±10%)."
     },
@@ -141,7 +139,7 @@
       "what": "Attribution size relative to the quote",
       "how": "Divide the attribution's first line (the name, or the role where no name is given) text size by the quote text size.",
       "min": 0.46,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
     }

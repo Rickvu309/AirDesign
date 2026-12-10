@@ -5,18 +5,15 @@
   "job": "Compare one computed financial result across combinations of two assumptions.",
   "references": [
     {
-      "title": "Citi, Ulysses DCF, public SEC exhibit, slide 15",
-      "url": "https://www.sec.gov/Archives/edgar/data/1739566/000119312526362085/g75151dsp102.jpg",
+      "title": "A bank's published deck",
       "what was measured": "Upper-left firm-value sensitivity matrix. WACC stub and whole grid. Measured 95 / 495 on the source figure or page (19.2%). Rechecked by rule edges (stub x=48–124 of grid x=48–536): 76 / 488 (15.6%), inside the same range."
     },
     {
-      "title": "Citi, Breakeven Analysis, public SEC exhibit, slide 3",
-      "url": "https://www.sec.gov/Archives/edgar/data/1753706/000114036124025205/ny20024121x7_excxiislide4.jpg",
+      "title": "A bank's published deck",
       "what was measured": "Interest-rate sensitivity. Measure the row-value stub inside the grid border and exclude the axis title and colour key. Measured 107 / 1364 on the source figure or page (7.8%)."
     },
     {
-      "title": "Citi, Preliminary Discounted Cash Flows Analysis, public SEC exhibit, slide 15",
-      "url": "https://www.sec.gov/Archives/edgar/data/1753706/000114036124025205/ny20024121x7_excxiislide16.jpg",
+      "title": "A bank's published deck",
       "what was measured": "Upper-left implied firm value matrix. WACC stub and whole grid. Measured 187 / 896 on the source figure or page (20.9%)."
     }
   ],
@@ -110,7 +107,7 @@
       "min": 7,
       "max": 21,
       "unit": "%",
-      "basis": "Measured, no published source. Bounds rounded outward from the three displayed Citi observations (7.8%, 15.6% on recheck, 20.9%). Ratios are invariant under proportional fitting inside 1920 × 1080. The narrowest stub accompanies five data columns."
+      "basis": "Measured, no published source. Bounds rounded outward from the three displayed bank observations (7.8%, 15.6% on recheck, 20.9%). Ratios are invariant under proportional fitting inside 1920 × 1080. The narrowest stub accompanies five data columns."
     }
   ]
 }

@@ -17,14 +17,12 @@
       "what was measured": "“Cancer – Published Performance”, lower right panel: 26 rows in two stacked tables (28-day faster diagnosis, 62-day combined), each grouped by division in a left band; each row a specialty, its target, the last six months as numbers and a Trend sparkline. Page [780, 540] pt fitted at 2 px/pt. Trend lines are images in one column at x 1486.1-1544.6, each 58.5 × 15.8 px (aspect 3.70); row text 13.2 px Calibri; month headers 13.2 px bold. The reporting period sits once in the slide header (“Monthly, May (Provisional data)”)."
     },
     {
-      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2022",
-      "url": "https://www.lazard.com/media/lkqbg0gg/global-automotive-supplier-study-2022.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "“Labor market developments”: three measures as rows (labor wage per hour, open job vacancies, inflation), four regions as columns, one line per cell from 2018 to 2022. Page [959.9, 540] pt fitted at 2 px/pt. Each row has one value axis printed once at its left (0-40, 0-15,000, 0-20) shared by its four lines; plot areas 192-240 × 129.7 px (aspect 1.48-1.85); row labels 24 px with the unit in brackets; year ticks 20 px; change printed beside the line as “+3%”, “+38%” at 20 px bold. Rows are about 200 px apart."
     },
     {
-      "title": "McKinsey & Company, Challenges in Mining: Scarcity or Opportunity? (World Materials Forum, 2015)",
-      "url": "https://worldmaterialsforum.com/files/downloads/5-Rare_20Raw_20Material_20Issues.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "“Historical and future price estimates, dollars per kg”: five rare-earth elements as rows, each a line from 2002 to 2017 with its own printed value axis, the latest values printed at the line’s right end (89, 1 019, 1 144, 93, 1 269 at 23 px) and a comment per row at the right. Page [705.6, 529.2] pt fitted at 2.0408 px/pt. One year axis under the last row only; row labels 24.5 px bold in a shaded left band; row pitch about 155 px; plot about 709 × 110 px (aspect 6.4). A full chart per row rather than a word-sized line, so it is left out of the aspect measure."
     }
@@ -145,7 +143,7 @@
       "min": 1.4,
       "max": 3.9,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in 3 of the 4 cited exhibits, min rounded down and max rounded up: 3.84 (Sheffield), 3.70 (Ashford), 1.48 and 1.85 (Roland Berger and Lazard). The McKinsey exhibit draws a full chart per row (aspect 6.4) and is left out. Tufte’s guide (slopes near 45 degrees, word-sized) points to the high end."
+      "basis": "Measured, no published source. Observed min-max in 3 of the 4 cited exhibits, min rounded down and max rounded up: 3.84 (Sheffield), 3.70 (Ashford), 1.48 and 1.85 (a supplier study). The client deck exhibit draws a full chart per row (aspect 6.4) and is left out. Tufte’s guide (slopes near 45 degrees, word-sized) points to the high end."
     },
     {
       "id": "sparkt-rows",
@@ -154,7 +152,7 @@
       "min": 3,
       "max": 50,
       "unit": "rows",
-      "basis": "Measured, no published source. Observed min-max in the 4 cited exhibits: 3 (Roland Berger and Lazard), 5 (McKinsey), 26 (Ashford), about 50 (Sheffield). The two board packs reach 26 and 50 rows only at 9.9-13.2 px text; at the card’s 20 px label size the block holds 18 rows (see range)."
+      "basis": "Measured, no published source. Observed min-max in the 4 cited exhibits: 3 (supplier study), 5 (client deck), 26 (Ashford), about 50 (Sheffield). The two board packs reach 26 and 50 rows only at 9.9-13.2 px text; at the card’s 20 px label size the block holds 18 rows (see range)."
     }
   ]
 }

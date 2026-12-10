@@ -71,7 +71,7 @@
       "id": "mekko-simple",
       "rule": "Is the data simple enough to read as one size-and-share picture, with any further split moved to its own chart?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Part-to-whole and Magnitude / Proportional stacked bar (\"A good way of showing the size and proportion of data at the same time – as long as the data are not too complicated\")"
       },
       "basis": "standard"

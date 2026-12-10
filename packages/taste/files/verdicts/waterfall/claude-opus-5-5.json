@@ -1,7 +1,7 @@
 {
   "block": "waterfall",
   "definition": "sha256:3a08c2153a17f4fcca93ea783647434343c9137ea50e4845d6a6351932d9f753",
-  "checklist": "sha256:a4447d9a40cfb7e98763236664980e1543c597e673cbce4e3ce3064d13f6aad5",
+  "checklist": "sha256:2779615cd90cbfc5430a6d18899b6c80401e9f8ddd1d5721e49ab419c2b915b7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -5,28 +5,24 @@
   "job": "Set each item's figures against one standard per measure, such as a target, an average, a peer median or best practice. Each item is a row with its value and a bar; the standard is a labelled line across every row. Use it when the point is where each item stands against the standard.",
   "references": [
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report (long version)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 69,
       "what was measured": "Printed slide 68, \"Variations in number of visits per capita in the regions\". Seven regions and a Country average row against four measures (visits to specialists, GPs, nurses, total consultations), each a column of bars with its value at the bar end and a red dashed line at the country average. Source page [842.0, 595.0] pt, rotated 90, fitted at 1.8151 px/pt to 1528.3 x 1080 px. Bars 28.5 px on a 44.9 px row pitch (fill 0.635); values 18.2 px (pitch 2.47 value sizes); first column's bars x 231.6, rows y 397.5 to 741.9; reference line y 392.1 to 751.5 (1.04 of the bar span). The Country average row is last and drawn in a darker green; rows ranked by total consultations."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations, 2012",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 20,
       "what was measured": "Printed slide 19, \"Industry benchmarks suggest opportunity of ~55FTE reduction in HR\". Thirteen industries, each a 25th-to-75th percentile bar with a median diamond and the three values printed, on one 0 to 300 scale; NYCHA's own ratio drawn as one grey dashed line (4-3 dash, 2 px) at x 419 from y 352.0 to 881.8 and labelled in red under the axis \"NYCHA, 67 FTEs per HR FTE\". Page [756.1, 540.0] pt fitted at 2.0 px/pt to 1512.2 x 1080 px. Bars 23.9 px on a 37.4 px pitch (0.639); values 19.9 px (1.88 value sizes); reference line 1.14 of the bar span 368.7 to 833.8. Comparable groups filled green, the rest grey."
     },
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 323,
       "what was measured": "\"Low hotel occupancy rates have deterred private sector investments\". Three measures (Revenue per average room, USD 2016; Average daily rate, USD 2016; Hotel occupancy, percent 2016), each a header band over eight cities ranked on that measure, Beirut alone in accent green, every other bar light grey; one grey dashed average line per measure labelled \"Ø 80\", \"Ø 126\", \"Ø 61\" under the column. Page [705.6, 529.2] pt fitted at 2.0408 px/pt to 1440 x 1080 px. Bars 57.5 px on an 80.8 px pitch (0.712); values 28.7 px (2.82 value sizes); first column's bars y 267.6 to 889.7, its reference line y 254.2 to 901.6 (1.04)."
     },
     {
-      "title": "KPMG for the City of Toronto, TTC Capital Program Delivery Review (2017)",
-      "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-98219.pdf",
+      "title": "A consulting firm's published deck",
       "page": 106,
-      "what was measured": "Report page 3 of 82, Figure A.1-2 Summary Maturity Ratings. Three TTC groups' ratings on a 1 to 4 maturity scale, then a Target State row (3.25) and two KPMG benchmark rows (All Organizations 2.26, Public Sector 2.42) in their own labelled bands, plus a dashed \"Approximate Average\" marker over the TTC rows only. Portrait page [612.0, 792.0] pt fitted at 1.3636 px/pt to 834.5 x 1080 px. The three reference rows: bars 26.5 to 27.0 px on a 40.5 px pitch (0.654); values 16.2 px inside the bar ends (2.50 value sizes). The TTC rows overlap a text box and were not used for the measures."
+      "what was measured": "Report page 3 of 82, Figure A.1-2 Summary Maturity Ratings. Three TTC groups' ratings on a 1 to 4 maturity scale, then a Target State row (3.25) and two benchmark rows (All Organizations 2.26, Public Sector 2.42) in their own labelled bands, plus a dashed \"Approximate Average\" marker over the TTC rows only. Portrait page [612.0, 792.0] pt fitted at 1.3636 px/pt to 834.5 x 1080 px. The three reference rows: bars 26.5 to 27.0 px on a 40.5 px pitch (0.654); values 16.2 px inside the bar ends (2.50 value sizes). The TTC rows overlap a text box and were not used for the measures."
     }
   ],
   "rules": [
@@ -52,8 +48,8 @@
       "id": "bench-reference-spans",
       "rule": "Does the reference line run the full height of the item rows of its measure, so no bar has to be compared with the standard by eye from a distance?",
       "source": {
-        "id": "REF-BCG-ICELAND-HCS-2011",
-        "section": "Printed slide 68, dashed average line y 392.1 to 751.5 over bars 397.5 to 741.9. Observed in 3 of 4 references (BCG Iceland, BCG NYCHA, McKinsey Lebanon); KPMG's average marker covers only three of six rows."
+        "id": "REF-ICELAND-HCS-2011",
+        "section": "Printed slide 68, dashed average line y 392.1 to 751.5 over bars 397.5 to 741.9. Observed in 3 of 4 references (Iceland, NYCHA, Lebanon); the TTC review's average marker covers only three of six rows."
       },
       "basis": "measured, no published source"
     },
@@ -98,8 +94,8 @@
       "rule": "When the standard is drawn as its own row, is it set apart from the items, first or last, by a gap, a band or a darker fill, and never ranked among them?",
       "when": "the standard drawn as its own row",
       "source": {
-        "id": "REF-KPMG-TTC-2017",
-        "section": "Figure A.1-2, Target State and two KPMG benchmark rows in their own labelled bands. Observed in the 2 of 4 references that draw the standard as a row (KPMG, and BCG Iceland's darker Country average row placed last); the other two draw it only as a line."
+        "id": "REF-TTC-2017",
+        "section": "Figure A.1-2, Target State and two benchmark rows in their own labelled bands. Observed in the 2 of 4 references that draw the standard as a row (the TTC review, and Iceland's darker Country average row placed last); the other two draw it only as a line."
       },
       "basis": "measured, no published source"
     }
@@ -108,7 +104,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 728 px. Sample: seven regions (North East, North West, Yorkshire, Midlands, London, South East, South West) against the national average on two measures, 'GP visits per person, 2025' and 'Cost per visit, £'; names and values caption 24 px Inter, headers label 24 px semibold. Name column: longest word 'Yorkshire' 108.6 px + 32 px padding = 140.6; each measure column: a 160 px bar track (the narrowest track in the references, BCG Iceland) + 8 px gap + the value '£38' 44.3 px + 32 px padding = 244.3, two columns 488.6; two 24 px gaps 48; sum 677.2 + 48 px slack = 725.2, rounded up to 728. Height at 728: two-line headers 81 px, four two-word names wrap to 81 px rows and three stay at 48 px, the reference label line 40 px: 589 of the 680 px body. Below 728 the bar track falls under 160 px; refuse and name the minimum."
+      "expected": "Declare a minimum width of 728 px. Sample: seven regions (North East, North West, Yorkshire, Midlands, London, South East, South West) against the national average on two measures, 'GP visits per person, 2025' and 'Cost per visit, £'; names and values caption 24 px Inter, headers label 24 px semibold. Name column: longest word 'Yorkshire' 108.6 px + 32 px padding = 140.6; each measure column: a 160 px bar track (the narrowest track in the references, Iceland) + 8 px gap + the value '£38' 44.3 px + 32 px padding = 244.3, two columns 488.6; two 24 px gaps 48; sum 677.2 + 48 px slack = 725.2, rounded up to 728. Height at 728: two-line headers 81 px, four two-word names wrap to 81 px rows and three stay at 48 px, the reference label line 40 px: 589 of the 680 px body. Below 728 the bar track falls under 160 px; refuse and name the minimum."
     },
     {
       "case": "Two items",
@@ -116,7 +112,7 @@
     },
     {
       "case": "The most items",
-      "expected": "Eleven one-line rows fit the body at 48 px rows with the header and the reference label (11 x 48 + 81 + 40 = 649 px); twelve run to 697 px. The references carry 6 to 13 rows (BCG NYCHA's 13 at 19.9 px type). Beyond eleven, keep the items the message needs plus the subject and sum the rest in one Other row placed last, or split by group across two slides on the same scale."
+      "expected": "Eleven one-line rows fit the body at 48 px rows with the header and the reference label (11 x 48 + 81 + 40 = 649 px); twelve run to 697 px. The references carry 6 to 13 rows (NYCHA's 13 at 19.9 px type). Beyond eleven, keep the items the message needs plus the subject and sum the rest in one Other row placed last, or split by group across two slides on the same scale."
     },
     {
       "case": "Long item names",
@@ -147,7 +143,7 @@
       "min": 0.63,
       "max": 0.72,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in 4 references: 0.635 (BCG Iceland), 0.639 (BCG NYCHA), 0.654 (KPMG reference rows), 0.712 (McKinsey Lebanon); min rounded down, max rounded up."
+      "basis": "Measured, no published source. Observed min-max in 4 references: 0.635 (Iceland), 0.639 (NYCHA), 0.654 (TTC review reference rows), 0.712 (Lebanon); min rounded down, max rounded up."
     },
     {
       "id": "bench-row-pitch",
@@ -156,7 +152,7 @@
       "min": 1.8,
       "max": 2.9,
       "unit": "value sizes",
-      "basis": "Measured, no published source. Observed min-max in 4 references: 1.88 (BCG NYCHA), 2.47 (BCG Iceland), 2.50 (KPMG), 2.82 (McKinsey Lebanon); min rounded down, max rounded up."
+      "basis": "Measured, no published source. Observed min-max in 4 references: 1.88 (NYCHA), 2.47 (Iceland), 2.50 (TTC review), 2.82 (Lebanon); min rounded down, max rounded up."
     },
     {
       "id": "bench-reference-span",
@@ -165,7 +161,7 @@
       "min": 1.04,
       "max": 1.14,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed in 3 references: 1.04 (BCG Iceland), 1.04 (McKinsey Lebanon), 1.14 (BCG NYCHA, whose line reaches up to the header). KPMG's marker covers three of six rows and is left out."
+      "basis": "Measured, no published source. Observed in 3 references: 1.04 (Iceland), 1.04 (Lebanon), 1.14 (NYCHA, whose line reaches up to the header). The TTC review's marker covers three of six rows and is left out."
     }
   ]
 }

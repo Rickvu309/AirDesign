@@ -5,14 +5,12 @@
   "job": "State the rules a plan follows: a few numbered principles, each a short name with one or two sentences saying what it means in practice or why it matters.",
   "references": [
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 1119,
       "what was measured": "“… should follow a set of principles”: five rows, each an imperative name in accent caps (36.7 px) in a left column x 42–345 px and one explanatory sentence (32.6 px) in a right column x 382–1395 px. Page [706, 529] pt, k=2.041. Names 2–5 words; explanations 16–49 words. Measured pr-count=5, pr-name-words-max=5, pr-name-ratio=1.13, pr-explanation-words-max=49."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA support functions: key findings and recommendations (2012)",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 30,
       "what was measured": "“Defined guiding principles for operating model design (I/II)”: four rows, each a bold imperative sentence in a left column x 72–490 px and two to four explanatory points in a right column x 560–1408 px, all 28.1 px. Page [756, 540] pt, k=2.0. Names 5–14 words; explanations up to 38 words. Measured pr-count=4, pr-name-words-max=14, pr-name-ratio=1.0, pr-explanation-words-max=38."
     },
@@ -82,7 +80,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 880 px: a 44 px number marker, a 16 px gap and a text column holding the narrowest expert explanation line, 60 characters (BCG NYCHA p. 30, 813 px in Inter 28 px), with each name above its explanation. Names beside their explanations need a further 411 px name column (a 26-character name line in Inter Bold 28 px and a 24 px gap) and are drawn only in boxes from 1288 px. A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 880 px: a 44 px number marker, a 16 px gap and a text column holding the narrowest expert explanation line, 60 characters (NYCHA p. 30, 813 px in Inter 28 px), with each name above its explanation. Names beside their explanations need a further 411 px name column (a 26-character name line in Inter Bold 28 px and a 24 px gap) and are drawn only in boxes from 1288 px. A smaller box is refused with the minimum named."
     },
     {
       "case": "Two principles and nine",
@@ -98,7 +96,7 @@
     },
     {
       "case": "Sub-points under a principle",
-      "expected": "Allow up to three short points in place of the sentence (BCG NYCHA p. 30); never a second level under them."
+      "expected": "Allow up to three short points in place of the sentence (NYCHA p. 30); never a second level under them."
     },
     {
       "case": "Numbering",
@@ -119,7 +117,7 @@
       "id": "pr-name-ratio",
       "what": "Name size relative to the explanation",
       "how": "Divide the principle name's text size by the explanation's text size.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.15,
       "unit": "ratio",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry."

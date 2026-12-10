@@ -1,7 +1,7 @@
 {
   "block": "stakeholder-map",
   "definition": "sha256:41533d1c6196ba5e78e23bb9b4cb48e7a00a7d330ee092457f1cc1b34d891e0e",
-  "checklist": "sha256:99da6e927d6b8a047faaa3f26edd5adc47ab7f666e0886e6cb5b5f3e6e16de16",
+  "checklist": "sha256:724850d529fb205a1c24e9fe58423463d22ac24083fb1cb94a5a52c857d2569d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

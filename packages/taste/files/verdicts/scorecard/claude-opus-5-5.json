@@ -1,7 +1,7 @@
 {
   "block": "scorecard",
   "definition": "sha256:4ffa999bc346a92d841b79f0489a5fbbb80d858f1b7d397c908e9af9e8e59216",
-  "checklist": "sha256:cf8f4491f9734e3b59464978cca56aacce7ab724071f1ab0b1b6645801cb6b46",
+  "checklist": "sha256:e0e9075c017ef3a15d67075425a19685f4e9fa0ace5ac44fdfb359fbc3ca305d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

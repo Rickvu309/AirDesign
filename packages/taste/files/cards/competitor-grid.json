@@ -23,8 +23,7 @@
       "what was measured": "Page 11, “System Approach to Satisfy Every Customer Requirement”, subtitled “Rieter is the only player with a complete offering that can act as a system supplier”: Rieter's logo in a shaded first row, then 14 competitors named Competitor A (#2) to Competitor N (#15) in order of market rank; nine machine types as columns, grouped under three process stages (Fiber preparation, Spinning preparation, End spinning and winding); a dot where the player offers the machine, an empty cell otherwise. Page [960, 540] pt at 2.0 px/pt. Table x 53.6–1869.0 px; name column 53.6–312.4; own-row band y 367.8–418.8; competitor rows 36.1 px apart (rules at 456.4, 492.5, 528.6); names 24.0 px. Name share 14.3%, row pitch 1.50 em, 9 attributes in 3 groups."
     },
     {
-      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
-      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "title": "A consulting firm's published deck",
       "page": 34,
       "what was measured": "Page 34, “Comparison of Global Models of Containerization”: 17 peer cities as rows in alphabetical order, six container models as columns with a green tick in a circle where the city uses the model, an empty cell otherwise and no key, and a seventh text column, “Notable aspects of containerization”. Page [960, 540] pt at 2.0 px/pt. Table x 87.4–1474.3 px; city column 87.4–277.9; rows 45.3 px apart (rules at 273.6, 319.0, 364.1, 409.4); city names 19.9 px. Name share 13.7%, row pitch 2.28 em, 6 marked attributes plus notes. Peers rather than rivals: the closest public client exhibit found that maps a field of players row by row."
     }
@@ -139,7 +138,7 @@
       "what": "Height of a one-line competitor row against the name's type size",
       "how": "Take the distance between the tops of neighbouring competitor rows (rules, bands or name boxes) and divide it by the competitor name's font size.",
       "min": 1.5,
-      "max": 4.0,
+      "max": 4,
       "unit": "em",
       "basis": "Measured, no published source. Observed 1.50 (Rieter, fifteen players), 2.28 (DSNY, seventeen cities) and 4.0 (Rocket Lab, five companies) in the three references whose rows are competitors. The pitch grows as the field shrinks."
     }

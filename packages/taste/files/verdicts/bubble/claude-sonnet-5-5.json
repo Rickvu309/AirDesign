@@ -1,7 +1,7 @@
 {
   "block": "bubble",
   "definition": "sha256:b10f26bed415a3bbaa0405aac4d76cc8c1260e926f2930096ac32703a8fa3e3c",
-  "checklist": "sha256:54dd3cd14f97d3fa4ff0a97e2b592baa4261fc391e161e16148a0340e7d37bac",
+  "checklist": "sha256:fdf84a2f990dfeb612900feb29a7ad4ee85b8a011692f13ecefbf6edff4bccf2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

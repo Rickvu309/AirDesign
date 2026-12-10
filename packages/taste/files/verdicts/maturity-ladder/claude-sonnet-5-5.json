@@ -1,7 +1,7 @@
 {
   "block": "maturity-ladder",
   "definition": "sha256:7727ab1a8295d94ca692aea0ad57355bfbf6eaeedb555166e0ef015d90f0f028",
-  "checklist": "sha256:e8bd6eb7be3b99ff6c97aefcbfbb669228855881fa30df7fce85e14539bc6bb0",
+  "checklist": "sha256:03ac8d8ec3e573f77cb7f71163c86aee906c7d31f7067c77151a64b421e59e03",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

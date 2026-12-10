@@ -5,26 +5,22 @@
   "job": "A row of stages a product or service passes through, from first input to end user, each with what happens there. Use it to show where value is added, lost or captured along the chain; use a process flow for one team's steps, phases for a programme in time, and a stage gate when decisions sit between the stages.",
   "references": [
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 637,
       "what was measured": "Printed slide 637, \"Investment promotion agencies typically offer a broad range of services in the value chain\": four chevrons (Lead generation, Investment facilitation, Investment execution, Aftercare) with services listed under each, and a support band (Strategy and policy formulation) spanning all four above them. Page [705.6, 529.2] pt at 2.0408 px/pt. Chevrons 331.1 to 377.6 px wide (width ratio 0.877) and 66.1 px tall (aspect 5.0 to 5.7); the row spans x=27.8 to 1412.7; text 22.5 px."
     },
     {
-      "title": "Deloitte for the UK Accelerated Access Review, UK Mapping (2015)",
-      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Printed slide 7, \"Challenges: Pharmaceuticals\": four chevrons (Development, Regulation, National Reimbursement, Local Commissioning and Adoption) with the challenges under each and a cross-cutting bracket above all four. Page [720, 540] pt at 2 px/pt. Chevrons 358.4 to 358.8 px wide (ratio 1.0) and 94.4 px tall (aspect 3.8); row x=45.2 to 1388.8; chevron names 20.0 px."
     },
     {
-      "title": "BCG, Ecosystems in chemicals: A largely untapped potential (EPCA Annual Meeting, 2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 24,
       "what was measured": "Printed slide 23, \"Ecosystem has to cover complex circular material flows\": a header row of four chevrons (Raw material input, Fibers, Processing & manufacturing, Use & end-of-life) over the flow drawn beneath. Page [960, 540] pt at 2 px/pt. Chevrons 185.3 to 641.5 px wide (ratio 0.29, each as wide as its column) and 46.1 px tall (aspect 4.0 to 13.9); names 24.0 px."
     },
     {
-      "title": "McKinsey & Company, Creating value with GenAI in Asset Management (Swiss Fund Day 2024)",
-      "url": "https://www.swissfundday.ch/wp-content/uploads/2024/09/Swiss-Fund-Day-2024-Creating-value-with-GenAI-in-Asset-Management-Henning-Soller-Maximilian-Fiedler.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "Slide 6, \"In Europe, we expect EUR 2.6-4.3 bn or 7-12% cost improvement across the whole asset management value chain\": the chain's four stages (Distribution and Marketing, Investment Management, Risk & Compliance, Investment Operations) as the steps of a waterfall, each carrying its saving (0.6, 0.8-1.4, 0.7-1.2, 0.6-1.0 EUR bn). Page [960, 540] pt at 2 px/pt; the waterfall panel spans x=356.9 to 1159.4."
     }
@@ -34,7 +30,7 @@
       "id": "vc-input-to-end-user",
       "rule": "Do the stages run in the order value is added, from first input to the end user, left to right?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "All four references run left to right from first to last stage; UNIDO's methodological brief (REF-UNIDO-SFVC, 2.1) describes a value chain map as a picture \"from production to consumption\". Observed in 4 of 4 references"
       },
       "basis": "references"
@@ -52,8 +48,8 @@
       "id": "vc-one-row",
       "rule": "Do all stages sit in one row at one height, each pointing into or abutting the next?",
       "source": {
-        "id": "REF-DELOITTE-AAR-UK",
-        "section": "Chevrons of one height in a touching row (Deloitte 94.4 px, McKinsey 66.1 px, BCG 46.1 px); the Swiss Fund waterfall keeps its stages on one baseline. Observed in 4 of 4 references"
+        "id": "REF-AAR-UK",
+        "section": "Chevrons of one height in a touching row (94.4 px, 66.1 px and 46.1 px in three references); the Swiss Fund waterfall keeps its stages on one baseline. Observed in 4 of 4 references"
       },
       "basis": "references"
     },
@@ -61,8 +57,8 @@
       "id": "vc-detail-under-stage",
       "rule": "Does each stage's detail sit directly under its own stage and within its width, so every item belongs to one stage?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
-        "section": "Services under each chevron (McKinsey), challenges under each chevron (Deloitte), the flow under its chevron header (BCG), savings on each stage (Swiss Fund). Observed in 4 of 4 references"
+        "id": "REF-LEBANON-2018",
+        "section": "Services under each chevron in one reference, challenges under each chevron in another, the flow under its chevron header in a third, savings on each stage (Swiss Fund). Observed in 4 of 4 references"
       },
       "basis": "references"
     },
@@ -70,8 +66,8 @@
       "id": "vc-cross-cutting-apart",
       "rule": "If something spans every stage (a support activity or a cross-cutting issue), is it drawn as one band across the chain rather than as a stage in the row?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
-        "section": "A support band above all four chevrons (McKinsey slide 637); a cross-cutting bracket over all four (Deloitte slide 7). Observed in 2 of 4 references"
+        "id": "REF-LEBANON-2018",
+        "section": "A support band above all four chevrons (slide 637 of one reference); a cross-cutting bracket over all four (slide 7 of another). Observed in 2 of 4 references"
       },
       "basis": "measured, no published source"
     },
@@ -136,16 +132,16 @@
       "min": 3.8,
       "max": 13.95,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits: 3.80 (Deloitte) to 13.9 (BCG's widest header chevron). The Swiss Fund waterfall has no chevrons and is left out."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits: 3.80 to 13.9 (the widest header chevron). The Swiss Fund waterfall has no chevrons and is left out."
     },
     {
       "id": "vc-stage-width-ratio",
       "what": "How even the stage widths are",
       "how": "Divide the narrowest stage width by the widest.",
       "min": 0.29,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits: 0.29 (BCG, stages as wide as their columns) to 1.0 (Deloitte)."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits: 0.29 (stages as wide as their columns) to 1.0."
     }
   ]
 }

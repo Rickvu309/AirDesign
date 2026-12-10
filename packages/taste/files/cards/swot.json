@@ -141,8 +141,8 @@
       "id": "swot-cell-balance",
       "what": "Narrowest group cell's width relative to the widest",
       "how": "Take each group's cell box, by its heading band or its column rule, excluding a row-label column. Divide the narrowest width by the widest. Multiply by 100.",
-      "min": 98.0,
-      "max": 100.0,
+      "min": 98,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min-max from 4 measured PDF pages in 4 published documents. Each reference gives the page and sampled geometry. The 98.5 low end is a slide whose left column runs to a margin and whose right column runs to the slide edge. The UNIDO figure sizes its labels to their text and carries no cells, so it is left out."
     },
@@ -150,8 +150,8 @@
       "id": "swot-group-item-balance",
       "what": "Item count in the shortest group relative to the longest",
       "how": "Count the items in each group. Divide the smallest count by the largest. Multiply by 100.",
-      "min": 33.0,
-      "max": 100.0,
+      "min": 33,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min-max from 4 measured PDF pages in 4 published documents. Each reference gives the page and sampled counts. The 33.3 low end is two threats against six opportunities. The measure checks the default sample, which fills every group; a group a person leaves empty draws None identified (see range) and is not held to it. The UNIDO figure carries no items and is left out."
     }

@@ -6,26 +6,22 @@
   "job": "A scatter whose point size shows a third measure. Use it when each item has three measures and the third one matters to the message.",
   "references": [
     {
-      "title": "McKinsey Global Institute, A blueprint for addressing the global affordable housing challenge, 2015",
-      "url": "https://www.fiic.la/Documentos/Congreso%20CAMACOL%202015/MGI%20AH%20Camacol_Jan%20Mischke.pdf",
+      "title": "A consulting firm's published deck",
       "page": 4,
       "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt, a 1440 px wide canvas). “The affordability gap in 2400 cities”: gap as % of GDP against population, bubble size the gap in $ billion. Plot frame 1311 × 446 px (aspect 2.94). About 430 drawn bubbles from 3.7 to 109.0 px; the largest is 24.4% of the plot height. White outlines; four income groups by colour in a key; a size key with one grey bubble; 15 cities named."
     },
     {
-      "title": "McKinsey Global Institute for UNCTAD, Investment and industrial policy: a perspective on the future, 2018",
-      "url": "https://unctad.org/system/files/non-official-document/tdb65pt2_item5_presentation_LKrstic_en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 12,
-      "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt). “The MGI Connectedness Index”: connectedness score against per capita GDP, bubble size the value of flows. Plot frame 1330 × 705 px (aspect 1.89). 67 bubbles from 4.7 to 176.3 px; the largest is 25.0% of the plot height. Two groups by colour; a size key in words with an empty circle; names beside small bubbles and centred inside the largest."
+      "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt). “The Connectedness Index”: connectedness score against per capita GDP, bubble size the value of flows. Plot frame 1330 × 705 px (aspect 1.89). 67 bubbles from 4.7 to 176.3 px; the largest is 25.0% of the plot height. Two groups by colour; a size key in words with an empty circle; names beside small bubbles and centred inside the largest."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations, 2016",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 358,
       "what was measured": "Fitted at 2 px/pt (page [780, 540] pt). “Health at intake vs. LRR for open admission shelters”, bubble size annual dog intake. Axes 1052 × 477 px (aspect 2.21). 11 bubbles from 16.5 to 115.5 px; the largest is 24.2% of the plot height. Translucent fills; a size key (“5,000 annual dog intake”); a dashed trend line; every shelter named beside its bubble. The page is marked working materials in a public council deck."
     },
     {
-      "title": "Accenture for nbn co, The nbn effect: how the nbn network adds value to our lives, 2021",
-      "url": "https://www.nbnco.com.au/content/dam/nbn/documents/media-centre/media-statements/2021/accenture-consumer-value-report-2021.pdf.coredownload.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Fitted at 2 px/pt (page [960, 540] pt). Share of users who enjoy an activity against weekly hours, bubble size users who rank it in their top five. Plot 1568 × 554 px (aspect 2.83). 23 bubbles from 11.3 to 65.8 px; the largest is 11.9% of the plot height. Three groups by colour in a key; a size key (“1 million”); every activity named; two named quadrants."
     }
@@ -44,7 +40,7 @@
       "id": "bubble-third-measure-matters",
       "rule": "Does the third measure carry part of the message (the title or a label refers to size)? If size adds nothing, use the scatter block.",
       "source": {
-        "id": "FT-VV-EN",
+        "id": "CHART-CHOOSER-EN",
         "section": "Correlation / Bubble: “like a scatterplot, but adds additional detail by sizing the circles according to a third variable”"
       },
       "basis": "standard"
@@ -53,7 +49,7 @@
       "id": "bubble-size-key",
       "rule": "Does a key say what bubble size measures, with its unit and a reference bubble or value?",
       "source": {
-        "id": "REF-ACCENTURE-NBN-2021",
+        "id": "REF-NBN-2021",
         "section": "PDF p. 9, size key “1 million”. Observed in 4 of 4 references"
       },
       "basis": "references"
@@ -63,7 +59,7 @@
       "rule": "Where bubbles overlap, can the edge of each one still be seen (a white outline or a translucent fill), with smaller bubbles in front of larger ones?",
       "when": "overlapping bubbles",
       "source": {
-        "id": "REF-MCK-UNCTAD-2018",
+        "id": "REF-UNCTAD-2018",
         "section": "PDF p. 12, white outlines on overlapping bubbles. Observed in 4 of 4 references (outline or translucent fill)"
       },
       "basis": "references"
@@ -100,7 +96,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum box of 1000 × 560 px. The narrowest reference plot is 1052 × 477 px (BCG) with 11 named bubbles; the largest bubble takes up to a quarter of the plot height and its 20 px name must sit beside it. Below it, refuse and name the minimum; a smaller box takes the scatter block and moves the third measure into the labels."
+      "expected": "Declare a minimum box of 1000 × 560 px. The narrowest reference plot is 1052 × 477 px (a client report) with 11 named bubbles; the largest bubble takes up to a quarter of the plot height and its 20 px name must sit beside it. Below it, refuse and name the minimum; a smaller box takes the scatter block and moves the third measure into the labels."
     },
     {
       "case": "Two items",
@@ -108,7 +104,7 @@
     },
     {
       "case": "Hundreds of items",
-      "expected": "Keep area true and let the smallest bubbles shrink to about 4 px, as McKinsey does across 2,400 cities; outline every bubble; name only the items the message is about."
+      "expected": "Keep area true and let the smallest bubbles shrink to about 4 px, as a city study does across 2,400 cities; outline every bubble; name only the items the message is about."
     },
     {
       "case": "Long names",
@@ -133,16 +129,16 @@
       "what": "Diameter of the largest bubble as a share of the plot height",
       "how": "Take the widest bubble layer that is not in the key. Divide its width by the height of the plot frame. Multiply by 100.",
       "min": 11.9,
-      "max": 25.0,
+      "max": 25,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three of four sit at 24 to 25%; Accenture's survey plot is sparser."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three of four sit at 24 to 25%; the survey plot is sparser."
     },
     {
       "id": "bubble-plot-aspect",
       "what": "Width of the plot area relative to its height",
       "how": "Divide the width of the plot frame by its height.",
       "min": 1.8,
-      "max": 3.0,
+      "max": 3,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up."
     }

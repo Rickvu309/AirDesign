@@ -2,7 +2,7 @@
   "block": "kpi",
   "variant": "default",
   "definition": "sha256:c3146985c356d8043844d2ccfb234475d904cbe981f55877b6c175cc11550f7d",
-  "checklist": "sha256:e4234ee42fc712965f9342ff94e1fee0961637eef75a17c3d178a3ed546660c8",
+  "checklist": "sha256:7312b101cb2682b28fbca93bfde70710558451e704f2dbf5661790923d03da59",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

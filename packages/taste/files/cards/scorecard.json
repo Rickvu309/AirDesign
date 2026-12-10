@@ -5,32 +5,27 @@
   "job": "Rate many items on one or a few shared criteria, one item per row, with a mark in each rating column so the reader sees the whole field at a glance. Harvey balls, status lights and colour-coded value cells are the marks.",
   "references": [
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report (long version)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 46,
       "what was measured": "Printed slide 45, \"Scorecard example: Stockholm\": 30 measures in 8 named groups, each row a measure name with one colour-coded value cell at its right. Source page [842.0, 595.0] pt, rotated 90, fitted at 1.8151 px/pt to 1528.3 x 1080 px. Row label band [228.4, 210.0, 669.0, 247.4] and its rating cell [676.1, 210.0, 765.0, 247.4]; group band [120.8, 210.0, 228.9, 417.2]; row label type 18.2 px. Measured mark-size 2.055 em and row-height 2.055 em."
     },
     {
-      "title": "BCG for the United States Postal Service, Projecting U.S. Mail Volumes to 2020 (detailed presentation)",
-      "url": "https://about.usps.com/future-postal-service/bcg-detailedpresentation.pdf",
+      "title": "A consulting firm's published deck",
       "page": 36,
       "what was measured": "Printed slide 35, seven statement improvements rated with Harvey balls in a single Score column, ordered best score first, with the ball scale defined in footnote 1. Source page [792.0, 612.0] pt, rotated 90, fitted at 1.7647 px/pt to 1397.6 x 1080 px. Balls [894.5, 384.7, 921.8, 412.1] and six more on the same centre, each 27.3 px; one-line row band [439.0, 545.3, 957.8, 587.2]; Score heading [870.1, 339.9, 938.7, 367.4]; row label type 21.2 px. Measured mark-size 1.288 em and row-height 1.977 em."
     },
     {
-      "title": "BCG for the United States Postal Service, Projecting U.S. Mail Volumes to 2020 (detailed presentation)",
-      "url": "https://about.usps.com/future-postal-service/bcg-detailedpresentation.pdf",
+      "title": "A consulting firm's published deck",
       "page": 38,
       "what was measured": "Printed slide 37, nine advertising improvements rated with Harvey balls in one Score column, ordered best score first, scale defined in footnote 1. Same page geometry as printed slide 35. Balls on centre x 894.5-921.8, each 27.3 px, at y 393.6, 457.3, 508.4, 545.7, 584.2, 621.4, 674.2, 723.9, 772.7; tightest one-line row band [439.0, 541.4, 957.8, 579.3]; row label type 21.2 px. Measured mark-size 1.288 em and row-height 1.788 em."
     },
     {
-      "title": "McKinsey & Company for the Iceland Ministry of Welfare, Unlocking the full potential of Landspitali (2016)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/skyrslur2016/Unlocking-the-full-potential-of-Landspitalib.pdf",
+      "title": "A consulting firm's published deck",
       "page": 40,
       "what was measured": "Exhibit 11, eleven quality targets in three named groups (Safe hospital, Good place to work, Efficient processes), each row a target name, a six-bar chart (2011 to 2015 and the 2015 goal) and one red or green status dot, with a key reading Goal met / Goal not met above the first row. A4 report page [595.3, 841.9] pt fitted at 1.2828 px/pt to 763.7 x 1080 px. Status dots [367.3, 297.0, 380.6, 310.2] and five more below, each 13.2-13.3 px; key dots 9.5 px at y 263.0; row label box [154.6, 283.3, 218.7, 317.4]; row label type 6.5 px. Measured mark-size 2.035 em. Row height not measured: the rows hold charts, not one line of text."
     },
     {
-      "title": "BCG for WMATA, Bus Transformation Project update (board materials)",
-      "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-bus-transformation-project-update.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "Printed slide 7, Survey Findings: Progress to Date. Three recommendations as rows, four jurisdictions as rating columns, a tick image in a cell where the jurisdiction has acted, and the four jurisdictions named in coloured column-heading tags above the first row; no key says what a tick means. Source page [792.0, 612.0] pt, rotated 90, fitted at 1.7647 px/pt to 1397.6 x 1080 px. Tick images 41.1 x 41.2 px; heading tags [1081.1, 205.4, 1145.4, 241.4], [1145.4, ...], [1213.5, ...], [1272.7, 205.4, 1341.1, 241.4], each 36.0 px high; row text from x 528.5, type 20.4 px. Measured mark-size 2.016 em. Row height not measured: the rows run to five lines."
     }
@@ -95,7 +90,7 @@
       "id": "scorecard-marks-on-one-centre",
       "rule": "Within a rating column, do all marks share one centre line and one size, so the column can be scanned down?",
       "source": {
-        "id": "REF-BCG-USPS-MAIL-2010",
+        "id": "REF-USPS-MAIL-2010",
         "section": "Printed slide 35, seven balls on centre x 894.5-921.8, each 27.3 px. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -105,7 +100,7 @@
       "rule": "When the block carries more than about ten items, are they split into named groups with a band or heading at the left?",
       "when": "more than ten items",
       "source": {
-        "id": "REF-BCG-ICELAND-HCS-2011",
+        "id": "REF-ICELAND-HCS-2011",
         "section": "Printed slide 45, 30 measures in 8 named group bands. Measured in the 2 references that carry more than ten items (30 and 11); the other three carry 3 to 9 and are ungrouped."
       },
       "basis": "measured, no published source"

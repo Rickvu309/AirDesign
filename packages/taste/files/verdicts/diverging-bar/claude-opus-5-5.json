@@ -1,7 +1,7 @@
 {
   "block": "diverging-bar",
   "definition": "sha256:c0368ce6902629be38613a79e6d43c1cf36ef7fd4c22a00c722ced10d954de40",
-  "checklist": "sha256:4454847f7f342b0fc985ee476f818204e22d6d31ad607c5fa8c4d8948bdda826",
+  "checklist": "sha256:79e05218e091cd50a730cb183214a2d0b5ed2272c3755ebe4cb98114aad28de3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

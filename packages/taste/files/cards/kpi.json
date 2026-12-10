@@ -5,32 +5,27 @@
   "job": "One or a few big numbers, each with a label and a change. Use it when the headline figures are the message.",
   "references": [
     {
-      "title": "Accenture, Investor and Analyst Conference 2022, CFO slides",
-      "url": "https://investor.accenture.com/~/media/Files/A/Accenture-IR-V3/events-and-presentations/accenture-investor-and-analyst-conference-cfo-slides.pdf",
+      "title": "A consulting firm's published deck",
       "page": 15,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Three figures in one row: “315k”, “180k”, “$3B”. Text layer: numbers 96.0 px, labels 28.1 px. First tile: number box [393.5, 445.4, 604.8, 574.8], label box top 578.2. Number-to-label ratio 3.42, label gap 0.12 label sizes. Tile pitch 402–444 px."
     },
     {
-      "title": "McKinsey, World Materials Forum 2024 opening presentation",
-      "url": "https://worldmaterialsforum.com/files/Presentations2024/WMF2024-Opening-Bekaert.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Three figures stacked in the right-hand panel: “400x”, “18%”, “1.5% p.a.”. Numbers 80.0 px, labels 32.0 px. Number bottom 351.6, label top 373.3 (and 592.1 to 613.8). Ratio 2.50, gap 0.68 label sizes."
     },
     {
-      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "title": "A consulting firm's published deck",
       "page": 4,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Two figures stacked in the right-hand panel: “~70%”, “>4x”. Numbers 88.1 px, labels 36.0 px. Number bottom 341.2, label top 352.1 (and 617.7 to 628.7). Ratio 2.45, gap 0.30 label sizes."
     },
     {
-      "title": "McKinsey, AI for Luxury Real Estate, Luxury Market Summit 2026",
-      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Two figures stacked in the right-hand panel: “35%”, “~65%”. Numbers 88.1 px, labels 31.9 px. Number bottom 522.7, label top 550.5 (and 784.0 to 811.7). Ratio 2.76, gap 0.87 label sizes."
     },
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 42,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Left group of four figures in a two-by-two grid under industry headers: “~88%”, “21 days”, “~30%”, “1.5X”. Numbers 72.0 px, labels 24.0 px, headers 40.0 px. Number bottom 517.9, label top 529.7. Ratio 3.00, gap 0.49 label sizes. The right-hand panel of three figures was not measured."
     }
@@ -98,7 +93,7 @@
       "variants": ["row"],
       "rule": "Does each group in the block show at most four figures?",
       "source": {
-        "id": "REF-BCG-ALTAGAMMA-2023",
+        "id": "REF-ALTAGAMMA-2023",
         "section": "PDF p. 42, four figures in the left group. Observed two to four figures per group in 5 of 5 references."
       },
       "basis": "measured, no published source"
@@ -135,10 +130,10 @@
       "id": "kpi-number-size",
       "what": "Big number font size",
       "how": "Read the number text layer’s font size at 1920 × 1080.",
-      "min": 72.0,
-      "max": 96.0,
+      "min": 72,
+      "max": 96,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five exhibits from four decks (Accenture, three McKinsey talks, BCG). All are figures in a panel or row, not full-slide single numbers."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Five exhibits from four decks (one investor deck, three conference talks, one client report). All are figures in a panel or row, not full-slide single numbers."
     },
     {
       "id": "kpi-number-label-ratio",

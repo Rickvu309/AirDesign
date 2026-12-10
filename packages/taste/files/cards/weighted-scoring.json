@@ -5,14 +5,12 @@
   "job": "Score a shortlist of options on criteria that carry stated weights, and add each option's weighted scores into one total, so the reader sees how the choice was reached and which criteria decided it.",
   "references": [
     {
-      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
-      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Exhibit 10, Calculated Options Evaluation Scored. Ten criteria as rows with a Weight column summing to 100, four options as column groups each with a 1 to 5 Score and its weighted Total, and a totals row (341, 376, 249, 394); Exhibit 11 below ranks the options by total. Option 1 is the Status Quo; Life-Cycle Cost is weighted 15 as one of the criteria. Portrait page [612.0, 792.0] pt fitted at 1.3636 px/pt to 834.5 x 1080 px; the exhibit is a raster image at [100.2, 195.5, 738.4, 501.7] px, measured from its ink: table x 101.1 to 738.7, criteria column to 249.0 (23.2%), Weight column to 292.9 (6.9%); total and score digits share one height (total size 1.0 of the scores)."
     },
     {
-      "title": "Deloitte for the City of Red Deer, utility governance review council presentation (July 2024)",
-      "url": "https://reddeer.ca/media/reddeerca/whatx27s-happening/July-22-2024-Council-presentation.pdf",
+      "title": "A consulting firm's published deck",
       "page": 32,
       "what was measured": "\"Weighted Evaluation according to Council Principles for EU\". Four business models as rows, five criteria as columns rated with Harvey balls, and a Final Weighted Score column (5, 7.5, 6, 6.75). Weights appear only as column shading (dark green, light green, none), with no numbers; the ball key sits on slide 30, and no option is marked as chosen. Page [960.0, 540.0] pt fitted at 2.0 px/pt to 1920 x 1080 px. Table x 161 to 1712, y 271 to 796; option column to 398 (15.2% of the width); criterion columns 221 to 243 px; score column 1539 to 1712 (11.2%); rows 99 px apart; scores 36.0 px bold against 21.0 px row and header text (1.71)."
     },
@@ -29,8 +27,7 @@
       "what was measured": "Three strategic sub-areas as rows, twelve criteria under three coloured theme bands (Economic, Social, Environmental), each criterion followed by its \"Weighting (10)\" or \"Weighting (5)\" column, and a Total/Rank column (potential maximum score 90) reading \"68 (Rank 2)\", \"70 (Rank 1)\", \"64 (Rank 3)\". Landscape page [841.9, 595.3] pt fitted at 1.8142 px/pt to 1527.4 x 1080 px. Table x about 120 to 1462; row text 20.0 px and totals 20.0 px (1.0); headers set vertically at 18.1 px."
     },
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report (long version)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 83,
       "what was measured": "Printed slide 82, \"Variances in productivity of the HCCs in the Capital Region\". Fifteen clinics scored on three measures (visits, phone calls, house calls) as bar columns, an arrow labelled \"Applying weighting\", and a Total weighted effort column ranked high to low with the -37% spread marked; a Weights key (Visit 1, Phone call 0.3, House call 2) and footnote 1 state the weights. It ranks clinics rather than choosing an option, and is kept as the one reference that draws weighted totals as bars. Page [842.0, 595.0] pt, rotated 90, fitted at 1.8151 px/pt to 1528.3 x 1080 px. Bars 17.7 px on a 27.2 px pitch; values and totals both 18.2 px (1.0); Weights key at [113.8, 825.4]."
     }
@@ -68,7 +65,7 @@
       "rule": "Are the options ordered by weighted total, best first, or is each option's rank printed beside its total?",
       "source": {
         "id": "AF-T",
-        "section": "Layout / Ranking categories: \"If appropriate, consider ordering your categories according to the statistics in one of the columns.\" Observed in 3 of 5 references (Orange's ranking exhibit, St Albans' printed ranks, BCG Iceland's ranked totals)."
+        "section": "Layout / Ranking categories: \"If appropriate, consider ordering your categories according to the statistics in one of the columns.\" Observed in 3 of 5 references (Orange's ranking exhibit, St Albans' printed ranks, Iceland's ranked totals)."
       },
       "basis": "standard"
     },
@@ -149,10 +146,10 @@
       "id": "ws-total-size",
       "what": "Size of the weighted totals against the scores they sum",
       "how": "Take the font size of the total figures. Divide by the font size of the criterion score figures in the same rows, or of the row labels where the scores are drawn as marks.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.72,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in 5 references: 1.0 in four (Orange from its raster ink, Omni-Means and St Albans in bold or plain at the body size, BCG Iceland) and 1.71 in Deloitte Red Deer, whose totals are the only figures in a row of Harvey balls; max rounded up. Experts set totals apart by position and weight more than by size."
+      "basis": "Measured, no published source. Observed min-max in 5 references: 1.0 in four (Orange from its raster ink, Omni-Means and St Albans in bold or plain at the body size, Iceland) and 1.71 in Red Deer, whose totals are the only figures in a row of Harvey balls; max rounded up. Experts set totals apart by position and weight more than by size."
     }
   ]
 }

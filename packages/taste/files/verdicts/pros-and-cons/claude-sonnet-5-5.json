@@ -1,7 +1,7 @@
 {
   "block": "pros-and-cons",
   "definition": "sha256:2cb355d51bbaad4833f829ff5ff1feb7b0ec466e29a8d65d04905c3c83b4d55f",
-  "checklist": "sha256:1bb6744cac845ccc7a2d34ffbce32e8b17efd6649591e9e524534fa0f2671f99",
+  "checklist": "sha256:3307cf94ad5b39e05947ad58bc02cf16df5ba6d04d281c77f3e28d56c75031c1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

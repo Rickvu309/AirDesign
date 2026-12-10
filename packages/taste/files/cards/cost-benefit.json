@@ -6,20 +6,17 @@
   "job": "Set what an investment costs against what it returns, in one unit and on one basis, and show the net result, so the reader sees whether the investment pays and when.",
   "references": [
     {
-      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 24,
       "what was measured": "Printed page 24, \"... with savings ramping up over time and reaching target over the next ~3 years\". Four fiscal years on one $M axis: savings bars above zero, investment bars below, each labelled as a range (\"$25-35M\", \"-$25-30M\"), a Net savings row under the axis ($0-5M to $70M), a HIGH-LEVEL ESTIMATE tag and a note giving the $60M total investment and both ramp scenarios; one savings line excluded is named in the note. Page [792.0, 612.0] pt fitted at 1.7647 px/pt to 1397.6 x 1080 px. Bars 162.6 px wide on a 243.9 px pitch (0.667); every value, the net row included, at 26.6 px (net size 1.0); 2 money lines."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations, 2012",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 49,
       "what was measured": "Printed slide 48, \"Transformation includes investments to enhance IT systems and build key capabilities\". Functions as rows; personnel cost, IT one-time cost, ongoing support cost, estimated annual benefit and training as money columns under three spanners; a bold Total row (~$23-27M one-time against ~$19-25M annual benefit); entries such as \"Limited\" and \"Enabler\" where a benefit is not valued; an \"Under refinement\" tag and a note that all figures are high-level estimates. Page [756.1, 540.0] pt fitted at 2.0 px/pt to 1512.2 x 1080 px. Body and Total row both 18.0 px (total size 1.0, set apart by bold and its row); 5 money lines; no net figure is printed."
     },
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 133,
       "what was measured": "Printed slide 132, \"Illustration of self-financing investments\". Five years on a Mil. DKK axis: gross savings as solid green bars with the share re-invested drawn as a dotted outline on top, labelled \"~10\" to \"100-120\" and \">10\" to \">100-120\", a bracket \"Total actual gross savings\", a callout that net savings are not affected and a \"Small scale scenario\" tag. Page [780.0, 540.0] pt fitted at 2.0 px/pt to 1560 x 1080 px. Bars 71.9 px wide on a 113.8 px pitch (0.632); values and totals 19.9 px (1.0); 2 money lines."
     }
@@ -39,7 +36,7 @@
       "rule": "Is the net result, benefits minus costs, printed as one figure and set apart from the parts by weight, a rule or its own row?",
       "source": {
         "id": "OMB-A94",
-        "section": "5.a Net Present Value and Related Outcome Measures: \"Net present value is computed by assigning monetary values to benefits and costs, discounting future benefits and costs using an appropriate discount rate, and subtracting the sum total of discounted costs from the sum total of discounted benefits.\" Observed in 1 of 3 references as a net figure (Bain's Net savings row); BCG NYCHA prints totals only, BCG Defence a callout."
+        "section": "5.a Net Present Value and Related Outcome Measures: \"Net present value is computed by assigning monetary values to benefits and costs, discounting future benefits and costs using an appropriate discount rate, and subtracting the sum total of discounted costs from the sum total of discounted benefits.\" Observed in 1 of 3 references as a net figure (UC Berkeley's Net savings row); NYCHA prints totals only, Defence a callout."
       },
       "basis": "standard"
     },
@@ -57,7 +54,7 @@
       "rule": "Can costs be told from benefits without colour: by direction from a zero line, a minus sign or a heading?",
       "source": {
         "id": "WCAG-COLOR",
-        "section": "Success Criterion 1.4.1 Use of Color: colour is not the only visual means of conveying information. Observed in 3 of 3 references (Bain draws investments below zero with minus signs, BCG NYCHA and BCG Defence separate them by heading and fill pattern)."
+        "section": "Success Criterion 1.4.1 Use of Color: colour is not the only visual means of conveying information. Observed in 3 of 3 references (UC Berkeley draws investments below zero with minus signs, NYCHA and Defence separate them by heading and fill pattern)."
       },
       "basis": "standard"
     },
@@ -93,7 +90,7 @@
       "rule": "Are benefits or costs that were not put in money named on the block, rather than silently left out or drawn as zero?",
       "source": {
         "id": "OMB-A94",
-        "section": "5.a(1): \"A comprehensive enumeration of the different types of benefits and costs, monetized or not, can be helpful in identifying the full range of program effects.\" Observed in 2 of 3 references (BCG NYCHA \"Limited\", \"Enabler\"; Bain's note on Space Management savings)."
+        "section": "5.a(1): \"A comprehensive enumeration of the different types of benefits and costs, monetized or not, can be helpful in identifying the full range of program effects.\" Observed in 2 of 3 references (NYCHA \"Limited\", \"Enabler\"; UC Berkeley's note on Space Management savings)."
       },
       "basis": "standard"
     }
@@ -109,11 +106,11 @@
     },
     {
       "case": "The most lines",
-      "expected": "The references carry two to five money lines (BCG NYCHA five). Above five, sum the small ones into 'Other costs' or 'Other benefits' and keep the detail in a backup table on the same basis."
+      "expected": "The references carry two to five money lines (NYCHA five). Above five, sum the small ones into 'Other costs' or 'Other benefits' and keep the detail in a backup table on the same basis."
     },
     {
       "case": "Costs and benefits that fall in different years",
-      "expected": "Either show them year by year with the net per year, as the Bain reference does, or discount each side to one present value and state the rate and period; never add undiscounted future amounts to a present value."
+      "expected": "Either show them year by year with the net per year, as the UC Berkeley reference does, or discount each side to one present value and state the rate and period; never add undiscounted future amounts to a present value."
     },
     {
       "case": "A benefit that cannot be valued",
@@ -137,8 +134,8 @@
       "id": "cb-net-size",
       "what": "Size of the net or total figure against the figures it sums",
       "how": "Take the font size of the net figure, or of the total where no net is printed. Divide by the font size of the cost and benefit figures.",
-      "min": 1.0,
-      "max": 1.0,
+      "min": 1,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. 1.0 in 3 of 3 references: each sets the net or total apart by bold, a rule or its own row, never by a larger size. A big-number net is not seen in the references."
     },
@@ -149,7 +146,7 @@
       "min": 2,
       "max": 5,
       "unit": "count",
-      "basis": "Measured, no published source. Observed in 3 references: 2 (Bain, BCG Defence) and 5 (BCG NYCHA)."
+      "basis": "Measured, no published source. Observed in 3 references: 2 (UC Berkeley, Defence) and 5 (NYCHA)."
     },
     {
       "id": "cb-bar-fill",
@@ -158,7 +155,7 @@
       "min": 0.63,
       "max": 0.67,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed in the 2 references that draw bars: 0.632 (BCG Defence), 0.667 (Bain); min rounded down, max rounded up. Thin evidence."
+      "basis": "Measured, no published source. Observed in the 2 references that draw bars: 0.632 (Defence), 0.667 (UC Berkeley); min rounded down, max rounded up. Thin evidence."
     }
   ]
 }

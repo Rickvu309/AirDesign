@@ -5,32 +5,27 @@
   "job": "Show one picture as evidence, with the line that says what it shows. Use it when a photo or image is the proof, not decoration.",
   "references": [
     {
-      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
-      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "title": "A consulting firm's published deck",
       "page": 25,
       "what was measured": "Street-works photo of the pipes under Manhattan as evidence for 'no room underground'. Page 960x540 pt, k=2 (1920x1080). Photo box [998,478,1387,971] 389x492 px; italic Arial 24 px caption 'The Network of pipes under Manhattan's streets', two lines, box [1473,899,1775,960] 302 px wide, placed to the RIGHT of the photo and bottom-aligned with it. Measured pwc-picture-height-share=45.6, pwc-caption-size=24.0, pwc-caption-gap=3.58 (86 px), pwc-caption-width-share=77.6."
     },
     {
-      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
-      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "title": "A consulting firm's published deck",
       "page": 91,
       "what was measured": "Paris case study: photo of an overflowing bin in the right column. Page 960x540 pt, k=2. Photo [1537,209,1859,424] 322x214 px; Arial 22.1 px caption 'Overflowing individual bin', one line, box [1539,435,1789,465] 249 px wide, BELOW the photo, left edge aligned to the photo (2 px). Measured pwc-picture-height-share=19.8, pwc-caption-size=22.1, pwc-caption-gap=0.50 (11 px), pwc-caption-width-share=77.3."
     },
     {
-      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
-      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "title": "A consulting firm's published deck",
       "page": 89,
       "what was measured": "Amsterdam case study: screenshot of the city's public container map, top of the right column. Page 960x540 pt, k=2. Picture [1465,156,1860,366] 394x210 px; Arial 22.1 px caption 'Amsterdam publicly available map of all waste container sites', two lines, box [1465,375,1857,432] 392 px wide, BELOW, left edges flush. Measured pwc-picture-height-share=19.4, pwc-caption-size=22.1, pwc-caption-gap=0.41 (9 px), pwc-caption-width-share=99.5."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Photo of a crate of paper bite reports (with an inset photo of one form) as evidence that every bite is recorded. Page 780x540 pt (13:9), k=2, canvas 1560x1080. Picture union [54,368,518,861] 464x492 px (main photo 369x492 plus overlapping inset 251x157). Caption 'DAS completes a \"bite report\" for every reported dog bite per CDC guidelines' is a raster header [52,206,603,352] ABOVE the photo: three centred bold lines with a green rule; glyph rows 30 px tall at 39 px pitch, so about 32 px Arial Bold (estimated from the raster). Gap rule-to-photo 16 px. Measured pwc-picture-height-share=45.6, pwc-caption-size=32 (raster estimate), pwc-caption-gap=0.50, pwc-caption-width-share=118.5 (550/464)."
     },
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series (2020)",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 26,
       "what was measured": "Truck photo in a right-hand card beside a bar chart; a teal band at the card's foot carries the caption 'F-Series among top three selling vehicles globally'. Page 960x540 pt, k=2. Photo image [1253,47,1868,1036] 614x988 px, teal band drawn over its foot [1253,773,1868,1036], so the visible photo is 614x726. Caption 43.9 px white, three lines, box [1322,823,1741,975] 418 px wide, inset 69 px from the card's left edge. Measured pwc-picture-height-share=67.2 (visible photo; whole card 91.5), pwc-caption-size=43.9, pwc-caption-gap=1.14 (50 px from photo foot to caption top), pwc-caption-width-share=68.1."
     }
@@ -85,7 +80,7 @@
       "id": "picture-caption-short",
       "rule": "Is the caption three lines or fewer?",
       "source": {
-        "id": "REF-MCK-DSNY-TRASH-2023",
+        "id": "REF-DSNY-TRASH-2023",
         "section": "PDF pp. 25, 89, 91 captions run one to two lines. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -103,7 +98,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 320 × 270 px: a picture 214 px tall and one caption line at 22 px, the smallest pair measured (McKinsey for DSNY, p. 91, 322 × 214 px photo). A smaller box is refused with the minimum named; use the picture as a tile in a picture grid or drop it."
+      "expected": "Declared minimum 320 × 270 px: a picture 214 px tall and one caption line at 22 px, the smallest pair measured (DSNY, p. 91, 322 × 214 px photo). A smaller box is refused with the minimum named; use the picture as a tile in a picture grid or drop it."
     },
     {
       "case": "A two-word caption and a three-line caption",
@@ -161,7 +156,7 @@
       "min": 68.1,
       "max": 99.5,
       "unit": "%",
-      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. BCG Dallas p. 13 is left out: its caption runs wider than the picture (118.5%), the one reference that breaks the shared pattern."
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Dallas p. 13 is left out: its caption runs wider than the picture (118.5%), the one reference that breaks the shared pattern."
     }
   ]
 }

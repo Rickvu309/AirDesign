@@ -5,20 +5,17 @@
   "job": "A process laid across lanes, one lane per owner, with each step in the lane of whoever does it and arrows that cross lanes at hand-offs. Use it when who does each step matters as much as the order; use a process flow when one owner does every step, and a flowchart when the branches matter more than the owners.",
   "references": [
     {
-      "title": "KPMG for the Township of South Glengarry, Service Delivery and Process Review: Final Report (2022)",
-      "url": "https://www.southglengarry.com/media/4lqdhje5/service-delivery-and-process-review-final-report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 96,
       "what was measured": "Appendix process map \"Financial Management - Property Ownership Change\" (picture of the map on the slide). Page [720, 540] pt, fitted at 2 px/pt (1440 x 1080). Three horizontal lanes (Client 115 px, Finance 175 px, Building 523 px tall) spanning x=17 to 1422 (1405 px); lane names set vertically in a 60 px band at the left (4.3% of the lane width) behind a single rule; Start and End pills, step boxes about 85 x 65 px, one diamond decision with Yes and No exits, an off-page connector, orange marks for systems; step text about 10 px (a read document)."
     },
     {
-      "title": "KPMG for the Township of South Glengarry, Service Delivery and Process Review: Final Report (2022)",
-      "url": "https://www.southglengarry.com/media/4lqdhje5/service-delivery-and-process-review-final-report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 100,
       "what was measured": "Appendix process map \"Planning Services - Minor Variance Applications\". Same template at 2 px/pt: two lanes (Applicant, Planning) with the names in the left band, the flow running left to right and down, decisions with labelled exits, and boxed challenge notes beside the steps they concern."
     },
     {
-      "title": "BCG for the William and Flora Hewlett Foundation, The Open Educational Resources Ecosystem (2013)",
-      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "title": "A consulting firm's published deck",
       "page": 5,
       "what was measured": "Printed slide 4, \"Given ultimate goal, in-classroom adoption is the key metric\": three lanes named Supply, Demand and Policy in filled label boxes at the left (154.9 px wide at x=79.6), with numbered chevron steps 84.0 px tall in each lane and a hand-off from supply to demand. Page [756, 540] pt at 2 px/pt. Lanes 212.5, 267.1 and 154.2 px tall; content runs to x=1497 (lane width 1417.4 px, label share 10.9%); lane names 31.9 px horizontal, step names 28.1 px, the focus step (Adoption) 36.0 px with a heavier outline."
     }
@@ -46,8 +43,8 @@
       "id": "swim-step-in-one-lane",
       "rule": "Does every step sit wholly inside one lane, with no step drawn across a lane border?",
       "source": {
-        "id": "REF-KPMG-SOUTH-GLENGARRY-2022",
-        "section": "Every step box sits inside one lane on both KPMG maps and in BCG's three lanes; BPMN 10.8 has Lanes \"categorize Activities\", one category each. Observed in 3 of 3 references"
+        "id": "REF-SOUTH-GLENGARRY-2022",
+        "section": "Every step box sits inside one lane on both process maps and in the three-lane flow; BPMN 10.8 has Lanes \"categorize Activities\", one category each. Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -55,8 +52,8 @@
       "id": "swim-names-in-a-band",
       "rule": "Are the lane names set in one band at the start of the lanes (left for horizontal lanes, top for vertical ones), apart from the steps?",
       "source": {
-        "id": "REF-BCG-OER-2013",
-        "section": "Lane names in a 154.9 px band at the left (BCG) and a 60 px band at the left (KPMG). BPMN 10.8 shows the name \"as a banner on the left side ... however, this is not a requirement\". Observed in 3 of 3 references"
+        "id": "REF-OER-2013",
+        "section": "Lane names in a 154.9 px band at the left (three-lane flow) and a 60 px band at the left (process maps). BPMN 10.8 shows the name \"as a banner on the left side ... however, this is not a requirement\". Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -74,7 +71,7 @@
       "rule": "Does the flow have one visible start, and does every path reach a visible end?",
       "source": {
         "id": "FIPS24",
-        "section": "Terminal symbol: the beginning and end of a flowchart; both KPMG maps begin with Start and end with End"
+        "section": "Terminal symbol: the beginning and end of a flowchart; both process maps begin with Start and end with End"
       },
       "basis": "standard"
     },
@@ -84,7 +81,7 @@
       "when": "decision steps",
       "source": {
         "id": "FIPS24",
-        "section": "Decision symbol: exits labelled with the conditions; KPMG labels Yes and No"
+        "section": "Decision symbol: exits labelled with the conditions; the process maps label Yes and No"
       },
       "basis": "standard"
     },
@@ -94,7 +91,7 @@
       "when": "marked steps",
       "source": {
         "id": "C4C",
-        "section": "Elements and General / meaning of shapes and colours; KPMG ties each orange mark to a boxed challenge note"
+        "section": "Elements and General / meaning of shapes and colours; the process maps tie each orange mark to a boxed challenge note"
       },
       "basis": "standard"
     }
@@ -141,7 +138,7 @@
       "min": 4.2,
       "max": 14.5,
       "unit": "%",
-      "basis": "Measured, no published source. Observed in the cited exhibits: 4.3% (KPMG, names set vertically) and 10.9% (BCG, names horizontal). Widened to 14.5% for AirDesign's 4:3 slides: the 176 px band that holds \"Procurement\" at the 24 px floor is 14.1% of a 1248 px lane; no source pins 11%."
+      "basis": "Measured, no published source. Observed in the cited exhibits: 4.3% (process maps, names set vertically) and 10.9% (three-lane flow, names horizontal). Widened to 14.5% for AirDesign's 4:3 slides: the 176 px band that holds \"Procurement\" at the 24 px floor is 14.1% of a 1248 px lane; no source pins 11%."
     },
     {
       "id": "swim-lane-count",

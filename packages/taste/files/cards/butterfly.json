@@ -12,14 +12,12 @@
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [720, 540] pt). “Population Pyramid, Italy 2010”: 101 single-year age rows, males left and females right of one zero line at x 635 px; the axis runs −600000 to 600000, the same range on both halves. Row pitch 4.5 px and bar height 4.5 px (bar share of pitch 1.0, no gap). Age labels every fifth year at 16.6 px on the outer left, not between the halves; youngest at the bottom. Two colours, one per sex, with a legend."
     },
     {
-      "title": "L.E.K. Consulting, 2018 Manufacturing Priorities Survey",
-      "url": "https://www.lek.com/sites/default/files/insights/pdf-attachments/Manufacturing-2018-Survey.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 1.765 px/pt (page [792, 612] pt). “Manufacturers’ preferred strategy for the IoT market”: 8 category rows (Overall first, then industries) with “Follow” bars left and “Lead” bars right of one zero line at x 1124.7 px. Both halves share one scale: 4.5 to 4.9 px per percentage point on the left, 4.55 px per point on the right. Bar height 37.7 px on a 56.4 px pitch (share 0.67). Category names at 15.9 px on the outer left. The left half is stacked from three answers, which the stacked-halves rule here rejects; measured for proportions and scale only."
     },
     {
-      "title": "L.E.K. Consulting, 2018 Manufacturing Priorities Survey",
-      "url": "https://www.lek.com/sites/default/files/insights/pdf-attachments/Manufacturing-2018-Survey.pdf",
+      "title": "A consulting firm's published deck",
       "page": 4,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 1.765 px/pt (page [792, 612] pt). “Opportunities for ecommerce partnership”: 8 rows, “No” bars left and “Yes” bars right of one zero line at x 958.7 px, Overall first and industries ranked by “Yes” (74% down to 52%). Bar height 36.8 px on a 55 to 58 px pitch (share 0.66). Category names at 15.9 px on the outer left; values printed on the bars. The halves are drawn on different scales (5.6 to 5.8 px per point for No, 3.2 to 3.5 for Yes), which the one-scale rule rejects; measured for proportions only."
     }
@@ -150,7 +148,7 @@
       "min": 0.65,
       "max": 1,
       "unit": "ratio",
-      "basis": "Measured, no published source for the number (AF-C asks for narrow gaps; CENSUS-XD-POP-PYRAMID recommends space between rows). Observed 0.66, 0.67 and 1.0 in the three exhibits, min rounded down and max rounded up. Thin: two of three exhibits are from one L.E.K. deck, and one of them breaks the one-scale rule."
+      "basis": "Measured, no published source for the number (AF-C asks for narrow gaps; CENSUS-XD-POP-PYRAMID recommends space between rows). Observed 0.66, 0.67 and 1.0 in the three exhibits, min rounded down and max rounded up. Thin: two of three exhibits are from one deck, and one of them breaks the one-scale rule."
     }
   ]
 }

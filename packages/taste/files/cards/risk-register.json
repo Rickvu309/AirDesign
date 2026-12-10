@@ -5,20 +5,17 @@
   "job": "Show how the main risks are handled: one risk per row, each stated as a cause and its consequence, with its rating, its owner and the response that reduces it. Use it when the reader must see who acts on each risk and how. A risk matrix places risks by likelihood and impact; use it when the point is which risks matter most.",
   "references": [
     {
-      "title": "KPMG for the City of Toronto, TTC Capital Program Delivery Review, Figure 10: Sample Risk Register Template",
-      "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-98219.pdf",
+      "title": "A consulting firm's published deck",
       "page": 230,
       "what was measured": "Appendix page \"Page 20 of 51\", [792, 612] pt fitted at 1.765 px/pt (vector). A template table with three column groups under dark headers, Identification (#, Risk Category, Description: cause, consequences), Assessment (Likelihood and Impact 3/2/1, Ranking EH to EL, Initial Allocation retained/transferred/shared, Quantified) and Treatment (Risk Manager: individual assigned to monitor and manage risk; Mitigation Strategy: risk response). Header and cell text 15.9 px (a report, below the slide floor). Table x=127.1-1269.7; the risk name column runs 223.8-350.9: risk-name share 11.1%. Treatment group 1043.8-1269.7: 19.8%."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA support functions: key findings and recommendations, \"Continued success requires that NYCHA addresses ongoing challenges and risks (I/III)\"",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 61,
       "what was measured": "Page [756.1, 540] pt fitted at 2.000 px/pt (vector). Three columns, Challenges and risks, Observations, Potential mitigation strategy (headers 31.9 px bold), two numbered risks per slide continued over three slides (six risks), bulleted cells at 24 px, a rule between risks; no rating or owner column. Header rules: risk column 73.5-423.7, table 73.5-1440: risk-name share 25.6%; mitigation column 945.4-1440: 36.2%."
     },
     {
-      "title": "McKinsey & Company, Creating value with GenAI in Asset Management (Swiss Fund Day 2024), \"There are 8 key risk categories associated with the use of generative AI\"",
-      "url": "https://www.swissfundday.ch/wp-content/uploads/2024/09/Swiss-Fund-Day-2024-Creating-value-with-GenAI-in-Asset-Management-Henning-Soller-Maximilian-Fiedler.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Page [960, 540] pt fitted at 2.000 px/pt (vector, dark background). Eight risk rows between full-width rules at x=524.6-1832.6, columns Risk category (bold, 19.9 px), Description of potential risk, Impact of generative AI on risk landscape, with a two-entry key above (existing vs novel risk). Risk category column 524.6-704.5: risk-name share 13.8%. A risk catalogue: no owner or response."
     }
@@ -64,8 +61,8 @@
       "id": "risk-register-column-order",
       "rule": "Do the columns run from the risk itself, through its assessment, to its treatment (owner and response), left to right?",
       "source": {
-        "id": "REF-KPMG-TTC-2017",
-        "section": "Figure 10, Identification, Assessment, Treatment. Observed in 3 of 3 references (NYCHA: risk, observations, mitigation; McKinsey: category, description, impact)."
+        "id": "REF-TTC-2017",
+        "section": "Figure 10, Identification, Assessment, Treatment. Observed in 3 of 3 references (NYCHA: risk, observations, mitigation; Swiss Fund Day: category, description, impact)."
       },
       "basis": "references"
     },
@@ -82,8 +79,8 @@
       "id": "risk-register-count",
       "rule": "Does the block hold at most 8 risks, with the rest in a backup register?",
       "source": {
-        "id": "REF-MCK-SWISSFUND-2024",
-        "section": "Page 14 holds 8 risk rows; BCG for NYCHA puts 2 per slide over three slides."
+        "id": "REF-SWISSFUND-2024",
+        "section": "Page 14 holds 8 risk rows; NYCHA puts 2 per slide over three slides."
       },
       "basis": "measured, no published source"
     },
@@ -135,7 +132,7 @@
       "min": 11,
       "max": 26,
       "unit": "%",
-      "basis": "Measured, no published source. Three references: KPMG template 11.1%, McKinsey 13.8%, BCG 25.6%. A register that also has a description column keeps the name column narrow."
+      "basis": "Measured, no published source. Three references: a template 11.1%, Swiss Fund Day 13.8%, NYCHA 25.6%. A register that also has a description column keeps the name column narrow."
     }
   ]
 }
