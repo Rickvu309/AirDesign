@@ -44,16 +44,26 @@ export const nameStatus = (text) =>
       return { status: kind, from: kind === "A" ? files.at(-1) : files[0], file: files.at(-1) }
     })
 
+const sameCode = (lines) =>
+  lines
+    .join("")
+    .replace(/\s+/g, "")
+    .replace(/;|,(?=[)\]}])/g, "")
+
 export const touchedLines = (diff) => {
   const touched = new Map()
   let file
   let hunk
   const close = () => {
-    if (file !== undefined && hunk !== undefined && hunk.counts)
+    if (file !== undefined && hunk !== undefined && hunk.counts && sameCode(hunk.added) !== sameCode(hunk.removed))
       touched.get(file).push(hunk.expects ? [hunk.start, hunk.end, true] : [hunk.start, hunk.end])
     hunk = undefined
   }
   for (const line of diff.split("\n")) {
+    if (line.startsWith("--- a/") || line === "--- /dev/null") {
+      close()
+      continue
+    }
     if (line.startsWith("+++ ")) {
       close()
       file = line === "+++ /dev/null" ? undefined : line.slice(6)
@@ -70,9 +80,13 @@ export const touchedLines = (diff) => {
         end: Math.max(1, start + Math.max(count, 1) - 1),
         counts: false,
         expects: false,
+        added: [],
+        removed: [],
       }
       continue
     }
+    if (hunk !== undefined && line.startsWith("-")) hunk.removed.push(line.slice(1))
+    if (hunk !== undefined && line.startsWith("+")) hunk.added.push(line.slice(1))
     if (hunk !== undefined && line.startsWith("+") && !importLine.test(line.slice(1))) {
       hunk.counts = true
       if (expectation.test(line.slice(1))) hunk.expects = true
