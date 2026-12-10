@@ -188,6 +188,28 @@ describe("an SVG draws no more than its limits once its references are followed"
       ),
     ).toBeNull()
   })
+
+  it("follows a reference written in capitals and one a stylesheet gives to elements inside a mask", () => {
+    const capitals = Array.from(
+      { length: 9 },
+      (_, level) =>
+        `<mask id="a${String(level + 1)}">${`<rect width="1" height="1" mask="URL(#a${String(level)})"/>`.repeat(10)}</mask>`,
+    )
+    expect(
+      refusal(
+        `${open}<defs><mask id="a0"><rect width="1" height="1"/></mask>${capitals.join("")}</defs><rect width="1" height="1" mask="URL(#a9)"/></svg>`,
+      ),
+    ).toBe("size")
+    const rules = Array.from({ length: 10 }, (_, level) => `.l${String(level + 1)}{mask:url(#a${String(level)})}`)
+    const masks = Array.from(
+      { length: 9 },
+      (_, level) =>
+        `<mask id="a${String(level + 1)}">${`<rect width="1" height="1" class="l${String(level + 1)}"/>`.repeat(10)}</mask>`,
+    )
+    const chained = `${open}<style>${rules.join("")}</style><defs><mask id="a0"><rect width="1" height="1"/></mask>${masks.join("")}</defs><rect width="1" height="1" class="l10"/></svg>`
+    expect(chained.length).toBeLessThan(5_000)
+    expect(refusal(chained)).toBe("size")
+  })
 })
 
 describe("an SVG's embedded pictures stay under the pixel limit", () => {
