@@ -115,7 +115,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
     const plain = stepped(compiled)
     const refitted = by.refit === undefined || isRefusal(plain.next) ? [] : by.refit(view, plain.settled, plain.next)
     if (isRefusal(refitted)) return { ...refitted, change: nameOf(intent), at }
-    const { settled, next } = refitted.length === 0 ? plain : stepped(refitOver(compiled, refitted))
+    const { settled, next } = refitted.length === 0 ? plain : stepped(refitOver(view, compiled, refitted))
     if (isRefusal(next)) return { ...next, change: nameOf(intent), at }
     if (countsOf(next).slides === 0 && countsOf(view).slides > 0) emptied = at
     const before = view

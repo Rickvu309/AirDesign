@@ -24,9 +24,16 @@ export type LandBy = {
 
 export type Refit = (before: Doom, writes: readonly Write[], after: Doom) => readonly Write[] | Refusal
 
-export const refitOver = (own: readonly Write[], refitted: readonly Write[]): readonly Write[] => [
+function readAt(read: Doom, write: Write): Write {
+  if (write.base === undefined || write.base <= read.rev) return write
+  const { base: _base, ...rest } = write
+  const was = read.revs.get(write.node)?.get(write.prop)
+  return was === undefined ? rest : { ...rest, base: was }
+}
+
+export const refitOver = (read: Doom, own: readonly Write[], refitted: readonly Write[]): readonly Write[] => [
   ...own.filter((write) => !refitted.some(({ node, prop }) => node === write.node && prop === write.prop)),
-  ...refitted,
+  ...refitted.map((write) => readAt(read, write)),
 ]
 
 export type Landing = { readonly after: Doom; readonly edit: Edit; readonly named: readonly Write[] }
@@ -72,7 +79,7 @@ export function landCompiled(fold: Doom, asked: readonly Write[], by: LandBy): L
   if (isRefusal(refitted)) return refitted
   if (named.length === 0 && rebound.length === 0 && refitted.length === 0)
     return { after: first, edit: edit(own), named }
-  const writes = refitOver([...(named.length === 0 ? own : settled([...given, ...named])), ...rebound], refitted)
+  const writes = refitOver(fold, [...(named.length === 0 ? own : settled([...given, ...named])), ...rebound], refitted)
   const after = landOn(fold, edit(writes))
   return isRefusal(after) ? after : { after, edit: edit(writes), named }
 }

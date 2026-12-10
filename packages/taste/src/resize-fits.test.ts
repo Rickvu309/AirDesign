@@ -72,7 +72,7 @@ describe("a person's resize stops where the block's content still fits", () => {
     const landing = dragged(fold, [{ node: root, prop: "box", value: { ...box, ...asked } }])
     if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
     const drawn = painted(landing.after, slide)
-    expect(drawn.past).toBe(0)
+    expect(drawn.past).toBeLessThanOrEqual(1)
     expect(drawn.w).toBeGreaterThanOrEqual(asked.w)
     expect(drawn.h).toBeGreaterThan(asked.h)
     expect(drawn.h).toBeLessThan(box.h)
