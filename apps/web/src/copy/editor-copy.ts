@@ -62,7 +62,7 @@ export const refusalCopy = {
   layerLimit: (limit: number) => `A deck can have up to ${counted.format(limit)} layers.`,
   tooLarge: "Unable to make this change. It is too large to save.",
   accountFull:
-    "This change was not saved because this account stores as much as this server keeps. Delete decks you no longer need, then try again.",
+    "Unable to save this change because this account is full. Move decks you no longer need to Trash, delete them for good, then try again.",
   cycle: "Unable to put a layer inside itself.",
   stale: "Unable to make this change. The deck changed, so try again.",
   refused: "Unable to make this change.",

@@ -26,7 +26,7 @@ export const refusalWords = {
     "A deck keeps at least one slide, so nothing landed. Leave one slide in the deck, or add the new slide in the same call.",
   person: "Only the person can do this, in the editor, and nothing changed.",
   payload: "The deck is too large for this call, and nothing landed.",
-  full: "This account keeps as many decks or as much as this server allows, so nothing landed. Tell the person: deleting decks they no longer need makes room.",
+  full: "This account keeps as many decks or as much as this server allows, so nothing landed. Tell the person: moving decks they no longer need to Trash and deleting them for good makes room.",
   store: "The deck could not be read or saved, and nothing changed. Send the call again.",
   fonts:
     "A frame you set to layout none holds words AirDesign could not measure, so its layers could not stay where they are painted, and nothing landed. If the answer names characters, set those layers in a font AirDesign serves that covers them; otherwise send the call again.",
