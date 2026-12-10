@@ -26,20 +26,20 @@ export function unlinkedBlocks(
     origins.set(node, value as Origin | null)
     if (value !== null) set.set(node, value as Origin)
   }
-  const made = new Set(writes.flatMap(({ node, prop }) => (prop === "type" ? [node] : [])))
   return [...origins].flatMap(([node, last]) => {
     const was = before.nodes.get(node)
     const origin = doom.propOf(was, "origin") ?? set.get(node)
     const now = after.nodes.get(node)
     if (last !== null || origin === undefined || !doom.isLive(now)) return []
     const inside = new Set([node, ...doom.descendantsOf(before, node).map(({ id }) => id)])
-    const into = (write: doom.Write) => {
-      const to = write.prop === "parent" ? (write.value as doom.Props["parent"] | null) : null
-      return to !== null && inside.has(to.id)
-    }
-    const layers = writes.flatMap((write) =>
-      write.prop !== "origin" && !made.has(write.node) && (inside.has(write.node) || into(write)) ? [write.node] : [],
-    )
+    const cuts = ({ node: layer, prop, value }: doom.Write) =>
+      prop === "parent"
+        ? layer !== node && (inside.has(layer) || inside.has((value as doom.Props["parent"] | null)?.id ?? layer))
+        : inside.has(layer) &&
+          !["origin", "type", "bound"].includes(prop) &&
+          !prop.startsWith("hand.") &&
+          !doom.keptByHand(prop, layer === node)
+    const layers = writes.flatMap((write) => (cuts(write) ? [write.node] : []))
     const parent = doom.parentOf(was ?? now)?.id
     const box = doom.propOf(was ?? now, "box")
     const sides = (["x", "y", "w", "h"] as const).map((side) => `${side}: ${String(Math.round(box?.[side] ?? 0))}`)

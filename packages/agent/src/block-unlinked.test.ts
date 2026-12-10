@@ -98,6 +98,14 @@ describe("an agent edit that unlinks a block", () => {
     expect(unlinked(back)).toEqual([])
   })
 
+  it("names only the layers whose change unlinked it, not the words kept beside it", async () => {
+    const block = await chart()
+    const answer = await block.call(
+      `update({ target: "${block.title}", text: "Cloud passes licences" }); remove({ target: "${block.header}" }); update({ target: "${block.root}", box: { w: 1200 } })`,
+    )
+    expect(unlinked(answer)).toEqual([expect.objectContaining({ layers: [block.header] })])
+  })
+
   it("names a block placed and unlinked in the same call", async () => {
     const block = await chart()
     const answer = await block.call(
