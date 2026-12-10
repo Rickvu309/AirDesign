@@ -132,7 +132,7 @@ describe("undo_run", () => {
     expect(undone.fields).toMatchObject({
       ok: true,
       kept: [title],
-      note: "Undone. Later changes to “Title” were kept.",
+      note: 'Undone. Later changes to "Title" were kept.',
     })
     const fold = by.decks.decks.get(deck as never)!
     expect(doom.propOf(fold.nodes.get(title), "name")).toBe("Title")
@@ -165,7 +165,7 @@ describe("undo_run", () => {
       ok: false,
       reason: "changed",
       changed: [title],
-      note: "Unable to redo. “Headline” was changed after the undo, and redo would overwrite that. Make the run's change again instead.",
+      note: `Unable to redo. "Headline" was changed after the undo, and redo would overwrite that. Make the run's change again instead.`,
     })
     expect(doom.propOf(by.decks.decks.get(deck as never)!.nodes.get(title), "name")).toBe("Headline")
   })
