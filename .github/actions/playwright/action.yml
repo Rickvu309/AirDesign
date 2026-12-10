@@ -28,8 +28,8 @@ runs:
       continue-on-error: true
       with:
         path: ~/.cache/airdesign/fonts
-        key: font-shelf-${{ hashFiles('packages/fonts/src/catalog.json', 'tooling/pdf/font-shelf.mjs') }}${{ inputs.font-layout == 'true' && format('-{0}', hashFiles('tests/browser/font-layout/faces.json')) || '' }}
-        restore-keys: ${{ inputs.font-layout == 'true' && format('font-shelf-{0}', hashFiles('packages/fonts/src/catalog.json', 'tooling/pdf/font-shelf.mjs')) || '' }}
+        key: font-shelf-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('packages/fonts/src/catalog.json', 'tooling/pdf/font-shelf.mjs') }}${{ inputs.font-layout == 'true' && format('-{0}', hashFiles('tests/browser/font-layout/faces.json')) || '' }}
+        restore-keys: ${{ inputs.font-layout == 'true' && format('font-shelf-{0}-{1}-{2}', runner.os, runner.arch, hashFiles('packages/fonts/src/catalog.json', 'tooling/pdf/font-shelf.mjs')) || '' }}
     - if: inputs.font-layout == 'true'
       shell: bash
       run: node tests/browser/font-layout/prepare-shelf.mjs

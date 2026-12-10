@@ -5,7 +5,7 @@ if [ -x "$root/usr/lib/postgresql/18/bin/postgres" ]; then
   exit 0
 fi
 
-here="$(cd "$(dirname "$0")/.." && pwd)"
+here="$(cd "$(dirname "$0")/../.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 pgdg="https://apt.postgresql.org/pub/repos/apt"

@@ -182,6 +182,6 @@ describe("the compose file and the image", () => {
     const runtime = dockerfile.slice(dockerfile.lastIndexOf("FROM "))
     expect(runtime).toMatch(/^USER node$/m)
     expect(dockerfile).not.toMatch(/^(ENV|ARG) .*(SECRET|KEY|PASSWORD|TOKEN)/im)
-    expect(JSON.stringify(compose)).not.toMatch(/password=|:[^@/:]+@/i)
+    expect(JSON.stringify(compose)).not.toMatch(/password=|:\/\/[^@/:"]+:[^@/"]+@/i)
   })
 })

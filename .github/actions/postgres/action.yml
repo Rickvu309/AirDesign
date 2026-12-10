@@ -7,7 +7,7 @@ runs:
       id: postgres
       with:
         path: ~/.local/pgsql-18
-        key: postgres-18-${{ runner.os }}-${{ hashFiles('tooling/ci/postgres.sh') }}
+        key: postgres-18-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tooling/ci/postgres.sh') }}
     - if: steps.postgres.outputs.cache-hit != 'true'
       shell: bash
       run: bash tooling/ci/postgres.sh
