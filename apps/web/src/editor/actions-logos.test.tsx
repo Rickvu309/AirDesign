@@ -49,13 +49,14 @@ async function panelFor(words: string) {
     reuse: vi.fn(),
   }
   const finish = vi.fn()
-  await act(async () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() })))
+  const again = () => root.render(createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() }))
+  await act(async () => again())
   const input = host.querySelector("input")!
   await act(async () => {
     Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set?.call(input, words)
     input.dispatchEvent(new window.Event("input", { bubbles: true }))
   })
-  return { host, root, run, finish, input }
+  return { host, root, run, finish, input, again }
 }
 
 it("lists found logos and places the clicked one through the picture path", async () => {
@@ -82,6 +83,24 @@ it("lists found logos and places the clicked one through the picture path", asyn
     expect(panel.run.reuse).toHaveBeenCalledWith("c".repeat(64), "Stripe")
     expect(panel.run.picture).toHaveBeenCalledTimes(1)
     expect(panel.finish).toHaveBeenCalledTimes(2)
+  } finally {
+    await act(async () => panel.root.unmount())
+  }
+})
+
+it("holds a logo already in the deck until the found logos come, so no row moves under the pointer", async () => {
+  search.current = { state: "waiting" }
+  const panel = await panelFor("stripe")
+  try {
+    expect(panel.host.querySelectorAll("[data-logo-option]")).toHaveLength(0)
+    const file = new File(["<svg/>"], "Stripe.svg", { type: "image/svg+xml" })
+    search.current = {
+      state: "found",
+      logos: [{ id: "a".repeat(64), name: "Stripe", from: "logos", kind: "logo", file, url: "blob:stripe" }],
+    }
+    await act(async () => panel.again())
+    const rows = [...panel.host.querySelectorAll<HTMLElement>("[data-logo-option]")]
+    expect(rows.map((row) => row.getAttribute("data-logo-option"))).toEqual(["stored", "logos"])
   } finally {
     await act(async () => panel.root.unmount())
   }

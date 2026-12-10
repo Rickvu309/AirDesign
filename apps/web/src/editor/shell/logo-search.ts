@@ -12,11 +12,12 @@ export type FoundLogo = {
 }
 
 export type LogoSearch =
-  | { readonly state: "idle" }
+  | { readonly state: "idle" | "waiting" }
   | { readonly state: "found"; readonly logos: readonly FoundLogo[] }
   | { readonly state: "none" | "small" | "offline" }
 
 const idle: LogoSearch = { state: "idle" }
+const waiting: LogoSearch = { state: "waiting" }
 const pause = 250
 const answers = new Map<string, LogoSearch>()
 
@@ -70,5 +71,6 @@ export function useLogoSearch(words: string): LogoSearch {
       window.clearTimeout(wait)
     }
   }, [query])
-  return search.query === query ? search.answer : idle
+  if (query === "") return idle
+  return search.query === query ? search.answer : (answers.get(query) ?? waiting)
 }
