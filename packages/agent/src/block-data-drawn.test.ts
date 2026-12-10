@@ -110,6 +110,7 @@ it("releases a kept label in one undoable edit that prints the data again", asyn
   const words = async () => ((await run(`get({ target: "${label}" }).layers`)).result as string).split("\n")[0]!.trim()
   const freed = await run(`update({ target: "${label}", release: ["text"] })`)
   expect(stale(freed.problems)).toEqual([])
+  expect(freed.result).toContain('printed "**59 tỷ**", typed by hand, and now prints "**64**"')
   expect(await words()).toMatch(/text="\*\*64\*\*"$/u)
   expect(await words()).not.toContain("kept=")
   const undone = await call("undo_run", { deck, runId: freed.runId })
