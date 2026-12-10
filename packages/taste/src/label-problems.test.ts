@@ -69,7 +69,21 @@ describe("labels an agent types onto a chart", () => {
     expect(said[0]![2]).toMatch(/props: \{ values: "all" \}/)
   })
 
-  it("stays quiet on words beside the chart and on words inside a bar's own fill", () => {
+  it("stays quiet on words beside the chart, inside a bar's own fill and across an area's bands", () => {
+    const stacked = block(
+      "area",
+      { title: "", subtitle: "Orders by channel, millions", focus: "Online" },
+      { theme, size, room: { w: 1680, h: 680 } },
+    )
+    const area = { ...stacked, props: { ...(stacked.props as object), box: at(120, 280, 1680, 680) } } as doom.TreeNode
+    expect(
+      found(
+        area,
+        ...[300, 500, 700, 900].map((x, i) =>
+          words(`Share ${String(i)}`, "45%", at(x, 700 + i * 37, 60, 32), "center"),
+        ),
+      ),
+    ).toEqual([])
     const bar = {
       type: "shape",
       name: "Bar",

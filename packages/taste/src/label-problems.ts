@@ -118,7 +118,7 @@ function readSlide(fold: Doom, layers: readonly Resolved[]) {
     const name = propOf(fold.nodes.get(node.id as NodeId), "name") ?? node.id
     const { geometry } = node
     if (geometry?.kind === "path")
-      return { block, name, kind: filled(node) ? "solid" : "line", box, pairs: pairsOf(geometry.d, box) } as const
+      return filled(node) ? undefined : ({ block, name, kind: "line", box, pairs: pairsOf(geometry.d, box) } as const)
     if (geometry?.kind === "ellipse") return { block, name, kind: "dot", box, pairs: [] } as const
     if (Math.min(box.w, box.h) >= thin && filled(node)) return { block, name, kind: "solid", box, pairs: [] } as const
     return undefined
@@ -237,8 +237,7 @@ function touchProblems(said: readonly Said[]): readonly LabelProblem[] {
 function onMark(ink: Rect, mark: Mark): boolean {
   const core = inset(ink, 1)
   if (core.w <= 0 || core.h <= 0) return false
-  if (mark.kind === "dot") return meets(core, mark.box)
-  if (mark.pairs.length > 0) return mark.pairs.some(([from, to]) => crosses(core, from, to))
+  if (mark.kind === "line") return mark.pairs.some(([from, to]) => crosses(core, from, to))
   return meets(core, mark.box) && !holds(mark.box, ink)
 }
 

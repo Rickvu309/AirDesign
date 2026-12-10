@@ -25,3 +25,13 @@
     for (const [at, value] of ["2017", "2018", "2019", "2020", "2021"].entries()) text(s, "body", value, { x: left + at * 120, y: 620, w: 100, h: 40 }, { align: "center" })
     text(s, "body", "Deal sizes grew in four of the five years, to $964M in the last", { x: left, y: 700, w: 1200, h: 60 })
     source(s, "Source: a deal data provider")
+- name: share labels typed inside an area chart's bands, as a cost margin build did
+  script: |
+    const s = slide()
+    title(s, "Larger managers run on thinner cost margins")
+    block(s, "area", { title: "", subtitle: "Cost margin by AuM band, basis points of AuM", periods: ["<50", "50 to 150", "150 to 300", "300 to 500", "500 to 750", "750 to 1,000"], series: [["Investment", [13.3, 7.9, 5.7, 7.0, 6.0, 3.6]], ["Sales", [7.7, 3.5, 3.2, 3.6, 3.6, 3.0]], ["IT", [2.2, 1.9, 1.7, 2.3, 1.9, 1.6]]], focus: "Investment", source: "Source: a cost benchmark of asset managers" })
+  then: |
+    const nodes = get({ target: first }).nodes
+    const at = (id) => { const n = nodes.find((each) => each.id === id); const up = n.parent === first ? { x: 0, y: 0 } : at(n.parent); return { x: up.x + n.box.x, y: up.y + n.box.y, w: n.box.w, h: n.box.h } }
+    const band = at(layer("Area: Investment"))
+    for (const [i, share] of ["57%", "52%", "54%"].entries()) text(first, "caption", share, { x: Math.round(band.x + (band.w * i) / 5 + 8), y: Math.round(band.y + band.h - 44), w: 60, h: 32 }, { color: "background" })
