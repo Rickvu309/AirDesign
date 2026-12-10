@@ -371,11 +371,37 @@ const settable = {
   year: Number,
 }
 
+export const legalKeys = [
+  "legalName",
+  "address",
+  "legalEmail",
+  "privacyEmail",
+  "governingLaw",
+  "courts",
+  "liabilityCap",
+  "effectiveDate",
+  "backupWindow",
+  "exportWindow",
+  "logWindow",
+  "transferTool",
+]
+
+const setLegal = (config, key, value) => {
+  if (!legalKeys.includes(key)) throw new Error(`legal takes one of: ${legalKeys.join(", ")}`)
+  if (/[[\]<>{}\r\n]/.test(value))
+    throw new Error(`a legal value is the owner's own words on one line, with no bracket: ${value}`)
+  config.legal = { ...Object.fromEntries(legalKeys.map((name) => [name, ""])), ...config.legal, [key]: value.trim() }
+}
+
 export const setConfig = (root, pairs) => {
   const config = readConfig(root)
   for (const pair of pairs) {
     const at = pair.indexOf("=")
     const key = pair.slice(0, at)
+    if (key.startsWith("legal.")) {
+      setLegal(config, key.slice("legal.".length), pair.slice(at + 1))
+      continue
+    }
     if (at < 1 || !(key in settable))
       throw new Error(`set takes key=value, with a key from: ${Object.keys(settable).join(", ")}`)
     config[key] = settable[key](pair.slice(at + 1))

@@ -10,6 +10,7 @@ import {
   answerFaults,
   configFile,
   holderNamed,
+  legalKeys,
   importFaults,
   licenceFaults,
   manifestLicence,
@@ -333,4 +334,19 @@ test("shape formula tables are drawn material too, and an undeclared one fails",
   const faults = licenceFaults(root).join("\n")
   assert.match(faults, /packages\/doom\/src\/layout\/preset-extra\.ts holds drawn artwork or shape tables/)
   assert.doesNotMatch(faults, /notes\.md holds/)
+})
+
+test("set legal.<value> fills one legal value for the site's legal pages, an empty value unsets it, and a bracket is refused", () => {
+  const root = repo({ settings: answered() })
+  writeLicence(root)
+  for (const key of legalKeys) {
+    setConfig(root, [`legal.${key}=Example ${key}`])
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, configFile), "utf8")).legal[key], `Example ${key}`)
+    setConfig(root, [`legal.${key}=`])
+    assert.equal(JSON.parse(fs.readFileSync(path.join(root, configFile), "utf8")).legal[key], "")
+  }
+  assert.throws(() => setConfig(root, ["legal.courts=[courts]"]), /a legal value is the owner's own words/)
+  assert.throws(() => setConfig(root, ["legal.address=1 Road\nCity"]), /on one line/)
+  assert.throws(() => setConfig(root, ["legal.nickname=Ann"]), /legal takes one of: legalName/)
+  assert.deepEqual(licenceFaults(root), [])
 })

@@ -1,0 +1,58 @@
+---
+import { sourceFile } from "../legal/licence-config";
+import PlainPage from "../site/plain-page.astro";
+
+const processors = [
+  { name: "Cloudflare", what: "Serves this site and the editor, and keeps uploaded pictures and fonts in its R2 file storage." },
+  { name: "Railway", what: "Runs the AirDesign server and its Postgres database." },
+  { name: "Resend", what: "Sends sign-in and sharing mail." },
+  { name: "Anthropic", what: "Runs the model behind Aira, only when you use Aira." },
+  { name: "Sentry", what: "Receives error reports from the editor and the server." },
+  { name: "PostHog", what: "Receives product events, page views, crash reports and masked replays of editor sessions." },
+  { name: "Intercom", what: "Runs the support chat in the editor." },
+  { name: "Linear", what: "Keeps the feedback you or your agent send." },
+  { name: "Logo.dev", what: "Answers brand logo searches with the brand name you search for." },
+];
+---
+
+<PlainPage route="/security">
+  <h1>Security</h1>
+  <p class="legal-updated">Where your data lives, who handles it, and how to tell us about a fault.</p>
+
+  <h2>Where your data lives</h2>
+  <p>Accounts, decks and their history are kept in a Postgres database on Railway. Our hosting setup, kept in the repository as <a href={sourceFile(".railway/railway.ts")}>.railway/railway.ts</a>, places the database, its point-in-time recovery store and the AirDesign server in Railway's Singapore region.</p>
+  <p>Pictures you upload and fonts a deck uses are kept in Cloudflare R2.</p>
+
+  <h2>Who processes it</h2>
+  <p>The hosted app at studio.airdesign.app calls these services. The <a href="/privacy">Privacy Policy</a> says what personal information each one receives. Logo.dev is called by our server and receives none.</p>
+  <div class="legal-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Service</th>
+          <th scope="col">What for</th>
+        </tr>
+      </thead>
+      <tbody>
+        {processors.map((processor) => (
+          <tr>
+            <td>{processor.name}</td>
+            <td>{processor.what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>A copy you run yourself calls none of these unless you set it. It fetches the font files a deck names from Google Fonts' files on GitHub; <code>FONT_LIBRARY=off</code> stops that.</p>
+
+  <h2>What is recorded about agent edits</h2>
+  <p>Each request an agent makes, from Aira or from your own agent over MCP, is kept with the deck as one run: its edits, the agent's name and when it made them.</p>
+  <p>In the chat's history menu, "Changes by agents" lists a deck's last 8 runs, with the agent's name, how many slides it changed and how long ago. You can undo a whole run there, or redo it, for 7 days.</p>
+  <p>PostHog receives an event for an agent's tool calls over MCP, with the tool's name, the agent's name and whether it worked. What the agent sent and what it got back are left out.</p>
+
+  <h2>Report a fault</h2>
+  <p>Report a security fault privately, through the repository's Security tab, never in a public issue. <a href={sourceFile("SECURITY.md")}>SECURITY.md</a> says how, and what happens next.</p>
+
+  <h2>Certifications</h2>
+  <p>AirDesign holds no security certification yet. There is no SOC 2 or ISO 27001 report.</p>
+</PlainPage>

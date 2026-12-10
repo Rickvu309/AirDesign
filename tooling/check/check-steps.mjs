@@ -424,6 +424,15 @@ const rows = [
     lane: "outputs",
   },
   {
+    name: "site-brackets",
+    kind: "rule",
+    command: "node",
+    args: ["tooling/licence/site-brackets.mjs"],
+    part: "scripts",
+    lane: "outputs",
+    needs: "site-build",
+  },
+  {
     name: "browser-build",
     kind: "build",
     command: "pnpm",

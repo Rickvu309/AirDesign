@@ -182,5 +182,19 @@
       "files": ["apps/web/src/credits/waitlist-clouds.jpg"]
     }
   ],
-  "contact": "minhquanvu3902@gmail.com"
+  "contact": "minhquanvu3902@gmail.com",
+  "legal": {
+    "legalName": "",
+    "address": "",
+    "legalEmail": "",
+    "privacyEmail": "",
+    "governingLaw": "",
+    "courts": "",
+    "liabilityCap": "",
+    "effectiveDate": "",
+    "backupWindow": "",
+    "exportWindow": "",
+    "logWindow": "",
+    "transferTool": ""
+  }
 }

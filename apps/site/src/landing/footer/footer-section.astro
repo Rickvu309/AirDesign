@@ -1,14 +1,7 @@
 ---
+import { footerLinks } from "../../site/footer-links";
 import AirdesignMark from "../../site/airdesign-mark.astro";
 
-const links = [
-  { label: "Pricing", href: "#pricing" },
-  { label: "Connect an agent", href: "/mcp" },
-  { label: "Docs", href: "/docs" },
-  { label: "Sign in", href: "/sign-in" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
-];
 ---
 
 <footer class="border-t border-border bg-background">
@@ -19,7 +12,7 @@ const links = [
       <span class="text-[length:var(--type-body)] text-quiet">Clarity is the edge.</span>
     </div>
     <nav class="-mx-2 flex flex-wrap items-center gap-x-3" aria-label="Footer">
-      {links.map((link) => <a href={link.href} class="text-link touch-target px-2 text-[length:var(--type-dense)] text-muted-foreground">{link.label}</a>)}
+      {footerLinks.map((link) => <a href={link.href} class="text-link touch-target px-2 text-[length:var(--type-dense)] text-muted-foreground">{link.label}</a>)}
     </nav>
   </div>
 </footer>
