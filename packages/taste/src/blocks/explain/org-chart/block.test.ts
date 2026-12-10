@@ -134,7 +134,11 @@ describe("org chart", () => {
       /Analyst reports to Sales and Marketing.*architecture block/,
     ],
     ["two posts with one name", { posts: [post("Director", [post("Analyst"), post("Analyst")])] }, /its own name/],
-    ["a report named like the head", { posts: [post("Director", [post("Director")])] }, /two posts are named Director/],
+    [
+      "a report named like the head",
+      { posts: [post("Director", [post("Director")])] },
+      /two posts are named "Director"/,
+    ],
     [
       "more than thirty posts",
       {
