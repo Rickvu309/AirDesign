@@ -1,37 +1,56 @@
 {
   "block": "next-steps",
-  "definition": "sha256:4676fdd75a9a8a69be48f84959eeafb7ea44ac3c4ce0e93bde94310e6d782de5",
-  "checklist": "sha256:dfc282313bb60d2c675eafa4cebad95023a76f2f4e161c1683244b0e38880fff",
+  "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
+  "checklist": "sha256:d47fd48990d2abc6654c24a75c2196c1ba6b8488a1851c39a2ce060d5fb594f8",
   "judge": {
     "vendor": "google",
     "model": "gemini-4-neon-xhigh"
   },
-  "date": "2026-12-09",
-  "images": {
-    "house": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87"
-  },
-  "answers": {
-    "house": {
-      "list-item-unordered": {
-        "answer": "n/a",
-        "evidence": "No unordered list: the five launch steps ('Five steps set up the Benelux launch by March') are chronologically ordered from 15 Jan 2027 to 12 Mar 2027 using dark numbered circles 1 to 5, with only a single indented grey bulleted detail note under step 2."
-      }
+  "date": "2026-12-10",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:4676fdd75a9a8a69be48f84959eeafb7ea44ac3c4ce0e93bde94310e6d782de5",
+      "checklist": "sha256:dfc282313bb60d2c675eafa4cebad95023a76f2f4e161c1683244b0e38880fff",
+      "images": {
+        "house": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87"
+      },
+      "imageDiffs": {
+        "house": {
+          "judgedHash": "sha256:1199696b7f02fb4420881bcb225e3f27ed502559786996129981d8cbe51c2508",
+          "freshHash": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87",
+          "channelDelta": 8,
+          "percentOverDelta": 0,
+          "maxChannelDelta": 8
+        }
+      },
+      "decisions": {
+        "list-item-unordered": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
+          "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
+        }
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "No unordered list: the five launch steps ('Five steps set up the Benelux launch by March') are chronologically ordered from 15 Jan 2027 to 12 Mar 2027 using dark numbered circles 1 to 5, with only a single indented grey bulleted detail note under step 2."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "list-item-unordered",
+          "reasons": [
+            "Its one decision settled a list-item-unordered split that Opus and Sonnet no longer have: both now answer n/a, as it did, on the rewritten checklist."
+          ],
+          "settledBy": []
+        }
+      ]
     }
-  },
-  "imageDiffs": {
-    "house": {
-      "judgedHash": "sha256:1199696b7f02fb4420881bcb225e3f27ed502559786996129981d8cbe51c2508",
-      "freshHash": "sha256:37335531cd674220b185d1d3a703608c8f470ecab4b9e2df6722943185dd7a87",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    }
-  },
-  "decisions": {
-    "list-item-unordered": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gemini-4-neon-xhigh"],
-      "reason": "Third judge on a split that held after one re-ask; the majority of three judges stands."
-    }
-  }
+  ]
 }

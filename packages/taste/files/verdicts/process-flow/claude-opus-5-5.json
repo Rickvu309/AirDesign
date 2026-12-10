@@ -1,7 +1,7 @@
 {
   "block": "process-flow",
   "definition": "sha256:198ea942e9dd6efa803a464cb1b79f9b7b724ea6f0ff565214810ffeb82ec6f6",
-  "checklist": "sha256:09ad6893da14822daf7a9368fa4fa7a7f1b06032e50a382e1102ea31daf877b7",
+  "checklist": "sha256:6c8c83d8023cd4331fff88e14c96d521a7a2951db904bd17b51fd610080ee22a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -14,39 +14,39 @@
     "house": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "Four boxed steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+        "evidence": "Four steps: Take the order, Pick and pack, Hand to carrier, Deliver."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "An order must be taken before it is picked, handed to a carrier and then delivered; the sequence cannot be reordered."
+        "evidence": "An order must be taken before it is picked, handed to a carrier, then delivered; the sequence cannot be reordered."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "Boxes run left to right joined by right-pointing arrows, with no backward or vertical links."
+        "evidence": "Boxes run left to right with three rightward grey arrows between them."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All step names are imperative verb phrases (Take, Pick and pack, Hand, Deliver) and each fits on one line in its box."
+        "evidence": "All names are short imperative verb phrases ('Take the order', 'Hand to carrier', 'Deliver'), each on one line in its box."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "'Pick and pack' is the one highlighted step, with a pale blue fill and bright blue border, while Take the order, Hand to carrier and Deliver share the same light grey fill and dark labels."
+        "evidence": "'Pick and pack' is singled out with a pale blue fill and bright blue outline, while Take the order, Hand to carrier and Deliver share one flat light-grey box style."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "Only one link style: three identical thin grey arrows with solid heads between adjacent boxes."
+        "evidence": "Only one link style: all three connectors are the same thin grey line with a filled arrowhead."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "The four rectangles share one row at equal height, each joined to the next by an arrow."
+        "evidence": "All four boxes are equal height on one horizontal row, each linked to the next by an arrow."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Grey detail text sits left-aligned beneath each box within its width, e.g. 'Two carriers, one daily pickup' under Hand to carrier."
+        "evidence": "Each grey caption sits under its own box within its width, e.g. 'Two carriers, one daily pickup' under Hand to carrier, 'Next day for 94% of parcels' under Deliver."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black step names sit on very light grey boxes and on the pale blue highlighted box, giving strong contrast."
+        "evidence": "Bold near-black step names on light grey and pale blue fills, and dark grey captions on white, all read clearly."
       }
     }
   },
@@ -143,6 +143,54 @@
           "node-contrast": {
             "answer": "yes",
             "evidence": "Step names are bold near-black on very light grey or pale blue fills, and the grey detail text is on white, all well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:198ea942e9dd6efa803a464cb1b79f9b7b724ea6f0ff565214810ffeb82ec6f6",
+      "checklist": "sha256:09ad6893da14822daf7a9368fa4fa7a7f1b06032e50a382e1102ea31daf877b7",
+      "images": {
+        "house": "sha256:fe186a9f74dd7297db5ae60276944e3895a2f09cd1fc8a3dfd3af048e1fd8a67"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four boxed steps: Take the order, Pick and pack, Hand to carrier, Deliver."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "An order must be taken before it is picked, handed to a carrier and then delivered; the sequence cannot be reordered."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "Boxes run left to right joined by right-pointing arrows, with no backward or vertical links."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "All step names are imperative verb phrases (Take, Pick and pack, Hand, Deliver) and each fits on one line in its box."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "'Pick and pack' is the one highlighted step, with a pale blue fill and bright blue border, while Take the order, Hand to carrier and Deliver share the same light grey fill and dark labels."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "Only one link style: three identical thin grey arrows with solid heads between adjacent boxes."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "The four rectangles share one row at equal height, each joined to the next by an arrow."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Grey detail text sits left-aligned beneath each box within its width, e.g. 'Two carriers, one daily pickup' under Hand to carrier."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black step names sit on very light grey boxes and on the pale blue highlighted box, giving strong contrast."
           }
         }
       }

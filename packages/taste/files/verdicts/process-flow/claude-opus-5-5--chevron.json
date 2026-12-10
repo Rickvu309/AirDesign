@@ -2,7 +2,7 @@
   "block": "process-flow",
   "variant": "chevron",
   "definition": "sha256:f74f20f53422db498e420fdee0874d351b4274a965f1f424aa2a82bfbf3a0eb4",
-  "checklist": "sha256:00783675a1671e4d62c1e72c5fa7549d3039e452207b14e33baea05b8f9c254e",
+  "checklist": "sha256:a0e246c7f7492c87be6f54a7c42c1c490220d5b30aa2947785be8993447d979a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -23,27 +23,27 @@
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "The chevrons all point right and the flow reads left to right across a single band."
+        "evidence": "Chevron points all face right and the flow reads left to right in a single band."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "Every heading is a two-word verb + noun (Collect samples, Log samples, Run tests, Verify results, Release report) on one line."
+        "evidence": "Every name is verb + noun ('Log samples', 'Verify results', 'Release report'), each on one line inside its chevron."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "'Run tests' stands out as a solid bright blue chevron with white bold text, and the other four chevrons look alike in pale grey with dark text."
+        "evidence": "'Run tests' is the one solid bright-blue chevron with white bold text; Collect samples, Log samples, Verify results and Release report all use matching pale grey with dark text."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "No separate link lines at all: each chevron's point nests into the notch of the next, a single uniform joining style."
+        "evidence": "Only one link style: steps connect solely by each chevron's point nesting into the next notch, with no separate lines or arrows."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "All five chevrons are the same height on one row, each arrow point fitting into the next chevron's notch."
+        "evidence": "All five chevrons share one height on one row, each point nesting into the next chevron's notch."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each grey description starts at its chevron's left edge and stays within its width, e.g. 'Measure lead and copper' under Run tests."
+        "evidence": "Each caption sits under its own chevron within its width, e.g. 'Measure lead and copper' under Run tests, 'Send signed results to site leads' under Release report."
       }
     }
   },
@@ -132,6 +132,50 @@
           "process-detail-column": {
             "answer": "yes",
             "evidence": "Detail text sits under each chevron within its span, e.g. 'Measure lead and copper' under Run tests and 'Send signed results to site leads' under Release report."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f74f20f53422db498e420fdee0874d351b4274a965f1f424aa2a82bfbf3a0eb4",
+      "checklist": "sha256:00783675a1671e4d62c1e72c5fa7549d3039e452207b14e33baea05b8f9c254e",
+      "images": {
+        "house": "sha256:650813e978016e11c1f7ec93fe870bca8bcdebcdaba353930a7788560eae9103"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Five chevrons: Collect samples, Log samples, Run tests, Verify results, Release report."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "Water samples must be collected, logged, tested and verified before the report is released; the order is fixed."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "The chevrons all point right and the flow reads left to right across a single band."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "Every heading is a two-word verb + noun (Collect samples, Log samples, Run tests, Verify results, Release report) on one line."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "'Run tests' stands out as a solid bright blue chevron with white bold text, and the other four chevrons look alike in pale grey with dark text."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "No separate link lines at all: each chevron's point nests into the notch of the next, a single uniform joining style."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "All five chevrons are the same height on one row, each arrow point fitting into the next chevron's notch."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each grey description starts at its chevron's left edge and stays within its width, e.g. 'Measure lead and copper' under Run tests."
           }
         }
       }

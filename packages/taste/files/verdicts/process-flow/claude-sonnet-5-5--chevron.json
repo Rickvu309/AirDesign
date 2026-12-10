@@ -2,7 +2,7 @@
   "block": "process-flow",
   "variant": "chevron",
   "definition": "sha256:f74f20f53422db498e420fdee0874d351b4274a965f1f424aa2a82bfbf3a0eb4",
-  "checklist": "sha256:00783675a1671e4d62c1e72c5fa7549d3039e452207b14e33baea05b8f9c254e",
+  "checklist": "sha256:a0e246c7f7492c87be6f54a7c42c1c490220d5b30aa2947785be8993447d979a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -19,31 +19,31 @@
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "A lab testing pipeline where samples must be collected and logged before tests are run, verified and released, with chevrons pointing along the order."
+        "evidence": "The lab sequence of collecting, logging, testing, verifying, then releasing a report has to run in that order."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "The chevron arrowheads all point right and the five steps run left to right in a single row."
+        "evidence": "All five chevrons point right and run left to right along one row."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "All five names are imperative verb plus plural noun (Collect samples, Log samples, Run tests, Verify results, Release report), each on a single line within its chevron."
+        "evidence": "Each name is a verb plus noun ('Collect samples', 'Log samples', 'Run tests', 'Verify results', 'Release report') and fits on one line."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "'Run tests' is a solid bright blue chevron with white text, while the other four are matching light grey chevrons with dark bold text."
+        "evidence": "'Run tests' alone is a solid saturated blue chevron with white text, while the other four chevrons are alike in pale grey with dark text."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "No multiple link styles: the five chevrons simply abut each other, with no separate lines or arrows, and the only distinction is the solid blue Run tests chevron among grey ones."
+        "evidence": "No varied link styles: the steps are joined only by touching chevron points, one pale grey and one blue chevron nested end to end, with no lines or arrows."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "The five chevrons have the same height (about y=517 to 621) on one row, and each notch fits against the point of the previous chevron."
+        "evidence": "The five chevrons sit on one row at the same height, each point nesting into the notch of the next."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each grey caption starts at its chevron's left edge and stays within its width, e.g. 'Measure lead and copper' under Run tests and 'Match bottle IDs to sites' under Log samples."
+        "evidence": "Each description, such as 'Measure lead and copper' under 'Run tests', sits directly below its own chevron within its width."
       }
     }
   },
@@ -132,6 +132,50 @@
           "process-detail-column": {
             "answer": "yes",
             "evidence": "Each grey note, such as 'Measure lead and copper', sits directly under its chevron, within that chevron's width."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f74f20f53422db498e420fdee0874d351b4274a965f1f424aa2a82bfbf3a0eb4",
+      "checklist": "sha256:00783675a1671e4d62c1e72c5fa7549d3039e452207b14e33baea05b8f9c254e",
+      "images": {
+        "house": "sha256:650813e978016e11c1f7ec93fe870bca8bcdebcdaba353930a7788560eae9103"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Five chevrons are shown: Collect samples, Log samples, Run tests, Verify results, Release report."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "A lab testing pipeline where samples must be collected and logged before tests are run, verified and released, with chevrons pointing along the order."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "The chevron arrowheads all point right and the five steps run left to right in a single row."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "All five names are imperative verb plus plural noun (Collect samples, Log samples, Run tests, Verify results, Release report), each on a single line within its chevron."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "'Run tests' is a solid bright blue chevron with white text, while the other four are matching light grey chevrons with dark bold text."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "No multiple link styles: the five chevrons simply abut each other, with no separate lines or arrows, and the only distinction is the solid blue Run tests chevron among grey ones."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "The five chevrons have the same height (about y=517 to 621) on one row, and each notch fits against the point of the previous chevron."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each grey caption starts at its chevron's left edge and stays within its width, e.g. 'Measure lead and copper' under Run tests and 'Match bottle IDs to sites' under Log samples."
           }
         }
       }

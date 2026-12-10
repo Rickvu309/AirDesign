@@ -1,7 +1,7 @@
 {
   "block": "next-steps",
   "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
-  "checklist": "sha256:071c732a8445c123e5105e6831f59aaa2d7f87d9feaf097355f533186862f8db",
+  "checklist": "sha256:d47fd48990d2abc6654c24a75c2196c1ba6b8488a1851c39a2ce060d5fb594f8",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,75 +14,75 @@
     "house": {
       "next-steps-verb-first": {
         "answer": "yes",
-        "evidence": "All five steps open with an imperative verb: Sign, Size, Price, Bring, Appoint, in the same plain command form."
+        "evidence": "All five steps open with an imperative verb: Sign, Size, Price, Bring, Appoint, each followed by 'the ...' or a direct object."
       },
       "next-steps-count": {
         "answer": "yes",
-        "evidence": "Five numbered steps (1 to 5) are shown, inside the 3 to 7 range, and the title says 'Five steps'."
+        "evidence": "Five numbered steps (badges 1 to 5) are shown, inside the 3 to 7 range, with no overflow list."
       },
       "next-steps-who-when": {
         "answer": "yes",
-        "evidence": "Steps 1-4 show owner and date (Jonas 15 Jan 2027, Ana 29 Jan, Lea 12 Feb, Ana 26 Feb); step 5 has only 12 Mar 2027 with the owner left blank and no placeholder text."
+        "evidence": "Steps 1 to 4 show an owner (Jonas, Ana, Lea, Ana) and a date at right; step 5 has a date, 12 Mar 2027, and a blank owner with no placeholder text."
       },
       "next-steps-immediate": {
         "answer": "yes",
-        "evidence": "Steps are concrete start-up actions such as signing staffing agencies, sizing demand, pricing leases and appointing a country manager, each dated within Jan to Mar 2027, not restated recommendations."
+        "evidence": "Steps are concrete start-up actions such as signing staffing agencies, sizing demand and pricing leases, not restated recommendations."
       },
       "next-steps-one-level": {
         "answer": "yes",
-        "evidence": "Only step 2 has a sub-point, a single bullet 'Use the Nordic pilot's basket data', and it has no further nesting."
+        "evidence": "Only step 2 has a sub-point, a single bullet 'Use the Nordic pilot's basket data', with nothing nested beneath it."
       },
       "next-steps-groups": {
         "answer": "n/a",
-        "evidence": "No steps owned by different organisations: owners are individual first names (Jonas, Ana, Lea) in one flat list with no party groups."
+        "evidence": "No steps owned by different organisations: owners are the individuals Jonas, Ana and Lea in one single list with no party grouping."
       },
       "label-identifies-target": {
         "answer": "n/a",
-        "evidence": "No chart or diagram labels pointing at objects: the slide is a plain numbered list with owner and date columns at the right."
+        "evidence": "No chart or diagram labels: the slide is a numbered text list with owner and date columns, with no label pointing at a graphic."
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels that name a shared thing: just a numbered step list with owner names and dates."
+        "evidence": "No exhibit labels exist; the slide only has list text, owner names and dates, with no separate label naming the same thing."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels beside bars; the slide is a numbered text list."
+        "evidence": "No horizontal bars: the image is a numbered step list with right-aligned owner and date text."
       },
       "label-contrast": {
         "answer": "n/a",
-        "evidence": "No exhibit labels present; the slide shows list text only (owner and date text is covered by list-item-contrast)."
+        "evidence": "No exhibit labels are shown; the only text is list and header text, which is covered by the list and header contrast rules."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "Every item is a verb plus object phrase (Sign the two... agencies, Size demand..., Price the first ten..., Bring the launch plan..., Appoint the... manager), and the sub-point 'Use the...' follows the same imperative form."
+        "evidence": "Every step is an imperative verb plus object, e.g. 'Sign the two Benelux staffing agencies' and 'Price the first ten store leases'."
       },
       "list-item-numbering": {
         "answer": "yes",
-        "evidence": "Steps are sequential and carry dark navy numbered circles 1 to 5 down the left edge."
+        "evidence": "Steps are sequential and dated in order from 15 Jan to 12 Mar, and dark circular badges numbered 1 to 5 show that order."
       },
       "list-item-unordered": {
         "answer": "n/a",
-        "evidence": "The list is ordered, with numbered circles 1-5 and ascending dates from 15 Jan to 12 Mar 2027, not an unordered bullet list."
+        "evidence": "The list is ordered, not unordered: dark circle badges number steps 1 to 5 in date order."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "A bold heading 'Five steps set up the Benelux launch by March' sits above the list."
+        "evidence": "A bold heading 'Five steps set up the Benelux launch by March' sits above the list and introduces it."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "The one bullet item, 'Use the Nordic pilot's basket data', ends with no semicolon, comma or conjunction."
+        "evidence": "The one bullet item, 'Use the Nordic pilot's basket data', has no trailing semicolon, comma or conjunction."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on items: markers are identical navy circles holding the numerals 1-5, and the sub-point uses a small plain bullet dot."
+        "evidence": "No icons on items: each step has a plain navy numbered circle that only counts position, so there is no icon change to interpret."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "Step text and owner names are near-black navy on white, and the grey dates and sub-point text are a dark slate on white that still reads well above 4.5:1."
+        "evidence": "Step text is near-black navy on white, and the grey sub-bullet and dates look dark enough, well above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold heading 'Five steps set up the Benelux launch by March' is dark navy on a white background, far above 4.5:1."
+        "evidence": "The bold heading is near-black navy on a white background, very high contrast and large text."
       }
     }
   },
@@ -279,6 +279,90 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold near-black headline on white has very high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8844acb8022ed9dc19e1cf529b8fc298b5ddb152458fdeb6db5da23c148e490e",
+      "checklist": "sha256:071c732a8445c123e5105e6831f59aaa2d7f87d9feaf097355f533186862f8db",
+      "images": {
+        "house": "sha256:5fb0eaf276095b16614f21812243967f3af15ca2dd53852fc55736b3de02bf88"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "next-steps-verb-first": {
+            "answer": "yes",
+            "evidence": "All five steps open with an imperative verb: Sign, Size, Price, Bring, Appoint, in the same plain command form."
+          },
+          "next-steps-count": {
+            "answer": "yes",
+            "evidence": "Five numbered steps (1 to 5) are shown, inside the 3 to 7 range, and the title says 'Five steps'."
+          },
+          "next-steps-who-when": {
+            "answer": "yes",
+            "evidence": "Steps 1-4 show owner and date (Jonas 15 Jan 2027, Ana 29 Jan, Lea 12 Feb, Ana 26 Feb); step 5 has only 12 Mar 2027 with the owner left blank and no placeholder text."
+          },
+          "next-steps-immediate": {
+            "answer": "yes",
+            "evidence": "Steps are concrete start-up actions such as signing staffing agencies, sizing demand, pricing leases and appointing a country manager, each dated within Jan to Mar 2027, not restated recommendations."
+          },
+          "next-steps-one-level": {
+            "answer": "yes",
+            "evidence": "Only step 2 has a sub-point, a single bullet 'Use the Nordic pilot's basket data', and it has no further nesting."
+          },
+          "next-steps-groups": {
+            "answer": "n/a",
+            "evidence": "No steps owned by different organisations: owners are individual first names (Jonas, Ana, Lea) in one flat list with no party groups."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart or diagram labels pointing at objects: the slide is a plain numbered list with owner and date columns at the right."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels that name a shared thing: just a numbered step list with owner names and dates."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels beside bars; the slide is a numbered text list."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels present; the slide shows list text only (owner and date text is covered by list-item-contrast)."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "Every item is a verb plus object phrase (Sign the two... agencies, Size demand..., Price the first ten..., Bring the launch plan..., Appoint the... manager), and the sub-point 'Use the...' follows the same imperative form."
+          },
+          "list-item-numbering": {
+            "answer": "yes",
+            "evidence": "Steps are sequential and carry dark navy numbered circles 1 to 5 down the left edge."
+          },
+          "list-item-unordered": {
+            "answer": "n/a",
+            "evidence": "The list is ordered, with numbered circles 1-5 and ascending dates from 15 Jan to 12 Mar 2027, not an unordered bullet list."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "A bold heading 'Five steps set up the Benelux launch by March' sits above the list."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "The one bullet item, 'Use the Nordic pilot's basket data', ends with no semicolon, comma or conjunction."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on items: markers are identical navy circles holding the numerals 1-5, and the sub-point uses a small plain bullet dot."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "Step text and owner names are near-black navy on white, and the grey dates and sub-point text are a dark slate on white that still reads well above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold heading 'Five steps set up the Benelux launch by March' is dark navy on a white background, far above 4.5:1."
           }
         }
       }
