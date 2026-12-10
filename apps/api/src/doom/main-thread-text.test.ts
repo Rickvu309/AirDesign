@@ -148,6 +148,8 @@ describe("bytes from a picture or a site cannot hold the main thread", () => {
     ["a width of spaces", `${svg} viewBox="0 0 1 1" width="1`, '!"/>', " "],
     ["a fill of words", `${svg} width="1" height="1" fill="`, '"/>', "a-"],
     ["a style sheet of rules", `${svg} width="1" height="1"><style>`, "</style></svg>", "@a"],
+    ["a style sheet of letters", `${svg} width="1" height="1"><style>`, "</style></svg>", "a"],
+    ["a style sheet of opened comments", `${svg} width="1" height="1"><style>`, "</style></svg>", "/*"],
   ] as const)("cleans a picture with %s up to its limit", { timeout: 300_000 }, ([, head, tail, fill]) => {
     doubling(most, 6, svgWith(head, tail, fill))
   })

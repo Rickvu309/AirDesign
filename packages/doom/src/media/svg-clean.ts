@@ -301,7 +301,36 @@ const paintOnly: ReadonlySet<string> = new Set([...paints, ...filterSteps])
 const urlTargets = /url\(\s*['"]?#([A-Za-z_][\w.:-]*)/gi
 const simpleSelector = /^[\w-]*(?:[.#][\w-]+)*$/
 const selectorParts = /^[\w-]+|[.#][\w-]+/g
-const sheetRules = /([^{}]*)\{([^{}]*)\}/g
+
+function uncommented(css: string): string {
+  const kept: string[] = []
+  let from = 0
+  for (let open = css.indexOf("/*"); open !== -1; open = css.indexOf("/*", from)) {
+    const close = css.indexOf("*/", open + 2)
+    if (close === -1) break
+    kept.push(css.slice(from, open))
+    from = close + 2
+  }
+  kept.push(css.slice(from))
+  return kept.join("")
+}
+
+function sheetRules(css: string): (readonly [string, string])[] {
+  const rules: (readonly [string, string])[] = []
+  let last = 0
+  let selector: string | undefined
+  for (let at = 0; at < css.length; at += 1) {
+    const char = css[at]
+    if (char !== "{" && char !== "}") continue
+    if (char === "{") selector = css.slice(last, at)
+    else if (selector !== undefined) {
+      rules.push([selector, css.slice(last, at)])
+      selector = undefined
+    }
+    last = at + 1
+  }
+  return rules
+}
 
 const elementsIn = (element: MarkupElement): MarkupElement[] =>
   element.children.flatMap((child) => ("text" in child ? [] : [child]))
@@ -331,10 +360,10 @@ function sheetTargets(styles: readonly MarkupElement[]): Map<string, Set<string>
   for (const style of styles)
     for (const child of style.children) {
       if (!("text" in child)) continue
-      for (const [, selectors, body] of child.text.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(sheetRules)) {
-        const ids = referenced("style", body!)
+      for (const [selectors, body] of sheetRules(uncommented(child.text))) {
+        const ids = referenced("style", body)
         if (ids.length === 0) continue
-        for (const key of selectors!.split(",").flatMap(selectorKeys)) {
+        for (const key of selectors.split(",").flatMap(selectorKeys)) {
           const held = targets.get(key) ?? new Set<string>()
           ids.forEach((id) => held.add(id))
           targets.set(key, held)
