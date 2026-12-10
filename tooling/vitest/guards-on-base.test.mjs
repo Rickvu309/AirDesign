@@ -66,6 +66,26 @@ same("a changed matcher on its own line changes what is expected", touchedLines(
   [12, 12, true],
 ])
 
+const reformatted = touchedLines(
+  [
+    "--- a/layout.test.ts",
+    "+++ b/layout.test.ts",
+    "@@ -12 +12,2 @@",
+    "-  expect(layout(deck)).toBe(3);",
+    "+  expect(layout(deck))",
+    "+    .toBe(3)",
+    "--- a/weaker.test.ts",
+    "+++ b/weaker.test.ts",
+    "@@ -5 +5 @@",
+    "-  expect(count).toBe(3)",
+    "+  expect(count).toBeGreaterThan(0)",
+  ].join("\n"),
+)
+same("an expect line only wrapped or reformatted touches no test", reformatted.get("layout.test.ts"), [])
+same("a weakened assertion changes what is expected, so it is judged on the base", reformatted.get("weaker.test.ts"), [
+  [5, 5, true],
+])
+
 same("a hunk inside the second test touches only it", touchedTests([5, 20, 40], [[21, 22]]), [20])
 same("a hunk above every test touches them all", touchedTests([5, 20, 40], [[1, 2]]), [5, 20, 40])
 same("a hunk in the last test reaches to the end of the file", touchedTests([5, 20, 40], [[90, 90]]), [40])
