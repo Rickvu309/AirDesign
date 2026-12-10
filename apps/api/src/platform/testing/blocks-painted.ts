@@ -2,7 +2,7 @@ import { blocks, formats, type Need } from "@airdesign/taste"
 import { expect, it } from "vitest"
 import { type Finding, findingsAt, looks, message, paintedSweep } from "./painted-sweep.js"
 
-const filesByNeed: Record<Need, number> = { compare: 5, explain: 8, plan: 5, prove: 6, show: 4, state: 2 }
+const filesByNeed: Record<Need, number> = { compare: 5, explain: 8, plan: 5, prove: 6, show: 4, state: 3 }
 const maxBlocksPerFile = 12
 
 export function testPaintedBlocks(need: Need, file = 1): void {
