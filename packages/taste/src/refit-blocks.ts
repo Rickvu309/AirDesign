@@ -49,9 +49,10 @@ function nearestFit(
   was: Box,
   roomOf: (box: Box) => Room,
   least: Room,
+  held: doom.Props["sizing"] | undefined,
 ): Box | undefined {
   const fits = (box: Box) =>
-    box.w >= (least.w ?? 0) && box.h >= (least.h ?? 0) && faultAt(origin, deck, roomOf(box)) === undefined
+    box.w >= (least.w ?? 0) && box.h >= (least.h ?? 0) && faultAt(origin, deck, roomOf(box), held) === undefined
   if (fits(asked) || !fits(was)) return asked
   const h = Math.max(was.h, asked.h)
   const taller = { ...asked, y: asked.y === was.y ? asked.y : asked.y + asked.h - h, h }
@@ -71,7 +72,7 @@ export function fittedBox(
   const byWidth = sizing?.h === "hug" && !heightOf(origin)
   const roomOf = (box: Box): Room => (byWidth ? { w: box.w } : { w: box.w, h: box.h })
   const least = byWidth ? { w: sizing?.minW ?? 0 } : { w: sizing?.minW ?? 0, h: sizing?.minH ?? 0 }
-  return nearestFit(origin, doom.deckOf(fold), asked, was, roomOf, least)
+  return nearestFit(origin, doom.deckOf(fold), asked, was, roomOf, least, byWidth ? undefined : sizing)
 }
 
 export const refitBlocks: doom.Refit = (before, writes, after) => {
