@@ -71,7 +71,7 @@ it("starts on the production host for an automated browser and tags it automated
   expect(started()).toMatchObject({ dsn, initialScope: { tags: { automated: "true" } } })
 })
 
-it("starts in production with a tenth of traces and records no replay", () => {
+it("starts in production with a tenth of traces, records no replay and sends no sessions, which would carry an address", () => {
   vi.mocked(Sentry.init).mockImplementation(() => undefined)
   startSentry({ MODE: "production", VITE_SENTRY_DSN: dsn, VITE_COMMIT: commit }, person, production)
   expect(Sentry.init).toHaveBeenCalledOnce()
@@ -92,8 +92,17 @@ it("starts in production with a tenth of traces and records no replay", () => {
     stackFrameVariables: false,
   })
   const integrations = started().integrations
-  if (!Array.isArray(integrations)) throw new Error("integrations must be a list")
-  expect(integrations.map(({ name }) => name)).toEqual(["ScrubbedTrace", "BrowserTracing"])
+  if (typeof integrations !== "function") throw new Error("integrations must choose from the defaults")
+  const defaults = Sentry.getDefaultIntegrations({})
+  const chosen = integrations(defaults).map(({ name }) => name)
+  expect(defaults.map(({ name }) => name)).toContain("BrowserSession")
+  expect(chosen).not.toContain("BrowserSession")
+  expect(chosen.slice(-2)).toEqual(["ScrubbedTrace", "BrowserTracing"])
+  expect(chosen).toEqual([
+    ...defaults.map(({ name }) => name).filter((name) => name !== "BrowserSession"),
+    "ScrubbedTrace",
+    "BrowserTracing",
+  ])
   expect(Sentry.lazyLoadIntegration).not.toHaveBeenCalled()
   expect(Sentry.addIntegration).not.toHaveBeenCalled()
 })
