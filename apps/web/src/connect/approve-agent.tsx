@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AgentPair, type ConsentAgent } from "@/connect/agent-pair"
 import { useArmedAllow } from "@/connect/armed-allow"
-import { connectLoading, connectPermissions, signedInAccount } from "@/copy/connect-copy"
+import { allowNeedsMove, connectLoading, connectPermissions, signedInAccount } from "@/copy/connect-copy"
 
 export function ApproveAgent({
   agent,
@@ -137,11 +137,15 @@ export function ApproveAgent({
             </Button>
           </div>
         )}
-        <p className="grid min-h-[1lh] w-full text-center [overflow-wrap:anywhere] text-[length:var(--type-caption)] leading-[var(--leading-body)] text-quiet [&>span]:[grid-area:1/1]">
+        <p
+          aria-live="polite"
+          className="grid min-h-[1lh] w-full text-center [overflow-wrap:anywhere] text-[length:var(--type-caption)] leading-[var(--leading-body)] text-quiet [&>span]:[grid-area:1/1]"
+        >
           {space && (
             <span className="invisible before:content-[attr(data-copy)]" aria-hidden="true" data-copy={space.footer} />
           )}
-          <span>{footer}</span>
+          <span className="invisible before:content-[attr(data-copy)]" aria-hidden="true" data-copy={allowNeedsMove} />
+          <span>{armed.refused ? allowNeedsMove : footer}</span>
         </p>
       </section>
     </main>

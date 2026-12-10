@@ -1,4 +1,5 @@
 import { expect, type Page } from "@playwright/test"
+import { allowNeedsMove } from "../../apps/web/src/copy/connect-copy"
 import { connectChoices } from "../../apps/web/src/copy/connect-agent-copy"
 import { test } from "./deck-test"
 
@@ -61,6 +62,7 @@ test("a double-click as the window comes forward, or a click that never moved, a
   await page.mouse.up()
   await expect(page).toHaveURL(/\/oauth\/authorize/)
   expect(approvals.posts).toBe(0)
+  await expect(page.getByText(allowNeedsMove)).toBeVisible()
   await page.mouse.move(box.x - 24, box.y - 24)
   await allow.click()
   await expect(page).toHaveURL(approved)
@@ -72,6 +74,18 @@ test("a keyboard Allow approves once the window has settled", async ({ page }) =
   await expect(allow).not.toHaveAttribute("aria-disabled", "true")
   await allow.focus()
   await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(approved)
+  expect(approvals.posts).toBe(1)
+})
+
+test("a screen reader's Allow approves once the window has settled, with no pointer move or key press", async ({
+  page,
+}) => {
+  const { allow, approvals } = await openConsent(page)
+  await expect(allow).not.toHaveAttribute("aria-disabled", "true")
+  await allow.evaluate((element) => {
+    if (element instanceof HTMLElement) element.click()
+  })
   await expect(page).toHaveURL(approved)
   expect(approvals.posts).toBe(1)
 })
