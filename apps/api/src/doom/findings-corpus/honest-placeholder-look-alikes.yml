@@ -146,8 +146,8 @@
 - name: a hypothesis not yet tested and a risk not yet rated
   script: |
     const s = slide()
-    title(s, "Two claims decide the pilot")
-    block(s, "hypothesis", { hypotheses: [{ hypothesis: "Stores fill vans by noon", test: "Vans leave full on 9 of 10 days", status: "" }, { hypothesis: "Crews take one day to train", test: "Crews pass the check after one day", status: "Testing" }], basis: "" })
+    title(s, "Five claims decide the pilot")
+    block(s, "hypothesis", { hypotheses: [{ hypothesis: "Stores fill vans by noon", test: "Vans leave full on 9 of 10 days", status: "" }, { hypothesis: "Crews take one day to train", test: "Crews pass the check after one day", status: "Testing" }, { hypothesis: "Two-day delivery lifts repeat orders", test: "Repeat orders rose 9% in the pilot stores", status: "Supported" }, { hypothesis: "Vans cover the suburbs in one loop", test: "Three of five loops ran past 6 pm", status: "Rejected" }, { hypothesis: "Stores keep shelves full on launch day", test: "Count empty shelves at noon on launch day", status: "" }], basis: "" })
     source(s)
 - name: a line that says the board has not yet decided
   script: |

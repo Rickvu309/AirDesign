@@ -205,7 +205,7 @@
   script: |
     const s = slide()
     title(s, "Three steps start the Benelux launch")
-    block(s, "next-steps", { steps: [{ step: "Sign the two agencies", owner: "Owner to be agreed", date: "15 Jan 2027", party: "" }, { step: "Brief the board", owner: "Jonas", date: "Date to be confirmed", party: "" }] })
+    block(s, "next-steps", { steps: [{ step: "Sign the two agencies", owner: "Owner to be agreed", date: "15 Jan 2027", party: "" }, { step: "Brief the board", owner: "Jonas", date: "Date to be confirmed", party: "" }, { step: "Hire the Antwerp hub lead", owner: "Ana", date: "1 Feb 2027", party: "" }, { step: "Fit the first ten stores", owner: "Mei", date: "15 Mar 2027", party: "" }, { step: "Open the Antwerp hub", owner: "Lea", date: "2 May 2027", party: "" }] })
     source(s)
 - name: a decision whose decider an agent typed as not yet known
   finds:
@@ -213,5 +213,5 @@
   script: |
     const s = slide()
     title(s, "The board decides the Benelux launch in February")
-    block(s, "decisions-needed", { decisions: [{ decision: "Fund the Benelux launch", options: "+ $14M for 40 stores\n$9M for 25 stores", decides: "Not yet known", date: "26 Feb 2027" }] })
+    block(s, "decisions-needed", { decisions: [{ decision: "Fund the Benelux launch", options: "+ $14M for 40 stores\n$9M for 25 stores", decides: "Not yet known", date: "26 Feb 2027" }, { decision: "Set the margin that opens Germany", options: "4% store margin\n+ 6% store margin", decides: "Board", date: "26 Feb 2027" }, { decision: "Choose the Benelux delivery model", options: "+ Own hub near Antwerp\nThird-party logistics", decides: "Jonas, COO", date: "12 Mar 2027" }] })
     source(s)
