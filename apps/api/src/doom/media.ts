@@ -37,6 +37,18 @@ async function unreadable(db: Sql, deck: DeckId, email: string) {
   return (await deckRole(db, deck, email)) === undefined ? refused("owner") : undefined
 }
 
+const digestOf = (bytes: Uint8Array): string => createHash("sha256").update(bytes).digest("hex")
+
+export const namedBytes = (bytes: Uint8Array | undefined, sha256: string): Uint8Array | undefined =>
+  bytes !== undefined && digestOf(bytes) === sha256 ? bytes : undefined
+
+async function freed(store: OriginalStore, key: string, sha256: string): Promise<boolean> {
+  const stored = await store.read(key)
+  if (stored === undefined || namedBytes(stored, sha256) !== undefined) return stored === undefined
+  await store.delete(key)
+  return true
+}
+
 export function mediaKey(email: string, deck: DeckId, sha256: string): string {
   return `media/${createHash("sha256").update(email).digest("hex")}/${deck}/${sha256}`
 }
@@ -74,6 +86,7 @@ export async function uploadMedia(
   if (store === undefined) return (await unowned(db, parsed.deck, email)) ?? refused("storage")
   const placed = await placedMedia(db, parsed, email)
   if (!placed.ok) return placed
+  if (!placed.fresh) await freed(store, placed.row.key, parsed.sha256)
   return { ok: true, ...(await store.upload(placed.row.key, placed.row.bytes)) }
 }
 
@@ -85,10 +98,10 @@ export async function keepMedia(
   store: OriginalStore | undefined,
 ): Promise<{ readonly ok: true; readonly sha256: string; readonly fresh: boolean } | ReturnType<typeof refused>> {
   if (store === undefined) return refused("storage")
-  const sha256 = createHash("sha256").update(bytes).digest("hex")
+  const sha256 = digestOf(bytes)
   const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email)
   if (!placed.ok) return placed
-  if ((await store.size(placed.row.key)) !== placed.row.bytes) await store.write(placed.row.key, bytes)
+  if (await freed(store, placed.row.key, sha256)) await store.write(placed.row.key, bytes)
   return { ok: true, sha256, fresh: placed.fresh }
 }
 
@@ -114,7 +127,7 @@ export async function storedMedia(
   store: OriginalStore | undefined,
 ): Promise<Uint8Array | undefined> {
   const row = await held(db, deck, sha256)
-  return shownMedia(row === undefined || store === undefined ? undefined : await store.read(row.key))
+  return shownMedia(row === undefined || store === undefined ? undefined : namedBytes(await store.read(row.key), sha256))
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }
@@ -132,7 +145,7 @@ export async function storedPixelSize(
   if (row === undefined || store === undefined) return undefined
   const known = pixelSizes.get(sha256)
   if (known !== undefined) return known
-  const bytes = await store.read(row.key)
+  const bytes = namedBytes(await store.read(row.key), sha256)
   if (bytes === undefined) return undefined
   const found = mediaSize(bytes)
   const size =

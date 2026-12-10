@@ -10,9 +10,26 @@ type Unpainted = {
   definitions?: unknown
   values?: unknown
   hand?: unknown
+  locked?: unknown
+  nameFollows?: unknown
+  fills?: readonly doom.Paint[]
+  strokes?: readonly doom.Paint[]
 }
 
-const turned = new Set(["figure"])
+const pinLabel = "Part"
+
+function turnedScene(origin: doom.Props["origin"]): doom.Props["origin"] | undefined {
+  if (origin.block !== "figure") return undefined
+  const { title: _title, subtitle: _subtitle, pins, ...scene } = origin.props
+  const placed = Array.isArray(pins)
+    ? pins.map((pin) =>
+        typeof pin === "object" && pin !== null && !Array.isArray(pin) ? { on: pin.on ?? null, label: pinLabel } : pin,
+      )
+    : pins
+  return { ...origin, props: placed === undefined ? scene : { ...scene, pins: placed } }
+}
+
+const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
 
 function painted(node: doom.Node): doom.Node {
   const {
@@ -22,12 +39,21 @@ function painted(node: doom.Node): doom.Node {
     definitions: _definitions,
     values: _values,
     hand: _hand,
+    locked: _locked,
+    nameFollows: _nameFollows,
+    fills,
+    strokes,
     ...kept
   } = node as doom.Node & Unpainted
-  const block = (origin as { readonly block?: unknown } | undefined)?.block
-  return (typeof block === "string" && turned.has(block) ? { ...kept, origin } : kept) as doom.Node
+  const scene = origin === undefined ? undefined : turnedScene(origin as doom.Props["origin"])
+  const [shownFills, shownStrokes] = [seen(fills), seen(strokes)]
+  return {
+    ...kept,
+    ...(shownFills === undefined ? {} : { fills: shownFills }),
+    ...(shownStrokes === undefined ? {} : { strokes: shownStrokes }),
+    ...(scene === undefined ? {} : { origin: scene }),
+  } as doom.Node
 }
-
 export function presentFold(source: doom.Doom): doom.Doom | undefined {
   const deck = [...source.nodes.values()].find((node) => node.type === "deck")
   if (deck === undefined) return undefined

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { deckRoutes, presentFoldPath, presentMediaPath, presentRoutes, shareRoutes } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
@@ -145,6 +146,28 @@ describe("a present link", () => {
     expect((await picture(token, otherSha)).status).toBe(404)
     await link(deck, false)
     expect((await picture(token, sha)).status).toBe(404)
+  })
+
+  it("serves no bytes an editor stored under a picture's hash that are not that picture, until the real one is added", async () => {
+    const deck = await fourSlides()
+    expect((await stack.post(shareRoutes.share.path, { deck, email: editor.email, role: "can-edit" }, owner)).ok).toBe(
+      true,
+    )
+    const real = square(7)
+    const planted = square(8)
+    const sha256 = createHash("sha256").update(real).digest("hex")
+    const signed = await stack.post(deckRoutes.mediaUpload.path, { deck, bytes: real.length, sha256 }, editor)
+    stack.store.put(signed.url, planted, signed.headers)
+    const placed = await stack.edit(owner, deck, [
+      { node: "b:1", prop: "fills", value: [{ kind: "image", asset: sha256, fit: "fill" }] },
+    ] as never)
+    expect(placed.ok).toBe(true)
+    const token = await tokenOf(deck)
+    expect((await picture(token, sha256)).status).toBe(404)
+    expect(await stack.upload(owner, deck, real)).toBe(sha256)
+    const shown = await picture(token, sha256)
+    expect(shown.status).toBe(200)
+    expect(shown.text).toContain('width="7"')
   })
 
   it("reads the shown deck once per rev for all its pictures, and still refuses hidden, deleted and trashed ones", async () => {

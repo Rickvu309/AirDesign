@@ -176,3 +176,39 @@ it("queues an added picture's object for removal when its account is deleted", a
   expect(await keys(id)).toEqual([])
   expect((await admin.query("select key from deck.original_delete where key = $1", [key])).rows).toEqual([{ key }])
 })
+
+it("refuses a picture a person's edit names by a web address or a brand, and keeps one the layer already holds", async () => {
+  const id = await deck()
+  const layer = "p:1"
+  const edit = (once: string, writes: readonly unknown[]) =>
+    post("/doom/edit", { deck: id, edit: { once, author: { kind: "person", id: "tab" }, writes } })
+  let base: number | undefined
+  const picture = (asset: string, extra: object = {}) => ({
+    node: layer,
+    prop: "fills",
+    value: [{ kind: "image", asset, fit: "fill", ...extra }],
+    ...(base === undefined ? {} : { base }),
+  })
+  const placed = await edit("place", [
+    { node: layer, prop: "type", value: "shape" },
+    { node: layer, prop: "parent", value: { id: "s:3", at: "a5" } },
+    { node: layer, prop: "box", value: { x: 0, y: 0, w: 100, h: 100, rotation: 0, flipH: false, flipV: false } },
+    picture(sha256),
+  ])
+  expect(placed.json).toMatchObject({ ok: true })
+  base = (placed.json as { rev: number }).rev
+  for (const asset of ["https://example.com/a.png", "brand:example.com"])
+    expect((await edit(`web ${asset}`, [picture(asset)])).json).toMatchObject({
+      ok: false,
+      refusal: "edit",
+      refused: "shape",
+      node: layer,
+      prop: "fills",
+    })
+  const old = "https://example.com/old.png"
+  await admin.query(
+    `update deck.doom_node set node = jsonb_set(node, '{fills}', $3::jsonb) where deck = $1 and id = $2`,
+    [id, layer, JSON.stringify(picture(old).value)],
+  )
+  expect((await edit("dim", [picture(old, { opacity: 0.5 })])).json).toMatchObject({ ok: true })
+})

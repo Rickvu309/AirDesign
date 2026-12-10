@@ -40,7 +40,10 @@ export class FolderOriginalStore implements OriginalStore {
   private file(key: string): string {
     const parts = key.split("/")
     if (parts.length === 0 || !parts.every((part) => segment.test(part))) throw new Error("key")
-    return path.join(this.folder, ...parts)
+    return path.join(
+      this.folder,
+      ...parts.map((part) => part.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`)),
+    )
   }
 
   private signature(method: Method, key: string, bytes: string, until: string): Buffer {

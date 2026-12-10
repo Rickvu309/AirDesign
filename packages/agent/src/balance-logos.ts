@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { balancedLogos } from "@airdesign/taste"
 
 import type { DeckHost } from "./deck-host.js"
-import { pictureSizes } from "./named-image.js"
+import { pictureSizes, storedAsset } from "./named-image.js"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type Logo = { readonly node: doom.Node; readonly picture: doom.Node; readonly inset: number }
@@ -33,7 +33,7 @@ export async function knowPictures(
   pictures: Map<string, doom.Natural>,
 ): Promise<void> {
   const unknown = [...new Set(nodes.flatMap((node) => logoOf(view, node)?.picture ?? []).map(assetOf))].filter(
-    (asset) => !pictures.has(asset),
+    (asset) => !pictures.has(asset) && storedAsset.test(asset),
   )
   const found = unknown.length === 0 ? undefined : await host.images?.(deck, unknown)
   if (found !== undefined) for (const [asset, size] of pictureSizes(found)) pictures.set(asset, size)
