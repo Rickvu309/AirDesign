@@ -119,6 +119,57 @@ describe("undo_run", () => {
     expect(fold.runs.get(runId)?.undone).toBe(true)
   })
 
+  it("lists the person's later edit to a layer the run changed as kept, and says so", async () => {
+    const { by, deck, runId, title } = await renamed()
+    await by.call("stop_run", { deck, runId })
+    const typed = await by.decks.edit(deck as never, {
+      once: "typed",
+      author: { kind: "person", id: "quan" },
+      writes: [{ node: title, prop: "opacity", value: 0.6 }],
+    })
+    expect(typed.ok).toBe(true)
+    const undone = await by.call("undo_run", { deck, runId })
+    expect(undone.fields).toMatchObject({
+      ok: true,
+      kept: [title],
+      note: "Undone. Later changes to “Title” were kept.",
+    })
+    const fold = by.decks.decks.get(deck as never)!
+    expect(doom.propOf(fold.nodes.get(title), "name")).toBe("Title")
+    expect(doom.propOf(fold.nodes.get(title), "opacity")).toBe(0.6)
+  })
+
+  it("redoes an undone run of ordinary edits exactly, and undoes it again", async () => {
+    const { by, deck, runId, title } = await renamed()
+    const name = () => doom.propOf(by.decks.decks.get(deck as never)!.nodes.get(title), "name")
+    expect((await by.call("undo_run", { deck, runId })).fields).toMatchObject({ ok: true })
+    expect(name()).toBe("Title")
+    expect((await by.call("undo_run", { deck, runId, redo: true })).fields).toMatchObject({ ok: true, note: "Redone" })
+    expect(name()).toBe("Renamed")
+    expect(by.decks.decks.get(deck as never)!.runs.get(runId)?.undone).toBe(false)
+    expect((await by.call("undo_run", { deck, runId })).fields).toMatchObject({ ok: true })
+    expect(name()).toBe("Title")
+  })
+
+  it("refuses to redo over a change made after the undo, and names the layer", async () => {
+    const { by, deck, runId, title } = await renamed()
+    await by.call("undo_run", { deck, runId })
+    const named = await by.decks.edit(deck as never, {
+      once: "named",
+      author: { kind: "person", id: "quan" },
+      writes: [{ node: title, prop: "name", value: "Headline" }],
+    })
+    expect(named.ok).toBe(true)
+    const redone = await by.call("undo_run", { deck, runId, redo: true })
+    expect(redone.fields).toMatchObject({
+      ok: false,
+      reason: "changed",
+      changed: [title],
+      note: "Unable to redo. “Headline” was changed after the undo, and redo would overwrite that. Undo that change first, or make the run's change again.",
+    })
+    expect(doom.propOf(by.decks.decks.get(deck as never)!.nodes.get(title), "name")).toBe("Headline")
+  })
+
   it("takes the agent's own turn off a layer it leaves where the agent put it, and keeps the turn the person saw", async () => {
     const by = agent()
     const made = await by.call("execute", { script: 'createDeck({ name: "Board" })' })

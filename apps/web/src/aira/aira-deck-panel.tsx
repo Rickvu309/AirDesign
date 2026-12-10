@@ -51,7 +51,10 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   slides = [],
   onSlide,
 }: {
-  readonly deck: Pick<DoomDeck, "deck" | "undoRun" | "view" | "server" | "subscribe">
+  readonly deck: Pick<
+    DoomDeck,
+    "deck" | "undoRun" | "redoRun" | "redoable" | "runTimes" | "view" | "server" | "subscribe"
+  >
   readonly assetUrl: (asset: string) => string | undefined
   readonly Slide: SlidePicture
   readonly start?: AiraStart
@@ -94,6 +97,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       captureReview={(options) => captureReviewSlides(deck.server(), assetUrl, options)}
       undoneRun={(run) => deck.view().runs.get(run)?.undone}
       runSlides={runSlides}
+      runs={deck}
       changedSlides={async (runs, rev, signal) => slidesChangedByRuns(await viewAtRev(deck, rev, signal), runs)}
       {...(welcome === undefined ? {} : { welcome })}
       {...(start === undefined ? {} : { start })}

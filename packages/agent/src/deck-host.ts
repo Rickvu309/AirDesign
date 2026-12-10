@@ -2,6 +2,7 @@ import type {
   AgentTemplateScope,
   DeckId,
   DoomRefusal,
+  DoomUndoneTurn,
   FeedbackResult,
   SlideFormat,
   TabSelection,
@@ -36,17 +37,13 @@ export type RunLog = {
   readonly ok: true
   readonly edits: readonly unknown[]
   readonly replaced: readonly unknown[]
+  readonly undone?: DoomUndoneTurn
 }
 
 export type SlideShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
 
 export type UndoHost = Pick<DeckHost, "open" | "edit" | "run" | "positionsAt" | "measure"> & {
   readonly undoRevs: (deck: DeckId, agent: string) => Promise<ReadonlySet<doom.Rev>>
-  readonly redoWrites?: (
-    deck: DeckId,
-    run: string,
-    agent: string,
-  ) => Promise<{ readonly ok: true; readonly writes: readonly doom.Write[] } | DoomRefusal>
 }
 
 export type TemplatesAsked = {

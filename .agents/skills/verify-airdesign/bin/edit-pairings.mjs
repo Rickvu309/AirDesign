@@ -65,6 +65,8 @@ export function faultsOf(scenario, result, S) {
     }
     if (each.undone !== undefined && result.end.fold.runs.get(each.undone)?.undone !== true)
       faults.push(`${each.undone} is not undone`)
+    if (each.shown !== undefined && result.end.fold.runs.get(each.shown)?.undone !== false)
+      faults.push(`${each.shown} is not back after its redo`)
     const set = result.recoloured
     const layer = set === undefined ? undefined : result.end.fold.nodes.get(set.node)
     if (each.kept === "fills" && !S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))

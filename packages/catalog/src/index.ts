@@ -101,6 +101,9 @@ export {
   viewTools,
   type DoomCaught,
   type DoomRan,
+  type DoomUndoneTurn,
+  type DoomRunTimes,
+  runTimesLimit,
   type DoomLanded,
   type DoomOpened,
   type DoomScreenshotsKept,
@@ -167,6 +170,6 @@ export {
   readAutoReset,
   type Credits,
 } from "./credits-routes.js"
-export { undoStaysNote, type UndoStays } from "./undo-copy.js"
+export { redoChangedNote, redoTooOldNote, undoStaysNote, type UndoStays } from "./undo-copy.js"
 export { runUndoStays } from "./run-undo-stays.js"
 export { productVersion } from "./product-version.js"

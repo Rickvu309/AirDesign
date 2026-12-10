@@ -151,7 +151,7 @@ export { holdsLineEnd } from "./line-end-holder.js"
 export { readLinkAddress, withScheme } from "./link.js"
 export { completedEdit, detachingWrites, freedSizing, handWrites, keptByHand } from "./linked-block.js"
 export { listNumbers } from "./list-numbers.js"
-export { liveRuns, runsOf } from "./live-runs.js"
+export { type ListedRun, liveRuns, runsOf } from "./live-runs.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
 export {
   type Matrix,

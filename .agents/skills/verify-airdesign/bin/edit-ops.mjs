@@ -72,6 +72,12 @@ const person = {
     if (run === undefined) return { ok: false, why: "no agent run" }
     return tab.deck.undoRun(run)
   },
+  redoRun: async (tab, world) => {
+    const run = world.runs.at(-1)
+    if (run === undefined) return { ok: false, why: "no agent run" }
+    if (tab.deck.redoRun === undefined) return { ok: false, why: "no redo of a run in this code" }
+    return tab.deck.redoRun(run)
+  },
   style: (tab, _world, choice = 0) => pushed(intent(tab, (view) => tab.code.blocks.restyle(view, choice))),
   paste: (tab) =>
     pushed(

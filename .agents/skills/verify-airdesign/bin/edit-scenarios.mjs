@@ -272,4 +272,18 @@ export const scenarios = [
     ],
     expect: [{ linked: true, landed: true }],
   },
+  {
+    name: "an agent run undone in one tab after the person typed, then redone from another tab that went offline",
+    steps: [
+      ["agent", "rename"],
+      ["a", "type"],
+      ["a", "undoRun"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["b", "offline"],
+      ["b", "redoRun"],
+      ["b", "online"],
+    ],
+    expect: [{ shown: "run-0" }],
+  },
 ]

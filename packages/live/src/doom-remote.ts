@@ -9,6 +9,7 @@ import {
   type DoomScreenshotsKept,
   type DoomOpened,
   type DoomRan,
+  type DoomRunTimes,
   type SlideScreenshots,
   type TabSelection,
 } from "@airdesign/catalog"
@@ -37,6 +38,7 @@ export type DoomRemote = {
     signal?: AbortSignal,
   ): Promise<DoomCaught>
   run?(body: { readonly deck: string; readonly run: string }): Promise<DoomRan>
+  runs?(body: { readonly deck: string; readonly runs: readonly string[] }): Promise<DoomRunTimes>
   screenshots?(body: {
     readonly deck: string
     readonly rev: number
@@ -78,6 +80,7 @@ export function httpDoomRemote(): DoomRemote {
     since: async (body, signal) => doomRoutes.since.result(await post(doomRoutes.since.path, body, signal)),
     screenshots: async (body) => doomRoutes.screenshots.result(await post(doomRoutes.screenshots.path, body)),
     run: async (body) => doomRoutes.run.result(await post(doomRoutes.run.path, body)),
+    runs: async (body) => doomRoutes.runs.result(await post(doomRoutes.runs.path, body)),
   }
 }
 
@@ -170,7 +173,7 @@ export function memoryDoomRemote(
       if (doom.isRefusal(landing)) return { ok: false, refusal: "edit", ...landing }
       const next = landing.doom
       if (next === stored.fold) return { ok: true, deck: id.deck, rev: next.rev }
-      if (read.author.kind === "agent" && read.author.run !== undefined)
+      if ((read.author.kind === "agent" && read.author.run !== undefined) || read.runUndo !== undefined)
         stored.replaced.set(landed.rev, doom.replacedBy(stored.fold, landed))
       stored.fold = next
       stored.log.push(landed)
@@ -181,13 +184,34 @@ export function memoryDoomRemote(
       const id = readDeckId(body.deck)
       const stored = id.ok ? decks.get(id.deck) : undefined
       if (!id.ok || stored === undefined) return refusal("deck")
-      const edits = stored.log.filter((landed) => landed.author.run === body.run)
+      const turns = stored.log.filter((landed) => landed.runUndo?.run === body.run)
+      const from = turns.findLast((landed) => landed.runUndo?.undone === false)?.rev ?? 0
+      const edits = stored.log.filter(
+        (landed) =>
+          (landed.author.run === body.run || landed.runUndo?.run === body.run) &&
+          landed.runUndo?.undone !== true &&
+          landed.rev >= from,
+      )
+      const last = turns.at(-1)
+      const bases = new Set(
+        last?.writes.flatMap(({ blockUndo, base }) => (blockUndo === "discard" && base !== undefined ? [base] : [])),
+      )
+      const undone =
+        last?.runUndo?.undone === true
+          ? {
+              edit: wire(last),
+              replaced: wire(stored.replaced.get(last.rev) ?? []) as unknown[],
+              inserts: stored.log.filter((landed) => bases.has(landed.rev)).map(wire),
+              expired: false,
+            }
+          : undefined
       return {
         ok: true,
         deck: id.deck,
         rev: stored.fold.rev,
         edits: edits.map(wire),
         replaced: edits.map((landed) => wire(stored.replaced.get(landed.rev) ?? [])),
+        ...(undone === undefined ? {} : { undone }),
       }
     },
     async since(body, signal) {

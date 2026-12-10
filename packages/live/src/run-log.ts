@@ -64,3 +64,34 @@ export function runToUndo(
     return { ok: false, reason: "nothing" } as const
   return { ok: true, edits, started } as const
 }
+
+export type UndoneTurnRead =
+  | { readonly ok: true; readonly turn: doom.RunTurn }
+  | { readonly ok: false; readonly reason: "offline" | "expired" | "unavailable" }
+
+export async function undoneTurnOf(
+  remote: DoomRemote,
+  deck: DeckId,
+  viewOf: () => doom.Doom,
+  run: string,
+  hold: (nodes: readonly string[]) => Promise<boolean>,
+): Promise<UndoneTurnRead> {
+  const answer = await remote.run?.({ deck, run }).catch(() => undefined)
+  if (answer === undefined) return offline
+  if (!answer.ok) return { ok: false, reason: answer.refusal === "expired" ? "expired" : "unavailable" }
+  const undone = answer.undone
+  if (undone === undefined) return { ok: false, reason: "unavailable" }
+  if (undone.expired) return { ok: false, reason: "expired" }
+  const created = new Set(
+    undone.inserts.flatMap((raw) =>
+      ((raw as { readonly writes?: readonly { readonly node?: unknown; readonly prop?: unknown }[] }).writes ?? [])
+        .filter((write) => write.prop === "type")
+        .map((write) => String(write.node)),
+    ),
+  )
+  const named = [...writtenNodes([(undone.edit as { readonly writes?: unknown }).writes, undone.replaced])]
+  const missing = named.filter((node) => !created.has(node) && !viewOf().nodes.has(node as doom.NodeId))
+  if (missing.length > 0 && !(await hold(missing))) return { ok: false, reason: "unavailable" }
+  const turn = doom.readRunTurn(undone, viewOf())
+  return doom.isRefusal(turn) ? { ok: false, reason: "unavailable" } : { ok: true, turn }
+}

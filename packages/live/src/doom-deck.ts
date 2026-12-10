@@ -1,4 +1,4 @@
-import { runUndoStays, type DeckId } from "@airdesign/catalog"
+import { runTimesLimit, runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
 import {
@@ -22,6 +22,8 @@ import type {
   DoomDeck,
   DoomOptions,
   Notice,
+  Redoable,
+  RedoneRun,
   Refused,
   Sent,
   Synced,
@@ -40,7 +42,7 @@ import { statusOf, type DeckStatus } from "./doom-status.js"
 import { keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
 import { reopenGap } from "./reopen-gap.js"
-import { runReader, runToUndo } from "./run-log.js"
+import { runReader, runToUndo, undoneTurnOf } from "./run-log.js"
 import { runUndoReworker } from "./run-undo-rework.js"
 import { watchedRunsOf } from "./watched-runs.js"
 import {
@@ -469,17 +471,18 @@ export function connected(
     const { edits, started } = read
     const now = view()
     const undoable = { run: edits, started }
+    const owned = ownedRevs(turned.keys())
     const undone = doom.undo(now, undoable, {
       author,
       once: nextOnce(),
       measure: measure(),
-      owned: ownedRevs(turned.keys()),
+      owned,
       runUndo: { run, undone: true },
       variables: variablesOf,
       readBase: now.rev,
     })
     if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
-    const stays = runUndoStays(edits, undone)
+    const stays = runUndoStays(edits, undone, now, owned)
     if (undone.edit.writes.length === 0)
       return [...stays.kept, ...stays.left, ...stays.waiting].length === 0
         ? { ok: false, reason: "nothing" }
@@ -497,6 +500,51 @@ export function connected(
     remember(turned, pushed.once, pressed)
     healer.owe()
     return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
+  }
+
+  async function redoing(run: string): Promise<{ readonly now: doom.Doom; readonly redone: doom.Undoing } | RedoneRun> {
+    if (view().runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
+    if (!(await catchUp()).ok) return { ok: false, reason: "offline" }
+    const read = await undoneTurnOf(remote, deck, view, run, resync)
+    if (!read.ok) return read
+    const now = view()
+    if (now.runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
+    const redone = doom.redoRun(now, read.turn, {
+      author,
+      once: nextOnce(),
+      measure: measure(),
+      owned: new Set(),
+      runUndo: { run, undone: false },
+      variables: variablesOf,
+      readBase: now.rev,
+    })
+    if ("changed" in redone) return { ok: false, reason: "changed", changed: redone.changed }
+    if (doom.isRefusal(redone)) return { ok: false, reason: "refused", refused: redone }
+    return { now, redone }
+  }
+
+  async function runTimes(runs: readonly string[]): Promise<ReadonlyMap<string, number> | undefined> {
+    if (runs.length === 0) return new Map()
+    const answer = await remote.runs?.({ deck, runs: runs.slice(0, runTimesLimit) }).catch(() => undefined)
+    return answer?.ok === true
+      ? new Map(Object.entries(answer.times).map(([run, at]) => [run, Date.parse(at)]))
+      : undefined
+  }
+
+  async function redoable(run: string): Promise<Redoable> {
+    const found = await redoing(run)
+    return "redone" in found ? { ok: true } : found
+  }
+
+  async function redoRun(run: string): Promise<RedoneRun> {
+    const found = await redoing(run)
+    if (!("redone" in found)) return found
+    const { now, redone } = found
+    const pushed = enqueue(now, redone.edit, () => redone.after)
+    if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
+    redoSteps = redoSteps.filter((step) => step.run !== run)
+    healer.owe()
+    return { ok: true, once: pushed.once, saved: pushed.saved }
   }
 
   function push(asked: readonly doom.Write[], pushing?: Parameters<DoomDeck["push"]>[1]): ReturnType<DoomDeck["push"]> {
@@ -586,6 +634,9 @@ export function connected(
     undo: () => (edits() ? turn(undoSteps, redoSteps) : { ok: false, reason: "nothing" }),
     redo: () => (edits() ? turn(redoSteps, undoSteps) : { ok: false, reason: "nothing" }),
     undoRun: (run) => (edits() ? undoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
+    redoRun: (run) => (edits() ? redoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
+    runTimes,
+    redoable: (run) => (edits() ? redoable(run) : Promise.resolve({ ok: false, reason: "nothing" })),
     sync,
     catchUp,
     ...following.shown,

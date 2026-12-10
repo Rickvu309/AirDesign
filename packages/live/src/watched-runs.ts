@@ -27,9 +27,10 @@ export function watchedRunsOf(now: () => number, opened: number | undefined) {
         heard = { at, head: answer.rev }
       return answer
     },
-    watch(run: string | undefined, read: doom.Landed, before: doom.Doom) {
-      if (run === undefined) return
-      if (read.phase === "start") {
+    watch(author: string | undefined, read: doom.Landed, before: doom.Doom) {
+      const run = read.runUndo?.run ?? author
+      if (run === undefined || read.runUndo?.undone === true) return
+      if (read.phase === "start" || read.runUndo?.undone === false) {
         watched.delete(run)
         if (caught === undefined) return
         watched.set(run, { started: before, edits: [], seen: caught })

@@ -1,50 +1,47 @@
+import { redoChangedNote, redoTooOldNote } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
-import { answered, hostRefused, refused, told, type Answer } from "./answer.js"
+import { answered, doomRefused, hostRefused, told, type Answer } from "./answer.js"
 import type { Opened, UndoHost } from "./deck-host.js"
 
-export async function redoDiscardedRun(
+const estimate = doom.measureWith({})
+
+export async function redoRun(
   opened: Opened,
   runId: string,
   run: { readonly agent: string; readonly name: string; readonly undone: boolean },
   once: string,
   locked: UndoHost,
+  names: (ids: readonly doom.NodeId[]) => readonly string[],
 ): Promise<Answer> {
   const { deck } = opened
-  const saved = run.undone ? await locked.redoWrites?.(deck, runId, run.agent) : undefined
-  if (saved?.ok === false) return hostRefused(saved)
-  if (saved === undefined || saved.writes.length === 0)
+  const nothing = (note: string) => told(false, { ok: false, reason: "nothing", deck, runId, note })
+  if (!run.undone) return nothing("Nothing to redo. This run is not undone.")
+  const logged = await locked.run(deck, runId)
+  if (!logged.ok) return logged.refusal === "expired" ? nothing(redoTooOldNote) : hostRefused(logged)
+  if (logged.undone === undefined)
+    return nothing("Unable to redo. This undo was saved before redo could bring it back.")
+  if (logged.undone.expired) return nothing(redoTooOldNote)
+  const turn = doom.readRunTurn(logged.undone, opened.fold)
+  if (doom.isRefusal(turn)) return doomRefused(turn)
+  const redone = doom.redoRun(opened.fold, turn, {
+    author: { kind: "agent", id: run.agent, run: runId, ...(run.name === "" ? {} : { name: run.name }) },
+    once,
+    measure: estimate,
+    owned: new Set(),
+    runUndo: { run: runId, undone: false },
+    variables: variablesOf,
+  })
+  if ("changed" in redone)
     return told(false, {
       ok: false,
-      reason: "nothing",
+      reason: "changed",
       deck,
       runId,
-      note: "Redo is available when Undo only removed untouched blocks.",
+      changed: redone.changed,
+      note: redoChangedNote(names(redone.changed)),
     })
-  if (saved.writes.some(({ node }) => opened.fold.nodes.has(node))) return refused("stale")
-  const asked = {
-    once,
-    author: { kind: "agent" as const, id: run.agent, run: runId, ...(run.name === "" ? {} : { name: run.name }) },
-    writes: saved.writes,
-    readBase: opened.fold.rev,
-    runUndo: { run: runId, undone: false },
-  }
-  const edit = { ...asked, writes: inLook(opened.fold, asked) }
-  const landed = await locked.edit(deck, edit)
+  if (doom.isRefusal(redone)) return doomRefused(redone)
+  const landed = await locked.edit(deck, redone.edit)
   return landed.ok ? answered("Redone", { ok: true, deck, runId, rev: landed.rev }) : hostRefused(landed)
-}
-
-function inLook(fold: doom.Doom, edit: doom.Edit): readonly doom.Write[] {
-  const after = doom.applyEdit(fold, { ...edit, rev: doom.rev(fold.rev + 1) })
-  if (doom.isRefusal(after)) return edit.writes
-  const nodes = new Set(edit.writes.map(({ node }) => node))
-  const healed = new Map<string, unknown>(
-    doom
-      .healWrites(after, variablesOf, nodes)
-      .flatMap((write) => (write.prop === "bound" ? [] : [[`${write.node} ${write.prop}`, write.value] as const])),
-  )
-  return edit.writes.map((write) => {
-    const key = `${write.node} ${write.prop}`
-    return healed.has(key) ? { ...write, value: healed.get(key) } : write
-  })
 }
