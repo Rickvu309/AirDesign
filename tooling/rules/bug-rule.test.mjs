@@ -101,6 +101,14 @@ if (missing.length !== 1 || missing[0] !== "no-comments has no test") {
 }
 write(plugin, `${rules}/no-comments.test.js`, "export const saved = 1\n")
 if (ruleGaps(plugin).length !== 0) throw new Error("a wired rule was reported as a gap")
+write(plugin, `${rules}/security/no-pr-by-branch.js`, "export default {}\n")
+const nested = ruleGaps(plugin)
+if (
+  nested.join("\n") !==
+  "no-pr-by-branch has no test\nno-pr-by-branch is missing from index.js\nno-pr-by-branch is missing from oxlintrc.json"
+) {
+  throw new Error(`a rule in a subfolder must be checked like any other\n${nested.join("\n")}`)
+}
 
 const dirty = sample()
 write(dirty, "apps/site/.gitignore", ".astro/\n")

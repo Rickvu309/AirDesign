@@ -1,4 +1,4 @@
-import { expectAccepts, expectRejects } from "../harness.js"
+import { expectAccepts, expectRejects } from "../../harness.js"
 
 const rule = { "airdesign/no-pr-by-branch": "error" }
 const message = "Find a pull request by its branch only through ownPullsArgs"
