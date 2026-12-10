@@ -3,7 +3,7 @@ import { expect, it } from "vitest"
 import { type Intent, readIntent } from "../intents/index.js"
 import { compileIntent } from "../intents/index.js"
 import { applyEdit, applyStep } from "../history/index.js"
-import { changingWrites } from "../model/index.js"
+import { changingWrites, sameValue } from "../model/index.js"
 import { nameFromTitleWrites } from "../history/index.js"
 import type { Author, Doom, Edit, Write } from "../model/index.js"
 import { doomFromTree } from "../history/index.js"
@@ -125,8 +125,7 @@ function personWrites(grown: ReturnType<typeof lineDeck>): fc.Arbitrary<readonly
 }
 
 const holds = (fold: Doom, write: Write) =>
-  JSON.stringify((fold.nodes.get(write.node) as Record<string, unknown> | undefined)?.[write.prop]) ===
-  JSON.stringify(write.value)
+  sameValue((fold.nodes.get(write.node) as Record<string, unknown> | undefined)?.[write.prop], write.value)
 
 const sentByEditor = (fold: Doom, write: Write) =>
   !((write.prop === "name" || write.prop === "text") && holds(fold, write))

@@ -119,12 +119,3 @@ export function walks(graph: Graph, paths: Map<string, Path>): readonly Path[] {
   }
   return found
 }
-
-export function same(left: unknown, right: unknown): boolean {
-  return JSON.stringify(sorted(left)) === JSON.stringify(sorted(right))
-}
-
-function sorted(value: unknown): unknown {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return value
-  return Object.fromEntries(Object.entries(value).sort(([left], [right]) => left.localeCompare(right)))
-}

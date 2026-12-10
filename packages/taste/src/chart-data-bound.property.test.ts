@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import fc from "fast-check"
 import { expect, it } from "vitest"
 
@@ -49,11 +50,9 @@ it("draws each part of a stacked column by its name: one stack order, the focus 
         for (const [name, values] of parts) {
           const at = periods.indexOf(period)
           const segment = `Segment: ${name} in ${period}`
-          expect(
-            chart.fill(segment) === undefined
-              ? undefined
-              : JSON.stringify(chart.fill(segment)) === JSON.stringify(accent),
-          ).toBe(name === focus)
+          expect(chart.fill(segment) === undefined ? undefined : sameValue(chart.fill(segment), accent)).toBe(
+            name === focus,
+          )
           if (!chart.has(`Value: ${name} in ${period}`)) continue
           expect(chart.text(`Value: ${name} in ${period}`).chars).toBe(String(values[at]))
           expect(centre(chart.at(`Value: ${name} in ${period}`))).toBeCloseTo(centre(chart.at(segment)))

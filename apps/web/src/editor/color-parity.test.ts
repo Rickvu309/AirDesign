@@ -195,7 +195,7 @@ describe("colour controls and agent colours", () => {
           }
           const reached = colorControls(name).some((control) =>
             personColors().some((choice) => {
-              if (JSON.stringify(choice) !== JSON.stringify(wanted) && !color.startsWith(hash)) return false
+              if (!doom.sameValue(choice, wanted) && !color.startsWith(hash)) return false
               const typed = color.startsWith(hash) ? typedColor(color)! : choice
               const after = personLands(name, control, typed)
               return after !== null && shows(after, name, prop, wanted)

@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import { BlockPropertyError, filled, keysOf, list, type Property, text, counts, whole } from "../../../tree/index.js"
 import { number } from "../../../tree/index.js"
 import { fixedFacts } from "../../../tree/index.js"
@@ -152,8 +153,8 @@ const samplePooled: Interval = [
   number(0.955761451, "the sample upper bound").default,
 ]
 const sampleMethod = "random-effects, inverse-variance"
-const measured = (studies: readonly Study[]) => JSON.stringify(studies.map(([, values]) => values))
-const sampleKey = measured(studiesProperty.default)
+const measured = (studies: readonly Study[]) => studies.map(([, values]) => values)
+const sampleValues = measured(studiesProperty.default)
 const summary: Property<Interval | null | "sample"> = {
   type: "[pooled estimate, lower bound, upper bound], null, or sample for the built-in studies",
   default: "sample",
@@ -161,7 +162,7 @@ const summary: Property<Interval | null | "sample"> = {
 }
 
 function pooledOf(studies: readonly Study[], pooled: Interval | null | "sample") {
-  return pooled === "sample" ? (measured(studies) === sampleKey ? samplePooled : null) : pooled
+  return pooled === "sample" ? (sameValue(measured(studies), sampleValues) ? samplePooled : null) : pooled
 }
 
 const checkInterval = ([estimate, lower, upper]: Interval, field: string) => {

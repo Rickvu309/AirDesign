@@ -5,7 +5,7 @@ import { foldToJson, readFold } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { type Landing, land } from "../history/index.js"
 import { propOf } from "../model/index.js"
-import { isRefusal } from "../model/index.js"
+import { isRefusal, sameValue } from "../model/index.js"
 import { card, cardSize, corpus, drags, link, linkName, slideOf } from "../testing/connector-corpus.js"
 import { measureLabels } from "../testing/connector-measure.js"
 import { measure, plainTheme, spot } from "../testing/doom-fixtures-art.js"
@@ -77,7 +77,7 @@ function tally(index: number) {
     const { labels, overCards, overLabels } = measureLabels(doom, slide, measure)
     const plates = measureLabels(same, slide, measure).labels.map((label) => label.plate)
     const offRoute = labels.filter((label) => label.offRoute > 1).length
-    const moved = labels.filter((label, at) => JSON.stringify(label.plate) !== JSON.stringify(plates[at])).length
+    const moved = labels.filter((label, at) => !sameValue(label.plate, plates[at])).length
     count.labels += labels.length
     count.offRoute += offRoute + Math.max(0, corpus[index]!.links.length - labels.length)
     count.moved += moved

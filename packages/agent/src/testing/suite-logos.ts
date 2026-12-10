@@ -47,7 +47,7 @@ const placeholders = (end: doom.Doom) =>
       doom.onDeck(end.nodes, node.id) && /^(Partner|Customer) \d+$/.test(doom.propOf(node, "text")?.chars ?? ""),
   )
 
-const toText2 = (logo: Logo) => JSON.stringify(logo.recolor) === JSON.stringify({ var: "text2" })
+const toText2 = (logo: Logo) => doom.sameValue(logo.recolor, { var: "text2" })
 
 function logoRow(
   id: string,

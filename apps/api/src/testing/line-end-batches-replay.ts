@@ -4,7 +4,7 @@ import * as doom from "@airdesign/doom"
 import { createDoom, editDoom, openDoom } from "../doom/doom-deck.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Pool, PoolClient } from "pg"
-import { same, type Graph, type SpecState } from "./spec-graph.js"
+import { type Graph, type SpecState } from "./spec-graph.js"
 
 const id = doom.nodeId
 const x = id("c2:1")
@@ -159,10 +159,10 @@ async function replayEdge(
   const actual = {
     ...after,
     got: got.ok ? "landed" : "refused",
-    agrees: !doom.isRefusal(whole) && same(picture(whole), after),
+    agrees: !doom.isRefusal(whole) && doom.sameValue(picture(whole), after),
   }
   const expected = { ...pick(target), got: target.got, agrees: target.agrees }
-  return same(actual, expected)
+  return doom.sameValue(actual, expected)
     ? undefined
     : `${JSON.stringify(source)} - ${JSON.stringify(writes)} -> ${JSON.stringify(expected)}; actual ${JSON.stringify(actual)} ${JSON.stringify(got)}`
 }
@@ -198,7 +198,7 @@ export async function replayLineEndBatches(graph: Graph, pool: Pool, email: stri
         try {
           const deck = await seeded(replay, source)
           const before = await stored(replay, deck)
-          if (!same(picture(before), pick(source))) {
+          if (!doom.sameValue(picture(before), pick(source))) {
             failures.push(`seeded ${JSON.stringify(picture(before))} for ${JSON.stringify(source)}`)
             continue
           }

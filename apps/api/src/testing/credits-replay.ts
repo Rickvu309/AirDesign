@@ -1,9 +1,9 @@
+import { sameValue } from "@airdesign/doom"
 import { resetCents } from "@airdesign/catalog"
 import { resetCredits } from "../usage/credits.js"
 import { applied, readLedger, writeLedger, turnOver } from "../usage/aira-ledger.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import type { Graph, SpecState } from "./spec-graph.js"
-import { same } from "./spec-graph.js"
 
 function num(source: SpecState, field: string): number {
   const value = source[field]
@@ -135,7 +135,7 @@ export async function replayCredits(graph: Graph, db: Sql) {
     await seed(db, email, source)
     await drive(db, email, source, edge.action)
     const actual = await picture(db, email)
-    if (!same(actual, target))
+    if (!sameValue(actual, target))
       failures.push(
         `${JSON.stringify(source)} - ${edge.action} -> ${JSON.stringify(target)}; actual ${JSON.stringify(actual)}`,
       )

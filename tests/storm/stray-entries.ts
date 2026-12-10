@@ -11,7 +11,7 @@ export function* strayEntries(
   const after = (now ?? {}) as Readonly<Record<string, unknown>>
   for (const entry of new Set([...Object.keys(before), ...Object.keys(after)])) {
     const field = `definitions.${entry}`
-    if (written.has(`${node}/${field}`) || JSON.stringify(before[entry]) === JSON.stringify(after[entry])) continue
+    if (written.has(`${node}/${field}`) || doom.sameValue(before[entry], after[entry])) continue
     yield {
       node,
       field,

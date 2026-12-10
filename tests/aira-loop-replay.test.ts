@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { airaRoutes, catalog, mcpRoutes, onceMeta, projectTools } from "@airdesign/catalog"
@@ -87,7 +88,7 @@ function loop() {
     const where = String(input)
     if (where === airaRoutes.stop.path) {
       if (body.call === undefined) return new Response(JSON.stringify({ ok: true }))
-      if (JSON.stringify(body.call) !== JSON.stringify({ deck, once: seen.once })) {
+      if (!sameValue(body.call, { deck, once: seen.once })) {
         throw new Error(`stop names ${JSON.stringify(body.call)}`)
       }
       await spend.promise

@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import { oauth, rotationGrace, type Command as OauthCommand, type Grant } from "@airdesign/oauth"
 
 const rotatedAt = 1_000_000
@@ -22,10 +23,6 @@ function text(spec: Spec, key: string): string {
   const value = spec[key]
   if (typeof value !== "string") throw new Error(`${key} is not text`)
   return value
-}
-
-function same(left: unknown, right: unknown): boolean {
-  return JSON.stringify(left) === JSON.stringify(right)
 }
 
 function oauthGrant(spec: Spec): Grant {
@@ -113,7 +110,7 @@ export function replayOauth(
     const at = "now" in step.command ? step.command.now : rotatedAt
     const actual = oauthPicture(result.grant, at)
     const expected = oauthPicture(oauthGrant(target), rotatedAt)
-    if (!same(actual, expected)) {
+    if (!sameValue(actual, expected)) {
       failures.push(
         `oauth ${where(source, target, edge.action)}\n  actual ${JSON.stringify(actual)}\n  expected ${JSON.stringify(expected)}`,
       )
@@ -123,7 +120,7 @@ export function replayOauth(
       failures.push(`oauth ${where(source, target, edge.action)} accepted ${String(result.accepted)}`)
       continue
     }
-    const changed = !same(oauthPicture(oauthGrant(source), rotatedAt), expected)
+    const changed = !sameValue(oauthPicture(oauthGrant(source), rotatedAt), expected)
     if (changed || result.accepted) replayed += 1
     else stuttered += 1
   }

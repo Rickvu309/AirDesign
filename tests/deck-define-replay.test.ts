@@ -86,7 +86,7 @@ function save(world: World, who: "a" | "c", v: number, block1: doom.NodeId, pref
   return { once: prefix, author, writes }
 }
 
-const sameTone = (fill: unknown, who: Who) => JSON.stringify(fill) === JSON.stringify(paint(who)[0])
+const sameTone = (fill: unknown, who: Who) => doom.sameValue(fill, paint(who)[0])
 
 function send(server: doom.Doom, pending: Pending, first: boolean) {
   return doom.applyEdit(server, {
@@ -169,7 +169,7 @@ it("replays every order of two agents saving one block, a tab placing it offline
         expect(sent, action).toMatchObject({ refused: "stale" })
         const entry = pending.writes.find(({ prop, value }) => doom.isDefinitionWriteKey(prop) && value !== null)!
         const held = doom.propOf(doom.deckNode(server), "definitions")?.[entry.prop.slice("definitions.".length)]
-        if (held !== undefined && JSON.stringify(held) !== JSON.stringify(entry.value)) {
+        if (held !== undefined && !doom.sameValue(held, entry.value)) {
           overwrites += 1
           expect(send(server, { ...pending, writes: [entry] }, true), action).toMatchObject({ refused: "stale" })
         }

@@ -172,7 +172,7 @@ describe("a block written as data with a list of records", () => {
   it("changes only the card whose record changed", () => {
     const before = cardsOf([fast, shared, safe])
     const after = cardsOf([fast, { ...shared, line: "Ten people edit one deck at once" }, safe])
-    expect(before.map((card, at) => JSON.stringify(card) === JSON.stringify(after[at]))).toEqual([true, false, true])
+    expect(before.map((card, at) => doom.sameValue(card, after[at]))).toEqual([true, false, true])
   })
 
   it("keeps each card's key and layers when the records are reordered", () => {

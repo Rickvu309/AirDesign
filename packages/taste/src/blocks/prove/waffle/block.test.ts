@@ -216,9 +216,7 @@ describe("the waffle block", () => {
     })
     expect(missing.text("Share: Towns")).toBe("No data")
     expect(
-      missing
-        .fills("Towns")
-        .every((fill) => JSON.stringify(fill) === JSON.stringify({ kind: "solid", color: { var: "background" } })),
+      missing.fills("Towns").every((fill) => doom.sameValue(fill, { kind: "solid", color: { var: "background" } })),
     ).toBe(true)
     expect(doom.propOf(missing.cellsOf("Towns")[0]!.node, "text")).toBeUndefined()
     expect(missing.problems()).toEqual([])

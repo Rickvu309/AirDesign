@@ -28,7 +28,7 @@ const looks: readonly Look[] = sweptStyles.flatMap((style) => [
     label: `${style.id} ${name}`,
     style: style.id,
     variant: name,
-    changesTextSizes: JSON.stringify(theme.textStyles) !== JSON.stringify(style.theme.textStyles),
+    changesTextSizes: !doom.sameValue(theme.textStyles, style.theme.textStyles),
   })),
 ])
 

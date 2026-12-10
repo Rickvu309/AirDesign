@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import { BlockPropertyError, filled, items } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { linkKey } from "../../../families/labels/index.js"
@@ -170,8 +171,7 @@ export const agentArchitecture = defineBlock({
     const body = kit.number("{layout.region.body.w}")
     const w = Math.min(body, Math.max(kit.number("{sizing.agentArchitecture.minimum.w}"), width ?? body))
     const entry = new Set(sampleParts.filter(channel).map(({ name }) => name))
-    const sampled =
-      kit.number("{sizing.agentArchitecture.entry}") === 0 && JSON.stringify(elements) === JSON.stringify(sampleParts)
+    const sampled = kit.number("{sizing.agentArchitecture.entry}") === 0 && sameValue(elements, sampleParts)
     const child = sampled
       ? system(
           elements.filter(({ name }) => !entry.has(name)),

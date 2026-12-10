@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { isSlideJob, jobEvidence } from "./families/kit/index.js"
@@ -48,11 +49,7 @@ it.each(jobs)("builds both filled %s examples in every style and format", (job) 
     const definition = definitions.find((each) => each.name === name)
     expect(definition?.jobs).toContain(job)
     expect(examples).toContain(`"kit/${name}"`)
-    expect(
-      Object.entries(props).some(
-        ([key, value]) => JSON.stringify(value) !== JSON.stringify(definition?.props[key]?.default),
-      ),
-    ).toBe(true)
+    expect(Object.entries(props).some(([key, value]) => !sameValue(value, definition?.props[key]?.default))).toBe(true)
     const assets = new Map(picturesOf(name, props).named.map(({ name }) => [name, "a".repeat(64)]))
     const resolved = picturesOf(name, props, assets).props
     for (const { name: look, theme } of looks) {

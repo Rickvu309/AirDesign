@@ -207,7 +207,7 @@ function changedOutside(before: doom.Doom, after: doom.Doom, named: readonly doo
     const now = node as unknown as Record<string, unknown>
     for (const prop of new Set([...Object.keys(now), ...Object.keys(was ?? {})])) {
       if (prop === "rev" || touched.has(`${id}/${prop}`)) continue
-      if (JSON.stringify(was?.[prop]) !== JSON.stringify(now[prop])) found.push(`${id}/${prop}`)
+      if (!doom.sameValue(was?.[prop], now[prop])) found.push(`${id}/${prop}`)
     }
   }
   return found

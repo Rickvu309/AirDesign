@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import type { Definition, DefinitionNode, Layer, Slot } from "./definition.js"
 import { type Expanded, expand } from "./expand.js"
 import { isInstanceFault } from "./refused.js"
+import { sameValue } from "../model/index.js"
 import { definitions, parts, resolve } from "./testing/definitions.js"
 
 const words = fc.stringMatching(/^[A-Z][a-z]{0,8}( [a-z]{1,8}){0,2}$/u)
@@ -42,7 +43,7 @@ function pairs(node: DefinitionNode, layer: Layer): readonly (readonly [Definiti
   return [[node, layer], ...children.flatMap((child, at) => pairs(child, layer.children![at]!))]
 }
 
-const own = (layer: Layer): string => JSON.stringify({ ...layer, children: undefined })
+const own = (layer: Layer) => ({ ...layer, children: undefined })
 
 function reads(node: DefinitionNode, slot: string): boolean {
   const said = JSON.stringify({ ...node, children: undefined })
@@ -75,7 +76,7 @@ describe("expanding a definition", () => {
         fc.pre(next !== given[slot])
         const before = pairs(definition.root, expanded(definition, given).layer)
         const after = pairs(definition.root, expanded(definition, { ...given, [slot]: next }).layer)
-        const changed = before.filter(([, layer], at) => own(layer) !== own(after[at]![1]))
+        const changed = before.filter(([, layer], at) => !sameValue(own(layer), own(after[at]![1])))
         expect(changed.length).toBeGreaterThan(0)
         for (const [node] of changed) expect(reads(node, slot)).toBe(true)
       }),

@@ -46,7 +46,7 @@ function doubled(value: Value): readonly Value[] {
 
 function lengthened(value: Value): readonly Value[] {
   const long = strings(value, longer)
-  return JSON.stringify(long) === JSON.stringify(value) ? [] : [long]
+  return doom.sameValue(long, value) ? [] : [long]
 }
 
 const stresses = {

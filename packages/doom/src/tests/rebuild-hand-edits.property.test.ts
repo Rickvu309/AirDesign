@@ -6,7 +6,7 @@ import type { TreeNode } from "../history/index.js"
 import type { NodeId } from "../model/index.js"
 import { intentWrites } from "../intents/index.js"
 import { land } from "../history/index.js"
-import { isRefusal } from "../model/index.js"
+import { isRefusal, sameValue } from "../model/index.js"
 import { ids, person } from "../testing/sample-deck.js"
 import { agentDeck, build, lastChild, minter } from "../testing/agent-fixtures.js"
 import { measure, spot, words } from "../testing/doom-fixtures-art.js"
@@ -86,7 +86,7 @@ const handWrite = (node: NodeId, prop: Edit["prop"], doom: Doom): Write | undefi
 const kept = (doom: Doom, write: Write) => {
   const value = propOf(doom.nodes.get(write.node), write.prop as "fills")
   if (write.prop === "text") return (value as unknown as { chars: string } | undefined)?.chars === "Typed by hand"
-  return JSON.stringify(value) === JSON.stringify(write.value)
+  return sameValue(value, write.value)
 }
 
 it("keeps every hand edit through a rebuild of the block, or reports the layer it dropped", () => {

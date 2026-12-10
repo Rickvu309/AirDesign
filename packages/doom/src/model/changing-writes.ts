@@ -10,9 +10,15 @@ import { type Hand, handFieldOf, isHandWriteKey, withHandMark } from "./hand-mar
 
 type Values = Readonly<Record<string, unknown>>
 
+const plain = (value: object) => {
+  const kind = Object.getPrototypeOf(value) as unknown
+  return kind === Object.prototype || kind === null
+}
+
 export function sameValue(one: unknown, two: unknown): boolean {
   if (one === two) return true
-  if (typeof one !== "object" || typeof two !== "object" || one === null || two === null) return false
+  if (typeof one !== "object" || typeof two !== "object" || one === null || two === null)
+    return Number.isNaN(one) && Number.isNaN(two)
   if (Array.isArray(one) || Array.isArray(two)) {
     if (!Array.isArray(one) || !Array.isArray(two) || one.length !== two.length) return false
     for (let at = 0; at < one.length; at += 1) if (!sameValue(one[at], two[at])) return false
@@ -33,7 +39,7 @@ export function sameValue(one: unknown, two: unknown): boolean {
     if (!Object.hasOwn(right, key)) continue
     if (right[key] !== undefined) rightCount += 1
   }
-  return leftCount === rightCount
+  return leftCount === rightCount && (leftCount > 0 || (plain(left) && plain(right)))
 }
 
 function valueAt(values: Values, key: string): unknown {

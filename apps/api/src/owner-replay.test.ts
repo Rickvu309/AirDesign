@@ -1,8 +1,9 @@
+import { sameValue } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { askForm, verifierPair } from "./testing/harness.js"
 import { address, deckName, invalidToken, ownerStack, type Claim } from "./testing/owner-stack.js"
-import { same, specGraph, type SpecState, type Value } from "./testing/spec-graph.js"
+import { specGraph, type SpecState, type Value } from "./testing/spec-graph.js"
 
 describe("only a deck's members act on it", () => {
   const stack = ownerStack()
@@ -192,7 +193,7 @@ describe("only a deck's members act on it", () => {
         let id = initial[0]
         for (const step of trace) {
           const expected = next(state, step)
-          const edge = graph.edges.find((item) => item.from === id && same(graph.states.get(item.to), expected))
+          const edge = graph.edges.find((item) => item.from === id && sameValue(graph.states.get(item.to), expected))
           if (edge === undefined) {
             failures.push(
               `trace ${String(index)} ${step.action} is not a step of the spec from ${JSON.stringify(state)}`,
@@ -213,11 +214,11 @@ describe("only a deck's members act on it", () => {
             const now = after[position]
             if (value === landedOn) {
               if (now?.rev !== (was?.rev ?? -1) + 1) failures.push(`${where} did not land on ${value}`)
-            } else if (!same(was, now)) failures.push(`${where} changed ${value}`)
+            } else if (!sameValue(was, now)) failures.push(`${where} changed ${value}`)
           }
           const stored = await storedState(parties, decks)
           const grants = Object.fromEntries(Object.entries(expected).filter(([key]) => !key.startsWith("call")))
-          if (!same(stored, grants)) {
+          if (!sameValue(stored, grants)) {
             failures.push(`${where} stored ${JSON.stringify(stored)}, the spec says ${JSON.stringify(grants)}`)
           }
           state = expected
@@ -316,7 +317,7 @@ describe("only a deck's members act on it", () => {
         ["deckA", "deckB", "viewB", "editB"].map(async (name) => (await row(decks[name] ?? ""))?.owner),
       )
       const expected = [parties.a.email, parties.b.email, parties.b.email, parties.b.email]
-      if (!same(owners, expected)) stored.owners = JSON.stringify(owners)
+      if (!sameValue(owners, expected)) stored.owners = JSON.stringify(owners)
       if ((await row(decks.unmade ?? "")) !== undefined) stored.unmade = "created"
       return stored
     }
