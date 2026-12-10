@@ -10,7 +10,7 @@ import type { IncomingMessage } from "node:http"
 import { machineAddresses, peerHeaders, selfHostEnvironment } from "./platform/self-host-environment.js"
 import { readStartSettings } from "./platform/start-settings.js"
 import { readyLines } from "./self-host-lines.js"
-import { shownLink } from "./sign-in-link.js"
+import { localAsk } from "./sign-in-link.js"
 
 const folder = mkdtempSync(path.join(tmpdir(), "self-host-"))
 const admin = "postgres://postgres@localhost/airdesign?host=/run/postgresql"
@@ -70,22 +70,20 @@ describe("who gets the sign-in link inside the container", () => {
   ].join("\n")
   const machine = machineAddresses(routeTable)
   const asked = (peer: string) =>
-    shownLink(
-      { showSignInLink: true, publicOrigin: "http://localhost:3000" },
-      { headers: { host: "localhost:3000", ...peerHeaders(machine, peer) } } as IncomingMessage,
-      "http://localhost:3000/sign-in/code?token=t",
-    )
+    localAsk({ showSignInLink: true, publicOrigin: "http://localhost:3000" }, {
+      headers: { host: "localhost:3000", ...peerHeaders(machine, peer) },
+    } as IncomingMessage)
 
   it("reads this machine as loopback and the gateway Docker's published port comes through", () => {
     expect([...machine]).toEqual(["127.0.0.1", "::1", "172.18.0.1"])
   })
 
-  it("gives the link to this machine and withholds it from a neighbour or a container that sends a local Host", () => {
-    expect(asked("172.18.0.1").link).toBeDefined()
-    expect(asked("::ffff:127.0.0.1").link).toBeDefined()
-    expect(asked("192.168.1.20").link).toBeUndefined()
-    expect(asked("172.18.0.3").link).toBeUndefined()
-    expect(asked("").link).toBeUndefined()
+  it("reads this machine as local and a neighbour or a container that sends a local Host as not", () => {
+    expect(asked("172.18.0.1")).toBe(true)
+    expect(asked("::ffff:127.0.0.1")).toBe(true)
+    expect(asked("192.168.1.20")).toBe(false)
+    expect(asked("172.18.0.3")).toBe(false)
+    expect(asked("")).toBe(false)
   })
 })
 
@@ -102,7 +100,7 @@ describe("the start log", () => {
   it("ends with the address and how sign-in works without mail, and says how to turn Aira on", () => {
     expect(started({})).toEqual([
       "Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on.",
-      "AirDesign is ready at http://localhost:3000. Sign in with any email address: no mail is sent, the sign-in page opens your link.",
+      "AirDesign is ready at http://localhost:3000. Sign in with any email address: no mail is sent, so the first account's link opens on the sign-in page, and every later link and code is printed here.",
     ])
   })
 

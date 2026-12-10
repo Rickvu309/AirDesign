@@ -12,7 +12,7 @@ const mailButtonClass =
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
   </div>
 
-  <p class="mt-[var(--space-24)] text-[length:var(--type-section)] leading-[1.5] text-muted-foreground">Sign-in link sent to</p>
+  <p class="mt-[var(--space-24)] text-[length:var(--type-section)] leading-[1.5] text-muted-foreground" data-sent-label>Sign-in link sent to</p>
   <p class="mt-1 text-[length:var(--type-section)] leading-[1.5] font-semibold break-all" data-pending-email><pending-sign-in-address></pending-sign-in-address></p>
 
   <p class="mt-[var(--space-24)] text-[length:var(--type-dense)] leading-[1.31] text-muted-foreground" id="six-digit-code-label">Or enter the 6-digit code</p>
@@ -35,7 +35,11 @@ const mailButtonClass =
     <span data-failure hidden>{signInCopy.codeRefused}</span>
   </p>
 
-  <div class="mt-3 grid w-full grid-cols-2 gap-2.5">
+  <p class="mt-3 w-full text-[length:var(--type-body)] leading-[1.43] text-balance text-muted-foreground" data-mail-in-log hidden>
+    {signInCopy.mailInLog} <code class="font-mono font-semibold whitespace-nowrap text-foreground">{signInCopy.logCommand}</code>
+  </p>
+
+  <div class="mt-3 grid w-full grid-cols-2 gap-2.5" data-mail-buttons>
     <a class={mailButtonClass} href="https://outlook.live.com/mail/" target="_blank" rel="noreferrer">
       <MailMark name="outlook" />
       Open Outlook

@@ -20,7 +20,15 @@ import {
   readTokenRequest,
   type FormPairs,
 } from "@airdesign/catalog"
-import { acceptCode, acceptLink, accountPeople, findAccess, issueMail, openSmokeSession } from "./account/account.js"
+import {
+  acceptCode,
+  acceptLink,
+  accountPeople,
+  anyAccount,
+  findAccess,
+  issueMail,
+  openSmokeSession,
+} from "./account/account.js"
 import { agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
 import { accountRouteList } from "./account/account-route.js"
@@ -61,7 +69,7 @@ import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
 import { filesRoute } from "./files-route.js"
-import { requireLocalLink, shownLink } from "./sign-in-link.js"
+import { emailAnswer, localAsk, requireLocalLink } from "./sign-in-link.js"
 import { crashReportRoute } from "./crash-route.js"
 import { answerThrow, rememberSignedIn } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
@@ -267,8 +275,11 @@ async function emailRoute(visit: Visit): Promise<void> {
     sendJson(visit.res, 400, parsed)
     return
   }
-  const link = await issueMail(visit.options.session, parsed.email, visit.options.publicOrigin, visit.options.send)
-  sendJson(visit.res, 202, shownLink(visit.options, visit.req, link))
+  const { options, req, res } = visit
+  const local = localAsk(options, req)
+  const first = local && !(await anyAccount(options.session))
+  const link = await issueMail(options.session, parsed.email, options.publicOrigin, options.send, first)
+  sendJson(res, 202, emailAnswer(local, first, link))
 }
 
 async function codeRoute(visit: Visit): Promise<void> {
@@ -279,7 +290,7 @@ async function codeRoute(visit: Visit): Promise<void> {
     sendJson(res, 400, parsed)
     return
   }
-  const session = await acceptCode(options.session, parsed.email, parsed.code)
+  const session = await acceptCode(options.session, parsed.email, parsed.code, options.showSignInLink === true)
   if (session === undefined) {
     sendJson(res, 401, { ok: false, refusal: "code" })
     return
@@ -295,7 +306,7 @@ async function linkRoute({ options, query, res }: Visit): Promise<void> {
     redirect(res, expired)
     return
   }
-  const session = await acceptLink(options.session, token)
+  const session = await acceptLink(options.session, token, options.showSignInLink === true)
   if (session === undefined) {
     redirect(res, expired)
     return

@@ -13,8 +13,8 @@ with recent as (
   select $1::text as email
   where (select total from recent) < 5
 ), sent as (
-  insert into session.sent (email, code, token, issued)
-  select allowed.email, $2, $3, now()
+  insert into session.sent (email, code, token, issued, first)
+  select allowed.email, $2, $3, now(), $4
   from allowed
   returning id
 )
@@ -23,7 +23,7 @@ select id::text as id from sent
 
 const promoteSql = `
 with mine as (
-  select id, email, code, token, issued
+  select id, email, code, token, issued, first
   from session.sent
   where id = $1::bigint
 ), newer as (
@@ -36,12 +36,12 @@ with mine as (
   set delivered = true
   where id = $1::bigint and not exists (select 1 from newer)
 )
-insert into session.code (email, code, token, issued, misses)
-select mine.email, mine.code, mine.token, mine.issued, 0
+insert into session.code (email, code, token, issued, misses, first)
+select mine.email, mine.code, mine.token, mine.issued, 0, mine.first
 from mine
 where not exists (select 1 from newer)
 on conflict (email) do update
-set code = excluded.code, token = excluded.token, issued = excluded.issued, misses = 0
+set code = excluded.code, token = excluded.token, issued = excluded.issued, misses = 0, first = excluded.first
 `
 
 const makeAccountSql = `
@@ -56,6 +56,7 @@ with removed as (
     and code = $2
     and misses < 10
     and issued > now() - make_interval(mins => $4)
+    and not (first and exists (select 1 from session.account))
   returning email
 ), fresh as (${makeAccountSql}), issued as (
   insert into session.access (token, email, issued)
@@ -69,6 +70,7 @@ with removed as (
       code <> $2
       or misses >= 10
       or issued <= now() - make_interval(mins => $4)
+      or (first and exists (select 1 from session.account))
     )
   returning email
 )
@@ -78,7 +80,9 @@ select issued.email, exists (select 1 from fresh) as created from issued
 const acceptLinkSql = `
 with removed as (
   delete from session.code
-  where token = $1 and issued > now() - make_interval(mins => $3)
+  where token = $1
+    and issued > now() - make_interval(mins => $3)
+    and not (first and exists (select 1 from session.account))
   returning email
 ), fresh as (${makeAccountSql}), issued as (
   insert into session.access (token, email, issued)
@@ -108,16 +112,22 @@ async function dropSend(db: Sql, email: string, id: string): Promise<void> {
   })
 }
 
+export async function anyAccount(db: Sql): Promise<boolean> {
+  const { rows } = await db.query<{ any: boolean }>("select exists (select 1 from session.account) as any")
+  return rows[0]?.any === true
+}
+
 export async function issueMail(
   db: Sql,
   email: string,
   publicOrigin: string,
   send: Sender,
+  first = false,
 ): Promise<string | undefined> {
   const code = newCode()
   const token = newToken()
   const reserved = await withLock(db, email, async (client) => {
-    const stored = await client.query<{ id: string }>(reserveSql, [email, digest(code), digest(token)])
+    const stored = await client.query<{ id: string }>(reserveSql, [email, digest(code), digest(token), first])
     return stored.rows[0]?.id
   })
   if (reserved === undefined) return undefined
@@ -136,16 +146,26 @@ export async function issueMail(
 
 type Accepted = { readonly email: string; readonly created: boolean }
 
-export async function acceptCode(db: Sql, email: string, code: string) {
+const firstRunKey = "first account"
+
+function firstRun<T>(db: Sql, firstRunServer: boolean, run: (client: Sql) => Promise<T>): Promise<T> {
+  return firstRunServer ? withLock(db, firstRunKey, run) : run(db)
+}
+
+export async function acceptCode(db: Sql, email: string, code: string, firstRunServer = false) {
   const token = newToken()
-  const result = await db.query<Accepted>(acceptCodeSql, [email, digest(code), digest(token), signInMinutes])
+  const result = await firstRun(db, firstRunServer, (client) =>
+    client.query<Accepted>(acceptCodeSql, [email, digest(code), digest(token), signInMinutes]),
+  )
   const accepted = result.rows[0]
   return accepted === undefined ? undefined : { ...accepted, token }
 }
 
-export async function acceptLink(db: Sql, linkToken: string) {
+export async function acceptLink(db: Sql, linkToken: string, firstRunServer = false) {
   const token = newToken()
-  const result = await db.query<Accepted>(acceptLinkSql, [digest(linkToken), digest(token), signInMinutes])
+  const result = await firstRun(db, firstRunServer, (client) =>
+    client.query<Accepted>(acceptLinkSql, [digest(linkToken), digest(token), signInMinutes]),
+  )
   const accepted = result.rows[0]
   return accepted === undefined ? undefined : { ...accepted, token }
 }

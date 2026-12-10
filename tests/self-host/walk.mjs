@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
@@ -126,6 +127,18 @@ async function openContext() {
   return page
 }
 
+function loggedLink(address) {
+  const project = process.env.WALK_PROJECT ?? "airdesign"
+  const log = execFileSync("docker", ["compose", "-p", project, "logs", "--no-color", "--no-log-prefix", "app"], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  })
+  const mail = log.split(`this mail to ${address} is shown here instead.`).at(-1) ?? ""
+  const link = mail.split("\n").find((line) => line.trim().startsWith(`${origin}/`) && line.includes("?token="))
+  if (link === undefined) throw new Error(`the server log holds no sign-in link for ${address}`)
+  return link.trim()
+}
+
 async function firstVisit(page) {
   await step("sign up without mail", async () => {
     await page.goto("/")
@@ -213,6 +226,9 @@ try {
       await expect(page).toHaveURL(/\/sign-in\b/)
       await page.getByLabel("Email").fill(email)
       await page.getByRole("button", { name: "Continue with email" }).click()
+      await expect(page).toHaveURL(/\/sign-in\/check\?log$/)
+      await expect(page.getByText("docker compose logs app")).toBeVisible()
+      await page.goto(loggedLink(email))
       await expect(page.getByRole("button", { name: productCopy.newDeck })).toBeVisible()
       await page.goto(deck.editor)
       await page.locator("[data-editor-ready]").waitFor()

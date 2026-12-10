@@ -25,7 +25,7 @@ import SiteDocument from "../../site/site-document.astro";
     <main class="w-full max-w-[440px]">
       <div class="flex flex-col items-center">
         <AirdesignMark size={40} />
-        <h1 class="mt-5 text-center text-[26px] leading-[1.2] font-semibold tracking-[-0.5px]">Check your email</h1>
+        <h1 class="mt-5 text-center text-[26px] leading-[1.2] font-semibold tracking-[-0.5px]" data-check-title>Check your email</h1>
       </div>
       <div class="mt-[27px]">
         <CheckEmailCard />
@@ -44,11 +44,20 @@ import SiteDocument from "../../site/site-document.astro";
   import { connectSendAgain } from "../../access/check-email/send-again";
   import { connectSixDigitCodeEntry } from "../../access/check-email/six-digit-code-entry";
   import { readPendingEmail } from "../../access/pending-sign-in-email";
+  import { signInCopy } from "../../access/sign-in-copy";
 
   const pendingEmail = readPendingEmail();
   if (pendingEmail === null) {
     location.replace("/sign-in");
   } else {
+    if (new URLSearchParams(location.search).has("log")) {
+      document.querySelector<HTMLElement>("[data-mail-in-log]")?.removeAttribute("hidden");
+      document.querySelector<HTMLElement>("[data-mail-buttons]")?.setAttribute("hidden", "");
+      const title = document.querySelector<HTMLElement>("[data-check-title]");
+      if (title) title.textContent = signInCopy.logTitle;
+      const label = document.querySelector<HTMLElement>("[data-sent-label]");
+      if (label) label.textContent = signInCopy.linkInLog;
+    }
     document.querySelectorAll("[data-six-digit-code]").forEach((entry) => connectSixDigitCodeEntry(entry));
     const sendAgain = document.querySelector<HTMLButtonElement>("[data-send-again]");
     const sendAgainStatus = document.querySelector<HTMLElement>("[data-send-again-status]");

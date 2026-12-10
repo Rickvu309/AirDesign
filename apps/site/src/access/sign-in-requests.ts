@@ -29,12 +29,19 @@ function shownLink(body: unknown): string | undefined {
   }
 }
 
+function answerPath(body: unknown): string {
+  const link = shownLink(body)
+  if (link !== undefined) return link
+  const inLog = typeof body === "object" && body !== null && "mailInLog" in body && body.mailInLog === true
+  return inLog ? `${checkPath}?log` : checkPath
+}
+
 export async function askForSignInEmail(
   apiBase: string,
   email: string,
 ): Promise<{ readonly path: string } | { readonly failure: EmailFailure }> {
   const response = await postJson(apiBase, signInRoutes.email.path, { email })
-  if (response?.status === 202) return { path: shownLink(await response.json().catch(() => null)) ?? checkPath }
+  if (response?.status === 202) return { path: answerPath(await response.json().catch(() => null)) }
   return { failure: response?.status === 400 ? "refused" : "failed" }
 }
 

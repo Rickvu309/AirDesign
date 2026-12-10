@@ -54,10 +54,11 @@ lan=$(hostname -I | awk '{ print $1 }')
 if curl --silent --max-time 3 "http://$lan:$port/health" > /dev/null; then fail "port $port answers on $lan, another machine could sign in"; fi
 echo "reach: $origin answers; http://$lan:$port, the address another machine would use, does not"
 ask_link='const http = require("node:http"); const [host, port, email] = process.argv.slice(1); http.request({ host, port, method: "POST", path: "/sign-in/email", headers: { host: `localhost:${port}`, "content-type": "application/json" } }, (answer) => answer.pipe(process.stdout)).end(JSON.stringify({ email }))'
-node -e "$ask_link" 127.0.0.1 "$port" host@example.com | grep -q '"link"' || fail "this machine does not get the sign-in link"
+node -e "$ask_link" 127.0.0.1 "$port" host@example.com | grep -q '"mailInLog":true' || fail "this machine is not pointed at the server log once an account exists"
+compose logs --no-color --no-log-prefix app | grep -qF "this mail to host@example.com is shown here instead." || fail "the server log holds no sign-in mail for a second account"
 beside=$(docker run --rm --network "${project}_default" --entrypoint node airdesign:local -e "$ask_link" app "$port" neighbour@example.com)
 [ "$beside" = '{"ok":true}' ] || fail "a container beside the app that sends a local Host was answered $beside, not a sign-in with no link"
-echo "link: this machine gets the sign-in link; a container beside the app that sends Host localhost does not"
+echo "link: once an account exists this machine is pointed at the log, which holds the link; a container beside the app that sends Host localhost gets no link"
 [ -z "$(docker port "$(compose ps -q postgres)")" ] || fail "Postgres is published to the host"
 published=$(docker port "$(compose ps -q app)")
 echo "published: $published"

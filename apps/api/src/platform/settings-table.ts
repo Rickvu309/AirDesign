@@ -120,7 +120,7 @@ export const settings = [
   {
     name: "SMTP_URL",
     group: "Mail",
-    what: "Sends sign-in and sharing mail through this SMTP server. With no mail service set, PUBLIC_ORIGIN must be on localhost: each mail is written to the server log, the sign-in page opens the link itself, and the server listens on 127.0.0.1 only. Never put a proxy in front of such a server.",
+    what: "Sends sign-in and sharing mail through this SMTP server. With no mail service set, PUBLIC_ORIGIN, SITE_ORIGIN, MCP_RESOURCE and API_HOSTS must be on localhost, the server listens on 127.0.0.1 only, and each mail is written to the server log. Until the first account exists, the sign-in page opens its link itself, so anyone who can open this server's page on this machine can make that first account: sign up as soon as it starts. After that, every link and code is only in the log. Never put a proxy in front of such a server.",
     shape: "an smtp:// or smtps:// address",
     example: "smtps://user:password@mail.example.com:465",
     fallback: "mail is written to the server log",

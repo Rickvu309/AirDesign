@@ -7,18 +7,20 @@ const proxyHeaders = ["forwarded", "x-forwarded-for", "x-forwarded-host", "x-rea
 
 type LinkOptions = { readonly showSignInLink?: boolean; readonly publicOrigin: string }
 
+export type EmailAnswer = { readonly ok: true; readonly link?: string; readonly mailInLog?: true }
+
 export function requireLocalLink(options: LinkOptions): void {
   if (options.showSignInLink === true && !isLocalHost(new URL(options.publicOrigin).hostname))
     throw new Error("showSignInLink needs a publicOrigin on localhost")
 }
 
-export function shownLink(
-  options: LinkOptions,
-  req: IncomingMessage,
-  link: string | undefined,
-): { readonly ok: true; readonly link?: string } {
+export function localAsk(options: LinkOptions, req: IncomingMessage): boolean {
   const host = readUrl(`http://${req.headers.host ?? ""}`)?.hostname
   const proxied = proxyHeaders.some((name) => req.headers[name] !== undefined)
-  const local = host !== undefined && isLocalHost(host) && !proxied
-  return options.showSignInLink === true && link !== undefined && local ? { ok: true, link } : { ok: true }
+  return options.showSignInLink === true && host !== undefined && isLocalHost(host) && !proxied
+}
+
+export function emailAnswer(local: boolean, first: boolean, link: string | undefined): EmailAnswer {
+  if (!local) return { ok: true }
+  return first && link !== undefined ? { ok: true, link } : { ok: true, mailInLog: true }
 }

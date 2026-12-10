@@ -5,4 +5,8 @@ export const signInCopy = {
   codeRefused: "Code didn't work. Use the newest.",
   sendAgain: "Send it again",
   sentAgain: "Sent again. Use the newest code.",
+  logTitle: "Check the server log",
+  linkInLog: "Sign-in link made for",
+  mailInLog: "This server sends no mail. To see your link and code, run",
+  logCommand: "docker compose logs app",
 } as const
