@@ -10,7 +10,7 @@ const decisionRules = counts({ most: 7, fewestOptions: 2, mostOptions: 4 })
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const gutter = "{space.200}"
 const recommended = "Recommended"
-const picked = /^\+\s*(.*)$/u
+const picked = /^\+\s*(?!\s)(.*)$/u
 
 const heads = ["Decision", "Options", "Decides", "Needed by"] as const
 const [statementHead, optionsHead, deciderHead, dateHead] = heads

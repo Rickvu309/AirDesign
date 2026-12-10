@@ -33,7 +33,7 @@ const camel = (name: string) =>
 
 function attributesOf(text: string): Record<string, string> {
   const out: Record<string, string> = {}
-  for (const [, name, double, single] of text.matchAll(/([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+  for (const [, name, double, single] of text.matchAll(/(?<![\w:.-])([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
     const value = decoded(double ?? single ?? "")
     if (name === "style")
       for (const rule of value.split(";")) {
@@ -49,7 +49,7 @@ function tree(text: string): SvgNode | undefined {
   const root: [string, Record<string, string>, SvgNode[]] = ["#root", {}, []]
   const stack = [root]
   const tag =
-    /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<![^>]*>|<\?[\s\S]*?\?>|<\/([\w:.-]+)\s*>|<([\w:.-]+)((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g
+    /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<![^>]*>|<\?[\s\S]*?\?>|<\/([\w:.-]+)\s*>|<([\w:.-]+)(?![\w:.-])((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g
   for (const [, closing, opening, attributes, empty] of text.matchAll(tag)) {
     if (closing !== undefined) {
       if (stack.length > 1) stack.pop()
