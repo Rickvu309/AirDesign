@@ -199,6 +199,21 @@ export const scenarios = [
     expect: [{ kept: "fills" }],
   },
   {
+    name: "a deck holding an opacity mark, planted as a writing tab sends it, through redraws, an undo and a reload",
+    steps: [
+      ["a", "paste"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["agent", "fade"],
+      ["a", "redraw"],
+      ["b", "redraw"],
+      ["a", "undo"],
+      ["b", "reload"],
+      ["a", "redraw"],
+    ],
+    expect: [{ kept: "opacity", linked: true }],
+  },
+  {
     name: "an undo waiting while another tab edits inside the same block",
     steps: [
       ["a", "paste"],

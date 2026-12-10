@@ -11,13 +11,13 @@
       "file": "packages/doom/src/history/undo-keeps-link.ts",
       "names": ["keepsLink"],
       "digest": "e5168417efb7",
-      "blob": "cfac4df23116024c7b66e7e23ea928d4dd1d33e7"
+      "blob": "1e8a242cb5456a8fcb66a30816afd4e5f7be914f"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["completedEdit", "detachingWrites"],
-      "digest": "2b166f5cc3a8",
-      "blob": "b89274162a10f55036f1ca3e1d558489f1ccac30"
+      "digest": "42a4cc8d1d9a",
+      "blob": "09abbd30684c3da44d0aeba7a3fecbd4dc5d07e8"
     }
   ]
 }

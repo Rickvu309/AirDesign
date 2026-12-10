@@ -292,3 +292,102 @@ describe("a redraw keeps every marked field and draws the rest", () => {
     expect(handOf(after, copy.made.get(value)!)).toEqual({ fills: true })
   })
 })
+
+function faded(piece: TreeNode, opacity: number): TreeNode {
+  const props = typeof piece.props === "function" ? {} : piece.props
+  const own = piece.name === "Value" || piece.name === "Label"
+  return {
+    ...piece,
+    ...(own ? { props: { ...props, opacity, bound: { opacity: "part.bar.faded" } } as never } : {}),
+    ...(piece.children === undefined ? {} : { children: piece.children.map((child) => faded(child, opacity)) }),
+  }
+}
+
+describe("a redraw keeps a layer's opacity where a newer tab marked it", () => {
+  const block = () => {
+    const doom = build(agentDeck(), {
+      op: "paste",
+      piece: fresh(faded(kpi(first), 0.46)),
+      parent: ids.slide,
+      box: { x: 300, y: 200 },
+    })
+    const root = lastChild(doom, ids.slide).id
+    return { doom, root, value: layer(doom, root, "Figures", "Value"), label: layer(doom, root, "Figures", "Label") }
+  }
+  const opacityOf = (doom: Doom, node: NodeId) => propOf(doom.nodes.get(node), "opacity")
+  const boundOf = (doom: Doom, node: NodeId) => propOf(doom.nodes.get(node), "bound")
+
+  it("lands the opacity a newer tab sets with its mark, keeps the block linked, and keeps it through redraws", () => {
+    const { doom, root, value, label } = block()
+    const solidBar = landed(doom, [
+      { node: value, prop: "opacity", value: 1 },
+      { node: value, prop: "hand.opacity" as never, value: true },
+    ])
+    expect(marksIn(solidBar.edit.writes)).toEqual([{ node: value, prop: "hand.opacity", value: true }])
+    expect(linked(solidBar.after, root)).toBe(true)
+    expect(boundOf(solidBar.after, value)).toBeUndefined()
+    const once = redrawn(solidBar.after, root, faded(drawing(first), 0.46), faded(drawing(second), 0.3)).after
+    expect([opacityOf(once, value), boundOf(once, value), handOf(once, value)]).toEqual([
+      1,
+      undefined,
+      { opacity: true },
+    ])
+    expect([opacityOf(once, label), boundOf(once, label)]).toEqual([0.3, { opacity: "part.bar.faded" }])
+    const twice = redrawn(
+      once,
+      root,
+      faded(drawing(second), 0.3),
+      faded(drawing({ ...second, label: "Net" }), 0.6),
+    ).after
+    expect([opacityOf(twice, value), opacityOf(twice, label), linked(twice, root)]).toEqual([1, 0.6, true])
+  })
+
+  it("still detaches the block for an opacity a tab sets without the mark, and marks nothing", () => {
+    const { doom, root, value } = block()
+    const { after, edit } = landed(doom, [{ node: value, prop: "opacity", value: 1 }])
+    expect(marksIn(edit.writes)).toEqual([])
+    expect(linked(after, root)).toBe(false)
+  })
+
+  it("takes the opacity and its mark away together on undo, keeping the block linked, and brings both back on redo", () => {
+    const { doom, root, value } = block()
+    const made = landed(doom, [
+      { node: value, prop: "opacity", value: 1 },
+      { node: value, prop: "hand.opacity" as never, value: true },
+    ])
+    const step = { ...made.edit, rev: made.after.rev }
+    const by = { author: person, measure }
+    const back = undo(made.after, { step, before: doom }, { ...by, once: "undo", owned: new Set([step.rev]) })
+    if (isRefusal(back)) throw new Error(JSON.stringify(back))
+    expect([opacityOf(back.after, value), handOf(back.after, value), linked(back.after, root)]).toEqual([
+      0.46,
+      undefined,
+      true,
+    ])
+    const undone = { ...back.edit, rev: back.after.rev }
+    const again = undo(
+      back.after,
+      { step: undone, before: made.after },
+      { ...by, once: "redo", owned: new Set([undone.rev]) },
+    )
+    if (isRefusal(again)) throw new Error(JSON.stringify(again))
+    expect([opacityOf(again.after, value), handOf(again.after, value), linked(again.after, root)]).toEqual([
+      1,
+      { opacity: true },
+      true,
+    ])
+  })
+
+  it("keeps a block linked when the server meets an opacity sent beside its mark, or on a layer already marked", () => {
+    const { doom, value } = block()
+    const sent = (writes: readonly Write[]) => ({ once: "newer-tab", author: person, writes })
+    const marking = sent([
+      { node: value, prop: "opacity", value: 1 },
+      { node: value, prop: "hand.opacity" as never, value: true },
+    ])
+    expect(completedEdit(doom, marking)).toBe(marking)
+    const marked = raw(doom, marking.writes)
+    const again = sent([{ node: value, prop: "opacity", value: 0.8 }])
+    expect(completedEdit(marked, again)).toBe(again)
+  })
+})

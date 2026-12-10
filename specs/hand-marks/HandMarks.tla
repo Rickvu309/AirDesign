@@ -1,6 +1,7 @@
 ---- MODULE HandMarks ----
 EXTENDS Naturals
-\* One layer inside a block drawn fresh, so its root carries hand.block. Its field f (a fill) shows what the block's
+\* One layer inside a block drawn fresh, so its root carries hand.block. Its field f (a fill, or an opacity, whose mark
+\* format 6 reads and a writing tab sends beside it) shows what the block's
 \* drawing gives for its style s, Draw(s), unless it is marked: m is its hand.<field> cell. A hand write writes the
 \* field and its mark in one edit (settledStep and handWrites in packages/doom/src/model/linked-block.ts); a redraw
 \* (compileRebuild in packages/doom/src/intents/intent-rebuild.ts) keeps a marked field, draws an unmarked one, and

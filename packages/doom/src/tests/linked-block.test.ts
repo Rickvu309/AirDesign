@@ -247,6 +247,17 @@ describe("an undo links a block again only when nobody has since changed it in a
     )
   })
 
+  it("links it again when the later edit set a layer's opacity with its mark, as a tab that saw the block linked sends it", () => {
+    const { doom, root, value, delta } = placedBlock()
+    const removed = by(doom, person, [{ node: delta, prop: "parent", value: null }])
+    const faded = by(removed.after, other, [
+      { node: value, prop: "opacity", value: 0.5 },
+      { node: value, prop: "hand.opacity" as never, value: true },
+    ])
+    const after = undoneBy(doom, faded.after, removed.edit)
+    expect([linked(after, root), propOf(after.nodes.get(value), "opacity")]).toEqual([true, 0.5])
+  })
+
   it("puts a redraw's origin back when another person since recoloured a layer in it or moved it, which marks those fields", () => {
     const { doom, root, value } = placedBlock()
     const redraw = compiled(doom, { op: "rebuild", target: root, base: kpi(first), next: kpi(second) }, minter("r"))
@@ -257,6 +268,20 @@ describe("an undo links a block again only when nobody has since changed it in a
       { node: root, prop: "box", value: { ...box, x: box.x + 40 } },
     ])
     expect(propOf(marked.after.nodes.get(value), "hand")).toEqual({ fills: true })
+    expect(propOf(undoneBy(doom, marked.after, redrawn.edit).nodes.get(root), "origin")).toEqual({
+      block: "kpi",
+      props: first,
+    })
+  })
+  it("puts a redraw's origin back when another tab since set a layer's opacity with its mark", () => {
+    const { doom, root, value } = placedBlock()
+    const redraw = compiled(doom, { op: "rebuild", target: root, base: kpi(first), next: kpi(second) }, minter("r"))
+    const redrawn = by(doom, person, redraw)
+    const marked = by(redrawn.after, other, [
+      { node: value, prop: "opacity", value: 0.5 },
+      { node: value, prop: "hand.opacity" as never, value: true },
+    ])
+    expect(linked(marked.after, root)).toBe(true)
     expect(propOf(undoneBy(doom, marked.after, redrawn.edit).nodes.get(root), "origin")).toEqual({
       block: "kpi",
       props: first,
