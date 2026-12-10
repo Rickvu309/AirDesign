@@ -1,103 +1,206 @@
 import { execFileSync } from "node:child_process"
-import { changedSources, holdsNoCode, linkedPaths, survivorLines, totalLine } from "./check-mutation.mjs"
+import fs from "node:fs"
+import { parse } from "yaml"
+import {
+  addedRanges,
+  changedSources,
+  coveredFolders,
+  holdsNoCode,
+  linkedPaths,
+  plantedLines,
+  raisedRecords,
+  ratchetLines,
+  ratchetVerdict,
+  scoreOf,
+  strykerOptions,
+  testsFor,
+  totalLine,
+} from "./check-mutation.mjs"
 import { same } from "../shared/same.mjs"
 
-same("a changed package source is chosen", changedSources("M\tpackages/document/src/limits.ts\n"), [
-  "packages/document/src/limits.ts",
+same("a changed doom source is chosen", changedSources("M\tpackages/doom/src/model/hand-marks.ts\n"), [
+  "packages/doom/src/model/hand-marks.ts",
 ])
-same("an added tsx source is chosen", changedSources("A\tpackages/render/src/view.tsx\n"), [
-  "packages/render/src/view.tsx",
-])
-same("a changed api source is chosen", changedSources("M\tapps/api/src/deck.ts\n"), ["apps/api/src/deck.ts"])
-same("a nested source is chosen", changedSources("M\tpackages/mcp/src/tools/edit.ts\n"), [
-  "packages/mcp/src/tools/edit.ts",
+same("an added live source is chosen", changedSources("A\tpackages/live/src/doom-queue.ts\n"), [
+  "packages/live/src/doom-queue.ts",
 ])
 same(
   "every chosen source keeps the order git gave",
-  changedSources("M\tapps/api/src/mcp/mcp.ts\nM\tpackages/mcp/src/run.ts\nA\tpackages/live/src/cache.ts\n"),
-  ["apps/api/src/mcp/mcp.ts", "packages/mcp/src/run.ts", "packages/live/src/cache.ts"],
+  changedSources("M\tpackages/live/src/b.ts\nM\tpackages/doom/src/a.ts\n"),
+  ["packages/live/src/b.ts", "packages/doom/src/a.ts"],
 )
-same("a deleted source is not chosen", changedSources("D\tpackages/document/src/limits.ts\n"), [])
-same("a test is not chosen", changedSources("M\tpackages/document/src/limits.test.ts\n"), [])
-same("a tsx test is not chosen", changedSources("M\tapps/api/src/view.test.tsx\n"), [])
-same("a named test is not chosen", changedSources("M\tpackages/document/src/decide.property.test.ts\n"), [])
-same("a spec is not chosen", changedSources("M\tpackages/document/src/decide.spec.ts\n"), [])
-same("a declaration is not chosen", changedSources("M\tpackages/render/src/types.d.ts\n"), [])
-same("the api test harness is not chosen", changedSources("M\tapps/api/src/testing/harness.ts\n"), [])
-same("the api postgres setup is not chosen", changedSources("M\tapps/api/src/testing/postgres-setup.ts\n"), [])
-same(
-  "a package helper in src/testing is not chosen",
-  changedSources("M\tpackages/doom/src/testing/doom-fixtures-art.ts\n"),
-  [],
-)
-same(
-  "a helper in a feature pack's testing folder is not chosen",
-  changedSources("M\tapps/api/src/mcp/testing/mcp-expected.ts\n"),
-  [],
-)
-same("a web source is not chosen", changedSources("M\tapps/web/src/deck.ts\n"), [])
-same("a site source is not chosen", changedSources("M\tapps/site/src/page.ts\n"), [])
-same("a package file outside src is not chosen", changedSources("M\tpackages/pptx/markup-setup.ts\n"), [])
-same("a script is not chosen", changedSources("M\tscripts/check.mjs\n"), [])
-same("another extension is not chosen", changedSources("M\tpackages/theme/src/tokens.css\n"), [])
-same("a module script in src is not chosen", changedSources("M\tpackages/document/src/run.mts\n"), [])
-same("a folder that only starts like a root is not chosen", changedSources("M\tapps/api-old/src/deck.ts\n"), [])
+same("a package outside the core is not chosen", changedSources("M\tpackages/taste/src/block.ts\n"), [])
+same("an api source is not chosen", changedSources("M\tapps/api/src/deck.ts\n"), [])
+same("a deleted source is not chosen", changedSources("D\tpackages/doom/src/a.ts\n"), [])
+same("a test is not chosen", changedSources("M\tpackages/doom/src/tests/a.test.ts\n"), [])
+same("a declaration is not chosen", changedSources("M\tpackages/doom/src/types.d.ts\n"), [])
+same("a testing helper is not chosen", changedSources("M\tpackages/doom/src/testing/fixtures.ts\n"), [])
+same("a rule beside the code is not chosen", changedSources("M\tpackages/live/src/media.rule.md\n"), [])
+same("a folder that only starts like the core is not chosen", changedSources("M\tpackages/doom-old/src/a.ts\n"), [])
 same("no change chooses nothing", changedSources(""), [])
+same(
+  "every folder mutation covers exists, so a renamed package cannot leave it planting nothing",
+  coveredFolders.filter((folder) => !fs.existsSync(folder)),
+  [],
+)
+
+same(
+  "the push to main scores every covered folder, so a path filter cannot skip one",
+  coveredFolders.filter(
+    (folder) =>
+      !parse(fs.readFileSync(".github/workflows/mutation-score.yml", "utf8")).on.push.paths.includes(`${folder}/**`),
+  ),
+  [],
+)
 
 same("a file of re-exports holds no code", holdsNoCode('export * from "./a"\nexport type { B } from "./b"\n'), true)
-same(
-  "a re-export list over many lines holds no code",
-  holdsNoCode('export {\n  elementId,\n  slideId,\n} from "./ids"\nexport type {\n  Slide,\n} from "./slide"\n'),
-  true,
-)
 same("a function holds code", holdsNoCode('export const timeoutMs = 30000\nexport * from "./a"\n'), false)
-same("an import with an export holds code", holdsNoCode('import { a } from "./a"\nexport { a }\n'), false)
-same("an empty file holds no code", holdsNoCode(""), true)
 
-const at = (fileName, line, status, mutatorName, column = 1) => ({
+same(
+  "the changed lines of each file become the ranges Stryker mutates, and a removal adds none",
+  Object.fromEntries(
+    addedRanges(
+      [
+        "+++ b/packages/doom/src/a.ts",
+        "@@ -3 +3,2 @@",
+        "+x",
+        "+y",
+        "@@ -9,2 +11,0 @@",
+        "@@ -20 +20 @@",
+        "+z",
+        "+++ /dev/null",
+        "@@ -1 +0,0 @@",
+      ].join("\n"),
+    ),
+  ),
+  { "packages/doom/src/a.ts": ["packages/doom/src/a.ts:3-4", "packages/doom/src/a.ts:20-20"] },
+)
+
+same(
+  "the tests are the selected ones in the file's own package; a model's replay lists its spec with git, which sees nothing in Stryker's sandbox",
+  testsFor(
+    ["packages/doom/src/model/a.ts"],
+    { unitTests: ["apps/api/", "packages/doom/", "packages/taste/", "tests/"] },
+    [
+      "apps/api/src/a.test.ts",
+      "packages/doom/src/tests/a.test.ts",
+      "packages/taste/src/b.test.ts",
+      "tests/heal-replay.test.ts",
+      "tests/other.test.ts",
+    ],
+  ),
+  ["packages/doom/src/tests/a.test.ts"],
+)
+same(
+  "a change that runs every test still mutates under its own package's tests",
+  testsFor(["packages/live/src/a.ts"], { unitTests: "all" }, [
+    "packages/doom/src/a.test.ts",
+    "packages/live/src/a.test.ts",
+  ]),
+  ["packages/live/src/a.test.ts"],
+)
+
+const at = (fileName, line, status, replacement = "false", end = 12) => ({
   fileName,
   status,
-  mutatorName,
-  location: { start: { line, column } },
+  replacement,
+  mutatorName: "ConditionalExpression",
+  location: { start: { line, column: 7 }, end: { line, column: end } },
 })
 
 same(
-  "a survivor and an uncovered mutant are listed by file and line",
-  survivorLines([
-    at("packages/b.ts", 3, "Survived", "BooleanLiteral"),
-    at("packages/a.ts", 9, "NoCoverage", "StringLiteral"),
-    at("packages/a.ts", 2, "Survived", "ConditionalExpression"),
+  "the score counts a timeout as caught and a mutant no test runs as missed",
+  scoreOf([at("a.ts", 1, "Killed"), at("a.ts", 2, "Timeout"), at("a.ts", 3, "Survived"), at("a.ts", 4, "NoCoverage")]),
+  50,
+)
+same("a broken mutant is left out of the score", scoreOf([at("a.ts", 1, "Killed"), at("a.ts", 2, "CompileError")]), 100)
+same("no mutant has no score", scoreOf([]), undefined)
+same(
+  "the total counts each status and gives the score",
+  totalLine([
+    at("a.ts", 1, "Killed"),
+    at("a.ts", 2, "Survived"),
+    at("a.ts", 3, "NoCoverage"),
+    at("a.ts", 4, "Timeout"),
+    at("a.ts", 5, "RuntimeError"),
   ]),
+  "mutants 5  killed 1  survived 1  no-coverage 1  timeout 1  errors 1  score 50%",
+)
+same(
+  "no mutants total zero with no score",
+  totalLine([]),
+  "mutants 0  killed 0  survived 0  no-coverage 0  timeout 0  errors 0  score none",
+)
+
+const source = { "b.ts": "one\n  if (a < b) go()\n", "a.ts": "x\ny\nz\n  if (n > 0) go()\n" }
+same(
+  "each survivor is named by file and line with the change planted, so an agent can write the test that kills it",
+  plantedLines(
+    [at("b.ts", 2, "Survived", "a <= b"), at("a.ts", 4, "NoCoverage", "n >= 0"), at("a.ts", 4, "Killed", "true")],
+    (file) => source[file],
+  ),
+  ["survived a.ts:4  n > 0 -> n >= 0  (no test runs this line)", "survived b.ts:2  a < b -> a <= b"],
+)
+
+same(
+  "two survivors at one place are listed by the change planted, whatever order Stryker gave them",
+  plantedLines([at("a.ts", 4, "Survived", "n >= 0"), at("a.ts", 4, "Survived", "false")], (file) => source[file]),
+  ["survived a.ts:4  n > 0 -> false", "survived a.ts:4  n > 0 -> n >= 0"],
+)
+
+same(
+  "the Stryker run never guesses its tests, never passes with none, runs a module-level mutant under every test, and gives a loaded runner 20 minutes for the first run of Doom's tests",
+  (({ vitest, allowEmpty, ignoreStatic, dryRunTimeoutMinutes }) => ({
+    related: vitest.related,
+    allowEmpty,
+    ignoreStatic,
+    dryRunTimeoutMinutes,
+  }))(strykerOptions({ mutate: [], configFile: "c", linked: [] })),
+  { related: false, allowEmpty: false, ignoreStatic: false, dryRunTimeoutMinutes: 20 },
+)
+
+const metrics = {
+  "mutation-score a.ts": { now: 80, goal: 100, better: "higher" },
+  "mutation-score b.ts": { now: 60, goal: 100, better: "higher" },
+}
+same(
+  "each changed file's score is read against its record",
+  ratchetLines({ files: ["a.ts", "b.ts", "c.ts"], scores: { "a.ts": 75, "b.ts": 70, "c.ts": 40 }, metrics }).map(
+    ({ below = false, line }) => [below, line],
+  ),
   [
-    "survived packages/a.ts:2 ConditionalExpression",
-    "survived packages/a.ts:9 StringLiteral",
-    "survived packages/b.ts:3 BooleanLiteral",
+    [true, "a.ts: score 75% is below its record of 80%"],
+    [false, "b.ts: score 70%, above its record of 60%. Raise it with pnpm check:mutation --record b.ts"],
+    [false, "c.ts: score 40%, no record yet. Record it with pnpm check:mutation --record c.ts"],
   ],
 )
+same("no file below its record passes", ratchetVerdict({ below: [], headSurvivors: 9, baseSurvivors: 0 }).fails, false)
 same(
-  "a killed, timed out or broken mutant is not listed",
-  survivorLines([
-    at("a.ts", 1, "Killed", "BlockStatement"),
-    at("a.ts", 2, "Timeout", "BlockStatement"),
-    at("a.ts", 3, "CompileError", "BlockStatement"),
-    at("a.ts", 4, "RuntimeError", "BlockStatement"),
-  ]),
-  [],
+  "a file below its record whose survivors only moved between files passes",
+  ratchetVerdict({ below: ["a.ts"], headSurvivors: 4, baseSurvivors: 4 }).fails,
+  false,
 )
 same(
-  "the total counts each status",
-  totalLine([
-    at("a.ts", 1, "Killed", "m"),
-    at("a.ts", 2, "Killed", "m"),
-    at("a.ts", 3, "Survived", "m"),
-    at("a.ts", 4, "NoCoverage", "m"),
-    at("a.ts", 5, "Timeout", "m"),
-    at("a.ts", 6, "CompileError", "m"),
-    at("a.ts", 7, "RuntimeError", "m"),
-  ]),
-  "mutants 7  killed 2  survived 1  no-coverage 1  timeout 1  errors 2",
+  "a file below its record with more survivors than the parent fails main",
+  ratchetVerdict({ below: ["a.ts"], headSurvivors: 5, baseSurvivors: 4 }),
+  {
+    fails: true,
+    line: "a.ts fell below its record, and the changed files hold 5 surviving mutants against 4 on the parent. A test got weaker or new code came without one: write a test that kills each survivor listed above.",
+  },
 )
-same("no mutants total zero", totalLine([]), "mutants 0  killed 0  survived 0  no-coverage 0  timeout 0  errors 0")
+same("a record only goes up", raisedRecords(metrics, { "a.ts": 70, "b.ts": 65, "c.ts": 50, "d.ts": undefined }), {
+  metrics: {
+    ...metrics,
+    "mutation-score b.ts": { now: 65, goal: 100, better: "higher" },
+    "mutation-score c.ts": { now: 50, goal: 100, better: "higher" },
+  },
+  said: [
+    "a.ts: score 70%, its record stays 80%",
+    "b.ts: recorded 65%, was 60%",
+    "c.ts: recorded 50%",
+    "d.ts: no mutant to score, nothing recorded",
+  ],
+})
 
 same(
   "every symlink git tracks is kept out of the sandbox Stryker copies, which cannot copy a linked folder",

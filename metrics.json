@@ -34,5 +34,20 @@
   },
   "drag-delay": {
     "limit": 50
+  },
+  "mutation-score packages/doom/src/model/hand-marks.ts": {
+    "now": 86.9,
+    "goal": 100,
+    "better": "higher"
+  },
+  "mutation-score packages/doom/src/model/color.ts": {
+    "now": 91.6,
+    "goal": 100,
+    "better": "higher"
+  },
+  "mutation-score packages/live/src/doom-heal.ts": {
+    "now": 94.7,
+    "goal": 100,
+    "better": "higher"
   }
 }

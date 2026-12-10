@@ -148,6 +148,7 @@ write(
     "nobody times": { limit: 5 },
     "no direction": { now: 1, goal: 2 },
     "odd direction": { now: 1, goal: 2, better: "up" },
+    "mutation-score packages/doom/src/a.ts": { now: 70, goal: 100, better: "higher" },
   }),
 )
 const loose = (await readMetrics(root)).drift.join("\n")
@@ -157,6 +158,8 @@ if (!loose.includes("check-duration is timed by tooling/check/check.mjs and has 
 if (!loose.includes("ci-duration is timed by .github/workflows/ci.yml and has no limit in metrics.json."))
   throw new Error(loose)
 if (!loose.includes("nobody measures is in metrics.json and nothing measures it.")) throw new Error(loose)
+if (loose.includes("mutation-score"))
+  throw new Error(`a recorded mutation score is judged by the push to main, so it is no drift\n${loose}`)
 const needsDirection = (name) =>
   `${name} has a goal and no direction. Record "better": "higher" or "lower" beside it in metrics.json.`
 if (!loose.includes(needsDirection("no direction"))) throw new Error(loose)

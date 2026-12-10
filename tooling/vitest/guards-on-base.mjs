@@ -25,6 +25,7 @@ const stormFiles = /^(?:tests\/storm\/.+|tooling\/storm\/pr-seeds\.json)$/
 const importLine = /^\s*(?:import\b.*|export\s*\{.*|\}\s*from\s*["'].*|[A-Za-z_$][\w$]*(?:\s+as\s+[\w$]+)?,?|)$/
 const stormKey = "tests/storm"
 const excuse = /^Not a guard: (\S+): (.+)$/
+const expectation = /\b(?:expect|assert\w*|same)\s*\(|\.to[A-Z]\w*\s*\(|\.(?:rejects|resolves)\b/
 export const defaultLimits = { vitest: 360, storm: 240, script: 120, total: 600 }
 
 export const sideOf = (file) => {
@@ -48,7 +49,8 @@ export const touchedLines = (diff) => {
   let file
   let hunk
   const close = () => {
-    if (file !== undefined && hunk !== undefined && hunk.counts) touched.get(file).push([hunk.start, hunk.end])
+    if (file !== undefined && hunk !== undefined && hunk.counts)
+      touched.get(file).push(hunk.expects ? [hunk.start, hunk.end, true] : [hunk.start, hunk.end])
     hunk = undefined
   }
   for (const line of diff.split("\n")) {
@@ -63,10 +65,18 @@ export const touchedLines = (diff) => {
       close()
       const start = Number(at[1])
       const count = at[2] === undefined ? 1 : Number(at[2])
-      hunk = { start: Math.max(1, start), end: Math.max(1, start + Math.max(count, 1) - 1), counts: false }
+      hunk = {
+        start: Math.max(1, start),
+        end: Math.max(1, start + Math.max(count, 1) - 1),
+        counts: false,
+        expects: false,
+      }
       continue
     }
-    if (hunk !== undefined && line.startsWith("+") && !importLine.test(line.slice(1))) hunk.counts = true
+    if (hunk !== undefined && line.startsWith("+") && !importLine.test(line.slice(1))) {
+      hunk.counts = true
+      if (expectation.test(line.slice(1))) hunk.expects = true
+    }
   }
   close()
   return touched
@@ -126,6 +136,7 @@ const loadFailure = (result) => result.assertionResults.length === 0 && result.s
 export const judgeVitest = (test, report) => {
   const result = report?.testResults.find((each) => each.name.endsWith(`/${test.file}`))
   if (result === undefined) return { verdict: "unjudged", why: "vitest gave no result for it on the base" }
+  if (result.hungAfter !== undefined) return { verdict: "fails", why: hungThere(result.hungAfter) }
   if (result.unjudged !== undefined) return { verdict: "unjudged", why: result.unjudged }
   if (loadFailure(result))
     return { verdict: "fails", why: `does not load there: ${(result.message ?? "").split("\n")[0].slice(0, 160)}` }
@@ -136,12 +147,20 @@ export const judgeVitest = (test, report) => {
   const failed = judged.filter((each) => each.status === "failed")
   const what = test.added ? "tests" : "new or changed tests"
   if (failed.length > 0) return { verdict: "fails", why: `${failed.length} of ${judged.length} ${what} fail there` }
-  if (!test.added && !judged.some((each) => inRanges(each.location?.line, test.ranges)))
+  if (test.added || judged.some((each) => inRanges(each.location?.line, test.ranges)))
+    return { verdict: "passes", why: `all ${judged.length} ${what} pass there` }
+  const expecting = test.ranges.filter((range) => range[2] === true)
+  const expectingStarts = new Set(touchedTests(lines, expecting))
+  const changedExpectations = judged.filter((each) => expectingStarts.has(each.location?.line))
+  if (changedExpectations.length > 0)
     return {
-      verdict: "unjudged",
-      why: `its ${judged.length} changed tests pass there and none is new, so it is an edit of tests that already held`,
+      verdict: "passes",
+      why: `${changedExpectations.length} of its tests change what they expect, and they pass there`,
     }
-  return { verdict: "passes", why: `all ${judged.length} ${what} pass there` }
+  return {
+    verdict: "unjudged",
+    why: `its ${judged.length} changed tests pass there and none is new or changes what it expects, so it is an edit of tests that already held`,
+  }
 }
 
 const inRanges = (line, ranges) => line !== undefined && ranges.some(([from, to]) => from <= line && line <= to)
@@ -158,8 +177,11 @@ export const helpersOf = (file, text, changes) => {
     : imported.filter((each) => !each.startsWith("specs/"))
 }
 
+export const hungThere = (seconds) =>
+  `it did not finish in ${seconds} s there, so the hang or slowness it guards is on the base`
+
 export const judgeScript = (outcome, seconds) => {
-  if (outcome.timedOut) return { verdict: "unjudged", why: `it ran past ${seconds} s on the base, so it is not blamed` }
+  if (outcome.timedOut) return { verdict: "fails", why: hungThere(seconds) }
   return outcome.status === 0
     ? { verdict: "passes", why: "it passes there" }
     : { verdict: "fails", why: "it fails there" }
@@ -198,6 +220,21 @@ export const reportLines = ({ base, rows, excuses, seconds }) => {
     `guards-on-base: ${rows.length} compared with ${short}'s product code in ${seconds} s: ${count("fails")} fail there, ${count("passes")} pass there, ${count("excused")} excused, ${count("unjudged")} not judged`,
   )
   return lines
+}
+
+export const summaryLines = (rows) => {
+  const count = (verdict) => rows.filter((row) => row.verdict === verdict).length
+  const listed = (verdict, title) =>
+    rows.filter((row) => row.verdict === verdict).map((row) => `- ${title} \`${row.file}\`: ${row.why}`)
+  return [
+    "## guards-on-base",
+    "",
+    `${rows.length} test files: ${count("fails")} fail on the base, ${count("passes")} pass there, ${count("excused")} excused by a \`Not a guard:\` line, ${count("unjudged")} not judged`,
+    "",
+    ...listed("passes", "passes on base"),
+    ...listed("excused", "Not a guard"),
+    ...listed("unjudged", "not judged"),
+  ]
 }
 
 const runFor = (folder, command, args, seconds) =>
@@ -257,23 +294,27 @@ const vitestRun = async (folder, files, seconds) => {
   const written = !ran.timedOut && fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, "utf8")).testResults : undefined
   fs.rmSync(path.dirname(out), { recursive: true, force: true })
   if (written !== undefined) return written
+  if (ran.timedOut) return files.map((file) => ({ name: `/${file}`, hung: true }))
   const last = ran.output.trim().split("\n").at(-1) ?? ""
-  const why = ran.timedOut
-    ? `vitest ran past ${seconds} s on the base, so it is not blamed`
-    : `vitest gave no result: ${last}`
-  return files.map((file) => ({ name: `/${file}`, unjudged: why }))
+  return files.map((file) => ({ name: `/${file}`, unjudged: `vitest gave no result: ${last}` }))
 }
 
-const vitestReport = async (folder, files, seconds, late) => {
+export const vitestReport = async (folder, files, seconds, late, run = vitestRun) => {
   const testResults = []
-  for (let at = 0; at < files.length; at += filesPerRun) {
-    const batch = files.slice(at, at + filesPerRun)
-    testResults.push(
-      ...(late() === undefined
-        ? await vitestRun(folder, batch, seconds)
-        : batch.map((file) => ({ name: `/${file}`, unjudged: late() }))),
-    )
+  const each = async (batch) => {
+    if (late() !== undefined) return batch.map((file) => ({ name: `/${file}`, unjudged: late() }))
+    const results = await run(folder, batch, seconds)
+    if (batch.length === 1 || !results.every((result) => result.hung)) return results
+    const alone = []
+    for (const file of batch) alone.push(...(await each([file])))
+    return alone
   }
+  for (let at = 0; at < files.length; at += filesPerRun)
+    testResults.push(
+      ...(await each(files.slice(at, at + filesPerRun))).map((result) =>
+        result.hung ? { name: result.name, hungAfter: seconds } : result,
+      ),
+    )
   return { testResults }
 }
 
@@ -285,6 +326,7 @@ export const guardsOnBase = async ({
   limits = defaultLimits,
   now = () => Date.now(),
   annotate = false,
+  summarize = () => {},
 }) => {
   const started = now()
   const total = limits.total ?? defaultLimits.total
@@ -383,6 +425,7 @@ export const guardsOnBase = async ({
     )
   }
   for (const line of reportLines({ base, rows, excuses, seconds: Math.round((now() - started) / 1000) })) say(line)
+  summarize(summaryLines(rows))
   if (annotate)
     for (const row of rows.filter((each) => each.verdict === "passes"))
       say(
@@ -400,6 +443,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
       base,
       say: (line) => console.log(line),
       annotate: process.env.GITHUB_ACTIONS === "true",
+      summarize: (lines) =>
+        process.env.GITHUB_STEP_SUMMARY && fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.join("\n")}\n`),
     }),
   )
 }

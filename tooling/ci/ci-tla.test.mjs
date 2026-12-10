@@ -34,7 +34,10 @@ const replaysSpecs = (step) => {
 const action = "./.github/actions/tla"
 
 const served = jobs.filter(({ steps }) => steps.some(replaysSpecs))
-same("the jobs that replay the specs are found", served.map(({ name }) => name).sort(), ["ci.yml check"])
+same("the jobs that replay the specs are found", served.map(({ name }) => name).sort(), [
+  "ci.yml check",
+  "mutation-score.yml mutation-score",
+])
 for (const { name, steps } of served) {
   const at = steps.findIndex((step) => step.uses === action)
   same(`${name} gets the TLA+ tools from the one action`, at !== -1, true)
