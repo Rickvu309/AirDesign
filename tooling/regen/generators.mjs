@@ -26,6 +26,7 @@ import {
   writeOperations,
 } from "./agent-operations.mjs"
 import { versionFile, versionStale, writeVersion } from "./product-version.mjs"
+import { changelogFaults, changelogFile } from "../release/changelog.mjs"
 
 const ceilingFile = "packwerk.yml"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
@@ -275,6 +276,18 @@ export const generators = [
     safe: true,
     stale: lockfileStale,
     fix: (ctx) => runCommand(ctx, ["pnpm", "install", "--lockfile-only"]),
+  },
+  {
+    name: "changelog",
+    check: "changelog",
+    writes: [changelogFile],
+    whole: [changelogFile],
+    inputs: [changelogFile, "package.json"],
+    command: ["pnpm", "release", "patch"],
+    safe: false,
+    reason:
+      "a release is a decision: pnpm release patch or pnpm release minor writes the next section from the pull requests merged since the last one",
+    stale: (ctx) => changelogFaults(ctx.root).map((why) => ({ file: changelogFile, why })),
   },
   {
     name: "timing-records",
