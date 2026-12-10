@@ -24,13 +24,14 @@ export const scratchProject = (name) => {
   )
   git("init", "-q", "-b", "main")
   const said = []
-  const options = (select) => ({
+  const options = (select, more = {}) => ({
     cwd: folder,
     folders: [path.posix.join("packages", "core", "src")],
     select,
     configFile: "vitest.config.mjs",
     concurrency: 2,
     say: (line) => said.push(line),
+    ...more,
   })
   const record = (scores) =>
     write(

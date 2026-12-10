@@ -5,7 +5,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { changeMap, readChangeGraph } from "../test-selection/change-map.mjs"
 import { fromLoad } from "./mutation-from-load.mjs"
-import { unitTestFiles, unitTestsIn } from "../test-selection/unit-test-files.mjs"
+import { streamVariable } from "./mutation-stream.mjs"
+import { runMutantsWithin } from "./mutation-within.mjs"
+import { readUnitSeconds, unitTestFiles, unitTestsIn } from "../test-selection/unit-test-files.mjs"
 
 const self = fileURLToPath(import.meta.url)
 const root = path.resolve(path.dirname(self), "..", "..")
@@ -65,20 +67,63 @@ export const addedRanges = (diff) => {
   return ranges
 }
 
-export const changedLineBudget = 60
+export const pullRequestSeconds = 170
+export const namedTestLimit = 12
 
-export const sampledRanges = (ranges, budget = changedLineBudget) => {
-  const lines = ranges.flatMap((range) => {
-    const [, file, from, to] = /^(.*):(\d+)-(\d+)$/.exec(range)
-    return Array.from({ length: Number(to) - Number(from) + 1 }, (_, at) => `${file}:${Number(from) + at}`)
-  })
-  if (lines.length <= budget) return { ranges, lines: lines.length }
-  const kept = Array.from({ length: budget }, (_, at) => lines[Math.floor((at * lines.length) / budget)])
-  return { ranges: kept.map((line) => `${line}-${line.split(":").at(-1)}`), lines: lines.length, kept: budget }
+const exportedName =
+  /export\s+(?:default\s+)?(?:async\s+)?(?:function\*?|const|let|var|class|enum)\s+([A-Za-z_$][\w$]*)|export\s*\{([^}]*)\}(?!\s*from)/g
+
+export const exportedNames = (source) => [
+  ...new Set(
+    [...source.matchAll(exportedName)].flatMap(([, one, list]) =>
+      one !== undefined
+        ? [one]
+        : list
+            .split(",")
+            .map((name) =>
+              name
+                .trim()
+                .split(/\s+as\s+/)
+                .at(-1),
+            )
+            .filter((name) => /^[A-Za-z_$][\w$]*$/.test(name ?? "")),
+    ),
+  ),
+]
+
+const wordsIn = (text) => new Set(text.match(/[A-Za-z_$][\w$]*/g))
+
+export const namingTests = ({ files, tests, read, seconds = {} }) => {
+  const names = [...new Set(files.flatMap((file) => exportedNames(read(file))))]
+  const stems = files.map((file) => path.posix.basename(file).replace(/\.tsx?$/, ""))
+  const ranked = tests
+    .flatMap((test) => {
+      let text
+      try {
+        text = read(test)
+      } catch {
+        return [{ test, rank: 0 }]
+      }
+      const words = wordsIn(text)
+      const named = names.filter((name) => words.has(name)).length
+      const beside = stems.some((stem) => path.posix.basename(test).startsWith(`${stem}.`))
+      return named > 0 || beside ? [{ test, rank: (beside ? names.length + 1 : 0) + named }] : []
+    })
+    .sort(
+      (left, right) =>
+        right.rank - left.rank ||
+        (seconds[left.test] ?? 1) - (seconds[right.test] ?? 1) ||
+        left.test.localeCompare(right.test),
+    )
+  return {
+    names,
+    named: ranked.length,
+    chosen: ranked
+      .slice(0, namedTestLimit)
+      .map(({ test }) => test)
+      .sort(),
+  }
 }
-
-export const sampledLine = ({ lines, kept }) =>
-  `${lines} changed lines are more than the ${changedLineBudget} this job plants faults in within its time limit, so it mutates ${kept} of them, spread evenly. The other lines are not planted. To score them all, run pnpm check:mutation <file>.`
 
 const packageOf = (file) => /^(?:packages|apps)\/[^/]+\//.exec(file)?.[0]
 
@@ -139,12 +184,25 @@ export const plantedLines = (mutants, read) => {
 export const nothingPlanted = (files) =>
   `No mutant ran on ${files.join(" ")}, though they changed and hold code. That is a fault: a mutation check that plants nothing passes every weak test, so name the tests these files need in tooling/vitest/check-mutation.mjs, or fix why Stryker found none.`
 
-export const untested = (files) =>
-  `No test in ${[...new Set(files.map((file) => packageOf(file).slice(0, -1)))].join(" or ")} notices any fault planted in the changed lines of ${files.join(" ")}: the score is 0%. Mutation runs only each file's own package's tests; a test in another package that uses this code is not counted here. Add a test beside the code that checks what it returns.`
+const ownPackages = (files) => [...new Set(files.map((file) => packageOf(file).slice(0, -1)))].join(" or ")
 
-export const strykerOptions = ({ mutate, configFile, linked, concurrency = workers }) => ({
+export const nobodyNames = (files, names) =>
+  `No test in ${ownPackages(files)} names anything ${files.join(" ")} exports (${names.slice(0, 8).join(", ") || "it exports nothing"}), so no fault can be planted under a test. Add a test beside the code that calls it.`
+
+export const untested = (files, chosen) =>
+  `None of the ${chosen} tests in ${ownPackages(files)} that name what ${files.join(" ")} exports notices a fault planted in the changed lines: the score is 0%. Mutation runs only each file's own package's tests; a test in another package that uses this code is not counted here. Add a test beside the code that checks what it returns.`
+
+export const unplanted = ({ tested, planned, files, skipped }) =>
+  `planted ${tested} of the ${planned} mutants on the changed lines within ${pullRequestSeconds} s, the budget of this step${skipped.length === 0 ? "" : `; none planted in ${skipped.join(" ")}`}. To plant every one, run pnpm check:mutation ${files.join(" ")}`
+
+export const outOfTime = (files) =>
+  `No fault was planted on ${files.join(" ")} within ${pullRequestSeconds} s, the budget of this step: the first run of the chosen tests did not finish. That is a fault, since a check that plants nothing passes every weak test: lower namedTestLimit in tooling/vitest/check-mutation.mjs.`
+
+const streamPlugin = path.join(path.dirname(self), "mutation-stream.mjs")
+
+export const strykerOptions = ({ mutate, configFile, linked, concurrency = workers, stream = false }) => ({
   mutate,
-  plugins: ["@stryker-mutator/vitest-runner"],
+  plugins: ["@stryker-mutator/vitest-runner", ...(stream ? [streamPlugin] : [])],
   testRunner: "vitest",
   vitest: { configFile, related: false },
   coverageAnalysis: "perTest",
@@ -152,7 +210,7 @@ export const strykerOptions = ({ mutate, configFile, linked, concurrency = worke
   warnings: { slow: false },
   dryRunTimeoutMinutes: 20,
   concurrency,
-  reporters: ["progress-append-only"],
+  reporters: ["progress-append-only", ...(stream ? ["airdesign-stream"] : [])],
   logLevel: "warn",
   tsconfigFile: tsconfigStrykerCannotParseWithTypescript7,
   tempDirName: tempDir,
@@ -167,7 +225,14 @@ const sandboxesIn = (cwd) => {
   return fs.existsSync(folder) ? fs.readdirSync(folder).map((name) => path.join(folder, name)) : []
 }
 
-export const runMutants = async ({ mutate, tests, cwd = root, configFile = mutationConfig, concurrency }) => {
+export const runMutants = async ({
+  mutate,
+  tests,
+  cwd = root,
+  configFile = mutationConfig,
+  concurrency,
+  stream = false,
+}) => {
   const { Stryker } = await import("@stryker-mutator/core")
   const was = process.cwd()
   const before = new Set(sandboxesIn(cwd))
@@ -175,7 +240,15 @@ export const runMutants = async ({ mutate, tests, cwd = root, configFile = mutat
   process.env[mutationTestsVariable] = JSON.stringify(tests)
   try {
     const linked = linkedPaths(execFileSync("git", ["ls-files", "-s"], { cwd, encoding: "utf8" }))
-    const mutants = await new Stryker(strykerOptions({ mutate, configFile, linked, concurrency })).runMutationTest()
+    const mutants = await new Stryker(
+      strykerOptions({
+        mutate,
+        configFile,
+        linked,
+        concurrency,
+        stream: stream && process.env[streamVariable] !== undefined,
+      }),
+    ).runMutationTest()
     const sandbox = sandboxesIn(cwd).find((folder) => !before.has(folder))
     const checked =
       sandbox === undefined
@@ -201,15 +274,21 @@ const workspace = ({
   select = selectTests,
   configFile = mutationConfig,
   concurrency,
+  seconds = cwd === root ? readUnitSeconds(root) : {},
+  within = pullRequestSeconds,
   say = (line) => console.log(line),
 } = {}) => ({
   cwd,
   folders,
   select,
+  seconds,
+  within,
   say,
   git: (args) => execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 256 * 2 ** 20 }),
   read: (file) => fs.readFileSync(path.join(cwd, file), "utf8"),
   mutants: (mutate, tests) => runMutants({ mutate, tests, cwd, configFile, concurrency }),
+  mutantsWithin: (mutate, tests, within) =>
+    runMutantsWithin({ mutate, tests, cwd, configFile, concurrency: concurrency ?? workers, seconds: within }),
 })
 
 export const missingFolders = (at) => {
@@ -283,19 +362,53 @@ export const reportChanged = async (base, options) => {
   }
   const ranges = addedRanges(at.git(["diff", "-U0", "--no-color", "--no-renames", `${base}...HEAD`, "--", ...files]))
   const started = Date.now()
-  const sample = sampledRanges(files.flatMap((file) => ranges.get(file) ?? []))
-  if (sample.kept !== undefined) at.say(sampledLine(sample))
-  const { mutants, fault } = await planted(at, files, sample.ranges)
-  if (fault !== undefined) {
-    at.say(fault)
+  const tests = at.select(files)
+  if (tests.length === 0) {
+    at.say(nothingPlanted(files))
     return 1
   }
+  const { names, named, chosen } = namingTests({ files, tests, read: at.read, seconds: at.seconds })
+  if (chosen.length === 0) {
+    at.say(nobodyNames(files, names))
+    return 1
+  }
+  at.say(
+    `mutating ${files.join(" ")} under ${chosen.length} of the ${tests.length} test files in its package: ${named > chosen.length ? `the ${chosen.length} that best name` : "those that name"} what the changed files export`,
+  )
+  let run
+  try {
+    run = await at.mutantsWithin(
+      files.flatMap((file) => ranges.get(file) ?? []),
+      chosen,
+      at.within,
+    )
+  } catch (error) {
+    if (noTestsFound.test(String(error?.message ?? error))) {
+      at.say(nothingPlanted(files))
+      return 1
+    }
+    throw error
+  }
+  const { mutants, planned, stopped } = run
   report(at, mutants)
-  if (mutants.length > 0 && scoreOf(mutants) === 0) {
-    at.say(untested(files))
+  if (stopped && (planned === undefined || mutants.length === 0)) {
+    at.say(outOfTime(files))
     return 1
   }
-  if (mutants.length === 0)
+  if (stopped)
+    at.say(
+      unplanted({
+        tested: mutants.length,
+        planned: planned.length,
+        files,
+        skipped: files.filter((file) => planned.includes(file) && !mutants.some((mutant) => mutant.fileName === file)),
+      }),
+    )
+  else if (mutants.length > 0 && scoreOf(mutants) === 0) {
+    at.say(untested(files, chosen.length))
+    return 1
+  }
+  if (!stopped && mutants.length === 0)
     at.say("The changed lines hold nothing Stryker can change, such as types, imports or removed lines.")
   at.say(`seconds ${Math.round((Date.now() - started) / 1000)}`)
   return 0

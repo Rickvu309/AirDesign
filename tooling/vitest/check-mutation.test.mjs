@@ -3,22 +3,26 @@ import fs from "node:fs"
 import { parse } from "yaml"
 import {
   addedRanges,
-  changedLineBudget,
   changedSources,
   coveredFolders,
+  exportedNames,
   fellReport,
   holdsNoCode,
   linkedPaths,
+  namedTestLimit,
+  namingTests,
   plantedLines,
+  pullRequestSeconds,
   raisedRecords,
   ratchetLines,
   ratchetVerdict,
-  sampledRanges,
   scoreOf,
   strykerOptions,
   testsFor,
   totalLine,
+  unplanted,
 } from "./check-mutation.mjs"
+import { streamed } from "./mutation-within.mjs"
 import { same } from "../shared/same.mjs"
 
 same("a changed doom source is chosen", changedSources("M\tpackages/doom/src/model/hand-marks.ts\n"), [
@@ -80,21 +84,69 @@ same(
 )
 
 same(
-  "a change within the line budget is mutated whole",
-  sampledRanges(["packages/doom/src/a.ts:3-4", "packages/doom/src/b.ts:20-20"]),
-  { ranges: ["packages/doom/src/a.ts:3-4", "packages/doom/src/b.ts:20-20"], lines: 3 },
+  "the names a file exports are its functions, values, classes and listed names, never its types or what it passes on",
+  exportedNames(
+    'export const a = 1\nexport function b() {}\nexport async function c() {}\nexport type T = 1\nexport { d, e as f }\nexport { g } from "./g"\nexport class H {}\n',
+  ),
+  ["a", "b", "c", "d", "f", "H"],
 )
-const wide = sampledRanges([`packages/doom/src/a.ts:1-${changedLineBudget * 3}`, "packages/doom/src/b.ts:1-30"])
+const sources = {
+  "packages/doom/src/clamp.ts": "export const clamp = (x: number) => x\nconst inner = 1\n",
+  "packages/doom/src/tests/clamp.test.ts": "it('x', () => {})\n",
+  "packages/doom/src/tests/uses.test.ts": "clamp(1); clamp(2)\n",
+  "packages/doom/src/tests/inner.test.ts": "inner\n",
+  "packages/doom/src/tests/other.test.ts": "unclamped(1)\n",
+}
 same(
-  "a change past the line budget is mutated on that many lines, spread evenly over every file, so its run ends inside the job's time limit",
-  [
-    wide.lines,
-    wide.kept,
-    wide.ranges.length,
-    wide.ranges[0],
-    wide.ranges.some((range) => range.startsWith("packages/doom/src/b.ts:")),
-  ],
-  [changedLineBudget * 3 + 30, changedLineBudget, changedLineBudget, "packages/doom/src/a.ts:1-1", true],
+  "the tests mutation runs on a pull request are those beside the changed file or naming what it exports, the one beside it first",
+  namingTests({
+    files: ["packages/doom/src/clamp.ts"],
+    tests: Object.keys(sources).filter((file) => file.includes(".test.")),
+    read: (file) => sources[file],
+  }),
+  {
+    names: ["clamp"],
+    named: 2,
+    chosen: ["packages/doom/src/tests/clamp.test.ts", "packages/doom/src/tests/uses.test.ts"],
+  },
+)
+same(
+  "at most namedTestLimit tests are chosen, so the first run fits the step's time",
+  namingTests({
+    files: ["packages/doom/src/clamp.ts"],
+    tests: Array.from({ length: namedTestLimit + 5 }, (_, at) => `packages/doom/src/tests/t${at}.test.ts`),
+    read: (file) => (file.endsWith(".test.ts") ? "clamp()\n" : sources[file]),
+  }).chosen.length,
+  namedTestLimit,
+)
+same(
+  "a stopped run keeps the plan and every result it streamed, each mutant once",
+  streamed(
+    [
+      JSON.stringify({ planned: ["/w/a.ts", "/w/a.ts", "/w/b.ts"] }),
+      JSON.stringify({ tested: { id: "1", fileName: "/w/a.ts", status: "Killed" } }),
+      JSON.stringify({ tested: { id: "1", fileName: "/w/a.ts", status: "Killed" } }),
+      JSON.stringify({ tested: { id: "2", fileName: "/w/a.ts", status: "Survived" } }),
+      "",
+    ].join("\n"),
+  ),
+  {
+    planned: ["/w/a.ts", "/w/a.ts", "/w/b.ts"],
+    mutants: [
+      { id: "1", fileName: "/w/a.ts", status: "Killed" },
+      { id: "2", fileName: "/w/a.ts", status: "Survived" },
+    ],
+  },
+)
+same(
+  "a stopped run says how many it planted of how many, and which changed files got none",
+  unplanted({
+    tested: 2,
+    planned: 3,
+    files: ["packages/doom/src/a.ts", "packages/doom/src/b.ts"],
+    skipped: ["packages/doom/src/b.ts"],
+  }),
+  `planted 2 of the 3 mutants on the changed lines within ${pullRequestSeconds} s, the budget of this step; none planted in packages/doom/src/b.ts. To plant every one, run pnpm check:mutation packages/doom/src/a.ts packages/doom/src/b.ts`,
 )
 
 same(
