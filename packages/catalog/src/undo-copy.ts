@@ -47,5 +47,5 @@ export const redoTooOldNote = `Unable to redo. Redo reaches back ${String(limits
 export function redoChangedNote(layers: readonly string[]): string {
   const named = layers.length === 0 ? "Something it changed" : opening(layers)
   const verb = layers.length === 1 || layers.length === 0 ? "was" : "were"
-  return `Unable to redo. ${named} ${verb} changed after the undo, and redo would overwrite that. Undo that change first, or make the run's change again.`
+  return `Unable to redo. ${named} ${verb} changed after the undo, and redo would overwrite that. Make the run's change again instead.`
 }
