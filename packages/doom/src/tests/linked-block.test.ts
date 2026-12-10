@@ -6,7 +6,7 @@ import { duplicateWrites, pasteWrites } from "../history/index.js"
 import { childrenOf, parentOf, propOf } from "../model/index.js"
 import type { Author, Doom, Landed, Write } from "../model/index.js"
 import { type NodeId, nodeId } from "../model/index.js"
-import { land } from "../history/index.js"
+import { land, landOn } from "../history/index.js"
 import { completedEdit, detachingWrites } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
@@ -222,6 +222,28 @@ describe("an undo links a block again only when nobody has since changed it in a
     const resized = by(removed.after, other, [{ node: value, prop: "box", value: spot(24, 24, 200, 96) }])
     const after = undoneBy(doom, resized.after, removed.edit)
     expect(parentOf(after.nodes.get(delta))?.id).toBe(root)
+    expect(linked(after, root)).toBe(false)
+    expect(propOf(after.nodes.get(value), "box")).toEqual(spot(24, 24, 200, 96))
+  })
+
+  it("refuses as stale an undo worked out before another person resized a layer in the block, and lands the same undo worked out after", () => {
+    const { doom, root, value, delta } = placedBlock()
+    const removed = by(doom, person, [{ node: delta, prop: "parent", value: null }])
+    const early = undo(
+      removed.after,
+      { step: removed.edit, before: doom },
+      {
+        author: person,
+        once: "undo",
+        measure,
+        owned: new Set(),
+      },
+    )
+    if (isRefusal(early)) throw new Error(JSON.stringify(early))
+    expect(early.edit.writes).toContainEqual(expect.objectContaining({ node: root, prop: "origin" }))
+    const resized = by(removed.after, other, [{ node: value, prop: "box", value: spot(24, 24, 200, 96) }])
+    expect(landOn(resized.after, early.edit)).toEqual(expect.objectContaining({ refused: "stale", node: root }))
+    const after = undoneBy(doom, resized.after, removed.edit)
     expect(linked(after, root)).toBe(false)
     expect(propOf(after.nodes.get(value), "box")).toEqual(spot(24, 24, 200, 96))
   })

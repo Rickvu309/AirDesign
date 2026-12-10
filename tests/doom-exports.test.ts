@@ -28,7 +28,7 @@ it("hands other packs only the Doom names they import", () => {
     ResolvedPaint ResolvedRun Rev RevisionKey Rgb RunEdit RunTurn Secrets Sides Site SlideContent Slot Span StartRules StrokeStyle
     TableGeometry TableKind Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable
     Undoing Undone VariableLayer Variables Write WriteKey acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead
-    artMatrix bakeLayout bakeTextLayers bindable blockMark boundValue bytesOf categoryOf channels charsByFace childrenOf
+    artMatrix bakeLayout bakeTextLayers bindable blockMark blockRead boundValue bytesOf categoryOf channels charsByFace childrenOf
     cleanedMedia colorVariable compileIntents completedEdit contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckBands deckName
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf doomFaces doomFromTree
     duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift fitsDeckValues flows foldToJson fontFace fontSamples freedEnds

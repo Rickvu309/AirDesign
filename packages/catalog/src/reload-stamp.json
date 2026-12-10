@@ -1,4 +1,4 @@
 {
-  "stamp": 3,
-  "oldTabsSafe": "Moved to 3 with the accent bar ban: an older tab would draw an emphasised card with the accent bar this build removes."
+  "stamp": 4,
+  "oldTabsSafe": "Moved to 4 with the relink read: an older tab sends an undo that links a block again with only the link's own revision, which this build's server refuses as stale once the tab's own later edits inside the block landed after it."
 }

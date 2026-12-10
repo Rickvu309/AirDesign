@@ -22,6 +22,7 @@ import { guardRun } from "./run-guard.js"
 import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
 import { movedUnderRunUndo } from "./run-undo-fence.js"
+import { relinkedOver } from "./link-back.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -222,6 +223,7 @@ function write(
     const stale = read.base === undefined ? spec?.conflict === "base" : read.base < was
     if (stale && key !== "bound" && !holdsAlready(node, read)) return refuse("stale", id, key)
   }
+  if (relinkedOver(doom, read)) return refuse("stale", id, key)
 
   if (key === "parent") {
     const parent = value as Parent | null

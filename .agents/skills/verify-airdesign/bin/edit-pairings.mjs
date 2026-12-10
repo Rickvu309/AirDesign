@@ -56,6 +56,8 @@ export function faultsOf(scenario, result, S, pairing) {
   if (result.end.twice.length > 0) faults.push(`stored twice: ${result.end.twice.join(", ")}`)
   for (const each of scenario.expect ?? []) {
     if (each.onHead === true && !allHead(pairing)) continue
+    if (each.onHeadServer === true && !(pairing === undefined || (pairing.kind === "pair" && pairing.s === "head")))
+      continue
     const node = each.node === undefined ? undefined : result.end.fold.nodes.get(S.deck[each.node])
     const bound = S.doom.propOf(node, "bound") ?? {}
     if (each.bound !== undefined && !(each.bound in bound))
@@ -76,6 +78,11 @@ export function faultsOf(scenario, result, S, pairing) {
     const layer = set === undefined ? undefined : result.end.fold.nodes.get(set.node)
     if (each.kept === "fills" && !S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
       faults.push(`the recolour by hand was lost (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
+    const reshaped = result.reshaped === undefined ? undefined : result.end.fold.nodes.get(result.reshaped.node)
+    if (each.kept === "box" && !S.doom.sameValue(S.doom.propOf(reshaped, "box"), result.reshaped?.box))
+      faults.push(
+        `the other tab's resize inside the block was lost (box ${JSON.stringify(S.doom.propOf(reshaped, "box"))})`,
+      )
     const faded = result.faded === undefined ? undefined : result.end.fold.nodes.get(result.faded.node)
     if (each.kept === "opacity" && result.faded?.refused !== undefined)
       faults.push(`the opacity and its mark were refused (${String(result.faded.refused)})`)
@@ -126,6 +133,7 @@ export async function play(trees, scenario, pairing, layers) {
     S: world.S,
     recoloured: world.recoloured,
     faded: world.faded,
+    reshaped: world.reshaped,
     released: world.released,
   }
 }

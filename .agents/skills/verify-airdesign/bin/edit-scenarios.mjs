@@ -226,6 +226,20 @@ export const scenarios = [
     ],
   },
   {
+    name: "an undo made offline over another tab's resize inside the unlinked block, then a data change",
+    steps: [
+      ["a", "paste"],
+      ["a", "moveChild"],
+      ["b", "catchUp"],
+      ["a", "offline"],
+      ["a", "undo"],
+      ["b", "resizeChild"],
+      ["a", "online"],
+      ["a", "redraw"],
+    ],
+    expect: [{ kept: "box", onHeadServer: true }],
+  },
+  {
     name: "an agent sets a deck value while a tab's style switch waits, then the tab reloads",
     steps: [
       ["a", "offline"],

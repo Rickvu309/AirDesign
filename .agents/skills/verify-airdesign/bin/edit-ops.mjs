@@ -18,6 +18,11 @@ const boxOf = (tab, node) => tab.code.doom.propOf(tab.deck.view().nodes.get(node
 
 const blockRoot = (code, view) => code.blocks.blockRoots(view).at(-1)
 
+const boxedInside = (tab, view, root) =>
+  tab.code.doom
+    .descendantsOf(view, root)
+    .filter((each) => each.type === "shape" && tab.code.doom.propOf(each, "box") !== undefined)
+
 const pushed = (result) => (result.ok ? { ok: true } : { ok: false, why: JSON.stringify(result.refused ?? result) })
 
 const each = (world, one) => (world.extra === undefined ? [one] : world.extra)
@@ -123,6 +128,23 @@ const person = {
     return kid === undefined
       ? { ok: false, why: "no block" }
       : pushed(tab.deck.push([{ node: kid.id, prop: "parent", value: null }]))
+  },
+  moveChild: (tab, world) => {
+    const view = tab.deck.view()
+    const root = blockRoot(tab.code, view)
+    const kid = root === undefined ? undefined : boxedInside(tab, view, root)[0]
+    if (kid === undefined) return { ok: false, why: "no block" }
+    world.unlinked = root
+    return pushed(tab.deck.push(moved(tab, [kid.id], 40)))
+  },
+  resizeChild: (tab, world) => {
+    const view = tab.deck.view()
+    const root = world.unlinked ?? blockRoot(tab.code, view)
+    const kid = root === undefined ? undefined : boxedInside(tab, view, root).at(-1)
+    const box = kid === undefined ? undefined : boxOf(tab, kid.id)
+    if (kid === undefined || box === undefined) return { ok: false, why: "no block" }
+    world.reshaped = { node: kid.id, box: { ...box, w: box.w + 120 } }
+    return pushed(tab.deck.push([{ node: kid.id, prop: "box", value: world.reshaped.box }]))
   },
   offline: (tab) => {
     tab.gate.cut = true

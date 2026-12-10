@@ -104,11 +104,12 @@ export function seedsOf(edit: Readonly<Record<string, unknown>>): Seeds {
   if (!Array.isArray(edit.writes)) return { seeds: [], regrouped: [], removed: [], relinked: [] }
   for (const each of edit.writes as unknown[]) {
     if (typeof each !== "object" || each === null) continue
-    const { node, prop, value } = each as { node?: unknown; prop?: unknown; value?: unknown }
+    const { node, prop, value, base } = each as { node?: unknown; prop?: unknown; value?: unknown; base?: unknown }
     if (typeof node === "string") seeds.add(node)
     if (typeof node === "string" && (prop === "parent" || prop === "hidden")) regrouped.add(node)
     if (typeof node === "string" && prop === "parent" && value === null) removed.add(node)
-    if (fenced && typeof node === "string" && prop === "origin" && value !== null) relinked.add(node)
+    if ((fenced || base !== undefined) && typeof node === "string" && prop === "origin" && value !== null)
+      relinked.add(node)
     const parent = typeof value === "object" && value !== null ? (value as { id?: unknown }).id : undefined
     if (prop === "parent" && typeof parent === "string") seeds.add(parent)
     if (prop === "geometry") for (const end of endNodes(value)) seeds.add(end)
