@@ -81,6 +81,11 @@ export function faultsOf(scenario, result, S, pairing) {
       faults.push(`the opacity and its mark were refused (${String(result.faded.refused)})`)
     else if (each.kept === "opacity" && S.doom.propOf(faded, "opacity") !== result.faded?.opacity)
       faults.push(`the opacity set with its mark was lost (opacity ${String(S.doom.propOf(faded, "opacity"))})`)
+    if (
+      each.released === "fills" &&
+      (S.doom.propOf(layer, "hand")?.fills === true || S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
+    )
+      faults.push(`the released recolour still holds (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
     if (each.linked === true && S.blocks.blockRoots(result.end.fold).length === 0)
       faults.push("the block lost its link")
     const refused = (result.log ?? []).filter((line) => line.includes("(refused:"))

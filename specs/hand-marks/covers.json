@@ -15,9 +15,15 @@
     },
     {
       "file": "packages/doom/src/intents/intent-rebuild.ts",
-      "names": ["mergedValue", "keptMarks"],
-      "digest": "42ef4438e4da",
-      "blob": "6609642d083d2283dee7b33393c6ba59833abdc0"
+      "names": ["mergedValue", "keptMarks", "compileRebuild"],
+      "digest": "bdcf57366c66",
+      "blob": "f7cc2276c2f36c6cd3290f7bce3aab597235512c"
+    },
+    {
+      "file": "packages/agent/src/block-release.ts",
+      "names": ["release"],
+      "digest": "e1c7cfba524c",
+      "blob": "6a68fe40e7b1300e9a9cc6239ea9f639b9e42de5"
     }
   ]
 }

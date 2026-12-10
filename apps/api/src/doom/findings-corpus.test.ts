@@ -64,8 +64,8 @@ describe.each(["honest", "faulty"])("%s slides", (sort) => {
   it.for(slides.filter(({ finds }) => (finds === undefined) === (sort === "honest")))(
     "$name",
     { timeout: 60_000 },
-    async ({ name, file, script, finds = [] }) => {
-      const heard = await slideFindings(script)
+    async ({ name, file, script, then, finds = [] }) => {
+      const heard = await slideFindings(script, "consulting", then)
       if ("refused" in heard) throw new Error(`${file}: "${name}" was refused: ${heard.refused}`)
       const said = `${file}: "${name}" got:\n${heard.said.join("\n")}`
       expect(heard.kinds, said).toEqual([...new Set(finds)].sort())

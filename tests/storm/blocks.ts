@@ -92,6 +92,15 @@ export function rebuilt(fold: doom.Doom, root: doom.NodeId, choice: number): doo
   return pair === undefined ? undefined : { op: "rebuild", target: root, ...pair }
 }
 
+export function released(fold: doom.Doom, root: doom.NodeId, node: doom.NodeId): doom.Intent | undefined {
+  const origin = doom.propOf(fold.nodes.get(root), "origin")
+  const fields = Object.keys(doom.handOf(fold.nodes.get(node))).filter((field) => field !== doom.blockMark)
+  if (origin === undefined || fields.length === 0) return undefined
+  const { theme, size } = doom.deckOf(fold)
+  const pair = rebuildOf(origin, {}, { theme, size, room: roomOf(fold, root) })
+  return { op: "rebuild", target: root, ...pair, release: { node, fields } }
+}
+
 export const restyle = (fold: doom.Doom, choice: number): doom.Intent => {
   const now = doom.deckOf(fold).theme
   const others = styleNames.filter((name) => !doom.sameValue(themeOf(name), now))
