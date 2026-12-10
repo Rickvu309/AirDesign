@@ -442,6 +442,8 @@ describe("stacked zones", () => {
 
   it("refuses a same-column link when another card sits between the endpoints", () => {
     const input = { links: [{ from: "Client", to: "Monitor", over: "TLS" }] }
-    expect(() => drawing("lanes", undefined, undefined, measure, input)).toThrow(/must join neighbouring layers/)
+    expect(() => drawing("lanes", undefined, undefined, measure, input)).toThrow(
+      /share a layer with a part between them/,
+    )
   })
 })

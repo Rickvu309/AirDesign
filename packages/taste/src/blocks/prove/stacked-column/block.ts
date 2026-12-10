@@ -16,6 +16,7 @@ import {
   chartFrame,
   zeroAxis,
   conciseValue,
+  seriesFigures,
   digitsOf,
   plotLabelHeight,
   roundedNote,
@@ -114,9 +115,12 @@ export const stackedColumn = defineBlock({
     const values = amounts.flat()
     const magnitude = Math.floor(Math.log10(Math.max(...values)))
     const digits = Math.min(digitsOf(values), Math.max(0, 2 - magnitude))
+    const plain = magnitude >= -2 && magnitude <= 2
+    const segmentFigures = seriesFigures(values, digits, suffix)
     const segmentValue = (value: number) =>
-      magnitude >= -2 && magnitude <= 2 ? shown(value, digits, suffix) : conciseValue(value, suffix)
+      plain ? shown(value, digits, suffix) : magnitude < -2 ? conciseValue(value, suffix) : segmentFigures(value)
     const totals = periods.map((_, i) => amounts.reduce((sum, values) => sum + values[i]!, 0))
+    const totalValue = (value: number) => (magnitude < -2 ? conciseValue(value, suffix) : segmentFigures(value))
     const normalised = variant === "100%"
     if (totals.some((total) => !Number.isFinite(total) || (normalised && total === 0)))
       throw new BlockPropertyError(
@@ -137,13 +141,13 @@ export const stackedColumn = defineBlock({
       values.some((value, i) => kit.labelSize(segmentText(value, i)).w + kit.number("{gap.related}") > column),
     )
     const totalsCrowded = totals.some(
-      (total) => kit.labelSize(conciseValue(total, suffix)).w + kit.number("{gap.related}") > slot,
+      (total) => kit.labelSize(totalValue(total)).w + kit.number("{gap.related}") > slot,
     )
     const ended = (i: number) => !totalsCrowded || i === 0 || i === last || i === claimAt
     const claimTop = height(below(claimed.length, claimAt), claimAt)
     const claimText = normalised
       ? shown(claimTop * fixedFacts.percentPerWhole, 0, "%")
-      : conciseValue(below(claimed.length, claimAt), suffix)
+      : totalValue(below(claimed.length, claimAt))
     const gap = kit.number("{gap.related}")
     const bracketW = kit.number("{part.bracket.width}")
     const onRight = claimed.length > 1 && claimAt > 0
@@ -267,7 +271,7 @@ export const stackedColumn = defineBlock({
                 : [
                     kit.part(
                       "value-label",
-                      { name: `Total: ${key}`, text: conciseValue(totals[i]!, suffix), side: "above" },
+                      { name: `Total: ${key}`, text: totalValue(totals[i]!), side: "above" },
                       { plot: { x: i, y: totals[i]! } },
                     ),
                   ]),

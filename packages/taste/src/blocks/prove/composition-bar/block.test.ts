@@ -1,8 +1,11 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
+import { formats, style, variablesOf } from "../../../index.js"
+
 import { accent, centre, drawn, middle, right } from "../../../testing/drawn-chart.js"
 
+const least = Number(variablesOf(style("consulting")!.theme, formats[0]!.size)["sizing.compositionBar.minimum.w"])
 const tasks = ["Checkout", "Stocking shelves", "Helping customers", "Other"]
 
 const across = (chart: ReturnType<typeof drawn>, names: readonly string[]) =>
@@ -119,11 +122,43 @@ describe("the composition bar block", () => {
     expect(steps(answers(4, "consulting"), 4)).toEqual([2, 3, 4, 5].map((n) => `part.segment.sequential.${String(n)}`))
   })
 
-  it("refuses five unordered parts, shares that are not one whole and a missing share", () => {
-    const five = ["A", "B", "C", "D", "E"].map((name) => [name, 20])
-    expect(() => drawn("composition-bar", { parts: five, focus: "" })).toThrow(
-      /composition-bar: give 2 to 4 parts; group the rest/,
+  it("splits a market of six parts with a 1% part at its minimum width, each part in a look of its own", () => {
+    const market = [
+      ["HelloFresh", 58],
+      ["Marley Spoon", 14],
+      ["Dinnerly", 9],
+      ["Kochzauber", 6],
+      ["Gousto", 12],
+      ["Others", 1],
+    ]
+    const names = market.map(([name]) => name as string)
+    for (const focus of ["HelloFresh", "Others"])
+      for (const w of [undefined, least]) {
+        const chart = drawn("composition-bar", { parts: market, focus }, "consulting", w)
+        const looks = names.map((name) =>
+          JSON.stringify([
+            chart.fill(`Segment: ${name}`),
+            chart.opacity(`Segment: ${name}`),
+            doom.propOf(chart.node(`Segment: ${name}`)!, "strokes"),
+          ]),
+        )
+        expect(new Set(looks).size, `${focus} ${String(w)}`).toBe(6)
+        expect(chart.problems(), `${focus} ${String(w)}`).toEqual([])
+        expect(names.filter((name) => !chart.has(`Name: ${name}`))).toEqual([])
+        expect(chart.text(`Name: ${focus}`).chars).not.toContain("*")
+      }
+  })
+
+  it("refuses six parts with no focus and seven parts, shares that are not one whole and a missing share", () => {
+    const six = ["A", "B", "C", "D", "E", "F"].map((name) => [name, 100 / 6])
+    expect(() => drawn("composition-bar", { parts: six, focus: "" })).toThrow(
+      /composition-bar: give 2 to 5 parts; name the part the title is about as focus to show six/,
     )
+    expect(() =>
+      drawn("composition-bar", { parts: six.slice(0, 5).map(([name]) => [name, 20]), focus: "" }),
+    ).not.toThrow()
+    const seven = ["A", "B", "C", "D", "E", "F", "G"].map((name, at) => [name, at === 0 ? 40 : 10])
+    expect(() => drawn("composition-bar", { parts: seven, focus: "A" })).toThrow(/composition-bar: give 2 to 6 parts/)
     expect(() =>
       drawn("composition-bar", {
         parts: [

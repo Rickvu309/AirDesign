@@ -1,53 +1,151 @@
 {
   "block": "process-flow",
-  "definition": "sha256:62140f21afcb4076f1fcc00cf628b038bac1fe8a9982ceccab1c83a601e420b8",
-  "checklist": "sha256:c5004a52c132e79de7b8dc88c081089c3e9c9255e65ca805ec61e00b8eb49ead",
+  "definition": "sha256:198ea942e9dd6efa803a464cb1b79f9b7b724ea6f0ff565214810ffeb82ec6f6",
+  "checklist": "sha256:09ad6893da14822daf7a9368fa4fa7a7f1b06032e50a382e1102ea31daf877b7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:dc47c344c23b67eb8113a08b70e05c20d2d712fc7d3db66fec4be5db66f7cefb"
+    "house": "sha256:fe186a9f74dd7297db5ae60276944e3895a2f09cd1fc8a3dfd3af048e1fd8a67"
   },
   "answers": {
     "house": {
       "process-step-count": {
         "answer": "yes",
-        "evidence": "There are four steps: Take the order, Pick and pack, Hand to carrier and Deliver."
+        "evidence": "Four boxed steps: Take the order, Pick and pack, Hand to carrier, Deliver."
       },
       "process-fixed-order": {
         "answer": "yes",
-        "evidence": "The order-fulfilment steps can only happen in this sequence: an order must be taken before it is packed, handed to a carrier and delivered. The step count never changes."
+        "evidence": "An order must be taken before it is picked, handed to a carrier and then delivered; the sequence cannot be reordered."
       },
       "process-one-direction": {
         "answer": "yes",
-        "evidence": "One horizontal row runs left to right, with a grey arrow between each pair of boxes."
+        "evidence": "Boxes run left to right joined by right-pointing arrows, with no backward or vertical links."
       },
       "process-parallel-headings": {
         "answer": "yes",
-        "evidence": "Each heading is a short imperative verb phrase ('Take the order', 'Pick and pack', 'Hand to carrier', 'Deliver') and each fits on one line in its box."
+        "evidence": "All step names are imperative verb phrases (Take, Pick and pack, Hand, Deliver) and each fits on one line in its box."
       },
       "process-current-step": {
         "answer": "yes",
-        "evidence": "'Pick and pack' carries a blue 'Current' tag, a blue border and a stronger fill. 'Take the order' is tagged 'Done'. The two 'Upcoming' steps keep full-strength black headings on light grey."
+        "evidence": "'Pick and pack' is the one highlighted step, with a pale blue fill and bright blue border, while Take the order, Hand to carrier and Deliver share the same light grey fill and dark labels."
       },
       "process-link-key": {
         "answer": "n/a",
-        "evidence": "There is only one link style: all three connectors are the same thin grey solid arrow, so no key is needed."
+        "evidence": "Only one link style: three identical thin grey arrows with solid heads between adjacent boxes."
       },
       "process-shared-row": {
         "answer": "yes",
-        "evidence": "All four boxes sit on one baseline at the same height, and an arrow from each box points into the next."
+        "evidence": "The four rectangles share one row at equal height, each joined to the next by an arrow."
       },
       "process-detail-column": {
         "answer": "yes",
-        "evidence": "Each grey detail line sits directly under its own box and within its width. For example, 'Warehouse team, within two hours' sits under Pick and pack."
+        "evidence": "Grey detail text sits left-aligned beneath each box within its width, e.g. 'Two carriers, one daily pickup' under Hand to carrier."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "The bold black step names on pale blue and light grey fills are far above 4.5:1, and the mid-grey detail text sits on white at a readable contrast."
+        "evidence": "Bold near-black step names sit on very light grey boxes and on the pale blue highlighted box, giving strong contrast."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:62140f21afcb4076f1fcc00cf628b038bac1fe8a9982ceccab1c83a601e420b8",
+      "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
+      "images": {
+        "house": "sha256:dc47c344c23b67eb8113a08b70e05c20d2d712fc7d3db66fec4be5db66f7cefb"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "There are four steps: Take the order, Pick and pack, Hand to carrier and Deliver."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "The order-fulfilment steps can only happen in this sequence: an order must be taken before it is packed, handed to a carrier and delivered. The step count never changes."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "One horizontal row runs left to right, with a grey arrow between each pair of boxes."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "Each heading is a short imperative verb phrase ('Take the order', 'Pick and pack', 'Hand to carrier', 'Deliver') and each fits on one line in its box."
+          },
+          "process-current-step": {
+            "answer": "yes",
+            "evidence": "'Pick and pack' carries a blue 'Current' tag, a blue border and a stronger fill. 'Take the order' is tagged 'Done'. The two 'Upcoming' steps keep full-strength black headings on light grey."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "There is only one link style: all three connectors are the same thin grey solid arrow, so no key is needed."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "All four boxes sit on one baseline at the same height, and an arrow from each box points into the next."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each grey detail line sits directly under its own box and within its width. For example, 'Warehouse team, within two hours' sits under Pick and pack."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The bold black step names on pale blue and light grey fills are far above 4.5:1, and the mid-grey detail text sits on white at a readable contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:198ea942e9dd6efa803a464cb1b79f9b7b724ea6f0ff565214810ffeb82ec6f6",
+      "checklist": "sha256:54aed17e5fb0ed655cc2bb47516f10e4437b346bfaa25f7564adffa59598e96f",
+      "images": {
+        "house": "sha256:fe186a9f74dd7297db5ae60276944e3895a2f09cd1fc8a3dfd3af048e1fd8a67"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "process-step-count": {
+            "answer": "yes",
+            "evidence": "Four steps are shown: Take the order, Pick and pack, Hand to carrier, Deliver."
+          },
+          "process-fixed-order": {
+            "answer": "yes",
+            "evidence": "An order must be taken before it is picked, handed to a carrier and then delivered, so the sequence is fixed."
+          },
+          "process-one-direction": {
+            "answer": "yes",
+            "evidence": "The four boxes run left to right with arrows all pointing rightward."
+          },
+          "process-parallel-headings": {
+            "answer": "yes",
+            "evidence": "All names are imperative verb phrases ('Take the order', 'Pick and pack', 'Hand to carrier', 'Deliver') and each fits on one line in its box."
+          },
+          "process-current-step": {
+            "answer": "no",
+            "evidence": "'Pick and pack' is highlighted in pale blue with a blue border as current, but the finished 'Take the order' step is the same plain grey as the pending steps, so completion is not marked."
+          },
+          "process-link-key": {
+            "answer": "n/a",
+            "evidence": "Only one link style: each pair of boxes is joined by the same short grey arrow with a solid head, so no key is needed."
+          },
+          "process-shared-row": {
+            "answer": "yes",
+            "evidence": "The four boxes share one horizontal row at identical height, each connected to the next by a rightward arrow."
+          },
+          "process-detail-column": {
+            "answer": "yes",
+            "evidence": "Each grey detail line sits under its own box within its width, e.g. 'Warehouse team, within two hours' under Pick and pack and 'Next day for 94% of parcels' under Deliver."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Step names are bold near-black on very light grey or pale blue fills, and the grey detail text is on white, all well above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

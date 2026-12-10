@@ -9,7 +9,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 import { sourceProperty } from "../../../families/charts/index.js"
 import { type Part, partOrder, wholeOf } from "../../../families/plots/index.js"
 
-const rules = counts({ parts: 4, ordered: 5 })
+const rules = counts({ parts: 5, focused: 6, ordered: 5 })
 const half = 1 / 2
 const strongest = rampSteps.at(-1)!
 
@@ -36,18 +36,20 @@ function fillOf(part: Part, { focus, unlit, steps }: Look, k: number) {
     return { fill: { ramp }, strong: isStrong(ramp) }
   }
   const lit = part.name === focus
+  const shade = shades[unlit.findIndex((each) => each.name === part.name)]
   return {
     fill: {
       emphasis: lit ? ("emphasised" as const) : ("default" as const),
-      shade: shades[unlit.findIndex((each) => each.name === part.name)] ?? "darkest",
+      ...(lit || shade !== undefined ? { shade: shade ?? "darkest" } : { fill: "outline" as const }),
     },
     strong: lit,
   }
 }
 
 const wordsOf = ({ name, printed, share }: Part, { focus, insideShare }: Look) => {
-  const words = share < insideShare ? `**${printed}** ${name}` : name
-  return name === focus ? `**${words}**` : words
+  const thin = share < insideShare
+  if (name === focus) return thin ? `**${printed} ${name}**` : `**${name}**`
+  return thin ? `**${printed}** ${name}` : name
 }
 
 function namesUnder(parts: readonly Part[], look: Look, kit: Kit): LayoutFrame {
@@ -91,7 +93,7 @@ export const compositionBar = defineBlock({
   evidence: ["One total divided into categories or units"],
   purpose: "Split one total into its parts.",
   guidance:
-    'Give two to four parts as shares in percent that add up to 100, five when they form an ordered scale such as age bands. Keep a natural order such as time or size bands with order "given"; otherwise the largest part comes first and Other last. Group more parts under at most four named groups, and name an unknown share "Not stated". Rates and answers that can fall in more than one part go to a bar block.',
+    'Give two to five parts as shares in percent that add up to 100, six when one is the focus, five when they form an ordered scale such as age bands. A part too thin to name under its segment is named in a key. Keep a natural order such as time or size bands with order "given"; otherwise the largest part comes first and Other last. Group more parts under at most five named groups, and name an unknown share "Not stated". Rates and answers that can fall in more than one part go to a bar block.',
   layout: "plot",
   minimum: { w: "{sizing.compositionBar.minimum.w}" },
   props: {
@@ -120,9 +122,12 @@ export const compositionBar = defineBlock({
       given.map(([name]) => name),
     )
     const { parts, note } = wholeOf("composition-bar", given, {
-      most: scale === "ordered" ? rules.ordered : rules.parts,
+      most: scale === "ordered" ? rules.ordered : focus === "" ? rules.parts : rules.focused,
       order,
-      other: "group the rest under at most four named groups, or combine the smallest as Other",
+      other:
+        scale !== "ordered" && focus === ""
+          ? "name the part the title is about as focus to show six, or combine the smallest as Other"
+          : "combine the smallest as Other",
     })
     const look = {
       insideShare: kit.number("{layout.region.compositionBar.insideShare}"),

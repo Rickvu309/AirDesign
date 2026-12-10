@@ -14,6 +14,7 @@ const widerMinimums = [
   "{sizing.pareto.minimum.causes9.w}",
 ] as const
 const half = 1 / 2
+const leadingCauses = (vital: number) => (vital === 1 ? "the top cause" : `the first ${String(vital)}`)
 
 export const pareto = defineBlock({
   name: "pareto",
@@ -144,7 +145,7 @@ export const pareto = defineBlock({
           "value-label",
           {
             name: "Vital share",
-            text: `**${share}** from the first ${String(vital)}`,
+            text: `**${share}** from ${leadingCauses(vital)}`,
             from: "series",
             side: "above",
           },

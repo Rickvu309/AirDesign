@@ -15,8 +15,6 @@ type Head = (typeof heads)[number]
 const gutter = "{space.200}"
 const band = "{space.150}"
 const notRated = "Not yet rated"
-const noOwner = "Owner to be agreed"
-const noResponse = "Response to be agreed"
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 
 const advice = "Keep the risks that need action now and move the rest to a backup register, highest rating first."
@@ -33,49 +31,54 @@ function levelOf(risk: Risk): string {
   return level
 }
 
-function holder(head: Head, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
+function holder(shown: readonly Head[], head: Head, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
   return columnFrame(
     head,
     {
-      cell: { row: 0, col: heads.indexOf(head) },
+      cell: { row: 0, col: shown.indexOf(head) },
       sizing: { w: "fill", h: "fill" },
-      padding: { t: kind === "head" ? 0 : band, r: head === responseHead ? 0 : gutter, b: band, l: 0 },
+      padding: { t: kind === "head" ? 0 : band, r: head === shown.at(-1) ? 0 : gutter, b: band, l: 0 },
       align: kind === "head" ? "bottom-left" : "top-left",
     },
     children,
   )
 }
 
-const said = (kit: Kit, words: string, missing: string) =>
-  words.trim() === ""
-    ? kit.part("cell", { name: "Words", text: missing, emphasis: "muted" })
-    : kit.part("cell", { name: "Words", text: words.trim() })
+const said = (kit: Kit, words: string) =>
+  words.trim() === "" ? [] : [kit.part("cell", { name: "Words", text: words.trim() })]
 
 function registerFrame(risks: readonly (Risk & { readonly level: string })[], kit: Kit): LayoutFrame {
-  const responseShare =
-    1 -
-    kit.number("{layout.region.riskRegister.riskShare}") -
-    kit.number("{layout.region.riskRegister.ratingShare}") -
-    kit.number("{layout.region.riskRegister.ownerShare}")
+  const filled = (field: "owner" | "response") => risks.some((risk) => risk[field].trim() !== "")
+  const shown = heads.filter(
+    (head) => (head !== ownerHead || filled("owner")) && (head !== responseHead || filled("response")),
+  )
+  const riskShare = kit.number("{layout.region.riskRegister.riskShare}")
+  const ratingShare = kit.number("{layout.region.riskRegister.ratingShare}")
+  const ownerShare = kit.number("{layout.region.riskRegister.ownerShare}")
+  const shares: Readonly<Record<Head, number>> = {
+    [riskHead]: riskShare,
+    [ratingHead]: ratingShare,
+    [ownerHead]: ownerShare,
+    [responseHead]: 1 - riskShare - ratingShare - ownerShare,
+  }
   const grid = gridOf(
-    [
-      { fr: "{layout.region.riskRegister.riskShare}" },
-      { fr: "{layout.region.riskRegister.ratingShare}" },
-      { fr: "{layout.region.riskRegister.ownerShare}" },
-      { fr: responseShare },
-    ],
+    shown.map((head) => ({ fr: shares[head] })),
     0,
     underRule,
   )
+  const cell = (head: Head, children: readonly Child[]) =>
+    shown.includes(head) ? [holder(shown, head, "body", children)] : []
   return {
     type: "frame",
     name: "Risks",
     props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
     children: ruledRows(kit, {
-      header: heads.map((head) => holder(head, "head", [kit.part("cell", { name: "Name", text: head, role: "head" })])),
+      header: shown.map((head) =>
+        holder(shown, head, "head", [kit.part("cell", { name: "Name", text: head, role: "head" })]),
+      ),
       body: risks.map((risk) => [
-        holder(riskHead, "body", [kit.part("label", { name: "Words", text: risk.risk, table: "body" })]),
-        holder(ratingHead, "body", [
+        holder(shown, riskHead, "body", [kit.part("label", { name: "Words", text: risk.risk, table: "body" })]),
+        holder(shown, ratingHead, "body", [
           risk.level === ""
             ? kit.part("cell", { name: "Words", text: notRated, emphasis: "muted" })
             : kit.part("tag", {
@@ -84,8 +87,8 @@ function registerFrame(risks: readonly (Risk & { readonly level: string })[], ki
                 emphasis: ratings[risk.level],
               }),
         ]),
-        holder(ownerHead, "body", [said(kit, risk.owner, noOwner)]),
-        holder(responseHead, "body", [said(kit, risk.response, noResponse)]),
+        ...cell(ownerHead, said(kit, risk.owner)),
+        ...cell(responseHead, said(kit, risk.response)),
       ]),
       rowNames: keysOf(risks.map(({ risk }) => risk)).map((key) => `Risk: ${key}`),
       total: false,
@@ -99,7 +102,7 @@ export const riskRegister = defineBlock({
   evidence: ["Risks, impact and mitigation owners"],
   purpose: "Show who acts on each risk and how.",
   guidance:
-    'One risk per row, stated as an event with its cause and its consequence, such as "Supplier delays shelving, so two stores open late". Rate each High, Medium or Low, name one owner, a role or a team, and give the response as an action that avoids, reduces, shares or accepts the risk. The block orders the risks highest rating first and writes Not yet rated, Owner to be agreed or Response to be agreed where a field is empty. Eight risks is the most. To place risks by likelihood and impact use the two-by-two, and for the risks behind one decision use pros and cons.',
+    'One risk per row, stated as an event with its cause and its consequence, such as "Supplier delays shelving, so two stores open late". Rate each High, Medium or Low, name one owner, a role or a team, and give the response as an action that avoids, reduces, shares or accepts the risk. The block orders the risks highest rating first and writes Not yet rated where the rating is empty. Leave an owner or a response empty while it is not known: the cell stays empty, and a column no risk fills is left out. Eight risks is the most. To place risks by likelihood and impact use the two-by-two, and for the risks behind one decision use pros and cons.',
   layout: "grid",
   minimum: { w: "{sizing.riskRegister.minimum.w}" },
   props: {

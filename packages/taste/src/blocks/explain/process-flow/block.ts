@@ -9,7 +9,7 @@ export const processFlow = defineBlock({
   evidence: ["Steps in order or repeated in a loop"],
   purpose: "Connect process steps.",
   guidance:
-    "Name each step with a verb and its object. Focus marks the current step and the preceding steps read as done. Choose chevron for a continuous row of steps.",
+    "Name each step with a verb and its object. Focus sets one step in the accent to draw the eye, with no claim about progress. Set current to the step a project is in now only when the slide reports progress: the steps before it read Done and the ones after it Upcoming. Choose chevron for a continuous row of steps.",
   layout: "sequence",
   minimum: { w: "{sizing.processFlow.minimum.w}" },
   props: {
@@ -24,18 +24,24 @@ export const processFlow = defineBlock({
       { min: 3, max: 6 },
     ),
     focus: text("Pick and pack"),
+    current: text(
+      "",
+      'the step the work is in now, which prints Done, Current and Upcoming, or "" to show no progress',
+    ),
     variant: choice(["arrows", "chevron"], "arrows"),
   },
   variants: ["chevron"],
-  build: ({ steps, focus, variant }, kit) => {
+  build: ({ steps, focus, current: now, variant }, kit) => {
     const names = steps.map(({ name }) => name)
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
       throw new BlockPropertyError("steps", `process-flow: two steps are named "${twice}"; give each step its own name`)
-    const current = names.indexOf(focusIn("process-flow", focus, names))
+    const current = names.indexOf(focusIn("process-flow", now, names, "current"))
+    const focused = focus === "" ? current : names.indexOf(focusIn("process-flow", focus, names))
+    const progress = current >= 0
     const roomy = steps.length <= rules.roomySteps
     const chevrons = variant === "chevron"
-    const showStatus = !chevrons && current >= 0
+    const showStatus = !chevrons && progress
     const gap = chevrons ? "{space.050}" : roomy ? "{space.800}" : "{space.900}"
     const along = { sizing: { w: "fill", h: "hug" }, gap } as const
     const keys = keysOf(names)
@@ -69,8 +75,8 @@ export const processFlow = defineBlock({
             const step = {
               name: keys[at]!,
               text: name,
-              tone: at <= current ? "light" : "quiet",
-              emphasis: at === current ? "emphasised" : "default",
+              tone: at === focused || (progress && at <= current) ? "light" : "quiet",
+              emphasis: at === focused ? "emphasised" : "default",
             }
             if (chevrons) {
               const first = at === 0
@@ -80,7 +86,7 @@ export const processFlow = defineBlock({
                 props: { ...chevron.props, geometry: { kind: "preset", name: first ? "homePlate" : "chevron" } },
               })
             }
-            const tone = at < current ? "soft" : step.tone
+            const tone = progress && at < current && at !== focused ? "soft" : step.tone
             return kit.part(
               "node",
               { ...step, tone, textPart: "label", size: roomy ? "regular" : "small" },

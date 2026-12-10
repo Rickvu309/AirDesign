@@ -45,6 +45,7 @@ door:
         plotLabelHeight,
         printed,
         roundedNote,
+        seriesFigures,
         shown,
         signed,
         subtitleMeaning,

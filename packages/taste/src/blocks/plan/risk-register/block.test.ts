@@ -15,7 +15,8 @@ function drawn(props: object) {
   const textOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.chars
   const all = (node: doom.Resolved): doom.Resolved[] => [node, ...node.children.flatMap(all)]
   const texts = (node: doom.Resolved) => all(node).flatMap((each) => (textOf(each) === undefined ? [] : [textOf(each)]))
-  return { rows: root!.children.filter((child) => nameOf(child) !== "Header"), nameOf, texts }
+  const header = () => root!.children.find((child) => nameOf(child) === "Header")!
+  return { rows: root!.children.filter((child) => nameOf(child) !== "Header"), nameOf, texts, header }
 }
 
 const refusal = (props: object) => {
@@ -52,10 +53,20 @@ describe("the risk register", () => {
     ])
   })
 
-  it("prints the rating as a word and the words for a field still empty, never a blank", () => {
-    const { rows, texts } = drawn({ risks: [risk("Late shelving", "High"), risk("Lost orders", "", "", "")] })
+  it("leaves an empty owner or response empty, and drops the column no risk fills", () => {
+    const { rows, texts, nameOf, header } = drawn({
+      risks: [risk("Late shelving", "High"), risk("Lost orders", "", "", "")],
+    })
     expect(texts(rows[0]!)).toEqual(["Late shelving", "High", "Operations", "Order from a second supplier"])
-    expect(texts(rows[1]!)).toEqual(["Lost orders", "Not yet rated", "Owner to be agreed", "Response to be agreed"])
+    expect(texts(rows[1]!)).toEqual(["Lost orders", "Not yet rated"])
+    expect(texts(header())).toEqual(["Risk", "Rating", "Owner", "Response"])
+    const bare = drawn({ risks: [risk("Late shelving", "High", ""), risk("Lost orders", "Low", "")] })
+    expect(bare.texts(bare.header())).toEqual(["Risk", "Rating", "Response"])
+    expect(bare.rows.map((row) => row.children.map(bare.nameOf))).toEqual([
+      ["Risk", "Rating", "Response"],
+      ["Risk", "Rating", "Response"],
+    ])
+    expect(nameOf(rows[0]!)).toBe("Risk: Late shelving")
   })
 
   it("refuses a rating other than High, Medium or Low, one risk and nine risks", () => {

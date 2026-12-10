@@ -16,7 +16,7 @@ export const suffixMeaning = "text after every value, such as %"
 export const noteMeaning =
   'text under the chart saying why a period has no value, such as "2020: no survey"; needed when a value is null'
 
-const rules = counts({ periodNames: 12, printedDigits: 3, fullCountLimit: 10_000 })
+const rules = counts({ periodNames: 12, printedDigits: 3, fullCountLimit: 10_000, thousand: 1000, thousandDigits: 3 })
 
 export const lastOf = (values: readonly (number | null)[]) => values.findLastIndex((value) => value !== null)
 
@@ -105,6 +105,18 @@ const conciseFigures = new Intl.NumberFormat("en", {
 
 export const conciseValue = (value: number, suffix = "") =>
   `${value < 0 ? minus : ""}${conciseFigures.format(Math.abs(value))}${suffix}`
+
+const thousands = ["", "K", "M", "B", "T"] as const
+
+export function seriesFigures(values: readonly number[], digits: number, suffix: string): (value: number) => string {
+  const largest = Math.max(0, ...values.map(Math.abs))
+  const step = Math.min(thousands.length - 1, Math.max(0, Math.floor(Math.log10(largest || 1) / rules.thousandDigits)))
+  const scale = rules.thousand ** step
+  const figures = grouped(
+    step === 0 ? digits : Math.max(0, rules.printedDigits - 1 - Math.floor(Math.log10(largest / scale))),
+  )
+  return (value) => `${value < 0 ? minus : ""}${figures.format(Math.abs(value) / scale)}${thousands[step]}${suffix}`
+}
 
 export function conciseTotal(total: number, largestPart: number, suffix: string): string {
   const extraDigits = total === 0 ? 0 : Math.floor(Math.log10(total)) - Math.floor(Math.log10(largestPart))

@@ -70,7 +70,7 @@
     },
     {
       "id": "process-current-step",
-      "rule": "If the flow shows progress, is the current step the most prominent, completed steps marked, and pending steps still legible rather than greyed out as disabled?",
+      "rule": "If the flow prints progress words such as Done, Current and Upcoming, is the current step the most prominent, completed steps marked, and pending steps still legible rather than greyed out? If it only picks out one step, does that step stand out while the other steps look alike?",
       "source": {
         "id": "USSI",
         "section": "Step indicator / States; CPI agrees"

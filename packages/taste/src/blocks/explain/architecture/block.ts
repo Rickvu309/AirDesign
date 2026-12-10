@@ -1,3 +1,4 @@
+import { type NodeId, propOf } from "@airdesign/doom"
 import { BlockPropertyError, choice, items, names, counts } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -14,6 +15,7 @@ import {
 } from "../../../families/zones/index.js"
 import { cardHeightOf, cardsFor } from "../../../families/zones/index.js"
 import { checkPath } from "../../../families/zones/index.js"
+import { linesRunningTogether } from "../../../line-problems.js"
 
 const rules = counts({ layers: 3, zoned: 4, across: 3, elements: 9, links: 12, path: 6, zones: 6 })
 
@@ -53,15 +55,60 @@ function formOf(input: Counts) {
   return input.size === "auto" && !fitsSlide ? "poster" : undefined
 }
 
+function neighboursOnly(
+  elements: readonly ZonePart[],
+  links: readonly { readonly from: string; readonly to: string }[],
+) {
+  const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
+  const rank = new Map(elements.map(({ name, layer }) => [name.trim(), layers.indexOf(layer.trim())]))
+  return links.every(({ from, to }) => Math.abs((rank.get(from.trim()) ?? 0) - (rank.get(to.trim()) ?? 0)) === 1)
+}
+
+function chained<Part extends ZonePart>(
+  elements: readonly Part[],
+  links: readonly { readonly from: string; readonly to: string }[],
+): readonly Part[] {
+  const layerOf = new Map(elements.map(({ name, layer }) => [name.trim(), layer.trim()]))
+  const beside = new Map<string, string[]>()
+  for (const { from, to } of links) {
+    const [a, b] = [from.trim(), to.trim()]
+    if (a === b || layerOf.get(a) === undefined || layerOf.get(a) !== layerOf.get(b)) continue
+    beside.set(a, [...(beside.get(a) ?? []), b])
+    beside.set(b, [...(beside.get(b) ?? []), a])
+  }
+  const placed = new Set<string>()
+  const walk = (start: string): readonly string[] => {
+    const order = [start]
+    placed.add(start)
+    for (let at = start; ;) {
+      const next = (beside.get(at) ?? []).find((name) => !placed.has(name))
+      if (next === undefined) return order
+      order.push(next)
+      placed.add(next)
+      at = next
+    }
+  }
+  const byName = new Map(elements.map((part) => [part.name.trim(), part]))
+  return [...new Set(elements.map(({ layer }) => layer.trim()))].flatMap((layer) => {
+    const names = elements.filter((part) => part.layer.trim() === layer).map(({ name }) => name.trim())
+    const ends = names.filter((name) => (beside.get(name)?.length ?? 0) <= 1)
+    const order = names.every((name) => (beside.get(name)?.length ?? 0) <= 2)
+      ? [...ends, ...names].flatMap((name) => (placed.has(name) ? [] : walk(name)))
+      : names
+    return (order.length === names.length ? order : names).map((name) => byName.get(name)!)
+  })
+}
+
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `architecture: ${note}`)
 }
 
-function keyOf(kit: Kit, path: boolean, zoned: boolean): Child {
+function keyOf(kit: Kit, path: boolean, zoned: boolean, how = true, boxed = true): Child {
+  const group = zoned ? "Where parts run (cloud, network or subnet)" : "Layer"
   const entries = [
-    { part: "arrow", words: "Call or data flow: what [how]" },
+    { part: "arrow", words: how ? "Call or data flow: what [how]" : "Call or data flow" },
     ...(path ? [{ part: "swatch", props: { mark: "path" }, words: "Highlighted path" }] : []),
-    { part: "swatch", props: { mark: "group" }, words: zoned ? "Where parts run (cloud, network or subnet)" : "Layer" },
+    ...(boxed ? [{ part: "swatch", props: { mark: "group" }, words: group }] : []),
   ]
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
 }
@@ -75,13 +122,18 @@ export const architecture = defineBlock({
   guidance: [
     "Use `system-context` to show the system boundary and its external actors. Use `sequence-diagram` to show messages in order, with separate calls and replies.",
     `List two to ${String(rules.layers)} layers in request order, or up to ${String(rules.zoned)} with zones. Give each layer up to ${String(rules.across)} cards and the whole diagram up to ${String(rules.elements)}. Give each part a short name, a type, a technology and its job. Keep neighbouring layers together inside each zone. Split the system at a boundary if links or captions crowd the slide. Size auto uses the slide limits first. Poster uses the wide page and numbers the path links; give those links \`says\` for the Steps panel.`,
-    'Link only neighbouring layers. Keep one link per pair, from caller to receiver. Give the protocol in `over`. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in order.',
+    'Link parts in neighbouring layers. Without zones a link may also join two parts in one layer or skip a layer: the diagram then sets each layer as a column, so list two parts linked inside a layer next to each other. Keep one link per pair, from caller to receiver. Give the protocol in `over` when the brief names one, and leave it out when it does not. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in order.',
     architectureZones,
     architectureIcons,
   ].join("\n\n"),
   layout: "graph",
   formOf,
-  minimum: { w: "{sizing.architecture.minimum.w}" },
+  minimum: ({ elements, links, zones }) => ({
+    w:
+      zones.length === 0 && !neighboursOnly(elements, links)
+        ? "{layout.region.body.w}"
+        : "{sizing.architecture.minimum.w}",
+  }),
   props: {
     size: choice(sizes, "auto"),
     elements: items(
@@ -115,7 +167,7 @@ export const architecture = defineBlock({
       ["icon"],
     ),
     links: items(
-      ["from", "to", "over"],
+      ["from", "to"],
       [
         { from: "Web shop", to: "Orders API", says: "Places orders", over: "HTTPS" },
         { from: "Mobile app", to: "Orders API", says: "Places orders", over: "HTTPS" },
@@ -123,16 +175,28 @@ export const architecture = defineBlock({
         { from: "Orders API", to: "Ledger", says: "Records payments", over: "SQL" },
       ],
       { min: 1, max: poster.links, deferMax: true },
-      ["says"],
-      "Give says to name what the link does. With zones, says is optional.",
+      ["says", "over"],
+      "Give says to name what the link does. With zones, says is optional. Give over for the protocol when it is known.",
     ),
     path: names(["Mobile app", "Orders API", "Ledger"], { min: 0, max: poster.path, deferMax: true }),
     zones: items(["name", "icon"], [], { min: 0, max: poster.zones, deferMax: true }, ["within"]),
   },
   variants: [],
   advice: "Let fewer links leave or reach one part, or split the system over two slides.",
-  build: (input, kit) => {
-    const { elements, links, path, zones } = input
+  fit: ({ doom, drawn, variables }) => {
+    if (propOf(doom.nodes.get(drawn.id as NodeId), "origin")?.form === "poster") return
+    const [pair] = linesRunningTogether(doom, [drawn], Number(variables["space.050"]))
+    if (pair === undefined) return
+    const name = (id: string) => propOf(doom.nodes.get(id as NodeId), "name") ?? "a link"
+    refuse(
+      "links",
+      `"${name(pair[0])}" and "${name(pair[1])}" would touch and read as one line: link fewer parts across the same gap, or list the parts in another order`,
+    )
+  },
+  build: (given, kit) => {
+    const links = given.links.map((link) => ({ ...link, over: link.over ?? "" }))
+    const input = { ...given, links }
+    const { elements, path, zones } = input
     if (formOf(input) === "poster") {
       const split = (field: string, note: string): never => {
         const middle = Math.floor(elements.length / 2)
@@ -155,6 +219,7 @@ export const architecture = defineBlock({
           growth: 1,
           form: "poster",
           cards: "bracketed",
+          needsOver: false,
           refuse: split,
         },
         kit,
@@ -174,6 +239,7 @@ export const architecture = defineBlock({
           neighboursOnly: true,
           routing: "lanes",
           cards: "bracketed",
+          needsOver: false,
           refuse,
         },
         kit,
@@ -191,7 +257,39 @@ export const architecture = defineBlock({
     }
     const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
     const rankOf = ranksOf(elements, layers)
-    checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse })
+    if (!neighboursOnly(elements, links)) {
+      const { child } = zoneLayout(
+        {
+          parts: chained(elements, links),
+          zones,
+          links,
+          path,
+          limits: { most: rules.layers, across: rules.across },
+          growth: kit.number("{sizing.architecture.growth}"),
+          cards: "bracketed",
+          needsOver: false,
+          headRoom: kit.number("{space.200}"),
+          spreadPorts: true,
+          refuse,
+        },
+        kit,
+      )
+      return columnFrame(
+        "Architecture",
+        { box: originBox("{layout.region.body.w}", 0), sizing: { w: "fixed", h: "hug" }, gap: "{gap.related}" },
+        [
+          child,
+          keyOf(
+            kit,
+            path.length > 1,
+            false,
+            links.some(({ over }) => over.trim() !== ""),
+            false,
+          ),
+        ],
+      )
+    }
+    checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
     checkPath(path, links, refuse)
     const keyFor = keysFor(elements, layers)
     const height = cardHeightOf(elements, kit.number("{sizing.serviceCard.w}"), kit, true, "bracketed")
@@ -232,7 +330,7 @@ export const architecture = defineBlock({
         name: `${keyFor(from)} to ${keyFor(to)}`,
         from: keyFor(from),
         to: keyFor(to),
-        label: `${says.trim()} [${over.trim()}]`,
+        label: over.trim() === "" ? says.trim() : `${says.trim()} [${over.trim()}]`,
         direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
       }),
     )
@@ -260,7 +358,12 @@ export const architecture = defineBlock({
           },
           children: [...bands, ...lines],
         },
-        keyOf(kit, path.length > 1, false),
+        keyOf(
+          kit,
+          path.length > 1,
+          false,
+          links.some(({ over }) => over.trim() !== ""),
+        ),
       ],
     )
   },

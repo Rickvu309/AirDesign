@@ -51,7 +51,7 @@
     },
     {
       "id": "next-steps-who-when",
-      "rule": "Does each step say who will carry it out and in what timeframe, or say plainly that the owner or date is still to be agreed?",
+      "rule": "Does each step show the owner and the date it was given, and leave an owner or date it was not given blank, with no stand-in such as 'to be agreed'?",
       "source": {
         "id": "OTC-BOARD",
         "section": "Next Steps: what will happen next, who will carry this out and in what timeframe. See disagreement D-PLAN-1: 4 of 5 references print neither."
@@ -106,7 +106,7 @@
     },
     {
       "case": "A step with no owner or date yet",
-      "expected": "Print \"Owner to be agreed\" or \"Date to be agreed\" in its place. Never leave it blank."
+      "expected": "Leave the owner or the date blank, and show no owner or date at all when no step has one. Never print a stand-in such as \"to be agreed\"."
     },
     {
       "case": "Steps for several parties (organisations such as the client and the project team)",
