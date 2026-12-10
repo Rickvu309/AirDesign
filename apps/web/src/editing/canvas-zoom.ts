@@ -25,15 +25,17 @@ export function slideRoom(width: number): SlideSize {
 
 export const canvasInset = { side: 31, gap: 40 } as const
 
-export function canvasRoom(canvas: SlideSize, overlay: number): SlideSize {
+export type CanvasEdges = { readonly head: number; readonly overlay: number }
+
+export function canvasRoom(canvas: SlideSize, { head, overlay }: CanvasEdges): SlideSize {
   return {
     width: Math.max(0, canvas.width - 2 * canvasInset.side),
-    height: Math.max(0, canvas.height - overlay - 2 * canvasInset.gap),
+    height: Math.max(0, canvas.height - head - overlay - 2 * canvasInset.gap),
   }
 }
 
-export function slideTop({ height, overlay, slide }: { height: number; overlay: number; slide: number }): number {
-  return Math.max(canvasInset.gap, (height - overlay - slide) / 2)
+export function slideTop({ height, head, overlay, slide }: CanvasEdges & { height: number; slide: number }): number {
+  return head + Math.max(canvasInset.gap, (height - head - overlay - slide) / 2)
 }
 
 export function fitWidth(room: SlideSize, slide: SlideSize): number {

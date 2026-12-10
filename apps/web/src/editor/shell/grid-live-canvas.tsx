@@ -4,7 +4,7 @@ import type { CanvasCard } from "../canvas-gestures/index"
 export function GridLiveCanvas(
   props: Omit<
     CanvasProps,
-    "zoom" | "room" | "viewport" | "overlay" | "slideNumber" | "toolbarHost" | "notice" | "onZoom"
+    "zoom" | "room" | "viewport" | "edges" | "slideNumber" | "toolbarHost" | "notice" | "onZoom"
   > & {
     readonly card: CanvasCard
   },
@@ -15,7 +15,7 @@ export function GridLiveCanvas(
       zoom={1}
       room={{ w: 1, h: 1 }}
       viewport={null}
-      overlay={0}
+      edges={{ head: 0, overlay: 0 }}
       slideNumber={0}
       toolbarHost={null}
       notice={null}

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import type { ReactNode, Ref } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { DeckTitleEdit } from "../deck-session/index"
 import { LiveSaveStatus } from "@/editor/slide-list/save-status"
@@ -66,9 +66,13 @@ export function HeadRule() {
   return <span aria-hidden="true" className="mx-0.5 block h-5 w-px bg-[var(--field-edge)]" />
 }
 
-export function HeadRow({ children }: { children: ReactNode }) {
+export function HeadRow({ children, ref }: { children: ReactNode; ref?: Ref<HTMLDivElement> }) {
   return (
-    <div className="flex h-14 shrink-0 items-center justify-end pr-2" data-keeps-selection>
+    <div
+      ref={ref}
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-14 items-center justify-end pr-2 *:pointer-events-auto"
+      data-keeps-selection
+    >
       <Island>{children}</Island>
     </div>
   )

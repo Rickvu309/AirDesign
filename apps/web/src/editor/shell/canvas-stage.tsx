@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { SlidePaint } from "@airdesign/render"
 import { useMemo, type DragEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from "react"
 import { createPortal } from "react-dom"
-import { slideTop, type Zoom } from "@/editing/canvas-zoom"
+import { slideTop, type CanvasEdges, type Zoom } from "@/editing/canvas-zoom"
 import { editorCopy } from "@/copy/editor-copy"
 import { pictureCopy } from "@/copy/picture-copy"
 import { AgentArrival } from "../slide-list/index"
@@ -41,7 +41,7 @@ export function CanvasStage({
   size,
   content,
   panLayer,
-  overlay,
+  edges,
   slideNumber,
   view,
   shown,
@@ -99,7 +99,7 @@ export function CanvasStage({
   readonly size: { readonly w: number; readonly h: number }
   readonly content: Size
   readonly panLayer: RefObject<HTMLDivElement | null>
-  readonly overlay: number
+  readonly edges: CanvasEdges
   readonly slideNumber: number
   readonly view: doom.Doom
   readonly shown: doom.Doom
@@ -162,7 +162,7 @@ export function CanvasStage({
   const slideH = size.h * scale
   const { w: width, h: height } = content
   const left = placed ? 0 : (width - slideW) / 2
-  const top = placed ? 0 : slideTop({ height, overlay, slide: slideH })
+  const top = placed ? 0 : slideTop({ height, ...edges, slide: slideH })
   return (
     <>
       <div
