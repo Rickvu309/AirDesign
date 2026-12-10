@@ -43,3 +43,20 @@ it("caps invite mail from every sender in a day, and the share itself still land
     answers.push(await invite(senders[index % 3] as Person, stack.emailOf(`reader${String(index)}`)))
   expect(answers).toEqual(["sent", "sent", "sent", "sent", "sent", "sent", "sent", "held", "held"])
 })
+
+it("keeps only a deleted sender's last day of invite counts, with no address but the mailbox counted", async () => {
+  await stack.admin.query("delete from deck.invite_mail")
+  const leaving = await stack.person("leaving")
+  const reader = stack.emailOf("kept-reader")
+  expect(await invite(leaving, reader)).toBe("sent")
+  await stack.admin.query(
+    "insert into deck.invite_mail (owner, target, email, mailbox, sent_at) values ($1, 'deck:old', $2, $2, now() - interval '2 days'), ($1, 'deck:own', $1, $1, now())",
+    [leaving.email, stack.emailOf("old-reader")],
+  )
+  await stack.post(accountRoutes.delete.path, { email: leaving.email }, leaving)
+  const kept = await stack.admin.query<{ owner: string; target: string; email: string; mailbox: string }>(
+    "select owner, target, email, mailbox from deck.invite_mail where $1 in (owner, email, mailbox) or mailbox = $2 or sent_at < now() - interval '1 day'",
+    [leaving.email, reader],
+  )
+  expect(kept.rows).toEqual([{ owner: "", target: "", email: "", mailbox: reader }])
+})
