@@ -53,7 +53,7 @@ const mapReading = (changed) => changeMap(changed, reading)
 
 same(
   "the container files run only the source checks, since the self-host walk workflow owns them",
-  on(map(["Dockerfile", "compose.yaml", ".dockerignore"])),
+  on(map(["self-host.Dockerfile", "compose.yaml", "self-host.Dockerfile.dockerignore"])),
   ["source"],
 )
 same(
