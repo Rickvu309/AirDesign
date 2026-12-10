@@ -21,10 +21,10 @@ A figure is one mechanism in 40 to 80 parts, details included; up to about 120 w
 
 Before any geometry, write the real numbers: sizes, counts, ratios, limits, readings. Every number shown is true: tooth counts as knurl counts, a scale as tick counts, a reading as a needle's `turn`, parts in proportion.
 
-Then check how it works, and change the object until each holds:
+Next, check how it works, and change the object until each holds:
 
 - Each part the title names is drawn and named for it: "the wheel" needs a part named Wheel.
-- Each moving part touches what drives it, what it drives and what holds it: a car hangs from a rope over its sheave, a rod ends on its crank pin, pads face the rotor they squeeze, a dial presses on what it sets.
+- Each moving part touches what drives it, what it drives and what holds it: a car hangs from a rope over its sheave, a rod ends on its crank pin, pads face the rotor they squeeze, a dial moves the part it sets.
 - The lit part is the one the title is about.
 - The working part shows. Inside a body, leave out the wall in front; under a lid, put the lid in a group and set `pose.apart`; behind another part, turn the camera.
 
