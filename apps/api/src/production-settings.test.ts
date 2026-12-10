@@ -89,7 +89,7 @@ describe("production's variables as they are today", () => {
       commit: "4acc95d3ec",
       smokeToken: "smoke-not-real",
       linear: { key: "lin_api_not_real" },
-      aira: { on: true, model: undefined, limits: { allowance, countries: true, ceiling: 1_000_000_000_000 } },
+      aira: { on: true, model: undefined, limits: { allowance, countries: true, ceiling: 200_000_000_000 } },
       accountLimits: { logoLookups: 120, decks: 5_000, stored: 20_000_000_000 },
       signals: { key: "phc_not_real", host: undefined, internalEmails: "team@example.com" },
       intercom: { messengerSecret: "messenger-not-real" },

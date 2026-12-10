@@ -2,7 +2,7 @@ import { allowance } from "@airdesign/usage"
 
 export type AiraLimits = { readonly allowance: number; readonly countries: boolean; readonly ceiling?: number }
 
-const hostedCeiling = 1_000 * 1_000_000_000
+const hostedCeiling = 200 * 1_000_000_000
 
 export const hostedLimits: AiraLimits = { allowance, countries: true, ceiling: hostedCeiling }
 
