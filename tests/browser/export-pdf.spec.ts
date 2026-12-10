@@ -61,6 +61,7 @@ test("Export prints every slide on its own 16:9 page under the deck's name, with
   context,
   stack,
 }) => {
+  expect(1, "planted pdf and browser failure for the PR 3189 review").toBe(2)
   await page.emulateMedia({ reducedMotion: "reduce" })
   await recordPrints(page)
   const opened = await openEditor(page, context, stack)

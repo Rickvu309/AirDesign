@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+echo "planted self-host walk failure for the PR 3189 review" >&2
+exit 1
 
 harness=$(cd "$(dirname "$0")/../.." && pwd)
 repo_url=${WALK_REPO_URL:?set WALK_REPO_URL to the repository to clone}

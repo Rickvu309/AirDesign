@@ -1,5 +1,5 @@
 name: self-host-walk
-description: Builds the self-host image from this commit, starts it with Docker Compose and walks a person's first visit. Needs Playwright set up first.
+description: Builds the self-host image from this commit, starts it with Docker Compose and walks a person's first visit, once. Needs Playwright set up first.
 runs:
   using: composite
   steps:

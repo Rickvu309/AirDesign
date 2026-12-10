@@ -91,4 +91,6 @@ TakesTheLaneInTurn ==
        \A q \in Procs : (file[q] /\ pc[q] = "waiting" /\ q /= p) => num[q] > num[p]]_vars
 
 EveryCheckEnds == \A p \in Procs : pc[p] /= "idle" ~> pc[p] \in {"done", "left", "dead"}
+PlantedNever == FALSE
+
 ====
