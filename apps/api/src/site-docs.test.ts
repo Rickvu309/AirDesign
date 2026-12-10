@@ -27,7 +27,7 @@ it("lists every route the server answers, and marks what each needs from a calle
   for (const route of routes) expect(rows).toContain(` | \`${route.path}\` |\n`)
   expect(rows).toContain("| POST | our page | yes | `/decks/list` |")
   expect(rows).toContain("| POST | our page | yes | `/doom/edit` |")
-  expect(rows).toContain("| POST | anyone | no | `/sign-in/email` |")
+  expect(rows).toContain("| POST | our page | no | `/sign-in/email` |")
   expect(rows).toContain("| GET | anyone | no | `/health` |")
   expect(rows).toContain("| any | agent | yes | `/mcp` |")
   expect(rows).toContain("| POST | link or token | link or token | `/smoke/session` |")

@@ -2,11 +2,11 @@
 
 `Route` in `apps/api/src/server.ts` requires `caller`, one of `RouteCaller` in `apps/api/src/own-page.ts`:
 
-- `"own-page"`: a browser on the app's own origin, signed in or signing in. A route that changes something calls `ownPage`.
+- `"own-page"`: a browser on the app's own origin, signed in or signing in. A route that changes something calls `ownPage`. Starting a sign-in is one: a page on another site could otherwise start a sign-in to its own address in a visitor's browser and sign them in to it.
 - `"agent"`: the MCP route, called by an agent's bearer token or by Aira on our own page with the session cookie. It refuses origins it does not serve itself.
 - `"oauth-client"`: an agent's OAuth client registering and trading codes for tokens.
 - `"link-or-token"`: whoever holds a share link, a signed file or upload address, or the operator token.
-- `"anyone"`: public reads, the sign-in mail to a typed address and the sign-in link from it.
+- `"anyone"`: public reads and the sign-in link from a mail.
 
 A route without `caller` does not compile, and every route factory's own type names the callers it may hold. The server serves only the `routes` table, so no route escapes its declaration.
 
