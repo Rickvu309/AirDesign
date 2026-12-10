@@ -43,7 +43,7 @@ const processors = [
       </tbody>
     </table>
   </div>
-  <p>A copy you run yourself calls none of these unless you set it. It fetches the font files a deck names from Google Fonts' files on GitHub; <code>FONT_LIBRARY=off</code> stops that.</p>
+  <p>A copy you run yourself calls none of these unless you set it. With default settings it reaches exactly one outside host, raw.githubusercontent.com, for the Google Fonts files a deck names, and <code>FONT_LIBRARY=off</code> stops even that; <a href={sourceFile("apps/api/src/self-host-outbound.test.ts")}><code>self-host-outbound.test.ts</code></a> and the <a href={sourceFile(".github/workflows/self-host.yml")}><code>self-host</code> walk</a> check this on every change.</p>
 
   <h2>What is recorded about agent edits</h2>
   <p>Each request an agent makes, from Aira or from your own agent over MCP, is kept with the deck as one run: its edits, the agent's name and when it made them.</p>

@@ -1,32 +1,93 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+start="docker compose up"
 harness=$(cd "$(dirname "$0")/../.." && pwd)
 repo_url=${WALK_REPO_URL:?set WALK_REPO_URL to the repository to clone}
 commit=${WALK_COMMIT:?set WALK_COMMIT to the commit to walk}
-project=${WALK_PROJECT:-airdesign}
 port=${PORT:-3000}
 work=$(mktemp -d)
 out=${WALK_EVIDENCE:-$work/evidence}
 mkdir -p "$out"
+summary="$out/summary.md"
 origin="http://localhost:$port"
-compose() { docker compose -p "$project" "$@"; }
+stand_in=aira-stand-in
+dummy_key=sk-ant-walk-dummy-not-a-real-key
+operator_model=claude-opus-5-5
+compose() { docker compose "$@"; }
 seconds_since() { echo $(($(date +%s) - $1)); }
+say() { printf '%s\n' "$1" | tee -a "$summary"; }
 step() { echo "step $1: $2 s" | tee -a "$out/steps.txt"; }
 fail() {
+  printf '\n**The walk failed:** %s\n' "$1" >> "$summary"
   echo "::error title=self-host walk::$1"
   exit 1
 }
 container_addresses() { compose ps -q | xargs docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}'; }
+app_health() {
+  local id
+  id=$(compose ps -q app 2> /dev/null || true)
+  [ -n "$id" ] && docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{end}} {{.RestartCount}}' "$id" 2> /dev/null || true
+}
+browser_walk() {
+  node "$harness/tests/self-host/walk.mjs" "$origin" "$out" "$1" 2>&1 | tee "$out/browser-$1.log" || fail "the browser walk ($1) failed: $(grep -m 1 -E 'Error|expect' "$out/browser-$1.log" | cut -c 1-300)"
+}
 
-sudo tcpdump -i any -nn -U -w "$work/net.pcap" 'udp port 53 or (tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0)' 2>/dev/null &
+start_stack() {
+  local file=$1 label=$2 limit=$3 at
+  at=$(date +%s)
+  echo "run: $start"
+  $start > "$out/$file.log" 2>&1 &
+  up=$!
+  until [ "$(app_health)" = "healthy 0" ]; do
+    case "$(app_health)" in *" 0" | "") ;; *) fail "the app stopped during '$start' and restarted; its last line: $(compose logs --no-color --no-log-prefix app | grep . | tail -n 1)" ;; esac
+    kill -0 "$up" 2> /dev/null || fail "'$start' stopped before the app was ready (last lines: $(tail -n 3 "$out/$file.log" | tr '\n' ' '))"
+    [ "$(seconds_since "$at")" -lt "$limit" ] || fail "'$start' did not have the app ready within $limit s"
+    sleep 2
+  done
+  step "$label: $start" "$(seconds_since "$at")"
+}
+
+stop_stack() {
+  compose down > /dev/null 2>&1
+  wait "$up" 2> /dev/null || true
+}
+
+refused_start() {
+  local setting=$1 at output code lines took
+  shift
+  at=$(date +%s)
+  set +e
+  output=$(timeout 60 docker compose --progress quiet run --rm --no-deps -T "${@/#/-e}" app 2>&1)
+  code=$?
+  set -e
+  took=$(seconds_since "$at")
+  [ "$code" -ne 124 ] || fail "a start with $* did not stop: it was still running after 60 s"
+  lines=$(printf '%s\n' "$output" | grep -c .)
+  [ "$code" -ne 0 ] || fail "a start with $* started anyway"
+  [ "$lines" -eq 1 ] || fail "a start with $* printed $lines lines, not one sentence: $output"
+  case "$output" in "$setting "*) ;; *) fail "a start with $* did not name $setting first: $output" ;; esac
+  [ "$took" -le 30 ] || fail "a start with $* took $took s to stop"
+  echo "refused: $* -> $output"
+  say "| \`$*\` | stopped in $took s, exit $code | $output |"
+}
+
+sudo tcpdump -i any -nn -U -w "$work/net.pcap" 'udp port 53 or (tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0)' 2> /dev/null &
 dump=$!
 finish() {
-  sudo kill "$dump" 2>/dev/null || true
+  sudo kill "$dump" 2> /dev/null || true
+  docker logs "$stand_in" > "$out/stand-in.log" 2>&1 || true
+  docker rm -f "$stand_in" > /dev/null 2>&1 || true
   if [ -d "$work/AirDesign" ]; then (cd "$work/AirDesign" && compose logs --no-color > "$out/compose.log" 2>&1; compose down --volumes --remove-orphans > /dev/null 2>&1 || true); fi
+  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then cat "$summary" >> "$GITHUB_STEP_SUMMARY"; fi
   echo "evidence: $out"
 }
 trap finish EXIT
+
+say "# Self-host walk"
+say ""
+say "A fresh clone of commit \`$commit\` on a clean GitHub runner with Docker, started with the README's command and driven in a real browser. Nothing here uses an account with any outside service, a real key or a secret."
+say ""
 
 begun=$(date +%s)
 at=$(date +%s)
@@ -36,18 +97,34 @@ git fetch --quiet origin "$commit"
 git checkout --quiet "$commit"
 step "git clone" "$(seconds_since "$at")"
 
-at=$(date +%s)
-compose up --detach --wait --wait-timeout 900
-step "docker compose up" "$(seconds_since "$at")"
+block=$(awk '/^## Run it yourself/ { found = 1 } found && /^\x60\x60\x60sh/ { inside = 1; next } inside && /^\x60\x60\x60/ { exit } inside' README.md)
+[ "$(printf '%s\n' "$block" | tail -n 1)" = "$start" ] || fail "the README's run command is '$(printf '%s\n' "$block" | tail -n 1)', not '$start', the command this walk runs"
+start_stack up-1 "first start" 900
+if grep -qiE "pull access denied|docker login" "$out/up-1.log"; then fail "'$start' asked for a Docker sign-in: $(grep -iE "pull access denied|docker login" "$out/up-1.log" | head -n 1)"; fi
 last=$(compose logs --no-color --no-log-prefix app | tail -n 1)
 echo "last start line: $last"
 case "$last" in "AirDesign is ready at $origin. Sign in with any email address"*) ;; *) fail "the start log does not end with the address and how to sign in" ;; esac
-compose logs --no-color --no-log-prefix app | grep -qx "Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on." || fail "the start log does not say how to turn Aira on"
+aira_off_log="Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on."
+compose logs --no-color --no-log-prefix app | grep -qx "$aira_off_log" || fail "the start log does not say how to turn Aira on"
 
-node "$harness/tests/self-host/walk.mjs" "$origin" "$out"
+browser_walk first
 total=$(seconds_since "$begun")
 step "clone to an agent's slide and a PDF" "$total"
 [ "$total" -lt 600 ] || fail "the walk took $total s, more than ten minutes"
+
+say "## One command"
+say ""
+say "The walk ran \`$start\`, the README's command word for word, in the cloned folder. It asked for no Docker sign-in. From \`git clone\` to a saved deck, a PDF that opens and a slide an agent added over MCP took $total s, under the ten minutes allowed."
+say ""
+say "| Step | Seconds |"
+say "|---|---|"
+grep -v "^step clone to" "$out/steps.txt" | while IFS= read -r row; do
+  name=${row#step }
+  took=${name##*: }
+  say "| ${name%: *} | ${took% s} |"
+done
+node -e 'for (const { name, seconds } of require(process.argv[1]).timings) console.log(`| ${name} | ${seconds.toFixed(0)} |`)' "$out/walk.json" | tee -a "$summary"
+say ""
 
 addresses=$(container_addresses)
 lan=$(hostname -I | awk '{ print $1 }')
@@ -56,7 +133,7 @@ echo "reach: $origin answers; http://$lan:$port, the address another machine wou
 ask_link='const http = require("node:http"); const [host, port, email] = process.argv.slice(1); http.request({ host, port, method: "POST", path: "/sign-in/email", headers: { host: `localhost:${port}`, "content-type": "application/json" } }, (answer) => answer.pipe(process.stdout)).end(JSON.stringify({ email }))'
 node -e "$ask_link" 127.0.0.1 "$port" host@example.com | grep -q '"mailInLog":true' || fail "this machine is not pointed at the server log once an account exists"
 compose logs --no-color --no-log-prefix app | grep -qF "this mail to host@example.com is shown here instead." || fail "the server log holds no sign-in mail for a second account"
-beside=$(docker run --rm --network "${project}_default" --entrypoint node airdesign:local -e "$ask_link" app "$port" neighbour@example.com)
+beside=$(docker run --rm --network airdesign_default --entrypoint node airdesign:local -e "$ask_link" app "$port" neighbour@example.com)
 [ "$beside" = '{"ok":true}' ] || fail "a container beside the app that sends a local Host was answered $beside, not a sign-in with no link"
 echo "link: once an account exists this machine is pointed at the log, which holds the link; a container beside the app that sends Host localhost gets no link"
 [ -z "$(docker port "$(compose ps -q postgres)")" ] || fail "Postgres is published to the host"
@@ -70,15 +147,74 @@ if compose logs --no-color | grep -qF "$secret"; then fail "the generated secret
 echo "image: $(docker image inspect airdesign:local --format '{{.Size}}' | awk '{ printf "%.0f MB", $1 / 1000000 }')"
 echo "memory after the walk: $(docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' $(compose ps -q) | tr '\n' ';')"
 
-compose down
-at=$(date +%s)
-compose up --detach --wait --wait-timeout 300
-step "second start" "$(seconds_since "$at")"
+say "## Aira with no key"
+say ""
+say "- The start log says: $aira_off_log"
+say "- The editor says: $(node -p 'require(process.argv[1]).airaOff' "$out/walk.json")"
+say ""
+
+stop_stack
+cp .env.example .env
+start_stack up-2 "second start, with .env.example copied" 300
 compose logs --no-color --no-log-prefix app | grep -q "migrations 0 applied" || fail "the second start did not run setup over the kept data"
-node "$harness/tests/self-host/walk.mjs" "$origin" "$out" again
+browser_walk again
 addresses="$addresses $(container_addresses)"
+say "## Copying .env.example"
+say ""
+say "The second start ran \`cp .env.example .env\` and \`$start\` again. It started over the kept data, and the same account signed back in and found its deck."
+say ""
+
+say "## A missing or wrong setting"
+say ""
+say "Each start below is \`docker compose run app\` with one setting given. Each must stop within seconds with one sentence that names the setting and what to put there."
+say ""
+say "| Setting given | Result | What the start printed |"
+say "|---|---|---|"
+refused_start SMTP_FROM "SMTP_URL=smtp://mail.example.com:587"
+refused_start PUBLIC_ORIGIN "PUBLIC_ORIGIN=decks.example.com"
+refused_start FONT_LIBRARY "FONT_LIBRARY=yes"
+say ""
+
+stop_stack
+printf '%s\n' "AIRA_ANTHROPIC_KEY=$dummy_key" "AIRA_MODEL=$operator_model" "ANTHROPIC_BASE_URL=http://$stand_in:8080" >> .env
+start_stack up-3 "third start, with an Aira key" 300
+if compose logs --no-color --no-log-prefix app | grep -qF "$aira_off_log"; then fail "the start with a key still says Aira is off"; fi
+docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 > /dev/null
+timeout 30 bash -c "until docker logs $stand_in 2>&1 | grep -q 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
+browser_walk aira
+addresses="$addresses $(container_addresses) $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
+docker logs "$stand_in" > "$out/stand-in.log" 2>&1
+asked=$(grep -c '"path":"/v1/messages' "$out/stand-in.log" || true)
+[ "$asked" -gt 0 ] || fail "Aira's stand-in for Anthropic was never asked"
+if grep '"path"' "$out/stand-in.log" | grep -v "\"key\":\"$dummy_key\"" | grep -q .; then fail "a request reached the stand-in without the operator's key"; fi
+if grep '"path"' "$out/stand-in.log" | grep -v "\"model\":\"$operator_model\"" | grep -q .; then fail "a request reached the stand-in without the operator's model"; fi
+if grep -q '"answered":"404"' "$out/stand-in.log"; then fail "Aira asked the stand-in for something other than a message"; fi
+slides=$(node -p 'const s = require(process.argv[1]).airaSlides; `${s.before} to ${s.after}`' "$out/walk.json")
+say "## Aira on the operator's own key"
+say ""
+say "The third start added three lines to \`.env\`: \`AIRA_ANTHROPIC_KEY=$dummy_key\` (a dummy, not a real key), \`AIRA_MODEL=$operator_model\` and \`ANTHROPIC_BASE_URL=http://$stand_in:8080\`, a small stand-in for Anthropic's Messages API running beside the app. In the browser the walk asked Aira \"Add a slide.\" and the deck went from $slides slides."
+say ""
+say "- The stand-in answered $asked requests, every one with the key \`$dummy_key\` and the model \`$operator_model\`."
+say "- No request went to Anthropic or to any host of ours: the list below is every outside host the containers reached."
+say ""
+docker rm -f "$stand_in" > /dev/null
+stop_stack
 
 sudo kill "$dump"
 wait "$dump" || true
 sudo chmod a+r "$work/net.pcap"
-node "$harness/tests/self-host/outbound.mjs" "$work/net.pcap" $addresses
+say "## Outside hosts"
+say ""
+set +e
+outbound=$(node "$harness/tests/self-host/outbound.mjs" "$work/net.pcap" $addresses)
+verdict=$?
+set -e
+printf '%s\n' "$outbound"
+say "Measured from every connection the containers opened during all three starts, read from packets on the runner, not from the app."
+say ""
+verdict_line=${outbound##*$'\n'}
+say "- ${verdict_line#outbound: }"
+say "- Allowed: exactly raw.githubusercontent.com, for the Google Fonts files a deck names. \`FONT_LIBRARY=off\` allows none; \`apps/api/src/self-host-outbound.test.ts\` holds both. A real Aira key adds Anthropic's API, or the address in \`ANTHROPIC_BASE_URL\`."
+[ "$verdict" -eq 0 ] || fail "${outbound##*$'\n'}"
+say ""
+say "The whole walk, with all three starts and the three refused ones, passed in $(seconds_since "$begun") s."

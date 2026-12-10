@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url"
 import { chromium, expect } from "@playwright/test"
 import {
   accountCopy,
+  airaCopy,
   editorCopy,
   exportCopy,
   productCopy,
@@ -27,6 +28,7 @@ const loopback = new Set(["localhost", "127.0.0.1", "[::1]"])
 const callback = "http://127.0.0.1:33419/callback"
 const timings = []
 const outside = []
+const seen = {}
 
 async function step(name, work) {
   const from = performance.now()
@@ -128,8 +130,7 @@ async function openContext() {
 }
 
 function loggedLink(address) {
-  const project = process.env.WALK_PROJECT ?? "airdesign"
-  const log = execFileSync("docker", ["compose", "-p", project, "logs", "--no-color", "--no-log-prefix", "app"], {
+  const log = execFileSync("docker", ["compose", "logs", "--no-color", "--no-log-prefix", "app"], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   })
@@ -152,6 +153,9 @@ async function firstVisit(page) {
   deck = await step("make a deck", async () => {
     await page.getByRole("button", { name: productCopy.newDeck }).click()
     await page.locator("[data-editor-ready]").waitFor()
+    const off = page.locator("[data-editor-panel]").getByText(airaCopy.offHere, { exact: false }).first()
+    await expect(off).toBeVisible()
+    seen.airaOff = (await off.innerText()).trim()
     const editor = new URL(page.url())
     return { editor: `${editor.pathname}${editor.search}`, id: editor.pathname.split("/").filter(Boolean).at(-1) }
   })
@@ -212,31 +216,67 @@ async function firstVisit(page) {
   })
 }
 
+async function signBackIn(page, name) {
+  await step(name, async () => {
+    await page.goto(deck.editor)
+    await page.getByRole("link", { name: "Sign in" }).click()
+    await expect(page).toHaveURL(/\/sign-in\b/)
+    await page.getByLabel("Email").fill(email)
+    await page.getByRole("button", { name: "Continue with email" }).click()
+    await expect(page).toHaveURL(/\/sign-in\/check\?log$/)
+    await expect(page.getByText("docker compose logs app")).toBeVisible()
+    await page.goto(loggedLink(email))
+    await expect(page.getByRole("button", { name: productCopy.newDeck })).toBeVisible()
+    await page.goto(deck.editor)
+    await page.locator("[data-editor-ready]").waitFor()
+  })
+}
+
+async function airaAddsSlide(page) {
+  await signBackIn(page, "sign in again with Aira on")
+  const slides = page.locator("[data-slide-entry]")
+  const before = await slides.count()
+  await step("ask Aira for a slide and see it appear", async () => {
+    await page.locator("[data-editor-panel]").getByRole("textbox", { name: airaCopy.askAira }).fill("Add a slide.")
+    await page.keyboard.press("Enter")
+    await expect(
+      slides,
+      "Aira did not add a slide: stand-in.log shows what reached the stand-in for Anthropic",
+    ).toHaveCount(before + 1, { timeout: 60_000 })
+    await expect(page.locator('[data-save-status="saved"]')).toHaveCount(1)
+    await expect
+      .poll(async () => (await savedDeck(page, deck.id)).filter((node) => node.type === "slide").length, {
+        timeout: 30_000,
+      })
+      .toBe(before + 1)
+    await page.screenshot({ path: path.join(out, "aira-slide.png") })
+  })
+  seen.airaSlides = { before, after: await slides.count() }
+}
+
 const browser = await chromium.launch()
-const earlier = mode === "again" ? JSON.parse(readFileSync(path.join(out, "walk.json"), "utf8")) : undefined
+const earlier = mode !== "first" ? JSON.parse(readFileSync(path.join(out, "walk.json"), "utf8")) : undefined
 const email = earlier?.email ?? `stranger${Date.now().toString(36)}@example.com`
 let deck = earlier?.deck
 try {
   const page = await openContext()
   if (earlier === undefined) await firstVisit(page)
-  else
-    await step("sign back in after a restart and find the deck", async () => {
-      await page.goto(deck.editor)
-      await page.getByRole("link", { name: "Sign in" }).click()
-      await expect(page).toHaveURL(/\/sign-in\b/)
-      await page.getByLabel("Email").fill(email)
-      await page.getByRole("button", { name: "Continue with email" }).click()
-      await expect(page).toHaveURL(/\/sign-in\/check\?log$/)
-      await expect(page.getByText("docker compose logs app")).toBeVisible()
-      await page.goto(loggedLink(email))
-      await expect(page.getByRole("button", { name: productCopy.newDeck })).toBeVisible()
-      await page.goto(deck.editor)
-      await page.locator("[data-editor-ready]").waitFor()
-      await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
-    })
+  else if (mode === "aira") await airaAddsSlide(page)
+  else {
+    await signBackIn(page, "sign back in after a restart and find the deck")
+    await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
+  }
   expect(outside, "the browser asked a host other than this machine").toEqual([])
 } finally {
   await browser.close()
-  const record = { origin, email, deck, timings: [...(earlier?.timings ?? []), ...timings], outside }
+  const record = {
+    ...earlier,
+    origin,
+    email,
+    deck,
+    timings: [...(earlier?.timings ?? []), ...timings],
+    outside: [...(earlier?.outside ?? []), ...outside],
+    ...seen,
+  }
   writeFileSync(path.join(out, "walk.json"), `${JSON.stringify(record, null, 2)}\n`)
 }

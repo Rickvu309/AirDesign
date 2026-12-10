@@ -123,7 +123,7 @@ export async function factsOf({ routes, tools, appTools, inputSchemaOf, guides, 
         return { method: route.method, path: route.path, caller: callerOf(route, signIn), signIn }
       }),
     ),
-    settings: settings.map(({ name, group, what, shape, example, fallback, ownServer }) => ({
+    settings: settings.map(({ name, group, what, shape, example, fallback, ownServer, hostedOnly }) => ({
       name,
       group,
       what,
@@ -131,6 +131,7 @@ export async function factsOf({ routes, tools, appTools, inputSchemaOf, guides, 
       example,
       ...(fallback === undefined ? {} : { fallback }),
       ...(ownServer === undefined ? {} : { ownServer }),
+      ...(hostedOnly === true ? { hostedOnly } : {}),
     })),
     composeSets,
   }
@@ -238,7 +239,7 @@ export function routesPage({ routes }) {
   ])
 }
 
-const settingLines = ({ name, what, shape, example, fallback, ownServer }) => [
+const settingLines = ({ name, what, shape, example, fallback, ownServer, hostedOnly }) => [
   "",
   `### ${name}`,
   "",
@@ -247,10 +248,14 @@ const settingLines = ({ name, what, shape, example, fallback, ownServer }) => [
   `- Value: ${prose(shape)}${example.startsWith("the output of ") ? `, such as ${example}` : `, such as \`${example}\``}.`,
   ...(fallback === undefined ? [] : [`- Default: ${valueOf(fallback)}.`]),
   ...(ownServer === undefined ? [] : [`- On your own server: \`${ownServer}\`.`]),
+  ...(hostedOnly === true
+    ? ["- Hosted service only: studio.airdesign.app uses it. Leave it unset on your own server."]
+    : []),
 ]
 
 export function settingsPage({ settings, composeSets }) {
   const groups = [...new Set(settings.map(({ group }) => group))]
+  const ownServerSettings = settings.filter((each) => each.ownServer !== undefined)
   return page([
     ...frontmatter({
       title: "AirDesign self-host settings",
@@ -260,6 +265,10 @@ export function settingsPage({ settings, composeSets }) {
     "# Self-host settings",
     "",
     `AirDesign reads these ${String(settings.length)} settings. With \`docker compose\`, put them in a file named \`.env\` beside \`compose.yaml\`. Compose sets ${listed(composeSets.map((name) => `\`${name}\``))} itself, so \`.env\` cannot change them.`,
+    "",
+    `Outside compose, ${String(ownServerSettings.length)} settings default to the hosted service's values: ${listed(ownServerSettings.map(({ name, fallback }) => `\`${name}\` is \`${String(fallback)}\``))}. Set ${listed(ownServerSettings.map(({ name, ownServer }) => `\`${name}=${String(ownServer)}\``))} to turn them off, as compose does.`,
+    "",
+    `A setting marked "Hosted service only" matters only to studio.airdesign.app: ${listed(settings.filter((each) => each.hostedOnly === true).map(({ name }) => `\`${name}\``))}.`,
     ...groups.flatMap((group) => [
       "",
       `## ${group}`,

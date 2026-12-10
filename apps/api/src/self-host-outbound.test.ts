@@ -186,12 +186,7 @@ afterAll(() => {
   guard.restore()
 })
 
-function selfHost(
-  name: string,
-  extra: Record<string, string>,
-  outside: readonly string[],
-  reached: readonly string[] = [],
-): void {
+function selfHost(name: string, extra: Record<string, string>, outside: readonly string[]): void {
   describe(name, () => {
     const folders: string[] = []
     let from = 0
@@ -226,24 +221,22 @@ function selfHost(
       for (const each of folders) rmSync(each, { recursive: true, force: true })
     })
 
-    it("signs in, saves, uploads, exports and connects an agent, reaching only the hosts its settings name", async () => {
+    it(`signs in, saves, uploads, exports and connects an agent, reaching exactly ${outside.length === 0 ? "no outside host" : outside.join(" and ")}`, async () => {
       if (started === undefined) throw new Error("start")
       const handed = await walk(started, base, lines)
       expect(handed.length).toBeGreaterThan(5)
       expect(handed.filter((each) => !each.startsWith(own))).toEqual([])
       expect(lines.some((line) => line.includes(`${own}${signInRoutes.link.path}?token=`))).toBe(true)
       const hosts = new Set(guard.attempts.slice(from).map(({ host }) => host))
-      expect([...hosts].filter((host) => !outside.includes(host))).toEqual([])
-      expect(reached.filter((host) => !hosts.has(host))).toEqual([])
+      expect([...hosts].sort()).toEqual([...outside].sort())
     })
   })
 }
 
 selfHost("a self-host started with the font library off", { FONT_LIBRARY: "off" }, [])
-selfHost("a self-host started with the settings .env.example gives", {}, [fontLibrary])
+selfHost("a self-host started with the default settings of .env.example", {}, [fontLibrary])
 selfHost(
   "a self-host whose operator sets a PostHog key",
   { POSTHOG_KEY: "phc_test_not_real", AIRA_USER_SECRET: "test-user-secret-not-real-0123456789abcdef" },
   [fontLibrary, "us.i.posthog.com"],
-  ["us.i.posthog.com"],
 )

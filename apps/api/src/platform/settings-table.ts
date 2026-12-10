@@ -10,6 +10,7 @@ export type Setting = {
   readonly example: string
   readonly fallback?: string
   readonly ownServer?: string
+  readonly hostedOnly?: true
   readonly readBy: readonly Reader[]
 }
 
@@ -339,6 +340,7 @@ export const settings = [
     shape: "an environment name",
     example: "production",
     fallback: "development",
+    hostedOnly: true,
     readBy: ["instrument"],
   },
   {
@@ -348,6 +350,7 @@ export const settings = [
     shape: "a commit hash",
     example: "4acc95d3ec",
     fallback: "none",
+    hostedOnly: true,
     readBy: ["start", "instrument"],
   },
   {
@@ -443,6 +446,7 @@ export const settings = [
     shape: "a long random value",
     example: "the output of openssl rand -hex 32",
     fallback: "off",
+    hostedOnly: true,
     readBy: ["start"],
   },
   {
@@ -469,23 +473,27 @@ export type SettingName = (typeof settings)[number]["name"]
 
 const groups: readonly Group[] = ["Database", "Address", "Mail", "Files", "Aira", "Services", "Development"]
 
+export const hostedOnlyNote =
+  "Only the hosted service at studio.airdesign.app uses it: leave it unset on your own server."
+
 function exampleLine(setting: Setting): string {
   if (setting.ownServer !== undefined) return `${setting.name}=${setting.ownServer}`
-  const line = `${setting.name}=${setting.example.startsWith("the output of ") ? "" : setting.example}`
-  return setting.group === "Database" ? line : `# ${line}`
+  return `# ${setting.name}=${setting.example.startsWith("the output of ") ? "" : setting.example}`
 }
 
 function note(setting: Setting): string {
-  if (setting.fallback !== undefined) return `${setting.what} Default: ${setting.fallback}.`
-  if (setting.group === "Database") return `${setting.what} Read by ${setting.readBy.join(" and ")}.`
-  return setting.what
+  const what = setting.hostedOnly === true ? `${setting.what} ${hostedOnlyNote}` : setting.what
+  if (setting.fallback !== undefined) return `${what} Default: ${setting.fallback}.`
+  if (setting.group === "Database") return `${what} Read by ${setting.readBy.join(" and ")}.`
+  return what
 }
 
 export function envExample(): string {
   const lines = [
     "# Every setting AirDesign reads. Generated from apps/api/src/platform/settings-table.ts by pnpm regen.",
-    "# With the database settings and the two Aira lines set to off, AirDesign runs on http://localhost:3000 and calls no service of ours.",
-    "# With docker compose, the database and the two Aira lines are set for you: put any other setting in a file named .env beside compose.yaml.",
+    "# With docker compose, copy this file to .env as it is and start: compose sets the database itself, and the two Aira lines below match what it sets.",
+    "# Without compose, set the database addresses below and keep the two Aira lines, and AirDesign runs on http://localhost:3000.",
+    "# A default start reaches one outside host, raw.githubusercontent.com, for the fonts a deck names; FONT_LIBRARY=off stops that.",
   ]
   for (const group of groups) {
     lines.push("", `# ${group}`)
