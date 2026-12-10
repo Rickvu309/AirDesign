@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest"
 import { limits } from "../model/index.js"
-import { acceptedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes, overPixelLimit } from "./media-bytes.js"
+import {
+  acceptedMedia,
+  cleanedMedia,
+  mediaAlpha,
+  mediaSize,
+  mediaTypeOf,
+  mediaTypes,
+  overPixelLimit,
+} from "./media-bytes.js"
 import { utf8Bytes, utf8Text } from "../model/index.js"
 
 function png(width: number, height: number, colorType = 2): Uint8Array {
@@ -143,4 +151,18 @@ it("accepts PNG, JPEG, GIF, WebP and SVG and keeps one picture under its own lim
   expect(mediaTypes).toEqual(["image/png", "image/jpeg", "image/gif", "image/webp", "image/svg+xml"])
   expect(limits.media).toBe(10_000_000)
   expect(limits.media).toBeLessThan(limits.bytes)
+})
+
+describe("a stored picture is shown only when it would pass the gate today", () => {
+  it("shows a large honest photo under the pixel limit as it was stored", () => {
+    const photo = png(8_000, 5_000)
+    expect(cleanedMedia(photo)).toEqual({ bytes: photo, type: "image/png" })
+    expect(cleanedMedia(jpeg)?.bytes).toBe(jpeg)
+  })
+
+  it("shows nothing for a stored raster over the pixel limit or with no size it declares", () => {
+    expect(cleanedMedia(png(30_000, 30_000))).toBeNull()
+    expect(cleanedMedia(extended(false).map((byte, at) => (at >= 24 && at < 30 ? 0xff : byte)))).toBeNull()
+    expect(cleanedMedia(png(0, 10))).toBeNull()
+  })
 })

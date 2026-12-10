@@ -32,9 +32,9 @@ describe("an SVG is rebuilt from what AirDesign allows, never passed through", (
   })
 
   it("removes every event handler, script address and outside reference, and keeps the fragment ones", () => {
-    const text = `${open.replace(">", ' onload="alert(1)">')}<rect width="1" height="1" onclick="x" ONMOUSEOVER="y" fill="url(https://evil.example/p#a)" filter="url(#ok)" style="background:url(//evil.example/x)"/><use href=" java&#x09;script:alert(1)"/><use href="https://evil.example/s.svg#m"/><use href="#m"/><image href="data:image/png;base64,iVBORw0KGgo=" width="1" height="1"/><image href="data:image/svg+xml;base64,PHN2Zz4=" width="1" height="1"/><image href="https://evil.example/t.png" width="1" height="1"/></svg>`
+    const text = `${open.replace(">", ' onload="alert(1)">')}<rect width="1" height="1" onclick="x" ONMOUSEOVER="y" fill="url(https://evil.example/p#a)" filter="url(#ok)" style="background:url(//evil.example/x)"/><use href=" java&#x09;script:alert(1)"/><use href="https://evil.example/s.svg#m"/><use href="#m"/><image href="${pngHeader(1, 1)}" width="1" height="1"/><image href="data:image/svg+xml;base64,PHN2Zz4=" width="1" height="1"/><image href="https://evil.example/t.png" width="1" height="1"/></svg>`
     expect(cleaned(text)).toBe(
-      `${head}<rect width="1" height="1" filter="url(#ok)"/><use/><use/><use href="#m"/><image href="data:image/png;base64,iVBORw0KGgo=" width="1" height="1"/><image width="1" height="1"/><image width="1" height="1"/></svg>`,
+      `${head}<rect width="1" height="1" filter="url(#ok)"/><use/><use/><use href="#m"/><image href="${pngHeader(1, 1)}" width="1" height="1"/><image width="1" height="1"/><image width="1" height="1"/></svg>`,
     )
   })
 
@@ -117,6 +117,93 @@ describe("an SVG is rebuilt from what AirDesign allows, never passed through", (
     if (!once.ok) throw new Error("refused")
     const twice = cleanSvg(once.bytes)
     expect(twice.ok && utf8Text(twice.bytes)).toBe(utf8Text(once.bytes))
+  })
+})
+
+function pngHeader(width: number, height: number): string {
+  const header = new Uint8Array(33)
+  header.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52])
+  new DataView(header.buffer).setUint32(16, width)
+  new DataView(header.buffer).setUint32(20, height)
+  header[24] = 8
+  header[25] = 6
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+  let text = ""
+  for (let at = 0; at < header.length; at += 3) {
+    const word = (header[at]! << 16) | ((header[at + 1] ?? 0) << 8) | (header[at + 2] ?? 0)
+    text += [18, 12, 6, 0].map((shift) => letters[(word >> shift) & 63]).join("")
+  }
+  return `data:image/png;base64,${text}`
+}
+
+const embedded = (...sizes: readonly (readonly [number, number])[]) =>
+  `${open}${sizes.map(([w, h]) => `<image width="10" height="10" href="${pngHeader(w, h)}"/>`).join("")}</svg>`
+
+function fanOut(levels: number, each: number): string {
+  const groups = Array.from(
+    { length: levels },
+    (_, level) => `<g id="a${String(level + 1)}">${`<use href="#a${String(level)}"/>`.repeat(each)}</g>`,
+  )
+  return `${open}<defs><g id="a0"><rect width="1" height="1"/></g>${groups.join("")}</defs><use href="#a${String(levels)}"/></svg>`
+}
+
+describe("an SVG draws no more than its limits once its references are followed", () => {
+  it("refuses a small file whose nested uses stand for a billion shapes, and one past the drawn limit", () => {
+    expect(fanOut(9, 10).length).toBeLessThan(2_000)
+    expect(refusal(fanOut(9, 10))).toBe("size")
+    expect(refusal(fanOut(5, 10))).toBe("size")
+  })
+
+  it("keeps a single use, a mark reused many times and a sprite of symbols", () => {
+    expect(cleaned(`${open}<defs><g id="g"><rect width="1" height="1"/></g></defs><use href="#g"/></svg>`)).toContain(
+      '<use href="#g"/>',
+    )
+    expect(refusal(fanOut(3, 10))).toBeNull()
+    const sprite = `${open}<defs>${Array.from({ length: 40 }, (_, at) => `<symbol id="s${String(at)}"><path d="M0 0h1v1z"/><circle r="1"/></symbol>`).join("")}</defs>${Array.from({ length: 400 }, (_, at) => `<use href="#s${String(at % 40)}"/>`).join("")}</svg>`
+    expect(refusal(sprite)).toBeNull()
+  })
+
+  it("refuses a reference that loops back into itself or chains deeper than any drawing needs", () => {
+    expect(refusal(`${open}<g id="a"><use href="#a"/></g></svg>`)).toBe("size")
+    expect(refusal(`${open}<pattern id="p"><rect width="1" height="1" fill="url(#p)"/></pattern></svg>`)).toBe("size")
+    const chain = Array.from({ length: 40 }, (_, at) => `<g id="c${String(at)}"><use href="#c${String(at + 1)}"/></g>`)
+    expect(refusal(`${open}<defs>${chain.join("")}<g id="c40"/></defs><use href="#c0"/></svg>`)).toBe("size")
+  })
+
+  it("counts a marker once for each point of the line that carries it, and a stylesheet's reference for every element", () => {
+    const marker = `<marker id="m">${"<rect/>".repeat(50)}</marker>`
+    expect(
+      refusal(`${open}<defs>${marker}</defs><path d="M0 0${" l1 1".repeat(600)}" marker-mid="url(#m)"/></svg>`),
+    ).toBe("size")
+    expect(refusal(`${open}<defs>${marker}</defs><path d="M0 0L5 5" marker-end="url(#m)"/></svg>`)).toBeNull()
+    const clip = `<clipPath id="c">${"<rect/>".repeat(50)}</clipPath>`
+    expect(
+      refusal(
+        `${open}<style>.a{clip-path:url(#c)}</style><defs>${clip}</defs>${'<rect class="a"/>'.repeat(1_000)}</svg>`,
+      ),
+    ).toBe("size")
+    expect(
+      refusal(
+        `${open}<style>.a{clip-path:url(#c)}</style><defs><clipPath id="c"><rect/></clipPath></defs>${'<rect class="a"/>'.repeat(1_000)}</svg>`,
+      ),
+    ).toBeNull()
+  })
+})
+
+describe("an SVG's embedded pictures stay under the pixel limit", () => {
+  it("keeps a small embedded picture, as a logo with a raster badge has", () => {
+    expect(cleaned(embedded([256, 256]))).toContain(pngHeader(256, 256))
+  })
+
+  it("refuses an embedded picture over the pixel limit, and several that add up past it", () => {
+    expect(refusal(embedded([30_000, 30_000]))).toBe("size")
+    expect(refusal(embedded([5_000, 5_000], [5_000, 5_000]))).toBe("size")
+  })
+
+  it("drops an embedded picture whose size cannot be read", () => {
+    expect(cleaned(`${open}<image width="1" height="1" href="data:image/png;base64,AAAA"/></svg>`)).toBe(
+      `${head}<image width="1" height="1"/></svg>`,
+    )
   })
 })
 

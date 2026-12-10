@@ -13,7 +13,9 @@ import type { Track } from "../signals/signals.js"
 export type Person = { readonly email: string; readonly cookie: string }
 export type Answer = Record<string, any>
 
-export const image = Buffer.from("an image only its deck may show")
+export const image = Buffer.from(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><text>an image only its deck may show</text></svg>',
+)
 export const imageSha = createHash("sha256").update(image).digest("hex")
 
 export function words(chars: string) {

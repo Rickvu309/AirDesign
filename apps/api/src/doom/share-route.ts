@@ -1,13 +1,13 @@
 import type { ServerResponse } from "node:http"
 
 import { shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
-import { mediaTypeOf } from "@airdesign/doom"
 
 import type { JsonHttp } from "../platform/json-route.js"
 import type { Sender } from "../platform/mail.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { type PeopleOf, type Tell, deckPeople, linkDeck, shareDeck, sharedDecks, unshareDeck } from "./deck-share.js"
+import { sendPicture } from "./picture-answer.js"
 import { mailTeller } from "./share-mail.js"
 import {
   getTemplate,
@@ -50,12 +50,6 @@ type Route<Visit> = {
   readonly path: string
   readonly serve: (visit: Visit) => Promise<void>
 }
-
-export const pictureHeaders = {
-  "cache-control": "private, max-age=31536000, immutable",
-  "x-content-type-options": "nosniff",
-  "content-security-policy": "default-src 'none'; sandbox",
-} as const
 
 export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>): readonly Route<Visit>[] {
   const route = http.jsonRoute
@@ -106,20 +100,10 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
         const email = await http.signedIn(visit)
         if (email === undefined) return
         const parsed = templateMediaRoute.read(Object.fromEntries(visit.query))
-        const bytes = parsed.ok
-          ? await templateMediaBytes(db(visit), parsed, email, visit.options.originals)
-          : undefined
-        if (bytes === undefined) {
-          visit.res.writeHead(404, { "cache-control": "no-store" })
-          visit.res.end()
-          return
-        }
-        visit.res.writeHead(200, {
-          ...pictureHeaders,
-          "content-type": mediaTypeOf(bytes) ?? "application/octet-stream",
-          "content-length": String(bytes.byteLength),
-        })
-        visit.res.end(bytes)
+        sendPicture(
+          visit.res,
+          parsed.ok ? await templateMediaBytes(db(visit), parsed, email, visit.options.originals) : undefined,
+        )
       },
     },
     route(templateRoutes.published, (visit, parsed, email) => publishedTemplate(db(visit), parsed, email)),

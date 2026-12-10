@@ -1,4 +1,4 @@
-import { accountRoutes, deckRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { accountRoutes, deckRoutes, shareRoutes, templateMediaPath, templateRoutes } from "@airdesign/catalog"
 import { createHash } from "node:crypto"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
@@ -40,6 +40,49 @@ const useCount = async (template: string) =>
   (await stack.admin.query("select use_count from deck.template where id = $1", [template])).rows[0]?.use_count
 const queued = async (key: string) =>
   (await stack.admin.query("select key from deck.original_delete where key = $1", [key])).rows.length > 0
+
+async function publishedPicture(picture: string) {
+  const deck = await stack.deckOf(author)
+  const sha = await stack.upload(author, deck, Buffer.from(picture))
+  expect((await stack.paintImage(author, deck, "p:1", sha)).ok).toBe(true)
+  const template = await stack.seedTemplate(deck, author)
+  expect((await stack.post(templateRoutes.publish.path, { template }, author)).ok).toBe(true)
+  await stack.post(templateRoutes.visibility.path, { template, visibility: "community" }, author)
+  return fetch(`${stack.base}${templateMediaPath(template, sha)}`, { headers: { cookie: reader.cookie } })
+}
+
+const svgOpen = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">'
+
+it("shows another account a community template's picture only as the cleaned SVG every deck view gets", async () => {
+  const shown = await publishedPicture(
+    `${svgOpen}<script>parent.alert(1)</script><rect width="100" height="100" onload="alert(2)" fill="url(https://outside.example/p.svg#a)"/><image href="https://outside.example/t.png" width="9" height="9"/></svg>`,
+  )
+  expect(shown.status).toBe(200)
+  expect(await shown.text()).toBe(`${svgOpen}<rect width="100" height="100"/><image width="9" height="9"/></svg>`)
+  expect(
+    Object.fromEntries(
+      ["content-type", "x-content-type-options", "content-security-policy"].map((name) => [
+        name,
+        shown.headers.get(name),
+      ]),
+    ),
+  ).toEqual({
+    "content-type": "image/svg+xml",
+    "x-content-type-options": "nosniff",
+    "content-security-policy": "default-src 'none'; sandbox",
+  })
+})
+
+it("shows another account nothing for a community template picture past the drawing limits", async () => {
+  const levels = Array.from(
+    { length: 9 },
+    (_, at) => `<g id="a${String(at + 1)}">${`<use href="#a${String(at)}"/>`.repeat(10)}</g>`,
+  )
+  const shown = await publishedPicture(
+    `${svgOpen}<defs><g id="a0"><rect width="1" height="1"/></g>${levels.join("")}</defs><use href="#a9"/></svg>`,
+  )
+  expect(shown.status).toBe(404)
+})
 
 it("keeps its images under the template's own keys when it publishes", async () => {
   const { template, sha, key } = await published()

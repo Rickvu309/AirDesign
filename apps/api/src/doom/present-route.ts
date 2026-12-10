@@ -1,7 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 
 import { formatHeader, guestRoutes, presentRoutes, stampFormat } from "@airdesign/catalog"
-import { mediaTypeOf } from "@airdesign/doom"
 
 import type { JsonHttp } from "../platform/json-route.js"
 import type { OriginalStore } from "../platform/original-store.js"
@@ -9,7 +8,7 @@ import type { Sql } from "../platform/pool.js"
 import type { PeopleOf } from "./deck-share.js"
 import { guestMedia, guestRefused, guestShow } from "./guest-deck.js"
 import { presentLink, presentMedia, presentShow } from "./present-link.js"
-import { pictureHeaders } from "./share-route.js"
+import { sendPicture } from "./picture-answer.js"
 import type { CountClient } from "./older-clients.js"
 
 type PresentVisit = {
@@ -31,25 +30,6 @@ type Route<Visit> = {
 }
 
 const unlisted = { "x-robots-tag": "noindex, nofollow" } as const
-
-function missing(res: ServerResponse) {
-  res.writeHead(404, { ...unlisted, "cache-control": "no-store" })
-  res.end()
-}
-
-function sendPicture(res: ServerResponse, bytes: Uint8Array | undefined) {
-  if (bytes === undefined) {
-    missing(res)
-    return
-  }
-  res.writeHead(200, {
-    ...pictureHeaders,
-    ...unlisted,
-    "content-type": mediaTypeOf(bytes) ?? "application/octet-stream",
-    "content-length": String(bytes.byteLength),
-  })
-  res.end(bytes)
-}
 
 export function presentRouteList<Visit extends PresentVisit>(
   http: JsonHttp<Visit> & { readonly people: (visit: Visit) => PeopleOf },
@@ -79,6 +59,7 @@ export function presentRouteList<Visit extends PresentVisit>(
         sendPicture(
           visit.res,
           parsed.ok ? await presentMedia(visit.options.deck, parsed, visit.options.originals) : undefined,
+          unlisted,
         )
       },
     },
@@ -104,6 +85,7 @@ export function presentRouteList<Visit extends PresentVisit>(
         sendPicture(
           visit.res,
           parsed.ok ? await guestMedia(visit.options.deck, parsed, visit.options.originals) : undefined,
+          unlisted,
         )
       },
     },
