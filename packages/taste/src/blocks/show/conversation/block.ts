@@ -52,7 +52,12 @@ export const conversation = defineBlock({
   fit: fitTurns,
   build: ({ title, source, turns, focus }, kit) => {
     if (turns.length < limit.fewest || turns.length > limit.short) refuse("Show two to six turns.")
-    const speakers = turns.map(({ speaker }) => speaker.trim() || "Speaker unknown")
+    const unnamed = turns.findIndex(({ speaker }) => speaker.trim() === "")
+    if (unnamed >= 0)
+      refuse(
+        `Name the speaker of turn ${String(unnamed + 1)}, or write a redaction marker such as [Caller] when the source withholds it.`,
+      )
+    const speakers = turns.map(({ speaker }) => speaker.trim())
     if (new Set(speakers).size > limit.speakers) refuse("Show up to two speakers.")
     if (turns.some(({ words }) => words.trim() === "")) refuse("Give each turn its spoken words or a redaction marker.")
     const identifiers = turns.map(({ words, key }) => key?.trim() || words.trim())

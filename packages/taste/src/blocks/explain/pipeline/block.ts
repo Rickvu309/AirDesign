@@ -147,7 +147,7 @@ export const pipeline = defineBlock({
                 "node",
                 {
                   name: keys[at]!,
-                  text: name || "Not yet known",
+                  text: name,
                   textPart: "label",
                   context,
                   does: note?.trim() ?? "",

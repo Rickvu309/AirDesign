@@ -68,6 +68,12 @@ export const rankingTable = defineBlock({
   variants: [],
   build: ({ title, name, measure, change: since, items: ranked }, kit, form) => {
     const block = "ranking-table"
+    const bare = ranked.findIndex(({ name: item, value }) => item.trim() === "" || value.trim() === "")
+    if (bare >= 0)
+      throw new BlockPropertyError(
+        "items",
+        `${block}: give item ${String(bare + 1)} its name and its ${measure}; a ranking places only items it can compare.`,
+      )
     const values = ranked.map(({ value }) => amountOf(value))
     if (!ordered(values))
       throw new BlockPropertyError(

@@ -106,7 +106,7 @@
     },
     {
       "case": "An element with no finding yet",
-      "expected": "Keep its box with the name and \"Not yet assessed\", never drop it: a missing box reads as an incomplete model."
+      "expected": "Keep its box with the name and leave its findings empty, never drop it: a missing box reads as an incomplete model."
     },
     {
       "case": "The model is SWOT",

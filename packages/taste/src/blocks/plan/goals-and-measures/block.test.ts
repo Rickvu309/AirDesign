@@ -80,7 +80,7 @@ describe("goals and measures", () => {
     ])
   })
 
-  it("drops progress and status while goals are being set, and says what is still missing", () => {
+  it("drops progress and status while goals are being set, and leaves what is still missing empty", () => {
     const setting = drawn({
       measures: [
         measure("Faster delivery", "Days to deliver", { baseline: "", progress: "", status: "" }),
@@ -88,21 +88,21 @@ describe("goals and measures", () => {
       ],
     })
     expect(setting.rows[0]!.texts).toEqual(["Goal", "Measure", "Baseline", "Target 2027"])
-    expect(setting.rows[1]!.texts).toEqual(["Faster delivery", "Days to deliver", "No baseline yet", "80%"])
+    expect(setting.rows[1]!.texts).toEqual(["Faster delivery", "Days to deliver", "80%"])
+    const unbased = drawn({
+      measures: [
+        measure("Faster delivery", "Days to deliver", { baseline: "", progress: "", status: "" }),
+        measure("Lower cost", "Cost per order, $", { baseline: "", progress: "", status: "" }),
+      ],
+    })
+    expect(unbased.rows[0]!.texts).toEqual(["Goal", "Measure", "Target 2027"])
     const reporting = drawn({
       measures: [
         measure("Faster delivery", "Days to deliver", { progress: "", status: "" }),
         measure("Lower cost", "Cost per order, $"),
       ],
     })
-    expect(reporting.rows[1]!.texts).toEqual([
-      "Faster delivery",
-      "Days to deliver",
-      "40%",
-      "80%",
-      "No data yet",
-      "Status to be confirmed",
-    ])
+    expect(reporting.rows[1]!.texts).toEqual(["Faster delivery", "Days to deliver", "40%", "80%"])
   })
 
   it("marks each status with its own shape and its word, so colour is never the only sign", () => {

@@ -117,7 +117,7 @@
     },
     {
       "case": "Missing owner or wrong view",
-      "expected": "Show an unknown owner explicitly as “Owner to be agreed” within its known domain. If the domain or the exchanged data is unknown, ask for it before claiming a cross-domain exchange. For a single focal system use system-context. For one product’s services use microservices-map. Split an oversized estate into an estate summary and domain detail."
+      "expected": "Show no owner line for an unknown owner, within its known domain. If the domain or the exchanged data is unknown, ask for it before claiming a cross-domain exchange. For a single focal system use system-context. For one product’s services use microservices-map. Split an oversized estate into an estate summary and domain detail."
     }
   ],
   "measures": [

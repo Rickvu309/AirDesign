@@ -4,7 +4,6 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { gridOf, ruledRows, shared } from "../../../families/tables/index.js"
 const inside = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
-const unknown = "To be agreed"
 const bare = /^[0-9$€£¥.]/u
 
 const tracks = [
@@ -20,13 +19,17 @@ type State = Extract<Column, "before" | "after">
 
 const columnOf = (column: Column) => tracks.findIndex((track) => track.column === column)
 
-const paired = gridOf(shared(tracks.map(({ fr }) => fr)), "{inset.text}", (kind) =>
-  kind === "head" ? { ...noPadding, b: "{space.150}" } : noPadding,
-)
+const pairedOf = (changed: boolean) =>
+  gridOf(
+    shared(tracks.filter(({ column }) => changed || column !== "change").map(({ fr }) => fr)),
+    "{inset.text}",
+    (kind) => (kind === "head" ? { ...noPadding, b: "{space.150}" } : noPadding),
+  )
 
 const stacked = (gap: `{${string}}`) => ({ mode: "column", gap, padding: noPadding, align: "top-left" }) as const
 const held = { mode: "column", gap: "{gap.related}", padding: inside, align: "top-left" } as const
-const said = (words: string) => (words.trim() === "" ? unknown : words)
+const said = (kit: Kit, words: string) =>
+  words.trim() === "" ? [] : [kit.part("cell", { name: "Words", text: words })]
 
 const headings = {
   Before: { column: "before", align: "left" },
@@ -59,16 +62,19 @@ function besideOf(name: string, column: Column, content: readonly Child[]): Layo
   )
 }
 
-function changeOf(kit: Kit, aspect: string, change: string): Child {
+function changeOf(kit: Kit, aspect: string, change: string): readonly Child[] {
   const words = change.trim()
+  if (words === "") return []
   if (bare.test(words))
     throw new BlockPropertyError(
       "aspects",
       `before-and-after: the change ${quote(words)} needs a sign. Write how much changed as "+24 pts" or "−18% of stock", say it in words, or leave it empty and let the arrow carry the change.`,
     )
-  return besideOf(`${aspect} change`, "change", [
-    kit.part("delta", { name: "Amount", wording: words, align: "right", treatment: "table" }),
-  ])
+  return [
+    besideOf(`${aspect} change`, "change", [
+      kit.part("delta", { name: "Amount", wording: words, align: "right", treatment: "table" }),
+    ]),
+  ]
 }
 
 function panelOf(kit: Kit, name: string, state: State, content: readonly Child[]): Child {
@@ -86,9 +92,9 @@ function cellsOf(
 ): readonly Child[] {
   return [
     besideOf(`${key} aspect`, "aspect", [kit.part("cell", { name: "Name", text: name.trim(), weight: "bold" })]),
-    panelOf(kit, key, "before", [kit.part("cell", { name: "Words", text: said(before) })]),
-    panelOf(kit, key, "after", [kit.part("cell", { name: "Words", text: said(after) })]),
-    changeOf(kit, key, change),
+    panelOf(kit, key, "before", said(kit, before)),
+    panelOf(kit, key, "after", said(kit, after)),
+    ...changeOf(kit, key, change),
   ]
 }
 
@@ -97,7 +103,7 @@ export const beforeAndAfter = defineBlock({
   evidence: ["Photos or accounts of one subject at two times"],
   purpose: "Show one subject before and after.",
   guidance:
-    'One subject in two states, never two competing options: those go to the comparison block. Name each state in earlier and later, with its date where that matters; the earlier state sits on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Write a state that is not yet decided as "To be agreed", never as nothing. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and that row reads as an em dash, with the arrow carrying the change. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
+    'One subject in two states, never two competing options: those go to the comparison block. Name each state in earlier and later, with its date where that matters; the earlier state sits on the left. Give each aspect of the change its own row, with its before and its after on one line, and write the two states in one grammatical form down each column. Leave a state empty while it is not known: its panel stays empty. Write each change as a signed amount with its unit, such as "+24 pts" or "−18% of stock", or in words where there is no number; the block writes it in its own column under the heading you set in change. Leave a change empty and its cell stays empty, with the arrow carrying the change; when no aspect has a change, the block draws no change column. More than five aspects, or more rows than a slide\'s body holds, are refused: cut to the aspects the change turns on, or split them across slides under the same headings in the same order.',
   layout: "grid",
   minimum: { w: "{sizing.beforeAndAfter.minimum.w}" },
   props: {
@@ -152,16 +158,17 @@ export const beforeAndAfter = defineBlock({
         `before-and-after: aspect ${String(blank + 1)} has no name. Name the aspect the row compares.`,
       )
     const keys = keysOf(names, (at) => `Aspect ${String(at + 1)}`, ["Header", "Rows"])
+    const changed = aspects.some((aspect) => aspect.change.trim() !== "")
     const [header, ...rows] = ruledRows(kit, {
       header: [
         headingOf(kit, "Before", earlier),
         headingOf(kit, "After", later),
-        ...(aspects.some((aspect) => aspect.change.trim() !== "") ? [headingOf(kit, "Change", change)] : []),
+        ...(changed ? [headingOf(kit, "Change", change)] : []),
       ],
       body: aspects.map((aspect, at) => cellsOf(kit, aspect, keys[at]!)),
       rowNames: keys,
       total: false,
-      grid: paired,
+      grid: pairedOf(changed),
       separator: "space",
       arrow: (at) => {
         const key = keys[at]!

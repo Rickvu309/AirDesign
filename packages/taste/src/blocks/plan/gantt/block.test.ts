@@ -82,6 +82,12 @@ describe("the gantt block", () => {
     expect(chart.problems()).toEqual([])
   })
 
+  it("draws no Responsible column when every owner is empty", () => {
+    const chart = drawn({ ...pair, tasks: pair.tasks.map((task) => ({ ...task, owner: "" })) })
+    expect(chart.has("Responsible")).toBe(false)
+    expect(chart.has("Owner: Hire store crews")).toBe(false)
+  })
+
   it("draws one task per row under its group's heading, each group's milestones after its tasks", () => {
     expect(drawn({}).rows()).toEqual([
       "Header",
@@ -159,11 +165,11 @@ describe("the gantt block", () => {
     expect(chart.problems()).toEqual([])
   })
 
-  it("fades an estimated end and says the end is to be confirmed", () => {
+  it("fades an estimated end and says the end is an estimate", () => {
     const chart = drawn({ ...pair, tasks: [{ ...pair.tasks[0]!, end: "~2027-03-31" }, pair.tasks[1]!] })
     expect(chart.fill("Bar: Hire store crews")).toMatchObject({ kind: "gradient" })
     expect(chart.fill("Bar: Train store crews")).toMatchObject({ kind: "solid" })
-    expect(chart.text("Estimate: Hire store crews")).toBe("End to be confirmed")
+    expect(chart.text("Estimate: Hire store crews")).toBe("Estimated end")
     expect(right(chart.at("Slot: Hire store crews"))).toBeCloseTo(chart.at("Slot: Train store crews").x)
   })
 
@@ -191,7 +197,7 @@ describe("the gantt block", () => {
     })
     expect(chart.text("Responsible")).toBe("Responsible")
     expect(chart.text("Owner: Hire store crews")).toBe("Jonas")
-    expect(chart.text("Owner: Train store crews")).toBe("Owner to be agreed")
+    expect(chart.has("Owner: Train store crews")).toBe(false)
     expect(chart.at("Owner: Hire store crews").x).toBeGreaterThan(right(chart.at("Periods")))
     const names = chart.at("Name cell: Hire store crews")
     expect(names.w / (right(chart.at("Periods")) - names.x)).toBeCloseTo(0.4)

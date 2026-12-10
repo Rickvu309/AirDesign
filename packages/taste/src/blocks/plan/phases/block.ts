@@ -19,8 +19,6 @@ const under = { mode: "column", gap: "{gap.related}", padding: noPadding, align:
 
 const rules = counts({ nameLines: 2 })
 
-const toBeDefined = "To be defined"
-const toBeConfirmed = "To be confirmed"
 const grouping =
   "Group the phases into three to five stages with the detail as activities, or show the plan as a timeline or roadmap."
 
@@ -54,7 +52,7 @@ const rowOf = (name: string, children: readonly Child[]): LayoutFrame => ({
 })
 
 const standing = (dates: string, dated: boolean, state: string) =>
-  [state, dated ? (dates.trim() === "" ? toBeConfirmed : dates) : ""].filter((each) => each !== "").join(", ")
+  [state, dated ? dates.trim() : ""].filter((each) => each !== "").join(", ")
 
 const detail = (
   { dates, activities }: { readonly dates: string; readonly activities: string },
@@ -69,12 +67,9 @@ const detail = (
     props: { sizing: { w: "fill", h: "hug" }, layout: under },
     children: [
       ...(line === "" ? [] : [kit.part("caption", { name: `Standing: ${key}`, text: line, size: "label" })]),
-      kit.part("list-item", {
-        name: `Activities: ${key}`,
-        text: activities.trim() === "" ? toBeDefined : activities,
-        size: "caption",
-        marker,
-      }),
+      ...(activities.trim() === ""
+        ? []
+        : [kit.part("list-item", { name: `Activities: ${key}`, text: activities, size: "caption", marker })]),
     ],
   }
 }

@@ -105,7 +105,7 @@
     },
     {
       "case": "A meeting agenda with a missing time or lead",
-      "expected": "Keep the slot and print \"To be confirmed\"; never leave it blank or drop the column for one item."
+      "expected": "Print the slots the item gives and leave the missing one out; never print a stand-in such as \"to be confirmed\"."
     },
     {
       "case": "Repeated as a section divider",

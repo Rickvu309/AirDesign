@@ -43,9 +43,9 @@ describe("the owners table", () => {
     expect(texts(row("Choose the stores"))).toEqual(["Choose the stores", "R/A", "I"])
   })
 
-  it("says a task's accountable role is still to be agreed instead of leaving the row without an A", () => {
+  it("prints no stand-in for a task with no accountable role yet", () => {
     const { texts, row } = drawn(matrix(["Choose the stores", "R", "C", ""], ["Hire the crews", "A", "", "R"]))
-    expect(texts(row("Choose the stores"))).toEqual(["Choose the stores", "Accountable to be agreed", "R", "C"])
+    expect(texts(row("Choose the stores"))).toEqual(["Choose the stores", "R", "C"])
   })
 
   it("refuses two accountable roles on one task, a task nobody does, and a letter outside the key", () => {

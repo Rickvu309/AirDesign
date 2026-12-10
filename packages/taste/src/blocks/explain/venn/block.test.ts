@@ -61,11 +61,11 @@ describe("venn", () => {
     expect(compact.problems()).toEqual([])
   })
 
-  it("sets three circles in a triangle, names the zones given in any order and writes None in the rest", () => {
+  it("sets three circles in a triangle, names the zones given in any order and leaves the rest blank", () => {
     const venn = drawn(three)
     expect(venn.box("Set: Need it").y).toBeLessThan(venn.box("Set: Do it well").y)
     expect(venn.words("Zone: Need it + Do it well + Rivals weak")).toBe("Sweet spot")
-    expect(venn.words("Zone: Need it + Do it well")).toBe("None")
+    expect(venn.words("Zone: Need it + Do it well")).toBeUndefined()
     expect(venn.problems()).toEqual([])
   })
 

@@ -105,7 +105,7 @@
     },
     {
       "case": "Missing mitigation or target",
-      "expected": "Write Mitigation to be defined if none is known and retain the threat. Ask for the missing STRIDE kind or target before placing a pin. Use data-flow when there are no threats, or trust-zones when the only subject is the boundary policy."
+      "expected": "Retain the threat with no response if none is known. Ask for the missing STRIDE kind or target before placing a pin. Use data-flow when there are no threats, or trust-zones when the only subject is the boundary policy."
     }
   ],
   "measures": [

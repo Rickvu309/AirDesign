@@ -9,7 +9,6 @@ export const cellSettings = {
   head: { style: "label", color: { var: "text2" }, alignV: "bottom" },
   body: { style: "body2", alignV: "top" },
   compact: { style: "caption", alignV: "top" },
-  missing: "n/a",
 } as const
 
 export function cellText({
@@ -28,12 +27,11 @@ export function cellText({
   readonly weight: (typeof cellWeights)[number]
 }) {
   const body = role !== "head"
-  const missing = body && text.trim() === ""
   return textLayer(
     {
       name,
-      text: missing ? cellSettings.missing : text,
-      emphasis: missing ? "muted" : emphasis,
+      text,
+      emphasis,
       align: align === "end" ? "right" : "left",
     },
     {

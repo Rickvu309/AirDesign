@@ -124,7 +124,7 @@
     },
     {
       "case": "A task with no end date yet",
-      "expected": "Draw the bar to its best estimate and end it with an open or dashed edge and \"End to be confirmed\" beside it; never invent a firm end."
+      "expected": "Draw the bar to its best estimate and end it with an open or dashed edge and \"Estimated end\" beside it; never invent a firm end."
     },
     {
       "case": "Tasks over several years",

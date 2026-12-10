@@ -8,7 +8,6 @@ const budgetRules = counts({ fewestPeriods: 2, mostPeriods: 6, fewestLines: 2, m
 const figure = /^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(e?)$/u
 const nothing = /^(?:0|[-\u2013\u2014])$/u
 const noSpend = "0"
-const notCosted = "Not yet costed"
 const estimated = "Figures marked e are estimates."
 const totalName = "Total"
 const subtotalName = "Subtotal"
@@ -62,7 +61,7 @@ function sumOf(costs: readonly Cost[]): Cost {
 
 function wordsOf(cost: Cost): string {
   if (cost === "none") return noSpend
-  if (cost === "unknown") return notCosted
+  if (cost === "unknown") return ""
   const shown = new Intl.NumberFormat("en-US", {
     minimumFractionDigits: cost.digits,
     maximumFractionDigits: cost.digits,
@@ -225,7 +224,7 @@ export const budgetTable = defineBlock({
   evidence: ["Exact figures, budgets or capacity by period"],
   purpose: "Show what a plan costs in each period.",
   guidance:
-    "The header gives the currency and unit, such as $ million, chosen so figures keep three digits or fewer, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, 0 where nothing is spent, and an empty cell where the cost is not known yet. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
+    "The header gives the currency and unit, such as $ million, chosen so figures keep three digits or fewer, and then two to six periods, earliest first. Each row below is a cost line named by what the money buys, with its figure for each period: e after an estimate, 0 where nothing is spent, and an empty cell where the cost is not known yet; a total over an empty cell stays empty. The block adds a total for each line and a total row, so the figures always add up, and marks a total as an estimate when one of its figures is. A row that carries only a name starts a group, and each group ends with its subtotal. Eight cost lines is the most. For a statement with revenue and profit use the financial table, and for other exact figures use the table.",
   layout: "grid",
   minimum: { w: "{sizing.budgetTable.minimum.w}" },
   props: budgetProps([

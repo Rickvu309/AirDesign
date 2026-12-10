@@ -102,7 +102,7 @@
     },
     {
       "case": "Missing feeling or action",
-      "expected": "Keep the phase and label the unknown lane entry. Break the feeling line over missing evidence. For interview language, use a quote only when supplied."
+      "expected": "Keep the phase and leave the unknown lane entry empty. Break the feeling line over missing evidence. For interview language, use a quote only when supplied."
     },
     {
       "case": "Outside the range",

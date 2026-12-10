@@ -101,7 +101,7 @@
     },
     {
       "case": "An action with no owner or no date yet",
-      "expected": "Say so in the cell, such as Owner to be agreed. Never leave the cell blank."
+      "expected": "Leave the cell empty; never print a stand-in such as \"Owner to be agreed\"."
     },
     {
       "case": "A status column with several states",

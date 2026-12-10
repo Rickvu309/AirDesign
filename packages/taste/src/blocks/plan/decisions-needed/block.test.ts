@@ -135,11 +135,25 @@ describe("decisions needed", () => {
     }
   })
 
-  it("prints the decider and the date that are still open instead of leaving them blank", () => {
-    const { root, named, wordsOf } = drawn({ decisions: [decision({ decides: "", date: "" })] })
-    const row = named(root, "Decision: Fund the launch")!
-    expect(wordsOf(named(named(row, "Decides")!, "Words")!)).toBe("Decision maker to be confirmed")
-    expect(wordsOf(named(named(row, "Needed by")!, "Words")!)).toBe("Date to be agreed")
+  it("leaves an empty decider or date empty, drops the column no decision fills and refuses an unstated decision", () => {
+    const open = drawn({ decisions: [decision({ date: "" }), decision({ decision: "Pick the hub", decides: "" })] })
+    const header = open.named(open.root, "Header")!
+    expect(header.children.map(open.nameOf)).toEqual(["Decision", "Options", "Decides", "Needed by"])
+    const first = open.named(open.root, "Decision: Fund the launch")!
+    expect(open.named(first, "Needed by")!.children).toEqual([])
+    expect(open.wordsOf(open.named(open.named(first, "Decides")!, "Words")!)).toBe("Board")
+    const bare = drawn({ decisions: [decision({ decides: "", date: "" })] })
+    expect(bare.named(bare.root, "Header")!.children.map(bare.nameOf)).toEqual(["Decision", "Options"])
+    const row = bare.named(bare.root, "Decision: Fund the launch")!
+    expect(row.children.map(bare.nameOf)).toEqual(["Decision", "Options"])
+    expect(row.children.at(-1)!.box.x + row.children.at(-1)!.box.w).toBeCloseTo(bare.root.box.w, 0)
+    expect(
+      bare
+        .flat(bare.root)
+        .map(bare.wordsOf)
+        .filter((words) => /to be/u.test(words)),
+    ).toEqual([])
+    expect(refusal({ decisions: [decision({ decision: " " })] }).message).toContain("state decision 1")
   })
 
   it("refuses one option, five options, two recommendations and an eighth decision", () => {

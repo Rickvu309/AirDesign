@@ -199,3 +199,19 @@
     const s = slide()
     title(s, "Revenue rose every quarter")
     text(s, "body", "Click to add subtitle", across(v["layout.region.body.y"], 60))
+- name: next steps whose owners an agent typed as to be agreed
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "Three steps start the Benelux launch")
+    block(s, "next-steps", { steps: [{ step: "Sign the two agencies", owner: "Owner to be agreed", date: "15 Jan 2027", party: "" }, { step: "Brief the board", owner: "Jonas", date: "Date to be confirmed", party: "" }] })
+    source(s)
+- name: a decision whose decider an agent typed as not yet known
+  finds:
+    - placeholder
+  script: |
+    const s = slide()
+    title(s, "The board decides the Benelux launch in February")
+    block(s, "decisions-needed", { decisions: [{ decision: "Fund the Benelux launch", options: "+ $14M for 40 stores\n$9M for 25 stores", decides: "Not yet known", date: "26 Feb 2027" }] })
+    source(s)

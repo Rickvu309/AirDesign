@@ -13,7 +13,6 @@ import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/ind
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 const rules = counts({ fewest: 3, most: 9, points: 4, wide: 3, square: 4 })
-const notAssessed = "Not yet assessed"
 
 type Element = Item<"name" | "findings">
 
@@ -37,11 +36,10 @@ function box(
     {
       sizing: { w: "fill", h: "fill" },
       cell,
-      children: [
+      children:
         points.length === 0
-          ? kit.part("caption", { name: `Findings: ${key}`, text: notAssessed, emphasis: "muted" })
-          : kit.part("list-item", { name: `Findings: ${key}`, text: points.join("\n"), size: "caption", marker }),
-      ],
+          ? []
+          : [kit.part("list-item", { name: `Findings: ${key}`, text: points.join("\n"), size: "caption", marker })],
     },
   )
 }
@@ -50,7 +48,7 @@ export const framework = defineBlock({
   name: "framework",
   evidence: ["A model and facts for each of its parts"],
   purpose: "Apply a named model to a subject, one box per element.",
-  guidance: `Name the model and its subject in model. Give every element of the model, in the model's own order, each with up to ${String(rules.points)} findings for this subject, one a line; an element with no finding yet reads ${notAssessed}. Put an element that spans all the others, such as an enabler, in enabler: it draws as one band under them. For strengths, weaknesses, opportunities and threats use the SWOT block.`,
+  guidance: `Name the model and its subject in model. Give every element of the model, in the model's own order, each with up to ${String(rules.points)} findings for this subject, one a line; keep an element with no finding yet and leave its findings empty: its box shows only its name. Put an element that spans all the others, such as an enabler, in enabler: it draws as one band under them. For strengths, weaknesses, opportunities and threats use the SWOT block.`,
   layout: "grid",
   minimum: { w: "{sizing.framework.minimum.w}" },
   props: {

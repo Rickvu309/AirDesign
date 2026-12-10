@@ -30,17 +30,16 @@ export const delta = definePart({
   settings: {
     comparison: { styles: { regular: "body2", small: "caption" }, color: { var: "text2" } },
     table: { style: "body2", fill: true, alignV: "top" },
-    missing: "n/a",
     styles: { regular: "body", small: "label" },
     inks: { good: "{part.delta.good}", bad: "{part.delta.bad}", neutral: "{part.delta.neutral}" },
   },
   build: (
     { name, value, direction, better, mark, size, comparison, emphasis, treatment, wording, align },
-    { styles, inks, table, missing, comparison: look },
+    { styles, inks, table, comparison: look },
   ) => {
     if (treatment === "table")
       return textLayer(
-        { name, text: wording.trim() === "" ? missing : wording, emphasis: "default", align },
+        { name, text: wording, emphasis: "default", align },
         { ...table, bold: emphasis === "emphasised", ...(align === "right" ? { figures: "tabular" } : {}) },
       )
     if (comparison !== "")

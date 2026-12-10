@@ -48,21 +48,19 @@ export const valueLabel = definePart({
       "compact dial": { style: "heading", figures: "tabular" },
       share: { style: "body" },
     },
-    missing: "n/a",
     onAccent: { var: "background" },
   },
   build: (
     { name, text, emphasis, side, on, size, from, align, table, weight, treatment, ink, fit, figures },
-    { styles, gaps, onAccent, nodeInsets, looks, missing },
+    { styles, gaps, onAccent, nodeInsets, looks },
   ) => {
     if (table !== "none")
       return cellText({ name, text, emphasis, role: table, align: align === "right" ? "end" : "start", weight })
     if (treatment === "node-detail" || treatment === "compact-node-detail")
       return nodeDetailText({ name, text, align, emphasis }, nodeInsets[treatment])
     if (treatment !== "value") {
-      const written = treatment === "table" && text.trim() === "" ? missing : text
       const label = textLayer(
-        { name, text: written, emphasis, align },
+        { name, text, emphasis, align },
         {
           ...looks[treatment],
           ...(treatment === "heat" && size === "large" ? { style: styles.large } : {}),

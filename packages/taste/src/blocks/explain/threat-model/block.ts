@@ -44,7 +44,7 @@ export const threatModel = defineBlock({
   layout: "graph",
   purpose: "Pin numbered STRIDE threats and responses to a data-flow diagram with trust boundaries.",
   guidance:
-    "List two or three trust zones in order, outermost first. Give elements a name, a type (entity, process or store) and a zone; number each process, such as 1.0. Give links from, to and says (the data); a link joins elements in the same or a neighbouring zone, and a store links only to a process. Give up to four threats, each pinned with on to an element name or a flow's says, a STRIDE kind, says (what goes wrong) and a response that starts with Mitigate:, Eliminate:, Transfer: or Accept:. Leave the response empty when none is known; it reads Mitigation to be defined. Show up to six elements.",
+    "List two or three trust zones in order, outermost first. Give elements a name, a type (entity, process or store) and a zone; number each process, such as 1.0. Give links from, to and says (the data); a link joins elements in the same or a neighbouring zone, and a store links only to a process. Give up to four threats, each pinned with on to an element name or a flow's says, a STRIDE kind, says (what goes wrong) and a response that starts with Mitigate:, Eliminate:, Transfer: or Accept:. Leave the response empty when none is known: the threat then shows no response. Show up to six elements.",
   advice,
   minimum: { w: "{sizing.threatModel.minimum.w}", h: "{sizing.threatModel.minimum.h}" },
   props: {
@@ -223,7 +223,7 @@ export const threatModel = defineBlock({
           "label",
           {
             name: "Words",
-            text: keyBelow ? `**${kind}:** ${says}\n${response}` : `**${kind}**\n${says}\n${response}`,
+            text: [keyBelow ? `**${kind}:** ${says}` : `**${kind}**\n${says}`, response].filter(Boolean).join("\n"),
             size: "caption",
           },
           { sizing: { w: "fill", h: "hug" } },

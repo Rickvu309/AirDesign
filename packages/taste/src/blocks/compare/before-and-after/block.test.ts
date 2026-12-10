@@ -149,7 +149,7 @@ describe("the before and after block", () => {
     }
   })
 
-  it("heads the change column only where a row has a change, set to the right edge its amounts share, and writes an em dash where one has none", () => {
+  it("heads the change column only where a row has a change, set to the right edge its amounts share, and leaves a missing change empty", () => {
     const { header, rows, named, nameOf, stored } = drawn({
       aspects: [
         { name: "Cover", before: "Nine regional teams", after: "One national team", change: "" },
@@ -159,10 +159,11 @@ describe("the before and after block", () => {
     expect(header.children.map(nameOf)).toEqual(["Before", "After", "Change"])
     const heading = named(header, "Change")!.children[0]!
     expect(textOf(stored(heading))).toBe("Change")
-    const amounts = rows.children.map((row) => named(row, `${nameOf(row)!} change`)!.children[0]!)
-    expect(amounts.map((amount) => textOf(stored(amount)))).toEqual(["n/a", "−34% of cost"])
+    expect(named(rows.children[0]!, "Cover change")).toBeUndefined()
+    const amounts = [named(rows.children[1]!, "Cost change")!.children[0]!]
+    expect(amounts.map((amount) => textOf(stored(amount)))).toEqual(["−34% of cost"])
     const alignOf = (node: doom.Resolved) => doom.propOf(stored(node), "text")?.paras[0]?.align
-    expect([heading, ...amounts].map(alignOf)).toEqual(["right", "right", "right"])
+    expect([heading, ...amounts].map(alignOf)).toEqual(["right", "right"])
     expect(new Set([heading, ...amounts].map(({ box }) => Math.round(box.x + box.w))).size).toBe(1)
     const none = drawn({
       aspects: [
@@ -171,20 +172,24 @@ describe("the before and after block", () => {
       ],
     })
     expect(none.header.children.map(none.nameOf)).toEqual(["Before", "After"])
+    const after = none.named(none.rows.children[0]!, "Cover after")!
+    expect(after.box.x + after.box.w).toBeCloseTo(none.rows.box.w, 0)
   })
 
-  it("writes what is not yet agreed in place of a missing state, and never leaves one blank", () => {
+  it("leaves a missing state's panel empty and prints no stand-in in its place", () => {
     const { rows, named, nameOf, stored } = drawn({
       aspects: [
         { name: "Cover", before: "Nine regional teams", after: "", change: "" },
         { name: "Cost", before: "", after: "$4.1M a year", change: "" },
       ],
     })
-    const said = (row: doom.Resolved, panel: string) =>
-      textOf(stored(named(named(row, `${nameOf(row)!} ${panel}`)!, "Words")!))
+    const said = (row: doom.Resolved, panel: string) => {
+      const words = named(named(row, `${nameOf(row)!} ${panel}`)!, "Words")
+      return words === undefined ? "" : textOf(stored(words))
+    }
     expect(rows.children.map((row) => [said(row, "before"), said(row, "after")])).toEqual([
-      ["Nine regional teams", "To be agreed"],
-      ["To be agreed", "$4.1M a year"],
+      ["Nine regional teams", ""],
+      ["", "$4.1M a year"],
     ])
   })
 

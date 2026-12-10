@@ -15,7 +15,6 @@ const rules = counts({ fewest: 3, most: 6, typical: 4, stepRows: 2 })
 
 type Level = Item<"name" | "description" | "next">
 const inset = { t: "{inset.text}", r: "{inset.text}", b: "{inset.text}", l: "{inset.text}" } as const
-const toBeDefined = "To be defined"
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `maturity-ladder: ${note}`)
@@ -103,12 +102,16 @@ function step(
             }),
             kit.part("header", { name: `Name: ${key}`, text: name, size: "smaller" }),
           ]),
-          kit.part("caption", {
-            name: `Description: ${key}`,
-            text: description.trim() === "" ? toBeDefined : description,
-            size: "compact",
-            ink: "inherit",
-          }),
+          ...(description.trim() === ""
+            ? []
+            : [
+                kit.part("caption", {
+                  name: `Description: ${key}`,
+                  text: description,
+                  size: "compact",
+                  ink: "inherit",
+                }),
+              ]),
           ...standingOf(kit, key, at, marked),
         ],
       ),
@@ -117,7 +120,7 @@ function step(
 }
 
 function moveUp(kit: Kit, { next }: Level, key: string, at: number, count: number): readonly Child[] {
-  if (at === count - 1) return []
+  if (at === count - 1 || next.trim() === "") return []
   return [
     columnFrame(
       `Rise: ${key}`,
@@ -125,7 +128,7 @@ function moveUp(kit: Kit, { next }: Level, key: string, at: number, count: numbe
       [
         kit.part("label", {
           name: `Next: ${key}`,
-          text: `**To move up:** ${next.trim() === "" ? toBeDefined : next.trim()}`,
+          text: `**To move up:** ${next.trim()}`,
           size: "caption",
           emphasis: "muted",
         }),

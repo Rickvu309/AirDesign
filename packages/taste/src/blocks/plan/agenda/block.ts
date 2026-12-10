@@ -16,7 +16,6 @@ import { plainAccent } from "../../../families/labels/index.js"
 const slots = ["time", "lead", "purpose"] as const
 type Topic = Item<"topic", (typeof slots)[number]>
 
-const unconfirmed = "To be confirmed"
 const betweenSlots = ", "
 const grouping = "Group the topics into three to five sections and list the sub-topics on each section divider."
 const topicLine = filled("")
@@ -26,7 +25,12 @@ const given = (item: Topic, slot: (typeof slots)[number]) => (item[slot] ?? "").
 const isMeeting = (topics: readonly Topic[]) => topics.some((item) => slots.some((slot) => given(item, slot) !== ""))
 
 const detailOf = (item: Topic, meeting: boolean) =>
-  meeting ? slots.map((slot) => given(item, slot) || unconfirmed).join(betweenSlots) : ""
+  meeting
+    ? slots
+        .map((slot) => given(item, slot))
+        .filter((said) => said !== "")
+        .join(betweenSlots)
+    : ""
 
 function agendaItem(
   kit: Kit,
@@ -65,7 +69,7 @@ export const agenda = defineBlock({
   evidence: ["Meeting topics, timing or questions"],
   purpose: "Say what the meeting or the deck covers.",
   guidance:
-    "Name each item as the section or discussion it introduces, in the order it comes, two to seven items. For a meeting, give each item its time, who leads it and what it is for, such as Decision or Information; for a deck, leave those empty. Set focus to the topic the next section covers and repeat the agenda before each section.",
+    "Name each item as the section or discussion it introduces, in the order it comes, two to seven items. For a meeting, give each item its time, who leads it and what it is for, such as Decision or Information, and leave one empty while it is not known; for a deck, leave those empty. Set focus to the topic the next section covers and repeat the agenda before each section.",
   layout: "sequence",
   minimum: { w: "{sizing.agenda.minimum.w}" },
   props: {

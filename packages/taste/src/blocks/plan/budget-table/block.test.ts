@@ -46,12 +46,12 @@ describe("the budget table", () => {
     expect(rows.at(-1)).toEqual({ name: "Note", texts: ["Figures marked e are estimates."] })
   })
 
-  it("prints Not yet costed for an unknown figure and for every total that needs it", () => {
+  it("leaves an unknown figure and every total that needs it empty", () => {
     const { rows } = drawn({ rows: [header, ["Store fit-out", "1,200", ""], ["Delivery vans", "600", "200"]] })
     expect(rows.map(({ texts }) => texts).slice(1)).toEqual([
-      ["Store fit-out", "1,200", "Not yet costed", "Not yet costed"],
+      ["Store fit-out", "1,200", "", ""],
       ["Delivery vans", "600", "200", "800"],
-      ["Total", "1,800", "Not yet costed", "Not yet costed"],
+      ["Total", "1,800", "", ""],
     ])
   })
 

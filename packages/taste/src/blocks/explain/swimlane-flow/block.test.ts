@@ -62,7 +62,11 @@ describe("swimlane-flow", () => {
   it.each([
     ["one lane", { lanes: ["Patient"] }, /process flow/],
     ["a lane named twice", { lanes: ["Patient", "Patient"] }, /named "Patient"/],
-    ["a step in no lane", { steps: [...claim.steps, { lane: "Billing", step: "Sends a bill" }] }, /Owner to be agreed/],
+    [
+      "a step in no lane",
+      { steps: [...claim.steps, { lane: "Billing", step: "Sends a bill" }] },
+      /add the lane of the owner who does it/,
+    ],
     ["every step with one owner", { steps: claim.steps.filter(({ lane }) => lane === "Patient") }, /same owner/],
     [
       "seven steps along a lane",

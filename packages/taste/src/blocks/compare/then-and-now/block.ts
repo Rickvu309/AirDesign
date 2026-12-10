@@ -5,7 +5,6 @@ import { type CardRow, cardColumns } from "../../../families/tables/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 3, aspects: 5 })
-const none = "None"
 const quoted = (said: string) => JSON.stringify(said)
 
 type Generation = Item<"name" | "date" | "change">
@@ -25,7 +24,7 @@ export const thenAndNow = defineBlock({
   evidence: ["Photos or accounts of one subject at two times"],
   purpose: "Show how one subject evolved to today.",
   guidance:
-    "Two or three generations of the same subject, the earliest first and today's last, each with its name and its date or period. Give each aspect a row with one text per generation, in the generations' order, so every point has its counterpart; an empty text reads None. Give each later generation its change, what changed since the one before, in one line; the block writes it under that generation, with an arrow between neighbours. A planned future state goes to before and after; dated eras beyond three go to the timeline.",
+    "Two or three generations of the same subject, the earliest first and today's last, each with its name and its date or period. Give each aspect a row with one text per generation, in the generations' order, so every point has its counterpart; write None where a generation had none, and leave a text empty only while it is not known. Give each later generation its change, what changed since the one before, in one line; the block writes it under that generation, with an arrow between neighbours. A planned future state goes to before and after; dated eras beyond three go to the timeline.",
   layout: "grid",
   minimum: { w: "{sizing.thenAndNow.minimum.w}" },
   props: {
@@ -80,7 +79,7 @@ export const thenAndNow = defineBlock({
       ...aspects.map((aspect, row) => ({
         name: `Aspect: ${aspectKeys[row]!}`,
         close: row > 0,
-        cells: aspect.map((words) => [kit.part("cell", { name: "Words", text: words.trim() === "" ? none : words })]),
+        cells: aspect.map((words) => (words.trim() === "" ? [] : [kit.part("cell", { name: "Words", text: words })])),
       })),
       ...(generations.every(({ change }) => change.trim() === "")
         ? []

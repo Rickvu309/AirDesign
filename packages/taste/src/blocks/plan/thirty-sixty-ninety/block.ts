@@ -17,7 +17,6 @@ type Window = Item<"focus" | "actions" | "result", "marker">
 const windowRules = counts({ windows: 3, fewest: 2, most: 5 })
 const actionOrder = itemOrder()
 const spans = ["Days 1–30", "Days 31–60", "Days 61–90"] as const
-const noResult = "Result to be agreed"
 
 const linesOf = (said: string) =>
   said
@@ -69,25 +68,27 @@ function windowFrame(
             }),
           ),
         ),
-        kit.part(
-          "rule",
-          { name: "Result", emphasis: "muted" },
-          {
-            sizing: { w: "fill", h: "hug" },
-            layout: {
-              mode: "column",
-              gap: "{space.050}",
-              padding: { ...noPadding, t: "{space.200}" },
-              align: "top-left",
-            },
-            children: [
-              kit.part("label", { name: "Result name", text: "Result", size: "small", emphasis: "muted" }),
-              result === ""
-                ? kit.part("note", { name: `Result words: ${focus}`, text: noResult, emphasis: "muted" })
-                : kit.part("note", { name: `Result words: ${focus}`, text: result, emphasis: "emphasised" }),
-            ],
-          },
-        ),
+        ...(result === ""
+          ? []
+          : [
+              kit.part(
+                "rule",
+                { name: "Result", emphasis: "muted" },
+                {
+                  sizing: { w: "fill", h: "hug" },
+                  layout: {
+                    mode: "column",
+                    gap: "{space.050}",
+                    padding: { ...noPadding, t: "{space.200}" },
+                    align: "top-left",
+                  },
+                  children: [
+                    kit.part("label", { name: "Result name", text: "Result", size: "small", emphasis: "muted" }),
+                    kit.part("note", { name: `Result words: ${focus}`, text: result, emphasis: "emphasised" }),
+                  ],
+                },
+              ),
+            ]),
       ],
     },
   )
@@ -98,7 +99,7 @@ export const thirtySixtyNinety = defineBlock({
   evidence: ["Near-term actions or relative horizons"],
   purpose: "Promise what the first 90 days deliver.",
   guidance:
-    "Exactly three windows, days 1–30, 31–60 and 61–90, in that order; the block prints the days. Give each window one focus, a verb that differs from the others (Learn, Decide, Deliver), two to five actions, one a line and each starting with a verb, and the result that closes it: a decision, a deliverable or a milestone. An empty result reads Result to be agreed. For stages of their own lengths use phases, and for horizons without dates use now next later.",
+    "Exactly three windows, days 1–30, 31–60 and 61–90, in that order; the block prints the days. Give each window one focus, a verb that differs from the others (Learn, Decide, Deliver), two to five actions, one a line and each starting with a verb, and the result that closes it: a decision, a deliverable or a milestone. Leave a result empty while it is not known: the window then ends with its actions. For stages of their own lengths use phases, and for horizons without dates use now next later.",
   layout: "grid",
   minimum: { w: "{sizing.thirtySixtyNinety.minimum.w}" },
   props: {

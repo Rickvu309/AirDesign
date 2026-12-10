@@ -191,7 +191,7 @@ export const benchmarkTable = defineBlock({
               kit.part("value-label", {
                 name: "Value",
                 table: "body",
-                text: value === undefined ? "n/a" : (row[measure + 1] ?? "").trim(),
+                text: (row[measure + 1] ?? "").trim(),
                 align: "right",
                 emphasis: lit ? "default" : "muted",
               }),

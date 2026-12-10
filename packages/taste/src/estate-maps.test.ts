@@ -89,13 +89,14 @@ describe("system-landscape", () => {
       ).toBe(true)
   })
 
-  it("shows a blank owner as to be agreed", () => {
+  it("shows no owner line for a blank owner", () => {
     const elements = (landscape.elements as readonly Record<string, string>[]).map((part, index) =>
       index === 1 ? { ...part, owner: "" } : part,
     )
     const { words, problems } = drawn("system-landscape", { elements }, wide, deck.theme)
     expect(problems).toEqual([])
-    expect(words.filter((text) => text.includes("Owner to be agreed")).length).toBe(1)
+    expect(words.filter((text) => text.includes("Owner: ")).length).toBe(5)
+    expect(words.some((text) => /to be agreed/u.test(text))).toBe(false)
   })
 
   it("moves an estate past the slide limits to the poster under size auto", () => {

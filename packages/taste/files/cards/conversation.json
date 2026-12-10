@@ -95,7 +95,7 @@
     },
     {
       "case": "Missing value or asset",
-      "expected": "Use Speaker unknown or a redaction marker where appropriate. Never invent bridge dialogue."
+      "expected": "Refuse a turn with no speaker, or use the redaction marker the source gives. Never invent bridge dialogue."
     },
     {
       "case": "Outside the supported range",

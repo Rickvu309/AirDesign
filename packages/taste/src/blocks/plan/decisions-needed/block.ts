@@ -9,8 +9,6 @@ type Decision = Item<"decision" | "options" | "decides" | "date">
 const decisionRules = counts({ most: 7, fewestOptions: 2, mostOptions: 4 })
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const gutter = "{space.200}"
-const noDecider = "Decision maker to be confirmed"
-const noDate = "Date to be agreed"
 const recommended = "Recommended"
 const picked = /^\+\s*(.*)$/u
 
@@ -63,14 +61,14 @@ const cellPadding = (head: Head, kind: "head" | "body") =>
     l: head === statementHead ? 0 : gutter,
   }) as const
 
-function optionsFrame(decision: Decision, at: number, kit: Kit): LayoutFrame {
+function optionsFrame(shown: readonly Head[], decision: Decision, at: number, kit: Kit): LayoutFrame {
   const options = optionsOf(decision, at)
   const keys = keysOf(options.map(({ text }) => text))
   const marked = options.some(({ pick }) => pick)
   return gridFrame(
     optionsHead,
     {
-      cell: { row: 0, col: heads.indexOf(optionsHead) },
+      cell: { row: 0, col: shown.indexOf(optionsHead) },
       sizing: { w: "fill", h: "hug" },
       columns: marked ? ["hug", { fr: 1 }] : [{ fr: 1 }],
       rows: options.map(() => "hug" as const),
@@ -96,14 +94,14 @@ function optionsFrame(decision: Decision, at: number, kit: Kit): LayoutFrame {
   )
 }
 
-const deciderOf = (decision: Decision) => (decision.decides.trim() === "" ? noDecider : decision.decides.trim())
-const dateOf = (decision: Decision) => (decision.date.trim() === "" ? noDate : decision.date.trim())
+const said = (kit: Kit, words: string) =>
+  words.trim() === "" ? [] : [kit.part("cell", { name: "Words", text: words.trim() })]
 
-function holder(head: Head, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
+function holder(shown: readonly Head[], head: Head, kind: "head" | "body", children: readonly Child[]): LayoutFrame {
   return columnFrame(
     head,
     {
-      cell: { row: 0, col: heads.indexOf(head) },
+      cell: { row: 0, col: shown.indexOf(head) },
       sizing: { w: "fill", h: "fill" },
       gap: "{space.100}",
       padding: cellPadding(head, kind),
@@ -114,33 +112,40 @@ function holder(head: Head, kind: "head" | "body", children: readonly Child[]): 
 }
 
 function decisionsTable(decisions: readonly Decision[], kit: Kit): LayoutFrame {
-  const optionsShare =
-    1 -
-    kit.number("{layout.region.decisionsNeeded.decisionShare}") -
-    2 * kit.number("{layout.region.decisionsNeeded.metaShare}")
+  const filled = (field: "decides" | "date") => decisions.some((decision) => decision[field].trim() !== "")
+  const shown = heads.filter(
+    (head) => (head !== deciderHead || filled("decides")) && (head !== dateHead || filled("date")),
+  )
+  const decisionShare = kit.number("{layout.region.decisionsNeeded.decisionShare}")
+  const metaShare = kit.number("{layout.region.decisionsNeeded.metaShare}")
+  const shares: Readonly<Record<Head, number>> = {
+    [statementHead]: decisionShare,
+    [optionsHead]: 1 - decisionShare - (shown.length - 2) * metaShare,
+    [deciderHead]: metaShare,
+    [dateHead]: metaShare,
+  }
   const grid = gridOf(
-    [
-      { fr: "{layout.region.decisionsNeeded.decisionShare}" },
-      { fr: optionsShare },
-      { fr: "{layout.region.decisionsNeeded.metaShare}" },
-      { fr: "{layout.region.decisionsNeeded.metaShare}" },
-    ],
+    shown.map((head) => ({ fr: shares[head] })),
     0,
     underRule,
   )
+  const cell = (head: Head, words: string) =>
+    shown.includes(head) ? [holder(shown, head, "body", said(kit, words))] : []
   return {
     type: "frame",
     name: "Decisions",
     props: { box: bodyBox, sizing: { w: "fixed", h: "hug" }, layout: stacked },
     children: ruledRows(kit, {
-      header: heads.map((head) => holder(head, "head", [kit.part("cell", { name: "Name", text: head, role: "head" })])),
+      header: shown.map((head) =>
+        holder(shown, head, "head", [kit.part("cell", { name: "Name", text: head, role: "head" })]),
+      ),
       body: decisions.map((decision, index) => [
-        holder(statementHead, "body", [
+        holder(shown, statementHead, "body", [
           kit.part("label", { name: "Words", text: decision.decision, table: "body", weight: "bold" }),
         ]),
-        optionsFrame(decision, index + 1, kit),
-        holder(deciderHead, "body", [kit.part("cell", { name: "Words", text: deciderOf(decision) })]),
-        holder(dateHead, "body", [kit.part("cell", { name: "Words", text: dateOf(decision) })]),
+        optionsFrame(shown, decision, index + 1, kit),
+        ...cell(deciderHead, decision.decides),
+        ...cell(dateHead, decision.date),
       ]),
       rowNames: keysOf(decisions.map(({ decision }) => decision)).map((key) => `Decision: ${key}`),
       total: false,
@@ -154,7 +159,7 @@ export const decisionsNeeded = defineBlock({
   evidence: ["A proposed decision and its reasons"],
   purpose: "Ask a group to decide.",
   guidance:
-    "State each decision so the group can answer it, and hold only items that need a decision. Write the options one to a line, two to four of them, and start the one you recommend with + ; leave every option unmarked while the choice is open. Name who decides, a person or body with the authority, and the meeting or date it is needed by. Seven decisions is the most.",
+    "State each decision so the group can answer it, and hold only items that need a decision. Write the options one to a line, two to four of them, and start the one you recommend with + ; leave every option unmarked while the choice is open. Name who decides, a person or body with the authority, and the meeting or date it is needed by. Leave who decides or the date empty while it is not known: the cell stays empty, and a column no decision fills is left out. Seven decisions is the most.",
   layout: "sequence",
   minimum: { w: "{sizing.decisionsNeeded.minimum.w}" },
   props: {
@@ -189,6 +194,12 @@ export const decisionsNeeded = defineBlock({
       throw new BlockPropertyError(
         "decisions",
         `decisions-needed: ask for at most ${String(decisionRules.most)} decisions. ${advice}`,
+      )
+    const unstated = decisions.findIndex(({ decision }) => decision.trim() === "")
+    if (unstated >= 0)
+      throw new BlockPropertyError(
+        "decisions",
+        `decisions-needed: state decision ${String(unstated + 1)} as the question the group answers.`,
       )
     return decisionsTable(decisions, kit)
   },

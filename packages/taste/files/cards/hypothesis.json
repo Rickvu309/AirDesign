@@ -87,7 +87,7 @@
     },
     {
       "case": "A hypothesis with no test yet",
-      "expected": "Show “Test to be defined” in the test column, in words; the status stays Not yet tested."
+      "expected": "Leave the test cell empty; the status stays Not yet tested."
     },
     {
       "case": "A long hypothesis",

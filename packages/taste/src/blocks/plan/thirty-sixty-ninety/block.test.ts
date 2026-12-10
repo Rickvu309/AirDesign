@@ -44,7 +44,7 @@ describe("the 30-60-90 plan", () => {
     const windows = drawn({ windows: [window("Learn"), window("Decide", ""), window("Deliver")] })
     expect(windows.map((lines) => lines.map(({ chars }) => chars.replaceAll("\u00a0", " ")))).toEqual([
       ["Days 1–30: Learn", "Meet the team", "Review the costs", "Result", "Plan approved"],
-      ["Days 31–60: Decide", "Meet the team", "Review the costs", "Result", "Result to be agreed"],
+      ["Days 31–60: Decide", "Meet the team", "Review the costs"],
       ["Days 61–90: Deliver", "Meet the team", "Review the costs", "Result", "Plan approved"],
     ])
   })

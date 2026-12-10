@@ -96,7 +96,7 @@
     },
     {
       "case": "Missing value or asset",
-      "expected": "Show Not assessed for an unknown rating and Unknown for missing evidence. Keep zero as a separate score."
+      "expected": "Draw no score for an unknown rating and no evidence row a finalist lacks. Keep zero as a separate score."
     },
     {
       "case": "Outside the supported range",

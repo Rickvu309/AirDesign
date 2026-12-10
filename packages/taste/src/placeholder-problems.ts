@@ -131,6 +131,20 @@ function yourIn(chars: string): Found | undefined {
   return undefined
 }
 
+const standIn =
+  /^(?:\p{L}+ ){0,3}(?:to be (?:agreed|confirmed|decided|defined|determined|set)|not yet (?:known|assessed|researched|costed|defined|decided|set))\.?$|^(?:unassigned|(?:speaker|owner) unknown)\.?$/iu
+const longestStandIn = 80
+
+function standInLine(chars: string): Found | undefined {
+  let at = 0
+  for (const line of chars.split("\n")) {
+    const said = line.trim().replace(/\s+/gu, " ")
+    if (said.length <= longestStandIn && standIn.test(said)) return { at: at + line.indexOf(line.trim()), words: said }
+    at += line.length + 1
+  }
+  return undefined
+}
+
 const first = (pattern: RegExp) => (chars: string) => {
   const found = pattern.exec(chars)
   return found === null ? undefined : { at: found.index, words: found[0] }
@@ -154,6 +168,7 @@ const placeholders: readonly ((chars: string) => Found | undefined)[] = [
       "imu",
     ),
   ),
+  standInLine,
   first(new RegExp(String.raw`${firstOfRun}\s*(?:sources?|notes?)\s*:\s*(?:\.{2,}|…|TBD|TBC|X+)${lineEnd}`, "imu")),
   first(
     new RegExp(

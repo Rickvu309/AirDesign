@@ -114,7 +114,7 @@
     },
     {
       "case": "A missing after value",
-      "expected": "Write what is not yet known in the after panel, as \"Target not set\" or \"To be agreed\", and keep the row. Never leave the after cell blank; a blank reads as nothing changing."
+      "expected": "Keep the row and leave the unknown panel empty, with the arrow still joining the two panels. Never print a stand-in such as \"to be agreed\"; write \"Target not set\" only where the material says so."
     },
     {
       "case": "Pictures as the two states",

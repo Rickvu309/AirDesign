@@ -17,7 +17,6 @@ import { gridOf, none, ruledHeading, ruledRows } from "../../../families/tables/
 
 const rules = counts({ periods: 6, categories: 8, compactAfter: 5 })
 const advice = "Split the plan along dates, or roll up categories with the same unit."
-const missing = "TBD"
 const over = "↑"
 const sum = (values: readonly (number | null)[]): number | null =>
   values.some((value) => value === null) ? null : values.reduce<number>((total, value) => total + (value ?? 0), 0)
@@ -90,12 +89,10 @@ export const resourcePlan = defineBlock({
       return total !== null && available != null && Number(decimal(total)) > Number(decimal(available))
     })
     const notes = [
-      ...(totals.includes(null) || capacity.includes(null)
-        ? [`${missing} = not yet known. Totals with an unknown allocation are not given.`]
-        : []),
+      ...(totals.includes(null) || capacity.includes(null) ? ["A total over an empty allocation is left empty."] : []),
       ...(peaks.some(Boolean) ? [`${over} = over capacity.`] : []),
     ]
-    const print = (value: number | null) => (value === null ? missing : decimal(value))
+    const print = (value: number | null) => (value === null ? "" : decimal(value))
     const rowsKeys = keysOf(rows.map(([name]) => name))
     const dates = keysOf(periods)
     const role = rows.length > rules.compactAfter ? "compact" : "body"

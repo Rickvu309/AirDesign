@@ -5,7 +5,6 @@ import { ratedRows } from "../../../families/tables/index.js"
 const rules = counts({ most: 7, words: 20 })
 const statuses = ["Not yet tested", "Testing", "Supported", "Rejected"] as const
 const marks = { "Not yet tested": "neutral", Testing: "caution", Supported: "positive", Rejected: "negative" } as const
-const undefinedTest = "Test to be defined"
 
 type Hypothesis = Item<"hypothesis" | "test" | "status">
 
@@ -44,7 +43,7 @@ export const hypothesis = defineBlock({
   evidence: ["Success measures or hypotheses under test"],
   purpose: "Show what is being tested and where each test stands.",
   guidance:
-    'Give one to seven hypotheses, each one claim that could turn out false and would change what is done. Beside it say what would prove or disprove it, with the result that counts as proof; once tested, say what was found instead. Status is Not yet tested, Testing, Supported or Rejected; leave test "" and it reads Test to be defined.',
+    'Give one to seven hypotheses, each one claim that could turn out false and would change what is done. Beside it say what would prove or disprove it, with the result that counts as proof; once tested, say what was found instead. Status is Not yet tested, Testing, Supported or Rejected; leave test "" while it is not known and its cell stays empty.',
   layout: "grid",
   minimum: { w: "{sizing.hypothesis.minimum.w}" },
   props: {
@@ -83,7 +82,7 @@ export const hypothesis = defineBlock({
       ],
       rows: checked(hypotheses).map(({ hypothesis: claim, test, status }, at) => {
         const rating = statusOf(status, at)
-        return { claim, detail: test.trim() === "" ? undefinedTest : test, rating, mark: marks[rating] }
+        return { claim, detail: test, rating, mark: marks[rating] }
       }),
       role: "Hypothesis",
       notes: [{ name: "Basis", text: basis }],

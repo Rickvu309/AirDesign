@@ -47,7 +47,8 @@ describe("framework", () => {
     const boxes = pillars.elements.map(({ name }) => frame.box(`Element: ${name}`))
     expect(boxes.map(({ x }) => x)).toEqual(boxes.map(({ x }) => x).toSorted((one, two) => one - two))
     expect(new Set(boxes.map(({ w }) => w)).size).toBe(1)
-    expect(frame.words("Findings: Digital economy")).toBe("Not yet assessed")
+    expect(frame.words("Findings: Digital economy")).toBeUndefined()
+    expect(frame.box("Element: Digital economy").w).toBe(boxes[0]!.w)
     expect(frame.problems()).toEqual([])
   })
 
