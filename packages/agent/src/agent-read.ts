@@ -190,7 +190,7 @@ function keptWords(node: Node): string | undefined {
   return fields.length === 0 ? undefined : [...new Set(fields)].join(",")
 }
 
-const propsShown = 1500
+const propsShown = 800
 
 function blockWords(node: Node): readonly string[] {
   const origin = propOf(node, "origin")
