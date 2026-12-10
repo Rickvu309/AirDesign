@@ -52,7 +52,7 @@ type ShareHttp<Visit> = JsonHttp<Visit> & {
 
 type Route<Visit> = {
   readonly method: "GET" | "POST"
-  readonly caller: "own-page" | "anyone"
+  readonly caller: "own-page"
   readonly path: string
   readonly serve: (visit: Visit) => Promise<void>
 }

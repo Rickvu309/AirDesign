@@ -1,5 +1,13 @@
-# Every API route declares who may call it, and a route that says our own page refuses a post from any other page
+# Every API route declares who may call it, and the declaration is what the server enforces
 
-`Route` in `apps/api/src/server.ts` requires `caller`: `"own-page"` (a browser on the app's own origin, signed in or signing in), `"oauth-client"` (an agent with a bearer token) or `"anyone"` (public reads, signed addresses, a sign-in mail to a typed address, client registration). A route without it does not compile, and every route factory's own type names the callers it may hold. The server serves only the `routes` table, so no route escapes the declaration.
+`Route` in `apps/api/src/server.ts` requires `caller`, one of `RouteCaller` in `apps/api/src/own-page.ts`:
 
-`apps/api/src/same-site-forgery.test.ts` walks the table: every route that declares `"own-page"` and changes something answers a post from a same-site page with 403 `origin`, through `ownPage` in `apps/api/src/own-page.ts`, and the agent route, which declares OAuth clients, refuses an origin it does not serve. Declaring `"own-page"` on a reader that does not call `ownPage` fails the walk, so a declaration cannot claim more than the reader holds.
+- `"own-page"`: a browser on the app's own origin, signed in or signing in. A route that changes something calls `ownPage`.
+- `"agent"`: the MCP route, called by an agent's bearer token or by Aira on our own page with the session cookie. It refuses origins it does not serve itself.
+- `"oauth-client"`: an agent's OAuth client registering and trading codes for tokens.
+- `"link-or-token"`: whoever holds a share link, a signed file or upload address, or the operator token.
+- `"anyone"`: public reads, the sign-in mail to a typed address and the sign-in link from it.
+
+A route without `caller` does not compile, and every route factory's own type names the callers it may hold. The server serves only the `routes` table, so no route escapes its declaration.
+
+`handle` hides the session cookie from every route that declares neither `"own-page"` nor `"agent"` (`keepSessionFor`), so only those two can act for a signed-in person. `apps/api/src/same-site-forgery.test.ts` walks the table: every `"own-page"` route that changes something answers a same-site post with 403 `origin`, the `"agent"` route refuses it too, and no other route ever answers 401 `session`. Declaring `"own-page"` on a reader without `ownPage`, or a caller without a session on a reader that needs one, fails the walk. The routes page (`pnpm regen --only site-docs`) prints each declaration and refuses one that its probe of the route contradicts.
