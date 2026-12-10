@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "write", "protect"],
-      "digest": "ae4126957f08",
-      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
+      "digest": "e4295bb71573",
+      "blob": "cbff2f9c2785d7bb494de29ca8d3a2e2fb2b5c1e"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
-      "digest": "bb100f48cbc2",
-      "blob": "b7a4db58da9bfd2b8ed622cd637f4f6ceffad64f"
+      "digest": "c118be749163",
+      "blob": "f58b94e03274b5f753741fd7ce60f531aa56d18a"
     },
     {
       "file": "packages/doom/src/history/run-guard.ts",
