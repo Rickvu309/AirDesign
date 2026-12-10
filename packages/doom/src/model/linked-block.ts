@@ -72,6 +72,54 @@ function followsLook(fold: Doom, write: Write, bound: unknown): boolean {
   return sameValue(looked, write.value)
 }
 
+const minimums: ReadonlySet<string> = new Set(["sizing.minW", "sizing.minH"])
+const withoutMinimums = (bound: unknown) =>
+  Object.fromEntries(
+    Object.entries((bound ?? {}) as Readonly<Record<string, string>>).filter(([field]) => !minimums.has(field)),
+  )
+
+const holdsMinimum = (sizing: unknown): sizing is Props["sizing"] =>
+  typeof sizing === "object" && sizing !== null && ("minW" in sizing || "minH" in sizing)
+
+const withoutMinimum = ({ minW: _w, minH: _h, ...free }: Props["sizing"]) => free
+
+export function freedSizing(fold: Doom, writes: readonly Write[]): readonly Write[] {
+  const last = (node: NodeId, prop: WriteKey) => writes.findLast((write) => write.node === node && write.prop === prop)
+  const unlinked = new Set(
+    writes.flatMap((write) =>
+      write.prop === "origin" && last(write.node, "origin")?.value === null ? [write.node] : [],
+    ),
+  )
+  const freed = [...unlinked].flatMap((node): Write[] => {
+    const [sizing, tied] = [propOf(fold.nodes.get(node), "sizing"), propOf(fold.nodes.get(node), "bound") ?? {}]
+    const kept = withoutMinimums(tied)
+    return [
+      ...(last(node, "sizing") === undefined && holdsMinimum(sizing)
+        ? [{ node, prop: "sizing", value: withoutMinimum(sizing) } satisfies Write]
+        : []),
+      ...(last(node, "bound") === undefined && Object.keys(kept).length !== Object.keys(tied).length
+        ? [{ node, prop: "bound", value: kept } satisfies Write]
+        : []),
+    ]
+  })
+  const freeing = (write: Write) =>
+    unlinked.has(write.node) &&
+    ((write.prop === "sizing" && holdsMinimum(write.value)) ||
+      (write.prop === "bound" &&
+        Object.keys(withoutMinimums(write.value)).length !== Object.keys(write.value ?? {}).length))
+  if (freed.length === 0 && !writes.some(freeing)) return writes
+  const kept = writes.map((write) =>
+    !freeing(write)
+      ? write
+      : {
+          ...write,
+          value:
+            write.prop === "sizing" ? withoutMinimum(write.value as Props["sizing"]) : withoutMinimums(write.value),
+        },
+  )
+  return [...freed, ...kept]
+}
+
 export function completedEdit<E extends { readonly writes: readonly Write[]; readonly readBase?: unknown }>(
   fold: Doom,
   edit: E,

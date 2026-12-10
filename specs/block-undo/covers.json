@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/inserted-roots.ts",
       "names": ["linkedInserts", "changedBlockLayers", "insertedBlock", "keepInsertedRoots"],
-      "digest": "a9b93cc0976f",
-      "blob": "201bce04d60a846f022f48119e899ab38dd5d3ba"
+      "digest": "1a4e004f658f",
+      "blob": "2f6ef4dc05f47096d94096a9a8f120cfbf80fd60"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
@@ -23,7 +23,7 @@
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["detachingWrites"],
       "digest": "56ae978ac79e",
-      "blob": "b89274162a10f55036f1ca3e1d558489f1ccac30"
+      "blob": "694c6f8cebda552042f4224603369db155d93e84"
     },
     {
       "file": "apps/api/src/doom/doom-run-record.ts",

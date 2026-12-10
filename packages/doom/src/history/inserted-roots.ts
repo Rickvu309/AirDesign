@@ -15,6 +15,9 @@ export function linkedInserts(writes: readonly Write[]): ReadonlySet<NodeId> {
   return roots
 }
 
+const freedOnUnlink: ReadonlySet<string> = new Set(["sizing", "bound"])
+const unlinkedAt = (now: Doom, id: NodeId) => now.revs.get(id)?.get("origin")
+
 export function changedBlockLayers(now: Doom, roots: ReadonlySet<NodeId>, since: Rev, owned: ReadonlySet<Rev>) {
   const members = new Set<NodeId>()
   const kept = new Set<NodeId>()
@@ -27,7 +30,7 @@ export function changedBlockLayers(now: Doom, roots: ReadonlySet<NodeId>, since:
       if (peerWrites.length === 0) continue
       const onlyDetached =
         roots.has(id) &&
-        peerWrites.every(([key]) => key === "origin") &&
+        peerWrites.every(([key, at]) => key === "origin" || (freedOnUnlink.has(key) && at === unlinkedAt(now, id))) &&
         propOf(now.nodes.get(id), "origin") === undefined
       if (!onlyDetached) for (const child of descendantsOf(now, id)) kept.add(child.id)
       for (let at: NodeId | undefined = id; at !== undefined; at = parentOf(now.nodes.get(at))?.id) {

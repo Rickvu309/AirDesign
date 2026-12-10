@@ -149,7 +149,7 @@ export {
 export { bytesOf, firstPiece, limits } from "./limits.js"
 export { holdsLineEnd } from "./line-end-holder.js"
 export { readLinkAddress, withScheme } from "./link.js"
-export { completedEdit, detachingWrites, handWrites, keptByHand } from "./linked-block.js"
+export { completedEdit, detachingWrites, freedSizing, handWrites, keptByHand } from "./linked-block.js"
 export { listNumbers } from "./list-numbers.js"
 export { liveRuns, runsOf } from "./live-runs.js"
 export { textFromMarkdown, textToMarkdown } from "./markdown.js"
