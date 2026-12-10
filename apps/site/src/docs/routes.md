@@ -1,6 +1,6 @@
 ---
 title: "AirDesign API routes"
-description: "Every HTTP route the AirDesign server answers, and which need a signed-in session."
+description: "Every HTTP route the AirDesign server answers, and which need sign-in."
 order: 5
 ---
 
@@ -8,9 +8,9 @@ order: 5
 
 The AirDesign server answers these 77 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
 
-A route that needs a session refuses a caller with no sign-in cookie with 401 and `"refusal": "session"`.
+Each route was called once with no sign-in. Yes: it answered 401, and the editor signs in with a session cookie, an agent with its MCP sign-in. Link or token: it answered 403 or 404, because it needs the share link, file address, upload link or operator token it was handed.
 
-| Method | Path | Needs a session |
+| Method | Path | Needs sign-in |
 | --- | --- | --- |
 | GET | `/fonts/family` | no |
 | GET | `/fonts/file` | no |
@@ -19,10 +19,10 @@ A route that needs a session refuses a caller with no sign-in cookie with 401 an
 | GET | `/.well-known/oauth-authorization-server` | no |
 | GET | `/health` | no |
 | GET | `/version` | no |
-| POST | `/smoke/session` | no |
-| any | `/mcp` | no |
+| POST | `/smoke/session` | link or token |
+| any | `/mcp` | yes |
 | any | `/mcp/server-card` | no |
-| POST | `/decks/images/upload` | no |
+| POST | `/decks/images/upload` | link or token |
 | POST | `/aira/turn` | yes |
 | POST | `/aira/stop` | yes |
 | POST | `/aira/usage` | yes |
@@ -40,7 +40,7 @@ A route that needs a session refuses a caller with no sign-in cookie with 401 an
 | POST | `/sign-in/code` | no |
 | GET | `/sign-in/link` | no |
 | POST | `/decks/export` | yes |
-| any | `/files` | no |
+| any | `/files` | link or token |
 | POST | `/crash` | yes |
 | GET | `/intercom/token` | yes |
 | POST | `/decks/list` | yes |
@@ -77,10 +77,10 @@ A route that needs a session refuses a caller with no sign-in cookie with 401 an
 | GET | `/templates/media` | yes |
 | POST | `/templates/published` | yes |
 | POST | `/decks/share/present` | yes |
-| GET | `/decks/present/fold` | no |
-| GET | `/decks/present/media` | no |
-| GET | `/decks/guest/fold` | no |
-| GET | `/decks/guest/media` | no |
+| GET | `/decks/present/fold` | link or token |
+| GET | `/decks/present/media` | link or token |
+| GET | `/decks/guest/fold` | link or token |
+| GET | `/decks/guest/media` | link or token |
 | POST | `/account/profile` | yes |
 | POST | `/account/name` | yes |
 | POST | `/account/format` | yes |

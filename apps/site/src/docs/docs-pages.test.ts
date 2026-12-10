@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { expect, it } from "vitest"
-import { renderLlmsTxt } from "../install/install-guide"
+import { installStepsOf, renderLlmsTxt } from "../install/install-guide"
 import { docsPageOf, docsPages, readableMarkdown } from "./docs-pages"
 
 const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8")
@@ -18,6 +18,19 @@ it("runs it yourself with the README's own command", () => {
   const command = shellBlock(readme.slice(readme.indexOf("## Run it yourself")))
   expect(command).toContain("docker compose up")
   expect(shellBlock(docsPageOf("/docs/developer")?.markdown ?? "")).toBe(command)
+})
+
+it("signs in a second account the way the README says", () => {
+  const signIn = /^Open http:\/\/localhost:3000 .+$/m
+  expect(signIn.exec(docsPageOf("/docs/developer")?.markdown ?? "")?.[0]).toContain(
+    signIn.exec(readme)?.[0] ?? "the README's sign-in line",
+  )
+})
+
+it("names every agent the connect page has lines for", () => {
+  const named = installStepsOf("https://studio.airdesign.app").steps.filter((step) => step.lines.length > 0)
+  const agent = docsPageOf("/docs/agent")?.markdown ?? ""
+  for (const step of named) expect(agent).toContain(step.name)
 })
 
 it("lists every docs page in llms.txt, linked to its markdown", () => {

@@ -6,7 +6,7 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 45 settings. With `docker compose`, put any of them in a file named `.env` beside `compose.yaml`.
+AirDesign reads these 45 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
 
 ## Database
 
@@ -327,4 +327,4 @@ Logs how served fonts measure against the bundled layout, in development only.
 
 ## Source
 
-Generated from `apps/api/src/platform/settings-table.ts` by `pnpm regen --only site-docs`.
+Generated from `apps/api/src/platform/settings-table.ts` and `compose.yaml` by `pnpm regen --only site-docs`.

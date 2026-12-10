@@ -12,7 +12,7 @@ cd AirDesign
 docker compose up
 ```
 
-Open http://localhost:3000 and sign in with any email address. It needs Docker with Compose 2.24 or later.
+Open http://localhost:3000 and sign in with any email address. The first account signs in on the page; later sign-ins print their link and code in `docker compose logs app`. It needs Docker with Compose 2.24 or later.
 
 - [Self-host settings](/docs/settings/): what each setting does. Put them in a file named `.env` beside `compose.yaml`. For Aira, set `AIRA_ANTHROPIC_KEY`: compose already turns off the weekly cap and the country check.
 - [MCP tools](/docs/tools/): connect an agent to `http://localhost:3000/mcp` the way the [connect page](/mcp/) shows.
