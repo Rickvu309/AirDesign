@@ -40,23 +40,26 @@ const localFaces: Readonly<Record<string, readonly FontFile[]>> = {
   ],
 }
 
+class LibraryOff extends Error {}
+
 export class FontSource {
   private readonly pending = new Map<string, Promise<readonly FontFile[]>>()
   private readonly store: FontStore | undefined
-  private readonly network: typeof fetch
+  private readonly network: typeof fetch | null
   private readonly budget: number
   private readonly held = new Map<string, { readonly bytes: Promise<Buffer>; size: number }>()
   private heldBytes = 0
   private loading = 0
   private readonly queued: (() => void)[] = []
 
-  constructor(store: FontStore | undefined, network: typeof fetch = fetch, budget = bytesHeld) {
+  constructor(store: FontStore | undefined, network: typeof fetch | null = fetch, budget = bytesHeld) {
     this.store = store
     this.network = network
     this.budget = budget
   }
 
   private async request(url: string, init?: RequestInit): Promise<Response> {
+    if (this.network === null) throw new LibraryOff()
     const response = await this.network(url, { ...init, signal: AbortSignal.timeout(30_000), redirect: "error" })
     if (!response.ok) throw new Error("font download")
     return response
@@ -119,6 +122,8 @@ export class FontSource {
     if (family.folder === "local" || file === "Tinos-LICENSE.txt")
       return readFile(new URL(`../../fonts/${file}`, import.meta.url))
     const key = this.key(family, file)
+    const carried = await readFile(new URL(`../../${key}`, import.meta.url)).catch(() => undefined)
+    if (carried !== undefined) return carried
     if (this.store === undefined) throw new Error("font storage")
     const stored = await this.store.read(key)
     if (stored !== undefined) return Buffer.from(stored)
@@ -150,7 +155,11 @@ export class FontSource {
   async family(name: string) {
     const family = resolveFont(name)
     if (family === undefined) return { ok: false, refusal: "unknown", family: name } as const
-    const faces = await this.ready(family)
+    const faces = await this.ready(family).catch((error: unknown) => {
+      if (error instanceof LibraryOff) return undefined
+      throw error
+    })
+    if (faces === undefined) return { ok: false, refusal: "off", family: name } as const
     const url = (file: string) =>
       `${fontRoutes.file.path}?family=${encodeURIComponent(family.family)}&file=${encodeURIComponent(file)}&v=${fontRevision}`
     const named = namedFace(name)
@@ -174,7 +183,11 @@ export class FontSource {
   async file(name: string, file: string): Promise<Buffer | undefined> {
     const family = resolveFont(name)
     if (family === undefined) return undefined
-    const faces = await this.ready(family)
+    const faces = await this.ready(family).catch((error: unknown) => {
+      if (error instanceof LibraryOff) return undefined
+      throw error
+    })
+    if (faces === undefined) return undefined
     if (file !== family.notice && !faces.some((face) => face.file === file)) return undefined
     return this.asset(family, file)
   }

@@ -148,6 +148,11 @@
       "files": ["apps/api/fonts/Geist-OFL.txt"]
     },
     {
+      "name": "IBM Plex Sans font, bundled with the API so House paints with no outside request",
+      "licence": "OFL-1.1",
+      "files": ["apps/api/fonts/7af0d90b4d532ffa4b041937b560c6df4e7b1e95/ofl/ibmplexsans/OFL.txt"]
+    },
+    {
       "name": "Liberation Sans Narrow font, bundled with the API for painting slides",
       "licence": "GPL-2.0 with the Liberation font exception",
       "files": ["apps/api/fonts/LiberationSansNarrow-LICENSE.txt"]

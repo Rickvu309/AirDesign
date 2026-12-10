@@ -166,3 +166,20 @@ it("loads at most a few font files at once, so many asked families cannot hold m
   expect(answers.every((bytes) => bytes?.byteLength === 1_000_000)).toBe(true)
   expect(most).toBeLessThanOrEqual(fontLoadsAtOnce)
 })
+
+it("with the font library off, serves every family an offered style names from the copy the image carries, and refuses the rest without a request", async () => {
+  const { offeredStyles } = await import("@airdesign/taste")
+  const source = new FontSource(new LocalOriginalStore(), null)
+  for (const family of new Set(offeredStyles.flatMap(({ theme }) => Object.values(theme.fonts)))) {
+    const answer = await source.family(family)
+    expect(answer, family).toMatchObject({ ok: true, family })
+    if (!answer.ok) continue
+    for (const face of answer.faces) {
+      const file = new URLSearchParams(face.url.split("?")[1]).get("file") ?? ""
+      expect((await source.file(family, file))?.byteLength, file).toBeGreaterThan(100_000)
+    }
+  }
+  expect(await source.family("Lora")).toEqual({ ok: false, refusal: "off", family: "Lora" })
+  expect(await source.file("Lora", "OFL.txt")).toBeUndefined()
+  expect(await source.family("Geist")).toMatchObject({ ok: true, family: "Geist" })
+})

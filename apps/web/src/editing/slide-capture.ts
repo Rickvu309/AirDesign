@@ -27,8 +27,9 @@ export async function slideCanvas(
   slide: doom.NodeId,
   assetUrl: (asset: string) => string | undefined,
   width: number,
+  fallBack = false,
 ): Promise<OffscreenCanvas | "fonts" | null> {
-  if (!(await waitForDoomFonts(document, view, [slide]))) return "fonts"
+  if (!(await waitForDoomFonts(document, view, [slide], fallBack))) return "fonts"
   const { size } = doom.deckOf(view)
   const height = Math.ceil((width * size.h) / size.w)
   try {

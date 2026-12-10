@@ -1,4 +1,4 @@
-import { fontLoadFailed } from "@/copy/design-copy"
+import { designCopy } from "@/copy/design-copy"
 import { productCopy } from "@/copy/product-copy"
 import { EditorToast } from "@/editor/deck-session/editor-toast"
 import { pictureCopy } from "@/copy/picture-copy"
@@ -8,7 +8,7 @@ type Shown = { readonly text: string; readonly action?: string }
 
 const notices = {
   "export-failed": { text: productCopy.exportFailed, action: exportCopy.tryAgain },
-  "export-fonts": { text: fontLoadFailed("these slides"), action: exportCopy.tryAgain },
+  "export-fonts": { text: designCopy.slidesFontFailed, action: exportCopy.tryAgain },
   "export-capacity": { text: exportCopy.fontCapacity, action: exportCopy.chooseSlides },
   "picture-type": { text: pictureCopy["picture-type"] },
   "picture-size": { text: pictureCopy["picture-size"] },

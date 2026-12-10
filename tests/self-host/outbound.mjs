@@ -44,7 +44,7 @@ export function contactedHosts({ asked, named, opened }, sources, resolved = new
   return [...new Set(hosts)].sort()
 }
 
-export function outboundVerdict(hosts, allowed = allowedHosts) {
+export function outboundVerdict(hosts, allowed = allowedHosts, start = "a default start") {
   const expected = [...allowed].sort()
   const same = hosts.length === expected.length && hosts.every((host, at) => host === expected[at])
   const list = (names) => (names.length === 0 ? "none" : names.join(", "))
@@ -52,7 +52,7 @@ export function outboundVerdict(hosts, allowed = allowedHosts) {
     ok: same,
     line: same
       ? `outbound: the running containers reached exactly these outside hosts: ${list(hosts)}`
-      : `outbound: the running containers reached ${list(hosts)}, but a default start may reach exactly ${list(expected)}`,
+      : `outbound: the running containers reached ${list(hosts)}, but ${start} may reach exactly ${list(expected)}`,
   }
 }
 
@@ -74,7 +74,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   )
   const read = readCapture(text)
   const hosts = contactedHosts(read, sources, resolved)
-  const verdict = outboundVerdict(hosts)
+  const off = process.env["WALK_FONT_LIBRARY"] === "off"
+  const verdict = off ? outboundVerdict(hosts, [], "a start with FONT_LIBRARY=off") : outboundVerdict(hosts)
   process.stdout.write(
     `outbound: ${String(read.opened.filter((each) => sources.includes(each.from)).length)} TCP connections and UDP packets sent by the running containers, over IPv4 and IPv6, measured from packets on this machine; the image build is not counted, since it downloads the base images and packages\n${verdict.line}\n`,
   )

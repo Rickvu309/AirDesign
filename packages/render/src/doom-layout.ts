@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import {
   exactFace,
+  fallbackFont,
   fontCatalogLoaded,
   fontRevision,
   loadFontCatalog,
@@ -258,6 +259,14 @@ class BrowserLayout {
     return { face, paint: exactFace(file, clamped, face) }
   }
 
+  fallBack(entry: Entry): void {
+    if (this.ready(entry) !== undefined || entry.failed === "capacity") return
+    entry.value = null
+    delete entry.failed
+    this.measures.clear()
+    this.publish()
+  }
+
   load(entry: Entry): Promise<boolean> {
     if (this.ready(entry) !== undefined) return Promise.resolve(true)
     if (entry.failed === "capacity") return Promise.resolve(false)
@@ -356,6 +365,10 @@ class FontUse {
 
   failure(): boolean {
     return [...this.entries].some((entry) => this.layout.ready(entry) === undefined && entry.failed !== undefined)
+  }
+
+  fallBack(): void {
+    for (const entry of this.entries) this.layout.fallBack(entry)
   }
 }
 
@@ -479,8 +492,9 @@ export async function waitForDoomFonts(
   doc: Document,
   value: doom.Doom,
   slides: readonly doom.NodeId[],
+  fallBack = false,
 ): Promise<boolean> {
-  const prepared = await prepareDoomFonts(doc, value, slides)
+  const prepared = await prepareDoomFonts(doc, value, slides, [], fallBack)
   if (typeof prepared === "string") return false
   prepared.release()
   return true
@@ -491,18 +505,20 @@ export async function prepareDoomFonts(
   value: doom.Doom,
   slides: readonly doom.NodeId[],
   samples: readonly Parameters<doom.Measure>[] = [],
+  fallBack = false,
 ): Promise<{ readonly measure: doom.Measure; readonly release: () => void } | "fonts" | "capacity"> {
   const layout = layoutFor(doc)
   if (layout === undefined) return { measure: withoutFonts, release: () => {} }
   if (!(await catalogBefore())) return "fonts"
   const use = new FontUse(layout, deckLocale(value), 2)
   const release = use.start()
-  let live = true
+  let attempt = 0
   let ready: doom.Measure | undefined
-  try {
-    await beforeFontDeadline(
+  const settle = () => {
+    const mine = (attempt += 1)
+    return beforeFontDeadline(
       (async () => {
-        while (live) {
+        while (attempt === mine) {
           const measure = use.measure()
           const nodes = slides.flatMap((slide) => doom.resolveSlide(value, slide, measure))
           const measured = samples.map((args) => measure(...args))
@@ -515,11 +531,33 @@ export async function prepareDoomFonts(
         return false
       })(),
     )
+  }
+  try {
+    if (!(await settle()) && fallBack && !use.atCapacity()) {
+      use.fallBack()
+      await settle()
+    }
     return ready === undefined ? (use.atCapacity() ? "capacity" : "fonts") : { measure: ready, release }
   } finally {
-    live = false
+    attempt += 1
     if (ready === undefined) release()
   }
+}
+
+export function fellBackFonts(doc: Document, value: doom.Doom, slides: readonly doom.NodeId[]): readonly string[] {
+  const layout = layoutFor(doc)
+  if (layout === undefined) return []
+  const { theme } = doom.deckOf(value)
+  const families = new Set<string>()
+  for (const slide of slides)
+    for (const node of doom.descendantsOf(value, slide)) {
+      const text = doom.propOf(node, "text")
+      if (text !== undefined)
+        for (const request of layoutRequests(doom.textLooks(text, theme)))
+          if (request.family !== fallbackFont && layout.ready(layout.entry(request)) === null)
+            families.add(request.family)
+    }
+  return [...families]
 }
 
 export async function measureDoom(

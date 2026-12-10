@@ -24,6 +24,7 @@ Third-party material in this repository keeps its own licence. Each entry names 
 - Lucide icons, copied into the editor and the site. Licence: ISC. Files: apps/web/src/icons/LICENSE, apps/web/src/components/ui/editor-icons.tsx, apps/site/src/landing/product-demo/editor-demo-art.html, apps/site/src/access/check-email/check-email-card.astro.
 - Unicode test data for text layout. Licence: Unicode-3.0. Files: tests/browser/font-layout/unicode/LICENSE.txt.
 - Geist font, bundled with the API for painting slides. Licence: OFL-1.1. Files: apps/api/fonts/Geist-OFL.txt.
+- IBM Plex Sans font, bundled with the API so House paints with no outside request. Licence: OFL-1.1. Files: apps/api/fonts/7af0d90b4d532ffa4b041937b560c6df4e7b1e95/ofl/ibmplexsans/OFL.txt.
 - Liberation Sans Narrow font, bundled with the API for painting slides. Licence: GPL-2.0 with the Liberation font exception. Files: apps/api/fonts/LiberationSansNarrow-LICENSE.txt.
 - Tinos font, fetched and served at run time. Licence: OFL-1.1. Files: apps/api/fonts/Tinos-LICENSE.txt.
 - Noto Sans Arabic and Noto Sans Devanagari samples, used only by tests. Licence: OFL-1.1. Files: tests/fixtures/fonts/Noto-OFL.txt.
