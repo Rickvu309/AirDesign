@@ -124,7 +124,9 @@ if (!ranWhen("browser", true).includes("browser-tests"))
   throw new Error("the browser part on ci lost the browser tests")
 if (ranWhen("scripts", true).includes("browser-tests"))
   throw new Error("the scripts part runs browser tests beside the site build and the script tests")
-for (const name of everyStep.filter((step) => !["browser-build", "browser-tests", "design-findings"].includes(step))) {
+for (const name of everyStep.filter(
+  (step) => !["browser-build", "browser-tests", "design-findings", "licence-answers"].includes(step),
+)) {
   if (!ranWhen("all", false).includes(name)) throw new Error(`a local check skips ${name}`)
 }
 if (stagesFor("design", false).length !== 1) throw new Error("an emptied stage was kept")

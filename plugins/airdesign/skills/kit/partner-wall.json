@@ -1,0 +1,909 @@
+{
+  "type": "frame",
+  "name": "Partner wall",
+  "props": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": "{layout.region.body.w}",
+      "h": "{sizing.partnerWall.h}",
+      "rotation": 0,
+      "flipH": false,
+      "flipV": false
+    },
+    "sizing": {
+      "w": "fixed",
+      "h": "hug"
+    },
+    "layout": {
+      "mode": "row",
+      "gap": "{gap.section}",
+      "padding": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+      },
+      "align": "top-center",
+      "wrap": true
+    }
+  },
+  "children": [
+    {
+      "type": "frame",
+      "name": "Cell 1",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 1",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 1",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 2",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 2",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 2",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 3",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 3",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 3",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 4",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 4",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 4",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 5",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 5",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 5",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 6",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 6",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 6",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 7",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 7",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 7",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 8",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 8",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 8",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 9",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 9",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 9",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 10",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 10",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 10",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 11",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 11",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 11",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Cell 12",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.partnerWall.cell.w}",
+          "h": "{sizing.partnerWall.cell.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": "{space.300}",
+            "r": "{space.300}",
+            "b": "{space.300}",
+            "l": "{space.300}"
+          },
+          "align": "center-center"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 12",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.partnerWall.logo.w}",
+              "h": "{sizing.partnerWall.logo.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner 12",
+              "spans": [
+                {
+                  "end": 10,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "center"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

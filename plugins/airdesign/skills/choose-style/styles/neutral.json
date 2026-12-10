@@ -1,0 +1,163 @@
+{
+  "id": "neutral",
+  "name": "Neutral",
+  "icons": "functional",
+  "colors": {
+    "text": "#16191d",
+    "background": "#ffffff",
+    "text2": "#5f646b",
+    "background2": "#f2f4f7",
+    "accent1": "#2f5bd3",
+    "accent2": "#0e9384",
+    "accent3": "#c57919",
+    "accent4": "#7a5af8",
+    "accent5": "#d92d20",
+    "accent6": "#4e8b2f",
+    "link": "#2f5bd3",
+    "positive": "#03483c",
+    "negative": "#d7221a",
+    "total": "#5f646b"
+  },
+  "fonts": {
+    "heading": "Inter SemiBold",
+    "body": "Inter"
+  },
+  "textStyles": {
+    "display": {
+      "size": 88,
+      "font": "heading",
+      "weight": 700,
+      "lineHeight": 1.08,
+      "tracking": -1.5
+    },
+    "bigNumber": {
+      "size": 80,
+      "font": "heading",
+      "weight": 700,
+      "lineHeight": 1,
+      "tracking": -1.5
+    },
+    "title": {
+      "size": 56,
+      "font": "heading",
+      "weight": 700,
+      "lineHeight": 1.1,
+      "tracking": -1
+    },
+    "heading": {
+      "size": 40,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1.2,
+      "tracking": 0
+    },
+    "body": {
+      "size": 32,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.35,
+      "tracking": 0
+    },
+    "body2": {
+      "size": 28,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.35,
+      "tracking": 0
+    },
+    "caption": {
+      "size": 24,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.3,
+      "tracking": 0
+    },
+    "label": {
+      "size": 24,
+      "font": "body",
+      "weight": 600,
+      "lineHeight": 1.2,
+      "tracking": 0.5
+    }
+  },
+  "effectStyles": {
+    "soft": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "text"
+        },
+        "opacity": 0.08,
+        "x": 0,
+        "y": 2,
+        "blur": 8,
+        "spread": 0
+      }
+    ],
+    "lifted": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "text"
+        },
+        "opacity": 0.16,
+        "x": 0,
+        "y": 12,
+        "blur": 32,
+        "spread": 0
+      }
+    ],
+    "glow": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "accent2"
+        },
+        "opacity": 0.5,
+        "x": 0,
+        "y": 0,
+        "blur": 28,
+        "spread": 0
+      }
+    ]
+  },
+  "variables": {
+    "color.palette.followedLink": "#7a5af8",
+    "color.palette.caution": "#ad5f00",
+    "color.series.7": "#c2457d",
+    "color.series.8": "#1a7fa8",
+    "color.series.9": "#8a5a2b",
+    "color.series.10": "#6b7a1f",
+    "radius.card": "{radius.large}",
+    "font.mono": "Source Code Pro"
+  },
+  "variants": {
+    "calm": {
+      "colors": {
+        "accent1": "#0a7c70",
+        "accent2": "#2f5bd3",
+        "link": "#0a7c70"
+      },
+      "variables": {
+        "color.ramp.diverging.4": "accent2+50",
+        "color.ramp.diverging.5": "accent2-25"
+      }
+    },
+    "dense": {
+      "textStyles": {
+        "heading": {
+          "size": 36
+        },
+        "body": {
+          "size": 28
+        },
+        "body2": {
+          "size": 24
+        }
+      }
+    }
+  },
+  "powerPoint": {
+    "map": "light"
+  }
+}

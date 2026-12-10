@@ -18,7 +18,7 @@ else if (args.includes("/files")) console.log(JSON.stringify({ name: process.env
 else if (args.includes("/compare/")) console.log("f".repeat(40))
 else if (args.includes("/contents/")) console.log(args.includes("/pdf.yml") && args.includes("ref=" + "f".repeat(40)) ? "jobs:\\n  pdf:\\n    steps: []\\n" : "{}")
 else if (args.includes("-X")) process.exit(0)
-else if (args.includes("/pulls/")) console.log(JSON.stringify({ head: "${head}", base: "b", baseRef: "main", files: 1, body: "" }))
+else if (args.includes("/pulls/")) console.log(JSON.stringify({ head: "${head}", base: "b", baseRef: "main", files: 1, body: "", author: { login: "owners-agent", type: "User", association: "MEMBER" } }))
 `,
   { mode: 0o755 },
 )

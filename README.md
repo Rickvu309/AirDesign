@@ -33,6 +33,10 @@ Settings go in a `.env` file beside `compose.yaml`; [`.env.example`](.env.exampl
 - Present mode, and a present link that someone can open without an account.
 - Undo of an agent's whole run, from the chat or by the agent itself.
 
+## Licence
+
+AirDesign is open source under the [GNU Affero General Public License, version 3](LICENSE). You may run, change and share it, for any purpose. If you change it and let other people use your changed copy over a network, you must offer them its source code under the same licence. The agent skills in [plugins/airdesign](plugins/airdesign) are under the MIT License instead, so you can copy them into any agent or project with no such duty: they are instructions for agents, and they are most useful where any agent can carry them. Other companies' names, logos and marks in this repository, such as the agent logos and the bundled logo set, are under neither licence: they belong to their owners, and these licences give no right to use them. [NOTICE](NOTICE) lists them, and the third-party code, fonts, icons and pictures here with the licence each keeps. [TRADEMARK.md](TRADEMARK.md) says how the AirDesign name and logo may be used. For a commercial licence, or permission to use the name or logo, write to Rick Vu at minhquanvu3902@gmail.com.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security fault, see [SECURITY.md](SECURITY.md).

@@ -1,0 +1,186 @@
+{
+  "holder": "Rick Vu",
+  "year": 2026,
+  "product": "AGPL-3.0-only",
+  "mit": ["plugins/airdesign"],
+  "trademark": "yes",
+  "contributorTerms": "on",
+  "history": "The 52 branches that reached the 2026-11-02 root (51 archive/* and planning/v0.1) were copied to a private archive repository and deleted from the public one on 2026-12-10 at about 19:00 ICT; main and green are untouched; 48 old pull request refs still reach that root until GitHub Support purges them, a request the owner sends.",
+  "marks": [
+    {
+      "name": "The Claude mark",
+      "owner": "Anthropic",
+      "files": [
+        "apps/web/src/decks/icon-paths.ts",
+        "apps/web/src/decks/agent-logos.ts",
+        "apps/web/src/connect/agent-marks.tsx",
+        "apps/web/src/settings/agent-tile.tsx",
+        "apps/web/src/decks/agent-promo.tsx",
+        "apps/site/src/landing/agents/agent-brand-logos.ts"
+      ]
+    },
+    {
+      "name": "The OpenAI and Codex marks",
+      "owner": "OpenAI",
+      "files": [
+        "apps/web/src/decks/icon-paths.ts",
+        "apps/web/src/decks/agent-logos.ts",
+        "apps/web/src/connect/agent-marks.tsx",
+        "apps/web/src/settings/agent-tile.tsx",
+        "apps/web/src/decks/agent-promo.tsx",
+        "apps/site/src/landing/agents/agent-brand-logos.ts"
+      ]
+    },
+    {
+      "name": "The Gemini mark",
+      "owner": "Google",
+      "files": ["apps/web/src/components/ui/gemini-art.svg"]
+    },
+    {
+      "name": "The Antigravity mark",
+      "owner": "Google",
+      "files": ["apps/web/src/decks/antigravity-art.svg"]
+    }
+  ],
+  "ownArtwork": [
+    {
+      "file": "apps/site/public/favicon-art.svg",
+      "reason": "the AirDesign A mark, two strokes on a 64 grid, drawn by us for the site's tab icon"
+    },
+    {
+      "file": "apps/web/public/favicon-art.svg",
+      "reason": "the same AirDesign A mark, drawn by us for the editor's tab icon"
+    },
+    {
+      "file": "apps/site/scripts/render-og-image.mjs",
+      "reason": "the social preview picture: a line chart, the AirDesign A mark and a tick, drawn by us"
+    },
+    {
+      "file": "apps/site/src/landing/hero/hero-finance-chart-art.astro",
+      "reason": "the landing page's finance line chart, plotted by us"
+    },
+    {
+      "file": "apps/site/src/landing/product-demo/product-demo-section.astro",
+      "reason": "pause and play buttons on a 16 grid, drawn by us for the product demo"
+    },
+    {
+      "file": "apps/web/src/samples/slides/chart-marks.ts",
+      "reason": "the traces of a sample line chart, plotted by us from made-up data"
+    },
+    {
+      "file": "packages/taste/src/parts/avatar/part.ts",
+      "reason": "a generic head and shoulders, drawn by us for the avatar part"
+    },
+    {
+      "file": "packages/taste/src/parts/uml-actor/part.ts",
+      "reason": "the UML actor stick figure, a notation symbol drawn by us for the UML actor part"
+    }
+  ],
+  "thirdParty": [
+    {
+      "name": "Figure block geometry, ported from the anatomy agent skill",
+      "licence": "MIT",
+      "files": ["packages/taste/src/families/figures/LICENSE"]
+    },
+    {
+      "name": "Preset shape geometry: the shape tables of the presetShapeDefinitions in ECMA-376, Office Open XML File Formats, Part 1 (https://ecma-international.org/publications-and-standards/standards/ecma-376/), reproduced so a shape matches its PowerPoint preset. Copyright Ecma International",
+      "licence": "Ecma International's copyright terms (https://ecma-international.org/policies/by-ipr/ecma-text-copyright-policy/); which of them covers these tables is not settled",
+      "files": [
+        "packages/doom/src/layout/preset-arrows.ts",
+        "packages/doom/src/layout/preset-basic.ts",
+        "packages/doom/src/layout/preset-callouts.ts",
+        "packages/doom/src/layout/preset-connectors.ts",
+        "packages/doom/src/layout/preset-geometry.ts",
+        "packages/doom/src/layout/preset-guides.ts",
+        "packages/doom/src/layout/preset-rounded.ts",
+        "packages/doom/src/layout/preset-special.ts"
+      ]
+    },
+    {
+      "name": "ICU line and word breaking, compiled into packages/fonts/wasm/icu-breaks.wasm",
+      "licence": "Unicode-3.0",
+      "files": ["packages/fonts/licenses/ICU.txt"]
+    },
+    {
+      "name": "HarfBuzz, harfbuzzjs, Emscripten, musl and bidi-js, used for text shaping",
+      "licence": "MIT-Modern-Variant, MIT, NCSA",
+      "files": [
+        "packages/fonts/licenses/HarfBuzz.txt",
+        "packages/fonts/licenses/harfbuzzjs.txt",
+        "packages/fonts/licenses/Emscripten.txt",
+        "packages/fonts/licenses/musl.txt",
+        "packages/fonts/licenses/bidi-js.txt"
+      ]
+    },
+    {
+      "name": "Lucide icons, copied into the editor and the site",
+      "licence": "ISC",
+      "files": [
+        "apps/web/src/icons/LICENSE",
+        "apps/web/src/components/ui/editor-icons.tsx",
+        "apps/site/src/landing/product-demo/editor-demo-art.html",
+        "apps/site/src/access/check-email/check-email-card.astro"
+      ],
+      "fingerprints": [
+        "l16 6.5a.5.5 0 0 1",
+        "7.54.54l3-3a5 5 0 0 0-7.07-7.07",
+        "m6 9 6 6 6-6",
+        "M18 6 6 18",
+        "m21 21-4.3",
+        "m22 7-8.9",
+        "6.812a1 1 0 0 0-3.98",
+        "M14 2v4a2 2 0 0 0 2 2h4",
+        "M14 2v5a1 1 0 0 0 1 1h5",
+        "2.34 2.34 0 0 1 4.659 0",
+        "M20 6 9 17l-5-5",
+        "m12 5 7 7-7 7",
+        "M12 5l7 7-7 7"
+      ]
+    },
+    {
+      "name": "Unicode test data for text layout",
+      "licence": "Unicode-3.0",
+      "files": ["tests/browser/font-layout/unicode/LICENSE.txt"]
+    },
+    {
+      "name": "Geist font, bundled with the API for painting slides",
+      "licence": "OFL-1.1",
+      "files": ["apps/api/fonts/Geist-OFL.txt"]
+    },
+    {
+      "name": "Liberation Sans Narrow font, bundled with the API for painting slides",
+      "licence": "GPL-2.0 with the Liberation font exception",
+      "files": ["apps/api/fonts/LiberationSansNarrow-LICENSE.txt"]
+    },
+    {
+      "name": "Tinos font, fetched and served at run time",
+      "licence": "OFL-1.1",
+      "files": ["apps/api/fonts/Tinos-LICENSE.txt"]
+    },
+    {
+      "name": "Noto Sans Arabic and Noto Sans Devanagari samples, used only by tests",
+      "licence": "OFL-1.1",
+      "files": ["tests/fixtures/fonts/Noto-OFL.txt"]
+    },
+    {
+      "name": "Map outlines from Natural Earth (public domain) and the Office for National Statistics (Open Government Licence v3.0, with the attribution the file gives)",
+      "licence": "PD, OGL-UK-3.0",
+      "files": [
+        "packages/taste/files/maps/README.md",
+        "packages/taste/files/maps/uk.json",
+        "packages/taste/files/maps/world.json"
+      ]
+    },
+    {
+      "name": "Pictures used only by tests, each with its author, source and licence",
+      "licence": "per file",
+      "files": ["tests/browser/fixtures/sample-pictures.json"]
+    },
+    {
+      "name": "Pale blue clouds photo on the credits waitlist, by Cuvii on Unsplash (https://unsplash.com/photos/soft-white-clouds-against-a-pale-blue-sky-dmQhktXQ0ew)",
+      "licence": "Unsplash License",
+      "files": ["apps/web/src/credits/waitlist-clouds.jpg"]
+    }
+  ],
+  "contact": "minhquanvu3902@gmail.com"
+}

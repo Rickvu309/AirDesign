@@ -104,6 +104,7 @@ flowchart TD
   p_packages_taste_src_tree["packages/taste/src/tree"]
   p_packages_taste_src_variables["packages/taste/src/variables"]
   p_patches["patches"]
+  p_plugins["plugins"]
   p_scripts["scripts"]
   p_specs["specs"]
   p_tests["tests"]
@@ -510,6 +511,7 @@ flowchart TD
 | `packages/theme` | core | none | none | none | every pack |
 | `packages/usage` | core | src/index.ts | none | none | every pack |
 | `patches` | none | none | none | none | every pack |
+| `plugins` | none | none | none | none | every pack |
 | `scripts` | none | none | none | none | every pack |
 | `specs` | none | none | none | none | every pack |
 | `tests` | none | fixtures/aira-source.pdf | none | none | every pack |

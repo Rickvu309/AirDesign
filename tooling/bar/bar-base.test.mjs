@@ -15,7 +15,7 @@ if (args.includes("/files")) process.exit(0)
 if (args.includes("/compare/")) console.log("f".repeat(40))
 else if (args.includes("/contents/")) console.log("{}")
 else if (args.includes("-X")) process.exit(0)
-else if (args.includes("/pulls/")) console.log(JSON.stringify({ head: "h", base: "b", baseRef: process.env.FAKE_BASE, files: 0, body: process.env.FAKE_BODY ?? "" }))
+else if (args.includes("/pulls/")) console.log(JSON.stringify({ head: "h", base: "b", baseRef: process.env.FAKE_BASE, files: 0, body: process.env.FAKE_BODY ?? "", author: { login: "owners-agent", type: "User", association: "MEMBER" } }))
 `,
   { mode: 0o755 },
 )

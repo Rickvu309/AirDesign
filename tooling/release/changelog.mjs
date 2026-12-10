@@ -72,7 +72,7 @@ export const sortPull = ({ title, files, body }) => {
   )
 }
 
-const secretShapes = [
+export const secretShapes = [
   /\bsk-[A-Za-z0-9_-]{16,}/,
   /\bgh[pousr]_[A-Za-z0-9]{20,}/,
   /\bgithub_pat_[A-Za-z0-9_]{20,}/,

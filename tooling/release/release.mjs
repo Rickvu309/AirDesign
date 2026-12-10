@@ -14,6 +14,7 @@ import {
   renderSection,
   sortPull,
 } from "./changelog.mjs"
+import { packPlugin, packReport } from "../licence/pack.mjs"
 
 export class ReleaseRefusal extends Error {}
 
@@ -191,7 +192,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const [part, version] = process.argv.slice(2)
   try {
     if (part === "notes") process.stdout.write(notes(root, version))
-    else process.stdout.write(`${nextSteps(release({ root, part, now: new Date(), namesFirm: namesFirm() }))}\n`)
+    else if (part === "pack") {
+      if (version === undefined) refuse("name a folder for the dry run: pnpm release pack ~/tmp/airdesign-release")
+      const packed = packPlugin({ root, out: path.resolve(version) })
+      process.stdout.write(`${packReport(packed)}\n`)
+      if (packed.faults.length > 0) process.exitCode = 1
+    } else process.stdout.write(`${nextSteps(release({ root, part, now: new Date(), namesFirm: namesFirm() }))}\n`)
   } catch (error) {
     if (!(error instanceof ReleaseRefusal)) throw error
     process.stderr.write(`release: ${error.message}\n`)

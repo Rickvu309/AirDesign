@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "airdesign": {
+      "type": "http",
+      "url": "https://studio.airdesign.app/mcp"
+    }
+  }
+}

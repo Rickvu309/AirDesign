@@ -1,0 +1,182 @@
+{
+  "id": "midnight",
+  "name": "Midnight",
+  "icons": "functional",
+  "colors": {
+    "text": "#f4f6fa",
+    "background": "#0e1626",
+    "text2": "#9aa6ba",
+    "background2": "#1a2438",
+    "accent1": "#6b9bff",
+    "accent2": "#34c3a6",
+    "accent3": "#f5b54a",
+    "accent4": "#a98bfa",
+    "accent5": "#f06a73",
+    "accent6": "#8ad167",
+    "link": "#7aa6ff",
+    "positive": "#6de3bb",
+    "negative": "#f05a68",
+    "total": "#a8adb5"
+  },
+  "fonts": {
+    "heading": "Inter SemiBold",
+    "body": "Inter"
+  },
+  "textStyles": {
+    "display": {
+      "size": 88,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1.04,
+      "tracking": -2
+    },
+    "bigNumber": {
+      "size": 96,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1,
+      "tracking": -2
+    },
+    "title": {
+      "size": 56,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1.1,
+      "tracking": -1
+    },
+    "heading": {
+      "size": 40,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1.2,
+      "tracking": -0.5
+    },
+    "body": {
+      "size": 32,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.4,
+      "tracking": 0
+    },
+    "body2": {
+      "size": 28,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.4,
+      "tracking": 0
+    },
+    "caption": {
+      "size": 24,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.35,
+      "tracking": 0.2
+    },
+    "label": {
+      "size": 24,
+      "font": "body",
+      "weight": 600,
+      "lineHeight": 1.2,
+      "tracking": 0.5
+    }
+  },
+  "effectStyles": {
+    "soft": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "background"
+        },
+        "opacity": 0.4,
+        "x": 0,
+        "y": 2,
+        "blur": 8,
+        "spread": 0
+      }
+    ],
+    "lifted": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "background"
+        },
+        "opacity": 0.6,
+        "x": 0,
+        "y": 12,
+        "blur": 32,
+        "spread": 0
+      }
+    ],
+    "glow": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "accent1"
+        },
+        "opacity": 0.5,
+        "x": 0,
+        "y": 0,
+        "blur": 28,
+        "spread": 0
+      }
+    ]
+  },
+  "variables": {
+    "sizing.rows.lightMarks": 1,
+    "color.palette.followedLink": "#c3a9ff",
+    "color.palette.caution": "#f5b54a",
+    "color.series.7": "#4fc3f7",
+    "color.series.8": "#f48fb1",
+    "color.series.9": "#d4c35a",
+    "color.series.10": "#e08a4f",
+    "part.card.tint": "{opacity.200}",
+    "radius.card": "{radius.xlarge}",
+    "font.mono": "Source Code Pro",
+    "color.rule": "background2+12",
+    "color.series.muted": "text2-45",
+    "color.ramp.sequential.1": "accent1-64",
+    "color.ramp.sequential.2": "accent1-52",
+    "color.ramp.sequential.3": "accent1-34",
+    "color.ramp.sequential.4": "accent1",
+    "color.ramp.sequential.5": "accent1+45",
+    "color.ramp.diverging.1": "negative",
+    "color.ramp.diverging.2": "negative-35",
+    "color.ramp.diverging.lower": "negative-18",
+    "color.ramp.diverging.3": "background2+18",
+    "color.ramp.diverging.4": "accent1-40",
+    "color.ramp.diverging.5": "accent1",
+    "part.logo.plate.fill": "{color.text.default}",
+    "part.logo.plate.ink": "{color.text.onEmphasis}",
+    "part.logo.plate.inkMuted": "{color.series.muted}",
+    "color.ramp.empty": "text-45"
+  },
+  "variants": {
+    "briefing": {
+      "textStyles": {
+        "heading": {
+          "size": 36
+        },
+        "body": {
+          "size": 28
+        },
+        "body2": {
+          "size": 24
+        }
+      }
+    },
+    "growth": {
+      "colors": {
+        "accent1": "#34c3a6",
+        "accent2": "#6b9bff"
+      },
+      "variables": {
+        "color.ramp.sequential.3": "accent1-40",
+        "color.ramp.diverging.4": "accent2-40",
+        "color.ramp.diverging.5": "accent2"
+      }
+    }
+  },
+  "powerPoint": {
+    "map": "dark"
+  }
+}
