@@ -29,9 +29,19 @@ describe("the kpi block", () => {
     )
   })
 
-  it("draws a House row as narrow as main's estimate allowed, since its figures are measured as painted", () => {
+  it("asks a House row for its figures' painted widths and gaps, no more", () => {
     const house = style("house")!.theme
-    const figures = ["4%", "9%", "2%"].map((value) => ({ value, label: "Share of the business", reference: "+6 pts" }))
-    expect(() => block("kpi", { variant: "row", figures }, { theme: house, size, room: { w: 480 } })).not.toThrow()
+    const row = (values: string[], w: number) => () =>
+      block(
+        "kpi",
+        {
+          variant: "row",
+          figures: values.map((value) => ({ value, label: "Share of the business", reference: "+6 pts" })),
+        },
+        { theme: house, size, room: { w } },
+      )
+    expect(row(["4%", "9%", "2%"], 480)).not.toThrow()
+    expect(row(["41%", "+14%"], 536)).not.toThrow()
+    expect(row(["41%", "+14%"], 534)).toThrow(/at least 536 px wide/)
   })
 })
