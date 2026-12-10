@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { installLinesOf } from "@airdesign/catalog"
 import { expect, it } from "vitest"
-import { installPageUrl, installStepsOf, renderLlmsTxt } from "./install-guide"
+import { installCopy, installPageUrl, installStepsOf, renderLlmsTxt } from "./install-guide"
 
 const appOrigin = readFileSync(new URL("../../.env.hosted", import.meta.url), "utf8").match(
   /^PUBLIC_APP_ORIGIN=(.+)$/m,
@@ -42,4 +42,13 @@ it("writes llms.txt with the address, every line and a link to the page", () => 
   expect(text).toContain("no API key")
   expect(text).toContain(`](${installPageUrl})`)
   expect(installPageUrl).toBe("https://airdesign.app/mcp/")
+})
+
+it("says what an agent can do, three things to ask and what to try when it does not work, on the page and in llms.txt", () => {
+  const text = renderLlmsTxt(appOrigin ?? "").split("\n")
+  expect(installCopy.asks).toHaveLength(3)
+  for (const ask of installCopy.asks) expect(text).toContain(`- ${ask}`)
+  for (const line of installCopy.help) expect(text).toContain(`- ${line}`)
+  expect(text).toContain(installCopy.use)
+  expect(text.indexOf(`## ${installCopy.helpHeading}`)).toBeLessThan(text.indexOf("## Docs"))
 })

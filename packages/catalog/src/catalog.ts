@@ -44,7 +44,7 @@ export const catalog = {
     kind: "command",
     openWorld: true,
     read: readFeedbackText,
-    description: "Send only when the person asks or a fault blocks you. Describe the fault without deck content.",
+    description: "Message the AirDesign team only when the person asks or a fault blocks you. No deck content.",
   },
   stop_run: {
     title: "Finish run",
