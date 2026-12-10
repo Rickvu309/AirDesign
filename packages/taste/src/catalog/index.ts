@@ -21,7 +21,7 @@ import {
 import type { TemplateNode } from "../tree/index.js"
 import { kitFor } from "../parts/index.js"
 import { bindingProblem } from "../pieces.js"
-import { limitOf } from "./block-room.js"
+import { limitOf, pastBody } from "./block-room.js"
 import { fitMeasure, newDeckTheme } from "../variables/index.js"
 import { baseVariables, variablesOf } from "../variables/index.js"
 import { firstFilled, fitsRoom } from "./fill-levels.js"
@@ -146,6 +146,7 @@ type Deck = {
   readonly values?: DeckValues | undefined
   readonly free?: number
   readonly top?: boolean
+  readonly past?: number
 }
 type Definition = (typeof definitions)[number]
 
@@ -218,9 +219,9 @@ function fillsOf(tree: TreeNode, definition: Definition) {
 function measured(
   tree: TreeNode,
   room: Room,
-  { theme, size, values, free }: Deck,
+  { theme, size, values, free, past }: Deck,
   definition: Definition,
-  asked?: number,
+  asked = past,
 ): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
@@ -313,7 +314,8 @@ function tightened(definition: Definition, raw: unknown, room: Room, deck: Deck,
   })
 }
 
-function fitted(definition: Definition, raw: unknown, room: Room, deck: Deck, advise: boolean): TreeNode {
+function fitted(definition: Definition, raw: unknown, room: Room, given: Deck, advise: boolean): TreeNode {
+  const deck = pastBody(definition.fills, room, given)
   const choose = chooser(definition, drawing(definition, raw, deck), deck)
   const { tree, laid } = choose(room)
   const width = (tree.props as Settable).sizing?.minW ?? 0

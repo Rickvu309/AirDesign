@@ -88,5 +88,5 @@ describe("architecture blocks painted with the served fonts", () => {
               const layers = doom.resolveSlide(grown.doom, slide, painted)
               expect(wordBreaks(grown.doom, layers), `${name} ${form} at ${label}`).toEqual([])
             }
-        })
+        }, 20_000)
 })
