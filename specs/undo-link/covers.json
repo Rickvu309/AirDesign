@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "c37a9cc7327a",
-      "blob": "45064569cc2383b420ae8406aa95b95dbe78d5ba"
+      "digest": "72eb7e44d38a",
+      "blob": "779958533619ab8901d0f65f055782328637c9eb"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["completedEdit", "detachingWrites"],
-      "digest": "2c86072ec5bf",
-      "blob": "810b83e41e6827bbfb13f040ba1075d4260947d9"
+      "digest": "28d13114cc26",
+      "blob": "170f457aa22ecb6debf8c15cf525fc1eda1c1d07"
     }
   ]
 }

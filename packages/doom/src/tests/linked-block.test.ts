@@ -7,7 +7,7 @@ import { childrenOf, parentOf, propOf } from "../model/index.js"
 import type { Author, Doom, Landed, Write } from "../model/index.js"
 import { type NodeId, nodeId } from "../model/index.js"
 import { land } from "../history/index.js"
-import { completedEdit } from "../model/index.js"
+import { completedEdit, detachingWrites } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
 import { agent, ids, person } from "../testing/sample-deck.js"
@@ -161,6 +161,26 @@ describe("a structural edit inside a block detaches it in the same edit", () => 
     const removed = edited({ op: "remove", targets: [delta] })
     expect(removed.edit.writes).toContainEqual(detached(root))
     expect(linked(removed.after, root)).toBe(false)
+  })
+
+  it("but not for a binding the edit drops, which follows the field's own write", () => {
+    const { doom, root, value } = placedBlock()
+    const tied = (node: NodeId, bound: Readonly<Record<string, string>>): Doom => {
+      const at = doom.nodes.get(node)!
+      return { ...doom, nodes: new Map(doom.nodes).set(node, { ...at, bound } as typeof at) }
+    }
+    const rootTied = tied(root, { "box.w": "layout.region.body.w", "sizing.minW": "sizing.kpi.minimum.w" })
+    const wider = { node: root, prop: "box" as const, value: spot(300, 200, 900, 300) }
+    expect(
+      detachingWrites(rootTied, [
+        wider,
+        { node: root, prop: "bound", value: { "sizing.minW": "sizing.kpi.minimum.w" } },
+      ]),
+    ).toEqual([])
+    expect(detachingWrites(rootTied, [{ node: root, prop: "bound", value: null }])).toEqual([])
+    const valueTied = tied(value, { "box.w": "layout.region.body.w" })
+    const moved = { node: value, prop: "box" as const, value: spot(40, 24, 200, 96) }
+    expect(detachingWrites(valueTied, [moved, { node: value, prop: "bound", value: null }])).toEqual([detached(root)])
   })
 
   it("but leaves the origin alone on a block the same edit deletes, as ungrouping it does", () => {

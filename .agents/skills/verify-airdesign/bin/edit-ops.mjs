@@ -164,6 +164,18 @@ const person = {
 }
 
 const agent = {
+  resize: (world) =>
+    agentLand(world, `run-${String(world.step)}`, (fold, S) => {
+      const root = blockRoot(S, fold)
+      const node = root === undefined ? undefined : fold.nodes.get(root)
+      const box = S.doom.propOf(node, "box")
+      if (box === undefined) return undefined
+      const { "box.w": _width, ...bound } = S.doom.propOf(node, "bound") ?? {}
+      return [
+        { node: root, prop: "box", value: { ...box, w: box.w - 160 } },
+        { node: root, prop: "bound", value: Object.keys(bound).length === 0 ? null : bound },
+      ]
+    }),
   nudge: (world) =>
     agentLand(world, `run-${String(world.step)}`, (_fold, S) => [
       { node: S.deck.title, prop: "name", value: `Nudged at ${String(world.step)}` },

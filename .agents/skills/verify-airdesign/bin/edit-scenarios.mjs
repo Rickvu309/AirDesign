@@ -250,4 +250,14 @@ export const scenarios = [
     ],
     expect: [{ linked: true }],
   },
+  {
+    name: "an agent resizes the whole of a block placed with no box",
+    steps: [
+      ["a", "paste"],
+      ["agent", "resize"],
+      ["a", "catchUp"],
+      ["b", "catchUp"],
+    ],
+    expect: [{ linked: true }],
+  },
 ]
