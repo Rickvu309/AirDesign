@@ -2,7 +2,12 @@ import type { Flat } from "./camera.js"
 import type { Tally } from "./depth.js"
 import { figureFacts as f } from "./facts.js"
 
-export type Hull = { readonly part: string; readonly points: readonly Flat[] }
+export type Hull = {
+  readonly part: string
+  readonly points: readonly Flat[]
+  readonly clear?: true
+  readonly anchor?: Flat
+}
 export type Labels = {
   readonly w: number
   readonly gap: number
@@ -56,13 +61,15 @@ const meets = (a: Bounds, b: Bounds) => a.minX <= b.maxX && b.minX <= a.maxX && 
 
 export function shownPoint(hulls: readonly Hull[], part: string, least: number, tally: Tally): Flat | undefined {
   const own = hulls.flatMap((hull, at) => (hull.part === part ? [at] : []))
+  const fixed = own.map((at) => hulls[at]!.anchor).find((anchor) => anchor !== undefined)
+  if (fixed !== undefined) return fixed
   let best: { readonly point: Flat; readonly room: number } | undefined
   for (const at of own) {
     const ring = hulls[at]!.points
     const box = boundsOf(ring)
     const over = hulls
       .slice(at + 1)
-      .filter((hull) => hull.part !== part)
+      .filter((hull) => hull.part !== part && hull.clear !== true)
       .map(({ points }) => ({ points, box: boundsOf(points) }))
       .filter((hull) => meets(hull.box, box))
     const cost = ring.length + over.reduce((sum, { points }) => sum + points.length, 0)

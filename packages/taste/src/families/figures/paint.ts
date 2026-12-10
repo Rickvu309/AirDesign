@@ -1,5 +1,6 @@
-import { BlockPropertyError, type TemplateNode, type TemplateProps, drawBlock } from "../../tree/index.js"
+import { BlockPropertyError, type TemplateProps } from "../../tree/index.js"
 import { type Flat, project, viewOf } from "./camera.js"
+import { type FigurePiece, layersOf, placedOf } from "./paths.js"
 import { type Piece, type Tally, isRound, overlapOnScreen, paintOrder, planesOf, pointsOf } from "./depth.js"
 import { interlocked } from "./overlap.js"
 import { coreOf } from "./contact.js"
@@ -12,12 +13,21 @@ import { roundFaces } from "./shade.js"
 import { figureCaps, figureFacts as f } from "./facts.js"
 import { type Callout, type Labels, arrange, shownPoint } from "./callouts.js"
 import type { Detail, Part, Scene, Tone } from "./scene.js"
+import { arrowShape, hostOf } from "./arrows.js"
 
 type Fill = Exclude<NonNullable<TemplateProps["fills"]>[number], string>
 type Color = { readonly var: "text" | "text2" | "accent1" | "background"; readonly tint?: number }
 export type Alias = `{${string}}`
 export type Look = { readonly fills: readonly Fill[]; readonly strokes: readonly Fill[]; readonly weight: Alias }
-type Drawn = { readonly name: string; readonly look: Look; readonly rings: readonly Stroke[]; readonly hull?: string }
+type Drawn = {
+  readonly name: string
+  readonly look: Look
+  readonly rings: readonly Stroke[]
+  readonly hull?: string
+  readonly shape?: readonly Flat[]
+  readonly clear?: true
+  readonly anchor?: Flat
+}
 export type FigureRoom = {
   readonly w: number
   readonly h: number
@@ -31,7 +41,6 @@ export type FigureRoom = {
   readonly labels?: Labels
 }
 
-const edge = 1
 const hairline: Alias = "{stroke.hairline}"
 const solid = (color: Color, opacity?: Alias): Fill =>
   opacity === undefined ? { kind: "solid", color } : { kind: "solid", color, opacity }
@@ -40,6 +49,7 @@ const toneLine: Readonly<Record<Tone, Fill>> = {
   structure: solid({ var: "text2" }),
   subject: solid({ var: "text" }),
   lit: solid({ var: "accent1" }),
+  ghost: solid({ var: "text2" }, "{opacity.650}"),
 }
 const crease = solid({ var: "text2" }, "{opacity.400}")
 const quietLine = solid({ var: "text2" }, "{opacity.400}")
@@ -67,6 +77,17 @@ function solidPieces(
   seen: Seen,
 ): readonly Drawn[] {
   const lit = seen.tone === "lit"
+  if (seen.tone === "ghost")
+    return [
+      {
+        name: `${prism.name} edge`,
+        look: lined(lineOf(seen), hairline),
+        rings: faces.outline,
+        hull: prism.part.name,
+        shape: faces.hull.points,
+        clear: true,
+      },
+    ]
   const { lift } = room
   const ground = (tint: number | undefined) =>
     solid(tint === undefined ? { var: "background" } : { var: "background", tint })
@@ -96,112 +117,6 @@ function solidPieces(
     rings: faces.outline,
   })
   return pieces
-}
-
-const figure = (value: number) => {
-  const text = String(Math.round(value * f.rounding) / f.rounding)
-  return text.startsWith("0.") ? text.slice(1) : text
-}
-
-type Command = { readonly to: Flat; readonly via?: readonly [Flat, Flat] }
-
-const minus = (a: Flat, b: Flat): Flat => [a[0] - b[0], a[1] - b[1]]
-
-function commandsOf({ points, closed, curved }: Stroke): readonly Command[] {
-  const count = points.length
-  const segments = closed ? count : count - 1
-  const arc = (at: number) => (closed || (at >= 0 && at < segments)) && curved?.[(at + count) % count] === true
-  const has = (at: number) => closed || (at >= 0 && at < segments)
-  const point = (at: number) => points[(at + count) % count]!
-  const tangent = (at: number, from: number): Flat => {
-    const chord = minus(point(from + 1), point(from))
-    const toward = from === at ? 1 : -1
-    if (arc(at - 1) && arc(at)) {
-      const [x, y] = minus(point(at + 1), point(at - 1))
-      return [x / 2, y / 2]
-    }
-    const other = from === at ? at - 1 : at
-    if (has(other)) {
-      const [dx, dy] = minus(point(other + 1), point(other))
-      const [length, span] = [Math.hypot(dx, dy), Math.hypot(...chord)]
-      if (length > 0 && span > 0 && (dx * chord[0] + dy * chord[1]) / (length * span) > f.tangentLine)
-        return [(dx / length) * span, (dy / length) * span]
-    }
-    if (!arc(from + toward)) return chord
-    const [first, second] = [minus(point(at + toward), point(at)), minus(point(at + 2 * toward), point(at + toward))]
-    const bend = minus(first, second)
-    return [(first[0] + bend[0] / 2) * toward, (first[1] + bend[1] / 2) * toward]
-  }
-  return Array.from({ length: segments }, (_, at): Command => {
-    const [from, to] = [point(at), point(at + 1)]
-    if (!arc(at)) return { to }
-    const [t0, t1] = [tangent(at, at), tangent(at + 1, at)]
-    return {
-      to,
-      via: [
-        [from[0] + t0[0] / f.triple, from[1] + t0[1] / f.triple],
-        [to[0] - t1[0] / f.triple, to[1] - t1[1] / f.triple],
-      ],
-    }
-  })
-}
-
-export type FigurePath = { readonly start: Flat; readonly closed: boolean; readonly commands: readonly Command[] }
-export type FigurePiece = { readonly name: string; readonly look: Look; readonly paths: readonly FigurePath[] }
-
-function placedOf(piece: Drawn, place: (point: Flat) => Flat, tally: Tally, rough: boolean): FigurePiece {
-  const paths = piece.rings.map((ring) => {
-    const placed = { ...ring, points: ring.points.map(place) }
-    tally.work += placed.points.length * f.pointWork
-    const commands = rough ? placed.points.slice(1).map((to) => ({ to })) : commandsOf(placed)
-    return { start: placed.points[0]!, closed: ring.closed, commands }
-  })
-  return { name: piece.name, look: piece.look, paths }
-}
-
-function layersOf(piece: FigurePiece, height: number): readonly TemplateNode[] {
-  const rings = piece.paths
-  const groups: (typeof rings)[number][][] = [[]]
-  let length = 0
-  for (const ring of rings) {
-    const cost = ring.commands.reduce((sum, { via }) => sum + (via === undefined ? 1 : f.triple), 1) * f.pointChars + 2
-    if (length + cost > f.pathLimit - f.pathMargin && groups.at(-1)!.length > 0) {
-      groups.push([])
-      length = 0
-    }
-    groups.at(-1)!.push(ring)
-    length += cost
-  }
-  return groups.map((group, at) => {
-    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
-    for (const { start, commands } of group)
-      for (const [x, y] of [start, ...commands.flatMap(({ to, via }) => [to, ...(via ?? [])])])
-        [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)]
-    ;[x0, y0] = [x0 - edge, y0 - edge]
-    const [w, h] = [x1 + edge - x0, y1 + edge - y0]
-    const at2 = ([x, y]: Flat) => `${figure((x - x0) / w)} ${figure((y - y0) / h)}`
-    const d = group
-      .map(
-        ({ start, closed, commands }) =>
-          `M${at2(start)}` +
-          commands
-            .map(({ to, via }) => (via === undefined ? `L${at2(to)}` : `C${at2(via[0])} ${at2(via[1])} ${at2(to)}`))
-            .join("") +
-          (closed ? "Z" : ""),
-      )
-      .join("")
-    return drawBlock({
-      type: "shape",
-      name: at === 0 ? piece.name : `${piece.name} ${String(at + 1)}`,
-      props: {
-        geometry: { kind: "path", d },
-        plot: { x: [x0, x0 + w] as const, y: [height - y0 - h, height - y0] as const },
-        fills: piece.look.fills,
-        strokes: piece.look.strokes,
-        stroke: { weight: piece.look.weight, align: "center", dash: "solid" },
-      },
-    })
-  })
 }
 
 function detailPieces(
@@ -338,7 +253,7 @@ export function sketchFigure(
   const seenOf = seenAs(scene)
   const details = scene.parts.filter((part): part is Detail => "on" in part)
   const ordered = order.map((at) => pieces[at]!)
-  const pieceList = runsOf(ordered, view).flatMap((run): readonly Drawn[] => {
+  const pieceList: Drawn[] = runsOf(ordered, view).flatMap((run): readonly Drawn[] => {
     const prism = run[0]!
     if (tally.work > tally.limit) throw slow()
     if (isRound(prism))
@@ -355,8 +270,40 @@ export function sketchFigure(
       ...on.flatMap((detail) => detailPieces(detail, prism, hosts, offset(detail.group), view, room, seenOf(detail))),
     ].filter(({ rings }) => rings.length > 0)
   })
-  const hulls = pieceList.flatMap(({ hull, rings }) =>
-    hull === undefined ? [] : [{ part: hull, points: rings[0]!.points }],
+  const allBounds = [...prisms, ...rounds].map(({ bounds }) => bounds)
+  const span = Math.max(
+    ...[0, 1, 2].map(
+      (axis) => Math.max(...allBounds.map((b) => b[axis]![1])) - Math.min(...allBounds.map((b) => b[axis]![0])),
+    ),
+  )
+  const arrowList = scene.arrows.flatMap((arrow): readonly Drawn[] => {
+    tally.work += f.arcSamples * f.pointWork
+    const part = scene.parts.find(({ name }) => name === arrow.on)!
+    const own = [...prisms, ...rounds].filter((piece) => piece.part.name === arrow.on).map(({ bounds }) => bounds)
+    if (own.length === 0) return []
+    const host = hostOf(own, part.kind === "pipe" ? part.points : undefined, offset(part.group))
+    const { outline, middle } = arrowShape(arrow, host, span, view)
+    const seen = seenOf(arrow as unknown as Part)
+    const color = seen.quiet
+      ? quietLine
+      : seen.tone === "lit" || (scene.highlight === undefined && arrow.tone === "lit")
+        ? toneLine.lit
+        : toneLine.subject
+    return [
+      {
+        name: arrow.name,
+        look: filled(color),
+        rings: [{ points: outline, closed: true }],
+        hull: arrow.name,
+        anchor: middle,
+      },
+    ]
+  })
+  pieceList.push(...arrowList)
+  const hulls = pieceList.flatMap(({ hull, rings, shape, clear, anchor }) =>
+    hull === undefined
+      ? []
+      : [{ part: hull, points: shape ?? rings[0]!.points, ...(clear ? { clear } : {}), ...(anchor ? { anchor } : {}) }],
   )
   const drawn = pieceList.flatMap(({ rings }) => rings.flatMap(({ points }) => points))
   const spans = [0, 1].map(

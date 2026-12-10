@@ -11,7 +11,6 @@ description: "Run when a slide explains how something works: draw a real machine
 
 - A queue that hands each job to the next free worker: a ticket roll on a dispenser in front of three service counters.
 - A circuit breaker that stops calls after failures: a breaker box whose lever trips and stays down until reset.
-- Backpressure: a water tower whose float valve shuts the inlet when the tank is full.
 
 ## Size it
 
@@ -26,17 +25,12 @@ Next, check how it works, and change the object until each holds:
 - Each part the title names is drawn and named for it: "the wheel" needs a part named Wheel.
 - Each moving part touches what drives it, what it drives and what holds it: a car hangs from a rope over its sheave, a rod ends on its crank pin, pads face the rotor they squeeze, a dial moves the part it sets.
 - The lit part is the one the title is about.
-- The working part shows. Inside a body, leave out the wall in front; under a lid, put the lid in a group and set `pose.apart`; behind another part, turn the camera.
+- The working part shows. Inside a body, give the wall in front the tone `ghost`, drawn as its outline; under a lid, put the lid in a group and set `pose.apart`; behind another part, turn the camera.
+- Each motion shows: an `arrow` on every moving part and every pipe that carries something, the one the title claims `lit`.
 
 ## Parts list before geometry
 
-Grouped, each part resting on another:
-
-- **Base:** plate, four feet, corner screws, a ruler strip with ticks, a label plate with two screws.
-- **Structure:** posts, rails, frames, bridges, end stops, a collar under each post.
-- **Mechanism:** what moves and what carries it: shafts, gears, carriages, levers.
-- **Controls:** knobs, cranks and handles with knurls, a dial with ticks and a needle.
-- **The subject:** the one part the slide is about. It alone is `lit`.
+Grouped, each part resting on another: the base (plate, feet, corner screws, a ruler strip with ticks), the structure (posts, rails, frames, bridges), the mechanism (what moves and what carries it), the controls (knobs, cranks, a dial with ticks and a needle), and the one `lit` part the slide is about.
 
 Size the base to the machine: an empty plate shrinks it.
 
@@ -49,6 +43,7 @@ About one unit per millimetre of the real thing. x and y lie on the floor, z poi
 - `rod`: lies along `axis` x or y; `at` is the centre of its starting end. A short rod with a large radius is a wheel or pulley.
 - `turned`: a solid spun round `axis` x, y or z from `at`; `profile` is [position, radius] pairs from end to end, and two pairs at one position make a step: a pulley, flange, knob, bell or barrel. `ball`: `at` is its centre. `pipe`: `points` [x, y, z] along its centre line, `radius`, `bend` at least 1.5 times the radius, `collars` only on straight legs. End a pipe on a flat face.
 - Details lie flat on the top of the box, cylinder or rod named by `on`, at height `at[2]`; nothing is drawn on a side. `ticks` along x or y: from `at` for `length`, a mark `every` units, `mark` long toward plus y (or plus x), negative for the other side, every `major`th mark doubled. `ticks` round: `count` marks pointing in from `radius` around `at`. `knurl`: `count` lines round a cylinder or rod. `ring`: a circle. `dots`: `columns` by `rows` from `at`, `gap` between, dot size grows with `gap`, so keep it 1 to 3. `needle`: from `at`, `length` long, `turn` of a full turn from minus y toward plus x.
+- `arrow` sits `on` a part and moves with it: `move` along, or `turn` round its centre, an axis (`+z`, `-x`; no sign for both ways); `move` along a pipe (`forward`, `back`); `through` a body (`+x`). Tone `lit` draws it blue; a pin may name it.
 
 Parts that come off together share a `group`. List each group once in `groups` with `apart`, the offset it travels when `pose.apart` is 1, the real way it comes off. Details follow their solid.
 
@@ -61,12 +56,12 @@ Parts that come off together share a `group`. List each group once in `groups` w
 - **Solids, never wireframes.** Give parts real thickness; only strips and plates on a face are under 1 unit.
 - **The tone ladder.** `base` for the plate, feet and floor, `structure` for posts, rails and frames, `subject` for the mechanism, `lit` for exactly one part, big enough to find at a glance. A detail is never `lit`: it takes `structure` on the lit part, else its solid's tone.
 - **Small, precise detail that belongs to a part.** Screws at corners, collars under posts, knurls where a hand turns, a dial where a value is read. A bare face is unfinished.
-- **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. Draw no arrows or words as parts; `pins` name them.
+- **Every line ends on something.** Ticks live on a ruler strip or a dial, never on a bare plate. Words go in `pins`.
 - **Parts meet flush, never sunk in.** Compute each position from the part it rests on, never by eye: a box's top is `at[2] + size[2]`, a cylinder's `at[2] + height`. Two walls of a tray run full length and the other two fit between them; a pipe starts at the face it meets. Meshing gears are cylinders whose centres sit the sum of their radii from each other. A shaft through a housing is the pieces that show; a plate with a hole is four plates around what passes. Nothing wraps a round part: a collar or washer stacks above or below it, and a ring, spring or sleeve takes the rod's place over its length.
 
 ## What the block cannot do yet
 
-Nothing tilts but a pipe's legs. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. No motion: show steps as slides of one figure with a new `pose`, `camera` or `highlight` (one part or group lit).
+Nothing tilts but a pipe's legs. No hollow parts: a tray or tank is a floor and four walls. No coil springs: a spring is thin stacked cylinders. Show steps as slides of one figure with a new `pose`, `camera` or `highlight`.
 
 ## Place it and check it
 
@@ -89,7 +84,7 @@ Each note holds one of these:
 
 ## A worked example
 
-A bench gear train, 44 parts: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
+A bench gear train, 44 parts and two arrows: a crank turns a 12-tooth pinion driving a 36-tooth wheel. Three quarters of a crank turn moves the wheel's needle a quarter.
 
 ```
 const slide = insert({ kind: 'slide' });
@@ -143,6 +138,8 @@ const figure = {
     cyl('Output dial', 'subject', [12, 0, 50], 18, 3, top),
     part('Output scale', 'ticks', 'structure', { on: 'Output dial', at: [12, 0, 53], axis: 'round', radius: 17, count: 36, major: 9, mark: 1.5 }),
     part('Output needle', 'needle', 'structure', { on: 'Output dial', at: [12, 0, 53], length: 14, turn: 0.25 }),
+    part('Crank turn', 'arrow', 'subject', { on: 'Crank cap', turn: '-z' }),
+    part('Wheel turn', 'arrow', 'lit', { on: 'Output dial', turn: '+z' }),
   ],
   pins: [
     { on: 'Wheel', label: 'Wheel, 36 teeth' },
