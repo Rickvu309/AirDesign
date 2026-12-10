@@ -270,10 +270,10 @@ export const settings = [
   {
     name: "AIRA_WEEKLY_CEILING",
     group: "Aira",
-    what: "Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. With nothing set the cap is 1000 dollars. On your own server set off for no shared cap, or your own amount.",
+    what: "Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. With nothing set the cap is 200 dollars. On your own server set off for no shared cap, or your own amount.",
     shape: "an amount of US dollars, or off",
     example: "off",
-    fallback: "1000",
+    fallback: "200",
     ownServer: "off",
     readBy: ["start"],
   },

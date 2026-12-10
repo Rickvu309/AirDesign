@@ -139,7 +139,7 @@ function onOff(env: Environment, name: SettingName, fallback: boolean): boolean 
 }
 
 const hostedAllowance = "4"
-const hostedCeiling = "1000"
+const hostedCeiling = "200"
 
 function dollars(env: Environment, name: "AIRA_WEEKLY_ALLOWANCE" | "AIRA_WEEKLY_CEILING", hosted: string) {
   const text = value(env, name) ?? hosted

@@ -112,7 +112,7 @@ describe("readStartSettings", () => {
         key: undefined,
         secret: undefined,
         model: undefined,
-        limits: { allowance: 4_000_000_000, countries: true, ceiling: 1_000_000_000_000 },
+        limits: { allowance: 4_000_000_000, countries: true, ceiling: 200_000_000_000 },
       },
       accountLimits: { logoLookups: 120, decks: 5_000, stored: 20_000_000_000 },
       compareFontLayout: false,
