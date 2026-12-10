@@ -160,6 +160,7 @@ update({ target: "${node!}", ...(n.fill === "${color!}" ? { fill: "${to!}" } : {
     note.includes("Delete it") ? `remove({ target: "${node!}" })` : `update({ target: "${node!}", strokeWidth: 0 })`,
   "icon-off-style": ({ node }) => `remove({ target: "${node!}" })`,
   "missing-image": ({ node }) => `remove({ target: "${node!}" })`,
+  "stale-number": ({ node }) => `update({ target: "${node!}", release: ["text"] })`,
   "brand-contrast": ({ note }) => {
     const shade = note.match(/Set accent1 to (#[0-9a-f]{6})/)?.[1]
     return shade === undefined ? undefined : `variables({ colors: { accent1: "${shade}" } })`
@@ -216,6 +217,7 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "line-bends": "asks to reroute, with no route",
   "line-corner": "asks to move an end along a side, with no point",
   "block-edits-dropped": "asks the agent to tell the person",
+  "block-detached": "asks to undo the call, which the corpus does not replay",
   "figure-slabs": "asks for the real machine's parts",
   "figure-title-part": "asks for a part drawn from the real machine or new title words",
   "figure-label-hidden": "asks to turn the camera, with no angle",
