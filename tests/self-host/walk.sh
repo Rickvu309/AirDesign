@@ -53,7 +53,10 @@ addresses=$(container_addresses)
 lan=$(hostname -I | awk '{ print $1 }')
 if curl --silent --max-time 3 "http://$lan:$port/health" > /dev/null; then fail "port $port answers on $lan, another machine could sign in"; fi
 echo "reach: $origin answers; http://$lan:$port, the address another machine would use, does not"
-[ -z "$(compose port postgres 5432 2> /dev/null || true)" ] || fail "Postgres is published to the host"
+[ -z "$(docker port "$(compose ps -q postgres)")" ] || fail "Postgres is published to the host"
+published=$(docker port "$(compose ps -q app)")
+echo "published: $published"
+[ "$published" = "$port/tcp -> 127.0.0.1:$port" ] || fail "the app is published beyond 127.0.0.1"
 [ "$(compose exec -T app id -u)" != "0" ] || fail "the app runs as root"
 echo "files volume: $(compose exec -T app stat -c '%U %a %n' /data /data/files /data/aira-user-secret | tr '\n' ';')"
 secret=$(compose exec -T app cat /data/aira-user-secret)
