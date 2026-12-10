@@ -13,6 +13,7 @@ import { shownShape } from "./design-shape-values"
 import { propOf } from "@airdesign/doom"
 import { designCopy } from "@/copy/design-copy"
 import { wholeFraction } from "./design-values"
+import { insideBlock } from "../deck-session/index"
 import type { LinkedWords } from "../text/index"
 
 export type ModelInput = {
@@ -85,7 +86,12 @@ function appearanceSection(view: doom.Doom, id: doom.NodeId): PanelSection {
   const opacity = doomControl({ trait: "appearance", field: "opacity" }, designCopy.opacity, opacityDesc, {
     value: Math.round(held * wholeFraction),
   })
-  return { trait: "appearance", label: designCopy.appearance, strips: [[opacity]] }
+  return {
+    trait: "appearance",
+    label: designCopy.appearance,
+    strips: [[opacity]],
+    ...(insideBlock(view, id) ? { note: designCopy.opacityDetaches } : {}),
+  }
 }
 
 export function nodeModel(input: ModelInput): PanelModel {

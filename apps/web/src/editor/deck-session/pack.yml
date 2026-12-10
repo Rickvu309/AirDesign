@@ -15,7 +15,7 @@ door:
     layer-menu.tsx: [LayerMenu]
     notes.tsx: [SlideNotes, notesOf]
     picture-box.ts: [pictureBox]
-    block-link.ts: [selectionBlock]
+    block-link.ts: [insideBlock, selectionBlock]
     refusal-told.ts: [refusalText, tellRefusal, toldDeck]
     selection.ts:
       [Rect, Selection, allIn, kept, marqueeSelection, noSelection, picked, rectBetween, steppedIn, steppedOut, unitOf]
