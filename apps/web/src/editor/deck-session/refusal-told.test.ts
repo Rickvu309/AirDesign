@@ -66,3 +66,20 @@ it("says blocks are still loading when an edit fails before a block's code arriv
   expect(said).toEqual([designCopy.themeBlocksPending])
   expect(loads).toEqual([["figure"]])
 })
+
+it("names the block whose content needs more room when a person's resize cannot shrink it", async () => {
+  const { refusalCopy } = await import("@/copy/editor-copy")
+  const { styles } = await import("@airdesign/taste")
+  const { doom: view, slides } = doom.doomFromTree({
+    theme: styles[0]!.theme,
+    size: { w: 1920, h: 1080 },
+    slides: [{ children: [{ type: "frame", props: { origin: { block: "bump-chart", props: {} } } }] }],
+  })
+  const node = doom.childrenOf(view, slides[0]!)[0]!.id
+  const refused = { refused: "shape", node, prop: "box", field: "box", expect: { code: "content-room" } } as const
+  const deck = { view: () => view, push: () => ({ ok: false, refused }) } as unknown as DoomDeck
+  const said: string[] = []
+  const told = toldDeck(deck, (text) => said.push(text), { show: () => undefined, hide: () => undefined })
+  told.push([])
+  expect(said).toEqual([refusalCopy.contentRoom("Bump chart")])
+})

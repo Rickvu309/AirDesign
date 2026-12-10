@@ -9,7 +9,7 @@ import { rev } from "../model/index.js"
 import { deckNode, kindOf, propOf } from "../model/index.js"
 import { applyStep, countsOf } from "../history/index.js"
 import { changingWrites } from "../model/index.js"
-import { type Refit, landCompiled, settledStep } from "../history/index.js"
+import { type Refit, landCompiled, refitOver, settledStep } from "../history/index.js"
 import { measureWith } from "../layout/index.js"
 import { isRefusal } from "../model/index.js"
 import type { Author, Edit, Doom, Write } from "../model/index.js"
@@ -114,7 +114,8 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
     }
     const plain = stepped(compiled)
     const refitted = by.refit === undefined || isRefusal(plain.next) ? [] : by.refit(view, plain.settled, plain.next)
-    const { settled, next } = refitted.length === 0 ? plain : stepped([...compiled, ...refitted])
+    if (isRefusal(refitted)) return { ...refitted, change: nameOf(intent), at }
+    const { settled, next } = refitted.length === 0 ? plain : stepped(refitOver(compiled, refitted))
     if (isRefusal(next)) return { ...next, change: nameOf(intent), at }
     if (countsOf(next).slides === 0 && countsOf(view).slides > 0) emptied = at
     const before = view

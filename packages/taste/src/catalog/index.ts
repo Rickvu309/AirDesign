@@ -213,7 +213,13 @@ function fillsOf(tree: TreeNode, definition: Definition) {
   return (tree.props as Settable).origin?.form === "poster" ? "slide" : definition.fills
 }
 
-function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Deck, definition: Definition): Measured {
+function measured(
+  tree: TreeNode,
+  room: Room,
+  { theme, size, values, free }: Deck,
+  definition: Definition,
+  asked?: number,
+): Measured {
   const props = tree.props as Settable
   const placed = { ...tree, props: { ...props, box: { ...props.box!, x: 0, y: 0, ...room } } }
   const { doom: fold, slides } = laidOut(definition.name, placed, { theme, size })
@@ -229,6 +235,7 @@ function measured(tree: TreeNode, room: Room, { theme, size, values, free }: Dec
       definition.checkLines,
       free,
       labelGapOf(definition.labelsApart, theme),
+      asked,
     ),
   }
 }
@@ -458,4 +465,14 @@ export function leastBox(name: string, raw: unknown, deck: Deck): { readonly w: 
   const variables = variablesOf(deck.theme, deck.size, deck.values)
   const kit = kitFor(definition, { theme: deck.theme, variables })
   return resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit, raw), variables)
+}
+
+export function faultAt(origin: Props["origin"], deck: Deck, room: Room): string | undefined {
+  const definition = definitionOf(origin.block)
+  try {
+    return measured(drawnAt(origin, deck, room).tree, room, deck, definition, room.h).fault
+  } catch (error) {
+    if (error instanceof BlockPropertyError) return error.message
+    throw error
+  }
 }

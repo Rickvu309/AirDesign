@@ -62,6 +62,7 @@ export const fieldForms = {
   "crop-fit": "fit crop, or no fit.",
   "insert-or-text": "Insert or text, not both.",
   "needs-layout": "a row or column layout",
+  "content-room": "A box the block's content fits in.",
   "line-attachment": "A shape or an image on the same slide, not the line itself.",
   "path-data": "SVG path data.",
   "horizontal-align": "left, center or right.",

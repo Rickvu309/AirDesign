@@ -63,6 +63,7 @@ export const refusalCopy = {
   cycle: "Unable to put a layer inside itself.",
   stale: "Unable to make this change. The deck changed, so try again.",
   refused: "Unable to make this change.",
+  contentRoom: (block: string) => `Unable to resize the ${block.toLowerCase()}. Its content needs more room.`,
   undoChanged: "Unable to undo. Someone else changed those layers.",
   redoChanged: "Unable to redo. Someone else changed those layers.",
 } as const

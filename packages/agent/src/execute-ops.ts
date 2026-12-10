@@ -5,7 +5,7 @@ import { doomRefused, refused, type Answer } from "./answer.js"
 import { detachedNote, noteDetached } from "./detached-note.js"
 import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
-import { resizedBelowMinimum } from "./box-minimum.js"
+import { resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
@@ -196,7 +196,7 @@ async function compile(
   const { theme, size, values } = doom.deckOf(plan.view)
   const read = doom.readIntent({ ...raw, op: intent }, variablesOf(theme, size, values))
   if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
-  const short = resizedBelowMinimum(plan.view, read)
+  const short = resizedBelowMinimum(plan.view, read) ?? resizedPastFit(plan.view, read)
   if (short !== undefined) stop(plan, op, verb, short)
   const named = withKnownIcons(withCatalogFonts(read))
   if ("fields" in named) stop(plan, op, verb, named)

@@ -90,7 +90,19 @@ function resized(fold: doom.Doom, root: doom.NodeId, by: "a person's corner drag
   return { step: { ...made.edit, rev: made.after.rev }, before: fold, after: made.after }
 }
 
-const names = ["options-table", "column", "data-flow", "card-grid", "table", "figure"]
+const names = [
+  "options-table",
+  "column",
+  "data-flow",
+  "card-grid",
+  "table",
+  "figure",
+  "rack",
+  "state-machine",
+  "rag-pipeline",
+  "bump-chart",
+  "flowchart",
+]
 
 describe("undo of a resize brings the block back exactly, with its marks and its link", () => {
   for (const name of names)

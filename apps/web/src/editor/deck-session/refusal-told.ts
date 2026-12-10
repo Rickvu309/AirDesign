@@ -9,6 +9,8 @@ import { blockName, detachedBlocks, unlinkedBlocks } from "./block-link"
 import { tellDetach, type DetachTell } from "./detach-told"
 
 export function refusalText(view: doom.Doom, refusal: doom.Refusal): string {
+  if (refusal.expect?.code === "content-room" && refusal.node !== undefined)
+    return refusalCopy.contentRoom(blockName(view, refusal.node))
   switch (refusal.refused) {
     case "limit":
       if (refusal.node !== undefined) return refusalCopy.tooLarge

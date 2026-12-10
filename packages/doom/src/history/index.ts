@@ -14,7 +14,7 @@ export { type Grown, type Tree, type TreeNode, TreeRefused, type TreeSlide, doom
 export { freeLineEnds, freedEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
 export { type Replaced, type RunEdit, type Undone, invertRun, readRunEdit, replacedBy } from "./invert-run.js"
 export { invert } from "./invert.js"
-export { type LandBy, type Landing, type Refit, land, landCompiled, landOn, settledStep } from "./land.js"
+export { type LandBy, type Landing, type Refit, land, landCompiled, landOn, refitOver, settledStep } from "./land.js"
 export { lineEndsBack } from "./line-ends-back.js"
 export { deckPictures, imageAssets, liveClone, slideClone } from "./live-clone.js"
 export { leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots } from "./lost-ends.js"
