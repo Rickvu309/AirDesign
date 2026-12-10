@@ -20,6 +20,13 @@ const paths = [
   "/privacy",
   "/terms",
   "/mcp",
+  "/docs",
+  "/docs/person",
+  "/docs/agent",
+  "/docs/developer",
+  "/docs/tools",
+  "/docs/routes",
+  "/docs/settings",
 ]
 const phone = { width: 390, height: 844 }
 const widths = [{ width: 320, height: 568 }, phone, { width: 844, height: 390 }]
@@ -44,9 +51,7 @@ async function open(page: Page, path: string) {
 
 test("every built page keeps zoom on, reaches under the notch, answers the keyboard, and gates hover on a mouse", () => {
   const built = pagesIn(site.dist)
-  expect(built.map((page) => page.path).sort()).toEqual(
-    ["/", "/mcp", "/privacy", "/sign-in", "/sign-in/check", "/sign-in/elsewhere", "/sign-in/expired", "/terms"].sort(),
-  )
+  expect(built.map((page) => page.path).sort()).toEqual([...paths].sort())
   const findings = built.flatMap(({ path, html }) => {
     const css = stylesOf(site.dist, html)
     return [
