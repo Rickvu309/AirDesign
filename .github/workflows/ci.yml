@@ -146,12 +146,11 @@ jobs:
           log=$(mktemp)
           timeout --kill-after=30s 4m node tooling/vitest/check-mutation.mjs --changed-from HEAD^1 > "$log" 2>&1 || code=$?
           cat "$log"
-          if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
-            echo "mutation stopped at its 4 minute limit with no total. It blocks nothing."
-          elif grep -q "Initial test run timed out" "$log"; then
-            echo "::warning title=mutation::the first run of the tests hit Stryker's time limit, so no fault was planted. It blocks nothing."
+          if [ "$code" -eq 124 ] || [ "$code" -eq 137 ] || grep -q "Initial test run timed out" "$log"; then
+            echo "::error title=mutation::mutation ran past its 4 minute limit before it planted a fault, so it read nothing. Lower pullRequestSeconds or namedTestLimit in tooling/vitest/check-mutation.mjs."
+            exit 1
           elif [ "$code" -ne 0 ]; then
-            echo "mutation crashed, exit $code. Its lines above say why."
+            echo "mutation failed, exit $code. Its lines above say why."
             exit "$code"
           fi
       - if: "!cancelled() && steps.work.outputs.mutation == 'true'"

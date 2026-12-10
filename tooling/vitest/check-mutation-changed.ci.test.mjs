@@ -1,13 +1,13 @@
-import { reportChanged, untested } from "./check-mutation.mjs"
+import { outOfTime, reportChanged, untested } from "./check-mutation.mjs"
 import { scratchProject, vitestTest } from "./check-mutation-scratch.mjs"
 import { same } from "../shared/same.mjs"
 
 const project = scratchProject("check-mutation-changed")
 const { write, git, commit, said, options } = project
 const clampTest = "packages/core/src/clamp.test.ts"
-const run = async (select) => {
+const run = async (select, more) => {
   said.length = 0
-  return { code: await reportChanged("base", options(select)), text: said.join("\n") }
+  return { code: await reportChanged("base", options(select, more)), text: said.join("\n") }
 }
 
 try {
@@ -30,6 +30,13 @@ try {
     "the score is printed",
     weak.text.split("\n").filter((line) => line.startsWith("mutants")),
     ["mutants 5  killed 3  survived 2  no-coverage 0  timeout 0  errors 0  score 60%"],
+  )
+
+  const late = await run(() => [clampTest], { within: 0.3 })
+  same(
+    "a run stopped at its budget before it planted a fault fails, and says what to lower",
+    [late.code, late.text.split("\n").at(-1)],
+    [1, outOfTime(["packages/core/src/clamp.ts"])],
   )
 
   const none = await run(() => [])
@@ -88,7 +95,7 @@ try {
   same(
     "a change no test in its own package checks fails the job, and says a test elsewhere is not counted",
     [elsewhere.code, elsewhere.text.split("\n").at(-1)],
-    [1, untested(["packages/core/src/wrap.ts"])],
+    [1, untested(["packages/core/src/wrap.ts"], 1)],
   )
 } finally {
   project.remove()
