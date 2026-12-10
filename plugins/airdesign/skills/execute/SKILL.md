@@ -25,7 +25,7 @@ One script can find and use a template: `const [found] = templates({ query: "pit
 
 ## Share
 
-Only the person, in the editor, lets more people see a deck or template: `share`, `shareLink` to `everyone`, `presentLink({ on: true })` and a wider template visibility are refused. Owner only; `deck` defaults to the open deck: `people({ deck? })`, `unshare({ deck?, email })`, `shareLink({ deck?, access: "restricted", role })`, `presentLink({ deck?, on: false })`. For a template: `people({ template })`, `unshare({ template, email })`, `templateAccess({ template, visibility: "restricted" })`, `publishTemplate({ template, name?, description?, tags? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
+Only the person, in the editor, lets more people see a deck or template: `share()`, `shareLink` to `everyone`, `presentLink({ on: true })` and a wider template visibility are refused. Owner only; `deck` defaults to the open deck: `people({ deck? })`, `unshare({ deck?, email })`, `shareLink({ deck?, access: "restricted", role })`, `presentLink({ deck?, on: false })`. For a template: `people({ template })`, `unshare({ template, email })`, `templateAccess({ template, visibility: "restricted" })`, `publishTemplate({ template, name?, description?, tags? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
 
 ## The script
 
