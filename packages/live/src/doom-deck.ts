@@ -504,7 +504,7 @@ export function connected(
 
   async function redoing(run: string): Promise<{ readonly now: doom.Doom; readonly redone: doom.Undoing } | RedoneRun> {
     if (view().runs.get(run)?.undone !== true) return { ok: false, reason: "nothing" }
-    if (!(await catchUp()).ok) return { ok: false, reason: "offline" }
+    if (!(await catchUp().catch(() => ({ ok: false }))).ok) return { ok: false, reason: "offline" }
     const read = await undoneTurnOf(remote, deck, view, run, resync)
     if (!read.ok) return read
     const now = view()

@@ -91,7 +91,7 @@ export async function undoneTurnOf(
   )
   const named = [...writtenNodes([(undone.edit as { readonly writes?: unknown }).writes, undone.replaced])]
   const missing = named.filter((node) => !created.has(node) && !viewOf().nodes.has(node as doom.NodeId))
-  if (missing.length > 0 && !(await hold(missing))) return { ok: false, reason: "unavailable" }
+  if (missing.length > 0 && !(await hold(missing).catch(() => false))) return offline
   const turn = doom.readRunTurn(undone, viewOf())
   return doom.isRefusal(turn) ? { ok: false, reason: "unavailable" } : { ok: true, turn }
 }
