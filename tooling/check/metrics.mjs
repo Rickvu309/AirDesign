@@ -2,10 +2,10 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { changesFrom, unitShardVariable } from "./check-steps.mjs"
+import { changesFrom, onCi, unitShardVariable } from "./check-steps.mjs"
 import { knowsMain } from "../gate/checked.mjs"
 import { titleLimit } from "../shared/title.mjs"
-import { readRun } from "../timings/vitest-metrics.mjs"
+import { readRun, resultFile } from "../timings/vitest-metrics.mjs"
 import { worktreeFiles } from "../shared/git-files.mjs"
 import { scorePrefix } from "../vitest/check-mutation.mjs"
 
@@ -61,8 +61,8 @@ const splitMeasures = ({ current, total }) => {
   }
 }
 
-export const measuredHere = (env) => {
-  if (changesFrom(env).unitTests !== "all")
+export const measuredHere = (env, reported = () => true) => {
+  if (changesFrom(env).unitTests !== "all" || (!onCi(env) && !reported()))
     return Object.fromEntries(Object.entries(measures).filter(([name]) => !readFromUnitRun.has(name)))
   const shard = unitShardOf(env)
   return shard === undefined ? measures : splitMeasures(shard)
@@ -159,13 +159,14 @@ export const metricLines = (rows) => {
 
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
-  const measuring = measuredHere(process.env)
-  const { rows, drift } = await readMetrics(path.resolve(path.dirname(self), "..", ".."), measuring).catch((error) => {
+  const root = path.resolve(path.dirname(self), "..", "..")
+  const measuring = measuredHere(process.env, () => fs.existsSync(resultFile(root)))
+  const { rows, drift } = await readMetrics(root, measuring).catch((error) => {
     console.error(error.message)
     process.exit(1)
   })
   for (const line of metricLines(rows)) console.log(line)
-  if (changesFrom(process.env).unitTests !== "all")
+  if ([...readFromUnitRun].some((name) => !(name in measuring)))
     console.log(
       `${[...readFromUnitRun].join(" and ")} read the whole unit run, and this run did not run every unit test, so main's full run measures them.`,
     )
