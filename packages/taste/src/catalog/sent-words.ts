@@ -120,6 +120,7 @@ export function sentWords<T>(
   schema: Sent,
   build: () => T,
   draw: (props: Sent) => unknown,
+  held: unknown = raw,
 ): T {
   try {
     return build()
@@ -134,7 +135,7 @@ export function sentWords<T>(
           : error instanceof BlankPartError
             ? blank(block, sent, schema, error)
             : error
-    named.message = clipped(named.message, sent)
+    named.message = clipped(named.message, sent, held)
     throw named
   }
 }

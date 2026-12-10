@@ -1,6 +1,6 @@
 import { bytesOf, limits } from "@airdesign/doom"
 
-import { quote } from "./deck-words.js"
+import { quote, seen } from "./deck-words.js"
 import { fixedFacts } from "./fixed-facts.js"
 
 export type Step = string | number
@@ -85,12 +85,21 @@ const fewer = (note: string) =>
       : `${names.slice(0, listedMost - 1).join(", ")} and ${counted(names.length - listedMost + 1)} more`
   })
 
-export function clipped(note: string, sent: unknown): string {
-  const long = textLeaves(sent)
-    .flatMap(({ text }) => [text, text.trim(), text.trim().replace(/\s+/gu, " "), quote(text).slice(1, -1)])
+export function clipped(note: string, sent: unknown, held: unknown = sent): string {
+  const long = [...textLeaves(sent), ...textLeaves(held)]
+    .flatMap(({ text }) => [
+      text,
+      text.trim(),
+      text.trim().replace(/\s+/gu, " "),
+      JSON.stringify(text).slice(1, -1),
+      quote(text).slice(1, -1),
+    ])
+    .map(seen)
     .filter((text) => [...text].length > most)
     .toSorted((left, right) => right.length - left.length)
-  return fewer(long.reduce((said, text) => (said.includes(text) ? said.replaceAll(text, shortened(text)) : said), note))
+  return fewer(
+    long.reduce((said, text) => (said.includes(text) ? said.replaceAll(text, shortened(text)) : said), seen(note)),
+  )
 }
 
 export function sentLeaves(sent: unknown, keys: ReadonlySet<string>): readonly TextLeaf[] {

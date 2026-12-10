@@ -20,4 +20,6 @@ export function quote(words: string): string {
   return JSON.stringify(kept)
 }
 
+export const seen = (words: string): string => words.replace(dropped, "").replace(/[\p{Zl}\p{Zp}]/gu, " ")
+
 export const verbatim = (words: string): string => JSON.stringify(words).replace(shownAsCode, escaped)

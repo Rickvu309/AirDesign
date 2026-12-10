@@ -449,6 +449,7 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
         return keepTableSlots({ ...origin, block: definition.name }, base, next)
       }),
     (props) => fitted(definition, { ...(given as object), ...props }, room, deck, false),
+    given,
   )
 }
 
