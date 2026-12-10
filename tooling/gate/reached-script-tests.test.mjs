@@ -10,6 +10,7 @@ const scripts = {
   "tooling/judge/judge-sheet.mjs": [],
   "tooling/judge/judge-sheet.test.mjs": ["tooling/judge/judge-sheet.mjs"],
   "tooling/where/where.test.mjs": [],
+  "tooling/judge/judge-scratch.ci.test.mjs": ["tooling/judge/judge-sheet.mjs"],
 }
 
 same(
@@ -36,6 +37,14 @@ same(
   "a tooling test that reads a changed file is reached",
   scriptTestsReached(["apps/web/src/a.ts"], scripts, { "tooling/where/where.test.mjs": ["apps/web/src/a.ts"] }).files,
   ["tooling/where/where.test.mjs"],
+)
+
+same(
+  "a script test named .ci.test.mjs is left to ci, so a slow scratch run never lengthens the gate",
+  scriptTestsReached(["tooling/judge/judge-sheet.mjs"], scripts, {
+    "tooling/judge/judge-scratch.ci.test.mjs": ["tooling/judge/judge-sheet.mjs"],
+  }).files.includes("tooling/judge/judge-scratch.ci.test.mjs"),
+  false,
 )
 
 console.log("reached-script-tests tests passed")
