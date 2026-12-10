@@ -89,3 +89,17 @@ it.for(blocks().map(({ name, props }, at) => ({ name, props, at })))(
     expect(ms).toBeLessThan(bound)
   },
 )
+
+it.for([
+  ["a digit run", `"1".repeat(600) + " x"`],
+  ["spaced digits", `"1 ".repeat(300) + "x"`],
+])(
+  "reads %s on a slide light enough to check, beside a chart, within the bound",
+  { timeout: 300_000 },
+  async ([, words]) => {
+    const script = `block(first, "line", {}, { w: 1100 })\ntext(first, "caption", ${words}, { x: left, y: 300, w: 1600, h: 200 })`
+    const read = await timed(() => slideFindings(script))
+    expect(read.result).not.toHaveProperty("refused")
+    expect(read.ms).toBeLessThan(bound)
+  },
+)
