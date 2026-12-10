@@ -57,7 +57,7 @@ const github = ({
     const said = args.join(" ")
     asked.push(said)
     if (said.startsWith("pr view")) return ok(JSON.stringify(pulls[0]))
-    if (said.startsWith("api repos/Owner/AirDesign/pulls?head=")) return ok(JSON.stringify(pulls))
+    if (said.includes("pulls?head")) return ok(JSON.stringify(pulls))
     if (said.includes("branch=main&event=push")) return ok(JSON.stringify(main === undefined ? [] : [main]))
     if (said.includes("/actions/workflows/ci.yml/runs?")) return ok(JSON.stringify(runs))
     if (said.includes("/pulls/41/files")) return ok(files.join("\n"))
