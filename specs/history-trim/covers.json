@@ -4,8 +4,8 @@
     {
       "file": "apps/api/src/platform/migrations/0056-trim-old-history.ts",
       "names": ["sql"],
-      "digest": "6f0a71783940",
-      "blob": "982fa6a5eb187a23b1727ce4116f5628159b82fb"
+      "digest": "1ea4a2af265d",
+      "blob": "fbcf636865a38f3b4264c591dc70e7f121e90ac6"
     },
     {
       "file": "apps/api/src/doom/history-trim.ts",
@@ -16,8 +16,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["sinceSql", "sinceDoom", "editDoom"],
-      "digest": "0aaf3297783a",
-      "blob": "8a52576c136c6b43b728e179dfc4ad4171916c37"
+      "digest": "c8155e611d57",
+      "blob": "3045d49592f00bbebdb241488d0d6e9f9bab19a4"
     },
     {
       "file": "apps/api/src/doom/doom-run-record.ts",

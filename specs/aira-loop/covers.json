@@ -22,14 +22,14 @@
     {
       "file": "apps/api/src/aira/aira-route.ts",
       "names": ["airaRouteList"],
-      "digest": "e5e7e0d1c650",
-      "blob": "5f9f9f8b8d12bb5757aa053b5ef0463d115dcfbf"
+      "digest": "91be7b7ea4c4",
+      "blob": "3f4dd81a83af0101ce3f7e8b38e40ca960296712"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["spendOnce", "editDoom"],
-      "digest": "1cf369dab0ed",
-      "blob": "8a52576c136c6b43b728e179dfc4ad4171916c37"
+      "digest": "ccaa5f968328",
+      "blob": "3045d49592f00bbebdb241488d0d6e9f9bab19a4"
     },
     {
       "file": "apps/api/src/mcp/mcp.ts",
