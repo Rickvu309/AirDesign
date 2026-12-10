@@ -1,13 +1,13 @@
 import { randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
-import { newDeckTheme } from "@airdesign/taste"
 import { Client as Admin } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { postgresInfo, serve, signInByCode, png } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
 
 const origins = { publicOrigin: "https://app.example", siteOrigin: "https://site.example" }
@@ -26,14 +26,13 @@ type Uploaded = {
 describe("an agent uploads an image file to a deck through a link execute gives it", () => {
   const mails: Mail[] = []
   const store = new LocalOriginalStore()
-  const fonts = new FontSource(store)
+  const fonts = new FontSource(fontShelf(shelfFolder))
   let base = ""
   let pool: Sql = openPool("postgres://deck@127.0.0.1/api")
   let admin = new Admin()
   let close = async () => {}
 
   beforeAll(async () => {
-    for (const font of Object.values(newDeckTheme.fonts)) await fonts.family(font)
     const info = await postgresInfo()
     const session = openPool(info.session, "image-upload-session")
     pool = openPool(info.deck, "image-upload-deck")

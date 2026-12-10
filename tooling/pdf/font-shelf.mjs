@@ -18,7 +18,14 @@ export const shelvedFamilies = [
   "Source Serif 4",
 ]
 
-export const paintedFamilies = ["Inter", "Source Sans 3", "Source Serif 4", "Source Code Pro", "Noto Sans Symbols 2"]
+export const paintedFamilies = [
+  "IBM Plex Sans",
+  "Inter",
+  "Source Sans 3",
+  "Source Serif 4",
+  "Source Code Pro",
+  "Noto Sans Symbols 2",
+]
 
 export const shelfFolder = join(homedir(), ".cache/airdesign/fonts")
 
