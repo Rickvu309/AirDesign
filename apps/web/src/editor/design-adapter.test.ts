@@ -373,7 +373,7 @@ describe("picture, icon, frame and line", () => {
       },
     ])
     const line = modelOf("rule", labelled)
-    expect(line.sections.map((section) => section.trait)).toEqual(["alignment", "text", "border"])
+    expect(line.sections.map((section) => section.trait)).toEqual(["alignment", "appearance", "text", "border"])
     expect(find(line, "text", "style").value).toBe("caption")
     const restyled = write(["rule"], find(line, "text", "style"), "label", labelled)
     expect(prop(restyled, "rule", "text")?.style).toBe("label")

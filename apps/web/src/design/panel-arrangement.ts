@@ -117,6 +117,7 @@ export const sectionStrips: Readonly<Record<SectionName, readonly Strip[]>> = {
   ],
   fills: [[placed("paint", hidden, { options: fills })], [placed("paint.solid", hidden)]],
   alignment: [[placed("align", hidden), placed("distribute", hidden)]],
+  appearance: [[placed("opacity", inside)]],
   pictureFill: [],
   textFill: [[placed("value", hidden, { options: fills })], [placed("value.solid", hidden)]],
   border: [

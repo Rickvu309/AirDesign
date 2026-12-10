@@ -28,12 +28,14 @@ export function detachedBlocks(
   writes: readonly doom.Write[],
 ): readonly doom.NodeId[] {
   const roots = new Set<doom.NodeId>()
+  const chosen = new Set(writes.flatMap((write) => (write.prop === "origin" ? [write.node] : [])))
   for (const write of writes) {
     for (const root of blocksAbove(before, write.node)) roots.add(root)
     const parent = write.prop === "parent" ? (write.value as doom.Props["parent"])?.id : undefined
     if (parent !== undefined) for (const root of blocksAbove(before, parent)) roots.add(root)
   }
   return [...roots].filter((root) => {
+    if (chosen.has(root)) return false
     const now = after.nodes.get(root)
     return doom.isLive(now) && doom.propOf(now, "origin") === undefined
   })

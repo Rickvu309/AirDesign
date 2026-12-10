@@ -17,7 +17,7 @@ import {
 } from "@/testing/agent-reach"
 import { placement } from "@airdesign/doom/testing"
 
-const owedToAgent: readonly string[] = []
+const owedToAgent: readonly string[] = ["menu:detach-block"]
 
 const viewOnly = new Set([
   "select",

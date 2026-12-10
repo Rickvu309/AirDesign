@@ -1,14 +1,20 @@
 import * as doom from "@airdesign/doom"
-import { propOf } from "@airdesign/doom"
 import { useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { editorCopy } from "@/copy/editor-copy"
 import { hitChain } from "@/editing/hit-test"
 import { intentWrites } from "./editor-intents"
-import { togglable, toggleIntents } from "./toggle-intents"
+import { toggleIntents } from "./toggle-intents"
+import { layerMenuItems, type LayerMenuItem } from "./layer-menu-items"
 import { picked, unitOf, type Selection } from "./selection"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
+
+const itemLabels: Readonly<Record<LayerMenuItem["kind"], string>> = {
+  mask: editorCopy.useAsMask,
+  unmask: editorCopy.removeMask,
+  detach: editorCopy.detachBlock,
+}
 
 function editingText(target: EventTarget | null): boolean {
   return target instanceof Element && target.closest("[contenteditable]") !== null
@@ -24,7 +30,6 @@ export function LayerMenu(props: {
   readonly client: EditorClient
   readonly slideBox: RefObject<HTMLDivElement | null>
 }) {
-  const chosen = useRef<readonly doom.NodeId[]>([])
   const point = useRef({ x: 0, y: 0 })
   const anchor = useRef({
     getBoundingClientRect() {
@@ -33,7 +38,7 @@ export function LayerMenu(props: {
   })
   const applied = useRef(false)
   const [open, setOpen] = useState(false)
-  const [label, setLabel] = useState<string>(editorCopy.useAsMask)
+  const [items, setItems] = useState<readonly LayerMenuItem[]>([])
   const { view, geometry, selection, onSelection, scale, client, slideBox } = props
 
   function onContextMenu(event: ReactMouseEvent) {
@@ -49,33 +54,32 @@ export function LayerMenu(props: {
         : { x: (event.clientX - box.left) / visual, y: (event.clientY - box.top) / visual }
     const chain = hitChain(geometry.roots, at, 4.5 / (visual || 1), (id) => doom.lockedIn(view, id))
     if (chain === null) {
-      chosen.current = []
       setOpen(false)
       return
     }
     const deep = event.metaKey || event.ctrlKey
     const unit = unitOf(chain, selection.inside, deep)
     const next = selection.ids.includes(unit.id) ? selection : picked(chain, selection, { shift: false, deep })
-    const layers = togglable(view, next.ids)
-    if (layers.length === 0) {
-      chosen.current = []
+    const offered = layerMenuItems(view, next.ids)
+    if (offered.length === 0) {
       setOpen(false)
       return
     }
-    chosen.current = layers
     applied.current = false
     point.current = { x: event.clientX, y: event.clientY }
     if (next !== selection) onSelection(next)
-    const covered = layers.every((id) => propOf(view.nodes.get(id), "mask") === true)
-    setLabel(covered ? editorCopy.removeMask : editorCopy.useAsMask)
+    setItems(offered)
     setOpen(true)
   }
 
-  function apply() {
+  function apply(item: LayerMenuItem) {
     if (applied.current) return
     applied.current = true
-    const made = intentWrites(view, toggleIntents(view, chosen.current, "mask"))
-    if (made !== null) client.push(made.writes)
+    if (item.kind === "detach") client.push(item.layers.map((node) => ({ node, prop: "origin", value: null })))
+    else {
+      const made = intentWrites(view, toggleIntents(view, item.layers, "mask"))
+      if (made !== null) client.push(made.writes)
+    }
     setOpen(false)
   }
 
@@ -84,15 +88,18 @@ export function LayerMenu(props: {
       {props.children}
       <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
         <DropdownMenuContent anchor={anchor.current} finalFocus={false} data-keeps-selection data-layer-menu>
-          <DropdownMenuItem
-            onPointerDown={(event) => {
-              if (event.button !== 0) return
-              apply()
-            }}
-            onClick={apply}
-          >
-            {label}
-          </DropdownMenuItem>
+          {items.map((item) => (
+            <DropdownMenuItem
+              key={item.kind}
+              onPointerDown={(event) => {
+                if (event.button !== 0) return
+                apply(item)
+              }}
+              onClick={() => apply(item)}
+            >
+              {itemLabels[item.kind]}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

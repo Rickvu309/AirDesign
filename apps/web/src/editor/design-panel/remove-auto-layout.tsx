@@ -1,14 +1,17 @@
 import { useId } from "react"
 import { Button } from "@/components/ui/button"
 import { designCopy } from "@/copy/design-copy"
+import { editorCopy } from "@/copy/editor-copy"
 import { EditorIcon } from "@/components/ui/editor-icons"
 
 export function RemoveAutoLayoutButton({
   onRemove,
   reason,
+  detach = false,
 }: {
   readonly onRemove: (() => void) | undefined
   readonly reason: string | undefined
+  readonly detach?: boolean
 }) {
   const reasonId = useId()
   return (
@@ -23,8 +26,8 @@ export function RemoveAutoLayoutButton({
         onClick={onRemove}
         disabled={onRemove === undefined}
       >
-        <EditorIcon name="unframe" size={16} />
-        {designCopy.removeAutoLayout}
+        <EditorIcon name={detach ? "unlink" : "unframe"} size={16} />
+        {detach ? editorCopy.detachBlock : designCopy.removeAutoLayout}
       </Button>
       <p id={reasonId} role="status" className="mt-1.5 text-xs text-muted-foreground empty:sr-only">
         {reason}
