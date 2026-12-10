@@ -3,164 +3,164 @@
   "unit": "block/headline-number",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:2e63583fbcf749b42209dd49d92e77a3db050830e078a0cfdef4af8ad86a9c25",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:40ad7ba1c19f8de952f0028d1a1428de00f44f3ae904e4c8c6931fea76bb67ad",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:681abf821f3cd42b3eaae2d3880035e6da2cd3c092f76fe8112c1c7be3bd9e29",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:d81f8f5b5d7562ef0070b02f39c43e18ead190a3ba87f43492e57dfdc3ad2b32",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "clinical.dense.standard": {
-      "data": "sha256:8ba7c4a393036d6104f6977dce612212676f29961b6d13662238a79b4f0c22fc",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:a9a31f9f0fb45fa55ed8adf4ea28bc7858411207f32b52c58dbf0c7fa89d773a",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "clinical.dense.wide": {
-      "data": "sha256:75db396623749f61692ea6b5778dce673e441a730afe84e633fe4b348dce7206",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:82973180d1ad0a8b37b0356e14fa2f4fb8863554cfc7b4c106a75dd410d017d4",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "clinical.standard": {
-      "data": "sha256:0957c97c84f88a42ef40072e1d138a9e74699a7a077f8b6bd9bf639b31971e12",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:5e7b389b0332b0003a8307192b926ca21efcd78e8f32e810f07225c362561735",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "clinical.wide": {
-      "data": "sha256:2fd137791da8920d675b5c2919b1c96dbe3e14a0599315a7c16d28569749b328",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:1120dfc655c7b6f4afe487878eb5188f3e6bf8132f02a87bd4f6193f2967f710",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "consulting.dense.standard": {
-      "data": "sha256:f2939138ee49ee7e856f6a4a6e2e4a0e328b874ec72646d17b74008e7bec9bed",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:eaa672c76790ae0046569b497044b509b674ba6061e909f094392429f16442a3",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "consulting.dense.wide": {
-      "data": "sha256:ed3b42c61b63cd1aa55ced8de1e1f441b69d4d3de014c0a7241b9487f912d68b",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:a22b941985449090010ee09bd4e730054138d394846822aa96b18c030ccf51dd",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "consulting.standard": {
-      "data": "sha256:9c439ed0aecd3998d47441c446a5325df60ee6dd7036eeed969d9140e2842e97",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:2c00b08e106aa403acbe7e44703316b1cb9d35aa64c362ec18f379c1dcab1af8",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "consulting.wide": {
-      "data": "sha256:554f862f33258ae832f7b2b841b88071056649c1a88524be7c021d143cda7a5e",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:e17b953c4876de4b98c8d99abf68a1a9ca33d33ba02c66bba95a35018c9d5dd6",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "editorial.research.standard": {
-      "data": "sha256:1fd72c2a3a3e0d40044c301aa0ad63884fd481f2bb71ba0876c7d811021e2ce2",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:7043dd5814d90061714c00e6c050934f9389f9e2f0d916b27455343aaf4659e4",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "editorial.research.wide": {
-      "data": "sha256:df65593a7863c1e1dc0087f3d9e43579209d71ab6d3998fb1309a1b7f6337030",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:3b3f14ee86c61b9f2ebc7d8c6ea4d40be07d790333cd43654ec38aea88489c8e",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "editorial.standard": {
-      "data": "sha256:37a22e6933b09e437716a4afd4faa84178d3803a11a9658df5d38de1855680e6",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:36b909819cfecfc9b30829412c59568fdfa63cc6052eb1b25bb05a169ed5f960",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "editorial.wide": {
-      "data": "sha256:bb86d5c8965fcfb26a3d9c16d2fcec7fbcf72dab2cc20e25b5704f09ca3cd481",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:e9a8f0cc5d57375f0527f8da25139179f43eb5ea4582887fbe504b19a8e80e37",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "house.standard": {
-      "data": "sha256:43441abeb2077e59776f0552b739a4cb4b3652d54d70a39bd8aa9f754c1210d9",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:40fd00b49f63723d1199469bfe64db08511aee149f8f36174c569789ef33b8df",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "house.wide": {
-      "data": "sha256:b51894f9bb5c7fecbbe551bb2bedd9a841a96643bbe46aa70c9b3a1e3a1a3fb6",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:b5871c961e81c2ac5a0b2aee308fd5a6ff7bb00a5d0bcff2f122d066df208149",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:2f357ea489c4227cd77eff25d3a8a4d153230b656546922314a794a4eb5252b8",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:32dcfc62b20facd3af6bfbd7d64676396d3597baf36730c00ecf5074bd448173",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:e175764ad2285b83430a94f4673409c744f259e0188e8d7e1c804abb5d059889",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:65223109ff02dc78bb21307ff8654807df23a721334ec591c6171b5549db0ab6",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "midnight.growth.standard": {
-      "data": "sha256:1640ec2c2afa56f1fbd16cade361dd5f3b6dcee0164af1d5392a74a0720d14a9",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:8800df603ba73f0e0b965097eb325cae08b7e20e4d07c3c90312430a38258695",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "midnight.growth.wide": {
-      "data": "sha256:e36f6206ef5d51d0a8d276ae0b6a0735cb90854562450a4e8c66b2d039df8ef6",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:6f565daba30db520e195530fbaa271ed60cdb0b76b0b0186a8131becfba6faee",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "midnight.standard": {
-      "data": "sha256:b8609e95c24c03865f5ed34efeb93ff96d75ad06dfd1e8c1bd634b5fd1eeb219",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:b3789b28b0b6f311524f64f1684fa78bfbfcb065386c5e1c46f06a36c94df4c8",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "midnight.wide": {
-      "data": "sha256:5796cce218f67ce309ce4ee75c985711ab4f3d19e95eba0541b3a13780c14596",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:86afd7cd7e70c616109ca7e42efa7f21cc5f24372c4b6566435417247d4e080b",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "neutral.calm.standard": {
-      "data": "sha256:4461b6aa72f7ae177ab6bc1c5c250d24b8596e9bf5dc44eeecf2b9ae43a9bc91",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:6255aa375dd880292a089198f651284a78668944aae2d4c7e836d809d358d7ee",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "neutral.calm.wide": {
-      "data": "sha256:8c9063d9efcff9a3cb6609f1862937b790032275940eb093294c8e7444dbeb00",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:5d714cb8c780bbf65603b623a08720fccf938fcfa47cfb3e44d006fe9c8790d9",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "neutral.dense.standard": {
-      "data": "sha256:a173e1d5d8478bb07e98ed67621e331a8e217f64409c29a282737ff67f94b188",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:b4e6b188684178f25531473a4fee53cd3e164b3a1c98a1420b14c62dfec83471",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "neutral.dense.wide": {
-      "data": "sha256:87fa72f74758a7f6c5b04245c033ec61e4a9c02ecc9fd053bf883f675f410fca",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:34c8150d979750f9f8938a1be4e94dddd7e622961e5e411b76d063465e63dcd4",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "neutral.standard": {
-      "data": "sha256:92ad7432849f49407b25bab82b839614b44b70c2cb19717ddf2d6d07b1bfb903",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:e835985cda6defec92c274588c2ac96e4f2adf38c1c54220ea1e304a5b8d566f",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "neutral.wide": {
-      "data": "sha256:19b87e363aa425f77b4a9c0a5c7fbd7605d05084a99d3df67f786d2a21ae19ca",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:78f9126d80268d2a27c1dac8f6e3bd26f81634f6d38d74dd62fb6b155a297952",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "technical.dense.standard": {
-      "data": "sha256:e4917c63ae37077de746bedbc4cb163a01d07a93745d1203445058d921316f05",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:e04d9efb51fe1c033a98d27e0303e009a6139572543a39ae4b6522e8b143d62b",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "technical.dense.wide": {
-      "data": "sha256:d8f9f3f93045b8882fef2a17e395799df1b257ddad4bdb3dc33981dac78fe6e2",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:c6f215717488c1f13c63c0c7b7d6422411668b4ef72a3c77ad6d423b978a561c",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "technical.standard": {
-      "data": "sha256:773fa466799801ae0d8823b3f2e6b4d0a958bcccd9446e23907a67a558679648",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:cb6a8cf1c4f2639c78dc81bfa0167df5a802f2d146517abac138ae7d178471c0",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     },
     "technical.wide": {
-      "data": "sha256:67af33038502ac666f6040cd686319f5be2d38de8f7bcb070839f9da3ea6beb1",
-      "by": "no judge",
-      "at": "2026-12-09"
+      "data": "sha256:a2af0d3c0a9af2a8fe782d07cccdb368cd3827641ef91a5379442bbd8a84557b",
+      "by": "headline-number now sets the figure in the accent on the page's own ground in a narrow column; measure round 2 lost briefs to the solid accent panel",
+      "at": "2026-12-10"
     }
   }
 }
