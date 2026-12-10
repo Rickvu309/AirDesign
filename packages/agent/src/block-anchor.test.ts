@@ -77,6 +77,7 @@ describe("a block that cannot fill the body", () => {
     const { problems } = await placed(strip)
     const band = problems.find(({ code }) => code === "empty-band")
     expect(band?.note).toMatch(/insert a second exhibit with that box/)
+    expect(band?.note).toMatch(/something the slide does not show yet, not the same figures again/)
   })
 
   it("is cleared by following its fix: the box it names, given to a second exhibit", async () => {
