@@ -35,6 +35,14 @@ export type TurnedRun =
   | Exclude<Turned, { readonly ok: true }>
   | { readonly ok: false; readonly reason: "offline" | "size" | "expired" }
 
+export type Redoable =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly reason: "changed"; readonly changed: readonly doom.NodeId[] }
+  | { readonly ok: false; readonly reason: "nothing" | "offline" | "expired" | "unavailable" }
+  | { readonly ok: false; readonly reason: "refused"; readonly refused: doom.Refusal }
+
+export type RedoneRun = Exclude<Redoable, { readonly ok: true }> | Sent
+
 export type Synced =
   | { readonly ok: true }
   | { readonly ok: false; readonly reason: "offline" | "failing" }
@@ -76,6 +84,9 @@ export type DoomDeck = DoomView & {
   undo(): Turned
   redo(): Turned
   undoRun(run: string): Promise<TurnedRun>
+  redoRun(run: string): Promise<RedoneRun>
+  redoable(run: string): Promise<Redoable>
+  runTimes(runs: readonly string[]): Promise<ReadonlyMap<string, number> | undefined>
   sync(): Promise<Synced>
   catchUp(): Promise<{ readonly ok: boolean }>
   reportSelection(selection: { readonly slide: doom.NodeId; readonly ids: readonly doom.NodeId[] } | undefined): void

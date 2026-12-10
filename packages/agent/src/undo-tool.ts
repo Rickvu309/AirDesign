@@ -6,7 +6,7 @@ import { answered, doomRefused, hostRefused, refused, type Answer } from "./answ
 import type { DeckHost, RunLog, UndoHost } from "./deck-host.js"
 import { deckMeasure } from "./deck-measure.js"
 import { cameBack, healBack } from "./heal-back.js"
-import { redoDiscardedRun } from "./redo-tool.js"
+import { redoRun } from "./redo-tool.js"
 
 const nothingLeft = "Unable to undo. Everything it changed was changed or deleted since."
 const undoRefused = "Unable to undo. Something it changed was changed again after its edit."
@@ -92,7 +92,7 @@ async function turnRun(
   if (!opened.ok) return hostRefused(opened)
   const run = opened.fold.runs.get(runId)
   if (run === undefined || run.agent !== agent) return refused("run-fenced", { rev: opened.rev })
-  if (redo) return redoDiscardedRun(opened, runId, run, once, host)
+  if (redo) return redoRun(opened, runId, run, once, host, (ids) => ids.map((id) => layerName(opened.fold, id)))
   const empty = { deck: opened.deck, rev: opened.rev, runId: runId, kept: [], left: [], waiting: [] }
   if (run.undone) return answered(nothingLeft, { ok: false, reason: "nothing", ...empty })
   const logged = await host.run(opened.deck, runId)
@@ -134,11 +134,11 @@ async function turnRun(
     })
   const who = run.name === "" ? "An agent" : run.name
   const names = (ids: readonly doom.NodeId[]) => ids.map((id) => layerName(opened.fold, id))
-  const { later = [] } = runUndoStays(edits, turned)
+  const { later = [] } = runUndoStays(edits, turned, opened.fold, owned)
   const kept = names(turned.kept.filter((node) => !later.includes(node)))
   const note = undoStaysNote(who, {
     kept,
-    later: names(later),
+    later: later.map((id) => layerName(turned.after, id)),
     left: names(turned.left),
     waiting: names(turned.waiting),
   })
@@ -146,7 +146,7 @@ async function turnRun(
     deck: opened.deck,
     rev: opened.rev,
     runId: runId,
-    kept: turned.kept,
+    kept: [...new Set([...turned.kept, ...later])],
     left: turned.left,
     waiting: turned.waiting,
   }

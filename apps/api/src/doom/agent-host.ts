@@ -26,7 +26,6 @@ import {
   runPositions,
 } from "./doom-deck.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
-import { readRunRedo } from "./doom-run-redo.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
 import { dropMedia, keepMedia, storedMedia, storedPixelSize } from "./media.js"
@@ -189,7 +188,9 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     }),
     run: guarded(async (deck, run) => {
       const found = await runDoom(client, { deck, run }, email)
-      return found.ok ? { ok: true, edits: found.edits, replaced: found.replaced } : found
+      if (!found.ok) return found
+      const log = { ok: true, edits: found.edits, replaced: found.replaced } as const
+      return "undone" in found && found.undone !== undefined ? { ...log, undone: found.undone } : log
     }),
     positionsAt: async (deck, rev, nodes) => {
       try {
@@ -199,7 +200,6 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       }
     },
     undoRevs: (deck, agent) => runUndoRevs(client, deck, email, agent),
-    redoWrites: guarded((deck, run, agent) => readRunRedo(client, deck, run, agent)),
   })
   const deckFor = (once: string) =>
     readDeckId(createHash("sha256").update(`${email}\n${once}`).digest("hex").slice(0, 32))

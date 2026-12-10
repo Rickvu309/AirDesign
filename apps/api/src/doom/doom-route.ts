@@ -7,7 +7,7 @@ import type { JsonHttp, PostRoute } from "../platform/json-route.js"
 import type { DeckListen } from "../platform/listen.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
-import { createDoom, editDoom, openDoom, runDoom, doomRev, sinceDoom } from "./doom-deck.js"
+import { createDoom, editDoom, openDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
 import { canEditDeck } from "./deck-access.js"
 import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck-list.js"
 import { downloadMedia, mediaBytes, uploadMedia } from "./media.js"
@@ -177,6 +177,7 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     deckRoute(doomRoutes.edit, (visit, parsed, email) => editDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
     deckRoute(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),
+    deckRoute(doomRoutes.runs, (visit, parsed, email) => runTimesDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.since, async (visit, read, email) => {
       const parsed = await painting(visit.options, read, email)
       if (parsed.wait !== true) return unheldSince(visit.options, parsed, email)

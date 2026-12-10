@@ -56,11 +56,21 @@ export type DoomCaught = DoomResult<{
   readonly role?: "owner" | "can-edit" | "can-view"
 }>
 
+export type DoomUndoneTurn = {
+  readonly edit: unknown
+  readonly replaced: readonly unknown[]
+  readonly inserts: readonly unknown[]
+  readonly expired: boolean
+}
+
+export type DoomRunTimes = DoomResult<{ readonly deck: DeckId; readonly times: Readonly<Record<string, string>> }>
+
 export type DoomRan = DoomResult<{
   readonly deck: DeckId
   readonly rev: number
   readonly edits: readonly unknown[]
   readonly replaced: readonly unknown[]
+  readonly undone?: DoomUndoneTurn
 }>
 
 export const screenshotsWantedMilliseconds = 120_000
@@ -111,6 +121,16 @@ export const readDoomSince = readInput(
 
 export const readDoomRun = readInput(
   z.strictObject({ deck: deckInput, run: z.string().min(1).max(limits.clientName) }),
+  inputRefusal,
+)
+
+export const runTimesLimit = 100
+
+export const readDoomRuns = readInput(
+  z.strictObject({
+    deck: deckInput,
+    runs: z.array(z.string().min(1).max(limits.clientName)).max(runTimesLimit).readonly(),
+  }),
   inputRefusal,
 )
 
@@ -191,14 +211,28 @@ const caught = decode((body, deck) =>
     : undefined,
 )
 
-const ran = decode((body, deck) =>
-  whole(body.rev) &&
-  Array.isArray(body.edits) &&
-  Array.isArray(body.replaced) &&
-  body.replaced.length === body.edits.length
-    ? { deck, rev: body.rev, edits: body.edits as unknown[], replaced: body.replaced as unknown[] }
-    : undefined,
-)
+function undoneTurn(raw: unknown): DoomUndoneTurn | undefined {
+  if (typeof raw !== "object" || raw === null) return undefined
+  const { edit, replaced, inserts, expired } = raw as Record<string, unknown>
+  return Array.isArray(replaced) && Array.isArray(inserts) && typeof expired === "boolean"
+    ? { edit, replaced, inserts, expired }
+    : undefined
+}
+
+const ran = decode((body, deck) => {
+  if (!whole(body.rev) || !Array.isArray(body.edits) || !Array.isArray(body.replaced)) return undefined
+  if (body.replaced.length !== body.edits.length) return undefined
+  const undone = undoneTurn(body.undone)
+  const answer = { deck, rev: body.rev, edits: body.edits as unknown[], replaced: body.replaced as unknown[] }
+  return undone === undefined ? answer : { ...answer, undone }
+})
+
+const runTimes = decode((body, deck) => {
+  const times = recordOf(body.times)
+  if (times === undefined || Object.values(times).some((at) => typeof at !== "string" || Number.isNaN(Date.parse(at))))
+    return undefined
+  return { deck, times: times as Record<string, string> }
+})
 
 const screenshotsKept = decode((body, deck) =>
   Array.isArray(body.missing) && body.missing.every((each) => doom.readNodeId(each) !== undefined)
@@ -218,6 +252,7 @@ export const doomRoutes = {
   since: { path: "/doom/since", read: readDoomSince, result: caught },
   screenshots: { path: "/doom/screenshots", read: readDoomScreenshots, result: screenshotsKept },
   run: { path: "/doom/run", read: readDoomRun, result: ran },
+  runs: { path: "/doom/runs", read: readDoomRuns, result: runTimes },
 } as const
 
 const mediaBytes = decode((body, deck) =>

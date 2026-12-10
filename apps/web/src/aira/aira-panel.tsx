@@ -23,6 +23,7 @@ import { AiraWelcome, type WelcomePlace } from "@/aira/aira-welcome"
 import { chatTitle } from "@/aira/aira-history"
 import { deviceChats, useChatHistory, type ChatStore } from "@/aira/aira-history-hook"
 import { AiraHistoryMenu } from "@/aira/aira-history-menu"
+import type { RunsDeck } from "@/aira/agent-runs-group"
 import { signInAddress } from "@/account/sign-in-address"
 import { useWeekUsage, type UsageLoad } from "@/aira/usage-load"
 import { clearFirstRequest } from "@/lib/first-request"
@@ -66,6 +67,7 @@ export function AiraPanel({
   hasSlides = false,
   welcome = "centered",
   onFinishedAway,
+  runs,
 }: {
   deck: string
   hidden: boolean
@@ -86,6 +88,7 @@ export function AiraPanel({
   hasSlides?: boolean
   welcome?: WelcomePlace
   onFinishedAway?: () => void
+  runs?: RunsDeck
 }) {
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
   const [draft, setDraft] = useState(() => start.draft ?? keptDraft(deck))
@@ -399,6 +402,7 @@ export function AiraPanel({
             now={now()}
             disabled={busy}
             onPick={pick}
+            {...(runs === undefined ? {} : { runs })}
           />
         </span>
         <span className="flex shrink-0 items-center gap-0.5">

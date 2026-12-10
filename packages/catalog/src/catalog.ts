@@ -61,7 +61,7 @@ export const catalog = {
     destructive: true,
     kind: "command",
     read: readRunTurn,
-    description: "Undo your run. Set redo=true to restore it if undo only removed untouched blocks.",
+    description: "Undo your run. Set redo=true to bring it back when nothing it changed was changed after the undo.",
   },
   execute: {
     title: "Edit deck",

@@ -50,6 +50,56 @@ async function land(remote: ReturnType<typeof memoryDoomRemote>, edit: doom.Edit
 
 const xOf = (view: doom.Doom) => (view.nodes.get(title) as { box?: { x: number } }).box?.x
 
+async function ranRun(remote: ReturnType<typeof memoryDoomRemote>) {
+  await land(remote, {
+    once: "a1",
+    author: agent("run-1"),
+    phase: "start",
+    writes: [{ node: title, prop: "box", value: box(10) }],
+  })
+  await land(remote, { once: "a2", author: agent("run-1"), phase: "stop", writes: [] })
+}
+
+describe("redoing an agent's run a person undid", () => {
+  it("brings the run back exactly from another tab, which can undo it again", async () => {
+    const remote = memoryDoomRemote(start)
+    const mine = await join(remote, "create")
+    await ranRun(remote)
+    await mine.catchUp()
+    const undone = await mine.undoRun("run-1")
+    if (!undone.ok) throw new Error(undone.reason)
+    await undone.saved
+    expect((await mine.sync()).ok).toBe(true)
+    const other = await join(remote, "open", "other")
+    expect(xOf(other.view())).toBe(0)
+    expect(await other.redoable("run-1")).toEqual({ ok: true })
+    const redone = await other.redoRun("run-1")
+    if (!redone.ok) throw new Error(redone.reason)
+    expect(xOf(other.view())).toBe(10)
+    await redone.saved
+    expect((await other.sync()).ok).toBe(true)
+    await mine.catchUp()
+    expect(xOf(mine.view())).toBe(10)
+    expect(mine.view().runs.get("run-1")?.undone).toBe(false)
+    const again = await mine.undoRun("run-1")
+    expect(again.ok).toBe(true)
+    expect(xOf(mine.view())).toBe(0)
+  })
+
+  it("says which layer changed since the undo and leaves it as the person set it", async () => {
+    const remote = memoryDoomRemote(start)
+    const mine = await join(remote, "create")
+    await ranRun(remote)
+    await mine.catchUp()
+    const undone = await mine.undoRun("run-1")
+    if (!undone.ok) throw new Error(undone.reason)
+    mine.push([{ node: title, prop: "box", value: box(70) }])
+    expect(await mine.redoable("run-1")).toEqual({ ok: false, reason: "changed", changed: [title] })
+    expect(await mine.redoRun("run-1")).toEqual({ ok: false, reason: "changed", changed: [title] })
+    expect(xOf(mine.view())).toBe(70)
+  })
+})
+
 describe("undoing an agent's run", () => {
   it("takes every edit of the run back in one step and paints it at once", async () => {
     const remote = memoryDoomRemote(start)

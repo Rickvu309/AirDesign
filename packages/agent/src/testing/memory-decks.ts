@@ -169,10 +169,34 @@ export function memoryDecks(
     edit,
     run: async (deck, run) => {
       if (!decks.has(deck)) return refusal("deck")
-      const rows = (logs.get(deck) ?? []).filter(
-        (row) => (row.edit as { author?: { run?: string } }).author?.run === run,
+      const log = logs.get(deck) ?? []
+      const turns = log.filter(({ edit }) => edit.runUndo?.run === run)
+      const start = turns.findLast(({ edit }) => edit.runUndo?.undone === false)?.edit.rev ?? 0
+      const rows = log.filter(
+        ({ edit }) =>
+          (edit.author.run === run || edit.runUndo?.run === run) && edit.runUndo?.undone !== true && edit.rev >= start,
       )
-      return { ok: true, edits: rows.map((row) => row.edit), replaced: rows.map((row) => row.replaced) }
+      const last = turns.at(-1)
+      const bases = new Set(
+        last?.edit.writes.flatMap(({ blockUndo, base }) =>
+          blockUndo === "discard" && base !== undefined ? [base] : [],
+        ),
+      )
+      const undone =
+        last?.edit.runUndo?.undone === true
+          ? {
+              edit: last.edit,
+              replaced: last.replaced as unknown[],
+              inserts: log.filter(({ edit }) => bases.has(edit.rev)).map(({ edit }) => edit),
+              expired: false,
+            }
+          : undefined
+      return {
+        ok: true,
+        edits: rows.map((row) => row.edit),
+        replaced: rows.map((row) => row.replaced),
+        ...(undone === undefined ? {} : { undone }),
+      }
     },
     positionsAt: async (deck, rev) => {
       let fold = bases.get(deck)

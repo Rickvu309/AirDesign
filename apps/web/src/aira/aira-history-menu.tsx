@@ -12,6 +12,7 @@ import { airaChatsKeptOf, airaCopy, airaHistoryNameOf } from "@/copy/aira-copy"
 import { deckTime } from "@/copy/deck-time-copy"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { chatsKept, type SavedChat } from "@/aira/aira-history"
+import { AgentRunsGroup, type RunsDeck } from "@/aira/agent-runs-group"
 
 const noteClass = "px-1.5 py-1 text-[length:var(--type-caption)] leading-[var(--leading-dense)] text-muted-foreground"
 
@@ -23,6 +24,7 @@ export function AiraHistoryMenu({
   now,
   disabled,
   onPick,
+  runs,
 }: {
   title: string
   asked: string | undefined
@@ -31,6 +33,7 @@ export function AiraHistoryMenu({
   now: number
   disabled: boolean
   onPick: (id: string) => void
+  runs?: RunsDeck
 }) {
   return (
     <DropdownMenu>
@@ -67,6 +70,7 @@ export function AiraHistoryMenu({
             </DropdownMenuRadioGroup>
           )}
         </DropdownMenuGroup>
+        {runs === undefined ? null : <AgentRunsGroup deck={runs} now={now} />}
         <DropdownMenuSeparator />
         <p className={noteClass}>{airaChatsKeptOf(chatsKept)}</p>
       </DropdownMenuContent>

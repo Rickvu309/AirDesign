@@ -6,7 +6,7 @@ import { definitionRefused } from "@airdesign/agent"
 import { inOpenTransaction, inTransaction, isUniqueViolation, type Sql } from "../platform/pool.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
-import { readRunRecord } from "./doom-run-record.js"
+import { readRunRecord, readRunTimes } from "./doom-run-record.js"
 import { positionRows } from "./doom-run-positions.js"
 import { startAuthor, startEdit, type DeckStart } from "./doom-start.js"
 import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
@@ -239,7 +239,8 @@ export async function editDoom(
     const runsMoved =
       next.runs.size !== part.runs.size || [...next.runs].some(([name, run]) => part.runs.get(name) !== run)
     const run = read.author.kind === "agent" ? read.author.run : undefined
-    const replaced = run === undefined ? null : JSON.stringify(doom.replacedBy(part, landed))
+    const replaced =
+      run === undefined && read.runUndo === undefined ? null : JSON.stringify(doom.replacedBy(part, landed))
     try {
       const write = (client: Sql) =>
         client.query(updateSql, [
@@ -286,6 +287,17 @@ export async function runDoom(db: Sql, parsed: { readonly deck: DeckId; readonly
   if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
   const result = await readRunRecord(db, parsed.deck, parsed.run)
   return result.ok ? { ...result, deck: parsed.deck, rev: stored.rev } : result
+}
+
+export async function runTimesDoom(
+  db: Sql,
+  parsed: { readonly deck: DeckId; readonly runs: readonly string[] },
+  email: string,
+) {
+  const stored = await readStored(db, parsed.deck, email)
+  const refused = unreadable(stored)
+  if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
+  return { ok: true, deck: parsed.deck, times: await readRunTimes(db, parsed.deck, parsed.runs) } as const
 }
 
 export async function runPositions(

@@ -9,7 +9,7 @@ const withYear = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 })
 
-function age(then: number, now: number) {
+export function age(then: number, now: number) {
   const days = Math.max(0, Math.floor((now - then) / dayLength))
   const hours = Math.max(0, Math.floor((now - then) / hourLength))
   if (days >= 30) return "last month"

@@ -14,6 +14,9 @@ const deck = {
   server: () => doom.emptyDoom,
   subscribe: () => () => undefined,
   undoRun: async () => ({ ok: false, reason: "nothing" }) as const,
+  redoRun: async () => ({ ok: false, reason: "nothing" }) as const,
+  redoable: async () => ({ ok: false, reason: "nothing" }) as const,
+  runTimes: async () => new Map(),
 }
 const assetUrl = () => undefined
 const NoSlide = () => null

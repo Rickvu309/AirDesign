@@ -1,3 +1,5 @@
+import { limits } from "@airdesign/doom"
+
 const listed = (names: readonly string[]) => new Intl.ListFormat("en", { type: "conjunction" }).format(names)
 
 function opening(layers: readonly string[]): string {
@@ -38,4 +40,12 @@ export function undoStaysNote(agent: string, stays: UndoStays): string {
         ? `${opening(waiting)} can't come back until the frame it was in is back.`
         : `${opening(waiting)} can't come back until the frames they were in are back.`
   return [undoKeptNote(agent, kept, later ?? []), leftNote, waitingNote].filter(Boolean).join(" ")
+}
+
+export const redoTooOldNote = `Unable to redo. Redo reaches back ${String(limits.undoDays)} days, and this undo is older.`
+
+export function redoChangedNote(layers: readonly string[]): string {
+  const named = layers.length === 0 ? "Something it changed" : opening(layers)
+  const verb = layers.length === 1 || layers.length === 0 ? "was" : "were"
+  return `Unable to redo. ${named} ${verb} changed after the undo, and redo would overwrite that. Undo that change first, or make the run's change again.`
 }

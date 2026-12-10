@@ -1,0 +1,29 @@
+{
+  "check": "checks-doom.md#run-redo",
+  "covers": [
+    {
+      "file": "packages/doom/src/history/redo-run.ts",
+      "names": ["redoRun", "discardedBack", "blockWrites"],
+      "digest": "49873887a872",
+      "blob": "e5ffb684c716d600215350828ed7da51e748a47c"
+    },
+    {
+      "file": "packages/doom/src/history/run-undo-fence.ts",
+      "names": ["movedUnderRunUndo"],
+      "digest": "7846160d76fd",
+      "blob": "1ce5cc4363baf0eb897cbd156917eaacee763fdc"
+    },
+    {
+      "file": "apps/api/src/doom/doom-run-record.ts",
+      "names": ["readRunRecord", "readUndoneTurn"],
+      "digest": "f8c2725854c6",
+      "blob": "ba851561ff5ebeec5ff863ef5832df034be91b43"
+    },
+    {
+      "file": "packages/live/src/watched-runs.ts",
+      "names": ["watchedRunsOf"],
+      "digest": "d4a863674c1f",
+      "blob": "edf7841db98bcceb7d6d64381980cb0c3ab67a94"
+    }
+  ]
+}
