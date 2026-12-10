@@ -18,18 +18,25 @@ function nounOf(word: string): string | undefined {
   return [word, word.replace(/es$/, ""), word.replace(/s$/, "")].find((each) => partNouns.has(each))
 }
 
-function nounsIn(name: string): readonly string[] {
-  const words = wordsOf(name)
-  const joined = words.slice(1).map((word, at) => `${words[at]!}${word}`)
-  const split = words.flatMap((word) =>
-    Array.from({ length: Math.max(0, word.length - 1) }, (_, at) => [word.slice(0, at + 1), word.slice(at + 1)]).filter(
-      ([head, tail]) => partNouns.has(head!) && nounOf(tail!) !== undefined,
-    ),
-  )
-  return [...words, ...joined, ...split.flat()].flatMap((word) => nounOf(word) ?? [])
+function nounsIn(text: string): readonly string[] {
+  const words = wordsOf(text)
+  const noun = (at: number) => (at < words.length ? nounOf(words[at]!) : undefined)
+  const pair = (at: number) => (at + 1 < words.length ? nounOf(`${words[at]!}${words[at + 1]!}`) : undefined)
+  return words.flatMap((word, at) => {
+    const whole = noun(at)
+    const parts = Array.from({ length: Math.max(0, word.length - 1) }, (_, cut) => [
+      word.slice(0, cut + 1),
+      word.slice(cut + 1),
+    ]).flatMap(([head, tail]) => (partNouns.has(head!) && nounOf(tail!) !== undefined ? [head!, nounOf(tail!)!] : []))
+    const joined = pair(at)
+    return [
+      ...(whole === undefined || noun(at + 1) !== undefined ? [] : [whole, ...parts]),
+      ...(joined === undefined || noun(at + 2) !== undefined ? [] : [joined]),
+    ]
+  })
 }
 
-const titleNouns = (title: string) => new Set(wordsOf(title).flatMap((word) => nounOf(word) ?? []))
+const titleNouns = (title: string) => new Set(nounsIn(title))
 
 const listed = (items: readonly string[]) =>
   items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)!}`
@@ -47,7 +54,7 @@ export function titleProblems(scene: Scene, title: string): readonly Found[] {
   return [
     {
       code: "figure-title-part",
-      says: `The title names ${listed(missing.map((noun) => `the ${noun}`))}, but no part or label is named for ${one ? "it" : "them"}, so the reader cannot find ${one ? "it" : "them"}. Draw ${one ? "it" : "each"} from its real parts and name one ${listed(missing.map((noun) => `"${capital(noun)}"`))}, or pin a label with that word on the part that is ${one ? "it" : "each"}.`,
+      says: `The title names ${listed(missing.map((noun) => `the ${noun}`))}, but no part or label is named for ${one ? "it" : "them"}, so the reader cannot find ${one ? "it" : "them"}. Draw ${one ? "it" : "each"} from its real parts and name one ${listed(missing.map((noun) => `"${capital(noun)}"`))}, or reword the title to name only parts the figure shows. Never give the name to a part that is something else.`,
     },
   ]
 }

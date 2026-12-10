@@ -9,7 +9,7 @@ import { column } from "./testing/worst.js"
 import { machines } from "./testing/machines.js"
 import { faulty, refused, restingFrames, stand } from "./testing/faulty.js"
 import { elevator, hungRows, meshed } from "./testing/hanging.js"
-import { pumpScene, pumpSubtitle, pumpTitle } from "./testing/pump.js"
+import { pumpScene, pumpSubtitle } from "./testing/pump.js"
 import { machineScene } from "./testing/rounds.js"
 
 type Raw = Readonly<Record<string, unknown>>
@@ -70,7 +70,7 @@ const honest: Readonly<Record<string, Scene>> = {
 const titles: Readonly<Record<string, string>> = {
   elevator: "A counterweight on the rope over the sheave balances the car, so the motor lifts less",
   meshed: "A small pinion handles the input, and its teeth turn the wheel three times slower",
-  pump: `${pumpTitle} ${pumpSubtitle}`,
+  pump: pumpSubtitle,
   vise: `${viseTitle} ${viseSubtitle}`,
 }
 
