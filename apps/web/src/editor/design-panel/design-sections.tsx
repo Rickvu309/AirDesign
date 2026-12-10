@@ -367,9 +367,6 @@ export function ElementDesign({
             ) : (
               <SectionStrips strips={section.strips} palette={palette} onChange={onChange} />
             )}
-            {section.note === undefined ? null : (
-              <p className="text-[length:var(--type-caption)] text-quiet">{section.note}</p>
-            )}
             {reset === undefined || section.trait === "fills" ? null : (
               <SectionReset control={reset} onChange={onChange} />
             )}

@@ -146,7 +146,7 @@ describe("a write a person or an agent makes inside a block marks its field", ()
 
   it("detaches the block and marks nothing for a field no hand edit keeps", () => {
     const { doom, root, value } = placedBlock()
-    const { after, edit } = landed(doom, [{ node: value, prop: "opacity", value: 0.5 }])
+    const { after, edit } = landed(doom, [{ node: value, prop: "radius", value: 8 }])
     expect(marksIn(edit.writes)).toEqual([])
     expect(linked(after, root)).toBe(false)
   })
@@ -154,7 +154,7 @@ describe("a write a person or an agent makes inside a block marks its field", ()
   it("adds no mark where the server adds a detach, and keeps a marked field through it", () => {
     const { doom, root, value } = placedBlock()
     const marked = landed(doom, [{ node: value, prop: "fills", value: solid("accent3") }]).after
-    const writes: readonly Write[] = [{ node: value, prop: "opacity", value: 0.5 }]
+    const writes: readonly Write[] = [{ node: value, prop: "radius", value: 8 }]
     const sent = { once: "old-tab", author: person, writes }
     const done = completedEdit(marked, sent)
     expect(marksIn(done.writes)).toEqual([])
@@ -342,11 +342,31 @@ describe("a redraw keeps a layer's opacity where a newer tab marked it", () => {
     expect([opacityOf(twice, value), opacityOf(twice, label), linked(twice, root)]).toEqual([1, 0.6, true])
   })
 
-  it("still detaches the block for an opacity a tab sets without the mark, and marks nothing", () => {
-    const { doom, root, value } = block()
-    const { after, edit } = landed(doom, [{ node: value, prop: "opacity", value: 1 }])
-    expect(marksIn(edit.writes)).toEqual([])
-    expect(linked(after, root)).toBe(false)
+  it("marks an opacity a person or an agent sets inside a block, keeps the block linked, and keeps it through redraws", () => {
+    const { doom, root, value, label } = block()
+    const { after, edit } = landed(doom, [{ node: value, prop: "opacity", value: 0.4 }])
+    expect(marksIn(edit.writes)).toEqual([{ node: value, prop: "hand.opacity", value: true }])
+    expect([linked(after, root), handOf(after, value), boundOf(after, value)]).toEqual([
+      true,
+      { opacity: true },
+      undefined,
+    ])
+    const once = redrawn(after, root, faded(drawing(first), 0.46), faded(drawing(second), 0.3)).after
+    expect([opacityOf(once, value), opacityOf(once, label), linked(once, root)]).toEqual([0.4, 0.3, true])
+    const made = compileIntents(doom, [{ op: "update", target: label, opacity: 0.7 }], {
+      author: agent("run-1"),
+      once: "agent-fade",
+      mint: minter(),
+      placement,
+      starts,
+    })
+    if ("refused" in made) throw new Error(JSON.stringify(made))
+    expect(marksIn(made.edit.writes)).toEqual([{ node: label, prop: "hand.opacity", value: true }])
+    expect([opacityOf(made.after, label), handOf(made.after, label), linked(made.after, root)]).toEqual([
+      0.7,
+      { opacity: true },
+      true,
+    ])
   })
 
   it("takes the opacity and its mark away together on undo, keeping the block linked, and brings both back on redo", () => {

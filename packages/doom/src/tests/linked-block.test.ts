@@ -269,13 +269,10 @@ describe("an undo links a block again only when nobody has since changed it in a
     )
   })
 
-  it("links it again when the later edit set a layer's opacity with its mark, as a tab that saw the block linked sends it", () => {
+  it("links it again when the later edit only set a layer's opacity", () => {
     const { doom, root, value, delta } = placedBlock()
     const removed = by(doom, person, [{ node: delta, prop: "parent", value: null }])
-    const faded = by(removed.after, other, [
-      { node: value, prop: "opacity", value: 0.5 },
-      { node: value, prop: "hand.opacity" as never, value: true },
-    ])
+    const faded = by(removed.after, other, [{ node: value, prop: "opacity", value: 0.5 }])
     const after = undoneBy(doom, faded.after, removed.edit)
     expect([linked(after, root), propOf(after.nodes.get(value), "opacity")]).toEqual([true, 0.5])
   })
@@ -295,14 +292,11 @@ describe("an undo links a block again only when nobody has since changed it in a
       props: first,
     })
   })
-  it("puts a redraw's origin back when another tab since set a layer's opacity with its mark", () => {
+  it("puts a redraw's origin back when another person since set a layer's opacity, which marks it", () => {
     const { doom, root, value } = placedBlock()
     const redraw = compiled(doom, { op: "rebuild", target: root, base: kpi(first), next: kpi(second) }, minter("r"))
     const redrawn = by(doom, person, redraw)
-    const marked = by(redrawn.after, other, [
-      { node: value, prop: "opacity", value: 0.5 },
-      { node: value, prop: "hand.opacity" as never, value: true },
-    ])
+    const marked = by(redrawn.after, other, [{ node: value, prop: "opacity", value: 0.5 }])
     expect(linked(marked.after, root)).toBe(true)
     expect(propOf(undoneBy(doom, marked.after, redrawn.edit).nodes.get(root), "origin")).toEqual({
       block: "kpi",

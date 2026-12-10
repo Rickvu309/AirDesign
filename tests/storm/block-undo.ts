@@ -29,8 +29,7 @@ export function detachedSince(
         !linkFields.has(prop) &&
         !prop.startsWith("hand.") &&
         theirs(node, prop) &&
-        !doom.keptByHand(prop, node === root) &&
-        !doom.keptByMark(pressed.nodes.get(node), prop),
+        !doom.keptByHand(prop, node === root),
     ),
   )
 }

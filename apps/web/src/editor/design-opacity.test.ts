@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { panelOfMany, type PanelControl, type PanelModel } from "@/design/panel"
 import { propOf } from "@airdesign/doom"
-import { designCopy } from "@/copy/design-copy"
+import { starts } from "@airdesign/doom/testing"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 import { changeWrites, type ChangeContext } from "./design-panel/index"
 import { nodeModel } from "./design-panel/index"
@@ -52,12 +52,19 @@ describe("a layer's opacity", () => {
     expect(opacity(many)).toMatchObject({ mixed: true, value: undefined })
   })
 
-  it("says before the change that setting it on a block or a layer inside one detaches the block", () => {
-    const note = (model: PanelModel) => model.sections.find((section) => section.trait === "appearance")?.note
-    expect(note(modelOf("bar"))).toBe(designCopy.opacityDetaches)
-    expect(note(modelOf("chart"))).toBe(designCopy.opacityDetaches)
-    expect(note(modelOf("plain"))).toBeUndefined()
-    expect(note(panelOfMany([modelOf("plain"), modelOf("bar")]))).toBe(designCopy.opacityDetaches)
+  it("sets it on a layer inside a block, keeping the block linked and marking the opacity as the person's own", () => {
+    const context: ChangeContext = { view, ids: [id("bar")], geometry, size, slides }
+    const landing = doom.land(view, changeWrites(context, opacity(modelOf("bar")), 40_000), {
+      author: { kind: "person", id: "test" },
+      once: "fade",
+      measure: doom.measureWith({}),
+      starts,
+    })
+    if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+    const { after } = landing
+    expect(propOf(after.nodes.get(id("bar")), "opacity")).toBe(0.4)
+    expect(propOf(after.nodes.get(id("bar")), "hand")).toEqual({ opacity: true })
+    expect(propOf(after.nodes.get(id("chart")), "origin")).toEqual({ block: "column", props: {} })
   })
 
   it("writes what the person sets, on every selected layer", () => {

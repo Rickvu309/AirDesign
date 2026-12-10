@@ -189,3 +189,27 @@ it("keeps a block's name and data on its own line, whatever characters the deck 
   expect(listed.some((each) => each.trim().startsWith("m9:9"))).toBe(false)
   expect([...line].filter((char) => breaks.includes(char))).toEqual([])
 })
+
+it("keeps a bar's opacity set by hand linked, names it kept, and gives it back to the block in one undoable edit", async () => {
+  const { call, deck, run, named, block } = await chart()
+  const bar = await named("Column: Q4 26")
+  const line = async () => ((await run(`get({ target: "${bar}" }).layers`)).result as string).split("\n")[0]!.trim()
+  const opacity = async () => Number(/ opacity=([\d.]+)/u.exec(await line())?.[1] ?? 1)
+  const drawn = await opacity()
+  const faded = await run(`update({ target: "${bar}", opacity: 0.4 })`)
+  expect(faded.problems.filter(({ code }) => code === "block-detached")).toEqual([])
+  expect(await line()).toContain("kept=opacity")
+  await run(`update({ target: "${block}", props: { rows: ${JSON.stringify(rows(64))} } })`)
+  expect([await opacity(), (await run(`get({ target: "${block}" }).origin?.block`)).result]).toEqual([0.4, "column"])
+
+  const refused = await call("execute", { deck, script: `update({ target: "${bar}", release: ["fill"] })` })
+  expect(refused.ok).toBe(false)
+  expect(JSON.stringify(refused.fields)).toContain("does not keep fill by hand: it keeps opacity by hand")
+
+  const freed = await run(`update({ target: "${bar}", release: ["opacity"] })`)
+  expect(freed.result).toBe(`${bar} draws its opacity from its block again.`)
+  expect([await opacity(), await line()]).toEqual([drawn, expect.not.stringContaining("kept=")])
+  const undone = await call("undo_run", { deck, runId: freed.runId })
+  expect(undone.ok, JSON.stringify(undone.fields)).toBe(true)
+  expect([await opacity(), await line()]).toEqual([0.4, expect.stringContaining("kept=opacity")])
+})

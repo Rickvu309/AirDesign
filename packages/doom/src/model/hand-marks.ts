@@ -1,7 +1,7 @@
 import { propOf } from "./doom-walk.js"
 import type { Node } from "./doom.js"
 import type { NodeId } from "./ids.js"
-import { heldByMark, keptByHand } from "./linked-block.js"
+import { keptByHand } from "./linked-block.js"
 import { type Reader, describe, naming, reject, shapeOf } from "./read-kit.js"
 import { type PropName, accepts, props } from "./props.js"
 import type { NodeType } from "./props.js"
@@ -26,7 +26,7 @@ export function handFields(): ReadonlySet<string> {
   known ??= new Set([
     blockMark,
     ...(Object.keys(props) as PropName[])
-      .filter((prop) => keptByHand(prop, true) || heldByMark(prop))
+      .filter((prop) => keptByHand(prop, true))
       .flatMap((prop) => (markedInside.has(prop) ? keysOf(props[prop].read).map((key) => `${prop}.${key}`) : [prop])),
   ])
   return known

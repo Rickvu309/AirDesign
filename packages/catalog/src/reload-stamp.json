@@ -1,4 +1,4 @@
 {
-  "stamp": 6,
-  "oldTabsSafe": "Moved to 6 when butterfly drew its rows in one plot: an older tab redraws a butterfly this build drew by its per-row layers, finds none of them, and sets aside every hand colour and typed word in it at its next resize or data change."
+  "stamp": 7,
+  "oldTabsSafe": "Moved to 7 when opacity became a field kept by hand: an older tab sets an opacity inside a block without its mark, the block now stays linked, and the next redraw draws over it."
 }
