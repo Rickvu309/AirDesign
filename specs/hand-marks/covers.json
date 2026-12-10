@@ -22,8 +22,8 @@
     {
       "file": "packages/agent/src/block-release.ts",
       "names": ["release"],
-      "digest": "e1c7cfba524c",
-      "blob": "6a68fe40e7b1300e9a9cc6239ea9f639b9e42de5"
+      "digest": "314a51791527",
+      "blob": "e2ee1e6763024ad9b317f1fab5912e2210183817"
     }
   ]
 }
