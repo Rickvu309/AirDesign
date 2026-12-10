@@ -1,4 +1,4 @@
-import { presentMediaPath, presentPagePath } from "@airdesign/catalog"
+import { guestFoldPath, presentMediaPath, presentPagePath } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import { afterAll, expect, it } from "vitest"
 import { sentryScrubbing } from "./sentry"
@@ -35,4 +35,20 @@ it("sends a guest's error and trace from a present page with the release kept an
   expect(all).toContain("/p/[Filtered]")
   expect(all).not.toContain(token)
   expect(all).not.toContain(deckText)
+})
+
+it("sends an error from a deck or template page open to everyone on the link with its id hidden", async () => {
+  const deck = "kV3pQ9xZ2mLw7RtYb8NcJd4F"
+  const template = "t9Hs2LmQ7xWv"
+  const page = `https://studio.airdesign.app/s/${deck}`
+  sent.length = 0
+  Sentry.addBreadcrumb({ category: "fetch", data: { url: guestFoldPath(deck) } })
+  Sentry.addBreadcrumb({ category: "navigation", data: { from: `/t/${template}`, to: `/s/${deck}` } })
+  await Sentry.startSpan({ name: `/s/${deck}`, attributes: { "url.full": page } }, () => Promise.resolve())
+  Sentry.captureEvent({ message: `Could not open ${page}`, request: { url: page } })
+  await Sentry.flush(2_000)
+  const all = sent.join("\n")
+  expect(all).toContain("/s/[Filtered]")
+  expect(all).not.toContain(deck)
+  expect(all).not.toContain(template)
 })
