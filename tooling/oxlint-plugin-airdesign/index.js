@@ -8,6 +8,7 @@ import noFieldEdge from "./rules/no-field-edge.js"
 import noHiddenInput from "./rules/no-hidden-input.js"
 import noHttpOutsideServer from "./rules/no-http-outside-server.js"
 import noLimitInCopy from "./rules/no-limit-in-copy.js"
+import noPrByBranch from "./rules/no-pr-by-branch.js"
 import noRaw from "./rules/no-raw.js"
 import noRegexpFromData from "./rules/no-regexp-from-data.js"
 import noTestingImport from "./rules/no-testing-import.js"
@@ -28,6 +29,7 @@ const plugin = {
     "no-hidden-input": noHiddenInput,
     "no-http-outside-server": noHttpOutsideServer,
     "no-limit-in-copy": noLimitInCopy,
+    "no-pr-by-branch": noPrByBranch,
     "no-raw": noRaw,
     "no-regexp-from-data": noRegexpFromData,
     "no-testing-import": noTestingImport,

@@ -35,6 +35,7 @@
     "airdesign/no-hidden-input": "warn",
     "airdesign/no-http-outside-server": "error",
     "airdesign/no-limit-in-copy": "error",
+    "airdesign/no-pr-by-branch": "error",
     "airdesign/no-raw": "error",
     "airdesign/no-testing-import": "error",
     "airdesign/no-route-literal": "error",
