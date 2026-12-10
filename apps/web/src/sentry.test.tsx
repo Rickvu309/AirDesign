@@ -83,10 +83,15 @@ it("starts in production with a tenth of traces and records no replay", () => {
   expect(started()).not.toHaveProperty("replaysSessionSampleRate")
   expect(started()).not.toHaveProperty("replaysOnErrorSampleRate")
   expect(started()).not.toHaveProperty("release")
-  expect(started()).not.toHaveProperty("dataCollection")
+  expect(started().dataCollection).toEqual({
+    cookies: false,
+    httpHeaders: false,
+    httpBodies: [],
+    stackFrameVariables: false,
+  })
   const integrations = started().integrations
   if (!Array.isArray(integrations)) throw new Error("integrations must be a list")
-  expect(integrations.map(({ name }) => name)).toEqual(["BrowserTracing"])
+  expect(integrations.map(({ name }) => name)).toEqual(["ScrubbedTrace", "BrowserTracing"])
   expect(Sentry.lazyLoadIntegration).not.toHaveBeenCalled()
   expect(Sentry.addIntegration).not.toHaveBeenCalled()
 })
