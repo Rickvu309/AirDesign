@@ -71,6 +71,7 @@ type Drag = {
   readonly to: (box: doom.Props["box"]) => { readonly x: number; readonly y: number }
   readonly keys?: { readonly shiftKey?: boolean; readonly altKey?: boolean }
   readonly stop?: { readonly w: number }
+  readonly frames?: number
 }
 
 const pointOf = (box: doom.Props["box"], grip: string) => ({
@@ -106,11 +107,12 @@ async function dragged(start: ReturnType<typeof placed>, drag: Drag, ids: readon
     const to = drag.to(box)
     const press = (x: number, y: number, buttons: number) => ({ ...pointed(x, y, handle, buttons), ...drag.keys })
     pointer.down(press(from.x, from.y, 1))
-    for (const step of [0.25, 0.5, 0.75, 1]) {
+    const steps = drag.frames === undefined ? [0.25, 0.5, 0.75, 1] : [1]
+    for (const step of steps) {
       pointer.move(press(from.x + (to.x - from.x) * step, from.y + (to.y - from.y) * step, 1))
       flush()
     }
-    for (let rest = 0; rest < 60; rest += 1) flush()
+    for (let rest = 0; rest < (drag.frames ?? 60); rest += 1) flush()
     const last = shown.findLast((preview) => preview !== null) ?? null
     pointer.up(press(to.x, to.y, 0))
     return { box, last, pushed: pushed.flat() }
@@ -171,6 +173,13 @@ describe("a block dragged below the size its content fits", () => {
     keys: { shiftKey: true },
   })
 
+  const bar = placed("composition-bar")
+  heldAtStop(bar, {
+    grip: "bottom-right",
+    to: (box) => ({ x: box.x + Math.round(box.w * 0.4), y: box.y + Math.round(box.h * 0.4) }),
+    keys: { shiftKey: true },
+  })
+
   it("holds the handle where it is when the block cannot shrink, and is refused once on release", async () => {
     const first = await dragged(column, {
       grip: "right",
@@ -186,6 +195,31 @@ describe("a block dragged below the size its content fits", () => {
     expect(boxIn(last?.writes, column.root)).toMatchObject({ w: box.w, h: box.h })
     expect(last?.label).toBe(labelOf(box))
     expect(landed(atStop.view, pushed)).toMatchObject({ refused: "shape", expect: { code: "content-room" } })
+  }, 30_000)
+
+  it("lands nothing when released before the search leaves the start box, as the outline showed", async () => {
+    const { last, pushed, box } = await dragged(column, {
+      grip: "right",
+      to: (at) => ({ x: at.x + Math.round(at.w * 0.6), y: at.y }),
+      frames: 0,
+    })
+    expect(boxIn(last?.writes, column.root)).toMatchObject({ w: box.w, h: box.h })
+    expect(pushed).toEqual([])
+  }, 30_000)
+
+  it("holds a block whose stored height has a fraction at its stop, and lands what it showed", async () => {
+    const path = placed("request-path")
+    const { last, pushed, box } = await dragged(path, {
+      grip: "bottom",
+      to: (at) => ({ x: at.x, y: at.y + Math.round(at.h * 0.6) }),
+    })
+    expect(box.h % 1).not.toBe(0)
+    const outcome = landed(path.view, pushed)
+    if (doom.isRefusal(outcome)) throw new Error(JSON.stringify(outcome))
+    const stop = doom.propOf(outcome.after.nodes.get(path.root), "box")!
+    expect(stop).toMatchObject({ w: box.w, h: Math.round(box.h) })
+    expect(boxIn(last?.writes, path.root)).toMatchObject({ x: stop.x, y: stop.y, w: stop.w, h: stop.h })
+    expect(last?.label).toBe(labelOf(stop))
   }, 30_000)
 
   it("holds the block at its stop in a selection with a shape, and lets the shape take the asked size", async () => {

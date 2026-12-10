@@ -40,7 +40,10 @@ export type TransformInput = {
 
 export type Least = ReadonlyMap<
   doom.NodeId,
-  { readonly node: doom.Node; readonly least: (asked: { readonly w: number; readonly h: number }) => Limits }
+  {
+    readonly node: doom.Node
+    readonly least: (asked: { readonly w: number; readonly h: number }, ratio: boolean) => Limits
+  }
 >
 
 export type Transformed = {
@@ -123,8 +126,8 @@ function leastOf(view: doom.Doom, ids: readonly doom.NodeId[], grip: TransformGr
       if (node === undefined || kept?.node === node) return kept === undefined ? [] : [[id, kept] as const]
       const fit = leastFit(view, id, sides)
       if (fit === undefined) return []
-      const least = (asked: { readonly w: number; readonly h: number }) => {
-        const size = fit(asked, frame)
+      const least = (asked: { readonly w: number; readonly h: number }, ratio: boolean) => {
+        const size = fit(asked, frame, ratio)
         if (!size.settled) frame.settled = false
         return { minW: size.w, minH: size.h }
       }
@@ -138,9 +141,10 @@ function held(
   id: doom.NodeId,
   least: Least | undefined,
   asked: { readonly w: number; readonly h: number } | undefined,
+  ratio: boolean,
 ): Limits {
   const own = limitsOf(view, id)
-  const fit = asked === undefined ? undefined : least?.get(id)?.least(asked)
+  const fit = asked === undefined ? undefined : least?.get(id)?.least(asked, ratio)
   if (fit === undefined) return own
   const most = (a: number | undefined, b: number | undefined) =>
     a === undefined ? b : b === undefined ? a : Math.max(a, b)
@@ -159,7 +163,9 @@ function resized(
   const free = freelyResized(view, members, grip, dx, dy, modifiers)
   if (least === undefined || least.size === 0) return free
   const sizes = new Map([...free.frames].map(([id, frame]) => [id, { w: Math.round(frame.w), h: Math.round(frame.h) }]))
-  return freelyResized(view, members, grip, dx, dy, modifiers, (id) => held(view, id, least, sizes.get(id)))
+  return freelyResized(view, members, grip, dx, dy, modifiers, (id) =>
+    held(view, id, least, sizes.get(id), modifiers.keepRatio),
+  )
 }
 
 function freelyResized(
