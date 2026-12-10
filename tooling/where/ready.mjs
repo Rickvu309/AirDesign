@@ -12,7 +12,7 @@ export const readyArgs = (repository, number) => [
   "--repo",
   repository,
   "--json",
-  "number,state,headRefOid,statusCheckRollup",
+  "number,state,mergeable,headRefOid,statusCheckRollup",
 ]
 
 const startedAt = (check) => check.startedAt || "9999"
@@ -29,6 +29,7 @@ export const latestChecks = (rollup) => {
       ? { name: check.context, done: !unsettled.has(check.state), conclusion: check.state, url: check.targetUrl }
       : {
           name: check.name,
+          workflow: check.workflowName,
           done: check.status === "COMPLETED",
           conclusion: check.conclusion,
           url: check.detailsUrl,
@@ -41,9 +42,14 @@ const family = (name) => name.replace(/ ?\d+\/\d+\)$/, ")").replace(/ \(\)$/, ""
 
 const reasonFor = (expected, name) => expected.get(name) ?? expected.get(family(name))
 
-export const readiness = ({ number, state, head, checks, expected }) => {
+export const readiness = ({ number, state, mergeable, head, checks, expected }) => {
   if (state === "MERGED") return { exit: 1, line: `NOT READY ${number} ${head}: merged already, nothing to hand in` }
   if (state === "CLOSED") return { exit: 1, line: `NOT READY ${number} ${head}: closed without merging` }
+  if (mergeable === "CONFLICTING")
+    return {
+      exit: 1,
+      line: `NOT READY ${number} ${head}: it conflicts with main, and GitHub starts no ci run on a conflicting head. Rebase onto origin/main and push`,
+    }
   if (checks.length === 0) return { waiting: "no check has started" }
   const running = checks.filter((check) => !check.done)
   if (running.length > 0)
@@ -54,10 +60,13 @@ export const readiness = ({ number, state, head, checks, expected }) => {
         .join(", ")}${running.length > 3 ? ", ..." : ""})`,
     }
   const red = checks.filter((check) => !fine.has(check.conclusion))
-  if (red.length === 0) return { exit: 0, line: `READY ${number} ${head}` }
+  const untested = !checks.some((check) => check.workflow === "ci" && check.name === "ci")
+  const noCi = { waiting: "ci, which has not started on this head," }
+  if (red.length === 0) return untested ? noCi : { exit: 0, line: `READY ${number} ${head}` }
   const follows = (check) =>
     check.name === "ci" && reasonFor(expected, "ci") === undefined && red.some((other) => other.name !== "ci")
   const unexpected = red.filter((check) => reasonFor(expected, check.name) === undefined && !follows(check))
+  if (unexpected.length === 0 && untested) return noCi
   if (unexpected.length === 0)
     return {
       exit: 0,
@@ -126,6 +135,7 @@ const readPull = (gh, repository, number) => {
   return {
     number: raw.number,
     state: raw.state,
+    mergeable: raw.mergeable,
     head: raw.headRefOid,
     checks: latestChecks(raw.statusCheckRollup ?? []),
   }
