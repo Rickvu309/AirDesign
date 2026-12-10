@@ -16,8 +16,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["onStandingOnly", "boundOnStanding", "undo"],
-      "digest": "1af9c3d35e01",
-      "blob": "3503f90e3af5d71b1064b957ea5cdeb66f32f268"
+      "digest": "f572a8c84d43",
+      "blob": "b7a4db58da9bfd2b8ed622cd637f4f6ceffad64f"
     },
     {
       "file": "packages/live/src/turn-replay.ts",

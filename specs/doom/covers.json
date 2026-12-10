@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "discardInsertedBlocks"],
-      "digest": "5ed5b57efbae",
-      "blob": "771490b848a9c8864902c74fccc50e579c6e80f3"
+      "digest": "f51fa84fdaef",
+      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -28,20 +28,20 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
-      "digest": "ac7e84afdc05",
-      "blob": "b28787b2b979191a5d0f047399b868f6df7eb268"
+      "digest": "bb100f48cbc2",
+      "blob": "b7a4db58da9bfd2b8ed622cd637f4f6ceffad64f"
     },
     {
       "file": "packages/doom/src/history/land.ts",
       "names": ["landOn"],
       "digest": "da3592b45ea9",
-      "blob": "dd4ccf7d0d28aaeed6ad0e3629aef2df6b921e9a"
+      "blob": "27e23400735eff9ac35c1c1966e6320cb126eadf"
     },
     {
       "file": "packages/doom/src/history/inserted-roots.ts",
       "names": ["insertedBlock", "keepInsertedRoots", "restoreInsertedBlock"],
-      "digest": "0ca6b9102870",
-      "blob": "f0f11ed1aaaddb6d3c2978bb838c73b7f70c95bd"
+      "digest": "3b37f6b5a3e0",
+      "blob": "2f6ef4dc05f47096d94096a9a8f120cfbf80fd60"
     }
   ]
 }

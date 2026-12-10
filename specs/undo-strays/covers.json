@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "bedab0fcf224",
-      "blob": "e6419168881a4b446a4d823ca957757d2d826537"
+      "digest": "e01fab3c0ba0",
+      "blob": "4eb1c6a335baee9f67b412ff6278632a144bfa1b"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
-      "digest": "26943278d002",
-      "blob": "57e6b787baba20cb87996d52cde8ef5b23691f7f"
+      "digest": "df3e66a76305",
+      "blob": "b7a4db58da9bfd2b8ed622cd637f4f6ceffad64f"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

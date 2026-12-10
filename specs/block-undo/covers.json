@@ -22,8 +22,8 @@
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["detachingWrites"],
-      "digest": "bec13c777093",
-      "blob": "3755ec44043c8d2ffec2e812ce43b0115a475764"
+      "digest": "56ae978ac79e",
+      "blob": "9754d731cce9567b656f7a4d2cf07aff6e5c05b1"
     },
     {
       "file": "apps/api/src/doom/doom-run-record.ts",
