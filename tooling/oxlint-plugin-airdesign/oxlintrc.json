@@ -15,6 +15,45 @@
     }
   ],
   "rules": {
+    "airdesign/deck-text-quoted": [
+      "error",
+      {
+        "kept": {
+          "packages/taste/src/blocks/compare/migration-current-target/block.ts": 2,
+          "packages/taste/src/blocks/compare/tiers/block.ts": 1,
+          "packages/taste/src/blocks/explain/agent-architecture/block.ts": 5,
+          "packages/taste/src/blocks/explain/bpmn-process/bpmn-collaboration.ts": 3,
+          "packages/taste/src/blocks/explain/control-data-plane/block.ts": 1,
+          "packages/taste/src/blocks/explain/control-data-plane/plane-links.ts": 1,
+          "packages/taste/src/blocks/explain/data-mesh/data-mesh-model.ts": 4,
+          "packages/taste/src/blocks/explain/edge-network/block.ts": 5,
+          "packages/taste/src/blocks/explain/git-graph/block.ts": 8,
+          "packages/taste/src/blocks/explain/high-availability/block.ts": 1,
+          "packages/taste/src/blocks/explain/high-availability/failover-poster.ts": 1,
+          "packages/taste/src/blocks/explain/history-timeline/block.ts": 1,
+          "packages/taste/src/blocks/explain/hub-and-spoke-network/hub-and-spoke-network-poster.ts": 1,
+          "packages/taste/src/blocks/explain/hybrid-connectivity/hybrid-connectivity-poster.ts": 1,
+          "packages/taste/src/blocks/explain/iot-edge/block.ts": 1,
+          "packages/taste/src/blocks/explain/landing-zone/landing-zone-tree.ts": 2,
+          "packages/taste/src/blocks/explain/mlops-lifecycle/block.ts": 2,
+          "packages/taste/src/blocks/explain/multi-agent-system/block.ts": 1,
+          "packages/taste/src/blocks/explain/multi-region-failover/block.ts": 2,
+          "packages/taste/src/blocks/explain/rack/rack-model.ts": 1,
+          "packages/taste/src/blocks/explain/service-mesh/block.ts": 1,
+          "packages/taste/src/blocks/explain/shared-responsibility/block.ts": 1,
+          "packages/taste/src/blocks/explain/trust-zones/block.ts": 2,
+          "packages/taste/src/blocks/plan/budget-table/block.ts": 1,
+          "packages/taste/src/blocks/plan/kanban/block.ts": 1,
+          "packages/taste/src/blocks/plan/roadmap/block.ts": 2,
+          "packages/taste/src/blocks/show/location-map/block.ts": 2,
+          "packages/taste/src/families/pipelines/stage-drops.ts": 4,
+          "packages/taste/src/families/pipelines/stage-layout.ts": 1,
+          "packages/taste/src/families/pipelines/stage-wires.ts": 1,
+          "packages/taste/src/families/zones/zone-bands.ts": 1,
+          "packages/taste/src/tree/block-tree.ts": 6
+        }
+      }
+    ],
     "airdesign/no-bare-test": "error",
     "airdesign/no-blind-wait": [
       "error",
@@ -29,16 +68,16 @@
     ],
     "airdesign/no-byte-counter": "error",
     "airdesign/no-comments": "error",
-    "airdesign/no-key-while-composing": "error",
     "airdesign/no-env-outside-entry": "error",
     "airdesign/no-field-edge": "error",
     "airdesign/no-hidden-input": "warn",
     "airdesign/no-http-outside-server": "error",
+    "airdesign/no-key-while-composing": "error",
     "airdesign/no-limit-in-copy": "error",
     "airdesign/no-raw": "error",
-    "airdesign/no-testing-import": "error",
     "airdesign/no-route-literal": "error",
     "airdesign/no-stamp-literal": "error",
+    "airdesign/no-testing-import": "error",
     "airdesign/no-wall-time-metrics": "error"
   }
 }
