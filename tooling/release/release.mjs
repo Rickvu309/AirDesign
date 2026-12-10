@@ -1,0 +1,181 @@
+import { execFileSync } from "node:child_process"
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import { writeVersion } from "../regen/product-version.mjs"
+import {
+  bump,
+  changelogFile,
+  cleanTitle,
+  groups,
+  readChangelog,
+  renderChangelog,
+  renderSection,
+  sortPull,
+} from "./changelog.mjs"
+
+export class ReleaseRefusal extends Error {}
+
+const refuse = (message) => {
+  throw new ReleaseRefusal(message)
+}
+
+const ictDate = (now) => new Date(now.getTime() + 7 * 3_600_000).toISOString().slice(0, 10)
+
+const runIn = (root) => (command, args) =>
+  execFileSync(command, args, {
+    cwd: root,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+    maxBuffer: 1 << 28,
+  }).trim()
+
+const succeeds = (run, command, args) => {
+  try {
+    run(command, args)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export const mergedSince = ({ run, through, head }) => {
+  const commits = new Set(
+    run("git", ["rev-list", `${through}..${head}`])
+      .split("\n")
+      .filter(Boolean),
+  )
+  if (commits.size === 0) return []
+  const since = run("git", ["show", "-s", "--format=%cI", through]).slice(0, 10)
+  const pulls = JSON.parse(
+    run("gh", [
+      "pr",
+      "list",
+      "--state",
+      "merged",
+      "--base",
+      "main",
+      "--limit",
+      "3000",
+      "--search",
+      `merged:>=${since}`,
+      "--json",
+      "number,title,mergeCommit,files,body",
+    ]),
+  )
+  return pulls
+    .filter((pull) => commits.has(pull.mergeCommit?.oid ?? ""))
+    .map((pull) => ({
+      number: pull.number,
+      title: pull.title,
+      body: pull.body,
+      files: pull.files.map((file) => file.path),
+    }))
+    .sort((a, b) => b.number - a.number)
+}
+
+export const sectionOf = ({ version, date, through, pulls }) => {
+  const cleaned = pulls.map((pull) => ({ ...pull, cleaned: cleanTitle(pull.title) }))
+  const refused = cleaned.filter((pull) => pull.cleaned.refused)
+  if (refused.length > 0)
+    refuse(
+      [
+        `${String(refused.length)} merged pull request titles cannot go into ${changelogFile}:`,
+        ...refused.map(
+          (pull) =>
+            `  #${String(pull.number)}: ${pull.cleaned.refused}. Retitle it: gh pr edit ${String(pull.number)} --title "<new title>"`,
+        ),
+      ].join("\n"),
+    )
+  const sorted = cleaned.map((pull) => ({ number: pull.number, title: pull.cleaned.title, group: sortPull(pull) }))
+  return {
+    version,
+    date,
+    through,
+    groups: Object.fromEntries(
+      groups.map(({ key }) => [
+        key,
+        sorted.filter((pull) => pull.group === key).map(({ number, title }) => ({ number, title })),
+      ]),
+    ),
+    internal: sorted.filter((pull) => pull.group === "internal").length,
+  }
+}
+
+const tagged = (run, tag) =>
+  succeeds(run, "git", ["rev-parse", "-q", "--verify", `refs/tags/${tag}`]) ||
+  run("git", ["ls-remote", "--tags", "origin", `refs/tags/${tag}`]) !== ""
+
+export const release = ({ root, part, now, run = runIn(root), fetchPulls = mergedSince }) => {
+  if (part !== "patch" && part !== "minor") refuse("name the part to bump: pnpm release patch, or pnpm release minor")
+  if (run("git", ["status", "--porcelain"]) !== "")
+    refuse(
+      "the tree has changes that are not committed; commit them on your branch or start from a clean branch off origin/main",
+    )
+  const manifest = path.join(root, "package.json")
+  const current = JSON.parse(fs.readFileSync(manifest, "utf8")).version
+  const versions = readChangelog(root)
+  const top = versions[0]
+  if (top?.version !== current)
+    refuse(
+      `${changelogFile} has no section for ${current}, the version in package.json; restore it from origin/main before a release`,
+    )
+  const next = bump(current, part)
+  if (tagged(run, `v${next}`))
+    refuse(
+      `v${next} is already tagged, but ${changelogFile} stops at ${current}; ask the lead which commit the tag names`,
+    )
+  const head = run("git", ["rev-parse", "HEAD"])
+  if (!succeeds(run, "git", ["merge-base", "--is-ancestor", "HEAD", "origin/main"]))
+    refuse("HEAD is not on origin/main; run git fetch origin && git switch -C <branch> origin/main first")
+  const pulls = fetchPulls({ run, through: top.through, head })
+  if (pulls.length === 0)
+    refuse(`nothing was merged into main since ${current} at ${top.through}; there is nothing to release`)
+  const section = sectionOf({ version: next, date: ictDate(now), through: head.slice(0, 10), pulls })
+  const text = fs.readFileSync(manifest, "utf8")
+  fs.writeFileSync(manifest, text.replace(`"version": "${current}"`, `"version": "${next}"`))
+  writeVersion(root)
+  fs.writeFileSync(path.join(root, changelogFile), renderChangelog([section, ...versions]))
+  return { current, next, section }
+}
+
+export const nextSteps = ({ next, section }) => {
+  const counts = groups
+    .map(({ key, heading }) => `${String(section.groups[key].length)} ${heading.toLowerCase()}`)
+    .concat(`${String(section.internal)} internal`)
+    .join(", ")
+  return [
+    `Wrote ${next}: ${counts}.`,
+    "",
+    "Read the new section at the top of CHANGELOG.md, then land it:",
+    `  git commit -am "Release ${next}"`,
+    `  pnpm land --title "Release ${next}" --body-file <file>`,
+    "",
+    "Once it is merged, the lead tags the release commit and publishes it:",
+    "  git fetch origin",
+    `  git tag v${next} "$(git log origin/main -1 --format=%H -- CHANGELOG.md)"`,
+    `  git push origin v${next}`,
+    `  pnpm release notes ${next} > ~/tmp/release-notes-${next}.md`,
+    `  gh release create v${next} --verify-tag --latest --title "AirDesign ${next}" --notes-file ~/tmp/release-notes-${next}.md`,
+  ].join("\n")
+}
+
+export const notes = (root, version) => {
+  const found = readChangelog(root).find((release) => release.version === version)
+  if (found === undefined) refuse(`${changelogFile} has no section for ${version}`)
+  return renderSection(found).split("\n").slice(2).join("\n")
+}
+
+const self = fileURLToPath(import.meta.url)
+if (process.argv[1] && path.resolve(process.argv[1]) === self) {
+  const root = path.resolve(path.dirname(self), "../..")
+  const [part, version] = process.argv.slice(2)
+  try {
+    if (part === "notes") process.stdout.write(notes(root, version))
+    else process.stdout.write(`${nextSteps(release({ root, part, now: new Date() }))}\n`)
+  } catch (error) {
+    if (!(error instanceof ReleaseRefusal)) throw error
+    process.stderr.write(`release: ${error.message}\n`)
+    process.exitCode = 1
+  }
+}

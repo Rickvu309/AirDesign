@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "../shared/git-files.mjs"
 
 export const shipped = [
+  "CHANGELOG.md",
   "apps/api/src",
   "apps/site/public",
   "apps/site/scripts",

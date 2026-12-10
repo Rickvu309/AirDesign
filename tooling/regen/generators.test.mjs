@@ -21,7 +21,7 @@ test("no two generators write the same file", () => {
   assert.equal(new Set(files).size, files.length)
 })
 
-test("the packs page, the lockfile and the feature index are safe, and the timing records need a decision", () => {
+test("the packs page, the lockfile and the feature index are safe, and the changelog and the timing records need a decision", () => {
   assert.deepEqual(
     generators.map(({ name, safe }) => [name, safe]),
     [
@@ -33,6 +33,7 @@ test("the packs page, the lockfile and the feature index are safe, and the timin
       ["agent-operations", true],
       ["product-version", true],
       ["lockfile", true],
+      ["changelog", false],
       ["timing-records", false],
     ],
   )

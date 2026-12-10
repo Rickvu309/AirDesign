@@ -34,6 +34,7 @@ Each generator lives in `generators.mjs` with its `writes`, `inputs`, `command`,
 | `agent-operations` | the operation list and each operation's bullet in the execute guide             | yes                                                      |
 | `product-version`  | `packages/catalog/src/product-version.ts`, from the root `package.json` version | yes                                                      |
 | `lockfile`         | `pnpm-lock.yaml`                                                                | yes                                                      |
+| `changelog`        | `CHANGELOG.md`, checked here and written by `pnpm release patch` or `minor`     | a decision: a release                                    |
 | `timing-records`   | the three timing records                                                        | a decision: they change alone, in their own pull request |
 
 The feature list is derived from the pages beside it: one line per page, its `# title` and the journeys its text names. Each page but the first declares where it comes in with an `After: <page>` line under its title, the page name without `.md`, so the list keeps the order a person meets the features. To add a feature, add the page with its `After:` line and run `pnpm regen`. A deleted index is rebuilt from its last committed copy.
