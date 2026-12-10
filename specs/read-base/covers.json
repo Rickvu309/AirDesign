@@ -34,8 +34,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql"],
-      "digest": "45931359675e",
-      "blob": "8a52576c136c6b43b728e179dfc4ad4171916c37"
+      "digest": "e9ba4f194c65",
+      "blob": "3045d49592f00bbebdb241488d0d6e9f9bab19a4"
     },
     {
       "file": "packages/doom/src/history/land.ts",
