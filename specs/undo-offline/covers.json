@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "33f72a332bef",
-      "blob": "c12a4934bd46eaa79d446e8c6185618935a7e462"
+      "digest": "bedab0fcf224",
+      "blob": "e6419168881a4b446a4d823ca957757d2d826537"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -41,7 +41,7 @@
       "file": "packages/doom/src/history/land.ts",
       "names": ["landOn"],
       "digest": "da3592b45ea9",
-      "blob": "d154e1a8d1ad4591c7965a80185e55ee59ce6954"
+      "blob": "3ad9d1d92eb14222493fd3e5cfe620e7e66d36db"
     }
   ]
 }

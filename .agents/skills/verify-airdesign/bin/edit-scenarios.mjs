@@ -286,4 +286,18 @@ export const scenarios = [
     ],
     expect: [{ shown: "run-0", onHead: true }],
   },
+  {
+    name: "an agent run undone from a tab after the person typed, then redone by the agent",
+    steps: [
+      ["agent", "rename"],
+      ["a", "type"],
+      ["a", "undoRun"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["agent", "redo"],
+      ["a", "catchUp"],
+      ["b", "catchUp"],
+    ],
+    expect: [{ shown: "run-0", onHead: true }],
+  },
 ]
