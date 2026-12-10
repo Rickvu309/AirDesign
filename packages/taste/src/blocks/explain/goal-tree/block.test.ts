@@ -64,9 +64,9 @@ describe("goal-tree", () => {
     expect(plain.box("Balancing measure")).toBeUndefined()
   })
 
-  it("says a sub-goal's measure is still to be set rather than leaving it blank", () => {
+  it("prints no stand-in for a sub-goal whose measure is not given", () => {
     const tree = drawn({ ...revenue, subgoals: [revenue.subgoals[0], { goal: "Increase active customers" }] })
-    expect(tree.words("Increase active customers")).toBe("Increase active customers\nMeasure to be set")
+    expect(tree.words("Increase active customers")).toBe("Increase active customers")
   })
 
   it("draws its default tree without a problem", () => {

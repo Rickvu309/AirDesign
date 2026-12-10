@@ -107,7 +107,7 @@
     },
     {
       "case": "A period with no spend or an unknown figure",
-      "expected": "Print a dash for no spend; print \"Not yet costed\" in the cell for an unknown figure, never a blank or a zero."
+      "expected": "Print 0 for no spend; leave an unknown figure and every total over it empty, never a zero or a stand-in such as \"not yet costed\"."
     },
     {
       "case": "Revenue, margin and profit (outside the range)",

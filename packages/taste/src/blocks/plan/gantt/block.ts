@@ -22,8 +22,7 @@ import type { Column } from "../../../families/tables/index.js"
 import { type Places, type Span, timeColumns } from "../../../families/time/index.js"
 
 const estimate = "~"
-const noOwner = "Owner to be agreed"
-const openEnd = "End to be confirmed"
+const openEnd = "Estimated end"
 const forms = ["regular", "dense"] as const
 type Form = (typeof forms)[number]
 
@@ -100,7 +99,7 @@ export const gantt = defineBlock({
   evidence: ["Dated tasks, parallel work and dependencies"],
   purpose: "Show each task's dates on a shared calendar.",
   guidance:
-    'One task per row, named as an action, verb first, worded the same way across rows, with its start and end day as YYYY-MM-DD, the end day included. Split more than seven tasks into groups, such as phases, and name each group; give every task a group, or none. Prefix an end with ~ while it is only an estimate, such as ~2027-05-14. Milestones are single days named for an event, such as "Pilot plan approved", each in the group it closes. Set today to the status date to draw a line at it when the plan reports progress, or "" for none. Give owner on tasks to add a Responsible column. Fifteen tasks is the most: split a longer plan by group across slides, or roll it up into a roadmap. Set focus to the task or milestone the title is about.',
+    'One task per row, named as an action, verb first, worded the same way across rows, with its start and end day as YYYY-MM-DD, the end day included. Split more than seven tasks into groups, such as phases, and name each group; give every task a group, or none. Prefix an end with ~ while it is only an estimate, such as ~2027-05-14. Milestones are single days named for an event, such as "Pilot plan approved", each in the group it closes. Set today to the status date to draw a line at it when the plan reports progress, or "" for none. Give owner on tasks to add a Responsible column; leave an owner empty while it is not known and its cell stays empty. Fifteen tasks is the most: split a longer plan by group across slides, or roll it up into a roadmap. Set focus to the task or milestone the title is about.',
   layout: "plot",
   minimum: { w: "{sizing.gantt.minimum.w}" },
   forms,
@@ -177,7 +176,7 @@ export const gantt = defineBlock({
     const { first, total, months, count } = calendar
     const boundaries = Array.from({ length: count - 1 }, (_, at) => (at + 1) * months)
     const now = status === undefined ? undefined : (status.start.at + status.end.at) / 2 - first
-    const owned = tasks.some(({ owner }) => owner !== undefined)
+    const owned = tasks.some(({ owner }) => (owner ?? "").trim() !== "")
 
     const gridlines = (key: string, rooms: readonly Span[], { tick }: Places) =>
       boundaries
@@ -249,14 +248,9 @@ export const gantt = defineBlock({
                   padding: { ...noPadding, l: "{space.200}" },
                   align: "center-left",
                 },
-                [
-                  kit.part("label", {
-                    name: `Owner: ${key}`,
-                    text: task.owner?.trim() || noOwner,
-                    size: "caption",
-                    emphasis: task.owner?.trim() ? "default" : "muted",
-                  }),
-                ],
+                (task.owner ?? "").trim() === ""
+                  ? []
+                  : [kit.part("label", { name: `Owner: ${key}`, text: task.owner!.trim(), size: "caption" })],
               ) satisfies LayoutFrame,
             ]
           : []),

@@ -100,7 +100,7 @@
     },
     {
       "case": "A phase with no activities yet",
-      "expected": "Keep its column and print \"To be defined\" under it."
+      "expected": "Keep its column with its name and leave the activities empty; never print a stand-in such as \"to be defined\"."
     },
     {
       "case": "Phases of very different lengths",

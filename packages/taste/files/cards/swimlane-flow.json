@@ -119,7 +119,7 @@
     },
     {
       "case": "A step whose owner is not known",
-      "expected": "Place it in a lane named \"Owner to be agreed\" rather than in a guessed lane."
+      "expected": "Ask for the owner rather than guessing a lane; never invent a lane such as \"Owner to be agreed\"."
     },
     {
       "case": "Every step has the same owner",

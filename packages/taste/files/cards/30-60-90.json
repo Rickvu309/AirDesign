@@ -98,7 +98,7 @@
     },
     {
       "case": "A window with no result yet",
-      "expected": "Print \"Result to be agreed\" at its foot; never leave the window open-ended."
+      "expected": "End the window with its actions and draw no result line; never print a stand-in such as \"result to be agreed\"."
     },
     {
       "case": "100 days, or windows of other lengths (outside the range)",

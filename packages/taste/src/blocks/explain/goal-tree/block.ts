@@ -5,7 +5,6 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ split: 4, levels: 3, leaves: 12 })
 
-const unmeasured = "Measure to be set"
 const operators = { plus: "+", times: "×", none: "" } as const
 
 type Placed = { readonly goal: SubGoal; readonly depth: number; readonly parent?: number }
@@ -91,7 +90,7 @@ export const goalTree = defineBlock({
     const keys = keysOf(all.map(({ goal: each }) => each.goal))
     const compact = form === "compact"
     const nodes = all.map(({ goal: each, depth }, at): Child => {
-      const measure = each.measure?.trim() || unmeasured
+      const measure = each.measure?.trim() ?? ""
       return kit.part(
         "node",
         {

@@ -139,6 +139,12 @@ export const riskRegister = defineBlock({
   },
   variants: [],
   build: ({ risks }, kit) => {
+    const unstated = risks.findIndex(({ risk }) => risk.trim() === "")
+    if (unstated >= 0)
+      throw new BlockPropertyError(
+        "risks",
+        `risk-register: state risk ${String(unstated + 1)} as an event with its cause and its consequence.`,
+      )
     if (risks.length < riskRules.fewest)
       throw new BlockPropertyError(
         "risks",

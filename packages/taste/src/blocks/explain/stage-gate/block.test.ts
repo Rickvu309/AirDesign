@@ -124,9 +124,9 @@ describe("the stage gate", () => {
     expect(new Set(drawn({ marker: "bullet" }).lists("Activities: Plan"))).toEqual(new Set(["bullet"]))
   })
 
-  it("writes Criteria to be agreed under a gate whose criteria are not set", () => {
+  it("prints nothing under a gate whose criteria are not set", () => {
     const map = drawn({ gates: [{ name: "Budget approval", criteria: "" }, ...drawnGates.slice(1)] })
-    expect(map.words("Criteria: Budget approval")).toBe("Criteria to be agreed")
+    expect(map.words("Criteria: Budget approval")).toBeUndefined()
   })
 
   it("refuses two stages, nine stages, a missing gate and an unnamed gate, with the card's advice", () => {

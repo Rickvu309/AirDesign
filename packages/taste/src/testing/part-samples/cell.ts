@@ -20,7 +20,7 @@ export function cellSpecimens(kit: Kit): readonly PartSample[] {
       const props = { emphasis, text, align }
       const entry = kit.part("cell", { ...props, name: "Entry" })
       const words = entry.props!.text as { readonly chars: string; readonly spans: readonly object[] }
-      const spans = words.spans.length ? words.spans : [{ end: words.chars.length }]
+      const spans = words.spans.length || words.chars === "" ? words.spans : [{ end: words.chars.length }]
       const node = {
         type: "frame",
         name: "Cell outline",

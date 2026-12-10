@@ -68,9 +68,10 @@ describe("decision-tree", () => {
     expect(tree.box("Free repair").y).toBeLessThan(tree.box("Store credit").y)
   })
 
-  it("ends an answer with no outcome yet in To be decided", () => {
-    const tree = drawn({ ...refund, answers: [refund.answers[0], { answer: "No" }] })
-    expect(tree.label("To be decided")).toBe("To be decided")
+  it("refuses an answer with no outcome and no next question, naming the answer", () => {
+    expect(() => drawn({ ...refund, answers: [refund.answers[0], { answer: "No" }] })).toThrow(
+      /the answer "No" to ".*" leads nowhere; give it an outcome or a next question/u,
+    )
   })
 
   it("draws its default tree without a problem", () => {

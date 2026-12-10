@@ -106,7 +106,7 @@
     },
     {
       "case": "A measure with no baseline or no data yet",
-      "expected": "Print \"No baseline yet\" or \"First data in Q1 2027\" in the cell; never a blank or a zero."
+      "expected": "Leave the cell empty, never a zero, and drop the baseline column no measure fills; print \"First data in Q1 2027\" only where the material says so."
     },
     {
       "case": "A goal with no measure (outside the range)",

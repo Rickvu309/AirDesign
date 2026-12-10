@@ -14,7 +14,6 @@ const roles = {
 type Letter = keyof typeof roles
 const order = Object.keys(roles) as readonly Letter[]
 const isLetter = (said: string): said is Letter => Object.hasOwn(roles, said)
-const noAccountable = "Accountable to be agreed"
 const gutter = "{space.200}"
 const band = "{space.150}"
 const ownersBox = {
@@ -111,12 +110,7 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
         : kit.part("label", { name: "Name", text: said, size: "small", align: "center", emphasis: "muted" }),
     ]),
   )
-  const task = (said: string, cells: readonly (readonly Letter[])[]) => [
-    kit.part("cell", { name: "Name", text: said }, { sizing: { w: "fill", h: "hug" } }),
-    ...(cells.some((letters) => letters.includes("A"))
-      ? []
-      : [kit.part("label", { name: "Missing", text: noAccountable, size: "caption", emphasis: "muted" })]),
-  ]
+  const task = (said: string) => [kit.part("cell", { name: "Name", text: said }, { sizing: { w: "fill", h: "hug" } })]
   const entry = (letters: readonly Letter[]): readonly Child[] =>
     letters.length === 0
       ? []
@@ -158,7 +152,7 @@ function ownersFrame(block: string, root: string, { rows }: OwnersProps, kit: Ki
         header: heads,
         body: body.map((row, at) =>
           row.map((said, column) =>
-            holder(column, "body", column === 0 ? task(said, marked[at]!) : entry(marked[at]![column - 1]!)),
+            holder(column, "body", column === 0 ? task(said) : entry(marked[at]![column - 1]!)),
           ),
         ),
         rowNames,
@@ -174,7 +168,7 @@ export const ownersTable = defineBlock({
   evidence: ["Reporting lines, owners or handoffs"],
   purpose: "Show who does, approves and advises on each task.",
   guidance:
-    "Tasks as rows, each an action that starts with a verb, and two to six roles, teams or organisations as columns. In each cell write R for the role that does the work, A for the one role that answers for it, C for a role consulted, I for one kept informed, R/A where the accountable role also does the work, and nothing where the role takes no part. Every task has one A and at least one R; a task with no A yet reads Accountable to be agreed. The block spells out the letters it uses in a key above the table. For one owner and a date per action use the plan table, and for the next few actions use next steps.",
+    "Tasks as rows, each an action that starts with a verb, and two to six roles, teams or organisations as columns. In each cell write R for the role that does the work, A for the one role that answers for it, C for a role consulted, I for one kept informed, R/A where the accountable role also does the work, and nothing where the role takes no part. Every task has at least one R and one A; leave the A out while it is not known, and the row shows no A. The block spells out the letters it uses in a key above the table. For one owner and a date per action use the plan table, and for the next few actions use next steps.",
   layout: "grid",
   minimum: { w: "{sizing.ownersTable.minimum.w}" },
   props: ownersProps([

@@ -47,10 +47,10 @@ it("needs a STRIDE kind, a target in the drawing and a stated response", () => {
   )
 })
 
-it("writes Mitigation to be defined and pins a crossing threat on the trust boundary", () => {
+it("prints no response for a threat without one and pins a crossing threat on the trust boundary", () => {
   const tree = block("threat-model", props, deck)
   expect(named(named(tree, "Threat: Prices edited in the form"), "Words")?.props.text.chars).toBe(
-    "Tampering\nPrices edited in the form\nMitigation to be defined",
+    "Tampering\nPrices edited in the form",
   )
   const pin = named(tree, "Pin: Prices edited in the form")!.props.box
   const line = named(tree, "Trust boundary: Internet | Shop VPC")!.props.box

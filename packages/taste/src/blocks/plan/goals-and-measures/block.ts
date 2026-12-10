@@ -31,9 +31,6 @@ const statusWords = Object.keys(statuses)
 const percent = /^(\d{1,3}(?:\.\d+)?)\s*%?$/u
 const gutter = "{space.200}"
 const band = "{space.150}"
-const noBaseline = "No baseline yet"
-const noData = "No data yet"
-const noStatus = "Status to be confirmed"
 const valueBox = { x: 0, y: 0, w: "{sizing.percent}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 const bodyBox = { x: 0, y: 0, w: "{layout.region.body.w}", h: 0, rotation: 0, flipH: false, flipV: false } as const
 
@@ -116,7 +113,7 @@ export const goalsAndMeasures = defineBlock({
   evidence: ["Success measures or hypotheses under test"],
   purpose: "Say what success means and how far along it is.",
   guidance:
-    "One row per measure: its goal, the measure as a quantity with its unit, its baseline, its target by the year in by, and, when reporting, its progress as the share of the way from baseline to target (0 to 100) and its status On track, At risk or Behind. Measures of one goal sit together and the goal is named once. Name each goal as an outcome. Leave progress and status empty on every measure to set goals; an empty baseline reads No baseline yet. Two to five goals, at most three measures each and eight in all. For headline figures alone use kpi, to rate items on shared criteria use the scorecard, and for progress without baselines use progress bars.",
+    "One row per measure: its goal, the measure as a quantity with its unit, its baseline, its target by the year in by, and, when reporting, its progress as the share of the way from baseline to target (0 to 100) and its status On track, At risk or Behind. Measures of one goal sit together and the goal is named once. Name each goal as an outcome. Leave progress and status empty on every measure to set goals; leave a baseline, progress or status empty while it is not known and its cell stays empty; a baseline column no measure fills is left out. Two to five goals, at most three measures each and eight in all. For headline figures alone use kpi, to rate items on shared criteria use the scorecard, and for progress without baselines use progress bars.",
   layout: "grid",
   minimum: { w: "{sizing.goalsAndMeasures.minimum.w}" },
   props: {
@@ -173,7 +170,16 @@ export const goalsAndMeasures = defineBlock({
   build: ({ title, by, measures }, kit) => {
     const goals = goalsOf(measures)
     const reported = measures.some(({ progress, status }) => progress.trim() !== "" || status.trim() !== "")
-    const shares: Readonly<Partial<Record<Column, `{${string}}`>>> = reported ? reporting : setting
+    const based = measures.some(({ baseline }) => baseline.trim() !== "")
+    const looked: Readonly<Partial<Record<Column, `{${string}}`>>> = reported ? reporting : setting
+    const shares: Readonly<Partial<Record<Column, number>>> = Object.fromEntries(
+      (Object.keys(looked) as Column[])
+        .filter((column) => based || column !== "baseline")
+        .map((column) => [
+          column,
+          kit.number(looked[column]!) + (!based && column === "measure" ? kit.number(looked.baseline!) : 0),
+        ]),
+    )
     const columns = (Object.keys(shares) as Column[]).filter((column) => shares[column] !== undefined)
     const heads: Readonly<Record<Column, string>> = {
       goal: "Goal",
@@ -204,16 +210,14 @@ export const goalsAndMeasures = defineBlock({
         },
         children,
       )
-    const said = (words: string, missing: string, column: Column = "measure") =>
-      words.trim() === ""
-        ? kit.part("cell", { name: "Words", text: missing, emphasis: "muted", align: alignOf(column) })
-        : kit.part("cell", { name: "Words", text: words.trim(), align: alignOf(column) })
+    const said = (words: string, column: Column = "measure") =>
+      words.trim() === "" ? [] : [kit.part("cell", { name: "Words", text: words.trim(), align: alignOf(column) })]
     const inline = (name: string, children: readonly Child[]): readonly Child[] => [
       rowFrame(name, { sizing: { w: "fill", h: "hug" }, gap: "{space.150}", align: "center-left" }, children),
     ]
     const progress = (measure: Measure): readonly Child[] => {
       const value = progressOf(measure)
-      if (value === undefined) return [said("", noData)]
+      if (value === undefined) return []
       return inline("Track", [
         kit.part("progress-bar", { name: "Bar", share: value / goalRules.whole, emphasis: "emphasised", size: "thin" }),
         kit.part(
@@ -225,16 +229,16 @@ export const goalsAndMeasures = defineBlock({
     }
     const status = (measure: Measure): readonly Child[] => {
       const word = statusOf(measure)
-      if (word === "") return [said("", noStatus)]
+      if (word === "") return []
       return inline("State", [
         kit.part("status-mark", { name: "Mark", state: statuses[word] }),
         kit.part("cell", { name: "Words", text: word }),
       ])
     }
     const entries: Readonly<Record<Exclude<Column, "goal">, (measure: Measure) => readonly Child[]>> = {
-      measure: (measure) => [said(measure.measure, "")],
-      baseline: (measure) => [said(measure.baseline, noBaseline, "baseline")],
-      target: (measure) => [said(measure.target, "", "target")],
+      measure: (measure) => said(measure.measure),
+      baseline: (measure) => said(measure.baseline, "baseline"),
+      target: (measure) => said(measure.target, "target"),
       progress,
       status,
     }
@@ -271,7 +275,7 @@ export const goalsAndMeasures = defineBlock({
         columns:
           kind === "head"
             ? columns.map((column) => ({ fr: shares[column]! }))
-            : [{ fr: shares.goal! }, { fr: innerShares.reduce((sum, share) => sum + kit.number(share), 0) }],
+            : [{ fr: shares.goal! }, { fr: innerShares.reduce((sum, share) => sum + share, 0) }],
         rows: ["hug"],
         gap: 0,
         padding: underRule(kind),

@@ -124,12 +124,12 @@ describe("the agenda block", () => {
     expect(map.problems()).toEqual([])
   })
 
-  it("keeps the slot and prints To be confirmed when one item is missing a time, a lead or a purpose", () => {
+  it("prints only the slots an item gives when it is missing a time, a lead or a purpose", () => {
     const map = drawn({
       ...board,
       items: [board.items[0]!, { topic: "Germany entry decision", time: "", lead: "Lea", purpose: "" }],
     })
-    expect(map.texts("Detail")[1]).toBe("To be confirmed, Lea, To be confirmed")
+    expect(map.texts("Detail")[1]).toBe("Lea")
   })
 
   it("lights the item in focus, mutes the rest, and leaves every item plain with no focus", () => {

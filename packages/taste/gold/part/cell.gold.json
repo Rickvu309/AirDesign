@@ -3,8 +3,8 @@
   "unit": "part/cell",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:55c3a9855e16174f021888c0f35524c4b03034e5dcbc62855c14de04adf58474",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:fdfea3eac2b9fbc360107c782955ff6af5454a3e13e55ddf3401d38915373cf1",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -16,11 +16,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -50,8 +45,8 @@
       ]
     },
     "clinical.contrast.wide": {
-      "data": "sha256:da90039e178dae13c2bab0422eca716799da70349af1e999d7ae2d439f65004e",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:af921174ce5c234ac74febbf4852035a7cb1a3124f02bcc7c47cccd91323ec69",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -63,11 +58,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -97,8 +87,8 @@
       ]
     },
     "clinical.dense.standard": {
-      "data": "sha256:c73db88baf251a6598de2a21829a21f0b81781feff146299f76024f68445b47d",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:e3b4e13f27e5ef3bdead2dc8d88fcb589a6ff1a07a73f3b2b1ea62b50d2558c4",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -110,11 +100,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -144,8 +129,8 @@
       ]
     },
     "clinical.dense.wide": {
-      "data": "sha256:8c9ab324585fe55abd6fad98d68cf7f789189f8eec1972ef30e59b1bc6c57143",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:f6795f3261493c57f94e5306dcba2601e21370896620cf701046d0e82acb2fcf",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -157,11 +142,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -191,8 +171,8 @@
       ]
     },
     "clinical.standard": {
-      "data": "sha256:c73db88baf251a6598de2a21829a21f0b81781feff146299f76024f68445b47d",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:e3b4e13f27e5ef3bdead2dc8d88fcb589a6ff1a07a73f3b2b1ea62b50d2558c4",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -204,11 +184,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -238,8 +213,8 @@
       ]
     },
     "clinical.wide": {
-      "data": "sha256:8c9ab324585fe55abd6fad98d68cf7f789189f8eec1972ef30e59b1bc6c57143",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:f6795f3261493c57f94e5306dcba2601e21370896620cf701046d0e82acb2fcf",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -251,11 +226,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -285,8 +255,8 @@
       ]
     },
     "consulting.dense.standard": {
-      "data": "sha256:11b84558c4486a79d7cf725a3deec1786ab9080b0554d1e40c23b2804da75ebd",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:d0411b7073f9645c99b48e33fe378ff2d7d174f6621f761e845f3129617d39f9",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -298,11 +268,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -332,8 +297,8 @@
       ]
     },
     "consulting.dense.wide": {
-      "data": "sha256:aef537cedb81445cee482583de82ad91d7bb7d6223589fb4d43dc0e1eb33c9d2",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:33378ee31a17a437b9ae4907fa50746e2c2ff49c7716fa9063f9630eae16a22d",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -345,11 +310,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -379,8 +339,8 @@
       ]
     },
     "consulting.standard": {
-      "data": "sha256:fb3e76c083ea3491dff725ec383cb3e66d7c476ccdde91c5fa4826bf593f1528",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:90bffa983f01b36bc91c88ceb64a913c2e67731745dc33cd792607733950fc20",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -392,11 +352,6 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -426,8 +381,8 @@
       ]
     },
     "consulting.wide": {
-      "data": "sha256:66e9bb7ed10f35cd6c351bc9ae879ee4eab1f7e975261d936840d28fee392fd8",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:1d429695e512a3b742c249f75a44b0b6d540981c17a2539ef9c43de668e5f809",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -439,11 +394,6 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -473,8 +423,8 @@
       ]
     },
     "editorial.research.standard": {
-      "data": "sha256:5cc943ad70605615359ce20ada794177fdf903382f0aa60d2a48399566082396",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:ad837e7ebde5b804ca6b4cdaac9af68efeaf57808fc6fdabb5c0fe6ff4f758e0",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -486,11 +436,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -520,8 +465,8 @@
       ]
     },
     "editorial.research.wide": {
-      "data": "sha256:78225df19c5eb0dab65e8030fd7f1831053553ee5aad153c20c26cecfeee48aa",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:869f127b95d417ae99f33a0878ec2b143c550ee52b0a05597f3e23833199e695",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -533,11 +478,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -567,8 +507,8 @@
       ]
     },
     "editorial.standard": {
-      "data": "sha256:b7421f3faab0869f2952e67ba4454f0655eeeade0b2ac87de8fcfdbdc21fa192",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:ddef6dee89e6255ded31ef55a5c8f0ee70f4b3225419b9d51cabaead2ac1aa3f",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -580,11 +520,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -614,8 +549,8 @@
       ]
     },
     "editorial.wide": {
-      "data": "sha256:72e4a572d6cf4721e7166cdb138570e4ba7535d8bcb8c6995e6c1071df20be16",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:02357aca395771129f6d2b9e7bd8903e3d7a9434dce6c4064807fb10f2d26767",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -627,11 +562,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -661,8 +591,8 @@
       ]
     },
     "house.standard": {
-      "data": "sha256:2716d7e4105c21071fc5809af4a7f8a71b94f9ad17fe96e4f0fc0515e935bda4",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:097d0e2f91da5a71f19afa3a17d20b62a5e27984da982629f5012c6c4c44556c",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -674,11 +604,6 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -708,8 +633,8 @@
       ]
     },
     "house.wide": {
-      "data": "sha256:b61b5cc9f4244e49a4194a34bc78399ca1bc84a6057d64bce9b4c9af37d978ed",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:f345dd5374917e307638ade45c0ea3dd4cfe6c4d4662df2e3f00c7c49cf99bd8",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -721,11 +646,6 @@
           "code": "overflow",
           "message": "{\"need\":150,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -755,8 +675,8 @@
       ]
     },
     "midnight.briefing.standard": {
-      "data": "sha256:320d9bca5d12b2409568b977a3fc177108466bcc6ead5f8a155fca326f192975",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:9d0ede21c793baf7b0d0284af0c0a291f8295fa6bf721137bd03b9fe9cc00368",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -768,11 +688,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -802,8 +717,8 @@
       ]
     },
     "midnight.briefing.wide": {
-      "data": "sha256:8f160811c3a180e6213c9d34c55f0cc09fb8212af0b330d330b6d82e0aef1f85",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:6abd22f54788e8fb1961dc8f289276f2b4d74f1ba92763e9e4808fadaabeb767",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -815,11 +730,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -849,8 +759,8 @@
       ]
     },
     "midnight.growth.standard": {
-      "data": "sha256:9ded6c514e4387acb34805d8bbe8c23550086f6fb6cd3c4bfe482b1ce5198cba",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:9a198d4472d612bc7880f570a71064ac0f554431eb93afb06e8883709e8f0df2",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -862,11 +772,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -896,8 +801,8 @@
       ]
     },
     "midnight.growth.wide": {
-      "data": "sha256:07d62b30ea56bee1ca431556af9d0d67781b92598970ad8c626f02aaa2b37bc0",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:34339f45879a04836f3e122cb5ad9e1c447255fe61d9e7c1ee9f202193ed283b",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -909,11 +814,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -943,8 +843,8 @@
       ]
     },
     "midnight.standard": {
-      "data": "sha256:320d9bca5d12b2409568b977a3fc177108466bcc6ead5f8a155fca326f192975",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:9d0ede21c793baf7b0d0284af0c0a291f8295fa6bf721137bd03b9fe9cc00368",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -956,11 +856,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -990,8 +885,8 @@
       ]
     },
     "midnight.wide": {
-      "data": "sha256:8f160811c3a180e6213c9d34c55f0cc09fb8212af0b330d330b6d82e0aef1f85",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:6abd22f54788e8fb1961dc8f289276f2b4d74f1ba92763e9e4808fadaabeb767",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1003,11 +898,6 @@
           "code": "overflow",
           "message": "{\"need\":152,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1037,8 +927,8 @@
       ]
     },
     "neutral.calm.standard": {
-      "data": "sha256:902b3df940b43afb1e515ba256131da6fef646e37f849da2fa5883720440ad1f",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:591d9e1d735240ce06da778877b7a861bf37828e5c4c93cfdc5b0e6d899000ab",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1050,11 +940,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1084,8 +969,8 @@
       ]
     },
     "neutral.calm.wide": {
-      "data": "sha256:2a8e4acfe0421df36e6edecf2ea1af78efde9cfb4f93f02f1a4d64b0f1718dcb",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:2da3762b9bd2a847faaf895a1172cd41f0f6c09b66642476a8bd76393da707a2",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1097,11 +982,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1131,8 +1011,8 @@
       ]
     },
     "neutral.dense.standard": {
-      "data": "sha256:b5d3f9ca00978f5e8a9b87e886071e98f420d073168b35b1f84d476a2d2a8c03",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:ec438206103675aaee3429d5e65373abb4d4b351298d31b1af01a958671c8d96",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1144,11 +1024,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1178,8 +1053,8 @@
       ]
     },
     "neutral.dense.wide": {
-      "data": "sha256:a99f0a101f13c4190e684e5b0e67b35211fde9e02840049ab2afaf1401824de3",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:94e6449671a4ce9c49644d3d662790bacd60fe62635e472d88a10c9efdc66051",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1191,11 +1066,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1225,8 +1095,8 @@
       ]
     },
     "neutral.standard": {
-      "data": "sha256:b5d3f9ca00978f5e8a9b87e886071e98f420d073168b35b1f84d476a2d2a8c03",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:ec438206103675aaee3429d5e65373abb4d4b351298d31b1af01a958671c8d96",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1238,11 +1108,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1272,8 +1137,8 @@
       ]
     },
     "neutral.wide": {
-      "data": "sha256:a99f0a101f13c4190e684e5b0e67b35211fde9e02840049ab2afaf1401824de3",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:94e6449671a4ce9c49644d3d662790bacd60fe62635e472d88a10c9efdc66051",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1285,11 +1150,6 @@
           "code": "overflow",
           "message": "{\"need\":146,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1319,8 +1179,8 @@
       ]
     },
     "technical.dense.standard": {
-      "data": "sha256:a8584a09b3f4982f662b07d7db4904e95f917e7bdc0a6748731c01b0edc342ed",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:813958c395f59dfeefc89b9adc5714e72998a34f2e3cabac358affcee05b16b8",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1332,11 +1192,6 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1366,8 +1221,8 @@
       ]
     },
     "technical.dense.wide": {
-      "data": "sha256:d31911a572d843f23095c648b17f19669d47fcbda964736b83491393a2a43cdd",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:ef589ab00999b6e44490d7020c222afa14e386add3f7ba038ee5622b1b189032",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1379,11 +1234,6 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1413,8 +1263,8 @@
       ]
     },
     "technical.standard": {
-      "data": "sha256:a8584a09b3f4982f662b07d7db4904e95f917e7bdc0a6748731c01b0edc342ed",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:813958c395f59dfeefc89b9adc5714e72998a34f2e3cabac358affcee05b16b8",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1426,11 +1276,6 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",
@@ -1460,8 +1305,8 @@
       ]
     },
     "technical.wide": {
-      "data": "sha256:d31911a572d843f23095c648b17f19669d47fcbda964736b83491393a2a43cdd",
-      "by": "the small text was there before; small-text now names the width or the cut that fits at the readable size",
+      "data": "sha256:ef589ab00999b6e44490d7020c222afa14e386add3f7ba038ee5622b1b189032",
+      "by": "no judge",
       "at": "2026-12-10",
       "findings": [
         {
@@ -1473,11 +1318,6 @@
           "code": "overflow",
           "message": "{\"need\":135,\"room\":106}",
           "at": "Long text#2: Sample Entry"
-        },
-        {
-          "code": "small-text",
-          "message": "{\"size\":22,\"min\":24}",
-          "at": "Empty text#0: Sample Entry"
         },
         {
           "code": "small-text",

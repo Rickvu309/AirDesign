@@ -104,7 +104,7 @@
     },
     {
       "case": "A gate whose criteria are not set",
-      "expected": "Name the gate and write \"Criteria to be agreed\" under it."
+      "expected": "Name the gate and leave its criteria empty; never print a stand-in such as \"Criteria to be agreed\"."
     },
     {
       "case": "No decisions between the stages",

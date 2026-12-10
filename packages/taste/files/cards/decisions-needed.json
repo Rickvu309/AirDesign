@@ -104,7 +104,7 @@
     },
     {
       "case": "A decision with no owner or date yet",
-      "expected": "Print \"Decision maker to be confirmed\" or \"Date to be agreed\". Never leave it blank."
+      "expected": "Leave the cell empty, and drop the column no decision fills. Never print a stand-in such as \"to be agreed\"."
     },
     {
       "case": "A decision already taken",

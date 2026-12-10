@@ -58,21 +58,17 @@ export const label = definePart({
       "table heading": { style: "label", color: { var: "text2" }, alignV: "bottom", fill: true },
       "table stub": { style: "body2", fill: true },
     },
-    missing: "n/a",
     gap: "{part.label.gap}",
     onAccent: { var: "background" },
     backdrop: "{part.label.backdrop}",
   },
   build: (
     { size, side, fit, on, backdrop, lines, lastWords, treatment, table, weight, figures, detail, alignV, ...words },
-    { looks, table: treatments, missing, gap, onAccent, backdrop: page },
+    { looks, table: treatments, gap, onAccent, backdrop: page },
   ) => {
     if (size === "byline") return byline(words.name, words.text, detail)
     if (treatment !== "plain")
-      return textLayer(
-        { ...words, text: treatment === "table stub" && words.text.trim() === "" ? missing : words.text },
-        { ...treatments[treatment], ...(weight === "bold" ? { bold: true } : {}) },
-      )
+      return textLayer(words, { ...treatments[treatment], ...(weight === "bold" ? { bold: true } : {}) })
     if (table !== "none")
       return cellText({ ...words, role: table, align: words.align === "right" ? "end" : "start", weight })
     const look = {

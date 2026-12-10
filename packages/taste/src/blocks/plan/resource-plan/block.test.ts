@@ -14,9 +14,9 @@ it("distinguishes a true zero from an incomplete total and identifies known over
     capacity: [5, null, 10, 8],
   })
   expect(result).toContain('"chars":"0"')
-  expect(result.match(/"chars":"TBD"/g)).toHaveLength(3)
+  expect(result).not.toContain("TBD")
   expect(result).toContain('"chars":"↑\u00a07"')
-  expect(result).toContain("TBD = not yet known")
+  expect(result).toContain("A total over an empty allocation is left empty.")
 })
 
 it("refuses rows without one allocation for each period", () => {

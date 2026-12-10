@@ -5,8 +5,6 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ split: 4, ranks: 5, outcomes: 16 })
 
-const undecided = "To be decided"
-
 type Asked = { readonly kind: "question"; readonly said: string; readonly depth: number; readonly parent?: number }
 type Ended = { readonly kind: "outcome"; readonly said: string; readonly depth: number; readonly parent: number }
 type Placed = (Asked | Ended) & { readonly answer: string }
@@ -33,8 +31,10 @@ function placed(question: string, first: readonly Answer[]): readonly Placed[] {
         )
       if (next.trim() === "" && more !== undefined)
         refuse(`the answer ${quote(answer)} to ${quote(asked)} has answers but no question; say what it asks`)
+      if (next.trim() === "" && outcome.trim() === "")
+        refuse(`the answer ${quote(answer)} to ${quote(asked)} leads nowhere; give it an outcome or a next question`)
       if (next.trim() === "") {
-        all.push({ kind: "outcome", said: outcome.trim() === "" ? undecided : outcome, depth, parent: at, answer })
+        all.push({ kind: "outcome", said: outcome, depth, parent: at, answer })
         continue
       }
       all.push({ kind: "question", said: next, depth, parent: at, answer })

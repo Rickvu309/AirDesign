@@ -108,7 +108,7 @@
     },
     {
       "case": "An answer with no outcome decided yet",
-      "expected": "End that branch in an outcome named \"To be decided\" rather than leaving it open."
+      "expected": "Refuse the branch and ask for its outcome or next question; never end it in a stand-in such as \"To be decided\"."
     },
     {
       "case": "Paths that join again or loop back",

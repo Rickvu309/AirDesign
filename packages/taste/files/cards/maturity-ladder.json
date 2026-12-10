@@ -105,7 +105,7 @@
     },
     {
       "case": "A level not yet described",
-      "expected": "Keep the step with its name and \"To be defined\"."
+      "expected": "Keep the step with its name and leave its description empty; never print a stand-in such as \"to be defined\"."
     },
     {
       "case": "Levels that rank without building on each other",

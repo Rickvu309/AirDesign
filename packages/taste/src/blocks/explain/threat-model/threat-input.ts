@@ -12,7 +12,6 @@ const strideKinds = [
   "Elevation of privilege",
 ] as const
 const threatResponses = ["Mitigate", "Eliminate", "Transfer", "Accept"] as const
-const undefinedResponse = "Mitigation to be defined"
 
 export const advice =
   "Use data-flow when there are no threats, trust-zones for a boundary and its gates alone, or risk-matrix for threat scores in a grid."
@@ -164,12 +163,11 @@ export function threatsOf(raw: readonly Threat[], parts: ReadonlyMap<string, Par
       refuse("threats", `give threat ${String(index + 1)} a STRIDE kind: ${strideKinds.join(", ")}`)
     const says = rawSays.trim()
     if (says === "") refuse("threats", `say what goes wrong in threat ${String(index + 1)}`)
-    const given = rawResponse?.trim() ?? ""
-    const response = given === "" ? undefinedResponse : given
-    if (response !== undefinedResponse && !threatResponses.some((word) => response.startsWith(`${word}: `)))
+    const response = rawResponse?.trim() ?? ""
+    if (response !== "" && !threatResponses.some((word) => response.startsWith(`${word}: `)))
       refuse(
         "threats",
-        `start the response to threat ${String(index + 1)} with ${threatResponses.map((word) => `"${word}: "`).join(", ")}, or leave it empty for ${undefinedResponse}`,
+        `start the response to threat ${String(index + 1)} with ${threatResponses.map((word) => `"${word}: "`).join(", ")}, or leave it empty while none is known`,
       )
     return { target: targetOf(on, parts, links), pin: { number: index + 1, kind, says, response } }
   })

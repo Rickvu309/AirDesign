@@ -117,7 +117,7 @@
     },
     {
       "case": "A task with no accountable role yet",
-      "expected": "Print \"Accountable to be agreed\" in the task's row instead of leaving the row without an A; never leave it looking complete."
+      "expected": "Leave the row without an A, so the key shows it lacks one; never print a stand-in such as \"Accountable to be agreed\"."
     },
     {
       "case": "Several roles accountable for one task",

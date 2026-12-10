@@ -27,7 +27,7 @@ function findingsOf(words: string) {
       "vendors",
       "Give up to two strengths and two concerns per finalist. Use weighted scoring for the full assessment.",
     )
-  return items.length === 0 ? ["Unknown"] : items
+  return items
 }
 
 export const vendorShortlist = defineBlock({
@@ -35,7 +35,7 @@ export const vendorShortlist = defineBlock({
   evidence: ["A shortlist with comparable criteria", "Alternatives with comparable criteria"],
   purpose: "Compare finalists in panel order, with the evidence for each rating and recommendation.",
   guidance:
-    "Give two or three finalists in the panel's order, preferred first. State the common criteria in the subtitle. Score every finalist on the same 0–4 scale and leave an unknown score empty. Give up to two strengths and two concerns as short lines of evidence per card. Use status for the panel's recommendation or the award decision, naming the stage. Use a comparison table for four or five finalists and weighted scoring for the full criteria breakdown.",
+    "Give two or three finalists in the panel's order, preferred first. State the common criteria in the subtitle. Score every finalist on the same 0–4 scale and leave an unknown score empty: that card shows no score. Give up to two strengths and two concerns as short lines of evidence per card. Use status for the panel's recommendation or the award decision, naming the stage. Use a comparison table for four or five finalists and weighted scoring for the full criteria breakdown.",
   layout: "grid",
   minimum: { w: "{sizing.vendorShortlist.minimum.w}", h: "{sizing.vendorShortlist.minimum.h}" },
   props: {
@@ -88,13 +88,20 @@ export const vendorShortlist = defineBlock({
       name,
       cells: entries.map(content),
     })
-    const evidence = (name: string, items: readonly string[], state: "positive" | "caution"): Child[] => [
-      rowFrame("Evidence heading", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" }, [
-        kit.part("status-mark", { name: "Mark", state }),
-        kit.part("header", { name: "Heading", text: name, size: "smaller" }),
-      ]),
-      kit.part("list-item", { name: "Evidence", text: items.join("\n"), size: "caption", marker }),
-    ]
+    const evidence = (name: string, items: readonly string[], state: "positive" | "caution"): Child[] =>
+      items.length === 0
+        ? []
+        : [
+            rowFrame(
+              "Evidence heading",
+              { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" },
+              [
+                kit.part("status-mark", { name: "Mark", state }),
+                kit.part("header", { name: "Heading", text: name, size: "smaller" }),
+              ],
+            ),
+            kit.part("list-item", { name: "Evidence", text: items.join("\n"), size: "caption", marker }),
+          ]
     const cards = cardColumns(kit, {
       name: "Finalists",
       keys: keysOf(entries.map(({ name }) => name)),
@@ -110,20 +117,32 @@ export const vendorShortlist = defineBlock({
           : []),
         row("Name", ({ name }) => [kit.part("header", { name: "Vendor", text: name, size: "small" })]),
         {
-          ...row("Score", ({ score }) => [
-            rowFrame("Assessment", { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" }, [
-              ...(score === null ? [] : [kit.part("rating", { name: "Rating", level: score, size: "small" })]),
-              kit.part("label", {
-                name: "Score",
-                text: score === null ? "Not assessed" : `${String(score)} / ${String(ratingLevels)}`,
-                size: "small",
-              }),
-            ]),
-          ]),
+          ...row("Score", ({ score }) =>
+            score === null
+              ? []
+              : [
+                  rowFrame(
+                    "Assessment",
+                    { sizing: { w: "fill", h: "hug" }, gap: "{gap.related}", align: "center-left" },
+                    [
+                      kit.part("rating", { name: "Rating", level: score, size: "small" }),
+                      kit.part("label", {
+                        name: "Score",
+                        text: `${String(score)} / ${String(ratingLevels)}`,
+                        size: "small",
+                      }),
+                    ],
+                  ),
+                ],
+          ),
           close: true,
         },
-        row("Strengths", ({ strengths }) => evidence("Strengths", strengths, "positive")),
-        row("Concerns", ({ concerns }) => evidence("Concerns", concerns, "caution")),
+        ...(entries.some(({ strengths }) => strengths.length > 0)
+          ? [row("Strengths", ({ strengths }) => evidence("Strengths", strengths, "positive"))]
+          : []),
+        ...(entries.some(({ concerns }) => concerns.length > 0)
+          ? [row("Concerns", ({ concerns }) => evidence("Concerns", concerns, "caution"))]
+          : []),
         ...(entries.some(({ status }) => status !== "")
           ? [
               row("Result", ({ status }) =>

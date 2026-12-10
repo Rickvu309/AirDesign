@@ -109,7 +109,7 @@ describe("the maturity ladder", () => {
     expect(names.map((name) => bare.words(`Standing: ${name}`))).toEqual([undefined, undefined, undefined, undefined])
   })
 
-  it("keeps a level not yet described with its name and To be defined", () => {
+  it("keeps a level not yet described with its name and no stand-in", () => {
     const ladder = drawn({
       levels: [
         level("Initial", "write the process down"),
@@ -119,8 +119,8 @@ describe("the maturity ladder", () => {
       current: "Initial",
       target: "",
     })
-    expect(ladder.words("Description: Repeatable")).toBe("To be defined")
-    expect(ladder.words("Next: Repeatable")).toBe("To move up: To be defined")
+    expect(ladder.words("Description: Repeatable")).toBeUndefined()
+    expect(ladder.words("Next: Repeatable")).toBeUndefined()
   })
 
   it("refuses two levels, seven levels, a next above the top level and a target that is not above the current level", () => {

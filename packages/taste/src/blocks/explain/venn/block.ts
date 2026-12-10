@@ -70,8 +70,6 @@ const trio = (kit: Kit): Layout => {
 type Set = Item<"name">
 type Zone = Item<"in" | "says">
 
-const none = "None"
-
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `venn: ${note}`)
 }
@@ -94,7 +92,7 @@ export const venn = defineBlock({
   name: "venn",
   evidence: ["Membership shared by two or three groups"],
   purpose: "Show what two or three groups share.",
-  guidance: `Name two or three sets, each in a few words, and say in zones what sits where they overlap: in names the sets, joined by " + ", such as "Online + In store". A zone you leave out reads None. Keep set names to ${String(rules.nameChars)} characters and zone words short; with three sets a zone between two of them holds about ${String(rules.sideChars)} characters. Use a two-by-two for two yes-or-no criteria.`,
+  guidance: `Name two or three sets, each in a few words, and say in zones what sits where they overlap: in names the sets, joined by " + ", such as "Online + In store". Write None in a zone you know is empty; a zone you leave out stays blank. Keep set names to ${String(rules.nameChars)} characters and zone words short; with three sets a zone between two of them holds about ${String(rules.sideChars)} characters. Use a two-by-two for two yes-or-no criteria.`,
   layout: "graph",
   forms: ["default", "compact"],
   minimum: ({ sets }, form) => ({
@@ -124,17 +122,19 @@ export const venn = defineBlock({
     })
     const layout = named.length === rules.most ? trio(kit) : pair(kit, form === "compact")
     const said = new Map<string, string>()
+    const seen = new Set<string>()
     for (const { in: inside, says } of zones as readonly Zone[]) {
       const members = inside.split("+").map((each) => each.trim())
       const places = members.map((each) => named.indexOf(each)).toSorted((one, two) => one - two)
       if (places.some((place) => place < 0) || places.length < 2 || new Set(places).size !== places.length)
         refuse("zones", `${quote(inside)} must name two or more of the sets, joined by " + "`)
       const key = places.join("+")
-      if (said.has(key)) refuse("zones", `the zone ${quote(inside)} is described twice`)
+      if (seen.has(key)) refuse("zones", `the zone ${quote(inside)} is described twice`)
       const most = places.length === rules.fewest && named.length === rules.most ? rules.sideChars : rules.zoneChars
       if (says.trim().length > most)
         refuse("zones", `${quote(says)} is longer than ${String(most)} characters; say it in fewer words`)
-      said.set(key, says.trim() === "" ? none : says.trim())
+      seen.add(key)
+      if (says.trim() !== "") said.set(key, says.trim())
     }
     const keys = keysOf(named)
     const { domain } = layout
@@ -164,25 +164,28 @@ export const venn = defineBlock({
             ...layout.own.map((spot, place) =>
               zoneLabel(kit, `Name: ${keys[place]!}`, named[place]!, "bold", spot, domain),
             ),
-            ...Object.entries(layout.shared).map(([key, spot]) => {
-              const text = said.get(key) ?? none
-              const mainOverlap = named.length === rules.fewest && text !== none
+            ...Object.entries(layout.shared).flatMap(([key, spot]) => {
+              const text = said.get(key)
+              if (text === undefined) return []
+              const mainOverlap = named.length === rules.fewest
               const fits =
                 mainOverlap &&
                 kit.labelSize(`**${text}**`, "body").w <=
                   layout.diameter * kit.number("{layout.region.venn.pair.labelShare}")
-              return zoneLabel(
-                kit,
-                `Zone: ${key
-                  .split("+")
-                  .map((place) => keys[Number(place)]!)
-                  .join(" + ")}`,
-                text,
-                mainOverlap ? "bold" : "regular",
-                spot,
-                domain,
-                fits ? "heading-compact" : "caption",
-              )
+              return [
+                zoneLabel(
+                  kit,
+                  `Zone: ${key
+                    .split("+")
+                    .map((place) => keys[Number(place)]!)
+                    .join(" + ")}`,
+                  text,
+                  mainOverlap ? "bold" : "regular",
+                  spot,
+                  domain,
+                  fits ? "heading-compact" : "caption",
+                ),
+              ]
             }),
           ],
         ),

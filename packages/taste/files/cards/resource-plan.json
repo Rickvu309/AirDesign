@@ -68,7 +68,7 @@
     },
     {
       "id": "resource-plan-missing",
-      "rule": "Is a zero shown only for a period that truly needs none, with an unknown allocation marked by a symbol the slide explains?",
+      "rule": "Is a zero shown only for a period that truly needs none, with an unknown allocation and every total over it left empty and a note that says so?",
       "source": {
         "id": "AF-SYM",
         "section": "Zero values (\"A zero or '0' should only be used when a data point is a true zero\"); [x] not available; Where to put shorthand (\"Whenever a table contains shorthand, you should mention it and explain what the shorthand means\")"
@@ -104,7 +104,7 @@
     },
     {
       "case": "Missing allocation or capacity",
-      "expected": "Mark missing allocations “TBD” and flag an incomplete total. If capacity is missing, leave it unspecified and make no claim of overload."
+      "expected": "Leave a missing allocation and every total over it empty, and say so in the note. If capacity is missing, leave it unspecified and make no claim of overload."
     },
     {
       "case": "Outside the range",

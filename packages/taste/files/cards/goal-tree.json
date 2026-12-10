@@ -111,7 +111,7 @@
     },
     {
       "case": "A sub-goal with no measure yet",
-      "expected": "Write \"Measure to be set\" in its value line rather than leaving it blank."
+      "expected": "Draw the goal with no value line; never print a stand-in such as \"Measure to be set\"."
     },
     {
       "case": "Nodes are questions to answer",

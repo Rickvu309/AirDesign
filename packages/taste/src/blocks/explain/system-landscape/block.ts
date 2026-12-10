@@ -24,7 +24,6 @@ const poster = counts({ domains: 4, perDomain: 3, outside: 2, links: 12 })
 const neighbours =
   "Use system-context for one system and its neighbours. Use microservices-map for the services of one product."
 const split = "Split a large estate into an estate summary and one view per domain."
-const unowned = "Owner to be agreed"
 
 const sizes = {
   slide: {
@@ -108,7 +107,7 @@ function partsOf(elements: readonly System[], domainOf: ReadonlyMap<string, stri
   return elements.map(({ name, layer, type = "", does, owner = "", icon = "" }) => {
     const inside = domainOf.has(name.trim())
     const person = !inside && isPerson(type)
-    const ownerLine = inside ? `\n${owner.trim() ? `Owner: ${owner.trim()}` : unowned}` : ""
+    const ownerLine = inside && owner.trim() !== "" ? `\nOwner: ${owner.trim()}` : ""
     return {
       name,
       layer: inside ? layer : "",
@@ -171,7 +170,7 @@ export const systemLandscape = defineBlock({
   checkLines: true,
   layout: "graph",
   purpose: "Show an estate's business domains, the systems each owns and the flows between them.",
-  guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; a blank owner reads ${quote(unowned)}. Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
+  guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; leave an owner empty while it is not known and the system shows none. Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
@@ -246,7 +245,7 @@ export const systemLandscape = defineBlock({
       ],
       { min: 2, max: poster.domains * poster.perDomain + poster.outside, deferMax: true },
       ["type", "owner", "icon"],
-      `Use a domain name as each system's layer. Leave layer empty for a Person or an outside system. A blank owner reads ${quote(unowned)}.`,
+      `Use a domain name as each system's layer. Leave layer empty for a Person or an outside system. Leave an owner empty while it is not known.`,
     ),
     links: items(
       ["from", "to", "says", "over"],

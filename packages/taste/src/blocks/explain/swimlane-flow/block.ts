@@ -4,8 +4,6 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 const rules = counts({ fewest: 2, most: 6, steps: 8, alongLane: 6 })
 
-const unknownOwner = "Owner to be agreed"
-
 type Step = Item<"lane" | "step">
 
 const refuse = (field: string, note: string): never => {
@@ -16,7 +14,7 @@ export const swimlaneFlow = defineBlock({
   name: "swimlane-flow",
   evidence: ["Roles and handoffs in a workflow or experience", "Reporting lines, owners or handoffs"],
   purpose: "Show who does each step of a process.",
-  guidance: `Name two to six lanes, one owner each, in the order the work passes. List the steps in order, each with its lane and a verb and object, such as "Checks the item"; a step whose owner is not known goes in a lane named ${quote(unknownOwner)}. Each hand-off draws an arrow into the receiving lane. Keep to ${String(rules.steps)} steps; for one owner use a process flow, and for branches a flowchart.`,
+  guidance: `Name two to six lanes, one owner each, in the order the work passes. List the steps in order, each with its lane and a verb and object, such as "Checks the item"; a step goes only in the lane of the owner the material names, so ask for an owner you cannot find rather than guessing a lane. Each hand-off draws an arrow into the receiving lane. Keep to ${String(rules.steps)} steps; for one owner use a process flow, and for branches a flowchart.`,
   layout: "grid",
   minimum: { w: "{sizing.swimlaneFlow.minimum.w}" },
   fitWidth: true,
@@ -46,10 +44,7 @@ export const swimlaneFlow = defineBlock({
     const given = steps as readonly Step[]
     for (const { lane, step } of given) {
       if (!owners.includes(lane.trim()))
-        refuse(
-          "steps",
-          `${quote(step)} sits in ${quote(lane)}, which is not a lane; add the lane or use ${quote(unknownOwner)}`,
-        )
+        refuse("steps", `${quote(step)} sits in ${quote(lane)}, which is not a lane; add the lane of the owner who does it`)
       if (step.trim() === "") refuse("steps", "name every step with a verb and its object")
     }
     const used = new Set(given.map(({ lane }) => lane.trim()))

@@ -148,7 +148,7 @@ describe("the phases block", () => {
     }
   })
 
-  it("prints its own words for a phase with no activities and for a missing date beside dated phases", () => {
+  it("prints no stand-in for a phase with no activities or a missing date beside dated phases", () => {
     const map = drawn({
       phases: [
         { name: "Pilot in the Nordics", dates: "Q1–Q2 2027", activities: "Open 40 stores" },
@@ -157,8 +157,8 @@ describe("the phases block", () => {
       ],
       focus: "Open in Benelux",
     })
-    expect(map.text("Activities: Enter Germany")).toBe("To be defined")
-    expect(map.text("Standing: Open in Benelux")).toBe("Now, To be confirmed")
+    expect(map.has("Activities: Enter Germany")).toBe(false)
+    expect(map.text("Standing: Open in Benelux")).toBe("Now")
     const undated = drawn({ phases: named(3, (at) => `Phase ${String(at + 1)}`), focus: "" })
     expect(undated.has("Standing: Phase 1")).toBe(false)
   })

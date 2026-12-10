@@ -13,7 +13,6 @@ const feelingLevels = {
   neutral: "{layout.region.journeyMap.neutralFeeling}",
   high: "{layout.region.journeyMap.highFeeling}",
 } as const
-const unknown = "Not yet researched"
 
 function feelingOf(value: string | undefined) {
   switch (value) {
@@ -37,7 +36,7 @@ export const journeyMap = defineBlock({
   evidence: ["Roles and handoffs in a workflow or experience"],
   purpose: "Show where one actor encounters friction in an experience.",
   guidance:
-    "Name one actor and one scenario. Give two to five phases in time order. Separate up to three actions per phase with newlines. Use one thought in the actor’s words, quoted only if you have an exact quote. Give feeling as low, neutral or high with a concrete reason. Leave feeling empty where it is unresearched. Tie each opportunity to the problem shown in its phase.",
+    "Name one actor and one scenario. Give two to five phases in time order. Separate up to three actions per phase with newlines. Use one thought in the actor’s words, quoted only if you have an exact quote. Give feeling as low, neutral or high with a concrete reason. Leave feeling, actions or thought empty where it is unresearched: the block draws nothing there and breaks the feeling line. Tie each opportunity to the problem shown in its phase.",
   layout: "grid",
   minimum: { w: "{sizing.journeyMap.minimum.w}", h: "{sizing.journeyMap.minimum.h}" },
   fitWidth: true,
@@ -111,7 +110,7 @@ export const journeyMap = defineBlock({
         key: names[col]!,
         phase,
         entries,
-        thought: thought?.trim() || unknown,
+        thought: thought?.trim() ?? "",
         level,
         reason: reason?.trim() ?? "",
         opportunity: opportunity?.trim() ?? "",
@@ -153,7 +152,6 @@ export const journeyMap = defineBlock({
       level === null ? null : [middle(col) / given.length, 1 - level],
     )
     const hasLine = track.some((point, col) => point !== null && col > 0 && track[col - 1] !== null)
-    const neutral = kit.number(feelingLevels.neutral)
     const curve: Child = plotFrame(
       "Feeling plot",
       {
@@ -168,14 +166,8 @@ export const journeyMap = defineBlock({
         ...(hasLine
           ? [kit.part("line", { name: "Feeling line", points: track }, { plot: { x: [0, given.length], y: [0, 1] } })]
           : []),
-        ...given.map(({ level, key }, col) =>
-          level === null
-            ? kit.part(
-                "label",
-                { name: `Unknown feeling: ${key}`, text: unknown, size: "caption", emphasis: "muted", align: "center" },
-                { plot: { x: [col, col + 1], y: neutral, align: "center-center" } },
-              )
-            : kit.part("point", { name: `Point: ${key}` }, { plot: { x: middle(col), y: level } }),
+        ...given.flatMap(({ level, key }, col) =>
+          level === null ? [] : [kit.part("point", { name: `Point: ${key}` }, { plot: { x: middle(col), y: level } })],
         ),
       ],
     )
@@ -204,11 +196,9 @@ export const journeyMap = defineBlock({
       ],
     )
     const actions = band("Actions", ({ key, entries }) =>
-      entries.length === 0
-        ? [label(`Unknown actions: ${key}`, unknown, true)]
-        : entries.map((words, at) => label(`Action: ${key} ${String(at + 1)}`, words)),
+      entries.length === 0 ? [] : entries.map((words, at) => label(`Action: ${key} ${String(at + 1)}`, words)),
     )
-    const thoughts = band("Thoughts", ({ key, thought }) => [label(`Thought: ${key}`, thought, thought === unknown)])
+    const thoughts = band("Thoughts", ({ key, thought }) => (thought === "" ? [] : [label(`Thought: ${key}`, thought)]))
     const lowFeeling = kit.number(feelingLevels.low)
     const evidence = given.map(({ key, level, reason }, col) =>
       cell(

@@ -27,8 +27,6 @@ const rules = counts({ fewest: 3, most: 8, perStage: 3, gateAfter: 2, halves: 2 
 
 type Stage = Item<"name" | "activities">
 type Gate = Item<"name" | "criteria">
-const toBeDefined = "To be defined"
-const toBeAgreed = "Criteria to be agreed"
 
 const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `stage-gate: ${note}`)
@@ -85,13 +83,17 @@ function gateWords(kit: Kit, { name, criteria }: Gate, key: string, at: number, 
         emphasis: "muted",
       }),
       kit.part("header", { name: `Gate: ${key}`, text: name, size: "smaller", align: "center" }),
-      kit.part("caption", {
-        name: `Criteria: ${key}`,
-        text: criteria.trim() === "" ? toBeAgreed : criteria,
-        size: "compact",
-        ink: "inherit",
-        align: "center",
-      }),
+      ...(criteria.trim() === ""
+        ? []
+        : [
+            kit.part("caption", {
+              name: `Criteria: ${key}`,
+              text: criteria,
+              size: "compact",
+              ink: "inherit",
+              align: "center",
+            }),
+          ]),
     ],
   )
 }
@@ -129,12 +131,9 @@ function stageDetail(
       ...(state === ""
         ? []
         : [kit.part("label", { name: `State: ${key}`, text: state, size: "small", emphasis: "muted" })]),
-      kit.part("list-item", {
-        name: `Activities: ${key}`,
-        text: activities.trim() === "" ? toBeDefined : activities,
-        size: "caption",
-        marker,
-      }),
+      ...(activities.trim() === ""
+        ? []
+        : [kit.part("list-item", { name: `Activities: ${key}`, text: activities, size: "caption", marker })]),
     ],
   )
 }
@@ -144,7 +143,7 @@ export const stageGate = defineBlock({
   evidence: ["Branches, choices or approvals between steps", "Phases, approvals or progress through a plan"],
   purpose: "Show stages in order with the go or no-go decision a project must pass between each pair.",
   guidance:
-    'List three to eight stages in time order, each named in the same form, with its activities one per line. Items are numbered as steps in order; set marker to bullet when their order does not matter. Give one gate between each pair of stages, named by the decision it takes ("Budget approval"), with criteria that say what must be shown to pass; a gate whose criteria are open reads Criteria to be agreed. Every gate is a go or no-go decision. Set current to the stage the project is in now: the stages before it read Done and the gates before it Passed. Use phases when there are no decisions between stages, a flowchart when a decision sends work down different paths, and decisions needed when the point is the decisions themselves.',
+    'List three to eight stages in time order, each named in the same form, with its activities one per line. Items are numbered as steps in order; set marker to bullet when their order does not matter. Give one gate between each pair of stages, named by the decision it takes ("Budget approval"), with criteria that say what must be shown to pass; leave criteria or activities empty while they are not known, and the block prints nothing in their place. Every gate is a go or no-go decision. Set current to the stage the project is in now: the stages before it read Done and the gates before it Passed. Use phases when there are no decisions between stages, a flowchart when a decision sends work down different paths, and decisions needed when the point is the decisions themselves.',
   layout: "sequence",
   minimum: ({ stages }) => ({
     w:

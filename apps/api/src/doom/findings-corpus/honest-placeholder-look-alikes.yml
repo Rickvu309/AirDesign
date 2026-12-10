@@ -137,3 +137,15 @@
     text(s, "body", "Catalogue\n[Software System]", { x: left, y: 600, w: 1600, h: 110 })
     text(s, "body", "Loan\n[Approved]", { x: left, y: 860, w: 1600, h: 110 })
     source(s)
+- name: a sentence that says the terms are still to be agreed and when
+  script: |
+    const s = slide()
+    title(s, "The Benelux terms are agreed at the March board")
+    text(s, "body", "Terms to be agreed at the March board, once the audit is in.\nThe board agreed the budget in January.", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s)
+- name: a hypothesis not yet tested and a risk not yet rated
+  script: |
+    const s = slide()
+    title(s, "Two claims decide the pilot")
+    block(s, "hypothesis", { hypotheses: [{ hypothesis: "Stores fill vans by noon", test: "Vans leave full on 9 of 10 days", status: "" }, { hypothesis: "Crews take one day to train", test: "Crews pass the check after one day", status: "Testing" }], basis: "" })
+    source(s)
