@@ -126,7 +126,7 @@ function release(world: World): Step {
         target: world.root,
         base: drawing(s),
         next: drawing(s),
-        release: { node: world.bar, fields: ["fills"] },
+        release: { node: world.bar, fields: [field.prop] },
       },
     ],
     { mint: () => doom.nodeId(`r:${String((world.turn += 1))}`), placement: placementRules, starts: startRules },
