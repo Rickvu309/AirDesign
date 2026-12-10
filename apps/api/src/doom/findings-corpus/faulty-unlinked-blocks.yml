@@ -1,0 +1,10 @@
+- name: a column chart one of whose bars is faded by hand, which unlinks the chart
+  finds:
+    - block-unlinked
+  script: |
+    const s = slide()
+    title(s, "Revenue grew six quarters in a row")
+    const c = block(s, "column")
+    const bar = get({ target: c }).nodes.find((node) => node.kind === "shape" && node.text === undefined)
+    update({ target: bar.id, opacity: 0.5 })
+    source(s)

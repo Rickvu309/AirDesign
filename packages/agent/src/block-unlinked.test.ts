@@ -35,6 +35,8 @@ async function chart() {
     made.deck,
   )
   const root = (placed.fields as { result: string }).result as doom.NodeId
+  session.once = `call${String((calls += 1))}`
+  await callTool("airdesign_stop_run", { deck: made.deck, runId: placed.fields.runId }, session, host)
   const fold = () => decks.decks.get(made.deck as never)!
   const named = (name: string) =>
     [...fold().nodes.values()].find((node) => doom.isLive(node) && doom.propOf(node, "name") === name)!.id
@@ -44,7 +46,11 @@ async function chart() {
     header: named("Header"),
     title: named("Title"),
     call: (script: string) => call(script, made.deck),
-    linked: () => doom.propOf(fold().nodes.get(root), "origin") !== undefined,
+    undo: async (runId: unknown) => {
+      session.once = `call${String((calls += 1))}`
+      return (await callTool("airdesign_undo_run", { deck: made.deck, runId }, session, host)).ok
+    },
+    linked: () => doom.isLive(fold().nodes.get(root)) && doom.propOf(fold().nodes.get(root), "origin") !== undefined,
   }
 }
 
@@ -90,6 +96,25 @@ describe("an agent edit that unlinks a block", () => {
     )
     expect(back.ok).toBe(true)
     expect(unlinked(back)).toEqual([])
+  })
+
+  it("names a block placed and unlinked in the same call", async () => {
+    const block = await chart()
+    const answer = await block.call(
+      `const b = insert({ kind: "block", block: "stacked-column", parent: "${block.slide}", box: { x: 120, y: 280, w: 1254, h: 680 } }); move({ target: get({ target: b }).children[0], parent: "${block.slide}", box: { x: 100, y: 100 } })`,
+    )
+    expect(answer.ok).toBe(true)
+    expect(unlinked(answer)).toEqual([expect.objectContaining({ block: "stacked-column", props: expect.anything() })])
+  })
+
+  it("links the block again when the agent's run is undone", async () => {
+    const block = await chart()
+    const moved = await block.call(
+      `move({ target: "${block.header}", parent: "${block.slide}", box: { x: 120, y: 200 } })`,
+    )
+    expect(block.linked()).toBe(false)
+    expect(await block.undo(moved.fields.runId)).toBe(true)
+    expect(block.linked()).toBe(true)
   })
 
   it.each([

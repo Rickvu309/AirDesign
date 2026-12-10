@@ -7,26 +7,41 @@ export type BlockUnlinked = {
   readonly layers: readonly doom.NodeId[]
   readonly parent?: doom.NodeId
   readonly box?: string
-  readonly props?: doom.Props["origin"]["props"]
+  readonly props?: Origin["props"]
 }
 
 const propsShown = 2_000
 
-export function unlinkedBlocks(before: doom.Doom, writes: readonly doom.Write[]): readonly BlockUnlinked[] {
-  return writes.flatMap(({ node, prop, value }) => {
+type Origin = doom.Props["origin"]
+
+export function unlinkedBlocks(
+  before: doom.Doom,
+  after: doom.Doom,
+  writes: readonly doom.Write[],
+): readonly BlockUnlinked[] {
+  const origins = new Map<doom.NodeId, Origin | null>()
+  const set = new Map<doom.NodeId, Origin>()
+  for (const { node, prop, value } of writes) {
+    if (prop !== "origin") continue
+    origins.set(node, value as Origin | null)
+    if (value !== null) set.set(node, value as Origin)
+  }
+  const made = new Set(writes.flatMap(({ node, prop }) => (prop === "type" ? [node] : [])))
+  return [...origins].flatMap(([node, last]) => {
     const was = before.nodes.get(node)
-    const origin = doom.propOf(was, "origin")
-    if (prop !== "origin" || value !== null || origin === undefined) return []
+    const origin = doom.propOf(was, "origin") ?? set.get(node)
+    const now = after.nodes.get(node)
+    if (last !== null || origin === undefined || !doom.isLive(now)) return []
     const inside = new Set([node, ...doom.descendantsOf(before, node).map(({ id }) => id)])
     const into = (write: doom.Write) => {
       const to = write.prop === "parent" ? (write.value as doom.Props["parent"] | null) : null
       return to !== null && inside.has(to.id)
     }
     const layers = writes.flatMap((write) =>
-      write.prop !== "origin" && (inside.has(write.node) || into(write)) ? [write.node] : [],
+      write.prop !== "origin" && !made.has(write.node) && (inside.has(write.node) || into(write)) ? [write.node] : [],
     )
-    const parent = doom.parentOf(was)?.id
-    const box = doom.propOf(was, "box")
+    const parent = doom.parentOf(was ?? now)?.id
+    const box = doom.propOf(was ?? now, "box")
     const sides = (["x", "y", "w", "h"] as const).map((side) => `${side}: ${String(Math.round(box?.[side] ?? 0))}`)
     return [
       {

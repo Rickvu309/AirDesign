@@ -308,7 +308,7 @@ export async function landEdit(
       problems: [
         ...worded(compiled.after, [
           ...droppedProblem(compiled.droppedEdits),
-          ...unlinkedBlocks(opened.fold, compiled.edit.writes),
+          ...unlinkedBlocks(opened.fold, compiled.after, compiled.edit.writes),
           ...compiled.problems,
           ...brandProblems(compiled.after, compiled.edit.writes),
           ...markProblems(compiled.after, compiled.edit.writes, opened.fold),
