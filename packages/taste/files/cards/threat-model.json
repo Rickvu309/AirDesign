@@ -69,7 +69,7 @@
     },
     {
       "id": "threat-model-response",
-      "rule": "Does each keyed threat show its response: a concrete mitigation, or an explicit elimination, transfer or acceptance, or a note that it is not yet mitigated?",
+      "rule": "Does each keyed threat show the response its material gives (a concrete mitigation, or an explicit elimination, transfer or acceptance), and is every threat without one named as unmitigated in the slide's own words, such as its title, never by a stand-in such as \"Mitigation to be defined\"?",
       "source": {
         "id": "G4-NOTATION-OWASP-CHEAT",
         "section": "Response and Mitigations: “Each threat identified earlier must have a response” (mitigate, eliminate, transfer, accept). Microsoft Threat Modeling Tool, Analyzing threats, shows justification notes per threat."
