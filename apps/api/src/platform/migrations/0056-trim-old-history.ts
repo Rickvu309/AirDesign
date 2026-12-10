@@ -1,8 +1,10 @@
 export const sql = `
 alter table deck.doom add column trimmed integer not null default 0;
+alter table deck.doom add column counted_after integer not null default 0;
+update deck.doom set counted_after = rev;
 
 create function deck.history_stubs(target text, floor integer, upto integer)
-returns table (rev integer, kind text, edit jsonb, replaced jsonb, freed bigint)
+returns table (rev integer, kind text, edit jsonb, replaced jsonb, freed bigint, counted bigint)
 language sql stable set search_path = pg_catalog as $$
   with written as (
     select e.rev, w.at, w.write,
@@ -25,7 +27,9 @@ language sql stable set search_path = pg_catalog as $$
     case when s.was ? 'runUndo' then 'run undo' when s.was #>> '{author,kind}' = 'agent' then 'agent edit' else 'person edit' end,
     s.edit, s.replaced,
     (pg_column_size(s.was) + coalesce(pg_column_size(s.was_replaced), 0)
-      - pg_column_size(s.edit) - coalesce(pg_column_size(s.replaced), 0))::bigint
+      - pg_column_size(s.edit) - coalesce(pg_column_size(s.replaced), 0))::bigint,
+    (octet_length(s.was::text) + coalesce(octet_length(s.was_replaced::text), 0)
+      - octet_length(s.edit::text) - coalesce(octet_length(s.replaced::text), 0))::bigint
   from stubs s
 $$;
 revoke all on function deck.history_stubs(text, integer, integer) from public;
@@ -37,6 +41,8 @@ declare
   cutoff timestamptz := least(coalesce(until, now()), now()) - make_interval(days => days);
   floor integer;
   upto integer;
+  since integer;
+  given bigint;
 begin
   if days is null or days < 1 then
     raise exception 'a trim keeps at least one day';
@@ -47,7 +53,7 @@ begin
   if apply and not pg_try_advisory_xact_lock(hashtextextended('trim history ' || target, 0)) then
     return;
   end if;
-  select d.trimmed into floor from deck.doom d where d.id = target;
+  select d.trimmed, d.counted_after into floor, since from deck.doom d where d.id = target;
   if floor is null then
     return;
   end if;
@@ -59,6 +65,7 @@ begin
     return;
   end if;
   if apply then
+    select coalesce(sum(s.counted), 0) into given from deck.history_stubs(target, floor, upto) s where s.rev > since;
     return query
       with stubbed as (
         update deck.doom_edit e set edit = s.edit, replaced = s.replaced
@@ -67,7 +74,7 @@ begin
         returning s.kind, s.freed
       )
       select t.kind, count(*)::integer, sum(t.freed)::bigint from stubbed t group by t.kind;
-    update deck.doom set trimmed = upto where id = target;
+    update deck.doom set trimmed = upto, stored = greatest(stored - given, 0) where id = target;
   else
     return query
       select s.kind, count(*)::integer, sum(s.freed)::bigint

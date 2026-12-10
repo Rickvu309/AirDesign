@@ -230,6 +230,40 @@ describe("trimming edit history older than 7 days", () => {
     expect(await floorOf(deck)).toBe(young)
   })
 
+  it("gives the bytes a trim frees back to the account's stored total, only for edits that total counted", async () => {
+    const counted = async (deck: string) =>
+      (
+        await admin.query<{ stored: string; text: string }>(
+          `select d.stored::text as stored,
+             (select sum(octet_length(e.edit::text) + coalesce(octet_length(e.replaced::text), 0)) from deck.doom_edit e where e.deck = d.id)::text as text
+           from deck.doom d where d.id = $1`,
+          [deck],
+        )
+      ).rows[0]!
+    const fresh = await newDeck()
+    const before = await moved(fresh, "a", 1)
+    await moved(fresh, "b", 2)
+    const young = await moved(fresh, "c", 3)
+    await age(fresh, young - 1, "8 days")
+    const was = await counted(fresh)
+    expect(before).toBe(2)
+    await trimmedAll(fresh)
+    const now = await counted(fresh)
+    expect(BigInt(was.stored) - BigInt(now.stored)).toBe(BigInt(was.text) - BigInt(now.text))
+    expect(BigInt(now.stored)).toBeGreaterThan(0n)
+
+    const older = await newDeck()
+    await moved(older, "a", 1)
+    const last = await moved(older, "b", 2)
+    await admin.query("update deck.doom set counted_after = rev where id = $1", [older])
+    await moved(older, "c", 3)
+    await age(older, last, "8 days")
+    const kept = (await counted(older)).stored
+    await trimmedAll(older)
+    expect(await floorOf(older)).toBe(last)
+    expect((await counted(older)).stored).toBe(kept)
+  })
+
   it("counts in a dry run exactly what a real run then trims, and changes nothing while counting", async () => {
     const deck = await newDeck()
     await moved(deck, "a", 1)
