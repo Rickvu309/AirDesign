@@ -33,6 +33,7 @@ const apart = 4
 const clear = 8
 const thin = 3
 const shared = 0.5
+const oneSize = 0.75
 const digit = /\p{Nd}/u
 const longest = 16
 const figure = /^[~≈<>+\-−–$€£¥(]{0,3}\p{Nd}[\p{Nd}\p{No}.,\u00a0 ]*[%x]?\p{L}{0,3}\)?$/u
@@ -181,6 +182,7 @@ function touching(said: readonly Said[]): readonly Touch[] {
         for (const near of two.inks) {
           const gap = gapOf(ink, near)
           if (gap === undefined || gap < 0 || gap >= apart) continue
+          if (Math.min(ink.h, near.h) < Math.max(ink.h, near.h) * oneSize) continue
           const handIsTwo = two.block === undefined
           found.push({
             hand: handIsTwo ? two : one,
