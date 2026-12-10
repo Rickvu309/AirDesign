@@ -141,8 +141,8 @@ export const release = ({ root, part, now, run = runIn(root), fetchPulls = merge
 
 export const nextSteps = ({ next, section }) => {
   const counts = groups
-    .map(({ key, heading }) => `${String(section.groups[key].length)} ${heading.toLowerCase()}`)
-    .concat(`${String(section.internal)} internal`)
+    .map(({ key, heading }) => `${heading}: ${String(section.groups[key].length)}`)
+    .concat(`checks, tooling and tests: ${String(section.internal)}`)
     .join(", ")
   return [
     `Wrote ${next}: ${counts}.`,
