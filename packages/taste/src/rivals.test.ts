@@ -53,7 +53,8 @@ it("preserves panel order and distinguishes zero from an unknown assessment", ()
   const vendors = [{ name: "Firth", score: "0" }, { name: "Bracken" }]
   const words = wordsOf("vendor-shortlist", { vendors })
   expect(words.indexOf("Firth")).toBeLessThan(words.indexOf("Bracken"))
-  expect(words).toEqual(expect.arrayContaining(["0 / 4", "Not assessed", "Unknown"]))
+  expect(words.filter((said) => / \/ 4$/u.test(said))).toEqual(["0 / 4"])
+  expect(words.some((said) => /not assessed|unknown/iu.test(said))).toBe(false)
   expect(() => place("vendor-shortlist", { vendors: [...vendors, { name: "Ash" }, { name: "Elm" }] })).toThrow(
     /comparison table/i,
   )

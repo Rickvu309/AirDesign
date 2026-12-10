@@ -59,7 +59,7 @@ describe("the sparkline table", () => {
     expect(table.words("Change: Orders shipped on time/Change")).toBe("+0.6\u00a0pts")
     expect(table.words("Target: Average days to deliver/Target")).toBe("≤ 3.0\u00a0days")
     expect(table.words("Change: Average days to deliver/Change")).toBe("+0.1\u00a0days")
-    expect(table.words("Target: Parcels lost/Target")).toBe("n/a")
+    expect(table.words("Target: Parcels lost/Target")).toBe("")
     expect(table.words("Change: Parcels lost/Change")).toBe("−5")
     expect(table.problems()).toEqual([])
   })
@@ -125,7 +125,7 @@ describe("the sparkline table", () => {
       measures: [...three.slice(0, 2), { name: "Parcels lost", values: [null, null, 35, null] }],
     })
     expect(table.words("Latest: Parcels lost/Value")).toBe("No data")
-    expect(table.words("Change: Parcels lost/Change")).toBe("n/a")
+    expect(table.words("Change: Parcels lost/Change")).toBe("")
     expect(table.words("Trend: Parcels lost/Trend")).toBe("No trend yet")
     expect(table.problems()).toEqual([])
   })

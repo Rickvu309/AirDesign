@@ -217,7 +217,7 @@ const cases: Readonly<Record<string, (tree: TreeNode) => void>> = {
     const rows = groups(tree, "Category: ")
     for (const total of starts(children(child(tree, "Total")), "Value: ")) {
       const parts = rows.map((row) => words(child(row, total.name!)))
-      if (parts.includes("TBD")) expect(words(total)).toBe("TBD")
+      if (parts.includes("")) expect(words(total)).toBe("")
       else expectSum(value(total), parts.map(figure))
     }
   },
