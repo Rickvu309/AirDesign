@@ -10,15 +10,15 @@ Your agent sees these 7 tools once it is connected.
 
 The server also lists `airdesign_view_open`, `airdesign_view_since`, `airdesign_view_screenshots` and `airdesign_view_media` for the deck view in your chat. They are marked for the app only, so your agent does not see them.
 
-| Tool | Read only | Destructive | Idempotent | Open world |
-| --- | --- | --- | --- | --- |
-| `airdesign_execute` | no | yes | no | yes |
-| `airdesign_get_app_state` | yes | no | yes | no |
-| `airdesign_get_style` | yes | no | yes | no |
-| `airdesign_read_skill` | yes | no | yes | no |
-| `airdesign_send_feedback` | no | no | no | yes |
-| `airdesign_stop_run` | no | no | yes | no |
-| `airdesign_undo_run` | no | yes | yes | no |
+| Tool | Hints |
+| --- | --- |
+| `airdesign_execute` | destructive, open world |
+| `airdesign_get_app_state` | read only, idempotent |
+| `airdesign_get_style` | read only, idempotent |
+| `airdesign_read_skill` | read only, idempotent |
+| `airdesign_send_feedback` | open world |
+| `airdesign_stop_run` | idempotent |
+| `airdesign_undo_run` | destructive, idempotent |
 
 ## airdesign_execute
 

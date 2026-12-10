@@ -24,14 +24,14 @@ it(`keeps the docs pages for tools, routes and settings equal to the code (${com
 
 it("lists every route the server answers, and marks what each needs from a caller", () => {
   const rows = page("routes")
-  for (const route of routes) expect(rows).toContain(`| \`${route.path}\` |`)
-  expect(rows).toContain("| POST | `/decks/list` | yes |")
-  expect(rows).toContain("| POST | `/doom/edit` | yes |")
-  expect(rows).toContain("| POST | `/sign-in/email` | no |")
-  expect(rows).toContain("| GET | `/health` | no |")
-  expect(rows).toContain("| any | `/mcp` | yes |")
-  expect(rows).toContain("| POST | `/smoke/session` | link or token |")
-  expect(rows).toContain("| GET | `/decks/present/fold` | link or token |")
+  for (const route of routes) expect(rows).toContain(` | \`${route.path}\` |\n`)
+  expect(rows).toContain("| POST | yes | `/decks/list` |")
+  expect(rows).toContain("| POST | yes | `/doom/edit` |")
+  expect(rows).toContain("| POST | no | `/sign-in/email` |")
+  expect(rows).toContain("| GET | no | `/health` |")
+  expect(rows).toContain("| any | yes | `/mcp` |")
+  expect(rows).toContain("| POST | link or token | `/smoke/session` |")
+  expect(rows).toContain("| GET | link or token | `/decks/present/fold` |")
 })
 
 it("lists every tool with its title, every listed guide and every setting", () => {

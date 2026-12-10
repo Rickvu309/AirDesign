@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { expect, it } from "vitest"
 import { installStepsOf, renderLlmsTxt } from "../install/install-guide"
 import { docsPageOf, docsPages, readableMarkdown } from "./docs-pages"
@@ -31,6 +31,18 @@ it("names every agent the connect page has lines for", () => {
   const named = installStepsOf("https://studio.airdesign.app").steps.filter((step) => step.lines.length > 0)
   const agent = docsPageOf("/docs/agent")?.markdown ?? ""
   for (const step of named) expect(agent).toContain(step.name)
+})
+
+it("links from the site's root only to a docs page or a site page", () => {
+  const sitePage = (target: string) =>
+    [".astro", ".ts", "/index.astro"].some((end) => existsSync(new URL(`../pages${target}${end}`, import.meta.url)))
+  for (const page of docsPages)
+    for (const [, target] of page.markdown.matchAll(/\]\((\/[^)#]*?)\/?(?:#[\w-]*)?\)/g)) {
+      const docs = /^\/docs(?:\/([a-z-]+))?$/.exec(target ?? "")
+      const reached =
+        docs === null ? sitePage(target ?? "") : docsPages.some((each) => each.slug === (docs[1] ?? "index"))
+      expect(reached, `${page.slug} links ${String(target)}, which the site does not serve`).toBe(true)
+    }
 })
 
 it("lists every docs page in llms.txt, linked to its markdown", () => {

@@ -487,7 +487,8 @@
     overflow-x: auto;
   }
 
-  .legal-text td code {
+  .legal-text td code,
+  .legal-text th {
     overflow-wrap: normal;
     white-space: nowrap;
   }
