@@ -213,3 +213,15 @@ same(
   (await ready(["41"], folded, ["Process completed with exit code 1."])).lines,
   [`READY 41 ${head}`],
 )
+
+const conflicting = await ready(["41"], [pull([check("bar")], { mergeable: "CONFLICTING" })])
+same("a head that conflicts with main is NOT READY, though every check on it is green", conflicting.lines, [
+  `NOT READY 41 ${head}: it conflicts with main, and GitHub starts no ci run on a conflicting head. Rebase onto origin/main and push`,
+])
+same("and exits 1", conflicting.code, 1)
+
+const untested = await ready(["41", "--timeout", "30"], [pull([check("bar", { workflowName: "bar" })])])
+same("a head with green checks but no ci run is waited for, never READY", untested.lines, [
+  `WAITING 41 ${head}: ci, which has not started on this head, still running after 30 s. Run again: pnpm where --ready 41`,
+])
+same("and exits 2", untested.code, 2)
