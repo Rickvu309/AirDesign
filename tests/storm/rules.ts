@@ -7,6 +7,7 @@ import { boundsBack } from "./bounds-back.js"
 import { runUndoneAfter } from "./run-undone.js"
 import { goneLink, strayEntries } from "./stray-entries.js"
 import { markedField } from "./mark-cells.js"
+import { numbersRule } from "./numbers-rule.js"
 
 export const rules = {
   "never-throws": "Nothing throws.",
@@ -34,6 +35,7 @@ export const rules = {
   "binding-kept":
     "A field bound to a style variable stays bound across a data change or a style switch, unless that edit set it by hand or the new drawing does not bind it, and once every tab settles it shows its variable's value.",
   "copy-keeps-source": "A duplicate or a paste leaves every layer it copied as it was.",
+  ...numbersRule,
   "restyle-redraws":
     "A style switch redraws every linked block that a redraw of its own under the new style would change.",
 } as const

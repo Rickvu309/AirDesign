@@ -23,6 +23,7 @@ import {
 } from "./rules.js"
 import { checkLanding, foldSide, followsLook, rebound, staleIn, staleOn } from "./landing.js"
 import { agentUndoProbe } from "./agent-undo.js"
+import { numbersOff } from "./numbers-follow.js"
 import { scheduleOf } from "./schedule.js"
 
 export { operations, type Operation } from "./operations.js"
@@ -231,6 +232,15 @@ export async function storm(options: Options): Promise<Outcome> {
       })
   }
 
+  function numbersHeld(fold: doom.Doom) {
+    schedule.count("check-numbers-follow-data")
+    const { off, kind, typed, relinked } = numbersOff(fold, ledger)
+    for (let each = 0; each < typed; each += 1) schedule.count("check-numbers-typed-by-hand")
+    for (let each = 0; each < relinked; each += 1) schedule.count("check-numbers-relinked-by-undo")
+    if (off !== undefined)
+      stop({ rule: "numbers-follow-data", ...(kind === undefined ? {} : { kind }), field: "text", detail: off })
+  }
+
   function handKept(fold: doom.Doom) {
     schedule.count("check-write-kept")
     for (const landing of ledger.landings) {
@@ -401,6 +411,7 @@ export async function storm(options: Options): Promise<Outcome> {
     nothingLost(fold)
     handKept(fold)
     boundHeld(fold)
+    numbersHeld(fold)
     const first = crowd.people[0]
     const last = crowd.people.at(-1)
     if (first !== undefined) {
