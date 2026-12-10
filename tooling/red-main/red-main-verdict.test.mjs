@@ -18,6 +18,7 @@ import {
   upTo,
 } from "./red-main-replay.mjs"
 import { redMainBot, revertBranch } from "./red-main-revert.mjs"
+import { openIssuesAnswer, openIssuesPattern } from "../fresh-run/open-issues-fake.mjs"
 
 const [, , flake, toolKeys] = history.windows
 const gestureSizeAtLine =
@@ -94,10 +95,10 @@ same(
 
 const knownRace = recorder([
   [
-    /^gh issue list/,
+    openIssuesPattern,
     () =>
       ok(
-        JSON.stringify([
+        openIssuesAnswer([
           { number: 1300, title: gestureSizeAtLine, url: "https://github.com/Rickvu309/AirDesign/issues/1300" },
         ]),
       ),

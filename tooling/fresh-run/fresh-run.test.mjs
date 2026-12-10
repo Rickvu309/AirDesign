@@ -5,6 +5,7 @@ import { freshRunMark, outsideTheDiff } from "./fresh-run.mjs"
 import { followPull } from "../land-follow/land-follow.mjs"
 import { fixture, mainRules, ok, same } from "../land/land-harness.mjs"
 import { forceTheGap } from "./race-issue.mjs"
+import { isOpenIssuesRead } from "./open-issues-fake.mjs"
 
 const browserLog = fixture("job-playwright-failed.log")
 const unitLog = fixture("vitest-failed.log")
@@ -112,7 +113,7 @@ const follow = async ({
   runs = [prRun],
   failedJobs = [browserJob],
   jobsByRun = new Map(),
-  issues = ok("[]"),
+  issues = ok(""),
   freshJobs = [
     { name: "ci", conclusion: "success" },
     {
@@ -137,7 +138,7 @@ const follow = async ({
     gh: (args, input) => {
       const call = args.join(" ")
       asked.push(call)
-      if (call.startsWith("issue list")) return issues
+      if (isOpenIssuesRead(args)) return issues
       if (call.startsWith("api graphql")) return ok(JSON.stringify({ data: { search: { nodes: [] } } }))
       if (call.startsWith("issue create")) {
         raised.push({ title: args[args.indexOf("--title") + 1], body: input })

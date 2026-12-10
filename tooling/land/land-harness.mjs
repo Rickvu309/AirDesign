@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import { land, parseArgs } from "./land.mjs"
+import { isOpenIssuesRead } from "../fresh-run/open-issues-fake.mjs"
 
 export const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -74,7 +75,7 @@ export const harness = (options = {}) => {
     alone = { status: 0, output: "" },
     changed = "",
     offBranch = [],
-    issues = ok("[]"),
+    issues = ok(""),
     pushed = ok(),
     reads = [pullAnswer(), pullAnswer({ merged: true })],
     recheck = unmoved,
@@ -122,7 +123,7 @@ export const harness = (options = {}) => {
   const gh = (command, input) => {
     log.push(`gh ${command.join(" ")}`)
     if (command[0] === "repo") return ok("Rickvu309/AirDesign\n")
-    if (command[0] === "issue" && command[1] === "list") return issues
+    if (isOpenIssuesRead(command)) return issues
     if (command[0] === "api" && command[1] === "graphql") return ok(JSON.stringify({ data: { search: { nodes: [] } } }))
     if (command[0] === "issue" && command[1] === "create") {
       raised.push({ title: command[command.indexOf("--title") + 1], body: input })

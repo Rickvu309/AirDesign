@@ -4,6 +4,7 @@ import { checkSteps, specCache } from "../check/check-steps.mjs"
 import { failedTests } from "../shared/failed-tests.mjs"
 import { judgeCheck } from "./land-check.mjs"
 import { failureExcerpt, forceTheGap, raceTitle, recordRace } from "../fresh-run/race-issue.mjs"
+import { isOpenIssuesRead, openIssuesAnswer } from "../fresh-run/open-issues-fake.mjs"
 
 const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -194,7 +195,7 @@ const issues = () => {
   const calls = []
   const gh = (args, input) => {
     calls.push({ args, input })
-    if (args[0] === "issue" && args[1] === "list") return { status: 0, stdout: JSON.stringify(open), stderr: "" }
+    if (isOpenIssuesRead(args)) return { status: 0, stdout: openIssuesAnswer(open), stderr: "" }
     if (args[0] === "api" && args[1] === "graphql")
       return { status: 0, stdout: JSON.stringify({ data: { search: { nodes: [] } } }), stderr: "" }
     if (args[0] === "issue" && args[1] === "create") {

@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url"
 import fc from "fast-check"
 import { propertyParameters } from "../shared/property-seed.mjs"
 import { raceTitle, recordRace } from "./race-issue.mjs"
+import { isOpenIssuesRead, openIssuesAnswer } from "./open-issues-fake.mjs"
 
 const parameters = (test, index, numRuns) =>
   propertyParameters({ env: process.env, parameters: { numRuns }, file: fileURLToPath(import.meta.url), test, index })
@@ -54,7 +55,7 @@ await fc.assert(
     )
     const gh = (args) => {
       const [first, second] = args
-      if (first === "issue" && second === "list") return { status: 0, stdout: JSON.stringify(openIssues), stderr: "" }
+      if (isOpenIssuesRead(args)) return { status: 0, stdout: openIssuesAnswer(openIssues), stderr: "" }
       if (first === "api" && second === "graphql")
         return { status: 0, stdout: JSON.stringify({ data: { search: { nodes: closedIssues } } }), stderr: "" }
       if (first === "api" && second.startsWith(`repos/${repository}/compare/`))

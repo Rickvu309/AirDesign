@@ -1,6 +1,7 @@
 import { attributionLine } from "../gate/commit-authors.mjs"
 import { deckStateFile, deckStateNote } from "./deck-state-file.mjs"
 import { raceKey, raceTitle, recordRace } from "./race-issue.mjs"
+import { isOpenIssuesRead, openIssuesAnswer } from "./open-issues-fake.mjs"
 
 const same = (what, actual, expected) => {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
@@ -40,7 +41,7 @@ const tracker = ({ open = [], closed = [], compared = {} }) => {
   const gh = (args, input) => {
     calls.push({ args, input })
     const [first, second] = args
-    if (first === "issue" && second === "list") return ok(JSON.stringify(open))
+    if (isOpenIssuesRead(args)) return ok(openIssuesAnswer(open))
     if (first === "api" && second === "graphql") return ok(JSON.stringify({ data: { search: { nodes: closed } } }))
     if (first === "api" && second.startsWith(`repos/${repository}/compare/`)) {
       const answer = compared[second.split("...")[1]]
@@ -52,7 +53,7 @@ const tracker = ({ open = [], closed = [], compared = {} }) => {
   }
   const did = () =>
     calls
-      .filter((call) => !(call.args[0] === "issue" && call.args[1] === "list") && call.args[0] !== "api")
+      .filter((call) => call.args[0] !== "api")
       .map((call) => (call.args[1] === "create" ? "issue create" : call.args.slice(0, 3).join(" ")))
   const compares = () => calls.filter((call) => call.args[1]?.startsWith(`repos/${repository}/compare/`))
   return { gh, calls, did, compares }
@@ -170,7 +171,7 @@ const openToo = tracker({
 recordRace({ ...failure(newerThanFix), gh: openToo.gh })
 same(
   "an open issue for the test takes the comment, and the closed ones are not read",
-  [openToo.did(), openToo.calls.some((call) => call.args[0] === "api")],
+  [openToo.did(), openToo.calls.some((call) => call.args[0] === "api" && call.args[1] === "graphql")],
   [["issue comment 1500"], false],
 )
 

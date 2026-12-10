@@ -8,6 +8,7 @@ import { changedNames } from "../shared/git-files.mjs"
 import { runner, succeeds } from "../land-pull/land-git.mjs"
 import { mainWhenRunStarted } from "../land-follow/land-report.mjs"
 import { readPull } from "../land-pull/land-pull.mjs"
+import { ciRunsArgs, ownRuns } from "../shared/own-runs.mjs"
 import { readCounts, touchesTaste, verdictFault, verdictRecheckNeeded, verdictTest } from "./verdict-guard.mjs"
 
 const short = (sha) => sha.slice(0, 8)
@@ -15,22 +16,24 @@ const listed = 8
 const gateNotes = /^gate: /
 const pathPattern = /(?:[\w@.-]+\/)*[\w@-]+\.(?:tsx?|mts|mjs|cjs|jsx?|json|css|md|ya?ml|sql|astro)\b/g
 
-const newestRunOn = ({ gh, repository, head }) => {
-  const answer = gh([
-    "api",
-    `repos/${repository}/actions/workflows/ci.yml/runs?head_sha=${head}&event=pull_request&per_page=1`,
-    "--jq",
-    "[.workflow_runs[] | {id, event, branch: .head_branch, head: .head_sha, createdAt: .created_at}]",
-  ])
-  return answer.status === 0 ? JSON.parse(answer.stdout || "[]")[0] : undefined
+const forPull = (run, number) =>
+  run.conclusion === "success" &&
+  (number === undefined || run.pulls.some((pull) => pull.number === number && pull.base === run.repository))
+
+const newestRunOn = ({ gh, repository, head, number }) => {
+  const answer = gh(ciRunsArgs({ repository, query: `head_sha=${head}&event=pull_request&per_page=30` }))
+  return answer.status === 0 ? ownRuns(answer.stdout).find((run) => forPull(run, number)) : undefined
 }
 
-const testedBase = ({ gh, git, repository, head, main }) => {
-  const run = newestRunOn({ gh, repository, head })
+const testedBase = ({ gh, git, repository, head, number, main }) => {
+  const run = newestRunOn({ gh, repository, head, number })
   const fromRun = run === undefined ? undefined : mainWhenRunStarted({ repository, run, gh })
   if (fromRun !== undefined) return { sha: fromRun, how: `ci run ${run.id}` }
   const shared = succeeds(git(["merge-base", head, main]), `could not find where ${short(head)} left main`).trim()
-  return { sha: shared, how: "where the branch left main; no ci run on this head was found" }
+  return {
+    sha: shared,
+    how: "where the branch left main; no passing ci run of this pull request on this head was found",
+  }
 }
 
 const commitsBetween = (git, from, to) =>
@@ -80,10 +83,10 @@ const counted = (count) => `${count} ${count === 1 ? "commit" : "commits"}`
 const rebaseAdvice =
   "Nothing merged. Rebase onto the newest main, fix the clash, and land again: git fetch origin main && git rebase origin/main && pnpm land"
 
-export const premergeRecheck = async ({ git, gh, repository, head, gate, now = Date.now }) => {
+export const premergeRecheck = async ({ git, gh, repository, head, number, gate, now = Date.now }) => {
   succeeds(git(["fetch", "origin", "main"]), "could not fetch origin/main")
   const main = succeeds(git(["rev-parse", "--verify", "origin/main^{commit}"]), "could not read origin/main").trim()
-  const tested = testedBase({ gh, git, repository, head, main })
+  const tested = testedBase({ gh, git, repository, head, number, main })
   const moved = commitsBetween(git, tested.sha, main)
   const since = `ci tested ${short(head)} on main ${short(tested.sha)} (${tested.how})`
   if (moved.length === 0)

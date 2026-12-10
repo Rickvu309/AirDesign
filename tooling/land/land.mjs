@@ -424,7 +424,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     },
     tree: () => workingTree(root),
     stamp: (tree) => stampChecked(root, tree),
-    recheck: ({ head, repository }) => premergeRecheck({ git, gh, repository, head, gate: scratchGate({ git }) }),
+    recheck: ({ head, number, repository }) =>
+      premergeRecheck({ git, gh, repository, head, number, gate: scratchGate({ git }) }),
     countersign: ({ number, repository }) => {
       const read = readLocal(root)
       if (read.why !== undefined) return undefined

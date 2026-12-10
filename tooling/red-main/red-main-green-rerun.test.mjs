@@ -16,6 +16,7 @@ import {
   upTo,
 } from "./red-main-replay.mjs"
 import { redMainBot, revertBranch } from "./red-main-revert.mjs"
+import { openIssuesAnswer, openIssuesPattern } from "../fresh-run/open-issues-fake.mjs"
 
 const [, , , toolKeys, connector] = history.windows
 const [green, red] = connector.commits
@@ -159,10 +160,10 @@ same(
 
 const knownRace = replayBot(rerunAs({ [connectorTest]: "fails" }).rerun, [
   [
-    /^gh issue list/,
+    openIssuesPattern,
     () =>
       ok(
-        JSON.stringify([
+        openIssuesAnswer([
           { number: 1130, title: noticeRace, url: "https://github.com/Rickvu309/AirDesign/issues/1130" },
         ]),
       ),
@@ -305,10 +306,10 @@ same(
 
 const mixedUnknownAndRace = recorder([
   [
-    /^gh issue list/,
+    openIssuesPattern,
     () =>
       ok(
-        JSON.stringify([
+        openIssuesAnswer([
           { number: 1130, title: noticeRace, url: "https://github.com/Rickvu309/AirDesign/issues/1130" },
         ]),
       ),

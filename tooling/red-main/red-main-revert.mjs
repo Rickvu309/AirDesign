@@ -14,6 +14,7 @@ import { cleanRead, oldStylesNote, rerunHint, revertPull, runUrl } from "./red-m
 import { fileAddedBetween, greenRerun, rerunProcess } from "./green-rerun.mjs"
 import { drillBranch, finishDrill, removeDrillBranch } from "./red-main-drill.mjs"
 import { ownPulls, ownPullsArgs } from "../shared/own-pulls.mjs"
+import { ciRunsArgs, ownRuns } from "../shared/own-runs.mjs"
 
 export const branchPrefix = "red-main/revert-"
 export const revertBranch = (sha) => `${branchPrefix}${sha}`
@@ -65,22 +66,11 @@ const newerGreen = ({ runs, commits, target }) => {
 const short = (sha) => sha.slice(0, 7)
 
 const revertCiPassed = ({ repository, io, branch, head }) => {
-  const listed = io.gh([
-    "run",
-    "list",
-    "--repo",
-    repository,
-    "--workflow",
-    "ci.yml",
-    "--branch",
-    branch,
-    "--limit",
-    "20",
-    "--json",
-    "databaseId,headSha,status,conclusion",
-  ])
-  const runs = listed.status === 0 ? JSON.parse(listed.stdout || "[]") : []
-  const [latest] = runs.filter((run) => run.headSha === head).sort((left, right) => right.databaseId - left.databaseId)
+  const listed = io.gh(
+    ciRunsArgs({ repository, query: `branch=${encodeURIComponent(branch)}&head_sha=${head}&per_page=20` }),
+  )
+  const runs = listed.status === 0 ? ownRuns(listed.stdout) : []
+  const [latest] = runs.filter((run) => run.head === head).sort((left, right) => right.id - left.id)
   return latest?.status === "completed" && latest.conclusion === "success"
 }
 
