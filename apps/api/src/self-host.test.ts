@@ -55,9 +55,9 @@ describe("the container's settings", () => {
     expect(selfHostEnvironment({ FILES_FOLDER: files, AIRA_USER_SECRET: own }).AIRA_USER_SECRET).toBe(own)
   })
 
-  it("turns Aira on with the operator's key alone, the country check off as compose sets it", () => {
+  it("turns Aira on with the operator's key alone", () => {
     const env = selfHostEnvironment({ ADMIN_DATABASE_URL: admin, FILES_FOLDER: path.join(folder, "c/files") })
-    const read = readStartSettings({ ...env, AIRA_COUNTRY_CHECK: "off", AIRA_ANTHROPIC_KEY: "sk-ant-test" })
+    const read = readStartSettings({ ...env, AIRA_ANTHROPIC_KEY: "sk-ant-test" })
     expect("aira" in read && read.aira.on).toBe(true)
   })
 })
@@ -111,7 +111,6 @@ describe("the start log", () => {
         SMTP_URL: "smtps://user:pass@mail.example.com:465",
         SMTP_FROM: "a@example.com",
         AIRA_ANTHROPIC_KEY: "sk-ant-test",
-        AIRA_COUNTRY_CHECK: "off",
       }),
     ).toEqual(["AirDesign is ready at https://decks.example.com."])
   })
