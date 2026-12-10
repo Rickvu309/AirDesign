@@ -313,7 +313,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         deck: options.deck,
         email: called.email,
         people: (emails) => accountPeople(options.session, emails),
-        tell: mailTeller(options.send, options.publicOrigin),
+        tell: mailTeller(options.send, options.publicOrigin, options.inviteMails),
         mint,
         origin: options.publicOrigin,
         redact: templateRedactor({

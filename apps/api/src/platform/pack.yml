@@ -21,6 +21,7 @@ public:
       folder-original-store.ts,
       local-original-store.ts,
       mail.ts,
+      mail-limit.ts,
       original-store.ts,
       picture-ink.ts,
       pinned-net.ts,
@@ -37,5 +38,5 @@ public:
       start-settings.ts,
     ]
   testing: [testing/migrations.ts, testing/painted-sweep.ts]
-max_public_names: 113
-max_lines: 4760
+max_public_names: 127
+max_lines: 5270

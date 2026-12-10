@@ -16,7 +16,6 @@ public:
       session-cookie.ts,
       intercom-token.ts,
       sign-in-source.ts,
-      mail-limit.ts,
     ]
   testing: [testing/read-sign-in-mail.ts]
 owns_tables:
