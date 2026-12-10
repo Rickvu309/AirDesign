@@ -22,18 +22,10 @@ type Room = { readonly w?: number; readonly h?: number }
 
 const heightOf = (origin: doom.Props["origin"]) => definitionNamed(origin.block)?.fitHeight === true
 
-function nearestFit(
-  origin: doom.Props["origin"],
-  deck: doom.DeckLook,
-  asked: Box,
-  was: Box,
-  roomOf: (box: Box) => Room,
-): Box | undefined {
-  if (faultAt(origin, deck, roomOf(asked)) === undefined) return asked
-  if (faultAt(origin, deck, roomOf(was)) !== undefined) return asked
-  const steps = Math.max(Math.abs(was.w - asked.w), Math.abs(was.h - asked.h))
+function nearest(asked: Box, target: Box, fits: (box: Box) => boolean): Box {
+  const steps = Math.max(Math.abs(target.w - asked.w), Math.abs(target.h - asked.h))
   const toward = (key: "x" | "y" | "w" | "h", step: number) =>
-    Math.round(asked[key] + ((was[key] - asked[key]) * step) / steps)
+    Math.round(asked[key] + ((target[key] - asked[key]) * step) / steps)
   const at = (step: number): Box => ({
     ...asked,
     x: toward("x", step),
@@ -44,10 +36,25 @@ function nearestFit(
   let [low, high] = [0, steps]
   while (high - low > 1) {
     const mid = Math.floor((low + high) / 2)
-    if (faultAt(origin, deck, roomOf(at(mid))) === undefined) high = mid
+    if (fits(at(mid))) high = mid
     else low = mid
   }
-  return high === steps ? undefined : at(high)
+  return at(high)
+}
+
+function nearestFit(
+  origin: doom.Props["origin"],
+  deck: doom.DeckLook,
+  asked: Box,
+  was: Box,
+  roomOf: (box: Box) => Room,
+): Box | undefined {
+  const fits = (box: Box) => faultAt(origin, deck, roomOf(box)) === undefined
+  if (fits(asked) || !fits(was)) return asked
+  const h = Math.max(was.h, asked.h)
+  const taller = { ...asked, y: asked.y === was.y ? asked.y : asked.y + asked.h - h, h }
+  const found = taller.h > asked.h && fits(taller) ? nearest(asked, taller, fits) : nearest(asked, was, fits)
+  return found.w === was.w && found.h === was.h ? undefined : found
 }
 
 export function fittedBox(
