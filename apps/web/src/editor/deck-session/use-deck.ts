@@ -49,6 +49,7 @@ export type EditorClient = Pick<
 export type Opening =
   | { readonly status: "loading" }
   | { readonly status: "missing" }
+  | { readonly status: "full" }
   | { readonly status: "signed-out" }
   | { readonly status: "newer" }
   | { readonly status: "ready"; readonly deck: DoomDeck; readonly id: string }
@@ -95,7 +96,16 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       if (!opened.ok) {
         const newer = opened.refusal === "newer"
         if (newer && (latest.current.reload ?? reloadOnce)()) return
-        setOpening({ status: opened.refusal === "session" ? "signed-out" : newer ? "newer" : "missing" })
+        setOpening({
+          status:
+            opened.refusal === "session"
+              ? "signed-out"
+              : newer
+                ? "newer"
+                : opened.refusal === "limit"
+                  ? "full"
+                  : "missing",
+        })
         return
       }
       if (fresh) {

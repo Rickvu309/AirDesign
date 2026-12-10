@@ -14,7 +14,7 @@ export type FoundLogo = {
 export type LogoSearch =
   | { readonly state: "idle" | "waiting" }
   | { readonly state: "found"; readonly logos: readonly FoundLogo[] }
-  | { readonly state: "none" | "small" | "offline" }
+  | { readonly state: "none" | "small" | "offline" | "limit" }
 
 const idle: LogoSearch = { state: "idle" }
 const waiting: LogoSearch = { state: "waiting" }
@@ -47,8 +47,10 @@ export async function findLogos(query: string): Promise<LogoSearch> {
       ? { state: "small" }
       : found.refusal === "none"
         ? { state: "none" }
-        : idle
-  if (answer.state !== "idle") answers.set(query, answer)
+        : found.refusal === "limit"
+          ? { state: "limit" }
+          : idle
+  if (answer.state !== "idle" && answer.state !== "limit") answers.set(query, answer)
   return answer
 }
 

@@ -33,6 +33,7 @@ export const editorCopy = {
   noLogo: "No logo found. Try the company's web address, like stripe.com.",
   smallLogo: "This site only has small icons, which would print blurry.",
   logosOffline: "Finding logos needs a connection. You can still place an image file.",
+  logosLimit: "You have looked up many new logos this hour. Try again later, or place an image file.",
   slideStarts: {
     title: "Title",
     text: "Title and text",
@@ -60,6 +61,8 @@ const counted = new Intl.NumberFormat("en")
 export const refusalCopy = {
   layerLimit: (limit: number) => `A deck can have up to ${counted.format(limit)} layers.`,
   tooLarge: "Unable to make this change. It is too large to save.",
+  accountFull:
+    "This change was not saved because this account stores as much as this server keeps. Delete decks you no longer need, then try again.",
   cycle: "Unable to put a layer inside itself.",
   stale: "Unable to make this change. The deck changed, so try again.",
   refused: "Unable to make this change.",

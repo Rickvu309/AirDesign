@@ -14,6 +14,7 @@ export function OpeningPage({ opening, id }: { opening: Exclude<Opening, { statu
         <ThinNoticeView notice="newer" onTryAgain={() => window.location.reload()} />
       </div>
     )
+  if (opening.status === "full") return <NotFoundPage kind="full" />
   if (opening.status !== "loading") return <NotFoundPage kind="deck" />
   return (
     <div className="window-frame" aria-busy="true" aria-label={editorCopy.loading}>

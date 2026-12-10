@@ -54,6 +54,7 @@ export function startApi(
     fontLibrary,
     forwardSecret,
     logoDevKey,
+    accountLimits,
     aira,
     signals,
     intercom,
@@ -101,6 +102,7 @@ export function startApi(
     ...(front === undefined ? {} : { forwardSecret: front }),
     inviteMails: settings.inviteMails,
     ...(logoDevKey === undefined ? {} : { logoDevKey }),
+    accountLimits,
     aira: {
       on: aira.on,
       key: aira.key,

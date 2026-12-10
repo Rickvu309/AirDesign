@@ -25,14 +25,14 @@ export function statusOf(
     readonly unsent: number
     readonly reach: Reach
     readonly kept: boolean
-    readonly aside: readonly { readonly refused: doom.Refusal["refused"] }[]
+    readonly aside: readonly { readonly refused: doom.Refusal["refused"]; readonly field?: string }[]
   },
   last: DeckStatus,
 ): DeckStatus {
   const { aside } = shown
   if (aside.length > 0) {
     const edits = aside.length
-    const tooLarge = aside.some((notice) => notice.refused === "limit")
+    const tooLarge = aside.some((notice) => notice.refused === "limit" && notice.field !== "account")
     return last.kind === "set-aside" && last.edits === edits && last.tooLarge === tooLarge
       ? last
       : { kind: "set-aside", edits, tooLarge }

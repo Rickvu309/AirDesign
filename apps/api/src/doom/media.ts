@@ -4,6 +4,7 @@ import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize, mediaTypeO
 
 import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
+import { accountStoredSql } from "./account-room.js"
 import { canEditDeck, deckRole, editorSql } from "./deck-access.js"
 
 type MediaRow = { readonly key: string; readonly bytes: number }
@@ -15,9 +16,12 @@ with live as (
   select id from deck.doom where id = $1 and ${editorSql("id", "$2")} for share
 ), held as (
   select coalesce(sum(bytes), 0) as total from deck.media where deck = $1
+), account as (
+  select ${accountStoredSql("(select owner from deck.doom where id = $1)")} as total
 ), inserted as (
   insert into deck.media (key, deck, sha256, bytes)
-  select $3::text, live.id, $4::text, $5::integer from live, held where held.total + $5::integer < $6::bigint
+  select $3::text, live.id, $4::text, $5::integer from live, held, account
+  where held.total + $5::integer < $6::bigint and account.total + $5::integer <= $7::float8
   on conflict (deck, sha256) do nothing
   returning key, bytes
 ), unqueued as (
@@ -63,13 +67,14 @@ async function placedMedia(
   db: Sql,
   parsed: Placed,
   email: string,
+  stores: number,
 ): Promise<{ readonly ok: true; readonly row: MediaRow; readonly fresh: boolean } | ReturnType<typeof refused>> {
   const missing = await unowned(db, parsed.deck, email)
   if (missing !== undefined) return missing
   if (parsed.bytes < 1 || parsed.bytes >= limits.media) return refused("limit")
   const key = mediaKey(email, parsed.deck, parsed.sha256)
   const inserted = await withLock(db, `media:${parsed.deck}`, (client) =>
-    client.query<MediaRow>(insertSql, [parsed.deck, email, key, parsed.sha256, parsed.bytes, limits.bytes]),
+    client.query<MediaRow>(insertSql, [parsed.deck, email, key, parsed.sha256, parsed.bytes, limits.bytes, stores]),
   )
   const fresh = inserted.rows[0]
   const row = fresh ?? (await db.query<MediaRow>(claimSql, [parsed.deck, parsed.sha256])).rows[0]
@@ -82,9 +87,10 @@ export async function uploadMedia(
   parsed: Placed,
   email: string,
   store: OriginalStore | undefined,
+  stores = Number.POSITIVE_INFINITY,
 ): Promise<unknown> {
   if (store === undefined) return (await unowned(db, parsed.deck, email)) ?? refused("storage")
-  const placed = await placedMedia(db, parsed, email)
+  const placed = await placedMedia(db, parsed, email, stores)
   if (!placed.ok) return placed
   if (!placed.fresh) await freed(store, placed.row.key, parsed.sha256)
   return { ok: true, ...(await store.upload(placed.row.key, placed.row.bytes)) }
@@ -96,10 +102,11 @@ export async function keepMedia(
   bytes: Uint8Array,
   email: string,
   store: OriginalStore | undefined,
+  stores = Number.POSITIVE_INFINITY,
 ): Promise<{ readonly ok: true; readonly sha256: string; readonly fresh: boolean } | ReturnType<typeof refused>> {
   if (store === undefined) return refused("storage")
   const sha256 = digestOf(bytes)
-  const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email)
+  const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email, stores)
   if (!placed.ok) return placed
   if (await freed(store, placed.row.key, sha256)) await store.write(placed.row.key, bytes)
   return { ok: true, sha256, fresh: placed.fresh }

@@ -7,9 +7,10 @@ public:
   - aira-ledger.ts
   - credits-route.ts
   - credits.ts
+  - mailbox.ts
 owns_tables:
   - session.aira_ledger
   - session.credits
   - session.credit_history
-max_public_names: 17
-max_lines: 260
+max_public_names: 21
+max_lines: 320

@@ -20,6 +20,7 @@ import { bytesOf } from "@airdesign/doom"
 import { guides, instructions } from "@airdesign/agent"
 import { allowance, usage } from "@airdesign/usage"
 import { airaOffered, capOf, hostedLimits, type AiraLimits } from "./aira-limits.js"
+import { pastCeiling, sharedSpend } from "./shared-spend.js"
 import {
   readLedger,
   writeLedger,
@@ -279,6 +280,7 @@ async function reserveTurn(
       }
     }
     const stored = await readLedger(client, account, now)
+    const others = await sharedSpend(client, account, now)
     const dropped = stored.open === null ? undefined : await dropStale(client, account, stored.open.turn, now, stored)
     completed = dropped?.completed
     let ledger = turnOver(dropped?.ledger ?? stored, now)
@@ -290,7 +292,7 @@ async function reserveTurn(
       coldPrefix: 0,
       ...noUsage,
     }
-    const cap = capOf(settings)
+    const cap = Math.max(0, capOf(settings) - others.mailbox)
     let result = applied(ledger, command, cap)
     if (
       !result.accepted &&
@@ -305,7 +307,13 @@ async function reserveTurn(
     }
     if (!result.accepted) {
       if (ledger !== stored) await writeLedger(client, account, ledger)
-      return { ok: false, refusal: ledger.open === null ? "allowance" : "open", ledger }
+      const shown = { ...ledger, spent: ledger.spent + others.mailbox }
+      return { ok: false, refusal: ledger.open === null ? "allowance" : "open", ledger: shown }
+    }
+    const over = pastCeiling(settings, result.ledger, others, now)
+    if (over !== undefined) {
+      if (ledger !== stored) await writeLedger(client, account, ledger)
+      return { ok: false, refusal: "rate", ...over }
     }
     await writeLedger(client, account, result.ledger)
     await writeLog(client, account, admission.log)

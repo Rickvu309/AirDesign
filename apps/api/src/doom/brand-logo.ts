@@ -18,7 +18,7 @@ export type Logo = Omit<LogoCandidate, "data"> & {
 
 export type LogosAnswer =
   | { readonly ok: true; readonly logos: readonly Logo[] }
-  | { readonly ok: false; readonly miss: LogoMiss }
+  | { readonly ok: false; readonly miss: LogoMiss | "limit" }
 
 export type LogoFinder = {
   readonly set?: () => LogoSet
@@ -27,6 +27,7 @@ export type LogoFinder = {
   readonly logoDev?: LogoDev
   readonly now?: () => number
   readonly wait?: number
+  readonly admit?: () => Promise<boolean>
 }
 
 export const coldWait = 1_800
@@ -152,6 +153,7 @@ export async function findLogos(db: Sql, query: BrandQuery, finder: LogoFinder =
     const logos = await filesOf(db, kept.found)
     if (logos !== undefined) return { ok: true, logos }
   }
+  if (finder.admit !== undefined && !(await finder.admit())) return { ok: false, miss: "limit" }
   const got = await upstream({ ...query, domain: query.domain }, finder, now + (finder.wait ?? coldWait))
   if (typeof got === "string") {
     await keep(db, query.key, now, { found: [], miss: got })

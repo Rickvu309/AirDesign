@@ -96,6 +96,7 @@ const logoLine: Partial<Record<LogoSearch["state"], string>> = {
   none: editorCopy.noLogo,
   small: editorCopy.smallLogo,
   offline: editorCopy.logosOffline,
+  limit: editorCopy.logosLimit,
 }
 
 const foundLogos = (search: LogoSearch): readonly FoundLogo[] => (search.state === "found" ? search.logos : [])

@@ -32,6 +32,7 @@ const editRefusals = [
   "deleted",
   "store",
   "fonts",
+  "full",
 ] as const
 
 const wireRefusals = [

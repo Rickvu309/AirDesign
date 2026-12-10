@@ -26,6 +26,8 @@ import {
   runPositions,
 } from "./doom-deck.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
+import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
+import { roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
 import { dropMedia, keepMedia, storedMedia, storedPixelSize } from "./media.js"
@@ -56,6 +58,7 @@ function opened(deck: DeckId, answer: Awaited<ReturnType<typeof openDoom>>) {
 }
 
 type ImageStore = {
+  readonly stores: number
   readonly originals: OriginalStore | undefined
   readonly net: PinnedNet | undefined
   readonly logos: LogoFinder | undefined
@@ -79,7 +82,7 @@ async function fetchedImage(db: Sql, name: string, images: ImageStore): Promise<
   }
   const found = await findLogos(db, brand, images.logos)
   const [first] = found.ok ? found.logos : []
-  if (first === undefined) return { refusal: found.ok ? "none" : found.miss }
+  if (first === undefined) return { refusal: found.ok ? "none" : found.miss === "limit" ? "lookups" : found.miss }
   const color = first.color ?? (await inkColor(first.bytes).catch(() => undefined))
   return { ...first, brand: { name: first.name, ...(color === undefined ? {} : { color }) } }
 }
@@ -101,7 +104,7 @@ async function namedImage(
   }
   const fetched = await fetchedImage(db, name, images)
   if ("refusal" in fetched) return { ok: false, refusal: fetched.refusal }
-  const stored = await keepMedia(db, deck, fetched.bytes, email, images.originals)
+  const stored = await keepMedia(db, deck, fetched.bytes, email, images.originals, images.stores)
   if (!stored.ok) return { ok: false, refusal: stored.refusal === "limit" ? "full" : "store" }
   if (stored.fresh) kept(stored.sha256)
   const { width, height, alpha, brand } = fetched
@@ -155,11 +158,13 @@ export type AgentHostDeps = {
   readonly screenshotWait?: number | undefined
   readonly decks?: DeckCache
   readonly deckCreated?: () => void
+  readonly accountLimits?: AccountLimits | undefined
 }
 
 export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFeedback"> {
   const { deck: db, email, fonts } = deps
-  const images: ImageStore = { originals: deps.originals, net: deps.imageNet, logos: deps.logos }
+  const limits = accountLimitsOf(deps)
+  const images: ImageStore = { stores: limits.stored, originals: deps.originals, net: deps.imageNet, logos: deps.logos }
   const shots = deps.screenshots
   const wait = deps.screenshotWait ?? 15_000
   const kept = new Map<DeckId, Set<string>>()
@@ -183,7 +188,13 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         : decks.open(client, deck, email),
     ),
     edit: guarded(async (deck, edit) => {
-      const landed = await editDoom(client, { deck, edit: edit as unknown as Readonly<Record<string, unknown>> }, email)
+      const landed = await editDoom(
+        client,
+        { deck, edit: edit as unknown as Readonly<Record<string, unknown>> },
+        email,
+        undefined,
+        limits.stored,
+      )
       return decoded(landed) ?? (landed.ok ? ({ ok: true, deck, rev: landed.rev } as const) : refusal("server"))
     }),
     run: guarded(async (deck, run) => {
@@ -217,6 +228,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           mint: deps.mint,
           redact: deps.redact,
           origin: deps.origin,
+          room: () => roomForDeck(db, email, limits),
         })
       } catch {
         return { ok: false, refusal: "server" }
@@ -233,7 +245,14 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     createFromTemplate: guarded(async (template, name, once) => {
       const id = deckFor(once)
       if (!id.ok) return refusal("deck")
-      const used = await useTemplate(db, { template, name }, email, deps.originals, () => id.deck)
+      const used = await useTemplate(
+        db,
+        { template, name },
+        email,
+        deps.originals,
+        () => id.deck,
+        () => roomForDeck(db, email, limits),
+      )
       if (!used.ok && used.refusal === "missing") {
         const readable = await getTemplate(db, { template }, email)
         return readable.ok && readable.template.publishedRev !== null
@@ -266,6 +285,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             ...(format === undefined ? {} : { format }),
           },
           deps.deckCreated,
+          () => roomForDeck(db, email, limits),
         ),
       )
     }),

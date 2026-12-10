@@ -11,7 +11,10 @@ type LogoVisit = {
   readonly res: ServerResponse
 }
 
-export function logoRoute<Visit extends LogoVisit>(http: JsonHttp<Visit>, finder: (visit: Visit) => LogoFinder) {
+export function logoRoute<Visit extends LogoVisit>(
+  http: JsonHttp<Visit>,
+  finder: (visit: Visit, email: string) => LogoFinder,
+) {
   return {
     method: "POST" as const,
     path: logoRoutes.find.path,
@@ -24,7 +27,7 @@ export function logoRoute<Visit extends LogoVisit>(http: JsonHttp<Visit>, finder
         http.sendJson(visit.res, 200, { ok: false, refusal: "field" })
         return
       }
-      const found = await findLogos(visit.options.deck, query, finder(visit))
+      const found = await findLogos(visit.options.deck, query, finder(visit, signed.email))
       http.sendJson(
         visit.res,
         200,

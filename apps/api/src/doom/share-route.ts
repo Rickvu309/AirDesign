@@ -2,11 +2,13 @@ import type { ServerResponse } from "node:http"
 
 import { shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
 
+import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import type { JsonHttp } from "../platform/json-route.js"
 import type { Sender } from "../platform/mail.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { type PeopleOf, type Tell, deckPeople, linkDeck, shareDeck, sharedDecks, unshareDeck } from "./deck-share.js"
+import { roomForDeck } from "./account-room.js"
 import { sendPicture } from "./picture-answer.js"
 import { mailTeller } from "./share-mail.js"
 import type { InviteMails } from "../platform/mail-limit.js"
@@ -34,6 +36,7 @@ type ShareVisit = {
     readonly send: Sender
     readonly publicOrigin: string
     readonly inviteMails?: InviteMails | undefined
+    readonly accountLimits?: AccountLimits
   }
   readonly mint: () => string
   readonly query: URLSearchParams
@@ -74,6 +77,7 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
         mint: visit.mint,
         people: http.people(visit),
         redact: http.redact(visit),
+        room: () => roomForDeck(db(visit), email, accountLimitsOf(visit.options)),
       }),
     ),
     route(templateRoutes.list, (visit, parsed, email) => listTemplates(db(visit), parsed, email)),
@@ -93,7 +97,9 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
     route(templateRoutes.use, async (visit, parsed, email) => {
       const note = await http.deckLimit(visit, email)
       if (note !== undefined) return { ok: false, refusal: "rate", note }
-      return useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint)
+      return useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint, () =>
+        roomForDeck(db(visit), email, accountLimitsOf(visit.options)),
+      )
     }),
     route(templateRoutes.preview, (visit, parsed, email) => previewTemplate(db(visit), parsed, email)),
     {

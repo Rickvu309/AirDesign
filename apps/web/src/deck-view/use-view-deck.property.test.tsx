@@ -40,6 +40,7 @@ const shownFor: Record<Refusal, ViewOpening["status"]> = {
   server: "unavailable",
   newer: "unavailable",
   expired: "unavailable",
+  limit: "unavailable",
 }
 
 type Answer =

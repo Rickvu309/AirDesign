@@ -8,8 +8,8 @@ import { mediaKey } from "./media.js"
 
 const cloneSql = `
 with inserted as (
-  insert into deck.doom (id, owner, name, rev, runs, elements, slides)
-  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5)
+  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored)
+  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5, octet_length($7::text))
   on conflict (id) do nothing
   returning id, rev
 ),
@@ -51,13 +51,18 @@ delete from deck.original_delete where key in (
 const copiesTogether = 8
 
 export type Held = { readonly key: string; readonly sha256: string; readonly bytes: number }
-type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" }
+type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" | "limit" }
 
 export type CloneFrom = {
   readonly fold: doom.Doom
   readonly media: (assets: readonly string[]) => Promise<readonly Held[]>
 }
-export type CloneInto = { readonly deck: DeckId; readonly email: string; readonly name?: string | undefined }
+export type CloneInto = {
+  readonly deck: DeckId
+  readonly email: string
+  readonly name?: string | undefined
+  readonly room?: () => Promise<boolean>
+}
 export type CloneFor =
   | { readonly used: string }
   | {
@@ -137,6 +142,7 @@ export async function cloneDeck(
   if (doom.isRefusal(read)) return { ok: false, refusal: "payload" }
   const landed = doom.applyEdit(doom.emptyDoom, { ...read, rev: doom.rev(1) })
   if (doom.isRefusal(landed)) return { ok: false, refusal: "payload" }
+  if (into.room !== undefined && !(await into.room())) return { ok: false, refusal: "limit" }
   const sources = await from.media([...doom.imageAssets(landed)])
   const copied = await copyObjects(db, store, sources, (sha) => mediaKey(into.email, into.deck, sha), into.email)
   if (!Array.isArray(copied)) return copied as Refused

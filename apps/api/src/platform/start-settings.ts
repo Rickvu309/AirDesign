@@ -1,3 +1,4 @@
+import { hostedAccountLimits, type AccountLimits } from "./account-limits.js"
 import type { R2Settings } from "./r2-original-store.js"
 import { hostedInviteMails, type InviteMails } from "./mail-limit.js"
 import { settings, type Setting, type SettingName } from "./settings-table.js"
@@ -99,13 +100,14 @@ type StartSettings = {
   readonly inviteMails: InviteMails
   readonly believeNoFront: boolean
   readonly logoDevKey: string | undefined
+  readonly accountLimits: AccountLimits
   readonly compareFontLayout: boolean
   readonly aira: {
     readonly on: boolean
     readonly key: string | undefined
     readonly secret: string | undefined
     readonly model: string | undefined
-    readonly limits: { readonly allowance: number; readonly countries: boolean }
+    readonly limits: { readonly allowance: number; readonly countries: boolean; readonly ceiling: number }
   }
   readonly signals: {
     readonly key: string | undefined
@@ -137,11 +139,12 @@ function onOff(env: Environment, name: SettingName, fallback: boolean): boolean 
 }
 
 const hostedAllowance = "4"
+const hostedCeiling = "1000"
 
-function weeklyAllowance(env: Environment): number | StartRefusal {
-  const text = value(env, "AIRA_WEEKLY_ALLOWANCE") ?? hostedAllowance
+function dollars(env: Environment, name: "AIRA_WEEKLY_ALLOWANCE" | "AIRA_WEEKLY_CEILING", hosted: string) {
+  const text = value(env, name) ?? hosted
   if (text === "off") return Number.POSITIVE_INFINITY
-  if (!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(text)) return refusal("AIRA_WEEKLY_ALLOWANCE", "is not an amount")
+  if (!/^[0-9]{1,6}(\.[0-9]{1,2})?$/.test(text)) return refusal(name, "is not an amount")
   return Math.round(Number(text) * 100) * 10_000_000
 }
 
@@ -158,6 +161,28 @@ function inviteMails(env: Environment): InviteMails | StartRefusal {
   const perDay = mailCount(env, "INVITE_MAILS_PER_DAY", hostedInviteMails.perDay)
   if (typeof perDay !== "number") return perDay
   return { perAddress, perDay }
+}
+
+function whole(
+  env: Environment,
+  name: "LOGO_LOOKUPS_PER_HOUR" | "ACCOUNT_DECKS" | "ACCOUNT_STORAGE_GB",
+  hosted: number,
+) {
+  const text = value(env, name)
+  if (text === undefined) return hosted
+  if (text === "off") return Number.POSITIVE_INFINITY
+  if (!/^[0-9]{1,9}$/.test(text)) return refusal(name, "is not a whole number")
+  return Number(text)
+}
+
+function accountLimits(env: Environment): AccountLimits | StartRefusal {
+  const logoLookups = whole(env, "LOGO_LOOKUPS_PER_HOUR", hostedAccountLimits.logoLookups)
+  if (typeof logoLookups !== "number") return logoLookups
+  const decks = whole(env, "ACCOUNT_DECKS", hostedAccountLimits.decks)
+  if (typeof decks !== "number") return decks
+  const gigabytes = whole(env, "ACCOUNT_STORAGE_GB", hostedAccountLimits.stored / 1_000_000_000)
+  if (typeof gigabytes !== "number") return gigabytes
+  return { logoLookups, decks, stored: gigabytes * 1_000_000_000 }
 }
 
 function portNumber(text: string | undefined): number {
@@ -251,10 +276,14 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (typeof fontLibrary !== "boolean") return fontLibrary
   const countries = onOff(env, "AIRA_COUNTRY_CHECK", true)
   if (typeof countries !== "boolean") return countries
-  const allowance = weeklyAllowance(env)
+  const allowance = dollars(env, "AIRA_WEEKLY_ALLOWANCE", hostedAllowance)
   if (typeof allowance !== "number") return allowance
   const invites = inviteMails(env)
   if ("refusal" in invites) return invites
+  const ceiling = dollars(env, "AIRA_WEEKLY_CEILING", hostedCeiling)
+  if (typeof ceiling !== "number") return ceiling
+  const limits = accountLimits(env)
+  if ("refusal" in limits) return limits
   const model = value(env, "AIRA_MODEL")
   if (model !== undefined && !/^[A-Za-z0-9][A-Za-z0-9._:@/-]*$/.test(model))
     return refusal("AIRA_MODEL", "is not a model id")
@@ -305,8 +334,9 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     inviteMails: invites,
     believeNoFront: airaOn && countries && value(env, "FORWARD_SECRET") === undefined,
     logoDevKey: value(env, "LOGO_DEV_SECRET_KEY"),
+    accountLimits: limits,
     compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",
-    aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries } },
+    aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries, ceiling } },
     signals: {
       key: value(env, "POSTHOG_KEY"),
       host: value(env, "POSTHOG_HOST"),

@@ -26,6 +26,7 @@ export const refusalWords = {
     "A deck keeps at least one slide, so nothing landed. Leave one slide in the deck, or add the new slide in the same call.",
   person: "Only the person can do this, in the editor, and nothing changed.",
   payload: "The deck is too large for this call, and nothing landed.",
+  full: "This account keeps as many decks or as much as this server allows, so nothing landed. Tell the person: deleting decks they no longer need makes room.",
   store: "The deck could not be read or saved, and nothing changed. Send the call again.",
   fonts:
     "A frame you set to layout none holds words AirDesign could not measure, so its layers could not stay where they are painted, and nothing landed. If the answer names characters, set those layers in a font AirDesign serves that covers them; otherwise send the call again.",
@@ -56,6 +57,7 @@ const hostCodes = {
   server: "store",
   expired: "run-fenced",
   newer: "store",
+  limit: "full",
 } as const satisfies Record<Exclude<DoomRefusal["refusal"], "edit">, Refused>
 
 export function told(ok: boolean, fields: Readonly<Record<string, unknown>>): Answer {
@@ -140,5 +142,6 @@ export function doomRefused(refusal: doom.IntentRefusal | doom.Refusal, more: Re
 
 export function hostRefused(refusal: DoomRefusal): Answer {
   if (refusal.refusal !== "edit") return refused(hostCodes[refusal.refusal])
+  if (refusal.field === "account") return refused("full")
   return doomRefused(refusal)
 }

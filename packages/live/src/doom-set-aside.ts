@@ -27,5 +27,6 @@ export function setAsideBy(answer: DoomRefusal): Omit<Notice, "once"> | undefine
     refused: answer.refused,
     ...(answer.node === undefined ? {} : { node: answer.node }),
     ...(answer.prop === undefined ? {} : { prop: answer.prop }),
+    ...(answer.field === undefined ? {} : { field: answer.field }),
   }
 }

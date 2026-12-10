@@ -14,7 +14,9 @@ import { type DeckScreenshots, shelfOf } from "./deck-screenshots.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
 import type { DeckListen } from "../platform/listen.js"
 import type { OriginalStore } from "../platform/original-store.js"
+import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import type { Sql } from "../platform/pool.js"
+import { roomForDeck } from "./account-room.js"
 import { createDoom, editDoom, openDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
 import { canEditDeck } from "./deck-access.js"
 import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck-list.js"
@@ -30,6 +32,7 @@ type DoomVisit = {
     readonly track: Track
     readonly countClient: CountClient
     readonly originals?: OriginalStore | undefined
+    readonly accountLimits?: AccountLimits
   }
   readonly req: IncomingMessage
   readonly res: ServerResponse
@@ -188,19 +191,26 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     route(deckRoutes.restore, (visit, parsed, email) => restoreDeck(visit.options.deck, parsed, email)),
     route(deckRoutes.delete, (visit, parsed, email) => deleteDecks(visit.options.deck, parsed, email)),
     route(deckRoutes.mediaUpload, (visit, parsed, email) =>
-      uploadMedia(visit.options.deck, parsed, email, visit.options.originals),
+      uploadMedia(visit.options.deck, parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored),
     ),
     route(deckRoutes.media, (visit, parsed, email) =>
       downloadMedia(visit.options.deck, parsed, email, visit.options.originals),
     ),
     deckRoute(doomRoutes.create, (visit, parsed, email) =>
-      createDoom(visit.options.deck, parsed, email, {}, () =>
-        visit.options.track(email, { event: "deck_created", properties: { source: parsed.source ?? "web" } }),
+      createDoom(
+        visit.options.deck,
+        parsed,
+        email,
+        {},
+        () => visit.options.track(email, { event: "deck_created", properties: { source: parsed.source ?? "web" } }),
+        () => roomForDeck(visit.options.deck, email, accountLimitsOf(visit.options)),
       ),
     ),
     deckRoute(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.edit, async (visit, parsed, email) =>
-      personAuthored(parsed.edit) ? editDoom(visit.options.deck, parsed, email) : notPerson,
+      personAuthored(parsed.edit)
+        ? editDoom(visit.options.deck, parsed, email, undefined, accountLimitsOf(visit.options).stored)
+        : notPerson,
     ),
     deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
     deckRoute(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),
