@@ -2,6 +2,7 @@ import { type Doom, descendantsOf, type NodeId, pathSegments, propOf, readNodeId
 
 import { definitionNamed } from "./catalog/index.js"
 import { valuesLeftOut } from "./families/charts/index.js"
+import { quote } from "./tree/index.js"
 
 export type LabelProblem = {
   readonly code: "numbers-touch" | "label-on-mark"
@@ -160,7 +161,6 @@ function gapOf(one: Rect, two: Rect): number | undefined {
   return Math.max(two.x - (one.x + one.w), one.x - (two.x + two.w))
 }
 
-const short = (words: string) => (words.length > 24 ? `${words.slice(0, 24)}...` : words)
 const whole = (value: number) => Math.round(value)
 
 type Touch = {
@@ -228,7 +228,7 @@ function touchProblems(said: readonly Said[]): readonly LabelProblem[] {
         code: "numbers-touch" as const,
         node: hand.id,
         with: other.id,
-        says: `its number "${short(hand.words)}" and "${short(other.words)}" in ${other.id} ${how} each other and read as one number; ${fix}`,
+        says: `its number ${quote(hand.words)} and ${quote(other.words)} in ${other.id} ${how} each other and read as one number; ${fix}`,
       },
     ]
   })
@@ -257,7 +257,7 @@ function markProblems(fold: Doom, said: readonly Said[], marks: readonly Mark[])
         code: "label-on-mark" as const,
         node: text.id,
         with: mark.block,
-        says: `its words "${short(text.words)}" sit on "${mark.name}", a mark of the chart ${mark.block}; ${fix}`,
+        says: `its words ${quote(text.words)} sit on ${quote(mark.name)}, a mark of the chart ${mark.block}; ${fix}`,
       },
     ]
   })
