@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { starts } from "@airdesign/doom/testing"
 import { formats, style } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
@@ -124,6 +125,69 @@ insert({ kind: "block", block: "callout-box", parent: "${slides[0]!}", box: { x:
     deck,
   )
   expect(back.fields.result).toEqual({ box: filled, count: 1 })
+})
+
+it.each(["", ', box: { x: v["layout.margin.side"], y: v["layout.region.body.y"], w: v["layout.region.body.w"] }'])(
+  "gives back its spare to a text added below it later, in one undo of that run%s",
+  async (box) => {
+    const by = sized(formats[0]!.size)
+    const { deck, slides } = await by.made()
+    const first = await by.execute(
+      `const v = variables({})
+const a = insert({ kind: "block", block: "options-table", parent: "${slides[0]!}"${box} })
+;({ a, box: get({ target: a }).box })`,
+      deck,
+    )
+    const { a, box: filled } = first.fields.result as { a: string; box: { y: number; h: number } }
+    const second = await by.execute(
+      `const v = variables({})
+const t = insert({ parent: "${slides[0]!}", kind: "text", text: "We ask for a decision today.", box: { x: v["layout.margin.side"], y: ${String(filled.y + filled.h - 80)}, w: v["layout.region.body.w"], h: 60 } })
+;({ box: get({ target: "${a}" }).box, t: get({ target: t }).box, gap: v["gap.group"] })`,
+      deck,
+    )
+    const {
+      box: given,
+      t,
+      gap,
+    } = second.fields.result as { box: { y: number; h: number }; t: { y: number }; gap: number }
+    expect(given.y + given.h).toBe(t.y - gap)
+    expect((await by.undoRun(deck, String(second.fields.runId))).ok).toBe(true)
+    const back = await by.execute(
+      `;({ box: get({ target: "${a}" }).box, count: get({ target: "${slides[0]!}" }).children.length })`,
+      deck,
+    )
+    expect(back.fields.result).toEqual({ box: filled, count: 1 })
+  },
+)
+
+it("keeps a height a person set by hand when an agent places a layer inside it", async () => {
+  const by = sized(formats[0]!.size)
+  const { deck, slides } = await by.made()
+  const first = await by.execute(
+    `const v = variables({})
+const a = insert({ kind: "block", block: "options-table", parent: "${slides[0]!}", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"], w: v["layout.region.body.w"] } })
+;({ a, box: get({ target: a }).box })`,
+    deck,
+  )
+  const { a, box } = first.fields.result as { a: doom.NodeId; box: { x: number; y: number; w: number; h: number } }
+  const fold = by.decks.get(deck as never)!
+  const held = doom.propOf(fold.nodes.get(a), "box")!
+  const landing = doom.land(fold, [{ node: a, prop: "box", value: { ...held, h: 600 } }], {
+    author: { kind: "person", id: "person" },
+    once: "corner-drag",
+    measure: doom.measureWith({}),
+    starts,
+  })
+  if (doom.isRefusal(landing)) throw new Error(JSON.stringify(landing))
+  by.decks.set(deck as never, landing.after)
+  const second = await by.execute(
+    `const t = insert({ parent: "${slides[0]!}", kind: "text", text: "A note", box: { x: ${String(box.x)}, y: ${String(box.y + 520)}, w: 600, h: 60 } })
+const b = insert({ kind: "block", block: "callout-box", parent: "${slides[0]!}", box: { x: ${String(box.x + 800)}, y: ${String(box.y + 500)}, w: 700 } })
+;({ box: get({ target: "${a}" }).box })`,
+    deck,
+  )
+  expect(second.ok, JSON.stringify(second.fields)).toBe(true)
+  expect((second.fields.result as { box: { h: number } }).box.h).toBe(600)
 })
 
 describe("a block given a height", () => {

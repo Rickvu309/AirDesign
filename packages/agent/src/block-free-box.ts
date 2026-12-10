@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, placementRules, variablesOf } from "@airdesign/taste"
+import { blockOf, placementRules, spareHeld, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -59,4 +59,12 @@ export function freeBelow(view: doom.Doom, parent: doom.NodeId, spot: Required<O
   })
   const reach = Math.min(Math.min(end, ...below) - spot.y, tall)
   return reach > 0 ? reach : undefined
+}
+
+export function spareBack(view: doom.Doom, parent: doom.NodeId, spot: Required<Omit<Box, "h">>) {
+  const spare = spareHeld(view, parent, spot)
+  if (spare === undefined || doom.propOf(view.nodes.get(spare.target), "hand")?.["box.h"] === true) return undefined
+  const { theme, size, values } = doom.deckOf(view)
+  const gap = doom.numberVariable(variablesOf(theme, size, values), "gap.group")
+  return { target: spare.target, h: Math.max(spare.h, Math.floor(spot.y - gap - spare.y)) }
 }
