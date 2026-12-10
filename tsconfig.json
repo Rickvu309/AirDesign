@@ -31,7 +31,6 @@
     "tooling/source-checks/**/*.ts",
     "tooling/vitest/**/*.mts",
     "tooling/pdf/**/*.mts",
-    "tooling/regen/**/*.mts",
     "tests",
     "*.ts",
     "*.mts"
