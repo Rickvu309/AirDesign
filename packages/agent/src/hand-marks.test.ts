@@ -82,7 +82,9 @@ const steps = [
   "const kids = get({ target: get().slides[0] }).children; remove({ target: kids[2] }); get()",
 ]
 
-it("answers every read and write on a deck that carries marks exactly as on the same deck without them", async () => {
+const unkept = (answer: Answer) => JSON.parse(JSON.stringify(answer).replaceAll(/ kept=[a-z,]+/gu, "")) as unknown
+
+it("answers every read and write on a deck that carries marks as on the same deck without them, naming the kept fields", async () => {
   const plain = agent()
   const marked = agent()
   const made = await plain.call("execute", { script: 'createDeck({ name: "Marks", style: "consulting" })' })
@@ -96,11 +98,15 @@ it("answers every read and write on a deck that carries marks exactly as on the 
   const held = marksOf(before)
   expect(Object.keys(held).length).toBeGreaterThan(5)
 
+  let named = 0
   for (const script of steps) {
     const answer = await plain.call("execute", { deck, script })
     expect(answer.ok, `${script}\n${JSON.stringify(answer.fields)}`).toBe(true)
-    expect(await marked.call("execute", { deck, script }), script).toEqual(answer)
+    const seen = await marked.call("execute", { deck, script })
+    named += JSON.stringify(seen).split(" kept=fill").length - JSON.stringify(answer).split(" kept=fill").length
+    expect(unkept(seen), script).toEqual(unkept(answer))
   }
+  expect(named).toBeGreaterThan(0)
 
   const after = marked.decks.decks.get(deck as never)!
   expect(unmarked(after)).toBe(unmarked(plain.decks.decks.get(deck as never)!))

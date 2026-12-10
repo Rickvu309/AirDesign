@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { brandProblems, markProblems } from "@airdesign/taste"
 
 import { hostRefused, refused, type Answer } from "./answer.js"
+import { detachedBlocks, writtenNow } from "./block-detached.js"
 import { worded } from "./problem-words.js"
 import { type Problems, layoutOf } from "./problems-answer.js"
 import type { DeckHost, Opened } from "./deck-host.js"
@@ -310,8 +311,9 @@ export async function landEdit(
           ...compiled.problems,
           ...brandProblems(compiled.after, compiled.edit.writes),
           ...markProblems(compiled.after, compiled.edit.writes, opened.fold),
+          ...detachedBlocks(opened.fold, compiled.edit.writes),
         ]),
-        ...laid.problems,
+        ...laid.problems.filter(writtenNow(compiled.edit.writes)),
       ],
       layout: laid.layout,
       ...(laid.unread === undefined ? {} : { unread: laid.unread }),

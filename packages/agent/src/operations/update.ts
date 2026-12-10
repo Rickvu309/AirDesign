@@ -4,6 +4,7 @@ import { BlockPropertyError, rebuildOf, roomOfLayer } from "@airdesign/taste"
 import { refused } from "../answer.js"
 import { blockPictures, expanded } from "../block-edit.js"
 import { blockIconRefusal } from "../icon-names.js"
+import { release } from "../block-release.js"
 import { deckRedraw, drawnFromDeck } from "../deck-redraw.js"
 import { defineOperation } from "../operation.js"
 
@@ -12,10 +13,17 @@ const givenAsObject = 'Give props as an object of the block\'s props, such as { 
 
 export const update = defineOperation({
   name: "update",
-  fields: ["target", "props", ...looks],
+  fields: ["target", "props", "release", ...looks],
   writes: true,
   example: 'update({ target: get({ target: slide }).children[0], text: "Revenue grew 12%" })',
   run: async (at, fields) => {
+    if (Object.hasOwn(fields, "release")) {
+      const { target, release: asked, ...rest } = fields
+      const extra = Object.keys(rest)[0]
+      if (extra !== undefined)
+        return at.refuse(refused("field", { field: extra, note: `Send release in an update of its own.` }))
+      return release(at, target, asked)
+    }
     if (!Object.hasOwn(fields, "props")) {
       await at.edit({ ...fields, op: "update" })
       return

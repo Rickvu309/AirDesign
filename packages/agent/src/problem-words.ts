@@ -8,6 +8,7 @@ import {
   type MarkProblem,
   type PlaceholderProblem,
   type headlineProblems,
+  type StaleNumber,
   variablesOf,
 } from "@airdesign/taste"
 
@@ -15,6 +16,13 @@ type DroppedEdits = {
   readonly code: "block-edits-dropped"
   readonly node: doom.NodeId
   readonly layers: readonly doom.NodeId[]
+}
+
+export type BlockDetached = {
+  readonly code: "block-detached"
+  readonly node: doom.NodeId
+  readonly layer: doom.NodeId
+  readonly field: string
 }
 
 export type Finding =
@@ -32,6 +40,8 @@ export type Finding =
   | ReturnType<typeof headlineProblems>[number]
   | Band
   | DroppedEdits
+  | BlockDetached
+  | StaleNumber
 export type Problem = Finding & { readonly note: string }
 type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
@@ -98,6 +108,14 @@ function crossingFix(fold: doom.Doom, one: doom.NodeId, other: doom.NodeId): str
   return there === undefined || here === undefined
     ? look
     : `swap their ends: end it at ${there} and the other at ${here}.`
+}
+
+function staleNote(fold: doom.Doom, { node, block, kept, data, change }: StaleNumber): string {
+  const set =
+    change === undefined
+      ? `update({ target: "${block}", props })`
+      : `update({ target: "${block}", props }), ${change.path} being ${String(change.value)}`
+  return `${named(fold, node)} in ${named(fold, block)} prints "${kept}", typed by hand, where the block's data gives "${data}", and it keeps those words through every data change. To print the data, send update({ target: "${node}", release: ["text"] }). If "${kept}" is right, set it in the data with ${set}, and release the label in the same script.`
 }
 
 function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overflow" }>): string {
@@ -196,6 +214,10 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
   switch (problem.code) {
     case "block-edits-dropped":
       return "The block update removed layers with hand edits. Tell the person and offer to undo the update."
+    case "block-detached":
+      return `${named(fold, node)} no longer draws from its data: this call changed the ${problem.field} of ${named(fold, problem.layer)}, which the block draws, so the block let go of its props and no data change can redraw it. To change its data instead, undo this with airdesign_undo_run and send update({ target: "${node}", props }).`
+    case "stale-number":
+      return staleNote(fold, problem)
     case "overflow":
       return overflowNote(fold, problem)
     case "overlap": {
