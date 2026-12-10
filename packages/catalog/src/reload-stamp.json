@@ -1,4 +1,4 @@
 {
-  "stamp": 4,
-  "oldTabsSafe": "Moved to 4 with the relink read: an older tab sends an undo that links a block again with only the link's own revision, which this build's server refuses as stale once the tab's own later edits inside the block landed after it."
+  "stamp": 5,
+  "oldTabsSafe": "Moved to 5 with line point values: an older tab cannot redraw a line that holds values, so its resize keeps every printed value where this build would leave some out."
 }
