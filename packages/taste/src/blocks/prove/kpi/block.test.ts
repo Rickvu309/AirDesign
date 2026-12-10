@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, formats, styles } from "../../../index.js"
+import { block, formats, style, styles } from "../../../index.js"
 
 const { theme } = styles.find(({ id }) => id === "consulting")!
 const { size } = formats[0]!
@@ -27,5 +27,11 @@ describe("the kpi block", () => {
     expect(() => block("kpi", { focus: "Gross margin" }, { theme, size })).toThrow(
       /kpi: focus picks a figure in the row variant/,
     )
+  })
+
+  it("draws a House row as narrow as main's estimate allowed, since its figures are measured as painted", () => {
+    const house = style("house")!.theme
+    const figures = ["4%", "9%", "2%"].map((value) => ({ value, label: "Share of the business", reference: "+6 pts" }))
+    expect(() => block("kpi", { variant: "row", figures }, { theme: house, size, room: { w: 480 } })).not.toThrow()
   })
 })
