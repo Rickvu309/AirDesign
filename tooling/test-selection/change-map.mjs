@@ -2,15 +2,15 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf } from "../../tests/journeys/journey-shards.mjs"
-import { browserJobs, browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
+import { browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
 import { readersOf, testReads } from "../gate/test-reads.mjs"
-import { readSpecSeconds, weightedShares } from "../timings/spec-seconds.mjs"
+import { readSpecSeconds } from "../timings/spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
-import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
+import { checkJobsFor } from "./check-jobs.mjs"
 import { worktreeFiles } from "../shared/git-files.mjs"
 import { ownerOf, readPackages, shipped } from "./workspace-packages.mjs"
 
-export const ciParts = ["source", "scripts", "design", "browser", "journeys", "pdf", "model-check"]
+export const ciParts = ["source", "scripts", "design", "browser", "journeys", "pdf", "model-check", "self-host"]
 
 const runsEverything = [
   /(^|\/)package\.json$/,
@@ -26,6 +26,7 @@ const runsEverythingScripts = [
   "tooling/check/check-steps.mjs",
   "tooling/test-selection/change-map.mjs",
   "tooling/test-selection/browser-change-map.mjs",
+  "tooling/test-selection/check-jobs.mjs",
   "tooling/timings/spec-seconds.mjs",
   "tooling/test-selection/workspace-packages.mjs",
 ]
@@ -35,6 +36,15 @@ const pdfSpecs = [
   "tests/browser/path-parity.spec.ts",
   "tests/browser/editor-logo.spec.ts",
   "tests/browser/editor-tech-icons.spec.ts",
+]
+
+const selfHostWalks = [
+  /^self-host\.Dockerfile(?:\.dockerignore)?$/,
+  /^compose\.yaml$/,
+  /^apps\/api\/package\.json$/,
+  /^apps\/api\/src\/(?:front|self-host|self-host-lines|sign-in-link|start-api)\.ts$/,
+  /^apps\/api\/src\/platform\/(?:self-host-environment|settings-table|start-settings|provision)\.ts$/,
+  /^tests\/self-host\//,
 ]
 
 const sharedTestSetup = ["vitest.config.mts"]
@@ -170,6 +180,7 @@ export const changeMap = (changed, graph, { full = false } = {}) => {
       return runEverything(`${file} changes how every part runs`, readers)
     if (setup.has(file)) return runEverything(`${file} is shared test setup`, readers)
     turnOn("source", file)
+    if (selfHostWalks.some((pattern) => pattern.test(file))) turnOn("self-host", file)
     for (const reader of readersOf(graph.reads ?? {}, file))
       turnOn(scriptTest.test(reader) ? "scripts" : `unit:${reader}`, file)
     const gone = goneNode(file)
@@ -378,10 +389,12 @@ export const readChangeGraph = (root) => {
   }
 }
 
-const jobPart = (job) =>
-  /^journeys(?:$| [(/])/.test(job)
-    ? "journeys"
-    : /^(?:check \(([\w-]+)(?: \d+\/\d+)?\)|([\w-]+)(?: \(\d+\/\d+\))?)$/.exec(job)?.slice(1).find(Boolean)
+const jobParts = (job) => {
+  if (/^journeys(?:$| [(/])/.test(job)) return ["journeys"]
+  const check = /^check \(([\w-]+)(?: and ([\w-]+))?(?: \d+\/\d+)?\)$/.exec(job)
+  if (check) return check.slice(1).filter(Boolean)
+  return [/^([\w-]+)(?: \(\d+\/\d+\))?$/.exec(job)?.[1]]
+}
 
 let currentGraph
 
@@ -390,52 +403,10 @@ export const jobsReachedBy = (files) => {
   try {
     currentGraph ??= readChangeGraph(path.resolve(import.meta.dirname, "..", ".."))
     const { parts } = changeMap(files, currentGraph)
-    return (job) => parts[jobPart(job)] !== false
+    return (job) => jobParts(job).some((part) => parts[part] !== false)
   } catch {
     return () => true
   }
-}
-
-const wholeSourceJob = (job) =>
-  Object.fromEntries(Object.entries(job).filter(([key]) => key !== "shard" && key !== "unitTests"))
-
-export const unitShardBudget = 720
-
-const unitShardCount = (keys, seconds) => {
-  for (let total = 1; total < keys.length; total += 1) {
-    const { loads, shares } = weightedShares({ keys, seconds, total })
-    if (loads.every((load, index) => load <= unitShardBudget || shares[index].length === 1)) return total
-  }
-  return Math.max(1, keys.length)
-}
-
-const narrowedSourceJobs = (active, unitTests, root) => {
-  const firstSource = active.findIndex((job) => job.part === "source")
-  if (firstSource === -1) return active
-  const source = wholeSourceJob(active[firstSource])
-  const total = unitShardCount(unitTestsIn(unitTests, unitTestFiles(root)), readUnitSeconds(root))
-  const narrowed =
-    total === 1
-      ? [source]
-      : [
-          { ...source, unitTests: "[]" },
-          ...Array.from({ length: total }, (_, index) => ({ part: "source", shard: `${index + 1}/${total}` })),
-        ]
-  return active.flatMap((job, index) => (job.part === "source" ? (index === firstSource ? narrowed : []) : [job]))
-}
-
-export const checkJobsFor = (result, jobs, root = path.resolve(import.meta.dirname, "..", "..")) => {
-  const active = narrowedSourceJobs(
-    jobs.filter((job) => result.parts[job.part] === true),
-    result.unitTests,
-    root,
-  )
-  if (result.browserSpecs === "all" || result.browserSpecs.length === 0) return active
-  const firstBrowser = active.findIndex((job) => job.part === "browser")
-  if (firstBrowser === -1) return active
-  const limit = active.filter((job) => job.part === "browser").length
-  const narrowed = browserJobs(result.browserSpecs, result.browserSeconds, limit)
-  return active.flatMap((job, index) => (job.part === "browser" ? (index === firstBrowser ? narrowed : []) : [job]))
 }
 
 export const githubOutput = (result, jobs, root) => [

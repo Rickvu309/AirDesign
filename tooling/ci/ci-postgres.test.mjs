@@ -39,7 +39,6 @@ same(
 const served = jobs.filter(({ steps }) => steps.some(needsPostgres))
 same("the jobs that run the database tests are found", served.map(({ name }) => name).sort(), [
   "ci.yml check",
-  "ci.yml mutation",
   "journeys.yml journeys",
 ])
 for (const { name, steps } of served) {

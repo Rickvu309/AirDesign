@@ -27,7 +27,7 @@ const pull = (checks, fields = {}) => ({
   ...fields,
 })
 
-const forge = (answers) => {
+const forge = (answers, annotations = []) => {
   const asked = []
   let at = 0
   const gh = (args) => {
@@ -40,6 +40,9 @@ const forge = (answers) => {
     }
     if (said.startsWith("api repos/Owner/AirDesign/pulls?head="))
       return ok(JSON.stringify([{ number: 41, headRefName: "stage-columns", isCrossRepository: false }]))
+    if (said.startsWith(`api repos/Owner/AirDesign/commits/${head}/check-runs`))
+      return ok(JSON.stringify(annotations.length === 0 ? [] : [{ id: 5, url: "https://github.com/run/1/job/5" }]))
+    if (said.startsWith("api repos/Owner/AirDesign/check-runs/5/annotations")) return ok(JSON.stringify(annotations))
     if (said.includes("/actions/jobs/7/logs")) return ok(fixture("unit-job-verdict-ceiling.log"))
     if (said.includes("/actions/jobs/9/logs")) return ok("2026-12-09T03:00:00Z ##[group]Run node x.mjs\n")
     return { status: 1, stdout: "", stderr: `no recorded answer for gh ${said}` }
@@ -54,10 +57,10 @@ const git = (args) => {
   return { status: 1, stdout: "", stderr: `no recorded answer for git ${said}` }
 }
 
-const ready = async (argv, answers) => {
+const ready = async (argv, answers, annotations) => {
   const lines = []
   let clock = Date.parse("2026-12-09T03:10:00Z")
-  const github = forge(answers)
+  const github = forge(answers, annotations)
   const code = await where({
     args: parseArgs(["--ready", ...argv]),
     git,
@@ -192,4 +195,21 @@ same(
   "--expect-red goes with --ready",
   parseArgs(["--expect-red", "mutation=x"]).fault,
   "--expect-red goes with --ready",
+)
+
+const folded = [pull([check("bar"), check("ci"), check("check (source)")])]
+const softRed = await ready(["41"], folded, ["mutation"])
+same("a green check whose folded part reported a failure is NOT READY, named by that part", softRed.lines, [
+  `NOT READY 41 ${head}`,
+  "  mutation: failure, https://github.com/run/1/job/5",
+])
+same(
+  "a folded part's failure takes --expect-red by its own name",
+  (await ready(["41", "--expect-red", "mutation=survivors listed"], folded, ["mutation"])).lines,
+  [`READY-EXCEPT 41 ${head} mutation`, "  expected red mutation: survivors listed"],
+)
+same(
+  "a failure annotation from any other title leaves a green check green",
+  (await ready(["41"], folded, ["Process completed with exit code 1."])).lines,
+  [`READY 41 ${head}`],
 )

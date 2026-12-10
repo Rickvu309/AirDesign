@@ -24,17 +24,34 @@ same(
   ci.jobs.journeys.with["journey-names"],
   "${{ needs.changes.outputs.journey-names }}",
 )
-same("the workflow takes the selected journey names", Object.keys(journeysFile.on.workflow_call.inputs), [
-  "journey-names",
-])
-same("each journey shard keeps running if another fails", job.strategy["fail-fast"], false)
-same("the journey runner gets the selected names", run.env.JOURNEYS_CHANGED, "${{ inputs.journey-names }}")
-same("the journey runner gets its own shard", run.env.JOURNEYS_SHARD.includes("matrix.shard"), true)
 same(
-  "each shard has its own failure artifact",
-  job.steps.find((step) => step.if === "failure()").with.name.includes("matrix.shard"),
+  "the workflow takes the selected journey names and which of its parts run",
+  Object.keys(journeysFile.on.workflow_call.inputs),
+  ["journey-names", "journeys", "self-host"],
+)
+same("the journeys run in one job of one name", [job.strategy, job.name], [undefined, "journeys"])
+same("the journey runner gets the selected names", run.env.JOURNEYS_CHANGED, "${{ inputs.journey-names }}")
+same("the journey runner takes no shard", "JOURNEYS_SHARD" in run.env, false)
+same("the journeys run only when changes reach them", run.if, "inputs.journeys != 'false'")
+same(
+  "a failed journey keeps its test results",
+  job.steps.find((step) => step.if === "failure()").with.name,
+  "test-results-journeys",
+)
+const walk = job.steps.find((step) => step.uses === "./.github/actions/self-host-walk")
+same(
+  "the self-host walk runs after the journeys, only when the change reaches the image, and blocks nothing in ci",
+  [walk?.if, walk?.["continue-on-error"], job.steps.indexOf(walk) > job.steps.indexOf(run)],
+  ["!cancelled() && inputs.self-host == 'true'", true, true],
+)
+const told = job.steps.find((step) => (step.if ?? "").includes("steps.walk.outcome == 'failure'"))
+same("a failed walk is reported by its own name", told?.run.includes("::error title=self-host walk::"), true)
+const selfHost = read(".github/workflows/self-host.yml")
+same("main still walks the self-host image on every push", Object.keys(selfHost.on), ["push"])
+same(
+  "main walks it with the same steps",
+  selfHost.jobs.walk.steps.some((step) => step.uses === "./.github/actions/self-host-walk"),
   true,
 )
-same("a change that names journeys runs one shard", job.strategy.matrix.shard.includes("'[1]'"), true)
 if (failures > 0) process.exit(1)
 console.log("journeys-workflow: all assertions passed")

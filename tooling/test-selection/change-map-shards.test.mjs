@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { checkJobsFor } from "./change-map.mjs"
+import { checkJobsFor } from "./check-jobs.mjs"
 import { same } from "../shared/same.mjs"
 
 const timedRepo = (seconds) => {

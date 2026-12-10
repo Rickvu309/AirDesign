@@ -7,6 +7,12 @@ on:
       journey-names:
         type: string
         default: ""
+      journeys:
+        type: string
+        default: "true"
+      self-host:
+        type: string
+        default: "false"
 
 permissions:
   contents: read
@@ -16,13 +22,9 @@ concurrency:
 
 jobs:
   journeys:
-    name: journeys (${{ matrix.shard }}/${{ strategy.job-total }})
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJSON(inputs.journey-names != '' && '[1]' || '[1,2]') }}
+    name: journeys
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
@@ -32,18 +34,27 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/playwright
-      - uses: ./.github/actions/postgres
-      - if: inputs.journey-names == '' || contains(inputs.journey-names, 'path-paint')
+      - if: inputs.journeys != 'false'
+        uses: ./.github/actions/postgres
+      - if: inputs.journeys != 'false' && (inputs.journey-names == '' || contains(inputs.journey-names, 'path-paint'))
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
-      - run: pnpm test:journeys
+      - if: inputs.journeys != 'false'
+        run: pnpm test:journeys
         env:
           JOURNEYS_CHANGED: ${{ inputs.journey-names }}
-          JOURNEYS_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
           JOURNEYS_REPORT: ${{ runner.temp }}/journeys.json
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: test-results-journeys-${{ matrix.shard }}
+          name: test-results-journeys
           path: test-results/
           retention-days: 7
           if-no-files-found: ignore
+      - if: "!cancelled() && inputs.self-host == 'true'"
+        id: walk
+        uses: ./.github/actions/self-host-walk
+        continue-on-error: true
+      - if: "!cancelled() && steps.walk.outcome == 'failure'"
+        run: |
+          echo "::error title=self-host walk::the self-host walk failed. It blocks nothing in ci; its step above and the self-host-walk artifact say why."
+          echo "self-host walk: failed" >> "$GITHUB_STEP_SUMMARY"

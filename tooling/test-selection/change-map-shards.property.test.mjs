@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
-import { checkJobsFor, unitShardBudget as budget } from "./change-map.mjs"
+import { checkJobsFor, unitShardBudget as budget } from "./check-jobs.mjs"
 import { propertyParameters } from "../shared/property-seed.mjs"
 import { weightedShares } from "../timings/spec-seconds.mjs"
 

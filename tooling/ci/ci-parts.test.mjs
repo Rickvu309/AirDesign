@@ -27,21 +27,18 @@ const onlyOn = (step, part) => (step.if ?? "").includes(`matrix.part == '${part}
 const checkJobsFile = workflow.jobs.changes.steps.find((step) => step.id === "map").with["check-jobs-file"]
 const entries = JSON.parse(fs.readFileSync(path.join(root, checkJobsFile), "utf8"))
 same(
-  "the check job runs the source part, the browser tests in shards, the scripts and pdf parts, beside the design shards; the change map counts the source shards",
-  entries.filter((entry) => entry.part !== "design").map((entry) => [entry.part, entry.shard ?? ""].join(" ").trim()),
-  [
-    "source",
-    "scripts",
-    "browser 1/8",
-    "browser 2/8",
-    "browser 3/8",
-    "browser 4/8",
-    "browser 5/8",
-    "browser 6/8",
-    "browser 7/8",
-    "browser 8/8",
-    "pdf",
-  ],
+  "the check job runs the source part, the scripts part with the pdf part, and the browser tests in four shards, beside the design job; the change map counts the source shards",
+  entries
+    .filter((entry) => entry.part !== "design")
+    .map((entry) =>
+      [entry.part, entry.also ? `and ${entry.also}` : "", entry.shard ?? ""].join(" ").replace(/ +/g, " ").trim(),
+    ),
+  ["source", "scripts and pdf", "browser 1/4", "browser 2/4", "browser 3/4", "browser 4/4"],
+)
+same(
+  "a job that holds two parts is named by both",
+  check.name,
+  "check (${{ matrix.part }}${{ matrix.also && format(' and {0}', matrix.also) || '' }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})",
 )
 same(
   "pnpm check gets the shard of its browser part",
@@ -112,8 +109,8 @@ same(
   "${{ fromJSON(needs.changes.outputs.check) }}",
 )
 
-const partCheck = steps.filter((step) => (step.run ?? "").startsWith("pnpm check --part="))
-same("one step runs pnpm check for a part", partCheck.length, 1)
+const partCheck = steps.filter((step) => (step.run ?? "").startsWith("pnpm check --part=${{"))
+same("one step runs pnpm check for the job's part", partCheck.length, 1)
 same(
   "the pdf part does not run pnpm check, and other parts run only when needed",
   partCheck[0].if,
@@ -162,9 +159,14 @@ same(
 
 const journeys = workflow.jobs.journeys
 same(
-  "journeys run on pull requests, unless changes said nothing they walk changed",
+  "journeys run on pull requests, unless changes said nothing they walk changed and the self-host image did not change",
   journeys.if,
-  "${{ !cancelled() && github.event_name != 'push' && needs.changes.outputs.journeys != 'false' }}",
+  "${{ !cancelled() && github.event_name != 'push' && (needs.changes.outputs.journeys != 'false' || needs.changes.outputs.self-host == 'true') }}",
+)
+same(
+  "ci tells the journeys job which of its parts run",
+  [journeys.with.journeys, journeys.with["self-host"]],
+  ["${{ needs.changes.outputs.journeys }}", "${{ needs.changes.outputs.self-host }}"],
 )
 same("ci calls the reusable journeys workflow", journeys.uses, "./.github/workflows/journeys.yml")
 const journeysFile = parse(fs.readFileSync(path.join(root, ".github/workflows/journeys.yml"), "utf8"))
@@ -209,13 +211,45 @@ same(
 )
 for (const event of ["pull_request", "push"]) {
   for (const part of ["source", "scripts", "design", "browser", "pdf"]) {
-    const needed = part !== "design" || event === "pull_request"
-    same(`${event} ${part} needed=${needed}`, execute(work.run, { GITHUB_EVENT_NAME: event, PART: part }), {
-      status: 0,
-      output: `needed=${needed}`,
-    })
+    for (const shard of ["", "1/4"]) {
+      const needed = part !== "design" || event === "pull_request"
+      const mutation = part === "source" && shard === "" && event === "pull_request"
+      same(
+        `${event} ${part} ${shard} needed=${needed} mutation=${mutation}`,
+        execute(work.run, { GITHUB_EVENT_NAME: event, PART: part, SHARD: shard }),
+        { status: 0, output: `needed=${needed}\nmutation=${mutation}` },
+      )
+    }
   }
 }
+const named = (name) => steps.find((step) => step.name === name)
+same(
+  "mutation runs in the source job without a shard, after its checks, and blocks nothing in ci",
+  ["Report planted faults on changed code", "Report new tests that pass without their change"].map((name) => [
+    named(name)?.if,
+    named(name)?.["continue-on-error"],
+    steps.indexOf(named(name)) > steps.indexOf(partCheck[0]),
+  ]),
+  [
+    ["!cancelled() && steps.work.outputs.mutation == 'true'", true, true],
+    ["!cancelled() && steps.work.outputs.mutation == 'true'", true, true],
+  ],
+)
+same(
+  "the pdf steps run even when the scripts part beside them failed",
+  steps.filter((step) => onlyOn(step, "pdf")).every((step) => step.if.startsWith("!cancelled() && ")),
+  true,
+)
+const report = named("Report each part")
+same(
+  "each job names every part it ran and how it ended, after them all, whatever failed",
+  [
+    report?.if,
+    report?.run,
+    steps.indexOf(report) > steps.indexOf(named("Report new tests that pass without their change")),
+  ],
+  ["!cancelled() && steps.work.outputs.needed == 'true'", "node tooling/ci/part-report.mjs", true],
+)
 same(
   "every pdf step respects the shared decision",
   steps.filter((step) => onlyOn(step, "pdf")).every((step) => step.if.includes("steps.work.outputs.needed == 'true'")),

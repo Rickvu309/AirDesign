@@ -106,7 +106,7 @@ const read = (file) => fs.readFileSync(new URL(`../../${file}`, import.meta.url)
 const workflow = parse(read(".github/workflows/ci.yml"))
 const checkJobsFile = workflow.jobs.changes.steps.find((step) => step.id === "map").with["check-jobs-file"]
 const checkJobs = JSON.parse(read(checkJobsFile))
-const matrixParts = [...new Set(checkJobs.map(({ part }) => part))]
+const matrixParts = [...new Set(checkJobs.flatMap(({ part, also }) => (also ? [part, also] : [part])))]
 const calledParts = fs
   .readdirSync(new URL("../../.github/workflows/", import.meta.url))
   .flatMap((file) => [...read(`.github/workflows/${file}`).matchAll(/pnpm check --part=([\w-]+)$/gm)])
@@ -118,7 +118,7 @@ const ciParts = [...JSON.stringify(workflow).matchAll(/matrix\.part\s*[!=]=\s*'(
   ([, comparison, flag]) => comparison ?? flag,
 )
 assert.deepEqual(
-  ciParts.filter((part) => !matrixParts.includes(part)),
+  ciParts.filter((part) => !ranParts.includes(part)),
   [],
   "ci.yml conditions and commands name declared parts",
 )

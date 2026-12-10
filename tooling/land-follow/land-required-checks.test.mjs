@@ -257,22 +257,26 @@ const newRun = await fresh([...oldRun, check("changes", "running", { run: 601, i
 same("a ci run newer than the failed one is the fresh run", newRun.outcome, undefined)
 
 const workflow = parse(fs.readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8"))
-same("the ci job does not wait for mutation", workflow.jobs.ci.needs.includes("mutation"), false)
+const mutationSteps = workflow.jobs.check.steps.filter((step) => step.id?.startsWith("mutation-"))
 same(
-  "and no job that gates ci waits for it either",
-  [workflow.jobs.check, workflow.jobs.journeys].some((job) => [job.needs].flat().includes("mutation")),
-  false,
-)
-same("mutation never fails the run", workflow.jobs.mutation["continue-on-error"], true)
-same(
-  "a pull request's run is cancelled only by a newer run of the same pull request, so a merge leaves mutation to finish and report",
-  [workflow.concurrency.group, workflow.concurrency["cancel-in-progress"]],
-  ["ci-${{ github.event.pull_request.number || github.sha }}", "${{ github.event_name == 'pull_request' }}"],
+  "mutation is two steps of the source job that never fail it, so ci and land never wait on its verdict",
+  mutationSteps.map((step) => [step.id, step["continue-on-error"], step.if]),
+  [
+    ["mutation-faults", true, "!cancelled() && steps.work.outputs.mutation == 'true'"],
+    ["mutation-guards", true, "!cancelled() && steps.work.outputs.mutation == 'true'"],
+  ],
 )
 same(
   "mutation runs only on pull requests, so the push run on main never waits for it",
-  workflow.jobs.mutation.if,
-  "${{ github.event_name == 'pull_request' }}",
+  workflow.jobs.check.steps
+    .find((step) => step.id === "work")
+    .run.includes('[ "$GITHUB_EVENT_NAME" = pull_request ]; then mutation=true'),
+  true,
+)
+same(
+  "a pull request's run is cancelled only by a newer run of the same pull request",
+  [workflow.concurrency.group, workflow.concurrency["cancel-in-progress"]],
+  ["ci-${{ github.event.pull_request.number || github.sha }}", "${{ github.event_name == 'pull_request' }}"],
 )
 const revertBot = parse(
   fs.readFileSync(new URL("../../.github/workflows/red-main-revert.yml", import.meta.url), "utf8"),

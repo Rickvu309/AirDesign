@@ -1,23 +1,6 @@
 name: self-host
 
 on:
-  pull_request:
-    paths:
-      - self-host.Dockerfile
-      - self-host.Dockerfile.dockerignore
-      - compose.yaml
-      - apps/api/package.json
-      - apps/api/src/front.ts
-      - apps/api/src/self-host.ts
-      - apps/api/src/self-host-lines.ts
-      - apps/api/src/sign-in-link.ts
-      - apps/api/src/start-api.ts
-      - apps/api/src/platform/self-host-environment.ts
-      - apps/api/src/platform/settings-table.ts
-      - apps/api/src/platform/start-settings.ts
-      - apps/api/src/platform/provision.ts
-      - tests/self-host/**
-      - .github/workflows/self-host.yml
   push:
     branches:
       - main
@@ -26,8 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: self-host-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: self-host-${{ github.sha }}
 
 jobs:
   walk:
@@ -43,16 +25,4 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/playwright
-      - run: docker version --format 'docker {{.Server.Version}}' && docker compose version
-      - run: bash tests/self-host/walk.sh
-        env:
-          WALK_REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
-          WALK_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
-          WALK_EVIDENCE: ${{ runner.temp }}/self-host
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: self-host-walk
-          path: ${{ runner.temp }}/self-host
-          retention-days: 7
-          if-no-files-found: ignore
+      - uses: ./.github/actions/self-host-walk

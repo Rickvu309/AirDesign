@@ -19,6 +19,9 @@ outputs:
     value: ${{ steps.map.outputs.pdf }}
   model-check:
     value: ${{ steps.map.outputs.model-check }}
+  self-host:
+    description: Whether the change reaches the self-host image, so the journeys job walks it.
+    value: ${{ steps.map.outputs.self-host }}
   model-specs:
     description: The specs whose model or covered code changed, as a JSON list, or all.
     value: ${{ steps.map.outputs.model-specs }}
