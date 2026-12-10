@@ -15,7 +15,7 @@ function drawn(props: object) {
     doom.propOf(
       texts.find((each) => each.name === name)!,
       "text",
-    )!.spans[0]!.color
+    )!.spans[0]?.color
   return { tree, number: ink("Number"), words: ink("Words") }
 }
 
@@ -29,11 +29,11 @@ function refused(props: object) {
 }
 
 describe("the headline-number block", () => {
-  it("sets the title's figure and its words in the ground's ink on an accent tile", () => {
+  it("sets the title's figure in the accent and its words in the page's ink, on the page's own ground", () => {
     const { tree, number, words } = drawn({ value: "$654B", words: "global buyout value in 2022" })
-    expect(tree).toMatchObject({ props: { fills: [{ kind: "solid", color: { var: "accent1" } }] } })
-    expect(number).toEqual({ var: "background" })
-    expect(words).toEqual({ var: "background" })
+    expect((tree.props as { fills?: unknown }).fills ?? []).toEqual([])
+    expect(number).toEqual({ var: "accent1" })
+    expect(words).toBeUndefined()
   })
 
   it("refuses a value with no figure and words past one line, naming the prop", () => {

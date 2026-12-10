@@ -2,7 +2,7 @@
   "name": "Headline number",
   "kind": "block",
   "layout": "sequence",
-  "job": "The one figure a slide's title claims, set large on an accent panel beside the exhibit that proves it.",
+  "job": "The one figure a slide's title claims, set large in the deck's accent beside the exhibit that proves it.",
   "references": [
     {
       "title": "Strategy exhibit A, a line chart of three demand scenarios (kept outside the public repo)",
@@ -36,7 +36,7 @@
     },
     {
       "id": "headline-number-contrast",
-      "rule": "Are the number and its words readable against the panel's ground, with strong contrast?",
+      "rule": "Are the number and its words readable against the page's ground, with strong contrast?",
       "source": { "id": "WCAG-TEXT", "section": "Success Criterion 1.4.3 Contrast (Minimum)" },
       "basis": "standard"
     },
@@ -48,7 +48,7 @@
     },
     {
       "id": "headline-number-plain",
-      "rule": "Is the panel one flat ground with square corners, with no strip, border, icon or second colour?",
+      "rule": "Does the figure sit on the page's own ground, with no fill, strip, border or icon, the accent on the number alone?",
       "source": { "id": "IBM-BA", "section": "Design guidelines checklist / Visual design" },
       "basis": "convention"
     }
