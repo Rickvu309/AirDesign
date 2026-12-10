@@ -54,7 +54,7 @@ import { logoFinder } from "./doom/brand-logo.js"
 import { sendJson, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { answeredAtMcpDoor } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
-import { jsonTyped, ownPage } from "./own-page.js"
+import { jsonTyped, keepSessionFor, ownPage, type RouteCaller } from "./own-page.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
@@ -94,8 +94,6 @@ type Visit = Context & {
 }
 
 type Serve = (visit: Visit) => Promise<void>
-
-export type RouteCaller = "own-page" | "oauth-client" | "anyone"
 
 export type Route = {
   readonly method: "GET" | "POST" | "any"
@@ -388,15 +386,15 @@ export const routes: readonly Route[] = [
   { method: "GET", caller: "anyone", path: mcpRoutes.resourceMetadataByPath.path, serve: resourceMetadataRoute },
   { method: "GET", caller: "anyone", path: mcpRoutes.authorizationMetadata.path, serve: authorizationMetadataRoute },
   ...healthRoutes,
-  { method: "POST", caller: "anyone", path: "/smoke/session", serve: smokeRoute },
-  { method: "any", caller: "oauth-client", path: mcpRoutes.mcp.path, serve: mcpRoute },
+  { method: "POST", caller: "link-or-token", path: "/smoke/session", serve: smokeRoute },
+  { method: "any", caller: "agent", path: mcpRoutes.mcp.path, serve: mcpRoute },
   { method: "any", caller: "anyone", path: mcpRoutes.serverCard.path, serve: serverCardRoute },
   imageUploadRoute(sendJson),
   ...airaRouteList(http),
   airaUsageRoute(http),
   feedbackHttp(http),
   ...creditsRouteList(http),
-  { method: "POST", caller: "anyone", path: oauthRoutes.register.path, serve: registerRoute },
+  { method: "POST", caller: "oauth-client", path: oauthRoutes.register.path, serve: registerRoute },
   ...oauthConsentRoutes(http),
   { method: "POST", caller: "oauth-client", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
   { method: "POST", caller: "oauth-client", path: oauthRoutes.revoke.path, serve: revokeRoute, cap: limits.form },
@@ -441,6 +439,7 @@ async function handle(context: Context): Promise<void> {
       return
     }
     filterForwardedHeaders(req.headers, context.options.forwardSecret)
+    keepSessionFor(route.caller, req.headers)
     name = `${route.method} ${route.path}`
     await route.serve({ ...context, name, query: url.searchParams, body })
   } catch (error) {

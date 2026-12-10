@@ -73,6 +73,7 @@ describe("the route table is the only way in", () => {
       return
     }
     filterForwardedHeaders(req.headers, context.options.forwardSecret)
+    keepSessionFor(route.caller, req.headers)
     name = \`\${route.method} \${route.path}\`
     await route.serve({ ...context, name, query: url.searchParams, body })
   } catch (error) {

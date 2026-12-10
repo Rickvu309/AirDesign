@@ -65,7 +65,7 @@ async function serveFiles({ options, req, res, query, body }: FilesVisit): Promi
 
 export const filesRoute = {
   method: "any",
-  caller: "anyone",
+  caller: "link-or-token",
   path: filesPath,
   serve: serveFiles,
   cap: limits.media,

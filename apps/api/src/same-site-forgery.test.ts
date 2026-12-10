@@ -1,7 +1,8 @@
-import { deckRoutes, doomRoutes, mcpRoutes, shareRoutes } from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, mcpRoutes, sessionCookieName, shareRoutes, signInCookieName } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { startIds } from "./doom/doom-start.js"
+import { keepSessionFor } from "./own-page.js"
 import { routes } from "./server.js"
 import { words, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
@@ -128,8 +129,42 @@ it("refuses a same-site page on every route that declares its caller to be our o
   expect(answers).toEqual(Object.fromEntries(Object.keys(answers).map((path) => [path, refused])))
 })
 
-it("refuses an origin it does not serve on the agent route, which declares OAuth clients its callers", async () => {
-  const agents = routes.filter((route) => route.caller === "oauth-client" && route.method === "any")
+it("refuses an origin it does not serve on the agent route, which declares agents its callers", async () => {
+  const agents = routes.filter((route) => route.caller === "agent")
   expect(agents.map((route) => route.path)).toEqual([mcpRoutes.mcp.path])
   for (const route of agents) expect((await forged(route.path, {})).status).toBe(403)
+})
+
+it("hides the session cookie from every route that declares neither our own page nor an agent", () => {
+  const headers = { cookie: `${sessionCookieName}=held; ${signInCookieName}=kept` }
+  for (const caller of ["oauth-client", "link-or-token", "anyone"] as const) {
+    const seen = { ...headers }
+    keepSessionFor(caller, seen)
+    expect(seen.cookie.trim()).toBe(`${signInCookieName}=kept`)
+  }
+  const alone = { cookie: `${sessionCookieName}=held` }
+  keepSessionFor("anyone", alone)
+  expect(alone).toEqual({ cookie: "" })
+  for (const caller of ["own-page", "agent"] as const) {
+    const seen = { ...headers }
+    keepSessionFor(caller, seen)
+    expect(seen).toEqual(headers)
+  }
+})
+
+it("never asks for a session on a route that declares a caller without one, so such a route cannot hold a cookie session", async () => {
+  const sessionless = routes.filter((route) => route.caller !== "own-page" && route.caller !== "agent")
+  expect(sessionless.length).toBeGreaterThan(15)
+  const asked: Record<string, unknown> = {}
+  for (const route of sessionless) {
+    const method = route.method === "GET" ? "GET" : "POST"
+    const answer = await fetch(`${stack.base}${route.path}`, {
+      method,
+      redirect: "manual",
+      headers: { cookie: owner.cookie, "content-type": "application/json" },
+      ...(method === "GET" ? {} : { body: "{}" }),
+    })
+    asked[route.path] = answer.status === 401 ? await answer.json().catch(() => undefined) : "no session asked"
+  }
+  expect(asked).toEqual(Object.fromEntries(sessionless.map((route) => [route.path, "no session asked"])))
 })

@@ -1,4 +1,5 @@
-import type { IncomingMessage, ServerResponse } from "node:http"
+import type { IncomingHttpHeaders, IncomingMessage, ServerResponse } from "node:http"
+import { sessionCookieName } from "@airdesign/catalog"
 
 import { sendJson } from "./http-response.js"
 
@@ -9,6 +10,9 @@ type Asked = {
   readonly body: () => Promise<unknown>
 }
 
+export type RouteCaller = "own-page" | "agent" | "oauth-client" | "link-or-token" | "anyone"
+
+const sessionCallers: readonly RouteCaller[] = ["own-page", "agent"]
 const readOnly = ["GET", "HEAD"]
 const ownFetches = ["same-origin", "none"]
 
@@ -33,4 +37,12 @@ export async function jsonTyped({ req, res, body }: Asked): Promise<boolean> {
   await body()
   sendJson(res, 400, { ok: false, refusal: "field" })
   return false
+}
+
+export function keepSessionFor(caller: RouteCaller, headers: IncomingHttpHeaders): void {
+  if (sessionCallers.includes(caller) || headers.cookie === undefined) return
+  headers.cookie = headers.cookie
+    .split(";")
+    .filter((part) => part.trim().split("=")[0] !== sessionCookieName)
+    .join(";")
 }

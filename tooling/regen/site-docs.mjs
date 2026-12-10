@@ -39,6 +39,22 @@ export const signInOf = (status, path) => {
   )
 }
 
+const callers = {
+  "own-page": { words: "our page", signIn: ["yes", "no"] },
+  agent: { words: "agent", signIn: ["yes"] },
+  "oauth-client": { words: "OAuth client", signIn: ["no"] },
+  "link-or-token": { words: "link or token", signIn: ["link or token"] },
+  anyone: { words: "anyone", signIn: ["no"] },
+}
+
+export const callerOf = (route, signIn) => {
+  const declared = callers[route.caller]
+  if (declared?.signIn.includes(signIn)) return declared.words
+  throw new Error(
+    `${route.path} declares caller ${String(route.caller)} but answers a call with no sign-in as sign-in ${signIn}: declare the caller it serves in apps/api/src/server.ts, as apps/api/src/route-caller.rule.md says`,
+  )
+}
+
 export async function signInFor(route) {
   const sent = { status: undefined }
   const headers = {}
@@ -102,7 +118,10 @@ export async function factsOf({ routes, tools, appTools, inputSchemaOf, guides, 
     appTools,
     guides: guides.filter((guide) => guide.listed).map(({ name, description }) => ({ name, description })),
     routes: await Promise.all(
-      routes.map(async (route) => ({ method: route.method, path: route.path, signIn: await signInFor(route) })),
+      routes.map(async (route) => {
+        const signIn = await signInFor(route)
+        return { method: route.method, path: route.path, caller: callerOf(route, signIn), signIn }
+      }),
     ),
     settings: settings.map(({ name, group, what, shape, example, fallback, ownServer }) => ({
       name,
@@ -207,11 +226,13 @@ export function routesPage({ routes }) {
     "",
     `The AirDesign server answers these ${String(routes.length)} routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.`,
     "",
+    "Caller: who the route says may call it. Our page is the editor or the site in a browser, agent is an agent over MCP or Aira, and OAuth client is an agent's sign-in software.",
+    "",
     "Sign-in yes: the route answers 401 without the editor's session cookie or an agent's MCP sign-in. Link or token: it answers 403 or 404 without the share link, file address, upload link or operator token it was handed.",
     "",
     ...table(
-      ["Method", "Sign-in", "Path"],
-      routes.map(({ method, path: route, signIn }) => [method, signIn, `\`${route}\``]),
+      ["Method", "Caller", "Sign-in", "Path"],
+      routes.map(({ method, path: route, caller, signIn }) => [method, caller, signIn, `\`${route}\``]),
     ),
     ...source(["apps/api/src/server.ts"]),
   ])
