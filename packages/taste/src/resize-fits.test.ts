@@ -98,3 +98,36 @@ describe("a person's resize stops where the block's content still fits", () => {
     expect(painted(landing.after, slide).h).toBeLessThanOrEqual(body)
   })
 })
+
+it("undoes a resize the content stopped, after twenty other edits, back to the block exactly", () => {
+  const { fold, slide, root } = placed("bump-chart")
+  const subtree = (at: doom.Doom) =>
+    [root, ...doom.descendantsOf(at, root).map(({ id }) => id)].map((id) => {
+      const { rev: _rev, ...kept } = at.nodes.get(id) as doom.Node & { readonly rev: unknown }
+      return kept
+    })
+  const was = subtree(fold)
+  const box = boxOf(fold, root)
+  const resize = dragged(fold, [{ node: root, prop: "box", value: { ...box, w: box.w - 400, h: box.h - 300 } }])
+  if (doom.isRefusal(resize)) throw new Error(JSON.stringify(resize))
+  const other = doom.childrenOf(resize.after, slide).length
+  let now = resize.after
+  for (let at = 0; at < 20; at += 1) {
+    const moved = dragged(now, [{ node: slide, prop: "name", value: `Slide ${String(at + other)}` }])
+    if (doom.isRefusal(moved)) throw new Error(JSON.stringify(moved))
+    now = moved.after
+  }
+  const back = doom.undo(
+    now,
+    { before: fold, step: { ...resize.edit, rev: resize.after.rev } },
+    {
+      author: person,
+      once: "undo-late",
+      measure: fitMeasure,
+      owned: new Set([resize.after.rev]),
+      variables: variablesOf,
+    },
+  )
+  if (doom.isRefusal(back)) throw new Error(JSON.stringify(back))
+  expect(subtree(back.after)).toEqual(was)
+})
