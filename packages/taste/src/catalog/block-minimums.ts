@@ -1,6 +1,6 @@
 import type { Theme, Variables } from "@airdesign/doom"
 import type { Kit } from "../parts/index.js"
-import { styles } from "../variables/index.js"
+import { newDeckTheme } from "../variables/index.js"
 import { formats, variablesOf } from "../variables/index.js"
 import type { definitions } from "./block-list.js"
 import type { Minimum } from "../families/kit/index.js"
@@ -15,8 +15,6 @@ export function resolvedMinimum({ w, h }: Minimum, variables: Variables) {
   return { w: pixels(w), ...(h === undefined ? {} : { h: pixels(h) }) }
 }
 
-const themes = styles.flatMap(({ theme, variants }) => [theme, ...variants.map((look) => look.theme)])
-
 type Description = Pick<(typeof definitions)[number], "name" | "forms" | "minimumOf" | "variantProps">
 
 export function guideVariantMinimums(
@@ -26,20 +24,11 @@ export function guideVariantMinimums(
   return definition.variantProps.flatMap(({ variant, props }) => {
     const form = definition.forms.at(-1)!
     const floors = formats.map(({ size }) => {
-      const widths = themes.map((theme) => {
-        const variables = variablesOf(theme, size)
-        const kit = kitIn(theme, variables)
-        const plain = resolvedMinimum(definition.minimumOf(form, kit), variables)
-        const chosen = resolvedMinimum(definition.minimumOf(form, kit, props), variables)
-        return { plain, chosen }
-      })
-      const w = Math.max(...widths.map(({ chosen }) => chosen.w))
-      const h = Math.max(...widths.map(({ chosen }) => chosen.h ?? 0))
-      return {
-        w,
-        h,
-        differs: widths.some(({ plain, chosen }) => plain.w !== chosen.w || plain.h !== chosen.h),
-      }
+      const variables = variablesOf(newDeckTheme, size)
+      const kit = kitIn(newDeckTheme, variables)
+      const plain = resolvedMinimum(definition.minimumOf(form, kit), variables)
+      const chosen = resolvedMinimum(definition.minimumOf(form, kit, props), variables)
+      return { w: chosen.w, h: chosen.h ?? 0, differs: plain.w !== chosen.w || plain.h !== chosen.h }
     })
     if (!floors.some(({ differs }) => differs)) return []
     const measure = ({ w, h }: { w: number; h: number }) =>

@@ -1,81 +1,81 @@
 {
   "block": "radar",
   "variant": "legend",
-  "definition": "sha256:1243bdba55e8c77c161d9a8ab0f4f5d772d316b562db02897f751d9f349ae1aa",
+  "definition": "sha256:e72cd9d4cf72d8593b8e6252fb1352330bab8d2ce72f8f76bc386a692184589d",
   "checklist": "sha256:aaec86232706851aa8325b3c500aea00581bedc81befce548861fe139d6d79ee",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:dade7f77ba5ace8d49c6a2b73cb5d44fbabafc82ee3c1f8ac577b91ed0357ad5"
+    "house": "sha256:04831c4b52bf2d6b9b6565b0236c984b5a1f61f5f2f1bbadaa8c244446ae6467"
   },
   "answers": {
     "house": {
       "radar-common-scale": {
         "answer": "yes",
-        "evidence": "The six axes share one ring set with 50 and 100 printed on the upper-right spoke, and the subheading states a common 0 to 100 scale."
+        "evidence": "Nested hexagon rings are labelled once (50 inner, 100 outer) and serve every criterion; the subheading confirms one 0 to 100 scale, so farther out is higher on all six axes."
       },
       "radar-order": {
         "answer": "yes",
-        "evidence": "Axes run around the hexagon in pathway sequence (Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge), and both clinics' polygons use that same ring order."
+        "evidence": "Reading clockwise from the right-hand Appointment access axis, criteria follow a patient's journey (Intake, Assessment, Follow-up, Referral closure, Discharge), identical for both clinics' outlines."
       },
       "radar-few-spokes": {
         "answer": "yes",
-        "evidence": "There are only six criteria, and labels like 'Appointment access' at far right and 'Follow-up' at far left have ample room."
+        "evidence": "Only 6 axes form the hexagon; even the wide 'Appointment access' label at 3 o'clock has open space around it."
       },
       "radar-overlay-readable": {
         "answer": "yes",
-        "evidence": "Both polygons are unfilled strokes (blue solid, navy dashed), so the North and South lines remain traceable where they overlap at the Assessment vertex marked by a ring."
+        "evidence": "Both profiles are thin strokes over the white grid, the dashed South outline and solid North outline both remain traceable where they cross near Discharge and Intake, and a hollow ring around the blue dot at Assessment shows the coincident points."
       },
       "radar-line-key": {
         "answer": "yes",
-        "evidence": "Despite the style name, no separate key is drawn; profiles are named in place, blue 'North' outside the solid line and navy 'South' inside the dashed one, and dash pattern distinguishes them where they meet."
+        "evidence": "Direct labels name the profiles: bold blue 'North' sits just outside the Follow-up to Referral closure edge, and bold black 'South' sits inside by the dashed line; the profiles differ by blue solid vs black dashed strokes."
       },
       "radar-no-area": {
         "answer": "yes",
-        "evidence": "The headline claims a lead on the Follow-up and Referral closure criteria rather than describing a larger or rounder polygon."
+        "evidence": "The headline points to follow-up and referral closure as where North leads, a criterion-level score claim rather than a statement about which shape is bigger."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each criterion label sits at its spoke's outer end, e.g. 'Intake' below the lower-right axis, and the series names hug their lines."
+        "evidence": "'Intake' and 'Assessment' sit directly below their lower spoke tips, 'Follow-up' at the left spoke end, and profile names are placed beside the outline they name."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Headline wording 'follow-up and referral closure' reuses the axis names exactly."
+        "evidence": "Axis wording is plain care-pathway language, and the two criteria named in the title appear with identical spelling on their spokes."
       },
       "label-horizontal": {
         "answer": "yes",
-        "evidence": "Axis names such as 'Appointment access' and 'Assessment', the series names 'North' and 'South', and the ring values 50 and 100 are all set level, reading left to right."
+        "evidence": "Text everywhere reads left to right on a level baseline, including the upper diagonal labels Referral closure and Discharge."
       },
       "label-long-category": {
         "answer": "n/a",
-        "evidence": "No very long category name: axis names are one or two words such as 'Discharge' and 'Referral closure'."
+        "evidence": "No very long category: all six axis names are one or two words, the widest being 'Appointment access' at the 3 o'clock position."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a radar of two outlined profiles on six axes."
+        "evidence": "No bars of any kind: the exhibit is a spider chart with labels ringed around the outer hexagon."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Axis names are near-black on white and the blue North label is a strong saturated blue, both well above 4.5:1."
+        "evidence": "Criterion text is dark on the white canvas, the blue 'North' is a deep enough blue in bold, and the grey scale numbers 50 and 100 read clearly."
       },
       "header-present": {
         "answer": "yes",
-        "evidence": "The chart is titled 'North leads on follow-up and referral closure' in bold at top left."
+        "evidence": "The slide opens with a bold, larger headline line above a lighter subheading, clearly the chart title."
       },
       "header-finding": {
         "answer": "yes",
-        "evidence": "The gap the headline names is visible: on the left-hand Follow-up and upper Referral closure spokes the blue North points sit well outside the dashed South points."
+        "evidence": "The finding (North ahead on follow-up and referral closure) is visible: on those left and upper-left spokes the blue points sit far outside South's dashed points."
       },
       "header-statistical-context": {
         "answer": "yes",
-        "evidence": "The grey subheading names the measure (care pathway audit scores), coverage (East Wharf clinics) and year (2025)."
+        "evidence": "The subheading names the measure (care pathway audit scores), the coverage (East Wharf clinics) and the period (2025)."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Headline is near-black bold on white; the grey subheading is dark enough to exceed 4.5:1."
+        "evidence": "The heading text is very dark on white and the subheading is a mid slate grey at a comfortable size, both legible."
       }
     }
   },
@@ -188,6 +188,82 @@
           "legend-only-if-needed": {
             "answer": "no",
             "evidence": "A separate key at top left (solid blue line = North, dashed dark line = South) sits away from the hexagon, even though only two outlines are drawn and each could be named directly beside its vertex near the Appointment access or Follow-up spoke."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1243bdba55e8c77c161d9a8ab0f4f5d772d316b562db02897f751d9f349ae1aa",
+      "checklist": "sha256:aaec86232706851aa8325b3c500aea00581bedc81befce548861fe139d6d79ee",
+      "images": {
+        "house": "sha256:dade7f77ba5ace8d49c6a2b73cb5d44fbabafc82ee3c1f8ac577b91ed0357ad5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "radar-common-scale": {
+            "answer": "yes",
+            "evidence": "The six axes share one ring set with 50 and 100 printed on the upper-right spoke, and the subheading states a common 0 to 100 scale."
+          },
+          "radar-order": {
+            "answer": "yes",
+            "evidence": "Axes run around the hexagon in pathway sequence (Appointment access, Intake, Assessment, Follow-up, Referral closure, Discharge), and both clinics' polygons use that same ring order."
+          },
+          "radar-few-spokes": {
+            "answer": "yes",
+            "evidence": "There are only six criteria, and labels like 'Appointment access' at far right and 'Follow-up' at far left have ample room."
+          },
+          "radar-overlay-readable": {
+            "answer": "yes",
+            "evidence": "Both polygons are unfilled strokes (blue solid, navy dashed), so the North and South lines remain traceable where they overlap at the Assessment vertex marked by a ring."
+          },
+          "radar-line-key": {
+            "answer": "yes",
+            "evidence": "Despite the style name, no separate key is drawn; profiles are named in place, blue 'North' outside the solid line and navy 'South' inside the dashed one, and dash pattern distinguishes them where they meet."
+          },
+          "radar-no-area": {
+            "answer": "yes",
+            "evidence": "The headline claims a lead on the Follow-up and Referral closure criteria rather than describing a larger or rounder polygon."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each criterion label sits at its spoke's outer end, e.g. 'Intake' below the lower-right axis, and the series names hug their lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Headline wording 'follow-up and referral closure' reuses the axis names exactly."
+          },
+          "label-horizontal": {
+            "answer": "yes",
+            "evidence": "Axis names such as 'Appointment access' and 'Assessment', the series names 'North' and 'South', and the ring values 50 and 100 are all set level, reading left to right."
+          },
+          "label-long-category": {
+            "answer": "n/a",
+            "evidence": "No very long category name: axis names are one or two words such as 'Discharge' and 'Referral closure'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a radar of two outlined profiles on six axes."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Axis names are near-black on white and the blue North label is a strong saturated blue, both well above 4.5:1."
+          },
+          "header-present": {
+            "answer": "yes",
+            "evidence": "The chart is titled 'North leads on follow-up and referral closure' in bold at top left."
+          },
+          "header-finding": {
+            "answer": "yes",
+            "evidence": "The gap the headline names is visible: on the left-hand Follow-up and upper Referral closure spokes the blue North points sit well outside the dashed South points."
+          },
+          "header-statistical-context": {
+            "answer": "yes",
+            "evidence": "The grey subheading names the measure (care pathway audit scores), coverage (East Wharf clinics) and year (2025)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Headline is near-black bold on white; the grey subheading is dark enough to exceed 4.5:1."
           }
         }
       }

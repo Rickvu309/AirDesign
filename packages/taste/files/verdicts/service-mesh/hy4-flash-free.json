@@ -1,0 +1,28 @@
+{
+  "block": "service-mesh",
+  "definition": "sha256:33607f715093b0c47b9eff0af92d399d2d01479c67e733e9651768a3ce11070b",
+  "checklist": "sha256:2549bd14a64ffe530ff3644d22d7e0617d991aa09d6ff2a953e943aed4d50200",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-10",
+  "images": {
+    "house": "sha256:fb7dd538242914e19f29c8c2256e657ce9308981485c09eeb1df5d4c58417eba"
+  },
+  "answers": {
+    "house": {
+      "service-mesh-key": {
+        "answer": "yes",
+        "evidence": "The bottom key maps the grey dotted arrows to 'Dotted: configuration', the thick blue sidecar-to-sidecar arrow to 'Thick: traced call' and the blue card outline to 'Part on the call'; the specific xDS, mTLS and localhost labels sit on their arrows, the dashed Checkout pod and Payments pod outlines carry their own pod names, and the Go gopher, Java cup, pink Envoy hexagons and blue Istiod hexagon are named by the cards holding them, so no legend entry repeats a label already placed on the diagram."
+      }
+    }
+  },
+  "decisions": {
+    "service-mesh-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Third judge on a yes and no split; the majority of three judges stands."
+    }
+  }
+}

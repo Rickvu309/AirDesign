@@ -56,3 +56,12 @@ function inTable(text: Text): boolean {
 
 export const fitMeasure: Measure = (text, theme, width, fit) =>
   (inTable(text) ? table : estimate)(text, theme, width, fit)
+
+const numeric = (chars: string) => /\p{N}/u.test(chars) && (chars.match(/\p{L}/gu)?.length ?? 0) <= 2
+
+export const labelMeasure: Measure = (text, theme, width, fit) => {
+  const guessed = estimate(text, theme, width, fit)
+  if (!numeric(text.chars)) return guessed
+  const painted = fitMeasure(text, theme, width, fit)
+  return painted.h > guessed.h || (painted.h === guessed.h && painted.w > guessed.w) ? painted : guessed
+}

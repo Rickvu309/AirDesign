@@ -1,7 +1,7 @@
-import { measureWith, numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
+import { numberVariable, textFromMarkdown, type Theme, type Variables } from "@airdesign/doom"
 import type { Child, LayoutFrame, TemplateNode } from "../tree/index.js"
 import { asPart, fixedFacts, keepNumberUnits, partNamesOf, type PartNode, spendBuild } from "../tree/index.js"
-import { deckStyle, newDeckTheme } from "../variables/index.js"
+import { deckStyle, labelMeasure, newDeckTheme } from "../variables/index.js"
 import { formats, variablesOf } from "../variables/index.js"
 import type { Group, Kit } from "./define-part.js"
 import type { directNameWidth, legendNames, seriesKeyEntryWidth } from "./legend/part.js"
@@ -17,8 +17,6 @@ export type Part = {
 
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
-
-const estimateLabel = measureWith({})
 
 export function partKits({
   parts,
@@ -64,7 +62,7 @@ export function partKits({
       },
       labelSize: (text, style = "caption", width) => {
         spendBuild((text.length + fixedFacts.measureCallChars) * fixedFacts.measureCharSteps)
-        return estimateLabel(textFromMarkdown(text, style), theme, width ?? null)
+        return labelMeasure(textFromMarkdown(text, style), theme, width ?? null)
       },
       number: (reference) => numberVariable(variables, reference.slice(1, -1)),
       tight: (reference) => squeeze[reference.slice(1, -1)] ?? numberVariable(variables, reference.slice(1, -1)),

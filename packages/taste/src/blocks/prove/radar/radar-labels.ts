@@ -1,19 +1,8 @@
-import { measureWith, textFromMarkdown } from "@airdesign/doom"
 import type { Point } from "../../../tree/index.js"
 import type { Side } from "../../../parts/index.js"
-import { styles } from "../../../variables/index.js"
-
-const measureLabel = measureWith({})
-const labelThemes = styles.flatMap(({ theme, variants }) => [theme, ...variants.map(({ theme }) => theme)])
 
 export type LabelBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type Segment = readonly [Point, Point]
-
-export function labelSize(words: string) {
-  const text = textFromMarkdown(words, "caption")
-  const sizes = labelThemes.map((theme) => measureLabel(text, theme, null))
-  return { w: Math.max(...sizes.map(({ w }) => w)), h: Math.max(...sizes.map(({ h }) => h)) }
-}
 
 export function labelBox(x: number, y: number, w: number, h: number, side: Side, gap: number): LabelBox {
   return {

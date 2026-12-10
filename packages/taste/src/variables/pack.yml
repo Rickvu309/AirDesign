@@ -8,7 +8,7 @@ max_lines: 620
 layout: ["*.ts"]
 door:
   index.ts:
-    fit-measure.ts: [fitMeasure, fitServes]
+    fit-measure.ts: [fitMeasure, fitServes, labelMeasure]
     needs.ts: [Need, needs]
     package-files.ts: [filesDir, fs, nodePath]
     styles.ts:

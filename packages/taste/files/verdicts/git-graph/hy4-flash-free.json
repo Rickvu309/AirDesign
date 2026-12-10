@@ -1,0 +1,28 @@
+{
+  "block": "git-graph",
+  "definition": "sha256:caae571456c3326cbce1173280aec268a72b96184c88e6287a96ca2532dac487",
+  "checklist": "sha256:f4719542ec5df90304308470c3ad234e8f073d1638a022dddf30aea0ae285aef",
+  "judge": {
+    "vendor": "tencent",
+    "model": "hy4-flash-free"
+  },
+  "date": "2026-12-10",
+  "images": {
+    "house": "sha256:dec905d15eb3eeee23f371f26e5a10d7d3a2c908bda1c647e716472310b3c37e"
+  },
+  "answers": {
+    "house": {
+      "tag-consistent-colour": {
+        "answer": "n/a",
+        "evidence": "No repeated status tag: every label marks only one commit — 'main' sits just above 9b3d6f2, 'feature/carts' only above 7c18e05, 'release/26.12' only above e2b7a19 and 'hotfix/refunds' only above c41e9b0, while the white release tags v26.12.0 and v26.12.1 each appear on a single commit (5d07e44 and 8d2e5a7)."
+      }
+    }
+  },
+  "decisions": {
+    "tag-consistent-colour": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
+      "reason": "Third judge on a yes and n/a split; the majority of three judges stands."
+    }
+  }
+}

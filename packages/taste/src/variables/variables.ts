@@ -14,10 +14,12 @@ import prove from "../../files/variables/by-need/prove.json" with { type: "json"
 import show from "../../files/variables/by-need/show.json" with { type: "json" }
 import state from "../../files/variables/by-need/state.json" with { type: "json" }
 import core from "../../files/variables/core.json" with { type: "json" }
+import servedWidths from "../../files/variables/served-widths.json" with { type: "json" }
 import renamed from "../../files/variables/renamed.json" with { type: "json" }
 import standard from "../../files/variables/formats/standard.json" with { type: "json" }
 import wide from "../../files/variables/formats/wide.json" with { type: "json" }
 import type { Need } from "./needs.js"
+import { fitServes } from "./fit-measure.js"
 import { partVariablesByName } from "./part-variables.js"
 import { style, baseStyleOf, styleOf, styles } from "./styles.js"
 
@@ -66,6 +68,7 @@ export function variableLayersOf(theme: Theme, size: Size, values: DeckValues = 
     formatOf(size).variables,
     (found?.style ?? fallback).variables,
     variant?.variables ?? {},
+    fitServes(theme) ? servedWidths : {},
     themeVariables(theme),
     values,
     legacyBindings,

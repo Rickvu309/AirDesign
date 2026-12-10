@@ -14,4 +14,4 @@ export {
   styles,
 } from "./styles.js"
 export { type Format, baseVariables, formats, variableLayersOf, variablesOf } from "./variables.js"
-export { fitMeasure, fitServes } from "./fit-measure.js"
+export { fitMeasure, fitServes, labelMeasure } from "./fit-measure.js"
