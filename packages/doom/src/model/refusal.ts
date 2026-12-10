@@ -67,6 +67,7 @@ type ExpectCode =
   | "picture-fill"
   | "named-icon"
   | "batch"
+  | "content-room"
 
 export type Expectation =
   | { readonly code: ExpectCode }

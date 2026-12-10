@@ -46,9 +46,11 @@ export function faultIn(
   checkLines: true | undefined,
   free = Infinity,
   labelsApart: number | undefined = undefined,
+  asked?: number,
 ) {
   const whole = limitOf(fills, variables)
-  const limit = free < whole.h ? { h: free, name: "the free area" } : whole
+  const limit =
+    asked !== undefined ? { h: asked, name: "its box" } : free < whole.h ? { h: free, name: "the free area" } : whole
   if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
   const checked = slideLayoutChecked(fold, slide, [drawn], fit, problemRules, undefined, { limit: stepsLeft() })
   spendBuild(checked.work)

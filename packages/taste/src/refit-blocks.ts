@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import { BlockPropertyError } from "./tree/index.js"
-import { definitionNamed, drawnAt, roomOfLayer } from "./catalog/index.js"
+import { definitionNamed, drawnAt, faultAt, roomOfLayer } from "./catalog/index.js"
 import { placementRules } from "./placement-rules.js"
 import { startRules } from "./start-rules.js"
 
@@ -17,34 +17,87 @@ const mintAfter = (fold: doom.Doom) => {
   return () => doom.nodeId(`${minted}:${String((last += 1))}`)
 }
 
+type Box = doom.Props["box"]
+type Room = { readonly w?: number; readonly h?: number }
+
+const heightOf = (origin: doom.Props["origin"]) => definitionNamed(origin.block)?.fitHeight === true
+
+function nearestFit(
+  origin: doom.Props["origin"],
+  deck: doom.DeckLook,
+  asked: Box,
+  was: Box,
+  roomOf: (box: Box) => Room,
+): Box | undefined {
+  if (faultAt(origin, deck, roomOf(asked)) === undefined) return asked
+  if (faultAt(origin, deck, roomOf(was)) !== undefined) return asked
+  const steps = Math.max(Math.abs(was.w - asked.w), Math.abs(was.h - asked.h))
+  const toward = (key: "x" | "y" | "w" | "h", step: number) =>
+    Math.round(asked[key] + ((was[key] - asked[key]) * step) / steps)
+  const at = (step: number): Box => ({
+    ...asked,
+    x: toward("x", step),
+    y: toward("y", step),
+    w: toward("w", step),
+    h: toward("h", step),
+  })
+  let [low, high] = [0, steps]
+  while (high - low > 1) {
+    const mid = Math.floor((low + high) / 2)
+    if (faultAt(origin, deck, roomOf(at(mid))) === undefined) high = mid
+    else low = mid
+  }
+  return high === steps ? undefined : at(high)
+}
+
+export function fittedBox(
+  fold: doom.Doom,
+  id: doom.NodeId,
+  asked: Box,
+  sizing: doom.Props["sizing"] | undefined = doom.propOf(fold.nodes.get(id), "sizing"),
+): Box | undefined {
+  const node = fold.nodes.get(id)
+  const [origin, was] = [doom.propOf(node, "origin"), doom.propOf(node, "box")]
+  if (origin === undefined || was === undefined) return asked
+  const byWidth = sizing?.h === "hug" && !heightOf(origin)
+  return nearestFit(origin, doom.deckOf(fold), asked, was, (box) => (byWidth ? { w: box.w } : { w: box.w, h: box.h }))
+}
+
 export const refitBlocks: doom.Refit = (before, writes, after) => {
   const touched = new Set(writes.map(({ node }) => node))
   const resized = [...new Set(writes.flatMap((write) => (write.prop === "box" ? [write.node] : [])))]
-  const intents = resized.flatMap((id): Extract<doom.Intent, { op: "rebuild" }>[] => {
+  const sizes: doom.Write[] = []
+  const intents: Extract<doom.Intent, { op: "rebuild" }>[] = []
+  for (const id of resized) {
     const node = after.nodes.get(id)
     const origin = doom.propOf(node, "origin")
     const [was, now] = [doom.propOf(before.nodes.get(id), "box"), doom.propOf(node, "box")]
-    if (origin === undefined || was === undefined || now === undefined || !doom.onDeck(after.nodes, id)) return []
-    if (was.w === now.w && was.h === now.h) return []
-    if (writes.some((write) => write.node === id && write.prop === "origin")) return []
-    if (doom.descendantsOf(after, id).some((each) => touched.has(each.id))) return []
-    const sized = definitionNamed(origin.block)?.fitHeight === true
+    if (origin === undefined || was === undefined || now === undefined || !doom.onDeck(after.nodes, id)) continue
+    if (was.w === now.w && was.h === now.h) continue
+    if (writes.some((write) => write.node === id && write.prop === "origin")) continue
+    if (doom.descendantsOf(after, id).some((each) => touched.has(each.id))) continue
+    const sized = heightOf(origin)
     const tall = was.h !== now.h
-    if (!tall && !sized && doom.propOf(node, "sizing")?.h === "hug") return []
+    const sizing = doom.propOf(node, "sizing")
+    const roomOf = (box: Box): Room => (sized || tall || sizing?.h !== "hug" ? { w: box.w, h: box.h } : { w: box.w })
     try {
+      const fits = fittedBox(before, id, now, sizing)
+      if (fits === undefined)
+        return { refused: "shape", node: id, prop: "box", field: "box", expect: { code: "content-room" } }
+      if (fits !== now) sizes.push({ node: id, prop: "box", value: fits })
       const base = drawnAt(origin, doom.deckOf(before), sized ? was : roomOfLayer(before.nodes.get(id)))
-      const next = drawnAt(origin, doom.deckOf(after), sized || tall ? now : roomOfLayer(node))
-      return sized || base.fills || next.fills ? [{ op: "rebuild", target: id, base: base.tree, next: next.tree }] : []
+      const next = drawnAt(origin, doom.deckOf(after), roomOf(fits))
+      if (!doom.sameValue(base.tree, next.tree))
+        intents.push({ op: "rebuild", target: id, base: base.tree, next: next.tree })
     } catch (error) {
-      if (error instanceof BlockPropertyError) return []
-      throw error
+      if (!(error instanceof BlockPropertyError)) throw error
     }
-  })
-  if (intents.length === 0) return []
+  }
+  if (intents.length === 0) return sizes
   const compiled = doom.intentWrites(after, intents, {
     mint: mintAfter(after),
     placement: placementRules,
     starts: startRules,
   })
-  return doom.isRefusal(compiled) ? [] : compiled.writes
+  return doom.isRefusal(compiled) ? sizes : [...sizes, ...compiled.writes]
 }

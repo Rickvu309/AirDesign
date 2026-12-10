@@ -93,6 +93,9 @@ const nameIn = (fold: doom.Doom, raw: string) => {
   return (id === undefined ? undefined : doom.propOf(fold.nodes.get(id), "name")) ?? raw
 }
 
+const paints = (node: doom.Resolved) =>
+  node.type === "shape" || node.fills.length > 0 || node.strokes.length > 0 || node.effects.length > 0
+
 function spillOf(fold: doom.Doom, root: doom.Resolved): string | undefined {
   const { w, h } = root.box
   let worst: { readonly past: number; readonly what: string } | undefined
@@ -101,7 +104,7 @@ function spillOf(fold: doom.Doom, root: doom.Resolved): string | undefined {
       const left = x + kid.box.x
       const top = y + kid.box.y
       const past = Math.max(-left, -top, left + kid.box.w - w, top + kid.box.h - h)
-      if (past > 1 && (worst === undefined || past > worst.past))
+      if (paints(kid) && past > 1 && (worst === undefined || past > worst.past))
         worst = {
           past,
           what: `"${nameIn(fold, kid.id)}" lies ${String(Math.round(past))} px outside the block's frame`,

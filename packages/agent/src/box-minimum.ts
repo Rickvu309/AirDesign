@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, variablesOf } from "@airdesign/taste"
+import { blockOf, fittedBox, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -48,6 +48,36 @@ export function resizedBelowMinimum(view: doom.Doom, intent: doom.Intent): Answe
     const layout = block === undefined ? undefined : { block, variables: variablesOf(theme, size, values) }
     const short = belowMinimum(name, doom.propOf(node, "sizing"), intent.box, layout)
     if (short !== undefined) return short
+  }
+  return undefined
+}
+
+const sizeWords = (box: Size, asked: Size) =>
+  box.h === asked.h
+    ? `${String(box.w)} px wide`
+    : box.w === asked.w
+      ? `${String(box.h)} px tall`
+      : `${String(box.w)} x ${String(box.h)}`
+
+export function resizedPastFit(view: doom.Doom, intent: doom.Intent): Answer | undefined {
+  if ((intent.op !== "update" && intent.op !== "move") || intent.box === undefined) return undefined
+  const targets: readonly string[] = intent.op === "update" ? [intent.target] : intent.targets
+  const given = Object.fromEntries(Object.entries(intent.box).filter(([, value]) => typeof value === "number"))
+  for (const id of targets) {
+    const node = view.nodes.get(id as doom.NodeId)
+    const [block, box] = [doom.propOf(node, "origin")?.block, doom.propOf(node, "box")]
+    if (node === undefined || block === undefined || box === undefined) continue
+    const asked = { ...box, ...given }
+    if (asked.w === box.w && asked.h === box.h) continue
+    const fits = fittedBox(view, node.id, asked)
+    if (fits === asked) continue
+    return refused("field", {
+      field: "box",
+      note:
+        fits === undefined
+          ? `${block} cannot draw its content in ${sizeWords(asked, box)}, and its content needs the box it has now. Keep box.w ${String(box.w)} and box.h ${String(box.h)}, or change its props.`
+          : `${block} cannot draw its content in ${sizeWords(asked, box)}. The nearest size that fits is ${String(fits.w)} x ${String(fits.h)}: give box { w: ${String(fits.w)}, h: ${String(fits.h)} }.`,
+    })
   }
   return undefined
 }
