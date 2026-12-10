@@ -31,11 +31,13 @@ const units: Readonly<Record<string, string>> = {
   times: "x",
   pp: "pp",
   points: "pp",
+  "percentage point": "pp",
+  "percentage points": "pp",
   bps: "bps",
 }
 
 const digitFigure =
-  /(?<![\p{L}\p{N}.,])(?<sign>[~≈+−-]\s?)?(?<cur>[$€£¥])?\s?(?<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s?(?<scale>trillion|billion|million|thousand|tn|bn|mn|[KMBT](?![\p{L}])|k(?![\p{L}])))?(?:\s?(?<unit>%|per cent|percent|×|x(?![\p{L}])|times\b|pp\b|points\b|bps\b|[kMGT]Wh?\b|USD\b|EUR\b|GBP\b))?/gu
+  /(?<![\p{L}\p{N}.,])(?<sign>[~≈+−-]\s?)?(?<cur>[$€£¥])?\s?(?<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![.,]?\d)(?:\s?(?<scale>trillion|billion|million|thousand|tn|bn|mn|[KMBT](?![\p{L}])|k(?![\p{L}])))?(?:\s?(?<unit>%|percentage points?\b|per cent\b|percent\b|×(?!\s?\d)|x(?![\p{L}]|\s?\d)|times\b|pp\b|points\b|bps\b|[kMGT]Wh?\b|USD\b|EUR\b|GBP\b))?/gu
 
 const fractions: Readonly<Record<string, number>> = {
   half: 50,
@@ -105,8 +107,13 @@ const halfOf = /^\s*(?:-|\s)(?:year|time|day|hour|century|decade)/iu
 function wordFigures(text: string): readonly (Figure & { readonly at: number })[] {
   return [...text.matchAll(wordFigure)].flatMap((match) => {
     const word = match.groups!.word!.toLowerCase().replaceAll(/\s+/gu, " ")
-    const before = text.slice(0, match.index).trim().split(/\s+/u).at(-1) ?? ""
-    const after = text.slice(match.index + match[0].length)
+    const before =
+      text
+        .slice(Math.max(0, match.index - 12), match.index)
+        .trim()
+        .split(/\s+/u)
+        .at(-1) ?? ""
+    const after = text.slice(match.index + match[0].length, match.index + match[0].length + 12)
     if (word === "half" && (notFigures.test(before) || halfOf.test(after))) return []
     const share = fractions[word]
     const times = multiples[word]
@@ -125,29 +132,55 @@ function stepOf(num: string, scale: number): number {
 
 const anyDigit = /\d/u
 const anyLetter = /\p{L}/u
+const joined = /^\s?(?:to|-|–)\s?$/u
+const starts = /\bfrom\s$/iu
+const grouped = /\d\s$/u
+const group = /^\d{3}$/u
+const year = /^(?:19|20)\d\d$/u
+
+type Read = Figure & { readonly at: number; readonly end: number; readonly bare: boolean }
+
+function read(text: string, match: RegExpExecArray): Read {
+  const { cur, num, scale, unit } = match.groups!
+  const named = unit === undefined ? undefined : (units[unit.toLowerCase()] ?? unit)
+  const times = scale === undefined ? 1 : scales[scale]!
+  const said = match[0].trim()
+  const at = match.index + match[0].indexOf(said)
+  const before = text.slice(Math.max(0, at - 2), at)
+  return {
+    said,
+    value: Number(num!.replaceAll(",", "")) * times,
+    unit: `${cur ?? ""}${named ?? ""}`,
+    step: stepOf(num!, times),
+    words: false,
+    digits: said,
+    at,
+    end: at + said.length,
+    bare:
+      (cur === undefined && named === undefined && (scale === undefined || scale.length === 1)) ||
+      (group.test(num!) && grouped.test(before)),
+  }
+}
 
 export function figuresIn(text: string, given = false): readonly Figure[] {
   const words = anyLetter.test(text) ? wordFigures(text) : []
   if (!anyDigit.test(text)) return words
-  const digits = [...text.matchAll(digitFigure)].flatMap((match) => {
-    const { cur, num, scale, unit } = match.groups!
-    const named = unit === undefined ? undefined : (units[unit.toLowerCase()] ?? unit)
-    if (!given && cur === undefined && named === undefined && (scale === undefined || scale.length === 1)) return []
-    const times = scale === undefined ? 1 : scales[scale]!
-    const value = Number(num!.replaceAll(",", "")) * times
-    return [
-      {
-        said: match[0].trim(),
-        value,
-        unit: `${cur ?? ""}${named ?? ""}`,
-        step: stepOf(num!, times),
-        words: false,
-        digits: match[0].trim(),
-        at: match.index,
-      },
-    ]
+  const all = [...text.matchAll(digitFigure)].map((match) => read(text, match))
+  const pairs = (a: Read | undefined, b: Read | undefined) =>
+    a !== undefined &&
+    b !== undefined &&
+    joined.test(text.slice(a.end, b.at)) &&
+    ((a.bare && !year.test(a.said)) || a.unit === b.unit)
+  const opens = (a: Read) => starts.test(text.slice(Math.max(0, a.at - 5), a.at))
+  const digits = all.filter((figure, at) => {
+    if (figure.bare && !given) return false
+    if (opens(figure) || pairs(figure, all[at + 1])) return false
+    const before = all[at - 1]
+    return !pairs(before, figure) || opens(before!)
   })
-  return [...digits, ...words].toSorted((a, b) => a.at - b.at).map(({ at: _, ...figure }) => figure)
+  return [...digits, ...words]
+    .toSorted((a, b) => a.at - b.at)
+    .map(({ at: _, end: _end, bare: _bare, ...figure }) => figure)
 }
 
 const wordSlack = 0.2

@@ -133,6 +133,10 @@ insert({ parent: s, kind: "text", textStyle: "bigNumber", text: "+38%", box: { x
 insert({ kind: "block", block: "line", parent: s, box: { x: 984, y: 280, w: 816, h: 680 }, title: "" })`,
     },
     {
+      name: "a chart that cannot narrow enough to leave the panel its column",
+      script: `${titled(claim)}insert({ kind: "block", block: "calendar-heat-map", parent: s, ${body} })`,
+    },
+    {
       name: "a headline number already beside the chart",
       script: `${titled(claim)}insert({ kind: "block", block: "column", parent: s, box: { x: 120, y: 280, w: 1088, h: 680 }, title: "", rows: ${years(6)} })
 insert({ kind: "block", block: "headline-number", parent: s, box: { x: 1256, y: 280, w: 544, h: 680 }, value: "38%", words: "more cloud spend per employee than in 2024" })`,
