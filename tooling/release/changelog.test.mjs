@@ -14,7 +14,7 @@ test("a pull request is sorted by the reader its title names, then by the files 
   assert.equal(pull("Make pnpm check faster", ["apps/web/src/a.ts"]), "internal")
   assert.equal(pull("fix(studio): distinguish connecting from offline", ["apps/web/src/a.tsx"]), "fixes")
   assert.equal(pull("Fix a moved box losing its text", ["apps/web/src/editor/a.tsx"]), "fixes")
-  assert.equal(pull("Keep a chart linked", ["packages/doom/src/a.ts"], "It broke.\n\nFixes #3045"), "fixes")
+  assert.equal(pull("Keep a chart linked", ["packages/doom/src/a.ts"], "It broke.\n\nFixes #12"), "fixes")
   assert.equal(pull("Let a person resize a block", ["packages/agent/src/a.ts"]), "people")
   assert.equal(pull("Name the prop in every agent refusal", ["apps/web/src/a.tsx"]), "agents")
   assert.equal(pull("Read a slide's words", ["packages/mcp/src/a.ts", "packages/agent/src/b.ts"]), "agents")
