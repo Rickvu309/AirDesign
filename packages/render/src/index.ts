@@ -8,6 +8,7 @@ export {
   measureDoom,
   pendingDoomFonts,
   prepareDoomFonts,
+  fellBackFonts,
   useDoomMeasure,
   waitForDoomFonts,
   warmDoomFonts,

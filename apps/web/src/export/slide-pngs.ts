@@ -30,7 +30,7 @@ export async function slidePngs(
   const files: PngFile[] = []
   for (const slide of slides) {
     if (unresolvedAssets(view, slide.id, assetUrl).length > 0) return "paint"
-    const canvas = await slideCanvas(view, slide.id, assetUrl, width)
+    const canvas = await slideCanvas(view, slide.id, assetUrl, width, true)
     signal.throwIfAborted()
     if (canvas === null || canvas === "fonts") return canvas ?? "paint"
     const blob = await canvas.convertToBlob({ type: "image/png" })

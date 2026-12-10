@@ -1,4 +1,5 @@
 import type * as doom from "@airdesign/doom"
+import { fellBackFonts } from "@airdesign/render"
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
 import { chosenSlides, firstChoice, type ExportChoice, type ExportFormat } from "@/export/export-choice"
@@ -75,7 +76,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
       const saved = await pngDownload(target.name, made)
       if (stop.signal.aborted || !ready(run)) return
       saveFile(saved)
-      printed(run)
+      printed(run, fellBackFonts(document, view, slides).length > 0)
     } catch {
       if (!stop.signal.aborted) fail(run, "paint")
     }
@@ -87,10 +88,11 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     return true
   }
 
-  function printed(run: number) {
+  function printed(run: number, fellBack: boolean) {
     if (runs.current !== run) return
     setPrinting(null)
     setExported(true)
+    if (fellBack) setFailed("fonts")
   }
 
   function fail(run: number, reason: "paint" | "fonts" | "capacity") {

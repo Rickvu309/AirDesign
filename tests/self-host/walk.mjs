@@ -9,6 +9,7 @@ import {
   airaCopy,
   editorCopy,
   exportCopy,
+  designCopy,
   productCopy,
   templateCopy,
 } from "../../.agents/skills/verify-airdesign/bin/product-copy.mjs"
@@ -140,6 +141,12 @@ function loggedLink(address) {
   return link.trim()
 }
 
+const vietnamese = "Tiếng Việt: Đường phố Hà Nội rực rỡ"
+const agentScripts = {
+  first: 'const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "bar", parent: slide }); slide',
+  "library-off": `const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "bar", parent: slide }); insert({ parent: slide, kind: "text", text: "${vietnamese}", font: "Lora", box: { x: 160, y: 60, w: 1600, h: 90 } }); slide`,
+}
+
 async function firstVisit(page) {
   await step("sign up without mail", async () => {
     await page.goto("/")
@@ -185,8 +192,7 @@ async function firstVisit(page) {
       name: "airdesign_execute",
       arguments: {
         deck: deck.id,
-        script:
-          'const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "bar", parent: slide }); slide',
+        script: agentScripts[mode],
       },
     })
     expect(answer.structuredContent?.ok, JSON.stringify(answer.structuredContent)).toBe(true)
@@ -212,6 +218,15 @@ async function firstVisit(page) {
     expect(opened.numPages).toBe(2)
     const first = await (await opened.getPage(1)).getTextContent()
     expect(first.items.length).toBeGreaterThan(0)
+    if (mode === "library-off") {
+      const second = (await (await opened.getPage(2)).getTextContent()).items.map((item) => item.str).join("")
+      expect(second.normalize("NFC"), "the PDF lacks the agent's Vietnamese line").toContain(vietnamese)
+      await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
+      const notice = page.getByText(designCopy.slidesFontFailed)
+      await expect(notice, "the editor did not say a font of the deck was missing").toBeVisible()
+      await page.screenshot({ path: path.join(out, "library-off-notice.png") })
+      seen.libraryOff = { pages: opened.numPages, line: vietnamese, notice: (await notice.innerText()).trim() }
+    }
     await loading.destroy()
   })
 }
@@ -260,7 +275,7 @@ const email = earlier?.email ?? `stranger${Date.now().toString(36)}@example.com`
 let deck = earlier?.deck
 try {
   const page = await openContext()
-  if (earlier === undefined) await firstVisit(page)
+  if (earlier === undefined || mode === "library-off") await firstVisit(page)
   else if (mode === "aira") await airaAddsSlide(page)
   else {
     await signBackIn(page, "sign back in after a restart and find the deck")

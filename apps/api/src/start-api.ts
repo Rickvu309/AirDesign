@@ -78,7 +78,7 @@ export function startApi(
       : mail.kind === "smtp"
         ? smtpSender(mail)
         : logSender((line) => write("stdout", line))
-  const fonts = new FontSource(originals, fontLibrary ? fetch : () => Promise.reject(new Error("FONT_LIBRARY is off")))
+  const fonts = new FontSource(originals, fontLibrary ? fetch : null)
   const usualFonts = new Set([
     fallbackFont,
     "Arial",

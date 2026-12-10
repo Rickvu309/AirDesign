@@ -82,6 +82,7 @@ dump=$!
 finish() {
   if [ -z "${outbound_done:-}" ] && [ -d "$work/AirDesign" ]; then (cd "$work/AirDesign" && outbound_report && [ "${verdict:-0}" -eq 0 ] || echo "::error title=self-host walk::${outbound##*$'\n'}") || true; fi
   sudo kill "$dump" 2> /dev/null || true
+  [ -z "${dump_off:-}" ] || sudo kill "$dump_off" 2> /dev/null || true
   docker logs "$stand_in" > "$out/stand-in.log" 2>&1 || true
   docker rm -f "$stand_in" > /dev/null 2>&1 || true
   if [ -d "$work/AirDesign" ]; then (cd "$work/AirDesign" && compose logs --no-color > "$out/compose.log" 2>&1; compose down --volumes --remove-orphans > /dev/null 2>&1 || true); fi
@@ -126,7 +127,7 @@ block=$(awk '/^## Run it yourself/ { found = 1 } found && /^\x60\x60\x60sh/ { in
 [ "$(printf '%s\n' "$block" | tail -n 1)" = "$start" ] || fail "the README's run command is '$(printf '%s\n' "$block" | tail -n 1)', not '$start', the command this walk runs"
 start_stack up-1 "first start" 900
 if grep -qiE "pull access denied|docker login" "$out/up-1.log"; then fail "'$start' asked for a Docker sign-in: $(grep -iE "pull access denied|docker login" "$out/up-1.log" | head -n 1)"; fi
-last=$(compose logs --no-color --no-log-prefix app | tail -n 1)
+last=$(compose logs --no-color --no-log-prefix app | grep -v '^History older than ' | tail -n 1)
 echo "last start line: $last"
 case "$last" in "AirDesign is ready at $origin. Sign in with any email address"*) ;; *) fail "the start log does not end with the address and how to sign in" ;; esac
 aira_off_log="Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on."
@@ -252,4 +253,34 @@ say ""
 outbound_report
 [ "$verdict" -eq 0 ] || fail "${outbound##*$'\n'}"
 say ""
-say "The whole walk, with all five starts and the four refused ones, passed in $(seconds_since "$begun") s."
+
+compose down --volumes > /dev/null 2>&1
+cp .env.example .env
+sed -i 's/^# FONT_LIBRARY=off$/FONT_LIBRARY=off/' .env
+grep -qx "FONT_LIBRARY=off" .env || fail ".env.example has no '# FONT_LIBRARY=off' line to turn on"
+sudo tcpdump -i any -nn -U -w "$work/net-off.pcap" 'udp or (tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0) or (ip6 and ip6[6] == 6 and ip6[53] & 0x12 == 0x02)' 2> /dev/null &
+dump_off=$!
+start_stack up-off "sixth start, with FONT_LIBRARY=off and no kept data" 300
+off_addresses=$(container_addresses)
+browser_walk library-off
+off_addresses="$off_addresses $(container_addresses)"
+stop_stack
+sudo kill "$dump_off" 2> /dev/null || true
+wait "$dump_off" 2> /dev/null || true
+dump_off=""
+sudo chmod a+r "$work/net-off.pcap"
+set +e
+off_outbound=$(WALK_FONT_LIBRARY=off node "$harness/tests/self-host/outbound.mjs" "$work/net-off.pcap" $off_addresses)
+off_verdict=$?
+set -e
+printf '%s\n' "$off_outbound"
+off_line=${off_outbound##*$'\n'}
+say "## No outside host at all"
+say ""
+say "After the timed part, the sixth start removed the kept data, copied \`.env.example\` with its \`FONT_LIBRARY=off\` line turned on, and ran \`$start\` with a packet capture of its own. A new account made a deck in House, whose IBM Plex Sans the image carries. An agent added a slide with a chart and the line \"$(node -p 'require(process.argv[1]).libraryOff.line' "$out/walk.json")\" in Lora, a family the image does not carry, so it is drawn in Geist. The PDF export held $(node -p 'require(process.argv[1]).libraryOff.pages' "$out/walk.json") pages with that line in their text, and the editor said: $(node -p 'require(process.argv[1]).libraryOff.notice' "$out/walk.json")"
+say ""
+say "- ${off_line#outbound: }"
+say "- Allowed with \`FONT_LIBRARY=off\`: none."
+say ""
+[ "$off_verdict" -eq 0 ] || fail "$off_line"
+say "The whole walk, with all six starts and the four refused ones, passed in $(seconds_since "$begun") s."

@@ -72,7 +72,7 @@ export function ExportControl({
           name={target.name}
           assetUrl={target.assetUrl}
           onReady={() => flow.control.ready(printing.run)}
-          onPrinted={() => flow.control.printed(printing.run)}
+          onPrinted={(fellBack) => flow.control.printed(printing.run, fellBack)}
           onFailed={(reason) => flow.control.fail(printing.run, reason)}
         />
       )}

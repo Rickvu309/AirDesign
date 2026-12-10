@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { deckExportRoute } from "@airdesign/catalog"
-import { prepareDoomFonts, SlidePaint, useDoomSlide } from "@airdesign/render"
+import { fellBackFonts, prepareDoomFonts, SlidePaint, useDoomSlide } from "@airdesign/render"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { propOf } from "@airdesign/doom"
@@ -129,7 +129,7 @@ export function PrintSheet({
   readonly name: string
   readonly assetUrl: AssetUrl
   readonly onReady: () => boolean
-  readonly onPrinted: () => void
+  readonly onPrinted: (fellBack: boolean) => void
   readonly onFailed: (reason: "paint" | "fonts" | "capacity") => void
 }) {
   const sheet = useRef<HTMLDivElement>(null)
@@ -170,7 +170,7 @@ export function PrintSheet({
     failing.current = setTimeout(() => calls.current.onFailed("paint"), paintLimit)
     let live = true
     let release: (() => void) | undefined
-    void prepareDoomFonts(document, view, slides).then(
+    void prepareDoomFonts(document, view, slides, [], true).then(
       (ready) => {
         if (typeof ready === "string") {
           if (live) calls.current.onFailed(ready)
@@ -217,7 +217,7 @@ export function PrintSheet({
     }
     const after = () => {
       restore()
-      calls.current.onPrinted()
+      calls.current.onPrinted(fellBackFonts(document, calls.current.view, slides).length > 0)
       void fetch(deckExportRoute.path, {
         method: deckExportRoute.method,
         headers: { "content-type": "application/json" },

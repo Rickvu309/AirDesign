@@ -36,6 +36,7 @@ export const designCopy = {
   titles: { text: "Text", picture: "Image", icon: "Icon" },
   autoFrame: frameCopy.autoFrame,
   layoutFontFailed: `${fontLoadFailed("this frame")} Try again.`,
+  slidesFontFailed: fontLoadFailed("these slides"),
   themeBlocksFailed: "Unable to load a block in this deck. Check your connection, or reload the page.",
   themeBlocksPending: "Blocks are still loading.",
   ownValues: {
