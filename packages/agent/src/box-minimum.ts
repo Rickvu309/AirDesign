@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, fittedBox, variablesOf } from "@airdesign/taste"
+import { blockOf, fitAt, variablesOf } from "@airdesign/taste"
 
 import { refused, type Answer } from "./answer.js"
 
@@ -69,7 +69,7 @@ export function resizedPastFit(view: doom.Doom, intent: doom.Intent): Answer | u
     if (node === undefined || block === undefined || box === undefined) continue
     const asked = { ...box, ...given }
     if (asked.w === box.w && asked.h === box.h) continue
-    const fits = fittedBox(view, node.id, asked)
+    const fits = fitAt(view, node.id, asked)
     if (fits === asked) continue
     return refused("field", {
       field: "box",
