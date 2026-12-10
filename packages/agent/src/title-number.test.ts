@@ -182,7 +182,7 @@ describe("a headline number must say the title's figure in the exhibit's roundin
     const { deck } = await run("createDeck()")
     const made = await run(`${titled(said)}${lending(89)}\n${panel("90%")}`, deck)
     expect(of(made.problems, "panel-number")[0]?.note, JSON.stringify(made.problems)).toMatch(
-      /says 90% and the exhibit beside it says 89%/,
+      /says 90% and the exhibit beside it says 89%; the title, the headline number and the exhibit must give one figure/,
     )
   })
 
@@ -193,6 +193,17 @@ describe("a headline number must say the title's figure in the exhibit's roundin
     expect(of(made.problems, "panel-number")[0]?.note, JSON.stringify(made.problems)).toMatch(
       /says 84% and the title claims no such figure/,
     )
+  })
+
+  it("stays quiet on a panel that rounds the chart's label, and on a label the panel rounds", async () => {
+    const prices = (panelled: string) =>
+      `${titled("Food prices rose 12% in 2025, faster than wages")}insert({ kind: "block", block: "column", parent: s, box: { x: 120, y: 280, w: 1088, h: 680 }, title: "", suffix: "%", rows: [["Food", 12.1], ["Rents", 6.8], ["Wages", 4.0]] })\n${panel(panelled)}`
+    for (const value of ["12%", "12.1%"]) {
+      const run = agent()
+      const { deck } = await run("createDeck()")
+      const made = await run(prices(value), deck)
+      expect(of(made.problems, "panel-number"), `${value}: ${JSON.stringify(made.problems)}`).toEqual([])
+    }
   })
 
   it("stays quiet on a figure worked out from the data and on one the chart shows", async () => {

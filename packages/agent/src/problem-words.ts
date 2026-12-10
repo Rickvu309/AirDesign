@@ -178,7 +178,7 @@ function titleNumberNote(
 function panelNumberNote({ node, value, near }: Extract<Finding, { code: "panel-number" }>): string {
   return near === undefined
     ? `${node}: the headline number says ${value} and the title claims no such figure; set value to the title's figure, or delete the block if the title claims none.`
-    : `${node}: the headline number says ${value} and the exhibit beside it says ${near}; use one rounding for both.`
+    : `${node}: the headline number says ${value} and the exhibit beside it says ${near}; the title, the headline number and the exhibit must give one figure, so correct the one that is wrong.`
 }
 
 function smallNote(problem: Extract<Finding, { code: "small-text" }>): string {
