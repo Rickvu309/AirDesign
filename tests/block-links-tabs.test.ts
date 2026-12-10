@@ -164,7 +164,7 @@ it("links a block again when a tab undoes its own unlink and no other tab touche
 const inside: Readonly<Record<string, (label: doom.NodeId) => readonly doom.Write[]>> = {
   resizes: (label) => [{ node: label, prop: "box", value: { ...box(0, 100), w: 500 } }],
   moves: (label) => [{ node: label, prop: "box", value: box(90, 140) }],
-  dims: (label) => [{ node: label, prop: "opacity", value: 0.4 }],
+  rounds: (label) => [{ node: label, prop: "radius", value: 12 }],
   "does nothing to": () => [],
 }
 
@@ -172,7 +172,7 @@ it.each([
   ["resizes", 1],
   ["resizes", 3],
   ["moves", 1],
-  ["dims", 2],
+  ["rounds", 2],
   ["does nothing to", 1],
   ["does nothing to", 3],
 ] as const)(
