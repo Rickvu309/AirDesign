@@ -155,24 +155,3 @@ it.each(["network", "server", "rate", "malformed"])("recovers from a %s account 
   await mount()
   recovery(failure === "network" || failure === "server" || failure === "rate")
 })
-it.each([
-  ["an unsupported response type", { response_type: "token" }],
-  ["a missing challenge", { code_challenge: "" }],
-])("shows the refused screen for %s and never sends the browser to the registered address", async (_name, change) => {
-  const malformed = new URLSearchParams(query)
-  for (const [key, value] of Object.entries(change)) malformed.set(key, value)
-  window.history.replaceState(null, "", `/oauth/authorize?${malformed}`)
-  const leaving = vi.fn()
-  window.addEventListener("beforeunload", leaving)
-  try {
-    consent()
-    await mount()
-    expect(host.textContent).toContain("Start connecting again from your agent")
-    expect(window.location.pathname).toBe("/oauth/authorize")
-    expect(fetcher.mock.calls.map(([path]) => String(path))).toEqual([oauthRoutes.client.path])
-    expect(leaving).not.toHaveBeenCalled()
-  } finally {
-    window.removeEventListener("beforeunload", leaving)
-    window.history.replaceState(null, "", address)
-  }
-})

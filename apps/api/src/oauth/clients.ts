@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto"
 import { readClientMetadata } from "@airdesign/catalog"
 
 import type { Answer } from "../platform/answer.js"
-import { type Sql, withLock } from "../platform/pool.js"
+import type { Sql } from "../platform/pool.js"
 import { readUrl } from "../platform/resource.js"
 
 export type Client = {
@@ -24,7 +24,7 @@ const googleRelayHosts = [
   "oauth-redirect-sandbox.googleusercontent.com",
   "oauth-redirect-test.googleusercontent.com",
 ]
-const googleRelayPath = /^\/[ar]\/user_bound_custom-mcp-[A-Za-z0-9_.-]+$/
+const googleRelayPath = /^\/[ar]\/[A-Za-z0-9_.-]+$/
 const loopbackHosts = ["localhost", "127.0.0.1", "[::1]"]
 const webSchemes = ["http:", "https:"]
 
@@ -97,27 +97,13 @@ export function readRegistration(
   return metadata
 }
 
-const registrationsPerHour = 1000
-
-const recentRegistrationsSql = `
-select count(*)::int as count from session.oauth_client
-where id not like 'https://%' and registered > now() - interval '1 hour'
-`
-
 export async function registerClient(db: Sql, metadata: Registration): Promise<Answer> {
   const id = randomUUID()
-  const stored = await withLock(db, "client registration", async (client) => {
-    await client.query("select session.sweep_unused_clients()")
-    const { rows } = await client.query<{ count: number }>(recentRegistrationsSql)
-    if ((rows[0]?.count ?? 0) >= registrationsPerHour) return false
-    await client.query("insert into session.oauth_client (id, name, redirect_uris) values ($1, $2, $3)", [
-      id,
-      metadata.name,
-      metadata.redirectUris,
-    ])
-    return true
-  })
-  if (!stored) return { status: 429, body: { error: "temporarily_unavailable" } }
+  await db.query("insert into session.oauth_client (id, name, redirect_uris) values ($1, $2, $3)", [
+    id,
+    metadata.name,
+    metadata.redirectUris,
+  ])
   return {
     status: 201,
     body: {

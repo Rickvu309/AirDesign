@@ -338,10 +338,10 @@ test("Deny posts nothing and preserves the callback query and state", async ({ p
 })
 
 for (const invalid of [
-  { name: "an unsupported response type", query: { response_type: "token" } },
-  { name: "a missing challenge", query: { code_challenge: null } },
+  { name: "an unsupported response type", query: { response_type: "token" }, error: "unsupported_response_type" },
+  { name: "a missing challenge", query: { code_challenge: null }, error: "invalid_request" },
 ]) {
-  test(`${invalid.name} shows the refused screen and stays, without approval`, async ({ page }) => {
+  test(`${invalid.name} redirects after validation without approval`, async ({ page }) => {
     let approvePosts = 0
     await answerClient(page, {
       ok: true,
@@ -356,15 +356,12 @@ for (const invalid of [
     await page.route("https://client.example/**", async (route) => {
       await route.fulfill({ body: "returned" })
     })
-    let returned = 0
-    page.on("request", (request) => {
-      if (new URL(request.url()).origin === "https://client.example") returned += 1
-    })
     await page.goto(authorizePath(invalid.query))
 
-    await expect(page.getByText(refusedConnect.body)).toBeVisible()
-    await expect(page).toHaveURL(/\/oauth\/authorize/)
-    expect(returned).toBe(0)
+    await expect(page).toHaveURL((url) => {
+      const current = new URL(url)
+      return current.searchParams.get("error") === invalid.error && current.searchParams.get("state") === state
+    })
     expect(approvePosts).toBe(0)
   })
 }

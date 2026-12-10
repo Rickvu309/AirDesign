@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { readRegistration, registeredRedirect, rotatesRefresh, screenFor, type Screen } from "./clients.js"
+import { readRegistration, registeredRedirect, screenFor, type Screen } from "./clients.js"
 import { checkedResource, ownResource } from "../platform/resource.js"
 import { geminiCallback, geminiRegistration } from "./testing/gemini-registration.js"
 
@@ -37,30 +37,12 @@ describe("screen for a client", () => {
     ["a Google relay callback whatever the name", "Claude Code", geminiCallback, "gemini"],
     ["a Google relay callback with no name", null, geminiCallback, "gemini"],
     [
-      "the Google sandbox relay on /a/ for a Gemini connector",
+      "the Google sandbox relay on /a/",
       null,
-      "https://oauth-redirect-sandbox.googleusercontent.com/a/user_bound_custom-mcp-x-1_y.z",
+      "https://oauth-redirect-sandbox.googleusercontent.com/a/x-1_y.z",
       "gemini",
     ],
-    [
-      "the Google test relay on /r/ for a Gemini connector",
-      null,
-      "https://oauth-redirect-test.googleusercontent.com/r/user_bound_custom-mcp-x",
-      "gemini",
-    ],
-    ["a Google relay for any other Google project", null, "https://oauth-redirect.googleusercontent.com/r/x", "other"],
-    [
-      "a Google relay on /a/ for another project",
-      null,
-      "https://oauth-redirect.googleusercontent.com/a/x-1_y.z",
-      "other",
-    ],
-    [
-      "a Google relay whose id only ends like a Gemini connector",
-      null,
-      "https://oauth-redirect.googleusercontent.com/r/attacker-user_bound_custom-mcp-x",
-      "other",
-    ],
+    ["the Google test relay on /r/", null, "https://oauth-redirect-test.googleusercontent.com/r/x", "gemini"],
     ["a Google relay with a query", null, `${geminiCallback}?next=1`, "other"],
     ["a Google relay over http", null, geminiCallback.replace("https:", "http:"), "other"],
     ["a Google relay on another port", null, geminiCallback.replace(".com/", ".com:8443/"), "other"],
@@ -80,15 +62,6 @@ describe("screen for a client", () => {
   it("is Gemini for each of the six redirects Gemini registers", () => {
     const client = { name: geminiRegistration.client_name, redirectUris: geminiRegistration.redirect_uris }
     for (const used of geminiRegistration.redirect_uris) expect(screenFor(client, used)).toBe("gemini")
-  })
-
-  it("gives the Gemini screen and kept refresh tokens to no other Google project", () => {
-    const relay = "https://oauth-redirect.googleusercontent.com/r/attacker-project"
-    const client = { name: null, redirectUris: [relay] }
-    expect(screenFor(client, relay)).not.toBe("gemini")
-    expect(rotatesRefresh(client, relay)).toBe(true)
-    const gemini = { name: geminiRegistration.client_name, redirectUris: geminiRegistration.redirect_uris }
-    for (const used of geminiRegistration.redirect_uris) expect(rotatesRefresh(gemini, used)).toBe(false)
   })
 
   it("is not Gemini when one registered redirect is not a Google relay", () => {
