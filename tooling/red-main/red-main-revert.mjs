@@ -11,6 +11,7 @@ import { openIssues } from "../fresh-run/race-issue.mjs"
 import { recordEndedRaces, recordRun } from "./red-main-records.mjs"
 import { decide } from "./red-main-verdict.mjs"
 import { cleanRead, rerunHint, revertPull, runUrl } from "./red-main-revert-report.mjs"
+import { fixForward } from "./red-main-fix-forward.mjs"
 import { fileAddedBetween, greenRerun, rerunProcess } from "./green-rerun.mjs"
 import { drillBranch, finishDrill, removeDrillBranch } from "./red-main-drill.mjs"
 import { ownPulls, ownPullsArgs } from "../shared/own-pulls.mjs"
@@ -406,8 +407,14 @@ export const redMainBot = async ({ repository, event, io }) => {
   if (decision.action === "wait") return say(`waiting for ci run ${decision.run.id} on ${decision.run.sha}`)
   const judged = decision.judged.find((each) => each.run.id === event.id)
   const recorded = recordRun({ repository, io: bot, judged, event })
-  if (decision.action !== "suspect" && decision.action !== "revert") return { said, ...recorded }
-  const opened = openRevert({ repository, io: bot, decision, event, say })
+  if (!["suspect", "revert", "fix-forward"].includes(decision.action)) return { said, ...recorded }
+  const opened = (decision.action === "fix-forward" ? fixForward : openRevert)({
+    repository,
+    io: bot,
+    decision,
+    event,
+    say,
+  })
   return { said, failed: recorded.failed || opened.failed }
 }
 

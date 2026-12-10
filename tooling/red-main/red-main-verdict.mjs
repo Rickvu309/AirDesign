@@ -1,6 +1,7 @@
 import { failedScripts, failedSteps, failedTests, plainLog } from "../shared/failed-tests.mjs"
 import { propertyReplay } from "../shared/property-seed.mjs"
 import { failureExcerpt, raceKey, raceTitle } from "../fresh-run/race-issue.mjs"
+import { sweepOnly } from "../test-selection/style-sweep.mjs"
 
 const redConclusions = new Set(["failure", "timed_out", "startup_failure"])
 const testSteps = new Set(["unit-tests", "script-tests", "browser-tests", "test", "tooling", "browser"])
@@ -244,8 +245,10 @@ export const decide = ({ runs, commits, jobsOf, filesBetween, races, rerun, jobs
   const pending = streak.slice(0, start).find((each) => each.status !== "completed")
   if (pending !== undefined) return { action: "wait", run: pending, green, judged }
   const from = start === 0 ? green : streak[start - 1]
+  const failing = deciding.tests.filter((each) => each.verdict === deciding.verdict)
+  const oldStylesOnly = real !== undefined && real.checks.length === 0 && failing.every((each) => sweepOnly(each.test))
   return {
-    action: real === undefined ? "suspect" : "revert",
+    action: real === undefined ? "suspect" : oldStylesOnly ? "fix-forward" : "revert",
     target: commits[at.get(from.sha) + 1],
     run: streak[start],
     green,
