@@ -43,6 +43,7 @@ import { filled, fillSortOf, keepsType, leftOf } from "./block-fill.js"
 import { fillStops } from "./fill-stops.js"
 import { definitionOf } from "./block-lookup.js"
 import { sentWords } from "./sent-words.js"
+export { propsAt, sketchAt } from "./block-sketch.js"
 import { checkJoins, resolved } from "./template-joins.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
@@ -419,19 +420,6 @@ export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck 
       (props) => fitted(definition, props, placed, deck, false),
     ),
   )
-}
-
-export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknown>> =>
-  definitionOf(origin.block).propsOf(origin.props)
-
-export function sketchAt(
-  origin: Props["origin"],
-  deck: Deck,
-  frame: { readonly w: number; readonly h: number; readonly rough?: boolean },
-) {
-  const definition = definitionOf(origin.block)
-  const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
-  return definition.sketchOf?.(origin.props, kit, deck.theme, frame)
 }
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
