@@ -27,6 +27,7 @@ export const doomRefusals = [
   "server",
   "expired",
   "newer",
+  "limit",
 ] as const
 
 export type DoomRefusal =
@@ -37,6 +38,7 @@ export type DoomRefusal =
       readonly refused: doom.Refusal["refused"]
       readonly node?: doom.NodeId
       readonly prop?: doom.WriteKey
+      readonly field?: string
     }
 
 export type DoomResult<Value> = ({ readonly ok: true } & Value) | DoomRefusal
@@ -152,7 +154,7 @@ const whole = (raw: unknown): raw is number => typeof raw === "number" && Number
 function refusalOf(body: Record<string, unknown>): DoomRefusal {
   const { refusal } = body
   if (refusal === "edit") {
-    const { refused, node, prop } = body
+    const { refused, node, prop, field } = body
     if (typeof refused !== "string" || !refusedKinds.includes(refused)) return again
     return {
       ok: false,
@@ -160,6 +162,7 @@ function refusalOf(body: Record<string, unknown>): DoomRefusal {
       refused: refused as doom.Refusal["refused"],
       ...(typeof node === "string" ? { node: node as doom.NodeId } : {}),
       ...(typeof prop === "string" ? { prop: prop as doom.WriteKey } : {}),
+      ...(field === "account" ? { field } : {}),
     }
   }
   return typeof refusal === "string" && (doomRefusals as readonly string[]).includes(refusal)

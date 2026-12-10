@@ -202,6 +202,7 @@ export async function makeTemplate(
     readonly mint: () => string
     readonly people: PeopleOf
     readonly redact: RedactTemplate
+    readonly room?: () => Promise<boolean>
   },
 ) {
   const opened = await openDoom(db, { deck: parsed.deck, onces: [] }, email)
@@ -217,7 +218,7 @@ export async function makeTemplate(
     db,
     made.store,
     { fold: redaction.doom, media: async (assets) => (await db.query<Held>(deckMediaSql, [parsed.deck, assets])).rows },
-    { deck: made.mint() as DeckId, email },
+    { deck: made.mint() as DeckId, email, ...(made.room === undefined ? {} : { room: made.room }) },
     {
       made: {
         id: template,
@@ -434,6 +435,7 @@ export async function useTemplate(
   email: string,
   store: OriginalStore | undefined,
   mint: () => string,
+  room?: () => Promise<boolean>,
 ) {
   const { rows } = await db.query<{ fold: unknown }>(
     `select t.published_fold as fold from deck.template t
@@ -449,7 +451,7 @@ export async function useTemplate(
     db,
     store,
     { fold, media },
-    { deck: mint() as DeckId, email, name: parsed.name },
+    { deck: mint() as DeckId, email, name: parsed.name, ...(room === undefined ? {} : { room }) },
     { used: parsed.template },
   )
 }

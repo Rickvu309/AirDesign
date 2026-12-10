@@ -5,6 +5,7 @@ import { DecksShell } from "@/decks/decks-shell"
 const words = {
   deck: { title: productCopy.deckNotFoundTitle, body: productCopy.deckNotFoundBody },
   address: { title: productCopy.addressNotFoundTitle, body: productCopy.addressNotFoundBody },
+  full: { title: productCopy.deckFullTitle, body: productCopy.deckFullBody },
 } as const
 
 export type NotFoundKind = keyof typeof words

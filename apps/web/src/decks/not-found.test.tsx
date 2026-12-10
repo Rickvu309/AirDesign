@@ -5,7 +5,7 @@ import { NotFound } from "@/decks/not-found"
 
 const escaped = (text: string) => text.replaceAll("'", "&#x27;")
 
-const page = (kind: "address" | "deck") => renderToStaticMarkup(<NotFound kind={kind} />)
+const page = (kind: "address" | "deck" | "full") => renderToStaticMarkup(<NotFound kind={kind} />)
 
 it("names a wrong address and links to the decks", () => {
   const html = page("address")
@@ -19,6 +19,13 @@ it("names a missing deck and links to the decks", () => {
   const html = page("deck")
   expect(html).toContain(productCopy.deckNotFoundTitle)
   expect(html).toContain(escaped(productCopy.deckNotFoundBody))
+  expect(html).toMatch(new RegExp(`<a href="/"[^>]*>${productCopy.goToDecks}</a>`))
+})
+
+it("says an account cannot start a new deck, why, and what to do", () => {
+  const html = page("full")
+  expect(html).toContain(productCopy.deckFullTitle)
+  expect(html).toContain(escaped(productCopy.deckFullBody))
   expect(html).toMatch(new RegExp(`<a href="/"[^>]*>${productCopy.goToDecks}</a>`))
 })
 

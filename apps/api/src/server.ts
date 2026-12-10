@@ -50,7 +50,7 @@ import { healthRoutes } from "./health-route.js"
 import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
-import { logoFinder } from "./doom/brand-logo.js"
+import { countedFinder } from "./logo-lookups.js"
 import { sendJson, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { answeredAtMcpDoor } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
@@ -327,7 +327,8 @@ async function mcpRoute(visit: Visit): Promise<void> {
         fonts: options.fonts,
         ...(options.originals === undefined ? {} : { originals: options.originals }),
         ...(options.imageNet === undefined ? {} : { imageNet: options.imageNet }),
-        logos: logoFinder(options),
+        logos: countedFinder(visit, called.email),
+        accountLimits: options.accountLimits,
         screenshots: options.screenshots,
         decks: options.decks,
         screenshotWait: options.screenshotWait,
@@ -402,7 +403,7 @@ export const routes: readonly Route[] = [
   crashReportRoute(http),
   intercomTokenHttp(http),
   ...doomRouteList(http),
-  logoRoute(http, (visit: Visit) => logoFinder(visit.options)),
+  logoRoute(http, countedFinder),
   ...shareRouteList({
     ...http,
     deckLimit,

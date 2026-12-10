@@ -11,6 +11,7 @@ import type { Sender } from "./platform/mail.js"
 import type { InviteMails } from "./platform/mail-limit.js"
 import type { OriginalStore } from "./platform/original-store.js"
 import type { PinnedNet } from "./platform/pinned-net.js"
+import type { AccountLimits } from "./platform/account-limits.js"
 import type { Sql } from "./platform/pool.js"
 import type { InstrumentMcp, ReportCrash, Track } from "./signals/signals.js"
 
@@ -38,6 +39,7 @@ export type ApiOptions = {
   readonly clientNet?: PinnedNet
   readonly logoNet?: PinnedNet
   readonly logoDevKey?: string
+  readonly accountLimits?: AccountLimits
   readonly screenshotWait?: number
   readonly viewHold?: number
   readonly aira?: AiraSettings

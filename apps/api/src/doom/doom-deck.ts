@@ -49,8 +49,8 @@ const askedHeldSql = openWith(askedOnces, callerRole, heldNodes("$5"))
 
 const insertSql = `
 with inserted as (
-  insert into deck.doom (id, owner, name, rev, runs, elements, slides)
-  values ($1, $2, $3, $4, $5::jsonb, $6, $7)
+  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored)
+  values ($1, $2, $3, $4, $5::jsonb, $6, $7, octet_length($9::text))
   on conflict (id) do nothing
   returning id, rev
 ),
@@ -64,7 +64,8 @@ select pg_notify('deck', deck || ':' || rev::text) as notified from logged`
 const updateSql = `
 with updated as (
   update deck.doom
-  set rev = $2, runs = coalesce($3::jsonb, runs), elements = $4, slides = $5, name = coalesce($6, name), edited = now()
+  set rev = $2, runs = coalesce($3::jsonb, runs), elements = $4, slides = $5, name = coalesce($6, name), edited = now(),
+    stored = stored + octet_length($9::text) + coalesce(octet_length($11::text), 0)
   where id = $1 and rev = $7 and removals = $14 and ${editorSql("id", "$13")} and trashed is null
   returning id, rev
 ),
@@ -141,8 +142,10 @@ export async function createDoom(
   email: string,
   start: DeckStart = {},
   created?: () => void,
+  room?: () => Promise<boolean>,
 ) {
   if ((await readStored(db, parsed.deck, email)) === undefined) {
+    if (room !== undefined && !(await room())) return refusal("limit")
     const format = start.format ?? (await accountFormat(db, email))
     const edit = { ...startEdit({ ...start, format }), rev: doom.rev(1) }
     const started = doom.applyEdit(doom.emptyDoom, edit)
@@ -210,6 +213,7 @@ export async function editDoom(
   parsed: { readonly deck: DeckId; readonly edit: Readonly<Record<string, unknown>> },
   email: string,
   still: (part: doom.Doom) => boolean = () => true,
+  stores = Number.POSITIVE_INFINITY,
 ) {
   const { seeds, regrouped, removed: nulled, relinked } = seedsOf(parsed.edit)
   let removed = nulled
@@ -221,6 +225,8 @@ export async function editDoom(
     if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
     if (!mayEdit(stored.role)) return refusal("owner")
     if (stored.landed !== null) return { ok: true, deck: parsed.deck, rev: stored.landed } as const
+    if (parsed.edit.runUndo === undefined && Number(stored.stored) >= stores)
+      return editRefusal({ refused: "limit", field: "account" })
     const part = partOf(stored)
     if (part === undefined) return refusal("payload")
     if (!still(part)) return refusal("stale")

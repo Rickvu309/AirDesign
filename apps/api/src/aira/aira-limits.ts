@@ -1,11 +1,17 @@
 import { allowance } from "@airdesign/usage"
 
-export type AiraLimits = { readonly allowance: number; readonly countries: boolean }
+export type AiraLimits = { readonly allowance: number; readonly countries: boolean; readonly ceiling?: number }
 
-export const hostedLimits: AiraLimits = { allowance, countries: true }
+const hostedCeiling = 1_000 * 1_000_000_000
+
+export const hostedLimits: AiraLimits = { allowance, countries: true, ceiling: hostedCeiling }
 
 export function capOf(settings: { readonly limits?: AiraLimits } | undefined): number {
   return (settings?.limits ?? hostedLimits).allowance
+}
+
+export function ceilingOf(settings: { readonly limits?: AiraLimits } | undefined): number {
+  return (settings?.limits ?? hostedLimits).ceiling ?? Number.POSITIVE_INFINITY
 }
 
 export const supportedCountries: ReadonlySet<string> = new Set(

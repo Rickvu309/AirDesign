@@ -6,6 +6,7 @@ import { limits } from "@airdesign/doom"
 
 import { readImage } from "../platform/image-fetch.js"
 import type { OriginalStore } from "../platform/original-store.js"
+import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import type { Sql } from "../platform/pool.js"
 import { hashSecret } from "../platform/secrets.js"
 import { canEditDeck } from "./deck-access.js"
@@ -57,6 +58,7 @@ export async function uploadImage(
   token: string | null,
   body: () => Promise<Uint8Array | undefined>,
   store: OriginalStore | undefined,
+  stores = Number.POSITIVE_INFINITY,
 ): Promise<Uploaded> {
   const held =
     token === null ? undefined : (await db.query<{ deck: DeckId; email: string }>(heldSql, [hashSecret(token)])).rows[0]
@@ -65,7 +67,7 @@ export async function uploadImage(
   if (bytes === undefined) return refusedUpload(413, "size", notUsed(imageReasons.size))
   const image = await readImage(bytes)
   if (!image.ok) return refusedUpload(415, image.refusal, notUsed(imageReasons[image.refusal]))
-  const kept = await keepMedia(db, held.deck, image.bytes, held.email, store)
+  const kept = await keepMedia(db, held.deck, image.bytes, held.email, store, stores)
   if (kept.ok) {
     const fill = JSON.stringify({ image: kept.sha256 })
     return {
@@ -85,7 +87,11 @@ export async function uploadImage(
 }
 
 type UploadVisit = {
-  readonly options: { readonly deck: Sql; readonly originals?: OriginalStore | undefined }
+  readonly options: {
+    readonly deck: Sql
+    readonly originals?: OriginalStore | undefined
+    readonly accountLimits?: AccountLimits
+  }
   readonly query: URLSearchParams
   readonly res: ServerResponse
   readonly body: () => Promise<Uint8Array | undefined>
@@ -99,7 +105,13 @@ export function imageUploadRoute<Visit extends UploadVisit>(
     path: imageUploadPath,
     cap: limits.media,
     serve: async ({ options, query, res, body }: Visit) => {
-      const uploaded = await uploadImage(options.deck, query.get("token"), body, options.originals)
+      const uploaded = await uploadImage(
+        options.deck,
+        query.get("token"),
+        body,
+        options.originals,
+        accountLimitsOf(options).stored,
+      )
       sendJson(res, uploaded.status, uploaded.body)
     },
   }

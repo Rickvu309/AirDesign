@@ -24,6 +24,7 @@ export type SharingDeps = {
   readonly mint: () => string
   readonly redact: RedactTemplate
   readonly origin: string
+  readonly room?: () => Promise<boolean>
 }
 
 const known = ["deck", "owner", "missing", "limit", "field"] as const
@@ -73,6 +74,7 @@ export async function agentSharing(ask: ShareAsk, deps: SharingDeps): Promise<Sh
               mint: deps.mint,
               people,
               redact: deps.redact,
+              ...(deps.room === undefined ? {} : { room: deps.room }),
             }),
           )
     case "presentLink": {

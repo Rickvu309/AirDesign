@@ -6,7 +6,7 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 47 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
+AirDesign reads these 51 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
 
 ## Database
 
@@ -174,6 +174,20 @@ The R2 bucket name.
 
 - Value: an R2 bucket name, such as `airdesign-files`.
 
+### ACCOUNT_DECKS
+
+How many decks one account may keep, trashed decks included. An account at the limit still opens, edits and deletes its decks; only a new deck is refused. With nothing set it is 5000. Set off for no limit.
+
+- Value: a whole number, or off, such as `5000`.
+- Default: `5000`.
+
+### ACCOUNT_STORAGE_GB
+
+How much one account's decks may store, in gigabytes: their pictures and every edit saved from now on, counted on the deck's owner. An account past it still opens its decks, deletes them and undoes an agent's run; new pictures, decks and edits are refused until decks are deleted. With nothing set it is 20. Set off for no limit.
+
+- Value: a whole number of gigabytes, or off, such as `20`.
+- Default: `20`.
+
 ## Aira
 
 ### AIRA_ANTHROPIC_KEY
@@ -210,6 +224,14 @@ Caps what each account spends on Aira's model each week, in US dollars, reset ev
 
 - Value: an amount of US dollars, or off, such as `off`.
 - Default: `4`.
+- On your own server: `off`.
+
+### AIRA_WEEKLY_CEILING
+
+Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. With nothing set the cap is 1000 dollars. On your own server set off for no shared cap, or your own amount.
+
+- Value: an amount of US dollars, or off, such as `off`.
+- Default: `1000`.
 - On your own server: `off`.
 
 ### AIRA_COUNTRY_CHECK
@@ -301,6 +323,13 @@ The Linear label for feedback from people.
 The Linear label for feedback from agents.
 
 - Value: a Linear label id, such as `your-label-id`.
+
+### LOGO_LOOKUPS_PER_HOUR
+
+How many brands each account may look up in an hour that no earlier lookup found, since each one can call logo.dev and store a logo for everyone. A brand already found does not count. With nothing set it is 120. Set off for no limit.
+
+- Value: a whole number, or off, such as `120`.
+- Default: `120`.
 
 ### LOGO_DEV_SECRET_KEY
 

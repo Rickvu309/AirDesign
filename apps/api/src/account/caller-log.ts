@@ -33,10 +33,11 @@ async function admittedAsKnown(
   kind: LimitKind,
   now: number,
   agent: string | undefined,
+  most: number | undefined,
 ): Promise<Admission | undefined> {
   const known = knownLogs.get(email)
   if (known === undefined) return undefined
-  const admission = admit(known, kind, now, agent)
+  const admission = admit(known, kind, now, agent, most)
   if (!admission.ok) return undefined
   const swapped = await db.query("update session.caller_log set events = $2 where email = $1 and events = $3::jsonb", [
     email,
@@ -54,12 +55,13 @@ export async function admitCaller(
   kind: LimitKind,
   now: number,
   agent?: string,
+  most?: number,
 ): Promise<Admission> {
-  const fast = await admittedAsKnown(db, email, kind, now, agent)
+  const fast = await admittedAsKnown(db, email, kind, now, agent, most)
   if (fast !== undefined) return fast
   return withLock(db, email, async (client) => {
     const read = await lockedLog(client, email)
-    const admission = admit(read, kind, now, agent)
+    const admission = admit(read, kind, now, agent, most)
     if (admission.ok) await writeLog(client, email, admission.log)
     remember(email, admission.ok ? admission.log : read)
     return admission

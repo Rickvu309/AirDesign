@@ -112,11 +112,24 @@ describe("readStartSettings", () => {
         key: undefined,
         secret: undefined,
         model: undefined,
-        limits: { allowance: 4_000_000_000, countries: true },
+        limits: { allowance: 4_000_000_000, countries: true, ceiling: 1_000_000_000_000 },
       },
+      accountLimits: { logoLookups: 120, decks: 5_000, stored: 20_000_000_000 },
       compareFontLayout: false,
       signals: { key: undefined, host: undefined, internalEmails: undefined },
       intercom: undefined,
+    })
+  })
+
+  it("reads each account limit as a whole number, or off for none, and refuses anything else", () => {
+    expect(
+      readStartSettings({ ...good, LOGO_LOOKUPS_PER_HOUR: "off", ACCOUNT_DECKS: "40", ACCOUNT_STORAGE_GB: "2" }),
+    ).toMatchObject({ accountLimits: { logoLookups: Number.POSITIVE_INFINITY, decks: 40, stored: 2_000_000_000 } })
+    expect(readStartSettings({ ...good, AIRA_WEEKLY_CEILING: "off" })).toMatchObject({
+      aira: { limits: { ceiling: Number.POSITIVE_INFINITY } },
+    })
+    expect(readStartSettings({ ...good, ACCOUNT_DECKS: "many" })).toMatchObject({
+      refusal: expect.stringContaining("ACCOUNT_DECKS is not a whole number"),
     })
   })
 

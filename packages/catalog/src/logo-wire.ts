@@ -78,7 +78,7 @@ export type LogoMiss = "none" | "small"
 
 export type LogosFound =
   | { readonly ok: true; readonly logos: readonly LogoCandidate[] }
-  | { readonly ok: false; readonly refusal: "field" | "session" | "payload" | LogoMiss }
+  | { readonly ok: false; readonly refusal: "field" | "session" | "payload" | "limit" | LogoMiss }
 
 const candidate = z.object({
   id: z.string().regex(/^[0-9a-f]{64}$/),
@@ -94,7 +94,7 @@ const candidate = z.object({
 
 const found = z.union([
   z.object({ ok: z.literal(true), logos: z.array(candidate).max(8) }),
-  z.object({ ok: z.literal(false), refusal: z.enum(["field", "session", "none", "small"]) }),
+  z.object({ ok: z.literal(false), refusal: z.enum(["field", "session", "limit", "none", "small"]) }),
 ])
 
 export const logoRoutes = {

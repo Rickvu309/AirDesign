@@ -84,6 +84,7 @@ export const airaRefusalWords: Readonly<Record<EditRefusal | "unreached", string
   payload: unsaved,
   store: unsaved,
   fonts: "Aira couldn’t remove auto layout until the text could be measured.",
+  full: "This account stores as much as this server keeps. Delete decks you no longer need, then try again.",
   unreached: "Aira lost its connection during this step. Check your connection and try again.",
 }
 

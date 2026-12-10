@@ -9,6 +9,7 @@ export type Notice = {
   readonly refused: doom.Refusal["refused"]
   readonly node?: doom.NodeId
   readonly prop?: doom.WriteKey
+  readonly field?: string
   readonly because?: string
 }
 

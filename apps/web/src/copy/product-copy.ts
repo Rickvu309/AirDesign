@@ -111,6 +111,9 @@ export const productCopy = {
   goToDecks: "Go to your decks",
   deckNotFoundTitle: "Deck not found",
   deckNotFoundBody: "It may have been deleted, or it may belong to another account.",
+  deckFullTitle: "Unable to start a new deck",
+  deckFullBody:
+    "This account started several decks in the last minute, or keeps as many decks or files as this server allows. Wait a minute, or delete decks you no longer need, then try again.",
   addressNotFoundTitle: "Page not found",
   addressNotFoundBody: "Check the address and try again.",
   newerVersion: "AirDesign has a new version. Reload so your edits save.",
