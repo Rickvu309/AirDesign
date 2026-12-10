@@ -1,7 +1,7 @@
 import { failedScripts, failedSteps, failedTests, plainLog } from "../shared/failed-tests.mjs"
 import { propertyReplay } from "../shared/property-seed.mjs"
 import { failureExcerpt, raceKey, raceTitle } from "../fresh-run/race-issue.mjs"
-import { sweepOnly } from "../test-selection/style-sweep.mjs"
+import { sweepOnlyStyles } from "../test-selection/style-sweep.mjs"
 
 const redConclusions = new Set(["failure", "timed_out", "startup_failure"])
 const testSteps = new Set(["unit-tests", "script-tests", "browser-tests", "test", "tooling", "browser"])
@@ -68,7 +68,21 @@ const rerunsAtGreen = (each) =>
   each.added !== true && each.verdict === "real" && (each.repeated === true || !browserTest.test(each.test.file))
 const sameSeed = (test) => (test.replay === undefined ? "" : ", with the same seed and path")
 
-const afterRerun = (each, rerun) => {
+const flakeAtRed = (each, outcome, rerunRed) => {
+  if (rerunRed === undefined || each.repeated === true || sweepOnlyStyles(each.test).length === 0) return undefined
+  const again = rerunRed(each.test)
+  return again.result !== "passes"
+    ? undefined
+    : {
+        ...each,
+        verdict: "race",
+        flake: true,
+        rerun: again,
+        why: `it fails only in a style a pull request does not sweep, and passes at the last green commit ${short(outcome.at)} and again at the red commit ${short(again.at)} itself${sameSeed(each.test)}, so it is a flake`,
+      }
+}
+
+const afterRerun = (each, rerun, rerunRed) => {
   const outcome = rerun(each.test)
   if (outcome.result === "fails")
     return {
@@ -78,11 +92,13 @@ const afterRerun = (each, rerun) => {
       why: `it fails the same way at the last green commit ${short(outcome.at)} too${sameSeed(each.test)}, so no commit after it caused this`,
     }
   if (outcome.result === "passes")
-    return {
-      ...each,
-      rerun: outcome,
-      why: `${each.why}, and it passes at the last green commit ${short(outcome.at)}${sameSeed(each.test)}`,
-    }
+    return (
+      flakeAtRed(each, outcome, rerunRed) ?? {
+        ...each,
+        rerun: outcome,
+        why: `${each.why}, and it passes at the last green commit ${short(outcome.at)}${sameSeed(each.test)}`,
+      }
+    )
   return {
     ...each,
     verdict: "unknown",
@@ -91,11 +107,11 @@ const afterRerun = (each, rerun) => {
   }
 }
 
-const rerunEach = ({ judged, checks, rerun }) => {
+const rerunEach = ({ judged, checks, rerun, rerunRed }) => {
   const certain = checks.length > 0 || judged.some((each) => each.verdict === "real" && !rerunsAtGreen(each))
   return rerun === undefined || certain
     ? judged
-    : judged.map((each) => (rerunsAtGreen(each) ? afterRerun(each, rerun) : each))
+    : judged.map((each) => (rerunsAtGreen(each) ? afterRerun(each, rerun, rerunRed) : each))
 }
 
 const addedOwn = ({ test, title, added }) =>
@@ -116,6 +132,7 @@ export const judgeRun = ({
   races,
   earlier = new Set(),
   rerun,
+  rerunRed,
   reaches = () => true,
   addedBetween,
   from,
@@ -141,7 +158,7 @@ export const judgeRun = ({
       testVerdict({ test, files, races: raceKeys, earlier, reachable })
     )
   })
-  const tests = rerunEach({ judged, checks, rerun })
+  const tests = rerunEach({ judged, checks, rerun, rerunRed })
   const unnamed = [
     ...read.flatMap((each) => each.unnamed ?? []),
     ...warnings,
@@ -169,6 +186,7 @@ const judgeStreak = ({ streak, green, jobsOf, filesBetween, races, rerun, jobsRe
       races,
       earlier: new Set(firstSeen.keys()),
       rerun: rerunAt(rerun, green.sha),
+      rerunRed: rerunAt(rerun, run.sha),
       addedBetween,
       from: before.sha,
       to: run.sha,
@@ -188,7 +206,7 @@ const racesIn = (judged, races) => {
       .filter(
         (test) =>
           (test.unreachable && !known.has(raceKey(test.title))) ||
-          (test.rerun?.result === "unclear" && !known.has(raceKey(test.title))) ||
+          ((test.rerun?.result === "unclear" || test.flake === true) && !known.has(raceKey(test.title))) ||
           (each.verdict === "suspect" &&
             test.verdict === "suspect" &&
             failed.filter((title) => title === test.title).length === 1),
@@ -245,10 +263,8 @@ export const decide = ({ runs, commits, jobsOf, filesBetween, races, rerun, jobs
   const pending = streak.slice(0, start).find((each) => each.status !== "completed")
   if (pending !== undefined) return { action: "wait", run: pending, green, judged }
   const from = start === 0 ? green : streak[start - 1]
-  const failing = deciding.tests.filter((each) => each.verdict === deciding.verdict)
-  const oldStylesOnly = real !== undefined && real.checks.length === 0 && failing.every((each) => sweepOnly(each.test))
   return {
-    action: real === undefined ? "suspect" : oldStylesOnly ? "fix-forward" : "revert",
+    action: real === undefined ? "suspect" : "revert",
     target: commits[at.get(from.sha) + 1],
     run: streak[start],
     green,

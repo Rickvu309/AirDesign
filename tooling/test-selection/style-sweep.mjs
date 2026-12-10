@@ -40,11 +40,10 @@ const sweptSuite = /^packages\/(?:agent\/src\/(?:taste-fitness|block-sizes)|tast
 
 const stylesNamed = (name) => everyStyle.filter((style) => new RegExp(`(?:^|[\\s/>])${style}(?=[\\s/]|$)`).test(name))
 
-export const sweepOnly = (test) => {
-  if (!sweptSuite.test(test.file ?? "")) return false
-  const named = stylesNamed(test.name ?? "")
-  return named.length > 0 && named.some((style) => !pullRequestStyles.includes(style))
-}
+export const sweepOnlyStyles = (test) =>
+  sweptSuite.test(test.file ?? "")
+    ? stylesNamed(test.name ?? "").filter((style) => !pullRequestStyles.includes(style))
+    : []
 
 const onGitHubCi = (env) => env.GITHUB_ACTIONS === "true"
 

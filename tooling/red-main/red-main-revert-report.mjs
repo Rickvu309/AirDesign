@@ -3,6 +3,7 @@ import { plainLog } from "../shared/failed-tests.mjs"
 import { failureExcerpt } from "../fresh-run/race-issue.mjs"
 import { titleFaults } from "../shared/title.mjs"
 import { rerunCommand, rerunLine } from "./green-rerun.mjs"
+import { sweepOnlyStyles } from "../test-selection/style-sweep.mjs"
 
 const runnerPath = /\/home\/runner\/work\/[^/\s]+\/[^/\s]+\//g
 const excerptLimit = 2
@@ -61,6 +62,20 @@ export const rerunHint = (decision) => {
   return first === undefined ? "" : ` Rerun the first failure alone: \`${rerunLine(rerunCommand(first.test))}\``
 }
 
+const styleName = (style) => `${style[0].toUpperCase()}${style.slice(1)}`
+const listed = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`)
+
+export const oldStylesNote = (decision) => {
+  const judgment = decision?.judgment
+  if (judgment?.verdict !== "real" || judgment.checks.length > 0) return ""
+  const failing = judgment.tests.filter((each) => each.verdict === "real")
+  const styles = failing.map((each) => sweepOnlyStyles(each.test))
+  if (failing.length === 0 || styles.some((each) => each.length === 0)) return ""
+  const [first] = failing
+  const shown = listed([...new Set(styles.flat())].map(styleName))
+  return ` Its pull request ran House and Midnight and passed; this fault shows in ${shown}: run \`${rerunLine(rerunCommand(first.test))}\` and \`pnpm test:all-styles ${first.test.file}\`, fix, and land again.`
+}
+
 export const testExcerpt = (log, test) => beforeAttachment(failureExcerpt(log, test)).replace(runnerPath, "")
 
 export const revertPull = ({
@@ -93,7 +108,7 @@ export const revertPull = ({
     : [
         suspect
           ? `ci failed on main, and the first red commit is \`${short(target)}\` from ${named}, "${title}". Only browser tests that ${named} reaches through app code failed, and one red may be a race. The red-main bot merges this pull request only once a later push run on main fails the same test, and its own ci passes. It closes it if a later push run on main passes first, and records the failure as a race.`
-          : `ci failed on main, and the first red commit is \`${short(target)}\` from ${named}, "${title}". This reverts it so main goes green again. The red-main bot merges this pull request once its ci passes while main is still red. It closes it instead if main goes green first, because someone fixed forward.`,
+          : `ci failed on main, and the first red commit is \`${short(target)}\` from ${named}, "${title}". This reverts it so main goes green again.${oldStylesNote(decision)} The red-main bot merges this pull request once its ci passes while main is still red. It closes it instead if main goes green first, because someone fixed forward.`,
         "",
         `- First red run: ${runUrl(repository, decision.run.id)} at \`${short(decision.run.sha)}\``,
         `- Last green run: ${runUrl(repository, decision.green.id)} at \`${short(decision.green.sha)}\``,
@@ -142,7 +157,7 @@ export const revertPull = ({
     "",
     drill
       ? `This reverts commit ${target} for the red-main drill in ${runUrl(repository, drill.id)}.`
-      : `This reverts commit ${target}, the first red commit on main in ci run ${runUrl(repository, decision.run.id)}.`,
+      : `This reverts commit ${target}, the first red commit on main in ci run ${runUrl(repository, decision.run.id)}.${oldStylesNote(decision)}`,
     "",
     ...changedFiles.map((file) => `Reverts: ${file}`),
     "",
