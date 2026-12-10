@@ -2,7 +2,7 @@ import type { Hex } from "@airdesign/doom"
 
 import { fetchBytes, fetchImage } from "./image-fetch.js"
 import type { PinnedNet } from "./pinned-net.js"
-import { sharpEnough, type SiteIcons } from "./site-icons.js"
+import { iconCap, sharpEnough, type SiteIcons } from "./site-icons.js"
 
 const answerCap = 50_000
 const downloadHost = "img.logo.dev"
@@ -49,7 +49,7 @@ export async function logoDevLogo(domain: string, logoDev: LogoDev, deadline: nu
   if (download === undefined) return { ok: false, miss: "none" }
   download.searchParams.set("size", "800")
   download.searchParams.set("format", "png")
-  const fetched = await fetchImage(download.href, logoDev.image, { wait: left() })
+  const fetched = await fetchImage(download.href, logoDev.image, { wait: left(), cap: iconCap })
   if (!fetched.ok) return { ok: false, miss: "none" }
   if (!sharpEnough(fetched)) return { ok: false, miss: "small" }
   return { ok: true, icon: fetched, ...(color === undefined ? {} : { color }) }

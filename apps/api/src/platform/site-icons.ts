@@ -7,6 +7,7 @@ export const pageNet = pinnedNet(
 )
 
 const leastIconSide = 64
+export const iconCap = 512 * 1024
 
 const pageCap = 600_000
 const manifestCap = 100_000
@@ -144,7 +145,7 @@ export async function siteIcons(
   const tries = [...ordered.slice(0, iconTries).map((icon) => icon.href), conventional]
   for (const href of new Set(tries)) {
     if (left() <= 1) break
-    const fetched = await fetchImage(href, net.image, { wait: left() })
+    const fetched = await fetchImage(href, net.image, { wait: left(), cap: iconCap })
     if (!fetched.ok) continue
     if (sharpEnough(fetched)) return { ok: true, icon: fetched }
     small = true

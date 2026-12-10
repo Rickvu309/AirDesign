@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
 
-import { deckRoutes, doomRoutes } from "@airdesign/catalog"
+import { accountRoutes, deckRoutes, doomRoutes, shareRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -57,10 +57,11 @@ async function signedIn(base: string) {
   const post = async (path: string, body: unknown) => (await ask(base, "POST", path, body, cookie)).json as any
   const create = (deck = `totals${randomBytes(6).toString("hex")}`) =>
     post(doomRoutes.create.path, { deck }).then((answer) => ({ deck, answer }))
+  const writer = `p${randomBytes(4).toString("hex")}`
   let made = 0
   const write = (deck: string, once: string, words: string) => {
     made += 1
-    const node = doom.nodeId(`p:${String(made)}`)
+    const node = doom.nodeId(`${writer}:${String(made)}`)
     return post(doomRoutes.edit.path, {
       deck,
       edit: {
@@ -165,11 +166,12 @@ describe("an account at its stored total", () => {
   it("keeps editing an account whose pictures stored before this change pass the total, and refuses it a new picture", async () => {
     const someone = await signedIn(bases.tight)
     const { deck } = await someone.create()
-    await decksDb!.query("insert into deck.media (key, deck, sha256, bytes) values ($1, $2, $3, $4)", [
+    await decksDb!.query("insert into deck.media (key, deck, sha256, bytes, account) values ($1, $2, $3, $4, $5)", [
       `before/${deck}`,
       deck,
       "d".repeat(64),
       90_000,
+      someone.email,
     ])
     expect((await someone.write(deck, "after-pictures", "Still editable")).ok).toBe(true)
     expect(await someone.post(deckRoutes.mediaUpload.path, { deck, bytes: 10, sha256: "e".repeat(64) })).toMatchObject({
@@ -186,4 +188,96 @@ describe("an account at its stored total", () => {
       expect((await someone.write(deck, `w${String(landed)}`, "x".repeat(150))).ok).toBe(true)
     clock += 61_000
   }, 60_000)
+})
+
+describe("a deck shared with someone who edits it", () => {
+  const fill = async (writer: Awaited<ReturnType<typeof signedIn>>, deck: string, tag: string) => {
+    let last: any
+    for (let landed = 0; landed < 1_000; landed += 1) {
+      last = await writer.write(deck, `${tag}${String(landed)}`, "x".repeat(150))
+      if (last.ok !== true) return { landed, last }
+    }
+    return { landed: 1_000, last }
+  }
+
+  it.each(["invited", "link"] as const)(
+    "charges a collaborator's edits to the collaborator, so the owner keeps editing every deck (%s)",
+    async (how) => {
+      const owner = await signedIn(bases.tight)
+      const editor = await signedIn(bases.tight)
+      const { deck: shared } = await owner.create()
+      const { deck: other } = await owner.create()
+      const opened =
+        how === "invited"
+          ? await owner.post(shareRoutes.share.path, { deck: shared, email: editor.email, role: "can-edit" })
+          : await owner.post(shareRoutes.link.path, { deck: shared, access: "everyone", role: "can-edit" })
+      expect(opened.ok).toBe(true)
+      const filled = await fill(editor, shared, "c")
+      expect(filled.landed).toBeGreaterThan(50)
+      expect(filled.last).toMatchObject({ ok: false, refusal: "edit", refused: "limit", field: "account" })
+      expect((await owner.write(other, "owner-other", "The owner's own deck")).ok).toBe(true)
+      expect((await owner.write(shared, "owner-shared", "The owner's shared deck")).ok).toBe(true)
+      expect(
+        await owner.post(deckRoutes.mediaUpload.path, { deck: other, bytes: 10, sha256: "f".repeat(64) }),
+      ).toMatchObject({
+        ok: true,
+      })
+      expect((await owner.create()).answer.ok).toBe(true)
+      expect((await editor.create()).answer).toMatchObject({ ok: false, refusal: "limit" })
+      clock += 61_000
+    },
+    120_000,
+  )
+
+  it("charges a collaborator's pictures on a shared deck to the collaborator", async () => {
+    const owner = await signedIn(bases.tight)
+    const editor = await signedIn(bases.tight)
+    const { deck: shared } = await owner.create()
+    const { deck: other } = await owner.create()
+    expect((await owner.post(shareRoutes.share.path, { deck: shared, email: editor.email, role: "can-edit" })).ok).toBe(
+      true,
+    )
+    expect(
+      (await editor.post(deckRoutes.mediaUpload.path, { deck: shared, bytes: 50_000, sha256: "a".repeat(64) })).ok,
+    ).toBe(true)
+    expect(
+      (await owner.post(deckRoutes.mediaUpload.path, { deck: other, bytes: 50_000, sha256: "b".repeat(64) })).ok,
+    ).toBe(true)
+    expect(
+      await editor.post(deckRoutes.mediaUpload.path, { deck: shared, bytes: 20_000, sha256: "c".repeat(64) }),
+    ).toMatchObject({
+      ok: false,
+      refusal: "limit",
+    })
+    clock += 61_000
+  })
+
+  it("leaves a collaborator's edits off the owner's total after the collaborator deletes their account", async () => {
+    const owner = await signedIn(bases.tight)
+    const editor = await signedIn(bases.tight)
+    const { deck: shared } = await owner.create()
+    expect((await owner.post(shareRoutes.share.path, { deck: shared, email: editor.email, role: "can-edit" })).ok).toBe(
+      true,
+    )
+    expect((await fill(editor, shared, "g")).last).toMatchObject({ refused: "limit", field: "account" })
+    expect((await editor.post(accountRoutes.delete.path, { email: editor.email })).ok).toBe(true)
+    expect((await owner.write(shared, "owner-after", "Still the owner's room")).ok).toBe(true)
+    clock += 61_000
+  }, 120_000)
+
+  it("frees the collaborator's room when the owner deletes the deck for good", async () => {
+    const owner = await signedIn(bases.tight)
+    const editor = await signedIn(bases.tight)
+    const { deck: shared } = await owner.create()
+    expect((await owner.post(shareRoutes.share.path, { deck: shared, email: editor.email, role: "can-edit" })).ok).toBe(
+      true,
+    )
+    expect((await fill(editor, shared, "d")).last).toMatchObject({ refused: "limit", field: "account" })
+    await owner.post(deckRoutes.trash.path, { deck: shared })
+    await owner.post(deckRoutes.delete.path, { decks: [shared] })
+    const { deck: own, answer } = await editor.create()
+    expect(answer.ok).toBe(true)
+    expect((await editor.write(own, "editor-after", "Room again")).ok).toBe(true)
+    clock += 61_000
+  }, 120_000)
 })

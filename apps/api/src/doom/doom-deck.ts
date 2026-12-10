@@ -4,6 +4,7 @@ import * as doom from "@airdesign/doom"
 
 import { definitionRefused } from "@airdesign/agent"
 import { inOpenTransaction, inTransaction, isUniqueViolation, type Sql } from "../platform/pool.js"
+import { chargedSql } from "./account-room.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { readRunRecord, readRunTimes } from "./doom-run-record.js"
@@ -59,6 +60,7 @@ logged as (
   insert into deck.doom_edit (deck, rev, once, edit) select id, rev, $8, $9::jsonb from inserted returning deck, rev
 ),
 landed as (select id from inserted),
+${chargedSql("inserted", "$2", "octet_length($9::text)")},
 written as (${writeNodesSql.replace("$NODES", "$10")})
 select pg_notify('deck', deck || ':' || rev::text) as notified from logged`
 
@@ -74,6 +76,7 @@ logged as (
   insert into deck.doom_edit (deck, rev, once, edit, replaced) select id, rev, $8, $9::jsonb, $11::jsonb from updated returning deck, rev
 ),
 landed as (select id from updated),
+${chargedSql("updated", "$13", "octet_length($9::text) + coalesce(octet_length($11::text), 0)")},
 written as (${writeNodesSql.replace("$NODES", "$10")})
 select rev, pg_notify('deck', deck || ':' || rev::text) as notified,
   case when $12::integer > 0 then deck.discard_undo_rows(deck, $13, rev, $12) end as discarded

@@ -1,12 +1,20 @@
 import type { AccountLimits } from "../platform/account-limits.js"
 import type { Sql } from "../platform/pool.js"
 
-export const accountEditsSql = (owner: string) =>
-  `(select coalesce(sum(o.stored), 0) from deck.doom o where o.owner = ${owner})`
+export const accountEditsSql = (account: string) => `(select coalesce(sum(o.stored::numeric * b.bytes / t.total), 0)
+  from deck.edit_bytes b
+  join deck.doom o on o.id = b.deck
+  cross join lateral (select sum(a.bytes) as total from deck.edit_bytes a where a.deck = b.deck) t
+  where b.account = ${account} and t.total > 0)`
 
-export const accountStoredSql = (owner: string) => `(
-  ${accountEditsSql(owner)}
-  + (select coalesce(sum(m.bytes), 0) from deck.media m join deck.doom o on o.id = m.deck where o.owner = ${owner})
+export const accountStoredSql = (account: string) => `(
+  ${accountEditsSql(account)}
+  + (select coalesce(sum(m.bytes), 0) from deck.media m where m.account = ${account})
+)`
+
+export const chargedSql = (from: string, account: string, bytes: string) => `charged as (
+  insert into deck.edit_bytes (deck, account, bytes) select id, ${account}, ${bytes} from ${from}
+  on conflict (deck, account) do update set bytes = deck.edit_bytes.bytes + excluded.bytes
 )`
 
 const roomSql = `select (select count(*) from deck.doom where owner = $1) as decks, ${accountStoredSql("$1")} as stored`
