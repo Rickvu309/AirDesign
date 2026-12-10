@@ -11,7 +11,7 @@ import {
   same,
 } from "./red-main-replay.mjs"
 import { redMainBot } from "./red-main-revert.mjs"
-import { sweepOnly } from "../test-selection/style-sweep.mjs"
+import { sweepOnlyStyles } from "../test-selection/style-sweep.mjs"
 
 const green = "1".repeat(40)
 const culprit = "2".repeat(40)
@@ -22,9 +22,10 @@ history.commits[culprit] = {
   files: ["packages/taste/src/blocks/state/takeaways/block.ts"],
 }
 const window = { commits: [green, culprit] }
-const passesAtGreen = ({ at }) => ({ result: "passes", at })
+const realAtCulprit = ({ at }) => ({ result: at === culprit ? "fails" : "passes", at })
+const flakeAtCulprit = ({ at }) => ({ result: "passes", at })
 
-const redIn = (id, name) => {
+const redIn = (id, name, rerun = realAtCulprit) => {
   logs[id] = [
     {
       name: "check (source 3/9)",
@@ -37,15 +38,22 @@ const redIn = (id, name) => {
     { id: id - 1, sha: green, status: "completed", conclusion: "success" },
     { id, sha: culprit, status: "completed", conclusion: "failure" },
   ]
-  return { runs, decision: decideIn({ ...window, runs }, culprit.slice(0, 7), new Set(), runs, passesAtGreen) }
+  return { runs, decision: decideIn({ ...window, runs }, culprit.slice(0, 7), new Set(), runs, rerun) }
 }
 
 const consulting = "consulting / wide > draws takeaways (number) without problems inside its room"
 const oldStyle = redIn(51000000002, consulting)
 same(
-  "a unit test that fails on main only in an old style a pull request never sweeps is fixed forward, not reverted",
+  "a unit test that fails on main only in an old style a pull request never sweeps, and fails again at its own commit, is reverted",
   [oldStyle.decision.action, oldStyle.decision.target, oldStyle.decision.judgment.verdict],
-  ["fix-forward", culprit, "real"],
+  ["revert", culprit, "real"],
+)
+
+const flake = redIn(51000000006, consulting, flakeAtCulprit)
+same(
+  "the same old-style failure that passes when rerun at its own commit is a flake and reverts nothing",
+  [flake.decision.action, flake.decision.judged[0].tests[0].verdict, flake.decision.judged[0].tests[0].flake],
+  ["hold", "race", true],
 )
 
 const house = redIn(51000000004, "house / wide > draws takeaways (number) without problems inside its room")
@@ -54,6 +62,12 @@ same(
   [house.decision.action, house.decision.target],
   ["revert", culprit],
 )
+const houseRerun = []
+redIn(51000000008, "house / wide > draws takeaways (number) without problems inside its room", (asked) => {
+  houseRerun.push(asked.at)
+  return { result: "passes", at: asked.at }
+})
+same("a House failure is rerun only at the last green commit, never at its own", houseRerun, [green])
 
 for (const [name, expected] of [
   ["consulting/dense / standard > draws code-block (defaults) without problems", true],
@@ -71,13 +85,13 @@ for (const [name, expected] of [
 ])
   same(
     `${name} ${expected ? "fails only in the full sweep" : "fails on a pull request too"}`,
-    sweepOnly({ file, name }),
+    sweepOnlyStyles({ file, name }).length > 0,
     expected,
   )
 same(
   "a test outside the three style-matrix suites is never sweep-only",
-  sweepOnly({ file: "packages/taste/src/part-drawing.test.ts", name: "technical / wide > draws gantt" }),
-  false,
+  sweepOnlyStyles({ file: "packages/taste/src/part-drawing.test.ts", name: "technical / wide > draws gantt" }),
+  [],
 )
 
 const forge = recorder(mainWith({ ...window, runs: oldStyle.runs }, oldStyle.runs))
@@ -85,19 +99,18 @@ said.length = 0
 await redMainBot({
   repository,
   event: { id: 51000000002, event: "push", branch: "main", sha: culprit, conclusion: "failure" },
-  io: { ...io(forge), rerun: passesAtGreen },
+  io: { ...io(forge), rerun: realAtCulprit },
 })
-const notice = said.find((line) => line.includes("fix forward")) ?? ""
-same(
-  "the bot opens no revert for an old-style red",
-  forge.calls.filter((call) => call.who === "owner" || call.args.includes("revert")).length,
-  0,
-)
-for (const words of [
-  culprit,
-  `from #${culpritNumber}`,
-  "only in old styles that a pull request does not sweep",
-  "Deploy holds the last green commit until main is green",
-  `Rerun the first failure alone: \`AIRDESIGN_STYLES=all node node_modules/vitest/vitest.mjs run ${file} -t 'consulting / wide > draws takeaways \\(number\\) without problems inside its room'\``,
+const created = forge.calls.find((call) => call.who === "owner" && call.args[0] === "pr" && call.args[1] === "create")
+const committed = forge.calls.find((call) => call.who === "git" && call.args[0] === "commit")
+const notice = said.find((line) => line.includes("to revert it")) ?? ""
+const command = `AIRDESIGN_STYLES=all node node_modules/vitest/vitest.mjs run ${file} -t 'consulting / wide > draws takeaways \\(number\\) without problems inside its room'`
+const sentence = `Its pull request ran House and Midnight and passed; this fault shows in Consulting: run \`${command}\` and \`pnpm test:all-styles ${file}\`, fix, and land again.`
+same("the bot opens a revert pull request for an old-style red", created === undefined, false)
+for (const [where, text] of [
+  ["main-is-red notice", notice],
+  ["revert pull request", created?.input ?? ""],
+  ["revert commit message", committed?.input ?? ""],
 ])
-  same(`the main-is-red notice says ${words}`, notice.includes(words), true)
+  same(`the ${where} says what the pull request missed and how to land it again`, text.includes(sentence), true)
+same("the main-is-red notice names the first red commit", notice.includes(culprit), true)
