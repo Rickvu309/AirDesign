@@ -61,7 +61,7 @@ it("names the signed-in person or agent owner on a failing route and no one on a
   const token = await grant({ email, cookie }, "sentry-agent")
   healthyTicks = 0
   const signedIn = await ask(base, "POST", crashRoute.path, { type: "TypeError", handled: true }, cookie, {
-    origin: "https://studio.example",
+    origin: "https://app.example",
   })
   healthyTicks = 1
   const agent = await ask(base, "POST", mcpRoutes.mcp.path, { jsonrpc: "2.0", id: 1, method: "ping" }, undefined, {

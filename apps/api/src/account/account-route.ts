@@ -37,6 +37,7 @@ export type AccountVisit = {
 }
 
 export type AccountHttp<Visit extends AccountVisit> = JsonHttp<Visit> & {
+  readonly ownPage: (visit: Visit) => Promise<boolean>
   readonly clearSessionCookie: (cookieDomain?: string) => readonly string[]
 }
 
@@ -46,17 +47,13 @@ type AccountRoute<Visit> = {
   readonly serve: (visit: Visit) => Promise<void>
 }
 
-export function jsonBody(req: IncomingMessage): boolean {
-  return req.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() === "application/json"
-}
-
 async function deleteAccount<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
-  const { options, req, res } = visit
+  const { options, res } = visit
   const signed = await http.signedJson(visit)
   if (signed === undefined) return
   const { email } = signed
   const confirmed = readEmail(signed.raw)
-  if (!jsonBody(req) || !confirmed.ok || confirmed.email !== email) {
+  if (!confirmed.ok || confirmed.email !== email) {
     http.sendJson(res, 400, { ok: false, refusal: "field" })
     return
   }
@@ -90,7 +87,7 @@ async function profile<Visit extends AccountVisit>(
   if (session === undefined) return
   const raw = session.raw
   const parsed = save ? readAccountName(raw) : readNoFields(raw)
-  if (!jsonBody(visit.req) || !parsed.ok) {
+  if (!parsed.ok) {
     http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
     return
   }
@@ -168,7 +165,7 @@ async function format<Visit extends AccountVisit>(http: AccountHttp<Visit>, visi
   const session = await sessionJson(http, visit)
   if (session === undefined) return
   const parsed = readSlideFormat(session.raw)
-  if (!jsonBody(visit.req) || !parsed.ok) {
+  if (!parsed.ok) {
     http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
     return
   }
@@ -177,10 +174,10 @@ async function format<Visit extends AccountVisit>(http: AccountHttp<Visit>, visi
 }
 
 async function listAgents<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
-  const { options, req, res } = visit
+  const { options, res } = visit
   const session = await sessionJson(http, visit)
   if (session === undefined) return
-  if (!jsonBody(req) || !readNoFields(session.raw).ok) {
+  if (!readNoFields(session.raw).ok) {
     http.sendJson(res, 400, { ok: false, refusal: "field" })
     return
   }
@@ -200,11 +197,11 @@ async function listAgents<Visit extends AccountVisit>(http: AccountHttp<Visit>, 
 }
 
 async function revokeAgent<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
-  const { options, req, res } = visit
+  const { options, res } = visit
   const session = await sessionJson(http, visit)
   if (session === undefined) return
   const parsed = readGrantId(session.raw)
-  if (!jsonBody(req) || !parsed.ok) {
+  if (!parsed.ok) {
     http.sendJson(res, 400, { ok: false, refusal: "field" })
     return
   }
@@ -227,6 +224,7 @@ async function revokeAgent<Visit extends AccountVisit>(http: AccountHttp<Visit>,
 
 async function signOut<Visit extends AccountVisit>(http: AccountHttp<Visit>, visit: Visit): Promise<void> {
   const { options, req, res } = visit
+  if (!(await http.ownPage(visit))) return
   if ((await visit.body()) === undefined) {
     http.answerSize(res)
     return

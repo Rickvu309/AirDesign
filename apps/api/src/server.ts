@@ -54,6 +54,7 @@ import { logoFinder } from "./doom/brand-logo.js"
 import { sendJson, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { answeredAtMcpDoor } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
+import { jsonTyped, ownPage } from "./own-page.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import { exportRoute } from "./deck-export-route.js"
@@ -177,8 +178,10 @@ async function signedIn({ options, req, res, body }: Visit): Promise<string | un
 }
 
 async function signedJson(visit: Visit): Promise<SignedJson | undefined> {
+  if (!(await ownPage(visit))) return undefined
   const email = await signedIn(visit)
   if (email === undefined) return undefined
+  if (!(await jsonTyped(visit))) return undefined
   const json = await jsonBody(visit)
   return json === undefined ? undefined : { email, raw: json.raw }
 }
@@ -373,7 +376,7 @@ async function authorizationMetadataRoute({ options, res }: Visit): Promise<void
   sendJson(res, 200, authorizationMetadata(options))
 }
 
-const http = { signedIn, signedJson, jsonRoute, answerSize, sendJson, clearSessionCookie, gone, notFound }
+const http = { ownPage, signedIn, signedJson, jsonRoute, answerSize, sendJson, clearSessionCookie, gone, notFound }
 
 export const routes: readonly Route[] = [
   ...fontRouteList,

@@ -74,7 +74,7 @@ describe("sign-in with no mail service", () => {
 
   function loggedMail(email: string): { readonly link: string; readonly code: string } {
     const line = logged.findLast((each) => each.includes(email)) ?? ""
-    return readSignInMail(line.slice(line.indexOf("\n") + 1))
+    return readSignInMail(line.slice(line.indexOf(" instead. ") + 10).replaceAll("\\n", "\n"))
   }
 
   async function open(base: string, link: string) {

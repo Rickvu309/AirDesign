@@ -1,5 +1,5 @@
 import { feedbackRoute, type Feedback, type FeedbackResult } from "@airdesign/catalog"
-import { jsonBody, sessionJson, type AccountHttp, type AccountVisit } from "./account-route.js"
+import { sessionJson, type AccountHttp, type AccountVisit } from "./account-route.js"
 import { forwardFeedback, type FeedbackSender } from "./linear-feedback.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import type { Track } from "../signals/signals.js"
@@ -84,7 +84,7 @@ export function feedbackHttp<Visit extends FeedbackVisit>(http: AccountHttp<Visi
       const session = await sessionJson(http, visit)
       if (!session) return
       const body = feedbackRoute.read(session.raw)
-      if (!body.ok || !jsonBody(visit.req)) {
+      if (!body.ok) {
         http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
         return
       }

@@ -3,6 +3,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { renderToStaticMarkup } from "react-dom/server"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
 import { accountRoutes, oauthRoutes } from "@airdesign/catalog"
+import { settleMs } from "@/connect/armed-allow"
 import { OAuthAuthorize } from "@/connect/oauth-authorize"
 
 const query = new URLSearchParams({
@@ -23,9 +24,15 @@ let close: () => void
 beforeAll(async () => {
   const name = "jsdom"
   const { JSDOM } = (await import(name)) as {
-    JSDOM: new (html: string, options: { url: string }) => { window: Window & typeof globalThis }
+    JSDOM: new (
+      html: string,
+      options: { url: string; pretendToBeVisual: boolean },
+    ) => { window: Window & typeof globalThis }
   }
-  const { window } = new JSDOM("<!doctype html><html><body></body></html>", { url: `http://localhost${address}` })
+  const { window } = new JSDOM("<!doctype html><html><body></body></html>", {
+    url: `http://localhost${address}`,
+    pretendToBeVisual: true,
+  })
   close = () => window.close()
   for (const [key, value] of Object.entries({
     window,
@@ -64,7 +71,18 @@ async function mount() {
 async function allow() {
   const button = Array.from(host.querySelectorAll("button")).find((button) => button.textContent === "Allow")
   expect(button).toBeDefined()
-  await act(async () => button?.click())
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+  await act(async () => {
+    window.dispatchEvent(new window.Event("blur"))
+    window.dispatchEvent(new window.Event("focus"))
+    vi.advanceTimersByTime(settleMs)
+  })
+  vi.useRealTimers()
+  expect(button?.getAttribute("aria-disabled")).toBeNull()
+  await act(async () => {
+    window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter" }))
+    button?.click()
+  })
 }
 function recovery(transient: boolean) {
   expect(host.textContent).not.toContain("Check your connection")

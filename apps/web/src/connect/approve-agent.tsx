@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AgentPair, type ConsentAgent } from "@/connect/agent-pair"
+import { useArmedAllow } from "@/connect/armed-allow"
 import { connectLoading, connectPermissions, signedInAccount } from "@/copy/connect-copy"
 
 export function ApproveAgent({
@@ -31,6 +32,7 @@ export function ApproveAgent({
   onSwitch?: () => void
   approving?: boolean
 }) {
+  const armed = useArmedAllow(onAllow)
   useEffect(() => {
     document.title = screenTitle
   }, [screenTitle])
@@ -127,8 +129,9 @@ export function ApproveAgent({
               size="consent"
               className="flex-1"
               disabled={approving}
+              aria-disabled={!armed.settled || undefined}
               aria-busy={approving}
-              onClick={onAllow}
+              onClick={armed.allow}
             >
               {approving ? "Allowing…" : "Allow"}
             </Button>
