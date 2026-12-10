@@ -1,4 +1,5 @@
-import { outOfTime, reportChanged, untested } from "./check-mutation.mjs"
+import { reportChanged } from "./check-mutation.mjs"
+import { outOfTime, untested } from "./mutation-says.mjs"
 import { scratchProject, vitestTest } from "./check-mutation-scratch.mjs"
 import { same } from "../shared/same.mjs"
 
