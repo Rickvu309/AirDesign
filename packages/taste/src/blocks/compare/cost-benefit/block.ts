@@ -6,7 +6,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 const rules = counts({ mostLines: 5 })
 const operatorTrack = { fr: "{layout.region.costBenefit.operatorShare}" } as const
 const money = /^([^\d−-]*)(\d[\d,]*(?:\.(\d+))?)(\D*)$/u
-const between = /\s+(?:to|–)\s+/u
+const between = /(?<!\s)\s+(?:to|–)\s+/u
 const minus = "−"
 const quoted = (said: string) => JSON.stringify(said)
 

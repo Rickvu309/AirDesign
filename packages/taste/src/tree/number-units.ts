@@ -9,19 +9,32 @@ const units = [
   "[kKMBT]|pts?|points?|pp|bps|rpm|mph",
 ].join("|")
 const currencies = String.raw`\p{Sc}|USD|EUR|GBP|CAD|AUD|JPY|CHF|CNY|INR`
-const pairs = [
-  new RegExp(String.raw`(?<![\p{L}\p{N}])(${number})(${gap})(?:${units})(?![\p{L}\p{M}\p{N}]|[-‐]\p{L})`, "gu"),
-  new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(${currencies}))(${gap})${number}`, "gu"),
-]
+const unitPair = new RegExp(
+  String.raw`(?<![\p{L}\p{N}])(${number})(${gap})(?:${units})(?![\p{L}\p{M}\p{N}]|[-‐]\p{L})`,
+  "uy",
+)
+const currencyPairs = new RegExp(String.raw`(?<![\p{L}\p{N}])(?:(${currencies}))(${gap})${number}`, "gu")
+const numberStart = /(?<![\p{L}\p{N}])[+−-]?\p{Nd}/gu
+const wholeNumber = new RegExp(number, "uy")
+
+function* unitPairs(chars: string) {
+  numberStart.lastIndex = 0
+  for (let start = numberStart.exec(chars); start !== null; start = numberStart.exec(chars)) {
+    unitPair.lastIndex = start.index
+    const found = unitPair.exec(chars)
+    if (found !== null) yield found
+    wholeNumber.lastIndex = start.index
+    wholeNumber.test(chars)
+    numberStart.lastIndex = found === null ? wholeNumber.lastIndex : start.index + found[0].length
+  }
+}
 
 export function* numberUnitPairs(chars: string) {
-  for (const pattern of pairs) {
-    for (const match of chars.matchAll(pattern)) {
-      const [text, before, space] = match
-      if (before === undefined || space === undefined) continue
-      const from = match.index + before.length
-      yield { text, from, to: from + space.length }
-    }
+  for (const match of [...unitPairs(chars), ...chars.matchAll(currencyPairs)]) {
+    const [text, before, space] = match
+    if (before === undefined || space === undefined) continue
+    const from = match.index + before.length
+    yield { text, from, to: from + space.length }
   }
 }
 

@@ -2,7 +2,7 @@ import { productCopy } from "@/copy/product-copy"
 
 const nameLimit = 120
 const unsafe = /[\\/:*?"<>|\p{Cc}]+/gu
-const trailing = /[. ]+$/
+const trailing = /(?<![. ])[. ]+$/
 
 export function exportBaseName(name: string): string {
   const spaced = name.replace(unsafe, " ").replace(/\s+/g, " ").trim()

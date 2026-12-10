@@ -53,7 +53,25 @@ const refuse = (field: string, note: string): never => {
 }
 
 const least = counts({ lanes: 2 })
-const versioned = /[a-z][\w.-]*:v?\d+(?:\.\d+)+\b/gi
+const version = /:v?\d+(?:\.\d+)+\b/iy
+const named = /[\w.-]/
+const letter = /[a-z]/i
+
+function versionsIn(says: string): readonly string[] {
+  const found: string[] = []
+  let from = 0
+  for (let colon = says.indexOf(":"); colon !== -1; colon = says.indexOf(":", Math.max(colon + 1, from))) {
+    version.lastIndex = colon
+    if (!version.test(says)) continue
+    let start = colon
+    while (start > from && named.test(says[start - 1]!)) start -= 1
+    while (start < colon && !letter.test(says[start]!)) start += 1
+    if (start === colon) continue
+    found.push(says.slice(start, version.lastIndex))
+    from = version.lastIndex
+  }
+  return found
+}
 const gate = (part: ZonePart) => /\btest gate\b/i.test(part.type)
 const build = (part: ZonePart) => /^build$/i.test(part.type.trim())
 const headed = ({ type, layer }: ZonePart) =>
@@ -64,7 +82,7 @@ function release(elements: readonly ZonePart[], flows: readonly ZoneLink[]) {
     refuse("elements", "a model release goes through training and a registry: use mlops-lifecycle")
   const named = new Map(elements.map((part) => [part.name.trim(), part]))
   const laneOf = (name: string) => named.get(name.trim())?.lane?.trim() ?? ""
-  const artifacts = new Set(flows.flatMap(({ says }) => (says ?? "").match(versioned) ?? []))
+  const artifacts = new Set(flows.flatMap(({ says }) => versionsIn(says ?? "")))
   const gates = elements.filter(gate)
   if (artifacts.size === 0)
     refuse(

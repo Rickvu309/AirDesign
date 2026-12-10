@@ -81,6 +81,6 @@ export function TextLines({
 function paintRun(runs: readonly Run[], run: Run, index: number, editing: boolean): string {
   const display = editing && run.display?.includes("\u2060") ? run.text : (run.display ?? run.text)
   return !editing && runs.slice(index + 1).every((next) => /^ *$/u.test(next.text))
-    ? display.replace(/ +$/u, "")
+    ? display.replace(/(?<! ) +$/u, "")
     : display
 }

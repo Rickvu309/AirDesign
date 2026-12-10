@@ -246,7 +246,7 @@ function layerOf(reading: Reading, node: doom.Node, root: boolean, field: string
     if (reading.rows === undefined || !reading.rows.ids.includes(child.id))
       return [layerOf(reading, child, false, field)]
     if (child.id !== reading.rows.ids[0]) return []
-    const base = labelOf(reading.view, child).replace(/\s*\d+$/, "") || "Row"
+    const base = labelOf(reading.view, child).replace(/(?:(?<!\s)\s+|(?<![\s\d]))\d+$/, "") || "Row"
     return [
       {
         $repeat: reading.rows.slot,

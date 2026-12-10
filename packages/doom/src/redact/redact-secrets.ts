@@ -27,7 +27,7 @@ const partsOf = (word: string): readonly string[] => word.split(/(?<=\p{Ll})(?=\
 const wordPattern = /[\p{L}\p{M}]+/gu
 const numberPattern = /\p{Nd}+(?:[.,]\p{Nd}+)*/gu
 const contactShape = "(?:@|:\\/\\/|www\\.|\\p{L}\\.\\p{L}{2,})"
-const contactPattern = new RegExp(`\\S*${contactShape}\\S*`, "gu")
+const contactPattern = new RegExp(`(?<!\\S)\\S*${contactShape}\\S*`, "gu")
 const contactMark = new RegExp(contactShape, "u")
 const runPatterns = [/\p{Script=Katakana}{3,}/gu, /\p{Script=Han}{3,}/gu]
 

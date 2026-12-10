@@ -44,7 +44,7 @@ function largest(sizes: string | undefined): number {
   if (/\bany\b/i.test(sizes)) return Number.POSITIVE_INFINITY
   return Math.max(
     0,
-    ...[...sizes.matchAll(/(\d+)\s*x\s*(\d+)/gi)].map((pair) => Math.min(Number(pair[1]), Number(pair[2]))),
+    ...[...sizes.matchAll(/(?<!\d)(\d+)\s*x\s*(\d+)/gi)].map((pair) => Math.min(Number(pair[1]), Number(pair[2]))),
   )
 }
 

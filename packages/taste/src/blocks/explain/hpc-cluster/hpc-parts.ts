@@ -27,7 +27,7 @@ export const partitionOf = ({ name, nodes }: Pick<Partition, "name" | "nodes">) 
 export const partitionsZone = `${computeZone}: Slurm partitions`
 
 export const nodesOf = (nodes: string) =>
-  `${nodes.trim().replace(/\s*[–-]\s*/, "–")} ${nodes.trim() === "1" ? "node" : "nodes"}`
+  `${nodes.trim().replace(/(?:(?<!\s)\s+)?[–-]\s*/, "–")} ${nodes.trim() === "1" ? "node" : "nodes"}`
 
 export function clusterParts(
   {

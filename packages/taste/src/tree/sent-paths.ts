@@ -43,7 +43,7 @@ export function cut(text: string, bytes: number): string {
   return text.slice(0, end)
 }
 
-export const longBlank = (text: string) => text.length > most && /^\s*[\n\t]\s*$/u.test(text)
+export const longBlank = (text: string) => text.length > most && /^\s*$/u.test(text) && /[\n\t]/u.test(text)
 
 export const unsafeWords = (text: string) =>
   control.test(text)
