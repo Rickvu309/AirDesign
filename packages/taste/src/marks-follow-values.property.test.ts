@@ -114,3 +114,20 @@ it.each(Object.entries(splitScales))(
     ).toBe(true)
   },
 )
+
+it("anchors every point value a line prints at its own point, with values key and all", () => {
+  const all = drawingOf("line", { ...defaultPropSets("line")[0], values: "all" })
+  expect(all?.anchors.filter(({ name }) => name.startsWith("Point value: ")).length).toBeGreaterThan(3)
+  fc.assert(
+    fc.property(caseOf(["line"]), fc.constantFrom("key", "all"), ({ props, width }, values) => {
+      const drawing = drawingOf("line", { ...props, values }, width === undefined ? {} : { w: width })
+      for (const { name, printed, x, y } of drawing?.anchors ?? []) {
+        if (!name.startsWith("Point value: ")) continue
+        const read = printedNumber(printed)!
+        expect(Number(name.slice(name.lastIndexOf(" ") + 1)) - 1, name).toBe(x)
+        expect(y >= read.lo - 1e-9 && y <= read.hi + 1e-9, `${name} prints "${printed}" at ${String(y)}`).toBe(true)
+      }
+    }),
+    { numRuns: 40 },
+  )
+})
