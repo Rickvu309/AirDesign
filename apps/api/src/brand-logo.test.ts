@@ -1,13 +1,13 @@
 import { randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
-import { newDeckTheme } from "@airdesign/taste"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve, signInByCode, png } from "./testing/harness.js"
 import type { PinnedNet, Resolved } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
 
 const site = (links: string) => new TextEncoder().encode(`<!doctype html><html><head>${links}</head></html>`)
@@ -45,13 +45,12 @@ const net: PinnedNet = {
 
 const mails: Mail[] = []
 const store = new LocalOriginalStore()
-const fonts = new FontSource(store)
+const fonts = new FontSource(fontShelf(shelfFolder))
 let base = ""
 let deckPool: ReturnType<typeof openPool> | undefined
 let close = async () => {}
 
 beforeAll(async () => {
-  for (const font of Object.values(newDeckTheme.fonts)) await fonts.family(font)
   const info = await postgresInfo()
   const session = openPool(info.session, "brand-logo-session")
   const deck = openPool(info.deck, "brand-logo-deck")

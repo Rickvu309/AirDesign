@@ -59,7 +59,11 @@ export default defineConfig({
     sequence: { sequencer: LongestFirst },
     allowOnly: !process.env.CI,
     env: commit === "" ? {} : { [commitVariable]: commit },
-    setupFiles: ["tooling/vitest/vitest-clean-environment.mjs", "tooling/vitest/vitest-assertions.mjs"],
+    setupFiles: [
+      "tooling/vitest/vitest-clean-environment.mjs",
+      "tooling/vitest/vitest-no-network.mjs",
+      "tooling/vitest/vitest-assertions.mjs",
+    ],
     reporters: ["default", "tooling/timings/vitest-metrics.mjs"],
     projects: [
       {

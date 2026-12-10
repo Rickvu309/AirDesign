@@ -1,7 +1,6 @@
 import { randomBytes } from "node:crypto"
 
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
-import { newDeckTheme } from "@airdesign/taste"
 import { Client as Postgres } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
@@ -9,6 +8,7 @@ import { postgresInfo, serve, signInByCode, png } from "./testing/harness.js"
 import type { PinnedNet } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
 
 const gates = new Map<string, { reached: () => void; open: Promise<void> }>()
@@ -49,8 +49,7 @@ let base = ""
 let close = async () => {}
 
 beforeAll(async () => {
-  const fonts = new FontSource(store)
-  for (const font of Object.values(newDeckTheme.fonts)) await fonts.family(font)
+  const fonts = new FontSource(fontShelf(shelfFolder))
   const info = await postgresInfo()
   admin = new Postgres({ connectionString: info.admin })
   await admin.connect()
