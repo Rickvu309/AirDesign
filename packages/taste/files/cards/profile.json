@@ -84,7 +84,7 @@
       "id": "profile-real-picture",
       "rule": "Is the picture the real person, place or organisation, not a stock image?",
       "source": {
-        "id": "NNPH",
+        "id": "UXPH",
         "section": "People Photos = Good (If They're Real People): users ignore stock photos of generic people"
       },
       "basis": "standard"

@@ -81,7 +81,7 @@
       "id": "gauge-filled-arc",
       "rule": "Is the value shown by a filled arc from the minimum, on a quieter track (thinner or lower in contrast than the fill) that shows the rest of the range?",
       "source": {
-        "id": "REF-WORK-REIMAGINED-2022",
+        "id": "REF-WORKFORCE-SURVEY-2022",
         "section": "PDF p. 9, filled arc on a hairline track. Observed in 3 of 3 references (all near variants); fewer than four, so held as convention"
       },
       "basis": "convention"

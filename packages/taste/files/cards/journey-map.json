@@ -40,7 +40,7 @@
       "id": "journey-map-phases",
       "rule": "Do the column headings progress through the experience in chronological order as recognizable phases?",
       "source": {
-        "id": "W3-EP-NNG-JOURNEY-ANATOMY",
+        "id": "W3-EP-UX-JOURNEY-ANATOMY",
         "section": "Deconstruction, Zone B (the experience \"aligned across chunkable phases of the journey\"); goals and actions compiled into a timeline"
       },
       "basis": "standard"
@@ -49,7 +49,7 @@
       "id": "journey-map-aligned-lanes",
       "rule": "Are the actions, thoughts and feelings read from the same actor’s viewpoint and located under the phase where they occur?",
       "source": {
-        "id": "W3-EP-NNG-JOURNEY-ANATOMY",
+        "id": "W3-EP-UX-JOURNEY-ANATOMY",
         "section": "Deconstruction, Zone B; Rules for Creating Successful Journey Maps"
       },
       "basis": "standard"
@@ -58,7 +58,7 @@
       "id": "journey-map-feeling",
       "rule": "Where the map identifies a changing experience, can the reader match the high or low point to the stage and its reason?",
       "source": {
-        "id": "W3-EP-NNG-JOURNEY-ANALYSIS",
+        "id": "W3-EP-UX-JOURNEY-ANALYSIS",
         "section": "Identify Points Where User Expectations Are Not Met; Focus on Transitions"
       },
       "basis": "standard"

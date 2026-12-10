@@ -25,8 +25,8 @@
       "id": "venn-two-or-three-sets",
       "rule": "Does the diagram show two or three sets?",
       "source": {
-        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
-        "section": "Two circles in the Victoria fact pack and three each in Altagamma slide 49 and a bank's slide 6. Observed in 3 of 3 references. WVENN (tier 4) describes two- and three-set Venns as typical."
+        "id": "REF-VICTORIA-CREATIVE-ECONOMY",
+        "section": "Two circles in the Victoria creative-economy report and three each in Altagamma slide 49 and a bank's slide 6. Observed in 3 of 3 references. WVENN (tier 4) describes two- and three-set Venns as typical."
       },
       "basis": "measured, no published source"
     },
@@ -43,7 +43,7 @@
       "id": "venn-sets-named",
       "rule": "Is every circle named, beside it or inside it, so the reader knows which group each circle is?",
       "source": {
-        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+        "id": "REF-VICTORIA-CREATIVE-ECONOMY",
         "section": "Victoria names the sets above the circles, Altagamma names them outside the circles, and the bank deck names them inside. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -61,7 +61,7 @@
       "id": "venn-equal-circles",
       "rule": "Are the circles the same size, unless the block states that size shows a quantity?",
       "source": {
-        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+        "id": "REF-VICTORIA-CREATIVE-ECONOMY",
         "section": "Equal widths of 554.0 px in Victoria, diameters about 385 px in Altagamma, and diameters of 462.3 px in the bank deck. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"

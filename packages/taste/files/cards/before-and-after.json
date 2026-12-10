@@ -71,7 +71,7 @@
       "id": "before-after-matching-aspects",
       "rule": "Do the two sides cover the same aspects in the same order, so every point on the left has its counterpart on the right or an explicit none?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent: \"When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.\" and \"if the information isn't complete for all compared products, it might as well not be in a comparison table at all.\""
       },
       "basis": "standard"

@@ -1,7 +1,7 @@
 {
   "block": "competitor-grid",
   "definition": "sha256:bc7eb56d54b596dc0439cb32cddd9f27c09177f38da3eafa51743e00c9638a53",
-  "checklist": "sha256:47ef2be01aeac40e00ff48aa1c0cf4c3ba329472fa7ef7ebd33cf9f74ceb1cc9",
+  "checklist": "sha256:0d1044e7282a651ae9af4d741df741a0c4b1d2ed53e4b7bc7c626b11447a64aa",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

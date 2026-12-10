@@ -58,7 +58,7 @@
       "id": "rank-values",
       "rule": "Does every row print its value, so the order can be read without the bars?",
       "source": {
-        "id": "REF-BRAZIL-DIGITAL",
+        "id": "REF-BRAZIL-WEBINAR",
         "section": "PDF p. 5, a value at every bar end. Observed in 4 of 4 references."
       },
       "basis": "references"

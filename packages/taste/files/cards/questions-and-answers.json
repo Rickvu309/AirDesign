@@ -30,7 +30,7 @@
       "id": "qa-real-questions",
       "rule": "Are the questions ones this audience would really ask, in their words, not section headings rewritten as questions?",
       "source": {
-        "id": "NNFAQ",
+        "id": "UXFAQ",
         "section": "FAQs have made-up questions: if you listen to users you know their questions; questions should reflect the vocabulary and phrasing of your visitors"
       },
       "basis": "standard"
@@ -48,7 +48,7 @@
       "id": "qa-questions-scannable",
       "rule": "Are the questions set apart from the answers (bold, a Q mark, a filled label or their own column) so they can be scanned on their own?",
       "source": {
-        "id": "NNFAQ",
+        "id": "UXFAQ",
         "section": "FAQ usability: the contrast in fonts should make it easy for readers to scan questions quickly"
       },
       "basis": "standard"
@@ -66,7 +66,7 @@
       "id": "qa-one-topic",
       "rule": "Do all the questions belong to one topic, named in the slide title?",
       "source": {
-        "id": "NNFAQ",
+        "id": "UXFAQ",
         "section": "Good FAQs are chunked by topic and designed to be visually scanned"
       },
       "basis": "standard"
@@ -84,7 +84,7 @@
       "id": "qa-clear-language",
       "rule": "Are the answers in clear, plain sentences, without sales language?",
       "source": {
-        "id": "NNFAQ",
+        "id": "UXFAQ",
         "section": "Decision support: are the answers written in clear, grammatical language"
       },
       "basis": "standard"

@@ -71,7 +71,7 @@
       "rule": "If an icon is shown, is it one simple symbol beside the words that matches the note's kind?",
       "when": "an icon",
       "source": {
-        "id": "NNIC",
+        "id": "UXIC",
         "section": "Icons need a visible text label; keep the design simple and schematic"
       },
       "basis": "standard"

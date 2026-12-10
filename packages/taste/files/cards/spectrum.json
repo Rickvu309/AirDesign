@@ -30,7 +30,7 @@
       "id": "spectrum-poles-named",
       "rule": "Are both ends of the line named, by words at each end or by the items that sit at the ends, so a reader can tell which end is which?",
       "source": {
-        "id": "NNRS",
+        "id": "UXRS",
         "section": "Semantic Differential: \"The two ends of the scale host antonym adjectives\"; Likert vs. Semantic Differential, Labels for scale points: \"The two polar sides are labeled\"."
       },
       "basis": "standard"
@@ -39,7 +39,7 @@
       "id": "spectrum-true-opposites",
       "rule": "Are the two ends true opposites of one quality, such as manual and automated or high and low, rather than two unrelated ideas?",
       "source": {
-        "id": "NNRS",
+        "id": "UXRS",
         "section": "Tips for Using Rating Scales in UX Surveys: \"Ensure your polar adjectives are true opposites ... go for well-accepted pairs like interesting vs. boring, as opposed to odd pairings such as cool vs. strange.\""
       },
       "basis": "standard"
@@ -48,7 +48,7 @@
       "id": "spectrum-anchored-positions",
       "rule": "Does every item sit on the one line in order between the ends, tied to its place by a point, a pin or a column directly over or under the track?",
       "source": {
-        "id": "REF-WEF-MARGINS-2013",
+        "id": "REF-WEF-IMPACT-INVESTING-2013",
         "section": "Table 2, a circle on the track for each position. Observed in 4 of 4 references: circles on the WEF track, columns under the 2017 patient safety arrow, pins on the Lebanon arrow, cards over the Sovereign AI band."
       },
       "basis": "references"

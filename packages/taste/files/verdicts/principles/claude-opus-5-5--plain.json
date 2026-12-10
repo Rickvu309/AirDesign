@@ -2,7 +2,7 @@
   "block": "principles",
   "variant": "plain",
   "definition": "sha256:343c9c5298f20b9f9f2d360fc789412abbaabec8c0db95bf9bc6c80a9f8bcc2c",
-  "checklist": "sha256:9dadf5e83685b5b33f55f591bf6804aa2122364bd4adf80eecf623dd62a89cac",
+  "checklist": "sha256:3e23a76124113769baa3ba837c09a9900b5a81374fa9a0c207b39f8e19fb0f77",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

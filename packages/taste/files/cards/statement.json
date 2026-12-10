@@ -80,7 +80,7 @@
       "id": "statement-support-below",
       "rule": "If a support line is shown, is it directly beneath the statement and smaller or lighter than it?",
       "source": {
-        "id": "REF-MONEYBALL",
+        "id": "REF-TV-ADVERTISING-CANADA",
         "section": "PDF p. 7, 32 pt support under a 44 pt statement. Observed in both references that show a support line."
       },
       "basis": "measured, no published source"

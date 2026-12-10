@@ -39,7 +39,7 @@
       "id": "comparison-column-heading",
       "rule": "Does each column open with a heading above its points that names the subject it holds?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Support Scannability"
       },
       "basis": "standard"
@@ -48,7 +48,7 @@
       "id": "comparison-matching-points",
       "rule": "Do the columns cover the same points in the same order, so each point on one side has its counterpart on the other or an explicit none?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent"
       },
       "basis": "standard"
@@ -57,7 +57,7 @@
       "id": "comparison-shared-columns",
       "rule": "Are the subjects drawn as aligned columns of one grid rather than as free-standing cards that each set out their content differently?",
       "source": {
-        "id": "NNCD",
+        "id": "UXCD",
         "section": "When Cards Are Useful"
       },
       "basis": "standard"

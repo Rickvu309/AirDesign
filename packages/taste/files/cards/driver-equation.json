@@ -30,7 +30,7 @@
       "id": "de-single-result",
       "rule": "Is there exactly one equals sign, leading from the input terms to a single result?",
       "source": {
-        "id": "REF-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
+        "id": "REF-AUTOMAKER-ECONOMIC-IMPACT",
         "section": "PDF p. 9, one circled equals sign above the 13M result. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -39,7 +39,7 @@
       "id": "de-arithmetic-signs",
       "rule": "Is every join between two input terms an arithmetic sign (+, −, × or ÷) rather than an arrow, line or chevron?",
       "source": {
-        "id": "REF-MONEYBALL",
+        "id": "REF-TV-ADVERTISING-CANADA",
         "section": "PDF p. 22, circled plus between the two term boxes. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -48,7 +48,7 @@
       "id": "de-sign-in-band",
       "rule": "Does each operator sit vertically within the band of the terms it joins, so terms and signs read as one line?",
       "source": {
-        "id": "REF-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
+        "id": "REF-AUTOMAKER-ECONOMIC-IMPACT",
         "section": "PDF p. 9, operators at y 94.2–119.8 inside the value band y 72.4–130.9. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -66,7 +66,7 @@
       "id": "de-term-same-form",
       "rule": "Do all input terms share one form, with the same parts in the same order and the same type size for their values or names?",
       "source": {
-        "id": "REF-THE-ECONOMIC-IMPACT-OF-FORD-AND-THE-F-SERIES",
+        "id": "REF-AUTOMAKER-ECONOMIC-IMPACT",
         "section": "PDF p. 9, each term is value, name, then basis note at the same sizes. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -75,7 +75,7 @@
       "id": "de-term-named",
       "rule": "Does each input term name what it counts beside its value, so the reader can tell which driver each number is?",
       "source": {
-        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+        "id": "REF-VICTORIA-CREATIVE-ECONOMY",
         "section": "PDF p. 7, each column carries its own heading. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"

@@ -35,7 +35,7 @@
       "id": "scorecard-complete-ratings",
       "rule": "Does every item carry a mark in every rating column, with an explicit \"not assessed\" or \"not applicable\" wherever no rating exists?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent: \"if the information isn't complete for all compared products, it might as well not be in a comparison table at all.\""
       },
       "basis": "standard"
@@ -53,7 +53,7 @@
       "id": "scorecard-one-scale",
       "rule": "Does one mark mean the same thing wherever it appears, so every rating column uses the same scale, direction and mark family?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent: four columns write one value four ways, and \"it'd be better to leave these values equivalent and not distract users while they scan for differences.\""
       },
       "basis": "standard"

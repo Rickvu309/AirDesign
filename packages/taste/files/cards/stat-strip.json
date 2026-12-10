@@ -78,7 +78,7 @@
       "rule": "Does each icon sit with its label and add meaning a reader can guess in a few seconds, never standing in for the label?",
       "when": "icons",
       "source": {
-        "id": "NNIC",
+        "id": "UXIC",
         "section": "Icons Need a Text Label"
       },
       "basis": "standard"

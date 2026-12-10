@@ -1,7 +1,7 @@
 {
   "block": "driver-equation",
   "definition": "sha256:1a88df5e78e2ad6d0b11c14a60680e11a193740d42ccd932fe3ff6d4c4854955",
-  "checklist": "sha256:82ece14760b180ffd6cba3678438ade0607e09e4f3038ee8f795255a41a560f6",
+  "checklist": "sha256:9c1c3fd2a66c9d5f04370b3840af19ec6091961b59b5cf3b88afa74205b187bf",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -6,11 +6,11 @@
   "references": [
     {
       "title": "A UX research firm's article",
-      "what was measured": "NN/g office-supplies story, three illustrated frames plus captions, scenario and actor. Measure the frame-and-caption group with its scenario heading. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=213–1707, y=76–983 px."
+      "what was measured": "Office-supplies story, three illustrated frames plus captions, scenario and actor. Measure the frame-and-caption group with its scenario heading. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=213–1707, y=76–983 px."
     },
     {
       "title": "A UX research firm's article",
-      "what was measured": "NN/g sticky-note restaurant pickup sequence, seven scene notes plus one revision note. Measure the scene group, including captions on the notes. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=205–1731, y=86–983 px."
+      "what was measured": "Sticky-note restaurant pickup sequence, seven scene notes plus one revision note. Measure the scene group, including captions on the notes. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=205–1731, y=86–983 px."
     },
     {
       "title": "Haesen et al., Draw Me a Storyboard",
@@ -109,7 +109,7 @@
       "min": 1.64,
       "max": 1.81,
       "unit": "ratio",
-      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two NN/g examples are educational demonstrations and the HCI example compares representations. No numbered six-frame production storyboard was measured."
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two UX research firm examples are educational demonstrations and the HCI example compares representations. No numbered six-frame production storyboard was measured."
     },
     {
       "id": "storyboard-panel-count",
@@ -127,7 +127,7 @@
       "min": 0.19,
       "max": 0.21,
       "unit": "ratio",
-      "basis": "Measured, no published source. In the 680 px wide rendering of the NN/g office-supplies storyboard, image frames are approximately 184 px wide with 35 and 38 px between them."
+      "basis": "Measured, no published source. In the 680 px wide rendering of the office-supplies storyboard, image frames are approximately 184 px wide with 35 and 38 px between them."
     }
   ]
 }

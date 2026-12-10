@@ -1,7 +1,7 @@
 {
   "block": "gauge",
   "definition": "sha256:0c8e86f71db852dd9067da6b6ca76557bdf832d9a02916523c72156f437fee86",
-  "checklist": "sha256:b94b339f9a8afe3cd60517a8e495c58dc3223cd010eb619f987bae3190611437",
+  "checklist": "sha256:93ee268ed3afb1121e703e2fa294d44e576e9692a7ed8fbf8655ef47bae1c4b0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

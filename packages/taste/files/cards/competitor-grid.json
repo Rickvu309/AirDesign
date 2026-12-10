@@ -60,7 +60,7 @@
       "id": "cg-every-answer-shown",
       "rule": "Does every competitor show an answer for every attribute, with “no”, “not known” and “not applicable” told apart rather than left as a blank the reader must guess?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent: “When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.” Rocket Lab slide 38 writes “N/A” and “DATA NOT AVAILABLE”."
       },
       "basis": "standard"

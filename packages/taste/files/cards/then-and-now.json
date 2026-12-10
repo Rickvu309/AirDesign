@@ -63,7 +63,7 @@
       "id": "thennow-same-aspects",
       "rule": "Does every generation describe the same aspects in the same order, so each point has its counterpart in the other generations or an explicit none?",
       "source": {
-        "id": "NNCT",
+        "id": "UXCT",
         "section": "Best Practices for Comparison Tables / Be Consistent: \"When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.\" Observed in 3 of 3 references: eight paired rows (globalization report), employees, customers and revenue per era (Intuit), net sales, EBITDA and headcount per year (SSAB)."
       },
       "basis": "standard"

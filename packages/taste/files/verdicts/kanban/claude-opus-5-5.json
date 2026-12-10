@@ -1,7 +1,7 @@
 {
   "block": "kanban",
   "definition": "sha256:de795b5b1e60f9d3c1b28cce01a25e387e426098154b340f44f87032be563c2c",
-  "checklist": "sha256:a239df6ab34daf83dee9b76844aa00fea7484a5ef2a5f58d8df5de18e496df8c",
+  "checklist": "sha256:d36f0baa9556d21f9eeb3206003ae87d547ec12809e1f1c88f58c8504bf716a2",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

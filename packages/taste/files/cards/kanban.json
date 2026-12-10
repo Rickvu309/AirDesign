@@ -63,7 +63,7 @@
       "id": "kanban-card-content",
       "rule": "Does each card hold only its name and at most an owner and one tag, so cards stay scannable?",
       "source": {
-        "id": "NNCD",
+        "id": "UXCD",
         "section": "Cards: a container for a few short, related pieces of information"
       },
       "basis": "convention"
@@ -81,7 +81,7 @@
       "id": "kanban-not-roadmap",
       "rule": "Is the point the current state of work items, rather than outcomes by time horizon or dated deliveries (roadmap)?",
       "source": {
-        "id": "NNRM",
+        "id": "UXRM",
         "section": "Roadmaps vs. similar concepts: a board is an execution view"
       },
       "basis": "standard"

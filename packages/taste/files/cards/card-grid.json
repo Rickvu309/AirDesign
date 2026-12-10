@@ -52,7 +52,7 @@
       "id": "card-grid-one-concept",
       "rule": "Does each card hold one example with a few short, related pieces of information about it?",
       "source": {
-        "id": "NNCD",
+        "id": "UXCD",
         "section": "When Cards Are Useful: a card holds a few short, related pieces of information about one concept"
       },
       "basis": "standard"

@@ -61,7 +61,7 @@
       "rule": "If photos are shown, does every person listed have a real portrait, none a stock image or a gap?",
       "when": "photos",
       "source": {
-        "id": "NNPH",
+        "id": "UXPH",
         "section": "Real staff portraits are looked at; stock models are ignored"
       },
       "basis": "standard"

@@ -1,7 +1,7 @@
 {
   "block": "stakeholder-map",
   "definition": "sha256:41533d1c6196ba5e78e23bb9b4cb48e7a00a7d330ee092457f1cc1b34d891e0e",
-  "checklist": "sha256:724850d529fb205a1c24e9fe58423463d22ac24083fb1cb94a5a52c857d2569d",
+  "checklist": "sha256:33e108ef00c1004e2ad2d081b3ace95c835461fd7deb992771a5a70494f94040",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

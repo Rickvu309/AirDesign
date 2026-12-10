@@ -1,7 +1,7 @@
 {
   "block": "hero-picture",
   "definition": "sha256:4bd1859a10fd5e4862ef2af8ba9d5e221c1b1f78dc246a25e7d9fff48677bc46",
-  "checklist": "sha256:85d480a409bf02cf78f45ab062731c95db06101465f5eb17f5b110d1cb444e89",
+  "checklist": "sha256:4eab57f2e68a2a102f0124433c103b4ef8fe35284b63e5f8c2f994bb9099ac17",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

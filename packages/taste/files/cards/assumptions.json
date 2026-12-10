@@ -30,7 +30,7 @@
       "id": "as-marked",
       "rule": "Are the items labelled as assumptions (in the title, a heading or a column), so they cannot be read as findings?",
       "source": {
-        "id": "NNJ2",
+        "id": "UXJ2",
         "section": "Mistakes: assumptions not marked as such"
       },
       "basis": "standard"

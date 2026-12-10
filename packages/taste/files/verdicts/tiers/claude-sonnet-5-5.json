@@ -1,7 +1,7 @@
 {
   "block": "tiers",
   "definition": "sha256:396494696112da76ad4665e100c6122817ebe84f4df81942edea0aa7bce75ed5",
-  "checklist": "sha256:e212d62cf33fe953fd62e49d7a5130a39ee1c6c34f369f68798ce674d71b15f1",
+  "checklist": "sha256:fd7d630155a15bfb8ddace846e356533014a2272d154a5a9ca7a78126c352a1e",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
