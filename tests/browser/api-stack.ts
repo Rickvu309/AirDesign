@@ -22,6 +22,7 @@ export type ToolBlock = { readonly type: string; readonly text?: string; readonl
 
 export type Stack = {
   readonly origin: string
+  readonly app: string
   readonly hop: string
   readonly mcp: string
   readonly post: (path: string, body: unknown, cookie?: string) => Promise<Answer>
@@ -116,6 +117,7 @@ async function deployedStack(production: Production): Promise<Stack> {
   const { mcpRoutes } = await import("../../packages/catalog/src/index.ts")
   return {
     origin: production.web,
+    app: production.web,
     hop: production.web,
     mcp: mcpRoutes.mcp.path,
     post: poster(production.web),
@@ -219,6 +221,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const owners = new Map<string, string>()
       await use({
         origin,
+        app: appOrigin,
         hop: hop.origin,
         mcp: mcpRoutes.mcp.path,
         post,
@@ -309,7 +312,7 @@ export async function forward(page: Page, stack: Stack, country = "US", stamp?: 
       asked.push(pathname)
       const sent = await request.allHeaders()
       const ownPage = pathname !== stack.mcp && sent.origin === new URL(request.url()).origin
-      const headers = { ...sent, ...(ownPage ? { origin: appOrigin } : {}), [countryHeader]: country }
+      const headers = { ...sent, ...(ownPage ? { origin: stack.app } : {}), [countryHeader]: country }
       if (pathname.startsWith(streamed)) {
         await route.continue({ url: `${stack.hop}${pathname}${search}`, headers })
         return
