@@ -15,6 +15,7 @@ addresses=""
 stand_in=aira-stand-in
 dummy_key=sk-ant-walk-dummy-not-a-real-key
 operator_model=claude-opus-5-5
+upgrade_from=postgres:18.6-bookworm@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5
 compose() { docker compose "$@"; }
 seconds_since() { echo $(($(date +%s) - $1)); }
 say() { printf '%s\n' "$1" | tee -a "$summary"; }
@@ -31,7 +32,9 @@ app_health() {
   [ -n "$id" ] && docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{end}} {{.RestartCount}}' "$id" 2> /dev/null || true
 }
 browser_walk() {
-  node "$harness/tests/self-host/walk.mjs" "$origin" "$out" "$1" 2>&1 | tee "$out/browser-$1.log" || fail "the browser walk ($1) failed: $(grep -m 1 -E 'Error|expect' "$out/browser-$1.log" | cut -c 1-300)"
+  local folder=${2:-$out}
+  mkdir -p "$folder"
+  node "$harness/tests/self-host/walk.mjs" "$origin" "$folder" "$1" 2>&1 | tee "$folder/browser-$1.log" || fail "the browser walk ($1) failed: $(grep -m 1 -E 'Error|expect' "$folder/browser-$1.log" | cut -c 1-300)"
 }
 
 start_stack() {
@@ -224,7 +227,29 @@ say ""
 docker rm -f "$stand_in" > /dev/null
 stop_stack
 
+server_version() { compose exec -T postgres psql -U postgres -Atc "show server_version" | cut -d " " -f 1; }
+upgrade_to=$(awk '$1 == "image:" && $2 ~ /^postgres:/ { print $2 }' compose.yaml)
+compose down --volumes > /dev/null 2>&1
+rm -f .env
+printf 'services:\n  postgres:\n    image: %s\n' "$upgrade_from" > compose.override.yaml
+start_stack up-4 "fourth start, on the Postgres before this one" 300
+before=$(server_version)
+browser_walk first "$out/upgrade"
+stop_stack
+rm compose.override.yaml
+start_stack up-5 "fifth start, the same volumes on compose.yaml's Postgres" 300
+after=$(server_version)
+[ "$before" != "$after" ] || fail "the upgrade started and ended on PostgreSQL $before"
+case "$upgrade_to" in "postgres:$after-"*) ;; *) fail "the upgrade ended on PostgreSQL $after, not $upgrade_to" ;; esac
+compose logs --no-color --no-log-prefix app | grep -q "migrations 0 applied" || fail "the start on PostgreSQL $after did not run setup over the kept data"
+browser_walk again "$out/upgrade"
+stop_stack
+say "## Upgrading PostgreSQL"
+say ""
+say "A person who started on the image before this one (\`${upgrade_from%@*}\`, PostgreSQL $before) signed in and made a deck. The walk stopped it and started \`$start\` again on the same volumes with \`compose.yaml\`'s image (\`${upgrade_to%@*}\`, PostgreSQL $after): setup ran over the kept data, and the same account signed back in and found its deck."
+say ""
+
 outbound_report
 [ "$verdict" -eq 0 ] || fail "${outbound##*$'\n'}"
 say ""
-say "The whole walk, with all three starts and the four refused ones, passed in $(seconds_since "$begun") s."
+say "The whole walk, with all five starts and the four refused ones, passed in $(seconds_since "$begun") s."

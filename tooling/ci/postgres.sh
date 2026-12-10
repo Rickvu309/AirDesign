@@ -1,51 +1,55 @@
 set -euo pipefail
 
+server="postgresql-18_18.7-1.pgdg24.04+5_amd64.deb 2cb84cff0a725659c598993990a27227cea22ab69219efaad9600bb01ef54ed3"
+client="libpq5_18.7-1.pgdg24.04+2_amd64.deb c982d16d81c3dacba5b85797af37c5e6b34a73e20ddbbf41a61098276db53a3d"
+
 root="${PGSQL_ROOT:-$HOME/.local/pgsql-18}"
 if [ -x "$root/usr/lib/postgresql/18/bin/postgres" ]; then
   exit 0
 fi
 
-here="$(cd "$(dirname "$0")/../.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-pgdg="https://apt.postgresql.org/pub/repos/apt"
-index="main/binary-amd64/Packages.gz"
+version="${server#postgresql-18_}"
+version="${version%%-*}"
 
 fetch() {
-  curl -fsSL --retry 5 --retry-all-errors -o "$2" "$1"
+  local name=$1 file=$2
+  shift 2
+  for source in "$@"; do
+    if curl -fsSL --retry 3 --retry-all-errors --connect-timeout 10 --max-time 120 -o "$work/$name" "$source/$file"; then
+      return 0
+    fi
+    echo "$source did not serve $file, so the next one is tried" >&2
+  done
+  echo "no source served $file" >&2
+  exit 1
 }
 
 checked() {
   echo "$1  $2" | sha256sum -c --quiet
 }
 
-gpg --batch --yes --dearmor -o "$work/key.gpg" "$here/.github/postgresql-archive.asc"
-fetch "$pgdg/dists/noble-pgdg/InRelease" "$work/InRelease"
-gpgv --quiet --keyring "$work/key.gpg" --output "$work/Release" "$work/InRelease"
-fetch "$pgdg/dists/noble-pgdg/$index" "$work/Packages.gz"
-checked "$(awk -v file="$index" '/^SHA256:/ { on = 1; next } /^[^ ]/ { on = 0 } on && $3 == file { print $1 }' "$work/Release")" "$work/Packages.gz"
-gunzip "$work/Packages.gz"
-
 mkdir -p "$root"
-for package in postgresql-18 libpq5; do
-  read -r file sum < <(awk -v package="$package" '
-    $1 == "Package:" { on = ($2 == package) }
-    on && $1 == "Filename:" { file = $2 }
-    on && $1 == "SHA256:" { print file, $2 }' "$work/Packages" | sort -V | tail -1)
-  fetch "$pgdg/$file" "$work/$package.deb"
-  checked "$sum" "$work/$package.deb"
-  dpkg-deb -x "$work/$package.deb" "$root"
+for entry in "$server" "$client"; do
+  read -r file sum <<< "$entry"
+  fetch "$file" "pool/main/p/postgresql-18/$file" https://apt.postgresql.org/pub/repos/apt https://apt-archive.postgresql.org/pub/repos/apt
+  checked "$sum" "$work/$file"
+  dpkg-deb -x "$work/$file" "$root"
 done
 
 liburing="pool/main/libu/liburing/liburing2_2.5-1build1_amd64.deb"
-for mirror in http://archive.ubuntu.com/ubuntu https://mirrors.kernel.org/ubuntu https://mirror.math.princeton.edu/pub/ubuntu; do
-  if curl -fsSL --connect-timeout 10 --max-time 60 -o "$work/liburing2.deb" "$mirror/$liburing"; then
-    break
-  fi
-  echo "$mirror did not serve $liburing, so the next mirror is tried" >&2
-done
+fetch liburing2.deb "$liburing" http://archive.ubuntu.com/ubuntu https://mirrors.kernel.org/ubuntu https://mirror.math.princeton.edu/pub/ubuntu
 checked "c2aef62accee92a06263c3ad4ef46132c13e409b54296c44792a20491830a7b0" "$work/liburing2.deb"
 dpkg-deb -x "$work/liburing2.deb" "$root"
 
 library="$(dirname "$(find "$root" -name 'libpq.so.5' | head -1)")"
-LD_LIBRARY_PATH="$library" "$root/usr/lib/postgresql/18/bin/postgres" --version
+installed="$(LD_LIBRARY_PATH="$library" "$root/usr/lib/postgresql/18/bin/postgres" --version)"
+echo "$installed"
+case "$installed" in
+  *"PostgreSQL) $version "*) ;;
+  *)
+    echo "installed $installed, not the $version the server line names" >&2
+    exit 1
+    ;;
+esac

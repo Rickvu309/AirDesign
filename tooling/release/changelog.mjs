@@ -125,6 +125,7 @@ const listedSection = (release) =>
     "",
     `Everything merged into main up to ${commitLink(release.through)}.`,
     "",
+    ...(release.note === undefined ? [] : [release.note, ""]),
     ...groups.flatMap(({ key, heading }) =>
       (release.groups[key] ?? []).length === 0
         ? []
@@ -158,6 +159,7 @@ const sectionHead = /^## (\d+\.\d+\.\d+) \((\d{4}-\d{2}-\d{2})\)$/
 const throughLine = /^Everything merged into main up to \[([0-9a-f]{7,40})\]\(/
 const pullLine = /^- (.+) \(\[#(\d+)\]\(https:\/\/github\.com\/[^)]+\/pull\/\d+\)\)$/
 const alsoLine = /^Also (\d+) changes to checks, tooling and tests\.$/
+const noteLine = /^Released with(?:out)? .+$/
 const summaryCounts =
   /, before the first public release: ([\d,]+) changes for people, ([\d,]+) for agents, ([\d,]+) for people who run AirDesign themselves, ([\d,]+) fixes and ([\d,]+) changes to checks, tooling and tests\. /
 
@@ -186,6 +188,7 @@ export const parseChangelog = (text) => {
     if (heading) group = heading.key
     const pull = pullLine.exec(row)
     if (pull && group !== undefined) (release.groups[group] ??= []).push({ number: Number(pull[2]), title: pull[1] })
+    if (noteLine.test(row)) release.note = row
     const also = alsoLine.exec(row)
     if (also) release.internal = Number(also[1])
   }
