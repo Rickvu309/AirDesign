@@ -22,4 +22,10 @@ const { address, steps } = installStepsOf(appOrigin());
       </>
     ))
   }
+  <h2>{installCopy.useHeading}</h2>
+  <p>{installCopy.use}</p>
+  <h2>{installCopy.askHeading}</h2>
+  <ul>{installCopy.asks.map((ask) => <li>{ask}</li>)}</ul>
+  <h2>{installCopy.helpHeading}</h2>
+  <ul>{installCopy.help.map((line) => <li>{line}</li>)}</ul>
 </PlainPage>
