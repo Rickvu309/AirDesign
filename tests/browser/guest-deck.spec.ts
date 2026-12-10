@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto"
 import { expect, type Browser, type Page } from "@playwright/test"
+import { presentCopy } from "../../apps/web/src/copy/present-copy"
 import { sharedDeckCopy } from "../../apps/web/src/copy/shared-deck-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
@@ -128,4 +129,43 @@ test("a guest of a deck holding a picture that only opens with comments sees its
   await expect(page.locator("[data-editor-ready]")).toBeVisible()
   const spent = process.threadCpuUsage(before)
   expect((spent.user + spent.system) / 1e6).toBeLessThan(2)
+})
+
+test("a signed-out guest turns a figure with a title and pins by dragging it", async ({
+  page,
+  context,
+  stack,
+  browser,
+  baseURL,
+}) => {
+  const owner = await openEditor(page, context, stack)
+  const blocks = await stack.toolBlocks(
+    "airdesign_execute",
+    {
+      deck: owner.deck,
+      script: `const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "figure", parent: slide, title: "Title words the guest reads", pins: [{ on: "Bench plate", label: "Bench plate" }] })`,
+    },
+    owner.cookie,
+  )
+  const text = blocks.find((block) => block.type === "text")?.text ?? "{}"
+  const figure = (JSON.parse(text) as { result?: string }).result ?? ""
+  expect(figure, text).not.toBe("")
+  await linked(stack, owner.deck, owner.cookie, "everyone", "can-view")
+  const visitor = await signedOut(browser, stack, baseURL, 1600)
+  await visitor.goto(`/s/${owner.deck}`)
+  const position = visitor.locator("[data-shared-position]")
+  await expect(position).toHaveText(sharedDeckCopy.counter(1, 2))
+  await visitor.keyboard.press("ArrowRight")
+  await expect(position).toHaveText(sharedDeckCopy.counter(2, 2))
+  await visitor.getByRole("button", { name: presentCopy.present, exact: true }).click()
+  const shown = visitor.locator(`[data-present-show] [data-node="${figure}"]`)
+  await expect(shown).toBeVisible()
+  const box = await shown.boundingBox()
+  if (box === null) throw new Error("the figure is not shown")
+  const [x, y] = [box.x + box.width / 2, box.y + (box.height * 2) / 3]
+  await visitor.mouse.move(x, y)
+  await visitor.mouse.down()
+  for (let step = 1; step <= 10; step += 1) await visitor.mouse.move(x + step * 10, y)
+  await visitor.mouse.up()
+  await expect(visitor.locator(`[data-present-show] [data-figure-live="${figure}"]`)).toHaveCount(1)
 })
