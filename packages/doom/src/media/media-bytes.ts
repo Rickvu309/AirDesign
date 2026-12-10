@@ -25,13 +25,46 @@ const frameMarkers: ReadonlySet<number> = new Set([
   0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf,
 ])
 
-const svgStart =
-  /^(?:﻿|ï»¿)?\s*(?:<\?xml\s[^>]*\?>\s*)?(?:<!--[\s\S]*?-->\s*)*(?:<!DOCTYPE\s[^>[]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<svg[\s>/]/
+const svgPrefix = 1024
+
+const space = /\s/
+const spaces = /\s*/y
+const tagEnd = /[\s>/]/
+
+function pastSpace(text: string, at: number): number {
+  spaces.lastIndex = at
+  spaces.test(text)
+  return spaces.lastIndex
+}
+
+function pastComments(text: string, at: number): number {
+  for (at = pastSpace(text, at); text.startsWith("<!--", at); at = pastSpace(text, at)) {
+    const end = text.indexOf("-->", at + 4)
+    if (end < 0) return -1
+    at = end + 3
+  }
+  return at
+}
+
+function pastPrologue(text: string): number {
+  let at = pastSpace(text, text.startsWith("\u00ef\u00bb\u00bf") ? 3 : 0)
+  if (text.startsWith("<?xml", at) && space.test(text[at + 5] ?? "")) {
+    const end = text.indexOf(">", at + 6)
+    if (end < at + 7 || text[end - 1] !== "?") return -1
+    at = end + 1
+  }
+  at = pastComments(text, at)
+  if (at < 0 || !text.startsWith("<!DOCTYPE", at) || !space.test(text[at + 9] ?? "")) return at
+  const end = text.indexOf(">", at + 10)
+  return end < 0 || text.slice(at, end).includes("[") ? -1 : pastComments(text, end + 1)
+}
 
 const fourcc = (bytes: Uint8Array, at: number) => String.fromCharCode(...bytes.subarray(at, at + 4))
 
 function isSvg(bytes: Uint8Array): boolean {
-  return svgStart.test(String.fromCharCode(...bytes.subarray(0, 1024)))
+  const text = String.fromCharCode(...bytes.subarray(0, svgPrefix))
+  const at = pastPrologue(text)
+  return at >= 0 && text.startsWith("<svg", at) && tagEnd.test(text[at + 4] ?? "")
 }
 
 export function mediaTypeOf(bytes: Uint8Array): MediaType | null {
