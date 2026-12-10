@@ -160,7 +160,6 @@
   "layout.quality.emptyBand": 0.25,
   "layout.quality.squeezedChart": 0.4,
   "layout.fill.most": 0.75,
-  "layout.fill.zoom": 1,
   "layout.quality.titleGapSlack": 0.03,
   "layout.quality.sourceSlack": 0.015,
   "chart.axis.tickStep.one": 1,
