@@ -21,7 +21,7 @@ export const explain: Readonly<Record<string, Readonly<Record<string, unknown>>>
           { answer: "No", outcome: "Free repair" },
         ],
       },
-      { answer: "No" },
+      { answer: "No", outcome: "No refund" },
     ],
   },
   "dependency-map": { focus: "Booking service" },
