@@ -58,6 +58,7 @@ const exhibits = [
   { name: "a column chart of 6 years", build: column(6) },
   { name: "a column chart of 12 years", build: column(12) },
   { name: "a column chart of 18 years", build: column(18) },
+  { name: "a column chart of 20 years", build: column(20) },
   {
     name: "a stacked column chart",
     build: `insert({ kind: "block", block: "stacked-column", parent: s, ${body}, title: "" })`,
@@ -82,13 +83,13 @@ describe("a title's figure that nothing shows large is named in the edit's answe
     expect(fixed.problems ?? [], JSON.stringify(fixed.problems)).toEqual([])
   })
 
-  it("gives the 18-year column chart the width its labels need and the panel the rest", async () => {
+  it("gives a 20-year column chart the width its labels need and the panel the rest", async () => {
     const run = agent()
     const { deck } = await run("createDeck()")
-    const made = await run(`${titled(claim)}${column(18)}`, deck)
+    const made = await run(`${titled(claim)}${column(20)}`, deck)
     const note = of(made.problems, "title-number")[0]!.note
     const [chart, panel] = [...note.matchAll(/w: (\d+)/g)].map(([, w]) => Number(w))
-    expect(chart).toBeGreaterThan(1088)
+    expect(chart).toBeGreaterThan(1232)
     expect(chart! + 48 + panel!).toBe(1680)
   })
 

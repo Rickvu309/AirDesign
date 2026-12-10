@@ -12,13 +12,12 @@ export const headlineNumber = defineBlock({
   evidence: ["The figure a title claims, beside its exhibit"],
   purpose: "Show the title's number large beside the exhibit that proves it.",
   guidance:
-    "Use it only when the title claims a number, once on the slide, beside the chart or table that proves it: give the exhibit two thirds of the body, or the wider box it needs, and this block the rest, the body's full height. value is the title's figure as the title writes it, with its unit, such as $654B, 90% or ~220 GW, and it must match the exhibit. words say what the figure counts in one line, such as of middle-market buyout loans came from direct lenders in 2024.",
+    "Use it only when the title claims a number, once on the slide, beside the chart or table that proves it: give this block a narrow column at the right of the body, layout.region.headlineNumber.w wide and the body's full height, and the exhibit the rest, or the wider box the exhibit needs. value is the title's figure as the title writes it, with its unit, such as $654B, 90% or ~220 GW, and it must match the exhibit. words say what the figure counts in one line, such as of middle-market buyout loans came from direct lenders in 2024.",
   layout: "sequence",
   minimum: ({ value }, _form, kit) => ({
     w: Math.ceil(
       Math.max(
-        kit.labelSize(value, "bigNumber").w * kit.number("{sizing.headlineNumber.figureReserve}") +
-          2 * kit.number("{inset.card}"),
+        kit.labelSize(value, "bigNumber").w * kit.number("{sizing.headlineNumber.figureReserve}"),
         kit.number("{sizing.headlineNumber.minimum.w}"),
       ),
     ),
@@ -45,19 +44,19 @@ export const headlineNumber = defineBlock({
       )
     return kit.part(
       "tile",
-      { name: "Headline number" },
+      { name: "Headline number", surface: "clear" },
       {
         box: originBox("{layout.region.headlineNumber.w}", "{layout.region.body.h}"),
         sizing: { w: "fixed", h: "fixed", minH: "{sizing.headlineNumber.minimum.h}" },
         layout: {
           mode: "column",
           gap: "{space.200}",
-          padding: { t: "{inset.card}", r: "{inset.card}", b: "{inset.card}", l: "{inset.card}" },
+          padding: { t: "{inset.card}", r: 0, b: "{inset.card}", l: 0 },
           align: "center-left",
         },
         children: [
-          kit.part("big-number", { name: "Number", text: value.trim(), on: "accent" }, { sizing: across }),
-          kit.part("label", { name: "Words", text: words.trim(), on: "accent" }, { sizing: across }),
+          kit.part("big-number", { name: "Number", text: value.trim(), emphasis: "emphasised" }, { sizing: across }),
+          kit.part("label", { name: "Words", text: words.trim() }, { sizing: across }),
         ],
       },
     )
