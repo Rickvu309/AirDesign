@@ -1,4 +1,6 @@
-export const quotedChars = 100
+import { fixedFacts } from "./fixed-facts.js"
+
+export const quotedChars = fixedFacts.quotedWordChars
 
 const unseen = String.raw`\p{Cf}\u{FE00}-\u{FE0F}\u{E0100}-\u{E01EF}`
 const dropped = new RegExp(`[${unseen}]`, "gu")
@@ -8,7 +10,7 @@ const shownAsCode = new RegExp(String.raw`[${unseen}\p{Zl}\p{Zp}]`, "gu")
 const escaped = (mark: string) =>
   mark
     .split("")
-    .map((unit) => `\\u${unit.charCodeAt(0).toString(16).padStart(4, "0")}`)
+    .map((unit) => `\\u${unit.charCodeAt(0).toString(fixedFacts.hexRadix).padStart(fixedFacts.codeUnitHexDigits, "0")}`)
     .join("")
 
 export function quote(words: string): string {
