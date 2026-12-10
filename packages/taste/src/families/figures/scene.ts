@@ -3,8 +3,9 @@ import { BlockPropertyError } from "../../tree/index.js"
 import { exact, fail, isRecord, listed } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import type { Camera } from "./camera.js"
+import { type Arrow, readArrow } from "./arrows.js"
 
-export type Tone = "base" | "structure" | "subject" | "lit"
+export type Tone = "base" | "structure" | "subject" | "lit" | "ghost"
 export type Triple = readonly [number, number, number]
 
 type Named = { readonly name: string; readonly tone: Tone; readonly group?: string }
@@ -81,11 +82,12 @@ export type Scene = {
   readonly parts: readonly Part[]
   readonly highlight?: string
   readonly pins: readonly Pin[]
+  readonly arrows: readonly Arrow[]
 }
 
 const { reach } = f
 const kinds = ["box", "cylinder", "rod", "turned", "ball", "pipe", "ticks", "knurl", "ring", "dots", "needle"] as const
-const tones = ["base", "structure", "subject", "lit"] as const
+const tones = ["base", "structure", "subject", "lit", "ghost"] as const
 const solids: ReadonlySet<string> = new Set(["box", "cylinder", "rod"])
 const bodies: ReadonlySet<string> = new Set([...solids, "turned", "ball", "pipe"])
 
@@ -234,7 +236,7 @@ function readPart(raw: unknown, at: number): Part {
   const label = typeof raw.name === "string" ? `"${raw.name}"` : `part ${String(at + 1)}`
   const kind = kinds.find((each) => each === raw.kind)
   if (kind === undefined)
-    return fail("parts", `${label} has kind ${JSON.stringify(raw.kind)}; a figure draws ${listed(kinds)}`)
+    return fail("parts", `${label} has kind ${JSON.stringify(raw.kind)}; a figure draws ${listed([...kinds, "arrow"])}`)
   const table: Readonly<Record<string, Read<unknown>>> = fields[kind]
   const extra = Object.keys(raw).filter((key) => key !== "kind" && !Object.hasOwn(table, key) && key !== "group")
   if (extra.length > 0)
@@ -381,7 +383,27 @@ export function readScene(raw: unknown): Scene {
   const extra = Object.keys(given).filter((key) => !keys.includes(key))
   if (extra.length > 0) fail("parts", `a scene takes ${listed(keys).replace(/ or /, " and ")}; drop ${listed(extra)}`)
   const read = readGroups(groups)
-  const all = settled(parts.map(readPart), read)
+  const isArrow = (part: unknown) => isRecord(part) && part.kind === "arrow"
+  const all = settled(
+    parts.flatMap((part: unknown, at) => (isArrow(part) ? [] : [readPart(part, at)])),
+    read,
+  )
+  const hosts = new Map(all.filter((part) => bodies.has(part.kind)).map((part) => [part.name, part]))
+  const arrows = parts.flatMap((part: unknown, at) => {
+    if (!isArrow(part)) return []
+    const raw = part as Readonly<Record<string, unknown>>
+    const label = typeof raw.name === "string" ? `"${raw.name}"` : `part ${String(at + 1)}`
+    const shown = {
+      name: nameOf(raw.name, `${label} name`),
+      tone: raw.tone === undefined ? ("subject" as const) : choice(tones)(raw.tone, `${label} tone`),
+    }
+    return [readArrow(raw, label, shown, hosts)]
+  })
+  const taken = new Set(all.map(({ name }) => name))
+  for (const arrow of arrows) {
+    if (taken.has(arrow.name)) fail("parts", `two parts are named "${arrow.name}"; give each part its own name`)
+    taken.add(arrow.name)
+  }
   const bodyNames = all.filter((part) => bodies.has(part.kind)).map(({ name }) => name)
   const lit = readHighlight(highlight, [...bodyNames, ...read.map(({ name }) => name)])
   return {
@@ -390,6 +412,7 @@ export function readScene(raw: unknown): Scene {
     groups: read,
     parts: all,
     ...(lit === undefined ? {} : { highlight: lit }),
-    pins: readPins(pins, bodyNames),
+    pins: readPins(pins, [...bodyNames, ...arrows.map(({ name }) => name)]),
+    arrows,
   }
 }

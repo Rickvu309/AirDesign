@@ -132,7 +132,7 @@ describe("the figure guide", () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown)?.[1]
     expect(example, "the figure guide holds one plain code block").toBeDefined()
     const answer = await run(
-      `${example!}\n;[figure.parts.length, figure.parts.filter((each) => each.tone === "lit").length]`,
+      `${example!}\n;[figure.parts.length, figure.parts.filter((each) => each.tone === "lit" && each.kind !== "arrow").length]`,
     )
     expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
     expect(answer.fields.problems).toEqual([])
