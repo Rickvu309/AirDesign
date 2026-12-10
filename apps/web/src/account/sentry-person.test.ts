@@ -9,6 +9,7 @@ it("names the signed-in person on every event and forgets them on sign-out", asy
   Sentry.init({
     dsn: "https://public@o1.ingest.us.sentry.io/2",
     defaultIntegrations: false,
+    transport: () => ({ send: async () => ({}), flush: async () => true }),
     beforeSend: (event) => {
       sentry.push(event)
       return null
