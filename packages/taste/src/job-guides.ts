@@ -401,3 +401,22 @@ export function jobGuide(name: string) {
     ].join("\n"),
   }
 }
+
+export function jobIndex() {
+  const description = "Every slide job and the names of the blocks that do it."
+  const jobs = (Object.keys(jobEvidence) as SlideJob[]).map((job) => {
+    const names = [...new Set(jobEvidence[job].flatMap((evidence) => blocksFor(evidence).map(({ name }) => name)))]
+    return `- \`${job}\`. ${slideJobDescriptions[job]} Blocks: ${names.join(", ")}.`
+  })
+  return {
+    description,
+    markdown: [
+      "# Jobs",
+      "",
+      description,
+      "Pick each slide's block from these names, then read `kit/<block>` for its properties. Read `kit/jobs/<job>` only when no name fits your evidence: it groups the job's blocks by the evidence each shows, with two filled examples.",
+      "",
+      ...jobs,
+    ].join("\n"),
+  }
+}
