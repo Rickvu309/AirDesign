@@ -172,15 +172,14 @@ export function figuresIn(text: string, given = false): readonly Figure[] {
     joined.test(text.slice(a.end, b.at)) &&
     ((a.bare && !year.test(a.said)) || a.unit === b.unit)
   const opens = (a: Read) => starts.test(text.slice(Math.max(0, a.at - 5), a.at))
-  const digits = all.filter((figure, at) => {
-    if (figure.bare && !given) return false
-    if (opens(figure) || pairs(figure, all[at + 1])) return false
+  const digits = all.flatMap(({ end: _end, bare, ...figure }, at) => {
+    const self = all[at]!
+    if (bare && !given) return []
+    if (opens(self) || pairs(self, all[at + 1])) return []
     const before = all[at - 1]
-    return !pairs(before, figure) || opens(before!)
+    return !pairs(before, self) || opens(before!) ? [figure] : []
   })
-  return [...digits, ...words]
-    .toSorted((a, b) => a.at - b.at)
-    .map(({ at: _, end: _end, bare: _bare, ...figure }) => figure)
+  return [...digits, ...words].toSorted((a, b) => a.at - b.at).map(({ at: _, ...figure }) => figure)
 }
 
 const wordSlack = 0.2
