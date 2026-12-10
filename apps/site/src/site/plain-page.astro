@@ -1,14 +1,15 @@
 ---
 import AirdesignMark from "./airdesign-mark.astro";
 import SiteDocument from "./site-document.astro";
-import type { SiteRoute } from "./site-metadata";
+import type { PageRoute } from "./site-metadata";
 
 interface Props {
-  route: SiteRoute;
+  route: PageRoute;
 }
 
 const { route } = Astro.props;
 const links = [
+  { label: "Docs", href: "/docs" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
   { label: "Sign in", href: "/sign-in" },

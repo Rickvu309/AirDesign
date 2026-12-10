@@ -1,0 +1,330 @@
+---
+title: "AirDesign self-host settings"
+description: "Every setting a self-hosted AirDesign reads: what it does, what to put there and its default."
+order: 6
+---
+
+# Self-host settings
+
+AirDesign reads these 45 settings. With `docker compose`, put any of them in a file named `.env` beside `compose.yaml`.
+
+## Database
+
+### ADMIN_DATABASE_URL
+
+A Postgres superuser address that bootstrap uses once to create the four roles below. The container sets it to its own Postgres and makes the four roles from it, with new passwords at each start.
+
+- Value: a Postgres superuser address, such as `postgres://postgres:password@localhost:5432/airdesign`.
+
+### MIGRATOR_DATABASE_URL
+
+The role that creates and upgrades the tables when setup runs.
+
+- Value: a Postgres address with the migrator role and its password, such as `postgres://migrator:password@localhost:5432/airdesign`.
+
+### SESSION_DATABASE_URL
+
+The role that keeps accounts, sign-in and agent connections.
+
+- Value: a Postgres address with the session role and its password, such as `postgres://session:password@localhost:5432/airdesign`.
+
+### DECK_DATABASE_URL
+
+The role that keeps decks and their history.
+
+- Value: a Postgres address with the deck role and its password, such as `postgres://deck:password@localhost:5432/airdesign`.
+
+### LISTEN_DATABASE_URL
+
+The role that tells open tabs when a deck changes.
+
+- Value: a Postgres address with the listen role and its password, such as `postgres://listen:password@localhost:5432/airdesign`.
+
+## Address
+
+### PORT
+
+The port the server listens on.
+
+- Value: a port number from 1 to 65535, such as `3000`.
+- Default: 3000.
+
+### PUBLIC_ORIGIN
+
+The address people open. Sign-in links, the MCP address and every OAuth address are built from it. Behind a proxy that ends TLS, give the https address people see.
+
+- Value: the address people open, starting with https:// (http:// only on localhost), such as `https://decks.example.com`.
+- Default: http://localhost:<PORT>.
+
+### SITE_ORIGIN
+
+The address of the sign-in pages.
+
+- Value: an address starting with https:// (http:// only on localhost), such as `https://decks.example.com`.
+- Default: PUBLIC_ORIGIN.
+
+### MCP_RESOURCE
+
+The MCP address agents connect to.
+
+- Value: an address starting with https:// (http:// only on localhost), such as `https://decks.example.com/mcp`.
+- Default: PUBLIC_ORIGIN followed by /mcp.
+
+### API_HOSTS
+
+The host names the MCP server answers to, separated by commas.
+
+- Value: host names separated by commas, such as `decks.example.com`.
+- Default: the hosts of PUBLIC_ORIGIN and MCP_RESOURCE, and localhost.
+
+### COOKIE_DOMAIN
+
+Shares the sign-in cookie with every host under this domain.
+
+- Value: a plain host name, such as `example.com`.
+- Default: the cookie stays on the host that set it.
+
+### FORWARD_SECRET
+
+A secret the front server sends, so the API trusts the visitor country and address it passes on. The address caps sign-in mail per visitor; without the secret, the API counts the address that connects to it, unless that is this machine or Aira's country check is on.
+
+- Value: a long random value, such as the output of openssl rand -hex 32.
+- Default: no front server is trusted: with Aira's country check on, no visitor's country is known, so Aira serves no one.
+
+## Mail
+
+### SMTP_URL
+
+Sends sign-in and sharing mail through this SMTP server. With no mail service set, PUBLIC_ORIGIN, SITE_ORIGIN, MCP_RESOURCE and API_HOSTS must be on localhost, the server listens on 127.0.0.1 only, and each mail is written to the server log. Until the first account exists, the sign-in page opens its link itself, so anyone who can open this server's page on this machine can make that first account: sign up as soon as it starts. After that, every link and code is only in the log. Never put a proxy in front of such a server.
+
+- Value: an smtp:// or smtps:// address, such as `smtps://user:password@mail.example.com:465`.
+- Default: mail is written to the server log.
+
+### SMTP_FROM
+
+The sender of mail sent through SMTP_URL.
+
+- Value: a mail address, such as `AirDesign <sign-in@example.com>`.
+
+### RESEND_API_KEY
+
+Sends mail through Resend instead of SMTP.
+
+- Value: a Resend API key, such as `re_your_key`.
+- Default: off.
+
+### RESEND_FROM
+
+The sender of mail sent through Resend.
+
+- Value: a mail address, such as `AirDesign <sign-in@example.com>`.
+
+## Files
+
+### FILES_FOLDER
+
+The folder that keeps uploaded pictures and downloaded fonts when no bucket is set.
+
+- Value: a folder path, such as `/data/files`.
+- Default: data/files in the folder the server starts in.
+
+### FONT_LIBRARY
+
+Downloads a font a deck names from the Google Fonts files on raw.githubusercontent.com and keeps it in the file store. off keeps to the two bundled families, and other fonts fall back to them.
+
+- Value: on or off, such as `off`.
+- Default: on.
+
+### R2_ACCOUNT_ID
+
+Keeps files in a Cloudflare R2 bucket instead of FILES_FOLDER. Set all four R2 settings or none.
+
+- Value: your Cloudflare account id, such as `your-account-id`.
+- Default: off.
+
+### R2_ACCESS_KEY_ID
+
+The R2 access key id.
+
+- Value: an R2 access key id, such as `your-access-key-id`.
+
+### R2_SECRET_ACCESS_KEY
+
+The R2 secret access key.
+
+- Value: an R2 secret access key, such as `your-secret-access-key`.
+
+### R2_BUCKET
+
+The R2 bucket name.
+
+- Value: an R2 bucket name, such as `airdesign-files`.
+
+## Aira
+
+### AIRA_ANTHROPIC_KEY
+
+Turns on Aira, the agent inside the app, with your own Anthropic key. Without it Aira says it is off and everything else works.
+
+- Value: an Anthropic API key, such as `sk-ant-your-key`.
+- Default: Aira is off.
+
+### AIRA_USER_SECRET
+
+A secret that turns each account into an id that Anthropic, PostHog and Intercom see instead of the address.
+
+- Value: 32 or more random characters, such as the output of openssl rand -hex 32.
+- Default: in the container, one made on first start and kept beside FILES_FOLDER.
+
+### AIRA_MODEL
+
+The Claude model Aira uses.
+
+- Value: a Claude model id, such as `claude-opus-5-5`.
+- Default: claude-sonnet-5-5.
+
+### ANTHROPIC_BASE_URL
+
+Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it.
+
+- Value: an https address, such as `https://llm-proxy.example.com`.
+- Default: https://api.anthropic.com.
+
+### AIRA_WEEKLY_ALLOWANCE
+
+Caps what each account spends on Aira's model each week, in US dollars, reset every Monday. With nothing set the cap is 4 dollars, the hosted service's own cap, so a server that sets nothing never spends without a limit. On your own server set off for no cap, or your own amount.
+
+- Value: an amount of US dollars, or off, such as `off`.
+- Default: 4.
+- On your own server: `off`.
+
+### AIRA_COUNTRY_CHECK
+
+on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends with FORWARD_SECRET. With nothing set the check is on, as on the hosted service, and a visitor whose country is not known, as every visitor is without FORWARD_SECRET, cannot use Aira. On your own server set off.
+
+- Value: on or off, such as `off`.
+- Default: on.
+- On your own server: `off`.
+
+### AIRA
+
+Turns Aira off while keeping its key.
+
+- Value: on or off, such as `off`.
+- Default: on when AIRA_ANTHROPIC_KEY is set.
+
+## Services
+
+### POSTHOG_KEY
+
+Sends product events to PostHog.
+
+- Value: a PostHog project key, such as `phc_your_key`.
+- Default: off.
+
+### POSTHOG_HOST
+
+The PostHog address events go to.
+
+- Value: an https address, such as `https://us.i.posthog.com`.
+- Default: https://us.i.posthog.com.
+
+### INTERNAL_EMAILS
+
+Accounts whose events PostHog marks as your team's, separated by commas.
+
+- Value: mail addresses separated by commas, such as `you@example.com`.
+- Default: none.
+
+### SENTRY_DSN
+
+Reports server errors to Sentry.
+
+- Value: a Sentry DSN, such as `https://key@o0.ingest.sentry.io/0`.
+- Default: off.
+
+### RAILWAY_ENVIRONMENT_NAME
+
+The environment name errors are filed under in Sentry.
+
+- Value: an environment name, such as `production`.
+- Default: development.
+
+### RAILWAY_GIT_COMMIT_SHA
+
+The commit /health and Sentry report.
+
+- Value: a commit hash, such as `4acc95d3ec`.
+- Default: none.
+
+### LINEAR_API_KEY
+
+Files feedback in Linear. Set all five Linear settings or none.
+
+- Value: a Linear API key, such as `lin_api_your_key`.
+- Default: feedback stays in the database.
+
+### LINEAR_TEAM_ID
+
+The Linear team feedback goes to.
+
+- Value: a Linear team id, such as `your-team-id`.
+
+### LINEAR_TRIAGE_STATE_ID
+
+The Linear state new feedback starts in.
+
+- Value: a Linear state id, such as `your-state-id`.
+
+### LINEAR_FEEDBACK_LABEL_ID
+
+The Linear label for feedback from people.
+
+- Value: a Linear label id, such as `your-label-id`.
+
+### LINEAR_AGENT_LABEL_ID
+
+The Linear label for feedback from agents.
+
+- Value: a Linear label id, such as `your-label-id`.
+
+### LOGO_DEV_SECRET_KEY
+
+Adds Logo.dev to brand logo search. Without it, search uses the bundled logos and each brand's own site.
+
+- Value: a Logo.dev secret key, such as `sk_your_key`.
+- Default: off.
+
+### INTERCOM_MESSENGER_SECRET
+
+Signs people into the Intercom support chat. It also needs AIRA_USER_SECRET and a web build with an Intercom app id.
+
+- Value: an Intercom Messenger secret, such as `your-messenger-secret`.
+- Default: off.
+
+### SMOKE_TOKEN
+
+Lets a deploy check open a test session.
+
+- Value: a long random value, such as the output of openssl rand -hex 32.
+- Default: off.
+
+## Development
+
+### NODE_ENV
+
+Set to development to allow the font layout comparison below.
+
+- Value: development or production, such as `development`.
+- Default: production.
+
+### AIRDESIGN_COMPARE_FONT_LAYOUT
+
+Logs how served fonts measure against the bundled layout, in development only.
+
+- Value: 1 or 0, such as `1`.
+- Default: 0.
+
+## Source
+
+Generated from `apps/api/src/platform/settings-table.ts` by `pnpm regen --only site-docs`.

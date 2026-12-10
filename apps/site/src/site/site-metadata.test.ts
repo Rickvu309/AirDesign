@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import {
   canonicalUrlFor,
   indexableRoutes,
+  metadataOf,
   pageMetadata,
   renderRobotsTxt,
   renderSitemapXml,
@@ -24,12 +25,25 @@ describe("site metadata", () => {
 
   it("keeps titles and descriptions concise and unique across indexable routes", () => {
     const routes = indexableRoutes()
-    expect(routes).toEqual(["/", "/sign-in", "/privacy", "/terms", "/mcp"])
+    expect(routes).toEqual([
+      "/",
+      "/sign-in",
+      "/privacy",
+      "/terms",
+      "/mcp",
+      "/docs",
+      "/docs/person",
+      "/docs/agent",
+      "/docs/developer",
+      "/docs/tools",
+      "/docs/routes",
+      "/docs/settings",
+    ])
 
     const titles = new Set<string>()
     const descriptions = new Set<string>()
     for (const route of routes) {
-      const meta = pageMetadata[route]
+      const meta = metadataOf(route)
       expect(meta.title.length, `${route} title`).toBeGreaterThanOrEqual(15)
       expect(meta.title.length, `${route} title`).toBeLessThanOrEqual(65)
       expect(meta.description.length, `${route} description`).toBeGreaterThanOrEqual(50)

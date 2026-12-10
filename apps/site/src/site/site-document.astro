@@ -4,22 +4,22 @@ import geistFont from "@fontsource-variable/geist/files/geist-latin-wght-normal.
 import newsreaderFont from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
 import {
   canonicalUrlFor,
-  pageMetadata,
+  metadataOf,
   siteName,
   socialCard,
   structuredDataFor,
-  type SiteRoute,
+  type PageRoute,
 } from "./site-metadata";
 import "./site-theme.css";
 
 interface Props {
-  route: SiteRoute;
+  route: PageRoute;
   top?: "background" | "canvas";
 }
 
 const { route, top = "background" } = Astro.props;
 const topColor = new RegExp(`--${top}:\\s*(#[0-9a-fA-F]{6})`).exec(tokens)?.[1] ?? "";
-const metadata = pageMetadata[route];
+const metadata = metadataOf(route);
 const canonicalUrl = canonicalUrlFor(route);
 const shareTitle = metadata.shareTitle ?? metadata.title;
 const shareDescription = metadata.shareDescription ?? metadata.description;
@@ -34,7 +34,7 @@ const serializedStructuredData = structuredData ? JSON.stringify(structuredData)
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <slot name="head" />
     <link rel="preload" as="font" type="font/woff2" href={geistFont} crossorigin="anonymous" />
-    {(route === "/" || route === "/privacy" || route === "/terms" || route === "/mcp") && (
+    {(route === "/" || route === "/privacy" || route === "/terms" || route === "/mcp" || route.startsWith("/docs")) && (
       <link rel="preload" as="font" type="font/woff2" href={newsreaderFont} crossorigin="anonymous" />
     )}
     <meta name="color-scheme" content="light" />

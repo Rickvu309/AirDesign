@@ -1,5 +1,6 @@
 import { installLinesOf, installPagePath, mcpAddressOf } from "@airdesign/catalog"
-import { canonicalUrlFor } from "../site/site-metadata"
+import { docsPages } from "../docs/docs-pages"
+import { canonicalUrlFor, siteOrigin } from "../site/site-metadata"
 
 export const installPageUrl = canonicalUrlFor(installPagePath)
 
@@ -91,6 +92,7 @@ export function renderLlmsTxt(appOrigin: string): string {
     "## Docs",
     "",
     `- [Install the AirDesign MCP server](${installPageUrl}): the same steps as a web page`,
+    ...docsPages.map((page) => `- [${page.title}](${siteOrigin}/docs/${page.slug}.md): ${page.description}`),
     "",
   ].join("\n")
 }

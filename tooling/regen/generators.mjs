@@ -28,6 +28,7 @@ import {
 import { versionFile, versionStale, writeVersion } from "./product-version.mjs"
 import { changelogFaults, changelogFile } from "../release/changelog.mjs"
 import { exampleFile, exampleStale, settingsFile, writeExample } from "./env-example.mjs"
+import { docsInputs, docsStale, docsWrites, writeDocs } from "./site-docs.mjs"
 import { licenceInputs, licenceStale, licenceWrites, writeLicence } from "../licence/licence.mjs"
 
 const ceilingFile = "packwerk.yml"
@@ -273,6 +274,17 @@ export const generators = [
     safe: true,
     stale: (ctx) => exampleStale(ctx.root),
     fix: (ctx) => writeExample(ctx.root),
+  },
+  {
+    name: "site-docs",
+    check: "unit-tests",
+    writes: docsWrites,
+    whole: docsWrites,
+    inputs: docsInputs,
+    command: ["pnpm", "regen", "--only", "site-docs"],
+    safe: true,
+    stale: docsStale,
+    fix: writeDocs,
   },
   {
     name: "licence",

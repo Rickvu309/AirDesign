@@ -33,6 +33,7 @@ test("the packs page, the lockfile and the feature index are safe, and the chang
       ["agent-operations", true],
       ["product-version", true],
       ["env-example", true],
+      ["site-docs", true],
       ["licence", true],
       ["lockfile", true],
       ["changelog", false],
