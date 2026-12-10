@@ -31,6 +31,7 @@ const scales: Readonly<Record<string, number>> = { k: 1e3, K: 1e3, M: 1e6, B: 1e
 const figure = /([-+−]?)(\d[\d.,]*\d|\d)(?:\s?(bn|tn|[kKMB])(?![\p{L}]))?(\s?%)?/gu
 
 function readings(digits: string): readonly { readonly value: number; readonly places: number }[] {
+  if (!digits.includes(",") && !digits.includes(".")) return [{ value: Number(digits), places: 0 }]
   const read = (group: string, point: string) => {
     const [whole = "", part, ...rest] = digits.split(point)
     if (rest.length > 0) return []
@@ -43,13 +44,17 @@ function readings(digits: string): readonly { readonly value: number; readonly p
 }
 
 export function figuresIn(words: string): readonly Figure[] {
-  return [...words.matchAll(figure)].flatMap(([, sign, digits, scale, percent]) => {
+  return [...words.matchAll(figure)].flatMap((found) => {
+    const [whole, sign, digits, scale, percent] = found
     const by = scale === undefined ? 1 : scales[scale]!
-    const signed = sign === "-" || sign === "−" ? -1 : 1
+    const bracketed = sign === "" && words[found.index - 1] === "(" && words[found.index + whole.length] === ")"
+    const signs = sign === "-" || sign === "−" ? [-1] : bracketed ? [-1, 1] : [1]
     const read = readings(digits!)
     if (read.length === 0) return []
     const scaled = (times: number) =>
-      read.map(({ value, places }) => ({ value: signed * value * times, step: 10 ** -places * times }))
+      signs.flatMap((signed) =>
+        read.map(({ value, places }) => ({ value: signed * value * times, step: 10 ** -places * times })),
+      )
     return [{ readings: by === 1 ? scaled(1) : [...scaled(by), ...scaled(1)], percent: percent !== undefined }]
   })
 }
@@ -61,7 +66,10 @@ function sameFigure(one: Figure, two: Figure): boolean {
   const shares =
     one.percent === two.percent
       ? share.readings
-      : [...share.readings, ...share.readings.map(({ value, step }) => ({ value: value * 100, step: step * 100 }))]
+      : [
+          ...share.readings,
+          ...share.readings.flatMap(({ value, step }) => (step < 1 ? [{ value: value * 100, step: step * 100 }] : [])),
+        ]
   return percent.readings.some((a) => shares.some((b) => near(a, b)))
 }
 
