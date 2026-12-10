@@ -61,3 +61,16 @@ it("prints a total in its parts' unit and decimals, equal to the sum of the part
     { numRuns: 40 },
   )
 })
+
+it("prints every point value a line was given as that value, with values key and all", () => {
+  const all = drawingOf("line", { ...defaultPropSets("line")[0], values: "all" })
+  expect([...(all?.texts.keys() ?? [])].filter((name) => name.startsWith("Point value: ")).length).toBeGreaterThan(3)
+  fc.assert(
+    fc.property(caseOf(["line"]), fc.constantFrom("key", "all"), ({ props, width }, values) => {
+      const given = { ...props, values }
+      const drawing = drawingOf("line", given, width === undefined ? {} : { w: width })
+      if (drawing !== undefined) expect(misprinted(given, drawing)).toEqual([])
+    }),
+    { numRuns: 40 },
+  )
+})

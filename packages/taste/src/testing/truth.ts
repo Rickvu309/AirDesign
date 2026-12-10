@@ -17,10 +17,13 @@ export type Mark = {
   readonly printed: string | undefined
 }
 
+export type Anchor = { readonly name: string; readonly printed: string; readonly x: number; readonly y: number }
+
 export type Drawing = {
   readonly size: { readonly w: number; readonly h: number }
   readonly marks: readonly Mark[]
   readonly texts: ReadonlyMap<string, readonly string[]>
+  readonly anchors: readonly Anchor[]
 }
 
 const measure = doom.measureWith({})
@@ -68,6 +71,7 @@ export function drawingOf(name: string, props: object, room: { readonly w?: numb
   const worded = (node: doom.Node) =>
     [node, ...doom.descendantsOf(fold, node.id)].some((inner) => doom.propOf(inner, "text") !== undefined)
   const marks: Mark[] = []
+  const anchors: Anchor[] = []
   for (const frame of fold.nodes.values()) {
     const layout = doom.propOf(frame, "layout")
     const frameBox = boxes.get(frame.id)
@@ -81,6 +85,15 @@ export function drawingOf(name: string, props: object, room: { readonly w?: numb
       y: steady(both.map((plot) => intervalOf(plot.y))),
     }
     const values = children.filter((child) => named(child) === "Value")
+    for (const child of children) {
+      const plot = doom.propOf(child, "plot")
+      const chars = [child, ...doom.descendantsOf(fold, child.id)].flatMap((inner) => {
+        const text = doom.propOf(inner, "text")
+        return text === undefined ? [] : [text.chars]
+      })
+      if (typeof plot?.x === "number" && typeof plot.y === "number" && chars.length === 1)
+        anchors.push({ name: named(child), printed: chars[0]!, x: plot.x, y: plot.y })
+    }
     for (const child of drawn) {
       const span = lengthAxis(doom.propOf(child, "plot")!, thick)
       const scale = span === undefined ? undefined : layout[span.axis]
@@ -113,7 +126,7 @@ export function drawingOf(name: string, props: object, room: { readonly w?: numb
     }
   }
   const root = boxes.get(doom.childrenOf(fold, grown.slides[0]!)[0]!.id)!
-  return { size: { w: Math.round(root.w), h: Math.round(root.h) }, marks, texts }
+  return { size: { w: Math.round(root.w), h: Math.round(root.h) }, marks, texts, anchors }
 }
 
 export const kitBlocks = () => blocks().map(({ name }) => name)

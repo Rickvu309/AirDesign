@@ -65,7 +65,11 @@ export function dataOf(props: Readonly<Record<string, unknown>>): readonly Datum
               ? []
               : [
                   {
-                    label: [`Value: ${series[row]!} in ${across[at]!}`, `Value: ${across[at]!} in ${series[row]!}`],
+                    label: [
+                      `Value: ${series[row]!} in ${across[at]!}`,
+                      `Value: ${across[at]!} in ${series[row]!}`,
+                      `Point value: ${series[row]!} ${String(at + 1)}`,
+                    ],
                     value: shares ? (100 * number) / whole[at]! : number,
                   },
                 ],
