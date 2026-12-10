@@ -92,7 +92,7 @@ export const postgresFaults = ({ compose, script, walk }) => {
     ...(ci?.join(".") === release
       ? []
       : [
-          `tooling/ci/postgres.sh installs PostgreSQL ${ci?.join(".") ?? "of no named release"}, but compose.yaml pins ${release}, so CI tests another database than the self-host image. Write its server and client lines for ${release}: the Filename and SHA256 of postgresql-${String(pinned[0])} and libpq5 ${release} in ${packagesIndex}.`,
+          `tooling/ci/postgres.sh installs PostgreSQL ${ci?.join(".") ?? "of no named release"}, but compose.yaml pins ${release}, so CI tests another database than the self-host image. Write its server and client lines for ${release}: the Filename and SHA256 of postgresql-${String(pinned[0])} and libpq5 ${release} in ${packagesIndex}; an older build is under https://apt-archive.postgresql.org/pub/repos/apt/pool/main/p/postgresql-${String(pinned[0])}/.`,
         ]),
     ...(from !== undefined && from[0] === pinned[0] && from[1] < pinned[1]
       ? []
