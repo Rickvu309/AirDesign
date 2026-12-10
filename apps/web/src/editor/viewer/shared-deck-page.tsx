@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react"
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -63,7 +63,7 @@ export function SharedDeckPage({
   const go = (to: number) => setAt(Math.max(0, Math.min(last, to)))
   const pressed = useRef<number | null>(null)
   const swiped = useRef(false)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!idle) return
     function listen(event: KeyboardEvent) {
       if (composing(event) || event.altKey || event.ctrlKey || event.metaKey) return
