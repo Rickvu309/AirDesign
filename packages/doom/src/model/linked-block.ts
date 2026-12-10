@@ -30,6 +30,11 @@ function rootsHolding(fold: Doom, from: NodeId | undefined, up: Up): readonly No
   return roots
 }
 
+const names = (fold: Doom, write: Write): boolean => {
+  const held: Readonly<Record<string, string>> = propOf(fold.nodes.get(write.node), "bound") ?? {}
+  return Object.entries(write.value ?? {}).some(([field, name]) => held[field] !== name)
+}
+
 export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly Write[] {
   const placed = new Map(
     writes.flatMap((write) => (write.prop === "parent" ? [[write.node, write.value as Props["parent"]] as const] : [])),
@@ -38,7 +43,7 @@ export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly 
   const after: Up = (id) => (placed.has(id) ? placed.get(id)?.id : before(id))
   const detached = new Set<NodeId>()
   for (const write of writes) {
-    if (write.prop === "type" || write.prop === "bound" || isHandWriteKey(write.prop)) continue
+    if (write.prop === "type" || isHandWriteKey(write.prop) || (write.prop === "bound" && !names(fold, write))) continue
     if (write.prop === "parent") {
       for (const root of rootsHolding(fold, before(write.node), before)) detached.add(root)
       for (const root of rootsHolding(fold, after(write.node), after)) detached.add(root)
@@ -78,7 +83,7 @@ export function completedEdit<E extends { readonly writes: readonly Write[]; rea
     tied.has(node) ? tied.get(node) : restyled ? propOf(fold.nodes.get(node), "bound") : undefined
   const detaching = detachingWrites(
     fold,
-    edit.writes.filter((write) => !followsLook(fold, write, boundOf(write.node))),
+    edit.writes.filter((write) => write.prop !== "bound" && !followsLook(fold, write, boundOf(write.node))),
   )
   return detaching.length === 0 ? edit : { ...edit, writes: [...edit.writes, ...detaching] }
 }
