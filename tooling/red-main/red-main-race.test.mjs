@@ -35,8 +35,8 @@ const designEvent = {
   conclusion: "failure",
 }
 const revertPull1211 = [
-  /^gh pr list --repo \S+ --head/,
-  () => ok(JSON.stringify([{ number: 1211, headRefOid: revertHead, isCrossRepository: false }])),
+  /^gh api repos\/\S+\/pulls\?head=/,
+  () => ok(JSON.stringify([{ number: 1211, headRefOid: revertHead, isCrossRepository: false, baseRefName: "main" }])),
 ]
 const revertAnswers = [
   revertPull1211,

@@ -17,8 +17,11 @@ const pull = (fields) => ({
 })
 const asked = []
 const gh = (pulls) => (args) => {
-  asked.push(args.join(" "))
-  return { status: 0, stdout: JSON.stringify(pulls), stderr: "" }
+  const said = args.join(" ")
+  asked.push(said)
+  const viewed = /^pr view (\d+)/.exec(said)?.[1]
+  const answer = viewed === undefined ? pulls : pulls.find((each) => String(each.number) === viewed)
+  return { status: 0, stdout: JSON.stringify(answer), stderr: "" }
 }
 
 same(
@@ -36,7 +39,12 @@ same(
   undefined,
 )
 same(
-  "the lookup asks GitHub whose repository each pull request comes from",
-  asked.every((line) => line.includes("isCrossRepository") && !line.endsWith("--limit 1")),
-  true,
+  "the lookup asks GitHub only for pull requests whose head is in this repository's owner, so no number of forks can push it off a page",
+  asked.filter((line) => line.startsWith("api ")).map((line) => line.split(" ")[1].split("&")[0]),
+  ["repos/Owner/AirDesign/pulls?head=Owner%3Astage-columns", "repos/Owner/AirDesign/pulls?head=Owner%3Ax"],
+)
+same(
+  "then it reads the one it found by number, so the answer carries what only one pull request's view has",
+  asked.filter((line) => line.startsWith("pr view")).map((line) => line.split(" ").slice(0, 3).join(" ")),
+  ["pr view 41"],
 )

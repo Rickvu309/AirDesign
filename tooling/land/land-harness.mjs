@@ -132,7 +132,7 @@ export const harness = (options = {}) => {
       edits.push({ path: command.find((word) => word.startsWith("repos/")), fields: JSON.parse(input) })
       return ok("{}")
     }
-    if (command[0] === "pr" && command[1] === "list") return ok(JSON.stringify(pulls.map(fromGitHub)))
+    if (command[0] === "api" && command[1]?.includes("/pulls?head=")) return ok(JSON.stringify(pulls.map(fromGitHub)))
     if (command[0] === "pr" && command[1] === "view") return ok(JSON.stringify(fromGitHub(pull)))
     if (command[0] === "pr" && command[1] === "create") return ok("https://github.com/Rickvu309/AirDesign/pull/394\n")
     if (command[0] === "pr" && command[1] === "merge") return ok()

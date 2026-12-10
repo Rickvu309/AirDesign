@@ -4,6 +4,7 @@ import path from "node:path"
 import { parse } from "yaml"
 import { bodyFaults } from "../bar/pr-body.mjs"
 import {
+  callName,
   culpritBody,
   culpritNumber,
   decideIn,
@@ -213,14 +214,14 @@ same(
   true,
 )
 
-const opened = recorder([...mainUpTo(real, "dc8e42a"), [/^owner pr list/, () => ok("[]")]])
+const opened = recorder([...mainUpTo(real, "dc8e42a"), [/^owner api repos\/\S+\/pulls\?head=/, () => ok("[]")]])
 await redMainBot({
   repository,
   event: { id: 43661138626, event: "push", branch: "main", sha: first.target, conclusion: "failure" },
   io: io(opened),
 })
-const ownerCalls = opened.calls.filter((call) => call.who === "owner").map((call) => call.args.slice(0, 2).join(" "))
-same("the bot opens the revert as the owner, so its checks run", ownerCalls, ["pr list", "pr create"])
+const ownerCalls = opened.calls.filter((call) => call.who === "owner").map(callName)
+same("the bot opens the revert as the owner, so its checks run", ownerCalls, ["pulls of branch", "pr create"])
 same(
   "it pushes the revert branch, never main",
   opened.calls.filter((call) => call.args[0] === "push").map((call) => call.args.at(-1)),
@@ -244,7 +245,11 @@ same("it says so on the main is red issue", said.at(-1).includes(revertBranch(fi
 
 const again = recorder([
   ...mainUpTo(real, "7fe766e"),
-  [/^owner pr list/, () => ok(JSON.stringify([{ number: 1200, state: "OPEN", url: "u", isCrossRepository: false }]))],
+  [
+    /^owner api repos\/\S+\/pulls\?head=/,
+    () =>
+      ok(JSON.stringify([{ number: 1200, state: "OPEN", url: "u", isCrossRepository: false, baseRefName: "main" }])),
+  ],
 ])
 await redMainBot({
   repository,
@@ -270,9 +275,9 @@ same(
   "the flaky replay opens the revert of the suspect and records no race yet",
   [
     raced.calls.filter((call) => call.args[0] === "issue" && call.args[1] === "create").length,
-    raced.calls.filter((call) => call.who === "owner").map((call) => call.args.slice(0, 2).join(" ")),
+    raced.calls.filter((call) => call.who === "owner").map(callName),
   ],
-  [0, ["pr list", "pr create"]],
+  [0, ["pulls of branch", "pr create"]],
 )
 
 const revertRun = (conclusion) => ({
@@ -308,7 +313,7 @@ same(
 const forked = recorder([
   ...mainUpTo(real, "9089b2f"),
   [
-    /^gh pr list --repo \S+ --head/,
+    /^gh api repos\/\S+\/pulls\?head=/,
     () => ok(JSON.stringify([{ number: 1201, headRefOid: "f".repeat(40), isCrossRepository: true }])),
   ],
 ])
@@ -327,7 +332,7 @@ const named = recorder([
     () => ok(JSON.stringify([{ databaseId: 9, headSha: forkHead, status: "completed", conclusion: "success" }])),
   ],
   [
-    /^owner pr list/,
+    /^owner api repos\/\S+\/pulls\?head=/,
     () =>
       ok(
         JSON.stringify([
@@ -345,8 +350,13 @@ await redMainBot({
 })
 same(
   "a fork's pull request named like the revert, with green ci, is never merged on a red push: the bot opens its own",
-  named.calls.filter((call) => call.who === "owner").map((call) => call.args.slice(0, 2).join(" ")),
-  ["pr list", "pr create"],
+  named.calls.filter((call) => call.who === "owner").map(callName),
+  ["pulls of branch", "pr create"],
+)
+same(
+  "the bot asks GitHub only for pull requests whose head is in this repository's owner, so no number of forks can push its own revert off a page",
+  [named, forked].map((bot) => bot.calls.find((call) => callName(call) === "pulls of branch")?.args[1].split("&")[0]),
+  [named, forked].map(() => `repos/${repository}/pulls?head=Rickvu309%3Ared-main%2Frevert-${first.target}`),
 )
 
 const green = recorder([
@@ -411,11 +421,13 @@ same(
 same(
   "ci and bar start before close and delete",
   drilled.calls
-    .filter(({ args }) => args.includes(drillBranch) || args[1] === "close")
-    .map(({ args }) =>
-      args.includes("--workflow") ? args[args.indexOf("--workflow") + 1] : args.slice(0, 2).join(" "),
+    .filter(
+      (call) => call.args.includes(drillBranch) || call.args[1] === "close" || callName(call) === "pulls of branch",
+    )
+    .map((call) =>
+      call.args.includes("--workflow") ? call.args[call.args.indexOf("--workflow") + 1] : callName(call),
     ),
-  ["pr list", "checkout -B", "pr create", "ci.yml", "bar.yml", "pr close", "push origin"],
+  ["pulls of branch", "checkout -B", "pr create", "ci.yml", "bar.yml", "pr close", "push origin"],
 )
 same("the drill records its cleanup on the red-main issue", said.at(-1).includes(`Deleted branch ${drillBranch}`), true)
 same(

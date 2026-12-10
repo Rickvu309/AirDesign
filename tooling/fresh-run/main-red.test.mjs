@@ -161,6 +161,7 @@ const reverted = await judge({
       number: 520,
       title: 'Revert "Let a person and an agent style lines and arrowheads"',
       url: "https://github.com/Rickvu309/AirDesign/pull/520",
+      isCrossRepository: false,
     },
   ],
 })
@@ -175,6 +176,27 @@ same(
   "the revert is found by the first red commit",
   reverted.asked.some((line) => line.startsWith("pr list") && line.includes(redMain.head)),
   true,
+)
+
+const forked = await judge({
+  pull: samePull,
+  polls: [
+    [redMain, greenBefore],
+    [healed, redMain, greenBefore],
+  ],
+  reverts: [
+    {
+      number: 901,
+      title: `Revert ${redMain.head}`,
+      url: "https://github.com/Rickvu309/AirDesign/pull/901",
+      isCrossRepository: true,
+    },
+  ],
+})
+same(
+  "a fork's pull request titled like a revert is never named as what land waits for",
+  forked.said.some((line) => line.includes("/pull/901")),
+  false,
 )
 
 const stuck = await judge({ pull: samePull, polls: [[redMain, greenBefore]] })

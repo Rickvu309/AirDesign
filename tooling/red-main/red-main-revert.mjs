@@ -13,11 +13,10 @@ import { decide } from "./red-main-verdict.mjs"
 import { cleanRead, revertPull, runUrl } from "./red-main-revert-report.mjs"
 import { fileAddedBetween, greenRerun, rerunProcess } from "./green-rerun.mjs"
 import { drillBranch, finishDrill, removeDrillBranch } from "./red-main-drill.mjs"
+import { ownPulls, ownPullsArgs } from "../shared/own-pulls.mjs"
 
 export const branchPrefix = "red-main/revert-"
 export const revertBranch = (sha) => `${branchPrefix}${sha}`
-
-const ownPulls = (listed) => JSON.parse(listed || "[]").filter((pull) => pull.isCrossRepository === false)
 
 const lines = (answer) => (answer.status === 0 ? answer.stdout.split("\n").filter((line) => line !== "") : [])
 
@@ -85,8 +84,10 @@ const revertCiPassed = ({ repository, io, branch, head }) => {
   return latest?.status === "completed" && latest.conclusion === "success"
 }
 
-const mergeRevert = ({ repository, io, number, head, target, why }) => {
+const mergeRevert = ({ repository, io, number, head, base, target, why }) => {
   if (io.owner === undefined) return { failed: true, why: "RED_MAIN_TOKEN is missing" }
+  if (base !== "main")
+    return { failed: true, why: `the revert of ${target} targets ${base}, not main, so the bot merges nothing` }
   const merged = io.owner([
     "pr",
     "merge",
@@ -146,18 +147,7 @@ const openRevert = ({ repository, io, decision, event, say, drill }) => {
     say("RED_MAIN_TOKEN is missing")
     return { failed: true }
   }
-  const known = io.owner([
-    "pr",
-    "list",
-    "--repo",
-    repository,
-    "--head",
-    branch,
-    "--state",
-    "all",
-    "--json",
-    "number,state,url,headRefOid,isCrossRepository",
-  ])
+  const known = io.owner(ownPullsArgs({ repository, branch, state: "all" }))
   const [pull] = known.status === 0 ? ownPulls(known.stdout) : []
   if (drill && (known.status !== 0 || pull !== undefined))
     return fail(`could not establish that ${branch} has no pull request: ${pull?.url ?? known.stderr.trim()}`)
@@ -169,6 +159,7 @@ const openRevert = ({ repository, io, decision, event, say, drill }) => {
       io,
       number: pull.number,
       head: pull.headRefOid,
+      base: pull.baseRefName,
       target,
       why: confirmation(repository, decision),
     })
@@ -324,18 +315,7 @@ const followFailedRevert = ({ repository, io, event, target, number, head }) => 
 const followRevert = ({ repository, io, event, say }) => {
   if (event.attempt !== undefined && event.attempt !== 1) return say("the revert bot follows run attempt 1")
   const target = event.branch.slice(branchPrefix.length)
-  const listed = io.gh([
-    "pr",
-    "list",
-    "--repo",
-    repository,
-    "--head",
-    event.branch,
-    "--state",
-    "open",
-    "--json",
-    "number,headRefOid,isCrossRepository",
-  ])
+  const listed = io.gh(ownPullsArgs({ repository, branch: event.branch, state: "open" }))
   const [pull] = listed.status === 0 ? ownPulls(listed.stdout) : []
   if (pull === undefined || pull.headRefOid !== event.sha)
     return say(`no open revert from this repository has head ${event.sha}`)
@@ -367,6 +347,7 @@ const followRevert = ({ repository, io, event, say }) => {
     io,
     number,
     head: event.sha,
+    base: pull.baseRefName,
     target,
     why: confirmation(repository, decision),
   })
