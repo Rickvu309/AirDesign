@@ -17,19 +17,19 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit", "protect"],
       "digest": "2ceba72fecbf",
-      "blob": "37d9729723d492c3c382ccaaf7e012239e5953e8"
+      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
     },
     {
       "file": "packages/agent/src/land-edit.ts",
       "names": ["landEdit"],
-      "digest": "6436f6e5d30d",
-      "blob": "95d35d325d2c5baa287cdc91705df813e450d8a9"
+      "digest": "3819d5fa90f6",
+      "blob": "a319e11e6a10be6aa0e6f70606f9855ac620454b"
     },
     {
       "file": "packages/agent/src/execute-ops.ts",
       "names": ["runOperation", "newPlan"],
       "digest": "826b7030aa34",
-      "blob": "3632e5234984fade9be481ebbdbbe2b1c1cf1e32"
+      "blob": "078324b4cdba2f0ae1385eeb17fe32640d057ab3"
     },
     {
       "file": "packages/agent/src/call-tool.ts",
@@ -40,8 +40,8 @@
     {
       "file": "packages/doom/src/intents/intent-edit.ts",
       "names": ["intentSession"],
-      "digest": "edaddd4dba01",
-      "blob": "c2a3ad9ffc3abe31bfa96371b22a7a244e162c93"
+      "digest": "144edca8462a",
+      "blob": "6dd909164c395903f7bc3a4163e0f2988858f87f"
     },
     {
       "file": "packages/doom/src/history/run-guard.ts",

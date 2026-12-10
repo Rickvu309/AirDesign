@@ -16,6 +16,8 @@ const agent: doom.Author = { kind: "person", id: "agent" }
 const other: doom.Author = { kind: "person", id: "other" }
 let turn = 0
 let minted = 0
+const replayed = "tornado"
+const changedData = { title: "Margin moves most with price" }
 const handFill = [{ kind: "solid" as const, color: { var: "text2" as const } }]
 
 function must<T>(made: T | doom.Refusal): T {
@@ -32,6 +34,7 @@ type World = {
   resize?: Step
   resizeUndo?: Step
   run?: Step
+  saved: boolean
 }
 
 function landed(
@@ -72,8 +75,8 @@ function undone(world: World, { step, before }: Step): Step & { readonly after: 
 function fresh(): World {
   const empty = doom.doomFromTree({ theme, size, slides: [{ children: [] }] }).doom
   const slide = doom.slidesOf(empty)[0]!.id
-  const world: World = { server: empty, root: slide, layer: slide, placed: undefined as never }
-  const piece = block("options-table", {}, { theme, size, room: {} })
+  const world: World = { server: empty, root: slide, layer: slide, placed: undefined as never, saved: true }
+  const piece = block(replayed, {}, { theme, size, room: {} })
   const made = doom.intentWrites(empty, [{ op: "paste", parent: slide, piece }], {
     mint: () => doom.nodeId(`p:${String((minted += 1))}`),
     placement: placementRules,
@@ -91,13 +94,19 @@ function fresh(): World {
 
 function act(world: World, action: string): World {
   if (action === "Resize") {
-    const box = doom.propOf(world.server.nodes.get(world.root), "box")!
+    const root = world.server.nodes.get(world.root)
+    const box = doom.propOf(root, "box")!
+    const sizing = doom.propOf(root, "sizing") ?? { w: "fixed" as const, h: "fixed" as const }
     const made = landed(
       world,
-      [{ node: world.root, prop: "box", value: { ...box, w: box.w + 200, h: box.h + 120 } }],
+      [
+        { node: world.root, prop: "box", value: { ...box, w: box.w - 200, h: box.h - 100 } },
+        { node: world.root, prop: "sizing", value: { ...sizing, w: "fixed", h: "fixed" } },
+      ],
       person,
     )
-    return { ...world, server: made.after, resize: made }
+    const read = made.step.writes.every((write) => write.base === undefined || write.base <= made.before.rev)
+    return { ...world, server: made.after, resize: made, saved: read }
   }
   if (action === "Undo") {
     const back = undone(world, world.resize!)
@@ -112,11 +121,7 @@ function act(world: World, action: string): World {
   if (action === "DataChange") {
     const root = world.server.nodes.get(world.root)!
     const { w, h } = doom.propOf(root, "box")!
-    const { base, next } = rebuildOf(
-      doom.propOf(root, "origin")!,
-      { focus: "Partner" },
-      { theme, size, room: { w, h } },
-    )
+    const { base, next } = rebuildOf(doom.propOf(root, "origin")!, changedData, { theme, size, room: { w, h } })
     const made = doom.intentWrites(world.server, [{ op: "rebuild", target: world.root, base, next }], {
       mint: () => doom.nodeId(`d:${String((minted += 1))}`),
       placement: placementRules,
@@ -143,6 +148,7 @@ function seen(world: World) {
     hand: doom.sameValue(doom.propOf(layer, "fills"), handFill),
     m: doom.propOf(layer, "hand")?.fills === true,
     linked: doom.propOf(root, "origin") !== undefined,
+    saved: world.saved,
   }
 }
 
@@ -169,6 +175,7 @@ it("replays every edge of the hand resize model through Doom's land, refit, undo
         hand: target.f === 7,
         m: target.m,
         linked: true,
+        saved: target.saved,
       })
       checked += 1
       if (!paths.has(edge.to)) paths.set(edge.to, route)

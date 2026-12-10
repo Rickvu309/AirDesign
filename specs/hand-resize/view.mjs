@@ -10,9 +10,9 @@ const steps = {
 const fill = (f) => (f === 7 ? "the agent's fill" : `the drawing ${String(f)}`)
 
 export const state = (v) =>
-  `size ${v.z === 1 ? "set by hand" : "as placed"}${v.zm ? ", marked" : ""}; data ${v.d}; ${fill(v.f)}${v.m ? ", marked" : ""}; person ${v.a}, agent ${v.run}`
+  `size ${v.z === 1 ? "set by hand" : "as placed"}${v.zm ? ", marked" : ""}; data ${v.d}; ${fill(v.f)}${v.m ? ", marked" : ""}; person ${v.a}, agent ${v.run}${v.saved ? "" : "; the save refused the resize"}`
 
 export const step = (action) => steps[action] ?? null
 
 export const title =
-  "A person resizes a block, which redraws it in the same step, and undoes and redoes it while an agent sets a field and another writer changes the data: the size and its mark agree, and undo puts the block back"
+  "A person resizes a block, which redraws it in the same step, and undoes and redoes it while an agent sets a field and another writer changes the data: the size and its mark agree, the save takes the resize, and undo puts the block back"

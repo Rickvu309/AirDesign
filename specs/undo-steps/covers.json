@@ -28,14 +28,14 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
-      "digest": "96f8b5ad5e73",
-      "blob": "3503f90e3af5d71b1064b957ea5cdeb66f32f268"
+      "digest": "26943278d002",
+      "blob": "57e6b787baba20cb87996d52cde8ef5b23691f7f"
     },
     {
       "file": "packages/doom/src/history/land.ts",
       "names": ["land", "landCompiled"],
-      "digest": "854e6056dc68",
-      "blob": "dd4ccf7d0d28aaeed6ad0e3629aef2df6b921e9a"
+      "digest": "43cb40a6288f",
+      "blob": "3ad9d1d92eb14222493fd3e5cfe620e7e66d36db"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
