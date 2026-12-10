@@ -187,7 +187,7 @@ export const nothingPlanted = (files) =>
 const ownPackages = (files) => [...new Set(files.map((file) => packageOf(file).slice(0, -1)))].join(" or ")
 
 export const nobodyNames = (files, names) =>
-  `No test in ${ownPackages(files)} names anything ${files.join(" ")} exports (${names.slice(0, 8).join(", ") || "it exports nothing"}), so no fault can be planted under a test. Add a test beside the code that calls it.`
+  `No test in ${ownPackages(files)} names anything ${files.join(" ")} exports (${names.slice(0, 8).join(", ") || "it exports nothing"}), so no fault can be planted under a test. Mutation runs only each file's own package's tests; a test in another package that uses this code is not counted here. Add a test beside the code that calls it.`
 
 export const untested = (files, chosen) =>
   `None of the ${chosen} tests in ${ownPackages(files)} that name what ${files.join(" ")} exports notices a fault planted in the changed lines: the score is 0%. Mutation runs only each file's own package's tests; a test in another package that uses this code is not counted here. Add a test beside the code that checks what it returns.`
