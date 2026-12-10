@@ -44,7 +44,7 @@ async function boxes(script: string) {
 describe("a block given x, y and w but no height", () => {
   it("takes the free height down to the end of the body", async () => {
     const { b, end } =
-      await boxes(`const b = insert({ kind: "block", block: "the-ask", parent: s, box: { x: left, y: top, w: width } })
+      await boxes(`const b = insert({ kind: "block", block: "takeaways", parent: s, box: { x: left, y: top, w: width } })
 ;({ b: get({ target: b }).box, end: { y: end } })`)
     expect(b.y + b.h).toBe(end.y)
   })
@@ -52,7 +52,7 @@ describe("a block given x, y and w but no height", () => {
   it("stops above a layer below it, leaving the group gap", async () => {
     const { b, note } =
       await boxes(`const n = insert({ parent: s, kind: "text", text: "We ask for a decision today.", box: { x: left, y: 800, w: width, h: 60 } })
-const b = insert({ kind: "block", block: "the-ask", parent: s, box: { x: left, y: top, w: width } })
+const b = insert({ kind: "block", block: "options-table", parent: s, box: { x: left, y: top, w: width } })
 ;({ b: get({ target: b }).box, note: get({ target: n }).box })`)
     expect(b.y + b.h).toBeLessThanOrEqual(note.y - 24)
     expect(b.y + b.h).toBeGreaterThan(note.y - 40)
@@ -60,7 +60,7 @@ const b = insert({ kind: "block", block: "the-ask", parent: s, box: { x: left, y
 
   it("takes the room a filled block above gives back, so two stacked blocks both fit", async () => {
     const { a, b } =
-      await boxes(`const a = insert({ kind: "block", block: "the-ask", parent: s, box: { x: left, y: top, w: width } })
+      await boxes(`const a = insert({ kind: "block", block: "pros-and-cons", parent: s, box: { x: left, y: top, w: width } })
 const b = insert({ kind: "block", block: "callout-box", parent: s, box: { x: left, y: 700, w: width } })
 ;({ a: get({ target: a }).box, b: get({ target: b }).box })`)
     expect(a.y + a.h).toBeLessThanOrEqual(b.y)
@@ -84,7 +84,7 @@ const b = insert({ kind: "block", block: "callout-box", parent: s, box: { x: lef
   it("reaches past a layer beside it but never over the source line", async () => {
     const { b, note, end } =
       await boxes(`const n = insert({ parent: s, kind: "text", text: "Margin note", box: { x: left + width - 200, y: 800, w: 200, h: 60 } })
-const b = insert({ kind: "block", block: "the-ask", parent: s, box: { x: left, y: top, w: width - 260 } })
+const b = insert({ kind: "block", block: "takeaways", parent: s, box: { x: left, y: top, w: width - 260 } })
 ;({ b: get({ target: b }).box, note: get({ target: n }).box, end: { y: end } })`)
     expect(b.y + b.h).toBe(end.y)
     expect(b.x + b.w).toBeLessThan(note.x)
@@ -107,7 +107,7 @@ it("takes back the room a second block borrowed in one undo of that run", async 
   const { deck, slides } = await by.made()
   const first = await by.execute(
     `const v = variables({})
-const a = insert({ kind: "block", block: "the-ask", parent: "${slides[0]!}", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"], w: v["layout.region.body.w"] } })
+const a = insert({ kind: "block", block: "pros-and-cons", parent: "${slides[0]!}", box: { x: v["layout.margin.side"], y: v["layout.region.body.y"], w: v["layout.region.body.w"] } })
 ;({ a, box: get({ target: a }).box })`,
     deck,
   )

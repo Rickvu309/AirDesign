@@ -43,3 +43,16 @@
     text(s, "caption", "Note: fiscal years end in March.", { x: left, y: 930, w: 1200, h: lineH("caption") })
     source(s)
     text(s, "caption", "3", { x: 1760, y: 990, w: 40, h: lineH("caption") }, { align: "right" })
+- name: a stat strip at the top of the body with a second exhibit given the band under it
+  script: |
+    const s = slide()
+    title(s, "A batch takes 18 hours and yields about 9,600 cans")
+    const strip = insert({ kind: "block", block: "stat-strip", parent: s, figures: [{ figure: "18 h", label: "End to end, for one batch" }, { figure: "2,400 L", label: "Liquid per batch" }, { figure: "92%", label: "Yield" }] })
+    const top = get({ target: strip }).box
+    const y = top.y + top.h + v["gap.group"]
+    block(s, "column", {}, { y, w: width, h: v["layout.region.body.y"] + v["layout.region.body.h"] - y })
+    source(s)
+- name: a closing recommendation placed with no box on a slide with no title, centred
+  script: |
+    const s = slide()
+    insert({ kind: "block", block: "recommendation", parent: s, statement: "Move two engineers to onboarding for Q4 and Q1" })

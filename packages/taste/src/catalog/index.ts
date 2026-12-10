@@ -39,7 +39,7 @@ import { faultIn, labelGapOf } from "./block-fault.js"
 import { jobsOf } from "../families/kit/index.js"
 import { keepTableSlots } from "./table-rebuild.js"
 import { fresh } from "./drawn-fresh.js"
-import { filled, fillSortOf, keepsType } from "./block-fill.js"
+import { filled, fillSortOf, keepsType, spareOf } from "./block-fill.js"
 import { fillStops } from "./fill-stops.js"
 import { definitionOf } from "./block-lookup.js"
 import { sentWords } from "./sent-words.js"
@@ -144,6 +144,7 @@ type Deck = {
   readonly size: Props["size"]
   readonly values?: DeckValues | undefined
   readonly free?: number
+  readonly top?: boolean
 }
 type Definition = (typeof definitions)[number]
 
@@ -189,7 +190,7 @@ export function linkedTree(
 
 export function filledTree(definition: Definition, tree: TreeNode, room: Room, deck: Deck, known?: Resolved) {
   const stops = fillStops(deck, keepsType(definition.name))
-  return filled(tree, room, fillSortOf(definition.name, definition.layout), stops, deck, known)
+  return filled(tree, room, fillSortOf(definition.name, definition.layout), stops, deck, known, deck.top === true)
 }
 
 type Draw = ((form: string, width?: number, level?: number, height?: number) => TreeNode) & {
@@ -243,13 +244,26 @@ function measured(
 const heightOf = (definition: Definition, room: Room) =>
   definition.fitHeight === true && room.h !== undefined && room.h > 0 ? room.h : undefined
 
-export function drawnAt(origin: Props["origin"], deck: Deck, room: Room) {
+function plainAt(origin: Props["origin"], deck: Deck, room: Room) {
   const definition = definitionOf(origin.block)
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const width = definition.fitWidth === true ? room.w : undefined
-  const plain = drawing(definition, origin.props, deck)(form, width, undefined, heightOf(definition, room))
+  return {
+    definition,
+    plain: drawing(definition, origin.props, deck)(form, width, undefined, heightOf(definition, room)),
+  }
+}
+
+export function drawnAt(origin: Props["origin"], deck: Deck, room: Room) {
+  const { definition, plain } = plainAt(origin, deck, room)
   const tree = filledTree(definition, plain, room, deck)
   return { tree, fills: tree !== plain }
+}
+
+export function spareAt(origin: Props["origin"], deck: Deck, room: Room & { readonly h: number }): number {
+  const { definition, plain } = plainAt(origin, deck, room)
+  const stops = fillStops(deck, keepsType(definition.name))
+  return spareOf(plain, room, fillSortOf(definition.name, definition.layout), stops, deck)
 }
 
 function chooser(definition: Definition, draw: Draw, deck: Deck) {

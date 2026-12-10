@@ -54,5 +54,5 @@
   script: |
     const s = slide()
     title(s, "Customers choose us for speed: onboarding is 3x faster")
-    block(s, "customer-quote", {}, { w: width })
+    block(s, "customer-quote", {}, { w: width, h: v["layout.region.body.h"] })
     source(s)
