@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { useEffect, useRef, type RefObject } from "react"
+import { useLayoutEffect, useRef, type RefObject } from "react"
 import {
   type FigurePose,
   type LiveFigure,
@@ -14,6 +14,15 @@ import { gestureFor } from "@/lib/gestures"
 export type ShownSlide = { readonly view: doom.Doom; readonly slide: doom.NodeId }
 
 type Held = { readonly live: LiveFigure; pose: FigurePose }
+
+type Press = {
+  readonly block: doom.NodeId
+  readonly x: number
+  readonly y: number
+  to: { readonly x: number; readonly y: number }
+  from: FigurePose | null
+  turned: boolean
+}
 
 const pressReach = 4
 
@@ -37,21 +46,17 @@ export function usePresentTurns(
   shown: ((index: number) => ShownSlide | undefined) | undefined,
 ): void {
   const latest = useRef(shown)
-  useEffect(() => {
+  useLayoutEffect(() => {
     latest.current = shown
   })
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = stage.current
     const slide = latest.current?.(at)
     if (root === null || slide === undefined || figuresOn(slide).length === 0) return
-    void loadFigures()
+    const loaded = loadFigures()
+    let open = true
     const held = new Map<doom.NodeId, Held>()
-    let press: {
-      readonly block: doom.NodeId
-      readonly x: number
-      readonly y: number
-      readonly from: FigurePose
-    } | null = null
+    let press: Press | null = null
     let turned = false
     let frame = 0
     let pending: FigurePose | null = null
@@ -66,6 +71,13 @@ export function usePresentTurns(
       held.set(block, made)
       return made
     }
+    const posed = (drag: Press): Held | undefined => {
+      const turning = hold(drag.block)
+      if (turning === undefined) return undefined
+      drag.from ??= turning.pose
+      turning.pose = dragged(drag.from, drag.to.x - drag.x, drag.to.y - drag.y)
+      return turning
+    }
     const down = (event: PointerEvent) => {
       turned = false
       const layer = incoming()
@@ -73,19 +85,25 @@ export function usePresentTurns(
       const block = figuresOn(slide).find((each) =>
         inside(drawingAt(layer, slide.view, each), event.clientX, event.clientY),
       )
-      const turning = block === undefined ? undefined : hold(block)
-      if (block === undefined || turning === undefined) return
-      press = { block, x: event.clientX, y: event.clientY, from: turning.pose }
+      if (block === undefined) return
+      const at = { x: event.clientX, y: event.clientY }
+      const drag: Press = { block, ...at, to: at, from: hold(block)?.pose ?? null, turned: false }
+      press = drag
       root.setPointerCapture(event.pointerId)
+      if (drag.from !== null) return
+      void loaded.then(() => {
+        if (!open || !drag.turned || drag.from !== null) return
+        const turning = posed(drag)
+        turning?.live.draw(turning.pose, press === drag)
+      })
     }
     const move = (event: PointerEvent) => {
       if (press === null) return
-      const [dx, dy] = [event.clientX - press.x, event.clientY - press.y]
-      if (!turned && Math.hypot(dx, dy) < pressReach) return
-      turned = true
-      const turning = held.get(press.block)
+      press.to = { x: event.clientX, y: event.clientY }
+      if (!press.turned && Math.hypot(press.to.x - press.x, press.to.y - press.y) < pressReach) return
+      press.turned = turned = true
+      const turning = posed(press)
       if (turning === undefined) return
-      turning.pose = dragged(press.from, dx, dy)
       pending = turning.pose
       if (frame !== 0) return
       frame = requestAnimationFrame(() => {
@@ -96,12 +114,13 @@ export function usePresentTurns(
     }
     const up = (event: PointerEvent) => {
       if (press === null) return
-      const turning = held.get(press.block)
+      const drag = press
       press = null
       cancelAnimationFrame(frame)
       frame = 0
       pending = null
-      if (turning !== undefined && turned) turning.live.draw(turning.pose)
+      const turning = held.get(drag.block)
+      if (turning !== undefined && drag.turned) turning.live.draw(turning.pose)
       if (root.hasPointerCapture(event.pointerId)) root.releasePointerCapture(event.pointerId)
     }
     const click = (event: MouseEvent) => {
@@ -113,12 +132,15 @@ export function usePresentTurns(
     const key = (event: KeyboardEvent) => {
       if (gestureFor(event, "show") !== "turn-step") return
       const [block] = figuresOn(slide)
-      const turning = block === undefined ? undefined : hold(block)
       event.preventDefault()
       event.stopPropagation()
-      if (turning === undefined) return
-      turning.pose = stepped(turning.pose, event.key)
-      turning.live.draw(turning.pose)
+      if (block === undefined) return
+      void loaded.then(() => {
+        const turning = open ? hold(block) : undefined
+        if (turning === undefined) return
+        turning.pose = stepped(turning.pose, event.key)
+        turning.live.draw(turning.pose)
+      })
     }
     const touch = root.style.touchAction
     root.style.touchAction = "none"
@@ -129,6 +151,7 @@ export function usePresentTurns(
     root.addEventListener("click", click, true)
     window.addEventListener("keydown", key, true)
     return () => {
+      open = false
       root.style.touchAction = touch
       root.removeEventListener("pointerdown", down)
       root.removeEventListener("pointermove", move)

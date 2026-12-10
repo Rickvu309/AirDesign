@@ -131,7 +131,7 @@ test("a guest of a deck holding a picture that only opens with comments sees its
   expect((spent.user + spent.system) / 1e6).toBeLessThan(2)
 })
 
-test("a signed-out guest turns a figure with a title and pins by dragging it", async ({
+test("a signed-out guest turns a figure with a title and pins by dragging it before its drawing code arrives", async ({
   page,
   context,
   stack,
@@ -152,6 +152,16 @@ test("a signed-out guest turns a figure with a title and pins by dragging it", a
   expect(figure, text).not.toBe("")
   await linked(stack, owner.deck, owner.cookie, "everyone", "can-view")
   const visitor = await signedOut(browser, stack, baseURL, 1600)
+  let release = () => {}
+  const arrived = new Promise<void>((done) => {
+    release = done
+  })
+  let asked = false
+  await visitor.route(/\/block-figure-[\w-]{8}\.js$/, async (route) => {
+    asked = true
+    await arrived
+    await route.continue()
+  })
   await visitor.goto(`/s/${owner.deck}`)
   const position = visitor.locator("[data-shared-position]")
   await expect(position).toHaveText(sharedDeckCopy.counter(1, 2))
@@ -160,6 +170,7 @@ test("a signed-out guest turns a figure with a title and pins by dragging it", a
   await visitor.getByRole("button", { name: presentCopy.present, exact: true }).click()
   const shown = visitor.locator(`[data-present-show] [data-node="${figure}"]`)
   await expect(shown).toBeVisible()
+  await expect.poll(() => asked).toBe(true)
   const box = await shown.boundingBox()
   if (box === null) throw new Error("the figure is not shown")
   const [x, y] = [box.x + box.width / 2, box.y + (box.height * 2) / 3]
@@ -167,5 +178,7 @@ test("a signed-out guest turns a figure with a title and pins by dragging it", a
   await visitor.mouse.down()
   for (let step = 1; step <= 10; step += 1) await visitor.mouse.move(x + step * 10, y)
   await visitor.mouse.up()
+  release()
   await expect(visitor.locator(`[data-present-show] [data-figure-live="${figure}"]`)).toHaveCount(1)
+  await expect(visitor.locator(`[data-present-show] [data-node="${figure}"]`)).toBeVisible()
 })

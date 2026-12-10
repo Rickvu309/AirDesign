@@ -89,3 +89,29 @@ it("shows no line and no action when none is given", async () => {
     await page.close()
   }
 })
+
+it("steps on an arrow pressed the moment the counter first shows", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", false)
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  const position = () => host.querySelector("[data-shared-position]")?.textContent
+  const pressed = new Promise<void>((done) => {
+    const watch = new window.MutationObserver(() => {
+      if (position() !== sharedDeckCopy.counter(1, 2)) return
+      watch.disconnect()
+      window.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }))
+      done()
+    })
+    watch.observe(host, { childList: true, subtree: true, characterData: true })
+  })
+  try {
+    root.render(<SharedDeckPage name="Board update" view={view} assetUrl={() => undefined} />)
+    await pressed
+    await vi.waitFor(() => expect(position()).toBe(sharedDeckCopy.counter(2, 2)))
+  } finally {
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
+    await act(async () => root.unmount())
+    host.remove()
+  }
+})
