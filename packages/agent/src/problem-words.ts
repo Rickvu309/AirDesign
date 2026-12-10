@@ -6,7 +6,9 @@ import {
   type IconProblem,
   type LineProblem,
   type MarkProblem,
+  type PanelNumber,
   type PlaceholderProblem,
+  type TitleNumber,
   variablesOf,
 } from "@airdesign/taste"
 
@@ -28,6 +30,8 @@ export type Finding =
   | PlaceholderProblem
   | ReturnType<typeof doom.shapeProblems>[number]
   | AccentBar
+  | TitleNumber
+  | PanelNumber
   | Band
   | DroppedEdits
 export type Problem = Finding & { readonly note: string }
@@ -160,6 +164,22 @@ function bandNote(fold: doom.Doom, { node, empty, fix }: Band): string {
   return `${said}; put the takeaway or a second exhibit in that band.`
 }
 
+function titleNumberNote(fold: doom.Doom, { node, figure, value, panel, fix }: TitleNumber): string {
+  const said = `${slideNamed(fold, node)}: the title claims ${figure} and nothing on the slide shows it large`
+  const insert = `insert({ kind: "block", block: "headline-number", parent: "${node}", box: ${boxed(panel)}, value: "${value}", words: "what ${value} counts, in one line" }).`
+  if (fix.kind === "put") return `${said}; keep it in the title and add ${insert}`
+  if (fix.kind === "fit")
+    return `${said}; keep it in the title, fit its layers from ${boxed(fix.from)} into ${boxed(fix.box)} with the marks scaled and the words at their size, and add ${insert}`
+  const around = fix.others === 0 ? "" : `, fit the ${counted(fix.others, "layer")} around it into that width`
+  return `${said}; keep it in the title, set the box of ${named(fold, fix.exhibit)} to ${boxed(fix.box)}${around}, and add ${insert}`
+}
+
+function panelNumberNote({ node, value, near }: PanelNumber): string {
+  return near === undefined
+    ? `${node}: the headline number says ${value} and the title claims no such figure; set value to the title's figure, or delete the block if the title claims none.`
+    : `${node}: the headline number says ${value} and the exhibit beside it says ${near}; use one rounding for both.`
+}
+
 function smallNote(problem: Extract<Finding, { code: "small-text" }>): string {
   const { node, size, min, wraps } = problem
   const said = `${node}: its words are ${String(size)} px, under the ${String(min)} px a room can read; set size: ${String(min)}`
@@ -231,6 +251,10 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return `${onSlide(fold, node)}: "${problem.words}" is placeholder text that no one can send; write the real words in its place.`
     case "empty-band":
       return bandNote(fold, problem)
+    case "title-number":
+      return titleNumberNote(fold, problem)
+    case "panel-number":
+      return panelNumberNote(problem)
     case "squeezed-chart":
       return `${onSlide(fold, node)}: its marks stand ${String(problem.band)} px tall while the words under them take ${String(problem.under)} px; give the chart more height and move the long words beside it or into a note.`
     case "body-gap":

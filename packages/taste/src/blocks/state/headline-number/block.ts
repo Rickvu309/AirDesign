@@ -12,7 +12,7 @@ export const headlineNumber = defineBlock({
   evidence: ["The figure a title claims, beside its exhibit"],
   purpose: "Show the title's number large beside the exhibit that proves it.",
   guidance:
-    "Use it only when the title claims a number, once on the slide, beside the chart or table that proves it: give the exhibit two thirds of the body and this block the last third, the body's full height. value is the title's figure as the title writes it, with its unit, such as $654B, 90% or ~220 GW, and it must match the exhibit. words say what the figure counts in one line, such as of middle-market buyout loans came from direct lenders in 2024.",
+    "Use it only when the title claims a number, once on the slide, beside the chart or table that proves it: give the exhibit two thirds of the body, or the wider box it needs, and this block the rest, the body's full height. value is the title's figure as the title writes it, with its unit, such as $654B, 90% or ~220 GW, and it must match the exhibit. words say what the figure counts in one line, such as of middle-market buyout loans came from direct lenders in 2024.",
   layout: "sequence",
   minimum: ({ value }, _form, kit) => ({
     w: Math.ceil(

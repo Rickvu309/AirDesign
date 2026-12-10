@@ -429,3 +429,33 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
     (props) => fitted(definition, { ...(given as object), ...props }, room, deck, false),
   )
 }
+
+export function widthToHold(
+  origin: Props["origin"],
+  deck: Deck,
+  { w, h }: { readonly w: number; readonly h: number },
+  widest: number,
+): number | undefined {
+  const definition = definitionOf(origin.block)
+  const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const holds = (at: number) => fitsAs(definition, origin.props, { w: at, h }, deck) === "fits"
+  return unlessSpent(
+    () =>
+      withinBudget(definition.name, () =>
+        holds(w)
+          ? w
+          : widthThatFits((room) => (holds(room.w ?? w) ? { laid: { fault: undefined } } : {}), { h }, w, widest, {
+              step: Number(variables["sizing.blockFit.widthStep"]),
+              halvings: Number(variables["sizing.blockFit.halvings"]),
+            }),
+      ),
+    undefined,
+  )
+}
+
+export function leastBox(name: string, raw: unknown, deck: Deck): { readonly w: number; readonly h?: number } {
+  const definition = definitionOf(name)
+  const variables = variablesOf(deck.theme, deck.size, deck.values)
+  const kit = kitFor(definition, { theme: deck.theme, variables })
+  return resolvedMinimum(definition.minimumOf(definition.forms.at(-1)!, kit, raw), variables)
+}

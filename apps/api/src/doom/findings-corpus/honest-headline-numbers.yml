@@ -1,0 +1,58 @@
+- name: a title claiming a percent with the headline number beside its column chart
+  script: |
+    const s = slide()
+    title(s, "Cloud spend per employee rose 38% in 2025")
+    block(s, "column", { title: "", rows: [["2020", 2410], ["2021", 2620], ["2022", 2790], ["2023", 2900], ["2024", 3040], ["2025", 4200]] }, { w: 1088, h: v["layout.region.body.h"] })
+    block(s, "headline-number", { value: "38%", words: "more cloud spend per employee than in 2024" }, { x: left + 1136, w: 544, h: v["layout.region.body.h"] })
+    source(s)
+- name: a headline number that matches the bar beside it
+  script: |
+    const s = slide()
+    title(s, "Direct lenders provided 90% of buyout loans in 2024")
+    block(s, "column", { title: "", suffix: "%", rows: [["2021", 71], ["2022", 80], ["2023", 84], ["2024", 90]] }, { w: 1088, h: v["layout.region.body.h"] })
+    block(s, "headline-number", { value: "90%", words: "of middle-market buyouts were financed by direct lenders" }, { x: left + 1136, w: 544, h: v["layout.region.body.h"] })
+    source(s)
+- name: a title whose only number is a year over a column chart
+  script: |
+    const s = slide()
+    title(s, "Luxury markets in 2025 held steady on the surface")
+    block(s, "column", { title: "" }, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a title on the first half of a year over a column chart
+  script: |
+    const s = slide()
+    title(s, "Revenue rose in every month of the first half")
+    block(s, "column", { title: "" }, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a title on double-digit growth over a column chart
+  script: |
+    const s = slide()
+    title(s, "Every region grew at double-digit rates")
+    block(s, "column", { title: "" }, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a title's figure set large beside a chart drawn by hand
+  script: |
+    const s = slide()
+    title(s, "Automated warehouses ship twice as many orders per worker")
+    const values = [41, 44, 52, 61, 77, 84]
+    values.forEach((value, at) => {
+      const tall = 560 * value / 100
+      fill(s, { x: 160 + at * 180, y: 900 - tall, w: 120, h: tall }, at === 5 ? "accent1" : "background2")
+      text(s, "label", String(value), { x: 160 + at * 180, y: 860 - tall, w: 120, h: 32 }, { align: "center" })
+      text(s, "label", String(2019 + at), { x: 160 + at * 180, y: 912, w: 120, h: 32 }, { align: "center" })
+    })
+    text(s, "bigNumber", "2x", { x: 1256, y: 400, w: 544, h: 120 })
+    text(s, "body", "orders shipped per worker", { x: 1256, y: 540, w: 544, h: 45 })
+    source(s)
+- name: a statement whose title claims a figure, with no exhibit
+  script: |
+    const s = slide()
+    title(s, "Customers renew at 94% because onboarding takes a week")
+    text(s, "body", "We cut onboarding from six weeks to one, and renewals followed within a year.", across(v["layout.region.body.y"], 200))
+    source(s)
+- name: a quote under a title that claims a figure
+  script: |
+    const s = slide()
+    title(s, "Customers choose us for speed: onboarding is 3x faster")
+    block(s, "customer-quote", {}, { w: width })
+    source(s)

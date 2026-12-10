@@ -1,5 +1,12 @@
 import * as doom from "@airdesign/doom"
-import { accentBars, figureProblems, iconProblems, lineProblems, problemRules } from "@airdesign/taste"
+import {
+  accentBars,
+  figureProblems,
+  headlineProblems,
+  iconProblems,
+  lineProblems,
+  problemRules,
+} from "@airdesign/taste"
 
 import { layoutChecked, namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
@@ -47,6 +54,8 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "rule-crosses-text",
   "low-contrast",
   "empty-band",
+  "title-number",
+  "panel-number",
 ])
 
 function namesOf(nodes: readonly doom.NodeId[]): string {
@@ -297,12 +306,15 @@ async function checkSlide(
   spent(tally.work)
   if (tally.work > tally.limit) return dense
   const shape = problemRules.shape === undefined ? undefined : doom.slideShape(fold, slide, layers, problemRules.shape)
-  const band = shape?.band != null && !personsOwn(held) ? [shape.band] : []
+  const own = personsOwn(held)
+  const band = shape?.band != null && !own ? [shape.band] : []
+  const figures = shape === undefined || own ? [] : headlineProblems(fold, slide, layers, shape, look)
   return {
     look,
     held,
     boxes,
     layout: [
+      ...figures,
       ...band,
       ...laid.problems,
       ...lines,

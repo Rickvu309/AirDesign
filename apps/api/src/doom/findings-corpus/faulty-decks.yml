@@ -173,6 +173,7 @@
 - name: six mixed slides, one with dark words on an accent fill
   finds:
     - low-contrast
+    - title-number
   script: |
     { const s = slide()
     copy({ from: "kit/cover", parent: s, box: { x: left, y: v["layout.region.body.y"] } }) }
