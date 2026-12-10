@@ -30,7 +30,7 @@ Owner only; `deck` defaults to the open deck: `people({ deck? })`, `share({ deck
 ## The script
 
 - Each operation below is a global function that takes one object of fields and answers at once. `insert` returns the new id, so one script can add a slide and fill it.
-- Compute sizes and positions with arithmetic, such as a bar's width from its value, instead of guessing. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
+- Compute sizes and positions with arithmetic, never by guess. Take margins, regions, gaps, corners and strokes from `variables({})` by name instead of typing pixels.
 - `print(...)` or `console.log(...)` adds a line to the answer's `logs`, up to 50. The value of the last expression comes back as `result`, cut at 20,000 characters.
 - A refused operation throws an Error naming the operation's number and what to fix. Uncaught, no edit lands and the answer gives the line. An edit script may catch it and continue. A failed operation in a creation script creates no deck.
 - The sandbox has no network, files, modules, timers or `await`. A script runs at most 20 seconds and 64 MB, is at most 100,000 characters, and makes at most 100 changes. Split bigger work over several calls.
@@ -74,7 +74,7 @@ get({ target: s }).problems
   - `frame`: holds layers (`layout`, `gap`, `padding`, `clip`). A table is the `table` block.
   - `picture`: `fill: { image }` with an https address of a PNG, JPEG, GIF, WebP or SVG, `brand:<name or domain>` for a company logo, such as `brand:stripe.com`, or an `image` hash from `get().pictures`. `uploadLink()` takes a file from your machine. It shows the whole picture, cut to its visible ink; give a photo that should cover its box `fit: "fill"`. `icon`: a Lucide or pack name in `icon`, such as `trending-up` or `aws/lambda`; `icons({ query, pack? })` finds them.
 - `insert({ kind: "slide", after?, group?, ...look })` adds a slide, last unless `after` names a slide, and returns its id. `group` is a slide group id, or `"new"` with `after` a group or `null`.
-- `update({ target, ...look })` changes a layer or a slide. A `box` with only some of `x`, `y`, `w` and `h` keeps the rest. `target` is an id, `<slide>.title`, `<slide>.subtitle`, `<slide>.body`, or `*.title` for every slide's title. A layer listed with `block=` draws its layers from its `props`: change a chart's figures with `update({ target, props })`, never by moving its bars or retyping its labels. A layer marked `kept=` keeps words or colours set by hand through data changes; `update({ target, release: ["text"] })` hands them back to the block.
+- `update({ target, ...look })` changes a layer or a slide. A `box` with only some of `x`, `y`, `w` and `h` keeps the rest. `target` is an id, `<slide>.title`, `<slide>.subtitle`, `<slide>.body`, or `*.title` for every slide's title. Change a `block=` layer's figures with `update({ target, props })`.
 - `replace({ target, kind, ...look })` puts a new layer in the place of `target`, in the same parent and order and with its box unless you give one. Returns the new id.
 - `copy({ targets })` copies layers or slides, each right after its source, and returns the new ids.
 - `insert({ kind: "block", block, parent, box?, ...props })` places a linked block, in the free body area at its default size when `box` is left out. `copy({ from: "kit/<piece>", parent, box? })` copies a kit piece as plain layers you own and returns its id in a list. Read the `kit` skill for both.
