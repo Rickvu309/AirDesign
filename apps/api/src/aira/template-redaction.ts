@@ -1,15 +1,18 @@
 import * as doom from "@airdesign/doom"
 import { resolveFont } from "@airdesign/fonts"
 import { newDeckTheme, placeholderWords, problemRules, variablesOf } from "@airdesign/taste"
+import type { Charge } from "@airdesign/usage"
 import { randomInt } from "node:crypto"
 
 import { admitCaller } from "../account/caller-log.js"
-import type { RedactTemplate } from "../doom/templates.js"
+import type { RedactTemplate } from "../doom/redact-template.js"
 import { type Fonts, servedFontMetrics } from "../platform/font-metrics.js"
 import type { Sql } from "../platform/pool.js"
 import type { AiraSettings } from "./aira.js"
-import type { JsonAsk } from "./anthropic-transport.js"
-import { rebuiltBlocks } from "./template-blocks.js"
+import type { AiraLimits } from "./aira-limits.js"
+import type { JsonAsk, JsonCall } from "./anthropic-transport.js"
+import { rebuiltBlockSteps, threadMs } from "./template-blocks.js"
+import { askedTokens, chargeAsked, roomToAsk } from "./template-spend.js"
 
 const redactionModel = "claude-haiku-5-5"
 const redactionTimeBox = 4_500
@@ -28,10 +31,11 @@ const outlineLength = 60
 export type RedactionHost = {
   readonly db: Sql
   readonly now: () => number
-  readonly model: { readonly ask: JsonAsk; readonly key: string } | undefined
+  readonly model: { readonly ask: JsonAsk; readonly key: string; readonly limits?: AiraLimits } | undefined
   readonly measure?: doom.Measure
   readonly timeBox?: number
   readonly draw?: doom.Draw
+  readonly cpu?: () => number
 }
 
 type RedactionOptions = {
@@ -197,24 +201,24 @@ function readDeck(raw: unknown): DeckAnswer {
   }
 }
 
-async function askModel(
-  model: NonNullable<RedactionHost["model"]>,
-  source: doom.Redactable,
-  timeBox: number,
-): Promise<Asked> {
-  const signal = AbortSignal.timeout(timeBox)
+const askedMost = 8_000
+
+type Asks = { readonly deck: JsonCall; readonly chunks: readonly { readonly call: JsonCall; readonly chunk: Chunk }[] }
+
+function asksOf(source: doom.Redactable): Asks {
   const deckAsk = deckRequest(source)
-  const chunks = capped(chunksOf(source), deckAsk.chars)
-  const ask = (system: string, user: unknown, schema: Readonly<Record<string, unknown>>) =>
-    model.ask(
-      { model: redactionModel, max_tokens: 8_000, system, user: JSON.stringify(user), schema },
-      model.key,
-      signal,
-    )
-  const [deck, ...answers] = await Promise.allSettled([
-    ask(deckRules, deckAsk.request, deckSchema),
-    ...chunks.map((chunk) =>
-      ask(
+  const call = (system: string, user: unknown, schema: Readonly<Record<string, unknown>>): JsonCall => ({
+    model: redactionModel,
+    max_tokens: askedMost,
+    system,
+    user: JSON.stringify(user),
+    schema,
+  })
+  return {
+    deck: call(deckRules, deckAsk.request, deckSchema),
+    chunks: capped(chunksOf(source), deckAsk.chars).map((chunk) => ({
+      chunk,
+      call: call(
         contentRules,
         {
           texts: chunk.texts.map(({ node, paragraphs }) => ({ id: node, paragraphs })),
@@ -222,13 +226,41 @@ async function askModel(
         },
         chunkSchema,
       ),
-    ),
-  ])
-  const read = answers.flatMap((answer, at) =>
-    answer.status === "fulfilled" ? [readChunk(answer.value, chunks[at]!)] : [],
+    })),
+  }
+}
+
+const callsOf = (asks: Asks): readonly JsonCall[] => [asks.deck, ...asks.chunks.map(({ call }) => call)]
+
+const sentBytes = (asks: Asks): number =>
+  callsOf(asks).reduce(
+    (total, call) =>
+      total + doom.bytesOf(call.system) + doom.bytesOf(call.user) + doom.bytesOf(JSON.stringify(call.schema)),
+    0,
   )
-  const deckAnswer = deck.status === "fulfilled" ? readDeck(deck.value) : undefined
+
+const answeredBytes = (answer: PromiseSettledResult<unknown>): number => {
+  if (answer.status === "rejected" || answer.value === undefined) return askedMost
+  return Math.min(askedMost, doom.bytesOf(JSON.stringify(answer.value) ?? ""))
+}
+
+async function askModel(
+  model: NonNullable<RedactionHost["model"]>,
+  asks: Asks,
+  timeBox: number,
+): Promise<Asked & { readonly spent: Charge }> {
+  const signal = AbortSignal.timeout(timeBox)
+  const settled = await Promise.allSettled(callsOf(asks).map((call) => model.ask(call, model.key, signal)))
+  const [deck, ...answers] = settled
+  const read = answers.flatMap((answer, at) =>
+    answer.status === "fulfilled" ? [readChunk(answer.value, asks.chunks[at]!.chunk)] : [],
+  )
+  const deckAnswer = deck?.status === "fulfilled" ? readDeck(deck.value) : undefined
   return {
+    spent: askedTokens(
+      sentBytes(asks),
+      settled.reduce((total, answer) => total + answeredBytes(answer), 0),
+    ),
     deck: deckAnswer,
     placeholders: {
       ...(deckAnswer?.name === undefined ? {} : { deck: deckAnswer.name }),
@@ -283,37 +315,96 @@ function outlineFrom(source: doom.Doom, answer: DeckAnswer | undefined, secrets:
   return fits ? offered : slides.map((slide) => slideMakeup(source, slide))
 }
 
+const making = new Map<string, Promise<void>>()
+
+async function oneAtATime<T>(account: string, work: () => Promise<T>): Promise<T> {
+  const before = making.get(account) ?? Promise.resolve()
+  const mine = before.then(work)
+  const done = mine.then(
+    () => undefined,
+    () => undefined,
+  )
+  making.set(account, done)
+  try {
+    return await mine
+  } finally {
+    if (making.get(account) === done) making.delete(account)
+  }
+}
+
+const longStretch = 100
+
+async function stepped<T>(steps: Generator<void, T>, cpu: () => number): Promise<T> {
+  let since = cpu()
+  let step = steps.next()
+  while (step.done !== true) {
+    const worked = cpu() - since
+    if (worked >= longStretch) await new Promise((resolve) => setTimeout(resolve, worked))
+    else {
+      await turn()
+      await turn()
+    }
+    since = cpu()
+    step = steps.next()
+  }
+  return step.value
+}
+
+async function askedWithin(
+  host: RedactionHost,
+  model: NonNullable<RedactionHost["model"]>,
+  account: string,
+  source: doom.Redactable,
+  options: RedactionOptions,
+): Promise<Asked | Exclude<RedactionRefusal, "limit">> {
+  const asks = asksOf(source)
+  const most = askedTokens(sentBytes(asks), callsOf(asks).length * askedMost)
+  const room = await roomToAsk(host.db, model, account, host.now(), most, options.once)
+  if (!room.ok) return { refusal: "allowance", resets: room.resets }
+  const asked = await askModel(model, asks, host.timeBox ?? redactionTimeBox)
+  await chargeAsked(host.db, model, account, host.now(), asked.spent)
+  return asked
+}
+
+type RedactionRefusal = "limit" | { readonly refusal: "allowance"; readonly resets: string }
+
 export async function redactTemplate(
   host: RedactionHost,
   account: string,
   source: doom.Doom,
   options: RedactionOptions,
-): Promise<TemplateRedaction | "limit"> {
+): Promise<TemplateRedaction | RedactionRefusal> {
   if (!(await admitCaller(host.db, account, "template", host.now())).ok) return "limit"
+  return oneAtATime(account, () => redacted(host, account, source, options))
+}
+
+async function redacted(
+  host: RedactionHost,
+  account: string,
+  source: doom.Doom,
+  options: RedactionOptions,
+): Promise<TemplateRedaction | RedactionRefusal> {
   const draw = host.draw ?? cryptoDraw
-  const rebuilt = rebuiltBlocks(source, draw)
+  const cpu = host.cpu ?? threadMs
+  const rebuilt = await stepped(rebuiltBlockSteps(source, draw, cpu), cpu)
   const redactable = doom.redactable(rebuilt)
-  const asked =
-    host.model === undefined ? undefined : await askModel(host.model, redactable, host.timeBox ?? redactionTimeBox)
+  const asked = host.model === undefined ? undefined : await askedWithin(host, host.model, account, redactable, options)
+  if (asked !== undefined && "refusal" in asked) return asked
   const { theme, size, values } = doom.deckOf(rebuilt)
-  const steps = doom.redactDeckSteps(rebuilt, asked?.placeholders ?? doom.noPlaceholders, {
-    keepImages: options.keepImages,
-    measure: host.measure ?? doom.measureWith({}),
-    rules: problemRules,
-    once: options.once,
-    author: options.author,
-    vocabulary: placeholderWords,
-    draw,
-    variables: new Set(Object.keys(variablesOf(theme, size, values))),
-    fonts: { served: (family) => resolveFont(family) !== undefined, fallback: newDeckTheme.fonts },
-  })
-  let step = steps.next()
-  while (step.done !== true) {
-    await turn()
-    await turn()
-    step = steps.next()
-  }
-  const redacted = step.value
+  const redacted = await stepped(
+    doom.redactDeckSteps(rebuilt, asked?.placeholders ?? doom.noPlaceholders, {
+      keepImages: options.keepImages,
+      measure: host.measure ?? doom.measureWith({}),
+      rules: problemRules,
+      once: options.once,
+      author: options.author,
+      vocabulary: placeholderWords,
+      draw,
+      variables: new Set(Object.keys(variablesOf(theme, size, values))),
+      fonts: { served: (family) => resolveFont(family) !== undefined, fallback: newDeckTheme.fonts },
+    }),
+    cpu,
+  )
   return {
     doom: redacted.doom,
     writes: redacted.writes,
@@ -336,7 +427,7 @@ export function templateRedactor(served: {
   const { aira } = served
   const model =
     aira?.on === true && aira.key !== undefined && aira.json !== undefined
-      ? { ask: aira.json, key: aira.key }
+      ? { ask: aira.json, key: aira.key, ...(aira.limits === undefined ? {} : { limits: aira.limits }) }
       : undefined
   return async (source, keepImages, email) => {
     const measured = await servedFontMetrics(served.fonts).measure([source], measureBudget, undefined, [

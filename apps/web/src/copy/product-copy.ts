@@ -2,6 +2,10 @@ export function usageResetsOn(when: string): string {
   return `Resets ${when}`
 }
 
+export function usageLimitBodyOn(when: string): string {
+  return `Your weekly usage resets ${when}. Ask again then.`
+}
+
 export function noMatchTitleOf(query: string): string {
   return `No decks match “${query}”`
 }

@@ -37,6 +37,15 @@ media_queued as (
 ),
 media_removed as (
   delete from deck.media using doomed where deck.media.deck = doomed.id
+),
+templates_queued as (
+  insert into deck.original_delete (key, owner, expires)
+  select kept.key, doomed.owner, now() + interval '15 minutes'
+  from deck.template_media kept join deck.template t on t.id = kept.template_id join doomed on t.deck = doomed.id
+  on conflict (key) do nothing
+),
+templates_removed as (
+  delete from deck.template using doomed where deck.template.deck = doomed.id
 )
 select id from doomed
 `

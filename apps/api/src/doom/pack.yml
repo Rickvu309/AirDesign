@@ -29,6 +29,7 @@ public:
   - older-clients.ts
   - original.ts
   - present-route.ts
+  - redact-template.ts
   - share-mail.ts
   - share-route.ts
   - spend-once.ts

@@ -81,7 +81,7 @@ const doomFold = z
   .transform(doom.readFold)
   .pipe(z.custom<doom.Doom>((fold) => fold !== undefined))
 
-const refusals = z.object({ ok: z.literal(false), refusal: z.string() })
+const refusals = z.object({ ok: z.literal(false), refusal: z.string(), resets: z.string().optional() })
 
 function decodeAnswer<Shape extends z.ZodType>(shape: Shape): (raw: unknown) => WireResult<z.infer<Shape>> {
   return (raw) => {

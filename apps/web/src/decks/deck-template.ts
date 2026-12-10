@@ -1,16 +1,21 @@
 import { shareRoutes, templateRoutes } from "@airdesign/catalog"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
+import { resetsWhen } from "@/aira/aira-usage"
+import { productCopy, usageLimitBodyOn } from "@/copy/product-copy"
 import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
 import { post, postSignedOutQuiet } from "@/decks/deck-request"
 
-async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<string | undefined> {
+async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<string | { readonly words: string }> {
   try {
     const made = templateRoutes.make.result(await post(templateRoutes.make.path, { deck, keepImages }))
-    return made.ok ? made.template.deck : undefined
+    if (made.ok && made.template.deck !== undefined) return made.template.deck
+    if (!made.ok && "resets" in made && typeof made.resets === "string")
+      return { words: `${productCopy.usageLimitTitle}. ${usageLimitBodyOn(resetsWhen(made.resets))}` }
   } catch {
-    return undefined
+    return { words: templateCopy.makeTemplateFailed }
   }
+  return { words: templateCopy.makeTemplateFailed }
 }
 
 export function useMakeTemplate(open: (deck: string) => void = (deck) => window.location.assign(`/s/${deck}`)) {
@@ -19,9 +24,9 @@ export function useMakeTemplate(open: (deck: string) => void = (deck) => window.
     if (making) return
     setMaking(true)
     const made = await madeTemplateDeck(deck, keepImages)
-    if (made === undefined) {
+    if (typeof made !== "string") {
       setMaking(false)
-      toast.refusal(templateCopy.makeTemplateFailed)
+      toast.refusal(made.words)
       return
     }
     open(made)

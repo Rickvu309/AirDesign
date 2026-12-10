@@ -58,7 +58,10 @@ export type TemplateFound = { readonly ok: true; readonly template: TemplateSumm
 
 export type Shared =
   | { readonly ok: true; readonly value: Readonly<Record<string, unknown>> }
-  | { readonly ok: false; readonly refusal: "deck" | "owner" | "missing" | "limit" | "field" | "server" }
+  | {
+      readonly ok: false
+      readonly refusal: "deck" | "owner" | "missing" | "limit" | "field" | "allowance" | "server"
+    }
 
 export type UploadLink =
   | { readonly ok: true; readonly url: string; readonly expires: string }

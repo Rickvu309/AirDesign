@@ -20,7 +20,6 @@ import {
   publishTemplate,
   publishedTemplate,
   templateMediaBytes,
-  type RedactTemplate,
   setTemplateVisibility,
   shareTemplate,
   templateOfDeck,
@@ -28,6 +27,7 @@ import {
   unshareTemplate,
   useTemplate,
 } from "./templates.js"
+import type { RedactTemplate } from "./redact-template.js"
 
 type ShareVisit = {
   readonly options: {

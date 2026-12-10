@@ -7,8 +7,8 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import type { StepStatus } from "@/components/ai-elements/chain-of-thought"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
-import { airaFontIssue, airaFontRequest, airaCopy, airaLimitBodyOn, airaNewcomersBodyOn } from "@/copy/aira-copy"
-import { productCopy, usageResetsOn } from "@/copy/product-copy"
+import { airaFontIssue, airaFontRequest, airaCopy, airaNewcomersBodyOn } from "@/copy/aira-copy"
+import { productCopy, usageLimitBodyOn, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
 import { PopoverContent } from "@/components/ui/popover"
 import type { WeekUsage } from "@/aira/aira-wire"
@@ -234,7 +234,7 @@ function LimitCard({ resets, edits }: { resets: string | undefined; edits: strin
         <LimitMark />
         <span className={cardTitle}>{productCopy.usageLimitTitle}</span>
       </span>
-      <p className={cardBody}>{resets === undefined ? edits : `${edits} ${airaLimitBodyOn(resetsWhen(resets))}`}</p>
+      <p className={cardBody}>{resets === undefined ? edits : `${edits} ${usageLimitBodyOn(resetsWhen(resets))}`}</p>
       <span className="flex items-center">
         <a
           href={settingsPaths.usage}

@@ -6,7 +6,6 @@ import type { Sql } from "../platform/pool.js"
 import { type PeopleOf, type Tell, deckPeople, linkDeck, shareDeck, unshareDeck } from "./deck-share.js"
 import { presentLink } from "./present-link.js"
 import {
-  type RedactTemplate,
   makeTemplate,
   publishTemplate,
   setTemplateVisibility,
@@ -14,6 +13,7 @@ import {
   templatePeople,
   unshareTemplate,
 } from "./templates.js"
+import type { RedactTemplate } from "./redact-template.js"
 
 type SharingDeps = {
   readonly db: Sql
@@ -27,7 +27,7 @@ type SharingDeps = {
   readonly room?: () => Promise<boolean>
 }
 
-const known = ["deck", "owner", "missing", "limit", "field"] as const
+const known = ["deck", "owner", "missing", "limit", "field", "allowance"] as const
 
 function shared(result: { readonly ok: boolean; readonly refusal?: string }): Shared {
   if (result.ok) {
