@@ -181,7 +181,7 @@ describe("the deck view as an MCP App", () => {
           .map((tool) => tool.name)
           .sort(),
       ).toEqual(Object.values(viewTools).sort())
-      expect(uiOf(tools.find((tool) => tool.name === "airdesign_execute") ?? {})).toEqual({ resourceUri: uri })
+      expect(uiOf(tools.find((tool) => tool.name === "airdesign_stop_run") ?? {})).toEqual({ resourceUri: uri })
       expect((await client.listResources()).resources.map((resource) => resource.uri)).toContain(uri)
       expect((await client.readResource({ uri })).contents[0]).toMatchObject({ uri })
       const opened = await client.callTool({ name: viewTools.open, arguments: { deck: "d1" } })
@@ -199,7 +199,7 @@ describe("the deck view as an MCP App", () => {
         })
         const { tools } = await client.listTools()
         expect(tools).toHaveLength(11)
-        expect(uiOf(tools.find((tool) => tool.name === "airdesign_execute") ?? {})).toEqual({ resourceUri: uri })
+        expect(uiOf(tools.find((tool) => tool.name === "airdesign_stop_run") ?? {})).toEqual({ resourceUri: uri })
         expect((await client.readResource({ uri })).contents[0]).toMatchObject({ uri })
       })
     },
@@ -302,14 +302,14 @@ describe("the deck view as an MCP App", () => {
     expect(document.head.querySelectorAll("script[src], link")).toHaveLength(0)
   })
 
-  it("shows the view for execute and get_app_state and lists the view's tools for the app only", async () => {
+  it("shows the view for stop_run alone and lists the view's tools for the app only", async () => {
     await withClient(viewHost([]), async (client) => {
       expect(client.getServerCapabilities()?.extensions?.["io.modelcontextprotocol/ui"]).toEqual({
         mimeTypes: [appsHtml],
       })
       const { tools } = await client.listTools()
       const shown = tools.filter((tool) => uiOf(tool)?.resourceUri === uri && uiOf(tool)?.visibility === undefined)
-      expect(shown.map((tool) => tool.name)).toEqual(["airdesign_execute", "airdesign_get_app_state"])
+      expect(shown.map((tool) => tool.name)).toEqual(["airdesign_stop_run"])
       for (const tool of shown) expect(tool._meta?.["ui/resourceUri"]).toBe(uri)
       const appOnly = tools.filter((tool) => uiOf(tool)?.visibility !== undefined)
       expect(appOnly.map((tool) => tool.name).sort()).toEqual(Object.values(viewTools).sort())

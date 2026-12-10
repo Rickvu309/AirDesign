@@ -41,7 +41,6 @@ function wantingScreenshots() {
     wanted: () => true,
     wantedAmong: () => [],
     keep: () => [],
-    sawView: () => undefined,
     watchTab: () => undefined,
     lease: (leased: string, signal: AbortSignal) => {
       leases.push(leased)

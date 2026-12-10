@@ -128,13 +128,11 @@ function stamped(answer: unknown): unknown {
 export function doomViewHost(options: DoomOptions, email: string, hold = viewHold) {
   return {
     open: (raw: unknown) =>
-      answerRead(doomRoutes.open.read, fromChat(options, email, raw), (parsed) => {
-        options.screenshots.sawView(email)
-        return openDoom(options.deck, parsed, email)
-      }),
+      answerRead(doomRoutes.open.read, fromChat(options, email, raw), (parsed) =>
+        openDoom(options.deck, parsed, email),
+      ),
     since: (raw: unknown, signal: AbortSignal) =>
       answerRead(doomRoutes.since.read, fromChat(options, email, raw), async (read) => {
-        options.screenshots.sawView(email)
         const parsed = await painting(options, read, email)
         const held =
           parsed.wait === true

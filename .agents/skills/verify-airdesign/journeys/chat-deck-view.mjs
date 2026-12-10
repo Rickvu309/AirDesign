@@ -111,11 +111,13 @@ export default async function drive(kit) {
     capabilities: { extensions: { [extension]: { mimeTypes: [appsHtml] } } },
   })
   const listed = await chat("tools/list", {})
-  const stateTool = listed.result?.tools.find(({ name }) => name === "airdesign_get_app_state")
-  const uri = stateTool?._meta?.ui?.resourceUri
-  expect(uri, "List decks must advertise the deck view in tools/list").toMatch(/^ui:\/\//)
-  const executeTool = listed.result?.tools.find(({ name }) => name === "airdesign_execute")
-  expect(executeTool?._meta?.ui?.resourceUri, "Edit deck must advertise the same view").toBe(uri)
+  const shows = listed.result?.tools.filter(({ _meta }) => _meta?.ui !== undefined && _meta.ui.visibility === undefined)
+  expect(
+    shows.map(({ name }) => name),
+    "Only Finish run may advertise the deck view, so a chat draws one card for a run",
+  ).toEqual(["airdesign_stop_run"])
+  const uri = shows[0]._meta.ui.resourceUri
+  expect(uri, "Finish run must advertise the deck view in tools/list").toMatch(/^ui:\/\//)
   const read = await chat("resources/read", { uri })
   const [resource] = read.result?.contents ?? []
   expect(resource, JSON.stringify(read.error)).toMatchObject({ uri, mimeType: appsHtml })
@@ -127,10 +129,17 @@ export default async function drive(kit) {
     resourceDomains: csp.resourceDomains.map(ours),
   })
 
-  const createArgs = { script: 'createDeck({ name: "Trips 2026" })' }
-  const created = await execute(chat, createArgs)
+  const created = await execute(chat, { script: 'createDeck({ name: "Trips 2026" })' })
   const { deck } = created.structuredContent
-  const shown = { arguments: createArgs, result: created }
+  const [opening] = (await execute(chat, { deck, script: "get().slides" })).structuredContent.result
+  const named = await execute(chat, {
+    deck,
+    script: `update({ target: ${JSON.stringify(opening)}, name: "Opening" })`,
+  })
+  const finishArgs = { deck, runId: named.structuredContent.runId }
+  const finished = await chat("tools/call", { name: "airdesign_stop_run", arguments: finishArgs })
+  expect(finished.result?.structuredContent, JSON.stringify(finished)).toMatchObject({ ok: true, deck })
+  const shown = { arguments: finishArgs, result: finished.result }
 
   const sandbox = createServer((request, response) => {
     if (request.url !== "/view") return void response.writeHead(404).end()
@@ -220,7 +229,7 @@ export default async function drive(kit) {
     out = path.dirname(await capture("chat-view-new-deck"))
     expect((await seenBy("view")).init.appCapabilities).toEqual({ availableDisplayModes: ["inline", "fullscreen"] })
     note(
-      `A chat host at ${hostOrigin} framed the shell from resources/read, served by ${sandboxOrigin} under ${policy}; the view offered inline and fullscreen, and execute createDeck showed the new deck ${deck}.`,
+      `A chat host at ${hostOrigin} framed the shell from resources/read, served by ${sandboxOrigin} under ${policy}; the view offered inline and fullscreen, and the finished run showed the new deck ${deck}.`,
     )
 
     await expect.poll(() => retryAttempts.length, { timeout: 20_000 }).toBe(4)
@@ -330,7 +339,7 @@ export default async function drive(kit) {
       unfaulted,
     })
 
-    const state = await chat("tools/call", { name: stateTool.name, arguments: {} })
+    const state = await chat("tools/call", { name: "airdesign_get_app_state", arguments: {} })
     expect(state.result?.structuredContent).toMatchObject({ openDeck: { deck } })
     await page.evaluate(() => window.frameView("listed", { streams: true }))
     await expect.poll(async () => (await seenBy("listed"))?.heard).toContain("ui/notifications/initialized")

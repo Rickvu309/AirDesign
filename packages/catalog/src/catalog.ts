@@ -50,6 +50,7 @@ export const catalog = {
     title: "Finish run",
     idempotent: true,
     kind: "command",
+    view: true,
     read: readRun,
     description:
       "Call when your run is finished, with the runId from airdesign_execute, so a person's edits stop closing layers to you.",
@@ -67,7 +68,6 @@ export const catalog = {
     kind: "command",
     destructive: true,
     openWorld: true,
-    view: true,
     read: readExecute,
     description:
       'Create, read or edit a deck with JavaScript. Edits land as one undo step. Read airdesign_read_skill with name "execute" for operations and examples.',
@@ -75,7 +75,6 @@ export const catalog = {
   get_app_state: {
     title: "List decks",
     kind: "query",
-    view: true,
     read: readAppState,
     description: "List your decks and see the deck and selection in an open tab.",
   },
