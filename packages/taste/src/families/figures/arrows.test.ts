@@ -293,6 +293,21 @@ describe("figure arrows", () => {
     }
   })
 
+  it("names one camera that shows every arrow, so fixing one arrow never hides another", () => {
+    const arrows = [
+      { name: "Up", kind: "arrow", on: "Slider", move: "+z" },
+      { name: "Spin", kind: "arrow", on: "Shaft", turn: "+y" },
+    ]
+    const read = readScene(scene(arrows, { camera: { azimuth: 0, elevation: 80 } }))
+    const said = arrowProblems(read.arrows, read.camera)
+    expect(said.length).toBeGreaterThan(0)
+    for (const { says } of said) {
+      const [, azimuth, elevation] = /azimuth: (-?\d+), elevation: (\d+)/.exec(says)!.map(Number)
+      const fixed = readScene(scene(arrows, { camera: { azimuth, elevation } }))
+      expect(arrowProblems(fixed.arrows, fixed.camera)).toEqual([])
+    }
+  })
+
   it("draws a ghost part as its outline only, so a label behind it still shows", () => {
     const parts = (tone: string) => [
       box("Base", [-60, -40, 0], [120, 80, 8], { tone: "base" }),
