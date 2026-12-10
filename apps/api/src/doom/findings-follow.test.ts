@@ -161,13 +161,6 @@ update({ target: "${node!}", ...(n.fill === "${color!}" ? { fill: "${to!}" } : {
   "icon-off-style": ({ node }) => `remove({ target: "${node!}" })`,
   "missing-image": ({ node }) => `remove({ target: "${node!}" })`,
   "stale-number": ({ node }) => `update({ target: "${node!}", release: ["text"] })`,
-  "numbers-touch": ({ note }) => note.match(/update\(\{ target: "[^"]+", box: \{ x: -?\d+ \} \}\)/)?.[0],
-  "label-on-mark": ({ note }) => {
-    const calls = note.match(
-      /(update\(\{ target: "[^"]+", props: \{ values: "all" \} \}\)) and (remove\(\{ target: "[^"]+" \}\))/,
-    )
-    return calls === null ? undefined : `${calls[1]!}\n${calls[2]!}`
-  },
   "brand-contrast": ({ note }) => {
     const shade = note.match(/Set accent1 to (#[0-9a-f]{6})/)?.[1]
     return shade === undefined ? undefined : `variables({ colors: { accent1: "${shade}" } })`

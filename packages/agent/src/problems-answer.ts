@@ -5,7 +5,6 @@ import {
   figureProblems,
   headlineProblems,
   iconProblems,
-  labelProblems,
   lineProblems,
   problemRules,
   spareOf,
@@ -72,8 +71,6 @@ const layoutCodes: ReadonlySet<string> = new Set([
   "empty-band",
   "title-number",
   "panel-number",
-  "numbers-touch",
-  "label-on-mark",
 ])
 
 function namesOf(nodes: readonly doom.NodeId[]): string {
@@ -338,14 +335,12 @@ async function checkSlide(
   const own = personsOwn(held)
   const band = shape?.band != null && !own ? [shape.band] : []
   const figures = shape === undefined || own ? [] : headlineProblems(fold, slide, layers, shape, look)
-  const labels = own ? [] : labelProblems(fold, layers)
   return {
     look,
     held,
     boxes,
     layout: [
       ...figures,
-      ...labels,
       ...band,
       ...laid.problems,
       ...lines,
