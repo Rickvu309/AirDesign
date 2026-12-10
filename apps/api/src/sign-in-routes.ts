@@ -14,6 +14,7 @@ import { signedInCookies, signInCookie } from "./account/session-cookie.js"
 import { sourceOf } from "./account/sign-in-source.js"
 import type { ApiOptions } from "./api-options.js"
 import { redirect, sendJson } from "./http-response.js"
+import { ownPage } from "./own-page.js"
 import type { Track } from "./signals/signals.js"
 import { emailAnswer, localAsk } from "./sign-in-link.js"
 
@@ -27,6 +28,7 @@ export type SignInVisit = {
   readonly req: IncomingMessage
   readonly res: ServerResponse
   readonly query: URLSearchParams
+  readonly body: () => Promise<unknown>
 }
 
 type Json<Visit> = (visit: Visit) => Promise<{ readonly raw: unknown } | undefined>
@@ -51,6 +53,7 @@ async function emailRoute<Visit extends SignInVisit>(json: Json<Visit>, visit: V
 }
 
 async function codeRoute<Visit extends SignInVisit>(json: Json<Visit>, visit: Visit): Promise<void> {
+  if (!(await ownPage(visit))) return
   const body = await json(visit)
   if (body === undefined) return
   const parsed = readCode(body.raw)

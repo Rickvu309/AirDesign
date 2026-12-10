@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import * as doom from "../../packages/doom/src/index.ts"
-import { test } from "./api-stack"
+import { appOrigin, test } from "./api-stack"
 import { covers } from "./gesture"
 import { clickSlide, openEditor, savedNode, type Opened } from "./editor-deck"
 
@@ -105,7 +105,8 @@ test("an undo inside the text refused after an agent wrote the title still leave
     (url) => url.pathname === "/doom/since",
     async (route) => {
       const { pathname, search } = new URL(route.request().url())
-      const response = await route.fetch({ url: `${stack.origin}${pathname}${search}` })
+      const headers = { ...(await route.request().allHeaders()), origin: appOrigin }
+      const response = await route.fetch({ url: `${stack.origin}${pathname}${search}`, headers })
       if (held !== null) await held
       await route.fulfill({ response })
     },

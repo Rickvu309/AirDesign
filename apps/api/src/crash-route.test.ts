@@ -4,8 +4,8 @@ import type { Crash } from "./signals/signals.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 
-const publicOrigin = "https://app.example"
-const pageOrigin = "https://studio.example"
+const publicOrigin = "https://studio.example"
+const pageOrigin = publicOrigin
 const day = 86_400_000
 const mails: Mail[] = []
 const reported: Crash[] = []
@@ -66,11 +66,9 @@ it("hands a signed-in report to the crash sender as a web crash on the page's ow
   expect(answer.text).toBe("")
   expect(reported).toEqual([{ source: "web", origin: pageOrigin, email, type: "TypeError", stack, handled: true }])
   reported.length = 0
-  for (const headers of [
-    {},
-    ...["null", `${pageOrigin}/`, "studio.example", "chrome-extension://abcdef"].map((origin) => ({ origin })),
-  ]) {
-    expect((await crash(cookie, { type: "TypeError", stack, handled: true }, headers)).status).toBe(204)
+  expect((await crash(cookie, { type: "TypeError", stack, handled: true }, {})).status).toBe(204)
+  for (const origin of ["null", `${pageOrigin}/`, "studio.example", "chrome-extension://abcdef"]) {
+    expect((await crash(cookie, { type: "TypeError", stack, handled: true }, { origin })).status).toBe(403)
   }
   expect(reported).toEqual([])
 })

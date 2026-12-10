@@ -10,6 +10,8 @@ import { watchRequests } from "../request-timeline.ts"
 import { test as base } from "./deck-test.ts"
 import { sessionCookie, type Production } from "./production.ts"
 
+export const appOrigin = "https://app.example"
+
 type Mail = { readonly to: string; readonly subject: string; readonly text: string; readonly html: string }
 export type Answer = {
   readonly status: number
@@ -43,6 +45,7 @@ async function startBlindHop(
 ): Promise<{ readonly origin: string; readonly close: () => Promise<void> }> {
   const hop = createServer((incoming, outgoing) => {
     const headers = Object.fromEntries(Object.entries(incoming.headers).filter(([name]) => name !== "host"))
+    if (headers.origin !== undefined) headers.origin = appOrigin
     const upstream = forwardTo(`${target}${incoming.url ?? "/"}`, { method: incoming.method, headers }, (answer) => {
       outgoing.writeHead(answer.statusCode ?? 502, answer.headers)
       answer.on("data", (chunk: Buffer) => {
@@ -190,7 +193,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         session,
         deck,
         listen,
-        publicOrigin: "https://app.example",
+        publicOrigin: appOrigin,
         siteOrigin: "https://site.example",
         resource: "https://mcp.example.test/mcp",
         aira: {
@@ -304,7 +307,9 @@ export async function forward(page: Page, stack: Stack, country = "US", stamp?: 
       const request = route.request()
       const { pathname, search } = new URL(request.url())
       asked.push(pathname)
-      const headers = { ...(await request.allHeaders()), [countryHeader]: country }
+      const sent = await request.allHeaders()
+      const ownPage = pathname !== stack.mcp && sent.origin === new URL(request.url()).origin
+      const headers = { ...sent, ...(ownPage ? { origin: appOrigin } : {}), [countryHeader]: country }
       if (pathname.startsWith(streamed)) {
         await route.continue({ url: `${stack.hop}${pathname}${search}`, headers })
         return

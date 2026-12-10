@@ -1,5 +1,5 @@
 import { creditsRoutes, readAutoReset, readCreditReset, readNoFields } from "@airdesign/catalog"
-import { jsonBody, sessionJson, type AccountHttp, type AccountVisit } from "../account/account-route.js"
+import { sessionJson, type AccountHttp, type AccountVisit } from "../account/account-route.js"
 import { withLock } from "../platform/pool.js"
 import type { Track } from "../signals/signals.js"
 import { joinCreditsWaitlist, readCredits, resetCredits, setAutoReset } from "./credits.js"
@@ -18,10 +18,6 @@ export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<V
       if (session === undefined) return
       visit.res.setHeader("cache-control", "no-store")
       const body = session.raw
-      if (!jsonBody(visit.req)) {
-        http.sendJson(visit.res, 400, { ok: false, refusal: "field" })
-        return
-      }
       const db = visit.options.session
       if (name === "reset") {
         const parsed = readCreditReset(body)

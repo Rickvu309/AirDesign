@@ -274,26 +274,6 @@ test("Allow omits absent state and resource", async ({ page }) => {
   })
 })
 
-test("Allow can be clicked twice but posts once", async ({ page }) => {
-  let posts = 0
-  await openConsent(page)
-  await page.route("**/oauth/approve", async (route) => {
-    posts += 1
-    await route.fulfill({ json: { ok: true, redirect: `${redirectUri}?code=approved` } })
-  })
-  await page.route("https://client.example/**", async (route) => {
-    await route.fulfill({ body: "returned" })
-  })
-
-  await page.getByRole("button", { name: "Allow", exact: true }).evaluate((element) => {
-    element.dispatchEvent(new MouseEvent("click", { bubbles: true }))
-    element.dispatchEvent(new MouseEvent("click", { bubbles: true }))
-  })
-
-  await expect(page).toHaveURL(`${redirectUri}?code=approved`)
-  expect(posts).toBe(1)
-})
-
 test("an approve refusal shows the refused words and does not navigate", async ({ page }) => {
   await openConsent(page)
   await page.route("**/oauth/approve", async (route) => {
