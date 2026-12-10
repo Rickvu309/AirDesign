@@ -127,7 +127,7 @@ block=$(awk '/^## Run it yourself/ { found = 1 } found && /^\x60\x60\x60sh/ { in
 [ "$(printf '%s\n' "$block" | tail -n 1)" = "$start" ] || fail "the README's run command is '$(printf '%s\n' "$block" | tail -n 1)', not '$start', the command this walk runs"
 start_stack up-1 "first start" 900
 if grep -qiE "pull access denied|docker login" "$out/up-1.log"; then fail "'$start' asked for a Docker sign-in: $(grep -iE "pull access denied|docker login" "$out/up-1.log" | head -n 1)"; fi
-last=$(compose logs --no-color --no-log-prefix app | grep -v '^History older than ' | tail -n 1)
+last=$(compose logs --no-color --no-log-prefix app | tail -n 1)
 echo "last start line: $last"
 case "$last" in "AirDesign is ready at $origin. Sign in with any email address"*) ;; *) fail "the start log does not end with the address and how to sign in" ;; esac
 aira_off_log="Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on."

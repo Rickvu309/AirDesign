@@ -211,6 +211,10 @@ async function firstVisit(page) {
     await page.getByRole("tab", { name: templateCopy.exportTab }).click()
     await page.getByRole("dialog").getByRole("button", { name: exportCopy.action }).click()
     await expect(page.locator("[data-print-sheet] [data-print-page]")).toHaveCount(2)
+    await expect(
+      page.locator("[data-print-sheet] [data-print-page]").first().locator("[data-run]").first(),
+      "House's own font, IBM Plex Sans, did not paint: the image does not carry it",
+    ).toHaveCSS("font-family", /family%3DIBM%2520Plex%2520Sans%26/)
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true })
     writeFileSync(path.join(out, "deck.pdf"), pdf)
     const loading = pdfjs.getDocument({ data: new Uint8Array(pdf) })
