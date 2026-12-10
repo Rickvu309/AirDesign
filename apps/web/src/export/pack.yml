@@ -14,5 +14,5 @@ public:
   - share-samples.ts
   - share-state.ts
   - use-share.ts
-max_public_names: 30
-max_lines: 3700
+max_public_names: 27
+max_lines: 3640

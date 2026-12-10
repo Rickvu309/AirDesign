@@ -23,5 +23,5 @@ door:
     text-leave.ts: [blankTextFor, blankTextOf, draftWrites, holdsPaint, leaveEmptyWrites, leaveWrites]
     text-refused.ts: [refusedText]
     use-text-session.ts: [useTextSession]
-max_public_names: 25
-max_lines: 1500
+max_public_names: 24
+max_lines: 1550

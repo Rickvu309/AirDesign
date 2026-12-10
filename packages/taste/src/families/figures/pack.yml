@@ -2,8 +2,8 @@ dependencies: [packages/taste/src/tree]
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
-max_public_names: 9
-max_lines: 4451
+max_public_names: 10
+max_lines: 4900
 layout: ["*.ts", "LICENSE"]
 door:
   index.ts:

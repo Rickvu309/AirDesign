@@ -23,7 +23,7 @@ const rootMessage = (message) => {
 }
 
 const budgetMessage = (item) =>
-  `${item.message}; when a feature needs the names, say why in the pull request body (tooling/boundaries/packs-check.rule.md)`
+  `${item.message}; when a feature needs the names, set the limit about 10% above the new count and say why in the pull request body (tooling/boundaries/packs-check.rule.md)`
 
 const unitAdvice = (folder, pack) =>
   parse(readFileSync(path.join(folder, pack, "pack.yml"), "utf8"))?.metadata?.unit_advice
@@ -36,6 +36,19 @@ const messageOf = (item, folder) => {
   }
   if (item.rule === "door_budget") return budgetMessage(item)
   return item.message
+}
+
+const fitting = (budget) =>
+  budget.budget === "max_lines" ? Math.ceil((budget.count * 1.1) / 10) * 10 : Math.ceil(budget.count * 1.1)
+
+export const driftOf = (pack, budget) => {
+  if (
+    budget.count === 0 ||
+    (budget.limit > budget.count && budget.limit <= Math.max(budget.count * 1.25 + 2, fitting(budget)))
+  )
+    return undefined
+  const how = budget.limit <= budget.count ? "sits at its count" : "sits far above its count"
+  return `${pack === "." ? "pack.yml" : `${pack}/pack.yml`}  budget_drift  ${pack} ${budget.budget} of ${String(budget.limit)} ${how} of ${String(budget.count)}; set it to about ${String(fitting(budget))}, 10% above (tooling/boundaries/packs-check.rule.md)`
 }
 
 export const findingLine = (item, folder = root) => {
@@ -55,6 +68,12 @@ export const checkPacks = async (folder, { page = packsPage } = {}) => {
         : `${entry.file}  stale  ${entry.fromPack}/pack_todo.yml lists ${entry.rule} on ${entry.target}, which is fixed; run ts-packwerk update-todo`,
     ),
   ]
+  const health = JSON.parse((await run(["health", "--json", "--root", folder])).out)
+  for (const pack of health.packs)
+    for (const budget of pack.budgets.filter((each) => each.budget !== "max_files")) {
+      const drift = driftOf(pack.pack, budget)
+      if (drift !== undefined) lines.push(drift)
+    }
   const docs = await run(["docs", "--check", "--out", page, "--root", folder])
   if (docs.status !== 0) lines.push(...docs.err)
   return { status: lines.length === 0 ? 0 : 1, lines }

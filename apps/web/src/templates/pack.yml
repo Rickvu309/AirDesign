@@ -13,5 +13,5 @@ public:
   - template-preview-page.tsx
   - template-routes.ts
   - templates-screens.tsx
-max_public_names: 25
-max_lines: 1600
+max_public_names: 21
+max_lines: 1590

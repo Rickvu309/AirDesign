@@ -3,4 +3,4 @@ dependencies:
   - packages/doom#runtime
   - packages/doom#testing
 max_public_names: 30
-max_lines: 3767
+max_lines: 4150

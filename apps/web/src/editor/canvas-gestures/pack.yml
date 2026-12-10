@@ -20,5 +20,5 @@ door:
     turn-drag.ts: [Turning, endTurn, startTurn, turnBy]
     use-canvas-pan.ts: [CanvasPan, unpanned, useCanvasPan]
     use-canvas-pointer.ts: [DrawRequest, Tool, useCanvasPointer]
-max_public_names: 60
-max_lines: 3700
+max_public_names: 65
+max_lines: 4000

@@ -6,7 +6,7 @@ dependencies:
   - packages/agent#testing
 public:
   runtime: [src/index.ts]
-max_public_names: 10
+max_public_names: 6
 max_lines: 500
 layout:
   - package.json

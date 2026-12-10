@@ -2,5 +2,5 @@ layer: feature
 public:
   - sample-screens.tsx
   - sample-slides.ts
-max_public_names: 10
-max_lines: 1600
+max_public_names: 6
+max_lines: 1510

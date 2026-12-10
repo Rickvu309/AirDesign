@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
 import * as taste from "./index.js"
-import type { Guide, Piece, Style, StyleText } from "./index.js"
+import type { Guide, Piece, Style } from "./index.js"
 
 describe("the taste entry", () => {
   it("lists with a plural, reads with a singular and looks back with Of, and nothing else", () => {
@@ -57,11 +57,15 @@ describe("the taste entry", () => {
       "titleSlideWrites",
       "tokenLayerOf",
       "tokensOf",
-      "variableLayersOf",
       "variablesOf",
       "weakOf",
     ])
-    const named: readonly [Guide | undefined, Piece | undefined, Style | undefined, StyleText | undefined] = [
+    const named: readonly [
+      Guide | undefined,
+      Piece | undefined,
+      Style | undefined,
+      ReturnType<typeof taste.styleText>,
+    ] = [
       taste.guide("air-mode"),
       taste.piece("cover", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
       taste.style("neutral"),

@@ -31,5 +31,5 @@ door:
     use-media-flush.ts: [flushPictures, useMediaFlush]
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]
-max_public_names: 67
-max_lines: 2165
+max_public_names: 70
+max_lines: 2260

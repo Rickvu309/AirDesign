@@ -35,5 +35,5 @@ public:
 door:
   guest-page.tsx:
     guest/index.ts: [GuestPage, GuestView]
-max_public_names: 20
-max_lines: 1200
+max_public_names: 17
+max_lines: 1250

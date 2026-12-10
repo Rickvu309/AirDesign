@@ -43,5 +43,5 @@ owns_tables:
   - deck.template
   - deck.template_media
   - deck.template_share
-max_public_names: 105
-max_lines: 4300
+max_public_names: 106
+max_lines: 4360

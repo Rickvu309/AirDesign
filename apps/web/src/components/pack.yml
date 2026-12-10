@@ -34,5 +34,5 @@ public:
   - ui/switch.tsx
   - ui/toast.tsx
   - ui/editor-menu.tsx
-max_public_names: 93
-max_lines: 2400
+max_public_names: 97
+max_lines: 2420

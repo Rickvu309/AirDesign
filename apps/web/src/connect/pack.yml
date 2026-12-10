@@ -7,5 +7,5 @@ public:
   - connect-screens.tsx
   - oauth-authorize.tsx
   - oauth-consent-path.ts
-max_public_names: 10
-max_lines: 800
+max_public_names: 4
+max_lines: 770

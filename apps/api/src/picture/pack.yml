@@ -6,4 +6,4 @@ dependencies:
 public:
   - server-pictures.ts
 max_public_names: 6
-max_lines: 600
+max_lines: 570

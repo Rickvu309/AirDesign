@@ -25,5 +25,5 @@ public:
   - shape-grid.tsx
   - served-faces.ts
   - shape-marks.tsx
-max_public_names: 100
-max_lines: 3700
+max_public_names: 107
+max_lines: 3720

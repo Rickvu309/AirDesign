@@ -13,7 +13,7 @@ Shared vocabulary across AirDesign. Where Figma Slides has a word, it is ours.
 | Part        | A small drawn piece blocks are built from, such as an axis, a header or an avatar.                               |
 | Block       | A linked design placed whole, such as a chart, a table or a diagram, made of ordinary layers.                    |
 | Template    | A deck design made for reuse, drafted privately and used once published. It brings its own style and slide size. |
-| Style       | A preset of variable values, such as `neutral`. Changing it restyles every bound layer.                          |
+| Style       | A preset of variable values, such as `house`. Changing it restyles every bound layer.                            |
 | Kit piece   | A design an agent copies in as plain layers it owns, unlike a linked block.                                      |
 
 ## Editing

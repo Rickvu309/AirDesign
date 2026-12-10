@@ -28,5 +28,5 @@ door:
     hidden-locked.tsx: [heldBack, showWrites]
     panel-title.ts: [panelTitle]
     picture-picker.ts: [pickPicture]
-max_public_names: 20
-max_lines: 2677
+max_public_names: 21
+max_lines: 2860

@@ -3,8 +3,8 @@ enforce_folder_privacy: true
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 117
-max_lines: 1508
+max_public_names: 129
+max_lines: 1660
 layout: ["*.ts"]
 door:
   index.ts:

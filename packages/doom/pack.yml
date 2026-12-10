@@ -3,8 +3,8 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 321
-max_lines: 337
+max_public_names: 354
+max_lines: 380
 door:
   src/index.ts:
     src/model/index.ts:

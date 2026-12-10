@@ -16,5 +16,5 @@ public:
 owns_tables:
   - session.aira_turn
   - session.aira_ask
-max_public_names: 50
-max_lines: 1800
+max_public_names: 46
+max_lines: 1770

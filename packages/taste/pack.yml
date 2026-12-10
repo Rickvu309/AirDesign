@@ -33,8 +33,8 @@ public:
   runtime: [src/index.ts]
   browser: [src/browser.ts]
   testing: [src/testing/index.ts]
-max_public_names: 72
-max_lines: 65206
+max_public_names: 77
+max_lines: 68920
 units: ["src/blocks/*/*"]
 metadata:
   unit_advice: "a block shares code with another block through a family: move what both need into packages/taste/src/families/<family>/, the family whose name says what it draws (tooling/boundaries/packs-check.rule.md)"

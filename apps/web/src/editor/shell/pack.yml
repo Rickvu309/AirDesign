@@ -56,4 +56,4 @@ door:
     watched.ts: [watchedValue]
     zoom-menu.tsx: [ZoomMenu]
 max_public_names: 40
-max_lines: 3600
+max_lines: 3960

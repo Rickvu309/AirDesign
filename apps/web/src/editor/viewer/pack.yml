@@ -19,5 +19,5 @@ door:
     shared-deck-page.tsx: [SharedDeckPage]
     slide-frame.ts: [slideFrame]
     view-only.tsx: [ViewOnlyMark, ViewedSidebar, ViewedSlide, useViewOnly]
-max_public_names: 10
-max_lines: 500
+max_public_names: 9
+max_lines: 450
