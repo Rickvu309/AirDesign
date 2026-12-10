@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { startRules, style } from "@airdesign/taste"
+import { startRules, style, variablesOf } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { callTool, type Session } from "./index.js"
@@ -80,6 +80,23 @@ describe("a block placed with no box stays a block when an agent resizes the who
     expect((await by.execute('variables({ style: "midnight" })', deck)).fields).toMatchObject({ ok: true })
     expect(linked(by.saved(), id)).toBe(true)
     expect(drawn(by.saved(), id).w).toBe(w)
+  })
+})
+
+describe("a block keeps the variable an agent names for its own width", () => {
+  it("through the next redraw, though the variable holds the width the block's own did", async () => {
+    const { by, deck, id } = await placed("column")
+    const { theme, size, values } = doom.deckOf(by.saved())
+    const variables = variablesOf(theme, size, values)
+    const held = doom.propOf(by.saved().nodes.get(id), "bound")!["box.w"]!
+    const named = Object.keys(variables).find(
+      (name) => name !== held && name.startsWith("layout.region.") && variables[name] === variables[held],
+    )!
+    expect((await by.execute(`update({ target: "${id}", box: { w: "{${named}}" } })`, deck)).fields).toMatchObject({
+      ok: true,
+    })
+    await by.execute(`update({ target: "${id}", props: {} })`, deck)
+    expect(doom.propOf(by.saved().nodes.get(id), "bound")?.["box.w"]).toBe(named)
   })
 })
 

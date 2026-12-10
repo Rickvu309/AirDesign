@@ -178,6 +178,8 @@ describe("a structural edit inside a block detaches it in the same edit", () => 
       ]),
     ).toEqual([])
     expect(detachingWrites(rootTied, [{ node: root, prop: "bound", value: null }])).toEqual([])
+    const renamed = { "box.w": "layout.region.wide.w", "sizing.minW": "sizing.kpi.minimum.w" }
+    expect(detachingWrites(rootTied, [{ node: root, prop: "bound", value: renamed }])).toEqual([detached(root)])
     const valueTied = tied(value, { "box.w": "layout.region.body.w" })
     const moved = { node: value, prop: "box" as const, value: spot(40, 24, 200, 96) }
     expect(detachingWrites(valueTied, [moved, { node: value, prop: "bound", value: null }])).toEqual([detached(root)])
