@@ -392,6 +392,10 @@ export type SentrySettings = {
   readonly release: string | undefined
 }
 
+export function readDeckDatabase(env: Environment): string | StartRefusal {
+  return databaseUrl(env, "DECK_DATABASE_URL")
+}
+
 export function readSentrySettings(env: Environment): SentrySettings {
   return {
     dsn: value(env, "SENTRY_DSN"),

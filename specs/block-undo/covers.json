@@ -28,8 +28,8 @@
     {
       "file": "apps/api/src/doom/doom-run-record.ts",
       "names": ["readRunRecord"],
-      "digest": "343df1284457",
-      "blob": "ba851561ff5ebeec5ff863ef5832df034be91b43"
+      "digest": "0662504e684d",
+      "blob": "d3562cf20505358d66a2321b0cc43b47ee55ac63"
     }
   ]
 }

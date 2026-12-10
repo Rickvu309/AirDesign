@@ -1,0 +1,187 @@
+import { randomBytes } from "node:crypto"
+import { readDeckId, type DeckId } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import type { Pool } from "pg"
+
+import { createDoom, editDoom, runDoom, runPositions, sinceDoom } from "../doom/doom-deck.js"
+import { startIds } from "../doom/doom-start.js"
+import { pathsFrom, same, walks, type Graph, type SpecState } from "./spec-graph.js"
+
+const run = "run-1"
+const bound = 2
+const person: doom.Author = { kind: "person", id: "replay" }
+const agent: doom.Author = { kind: "agent", id: "replay-agent", run }
+
+type Walk = {
+  readonly db: Pool
+  readonly email: string
+  readonly deck: DeckId
+  readonly base: number
+  old: number
+  told: string
+  marked: boolean
+}
+
+const trimCall = (walk: Walk, most: number) =>
+  walk.db.query("select * from deck.trim_history($1, $2, $3, null, true)", [walk.deck, doom.limits.undoDays, most])
+
+async function opened(db: Pool, email: string): Promise<Walk> {
+  const named = readDeckId(`trimreplay${randomBytes(6).toString("hex")}`)
+  if (!named.ok) throw new Error("bad deck id")
+  await createDoom(db, { deck: named.deck }, email)
+  const base = (await db.query<{ rev: number }>("select rev from deck.doom where id = $1", [named.deck])).rows[0]!.rev
+  await db.query("update deck.doom_edit set landed = now() - interval '30 days' where deck = $1", [named.deck])
+  const walk: Walk = { db, email, deck: named.deck, base, old: 0, told: "none", marked: false }
+  await trimCall(walk, base)
+  return walk
+}
+
+async function landed(walk: Walk, edit: Record<string, unknown>) {
+  const answer = await editDoom(walk.db, { deck: walk.deck, edit }, walk.email)
+  if (!answer.ok) throw new Error(`the edit was refused: ${JSON.stringify(answer)}`)
+}
+
+const rev = async (walk: Walk) =>
+  (await walk.db.query<{ rev: number }>("select rev from deck.doom where id = $1", [walk.deck])).rows[0]!.rev
+
+const whole = (edits: readonly unknown[]) => edits.every((edit) => Array.isArray((edit as { writes?: unknown }).writes))
+
+async function caught(walk: Walk) {
+  const n = (await rev(walk)) - walk.base
+  const floor = (await picture(walk)).tr
+  let marked = false
+  let told = "caught"
+  for (let k = 0; k < n; k += 1) {
+    const answer = await sinceDoom(walk.db, { deck: walk.deck, rev: walk.base + k }, walk.email)
+    const refused = !answer.ok && answer.refusal === "cursor"
+    if (refused !== k < floor) told = `since ${String(k)} answered ${JSON.stringify(answer)}`
+    if (answer.ok && !whole(answer.edits)) marked = true
+  }
+  walk.told = told
+  walk.marked = marked
+}
+
+async function read(walk: Walk) {
+  const answer = await runDoom(walk.db, { deck: walk.deck, run }, walk.email)
+  if (!answer.ok) {
+    walk.told = answer.refusal === "expired" ? "refused" : JSON.stringify(answer)
+    walk.marked = false
+    return
+  }
+  const first = answer.edits[0]
+  const positions =
+    first === undefined
+      ? undefined
+      : await runPositions(walk.db, { deck: walk.deck, rev: first.rev - 1, nodes: [startIds.title] }, walk.email)
+  walk.told = "undone"
+  walk.marked = !whole(answer.edits) || (first !== undefined && positions === undefined)
+}
+
+const setLanded = (walk: Walk, at: number, landed: string) =>
+  walk.db.query(`update deck.doom_edit set landed = ${landed} where deck = $1 and rev = $2`, [
+    walk.deck,
+    walk.base + at,
+  ])
+
+async function step(walk: Walk, action: string) {
+  const n = (await rev(walk)) - walk.base
+  const cleared = () => {
+    walk.told = "none"
+    walk.marked = false
+  }
+  if (action === "LandPerson") {
+    await landed(walk, {
+      once: `person-${String(n)}`,
+      author: person,
+      writes: [{ node: startIds.slide, prop: "name", value: `Slide ${String(n)}` }],
+    })
+    cleared()
+  } else if (action === "LandRun") {
+    const written = await walk.db.query(
+      "select 1 from deck.doom_edit where deck = $1 and edit #>> '{author,run}' = $2",
+      [walk.deck, run],
+    )
+    await landed(walk, {
+      once: `run-${String(n)}`,
+      author: agent,
+      ...(written.rows.length === 0 ? { phase: "start" } : {}),
+      writes: [
+        {
+          node: startIds.title,
+          prop: "box",
+          value: { x: n, y: 0, w: 100, h: 50, rotation: 0, flipH: false, flipV: false },
+        },
+      ],
+    })
+    cleared()
+  } else if (action === "Tick") {
+    walk.old += 1
+    await setLanded(walk, walk.old, "now() - interval '8 days'")
+    cleared()
+  } else if (action === "ClockBack") {
+    await setLanded(walk, walk.old, "now()")
+    walk.old -= 1
+    cleared()
+  } else if (action === "Trim") {
+    await trimCall(walk, bound)
+    cleared()
+  } else if (action === "Catch") await caught(walk)
+  else if (action === "RunRead") await read(walk)
+  else throw new Error(`no step for ${action}`)
+}
+
+async function picture(walk: Walk) {
+  const deck = (
+    await walk.db.query<{ rev: number; trimmed: number }>("select rev, trimmed from deck.doom where id = $1", [
+      walk.deck,
+    ])
+  ).rows[0]!
+  const rows = (
+    await walk.db.query<{ rev: number; run: string | null; old: boolean }>(
+      `select rev, edit #>> '{author,run}' as run, landed < now() - make_interval(days => $2) as old
+       from deck.doom_edit where deck = $1 and rev > $3 order by rev`,
+      [walk.deck, doom.limits.undoDays, walk.base],
+    )
+  ).rows
+  const old = rows.findIndex((row) => !row.old)
+  return {
+    n: deck.rev - walk.base,
+    run: rows.reduce((mask, row) => (row.run === run ? mask + 2 ** (row.rev - walk.base - 1) : mask), 0),
+    old: old === -1 ? rows.length : old,
+    tr: deck.trimmed - walk.base,
+    told: walk.told,
+    marked: walk.marked,
+  }
+}
+
+export async function replayHistoryTrim(graph: Graph, db: Pool, email: string) {
+  const failures: string[] = []
+  const actions = new Set<string>()
+  const left = walks(
+    graph,
+    pathsFrom(graph, (state: SpecState) => state.n === 0),
+  ).values()
+  let edges = 0
+  const worker = async () => {
+    for (const path of left) {
+      const walk = await opened(db, email)
+      let from = graph.states.get(path.root)!
+      for (const { action, to } of path.steps) {
+        const target = graph.states.get(to)!
+        await step(walk, action)
+        edges += 1
+        actions.add(action)
+        const found = await picture(walk)
+        if (!same(found, target)) {
+          failures.push(
+            `${JSON.stringify(from)} -${action}-> ${JSON.stringify(target)}; the code: ${JSON.stringify(found)}`,
+          )
+          break
+        }
+        from = target
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 4 }, worker))
+  return { failures, edges, actions: [...actions].sort() }
+}

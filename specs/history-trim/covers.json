@@ -1,0 +1,41 @@
+{
+  "check": "checks-server.md#history-trim",
+  "covers": [
+    {
+      "file": "apps/api/src/platform/migrations/0054-trim-old-history.ts",
+      "names": ["sql"],
+      "digest": "6f0a71783940",
+      "blob": "982fa6a5eb187a23b1727ce4116f5628159b82fb"
+    },
+    {
+      "file": "apps/api/src/doom/history-trim.ts",
+      "names": ["trimHistory", "trimAfterSave"],
+      "digest": "b91077111cb7",
+      "blob": "6991e56e76ffea5d3ec3730356778e942fa42378"
+    },
+    {
+      "file": "apps/api/src/doom/doom-deck.ts",
+      "names": ["sinceSql", "sinceDoom", "editDoom"],
+      "digest": "3da2d3ed3680",
+      "blob": "c9d3076a9c455f40bc14509c16cd6cc6a7877238"
+    },
+    {
+      "file": "apps/api/src/doom/doom-run-record.ts",
+      "names": ["runSql", "lastTurnSql"],
+      "digest": "0dd04488b57b",
+      "blob": "d3562cf20505358d66a2321b0cc43b47ee55ac63"
+    },
+    {
+      "file": "apps/api/src/doom/doom-run-positions.ts",
+      "names": ["scannedSql"],
+      "digest": "42190c1f66e6",
+      "blob": "2c3456434c364fb96081fc27b61379ddba2c3502"
+    },
+    {
+      "file": "apps/api/src/doom/deck-cache.ts",
+      "names": ["headSql"],
+      "digest": "01bc38154587",
+      "blob": "ee02e2b1e5076704c37fd0c362921dda0b8069bf"
+    }
+  ]
+}

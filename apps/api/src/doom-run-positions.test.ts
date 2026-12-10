@@ -128,7 +128,7 @@ function counted(inner: Pool) {
     get(target, name) {
       if (name !== "query") return Reflect.get(target, name, target) as unknown
       return (text: string, values: unknown[] = []) => {
-        if (text.includes("jsonb_array_elements(edit -> 'writes')")) scans.count += 1
+        if (text.includes("jsonb_array_elements(coalesce(edit -> 'writes', edit -> 'kept'))")) scans.count += 1
         return target.query(text, values)
       }
     },

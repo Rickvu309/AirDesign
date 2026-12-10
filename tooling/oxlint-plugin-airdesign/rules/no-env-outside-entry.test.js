@@ -111,6 +111,19 @@ expectAccepts(
   `import { selfHostEnvironment } from "./platform/self-host-environment.js"\nexport const env = selfHostEnvironment(process.env)\n`,
   rule,
 )
+expectAccepts(
+  "trim-history.ts passes the whole object to the deck database reader",
+  "apps/api/src/trim-history.ts",
+  `import { readDeckDatabase } from "./platform/start-settings.js"\nexport const url = readDeckDatabase(process.env)\n`,
+  rule,
+)
+expectRejects(
+  "trim-history.ts reading one name fails",
+  "apps/api/src/trim-history.ts",
+  `export const url = process.env.DECK_DATABASE_URL\n`,
+  rule,
+  message,
+)
 expectRejects(
   "self-host.ts reading one name fails",
   "apps/api/src/self-host.ts",

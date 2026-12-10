@@ -11,7 +11,7 @@ const replayedEdits = 50
 const headSql = `
 select s.rev, s.removals, (extract(epoch from s.created) * 1000000)::bigint::text as created, s.runs, s.trashed is not null as trashed, deck.deck_role(s.id, $2) as role,
   (select count(*) from deck.doom_node r where r.deck = s.id)::integer as nodes,
-  case when $3::integer is not null and s.rev > $3 and s.rev - $3 <= ${String(replayedEdits)} then
+  case when $3::integer is not null and s.rev > $3 and $3 >= s.trimmed and s.rev - $3 <= ${String(replayedEdits)} then
     (select jsonb_agg(e.edit || jsonb_build_object('rev', e.rev) order by e.rev)
      from deck.doom_edit e where e.deck = s.id and e.rev > $3)
   end as edits
