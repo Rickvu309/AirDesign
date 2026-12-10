@@ -29,7 +29,7 @@
       "id": "value-map-place",
       "rule": "Is the geographic pattern itself the point (the title or a note names where values run high or low), rather than a ranking a bar chart would show better?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Spatial (\"Used only when precise locations or geographical patterns in data are more important to the reader than anything else\"); ONS choropleth, When to use a map (\"Avoid using a map if you only have data for a few geographic areas\")"
       },
       "basis": "standard"
@@ -39,7 +39,7 @@
       "rule": "Is the mapped quantity a rate, share or density (or a rate of change), never a raw total?",
       "source": {
         "id": "W3-PROVE-VALUE",
-        "section": "Use standardised rates (\"Choropleth maps should display data as standardised rates, not absolute values\"); FT Visual Vocabulary, Basic choropleth (\"should always be rates rather than totals\")"
+        "section": "Use standardised rates (\"Choropleth maps should display data as standardised rates, not absolute values\"); A chart chooser poster, Basic choropleth (\"should always be rates rather than totals\")"
       },
       "basis": "standard"
     },

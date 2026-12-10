@@ -6,20 +6,17 @@
   "job": "Show people or units in a reporting tree. Use the comparison variant to put the current and proposed reporting structures side by side.",
   "references": [
     {
-      "title": "BCG for the Icelandic Ministry of Welfare, Iceland healthcare system: final report (extended version), New Ministry of Welfare formed 1st January 2011",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 30,
       "what was measured": "Printed slide 29, a ministry structure: Minister of Welfare at the top with a Political advisor drawn to the side, a Permanent Secretary below with a Ministerial office to its side, a rank of five departments with two cross-cutting departments drawn as grey bands behind them, and two agencies tied by diagonal lines to the departments they sit under. Source page [842.0, 595.0] pt, fitted at 1.8151 px/pt to 1528 x 1080 and letterboxed on a 1920 x 1080 slide. Minister box 193.3 x 97.1 px at (632.1, 228.2); Political advisor 193.3 x 55.0 px at (962.6, 249.2); Ministerial office 192.4 x 77.0 px and Permanent Secretary 266.2 x 77.0 px on the rank at y=362.1 (each box is drawn as two stacked fills); five department columns 163.3 to 163.8 px wide from x=423.1 to 1338.5 at y=496.3; two agency boxes 244.3 and 244.4 px wide at y=906.0. Node names 21.8 px. Measured rank gaps 36.8 px (head to second rank), 57.2 px (Permanent Secretary to departments) and 48.3 px (departments to agencies), sibling width ratio 0.998."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA support functions: key findings and recommendations, Example: explored organization structure redesign",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 19,
       "what was measured": "Printed slide 18, three reporting trees side by side (current structure, two proposed structures) with a key for P and P* and a takeaway band beneath. Measured the current-structure tree only. Source page [756.1, 540.0] pt, fitted at 2.000 px/pt to 1512 x 1080 and letterboxed. DGM 258.0 x 32.5 px at (153.1, 335.8), ADGM 258.0 x 32.5 px at (153.1, 373.7), Borough director 258.0 x 40.4 px at (153.1, 411.5), a collapsed peer box reading '+2 other borough directors' 104.3 x 73.2 px to its right, two Deputy director boxes 136.3 px wide plus a collapsed '+4 other deputy directors' box 136.0 px wide at y=484.4, six Constr. Proj. Mgr. boxes 72.0 x 66.0 px at y=593.3, a Const. field super. and a Design project mgr box (102.0 and 101.8 px wide) at y=688.1 under the second manager, and four Field insp. boxes 86.2 px wide at y=794.6 under the field super. Node names 22.1 px (the Constr. Proj. Mgr. boxes 16.1 px). Measured rank gaps 32.5, 43.6, 29.8 and 18.5 px, sibling width ratios 1.000 (deputies, the collapsed box excluded), 1.000, 1.000, 0.998 and 1.000."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 146,
       "what was measured": "Printed page 146, the PMDU structure at the right of a two-phase slide: Council of Ministers at the top, a Secretary General below it, and a rank of five units (Strat. planning, Prog. mgt., Perf. mgnt, Delivery support, Comms.) inside a filled boundary. Source page [705.6, 529.2] pt, fitted at 2.0408 px/pt to 1440 x 1080 and letterboxed. Council of Ministers 243.2 x 62.9 px at (980.8, 244.4); Secretary General 250.6 x 34.0 px at (977.1, 339.2); five unit boxes 115.8 to 116.1 px wide and 63.1 px high from x=792.0 to 1407.7 at y=426.9. Node names 24.5 px. Measured rank gaps 31.9 px and 53.7 px, sibling width ratio 0.997."
     }
@@ -38,7 +35,7 @@
       "id": "org-rank-by-level",
       "rule": "Do boxes at the same level of the hierarchy sit on the same horizontal rank, with no box part way between two ranks?",
       "source": {
-        "id": "REF-MCK-LEBANON-PMDU",
+        "id": "REF-LEBANON-PMDU",
         "section": "PDF p. 146, five units on one rank at y=426.9. Observed in 1 of 3 references: Iceland draws two cross-cutting departments as bands below its department rank, and NYCHA’s ‘+2 other borough directors’ box straddles two ranks."
       },
       "basis": "measured, no published source"
@@ -66,7 +63,7 @@
       "id": "org-consistent-box-content",
       "rule": "Does every box carry the same fields in the same order, either a unit name or a role, and is a person's name never shown on one box and left off another at the same level?",
       "source": {
-        "id": "REF-MCK-LEBANON-PMDU",
+        "id": "REF-LEBANON-PMDU",
         "section": "PDF p. 146, each box carries one name (a body, a role or a unit) and no box names a person. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -76,7 +73,7 @@
       "rule": "Is an advisory or staff post that reports to a line manager but commands nobody drawn to the side of that manager rather than as one of its children?",
       "when": "staff or advisory posts",
       "source": {
-        "id": "REF-BCG-ICELAND-HCS",
+        "id": "REF-ICELAND-HCS",
         "section": "Printed slide 29, Political advisor beside the Minister and Ministerial office beside the Permanent Secretary. Observed in 1 of 3 references; the NYCHA and Lebanon trees measured have no staff post."
       },
       "basis": "measured, no published source"
@@ -85,7 +82,7 @@
       "id": "org-dated-and-sourced",
       "rule": "Does the slide say which organisation and which date the structure applies to, and name where the structure came from?",
       "source": {
-        "id": "REF-BCG-ICELAND-HCS",
+        "id": "REF-ICELAND-HCS",
         "section": "Printed slide 29, title ‘New Ministry of Welfare formed 1st January 2011’ with ‘Source: Ministry of Welfare’. Observed in 1 of 3 references; Lebanon p. 146 dates its phases but has no source line, and NYCHA printed slide 18 has neither on the slide face."
       },
       "basis": "measured, no published source"
@@ -136,7 +133,7 @@
       "what": "Narrowest box width over widest box width within one rank",
       "how": "Take every box whose top edge lies on the same rank and that shares a parent. Divide the smallest outer box width by the largest.",
       "min": 0.99,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references, seven sibling groups: 0.997 (Lebanon), 0.998 (Iceland), 0.998 (NYCHA field super. and design manager) and 1.000 in four NYCHA groups. Sibling boxes are equal width in every rank measured; a collapsed peer box that states a count is excluded because it is not a peer."
     },

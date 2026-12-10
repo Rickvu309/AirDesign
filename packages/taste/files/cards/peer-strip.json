@@ -5,14 +5,12 @@
   "job": "Use one quantitative line to show the focal entity’s standing among named peers on one measure.",
   "references": [
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report: PMDU structure",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 304,
       "what was measured": "Manufacturing competitiveness, first named factor, horizontal peer positions and focal country. Measure one lane including its left label and score marks. Adjacent rows and legend excluded. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=370–1637, y=238–335 px. Median selectable text size inside the envelope is 26.5 px after fitting."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report: PMDU structure",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 304,
       "what was measured": "Manufacturing competitiveness, another factor with the same peers. Measure one lane including its left label and score marks. Same source and layout as the first. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=370–1637, y=464–551 px. Median selectable text size inside the envelope is 26.4 px after fitting."
     },
@@ -44,7 +42,7 @@
       "rule": "Can every included peer be identified from its mark or a compact key?",
       "source": {
         "id": "W3-CS-PEER-HEALTH",
-        "section": "AirDesign convention. FT Visual Vocabulary, Ranking: dot strip plots \"work best when highlighting individual values\"."
+        "section": "AirDesign convention. A chart chooser poster, Ranking: dot strip plots \"work best when highlighting individual values\"."
       },
       "basis": "convention"
     },
@@ -108,10 +106,10 @@
       "id": "peer-strip-exhibit-proportion",
       "what": "Aspect ratio of the visible exhibit envelope",
       "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
-      "min": 12.0,
+      "min": 12,
       "max": 14.67,
       "unit": "ratio",
-      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two lanes come from one McKinsey plot. OECD ranges label extrema and aggregate rather than all peers."
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two lanes come from one plot. OECD ranges label extrema and aggregate rather than all peers."
     },
     {
       "id": "peer-strip-focal-size",

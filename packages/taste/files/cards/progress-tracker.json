@@ -5,14 +5,12 @@
   "job": "Report where a plan stands: its steps in their fixed order on one track, the finished ones marked done, the current one most prominent and the position stated in words. Use it for a status update. Phases describe each stage's activities, a checklist holds items done in any order, and progress bars show how far toward a numeric target.",
   "references": [
     {
-      "title": "Bain & Company, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report (2010), \"We have just completed the Diagnostic stage of the three-stage OE process\"",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Page [792, 612] pt fitted at 1.765 px/pt (vector). Three chevrons on one row (Diagnostic, Detailed Solution Design, Implementation) x=66.5-1356.6 px, 134.7 px high; a \"We are here\" call-out (35.2 px) with an arrow at the end of the first; the finished stage set off by a tinted column behind it; durations above; step names 42.4 px; the title states the position in words. Measured steps=3."
     },
     {
-      "title": "Deloitte MCS for the Accelerated Access Review, Mapping the pathway for medicines, devices and diagnostics in the UK (2015), \"Stakeholder Views\"",
-      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "title": "A consulting firm's published deck",
       "page": 65,
       "what was measured": "Page [720, 540] pt fitted at 2.000 px/pt; the tracker is drawn from images, so read from a 110 dpi render and estimated. A compact strip of four chevrons at the top right, about 79 x 30 px each, the current one filled and the others outlined, with no step names (the slide's section icon sits beside it). Measured steps=4."
     },
@@ -88,8 +86,8 @@
       "id": "progress-tracker-status-only",
       "rule": "Does each step carry only its name and status, leaving activity lists to phases, dates to milestones and percentages to progress bars?",
       "source": {
-        "id": "REF-DELOITTE-AAR-UK",
-        "section": "Slide 65, four chevrons with nothing under them. Observed in 2 of 4 references (Deloitte, OSDI); Bain adds an activity per stage and Munich Re a line of meaning per goal."
+        "id": "REF-AAR-UK",
+        "section": "Slide 65, four chevrons with nothing under them. Observed in 2 of 4 references (AAR mapping, OSDI); UC Berkeley adds an activity per stage and Munich Re a line of meaning per goal."
       },
       "basis": "measured, no published source"
     }

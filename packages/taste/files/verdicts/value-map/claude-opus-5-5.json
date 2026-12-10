@@ -1,7 +1,7 @@
 {
   "block": "value-map",
   "definition": "sha256:02bf66bc5dea2dc14f4ed347625c924af561881d6e5a1edc9dd6ba26960b5e45",
-  "checklist": "sha256:f607ddfd8c93b0fbfbfaae16c8feb69368fd453791eb0bb1539a140306df136f",
+  "checklist": "sha256:562b3a8f741276099be4440c00cca5a3be92d738e97b6f74d3220b0143e8f61b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

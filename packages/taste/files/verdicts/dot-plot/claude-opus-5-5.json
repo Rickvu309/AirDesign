@@ -1,7 +1,7 @@
 {
   "block": "dot-plot",
   "definition": "sha256:a21abe66370337768dca77a6d641e18c561870367f3ed02eb4047fef786a7b18",
-  "checklist": "sha256:997fa994793924b28d4b7c5fdebb8275f5921fe1e0ae1c1b96333eb943773162",
+  "checklist": "sha256:f7339835baac33a1e86475142c2cd1a16d01f8735dd040321857d9487eb56f81",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

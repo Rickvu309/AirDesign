@@ -1,7 +1,7 @@
 {
   "block": "stat-strip",
   "definition": "sha256:f04c065cca4f90f7d3f10bb80afe659e16e03b3ed66eaa08437bb50367ee0864",
-  "checklist": "sha256:594b76b0bca3c09b53104ebde4605c2b85fce04fd61abbe51794cd048e74f823",
+  "checklist": "sha256:b93828c327ce9c245318388ba881ada04fe0986e58e5e3dff1b577ccd27ae12a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

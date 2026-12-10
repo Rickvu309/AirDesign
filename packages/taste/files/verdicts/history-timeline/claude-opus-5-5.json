@@ -1,7 +1,7 @@
 {
   "block": "history-timeline",
   "definition": "sha256:964e5e8ccc61b21396b0faa0d9130ed75e7ec214faec2a097559cc9081f2b5ec",
-  "checklist": "sha256:31e039efaa6eb797ca3235aca44bace9baf8835552483001276007fe62984c93",
+  "checklist": "sha256:b77947268ea80d09d5dd52e8b10f382c19b5aca6c7824402c036401ccbc9cf0a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

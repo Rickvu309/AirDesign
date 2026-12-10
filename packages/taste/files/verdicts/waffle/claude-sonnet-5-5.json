@@ -1,7 +1,7 @@
 {
   "block": "waffle",
   "definition": "sha256:f7e8ea33eed7ff86b4000719840751681ece5e3a82e53eaa2ec18e9eb5a93058",
-  "checklist": "sha256:0af3c80aba4d42d8fd65a0b76b4fac9159b27f2b251d922d052436ee29d5f135",
+  "checklist": "sha256:0310658eda5565d2f66cb7d81f513d5890e4c749b355e37fe637dcf91b58e35d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

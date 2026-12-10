@@ -5,20 +5,17 @@
   "job": "Two or three overlapping circles that show what groups share. Use it when the overlap is the message: what belongs to both, or to all three; use a comparison or a table when the groups share nothing, and a two-by-two when the groups are two yes-or-no criteria.",
   "references": [
     {
-      "title": "BCG, Victoria's Creative and Cultural Economy: Fact Pack (2015)",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "Printed slide 5, \"A whole-economy approach captures all activity that is either creative and/or cultural\": two equal circles named above (Creative & cultural occupations, Creative & cultural industries), the three zones named Embedded, Specialist and Support, each with a short definition and example. Page [780, 540] pt, fitted at 2 px/pt. Circles 554.0 x 517.8 px, centres x=643.4 and 879.9 (gap 236.5 px, 0.427 of the diameter); set names 40.0 px, zone names 28.0 px, zone text 24.0 px; a conclusion bar under the diagram."
     },
     {
-      "title": "BCG x Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 50,
       "what was measured": "Slide 49, \"Web3 unfolds in three intertwined concepts and technologies\": three equal circles (Virtual experience, Immersive tech devices, Web3 economy infrastructure) with WEB3 in the shared centre and each set named outside with example brands. Page [960, 540] pt at 2 px/pt. Circle diameter about 385 px (top circle x=760.0 to 1145.5); centre gaps about 242 px between the lower two and 225 px to the top one (0.58 to 0.63 of the diameter); pairwise lenses filled one green, the centre labelled 48.0 px."
     },
     {
-      "title": "Commerzbank, Workshop on Instant Payment Regulation and Liquidity Management (2024)",
-      "url": "https://www.emmi-benchmarks.eu/globalassets/documents/pdf/emmec/emmec-meetings-documents/presentation-a.-biewald-instant-payment.pdf",
+      "title": "A bank's published deck",
       "page": 6,
       "what was measured": "Slide 6, the Slido question about workshop topics. Three equal circles label the treasury view on regulation, intraday liquidity management and discussion. The pairwise lenses are tinted and the common centre is unlabelled. Page [960, 540] pt at 2 px/pt. PDF vector diameters 462.3 px each. Centre gaps 380.0, 380.9 and 386.4 px. Smallest centre gap / diameter = 0.8218. Set labels about 24.0 px."
     }
@@ -28,8 +25,8 @@
       "id": "venn-two-or-three-sets",
       "rule": "Does the diagram show two or three sets?",
       "source": {
-        "id": "REF-BCG-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
-        "section": "Two circles in the Victoria fact pack and three each in BCG x Altagamma slide 49 and Commerzbank slide 6. Observed in 3 of 3 references. WVENN (tier 4) describes two- and three-set Venns as typical."
+        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+        "section": "Two circles in the Victoria fact pack and three each in Altagamma slide 49 and a bank's slide 6. Observed in 3 of 3 references. WVENN (tier 4) describes two- and three-set Venns as typical."
       },
       "basis": "measured, no published source"
     },
@@ -46,8 +43,8 @@
       "id": "venn-sets-named",
       "rule": "Is every circle named, beside it or inside it, so the reader knows which group each circle is?",
       "source": {
-        "id": "REF-BCG-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
-        "section": "Victoria names the sets above the circles, BCG x Altagamma names them outside the circles, and Commerzbank names them inside. Observed in 3 of 3 references."
+        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+        "section": "Victoria names the sets above the circles, Altagamma names them outside the circles, and the bank deck names them inside. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
     },
@@ -55,8 +52,8 @@
       "id": "venn-overlap-is-the-point",
       "rule": "Is the shared zone the reader must notice named or described, so the overlap carries the message?",
       "source": {
-        "id": "REF-BCG-ALTAGAMMA-2023",
-        "section": "BCG x Altagamma names the common centre WEB3 and Victoria names and defines its overlap. Commerzbank leaves the common centre unlabelled. Observed in 2 of 3 references."
+        "id": "REF-ALTAGAMMA-2023",
+        "section": "Altagamma names the common centre WEB3 and Victoria names and defines its overlap. The bank deck leaves the common centre unlabelled. Observed in 2 of 3 references."
       },
       "basis": "measured, no published source"
     },
@@ -64,8 +61,8 @@
       "id": "venn-equal-circles",
       "rule": "Are the circles the same size, unless the block states that size shows a quantity?",
       "source": {
-        "id": "REF-BCG-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
-        "section": "Equal widths of 554.0 px in Victoria, diameters about 385 px in BCG x Altagamma, and diameters of 462.3 px in Commerzbank. Observed in 3 of 3 references."
+        "id": "REF-VICTORIA-S-CREATIVE-AND-CULTURAL-ECONOMY-FACT-PACK",
+        "section": "Equal widths of 554.0 px in Victoria, diameters about 385 px in Altagamma, and diameters of 462.3 px in the bank deck. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
     },
@@ -117,7 +114,7 @@
       "min": 0.42,
       "max": 0.83,
       "unit": "ratio",
-      "basis": "Measured, no published source. Smallest centre gap / diameter per example: 0.427 (Victoria), about 0.58 (BCG x Altagamma) and 0.8218 (Commerzbank)."
+      "basis": "Measured, no published source. Smallest centre gap / diameter per example: 0.427 (Victoria), about 0.58 (Altagamma) and 0.8218 (bank deck)."
     },
     {
       "id": "venn-set-count",
@@ -126,7 +123,7 @@
       "min": 2,
       "max": 3,
       "unit": "count",
-      "basis": "Measured, no published source. Observed counts: 2 (Victoria), 3 (BCG x Altagamma) and 3 (Commerzbank)."
+      "basis": "Measured, no published source. Observed counts: 2 (Victoria), 3 (Altagamma) and 3 (bank deck)."
     }
   ]
 }

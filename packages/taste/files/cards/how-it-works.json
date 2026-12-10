@@ -17,20 +17,17 @@
       "what was measured": "Printed slide 41, cold outreach in four numbered steps: Find the right investors, Draft a cold email, Follow up (don't spam), Track & optimise, each with three captioned cards beneath it and one envelope icon leading the row. Same page geometry as printed slide 38. Step columns [189.5, 371.4, 564.3, 979.5] and three more, each 374.8 px wide; marker badges 53.7 px at centres 376.9, 795.8, 1214.7, 1633.6; step label type 31.9 px. Measured marker-size 1.683 em, marker-pitch 7.79 and step-span 85.0."
     },
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 44,
       "what was measured": "Printed slide 43, four numbered GenAI opportunities, each a marker badge with a line-art icon beside it, a two-line capitalised label, an example-use-case line and an impact line, over a horizontal rule broken into four equal 377 px segments by diamond marks. Numbered items rather than a time sequence. Source page [960.0, 540.0] pt fitted at 2.000 px/pt to 1920 x 1080 px. Marker badges 56.8 px at centres 215.2, 617.8, 1048.5, 1455.1; step label type 36.0 px. Measured marker-size 1.578 em and marker-pitch 7.09 (402.6 px between the first two badges, the tightest pitch). Step span not measured: the columns are set by the segmented rule and text, with no drawn column box."
     },
     {
-      "title": "BCG, Reshaping NYCHA support functions: key findings and recommendations",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 57,
       "what was measured": "Printed slide 56, the three roles of the EPMO as numbered columns, each a marker badge, a two-line heading band, a bullet column and an arrow down to the outcome it drives. Source page [756.1, 540.0] pt fitted at 2.000 px/pt to 1512.2 x 1080 px. Heading bands [69.8, 264.0, 511.8, 360.0], [535.1, ...], [1000.4, 264.0, 1442.5, 360.0], each 442.0 px wide; marker badges [46.5, 240.2, 91.6, 286.7] and two more at centres 547.2 and 1011.9, each 45.1 px; step label type 31.9 px. Measured marker-size 1.412 em and step-span 90.8. Measured marker-pitch 10.30, from the tightest badge pitch of 464.7 px."
     },
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 59,
       "what was measured": "Printed slide 59, three numbered roles (Senior supervisor, Junior supervisor, Individual contributor) as marker badges on label bands, each over a column of quotes, with the same three numbers marking the matching levels of the org chart above. Numbered items keyed to a picture rather than a time sequence. Source page [792.0, 612.0] pt fitted at 1.7647 px/pt to 1397.6 x 1080 px. Label bands [54.2, 566.7, 443.4, 663.7], [487.9, ...], [921.6, 573.5, 1310.8, 670.4], each 389.2 px wide; marker badges 44.9 px (47.6 px with their 2.6 px outline) at centres 69.5, 497.3, 932.2; step label type 31.8 px. Measured marker-size 1.414 em, marker-pitch 9.53 and step-span 89.9."
     }
@@ -49,7 +46,7 @@
       "id": "how-it-works-step-ceiling",
       "rule": "Does it show at most five steps, with a longer sequence sent to the process flow?",
       "source": {
-        "id": "REF-BCG-GROWTH-GATEWAY-2025",
+        "id": "REF-GROWTH-GATEWAY-2025",
         "section": "Printed slides 38 and 41 carry three and four. Observed 3 or 4 steps in 5 of 5 references. USWDS allows up to ten for a process list, which is the process flow block here, not this one."
       },
       "basis": "measured, no published source"
@@ -76,7 +73,7 @@
       "id": "how-it-works-equal-steps",
       "rule": "Do the steps get columns of the same width, with their labels on one shared top edge?",
       "source": {
-        "id": "REF-BCG-GROWTH-GATEWAY-2025",
+        "id": "REF-GROWTH-GATEWAY-2025",
         "section": "Printed slide 38, three columns of 481.4 px on one top edge. Observed in 4 of 5 references. The Berkeley slide draws its three bands equal at 389.2 px but steps their top edges down 6.8 px from first to last."
       },
       "basis": "references"
@@ -158,7 +155,7 @@
       "id": "how-it-works-marker-pitch",
       "what": "Distance between adjacent marker badges, in badge widths",
       "how": "Take the centre-to-centre distance between two adjacent marker badges and divide it by a badge's width. Where the pitches differ, take the smallest.",
-      "min": 7.0,
+      "min": 7,
       "max": 10.4,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min-max in the cited exhibits. Five references: 7.09, 7.79, 9.53, 9.85 and 10.30. The low end is a four-step row, the high end a three-step row, so a step's column is roughly seven to ten times its marker across."
@@ -170,7 +167,7 @@
       "min": 80.2,
       "max": 90.8,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min-max in 4 of the 5 cited exhibits, which draw their step columns: 80.27, 84.97, 89.91 and 90.78. The BCG and Altagamma slide sets its columns with rules and text and has no drawn column box, so it is not in range."
+      "basis": "Measured, no published source. Observed min-max in 4 of the 5 cited exhibits, which draw their step columns: 80.27, 84.97, 89.91 and 90.78. The Altagamma slide sets its columns with rules and text and has no drawn column box, so it is not in range."
     }
   ]
 }

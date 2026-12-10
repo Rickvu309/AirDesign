@@ -1,7 +1,7 @@
 {
   "block": "concentric-circles",
   "definition": "sha256:5b2acba68e435bb5edb93ee2d315dba5a7662de1f53f046183eca43be297a1d8",
-  "checklist": "sha256:1723c0774b2d56a820eb4acbe80880cd1f7f0b42cd24777afbf7473eabb26b01",
+  "checklist": "sha256:8cc9537ab55ba31d92135b42b7105fdb0d084677b8e1e04531745936e3a6d17f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

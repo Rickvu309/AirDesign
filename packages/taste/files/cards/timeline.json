@@ -5,27 +5,23 @@
   "job": "Show events or milestones in date order along one line. Use it when when things happen is the point; use a roadmap when the point is workstreams and their durations.",
   "references": [
     {
-      "title": "PwC, e-mobility in India: Market paradigms and ways to play",
-      "url": "https://www.acma.in/uploads/docmanager/PwC_PoV_E%20Mobility%20in%20India%20_May_21.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Eleven numbered circle markers on one horizontal axis from March 2011 to April 2021, each with a date and a boxed label joined by an arrow, labels alternating above and below the axis. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Axis line x=66.8–935.6 pt with end chevrons to 949.2 pt; block union x=21.6–949.2 pt. Label box widths median 140.8 pt; distance between neighbouring markers whose labels sit on the same side, median 160.8 pt. Measured axis span 95.1%, 11 events per axis and label-to-pitch ratio 0.88."
     },
     {
-      "title": "Deloitte, Digital Transformation (New Jersey Innovation Day)",
-      "url": "https://static.carahsoft.com/concrete/files/1415/4152/8827/New_Jersey_Innovation_Day_Deloitte_Presentation.pdf",
+      "title": "A consulting firm's published deck",
       "page": 21,
       "what was measured": "Nine pin markers hanging from a row of season bars (Summer 2017 to Spring 2018), all event labels on one side below the pins. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Season-bar axis x=37.6–877.7 pt, equal to the block width; pins x=100.8–801.3 pt. Event label widths median 65.5 pt; marker pitch median 88.3 pt. Measured axis span 100%, 9 events per axis and label-to-pitch ratio 0.74. Event labels are 8 pt (16 px), below the 20 px read-deck floor."
     },
     {
-      "title": "BCG, lockdown strategies: localized lockdown measures (shown in Slideworks' timeline examples)",
-      "url": "https://slideworks-cms.imgix.net/image_356_41ae3f2579.png",
-      "page": "Printed slide 12, published as an image in Slideworks' timeline article",
+      "title": "A consulting firm's published deck",
+      "page": "Printed slide 12, published as an image in a slide template vendor's timeline article",
       "what was measured": "Three parallel country axes, each with dated markers below the line and event labels above, triangle markers coloured by a key. Measured the 2558 × 1437 px source raster. Axes x=485–2423 px; block from the country panels at x=118 to the last label at x=2448. India lane label runs median 193 px, marker pitch median 266 px. Measured axis span 83.2%, 6–7 events per axis and label-to-pitch ratio 0.73."
     },
     {
-      "title": "BCG, Exhibit 1: AM dealmaking activity has grown in recent years (shown in Slideworks' timeline examples)",
-      "url": "https://slideworks-cms.imgix.net/bcg_timeline1_35444d7bcf.png",
-      "page": "Exhibit 1, published as an image in Slideworks' timeline article",
+      "title": "A consulting firm's published deck",
+      "page": "Exhibit 1, published as an image in a slide template vendor's timeline article",
       "what was measured": "Two parallel axes (acquisitions; new R&D facilities) with tick markers and labels alternating above and below. Measured the 2441 × 1603 px exhibit raster, excluding sources and notes. Axes x=440–2334 and 443–2408 px; block x=49–2408 px. Acquisitions lane: 10 separable label runs, median width 166.5 px; same-side pitch from label centres, median 245 px. Measured axis span 83.3% (longer axis), 13 and 11 events per axis and label-to-pitch ratio 0.68. Rounded raster measurement."
     }
   ],
@@ -34,7 +30,7 @@
       "id": "timeline-one-axis",
       "rule": "Does every event of one sequence sit on a single straight axis, with no second line or break in that sequence?",
       "source": {
-        "id": "REF-PWC-EMOBILITY",
+        "id": "REF-EMOBILITY",
         "section": "PDF p. 10, eleven events on one axis. Observed in 4 of 4 references; SW-17 FAQ names 'one visual axis' as the shared pattern."
       },
       "basis": "measured, no published source"
@@ -43,7 +39,7 @@
       "id": "timeline-date-order",
       "rule": "Are events placed in date order along the axis, earliest at the start, running left to right (or top to bottom when vertical)?",
       "source": {
-        "id": "REF-DELOITTE-NJDELOITTE",
+        "id": "REF-NJ-INNOVATION-DAY",
         "section": "PDF p. 21, Summer 2017 to Spring 2018 left to right. Observed in 4 of 4 references; SW-17 'What is a timeline slide?' defines the form as chronological."
       },
       "basis": "measured, no published source"
@@ -52,7 +48,7 @@
       "id": "timeline-date-readable",
       "rule": "Can each event's date or period be read from a label at its marker or from a period header directly above it?",
       "source": {
-        "id": "REF-BCG-SW17-LOCKDOWN",
+        "id": "REF-SW17-LOCKDOWN",
         "section": "Printed slide 12, a date under every marker. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -61,7 +57,7 @@
       "id": "timeline-label-marker",
       "rule": "Is each event label tied to exactly one marker, by sitting next to it or by a connector line, so no label could belong to a neighbouring marker?",
       "source": {
-        "id": "REF-BCG-SW17-AM",
+        "id": "REF-SW17-AM",
         "section": "Exhibit 1, a tick line from every label to the axis. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -70,7 +66,7 @@
       "id": "timeline-parallel-axes",
       "rule": "If two or more sequences run over the same period, does each have its own labelled axis instead of being merged into one line?",
       "source": {
-        "id": "REF-BCG-SW17-LOCKDOWN",
+        "id": "REF-SW17-LOCKDOWN",
         "section": "Printed slide 12, one axis per country. Observed in both references with parallel sequences; SW-17 'Best practice timeline slides' warns against forcing parallel activities into one line."
       },
       "basis": "measured, no published source"
@@ -79,7 +75,7 @@
       "id": "timeline-events-not-workstreams",
       "rule": "Does the block show dated events or milestones as points, leaving workstreams with durations to a roadmap?",
       "source": {
-        "id": "REF-PWC-EMOBILITY",
+        "id": "REF-EMOBILITY",
         "section": "PDF p. 10, point events only. Observed in 4 of 4 references; SW-17 'Roadmap slides vs. timeline slides' draws the same line."
       },
       "basis": "measured, no published source"
@@ -109,7 +105,7 @@
     },
     {
       "case": "Uneven gaps between dates",
-      "expected": "Place markers in proportion to elapsed time by default. If even spacing is needed to fit the labels, say 'not to scale' on the exhibit, as the BCG reference does."
+      "expected": "Place markers in proportion to elapsed time by default. If even spacing is needed to fit the labels, say 'not to scale' on the exhibit, as one reference does."
     },
     {
       "case": "Events that last for a period",
@@ -130,7 +126,7 @@
       "what": "Length of the longest axis relative to the block width",
       "how": "Measure the axis line or band from its first to its last drawn point, including an end arrow. Divide by the union width of all the block's layers (axes, markers, labels, lane names). Multiply by 100.",
       "min": 83.2,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four references; the low end has lane names at the left of parallel axes, the high end uses the axis band as the block edge. Two are raster images."
     },

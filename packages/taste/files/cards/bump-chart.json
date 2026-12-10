@@ -57,7 +57,7 @@
       "rule": "Are only the items the title names in strong colour, with every other line in one light grey?",
       "source": {
         "id": "DW-BUMP",
-        "section": "How to create a bump chart (all lines neutral grey, a few selected lines in strong colour); also FT, Ranking (“Don't be afraid to highlight the points of interest”)"
+        "section": "How to create a bump chart (all lines neutral grey, a few selected lines in strong colour); also a newspaper's chart guide, Ranking (“Don't be afraid to highlight the points of interest”)"
       },
       "basis": "standard"
     },
@@ -65,7 +65,7 @@
       "id": "bump-many-items",
       "rule": "With many items, are the lines grouped by colour or the chart cut to the ranks the message needs, rather than every line in a colour of its own?",
       "source": {
-        "id": "FT",
+        "id": "CHART-CHOOSER",
         "section": "Ranking > Bump (poster: “For large datasets, consider grouping lines using colour.”)"
       },
       "basis": "standard"

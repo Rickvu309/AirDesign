@@ -2,7 +2,7 @@
   "block": "pie",
   "variant": "pie",
   "definition": "sha256:c52cf0e9d3981f73c9060f980d18148d0ba346de22726c63fa075b37847a8d5f",
-  "checklist": "sha256:2266e4dabc0641e0784a750206423138e943280b70f750c578c90e3916648ea2",
+  "checklist": "sha256:d3fb9f313e32f52c50c4116ddf0f21a1b0eda6f45b6cce08c3702f2e2f247ba1",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

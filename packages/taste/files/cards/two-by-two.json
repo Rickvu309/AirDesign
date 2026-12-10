@@ -5,21 +5,18 @@
   "job": "Four quadrants on two axes, with items placed in them. Use it to sort items on two criteria, such as impact and effort, so the quadrant that calls for action stands out.",
   "references": [
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (council deck)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 28,
       "what was measured": "Printed slide 26, initiatives by impact and effort: named, numbered cells holding item lists, with a wedge axis per criterion (impact up, lowest effort right). A three-column variant whose middle column spans both rows. Source page [780.1, 540.0] pt, fitted at 2.461 px/pt. Cells 208.5 × 144.0 pt with 3.2 pt gutters, field x=89.2–720.9. Measured cell-aspect=1.45, field-width-share=81.0%."
     },
     {
-      "title": "PwC, e-mobility in India: Market paradigms and ways to play",
-      "url": "https://www.acma.in/uploads/docmanager/PwC_PoV_E%20Mobility%20in%20India%20_May_21.pdf",
+      "title": "A consulting firm's published deck",
       "page": 27,
       "what was measured": "EVs: ways to play, platform (adapted or new) against EV design (adapted or new). Three named quadrant cards and one quadrant marked -NA-, both ends of each axis named, a table of advantages beside it. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Axis lines bound the field at x=90.8–500.4 and y=199.6–486.4 pt. Measured cell-aspect=1.43, field-width-share=42.7%."
     },
     {
-      "title": "McKinsey, risk processes ranked by automation feasibility (exhibit shown in Slideworks, Mastering Risk Mitigation Slides)",
-      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_risk_prioritization_example_ba48cfeb9f.png",
-      "page": "Unnumbered exhibit in Slideworks’ risk mitigation article",
+      "title": "A consulting firm's published deck",
+      "page": "Unnumbered exhibit in a slide template vendor's risk mitigation article",
       "what was measured": "Efficiency impact against effectiveness impact, Low and High at both ends of each axis, eleven numbered points with a ranked list beside them, bottom-left quadrant left empty. Measured the 2078 × 1570 px raster. Field 779 × 779 px from x=273, exhibit width 2078 px. Measured cell-aspect=1.00, field-width-share=37.5%."
     }
   ],
@@ -66,7 +63,7 @@
       "id": "two-by-two-axis-direction",
       "rule": "Is each axis named with its criterion, and does it show which end is high or better, by end labels or an arrow?",
       "source": {
-        "id": "REF-BCG-DALLAS",
+        "id": "REF-DALLAS",
         "section": "Council deck slide 26, PDF p. 28, wedge axes labelled High / Immediate Impact and Lowest Effort. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -75,7 +72,7 @@
       "id": "two-by-two-equal-cells",
       "rule": "Are the quadrants drawn at one width and one height, so position alone carries the meaning?",
       "source": {
-        "id": "REF-PWC-EMOBILITY",
+        "id": "REF-EMOBILITY",
         "section": "PDF p. 27, four equal quadrants bounded by the axes. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -85,7 +82,7 @@
       "rule": "If a quadrant holds no item, is it still drawn, left empty or marked not applicable?",
       "when": "an empty quadrant",
       "source": {
-        "id": "REF-PWC-EMOBILITY",
+        "id": "REF-EMOBILITY",
         "section": "PDF p. 27, top-left quadrant marked -NA-. Observed in both references that have an empty quadrant."
       },
       "basis": "measured, no published source"
@@ -126,7 +123,7 @@
       "id": "two-by-two-cell-aspect",
       "what": "Width-to-height ratio of one quadrant",
       "how": "Take one quadrant cell box, or half the field bounded by the axes in each direction when cells are not drawn. Divide its width by its height.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.45,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min–max from 3 references: 2 measured PDF pages and 1 published raster exhibit. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
@@ -136,7 +133,7 @@
       "what": "Width of the quadrant field relative to the exhibit",
       "how": "Union the quadrant cells, or take the rectangle bounded by the two axes when cells are not drawn, excluding axis titles. Divide its width by the content canvas width and multiply by 100. The low end has a key list or table beside the matrix.",
       "min": 37.5,
-      "max": 81.0,
+      "max": 81,
       "unit": "%",
       "basis": "Measured, no published source. Observed min–max from 3 references: 2 measured PDF pages and 1 published raster exhibit. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
     }

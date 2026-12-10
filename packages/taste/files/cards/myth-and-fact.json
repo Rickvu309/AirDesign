@@ -5,20 +5,17 @@
   "job": "Correct common beliefs: each row sets a belief, flagged as a myth, beside the fact that replaces it and the reason the belief is wrong, so the correction is read last and cannot be missed.",
   "references": [
     {
-      "title": "McKinsey Global Institute, A blueprint for addressing the global affordable housing challenge (Camacol congress talk, 2015)",
-      "url": "https://www.fiic.la/Documentos/Congreso%20CAMACOL%202015/MGI%20AH%20Camacol_Jan%20Mischke.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "\"10 myths on affordable housing\": ten rows under the column headings Myth and Reality, each a picture icon, a number and the myth on the left and the reality in italics on the right, rows split by dotted rules. Source page [705.6, 529.2] pt fitted at 2.0408 px/pt to 1440 x 1080 px. Headings Myth [63.6, 124.4, 120.0, 151.7] and Reality [752.0, 124.4, 832.5, 151.7] at 24.5 px; myth text from x 227.2 and reality text from x 752.0, both 24.5 px; row rules at y 246.5, 327.6, 408.4, 489.4, 565.6, 670.7, 748.8, 825.4, 902.3, running to x 1359.8; icons 33-84 px wide. Myth column 688.4 px, reality column 607.8 px. Measured fact-prominence 1.00, side-balance 88.3."
     },
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 73,
       "what was measured": "\"4 brand misconceptions\": four numbered columns, each a How brands act box above a green-tinted How reality is box, joined by a down-pointing arrow; the two rows are named by vertical tabs at the left. Source page [960.0, 540.0] pt fitted at 2.0 px/pt to 1920 x 1080 px. Myth boxes [101.3, 426.8, 525.0, 655.3] and three more, 423.7 x 228.5; reality boxes [101.3, 725.4, 525.0, 913.8] and three more, 423.7 x 188.4; arrows 146.0 x 29.3; row tabs [23.2, 434.5, 74.4, 655.9] and [23.2, 725.4, 74.4, 913.8]. Myth text 30 px; reality text 28 px with its key figure at 36 px. Measured fact-prominence 0.93, side-balance 82.4."
     },
     {
-      "title": "McKinsey & Company and LeanIn.Org, Women in the Workplace 2023",
-      "url": "https://wiw-report.s3.amazonaws.com/Women_in_the_Workplace_2023.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "One myth and its reality per page, stacked: a peach panel with a MYTH label and the myth left-aligned, then the reality right-aligned under a REALITY label on the page's blue ground. The same template repeats on pages 13, 16 and 22. Source page [612.0, 792.0] pt fitted at 1.3636 px/pt to 834.8 x 1080 px. Myth panel [0.0, 0.0, 834.8, 503.1]; reality area from y 503.1 to the footer at 1027.4 (524.3 px); labels MYTH [49.1, 311.6, 106.6, 332.1] and REALITY [695.0, 565.3, 775.5, 585.7] at 20.5 px; myth and reality text both 43.6 px. Measured fact-prominence 1.00, side-balance 104.2."
     }
@@ -65,7 +62,7 @@
       "rule": "Does each fact carry the reason or the evidence that shows why the myth is wrong, such as a cause, a figure or a source, not only the corrected statement?",
       "source": {
         "id": "DEBUNK-2020",
-        "section": "FALLACY: Explain why misinformation is wrong: \"Rather than only stating that the misinformation is false, it is beneficial to provide details as to why.\" Only 1 of 3 references (BCG and Altagamma, a figure in every reality box) does this on the slide."
+        "section": "FALLACY: Explain why misinformation is wrong: \"Rather than only stating that the misinformation is false, it is beneficial to provide details as to why.\" Only 1 of 3 references (Altagamma, a figure in every reality box) does this on the slide."
       },
       "basis": "standard"
     },
@@ -91,7 +88,7 @@
       "id": "myth-fact-beliefs-only",
       "rule": "Is every left-hand entry a belief people hold about what is true, rather than advice on what to do, a point for or against a choice, or a question?",
       "source": {
-        "id": "REF-MCK-AFFORDABLE-HOUSING-2015",
+        "id": "REF-AFFORDABLE-HOUSING-2015",
         "section": "Page 37, ten beliefs about affordable housing. Observed in 3 of 3 references (housing beliefs, brand practices, beliefs about women at work). Separates this block from do and don't (advice), pros and cons (one choice weighed) and questions and answers."
       },
       "basis": "measured, no published source"
@@ -120,7 +117,7 @@
     },
     {
       "case": "One myth answered by data",
-      "expected": "When a single myth is answered by a chart, use a bar or line block whose title states the fact, as McKinsey's Brazil Digital Report does with \"The young entrepreneur is a myth\" over a bar chart of founder ages."
+      "expected": "When a single myth is answered by a chart, use a bar or line block whose title states the fact, as a Brazil digital report does with \"The young entrepreneur is a myth\" over a bar chart of founder ages."
     },
     {
       "case": "Outside the range",
@@ -133,9 +130,9 @@
       "what": "Type size of the fact against the myth it corrects",
       "how": "Divide the font size of the fact's body text by the font size of the myth's body text in the same pair. Ignore a figure set larger inside the fact.",
       "min": 0.93,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min-max in 3 references: 1.00 (MGI), 0.93 (BCG and Altagamma, which sets the fact's key figure at 1.2 times the myth size), 1.00 (Women in the Workplace). The Debunking Handbook asks that the correction be as prominent as the myth."
+      "basis": "Measured, no published source. Observed min-max in 3 references: 1.00 (firm deck), 0.93 (Altagamma, which sets the fact's key figure at 1.2 times the myth size), 1.00 (Women in the Workplace). The Debunking Handbook asks that the correction be as prominent as the myth."
     },
     {
       "id": "myth-fact-side-balance",
@@ -144,7 +141,7 @@
       "min": 82.4,
       "max": 104.2,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min-max in 3 references: 88.3 (MGI rows, whose myth column also holds the icon and number), 82.4 (BCG and Altagamma stacked boxes), 104.2 (Women in the Workplace stacked panels)."
+      "basis": "Measured, no published source. Observed min-max in 3 references: 88.3 (firm deck rows, whose myth column also holds the icon and number), 82.4 (Altagamma stacked boxes), 104.2 (Women in the Workplace stacked panels)."
     }
   ]
 }

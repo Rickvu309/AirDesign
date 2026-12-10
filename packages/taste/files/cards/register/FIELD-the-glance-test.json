@@ -1,7 +1,6 @@
 {
   "id": "FIELD-the-glance-test",
-  "title": "The Glance Test",
-  "url": "https://www.duarte.com/resources/guides-tools/the-glance-test/",
   "tier": 1,
-  "read": "summary"
+  "read": "summary",
+  "title": "The Glance Test"
 }

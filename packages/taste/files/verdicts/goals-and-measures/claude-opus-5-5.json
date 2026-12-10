@@ -1,7 +1,7 @@
 {
   "block": "goals-and-measures",
   "definition": "sha256:c150f4cfcc4ce1176fd43ad98c49bc8645ac87757f5f17840397a3539c5c7570",
-  "checklist": "sha256:f5ded39057ca131e696b4834cff34ffa2a150781541b0cbaedcf919ae09fffbf",
+  "checklist": "sha256:d4347d59af8a01897858ad10b5351efd747fa047df456b89f5c9d6a18a6b3992",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

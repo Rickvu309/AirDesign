@@ -6,20 +6,17 @@
   "job": "One or more lines over time. Use it when showing a trend.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Full-size pickups assembled in the US, 2010–2019. One focus line in accent and four grey context lines, named at their right ends. Focus stroke 6.0 px, context strokes 4.6 px. Series union x=219.5–1007.6, y=431.6–843.7 px. Aspect 1.91."
     },
     {
-      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "title": "A consulting firm's published deck",
       "page": 2,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Left panel, organisations using AI 2017–2025, two lines in two blues with values at the points. Strokes 4.0 px; the longer line measured. Series union x=135.2–898.3, y=428.0–840.5 px. Aspect 1.85."
     },
     {
-      "title": "McKinsey, AI for Luxury Real Estate, Luxury Market Summit 2026",
-      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Clicks and impressions over twelve months, two lines with a key above the plot. Strokes 4.0 px. Series union x=120.1–1150.0, y=475.4–697.2 px. Aspect 4.64."
     }
@@ -123,10 +120,10 @@
       "id": "line-stroke",
       "what": "Stroke width of the focus line, or of every line when none is in focus",
       "how": "Read the stroke width of the series layer at 1920 × 1080.",
-      "min": 4.0,
-      "max": 6.0,
+      "min": 4,
+      "max": 6,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three exhibits from three decks (BCG, two McKinsey talks). The one context set measured is 4.6 px beside a 6.0 px focus line."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three exhibits from three decks (one client report, two conference talks). The one context set measured is 4.6 px beside a 6.0 px focus line."
     },
     {
       "id": "line-aspect",

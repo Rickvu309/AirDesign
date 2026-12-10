@@ -4,14 +4,12 @@
   "job": "One entry in a list: a bullet, number or tick with its text.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 2,
       "what was measured": "First two entries in the numbered approach list. Source page [960.0, 540.0] pt, fitted at 2 px/pt. first-line bboxes [100.213, 338.969, 304.212, 354.593] and [100.213, 373.769, 264.975, 389.393], first text font 12.0 pt. Measured type-size=24.000, entry-pitch=2.900."
     },
     {
-      "title": "Bain, Syracuse University Diagnostic Report",
-      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 11,
       "what was measured": "First two entries in the main bullets. Source page [720.0, 540.0] pt, fitted at 2 px/pt. first-line bboxes [47.175, 114.836, 314.14, 139.153] and [36.24, 156.86, 110.96, 181.148], first text font 20.064 pt. Measured type-size=40.128, entry-pitch=2.095."
     },
@@ -126,7 +124,7 @@
       "id": "type-size",
       "what": "List body font size",
       "how": "Read the first line’s content font size, excluding the bullet or number, on the fitted 1920 × 1080 slide.",
-      "min": 24.0,
+      "min": 24,
       "max": 40.128,
       "unit": "px",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."

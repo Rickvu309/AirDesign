@@ -5,20 +5,17 @@
   "job": "Ask a group to decide: a short list of decisions, each stated so it can be answered, with the options and the recommendation, who decides and by when.",
   "references": [
     {
-      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026, \"Nations need to make key decision points when designing a national sovereign AI strategy\"",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "title": "A consulting firm's published deck",
       "page": 21,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Nine numbered decisions, each a short label and a question (\"Why sovereign: what objectives do you want to optimize for?\"), grouped into objectives, stack and enablers; the options for each in a row of boxes and the trade-offs at the right. Number badges 30.4 px. Decision column x=89.1–458.1 px of a block x=89.1–1813.8 px. Question text 18.0 px. Measured decisions=9, decision-column-share=21.4%."
     },
     {
-      "title": "Deloitte, Town of Tillsonburg IT Strategic Review: Council Update, \"IT operating model options\"",
-      "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 15,
       "what was measured": "Printed slide 14, fitted at 1.765 px/pt; the table text is not machine-readable, so widths were read from a 640 px render and rounded. One decision asked of management above a table of four options (Option, Risk, Benefits, Cost, Decision), with the decision column giving the verdict per option (\"Pursue in 3-5 year term\", \"Not a viable option\"). Option column about 17% of the table width. Measured decisions=1, decision-column-share about 17%."
     },
     {
-      "title": "Bain, University of North Carolina at Chapel Hill Cost Diagnostic, \"Where are the next steps for Carolina?\"",
-      "url": "https://bot.unc.edu/wp-content/uploads/sites/160/archives/PP%20709%20Bain%20Report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 15,
       "what was measured": "Fitted at 1.843 px/pt. The first step names who decides: \"Chancellor to lead selection of options\", with the alignment it needs as a sub-point. Text 44.2 px. Measured decisions=1 (with an owner)."
     }
@@ -95,7 +92,7 @@
     },
     {
       "case": "One decision",
-      "expected": "Keep the block; one decision with its options and recommendation may fill it, as Deloitte's operating model table does."
+      "expected": "Keep the block; one decision with its options and recommendation may fill it, as one reference's operating model table does."
     },
     {
       "case": "Twelve decisions",
@@ -122,7 +119,7 @@
       "min": 1,
       "max": 7,
       "unit": "count",
-      "basis": "Measured, no published source. Observed in 3 references (9, 1, 1). The rule caps the block at seven on a tier 1 standard (MSL lists of two to seven, D11); the nine-decision McKinsey overview is the dense end that cap leaves out, and the block refuses it, naming where the rest go."
+      "basis": "Measured, no published source. Observed in 3 references (9, 1, 1). The rule caps the block at seven on a tier 1 standard (MSL lists of two to seven, D11); the nine-decision overview is the dense end that cap leaves out, and the block refuses it, naming where the rest go."
     },
     {
       "id": "decisions-column-share",

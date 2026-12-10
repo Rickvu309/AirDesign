@@ -23,14 +23,12 @@
       "what was measured": "Title \"Summary\" over four dash-bulleted bold leads, each with one regular sub-point indented 46 px. 960x540 pt, k=2.0. Lead 40.1 px bold, support 36.0 px regular. Lead words 7, 6, 9, 3. Measured takeaways-count=4, takeaways-words=3..9, takeaways-lead-ratio=1.11."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA support functions: key findings and recommendations (2012)",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 51,
       "what was measured": "Title \"Executive summary - Implementation and path forward\". Five bold lead paragraphs (one or two lines each) at the left margin, two with two regular bullets under them. 756x540 pt, k=2.0. Lead and support both 28.1 px: the lead differs by weight only. Lead words 26, 20, 21, 13, 24. Measured takeaways-count=5, takeaways-words=13..26, takeaways-lead-ratio=1.0."
     },
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Title \"Summary of OE Steering Committee findings\". Three top-level bullets, each a sentence whose opening clause is bold, then two or three smaller dash sub-points. 792x612 pt, k=1.765. Top level 28.4 px, sub-points 24.6 px. Bold lead clause words 8, 7, 7 (the whole top-level sentence is 22, 28, 13). Measured takeaways-count=3, takeaways-words=7..8, takeaways-lead-ratio=1.15."
     }
@@ -107,7 +105,7 @@
     },
     {
       "case": "Three points and nine points",
-      "expected": "Three to five points stack in one column. Six to nine are allowed and keep one column with leads only; past nine the block is refused: split across two slides as the references do (BCG NYCHA pp. 23-26)."
+      "expected": "Three to five points stack in one column. Six to nine are allowed and keep one column with leads only; past nine the block is refused: split across two slides as the references do (NYCHA pp. 23-26)."
     },
     {
       "case": "A long lead",
@@ -145,7 +143,7 @@
       "id": "takeaways-lead-ratio",
       "what": "Lead size relative to its support line",
       "how": "Divide the lead text size by the support text size.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.33,
       "unit": "ratio",
       "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Measured on the 4 references with support lines; at 1.0 the lead is set apart by bold alone."

@@ -4,14 +4,12 @@
   "job": "The line marks are measured against, with its title.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Adjacent y-axis ticks 0 and 500. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bboxes [91.501, 415.587, 97.741, 431.211] and [78.997, 317.091, 97.717, 332.715], tick font 12.0 pt. Measured tick-size=24.000, tick-pitch=8.208."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 20,
       "what was measured": "Adjacent x-axis ticks 10 and 20. Source page [780.0, 540.0] pt, fitted at 2 px/pt. text bboxes [132.764, 372.205, 143.44, 383.066] and [174.758, 372.205, 185.434, 383.066], tick font 9.742 pt. Measured tick-size=19.485, tick-pitch=4.310."
     },
@@ -119,7 +117,7 @@
       "what": "Numeric tick font size",
       "how": "Read the tick text layer’s font size after fitting to the 1920 × 1080 canvas.",
       "min": 19.484,
-      "max": 24.0,
+      "max": 24,
       "unit": "px",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
     },

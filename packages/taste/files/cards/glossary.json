@@ -5,28 +5,24 @@
   "job": "Help a reader look up the deck’s specialist terms and the meanings used in it.",
   "references": [
     {
-      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 205,
       "what was measured": "Glossary of abbreviations. Measure three repeated term-and-expansion tables. Dense abbreviation analogue. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=289–1631, y=205–1026 px. Median selectable text size inside the envelope is 17.8 px after fitting."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 147,
       "what was measured": "Glossary of terms. Measure named definitions and the spaces between them, excluding the running page furniture. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=643–1285, y=119–1015 px. Median selectable text size inside the envelope is 15.1 px after fitting."
     },
     {
-      "title": "Macquarie Group, Americas Investor Tour presentation",
-      "url": "https://www.macquarie.com/assets/macq/investor/results-and-presentations/2023/mgl-2023-americas-investor-tour-day1-philadelphia-presentation.pdf",
+      "title": "A bank's published deck",
       "page": 62,
       "what was measured": "Glossary, opening terms page. Measure the two repeated columns of abbreviations and expansions. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=58–1862, y=162–994 px. Median selectable text size inside the envelope is 18.0 px after fitting."
     },
     {
-      "title": "KPMG, Our Impact Plan 2023",
-      "url": "https://assets.kpmg.com/content/dam/kpmg/xx/pdf/2023/04/our-impact-plan.pdf",
+      "title": "A consulting firm's published deck",
       "page": 91,
-      "what was measured": "KPMG Our Impact Plan glossary, measure the two-column term / description table. Examples range from abbreviation lookups to full definitions. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=423–1705, y=162–961 px. Median selectable text size inside the envelope is 17.2 px after fitting."
+      "what was measured": "Our Impact Plan glossary, measure the two-column term / description table. Examples range from abbreviation lookups to full definitions. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=423–1705, y=162–961 px. Median selectable text size inside the envelope is 17.2 px after fitting."
     }
   ],
   "rules": [
@@ -88,7 +84,7 @@
     },
     {
       "case": "Largest supported set",
-      "expected": "8 entries in one column when definitions fit one line, 6 when they run to two lines (6 × 76 px plus gaps, label and padding is about 590 px of the 680 px body). An abbreviation-only list may use two term-and-expansion column pairs, as Macquarie p. 62 and Bain p. 205 do, up to 16 short entries. Split longer lists at alphabetical boundaries onto further slides."
+      "expected": "8 entries in one column when definitions fit one line, 6 when they run to two lines (6 × 76 px plus gaps, label and padding is about 590 px of the 680 px body). An abbreviation-only list may use two term-and-expansion column pairs, as two of the references do (p. 62 and p. 205), up to 16 short entries. Split longer lists at alphabetical boundaries onto further slides."
     },
     {
       "case": "Long names or labels",
@@ -120,7 +116,7 @@
       "min": 17,
       "max": 41,
       "unit": "%",
-      "basis": "Measured, no published source. PDF text boxes: KPMG Impact Plan p. 91 17.2%; Macquarie p. 62 21.7% and 30.4%; Bain UC Berkeley p. 205 40.3% and 40.7%. BCG Dallas p. 147 is run-in and not counted. Abbreviation lists sit at the top of the range, full definitions at the bottom."
+      "basis": "Measured, no published source. PDF text boxes: Impact Plan p. 91 17.2%; investor tour p. 62 21.7% and 30.4%; UC Berkeley p. 205 40.3% and 40.7%. Dallas p. 147 is run-in and not counted. Abbreviation lists sit at the top of the range, full definitions at the bottom."
     }
   ]
 }

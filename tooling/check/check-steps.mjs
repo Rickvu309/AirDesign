@@ -342,6 +342,13 @@ const rows = [
     gate: { order: 22 },
   },
   { name: "changelog", kind: "rule", command: "node", args: ["tooling/release/changelog.mjs"], gate: { order: 23 } },
+  {
+    name: "firm-names",
+    kind: "rule",
+    command: "node",
+    args: ["tooling/source-checks/firm-names.mjs"],
+    gate: { order: 24 },
+  },
   { name: "deck-shapes-kept", kind: "rule", command: "node", args: ["tooling/source-checks/deck-shapes-kept.mjs"] },
   { name: "reload-stamp", kind: "rule", command: "node", args: ["tooling/source-checks/reload-stamp.mjs"] },
   { name: "storm-faults-kept", kind: "rule", command: "node", args: ["tooling/storm/storm-faults-kept.mjs"] },

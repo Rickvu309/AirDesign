@@ -23,10 +23,9 @@
       "what was measured": "'Our Investor Relations contacts and financial calendar': the contact block is the right-hand navy panel (x 1071-1920 px) with three people in one column; the left half is a calendar. Page 960 x 540 pt, k = 2.0. Names Archivo Bold 28.1 px white; role, phone and email Archivo Regular 28.1 px white, so weight alone separates name from detail. Circular headshots 170 px diameter, text 65 px right of the photo, rows 250 px apart. The URL keeps a 2024 file name but serves the November 2026 edition. Measured contact-count=3, contact-name-size=28.1, contact-detail-ratio=1.0, contact-photo=yes, photo diameter / name size=6.05."
     },
     {
-      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2022",
-      "url": "https://www.lazard.com/media/lkqbg0gg/global-automotive-supplier-study-2022.pdf",
+      "title": "A consulting firm's published deck",
       "page": 54,
-      "what was measured": "'Your contacts': twelve people in two firm panels (Roland Berger, Lazard), each split into 'Authors of this study' and 'Global contacts' rows by a rule; cards in a 4-column grid, small country flags beside global contacts. Page 960 x 540 pt, k = 2.0. Names Source Sans Pro Bold 28.0 px blue #0984c0, broken first name / last name over two lines; role Source Sans Pro 24.0 px; phone and email 16.0 px. Greyscale headshots 96 x 131 px (portrait, square corners) left of the text. Measured contact-count=12, contact-name-size=28.0, contact-detail-ratio=0.57 (email and phone; role 0.86), contact-photo=yes, photo height / name size=4.68 (width / name size 3.43)."
+      "what was measured": "'Your contacts': twelve people in two firm panels, each split into 'Authors of this study' and 'Global contacts' rows by a rule; cards in a 4-column grid, small country flags beside global contacts. Page 960 x 540 pt, k = 2.0. Names Source Sans Pro Bold 28.0 px blue #0984c0, broken first name / last name over two lines; role Source Sans Pro 24.0 px; phone and email 16.0 px. Greyscale headshots 96 x 131 px (portrait, square corners) left of the text. Measured contact-count=12, contact-name-size=28.0, contact-detail-ratio=0.57 (email and phone; role 0.86), contact-photo=yes, photo height / name size=4.68 (width / name size 3.43)."
     }
   ],
   "rules": [
@@ -122,8 +121,8 @@
       "id": "contact-name-size",
       "what": "Name font size",
       "how": "Read each name text layer's font size on a 1920 × 1080 slide.",
-      "min": 28.0,
-      "max": 32.0,
+      "min": 28,
+      "max": 32,
       "unit": "px",
       "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
     },
@@ -132,9 +131,9 @@
       "what": "Detail size relative to the name",
       "how": "Divide the email or phone text size by the name text size.",
       "min": 0.57,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
-      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. The 0.57 low end has twelve people (Roland Berger and Lazard); at 1.0 the name is set apart by bold alone."
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. The 0.57 low end has twelve people (a supplier study by two firms); at 1.0 the name is set apart by bold alone."
     },
     {
       "id": "contact-photo-ratio",

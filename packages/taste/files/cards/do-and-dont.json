@@ -132,8 +132,8 @@
       "id": "do-and-dont-side-balance",
       "what": "Narrower side's width relative to the wider side's",
       "how": "Take each side's column box, split by the divider in the two-column form and bounded by the union of its item boxes in the stacked form. Divide the narrower width by the wider. Multiply by 100.",
-      "min": 99.0,
-      "max": 100.0,
+      "min": 99,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min-max from 3 measured PDF pages in 3 published documents. Each reference gives the page and sampled geometry. The two references whose sides hold different numbers of panels, or whose panels are overlaid rather than boxed, are left out."
     },
@@ -141,8 +141,8 @@
       "id": "do-and-dont-side-item-balance",
       "what": "Item count on the shorter side relative to the longer side",
       "how": "Count the items on each side. Divide the smaller count by the larger. Multiply by 100.",
-      "min": 50.0,
-      "max": 100.0,
+      "min": 50,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min-max from 5 measured PDF pages in 5 published documents. Each reference gives the page and sampled counts. Four references pair every item one to one; the 50.0 low end is two correct panels against four faults of the same subject."
     }

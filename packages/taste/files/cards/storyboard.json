@@ -5,13 +5,11 @@
   "job": "Show one scenario in a sequence of frames so the reader can see how the user's situation changes.",
   "references": [
     {
-      "title": "Nielsen Norman Group, Storyboards Help Visualize UX Ideas, figure 1",
-      "url": "https://media.nngroup.com/media/editor/2018/06/20/basic-storyboard.png",
+      "title": "A UX research firm's article",
       "what was measured": "NN/g office-supplies story, three illustrated frames plus captions, scenario and actor. Measure the frame-and-caption group with its scenario heading. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=213–1707, y=76–983 px."
     },
     {
-      "title": "Nielsen Norman Group, Storyboards Help Visualize UX Ideas, figure 3",
-      "url": "https://media.nngroup.com/media/editor/2018/06/20/post-it-storyboard.png",
+      "title": "A UX research firm's article",
       "what was measured": "NN/g sticky-note restaurant pickup sequence, seven scene notes plus one revision note. Measure the scene group, including captions on the notes. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=205–1731, y=86–983 px."
     },
     {
@@ -117,8 +115,8 @@
       "id": "storyboard-panel-count",
       "what": "Framed images or scene notes in the selected examples",
       "how": "Count the drawn frames in the selected region. Count content-bearing storyboard notes, excluding headings and the overlapping revision note.",
-      "min": 3.0,
-      "max": 7.0,
+      "min": 3,
+      "max": 7,
       "unit": "count",
       "basis": "Measured, no published source. The third reference includes two fidelities of similar scenes, so its six panels are a layout analogue, not six chronological steps."
     },

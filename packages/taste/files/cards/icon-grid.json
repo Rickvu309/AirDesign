@@ -11,8 +11,7 @@
       "what was measured": "Ads product focus areas: five grey rounded tiles 320 × 417 px in one row, 60 px apart (pitch 380.5), each a coloured glyph icon (41-59 px tall) over a two- or three-line bold label at 36 px, centred. Page 1920 × 1080 pt, k=1. Labels are 2-5 words. Measured icon-grid-items=5, icon-grid-icon-size=59, icon-grid-label-size=36, icon-grid-icon-ratio=1.64, icon-grid-gutter-share=35.5 (content gap 135 / pitch 380.5). Block box [40, 332, 1880, 748]."
     },
     {
-      "title": "BCG for the UK Government Growth Gateway, Masterclass: Fundraising in Africa (2025)",
-      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "title": "A consulting firm's published deck",
       "page": 18,
       "what was measured": "Investor types: seven line icons in 133 px ringed circles over a row of chevron bands carrying a bold white label at 28.1 px, each with a description of 9-20 words at 24 px below. Page 960 × 540 pt, k=2. Pitch 246 px; text columns 17-38 px apart. Measured icon-grid-items=7, icon-grid-icon-size=133 (badge), icon-grid-label-size=28.1, icon-grid-icon-ratio=4.73, icon-grid-gutter-share=6.9 (content gap 17 / pitch 246). Block box [100, 234, 1826, 710]."
     },
@@ -74,7 +73,7 @@
       "rule": "Is each label five words or fewer, with any line under it two sentences at most?",
       "source": {
         "id": "REF-PINTEREST-INVESTOR-DAY-2023",
-        "section": "p. 86, labels of 2-5 words. Observed in 3 of 3 references (labels 1-5 words; BCG p. 18 adds one sentence of 9-20 words)."
+        "section": "p. 86, labels of 2-5 words. Observed in 3 of 3 references (labels 1-5 words; one reference adds on p. 18 one sentence of 9-20 words)."
       },
       "basis": "references"
     }
@@ -128,8 +127,8 @@
       "id": "icon-grid-label-size",
       "what": "Label size",
       "how": "Read the item label text layer's font size on a 1920 × 1080 slide.",
-      "min": 18.0,
-      "max": 36.0,
+      "min": 18,
+      "max": 36,
       "unit": "px",
       "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Infineon p. 37 sits below the 20 px read-deck floor; the floor still applies."
     },

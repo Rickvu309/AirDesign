@@ -5,14 +5,12 @@
   "job": "Give one message the whole slide. A single large sentence, with an optional short lead and support line, for a point that needs no chart.",
   "references": [
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations to Improve Public Safety and Animal Welfare",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 165,
       "what was measured": "Printed slide 12 of the initiative-detail deck: “Recommendation 2: Increase field intake …” on a full-width green band. Source page [756.1, 540.0] pt, fitted to height at 2 px/pt and letterboxed. Statement lines x 36.0–750.2, y 247.4–293.7 pt, 20.0 pt bold; band y 227.6–312.4. Measured statement-type-size=40.0 px, statement-words=19 (after the 2-word lead), statement-lines=2."
     },
     {
-      "title": "Accenture Strategy for thinktv, The Moneyball Moment for Marketing in Canada",
-      "url": "https://thinktv.ca/wp-content/uploads/2019/03/Accenture-Presentation-Feb-25.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Section statement “Canadian companies can justify an increase in their overall media spend” with the lead number 1 and a support line beneath. Source page [960.0, 540.0] pt, fitted at 2 px/pt. Statement lines x 103.0–846.0, y 91.6–255.8 pt at 44.0 pt; lead x 25.0–65.0 at 60.0 pt; support y 262.2–298.0 at 32.0 pt bold. Measured statement-type-size=88.0 px, statement-words=11, statement-lines=3, support-to-statement size 0.727."
     },
@@ -73,7 +71,7 @@
       "id": "statement-lead",
       "rule": "If a lead is shown, is it a short section number or name placed before the statement and set apart by colour, weight or size?",
       "source": {
-        "id": "REF-BCG-DALLAS",
+        "id": "REF-DALLAS",
         "section": "PDF p. 165, “Recommendation 2:” leads the sentence. Observed in 3 of 3 references (number, label and accent words)."
       },
       "basis": "measured, no published source"
@@ -82,7 +80,7 @@
       "id": "statement-support-below",
       "rule": "If a support line is shown, is it directly beneath the statement and smaller or lighter than it?",
       "source": {
-        "id": "REF-ACCENTURE-MONEYBALL",
+        "id": "REF-MONEYBALL",
         "section": "PDF p. 7, 32 pt support under a 44 pt statement. Observed in both references that show a support line."
       },
       "basis": "measured, no published source"
@@ -132,8 +130,8 @@
       "id": "statement-type-size",
       "what": "Statement font size",
       "how": "Read the statement text layer font size on a 1920 × 1080 canvas after fitting the slide.",
-      "min": 40.0,
-      "max": 88.0,
+      "min": 40,
+      "max": 88,
       "unit": "px",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
     },

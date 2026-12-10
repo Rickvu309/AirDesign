@@ -5,10 +5,9 @@
   "job": "Set two or three generations of one subject side by side, earliest at the left and the present at the right, each named and dated and describing the same aspects, with what changed marked between them. Use it to show how something evolved to where it is now; a planned future state goes to before and after.",
   "references": [
     {
-      "title": "McKinsey Global Institute for UNCTAD, Investment and industrial policy: a perspective on the future, 2018",
-      "url": "https://unctad.org/system/files/non-official-document/tdb65pt2_item5_presentation_LKrstic_en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 5,
-      "what was measured": "Globalization: Then vs. Now, from MGI's Digital Globalization report: two eras, 20TH CENTURY left and 21ST CENTURY right, eight aspects as rows, each row one shared band pairing the then-statement with its now-statement in the same order, icons at the outer edges, no arrows. Raster exhibit [137.4, 51.0, 559.9, 506.9] pt on a 705.6 x 529.2 pt page fitted at 2.041 px/pt to 1440 x 1080 px. Columns from icon to text edge, measured from white text and icon pixels: then [335.1, 665.0] px and now [751.7, 1083.0] px, 329.9 and 331.3 px wide with an 86.7 px gap. Measured generation-balance 99.6, gutter-share 11.6."
+      "what was measured": "Globalization: Then vs. Now, from a digital globalization report: two eras, 20TH CENTURY left and 21ST CENTURY right, eight aspects as rows, each row one shared band pairing the then-statement with its now-statement in the same order, icons at the outer edges, no arrows. Raster exhibit [137.4, 51.0, 559.9, 506.9] pt on a 705.6 x 529.2 pt page fitted at 2.041 px/pt to 1440 x 1080 px. Columns from icon to text edge, measured from white text and icon pixels: then [335.1, 665.0] px and now [751.7, 1083.0] px, 329.9 and 331.3 px wide with an 86.7 px gap. Measured generation-balance 99.6, gutter-share 11.6."
     },
     {
       "title": "Intuit, Investor Day 2023 presentation",
@@ -46,8 +45,8 @@
       "id": "thennow-ends-now",
       "rule": "Is the last generation the present state, with no planned or forecast state among the columns?",
       "source": {
-        "id": "REF-MCK-UNCTAD-2018",
-        "section": "Convention from the split between this block and before and after (trail D42: before and after owns now against a planned future). The present closes every reference: 21st century (MGI), the 2019-2023 era (Intuit), RC 3.0 to Q3/R12 (SSAB)."
+        "id": "REF-UNCTAD-2018",
+        "section": "Convention from the split between this block and before and after (trail D42: before and after owns now against a planned future). The present closes every reference: 21st century (globalization report), the 2019-2023 era (Intuit), RC 3.0 to Q3/R12 (SSAB)."
       },
       "basis": "convention"
     },
@@ -56,7 +55,7 @@
       "rule": "Does each generation carry its name and its date or period?",
       "source": {
         "id": "REF-INTUIT-INVESTOR-DAY-2023",
-        "section": "Measured in 3 of 3 references: 20th / 21st century (MGI), Era of DOS 1980s to Era of AI 2019-2023 (Intuit), RC 1.0 to RC 3.0 over their years (SSAB)."
+        "section": "Measured in 3 of 3 references: 20th / 21st century (globalization report), Era of DOS 1980s to Era of AI 2019-2023 (Intuit), RC 1.0 to RC 3.0 over their years (SSAB)."
       },
       "basis": "measured, no published source"
     },
@@ -65,7 +64,7 @@
       "rule": "Does every generation describe the same aspects in the same order, so each point has its counterpart in the other generations or an explicit none?",
       "source": {
         "id": "NNCT",
-        "section": "Best Practices for Comparison Tables / Be Consistent: \"When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.\" Observed in 3 of 3 references: eight paired rows (MGI), employees, customers and revenue per era (Intuit), net sales, EBITDA and headcount per year (SSAB)."
+        "section": "Best Practices for Comparison Tables / Be Consistent: \"When attribute information is missing, incomplete, or inconsistent across similar offerings, otherwise handy comparison tables quickly become useless.\" Observed in 3 of 3 references: eight paired rows (globalization report), employees, customers and revenue per era (Intuit), net sales, EBITDA and headcount per year (SSAB)."
       },
       "basis": "standard"
     },
@@ -83,7 +82,7 @@
       "rule": "Does the block show two or three generations?",
       "source": {
         "id": "REF-SSAB-CMD-2025",
-        "section": "Convention from the block's job (two or three generations). The MGI slide carries two and SSAB three; Intuit's five eras read as a timeline, the block for four or more."
+        "section": "Convention from the block's job (two or three generations). The globalization slide carries two and SSAB three; Intuit's five eras read as a timeline, the block for four or more."
       },
       "basis": "convention"
     }
@@ -95,7 +94,7 @@
     },
     {
       "case": "Two generations",
-      "expected": "Two equal cards with one arrow between them, as the MGI slide pairs the 20th and 21st centuries. Keep both names and dates."
+      "expected": "Two equal cards with one arrow between them, as the globalization slide pairs the 20th and 21st centuries. Keep both names and dates."
     },
     {
       "case": "Four or more generations",
@@ -103,7 +102,7 @@
     },
     {
       "case": "Many aspects or long aspect lines",
-      "expected": "Keep each aspect on the same row position in every card and wrap inside the card, letting all cards grow together. Above five aspects, set the aspects as shared rows across the generations, as the MGI slide does with eight, or keep only the aspects that changed."
+      "expected": "Keep each aspect on the same row position in every card and wrap inside the card, letting all cards grow together. Above five aspects, set the aspects as shared rows across the generations, as the globalization slide does with eight, or keep only the aspects that changed."
     },
     {
       "case": "An aspect missing in one generation",
@@ -124,9 +123,9 @@
       "what": "Narrowest generation card width relative to the widest",
       "how": "Take each generation's card or column box width, leaving out a present generation the exhibit deliberately widens. Divide the narrowest by the widest. Multiply by 100.",
       "min": 90.5,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
-      "basis": "Measured, no published source. Observed 99.57 (MGI) and 90.56 (Intuit's four past eras), min rounded down, in 2 references. SSAB sizes eras by their years (54.5) and is left out, being a timeline layout."
+      "basis": "Measured, no published source. Observed 99.57 (globalization report) and 90.56 (Intuit's four past eras), min rounded down, in 2 references. SSAB sizes eras by their years (54.5) and is left out, being a timeline layout."
     },
     {
       "id": "thennow-gutter-share",
@@ -135,7 +134,7 @@
       "min": 0.1,
       "max": 11.6,
       "unit": "%",
-      "basis": "Measured, no published source. Observed 0.16 (SSAB, abutting boxes), 0.40 (Intuit, rule-separated columns) and 11.59 (MGI, open gap between mirrored text columns) in 3 references, min rounded down and max rounded up. A gap holding an arrow sits toward the open end."
+      "basis": "Measured, no published source. Observed 0.16 (SSAB, abutting boxes), 0.40 (Intuit, rule-separated columns) and 11.59 (globalization report, open gap between mirrored text columns) in 3 references, min rounded down and max rounded up. A gap holding an arrow sits toward the open end."
     }
   ]
 }

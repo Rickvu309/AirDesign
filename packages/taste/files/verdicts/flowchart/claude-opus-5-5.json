@@ -1,7 +1,7 @@
 {
   "block": "flowchart",
   "definition": "sha256:f71dbbaf0259d96f5075044024a46d214642136f63af8ae88f9d25193aba3a34",
-  "checklist": "sha256:0dc75dbaca36f213256dd3b7d9fc86f2ab94fd7ebc3cdc16830d5eb7b1fb82fa",
+  "checklist": "sha256:4da332eb522f0033c0173ddf1aba3608000d1c71f9529b38180d6c1e537015b7",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

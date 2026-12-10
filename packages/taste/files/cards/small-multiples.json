@@ -12,26 +12,22 @@
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Age distribution by region”: 8 stacked-area panels in 2 rows of 4, one per world region, each titled with its region at 31.9 px. Every panel runs 0% to 100% and 2020 to 2050, the same scale; the value ticks (28.1 px) repeat on every panel. Plot area 256.8 × 203.8 px; neighbouring plot areas start 403.7 px apart (median), so the plot fills 0.636 of the panel pitch."
     },
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report (long version)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 70,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 1.815 px/pt (page [842, 595] pt, rotated). “People in Capital region and South visit private specialists to a larger extent than others”: 8 horizontal-bar panels in one row (7 regions, then the country average), sharing one list of 15 specialties named once at the left. Every panel runs 0 to 400 visits per 1,000 on the same scale (about 0.255 px per visit in every panel); bars above the country average in red, below in green, with a key. Scale extent 102.3 px; panels start 154.3 px apart (median), plot share 0.663."
     },
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 124,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [780, 540] pt). Reduction in full-time staff by staff group: 4 column panels in one row (Civile, Militære, Tjenestemænd, Øvrige), titled at 28.1 px, each with two series for 2018 to 2022 on one shared scale (0.81 px per unit in every panel) and one zero line. Column envelope 274.8 px; panels start 364.5 px apart (median), plot share 0.754."
     },
     {
-      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2018",
-      "url": "https://www.rolandberger.com/publications/publication_pdf/roland_berger_global_automotive_supplier_study_2018.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [780, 540] pt). Light vehicle production by region: 6 column panels in 2 rows of 3, each titled with its region and CAGR at 30 px. Five regional panels share one scale (4.18 to 4.24 px per million units); the World panel, framed as the highlight, is drawn on its own scale (1.22 px per million units), which the one-scale rule here rejects. Column envelope 370.5 px; panels start 465.7 px apart, plot share 0.796."
     },
     {
-      "title": "McKinsey & Company, Challenges in Mining: Scarcity or Opportunity? (World Materials Forum, 2015)",
-      "url": "https://worldmaterialsforum.com/files/downloads/5-Rare_20Raw_20Material_20Issues.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2.041 px/pt (page [705.6, 529.2] pt). Historical and future price estimates for five rare earths: 5 line panels stacked in one column, each named at 24.5 px on the left, sharing one 2002 to 2017 time axis labelled once at the bottom. Each panel has its own value scale (0 to 150 up to 0 to 3,000), which the one-scale rule here rejects; measured for proportions only. Plot height 113.2 px; panels start 152.1 px apart (median), plot share 0.744."
     }
@@ -151,7 +147,7 @@
     },
     {
       "case": "One category far larger than the rest",
-      "expected": "Keep the one scale. Draw that panel larger, or index every series to a common start; never rescale that panel alone, as the World panel in the Roland Berger reference does."
+      "expected": "Keep the one scale. Draw that panel larger, or index every series to a common start; never rescale that panel alone, as the World panel in the supplier study does."
     },
     {
       "case": "Panels that would show different measures or units",
@@ -179,7 +175,7 @@
       "min": 0.63,
       "max": 0.8,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed 0.636, 0.663, 0.744, 0.754 and 0.796 in the five exhibits, min rounded down and max rounded up. Two exhibits (Roland Berger, McKinsey) break the one-scale rule and were measured for proportions only; the other three share one scale."
+      "basis": "Measured, no published source. Observed 0.636, 0.663, 0.744, 0.754 and 0.796 in the five exhibits, min rounded down and max rounded up. Two exhibits (a supplier study, a client deck) break the one-scale rule and were measured for proportions only; the other three share one scale."
     }
   ]
 }

@@ -6,26 +6,22 @@
   "job": "One share of a whole as a filled bar with its figure. Use it when a single percentage carries the point.",
   "references": [
     {
-      "title": "IACPM and McKinsey, Gen AI in Credit Portfolio Management webinar, 2025",
-      "url": "https://iacpm.org/wp-content/uploads/2025/03/IACPM-McKinsey-Gen-AI-Webinar-2025.pdf",
+      "title": "A consulting firm's published deck",
       "page": 2,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). One 100% bar of a single respondent group, split 20, 40, 20 and 20 with the figures inside the segments. Bar [84.8, 840.0, 1777.4, 913.7], 1692.6 × 73.7 px, figures 28.1 px. Thickness 2.62 figure sizes, length 88.2% of slide width."
     },
     {
-      "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction, 2015",
-      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "title": "A consulting firm's published deck",
       "page": 35,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). “Primary ERP Tool vs. Peers” panel: one bar split 67% and 33%. Bar [699.4, 654.5, 1323.4, 688.8], 624.0 × 34.3 px, figures 19.9 px. Thickness 1.72 figure sizes, length 32.5% of slide width."
     },
     {
-      "title": "Deloitte, New Mexico State University Staffing Study: Opportunities for Cost Reduction, 2015",
-      "url": "https://leads2025.nmsu.edu/pdf/NMSU-Recommendations-Report-Final.pdf",
+      "title": "A consulting firm's published deck",
       "page": 23,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). “Primary ERP Tool vs. Peers” panel for Human Resources: one bar split 75% and 25%. Bar [750.0, 640.1, 1352.9, 665.8], 602.9 × 25.7 px, figures 16.1 px. Thickness 1.60 figure sizes, length 31.4% of slide width."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations, 2016",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 332,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). One 100% column of DAS expenditure with the labor share singled out as $7.4M (71%), matching the panel title “Labor ~70% of DAS expenditures”. Column 279.0 × 459.0 px, labor segment 324.0 px tall, figures 19.9 px. Vertical form, so used for rules only and not for the measures."
     }
@@ -71,7 +67,7 @@
       "id": "share-names-whole",
       "rule": "Can the reader tell what the whole is, from the title or a label on the box?",
       "source": {
-        "id": "REF-DELOITTE-NMSU-2015",
+        "id": "REF-NMSU-2015",
         "section": "PDF pp. 23 and 35, panel titles name the function and the peer set. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -80,7 +76,7 @@
       "id": "share-figure",
       "rule": "Is the share’s figure printed on or beside its filled part?",
       "source": {
-        "id": "REF-MCK-IACPM-GENAI-2025",
+        "id": "REF-IACPM-GENAI-2025",
         "section": "PDF p. 2, figures inside each segment. Observed in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -125,7 +121,7 @@
       "min": 1.6,
       "max": 2.62,
       "unit": "figure sizes",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three horizontal exhibits from two decks (McKinsey, Deloitte). The vertical Dallas column is excluded."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three horizontal exhibits from two decks (two client decks). The vertical Dallas column is excluded."
     },
     {
       "id": "share-bar-length",
@@ -134,7 +130,7 @@
       "min": 31.4,
       "max": 88.2,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three horizontal exhibits. The two Deloitte bars sit in half-width panels; the McKinsey bar spans the body."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three horizontal exhibits. Two bars sit in half-width panels; the third spans the body."
     }
   ]
 }

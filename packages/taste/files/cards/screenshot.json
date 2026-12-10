@@ -5,8 +5,7 @@
   "job": "Show a product's screen, optionally inside a phone outline, with at most two short callouts. Use it when the real product is the evidence.",
   "references": [
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 183,
       "what was measured": "Facebook page of a volunteer rescue group, full page screenshot on the left plus a zoomed crop under the text column. Page 756x540 pt, k=2, canvas 1512x1080. Main screen frame (1 px black stroke) [71,236,720,965] 649x728; zoomed crop [760,648,1462,965]. One callout: a rounded green note [1083,741,1296,924] on the zoomed crop, 28.1 px Arial, five short lines. Measured shot-width-share=42.9 (main screen), shot-callout-count=1, shot-callout-size=28.1, shot-frame=none."
     },
@@ -103,7 +102,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 480 × 640 px for a phone screen (Pinterest Investor Day 2023 p. 15, 480 px wide) and 820 × 520 px for a desktop screen (BCG Dallas p. 183, 42.9% of the slide). A smaller box is refused with the minimum named; crop the screen to the detail instead."
+      "expected": "Declared minimum 480 × 640 px for a phone screen (Pinterest Investor Day 2023 p. 15, 480 px wide) and 820 × 520 px for a desktop screen (Dallas p. 183, 42.9% of the slide). A smaller box is refused with the minimum named; crop the screen to the detail instead."
     },
     {
       "case": "No callout and two callouts",
@@ -131,7 +130,7 @@
       "id": "screenshot-width-share",
       "what": "Screen width relative to the slide",
       "how": "Divide the screen frame's width (the phone outline when drawn; the union when a phone sits in front of a desktop screen) by the slide width. Multiply by 100.",
-      "min": 25.0,
+      "min": 25,
       "max": 58.1,
       "unit": "%",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. A single phone is 25%; desktop screens are 43-58%."
@@ -149,7 +148,7 @@
       "id": "screenshot-callout-size",
       "what": "Callout text size",
       "how": "Read each callout text layer's font size on a 1920 × 1080 slide.",
-      "min": 22.0,
+      "min": 22,
       "max": 28.1,
       "unit": "px",
       "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Measured on the 3 references with callouts."

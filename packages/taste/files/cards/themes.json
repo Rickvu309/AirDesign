@@ -5,20 +5,17 @@
   "job": "Report what interviews or research found: a few themes, each named as a finding and backed by a short quote from the people asked.",
   "references": [
     {
-      "title": "Bain for UC Berkeley, Achieving Operational Excellence: Final Diagnostic Report (2010)",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 176,
       "what was measured": "“Academic advising: Detail of themes (1 of 2)”: three theme rows (Inconsistent information, Personal connection, Customer service), each a filled label in a left column (x 104–286 px) beside two or three quotes in italics with key words in bold (x 324–1288 px), all 24.6 px; a note gives the survey question, date and number of respondents. Page [792, 612] pt, k=1.765. Longest quote 33 words. Measured th-count=3, th-quote-words-max=33, th-size-ratio=1.0."
     },
     {
-      "title": "BCG for the NYC Mayor's Office of Media and Entertainment, Media in NYC (2012)",
-      "url": "https://www.nyc.gov/html/film/downloads/pdf/Media_in_NYC_2012.pdf",
+      "title": "A consulting firm's published deck",
       "page": 27,
       "what was measured": "“Interviewees highlighted several NYC advantages …”: four numbered themes, each a bold one-line finding (25.9 px) over supporting points, with interviewees' quotes on notes at right (22.1 px, in quotation marks). Page [756, 540] pt, k=2.0. Themes x 118–869 px; quotes x 966–1424 px. Longest quote 28 words (counted on the rendered page; most quote notes are drawn as pictures). Measured th-count=4, th-quote-words-max=28, th-size-ratio=1.17."
     },
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System final report (2011)",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 48,
       "what was measured": "“The current system is not designed top down”: three findings (29.1 px bullets) under “Current model is not optimal”, each level with a quote from a site visit in quotation marks (25.4 px) and the speaker's role beneath (Acute specialist, Chief medical officer, Doctor in Landspítali, Nurse in one region). Page [842, 595] pt rotated, k=1.815. Findings x 151–683 px; quotes x 856–1382 px. Longest quote 24 words. Measured th-count=3, th-quote-words-max=24, th-size-ratio=1.15."
     }
@@ -64,7 +61,7 @@
       "id": "th-quote-set-apart",
       "rule": "Are the quotes set apart from the theme text by quotation marks, italics or their own column?",
       "source": {
-        "id": "REF-BCG-ICELAND-HCS-2011",
+        "id": "REF-ICELAND-HCS-2011",
         "section": "PDF p. 48, quotes in quotation marks in their own column. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -91,7 +88,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 744 px, the rows form the references use: a 240 px theme column (a two-line theme name in Inter Bold 32 px), a 24 px gap, and a quote column holding the narrowest expert quote line, 36 characters (BCG NYC p. 27, 480 px in Inter 28 px). Themes as cards side by side need about 1660 px and are drawn only in boxes that wide. A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 744 px, the rows form the references use: a 240 px theme column (a two-line theme name in Inter Bold 32 px), a 24 px gap, and a quote column holding the narrowest expert quote line, 36 characters (NYC p. 27, 480 px in Inter 28 px). Themes as cards side by side need about 1660 px and are drawn only in boxes that wide. A smaller box is refused with the minimum named."
     },
     {
       "case": "Two themes and six",
@@ -111,7 +108,7 @@
     },
     {
       "case": "Several quotes for one theme",
-      "expected": "Up to three quotes per theme (Bain p. 176); the strongest first."
+      "expected": "Up to three quotes per theme (one reference p. 176); the strongest first."
     }
   ],
   "measures": [
@@ -137,7 +134,7 @@
       "id": "th-size-ratio",
       "what": "Theme name size relative to the quote",
       "how": "Divide the theme name's text size by the quote text size.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.2,
       "unit": "ratio",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry."

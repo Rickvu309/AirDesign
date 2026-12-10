@@ -5,20 +5,17 @@
   "job": "Rows and columns of figures. Use it when the reader needs exact values.",
   "references": [
     {
-      "title": "BCG for the City of New York, Evaluating NYC Media Sector Development, 2012",
-      "url": "https://www.nyc.gov/html/film/downloads/pdf/Media_in_NYC_2012.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). NYC jobs by sector, 2002 and 2011 with change, 7 rows and a shaded total row. Header band with a 3.0 px rule; total band with a 3.0 px rule below. Text 24.0 px, row pitch 61.4 px (2.56 text sizes). Label column 241.9 of 634.3 px (38.1%)."
     },
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Net potential by area and year, 2018–2023, with subtotal and total rows and the 2022 column shaded. Figures 19.9 px, row pitch 35.9 px (1.80 figure sizes). Label column x=60.0–595.9 of a table x=60.0–1515.4 (36.8%). Draws vertical rules."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations, 2012",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 45,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Run-rate cost savings by department, baseline and savings columns under two spanners, subtotal and total rows set off by 3.0 px rules. Text 18.0 px, row pitch 41.5 px (2.31 text sizes)."
     },
@@ -128,7 +125,7 @@
       "min": 1.8,
       "max": 2.56,
       "unit": "text sizes",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three BCG exhibits from three projects. The Essex rows wrap to several lines and were not used."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three exhibits from three client projects. The Essex rows wrap to several lines and were not used."
     },
     {
       "id": "table-label-share",
@@ -137,7 +134,7 @@
       "min": 29.1,
       "max": 38.1,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three exhibits from three sources (two BCG, Essex County Council). Tables with one label and many figure columns."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Three exhibits from three sources (two client projects, Essex County Council). Tables with one label and many figure columns."
     }
   ]
 }

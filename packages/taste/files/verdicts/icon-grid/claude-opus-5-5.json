@@ -1,7 +1,7 @@
 {
   "block": "icon-grid",
   "definition": "sha256:1feade61531c2ae57c9f6a205dc720ee6c7b0eb8d27c2665e078dbc0c15b4a7e",
-  "checklist": "sha256:aeb2019a7ef277f1a38e8e27a515364e43480a0134521d24d96523c71ea1f897",
+  "checklist": "sha256:2c2acd9325ef81d3f301922032ac6c3f16d91548105a25ce0f202f0c8461ecc0",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

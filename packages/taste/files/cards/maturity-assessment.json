@@ -17,8 +17,7 @@
       "what was measured": "Figure 2, DAF notional output with paired current and target levels by dimension. Measure the double bars and category labels. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=626–1294, y=119–616 px."
     },
     {
-      "title": "KPMG, TTC Capital Program Delivery Review",
-      "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-98219.pdf",
+      "title": "A consulting firm's published deck",
       "page": 120,
       "what was measured": "Toronto capital program review, current and target staffing assessment rating. Measure the four-column assessment table. Adjacent single-capability, table-form analogue. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=635–1294, y=119–410 px. Median selectable text size inside the envelope is 15.1 px after fitting."
     }
@@ -104,7 +103,7 @@
       "min": 1.34,
       "max": 2.27,
       "unit": "ratio",
-      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two matched figures come from one DAF guide. KPMG compares one current and target assessment in a table."
+      "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Two matched figures come from one DAF guide. The TTC review compares one current and target assessment in a table."
     },
     {
       "id": "maturity-assessment-name-share",

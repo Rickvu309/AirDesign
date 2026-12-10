@@ -5,20 +5,17 @@
   "job": "Open a story or a section with a full-width picture and a short headline over it.",
   "references": [
     {
-      "title": "Bain, 2023 Global Private Equity Report roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 1,
-      "what was measured": "Cover: full-bleed stormy-sea photo with a solid black box on the left carrying the title and the Bain logo. Page 960x540 pt, k=2. Photo [0,0,1920,1080]; black band [0,523,853,941] (44% of width, bleeds off the left edge). Headline 72 px Arial Bold white, two lines, widest 731 px. Measured hero-picture-share=100, hero-headline-size=72.0, hero-headline-width-share=38.1, hero-scrim=solid band."
+      "what was measured": "Cover: full-bleed stormy-sea photo with a solid black box on the left carrying the title and the firm's logo. Page 960x540 pt, k=2. Photo [0,0,1920,1080]; black band [0,523,853,941] (44% of width, bleeds off the left edge). Headline 72 px Arial Bold white, two lines, widest 731 px. Measured hero-picture-share=100, hero-headline-size=72.0, hero-headline-width-share=38.1, hero-scrim=solid band."
     },
     {
-      "title": "McKinsey, Crafting AI for Luxury Real Estate, Luxury Market Summit 2026",
-      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "title": "A consulting firm's published deck",
       "page": 1,
       "what was measured": "Cover: full-bleed photo of a modern apartment building, building on the right, sky on the left. Page 960x540 pt, k=2. Photo [0,0,1920,1080] under a full-frame #1a1a1a fill at 63% opacity. Headline 72 px Georgia Bold white, two lines, widest 843 px, at the left margin (x 86) over the quiet sky. Measured hero-picture-share=100, hero-headline-size=72.0, hero-headline-width-share=43.9, hero-scrim=dark overlay."
     },
     {
-      "title": "BCG Henderson Institute at the EPCA Annual Meeting, Ecosystems in chemicals (2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 1,
       "what was measured": "Cover: abstract green photo across the top 77% with a translucent green panel carrying the title; white strip at the foot holds the event line and the EPCA logo. Page 960x540 pt, k=2. Photo [0,0,1920,831]; translucent panel raster [98,98,1380,970]. Headline 96 px Trebuchet white, one line, 1046 px wide; subtitle 64 px. Measured hero-picture-share=76.9, hero-headline-size=96.0, hero-headline-width-share=54.5, hero-scrim=solid band (translucent panel)."
     },
@@ -76,7 +73,7 @@
       "id": "hero-picture-two-lines",
       "rule": "Is the headline two lines or fewer, broken rather than shrunk when long?",
       "source": {
-        "id": "REF-BAIN-PE-ROADSHOW-2023",
+        "id": "REF-PE-ROADSHOW-2023",
         "section": "PDF p. 1, two-line title on a black band. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -94,7 +91,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 1920 × 830 px: the picture covers at least 77% of the slide (BCG at EPCA 2023 p. 1). A smaller box is refused with the minimum named; use picture and text instead."
+      "expected": "Declared minimum 1920 × 830 px: the picture covers at least 77% of the slide (EPCA 2023 p. 1). A smaller box is refused with the minimum named; use picture and text instead."
     },
     {
       "case": "A one-line and a two-line headline",
@@ -119,7 +116,7 @@
       "what": "Picture area inside the slide",
       "how": "Divide the visible picture area by the slide area. Multiply by 100.",
       "min": 76.9,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up."
     },
@@ -127,8 +124,8 @@
       "id": "hero-picture-headline-size",
       "what": "Headline font size",
       "how": "Read the headline text layer's font size on a 1920 × 1080 slide.",
-      "min": 72.0,
-      "max": 176.0,
+      "min": 72,
+      "max": 176,
       "unit": "px",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. 72-96 px in 4 of 5; the 176 px case is a centred keynote mission line (Intuit)."
     },

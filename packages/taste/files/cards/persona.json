@@ -5,8 +5,7 @@
   "job": "Show the goals, context and frustrations of one representative user so a team can make a design decision.",
   "references": [
     {
-      "title": "Nielsen Norman Group, Personas Make Users Memorable, figure 1",
-      "url": "https://s3.amazonaws.com/media.nngroup.com/media/editor/2015/01/19/examplepersona.png",
+      "title": "A UX research firm's article",
       "what was measured": "NN/g, Rosa Cho / Company Investigator. Measure full profile including portrait, quote and role, goals, frustrations and tasks. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=0–1920, y=103–977 px."
     },
     {

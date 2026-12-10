@@ -1,7 +1,7 @@
 {
   "block": "peer-strip",
   "definition": "sha256:967df2e1c3624a1b1d51be10d0b8fe4797b438dbf132b4b2569aa7adac80aa43",
-  "checklist": "sha256:c55b22c4934ad2f94837e9d3b14560f4ff8ea6bb2f8a9cae06da476df1ee790c",
+  "checklist": "sha256:b638358db7f85c301927854e7fc5627e143b4b1967603df4c9dcbbd30b52d56b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

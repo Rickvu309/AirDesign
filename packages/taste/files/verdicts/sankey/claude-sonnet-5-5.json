@@ -1,7 +1,7 @@
 {
   "block": "sankey",
   "definition": "sha256:1989c53ed3c5b80a035240201060d9433aa4113e7d809b7cfadcae1a4f11645f",
-  "checklist": "sha256:b5de12192e87811cb3b4eb6a44e7f2de3b1ec99ca6346f1a7b874812990aeb48",
+  "checklist": "sha256:3bd25dad8125f857743d2de48a6f1dde73b75ebcbfa5395211989e0e4e73341d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

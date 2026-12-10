@@ -5,26 +5,22 @@
   "job": "List items in rank order, each row with its rank, its name, the value the rank rests on and its change in rank since the previous edition. Use it to show a league table and who moved.",
   "references": [
     {
-      "title": "Deloitte Sports Business Group, Football Money League 2022: Restart",
-      "url": "https://nor.deloitte.com/rs/712-CNF-326/images/deloitte-dfml22.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Printed page 7, “Ups and downs”: the top 20 clubs by 2020/21 revenue (€m), beside the previous year's top 20. Each row: the rank in a dark circle, an up, down or level arrow in a circle, the number of places moved (“(3)” for a fall, “0” for none, “n/a” and “new” for entrants), the revenue change, then the club name and revenue in a grey bar; a key at the foot names DFML position, Change on previous year, Number of positions changed and Revenue percentage movement. A4 page [595.3, 841.9] pt fitted to height at 1.2828 px/pt (763.7 × 1080). Left table x 43.6–343.9 px; circles 25.5 px, rank circles at x 43.6–69.1; name bar 160.0–343.9; rows 30.8 px apart (tops 320.7, 351.5, 382.3); names and rank numbers 10.9 px. Row pitch 2.83 em, rank size 1.00 × the name, 20 rows."
     },
     {
-      "title": "Deloitte Sports Business Group, Football Money League 2018: Rising stars",
-      "url": "https://www.deloitte.com/content/dam/assets-shared/docs/deloitte-uk-sbg-dfml-18.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Printed page 7, “Ups and downs”, the same league four editions earlier in another design: the rank in a dark square, a change arrow in a square, the places moved (“(1)” for a fall, “new” beside “n/a” for the three entrants), then club and 2016/17 revenue in a grey bar. Same page geometry. Left table x 43.6–314.8 px; squares 25.5 px; rows 30.8 px apart; names and rank numbers 10.9 px. Row pitch 2.83 em, rank size 1.00, 20 rows."
     },
     {
-      "title": "EY, Renewable Energy Country Attractiveness Index 63: Normalized index (June 2024)",
-      "url": "https://ey.com/content/dam/ey-unified-site/ey-com/en-gl/insights/energy-resources/documents/ey-gl-recai-63-normalized-ranking-final-07-2024.pdf",
+      "title": "A consulting firm's published deck",
       "page": 1,
       "what was measured": "Page 1, “Normalized index”: 40 markets in two panels of 20 (1–20, 21–40) with the columns Normalized ranking, Market, Previous ranking, Movement vs. previous (a green up triangle, an orange down triangle, a blue dot for no change) and RECAI ranking; no score is printed. Page [1218.9, 841.9] pt fitted to height at 1.2828 px/pt (1563.6 × 1080). Left panel x 46.2–555.7 px; triangles 12.1 × 10.5 px, dots 8.0 px; rows 30.9 px apart; names and ranks 14.1 px. Row pitch 2.19 em, rank size 1.00, 20 rows per panel."
     },
     {
-      "title": "EY, Renewable Energy Country Attractiveness Index 59: Top 40 ranking (May 2022)",
-      "url": "https://ey.com/content/dam/ey-unified-site/ey-com/en-au/insights/energy-resources/documents/ey-recai-59-top-40-ranking-may-2022.pdf",
+      "title": "A consulting firm's published deck",
       "page": 2,
       "what was measured": "Page 2, “RECAI 59 scores”: the top 20 of 40 markets with Rank, Previous rank, Movement on previous index (triangles and a dot), Market and Score, then nine technology scores under one band; measured the first five columns. Page [1190.6, 841.9] pt fitted to height at 1.2828 px/pt. Rank text from x 96.9, previous rank 173.3, market 385.5, score 556.0; rows 32.4 px apart (296 to 620 over ten rows); names and ranks 12.8 px. Row pitch 2.53 em, rank size 1.00, 20 rows."
     },
@@ -49,7 +45,7 @@
       "id": "rt-rank-number",
       "rule": "Does every row open with its rank number, in a column or marker of its own?",
       "source": {
-        "id": "REF-DELOITTE-DFML-2022",
+        "id": "REF-DFML-2022",
         "section": "Printed page 7, a rank circle at the start of every row. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -59,7 +55,7 @@
       "rule": "Does every row print the value its rank rests on, in the unit the header names?",
       "source": {
         "id": "REF-BRANDFINANCE-G500-2024",
-        "section": "Page 22, the 2024 brand value beside every rank. Observed in 4 of 5 references; EY's normalized index prints ranks only."
+        "section": "Page 22, the 2024 brand value beside every rank. Observed in 4 of 5 references; the normalized index prints ranks only."
       },
       "basis": "references"
     },
@@ -85,8 +81,8 @@
       "id": "rt-no-change-marked",
       "rule": "Is “no change” shown with a mark of its own, a level arrow, an equals sign, a dot or a 0, rather than an empty cell?",
       "source": {
-        "id": "REF-EY-RECAI-63-NORMALIZED",
-        "section": "Page 1, a blue dot for markets that held their rank. Observed in 5 of 5 references (Deloitte's level arrow and 0, EY's dot, Brand Finance's equals sign)."
+        "id": "REF-RECAI-63-NORMALIZED",
+        "section": "Page 1, a blue dot for markets that held their rank. Observed in 5 of 5 references (a level arrow and 0, a dot, an equals sign)."
       },
       "basis": "references"
     },
@@ -94,8 +90,8 @@
       "id": "rt-new-entry",
       "rule": "Is an item that was not in the previous edition marked “new” instead of being given a change?",
       "source": {
-        "id": "REF-DELOITTE-DFML-2018",
-        "section": "Printed page 7, “n/a” and “new” for Southampton, Napoli and Everton. Observed in the 2 references that hold entrants (both Deloitte editions); the other three show none."
+        "id": "REF-DFML-2018",
+        "section": "Printed page 7, “n/a” and “new” for Southampton, Napoli and Everton. Observed in the 2 references that hold entrants (both editions of one ranking); the other three show none."
       },
       "basis": "measured, no published source"
     },
@@ -105,7 +101,7 @@
       "when": "an estimated measure in the header",
       "source": {
         "id": "RSS-PI",
-        "section": "4.3 League tables of performance, or of change in performance: “the uncertainty of ranking should be indicated through the use of plausible ranges of rank for each institution, or some comparable approach.” and “League tables without demonstration of ranking uncertainty should be avoided”. AF-T, Layout / Ranking categories, agrees: “Be aware that in some cases, the relative positions may be determined by random variation.” Observed in 0 of 5 references, though EY's two rank index scores; see D-COMPARE-A-2."
+        "section": "4.3 League tables of performance, or of change in performance: “the uncertainty of ranking should be indicated through the use of plausible ranges of rank for each institution, or some comparable approach.” and “League tables without demonstration of ranking uncertainty should be avoided”. AF-T, Layout / Ranking categories, agrees: “Be aware that in some cases, the relative positions may be determined by random variation.” Observed in 0 of 5 references, though the normalized index ranks scores; see D-COMPARE-A-2."
       },
       "basis": "standard"
     }
@@ -121,7 +117,7 @@
     },
     {
       "case": "Twenty items, or more",
-      "expected": "Set twenty items as two panels of ten side by side, 1–10 then 11–20, with the same columns, as EY's normalized index does with 1–20 and 21–40; two panels need 2 × 552 + 48 = 1152 px. Past twenty, show a stated top N and give the total in the header (“Top 20 of 40”)."
+      "expected": "Set twenty items as two panels of ten side by side, 1–10 then 11–20, with the same columns, as the normalized index does with 1–20 and 21–40; two panels need 2 × 552 + 48 = 1152 px. Past twenty, show a stated top N and give the total in the header (“Top 20 of 40”)."
     },
     {
       "case": "Long names",
@@ -154,10 +150,10 @@
       "id": "rt-rank-size",
       "what": "Rank number size against the item name's type size",
       "how": "Divide the font size of the rank number by the font size of the item name in the same row.",
-      "min": 1.0,
-      "max": 1.0,
+      "min": 1,
+      "max": 1,
       "unit": "ratio",
-      "basis": "Measured, no published source. 1.00 in 5 of 5 references: the rank is set at the name's size, in a marker (Deloitte) or as plain text (EY, Brand Finance), never larger."
+      "basis": "Measured, no published source. 1.00 in 5 of 5 references: the rank is set at the name's size, in a marker or as plain text, never larger."
     }
   ]
 }

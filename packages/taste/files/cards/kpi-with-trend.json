@@ -6,20 +6,17 @@
   "job": "A big number with a small line of its history. Use it when the level and the direction both matter.",
   "references": [
     {
-      "title": "Bain & Company, 2023 Global Private Equity Report, roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). US panel: the latest “Average EBITDA purchase price multiple” printed as “11.9x” at 64.1 px in the lower right of its own history, an area and line from 2000 to 2022 on a zero-based axis. Number text box [696.4, 795.9, 852.9, 867.4]; history 755.0 × 520.3 px. The number is the history’s last value."
     },
     {
-      "title": "Bain & Company, 2023 Global Private Equity Report, roadshow deck (Europe panel)",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Europe panel of the same slide: “10.7x” at 64.1 px over its own 2000 to 2022 history, same scale and layout as the US panel. Number text box [1647.7, 795.9, 1807.7, 867.4]; history 756.1 × 545.0 px. Both panels share one value axis range (0 to 12.5x)."
     },
     {
-      "title": "McKinsey, Brazil Digital Report (webinar)",
-      "url": "https://assets.ctfassets.net/ws3ue388i71x/rgMP6ZtBa56TKYnrL7VLJ/c5438055755c274fdb565d0ee30d51f7/Brazil_Digital_Report_-_Webinar_V8__3_.pdf",
+      "title": "A consulting firm's published deck",
       "page": 19,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Average yearly VC investment, USD B”: the history as four figures along a time track instead of a line, 0.06, 0.6, 1.5, 2.4 at 100.1 px, each with its share of GDP (28.1 px) and period label (31.9 px). The latest figure is the last on the track. Supports the rules on a latest value with its history; it draws no line."
     }
@@ -83,7 +80,7 @@
       "id": "kpit-span",
       "rule": "Can the reader tell the trend’s first and last periods from labels on or under it?",
       "source": {
-        "id": "REF-BAIN-PE-ROADSHOW-2023",
+        "id": "REF-PE-ROADSHOW-2023",
         "section": "PDF p. 8, year ticks 2000 to 2022. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
@@ -136,7 +133,7 @@
       "min": 64.1,
       "max": 100.1,
       "unit": "px",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits from two decks (Bain twice, McKinsey). Thin: no reference draws a word-sized sparkline, so the trend’s proportions have no measured range yet."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits from two decks (one twice, the other once). Thin: no reference draws a word-sized sparkline, so the trend’s proportions have no measured range yet."
     }
   ]
 }

@@ -5,26 +5,22 @@
   "job": "Ask for a decision: state what to do in one bold sentence or titled box, with the reasons beneath it.",
   "references": [
     {
-      "title": "KPMG for the Township of South Glengarry, Service Delivery and Process Review final report (2022)",
-      "url": "https://www.southglengarry.com/media/4lqdhje5/service-delivery-and-process-review-final-report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 12,
-      "what was measured": "Opportunity page. The recommendation is the slide title \"4. Develop a Long-Term Financial Plan\" (72 px bold). Under \"Assessment Rationale\" four titled boxes (Financial impact, Citizen impact, Risks, Strategic alignment), each with an 18 px paragraph whose verdict phrase is bold. 720x540 pt, k=2.0. Marked \"KPMG Public\". Measured rec-reasons=4, rec-words=6, rec-title-ratio=4.0."
+      "what was measured": "Opportunity page. The recommendation is the slide title \"4. Develop a Long-Term Financial Plan\" (72 px bold). Under \"Assessment Rationale\" four titled boxes (Financial impact, Citizen impact, Risks, Strategic alignment), each with an 18 px paragraph whose verdict phrase is bold. 720x540 pt, k=2.0. Marked \"Public\". Measured rec-reasons=4, rec-words=6, rec-title-ratio=4.0."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 255,
       "what was measured": "Initiative page: summary box on top, then two ruled columns titled \"Recommendation\" and \"Rationale\" (28.1 px bold headers). The recommendation is one bold 24 px sentence; the rationale is two bold 24 px statements, one with a regular sub-bullet. 756x540 pt, k=2.0. Measured rec-reasons=2, rec-words=20, rec-title-ratio=1.0 (statement and reasons the same size; the column header carries the hierarchy)."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations (2016)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 162,
       "what was measured": "Same template: \"Recommendation\" column holds a bold 24 px statement plus one quoted example; \"Rationale\" column holds three regular 24 px bullets. 756x540 pt, k=2.0. Measured rec-reasons=3, rec-words=14, rec-title-ratio=1.0."
     },
     {
-      "title": "BCG with Struensee & Co. for the Danish Ministry of Defence, Budget analysis materials part 2 (2017)",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 116,
       "what was measured": "Title \"Our recommendation for next steps\"; five numbered action boxes with descriptions. Action 2 \"Commit to savings of 100-120 or 200-220 mil. DKK\" (28.1 px bold, orange highlight) is outlined with a dashed frame and an arrow runs to a dashed box below, \"Rationale for recommendation of the large savings model\", holding four 24 px bullets. 780x540 pt, k=2.0. Measured rec-reasons=4, rec-words=9, rec-title-ratio=1.17."
     }
@@ -34,7 +30,7 @@
       "id": "recommendation-one-sentence",
       "rule": "Is the recommendation one bold sentence that says what to do, as an imperative or 'X should ...'?",
       "source": {
-        "id": "REF-BCG-DALLAS",
+        "id": "REF-DALLAS",
         "section": "PDF pp. 162 and 255. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -43,7 +39,7 @@
       "id": "recommendation-rationale-heading",
       "rule": "Do the reasons sit as separate short items under a heading that names them as the rationale?",
       "source": {
-        "id": "REF-KPMG-SOUTH-GLENGARRY-2022",
+        "id": "REF-SOUTH-GLENGARRY-2022",
         "section": "PDF p. 12, 'Assessment Rationale'. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -130,10 +126,10 @@
       "id": "recommendation-size-ratio",
       "what": "Recommendation size relative to the reasons",
       "how": "Divide the recommendation text size by the reason text size.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.17,
       "unit": "ratio",
-      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. KPMG South Glengarry p. 12 is left out: its recommendation is the slide title (ratio 4.0), a header, not the block."
+      "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. South Glengarry p. 12 is left out: its recommendation is the slide title (ratio 4.0), a header, not the block."
     }
   ]
 }

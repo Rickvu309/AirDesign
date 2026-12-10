@@ -5,26 +5,22 @@
   "job": "Show that many people say the same thing, as several short quotes in equal cards, each with who said it. Use it when the number of voices is the evidence.",
   "references": [
     {
-      "title": "Deloitte MCS for the Accelerated Access Review, UK Mapping, 'Regulation: Illustrative Quotes' (medical devices)",
-      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "title": "A consulting firm's published deck",
       "page": 54,
       "what was measured": "Page 720 x 540 pt (4:3), fit scale 2.0, page centred on the 1920 canvas (x offset 240). Six white speech-bubble cards arranged around a people icon on a grey panel; each bubble's outline colour codes the stakeholder group, read from a key at left (Industry, NHS, Charities, HMG / ALBs, 20 px). Quotes Arial 19.2 px, centred, curly quotation marks inline; no per-quote attribution. Bubble boxes 296-495 px wide, 94-189 px tall (areas 38,822 to 68,816 px2). Quotes 8, 16, 13, 14, 11 and 8 words. Footer carries 'Private and confidential' but the deck was published by the UK government (already registered). Measured quotes-items=6, quotes-size=19.2, quotes-words=8-16, quotes-attribution-ratio=null (colour key only; key text 1.04 x quote), quotes-balance=56.4, quotes-gutter-share=null (radial layout)."
     },
     {
-      "title": "BCG for the Hewlett Foundation, The Open Education Resources Ecosystem, 'Existing procurement processes favor traditional materials'",
-      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
-      "what was measured": "Page 756 x 540 pt, fit scale 2.0, centred (x offset 204). Right column of five grey filled cards (755 px wide, 124-197 px tall, 11-12 px apart) beside the findings they support on the left. Each quote Arial Italic 24 px with key phrases Bold Italic, straight quotation marks inline; attribution right-aligned below in Arial 24 px as '—Policy influencer' / '—Content creator' (role only). Quotes 33, 19, 21, 11 and 31 words. Source line 'BCG interviews'. Measured quotes-items=5, quotes-size=24, quotes-words=11-33, quotes-attribution-ratio=1.0, quotes-balance=62.9 (124 / 197 heights at one width), quotes-gutter-share=null (one column; vertical gap 7.6% of mean card height)."
+      "what was measured": "Page 756 x 540 pt, fit scale 2.0, centred (x offset 204). Right column of five grey filled cards (755 px wide, 124-197 px tall, 11-12 px apart) beside the findings they support on the left. Each quote Arial Italic 24 px with key phrases Bold Italic, straight quotation marks inline; attribution right-aligned below in Arial 24 px as '—Policy influencer' / '—Content creator' (role only). Quotes 33, 19, 21, 11 and 31 words. Source line naming the firm's interviews. Measured quotes-items=5, quotes-size=24, quotes-words=11-33, quotes-attribution-ratio=1.0, quotes-balance=62.9 (124 / 197 heights at one width), quotes-gutter-share=null (one column; vertical gap 7.6% of mean card height)."
     },
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System final report (extended version), 'Quotes for site visits'",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 48,
       "what was measured": "Page 842 x 595 pt stored rotated 90 (displays landscape), fit scale 1.815, centred (x offset 196); boxes read after derotation. Right column of four light green callout cards 548 px wide and 108, 108, 156 and 137 px tall, 39-51 px apart, each pointing down to its attribution; quotes Arial 25.4 px centred with straight quotation marks; attribution the role only in Arial Bold 25.4 px centred below ('Acute specialist', 'Chief medical officer', ...). Findings bullets sit in the left column. Quotes 9, 12, 24 and 20 words (wave 1 count). Measured quotes-items=4, quotes-size=25.4, quotes-words=9-24, quotes-attribution-ratio=1.0 (bold), quotes-balance=69.2, quotes-gutter-share=null (one column; vertical gap about 35% of mean card height)."
     },
     {
-      "title": "Bain, Achieving Operational Excellence at UC Berkeley: Final Diagnostic Report, 'Increasing spans provides benefits for employees at all levels'",
-      "url": "https://www.uh.edu/office-of-finance/budget-office/_docs/other-reference/ucb.pdf",
+      "title": "A consulting firm's published deck",
       "page": 60,
       "what was measured": "Page 792 x 612 pt, fit scale 1.765, centred (x offset 261). Three equal columns 389 px wide, 45 px apart; each opens with a coloured numbered header card (389 x 97 px, Verdana Bold 31.8 px: Senior supervisor, Senior contributor, Junior contributor) that names who speaks, then three quotes in Verdana 24.6 px with key phrases bold and curly quotation marks inline, hanging-indented. Quotes are free text under the header, not each in a card. Quotes 7-17 words. Measured quotes-items=9 (3 groups), quotes-size=24.6, quotes-words=7-17, quotes-attribution-ratio=1.29 (group header above, not per quote), quotes-balance=100 (header cards equal), quotes-gutter-share=11.6."
     },
@@ -85,7 +81,7 @@
       "id": "quote-wall-marks-inline",
       "rule": "Are quotation marks set inline at the text size, with no large decorative quote glyphs?",
       "source": {
-        "id": "REF-BCG-OER",
+        "id": "REF-OER",
         "section": "p. 14, straight marks inline at 24 px. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -103,11 +99,11 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 560 × 600 px: four quotes of up to 24 words at 24 px stacked in one column of cards with the attribution under each (BCG for the Iceland Ministry of Welfare p. 48, a 548 px column beside the findings). A smaller box is refused with the minimum named."
+      "expected": "Declared minimum 560 × 600 px: four quotes of up to 24 words at 24 px stacked in one column of cards with the attribution under each (the Iceland Ministry of Welfare p. 48, a 548 px column beside the findings). A smaller box is refused with the minimum named."
     },
     {
       "case": "Two quotes and nine quotes",
-      "expected": "Fewer than three is refused: one or two voices go to customer quote. Three to six get a card each, in one column beside findings or in a grid of two or three columns; seven to nine are grouped under up to three speaker-group headings, as Bain does. More than nine is refused: choose the strongest nine."
+      "expected": "Fewer than three is refused: one or two voices go to customer quote. Three to six get a card each, in one column beside findings or in a grid of two or three columns; seven to nine are grouped under up to three speaker-group headings, as one reference does. More than nine is refused: choose the strongest nine."
     },
     {
       "case": "A long quote",
@@ -140,8 +136,8 @@
       "id": "quote-wall-size",
       "what": "Quote text size",
       "how": "Read the quote text layers' font size on a 1920 × 1080 slide.",
-      "min": 19.0,
-      "max": 34.0,
+      "min": 19,
+      "max": 34,
       "unit": "px",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. Consulting interview walls 19-25 px; the pitch deck 34 px."
     },
@@ -161,7 +157,7 @@
       "min": 0.8,
       "max": 1.29,
       "unit": "ratio",
-      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. Deloitte for the AAR p. 54 is left out: it attributes by a colour key only."
+      "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up. the AAR p. 54 is left out: it attributes by a colour key only."
     }
   ]
 }

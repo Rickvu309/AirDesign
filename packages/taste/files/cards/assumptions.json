@@ -5,26 +5,22 @@
   "job": "Be open about what the analysis rests on: the assumptions as rows, each with its value where it is a number and a confidence from one fixed scale.",
   "references": [
     {
-      "title": "McKinsey for the UK Department of Energy and Climate Change, Capturing the full electricity efficiency potential of the UK (2012)",
-      "url": "https://assets.publishing.service.gov.uk/media/5a78a166e5274a277e68e3be/7035-capturing-full-elec-eff-potential-edr.pdf",
+      "title": "A consulting firm's published deck",
       "page": 92,
       "what was measured": "“Industrial: Key abatement measure assumptions (2/3)”: four category rows (compressed air, lighting, refrigeration, HVAC) with key volume and key cost assumptions in two columns, every one a number with its unit, and a source line. Page [706, 529] pt, k=2.041. Assumption text 30.6 px in columns x 240–822 and 836–1397 px; category labels 18.4 px. 12 assumptions, the longest 19 words. Measured as-rows=12, as-words-max=19."
     },
     {
-      "title": "McKinsey at the World Materials Forum, Challenges in Mining: Scarcity or Opportunity? (2015)",
-      "url": "https://worldmaterialsforum.com/files/downloads/5-Rare_20Raw_20Material_20Issues.pdf",
+      "title": "A consulting firm's published deck",
       "page": 28,
       "what was measured": "“Tele-Remote and autonomous drilling scenario assumptions”: a table of 19 levers grouped in three categories, each with its unit and a value per scenario (manual, tele-remote, autonomous), and a source line (expert interviews, client parameters, press). Page [706, 529] pt, k=2.041. Text 24.5 px; lever column x 171–520 px. Longest lever 5 words. Measured as-rows=19, as-words-max=5."
     },
     {
-      "title": "BCG with Struensee & Co. for the Danish Ministry of Defence, Budget analysis materials part 2 (2017)",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 108,
       "what was measured": "“Assessment reveals significant potential”: 11 IT elements as rows with FTE and cost baselines, savings as a percentage and a range, and a “Confidence level” column of quarter-filled circles explained by a key (Low to High). Page [780, 540] pt, k=2.0. Element column x 83–330 px at 19.9 px; confidence column x 1356–1493 px of a block x 83–1493 px. Measured as-rows=11, as-words-max=4."
     },
     {
-      "title": "BCG for the United States Postal Service, Projecting U.S. Mail Volumes to 2020 (detailed presentation, 2010)",
-      "url": "https://about.usps.com/future-postal-service/bcg-detailedpresentation.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "“Base Case is a business-as-usual scenario with the following assumptions”: four bulleted assumptions in 28.3 px, followed by what the forecast rests on (interviews, surveys, benchmarks, research). Page [792, 612] pt rotated, k=1.765. Text x 127–1281 px. Longest assumption 15 words. Measured as-rows=4, as-words-max=15."
     }
@@ -88,7 +84,7 @@
       "id": "as-short",
       "rule": "Is each assumption one short line or sentence, about 20 words or fewer?",
       "source": {
-        "id": "REF-MCK-UKELEC",
+        "id": "REF-UKELEC",
         "section": "PDF p. 92, the longest assumption is 19 words. Observed in 4 of 4 references (5 to 19 words)."
       },
       "basis": "references"
@@ -97,15 +93,15 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 832 px: an assumption column holding the narrowest expert assumption line, 30 characters (McKinsey World Materials Forum p. 28, 436 px in Inter 28 px), a 24 px gap, a 160 px value column (“€5.2–6.0 m” is 134 px in Inter Bold 24 px), a 24 px gap and a 183 px confidence tag (“Not assessed”, 159 px, with padding). A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 832 px: an assumption column holding the narrowest expert assumption line, 30 characters (World Materials Forum p. 28, 436 px in Inter 28 px), a 24 px gap, a 160 px value column (“€5.2–6.0 m” is 134 px in Inter Bold 24 px), a 24 px gap and a 183 px confidence tag (“Not assessed”, 159 px, with padding). A smaller box is refused with the minimum named."
     },
     {
       "case": "Two assumptions and twenty",
-      "expected": "Two to eight rows stand alone. Past eight, group the rows under category labels (McKinsey p. 28). Past twenty, refuse and move the full list to an appendix table, keeping the ones that move the result most."
+      "expected": "Two to eight rows stand alone. Past eight, group the rows under category labels (World Materials Forum p. 28). Past twenty, refuse and move the full list to an appendix table, keeping the ones that move the result most."
     },
     {
       "case": "An assumption with no number",
-      "expected": "Keep the row; the value cell is left empty, never filled with a dash that could read as zero (BCG USPS p. 3 states all four in words)."
+      "expected": "Keep the row; the value cell is left empty, never filled with a dash that could read as zero (USPS p. 3 states all four in words)."
     },
     {
       "case": "A confidence not yet assessed",
@@ -117,7 +113,7 @@
     },
     {
       "case": "Scenario values",
-      "expected": "When an assumption differs by scenario, give one value column per scenario (McKinsey p. 28) and keep confidence per row."
+      "expected": "When an assumption differs by scenario, give one value column per scenario (World Materials Forum p. 28) and keep confidence per row."
     }
   ],
   "measures": [

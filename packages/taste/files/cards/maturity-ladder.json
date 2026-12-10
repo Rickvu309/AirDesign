@@ -11,14 +11,12 @@
       "what was measured": "Figure 2.1, \"The Five Levels of Software Process Maturity\": five equal level shapes rising as a staircase, each named and numbered (Initial (1), Repeatable (2), Defined (3), Managed (4), Optimizing (5)), with an arrow between each pair labelled with what is gained (Disciplined process, Standard consistent process ...). Page [612, 792] pt, fitted at 1.3636 px/pt. Level shapes 107.7 to 114.6 x 60.0 to 61.3 px; each step rises 102.3 to 103.6 px (ratio 0.99) and moves about 76 px right; level names 16.4 px, arrow labels 13.6 px."
     },
     {
-      "title": "KPMG for the City of Toronto, TTC Capital Program Delivery Review (2017)",
-      "url": "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-98219.pdf",
+      "title": "A consulting firm's published deck",
       "page": 49,
       "what was measured": "Figure 7, \"Investment for advancing maturity\": four maturity levels (Informal, Standardized, Monitored, Optimized) as a pyramid rising from the base, an \"Investment required\" column beside each level saying what it takes to reach it, and the text naming the TTC's current level. Page [612, 792] pt, fitted at 1.3636 px/pt. Level bands 53.6, 175.0, 66.0 and 66.0 px deep; the level the text discusses (Standardized) set at 69.1 px against 41.5 to 46.0 px for the others."
     },
     {
-      "title": "McKinsey & Company, Sovereign AI (Judge Business School talk, 2026)",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Slide 17, \"Today, Europe has strong foundations and several players across the 7 layers of the AI stack ...\": each of eight layers rated on a three-level maturity scale (Lagging, Maturing, Mature) by a filled track with a colour key, with the reasons and players beside. Page [960, 540] pt at 2 px/pt. Tracks 125.7 x 21.2 px filled 40.1, 69.4 or 114.3 px for the three levels (equal thirds of the scale); key and headers 28.1 px, layer names 24.0 px."
     }
@@ -38,7 +36,7 @@
       "rule": "Is every level named and numbered in order, lowest first?",
       "source": {
         "id": "SEI-CMM-1993",
-        "section": "Figure 2.1 names and numbers the five levels, Initial (1) to Optimizing (5); KPMG names four levels in order"
+        "section": "Figure 2.1 names and numbers the five levels, Initial (1) to Optimizing (5); the TTC review names four levels in order"
       },
       "basis": "standard"
     },
@@ -56,7 +54,7 @@
       "rule": "Does the block say what it takes to move up from one level to the next?",
       "source": {
         "id": "SEI-CMM-1993",
-        "section": "Figure 2.1 labels the arrow between each pair of levels with what is gained (Disciplined process, Standard consistent process, Predictable process, Continuously improving process); KPMG prints the investment required beside each level"
+        "section": "Figure 2.1 labels the arrow between each pair of levels with what is gained (Disciplined process, Standard consistent process, Predictable process, Continuously improving process); the TTC review prints the investment required beside each level"
       },
       "basis": "standard"
     },
@@ -65,7 +63,7 @@
       "rule": "Does the ladder show at least 3 and at most 6 levels?",
       "source": {
         "id": "SEI-CMM-1993",
-        "section": "Five levels in the CMM; four (KPMG) and three (McKinsey) in the other references"
+        "section": "Five levels in the CMM; four (TTC review) and three (Sovereign AI talk) in the other references"
       },
       "basis": "measured, no published source"
     },
@@ -73,8 +71,8 @@
       "id": "mat-current-marked",
       "rule": "If the block places a subject on the ladder, is its current level (and target, if any) marked in words or with a marker, not by colour alone?",
       "source": {
-        "id": "REF-KPMG-TTC-2017",
-        "section": "KPMG's text and its rating table (current rating Standardized, target rating Monitored, p. 120) name the level; McKinsey keys its three fills with words (Lagging, Maturing, Mature). Observed in 2 of 3 references"
+        "id": "REF-TTC-2017",
+        "section": "The TTC review's text and its rating table (current rating Standardized, target rating Monitored, p. 120) name the level; the Sovereign AI talk keys its three fills with words (Lagging, Maturing, Mature). Observed in 2 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -83,7 +81,7 @@
       "rule": "Are the steps the same size, so no level looks bigger than it is, with a level set apart only as the focus?",
       "source": {
         "id": "SEI-CMM-1993",
-        "section": "Figure 2.1's five shapes are equal and rise by equal steps (102.3 to 103.6 px); McKinsey's scale is in equal thirds; KPMG enlarges the level its text is about"
+        "section": "Figure 2.1's five shapes are equal and rise by equal steps (102.3 to 103.6 px); the Sovereign AI talk's scale is in equal thirds; the TTC review enlarges the level its text is about"
       },
       "basis": "measured, no published source"
     }
@@ -126,16 +124,16 @@
       "min": 3,
       "max": 5,
       "unit": "count",
-      "basis": "Measured, no published source. Observed in the cited exhibits: 5 (CMM), 4 (KPMG), 3 (McKinsey)."
+      "basis": "Measured, no published source. Observed in the cited exhibits: 5 (CMM), 4 (TTC review), 3 (Sovereign AI talk)."
     },
     {
       "id": "mat-step-evenness",
       "what": "How even the steps are",
       "how": "Divide the smallest step (rise between levels, or a level's share of the scale) by the largest.",
       "min": 0.98,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed in the cited exhibits: 0.99 (CMM) and 1.0 (McKinsey's equal thirds); KPMG's enlarged focus level is left out as a focus, not a step."
+      "basis": "Measured, no published source. Observed in the cited exhibits: 0.99 (CMM) and 1.0 (the Sovereign AI talk's equal thirds); the TTC review's enlarged focus level is left out as a focus, not a step."
     }
   ]
 }

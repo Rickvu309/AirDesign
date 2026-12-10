@@ -30,8 +30,7 @@
       "what was measured": "'It's never been harder to be a CMO': eight raster headline clippings on white rounded cards scattered and overlapping on a grey field. Page 1920x1080 pt, k=1.0. Each clipping keeps its publication's typeface; only one shows a masthead (Harvard Business Review, ink 180.5x100.5 px) and one a Forbes breadcrumb. Headline glyph extent per line 25-59.5 px (most 37-50). Card areas from the render 44.7k-179k px2. Measured press-items=8, press-logo-height=100.5 (1 of 8 items has a logo), press-logo-area-balance=null (one logo), press-line-size=25-59.5 (raster, per-line glyph extent), press-words min 4 max 23, press-gutter-share=null (cards overlap), press-balance=25. No quotation marks; 2 of 8 attributed (masthead, breadcrumb), the rest only by typeface."
     },
     {
-      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2018",
-      "url": "https://www.rolandberger.com/publications/publication_pdf/roland_berger_global_automotive_supplier_study_2018.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "'Recent notable automotive headlines': 17 raster headline clippings in three columns of 6/6/5 separated by thin vertical rules over a faint world map, each with the publication as right-aligned italic text below ('- The New York Times', '- Reuters'...). Page 780x540 pt, k=2.0 (canvas 1560x1080). Attribution 22.1 px Arial Narrow Italic; headline glyph extent per line 18-37 px. Columns at x 116-523, 592-1007, 1063-1466. Measured press-items=17, press-logo-height=null (publication names set as text, no logos), press-logo-area-balance=null, press-line-size=22.1 (attribution; headlines 18-37 raster), press-words min 6 max 16, press-gutter-share=15.4 (column gaps 69 and 56 / item width 407), press-balance=35. No quotation marks; every headline attributed."
     }
@@ -99,7 +98,7 @@
     },
     {
       "case": "Three items and seventeen items",
-      "expected": "Fewer than three is refused: quote the one or two in the text or use customer quote. Three to eight sit in one or two columns with a masthead each; nine to seventeen drop to headlines with the publication named as small text beneath, in three columns, as Roland Berger and Lazard do. More than seventeen is refused."
+      "expected": "Fewer than three is refused: quote the one or two in the text or use customer quote. Three to eight sit in one or two columns with a masthead each; nine to seventeen drop to headlines with the publication named as small text beneath, in three columns, as a supplier study does. More than seventeen is refused."
     },
     {
       "case": "A long headline",
@@ -128,10 +127,10 @@
       "id": "press-mentions-line-size",
       "what": "Line size",
       "how": "Read the item line text layer's font size on a 1920 × 1080 slide.",
-      "min": 20.0,
+      "min": 20,
       "max": 28.1,
       "unit": "px",
-      "basis": "Observed min–max from the 2 measured references with live text (Intuit p. 8, Infineon p. 28), min rounded down and max rounded up. Pinterest p. 109 and Roland Berger p. 6 set headlines as raster clippings (glyph extent 18-59.5 px), so their sizes are not comparable."
+      "basis": "Observed min–max from the 2 measured references with live text (Intuit p. 8, Infineon p. 28), min rounded down and max rounded up. Pinterest p. 109 and the supplier study p. 6 set headlines as raster clippings (glyph extent 18-59.5 px), so their sizes are not comparable."
     },
     {
       "id": "press-mentions-words",

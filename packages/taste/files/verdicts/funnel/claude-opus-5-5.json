@@ -1,7 +1,7 @@
 {
   "block": "funnel",
   "definition": "sha256:a324872646e8cc692e178759b23740107623c1c7e7e983c0d8ff2163fec7675a",
-  "checklist": "sha256:45630a13f6d6bded2abf8a890b63247650b6b36330b4ab55abe2c49290e3f3a1",
+  "checklist": "sha256:d6bd5d00a8d654f484a92b8ae4ff66e68a0de4373849032c9d9f6cbe9114f4ee",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -6,26 +6,22 @@
   "job": "Bars that step from a start value to an end value. Use it when explaining what moved a number.",
   "references": [
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Danish defence spending baseline 2016: units build to a subtotal, then support areas build to the total, with assisting lines. Bars 52.0 px at a pitch of 89.8 px. Fill 57.9%. 15 labelled bars."
     },
     {
-      "title": "BCG and Struensee & Co., Budgetanalyse af Forsvaret 2017, Materialesamling del 2",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 263,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Travel spending baseline: a start bar, adjustments and an intermediate full bar down to the analysis baseline, then the baseline split by unit. Bars 55.4–57.0 px at a pitch of 100.4 px. Fill 55.8%. 14 labelled bars."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 59,
-      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Creative-economy jobs: from one source’s count through additions and exclusions to the BCG figure, the method step in accent. Bars 80.0 px at a pitch of 127.6 px. Fill 62.7%. 11 labelled bars."
+      "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Creative-economy jobs: from one source’s count through additions and exclusions to the firm's figure, the method step in accent. Bars 80.0 px at a pitch of 127.6 px. Fill 62.7%. 11 labelled bars."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 16,
       "what was measured": "Fitted proportionally to 1920 × 1080 (2 px/pt for 960 × 540 and 780 × 540 pages, 0.6667 px/pt for the 2880 × 1620 NVIDIA page). Left panel: businesses by creative industry building up to the total, with values above every step. Bars 28.0 px at a pitch of 43.4 px. Fill 64.5%. 13 labelled bars."
     }
@@ -100,7 +96,7 @@
       "id": "wf-count",
       "rule": "Does the chart hold at most fifteen bars, with small contributions combined?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017",
+        "id": "REF-DEFENCE-2017",
         "section": "PDF p. 6, 15 labelled bars. Observed 11 to 15 bars in 4 of 4 references."
       },
       "basis": "measured, no published source"
@@ -140,7 +136,7 @@
       "min": 55.8,
       "max": 64.5,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits from two BCG projects; no other firm’s waterfall was measured."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits from two client projects of one firm; no other firm’s waterfall was measured."
     },
     {
       "id": "wf-bars",
@@ -149,7 +145,7 @@
       "min": 11,
       "max": 15,
       "unit": "bars",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits from two BCG projects."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits. Four exhibits from two client projects."
     }
   ]
 }

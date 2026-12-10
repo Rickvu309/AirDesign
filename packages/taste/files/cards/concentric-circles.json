@@ -5,8 +5,7 @@
   "job": "Rings inside rings, from the core outward, each named. Use it when each outer level contains or surrounds the one inside it: a market inside a larger market, a team inside an organisation inside a system; use Venn when groups only partly overlap, a pyramid when levels rank without containing each other, and a bar chart when the sizes must be compared exactly.",
   "references": [
     {
-      "title": "BCG, Ecosystems in chemicals: A largely untapped potential (EPCA Annual Meeting, 2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 23,
       "what was measured": "Printed slide 22, \"Textile fiber-to-fiber recycling exemplifies challenges\": four nested circles sharing a bottom edge (Total PET, Polyester fiber, Polyester fiber for clothing, Fiber-to-fiber recycling), names inside each ring, and a description per ring at the right joined by leader lines, the innermost marked \"<<1%\" in red. Page [960, 540] pt at 2 px/pt. Diameters 665.3, 358.8, 246.5 and 89.5 px (successive ratios 0.54, 0.69, 0.36); ring names 28.1 px; description headings 31.9 px and text 28.1 px."
     },
@@ -28,8 +27,8 @@
       "id": "conc-each-inside-next",
       "rule": "Is each ring wholly inside the next larger ring, so every inner level is part of the level around it?",
       "source": {
-        "id": "REF-BCG-EPCA-CHEMICALS-2023",
-        "section": "BCG nests stages of polyester use and recycling, Munich Re nests SMB segments within the US commercial insurance market, and JSG places its revenue inside two levels of addressable market. Observed in 3 of 3 references."
+        "id": "REF-EPCA-CHEMICALS-2023",
+        "section": "The chemicals deck nests stages of polyester use and recycling, Munich Re nests SMB segments within the US commercial insurance market, and JSG places its revenue inside two levels of addressable market. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
     },
@@ -46,8 +45,8 @@
       "id": "conc-every-ring-named",
       "rule": "Is every ring named, inside its own band or beside it with a leader line to it?",
       "source": {
-        "id": "REF-BCG-EPCA-CHEMICALS-2023",
-        "section": "BCG names the rings inside and adds descriptions with leaders, Munich Re prints the names and values inside, and JSG prints values inside and connects each ring to its name using a leader. Observed in 3 of 3 references."
+        "id": "REF-EPCA-CHEMICALS-2023",
+        "section": "The chemicals deck names the rings inside and adds descriptions with leaders, Munich Re prints the names and values inside, and JSG prints values inside and connects each ring to its name using a leader. Observed in 3 of 3 references."
       },
       "basis": "measured, no published source"
     },
@@ -56,7 +55,7 @@
       "rule": "If the rings stand for quantities, is each ring's value printed on it, and does the block say whether the circles are drawn to scale?",
       "source": {
         "id": "SW-18",
-        "section": "Market Sizing Slides: TAM, SAM and SOM each carry their value. Munich Re and JSG print values for every level. JSG supplies sources for market estimates and omits a scale note. Slideworks is tier 3, so convention."
+        "section": "Market Sizing Slides: TAM, SAM and SOM each carry their value. Munich Re and JSG print values for every level. JSG supplies sources for market estimates and omits a scale note. The template vendor is tier 3, so convention."
       },
       "basis": "convention"
     },
@@ -65,7 +64,7 @@
       "rule": "Does the block show at least 2 and at most 5 rings?",
       "source": {
         "id": "CDC-SEM",
-        "section": "The social-ecological model has four levels. The expert examples show four rings (BCG), three levels (Munich Re) and three rings (JSG). These examples support the middle of the 2–5 rule."
+        "section": "The social-ecological model has four levels. The expert examples show four rings (chemicals deck), three levels (Munich Re) and three rings (JSG). These examples support the middle of the 2–5 rule."
       },
       "basis": "measured, no published source"
     },
@@ -74,7 +73,7 @@
       "rule": "Is the ring the message is about set apart from the others by an accent and a label, not by colour alone?",
       "source": {
         "id": "REF-MUNICHRE-AMBITION-2030-INVESTOR-DAY-2025",
-        "section": "Munich Re accents small SMB in red and adds its own bracket labels. BCG accents the innermost level with a red percentage. JSG uses a blue progression and gives all three values the same type treatment. An explicit focus accent was observed in 2 of 3 references."
+        "section": "Munich Re accents small SMB in red and adds its own bracket labels. The chemicals deck accents the innermost level with a red percentage. JSG uses a blue progression and gives all three values the same type treatment. An explicit focus accent was observed in 2 of 3 references."
       },
       "basis": "measured, no published source"
     },
@@ -127,7 +126,7 @@
       "min": 0.36,
       "max": 0.73,
       "unit": "ratio",
-      "basis": "Measured, no published source. Successive diameter ratios: about 0.36 to 0.69 (BCG), 0.59 across the drawn rings (Munich Re) and 0.5513 to 0.7249 (JSG)."
+      "basis": "Measured, no published source. Successive diameter ratios: about 0.36 to 0.69 (chemicals deck), 0.59 across the drawn rings (Munich Re) and 0.5513 to 0.7249 (JSG)."
     },
     {
       "id": "conc-ring-count",
@@ -136,7 +135,7 @@
       "min": 3,
       "max": 4,
       "unit": "count",
-      "basis": "Measured, no published source. Ring or level counts: 4 (BCG), 3 (Munich Re) and 3 (JSG)."
+      "basis": "Measured, no published source. Ring or level counts: 4 (chemicals deck), 3 (Munich Re) and 3 (JSG)."
     }
   ]
 }

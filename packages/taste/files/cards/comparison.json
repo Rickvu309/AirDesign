@@ -5,27 +5,23 @@
   "job": "Set two or three subjects side by side under matching headings, so the reader compares them point by point.",
   "references": [
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 98,
       "what was measured": "Printed slide 97, roles of the governing board against roles of senior management. Source page [756.1, 540.0] pt, fitted at 2.539 px/pt. Column heading boxes [36.0, 96.9, 348.0, 150.2] and [408.1, 96.9, 720.1, 150.2]. Measured column-balance=100.0, gutter-share=8.8."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: initiative detail",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 223,
       "what was measured": "Initiative detail slide 70, estimated impact against resource requirements, each with matching Methodology and Key Assumptions subheads. Source page [756.1, 540.0] pt, fitted at 2.539 px/pt. Column heading boxes [36.0, 212.1, 348.0, 243.6] and [408.1, 212.1, 720.1, 243.6]. Measured column-balance=100.0, gutter-share=8.8."
     },
     {
-      "title": "BCG for NYCHA, Reshaping NYCHA Support Functions: Key Findings and Recommendations",
-      "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/BCG-report-NYCHA-Key-Findings-and-Recommendations-8-15-12vFinal.pdf",
+      "title": "A consulting firm's published deck",
       "page": 34,
       "what was measured": "Printed slide 33, versus variant: current state against recommended future state, three function rows with arrows in the gutter. Source page [756.1, 540.0] pt, fitted at 2.539 px/pt. Column heading boxes [116.3, 82.5, 393.3, 114.0] and [419.3, 82.5, 741.5, 114.0]; row labels excluded. Measured column-balance=86.0, gutter-share=4.2."
     },
     {
-      "title": "McKinsey for WMATA, Next steps for workstream (published in Slideworks' next steps examples)",
-      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_immediate_next_steps_example_328ab76064.png",
-      "page": "Printed slide 81, a raster in Slideworks' article How to Write a Next Steps Slide",
+      "title": "A consulting firm's published deck",
+      "page": "Printed slide 81, a raster in a slide template vendor's article",
       "what was measured": "Two columns, For this effort against Next steps for WMATA, under one header rule and split by a dotted divider. Measured on the 2544 × 2032 raster scaled to 1000 px: content x=30–970, divider x=494. Measured column-balance=97.5. Gutter not measured: the columns are split by a rule, not a gap."
     }
   ],
@@ -34,7 +30,7 @@
       "id": "comparison-subject-count",
       "rule": "Does the block put at most three subjects side by side?",
       "source": {
-        "id": "REF-BCG-NYCHA",
+        "id": "REF-NYCHA",
         "section": "Printed slides 33 and 97. Observed in 4 of 4 references, each with two subjects. Four or more subjects go to the options table."
       },
       "basis": "measured, no published source"
@@ -99,8 +95,8 @@
       "rule": "In the versus variant, does the current or baseline state sit left of the proposed state, with both headings naming their state?",
       "when": "a current and a proposed state",
       "source": {
-        "id": "REF-BCG-NYCHA",
-        "section": "Printed slide 33, current state left and recommended future state right. Also seen in the McKinsey WMATA slide. Left-to-right reading as time order."
+        "id": "REF-NYCHA",
+        "section": "Printed slide 33, current state left and recommended future state right. Also seen in the WMATA slide. Left-to-right reading as time order."
       },
       "basis": "convention"
     }
@@ -132,8 +128,8 @@
       "id": "comparison-column-balance",
       "what": "Narrowest column width relative to the widest",
       "how": "Take each subject column's heading or column box width, excluding a row label column. Divide the narrowest by the widest. Multiply by 100.",
-      "min": 86.0,
-      "max": 100.0,
+      "min": 86,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 4 measured references: 3 PDF pages in 2 published decks and 1 published slide raster. Each reference gives the page and sampled geometry. The 86.0 low end is the versus variant."
     },

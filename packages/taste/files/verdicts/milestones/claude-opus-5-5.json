@@ -1,7 +1,7 @@
 {
   "block": "milestones",
   "definition": "sha256:edc91c976ac7d2ceac42f11dd2afbfa79997f41b4857bedb13dba667ab074ea1",
-  "checklist": "sha256:a4b010d76a3fa2923c611efca5325f7c26e7af68f18e78db3b43fccce5fb1e31",
+  "checklist": "sha256:c4054905d7596292d96e3fa186bd309c3634e6a23a05406322ebcf6dd55a8f24",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

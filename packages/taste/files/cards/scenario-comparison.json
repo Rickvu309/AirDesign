@@ -17,8 +17,7 @@
       "what was measured": "Exhibit 31, Workforce needs, FTEs: two panels side by side, Base forecast and Scenario forecast, each stacking the same seven staff groups in the same order with the 2019 starting point beside the 2040 figure, totals 6,543 and 6,402, and a percentage badge per group. Source page 595.3 x 841.9 pt fitted at 1.2828 px/pt; panels from heading to badge column [320.6, 325.7, 482.6, 456.4] and [506.3, 325.7, 668.5, 456.4] px, 162.0 and 162.2 px wide with a 23.7 px gap; panel headings 10.9 px, figures 9.0 px. Measured case-balance 99.9, gutter-share 6.82."
     },
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Personal luxury market 2023 expected scenarios: two cases stacked, 'Optimistic Scenario: High expected global growth' and 'Base Scenario: Slow-down of Western Consumers not compensated by Asian acceleration', each a 32 px bold name with a 28 px definition (one line and two lines), a 152.3 px circle badge holding the figure (+11-13% and +7-9% vs 2022 at 36 px) and a grey box of two 28 px assumption bullets. Page 960 x 540 pt at 2.0 px/pt; case extents from name to box bottom [1255.8, 250.9, 1890.0, 591.8] and [1255.8, 633.4, 1890.0, 1009.6] px, 340.9 and 376.2 px tall, 41.6 px apart. Measured case-balance 90.6 (along the stacking direction), gutter-share 5.48."
     },
@@ -139,7 +138,7 @@
       "what": "Smallest case card relative to the largest",
       "how": "Take each case's card box from its name to its last line. Divide the smallest extent along the direction the cases are laid out (width side by side, height stacked) by the largest. Multiply by 100.",
       "min": 90.6,
-      "max": 100.0,
+      "max": 100,
       "unit": "%",
       "basis": "Measured, no published source. Observed 99.7 (CBES), 99.9 (Landspítali) and 90.6 (Altagamma, whose base case carries a two-line definition) in 3 references. OBR draws no case boxes and is left out."
     },

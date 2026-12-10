@@ -6,26 +6,22 @@
   "job": "Items in order with a figure and a small bar each. Use it to show a top ten.",
   "references": [
     {
-      "title": "McKinsey, Brazil Digital Report (webinar)",
-      "url": "https://assets.ctfassets.net/ws3ue388i71x/rgMP6ZtBa56TKYnrL7VLJ/c5438055755c274fdb565d0ee30d51f7/Brazil_Digital_Report_-_Webinar_V8__3_.pdf",
+      "title": "A consulting firm's published deck",
       "page": 5,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Four “Top 10 companies market cap, USD bn” lists (US and China, 2010 and 2019), each a logo, a value and a bar, ranked largest first. First 2019 US list: bars 39.8 px high on a 55.7 px row pitch, values 24 px. Pitch 2.32 value sizes, bar fill 0.71 of the pitch. Ten rows per list."
     },
     {
-      "title": "McKinsey Global Institute, Context for global growth and development, United Nations, 2014",
-      "url": "https://www.un.org/esa/ffd/wp-content/uploads/2014/11/gc-Presentation_Manyika_10Nov14.pdf",
+      "title": "A consulting firm's published deck",
       "page": 5,
       "what was measured": "Fitted to height at 2.04 px/pt (page [705.6, 529.2] pt, a 1440 px wide canvas). “Internet GDP contribution, % of total GDP, 2010”: 13 countries ranked largest first, names 28.7 px, values 29.1 px at the bar ends, bars 36.8 px on a 50.5 px pitch, a reference line “Mature country average = 3.4”. Pitch 1.74 value sizes, bar fill 0.73. A second ranked panel on the right keeps the same row order."
     },
     {
-      "title": "BCG for the Hewlett Foundation, The Open Educational Resources Ecosystem, 2013",
-      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "title": "A consulting firm's published deck",
       "page": 21,
       "what was measured": "Fitted to height at 2 px/pt (page [756.1, 540] pt). “Which is the most important reason why you use OER?”: 11 reasons ranked largest first with “Other” last, values 22.1 px on a 35.2 px pitch, the top two bars in an accent colour. Pitch 1.59 value sizes. The bars are not vector shapes, so bar fill was not measured."
     },
     {
-      "title": "Accenture, 2021 P&C Underwriting Survey",
-      "url": "https://riskandinsurance.com/wp-content/uploads/2021/12/TI-Accenture_PC_Underwriter_Survey-_vf.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Time allocation by type of activity”: nine activities ranked largest first, names 24 px right-aligned (two lines where long), values 24 px at the bar ends, bars 44.2 px on a 79.6 px pitch, colour by activity group. “Other” sits at its rank (10%), not last. Pitch 3.32 value sizes, bar fill 0.56."
     }
@@ -62,7 +58,7 @@
       "id": "rank-values",
       "rule": "Does every row print its value, so the order can be read without the bars?",
       "source": {
-        "id": "REF-MCK-BRAZIL-DIGITAL",
+        "id": "REF-BRAZIL-DIGITAL",
         "section": "PDF p. 5, a value at every bar end. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -110,7 +106,7 @@
     },
     {
       "case": "Long item names",
-      "expected": "Wrap names on word boundaries in a name column capped near a third of the width, right-aligned to the bars; the row pitch grows (the Accenture reference reaches 3.32 value sizes)."
+      "expected": "Wrap names on word boundaries in a name column capped near a third of the width, right-aligned to the bars; the row pitch grows (one reference reaches 3.32 value sizes)."
     },
     {
       "case": "A missing value",
@@ -133,7 +129,7 @@
       "min": 1.59,
       "max": 3.32,
       "unit": "value sizes",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Four exhibits (McKinsey twice, BCG, Accenture). The top of the range comes from two-line names."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Four exhibits (one deck twice, two others once). The top of the range comes from two-line names."
     },
     {
       "id": "rank-bar-fill",
@@ -142,7 +138,7 @@
       "min": 0.55,
       "max": 0.73,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits; the BCG bars are not vector shapes and were not measured."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits; one deck's bars are not vector shapes and were not measured."
     }
   ]
 }

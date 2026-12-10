@@ -5,26 +5,22 @@
   "job": "Answer the questions the audience will ask, each question as a row beside or above its short answer, to deal with objections before they are raised.",
   "references": [
     {
-      "title": "EY, Infrastructure Barometer Italy (2020)",
-      "url": "https://media2-col.corriereobjects.it/pdf/2020/dataroom/EY-Italian-infrastructure-barometer.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Four survey questions in a 2 × 2 grid, each marked by a yellow “Q” box, with its answer as a labelled chart directly beneath, and a remarks line under the grid. Page [960, 540] pt, k=2.0. Questions 28.1 px, answer labels 22–24 px; question frames 736–808 px wide. Questions 12–27 words; answers are three or five labelled values. Measured qa-pairs=4, qa-question-share=null (stacked), qa-size-ratio=1.17, qa-answer-words-max=10 (answer labels)."
     },
     {
-      "title": "Strategy&, eReadiness 2023 survey report",
-      "url": "https://www.strategyand.pwc.com/it/en/assets/pdf/ereadiness-study-2023.pdf",
+      "title": "A consulting firm's published deck",
       "page": 9,
       "what was measured": "Five question rows (“What is your annual gross income?” …) as white-on-black labels with icons in a left column; the answers for three customer groups sit level in three columns to the right as large figures and bars. Page [960, 540] pt, k=2.0. Question labels x 71–490 px of a block x 71–1844 px; questions 28 px, answer figures 56 px, answer labels 24 px. Measured qa-pairs=5, qa-question-share=23.6, qa-size-ratio=null (answers are figures, larger than the questions), qa-answer-words-max=3."
     },
     {
-      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2018",
-      "url": "https://www.rolandberger.com/publications/publication_pdf/roland_berger_global_automotive_supplier_study_2018.pdf",
+      "title": "A consulting firm's published deck",
       "page": 67,
       "what was measured": "“Key questions and key takeaways for suppliers”: five questions in a left column under “Key questions for suppliers” and three answers as takeaways in a shaded right column; the answers are not paired one to one with the questions. Page [780, 540] pt, k=2.0. Questions x 116–1086 px, takeaways x 1122–1441 px, both 30 px. Questions 13–17 words, takeaways 4–9 words. Measured qa-pairs=5, qa-question-share=null (answers not per question), qa-size-ratio=1.0, qa-answer-words-max=9."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: working materials (2016)",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 276,
       "what was measured": "Three lettered key questions (A–C) in a left column under “Key questions”, each level with its answer (“Our approach”, two or three points) in a right column. Page [780, 540] pt, k=2.0. Questions x 165–641 px at 31.9 px, answers x 873–1455 px at 28.1 px; block x 30–1455 px. Answers 15–17 words. Narrowest question line 29 characters. Measured qa-pairs=3, qa-question-share=42.9, qa-size-ratio=1.14, qa-answer-words-max=17."
     }
@@ -61,8 +57,8 @@
       "id": "qa-paired",
       "rule": "Does each answer sit level with, or directly under, its own question, in the same order?",
       "source": {
-        "id": "REF-BCG-DALLAS",
-        "section": "PDF p. 276, answers level with lettered questions. Observed in 3 of 4 references (level in two, beneath in one); Roland Berger 2018 p. 67 answers the questions as a set."
+        "id": "REF-DALLAS",
+        "section": "PDF p. 276, answers level with lettered questions. Observed in 3 of 4 references (level in two, beneath in one); a 2018 supplier study p. 67 answers the questions as a set."
       },
       "basis": "measured, no published source"
     },
@@ -79,7 +75,7 @@
       "id": "qa-answer-short",
       "rule": "Is each answer at most two lines or three short points?",
       "source": {
-        "id": "REF-BCG-DALLAS",
+        "id": "REF-DALLAS",
         "section": "PDF p. 276, answers of 15–17 words in two or three points. Observed in 4 of 4 references (17 words or fewer)."
       },
       "basis": "measured, no published source"
@@ -97,7 +93,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 720 px for questions beside answers: a 300 px question column holds the narrowest expert question line (Strategy& eReadiness p. 9, “What is your annual”, 271 px in Inter Bold 28 px), a 24 px gap, and the narrowest expert answer line, 29 characters (395 px in Inter 28 px). A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 720 px for questions beside answers: a 300 px question column holds the narrowest expert question line (eReadiness p. 9, “What is your annual”, 271 px in Inter Bold 28 px), a 24 px gap, and the narrowest expert answer line, 29 characters (395 px in Inter 28 px). A smaller box is refused with the minimum named."
     },
     {
       "case": "Two questions and five questions",
@@ -117,7 +113,7 @@
     },
     {
       "case": "Answers that are figures",
-      "expected": "Set each figure level with its question as a value label; the question stays the row's text anchor (Strategy& eReadiness p. 9)."
+      "expected": "Set each figure level with its question as a value label; the question stays the row's text anchor (eReadiness p. 9)."
     }
   ],
   "measures": [
@@ -134,8 +130,8 @@
       "id": "qa-question-share",
       "what": "Question column width relative to the block",
       "how": "Divide the question column's width (block left edge to the questions' right edge) by the block width. Multiply by 100. Only for answers beside questions.",
-      "min": 23.0,
-      "max": 43.0,
+      "min": 23,
+      "max": 43,
       "unit": "%",
       "basis": "Observed min–max from 2 measured PDF pages in 2 published decks. Each reference gives the page and sampled geometry."
     },
@@ -143,7 +139,7 @@
       "id": "qa-size-ratio",
       "what": "Question size relative to answer text",
       "how": "Divide the question text size by the answer text size. Only for answers in words.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.2,
       "unit": "ratio",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry."

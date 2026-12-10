@@ -130,7 +130,7 @@
       "what": "Sample DFD element-name ink height",
       "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Read the height of the visible glyphs in one sample element name, excluding its icon, ID and second line. This is ink height.",
       "min": 7.2,
-      "max": 30.0,
+      "max": 30,
       "unit": "px",
       "basis": "Measured, no published source. Gane 7.21 px, Visio 28.8 px, Kentucky 21.39 and 29.92 px, PDS 9.14 px. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
     },
@@ -139,7 +139,7 @@
       "what": "Sample gap on a data flow",
       "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Take the clear distance along the stated horizontal or vertical axis between the two sampled shape outlines, ignoring the link stroke.",
       "min": 25.8,
-      "max": 288.0,
+      "max": 288,
       "unit": "px",
       "basis": "Measured, no published source. Gane 25.90 px, Visio 288.0 px, Kentucky 192.48 and 155.06 px, PDS 164.52 px. The open boundary stubs and frameless examples give no enclosing zone inset. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box."
     }

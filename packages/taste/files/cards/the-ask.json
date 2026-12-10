@@ -29,10 +29,9 @@
       "what was measured": "PDF page 960 x 540 pt, k=2.0. Grey title bar with the deck name (40 px bold white), the heading 'Recommendation' (80 px, dark blue), then one light grey panel (1726 x 362 px) with a 10 px blue top rule that holds the single decision sentence 'Provide authorization to conduct Public Hearings ... FY2025-2030 Capital Improvement Program' in 52 px Arial, 3 lines, left-aligned. No figure. Measured ask-figure-size=null (a decision, no amount), ask-items=1, ask-words=21, ask-figure-ratio=null."
     },
     {
-      "title": "BCG for WMATA, Bus Transformation Project board update (board book, 2019)",
-      "url": "https://www.wmata.com/content/dam/wmata-com/migrated-assets/about/board/meetings/board-pdfs/upload/3b-bus-transformation-project-update.pdf",
+      "title": "A consulting firm's published deck",
       "page": 29,
-      "what was measured": "PDF page 792 x 612 pt (rotated, shown landscape), k=1.765; section slides carry BCG copyright. Left half is a solid blue panel with heading 'Next Steps' (43.7 px bold white) over the single ask 'Seek endorsement of the vision, goals, strategy, and recommendations of the Bus Transformation Project (January 2020)' (26.3 px white, 3 lines); the right half is a picture of the strategy cover. No figure. Measured ask-figure-size=null, ask-items=1, ask-words=16, ask-figure-ratio=null."
+      "what was measured": "PDF page 792 x 612 pt (rotated, shown landscape), k=1.765; section slides carry the firm's copyright. Left half is a solid blue panel with heading 'Next Steps' (43.7 px bold white) over the single ask 'Seek endorsement of the vision, goals, strategy, and recommendations of the Bus Transformation Project (January 2020)' (26.3 px white, 3 lines); the right half is a picture of the strategy cover. No figure. Measured ask-figure-size=null, ask-items=1, ask-words=16, ask-figure-ratio=null."
     }
   ],
   "rules": [
@@ -109,8 +108,8 @@
       "id": "ask-figure-size",
       "what": "Headline figure size",
       "how": "Read the ask figure text layer's font size on a 1920 × 1080 slide.",
-      "min": 53.0,
-      "max": 135.0,
+      "min": 53,
+      "max": 135,
       "unit": "px",
       "basis": "Observed min–max from 3 measured references, min rounded down and max rounded up. Measured on the 3 funding asks; decision asks have no figure. 135 px when the figure stands alone, 53-65 px inline in a headline."
     },

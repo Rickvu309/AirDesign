@@ -25,7 +25,7 @@
       "id": "candlestick-periods",
       "rule": "Does the chart show one candle for each trading period, in time order along the time axis?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Change over time, Stock price (“Usually focused on day-to-day activity, these charts show opening/closing and hi/low points of each day”)"
       },
       "basis": "standard"
@@ -34,7 +34,7 @@
       "id": "candlestick-price-range",
       "rule": "Does each candle show the period’s high and low as a thin line and its open and close as a wider body, all on one price scale?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Change over time, Stock price (“show opening/closing and hi/low points”); body and shadow names from StockCharts, Introduction to Candlesticks, Formation of Candlestick Charts"
       },
       "basis": "standard"

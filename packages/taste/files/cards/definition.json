@@ -5,26 +5,22 @@
   "job": "Introduce a word the deck relies on: the term, then one or two plain sentences saying what it means, with its source when the meaning is borrowed.",
   "references": [
     {
-      "title": "BCG Henderson Institute at the EPCA Annual Meeting, Ecosystems in chemicals (2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "“Working definition of a business ecosystem”: the term in the 68 px title, the meaning as one quoted sentence in 60 px italic with key words underlined. Page [960, 540] pt, k=2.0. Definition lines x 184–1754 px, three lines, 23 words, longest line 54 characters. No source on the slide. Measured def-term-ratio=1.13, def-words=23, def-width-share=81.8."
     },
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 810,
       "what was measured": "“Business tourism is defined as meetings, incentives, conference and exhibitions (MICE)”: the acronym in a hexagon, its four parts in 49 px initials, each part defined in a 24.5 px paragraph in two columns under a “Definition” heading; source line names IAPCO. Page [706, 529] pt, k=2.041. Narrowest definition frame x 1078–1404 px (326 px), longest line 29 characters. Words per part 12–42. Measured def-term-ratio=2.0, def-words=42 (longest part), def-width-share=23.1."
     },
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 76,
       "what was measured": "Two terms defined side by side: “HYPER-SPECIALIZATION:” and “HYPER-PERSONALIZATION:” as run-in caps leads, each followed by its meaning in caps (36–40 px). Page [960, 540] pt, k=2.0. Left definition x 171–903 px, 15 words; right 18 words. Measured def-term-ratio=1.11, def-words=15..18, def-width-share=38.1."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack (2015)",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 3,
       "what was measured": "A boxed “Definition” panel (32 px heading) above the sector figures: “Defined broadly to include both industries classified as ‘cultural’ or ‘creative’ by the ABS ANZSIC classifications …” in 24 px, naming the classification it rests on. Page [780, 540] pt, k=2.0. Frame x 86–1030 px, 4 lines, 42 words. Measured def-term-ratio=1.33 (heading to text), def-words=42, def-width-share=60.5."
     }
@@ -61,7 +57,7 @@
       "id": "def-class-and-difference",
       "rule": "Does the meaning say what kind of thing the term is and what sets it apart from things like it?",
       "source": {
-        "id": "REF-BCG-EPCA-CHEMICALS-2023",
+        "id": "REF-EPCA-CHEMICALS-2023",
         "section": "PDF p. 6, “a dynamic group of largely independent economic players that create …”. Observed in 4 of 4 references (class, then the distinguishing traits)."
       },
       "basis": "references"
@@ -71,8 +67,8 @@
       "rule": "If the meaning is borrowed from an outside body, standard or author, is that source named on the slide?",
       "when": "a meaning borrowed from an outside source",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
-        "section": "PDF p. 810, source line names IAPCO; BCG Victoria p. 3 names the ABS classification. Observed in 2 of 4 references; the other two give their own working definitions."
+        "id": "REF-LEBANON-2018",
+        "section": "PDF p. 810, source line names IAPCO; Victoria p. 3 names the ABS classification. Observed in 2 of 4 references; the other two give their own working definitions."
       },
       "basis": "measured, no published source"
     },
@@ -98,7 +94,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 624 px, half the 4:3 box. The narrowest expert definition line, 29 characters (McKinsey Lebanon p. 810), needs 505 px at the body size in Inter 36 px, so half the 4:3 box is the larger bound. A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 624 px, half the 4:3 box. The narrowest expert definition line, 29 characters (Lebanon p. 810), needs 505 px at the body size in Inter 36 px, so half the 4:3 box is the larger bound. A smaller box is refused with the minimum named."
     },
     {
       "case": "A one-word term with a short meaning",
@@ -110,11 +106,11 @@
     },
     {
       "case": "Several terms",
-      "expected": "Refuse past two terms and point to the glossary block; two closely paired terms may sit side by side (BCG Altagamma p. 76)."
+      "expected": "Refuse past two terms and point to the glossary block; two closely paired terms may sit side by side (Altagamma p. 76)."
     },
     {
       "case": "An acronym",
-      "expected": "Show the acronym as the term and spell out its parts beneath it before the meaning (McKinsey Lebanon p. 810)."
+      "expected": "Show the acronym as the term and spell out its parts beneath it before the meaning (Lebanon p. 810)."
     },
     {
       "case": "A borrowed definition",
@@ -126,8 +122,8 @@
       "id": "def-term-ratio",
       "what": "Term size relative to the meaning",
       "how": "Divide the term text size by the meaning text size.",
-      "min": 1.0,
-      "max": 2.0,
+      "min": 1,
+      "max": 2,
       "unit": "ratio",
       "basis": "Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry."
     },
@@ -144,8 +140,8 @@
       "id": "def-width-share",
       "what": "Meaning text frame width relative to the slide",
       "how": "Divide the meaning text frame width by the slide width. Multiply by 100.",
-      "min": 23.0,
-      "max": 82.0,
+      "min": 23,
+      "max": 82,
       "unit": "%",
       "basis": "Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry. The 23% case is one of four definitions set in two columns."
     }

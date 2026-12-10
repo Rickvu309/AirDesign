@@ -53,7 +53,7 @@
       "id": "pictogram-whole-icons",
       "rule": "Is every icon drawn whole, with no icon cut or partly filled to show a fraction?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Magnitude / Isotype (pictogram) (\"use only with whole numbers (do not slice off an arm to represent a decimal)\")"
       },
       "basis": "standard"

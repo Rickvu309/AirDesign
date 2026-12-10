@@ -6,20 +6,17 @@
   "job": "Compare values across items using horizontal lengths. Long category names fit beside the bars. Group related series to compare them within each category, or stack additive components to show how they make up each total.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 23,
       "what was measured": "Share of vehicles in operation, 24 ranked bars with emphasis on F-Series. PDF vector geometry. Category mark envelope height 9.84 pt, median category pitch 15.76 pt, mark span x=417.12–710.64 pt and leftmost category text x=316.73 pt. Measured category fill 62.4% and mark width share 74.5%."
     },
     {
-      "title": "BCG for the Hewlett Foundation, The Open Education Resources Ecosystem",
-      "url": "https://www.hewlett.org/wp-content/uploads/2016/08/The%20Open%20Educational%20Resources%20Ecosystem.pdf",
+      "title": "A consulting firm's published deck",
       "page": 21,
       "what was measured": "Left panel, seven types of open educational resources used. PDF vector geometry. Category mark envelope height 18.74 pt, median category pitch 30 pt, mark span x=163.99–322.22 pt and leftmost category text x=34.27 pt. Measured category fill 62.5% and mark width share 55.0%."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 20,
       "what was measured": "Left panel, four qualification categories with two bars apiece. Measured each two-bar cluster as one category envelope. PDF vector geometry. Category mark envelope height 31.5 pt, median category pitch 41.25 pt, mark span x=95.63–280.88 pt and leftmost category text x=5.44 pt. Measured category fill 76.4% and mark width share 67.3%."
     },
@@ -154,7 +151,7 @@
       "id": "bar-category-fill",
       "what": "Share of each category slot occupied by marks",
       "how": "Take the median height of the union of bar segment or cluster boxes for each drawn category. Divide it by the median distance between adjacent category centres, excluding gaps added between named groups. Multiply by 100.",
-      "min": 40.0,
+      "min": 40,
       "max": 76.4,
       "unit": "%",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. Across two simple, one grouped and one stacked exhibit. The single stacked sample is sparser than the simple and grouped samples."

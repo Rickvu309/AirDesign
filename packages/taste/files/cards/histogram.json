@@ -12,20 +12,17 @@
       "what was measured": "Fitted to height at 1.36 px/pt (portrait page). Figure 3.A, 2024 panel: number of participants by projected growth range, 9 equal bins. Columns 40.3 px on a 53.7 px pitch, gap 33.3% of the column width; bin ranges under the column centres; count axis; from zero; the previous round as a dashed step outline. Chart 554.1 px wide."
     },
     {
-      "title": "BCG for the City of Dallas, Loose Dogs in Dallas: Strategic Recommendations, 2016",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 328,
       "what was measured": "Fitted at 2 px/pt (page [780, 540] pt). Distribution of dogs by length of stay, 19 bins, the last ones wider or open. Columns 34.5 px on a 55.4 px pitch, gap 60.6%; values on the columns (19.9 px); the tail over 15 days highlighted in brown; the average marked by an arrow and a grey bin. Chart 1098.3 px wide."
     },
     {
-      "title": "Bain & Company, Syracuse University Diagnostic Report, 2014",
-      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 28,
       "what was measured": "Fitted at 2 px/pt. Managers by span of control, 16 bins with an open last bin. Columns 23.7 px on a 35.5 px pitch, gap 49.8%; values on the columns (about 20 px, outlined glyphs); the first three bins (narrow spans) highlighted in red. Chart 621.1 px wide."
     },
     {
-      "title": "McKinsey & Company for the Danish Energy Agency, Forsyningssektorens effektiviseringspotentiale, 2016",
-      "url": "https://ens.dk/media/1853/download",
+      "title": "A consulting firm's published deck",
       "page": 213,
       "what was measured": "Fitted to height at 2.04 px/pt. Frequency of utilities by efficiency score, 2012 panel, 6 bins. Columns 46.5 px on a 64.9 px pitch, gap 39.6%; bin ranges under the columns and values on them (14.2 px); from zero. Chart 448.1 px wide."
     },
@@ -50,7 +47,7 @@
       "id": "histogram-small-gaps",
       "rule": "Are the gaps between columns clearly narrower than the columns, so the shape of the distribution reads as one outline?",
       "source": {
-        "id": "FT-VV-EN",
+        "id": "CHART-CHOOSER-EN",
         "section": "Distribution / Histogram: “keep the gaps between columns small to highlight the ‘shape’ of the data”"
       },
       "basis": "standard"
@@ -95,7 +92,7 @@
       "id": "histogram-distribution-message",
       "rule": "Is the message about the shape of the values (where most fall, how wide, a skew or tail), not a ranking of named items? Named items go to the bar or ranked list block.",
       "source": {
-        "id": "FT-VV-EN",
+        "id": "CHART-CHOOSER-EN",
         "section": "Distribution (“show values in a dataset and how often they occur”)"
       },
       "basis": "standard"
@@ -104,7 +101,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum box of 600 × 400 px: the narrowest reference slide chart is 448.1 px for 6 bins (McKinsey); at our 20 px chart labels a range label such as “40–50” needs about 60 px, so 8 bins take about 480 px plus a value axis column of 60 px. Below it, refuse and name the minimum."
+      "expected": "Declare a minimum box of 600 × 400 px: the narrowest reference slide chart is 448.1 px for 6 bins; at our 20 px chart labels a range label such as “40–50” needs about 60 px, so 8 bins take about 480 px plus a value axis column of 60 px. Below it, refuse and name the minimum."
     },
     {
       "case": "Three bins",

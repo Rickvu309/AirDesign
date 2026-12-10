@@ -5,32 +5,27 @@
   "job": "Break one problem into branch questions and progressively more specific subquestions. Use the tree to show which questions need answers to resolve the main problem.",
   "references": [
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling Del 2: det understøttende materiel- og IT-område",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 15,
       "what was measured": "Slide 'Optimering af anskaffelser kan nedbrydes i udgiftskategorier' on printed p. 14. Total acquisition cost (root) splits into 4 cost phases, each into 3-5 cost categories to act on. Measured the filled node boxes only, excluding the column headers, the round icons on the phase boxes, the title and the source line. Approximate node envelope x=36–719 pt and y=139–508 pt, root box x=36–174 pt and y=276–358 pt, first-rank band x=220–350 pt, y=148–508 pt. Rank x-bands 36–174; 220–350; 439–719 pt with 1, 4, 16 nodes; gaps between ranks 46.4, 89.5 pt."
     },
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling Del 2: det understøttende materiel- og IT-område",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 231,
       "what was measured": "Right-hand exhibit 'Opstilling af nettopotentiale på 25,8 mio. kr.' on the slide 'Oprindelig rapport vurderede et potentiale på ~26 mio. kr.' on printed p. 230. Net annual proceeds (root) splits into gross savings and the payroll cost of running the change, each into 2 or 6 line items that end in a value cell. Measured the filled node boxes, with each leaf label merged with its value cell into one leaf row; the left text column, the exhibit header, the dashed divider and the source line are excluded. Approximate node envelope x=287–739 pt and y=173–467 pt, root box x=287–390 pt and y=249–316 pt, first-rank band x=401–505 pt, y=173–391 pt. Rank x-bands 287–390; 401–505; 519–739 pt with 1, 2, 8 nodes; gaps between ranks 10.8, 13.5 pt."
     },
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, Materialesamling Del 2: det understøttende materiel- og IT-område",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 264,
       "what was measured": "Left exhibit 'Rejser som udgiftsdriver' on the slide 'Udgifter til forplejning og befordring udgør 80 pct. af baseline' on printed p. 263. Travel-related cost (root) splits into direct and indirect cost, then into 4 + 1 cost drivers; an examples column and a cost-base bar chart sit to the right of the leaves. Measured the filled node boxes of the tree only, excluding the numbered badges, the examples column, the bar chart, the grey intro box, the title and the footnotes. Approximate node envelope x=36–336 pt and y=189–464 pt, root box x=36–127 pt and y=310–357 pt, first-rank band x=140–222 pt, y=273–464 pt. Rank x-bands 36–127; 140–222; 250–336 pt with 1, 2, 5 nodes; gaps between ranks 12.7, 27.9 pt."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 393,
       "what was measured": "Slide A6 'Decline in RoE in recent years is driven by an increase in cost of funds witnessed over the last three years - Alfa banks' (RoE tree) on printed p. 393. RoE (root) splits into RoAA and equity to assets, RoAA into 4 P&L lines, total revenues into 4 income and expense lines; depth is uneven and the operators ÷, −, + sit on the joins. Measured the outlined node boxes, excluding the C/I annotation box pinned under OPEX, the diagonal watermark, the subtitle and the source bar. Approximate node envelope x=9–688 pt and y=91–473 pt, root box x=9–148 pt and y=194–281 pt, first-rank band x=189–328 pt, y=159–325 pt. Rank x-bands 9–148; 189–328; 369–508; 549–688 pt with 1, 2, 4, 4 nodes; gaps between ranks 40.9, 40.3, 41.3 pt."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision, full report",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 899,
       "what was measured": "Slide A 'Lebanon's BPO value proposition is to be built around three sectorial & three functional plays' on printed p. 899. BPO in Lebanon (root) splits into vertical and horizontal plays, each into 3 prioritised plays, each ending in one box of example services. Measured the filled and outlined node boxes, excluding the green column-header band, the A1/A2 badges, the play icons, the title and the page bar. Approximate node envelope x=14–692 pt and y=121–487 pt, root box x=14–113 pt and y=269–339 pt, first-rank band x=148–247 pt, y=184–424 pt. Rank x-bands 14–113; 148–247; 272–421; 451–692 pt with 1, 2, 6, 6 nodes; gaps between ranks 35.3, 24.8, 30.0 pt."
     }
@@ -76,7 +71,7 @@
       "id": "issue-single-parent",
       "rule": "Can every non-root node be traced back to the root through one unambiguous chain of parent edges?",
       "source": {
-        "id": "REF-BCG-DK-DEFENCE-COST-TREE",
+        "id": "REF-DK-DEFENCE-COST-TREE",
         "section": "Printed p. 14. Observed in 5 of 5 cited left-to-right client exhibits."
       },
       "basis": "measured, no published source"
@@ -85,7 +80,7 @@
       "id": "issue-rank",
       "rule": "Is the first split laid out as a single visual rank of peers, with the root on its own rank?",
       "source": {
-        "id": "REF-MCK-LEBANON-BPO-TREE",
+        "id": "REF-LEBANON-BPO-TREE",
         "section": "Printed p. 899. Observed in 5 of 5 cited left-to-right client exhibits."
       },
       "basis": "measured, no published source"
@@ -94,7 +89,7 @@
       "id": "issue-routing",
       "rule": "Do links travel through the spaces between nodes without crossing an unrelated node or another branch?",
       "source": {
-        "id": "REF-BCG-DK-DEFENCE-NET-POTENTIAL-TREE",
+        "id": "REF-DK-DEFENCE-NET-POTENTIAL-TREE",
         "section": "Printed p. 230. Observed in 5 of 5 cited left-to-right client exhibits. A junction shared by siblings is part of their own branch."
       },
       "basis": "measured, no published source"
@@ -130,7 +125,7 @@
       "min": 14,
       "max": 31,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in five left-to-right trees from two client reports (BCG for the Danish Ministry of Defence, McKinsey for the Lebanese Ministry of Economy and Trade); min rounded down, max up."
+      "basis": "Measured, no published source. Observed min–max in five left-to-right trees from two client reports (the Danish Ministry of Defence, the Lebanese Ministry of Economy and Trade); min rounded down, max up."
     },
     {
       "id": "issue-root-gap",
@@ -139,7 +134,7 @@
       "min": 10,
       "max": 36,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in five left-to-right trees from two client reports (BCG for the Danish Ministry of Defence, McKinsey for the Lebanese Ministry of Economy and Trade); min rounded down, max up."
+      "basis": "Measured, no published source. Observed min–max in five left-to-right trees from two client reports (the Danish Ministry of Defence, the Lebanese Ministry of Economy and Trade); min rounded down, max up."
     },
     {
       "id": "issue-leaf-share",
@@ -148,7 +143,7 @@
       "min": 20,
       "max": 49,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in five left-to-right trees from two client reports (BCG for the Danish Ministry of Defence, McKinsey for the Lebanese Ministry of Economy and Trade); min rounded down, max up."
+      "basis": "Measured, no published source. Observed min–max in five left-to-right trees from two client reports (the Danish Ministry of Defence, the Lebanese Ministry of Economy and Trade); min rounded down, max up."
     }
   ]
 }

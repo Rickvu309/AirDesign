@@ -126,7 +126,7 @@
       "what": "Result figure size",
       "how": "Read the result figure text layer's font size on a 1920 × 1080 slide.",
       "min": 34.7,
-      "max": 100.0,
+      "max": 100,
       "unit": "px",
       "basis": "Observed min–max from 4 measured references, min rounded down and max rounded up."
     },

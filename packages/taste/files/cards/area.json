@@ -6,26 +6,22 @@
   "job": "A filled line, single or stacked. Use it to show volume over time.",
   "references": [
     {
-      "title": "Bain & Company, 2023 Global Private Equity Report, roadshow deck",
-      "url": "https://www.bain.com/globalassets/about/2023-global-pe-report---roadshow-deck.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Two single-series areas side by side, “Average EBITDA purchase price multiple for leveraged buyout transactions”, US and Europe, 2000 to 2022, light grey fill from a zero baseline with the series drawn as a red line on top, latest value 11.9x and 10.7x printed at the right. US area [139.9, 401.0, 895.0, 921.4], 755.0 × 520.3 px, aspect 1.45; Europe 756.1 × 545.0 px, aspect 1.39. Width 39.3% of slide width each."
     },
     {
-      "title": "McKinsey, COVID-19 briefing note: global health and crisis response, March 2020",
-      "url": "https://confimprese.it/wp-content/uploads/2020/04/Mckinsey-Covid-19.pdf.pdf.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Stacked area “Cumulative number of cases since March 1 – March 24, thousands”, 11 country series on 24 daily dates, zero baseline, key at the right in stack order. Union of area layers [148.6, 347.5, 1211.3, 845.5], 1062.7 × 498.0 px, aspect 2.13, width 55.3% of slide width. Eleven series, so this reference breaks the series limit below."
     },
     {
-      "title": "Strategy& (PwC), Electric vehicle sales review Q4 2022",
-      "url": "https://www.strategyand.pwc.com/tr/tr/pdf/electric-vehicle-sales-review-q4-2022.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Stacked area “Global EV assembly by powertrain type, 2019 – 2028F”: BEV, PHEV, hybrid on a zero baseline, overlaid with three growth lines on a second axis, key below. Union of area layers [269.0, 446.2, 1553.8, 885.8], 1284.7 × 439.6 px, aspect 2.92, width 66.9% of slide width."
     },
     {
-      "title": "PwC for IAB, Podcast advertising revenue study, 2017",
-      "url": "https://www.iab.com/wp-content/uploads/2017/06/PwC_IAB-Podcast-Advertising-Study_FY2016_Final.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). Single-series area “Podcast advertising revenue, by quarter, 2015 – 2016 (in millions)”, eight quarters, values 24 px printed in the area, zero baseline, a trend line labelled “19% CQGR”. Area 1557.8 × 408.6 px, aspect 3.81, width 81.1% of slide width. Eight dates only."
     }
@@ -102,11 +98,11 @@
     },
     {
       "case": "One series",
-      "expected": "Draw one area from zero and name the series in the header, with no key, as Bain and PwC do. If the level need not read as volume, the line block is simpler."
+      "expected": "Draw one area from zero and name the series in the header, with no key, as two of the references do. If the level need not read as volume, the line block is simpler."
     },
     {
       "case": "Five or more series",
-      "expected": "Combine the smallest into “Other” on top until four remain (five for an ordered scale), or split into small multiples on one scale. Eleven series, as in the McKinsey COVID chart, are refused."
+      "expected": "Combine the smallest into “Other” on top until four remain (five for an ordered scale), or split into small multiples on one scale. Eleven series, as in the COVID chart, are refused."
     },
     {
       "case": "Long series names",
@@ -133,7 +129,7 @@
       "min": 1.38,
       "max": 3.82,
       "unit": "ratio",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five exhibits from four decks (Bain twice on one slide, McKinsey, Strategy&, PwC)."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Five exhibits from four decks (one deck twice on one slide, three others once)."
     },
     {
       "id": "area-width-share",
@@ -142,7 +138,7 @@
       "min": 39.3,
       "max": 81.2,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Four slides; the Bain areas sit two to a slide."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Four slides; one deck's areas sit two to a slide."
     }
   ]
 }

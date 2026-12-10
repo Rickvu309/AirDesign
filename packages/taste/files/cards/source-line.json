@@ -4,20 +4,17 @@
   "job": "Where the data comes from, at the bottom of an exhibit.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 14,
       "what was measured": "Source attribution below the exhibit. Source page [960.0, 540.0] pt, fitted at 2 px/pt. union bbox [77.75, 474.394, 452.206, 493.505], font 8.04 pt. Measured type-size=16.080, bottom-inset=0.086."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 26,
       "what was measured": "Source attribution below the exhibit. Source page [780.0, 540.0] pt, fitted at 2 px/pt. union bbox [35.88, 514.898, 623.338, 523.796], font 7.98 pt. Measured type-size=15.960, bottom-inset=0.030."
     },
     {
-      "title": "Bain, Syracuse University Diagnostic Report",
-      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 16,
       "what was measured": "Source attribution below the exhibit. Source page [720.0, 540.0] pt, fitted at 2 px/pt. union bbox [13.536, 504.411, 368.468, 515.319], font 9.0 pt. Measured type-size=18.000, bottom-inset=0.046."
     }
@@ -110,7 +107,7 @@
       "what": "Source text font size",
       "how": "Read the text layer font size on the fitted slide at 1920 × 1080.",
       "min": 15.96,
-      "max": 18.0,
+      "max": 18,
       "unit": "px",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
     },

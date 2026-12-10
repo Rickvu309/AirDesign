@@ -11,16 +11,14 @@
       "what was measured": "Page 1 (A3 landscape, [1190.6, 841.9] pt), worked example \"How do I decrease my fuel costs?\": the goal at the left (Decrease fuel costs), three primary drivers (Reduce fuel price per gallon, Reduce miles driven, Increase efficiency (mpg)), secondary and tertiary drivers to the right, projects at the leaves and a balancing measure (No increase in lateness for work) beside the tree; page 2 gives a second example for enhanced recovery in colorectal surgery. Read for its structure: three levels below the goal, every driver worded as a change (reduce, increase, improve)."
     },
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret (2017), part 2",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 231,
-      "what was measured": "Right-hand exhibit on printed page 230, \"Opstilling af nettopotentiale på 25,8 mio. kr.\": the net potential (root) splits into gross savings and the cost of running the change, then into eight line items, each ending in its value in mio. kr. Page [780, 540] pt, fitted at 2 px/pt, measured as for the issue-tree card (REF-BCG-DK-DEFENCE-NET-POTENTIAL-TREE): node envelope x=287-739 pt, root box 103 pt wide (root share 22.9%), ranks of 1, 2 and 8 nodes, two levels below the root, every leaf carrying a value."
+      "what was measured": "Right-hand exhibit on printed page 230, \"Opstilling af nettopotentiale på 25,8 mio. kr.\": the net potential (root) splits into gross savings and the cost of running the change, then into eight line items, each ending in its value in mio. kr. Page [780, 540] pt, fitted at 2 px/pt, measured as for the issue-tree card (REF-DK-DEFENCE-NET-POTENTIAL-TREE): node envelope x=287-739 pt, root box 103 pt wide (root share 22.9%), ranks of 1, 2 and 8 nodes, two levels below the root, every leaf carrying a value."
     },
     {
-      "title": "McKinsey & Company for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (full report)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 393,
-      "what was measured": "Slide A6, \"Decline in RoE in recent years is driven by an increase in cost of funds ...\": RoE (root) splits into RoAA and equity to assets, then into P&L lines, with the operators on the joins and a 2014-2016 value strip in every node. Measured as for the issue-tree card (REF-MCK-LEBANON-ROE-TREE): ranks of 1, 2, 4 and 4 nodes, three levels below the root, root share 20.5%, every node with values."
+      "what was measured": "Slide A6, \"Decline in RoE in recent years is driven by an increase in cost of funds ...\": RoE (root) splits into RoAA and equity to assets, then into P&L lines, with the operators on the joins and a 2014-2016 value strip in every node. Measured as for the issue-tree card (REF-LEBANON-ROE-TREE): ranks of 1, 2, 4 and 4 nodes, three levels below the root, root share 20.5%, every node with values."
     },
     {
       "title": "Munich Re, Ambition 2030 (Investor Day, December 2025)",
@@ -61,8 +59,8 @@
       "id": "goal-children-account",
       "rule": "Do the sub-goals under each goal together account for it, with any sum or operator shown on the join?",
       "source": {
-        "id": "REF-MCK-LEBANON-ROE-TREE",
-        "section": "Operators on the joins (McKinsey); savings minus costs equal the 25.8 mio. kr. root (BCG); units roll up to the group (Munich Re). Observed in 3 of 4 references"
+        "id": "REF-LEBANON-ROE-TREE",
+        "section": "Operators on the joins (Lebanon); savings minus costs equal the 25.8 mio. kr. root (Danish Defence); units roll up to the group (Munich Re). Observed in 3 of 4 references"
       },
       "basis": "measured, no published source"
     },
@@ -70,8 +68,8 @@
       "id": "goal-one-direction",
       "rule": "Does the tree run in one direction from the root, with every level at one position?",
       "source": {
-        "id": "REF-BCG-DK-DEFENCE-NET-POTENTIAL-TREE",
-        "section": "Left to right in the NHS, BCG and McKinsey trees, top down in Munich Re's, each with its levels in ranks. Observed in 4 of 4 references"
+        "id": "REF-DK-DEFENCE-NET-POTENTIAL-TREE",
+        "section": "Left to right in the NHS, Danish Defence and Lebanon trees, top down in Munich Re's, each with its levels in ranks. Observed in 4 of 4 references"
       },
       "basis": "references"
     },
@@ -136,16 +134,16 @@
       "min": 2,
       "max": 3,
       "unit": "count",
-      "basis": "Measured, no published source. Observed in the cited exhibits: 3 (NHS), 2 (BCG), 3 (McKinsey), 2 (Munich Re)."
+      "basis": "Measured, no published source. Observed in the cited exhibits: 3 (NHS), 2 (Danish Defence), 3 (Lebanon), 2 (Munich Re)."
     },
     {
       "id": "goal-root-share",
       "what": "Width of the goal node against the tree",
       "how": "For a left-to-right tree, divide the root box's width by the width of the node envelope.",
       "min": 20.5,
-      "max": 23.0,
+      "max": 23,
       "unit": "%",
-      "basis": "Measured, no published source. Observed in the cited exhibits (from the issue-tree card's measurements): 20.5% (McKinsey) and 22.9% (BCG), max rounded up; the NHS and Munich Re trees are not measured for this."
+      "basis": "Measured, no published source. Observed in the cited exhibits (from the issue-tree card's measurements): 20.5% (Lebanon) and 22.9% (Danish Defence), max rounded up; the NHS and Munich Re trees are not measured for this."
     }
   ]
 }

@@ -155,7 +155,7 @@
       "what": "Key name size against action size",
       "how": "Divide the font size of a keycap's name by the font size of the action on the same row.",
       "min": 0.85,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed min–max in the three references: Financial Edge 0.86, Visual Studio Code 1.00, IntelliJ IDEA 1.00."
     },
@@ -172,7 +172,7 @@
       "id": "shortcuts-keycap-narrowest",
       "what": "Narrowest keycap's width against its height",
       "how": "Take the narrowest keycap. Divide its width by its height.",
-      "min": 1.0,
+      "min": 1,
       "max": 1.01,
       "unit": "ratio",
       "basis": "Measured, no published source. A single-character key is square in 4 of 5 keycap references (shadcn/ui min-w-5 with h-5, Radix 1.75em both ways, Primer min-width 20px at 20px tall, Financial Edge 17.6 by 17.5 pt)."

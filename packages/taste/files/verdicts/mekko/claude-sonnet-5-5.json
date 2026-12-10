@@ -1,7 +1,7 @@
 {
   "block": "mekko",
   "definition": "sha256:5a5f1d3bf5dde2f0f35922da4f056b2ca15b18b3dc30dec3e382e6eac62e6240",
-  "checklist": "sha256:c60406041bbb92ac6e0baf6aba6e87130dd500600d4271fca4874e8cd4de95ad",
+  "checklist": "sha256:48eff1cc3652e74347ccf5488c562b7e1949eb591d121d58aea8e6d956fb2111",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

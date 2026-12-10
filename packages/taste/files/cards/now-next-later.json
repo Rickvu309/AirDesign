@@ -6,19 +6,16 @@
   "references": [
     {
       "title": "NN/g Design Team, Example UX Roadmap: Customer Portal (in \"UX Roadmaps: Definition and Components\")",
-      "url": "https://media.nngroup.com/media/editor/2020/06/09/screen-shot-2020-06-09-at-120635-pm.png",
       "page": "Figure in the article, raster 1724 × 1294",
       "what was measured": "Read from an 800 px-wide copy and rounded. Three columns headed Now, Next and Future, split by vertical rules, two cards each; every card names its area, a theme, its outcome and the owning team as a tag. Header carries title, owner and date. Card columns x=47–248, 295–496, 543–745 (copy px). Measured columns=3, column-balance=0.995, gutter-to-column=0.23."
     },
     {
-      "title": "BCG for the City of Dallas, \"Recommendations can be prioritized and phased in over time based on estimated effort and impact\"",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 28,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Council deck slide 26: initiatives in three equal grey columns by horizon (Strategic priorities over Long-term opportunities; Medium-term initiatives; Quick wins over Immediate actions), numbered 1 to 5 in order of action, no dates. Columns x=178.4–595.3, 601.8–1018.7, 1024.8–1441.8 px, each 417.0 px wide, gutters 6.5 px. Measured columns=3, column-balance=1.0, gutter-to-column=0.016."
     },
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023, \"Different strategies for Brands required in the short and mid-term\"",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 38,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Two equal columns headed Today and Mid-term on green header bars, actions as text below, no dates. Header bars read from a 640 px render: x about 675–1245 and 1281–1851 px. Header text 48.0 px. Measured columns=2, column-balance=1.0, gutter-to-column about 0.063."
     }
@@ -95,7 +92,7 @@
     },
     {
       "case": "Only two horizons given",
-      "expected": "Draw two equal columns named for their horizons, as BCG's Today and Mid-term. Do not invent a third horizon."
+      "expected": "Draw two equal columns named for their horizons, as one reference's Today and Mid-term. Do not invent a third horizon."
     },
     {
       "case": "One item in a column, or an empty column",
@@ -120,7 +117,7 @@
       "what": "Narrowest column width over widest column width",
       "how": "Read the outer box width of each horizon column. Divide the smallest by the largest.",
       "min": 0.99,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed in 3 references (0.995, 1.0, 1.0); two values from rasters, rounded."
     },

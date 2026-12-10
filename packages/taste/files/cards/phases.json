@@ -5,28 +5,24 @@
   "job": "Show a programme in stages: a row of chevrons in time order, each with its dates and activities below. To report where a plan stands in its steps, use the progress tracker.",
   "references": [
     {
-      "title": "Bain, Syracuse University Diagnostic Report, \"The University may consider designing and implementing change\"",
-      "url": "https://news.syr.edu/wp-content/uploads/2017/04/Innovation-and-Opportunities-Assessment-Report-April-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Printed slide 37: three chevrons (Diagnostic grey as done; Detailed Solution Design and Implementation red), one duration (\"4 months\") over the first, activities as bullets under each. Chevrons x=47.0–484.2, 449.6–953.0, 918.2–1421.7 px, all 140.6 px high, overlapping by 34.8 px. Phase names 43.9–44.0 px, activities 36.0 px. Measured phase-count=3, chevron-aspect=3.58 (widest), width-ratio=0.868, activity-to-label=0.82."
     },
     {
-      "title": "BCG for the City of Dallas, \"Suggested next steps: Critical to divide and conquer, monitor progress, and refine\"",
-      "url": "https://dallascityhall.com/government/Council%20Meeting%20Documents/loose-dogs-in-dallas-strategic-recommendations-to-improve-public-safety-and-animal-welfare_combined_083016.pdf",
+      "title": "A consulting firm's published deck",
       "page": 34,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt. Council deck slide 32: three green chevrons (Assign ownership, Start small, Track Progress) in one band, a column of activities under each. Chevrons x=72.0–567.3, 543.8–1038.8, 1015.3–1510.5 px, 84.0 px high. Phase names 31.7 px, activities 28.1 px. Measured phase-count=3, chevron-aspect=5.90, width-ratio=0.999, activity-to-label=0.89."
     },
     {
-      "title": "McKinsey, project outlook: \"the next ~10 weeks will focus on implementing the solutions developed\" (published in Slideworks' next steps examples)",
-      "url": "https://slideworks-cms.imgix.net/Mc_Kinsey_next_phase_example_da13389948.png",
-      "page": "Slide 53, published as an image in Slideworks' next steps article",
+      "title": "A consulting firm's published deck",
+      "page": "Slide 53, published as an image in a slide template vendor's next steps article",
       "what was measured": "Raster 2544 × 2032 (4:3 slide), read from a 640 px-wide copy and rounded. Three chevrons (Diagnose August–September, Design September–October, Deliver November–December), a \"Today\" marker over the third, which is filled dark; activities in a box below. Each chevron about 165 × 45 units. Measured phase-count=3, chevron-aspect about 3.7, width-ratio about 1.0."
     },
     {
-      "title": "BCG, Proposal for Spend Analysis and Procurement Consulting Services, Commonwealth of Virginia, Figure 3",
-      "url": "https://bloximages.newyork1.vip.townnews.com/richmond.com/content/tncms/assets/v3/editorial/0/07/007c62da-5bcc-517c-88b6-438aff9f5bbf/638a6fc44b48c.pdf.pdf",
+      "title": "A consulting firm's published deck",
       "page": 18,
-      "what was measured": "Printed page 5, Figure 3 \"BCG Procurement Transformations – 2 Phases with Specific Activities and Deliverables\", an embedded raster read from a 640 px-tall render and rounded. Two chevrons (Phase 1 (90 Days) \"Identify the Opportunity\", Phase 2 (120 Days) \"Plan Implementation & Capture Quick Wins\") and a grey \"Next Steps\" column, with rows of activities and deliverables under each. Each chevron about 135 × 30 units. Measured phase-count=3 (two phases and a next column), chevron-aspect about 4.5, width-ratio about 1.0."
+      "what was measured": "Printed page 5, Figure 3 \"Procurement Transformations – 2 Phases with Specific Activities and Deliverables\", an embedded raster read from a 640 px-tall render and rounded. Two chevrons (Phase 1 (90 Days) \"Identify the Opportunity\", Phase 2 (120 Days) \"Plan Implementation & Capture Quick Wins\") and a grey \"Next Steps\" column, with rows of activities and deliverables under each. Each chevron about 135 × 30 units. Measured phase-count=3 (two phases and a next column), chevron-aspect about 4.5, width-ratio about 1.0."
     }
   ],
   "rules": [
@@ -61,7 +57,7 @@
       "id": "phases-activities-under",
       "rule": "Is each phase's list of activities directly under its own chevron and no wider than it, so every activity belongs to exactly one phase?",
       "source": {
-        "id": "REF-BCG-DALLAS",
+        "id": "REF-DALLAS",
         "section": "Council deck slide 32 (PDF p. 34), one activity column per chevron. Observed in 4 of 4 references."
       },
       "basis": "references"
@@ -79,8 +75,8 @@
       "id": "phases-durations",
       "rule": "If phases have durations or dates, is each printed with its phase name?",
       "source": {
-        "id": "REF-MCK-SW15-NEXT-PHASE",
-        "section": "Slide 53, a date range in every chevron. Observed in 3 of 4 references (Bain, McKinsey, BCG Virginia)."
+        "id": "REF-SW15-NEXT-PHASE",
+        "section": "Slide 53, a date range in every chevron. Observed in 3 of 4 references (two client decks, Virginia)."
       },
       "basis": "measured, no published source"
     }
@@ -92,7 +88,7 @@
     },
     {
       "case": "Two phases",
-      "expected": "Do not draw a two-chevron row. Add the following step as a third, as BCG Virginia does with \"Next Steps\", or use a comparison block."
+      "expected": "Do not draw a two-chevron row. Add the following step as a third, as Virginia does with \"Next Steps\", or use a comparison block."
     },
     {
       "case": "Eight phases",
@@ -126,7 +122,7 @@
       "what": "Narrowest chevron width over widest chevron width",
       "how": "Read the outer box width of every chevron in the row. Divide the smallest by the largest.",
       "min": 0.868,
-      "max": 1.0,
+      "max": 1,
       "unit": "ratio",
       "basis": "Measured, no published source. Two vector references (0.868 with a shorter first pentagon, 0.999) and two raster references with equal chevrons."
     },

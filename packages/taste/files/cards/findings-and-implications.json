@@ -5,32 +5,27 @@
   "job": "Turn analysis into consequences: each finding on the left, level with what it means for the audience on the right.",
   "references": [
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 812,
       "what was measured": "“Key trends” and “Implication on Lebanon”: five numbered rows, each a trend at left and an action level with it at right, a tall arrow between the columns, key phrases in accent. Page [706, 529] pt, k=2.041. Findings x 100–664 px, implications x 802–1394 px, block x 24–1413 px, all 28.7 px; headings 30.6 px. Findings 13–20 words, implications 12–24. Narrowest finding line 37 characters. Measured fi-pairs=5, fi-balance=95.3, fi-gutter-share=9.9, fi-finding-words-max=20, fi-implication-words-max=24."
     },
     {
-      "title": "McKinsey for the Lebanese Ministry of Economy and Trade, Lebanon Economic Vision (2018)",
-      "url": "https://www.economy.gov.lb/media/11893/20181022-1228full-report-en.pdf",
+      "title": "A consulting firm's published deck",
       "page": 753,
       "what was measured": "“Context” and “Implications” panels side by side under dark headers: two findings, each with sub-points, beside two implications in the same order. Page [706, 529] pt, k=2.041. Context x 44–679 px, implications x 747–1375 px, 33.1 px leads. Lead findings 10 and 20 words, implications 16 and 15. Measured fi-pairs=2, fi-balance=98.9, fi-gutter-share=5.1, fi-finding-words-max=20, fi-implication-words-max=16."
     },
     {
-      "title": "BCG with Struensee & Co. for the Danish Ministry of Defence, Budget analysis materials part 2 (2017)",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-materialesamling-del-2-det-understoettende-materiel-og-it-omraade-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 101,
       "what was measured": "“Key observations on IT set-up” and “Implications of low transparency”: three observations with icons at left and three numbered implications at right, a chevron between, and a green band beneath with the overall consequence. Page [780, 540] pt, k=2.0. Findings x 144–715 px, implications x 913–1483 px, 28.1 px; headings 31.9 px. Narrowest finding line 33 characters. Measured fi-pairs=3, fi-balance=99.8, fi-gutter-share=14.8, fi-finding-words-max=15, fi-implication-words-max=16."
     },
     {
-      "title": "Roland Berger and Lazard, Global Automotive Supplier Study 2018",
-      "url": "https://www.rolandberger.com/publications/publication_pdf/roland_berger_global_automotive_supplier_study_2018.pdf",
+      "title": "A consulting firm's published deck",
       "page": 53,
       "what was measured": "“OEM cost reduction levers (Selection)” and “Implications for suppliers”: six lever rows in two groups (classic, new), each implication level with its lever, a relevance mark between and an impact sign at right. Page [780, 540] pt, k=2.0. Levers x 194–658 px, implications x 813–1286 px, 30 px; block x 116–1431 px. Levers up to 12 words, implications up to 13. Measured fi-pairs=6, fi-balance=98.1, fi-gutter-share=11.8, fi-finding-words-max=12, fi-implication-words-max=13."
     },
     {
-      "title": "BCG for the NYC Mayor's Office of Media and Entertainment, The Media and Entertainment Industry in NYC (2015)",
-      "url": "https://www.nyc.gov/assets/mome/pdf/bcg-report-10.15.pdf",
+      "title": "A consulting firm's published deck",
       "page": 44,
       "what was measured": "“Subsector-specific trends hold varying implications for NYC”: six subsector rows, each with an outlook arrow, the sector trends and the NYC trends level with them in two columns. Page [792, 612] pt rotated, k=1.765. Sector trends x 478–898 px, NYC trends x 922–1330 px, 25.8 px. Findings up to 10 words, implications up to 14. Measured fi-pairs=6, fi-balance=97.1, fi-gutter-share=2.8, fi-finding-words-max=10, fi-implication-words-max=14."
     }
@@ -40,7 +35,7 @@
       "id": "fi-columns-named",
       "rule": "Are the findings on the left and the implications on the right, each column under a heading that names its role?",
       "source": {
-        "id": "REF-MCK-LEBANON-2018",
+        "id": "REF-LEBANON-2018",
         "section": "PDF p. 812, “Key trends” and “Implication on Lebanon”. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -49,8 +44,8 @@
       "id": "fi-level",
       "rule": "Does each implication sit level with the finding it follows from, in the same order?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017-PART2",
-        "section": "PDF p. 101, three observations level with three numbered implications. Observed in 4 of 5 references; McKinsey Lebanon p. 753 pairs two panels in the same order."
+        "id": "REF-DEFENCE-2017-PART2",
+        "section": "PDF p. 101, three observations level with three numbered implications. Observed in 4 of 5 references; Lebanon p. 753 pairs two panels in the same order."
       },
       "basis": "references"
     },
@@ -85,8 +80,8 @@
       "id": "fi-direction",
       "rule": "Is the step from finding to implication shown as left to right, by column order and, where drawn, an arrow or chevron that points right?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017-PART2",
-        "section": "PDF p. 101, chevron between the columns; McKinsey Lebanon p. 812 draws an arrow. Observed in 5 of 5 references by column order, 2 of 5 with an arrow or chevron."
+        "id": "REF-DEFENCE-2017-PART2",
+        "section": "PDF p. 101, chevron between the columns; Lebanon p. 812 draws an arrow. Observed in 5 of 5 references by column order, 2 of 5 with an arrow or chevron."
       },
       "basis": "references"
     }
@@ -94,7 +89,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum width of 1056 px: a 44 px number marker and 16 px gap, a finding column holding the narrowest expert finding line, 33 characters (BCG Danish Defence p. 101, 454 px in Inter 28 px), an 88 px arrow gutter, and an implication column of the same width. A smaller box is refused with the minimum named."
+      "expected": "Declare a minimum width of 1056 px: a 44 px number marker and 16 px gap, a finding column holding the narrowest expert finding line, 33 characters (Danish Defence p. 101, 454 px in Inter 28 px), an 88 px arrow gutter, and an implication column of the same width. A smaller box is refused with the minimum named."
     },
     {
       "case": "One pair and six",
@@ -114,7 +109,7 @@
     },
     {
       "case": "An overall consequence",
-      "expected": "One band beneath the rows may state the combined implication (BCG Danish Defence p. 101); it never repeats a row."
+      "expected": "One band beneath the rows may state the combined implication (Danish Defence p. 101); it never repeats a row."
     }
   ],
   "measures": [
@@ -131,8 +126,8 @@
       "id": "fi-balance",
       "what": "Narrower column relative to the wider",
       "how": "Divide the narrower column's text frame width by the wider. Multiply by 100.",
-      "min": 95.0,
-      "max": 100.0,
+      "min": 95,
+      "max": 100,
       "unit": "%",
       "basis": "Observed min–max from 5 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry."
     },
@@ -140,8 +135,8 @@
       "id": "fi-gutter-share",
       "what": "Gap between the columns relative to the block width",
       "how": "Subtract the finding column's right edge from the implication column's left edge. Divide by the block width. Multiply by 100.",
-      "min": 2.0,
-      "max": 15.0,
+      "min": 2,
+      "max": 15,
       "unit": "%",
       "basis": "Observed min–max from 5 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry."
     },

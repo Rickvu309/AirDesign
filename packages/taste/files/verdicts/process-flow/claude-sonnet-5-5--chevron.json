@@ -2,7 +2,7 @@
   "block": "process-flow",
   "variant": "chevron",
   "definition": "sha256:b748dfa0a982f63ebdb557f2a7facb3857c4629f2d5d9831a983482f5d0c8025",
-  "checklist": "sha256:88424c42c5fafa988bfd58919bc2b3c68975efc450e33d2828fd105184dfeeac",
+  "checklist": "sha256:02835db6e35f9d1b3870a151412249bdcbf1df3b8a9d8c4f3c80aa8182c79ffc",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

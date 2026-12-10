@@ -6,19 +6,16 @@
   "references": [
     {
       "title": "Journey Mapping 101",
-      "url": "https://www.nngroup.com/articles/journey-mapping-101/",
       "page": null,
       "what was measured": "Switching Mobile Plans worked figure. Four coloured phase cells across the top of the experience, eight numbered actions, five thought or feeling notes on one continuous curve, opportunity/owner strip below. Raster 1384 × 1326."
     },
     {
-      "title": "Nielsen Norman Group, 7 Ways to Analyze a Customer-Journey Map",
-      "url": "https://www.nngroup.com/articles/analyze-customer-journey-map/",
+      "title": "A UX research firm's article",
       "page": null,
       "what was measured": "Car-shopping worked figure (unannotated). Five phase cells in the experience, 16 numbered actions (2+3+3+4+4), one emotion curve with contextual quote callouts. Raster 1384 × 1189."
     },
     {
-      "title": "Nielsen Norman Group, When and How to Create Customer Journey Maps",
-      "url": "https://www.nngroup.com/articles/customer-journey-mapping/",
+      "title": "A UX research firm's article",
       "page": null,
       "what was measured": "Deconstruction of a Customer Journey Map. Four phase capsules with nine numbered action placeholders (3+2+2+2), one timeline-linked emotion curve. Published expert schematic, raster 998 × 684."
     },
@@ -138,7 +135,7 @@
       "min": 0.98,
       "max": 1,
       "unit": "ratio",
-      "basis": "Measured, no published source. Nielsen Norman Group, Journey Mapping 101 worked example: four equal-width phase columns."
+      "basis": "Measured, no published source. A UX research guide's journey map worked example: four equal-width phase columns."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "block": "cycle",
   "definition": "sha256:8dd315743d91066d74effcd6b4f680ea1b569203a450f9a79639d127f35f468f",
-  "checklist": "sha256:0c13e9f0f8bec7957b7ded0b5fe479c4fa9c9bcb02409b7eaef7feb2725c5656",
+  "checklist": "sha256:3bd9935e5eda4db7923da574a878ac6670fb58544c51ca76a545e46640fc73c9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

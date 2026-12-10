@@ -6,20 +6,17 @@
   "job": "Bars above and below a zero line for each item's gap to plan, budget or the prior period. Use it to show where results beat or missed the reference, and by how much.",
   "references": [
     {
-      "title": "BCG for the Iceland Ministry of Welfare, Iceland Health Care System project, final report, 2011",
-      "url": "https://www.stjornarradid.is/media/velferdarraduneyti-media/media/ritogskyrslur2011/iiceland_hcs-final_report-_long_version.pdf",
+      "title": "A consulting firm's published deck",
       "page": 24,
       "what was measured": "Fitted to height at 1.81 px/pt (page [842, 595] pt, rotated). Four aligned panels over eight rows (seven regions and the total); two are variance panels, “Change in budget since 2008 (%-p)” and “Result (initial − actual budget, %)”, the second a true variance against budget. Bars 42.9 px on a 67.5 px pitch (63.6%); 16 of 16 value labels outside the bar end on the side of the change, negatives with “−”; regions in natural order with the total last; one colour."
     },
     {
-      "title": "McKinsey & Company and BRGM, No return of the supercycle (World Materials Forum), 2016",
-      "url": "https://www.worldmaterialsforum.com/files/Presentations/PS1/WMF%202016%20-%20PS1%20-%20Sigurd%20Mareels%20Final.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Fitted to height at 2.04 px/pt (page [706, 529] pt). Year-on-year change in %, 2001 to 2015, four stacked panels each with its own zero line; rises green and falls red. Columns 59.7 px on an 82.8 px pitch (72.1%); 58 of 58 value labels outside the bar end on the side of the change (20 px). Against the prior period, not a plan."
     },
     {
-      "title": "BCG, The Most Innovative Companies 2015",
-      "url": "https://media-publications.bcg.com/MIC/BCG-Most-Innovative-Companies-2015-Nov-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 10,
       "what was measured": "Fitted to height at 1.34 px/pt (portrait page [561, 808] pt). Change 2014 to 2015 in % of respondents, 14 columns sorted largest first, four up and ten down, one teal colour. Columns 32.7 px on a 40.9 px pitch (80.0%); 14 of 14 labels outside on the side of the change. Against the prior year."
     },
@@ -44,7 +41,7 @@
       "id": "variance-one-zero-line",
       "rule": "Do all bars grow from one zero line, up or right for a gain and down or left for a shortfall?",
       "source": {
-        "id": "FT-VV-EN",
+        "id": "CHART-CHOOSER-EN",
         "section": "Deviation (“emphasise variations (+/-) from a fixed reference point”) and Diverging bar (handles negative and positive values)"
       },
       "basis": "standard"
@@ -99,7 +96,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declare a minimum box of 600 × 400 px: a name column of about 200 px at our 20 px chart labels and a bar span of 340 px on each side of zero combined, room for a “+12%” label past each bar end, and five rows. The narrowest measured variance panel (BCG, Iceland) is 212 px but shares its names with three other panels. Below the minimum, refuse and name it."
+      "expected": "Declare a minimum box of 600 × 400 px: a name column of about 200 px at our 20 px chart labels and a bar span of 340 px on each side of zero combined, room for a “+12%” label past each bar end, and five rows. The narrowest measured variance panel (Iceland) is 212 px but shares its names with three other panels. Below the minimum, refuse and name it."
     },
     {
       "case": "Two items",
@@ -136,7 +133,7 @@
       "what": "Bar thickness as a share of the category pitch",
       "how": "Divide the median bar thickness by the median distance between neighbouring category centres. Multiply by 100.",
       "min": 35.4,
-      "max": 80.0,
+      "max": 80,
       "unit": "%",
       "basis": "Measured, no published source. Observed min–max in the cited exhibits. IBCS UN 3.1 asks two thirds of the category width for basic measures and thin pins for ratios."
     }

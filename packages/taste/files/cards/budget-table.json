@@ -6,14 +6,12 @@
   "job": "Show what a plan costs: one cost line per row, the periods as columns from earliest to latest, and a total for the whole plan. Use it when the reader must see what is spent when. A financial table is a statement with revenue, subtotals and profit; a table holds other exact figures.",
   "references": [
     {
-      "title": "Deloitte for the Town of Tillsonburg, IT Strategic Review: Council Update, \"Cost summary (hardware, software, and licensing)\"",
-      "url": "https://www.tillsonburg.ca/media/v3gnjreo/h21cb3ub_deloitte-it-strategic-review-2014.pdf",
+      "title": "A consulting firm's published deck",
       "page": 12,
       "what was measured": "Page [792, 612] pt fitted at 1.765 px/pt (vector). Numbered cost lines (2.1 Network baseline/upgrades, 2.2 ...) as rows, years 2014-2018 as five columns (headers 16.9 px bold), cell text 17.3 px, a bold \"Total hardware and software\" row at the foot, ranges such as \"40,000 - 60,000\" for estimates, dashes for no spend; numbers set left in their columns. Item column from 106 to the first year column at 389.9 of a table running to 1299: label share 23.8%. Five period columns."
     },
     {
-      "title": "BCG and Struensee & Co. for the Danish Ministry of Defence, Budgetanalyse af Forsvaret 2017, \"Samlet set identificerer budgetanalysen et potentiale på 855-1.135 mio. kr. i 2022\"",
-      "url": "https://www.fmn.dk/globalassets/fmn/dokumenter/forlig/-konsulentrapport-budgetanalyser-af-forsvaret-2017-.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Page [780, 540] pt fitted at 2.000 px/pt (vector). Net savings by area (mio. kr.) as rows, years 2018 to 2023+ as six columns under one unit header (24 px bold), lines at 18 px with area subtotal rows and a bold total row, ranges for estimates (\"265-325\"), footnotes on method; values centred in their columns. Label column 60 to the first period column at 598.6 of a table running to 1490: label share 37.7%. Six period columns."
     },
@@ -38,7 +36,7 @@
       "id": "budget-table-grand-total",
       "rule": "Does the table end with a total row for the whole plan, so the reader sees the plan's cost per period?",
       "source": {
-        "id": "REF-DELOITTE-TILLSONBURG",
+        "id": "REF-TILLSONBURG",
         "section": "Page 12, Total hardware and software. Observed in 3 of 3 references."
       },
       "basis": "references"
@@ -48,7 +46,7 @@
       "rule": "When cost lines fall into groups, does each group end with a subtotal row above the grand total?",
       "when": "grouped rows",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017",
+        "id": "REF-DEFENCE-2017",
         "section": "Page 8, area subtotals above the total. Observed in 3 of 3 references."
       },
       "basis": "references"
@@ -66,8 +64,8 @@
       "id": "budget-table-estimates",
       "rule": "Are estimated figures marked as estimates, by a range, an \"e\" or a note?",
       "source": {
-        "id": "REF-BCG-DEFENCE-2017",
-        "section": "Page 8, ranges and footnotes; Deloitte for Tillsonburg also prints ranges. Observed in 2 of 3 references."
+        "id": "REF-DEFENCE-2017",
+        "section": "Page 8, ranges and footnotes; Tillsonburg also prints ranges. Observed in 2 of 3 references."
       },
       "basis": "measured, no published source"
     },
@@ -84,7 +82,7 @@
       "id": "budget-table-not-statement",
       "rule": "Is it a plan's costs by period, rather than a statement with revenue, subtotals and profit (financial table)?",
       "source": {
-        "id": "REF-DELOITTE-TILLSONBURG",
+        "id": "REF-TILLSONBURG",
         "section": "Page 12: cost lines and their total only, no revenue or margin"
       },
       "basis": "convention"
@@ -124,7 +122,7 @@
       "min": 23,
       "max": 53,
       "unit": "%",
-      "basis": "Measured, no published source. Three references: Deloitte 23.8%, BCG 37.7%, WMATA 52.2%."
+      "basis": "Measured, no published source. Three references: Tillsonburg 23.8%, Danish Defence 37.7%, WMATA 52.2%."
     },
     {
       "id": "budget-table-periods",

@@ -18,8 +18,7 @@
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Enabling circularity & conscious consumption”: three targets in the same layout as p. 25 (91% against 90% with “Target exceeded and to be revised”, 95% against 100%, 3% against 40%). Same track size and value size as p. 25. Shows the exceeded-target case."
     },
     {
-      "title": "McKinsey, Sovereign AI, Cambridge Judge Business School talk, 2026",
-      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/07/Ruben-Schaubroeck-Sovereign-AI.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Fitted proportionally to 1920 × 1080 at 2 px/pt (page [960, 540] pt). “Current maturity” of seven layers of the AI stack: one short track per row, fill length and colour by maturity (lagging, maturing, mature, key at top right), row names 24 px at the left, no values. Tracks [416.6, y, 542.3, y+21.2], 125.7 × 21.2 px, all one length. Thickness 0.88 name sizes, length 6.5% of slide width."
     }
@@ -127,7 +126,7 @@
       "min": 0.88,
       "max": 2.82,
       "unit": "text sizes",
-      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits from two decks (GFG twice, McKinsey). Thin evidence; the GFG tracks are pictures measured from pixels."
+      "basis": "Measured, no published source. Observed min–max in the cited exhibits, min rounded down and max rounded up. Three exhibits from two decks (GFG twice, a client deck once). Thin evidence; the GFG tracks are pictures measured from pixels."
     },
     {
       "id": "prog-length",

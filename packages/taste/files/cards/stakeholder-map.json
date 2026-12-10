@@ -5,20 +5,17 @@
   "job": "People or groups around a topic, each with its stance toward it and the links between them. Use it to show who matters to a decision, where each stands and how they connect; use an org chart for reporting lines, hub and spoke when the items only link to the centre, and a two-by-two when the point is ranking stakeholders by power and interest.",
   "references": [
     {
-      "title": "Deloitte for the UK Accelerated Access Review, UK Mapping (2015)",
-      "url": "https://assets.publishing.service.gov.uk/media/5a80719b40f0b623026938a6/AAR_UK_Mapping.pdf",
+      "title": "A consulting firm's published deck",
       "page": 106,
       "what was measured": "Printed slide 106, \"Innovation stakeholder map\": about 26 named organisations in boxes, five named groups on the left (European, Life sciences, Digital, Associations, Charities and Academia) and the health system's bodies on the right linked from the Department of Health, with a key for interviewed (dark) and not interviewed (light). Page [720, 540] pt at 2 px/pt. Boxes 136 or 142 x 68 px; 15 dark and 29 light filled boxes; names 18.0 px (a read deck)."
     },
     {
-      "title": "Strategy&, Digital Auto Report 2023, Volume 1",
-      "url": "https://www.strategyand.pwc.com/tr/tr/pdf/digital-auto-report-2023.pdf",
+      "title": "A consulting firm's published deck",
       "page": 38,
       "what was measured": "Slide 38, \"Realization and scale-up of prosumer use cases require efficient charging and battery stakeholder coordination\": nine actors (end user, service provider, software supplier, EV/battery, CPO, utility, parking provider, vehicle manufacturer, battery manufacturer) around a central data exchange, every link labelled with what passes (charging data, services, EV data, integration), the challenges listed at the right. Page [960, 540] pt at 2 px/pt. Actor names 19.9 px, link labels 18.0 px."
     },
     {
-      "title": "BCG, Ecosystems in chemicals: A largely untapped potential (EPCA Annual Meeting, 2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 21,
       "what was measured": "Printed slide 20, \"Ecosystem mapping of partnerships\": fourteen partner types in a wheel around an orchestrator, grouped into three named arcs (Waste collection, Recycling and end-use, Functional) with group names at 48.0 px and partner names at 28.1 px and smaller. Page [960, 540] pt at 2 px/pt. Hub 228.2 px; wheel 731.8 px across."
     }
@@ -28,8 +25,8 @@
       "id": "stake-topic-named",
       "rule": "Is the topic or decision the stakeholders gather around named, at the centre of the map or in its title?",
       "source": {
-        "id": "REF-STRATEGYAND-DIGITAL-AUTO-2023",
-        "section": "A central data exchange (Strategy&), an orchestrator hub (BCG), \"Innovation stakeholder map\" for the health economy (Deloitte). Observed in 3 of 3 references"
+        "id": "REF-DIGITAL-AUTO-2023",
+        "section": "A central data exchange (digital auto report), an orchestrator hub (EPCA), \"Innovation stakeholder map\" for the health economy (AAR mapping). Observed in 3 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -55,8 +52,8 @@
       "id": "stake-groups-named",
       "rule": "Are stakeholders of one kind placed together, with each group named?",
       "source": {
-        "id": "REF-DELOITTE-AAR-UK",
-        "section": "Five named groups (Deloitte) and three named arcs (BCG); Strategy& places its nine actors without groups. Observed in 2 of 3 references"
+        "id": "REF-AAR-UK",
+        "section": "Five named groups (AAR mapping) and three named arcs (EPCA); the digital auto report places its nine actors without groups. Observed in 2 of 3 references"
       },
       "basis": "measured, no published source"
     },
@@ -65,7 +62,7 @@
       "rule": "Does every line between stakeholders say what the relation is or what passes along it?",
       "source": {
         "id": "C4C",
-        "section": "Relationships: \"Do you understand what each line represents?\"; Strategy& labels every link (charging data, services, integration)"
+        "section": "Relationships: \"Do you understand what each line represents?\"; the digital auto report labels every link (charging data, services, integration)"
       },
       "basis": "standard"
     },
@@ -75,7 +72,7 @@
       "when": "fill, border or line styles that carry meaning",
       "source": {
         "id": "C4C",
-        "section": "Elements and General / meaning of shapes and colours; Deloitte keys interviewed against not interviewed"
+        "section": "Elements and General / meaning of shapes and colours; the AAR mapping keys interviewed against not interviewed"
       },
       "basis": "standard"
     }
@@ -91,7 +88,7 @@
     },
     {
       "case": "More than twenty stakeholders",
-      "expected": "Group them into at most six named groups and show a group's stance once, as Deloitte groups 26 organisations into five; or move the full list to a table."
+      "expected": "Group them into at most six named groups and show a group's stance once, as the AAR mapping groups 26 organisations into five; or move the full list to a table."
     },
     {
       "case": "Long stakeholder names",
@@ -122,7 +119,7 @@
       "min": 9,
       "max": 26,
       "unit": "count",
-      "basis": "Measured, no published source. Observed in the cited exhibits: 9 (Strategy&), 14 (BCG) and about 26 (Deloitte)."
+      "basis": "Measured, no published source. Observed in the cited exhibits: 9 (digital auto report), 14 (EPCA) and about 26 (AAR mapping)."
     },
     {
       "id": "stake-group-count",
@@ -131,7 +128,7 @@
       "min": 3,
       "max": 5,
       "unit": "count",
-      "basis": "Measured, no published source. Observed in the cited exhibits that group: 3 (BCG) and 5 (Deloitte)."
+      "basis": "Measured, no published source. Observed in the cited exhibits that group: 3 (EPCA) and 5 (AAR mapping)."
     }
   ]
 }

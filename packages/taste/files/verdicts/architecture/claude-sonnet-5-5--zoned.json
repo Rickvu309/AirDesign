@@ -2,7 +2,7 @@
   "block": "architecture",
   "variant": "zoned",
   "definition": "sha256:68a13242c862048e8b77b017e7323d368fdeca1fd80591ae62477332234cd8fe",
-  "checklist": "sha256:810b7d7adb72fff2552626cce0f12368fe1ec046f902fd8cadcab1bafb42bc3c",
+  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

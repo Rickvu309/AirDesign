@@ -109,7 +109,7 @@
       "what": "Aspect ratio of the visible exhibit envelope",
       "how": "Take the union of the visible exhibit layer rectangles named in the reference annotation. Exclude the slide title and unrelated matter. Divide its width by its height.",
       "min": 5.44,
-      "max": 11.0,
+      "max": 11,
       "unit": "ratio",
       "basis": "Measured, no published source. Approximate image bounds from the cited exhibits, rounded out to two decimals. Three measurements are scales from one water-quality presentation. Risk appetite is a neighboring use of the same one-marker grammar."
     },

@@ -1,7 +1,7 @@
 {
   "block": "variance-chart",
   "definition": "sha256:9a71d18424f624f13c11f48d60e56dbae75580421d0e879fadd5cdcfb915a5c7",
-  "checklist": "sha256:906391cd33087e6eef9075716e9e7b74407ba6d71a3c53b8f7008cfa25088358",
+  "checklist": "sha256:81ed167ca3c9a0ebffed9093a46d5d880b4c89acdcce335d5027c24fe7a9f0d9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

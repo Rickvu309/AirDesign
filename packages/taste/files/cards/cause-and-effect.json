@@ -17,8 +17,7 @@
       "what was measured": "Printed slide 4, the worked diagram for 'Why are 51% of patients staying longer than 5 days?': the problem statement in a box at the right, a thick spine running to it, six named cause categories on diagonal bones, and sub-causes written along each bone. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Problem box 209.9 x 159.7 px at (1070.3, 483.2); six category boxes 209.9 to 241.4 px wide and 44.9 to 73.7 px high, three at y=191.6 and three at y=862.1; spine a 4.6 px stroke from x=338.6 to 1059.5 at y=561.0, leaving a 10.8 px gap to the problem box; six bones at the same 4.6 px stroke. Node text 19.2 px. Category boxes and problem box span x=277.0 to 1280.2. Measured diagram span 71.78% and six causes attached to the spine."
     },
     {
-      "title": "BCG for the United States Postal Service, Projecting US Mail volumes to 2020: Final Report - Detail",
-      "url": "https://about.usps.com/future-postal-service/bcg-detailedpresentation.pdf",
+      "title": "A consulting firm's published deck",
       "page": 8,
       "what was measured": "Printed slide 7, five mail classes each paired with a forecast and the key drivers behind it, joined by six chevron arrows (one per forecast row; Other metrics has two) under two column headings. Note the arrow runs from the outcome to its drivers, the reverse of this block's direction; the pairing and the one-arrow-per-cause-group structure are what was measured. Source page [792.0, 612.0] pt, fitted at 1.7647 px/pt to 1398 x 1080 and letterboxed. Five class label boxes 161.1 px wide and 67.9 to 158.2 px high from y=328.9 to 902.4 at x=82.9; two column heading rules 479.0 and 491.7 px wide at y=261.6; content spans x=82.9 to 1318.4. Node text 24.7 px. Measured diagram span 88.4% and five cause groups."
     }
@@ -94,7 +93,7 @@
       "when": "more than five causes",
       "source": {
         "id": "REF-NHS-FISHBONE-HOWTO",
-        "section": "p. 2: agree the major cause categories and attach them to the centreline of the diagram. The guide groups at every size; the five-cause threshold is not in it. Grouped in 2 of 3 references (NHS England six categories, BCG five class groups); NERC attaches seven causes to its line without categories."
+        "section": "p. 2: agree the major cause categories and attach them to the centreline of the diagram. The guide groups at every size; the five-cause threshold is not in it. Grouped in 2 of 3 references (NHS England six categories, a client deck's five class groups); NERC attaches seven causes to its line without categories."
       },
       "basis": "measured, no published source"
     },
@@ -154,7 +153,7 @@
       "min": 71.7,
       "max": 92.7,
       "unit": "%",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three published diagrams: one US regulator investigation chart, one NHS England improvement tool page and one consulting client deck. The low end is the fishbone layout, whose bones angle inward; the high end is the wall-chart layout. Values: 71.78 (NHS England), 88.4 (BCG), 92.60 (NERC)."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three published diagrams: one US regulator investigation chart, one NHS England improvement tool page and one consulting client deck. The low end is the fishbone layout, whose bones angle inward; the high end is the wall-chart layout. Values: 71.78 (NHS England), 88.4 (client deck), 92.60 (NERC)."
     },
     {
       "id": "cause-count",
@@ -163,7 +162,7 @@
       "min": 5,
       "max": 7,
       "unit": "count",
-      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references: seven causes on the main line (NERC: six condition ovals and one secondary event; three further ovals feed other shapes and count as sub-causes), six named categories (NHS England) and five cause groups (BCG)."
+      "basis": "Measured, no published source. Observed min-max in the cited exhibits. Three references: seven causes on the main line (NERC: six condition ovals and one secondary event; three further ovals feed other shapes and count as sub-causes), six named categories (NHS England) and five cause groups (client deck)."
     }
   ]
 }

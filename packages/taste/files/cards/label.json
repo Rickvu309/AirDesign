@@ -4,14 +4,12 @@
   "job": "A short piece of text that names a thing: a bar, a node, a column, an axis.",
   "references": [
     {
-      "title": "BCG, The Economic Impact of Ford and the F-Series",
-      "url": "https://web-assets.bcg.com/7d/5a/e954da90470ea56dce1472a74abd/bcg-the-economic-impact-of-ford-and-the-f-series-sept-2020-v2.pdf",
+      "title": "A consulting firm's published deck",
       "page": 23,
       "what was measured": "Horizontal bar category “Ford F-Series”. Source page [960.0, 540.0] pt, fitted at 2 px/pt. text bbox [352.355, 73.896, 410.416, 86.863], font 9.96 pt, bar left 417.12 pt. Measured type-size=19.920, mark-gap=0.517."
     },
     {
-      "title": "BCG, Victoria’s Creative and Cultural Economy Fact Pack",
-      "url": "https://wecreate.org.nz/wp-content/uploads/BCG-Victoria-Creative-Cultural-Economy-2015.pdf",
+      "title": "A consulting firm's published deck",
       "page": 20,
       "what was measured": "Left panel category “Bachelor or higher”. Source page [780.0, 540.0] pt, fitted at 2 px/pt. text bbox [5.82, 212.912, 90.026, 224.084], font 10.02 pt, first group bar left 95.629 pt. Measured type-size=20.040, mark-gap=0.502."
     },
@@ -129,7 +127,7 @@
       "what": "Category label font size",
       "how": "Read the text layer font size after fitting reference content to the 1920 × 1080 canvas.",
       "min": 19.92,
-      "max": 24.0,
+      "max": 24,
       "unit": "px",
       "basis": "Observed min–max from 3 measured PDF pages in 3 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variant."
     },

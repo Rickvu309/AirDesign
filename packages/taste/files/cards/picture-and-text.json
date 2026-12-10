@@ -5,26 +5,22 @@
   "job": "Set a picture on one side and three to five points about it on the other. Use it when a picture needs explaining.",
   "references": [
     {
-      "title": "McKinsey, Crafting AI for Luxury Real Estate, Luxury Market Summit 2026",
-      "url": "https://luxuryroundtable.com/wp-content/uploads/2026/05/LMS-2026-McKinsey-AI-for-Luxury-Real-Estate.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Three customer personas (icon, Georgia heading, three short lines each) on the left; a duotone blue interior photo with a 40 px statement on the right. Page 960x540 pt, k=2. Margin 87 px, so content width 1746. Photo [1079,83,1765,996] 686x912 under a blue fill; a pale-blue decorative shape behind it bleeds off the right edge. Text column right edge 951. Measured pt-picture-width-share=39.3 (35.7 of slide), pt-points=3, pt-gap-share=6.7 (128 px), pt-picture-side=right, pt-bleed=false (only the decorative backdrop bleeds)."
     },
     {
-      "title": "NYC Department of Sanitation with McKinsey & Company, The Future of Trash: Waste Containerization Models and Viability in New York City (2023)",
-      "url": "https://www.nyc.gov/assets/dsny/downloads/resources/reports/future-of-trash.pdf",
+      "title": "A consulting firm's published deck",
       "page": 19,
       "what was measured": "Waste setout rules: four short paragraphs on the left, photo of individual bins on the curb on the right. Page 960x540 pt, k=2. Margin 48 px, content width 1824. Photo [1071,109,1896,726] 824x616, top aligned with the first line (y 115). Text 31.9 px, right edge 1045. Measured pt-picture-width-share=45.2 (42.9 of slide), pt-points=4, pt-gap-share=1.4 (26 px), pt-picture-side=right, pt-bleed=false."
     },
     {
-      "title": "BCG Henderson Institute at the EPCA Annual Meeting, Ecosystems in chemicals (2023)",
-      "url": "https://epca.eu/sites/epca.eu/files/event-documents/Final-www-EPCA57_Day1-2-a_230926_1030-1200_BCG.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Green-tinted molecule photo panel on the left with the section claim over it (72 px white); three points with green check icons and a quote on the right. Page 960x540 pt, k=2. Margin 84 px, content width 1752. Photo [0,0,642,1080]; icons start at x 758. Measured pt-picture-width-share=36.6 (33.4 of slide), pt-points=3, pt-gap-share=6.0 (116 px), pt-picture-side=left, pt-bleed=true (left, top, bottom)."
     },
     {
-      "title": "BCG for the UK Growth Gateway, Fundraising in Africa masterclass (2025)",
-      "url": "https://assets.publishing.service.gov.uk/media/69415cc81ec67214e98f2fcb/Growth-Gateway-Masterclass-Fundraising-in-Africa.pdf",
+      "title": "A consulting firm's published deck",
       "page": 7,
       "what was measured": "Navy-tinted photo panel on the left with the objective over it (64 px); four numbered rows (blue number box, 48 px step, presenter avatar) on the right. Page 960x540 pt, k=2. Right margin 66 px, content width 1788. Photo [0,86,596,993], visible to x 572 where a white strip starts; number boxes start at 578. Measured pt-picture-width-share=32.0 (29.8 of slide), pt-points=4, pt-gap-share=0.3 (6 px), pt-picture-side=left, pt-bleed=true (left edge only)."
     },
@@ -67,7 +63,7 @@
       "id": "picture-text-aligned",
       "rule": "Does the text column start level with the picture's top edge, or sit centred against the picture?",
       "source": {
-        "id": "REF-MCK-LUXURY-AI-2026",
+        "id": "REF-LUXURY-AI-2026",
         "section": "PDF p. 13. Observed in 5 of 5 references."
       },
       "basis": "references"
@@ -85,7 +81,7 @@
   "range": [
     {
       "case": "The smallest box",
-      "expected": "Declared minimum 1200 × 600 px: a picture 572 px wide (BCG Growth Gateway 2025 p. 7, the narrowest measured) and a text column for three points at the part's type size. A smaller box is refused with the minimum named; use picture with caption."
+      "expected": "Declared minimum 1200 × 600 px: a picture 572 px wide (Growth Gateway 2025 p. 7, the narrowest measured) and a text column for three points at the part's type size. A smaller box is refused with the minimum named; use picture with caption."
     },
     {
       "case": "Two points and five points",
@@ -110,7 +106,7 @@
       "what": "Picture width relative to the slide",
       "how": "Divide the visible picture width by the slide width. Multiply by 100.",
       "min": 29.8,
-      "max": 48.0,
+      "max": 48,
       "unit": "%",
       "basis": "Observed min–max from 5 measured references, min rounded down and max rounded up. Measured against the slide width, since a bleeding picture overstates a share of the content width."
     },

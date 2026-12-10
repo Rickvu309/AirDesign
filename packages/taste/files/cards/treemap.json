@@ -29,7 +29,7 @@
       "id": "tm-part-of-whole",
       "rule": "Do the boxes make up one whole that the slide names, with no negative values and the total or the 100% stated?",
       "source": {
-        "id": "FT",
+        "id": "CHART-CHOOSER",
         "section": "Part-to-whole: Treemap (\"Use for hierarchical part-to-whole relationships; can be difficult to read when there are many small segments.\")"
       },
       "basis": "standard"
@@ -133,8 +133,8 @@
       "id": "tm-box-elongation",
       "what": "Long side over short side of the most elongated labelled box",
       "how": "For each tile layer that carries a label, divide its longer side by its shorter side; take the largest.",
-      "min": 1.0,
-      "max": 4.0,
+      "min": 1,
+      "max": 4,
       "unit": "ratio",
       "basis": "Measured, no published source. Observed maxima: Carbon about 3.2, World Bank 3.85, Urban 3.98; min rounded down, max rounded up. Thin: three published exemplar figures, no slide; no consulting, investor or statistics-office slide with a treemap was found in about 650 scanned decks. Min set to 1.0 when built (wave 2): the rule tm-near-square asks for boxes close to square, so the references' most elongated boxes set only the upper bound; a squarified layout that stays more square than them meets the rule."
     },

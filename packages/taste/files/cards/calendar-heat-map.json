@@ -63,7 +63,7 @@
       "id": "calendar-heat-map-purpose",
       "rule": "Does the slide ask the reader to see a pattern by day, week or month (a season, a weekday effect, dated clusters), rather than read exact values?",
       "source": {
-        "id": "W3R-FT-VV-README",
+        "id": "W3R-CHART-CHOOSER-README",
         "section": "Change over Time / Calendar heatmap (\"A great way of showing temporal patterns (daily, weekly, monthly) – at the expense of showing precision in quantity\")"
       },
       "basis": "standard"

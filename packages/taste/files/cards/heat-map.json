@@ -6,32 +6,27 @@
   "job": "A grid of cells coloured by one measure across two sets of categories, rows and columns. Use it when the reader should find a pattern, cluster or outlier across many cells; use a table or a bar chart when the point is an exact comparison of a few values.",
   "references": [
     {
-      "title": "BCG and Altagamma, True-Luxury Global Consumer Insights 2023",
-      "url": "https://altagamma.it/media/source/BCGxAltagamma_True-Luxury%20Global%20Consumer%20Insights%202023_vAltagamma%20Soci.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Printed slide 12. Page [960, 540] pt fitted at 2 px/pt to 1920 x 1080. Four statements (rows) by seven countries (columns), share agreeing printed in every cell. Cells are circles 77.7 px across on a column pitch of 113.9 px and a row pitch of 141.2 px; values 32.0 px, 0.41 of the cell; row statements 26 px. Three colour steps, green below, grey near and red above the Total True-Luxury column, which stands apart uncoloured at 36 px. Columns grouped by outlook under tinted bands that carry the takeaway (China and Middle East optimistic; US, Japan and EU pessimistic)."
     },
     {
-      "title": "McKinsey & Company, SDG Guide for Business Leaders (Denmark, 2019)",
-      "url": "https://vl.dk/wp-content/uploads/2019/06/McKinsey-SDG-Practical-Guide.pdf",
+      "title": "A consulting firm's published deck",
       "page": 13,
       "what was measured": "Page [720, 405] pt fitted at 2.667 px/pt to 1920 x 1080. Initiatives counted by value lever (13 rows in 4 named groups) and SDG (17 numbered columns, each with a named colour tag). Cells 59.8 x 45.1 px on a column pitch of 70.7 px and a row pitch of 50.2 px; counts 21.4 px in every cell, 0.47 of the cell height; a dash for zero. One grey sequential scale for the whole grid with a key \"Greatest potential ... Least potential\"; the Total row and column are set apart by a gap and a darker fill with white figures."
     },
     {
-      "title": "McKinsey & Company, SDG Guide for Business Leaders (Denmark, 2019), focus version",
-      "url": "https://vl.dk/wp-content/uploads/2019/06/McKinsey-SDG-Practical-Guide.pdf",
+      "title": "A consulting firm's published deck",
       "page": 46,
       "what was measured": "Same grid and geometry as page 13 (cells 59.8 x 45.1 px, counts 21.4 px). The two rows the title names (Innovation and new products, Talent management) keep their scale; the other eleven rows are faded to near white, so the eye lands on the two. Shows focus by muting the rest of one heat map."
     },
     {
-      "title": "McKinsey & Company, keynote at Singapore International Energy Week 2025 (McKinsey Global Energy Perspective 2025)",
-      "url": "https://www.siew.gov.sg/content/dam/siew-web/docs/default-source/presentations/mckinsey-x-siew-keynote-presentation_rahul-gupta1e594846-0399-4ff2-a65c-ee705dc6d2e6.pdf",
+      "title": "A consulting firm's published deck",
       "page": 5,
       "what was measured": "Page [960, 540] pt fitted at 2 px/pt to 1920 x 1080. Seven regions by five sectors, electricity demand growth to 2050. Cells 228 x 41 px on a column pitch of 270.6 px and a row pitch of 73.1 px; no values in the cells; a five-step key with a range per step (<10%, 10-20%, 20-30%, 30-40%, >40%) on 27 px swatches; row labels 31.9 px. Light means high on the dark background. The CAGR column stands apart, uncoloured. Fault seen: some cells are grey, a tint the key does not name."
     },
     {
-      "title": "J.P. Morgan Asset Management, Guide to the Markets, U.S., 4Q 2026 (data as of September 30, 2026)",
-      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/market-insights/guide-to-the-markets/mi-guide-to-the-markets-us.pdf",
+      "title": "A bank's published deck",
       "page": 50,
       "what was measured": "Printed page 50, Global economic activity momentum. Page [720, 540] pt fitted at 2 px/pt to 1440 x 1080. Composite PMI for 16 rows (Global, sectors, DM/EM, eight developed and three emerging economies) in four groups, by about 79 quarters from 2007. Cells abut with no gap: rows 39 px tall on a 38 px pitch, quarter columns 14.4 px wide; groups separated by 12 px. Diverging scale whose middle the note states: colours are based on PMI relative to the 50 level. Latest two months printed in a separate boxed column at 12.3 px; a dash where a reading is missing. Fault seen: red-green pairing."
     }
@@ -41,7 +36,7 @@
       "id": "heat-pattern-job",
       "rule": "Does the slide ask the reader to see a pattern, cluster or outlier across the grid, rather than to compare a few exact values that a table or bar chart would show more precisely?",
       "source": {
-        "id": "FT",
+        "id": "CHART-CHOOSER",
         "section": "Correlation: XY heatmap (\"A good way of showing the patterns between 2 categories of data, less effective at showing fine differences in amounts.\")"
       },
       "basis": "standard"
@@ -87,7 +82,7 @@
       "id": "heat-totals-apart",
       "rule": "If the grid shows a total row or column or a latest-value column, is it set apart from the coloured cells (left uncoloured, boxed or separated by a gap) so it does not take part in the scale?",
       "source": {
-        "id": "REF-BCG-ALTAGAMMA-2023",
+        "id": "REF-ALTAGAMMA-2023",
         "section": "PDF p. 13, the Total True-Luxury column printed apart and uncoloured. Observed in 5 of 5 references (SDG Guide totals behind a gap, the SIEW CAGR column, the Guide to the Markets latest-value box)."
       },
       "basis": "references"
@@ -97,7 +92,7 @@
       "rule": "When the title names some rows, columns or cells, are those set apart (outlined, banded, or the rest muted) so the eye lands on them first?",
       "when": "a title naming particular rows, columns or cells",
       "source": {
-        "id": "REF-MCK-SDG-GUIDE-2019",
+        "id": "REF-SDG-GUIDE-2019",
         "section": "PDF p. 46, the two rows the title names keep their colours and the other eleven are faded; PDF p. 13 is the same grid with no focus. Observed in 2 of 5 references (also the Altagamma column bands); the rest carry no named subset."
       },
       "basis": "measured, no published source"
@@ -106,7 +101,7 @@
       "id": "heat-size-limit",
       "rule": "Does the grid hold at most about 16 rows and 20 named columns (a time axis may run longer), with larger sets split into named groups or across slides?",
       "source": {
-        "id": "REF-JPM-GTM-US-2026Q4",
+        "id": "REF-GTM-US-2026Q4",
         "section": "Printed page 50, 16 rows in four groups by about 79 quarters, the largest grid in the references; the SDG Guide grid is 13 rows by 17 columns."
       },
       "basis": "measured, no published source"

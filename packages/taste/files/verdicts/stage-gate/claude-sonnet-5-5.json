@@ -1,7 +1,7 @@
 {
   "block": "stage-gate",
   "definition": "sha256:2fc6a983f4b1f42ad807aca0f306b4555b8fe15cb7690555a62a1ecb356b873c",
-  "checklist": "sha256:8f31f774c5127c26e9d9c507e00813748d06d04740c1465e0660bf8193ef1f2d",
+  "checklist": "sha256:042048adda892d436a39449a311e0f2b18367b88421eb5236d5aff7c11803eca",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

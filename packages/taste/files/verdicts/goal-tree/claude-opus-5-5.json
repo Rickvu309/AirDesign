@@ -1,7 +1,7 @@
 {
   "block": "goal-tree",
   "definition": "sha256:fe3537be4b6e6be0ce2761571a5d3dfd11c5a6b6c926f5527463da8d80692391",
-  "checklist": "sha256:52c23b5c0e535232df5ce550fda5f141870fe88fc988d49e74ecded9dea541d0",
+  "checklist": "sha256:77f60d9f25bbf2841ebbc637ebcb55e8f59dabb30337660a8bf8204c7c1df0d6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"

@@ -1,7 +1,7 @@
 {
   "block": "plan-table",
   "definition": "sha256:1af3b9d675234e76b14420b9c4d845a50b29da9007c53bc3925a4090751787d5",
-  "checklist": "sha256:049c4a695574290c4228a55a9e9331fec9cb236be185312451857984487577b8",
+  "checklist": "sha256:9f308473ee63b91a09a6b5322e2c711605f0e2a470257497182fab69c4bfb786",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"

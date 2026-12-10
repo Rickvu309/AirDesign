@@ -6,14 +6,12 @@
   "job": "One straight line per item between two points in time or two conditions. Use it to show who rose and who fell.",
   "references": [
     {
-      "title": "KPMG, KPMG global tech report 2022",
-      "url": "https://assets.kpmg.com/content/dam/kpmg/xx/pdf/2022/09/kpmg-global-tech-report-2022.pdf",
+      "title": "A consulting firm's published deck",
       "page": 6,
       "what was measured": "Fitted to height at 1.81 px/pt (page [841.9, 595.3] pt). “Where will your organization invest the most over the next year and years from now?”: three investment areas, next year against three years from now. Value columns 175 px apart; the 20 to 40% scale is 190 px tall (aspect 1.09). Strokes 1.8 px; values at both ends at 17.2 px; names in a key below. A report page, so the chart is small."
     },
     {
-      "title": "KPMG and the University of Melbourne, Trust, attitudes and use of artificial intelligence: a global study 2025",
-      "url": "https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2025/05/trust-attitudes-and-use-of-ai-global-report.pdf",
+      "title": "A consulting firm's published deck",
       "page": 37,
       "what was measured": "Fitted to height at 1.28 px/pt. Three lines from 2022 to 2024. Value columns 296.3 px apart; the 0 to 80% scale is 288.2 px tall (aspect 0.97). Strokes 3.8 px with 7.3 px end markers; values at both ends at 11.5 px; names only in a key above."
     },
@@ -47,7 +45,7 @@
       "id": "slope-values-at-ends",
       "rule": "Is the value printed at both ends of every line the message is about?",
       "source": {
-        "id": "REF-KPMG-TECH-REPORT-2022",
+        "id": "REF-TECH-REPORT-2022",
         "section": "PDF p. 6, values at both ends. Observed in 3 of 3 references; fewer than four, so held as convention"
       },
       "basis": "convention"
@@ -75,7 +73,7 @@
       "id": "slope-same-unit",
       "rule": "Do both ends measure the same thing in the same unit on one shared scale, so the slope is the real change?",
       "source": {
-        "id": "FT-VV-EN",
+        "id": "CHART-CHOOSER-EN",
         "section": "Change over time / Slope: “good for showing changing data as long as the data can be simplified into 2 or 3 points”"
       },
       "basis": "standard"

@@ -5,14 +5,12 @@
   "job": "Compare finalists in repeated cards showing evidence-backed strengths, concerns and an evaluation result.",
   "references": [
     {
-      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
-      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "title": "A consulting firm's published deck",
       "page": 17,
       "what was measured": "Orange County CAPS ERP assessment, comparison and scoring exhibits for alternatives. Measure both tables and their labels. Includes vendor options but uses a matrix, not repeated cards. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=635–1285, y=173–799 px. Median selectable text size inside the envelope is 15.1 px after fitting."
     },
     {
-      "title": "Orange County Auditor-Controller, Intueor and KPMG, ERP Application Alternatives Assessment Report",
-      "url": "https://ocauditor.gov/wp-content/uploads/2023/04/Orange-County-CAPS-ERP-Aplication-Alternatives-Assessment-Report.FINAL_.pdf",
+      "title": "A consulting firm's published deck",
       "page": 32,
       "what was measured": "Orange County CAPS, assessment of named vendor strengths and concerns. Measure the narrative comparison region. Content analogue only, with no repeated cards or aggregate ratings in the selected exhibit. Read on the original page or image. Approximate exhibit bounds on a proportionally fitted 1920 × 1080 canvas: x=643–1294, y=432–940 px. Median selectable text size inside the envelope is 15.1 px after fitting."
     },
