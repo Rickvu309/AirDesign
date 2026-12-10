@@ -1,38 +1,96 @@
 {
   "block": "figure",
   "variant": "pump",
-  "definition": "sha256:f57ee53fe076442554d1a2c67975c326c6f59175ffec419fd72ed9786067bd22",
+  "definition": "sha256:330f1e5c06585aeb09e2c0d806f2bac525140067588c68ec03badb44ae65b993",
   "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
   "judge": {
     "vendor": "tencent",
     "model": "hy4-flash-free"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
+    "house": "sha256:91307ecb5a95a5db27f08b0987e84721f337381cac1e6b3736a4ebe4bbf17ad9"
   },
   "answers": {
     "house": {
+      "figure-real-object": {
+        "answer": "yes",
+        "evidence": "A hand pump is assembled from a bolted base plate, an upright cylindrical barrel, a tall frame, a long blue lever with a round handle, a small dial gauge and a curved spout."
+      },
+      "figure-one-subject": {
+        "answer": "yes",
+        "evidence": "The lever alone is filled light blue with a vivid blue outline, while the base plate, barrel, frame, gauge and spout stay in quiet pale grey and white."
+      },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The solid gray barrel wall hides its own far side and the flange beneath it, the near upright hides the post behind it, and the base plate shows just its top and front thickness with no see-through back edges."
+        "evidence": "The opaque barrel hides the rear frame rail behind it and the blue lever covers the tops of the uprights, with no back edges or hidden lines showing through the solid faces."
+      },
+      "figure-one-light": {
+        "answer": "yes",
+        "evidence": "The barrel's elliptical top is the lightest face and its vertical side a shade darker, while the lever's top face is lighter than its long edge, all reading as one upper-left light."
+      },
+      "figure-parallel": {
+        "answer": "yes",
+        "evidence": "The two frame uprights and the long edges of the base plate stay parallel, and the round barrel keeps one consistent elliptical top instead of tapering with distance."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "Each drawn edge ends at a face or joint: the spout ends in its flared mouth, the inlet tube in a connector and the lever in its grip, while all words (Barrel, Spout, Gauge, Lever) sit outside the pump rather than on it."
+        "evidence": "Each callout leader ends in a dot on the lever, gauge, barrel or spout, and the piston rod meets the barrel flange while the pipes join the base fittings, with no free-ended machine line and no text drawn on the pump."
+      },
+      "figure-labels": {
+        "answer": "yes",
+        "evidence": "Four labels stand clear of the drawing: 'Lever drives the piston rod' to the right and 'Gauge reads the pressure', 'Barrel' and 'Spout' stacked on the left, each with one thin leader ending in a dot on its part and crossing no other leader."
+      },
+      "figure-apart": {
+        "answer": "n/a",
+        "evidence": "Not taken apart: the pump is shown fully assembled, with the lever pivoted on the frame above the barrel and the spout joined to the barrel's side, so no separated groups appear."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy headline 'Each stroke of the lever lifts the piston rod 90 mm' and the slate-grey subtitle beneath it both sit on plain white with strong, easily readable contrast."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each label's dot lands on a different part: the small dial for 'Gauge reads the pressure', the cylinder for 'Barrel', the curved pipe for 'Spout' and the blue bar for the lever callout."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The lever callout repeats the subtitle's words 'lever' and 'piston rod', 'Spout' matches 'out of the spout' in the exhibit text, and 'Barrel' and 'Gauge' name the cylinder and dial in plain words without renaming them."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No category labels beside horizontal bars: the slide is a callout diagram of a hand pump, with leader-line names for the lever, gauge, barrel and spout and no bar chart anywhere."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "Every callout uses written-out words: 'Lever drives the piston rod' and 'Gauge reads the pressure' are complete phrases, and 'Barrel' and 'Spout' are whole words naming the cylinder and the curved pipe."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "The blue 'Lever drives the piston rod' text and the dark charcoal 'Gauge reads the pressure', 'Barrel' and 'Spout' labels all read clearly against the plain white slide background."
       }
     }
   },
-  "decisions": {
-    "figure-solid-depth": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
-      "reason": "Opus and hy4 see the lit lever opaque: the near clevis plate crosses in front and the far plate is hidden where the lever passes; zoomed at 3x nothing shows through, so Sonnet's see-through reading does not hold"
-    },
-    "figure-lines-land": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "hy4-flash-free"],
-      "reason": "Opus and hy4 read the post and clevis-plate tops as finished part ends, not lines in mid-air; zoomed at 3x each plate top is a closed face, so Sonnet's no does not hold"
+  "history": [
+    {
+      "definition": "sha256:f57ee53fe076442554d1a2c67975c326c6f59175ffec419fd72ed9786067bd22",
+      "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
+      "images": {
+        "house": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The solid gray barrel wall hides its own far side and the flange beneath it, the near upright hides the post behind it, and the base plate shows just its top and front thickness with no see-through back edges."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Each drawn edge ends at a face or joint: the spout ends in its flared mouth, the inlet tube in a connector and the lever in its grip, while all words (Barrel, Spout, Gauge, Lever) sit outside the pump rather than on it."
+          }
+        }
+      }
     }
-  }
+  ]
 }

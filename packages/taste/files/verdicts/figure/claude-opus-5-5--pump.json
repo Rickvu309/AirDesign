@@ -1,73 +1,73 @@
 {
   "block": "figure",
   "variant": "pump",
-  "definition": "sha256:f57ee53fe076442554d1a2c67975c326c6f59175ffec419fd72ed9786067bd22",
+  "definition": "sha256:330f1e5c06585aeb09e2c0d806f2bac525140067588c68ec03badb44ae65b993",
   "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "images": {
-    "house": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
+    "house": "sha256:91307ecb5a95a5db27f08b0987e84721f337381cac1e6b3736a4ebe4bbf17ad9"
   },
   "answers": {
     "house": {
       "figure-real-object": {
         "answer": "yes",
-        "evidence": "A hand pump on a bolted base plate: barrel cylinder with flanged cap, piston rod, pivoting lever on an upright post, pressure gauge, gooseneck spout and an inlet pipe running down."
+        "evidence": "A recognisable hand pump on a bolted base plate: two uprights, a pivoting lever with a ball handle, clevis links to a piston rod, a flanged cylindrical barrel under a square head block, a small dial gauge, a bent spout pipe and an inlet block with a pipe dropping below the plate."
       },
       "figure-one-subject": {
         "answer": "yes",
-        "evidence": "The pump lever bar is the only blue part; the barrel, posts, gauge, pipes and base are rendered in white and light grey."
+        "evidence": "Only the lever bar is tinted saturated blue with a blue outline, and its callout is set in bold blue; the uprights, barrel, gauge, spout, inlet and base plate all stay in pale grey and white line work."
       },
       "figure-solid-depth": {
         "answer": "yes",
-        "evidence": "The barrel hides the upright post behind it, the spout pipe passes in front of the post, and the inlet block covers the barrel's lower flange with no hidden edges drawn."
+        "evidence": "The inlet block sits in front of and hides the lower right of the barrel flange, the square head block covers the top of the barrel, the spout pipe passes in front of the left upright, and the barrel body hides the plate behind it with no hidden back edges drawn through."
       },
       "figure-one-light": {
         "answer": "yes",
-        "evidence": "Top faces of the barrel cap, inlet block and base plate are near-white while their right-facing sides take the same grey, and the barrel shades darker toward its right edge."
+        "evidence": "Top faces of the base plate, head block and inlet block are near white while their front and side faces take a light grey, and the barrel is shaded darker down its right side, consistent with one light from the upper left."
       },
       "figure-parallel": {
         "answer": "yes",
-        "evidence": "Isometric drawing: the base plate edges, cap block and lever stay parallel along their axes, and the bolt heads at the near and far corners are the same size."
+        "evidence": "Drawn in a fixed axonometric view: the base plate's long edges, the head block and inlet block edges and the lever all run on the same two receding diagonals, and the uprights and barrel stay vertical with no foreshortening toward the back."
       },
       "figure-lines-land": {
         "answer": "yes",
-        "evidence": "Posts end in caps at the top, the lever ends in a ball grip and the inlet pipe ends in a fitting; the gauge face shows only ticks, no words on the pump."
+        "evidence": "The uprights stand on the plate, the gauge stem ends on the head block, the piston rod enters the head block, the spout ends in a nozzle and the inlet pipe ends in a capped fitting; the gauge face shows only tick marks and no words sit on the machine."
       },
       "figure-labels": {
         "answer": "yes",
-        "evidence": "Gauge, Barrel and Spout labels sit left of the pump and the blue Lever label sits right, each with a single thin leader ending in a dot on its part; the Barrel line slopes above the Spout line without crossing it."
+        "evidence": "\"Gauge reads the pressure\", \"Barrel\" and \"Spout\" sit to the left of the pump and \"Lever drives the piston rod\" to the right, all in clear white space; each has one thin grey or dark leader ending in a dot on its part, and the diagonal Barrel leader does not cross the horizontal Spout or Gauge leaders."
       },
       "figure-apart": {
         "answer": "n/a",
-        "evidence": "Not drawn taken apart: the pump is assembled, with the lever pinned to the post and the barrel seated on the base plate."
+        "evidence": "Not drawn taken apart: the pump is shown assembled, with the head block seated on the barrel, the lever pinned to the uprights and the inlet block bolted against the barrel base."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title and the mid-grey subtitle both sit on a plain white background with strong contrast for their sizes."
+        "evidence": "The bold headline \"Each stroke of the lever lifts the piston rod 90 mm\" is near-black on white, and the subtitle about the hand pump is a mid grey on white that is still dark enough to read clearly at body size."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label's dot lands on its part: on the gauge dial, the barrel body, the end of the left outlet pipe and the blue lever bar."
+        "evidence": "Each callout's leader dot lands on its part: the Gauge dot on the round dial, the Barrel dot on the cylinder body, the Spout dot on the bent outlet pipe on the left, and the Lever dot on the blue bar."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels say lever, piston and spout, the same plain words used in the title and subtitle ('the lever drives the piston rod... out of the spout')."
+        "evidence": "The callouts reuse the subtitle's words: \"lever\", \"piston rod\" and \"spout\" appear in both the subtitle and the labels, and \"Gauge\" and \"Barrel\" are plain everyday terms with no conflicting name in the text."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the labels annotate parts of a pump illustration, not categories of a bar chart."
+        "evidence": "No horizontal bars: the labels are callouts around a line drawing of a hand pump, three right-aligned to the left of it and one to its right."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels are spelled out in full (Gauge reads the pressure, Barrel, Spout, Lever drives the piston); the only abbreviation is the standard unit 'mm' in the title."
+        "evidence": "The callouts are spelled out in full words (\"Gauge reads the pressure\", \"Barrel\", \"Spout\", \"Lever drives the piston rod\"); the only abbreviation in the figure is the standard unit \"mm\" in the headline."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark grey label text and the bold blue lever label both sit on white, readable at well above AA contrast."
+        "evidence": "The Gauge, Barrel and Spout labels are dark charcoal on white, and the Lever label is bold saturated blue on white, both clearly legible against the plain background."
       }
     }
   },
@@ -1232,6 +1232,74 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "The callouts are dark text, plus one bold blue label, on the white slide, giving clear contrast at body size."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f57ee53fe076442554d1a2c67975c326c6f59175ffec419fd72ed9786067bd22",
+      "checklist": "sha256:a030201d523d1d7bb43882e5b74a612995023cf20deefa80816a5204fe3961d4",
+      "images": {
+        "house": "sha256:e289013e6f74a58f74662c01c483f6b35be22f7d0b199b6b65b8206060758d67"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "figure-real-object": {
+            "answer": "yes",
+            "evidence": "A hand pump on a bolted base plate: barrel cylinder with flanged cap, piston rod, pivoting lever on an upright post, pressure gauge, gooseneck spout and an inlet pipe running down."
+          },
+          "figure-one-subject": {
+            "answer": "yes",
+            "evidence": "The pump lever bar is the only blue part; the barrel, posts, gauge, pipes and base are rendered in white and light grey."
+          },
+          "figure-solid-depth": {
+            "answer": "yes",
+            "evidence": "The barrel hides the upright post behind it, the spout pipe passes in front of the post, and the inlet block covers the barrel's lower flange with no hidden edges drawn."
+          },
+          "figure-one-light": {
+            "answer": "yes",
+            "evidence": "Top faces of the barrel cap, inlet block and base plate are near-white while their right-facing sides take the same grey, and the barrel shades darker toward its right edge."
+          },
+          "figure-parallel": {
+            "answer": "yes",
+            "evidence": "Isometric drawing: the base plate edges, cap block and lever stay parallel along their axes, and the bolt heads at the near and far corners are the same size."
+          },
+          "figure-lines-land": {
+            "answer": "yes",
+            "evidence": "Posts end in caps at the top, the lever ends in a ball grip and the inlet pipe ends in a fitting; the gauge face shows only ticks, no words on the pump."
+          },
+          "figure-labels": {
+            "answer": "yes",
+            "evidence": "Gauge, Barrel and Spout labels sit left of the pump and the blue Lever label sits right, each with a single thin leader ending in a dot on its part; the Barrel line slopes above the Spout line without crossing it."
+          },
+          "figure-apart": {
+            "answer": "n/a",
+            "evidence": "Not drawn taken apart: the pump is assembled, with the lever pinned to the post and the barrel seated on the base plate."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title and the mid-grey subtitle both sit on a plain white background with strong contrast for their sizes."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label's dot lands on its part: on the gauge dial, the barrel body, the end of the left outlet pipe and the blue lever bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels say lever, piston and spout, the same plain words used in the title and subtitle ('the lever drives the piston rod... out of the spout')."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the labels annotate parts of a pump illustration, not categories of a bar chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are spelled out in full (Gauge reads the pressure, Barrel, Spout, Lever drives the piston); the only abbreviation is the standard unit 'mm' in the title."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark grey label text and the bold blue lever label both sit on white, readable at well above AA contrast."
           }
         }
       }

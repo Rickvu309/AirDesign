@@ -8,8 +8,8 @@ import { lattice, logPile, pairs, scales, woven } from "./testing/loose.js"
 import { column } from "./testing/worst.js"
 import { machines } from "./testing/machines.js"
 import { faulty, refused, restingFrames, stand } from "./testing/faulty.js"
-import { elevator, hungRows, meshed } from "./testing/hanging.js"
-import { pumpScene, pumpSubtitle } from "./testing/pump.js"
+import { elevator, hungRows, meshed, spaced, tagged } from "./testing/hanging.js"
+import { pumpScene, pumpSubtitle, pumpTitle } from "./testing/pump.js"
 import { machineScene } from "./testing/rounds.js"
 
 type Raw = Readonly<Record<string, unknown>>
@@ -44,7 +44,10 @@ const { title: _title, subtitle: _subtitle, ...pump } = pumpScene
 const honest: Readonly<Record<string, Scene>> = {
   ...machines,
   elevator,
+  tagged,
   meshed,
+  geared: meshed,
+  spaced,
   pump,
   machine: machineScene,
   stand,
@@ -70,8 +73,21 @@ const honest: Readonly<Record<string, Scene>> = {
 const titles: Readonly<Record<string, string>> = {
   elevator: "A counterweight on the rope over the sheave balances the car, so the motor lifts less",
   meshed: "A small pinion handles the input, and its teeth turn the wheel three times slower",
-  pump: pumpSubtitle,
+  tagged: "A counterweight on the rope over the sheave balances the car, so the motor lifts less",
+  geared: "The key: the pinion gears the wheel down, el piñón mueve la rueda",
+  spaced: "The disc turns with the hub",
+  pump: `${pumpTitle} ${pumpSubtitle}`,
   vise: `${viseTitle} ${viseSubtitle}`,
+  stage: "Each turn of the knob drives the screw, which moves the carriage along the rails",
+  pillowBlock: "The housing carries the shaft, and the pulley turns on it",
+  bracket: "The roller turns on its pin, held by the collar against the plate",
+  motorPump: "The motor shaft turns the pump shaft through the coupling",
+  leverPump: "The handle lifts the piston rod, and water leaves by the spout",
+  cabinet: "Each drawer slides out between the sides",
+  lock: "The key lifts the bar out of the plug",
+  thermostat: "The dial sets the needle on the scale, and the lamp lights when it is warm",
+  robotArm: "The shoulder pin lets the upper arm lift the forearm and gripper",
+  dialGauge: "The plunger lifts the hand on the dial as the contact point rides the workpiece",
 }
 
 const found = (raw: unknown, title = "") => figureProblems(readScene(raw), sized, { work: 0 }, title)
@@ -168,6 +184,10 @@ describe("figure checks", () => {
 })
 
 describe("figure checks, every pair of solids and the bound", () => {
+  it("reads a title of one 200,000-letter word without splitting it 200,000 ways", () => {
+    expect(found(viseScene, "a".repeat(200_000))).toEqual([])
+  })
+
   for (const { name, scene } of pairs)
     it(`lowers ${name} onto it by the exact gap`, () => {
       const said = found(scene).filter(({ code }) => code !== "figure-slabs")

@@ -30,7 +30,7 @@ const stud = (name: string, at: readonly number[], radius: number, height: numbe
   ...(group === undefined ? {} : { group }),
 })
 
-export const pumpTitle = "Each stroke of the lever lifts the piston 90 mm"
+export const pumpTitle = "Each stroke of the lever lifts the piston rod 90 mm"
 export const pumpSubtitle =
   "Hand pump: the lever drives the piston rod, which draws water up the inlet and out of the spout"
 

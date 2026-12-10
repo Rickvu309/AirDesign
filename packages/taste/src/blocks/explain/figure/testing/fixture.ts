@@ -6,7 +6,7 @@ export const figure = {
     pump: {
       ...pumpScene,
       pins: [
-        { on: "Lever", label: "Lever drives the piston" },
+        { on: "Lever", label: "Lever drives the piston rod" },
         { on: "Barrel", label: "Barrel" },
         { on: "Spout", label: "Spout" },
         { on: "Gauge", label: "Gauge reads the pressure" },

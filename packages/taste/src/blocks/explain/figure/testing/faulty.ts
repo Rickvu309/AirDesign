@@ -1,4 +1,4 @@
-import { looseRope, meshed, shortPinion } from "./hanging.js"
+import { looseRope, meshed, shortPinion, told } from "./hanging.js"
 import { type Scene, machines } from "./machines.js"
 
 type Raw = Readonly<Record<string, unknown>>
@@ -126,6 +126,12 @@ export const faulty: readonly Faulty[] = [
     name: "a title naming a motor no part is named for",
     finds: ["figure-title-part"],
     scene: meshed,
+    title: "The motor turns the pinion, and the pinion turns the wheel",
+  },
+  {
+    name: "a title naming a motor only a pin label mentions",
+    finds: ["figure-title-part"],
+    scene: told,
     title: "The motor turns the pinion, and the pinion turns the wheel",
   },
   {

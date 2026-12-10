@@ -10,13 +10,19 @@ const wordsOf = (text: string) =>
   text
     .toLowerCase()
     .replace(/['’]s\b/g, "")
-    .split(/[^a-z]+/)
-    .filter(Boolean)
+    .match(/\p{L}+|:/gu) ?? []
+
+const determiners = new Set("the a an its their his her our your my".split(" "))
 
 function nounOf(word: string): string | undefined {
   if (word === "teeth") return "tooth"
   return [word, word.replace(/es$/, ""), word.replace(/s$/, "")].find((each) => partNouns.has(each))
 }
+
+const splits = (word: string) =>
+  Array.from({ length: word.length - 1 }, (_, cut) => [word.slice(0, cut + 1), word.slice(cut + 1)]).flatMap(
+    ([head, tail]) => (partNouns.has(head!) && nounOf(tail!) !== undefined ? [head!, nounOf(tail!)!] : []),
+  )
 
 function nounsIn(text: string): readonly string[] {
   const words = wordsOf(text)
@@ -24,13 +30,11 @@ function nounsIn(text: string): readonly string[] {
   const pair = (at: number) => (at + 1 < words.length ? nounOf(`${words[at]!}${words[at + 1]!}`) : undefined)
   return words.flatMap((word, at) => {
     const whole = noun(at)
-    const parts = Array.from({ length: Math.max(0, word.length - 1) }, (_, cut) => [
-      word.slice(0, cut + 1),
-      word.slice(cut + 1),
-    ]).flatMap(([head, tail]) => (partNouns.has(head!) && nounOf(tail!) !== undefined ? [head!, nounOf(tail!)!] : []))
     const joined = pair(at)
+    const next = words[at + 1]
+    const modifier = noun(at + 1) !== undefined || next === ":" || (whole !== word && determiners.has(next ?? ""))
     return [
-      ...(whole === undefined || noun(at + 1) !== undefined ? [] : [whole, ...parts]),
+      ...(whole === undefined || modifier ? [] : [whole, ...splits(word)]),
       ...(joined === undefined || noun(at + 2) !== undefined ? [] : [joined]),
     ]
   })
@@ -46,7 +50,7 @@ const capital = (word: string) => `${word[0]!.toUpperCase()}${word.slice(1)}`
 export function titleProblems(scene: Scene, title: string): readonly Found[] {
   const named = new Set([
     ...scene.parts.flatMap((part) => [...nounsIn(part.name), part.kind]),
-    ...scene.pins.flatMap(({ label }) => nounsIn(label.split(/[:,;(]/)[0]!)),
+    ...scene.pins.flatMap(({ label }) => nounsIn(label.split(/[:,;(]/)[0]!).slice(0, 1)),
   ])
   const missing = [...titleNouns(title)].filter((noun) => !named.has(noun))
   if (missing.length === 0) return []
@@ -72,6 +76,9 @@ function closing(scene: Scene, mover: Core, other: Core, sizes: Sizes) {
   return { by, move: moveWords(scene, [mover.name], axis, apart[axis]! > 0 ? 1 : -1, by) }
 }
 
+const inBlock =
+  " Change it in the figure block's parts with update({ target: figure, props }): nudging a drawn layer detaches the figure, silences its checks and moves no part."
+
 const width = (core: Core, axis: Axis) => core.bounds[axis][1] - core.bounds[axis][0]
 
 function hanging(scene: Scene, cores: readonly Core[], links: Links, sizes: Sizes, tally: Work): readonly Found[] {
@@ -86,14 +93,19 @@ function hanging(scene: Scene, cores: readonly Core[], links: Links, sizes: Size
       links[at]!.some((next) => cores[next]!.bounds[2][0] < load.bounds[2][0] - touch)
     )
       return
-    const hangers = links[at]!.filter((next) => {
+    const tops = links[at]!.filter((next) => Math.abs(cores[next]!.bounds[2][0] - load.bounds[2][1]) <= touch)
+    const hangers = tops.filter((next) => {
       const rope = cores[next]!
-      return (
-        Math.abs(rope.bounds[2][0] - load.bounds[2][1]) <= touch &&
-        width(rope, 2) >= f.slender * Math.max(width(rope, 0), width(rope, 1))
-      )
+      return width(rope, 2) >= f.slender * Math.max(width(rope, 0), width(rope, 1))
     })
-    if (hangers.length === 0) return
+    const held = (index: number) => {
+      const top = cores[index]!.bounds[2][1]
+      tally.work += links[index]!.length
+      return links[index]!.some(
+        (next) => next !== at && cores[next]!.bounds[2][1] >= top - touch && cores[next]!.bounds[2][0] <= top + touch,
+      )
+    }
+    if (hangers.length === 0 || tops.some(held)) return
     tally.work += cores.length
     const below = cores.some(
       (other, index) =>
@@ -107,13 +119,7 @@ function hanging(scene: Scene, cores: readonly Core[], links: Links, sizes: Size
     for (const index of hangers) {
       const rope = cores[index]!
       const top = rope.bounds[2][1]
-      tally.work += links[index]!.length + cores.length
-      if (
-        links[index]!.some(
-          (next) => next !== at && cores[next]!.bounds[2][1] >= top - touch && cores[next]!.bounds[2][0] <= top + touch,
-        )
-      )
-        continue
+      tally.work += cores.length
       const near = cores
         .filter(
           (other, each) =>
@@ -130,7 +136,7 @@ function hanging(scene: Scene, cores: readonly Core[], links: Links, sizes: Size
               ` It stops ${by} short of "${near.other.name}". ${move}, so it meets "${near.other.name}".`)(
               closing(scene, rope, near.other, sizes),
             )
-      found.push({ code: "figure-hanging", says: `${head}${fix}` })
+      found.push({ code: "figure-hanging", says: `${head}${fix}${inBlock}` })
     }
   })
   return found.slice(0, f.listed)
@@ -141,6 +147,16 @@ type Links = readonly (readonly number[])[]
 const places = new Set(
   "left right front back top bottom inner outer upper lower near far middle centre center low high end".split(" "),
 )
+
+function between(a: Core, b: Core, joint: Core, { touch }: Sizes) {
+  return axes.every((axis) => {
+    const [low, high] = [
+      Math.max(a.bounds[axis][0], b.bounds[axis][0]),
+      Math.min(a.bounds[axis][1], b.bounds[axis][1]),
+    ].toSorted((p, q) => p - q)
+    return joint.bounds[axis][0] <= high! + touch && joint.bounds[axis][1] >= low! - touch
+  })
+}
 
 function nearMisses(
   scene: Scene,
@@ -170,12 +186,15 @@ function nearMisses(
       const [a, b] = [cores[first.at]!, cores[second.at]!]
       const gap = Math.hypot(...gaps(a, b))
       if (gap <= sizes.touch || gap > sizes.near) continue
+      tally.work += links[first.at]!.length
+      if (links[first.at]!.some((joint) => links[second.at]!.includes(joint) && between(a, b, cores[joint]!, sizes)))
+        continue
       const volume = (core: Core) => width(core, 0) * width(core, 1) * width(core, 2)
       const [mover, other] = volume(a) <= volume(b) ? [a, b] : [b, a]
       const { by, move } = closing(scene, mover, other, sizes)
       found.push({
         code: "figure-near-miss",
-        says: `"${mover.name}" stops ${by} short of "${other.name}", yet the title says they work together. ${move}, so they touch.`,
+        says: `"${mover.name}" stops ${by} short of "${other.name}", yet the title says they work together. ${move}, so they touch.${inBlock}`,
       })
     }
   })
