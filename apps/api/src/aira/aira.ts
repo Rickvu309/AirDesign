@@ -310,10 +310,14 @@ async function reserveTurn(
       const shown = { ...ledger, spent: ledger.spent + others.mailbox }
       return { ok: false, refusal: ledger.open === null ? "allowance" : "open", ledger: shown }
     }
-    const over = pastCeiling(settings, result.ledger, others, now)
-    if (over !== undefined) {
+    if (pastCeiling(settings, result.ledger, others)) {
       if (ledger !== stored) await writeLedger(client, account, ledger)
-      return { ok: false, refusal: "rate", ...over }
+      const full = Number.isFinite(capOf(settings)) ? capOf(settings) : 0
+      return {
+        ok: false,
+        refusal: "allowance",
+        ledger: { ...ledger, spent: Math.max(ledger.spent + others.mailbox, full) },
+      }
     }
     await writeLedger(client, account, result.ledger)
     await writeLog(client, account, admission.log)
