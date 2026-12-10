@@ -7,7 +7,7 @@ type Tally = { work: number }
 type Arc = { readonly label: number; readonly from: number; readonly to: number }
 type Pair = { readonly low: Station; readonly high: Station }
 type Level = Pair & { readonly u: number; readonly arcs: readonly Arc[] }
-export type Loft = {
+type Loft = {
   readonly stations: readonly Station[]
   readonly ends: readonly [End, End]
   readonly pipe: boolean

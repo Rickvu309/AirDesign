@@ -10,8 +10,8 @@ export type Partition = Item<"name" | "nodes" | "technology" | "does", "icon">
 
 export const computeZone = "Compute zone"
 export const storageZone = "Storage zone"
-export const sharedStorage = "Shared storage"
-export const accessZone = "Access and management zone"
+const sharedStorage = "Shared storage"
+const accessZone = "Access and management zone"
 
 const login = /\blog-?in\b|\baccess\b|\bsubmi/i
 const scheduler = /\bschedul|\bworkload manager\b|\bresource manager\b|\bslurm\b|\bpbs\b|\blsf\b/i
@@ -21,12 +21,12 @@ const capacity = /^(?:[1-9]\d*|\d+\s*[–-]\s*[1-9]\d*)$/
 
 const twice = (list: readonly string[]) => list.find((each, at) => list.indexOf(each) !== at)
 
-export const partitionOf = ({ name, nodes }: Pick<Partition, "name" | "nodes">) =>
+const partitionOf = ({ name, nodes }: Pick<Partition, "name" | "nodes">) =>
   `${name.trim()} partition (${nodesOf(nodes)})`
 
 export const partitionsZone = `${computeZone}: Slurm partitions`
 
-export const nodesOf = (nodes: string) =>
+const nodesOf = (nodes: string) =>
   `${nodes.trim().replace(/(?:(?<!\s)\s+)?[–-]\s*/, "–")} ${nodes.trim() === "1" ? "node" : "nodes"}`
 
 export function clusterParts(
@@ -112,7 +112,7 @@ export function clusterParts(
   }
 }
 
-export function roleCard(kit: Kit, part: Role, width: number, rank = 0): Child {
+function roleCard(kit: Kit, part: Role, width: number, rank = 0): Child {
   const icon = part.icon?.trim() ?? ""
   const inset = kit.number("{part.node.inset.detail}")
   const side = marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0
@@ -198,7 +198,7 @@ export function allocation(kit: Kit, scheduler: string, inset: number): Child {
 }
 
 type Third = "middle" | "first-third" | "last-third"
-export type Drop = { readonly zone: string; readonly departure: Third; readonly landing: Third }
+type Drop = { readonly zone: string; readonly departure: Third; readonly landing: Third }
 
 export function bus(
   kit: Kit,
@@ -241,7 +241,7 @@ export function bus(
   }
 }
 
-export function fabricBar(kit: Kit, fabric: string): Child {
+function fabricBar(kit: Kit, fabric: string): Child {
   return kit.part(
     "node",
     {

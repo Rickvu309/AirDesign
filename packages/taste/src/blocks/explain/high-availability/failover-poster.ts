@@ -10,7 +10,7 @@ import { type PosterMark, zonePosterPage } from "../../../families/zones/index.j
 type Refuse = (field: string, note: string) => never
 type Traced = { readonly route: string; readonly faded: readonly string[] }
 
-export type FailoverPoster = {
+type FailoverPoster = {
   readonly name: string
   readonly title: string
   readonly note: string

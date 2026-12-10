@@ -11,7 +11,7 @@ type Point = { readonly x: number; readonly y: number }
 type Span = readonly [Point, Point]
 type Obstacle = { readonly left: number; readonly right: number; readonly top: number; readonly bottom: number }
 
-export type Actor = { readonly name: string; readonly column: number }
+type Actor = { readonly name: string; readonly column: number }
 type Geometry = {
   readonly columns: readonly [readonly [number, number], readonly [number, number]]
   readonly hands: readonly [number, number]

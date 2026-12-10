@@ -220,7 +220,7 @@ function candidates(
   }
 }
 
-export function posterRouter(
+function posterRouter(
   cards: readonly Rect[],
   ink: readonly Rect[],
   room: Rect,

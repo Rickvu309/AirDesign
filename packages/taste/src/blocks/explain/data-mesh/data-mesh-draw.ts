@@ -25,7 +25,7 @@ export type Wire = {
   readonly fromSide: "left" | "right"
 }
 
-export type Given = Readonly<
+type Given = Readonly<
   Record<
     | "pad"
     | "gutter"

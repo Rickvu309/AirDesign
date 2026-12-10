@@ -2,7 +2,7 @@ import type { PlacementRules } from "./placement-rules.js"
 
 export type Box = { readonly x: number; readonly y: number; readonly cx: number; readonly cy: number }
 
-export type PlacementArea = { readonly width: number; readonly height: number }
+type PlacementArea = { readonly width: number; readonly height: number }
 type Clearance = Pick<PlacementRules, "freeMarginShare" | "strokeReachShare">
 
 function ascending(left: number, right: number): number {

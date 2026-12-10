@@ -353,7 +353,7 @@ const read = variant("op", {
   ),
 })
 
-export const intentOps = [
+const intentOps = [
   "insert",
   "update",
   "replace",

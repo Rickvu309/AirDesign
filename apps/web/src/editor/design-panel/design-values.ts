@@ -3,12 +3,12 @@ import type { PanelGradient, PanelPaint } from "@/design/panel"
 
 export const hundredths = 100
 export const wholeFraction = 100_000
-export const degreeAngle = 60_000
+const degreeAngle = 60_000
 
 const wholeCircle = 21_600_000
 const middle = 50_000
 
-export function panelPaintOf(paint: doom.Paint): PanelPaint {
+function panelPaintOf(paint: doom.Paint): PanelPaint {
   if (paint.kind === "solid") return { solid: paint.color }
   if (paint.kind === "image") return { image: paint.asset }
   const stops = paint.stops.map((stop) => ({ pos: Math.round(stop.at * wholeFraction), color: stop.color }))

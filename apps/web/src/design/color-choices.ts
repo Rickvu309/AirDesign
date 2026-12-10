@@ -12,7 +12,7 @@ export type Choice = { readonly color: doom.Color; readonly css: string; readonl
 
 export type TemplateColorColumn = { readonly swatch: Choice; readonly shades: readonly Choice[] }
 
-export type Shade = { readonly direction: "lighter" | "darker"; readonly percent: number }
+type Shade = { readonly direction: "lighter" | "darker"; readonly percent: number }
 
 export type Hsv = { readonly hue: number; readonly saturation: number; readonly value: number }
 

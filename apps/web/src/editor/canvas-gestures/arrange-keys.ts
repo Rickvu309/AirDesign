@@ -9,7 +9,7 @@ import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { EditorClient } from "../deck-session/index"
 import { flushPictures } from "../deck-session/index"
 
-export type ArrangeContext = {
+type ArrangeContext = {
   readonly client: EditorClient
   readonly view: doom.Doom
   readonly geometry: SlideGeometry

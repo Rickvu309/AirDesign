@@ -9,7 +9,7 @@ function layerName(fold: Doom, id: NodeId): string {
   return name === undefined || name === "" ? "a layer" : `${quote(name)}`
 }
 
-export type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "small-text" }>
+type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "small-text" }>
 
 export const causedByContent = (problem: LayoutProblem): problem is ContentProblem =>
   problem.code !== "low-contrast" && problem.code !== "small-text"

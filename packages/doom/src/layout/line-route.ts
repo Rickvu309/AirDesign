@@ -12,7 +12,7 @@ export type RouteEnd = {
   readonly outline?: Rings
 }
 
-export const stub = 24
+const stub = 24
 const shorterStubs = [6, 12]
 const turnCost = 24
 

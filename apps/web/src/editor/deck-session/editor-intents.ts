@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { placementRules, startRules } from "@airdesign/taste"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 
-export type IntentReading = {
+type IntentReading = {
   readonly mint?: () => doom.NodeId
   readonly geometry?: SlideGeometry
   readonly measure?: doom.Measure | null | undefined

@@ -9,7 +9,7 @@ import { entryOf, isDefinitionWriteKey, readDefinitionEntry, readDefinitionWrite
 import { isValueWriteKey, readDeckValue, readValueWriteKey, valueOf } from "./deck-values.js"
 import { isHandWriteKey, readHandMark, readHandWriteKey } from "./hand-marks.js"
 
-export type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
+type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
 
 const writeKeys = new Set(["node", "prop", "value", "base", "blockUndo", "rebuildDrop"])
 const requiredSet: ReadonlySet<PropName> = new Set(["type", "theme", "size"])
@@ -61,7 +61,7 @@ export function readWriteKey(raw: unknown): WriteKey | undefined {
     : (readThemeKey(raw) ?? readDefinitionWriteKey(raw) ?? readValueWriteKey(raw) ?? readHandWriteKey(raw))
 }
 
-export const baseKey = (key: WriteKey): PropName =>
+const baseKey = (key: WriteKey): PropName =>
   key.startsWith("theme.")
     ? "theme"
     : isDefinitionWriteKey(key)

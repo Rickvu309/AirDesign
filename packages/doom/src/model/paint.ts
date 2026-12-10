@@ -13,7 +13,7 @@ import {
   words,
 } from "./read-kit.js"
 
-export const signedColorVars = ["positive", "negative", "total"] as const
+const signedColorVars = ["positive", "negative", "total"] as const
 
 export const paletteColorVars = [
   "text",
@@ -126,7 +126,7 @@ export const readStrokeStyle: Reader<StrokeStyle> = object(
 const shadow = object({ color: readColor, x: px(), y: px(), blur: size, spread: px() }, { opacity: fraction })
 const blur = object({ radius: size })
 
-export const readEffect: Reader<Effect> = variant("kind", {
+const readEffect: Reader<Effect> = variant("kind", {
   dropShadow: shadow,
   innerShadow: shadow,
   layerBlur: blur,

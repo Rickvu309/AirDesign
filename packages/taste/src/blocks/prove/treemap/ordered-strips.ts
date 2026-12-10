@@ -1,4 +1,4 @@
-export type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
 

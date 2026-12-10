@@ -1,4 +1,4 @@
-export type RowGlide = number | "new"
+type RowGlide = number | "new"
 
 export const slideRows = "[data-slide-item]"
 

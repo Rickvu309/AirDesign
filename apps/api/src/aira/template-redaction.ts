@@ -11,8 +11,8 @@ import type { AiraSettings } from "./aira.js"
 import type { JsonAsk } from "./anthropic-transport.js"
 import { rebuiltBlocks } from "./template-blocks.js"
 
-export const redactionModel = "claude-haiku-5-5"
-export const redactionTimeBox = 4_500
+const redactionModel = "claude-haiku-5-5"
+const redactionTimeBox = 4_500
 
 const measureBudget = 1_000
 const turn = () => new Promise<void>((resolve) => setImmediate(resolve))
@@ -34,7 +34,7 @@ export type RedactionHost = {
   readonly draw?: doom.Draw
 }
 
-export type RedactionOptions = {
+type RedactionOptions = {
   readonly keepImages: boolean
   readonly once: string
   readonly author: doom.Author
@@ -117,7 +117,7 @@ const sizeOf = (chunk: Chunk): number =>
   chunk.names.reduce((total, name) => total + name.name.length, 0)
 
 const randomScale = 2 ** 47
-export const cryptoDraw: doom.Draw = () => randomInt(randomScale) / randomScale
+const cryptoDraw: doom.Draw = () => randomInt(randomScale) / randomScale
 
 function capped(chunks: readonly Chunk[], spent: number): readonly Chunk[] {
   const kept: Chunk[] = []

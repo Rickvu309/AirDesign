@@ -80,7 +80,7 @@ export function heldFrames(
   )
 }
 
-export type Step = { readonly before: LayerPositions | Doom; readonly writes: readonly Write[] }
+type Step = { readonly before: LayerPositions | Doom; readonly writes: readonly Write[] }
 
 export type LayerPositions = {
   readonly parent: (node: NodeId) => NodeId | undefined

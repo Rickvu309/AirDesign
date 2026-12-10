@@ -8,8 +8,8 @@ import { pictureSizes, storedAsset } from "./named-image.js"
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type Logo = { readonly node: doom.Node; readonly picture: doom.Node; readonly inset: number }
 
-export type Balanced = readonly { readonly target: doom.NodeId; readonly box: Box }[]
-export type Unbalanced = { readonly node: doom.NodeId; readonly note: string }
+type Balanced = readonly { readonly target: doom.NodeId; readonly box: Box }[]
+type Unbalanced = { readonly node: doom.NodeId; readonly note: string }
 
 const isPicture = (node: doom.Node | undefined): node is doom.Node =>
   node?.type === "shape" && (doom.propOf(node, "fills") ?? []).some((paint) => paint.kind === "image")

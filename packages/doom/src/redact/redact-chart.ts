@@ -3,7 +3,7 @@ import type { Draw } from "./placeholder-words.js"
 
 export type Axes = { readonly x?: Rescale; readonly y?: Rescale }
 export type Rescale = { readonly from: Linear; readonly to: Linear }
-export type Linear = { readonly min: number; readonly max: number }
+type Linear = { readonly min: number; readonly max: number }
 
 const decimalsOf = (value: number): number => {
   const written = String(value)

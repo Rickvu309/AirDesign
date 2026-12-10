@@ -28,7 +28,7 @@ export const signInCookieName = "airdesign.sign-in"
 const signInCookiePattern = /^[A-Za-z0-9_-]{43}$/
 const accountKeyPattern = /^[0-9a-f]{32}$/
 
-export type FieldDetail = {
+type FieldDetail = {
   readonly field: string
   readonly fault: "missing" | "unknown" | "form"
   readonly form?: string

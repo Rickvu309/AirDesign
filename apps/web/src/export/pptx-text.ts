@@ -1,7 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import { colorXml, esc, type Emu } from "@/export/pptx-draw"
 
-export type TextPlace = {
+type TextPlace = {
   readonly lines: readonly doom.ResolvedLine[]
   readonly source: doom.Text | undefined
   readonly insets: { readonly t: number; readonly r: number; readonly b: number; readonly l: number }

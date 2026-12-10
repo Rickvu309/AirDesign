@@ -3,7 +3,7 @@ import * as z from "zod/v4"
 import { templateScopes } from "./share-wire.js"
 import { deckPattern, fieldRefusalOf, readInput } from "./wire.js"
 
-export const agentTemplateScopes = [...templateScopes, "all"] as const
+const agentTemplateScopes = [...templateScopes, "all"] as const
 export const agentTemplateLimits = { query: 80, page: 20, shown: 10, outline: 40 } as const
 
 export type AgentTemplateScope = (typeof agentTemplateScopes)[number]

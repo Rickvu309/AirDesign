@@ -9,7 +9,7 @@ import { cardHeightOf, cardsFor } from "../../../families/zones/index.js"
 
 type Rect = Pick<Box, "x" | "y" | "w" | "h">
 
-export type Region = { readonly name: string; readonly role: string }
+type Region = { readonly name: string; readonly role: string }
 
 export type RegionSizes = {
   readonly card: number

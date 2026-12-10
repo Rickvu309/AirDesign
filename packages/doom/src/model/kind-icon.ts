@@ -1,7 +1,7 @@
 import type { KindRecord } from "./kinds.js"
 import { matching, object } from "./read-kit.js"
 
-export const iconName = (icon: string): string => (icon.includes("/") ? icon : `lucide/${icon}`)
+const iconName = (icon: string): string => (icon.includes("/") ? icon : `lucide/${icon}`)
 
 export const lineIcon = (icon: string): boolean => iconName(icon).startsWith("lucide/")
 

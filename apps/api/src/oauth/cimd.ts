@@ -8,13 +8,13 @@ export const documentFresh = 300_000
 
 const longestAddress = 2048
 
-export type DocumentRefusal = "address" | "private" | "unreachable" | "status" | "size" | "timeout" | "document"
+type DocumentRefusal = "address" | "private" | "unreachable" | "status" | "size" | "timeout" | "document"
 
-export type FetchedDocument =
+type FetchedDocument =
   | ({ readonly ok: true } & Registration)
   | { readonly ok: false; readonly refusal: DocumentRefusal }
 
-export const documentNet = pinnedNet("application/json", "AirDesign-client-metadata/1")
+const documentNet = pinnedNet("application/json", "AirDesign-client-metadata/1")
 
 export function clientAddress(raw: string): URL | null {
   if (raw.length > longestAddress || /[?#]/.test(raw) || !URL.canParse(raw)) return null

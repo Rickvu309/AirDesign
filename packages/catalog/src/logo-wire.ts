@@ -1,8 +1,8 @@
 import * as z from "zod/v4"
 import { fieldRefusal, readInput } from "./wire.js"
 
-export const brandPrefix = "brand:"
-export const brandLength = 100
+const brandPrefix = "brand:"
+const brandLength = 100
 
 export type BrandQuery = { readonly key: string; readonly domain?: string; readonly word: string }
 
@@ -58,7 +58,7 @@ export function brandImage(name: string): BrandQuery | undefined {
   return name.startsWith(brandPrefix) ? brandQuery(name.slice(brandPrefix.length)) : undefined
 }
 
-export const logoSources = ["logos", "svgl", "wikidata", "simple-icons", "site", "logo.dev"] as const
+const logoSources = ["logos", "svgl", "wikidata", "simple-icons", "site", "logo.dev"] as const
 
 export type LogoSource = (typeof logoSources)[number]
 

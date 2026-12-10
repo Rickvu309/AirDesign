@@ -4,7 +4,7 @@ import { deckRoles, linkAccesses, templateLimits, templateVisibilities, text } f
 import { templateIdInput } from "./template-script-wire.js"
 import { deckInput, emailInput, fieldRefusalOf, readInput } from "./wire.js"
 
-export const shareVerbs = [
+const shareVerbs = [
   "people",
   "share",
   "unshare",

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react"
 import type { SectionName } from "./panel"
 import type { PanelKind } from "./panel-order"
 
-export type Folds = ReadonlyMap<string, boolean>
+type Folds = ReadonlyMap<string, boolean>
 
 const stored = "airdesign.panel-folds"
 

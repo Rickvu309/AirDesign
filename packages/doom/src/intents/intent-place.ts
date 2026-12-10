@@ -11,7 +11,7 @@ import { solveLayout } from "../layout/index.js"
 import type { Theme } from "../model/index.js"
 
 export type Area = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
-export type Region = "margins" | "body"
+type Region = "margins" | "body"
 
 const estimate = measureWith({})
 
@@ -20,7 +20,7 @@ export function themeOf(draft: Draft): Theme {
   return (deck === undefined ? undefined : propOf(deck, "theme")) ?? stop("missing")
 }
 
-export function slideSize(draft: Draft): { readonly w: Px; readonly h: Px } {
+function slideSize(draft: Draft): { readonly w: Px; readonly h: Px } {
   const deck = deckNode(draft.doom)
   return (deck === undefined ? undefined : propOf(deck, "size")) ?? stop("missing")
 }
@@ -28,7 +28,7 @@ export function slideSize(draft: Draft): { readonly w: Px; readonly h: Px } {
 export const defaultsOf = (draft: Draft): Defaults =>
   draft.placement.defaults(themeOf(draft), slideSize(draft), propOf(deckNode(draft.doom), "values"))
 
-export function sizeOf(draft: Draft, parent: Node): { readonly w: Px; readonly h: Px } {
+function sizeOf(draft: Draft, parent: Node): { readonly w: Px; readonly h: Px } {
   if (parent.type === "slide") return slideSize(draft)
   const box = boxOf(parent, draft.reading.boxes)
   return { w: box.w, h: box.h }
@@ -79,7 +79,7 @@ function freeArea(draft: Draft, parent: Node, region: Region): Area | undefined 
   return free(true) ?? free(false)
 }
 
-export function alignedWithTitle(draft: Draft, slide: Node, area: Area): Area {
+function alignedWithTitle(draft: Draft, slide: Node, area: Area): Area {
   const title = descendantsOf(draft.doom, slide.id).find((node) => propOf(node, "role") === "title")
   const box = title === undefined ? undefined : boxOf(title, draft.reading.boxes)
   if (box === undefined) return area

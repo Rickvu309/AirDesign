@@ -16,7 +16,7 @@ import {
   sameValue,
 } from "../model/index.js"
 
-export const definitionsOf = (node: Node | undefined): DeckDefinitions | undefined =>
+const definitionsOf = (node: Node | undefined): DeckDefinitions | undefined =>
   node?.type === "deck" ? propOf(node, "definitions") : undefined
 
 export function definitionWriteRefusal(deck: Node, key: string, value: unknown, id: NodeId): Refusal | undefined {

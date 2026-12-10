@@ -9,16 +9,16 @@ import type { NodeId } from "@airdesign/doom"
 
 import { ServerPictures } from "../picture/server-pictures.js"
 
-export const screenshotsCap = 200_000_000
+const screenshotsCap = 200_000_000
 export const leaseGrace = 5_000
 
 export type Shelf = string & { readonly shelf: unique symbol }
 
 export const shelfOf = (deck: DeckId, account: string) => `${deck}\n${account}` as Shelf
 
-export type ScreenshotKey = { readonly slide: NodeId; readonly key: string }
+type ScreenshotKey = { readonly slide: NodeId; readonly key: string }
 
-export type Taken = ReadonlyMap<NodeId, SlideShot>
+type Taken = ReadonlyMap<NodeId, SlideShot>
 
 type Held = { readonly key: string; readonly data: string }
 

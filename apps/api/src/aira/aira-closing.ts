@@ -1,7 +1,7 @@
 import type { DeckListen } from "../platform/listen.js"
 import type { Sql } from "../platform/pool.js"
 
-export const closeBound = 5_000
+const closeBound = 5_000
 
 export type Followed = {
   readonly id: string

@@ -193,7 +193,7 @@ export const words = (maxBytes: number, minLength = 0): Reader<string> => {
   return describe(read, () => ({ string: maxBytes, min: minLength }))
 }
 
-export type Json = null | boolean | number | string | readonly Json[] | JsonObject
+type Json = null | boolean | number | string | readonly Json[] | JsonObject
 export type JsonObject = { readonly [key: string]: Json }
 
 const jsonDepth = 16

@@ -21,7 +21,7 @@ type Painted = {
   readonly line: Line
 }
 
-export type RunBox = {
+type RunBox = {
   readonly target: string
   readonly x: number
   readonly y: number

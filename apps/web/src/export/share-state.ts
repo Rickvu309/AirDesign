@@ -12,7 +12,7 @@ export type TemplateSummary = Answered<typeof templateRoutes.get>["template"]
 
 export type ShareTab = "share" | "export"
 
-export type ShareMode = "deck" | "template"
+type ShareMode = "deck" | "template"
 
 export type DeckRole = "can-view" | "can-edit"
 

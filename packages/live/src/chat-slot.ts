@@ -2,7 +2,7 @@ import { readDeckId } from "@airdesign/catalog"
 import { accountKey, finished, scoped, storeName, transaction } from "./device.js"
 import { pageShelf, type Shelf } from "./shelf.js"
 
-export type ChatSlot = { readonly id: string }
+type ChatSlot = { readonly id: string }
 
 function chatPrefix(deck: string): string {
   const parsed = readDeckId(deck)

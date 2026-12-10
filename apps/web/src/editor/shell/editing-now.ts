@@ -3,7 +3,7 @@ import { liveRuns } from "@airdesign/doom"
 
 export const editingWindow = 30_000
 
-export type Heard = ReadonlyMap<string, { readonly wrote: doom.Rev; readonly at: number }>
+type Heard = ReadonlyMap<string, { readonly wrote: doom.Rev; readonly at: number }>
 
 export function heardWrites(heard: Heard, view: doom.Doom, now: number, caught: doom.Rev): Heard {
   const next = new Map<string, { readonly wrote: doom.Rev; readonly at: number }>()

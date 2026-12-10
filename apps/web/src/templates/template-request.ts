@@ -19,7 +19,7 @@ async function ask<Answer>(route: Ask<Answer>, body: object): Promise<Answer | u
 
 const scopes: Readonly<Record<CommunityTab, TemplateScope>> = { explore: "community", shared: "shared", mine: "mine" }
 
-export const templatePage = 24
+const templatePage = 24
 
 export async function listTemplates(tab: CommunityTab, after?: string): Promise<TemplatePage | "restart" | undefined> {
   const answer = await ask(templateApi.list, {

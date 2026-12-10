@@ -16,7 +16,7 @@ export type PdfIcon = {
   readonly nodes: readonly SvgNode[]
 }
 
-export type Decode = (
+type Decode = (
   bytes: Uint8Array,
   size: { readonly w: number; readonly h: number } | undefined,
 ) => Promise<Pixels | undefined>

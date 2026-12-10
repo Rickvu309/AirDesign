@@ -22,7 +22,7 @@ const scrubbedProperties = (properties: Readonly<Record<string, unknown>>) =>
     Object.entries(properties).map(([name, value]) => [name, typeof value === "string" ? scrubbedText(value) : value]),
   )
 
-export const replayOptions = {
+const replayOptions = {
   api_host: "https://e.airdesign.app",
   ui_host: "https://us.posthog.com",
   persistence: "sessionStorage",

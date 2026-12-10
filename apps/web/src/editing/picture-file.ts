@@ -10,7 +10,7 @@ import {
 } from "@airdesign/doom"
 import { brandColor } from "@airdesign/taste"
 
-export type PictureRefusal = "type" | "size" | "unread"
+type PictureRefusal = "type" | "size" | "unread"
 
 export type PictureFile = {
   readonly bytes: Uint8Array

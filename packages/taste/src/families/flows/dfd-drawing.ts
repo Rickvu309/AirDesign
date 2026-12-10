@@ -15,8 +15,8 @@ type Grid = { readonly columns: number; readonly rows: number }
 type Side = "left" | "right" | "up" | "down"
 export type DfdWire = { readonly from: Point; readonly to: Point }
 type Wire = DfdWire
-export type DfdPlaceable = (part: DfdPart, cell: DfdCell, placed: ReadonlyMap<string, DfdCell>) => boolean
-export type DfdLabelAt = (
+type DfdPlaceable = (part: DfdPart, cell: DfdCell, placed: ReadonlyMap<string, DfdCell>) => boolean
+type DfdLabelAt = (
   link: DfdLink,
   line: DfdWire,
   nodes: ReadonlyMap<string, Rect>,
@@ -53,7 +53,7 @@ const placed = ({ x, y, w, h }: Rect): Place => ({ box: dfdBox(x, y, w, h), sizi
 const direction = (from: Point, to: Point): Side =>
   from.x === to.x ? (from.y < to.y ? "down" : "up") : from.x < to.x ? "right" : "left"
 
-export const dfdNodeName = (name: string) => `DFD node: ${name}`
+const dfdNodeName = (name: string) => `DFD node: ${name}`
 export const dfdLinkName = ({ from, to, says }: DfdLink) => `Payload: ${from} → ${to} (${says})`
 
 const neighbors = (from: Cell, to: Cell) => Math.abs(from.column - to.column) + Math.abs(from.row - to.row) === 1

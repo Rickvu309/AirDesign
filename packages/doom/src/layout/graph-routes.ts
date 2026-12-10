@@ -265,7 +265,7 @@ export function routesOf(
   return { routes, bends }
 }
 
-export function graphRoutes(doom: Doom, frame: NodeId, layout: Graph, boxes: ReadonlyMap<NodeId, Rect>) {
+function graphRoutes(doom: Doom, frame: NodeId, layout: Graph, boxes: ReadonlyMap<NodeId, Rect>) {
   const kids = (doom.children.get(frame) ?? []).flatMap((id) => {
     const node = doom.nodes.get(id)
     return node === undefined || propOf(node, "hidden") === true ? [] : [node]

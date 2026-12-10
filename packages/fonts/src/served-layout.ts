@@ -15,7 +15,7 @@ type Paragraph = Omit<Input, "paragraph" | "missingFace"> & {
   })[]
 }
 
-export const missingFaceRequest: LayoutRequest = { family: fallbackFont, weight: regularWeight, italic: false }
+const missingFaceRequest: LayoutRequest = { family: fallbackFont, weight: regularWeight, italic: false }
 
 type RunLook = { readonly font: string; readonly bold: boolean; readonly italic: boolean }
 

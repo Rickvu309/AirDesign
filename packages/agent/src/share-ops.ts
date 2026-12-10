@@ -5,10 +5,10 @@ import type { Shared } from "./deck-host.js"
 import { templateMissing, type TemplateOpAnswer } from "./template-ops.js"
 import type { AccountContext, AccountHost } from "./operation.js"
 
-export const shareOwnerOnly =
+const shareOwnerOnly =
   "Only the owner can change who has access, change a template's access, or publish it. Ask the owner to do it."
 
-export const personWidens =
+const personWidens =
   "Only the person can let more people see a deck or template. They do it in the editor with Share, or with Present for a present link. Nothing changed: tell them what to share and with whom."
 
 function widens(ask: ShareAsk): boolean {

@@ -11,7 +11,7 @@ export type LayoutPicture = {
   readonly size: Size
 }
 
-export type LayoutPictures = { [Part in ListedStart]: LayoutPicture }
+type LayoutPictures = { [Part in ListedStart]: LayoutPicture }
 
 export type LayoutPictureSource = {
   readonly pictures: LayoutPictures | null

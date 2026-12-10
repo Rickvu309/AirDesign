@@ -47,7 +47,7 @@ type Query = {
   readonly find?: string | undefined
 }
 
-export type Chosen =
+type Chosen =
   | { readonly ok: true; readonly chosen: readonly doom.NodeId[]; readonly next: doom.NodeId | undefined }
   | { readonly ok: false; readonly result: Answer }
 

@@ -4,7 +4,7 @@ export type CallerLog = {
   readonly events: readonly { readonly kind: LimitKind; readonly at: number; readonly agent?: string }[]
 }
 
-export type AdmissionText =
+type AdmissionText =
   | `Five decks in one minute. The next deck can open in ${string} seconds.`
   | `Ninety tool calls in five minutes. The next tool call can run in ${string} seconds.`
   | `Three hundred tool calls in five minutes from this account's agents. The next tool call can run in ${string} seconds.`

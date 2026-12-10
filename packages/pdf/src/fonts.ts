@@ -16,7 +16,7 @@ type Use = { readonly face: doom.ResolvedFace; readonly texts: Map<number, strin
 
 export const faceKey = (face: doom.ResolvedFace): string => `${face.family}\n${face.variations}`
 
-export const axesOf = (variations: string): Axes =>
+const axesOf = (variations: string): Axes =>
   [...variations.matchAll(/"(.{4})"\s+(-?[\d.]+)/g)].map(([, axis, value]) => [axis!, Number(value)] as const)
 
 const hex4 = (value: number) => value.toString(16).padStart(4, "0")

@@ -17,7 +17,7 @@ function partOf(target: EventTarget | null): GridGroupHover {
   return target.closest("[data-grid-card]") === null ? "band" : "slide"
 }
 
-export function groupHoverAt(
+function groupHoverAt(
   bands: readonly GridBand[],
   world: { readonly x: number; readonly y: number },
   target: EventTarget | null,

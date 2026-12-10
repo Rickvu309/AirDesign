@@ -10,7 +10,7 @@ import {
   type FieldRefusal,
 } from "./wire.js"
 
-export const scriptBytes = 100_000
+const scriptBytes = 100_000
 
 const forms = {
   fields: "One of deck, script, runId, summary.",

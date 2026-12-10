@@ -28,7 +28,7 @@ export type OperationContext = {
 }
 
 export const stepped = ["paste", "rebuild", "define"] as const
-export type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
+type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
 
 export type AccountHost = Pick<DeckHost, "templates" | "template" | "sharing" | "uploadLink">
 
@@ -63,7 +63,7 @@ export const defineAccountOperation = <const Name extends string, const Field ex
   operation: AccountOperation<Name, Field>,
 ): AccountOperation<Name, Field> => operation
 
-export type DecklessContext = Pick<OperationContext, "refuse">
+type DecklessContext = Pick<OperationContext, "refuse">
 
 type OperationBase<Name extends string, Field extends string> = {
   readonly deck?: undefined

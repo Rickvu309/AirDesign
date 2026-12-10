@@ -7,7 +7,7 @@ import type { LayoutBox, Point } from "../model/index.js"
 import { solveLayout } from "./solve-layout.js"
 
 export type Bounds = { readonly left: number; readonly top: number; readonly right: number; readonly bottom: number }
-export type Corners = readonly [Point, Point, Point, Point]
+type Corners = readonly [Point, Point, Point, Point]
 
 export type PlacedBox = {
   readonly id: NodeId

@@ -1,7 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import { propOf } from "@airdesign/doom"
 
-export type ShowPoint = { readonly x: number; readonly y: number; readonly show: Element }
+type ShowPoint = { readonly x: number; readonly y: number; readonly show: Element }
 
 const under = (element: Element, { x, y }: ShowPoint): boolean =>
   [...element.getClientRects()].some((box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)

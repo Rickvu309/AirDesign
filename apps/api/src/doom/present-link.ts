@@ -18,7 +18,7 @@ where id = $1 and owner = $2 and trashed is null returning present_token`
 const offSql = "update deck.doom set present_token = null where id = $1 and owner = $2 and trashed is null returning id"
 const shownSql = "select id, rev, created from deck.doom where present_token = $1 and trashed is null"
 
-export const mintPresentToken = (): string => randomBytes(16).toString("base64url")
+const mintPresentToken = (): string => randomBytes(16).toString("base64url")
 
 export async function presentLink(db: Sql, parsed: { readonly deck: DeckId; readonly on: boolean }, email: string) {
   const head = (await db.query<{ owner: string; trashed: boolean }>(headSql, [parsed.deck])).rows[0]

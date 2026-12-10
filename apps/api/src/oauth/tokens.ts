@@ -16,7 +16,7 @@ import type { Sql } from "../platform/pool.js"
 import { ownResource } from "../platform/resource.js"
 import { challengeOf, hashSecret, sameSecret } from "../platform/secrets.js"
 
-export type TokenHost = {
+type TokenHost = {
   readonly db: Sql
   readonly own: string
   readonly now: number

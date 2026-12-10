@@ -108,7 +108,7 @@ const liftedKinds = new Map<string, FindKind[]>()
 for (const [kind, says] of Object.entries(findPurposes.lifts) as [FindKind, string[]][])
   for (const word of says) liftedKinds.set(stem(word), [...(liftedKinds.get(stem(word)) ?? []), kind])
 
-export function purposesOf(need: string, jobs: readonly SlideJob[], evidence: readonly string[]): ReadonlySet<string> {
+function purposesOf(need: string, jobs: readonly SlideJob[], evidence: readonly string[]): ReadonlySet<string> {
   return new Set(
     Object.entries(purposes).flatMap(([purpose, held]) =>
       (held.needs ?? []).includes(need) ||
@@ -278,9 +278,9 @@ function asked(query: string): Asked {
   return { terms, purposes, lifted }
 }
 
-export type Scored = { readonly unit: Unit; readonly score: number; readonly coverage: number }
+type Scored = { readonly unit: Unit; readonly score: number; readonly coverage: number }
 
-export const covered = 0.5
+const covered = 0.5
 
 export const weakOf = (hits: readonly Scored[]): boolean => (hits[0]?.coverage ?? 0) < covered
 

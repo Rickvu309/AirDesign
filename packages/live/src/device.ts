@@ -98,7 +98,7 @@ export function finished<Result>(transaction: IDBTransaction, result: () => Resu
   })
 }
 
-export async function closeDatabase(): Promise<void> {
+async function closeDatabase(): Promise<void> {
   const held = current()
   const open = held.database
   held.database = undefined

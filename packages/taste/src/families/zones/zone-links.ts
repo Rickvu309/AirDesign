@@ -440,7 +440,7 @@ export function lineInLanes(
 
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-export function clearOfBands({
+function clearOfBands({
   lane,
   from,
   to,
@@ -474,7 +474,7 @@ export function clearOfBands({
   return Math.abs(best - from)
 }
 
-export function bandShortfall({
+function bandShortfall({
   lane,
   at,
   plate,

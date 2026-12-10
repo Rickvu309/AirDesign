@@ -42,7 +42,7 @@ import { accountId, type Signal, type Track } from "../signals/signals.js"
 
 export const airaModel = "claude-sonnet-5-5"
 export const airaEfforts = ["low", "medium", "high", "xhigh", "max"] as const
-export type AiraEffort = (typeof airaEfforts)[number]
+type AiraEffort = (typeof airaEfforts)[number]
 export const airaEffort: AiraEffort = "low"
 export const airaMaxTokens = 32_000
 export const airaTurnCap = airaBodyCap + airaScreenshotBytes + airaScreenshotCap * 128
@@ -120,7 +120,7 @@ export type AiraSettings = {
   readonly effort?: AiraEffort
 }
 
-export type AiraHost = {
+type AiraHost = {
   readonly settings: AiraSettings | undefined
   readonly db: Sql
   readonly now: () => number

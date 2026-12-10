@@ -2,7 +2,7 @@ import { clientFormat, olderClient } from "@airdesign/catalog"
 
 import type { Track } from "../signals/signals.js"
 
-export type Surface = "app" | "chat" | "present" | "guest"
+type Surface = "app" | "chat" | "present" | "guest"
 
 export type CountClient = (email: string | undefined, raw: unknown, surface: Surface) => void
 

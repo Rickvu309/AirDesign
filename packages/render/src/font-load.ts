@@ -16,7 +16,7 @@ export async function beforeFontDeadline(work: Promise<boolean>, limit = outputF
   }
 }
 
-export type FontIssue = { readonly family: string; readonly refusal: "unknown" | "unavailable" }
+type FontIssue = { readonly family: string; readonly refusal: "unknown" | "unavailable" }
 type Face = ServedFace & { readonly url: string }
 type Manifest = { readonly ok: true; readonly family: string; readonly faces: readonly Face[] }
 

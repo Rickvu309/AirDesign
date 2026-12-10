@@ -116,7 +116,7 @@ function readItems(slot: RecordListSlot, raw: readonly unknown[], field: string,
 export const storedBytes = (block: string, v: number, values: Readonly<Record<string, unknown>>): number =>
   bytesOf(JSON.stringify({ block, v, props: values }))
 
-export const defaultOf = (slot: Slot): unknown => (slot.type === "picture" ? "" : slot.default)
+const defaultOf = (slot: Slot): unknown => (slot.type === "picture" ? "" : slot.default)
 
 const filled = new WeakMap<Slot, unknown>()
 

@@ -2,7 +2,7 @@ import { useId } from "react"
 import { Button } from "@/components/ui/button"
 import { ModuleRow } from "@/settings/module-row"
 
-export type PreferenceChoice<Value extends string> = { readonly value: Value; readonly label: string }
+type PreferenceChoice<Value extends string> = { readonly value: Value; readonly label: string }
 
 export function PreferenceRow<Value extends string>({
   title,

@@ -2,7 +2,7 @@ import type { Flat } from "./camera.js"
 import type { Tally } from "./depth.js"
 import { figureFacts as f } from "./facts.js"
 
-export type Hull = {
+type Hull = {
   readonly part: string
   readonly points: readonly Flat[]
   readonly clear?: true

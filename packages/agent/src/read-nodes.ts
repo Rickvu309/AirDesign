@@ -5,7 +5,7 @@ import { colorWords, paintWords } from "./agent-read.js"
 import type { DeckHost } from "./deck-host.js"
 import { type Checked, type Holds, type Laid, checkedOf, scoped } from "./problems-answer.js"
 
-export type ReadNode = {
+type ReadNode = {
   readonly id: doom.NodeId
   readonly kind: string
   readonly role?: string

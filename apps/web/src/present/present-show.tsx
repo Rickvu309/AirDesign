@@ -10,7 +10,7 @@ import { TransitionLayers } from "@/present/transition-layers"
 import type { LayerPairs } from "@/present/morph-pairs"
 import { type ShownSlide, usePresentTurns } from "@/present/present-turn"
 
-export type PresentShowProps = {
+type PresentShowProps = {
   readonly title: string
   readonly count: number
   readonly at: number

@@ -3,7 +3,7 @@ import { bytesOf, limits } from "@airdesign/doom"
 import { quote, seen } from "./deck-words.js"
 import { fixedFacts } from "./fixed-facts.js"
 
-export type Step = string | number
+type Step = string | number
 export type Path = readonly Step[]
 export type TextLeaf = { readonly path: Path; readonly text: string }
 

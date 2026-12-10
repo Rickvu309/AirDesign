@@ -15,7 +15,7 @@ import type { Tool } from "../canvas-gestures/index"
 import type { EditorClient } from "../deck-session/index"
 import { composing } from "@/lib/composing"
 
-export type KeyArgs = {
+type KeyArgs = {
   readonly client: EditorClient
   readonly view: doom.Doom
   readonly geometry: SlideGeometry

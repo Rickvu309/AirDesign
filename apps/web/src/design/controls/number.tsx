@@ -11,7 +11,7 @@ import { clampedOf, shownInUnit, typedNumber } from "@/design/typed-number"
 import { roundedShown, steppedFrom, untouched, type Shown } from "@/design/shown-number"
 import { composing } from "@/lib/composing"
 
-export function numberShown(control: ControlProps["control"], scale?: number): Shown {
+function numberShown(control: ControlProps["control"], scale?: number): Shown {
   if (control.mixed || control.desc.kind !== "number" || typeof control.value !== "number") return roundedShown(null, 0)
   if (scale !== undefined) return roundedShown(control.value / scale, 2)
   return roundedShown(shownInUnit(control.desc.unit, control.value), 4)
@@ -233,4 +233,4 @@ export function NumberField({
   )
 }
 
-export const fontSizes = [8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 24, 28, 32, 36, 40, 48, 64, 96, 128] as const
+const fontSizes = [8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 24, 28, 32, 36, 40, 48, 64, 96, 128] as const

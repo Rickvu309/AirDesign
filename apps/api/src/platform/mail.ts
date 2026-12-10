@@ -48,7 +48,7 @@ export async function sendWithResend(mail: Mail, { key, from }: ResendAccount): 
   }
 }
 
-export type SmtpAccount = {
+type SmtpAccount = {
   readonly url: string
   readonly from: string
 }

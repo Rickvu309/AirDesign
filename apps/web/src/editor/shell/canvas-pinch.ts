@@ -2,9 +2,9 @@ import { useRef, type PointerEvent, type RefObject } from "react"
 import type { Point } from "@/editing/slide-geometry"
 import { boundedScale } from "../canvas-gestures/index"
 
-export type Touches = readonly [Point, Point]
+type Touches = readonly [Point, Point]
 
-export type PinchStart = { readonly touches: Touches; readonly scale: number; readonly point: Point }
+type PinchStart = { readonly touches: Touches; readonly scale: number; readonly point: Point }
 
 type About = { readonly clientX: number; readonly clientY: number }
 

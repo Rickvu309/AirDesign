@@ -102,7 +102,7 @@ function lastKeyIn(draft: Draft, parent: NodeId): OrderKey | null {
   return keyOf(draft.doom, last?.id)
 }
 
-export function nextKey(draft: Draft, parent: NodeId): OrderKey {
+function nextKey(draft: Draft, parent: NodeId): OrderKey {
   const key = orderKeyBetween(lastKeyIn(draft, parent), null)
   draft.tails.set(parent, key)
   return key

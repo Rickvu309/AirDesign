@@ -1,4 +1,4 @@
-export type GuideRule = { readonly adjusts: readonly string[]; readonly guides: readonly string[] }
+type GuideRule = { readonly adjusts: readonly string[]; readonly guides: readonly string[] }
 
 const radians = Math.PI / 10_800_000
 const divide = (x: number, y: number) => (y === 0 ? 0 : x / y)

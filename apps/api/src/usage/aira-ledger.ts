@@ -8,7 +8,7 @@ const nano = 1_000_000_000
 export type WeekUsage = { readonly used: number; readonly allowed: number | null; readonly resets: string }
 export type Stored = Ledger & { readonly monday: number }
 
-export function weekStart(now: number): number {
+function weekStart(now: number): number {
   const day = new Date(now)
   const back = (day.getUTCDay() + 6) % 7
   return Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() - back)

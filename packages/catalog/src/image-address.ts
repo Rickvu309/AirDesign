@@ -1,6 +1,6 @@
-export const imageAddressLength = 2048
+const imageAddressLength = 2048
 
-export const imageAddressPattern = "^https://\\S+$"
+const imageAddressPattern = "^https://\\S+$"
 
 const imageAddress = new RegExp(imageAddressPattern)
 

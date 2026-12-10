@@ -21,7 +21,7 @@ import { quote } from "../../../tree/index.js"
 
 type Box = StageLayout["cards"] extends ReadonlyMap<string, infer B> ? B : never
 
-export type StageBandsInput = StageLayoutInput & {
+type StageBandsInput = StageLayoutInput & {
   readonly above: ZonePart
   readonly below: ZonePart
   readonly reply?: (link: ZoneLink) => boolean

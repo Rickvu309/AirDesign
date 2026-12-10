@@ -2,7 +2,7 @@ import type { ListedTemplate } from "./listed-template"
 
 export type TemplatePage = { readonly templates: readonly ListedTemplate[]; readonly next: string | undefined }
 
-export type PageRead = (after?: string) => Promise<TemplatePage | "restart" | undefined>
+type PageRead = (after?: string) => Promise<TemplatePage | "restart" | undefined>
 
 export async function morePool(held: TemplatePage, read: PageRead): Promise<TemplatePage | undefined> {
   const page = await read(held.next)

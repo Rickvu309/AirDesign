@@ -39,8 +39,7 @@ export const wrapped = (degrees: number) => {
   return Math.round((turned === -180 ? 180 : turned) * 10) / 10
 }
 
-export const tilted = (degrees: number) =>
-  Math.round(Math.min(turnStops.high, Math.max(turnStops.low, degrees)) * 10) / 10
+const tilted = (degrees: number) => Math.round(Math.min(turnStops.high, Math.max(turnStops.low, degrees)) * 10) / 10
 
 export function dragged(start: FigurePose, dx: number, dy: number): FigurePose {
   return {
@@ -62,12 +61,7 @@ export function stepped(pose: FigurePose, key: string): FigurePose {
 
 export const afterPaint = (done: () => void) => requestAnimationFrame(() => requestAnimationFrame(done))
 
-export function paintSketch(
-  context: CanvasRenderingContext2D,
-  sketch: Sketch,
-  size: { w: number; h: number },
-  rough = false,
-) {
+function paintSketch(context: CanvasRenderingContext2D, sketch: Sketch, size: { w: number; h: number }, rough = false) {
   const { width, height } = context.canvas
   context.setTransform(width / size.w, 0, 0, height / size.h, 0, 0)
   context.clearRect(0, 0, size.w, size.h)

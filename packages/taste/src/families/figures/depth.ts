@@ -134,7 +134,7 @@ export const pointsOf = (piece: Piece): readonly Point[] =>
         [x, y, piece.z1],
       ])
 
-export function spanOf(planes: readonly Plane[], view: View, [sx, sy]: Flat): readonly [number, number] | undefined {
+function spanOf(planes: readonly Plane[], view: View, [sx, sy]: Flat): readonly [number, number] | undefined {
   const { sinA, cosA, sinE, cosE } = view
   const origin: Point = [sx * sinA + sy * cosA * sinE, -sx * cosA + sy * sinA * sinE, -sy * cosE]
   const step = toward(view)

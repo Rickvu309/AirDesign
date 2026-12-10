@@ -8,7 +8,7 @@ export const mediaTypes = ["image/png", "image/jpeg", "image/gif", "image/webp",
 
 export type MediaType = (typeof mediaTypes)[number]
 
-export type MediaRefusal = "type" | "size"
+type MediaRefusal = "type" | "size"
 
 export type AcceptedMedia = PixelSize & {
   readonly bytes: Uint8Array

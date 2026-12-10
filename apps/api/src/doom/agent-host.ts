@@ -142,7 +142,7 @@ async function storedImages(
 const slideKey = (fold: doom.Doom, slide: doom.NodeId) =>
   createHash("sha256").update(doom.slideKeyText(fold, slide)).digest("hex")
 
-export type AgentHostDeps = {
+type AgentHostDeps = {
   readonly deck: Sql
   readonly email: string
   readonly people: PeopleOf

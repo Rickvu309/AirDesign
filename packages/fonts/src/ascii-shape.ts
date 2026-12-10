@@ -15,7 +15,7 @@ type AsciiShape = {
 }
 type ShapeResult = ReturnType<FontLayoutEngine["shapeLine"]>
 
-export type AsciiShaper = {
+type AsciiShaper = {
   readonly hasAsciiGlyph: (font: hb.Font, cp: number) => boolean
   readonly shapeAsciiLine: (
     paragraph: LayoutParagraph,

@@ -7,7 +7,7 @@ export type GridCamera = "fit" | GridView
 
 type GridPoint = { readonly x: number; readonly y: number }
 
-export type WheelLike = {
+type WheelLike = {
   readonly deltaX: number
   readonly deltaY: number
   readonly deltaMode: number

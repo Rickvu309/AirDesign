@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 export type Mark = "bold" | "italic" | "underline" | "strike"
 export type Look = Omit<doom.Span, "end">
 type Run = { readonly start: number; readonly end: number; readonly look: Look }
-export type Base = { readonly font: string; readonly weight: number }
+type Base = { readonly font: string; readonly weight: number }
 
 export function baseOf(text: doom.Text, theme: doom.Theme): Base {
   const style = theme.textStyles[text.style]

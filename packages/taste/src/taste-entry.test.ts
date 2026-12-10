@@ -61,8 +61,6 @@ describe("the taste entry", () => {
       "styleText",
       "styles",
       "titleSlideWrites",
-      "tokenLayerOf",
-      "tokensOf",
       "valuesNote",
       "variablesOf",
       "verbatim",

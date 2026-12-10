@@ -2,7 +2,7 @@ import { choice, emphasis, emphases, level, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { ratingLevels, ratingGlyph } from "../rating-glyph.js"
 
-export const ratingSizes = ["regular", "small"] as const
+const ratingSizes = ["regular", "small"] as const
 
 export const rating = definePart({
   name: "rating",

@@ -7,7 +7,7 @@ export type BandFix =
   | { readonly kind: "draw"; readonly from: Rect; readonly box: Rect }
   | { readonly kind: "put"; readonly box: Rect }
 
-export type Resized = { readonly node: NodeId; readonly box: Rect }
+type Resized = { readonly node: NodeId; readonly box: Rect }
 
 export type EmptyBand = {
   readonly code: "empty-band"
@@ -41,7 +41,7 @@ const whole = ({ x, y, w, h }: Rect): Rect => ({
 const pinned = 3
 const blocksGrown = 3
 
-export function emptyOf(rects: readonly Rect[], { body, band }: Room): Rect | null {
+function emptyOf(rects: readonly Rect[], { body, band }: Room): Rect | null {
   const held = union(rects)
   if (held === null) return null
   const above = held.y - body.y

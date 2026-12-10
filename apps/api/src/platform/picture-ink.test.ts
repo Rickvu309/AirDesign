@@ -1,7 +1,7 @@
 import sharp from "sharp"
 import { expect, it } from "vitest"
 
-import { art } from "./logo-color-art.js"
+import { art } from "./testing/logo-color-art.js"
 import { inkColor } from "./picture-ink.js"
 
 const svg = (body: string) =>

@@ -10,7 +10,7 @@ import { type Refusal, refuse } from "./refusal.js"
 export type Hand = Readonly<Record<string, true>>
 export type HandWriteKey = `hand.${string}`
 
-export const handLimits = { count: 64 } as const
+const handLimits = { count: 64 } as const
 
 export const blockMark = "block"
 

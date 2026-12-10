@@ -1,7 +1,7 @@
 import { gestureFor, type GestureId, type KeyLike } from "@/lib/gestures"
 import { slideIndexOf } from "@/lib/slide-numbering"
 
-export type ShowView = "audience" | "presenter"
+type ShowView = "audience" | "presenter"
 
 export type Show = {
   readonly at: number
@@ -10,7 +10,7 @@ export type Show = {
   readonly view: ShowView
 }
 
-export type Digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+type Digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 
 export type ShowKey = "next" | "previous" | "first" | "last" | "go" | "erase" | "stop" | "presenter" | Digit
 

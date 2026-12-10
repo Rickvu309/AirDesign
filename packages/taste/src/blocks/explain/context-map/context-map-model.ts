@@ -12,7 +12,7 @@ export const relations = {
   partnership: { words: "Partnership", symmetric: true },
   "shared-kernel": { words: "Shared Kernel", symmetric: true },
 } as const
-export type Relation = keyof typeof relations
+type Relation = keyof typeof relations
 
 export const roles = {
   "open-host-service": { code: "OHS", side: "upstream", words: "Open host service (OHS)" },

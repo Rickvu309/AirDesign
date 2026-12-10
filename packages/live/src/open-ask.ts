@@ -2,7 +2,7 @@ import { askedOncesLimit, heldNodesLimit } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import type { Queued } from "./doom-queue.js"
 
-export type OpenAsk = { readonly onces?: string[]; readonly after?: number; readonly held?: string[] }
+type OpenAsk = { readonly onces?: string[]; readonly after?: number; readonly held?: string[] }
 
 function namedIn(value: unknown, into: Set<string>): void {
   if (Array.isArray(value)) for (const each of value) namedIn(each, into)

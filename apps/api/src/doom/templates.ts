@@ -180,7 +180,7 @@ export async function templateOfDeck(db: Sql, parsed: { readonly deck: DeckId },
   return row === undefined ? refused("missing") : ({ ok: true, template: templateSummary(row, email) } as const)
 }
 
-export type TemplateRedaction = {
+type TemplateRedaction = {
   readonly doom: doom.Doom
   readonly name: string
   readonly tags: readonly string[]

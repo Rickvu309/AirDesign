@@ -191,7 +191,7 @@ function imageRow(section: PanelSection): number {
   return Math.max(at, 0)
 }
 
-export function SectionStrips({
+function SectionStrips({
   strips,
   palette,
   onChange,

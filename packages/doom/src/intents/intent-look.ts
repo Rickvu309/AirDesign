@@ -41,7 +41,7 @@ export function askedArrow(asked: boolean | Arrow | undefined, kept: Arrow): Arr
   return asked
 }
 
-export function colorOf(color: IntentColor): Color {
+function colorOf(color: IntentColor): Color {
   if (color.startsWith("#")) return readHex(color)
   const parsed = namedColor(color)
   if (parsed === undefined) throw new Error(`Invalid intent colour ${color}`)
@@ -49,7 +49,7 @@ export function colorOf(color: IntentColor): Color {
 }
 export const solid = (color: IntentColor): Paint => ({ kind: "solid", color: colorOf(color) })
 
-export function paintsOf(fill: IntentFill): readonly Paint[] {
+function paintsOf(fill: IntentFill): readonly Paint[] {
   if (fill === "none") return []
   if (typeof fill !== "object") return [solid(fill)]
   if ("image" in fill) return [{ kind: "image", asset: fill.image, fit: "fit" }]
@@ -212,7 +212,7 @@ export function surfaceOf(
 
 const horizontal = { left: "left", center: "center", right: "right" } as const
 
-export function alignWith(previous: Align9 | undefined, align: keyof typeof horizontal): Align9 {
+function alignWith(previous: Align9 | undefined, align: keyof typeof horizontal): Align9 {
   return `${previous?.split("-")[0] ?? "top"}-${horizontal[align]}` as Align9
 }
 

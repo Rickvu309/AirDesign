@@ -2,7 +2,8 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { deadCode, deadCopy, report } from "./dead-code.mjs"
+import { deadCode, deadCopy } from "./dead-code.mjs"
+import { ceiling, findings, keptFile, report } from "./dead/report.mjs"
 import { same } from "../shared/same.mjs"
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "dead-code-"))
@@ -100,6 +101,46 @@ write(
   "apps/web/worker/pick.ts",
   `import picked from "../src/picked.ts"\nimport { kept } from "../src/unpicked.ts"\npicked()\nkept()\n`,
 )
+write(
+  "apps/api/src/spawner.ts",
+  `import { extname } from "node:path"\nimport { fileURLToPath } from "node:url"\nexport const child = new URL(\`./spawned-child\${extname(fileURLToPath(import.meta.url))}\`, import.meta.url)\n`,
+)
+write("apps/api/src/spawned-child.ts", `export const childWork = () => 17\n`)
+write("packages/shapes/src/on-demand-list.ts", `export const onDemand = () => 18\n`)
+write("apps/web/vite.config.ts", `export default { alias: path.join(dist, "on-demand-list.js") }\n`)
+write("packages/shapes/src/everything.ts", `export const first = () => 19\nexport const second = () => 20\n`)
+write(
+  "apps/web/worker/everything-use.ts",
+  `import * as everything from "../../../packages/shapes/src/everything.ts"\nObject.values(everything)\n`,
+)
+write(
+  "packages/shapes/src/dynamic.ts",
+  `export const picked = () => 21\nexport const leftover = () => 22\nexport const unusedHere = () => 23\n`,
+)
+write(
+  "apps/web/worker/dynamic-use.ts",
+  `const { picked } = await import("../../../packages/shapes/src/dynamic.ts")\npicked()\n`,
+)
+write(
+  "packages/shapes/src/covered.ts",
+  `export const coveredByModel = () => 24\nexport const aloneInFile = () => coveredByModel()\n`,
+)
+write(
+  "specs/model/covers.json",
+  `{ "covers": [{ "file": "packages/shapes/src/covered.ts", "names": ["coveredByModel"] }] }\n`,
+)
+write(
+  "packages/shapes/src/inside.ts",
+  `export const readInside = () => 25\nexport const wrapper = () => readInside()\n`,
+)
+write("apps/web/worker/inside-use.ts", `import { wrapper } from "../../../packages/shapes/src/inside.ts"\nwrapper()\n`)
+write("packages/shapes/src/door.ts", `export const doorName = () => 26\nexport const viaDoor = () => doorName()\n`)
+write("packages/shapes/pack.yml", `door:\n  index.ts:\n    door.ts: [doorName]\n`)
+write("apps/web/worker/door-use.ts", `import { viaDoor } from "../../../packages/shapes/src/door.ts"\nviaDoor()\n`)
+write(
+  "apps/web/worker/covered-use.ts",
+  `import { aloneInFile } from "../../../packages/shapes/src/covered.ts"\naloneInFile()\n`,
+)
 execFileSync("git", ["init", "-q"], { cwd: repo })
 
 try {
@@ -143,6 +184,8 @@ try {
     [
       ["apps/web/src/unpicked.ts", ["unpicked"], 1],
       ["apps/web/src/unpicked.ts", ["default"], 2],
+      ["packages/shapes/src/dynamic.ts", ["leftover"], 2],
+      ["packages/shapes/src/dynamic.ts", ["unusedHere"], 3],
       ["packages/shapes/src/export.ts", ["unread"], 2],
       ["packages/shapes/src/used.ts", ["unused"], 2],
     ],
@@ -218,7 +261,69 @@ try {
     dead.chainTo("packages/shapes/src/used.ts", "missing"),
     undefined,
   )
-  same("the report ends with the counts", report(dead).split("\n").at(-1), "3 dead files, 4 dead declarations")
+  same(
+    "an export only its own file reads is unused, unless a model covers it, a pack door names it or a root re-exports it",
+    dead.unusedExports.map((each) => [each.file, each.names]),
+    [["packages/shapes/src/inside.ts", ["readInside"]]],
+  )
+  same(
+    "a dynamic import that names what it takes reaches only that",
+    dead.deadUnits.filter((each) => each.file === "packages/shapes/src/dynamic.ts").map((each) => each.names),
+    [["leftover"], ["unusedHere"]],
+  )
+  same(
+    "a child process entry named by a template inside new URL is alive",
+    dead.chainTo("apps/api/src/spawned-child.ts", "childWork").length > 0,
+    true,
+  )
+  same(
+    "a file a build script or config names by its kebab name is alive",
+    dead.chainTo("packages/shapes/src/on-demand-list.ts", "onDemand"),
+    ["packages/shapes/src/on-demand-list.ts:onDemand"],
+  )
+  same(
+    "a namespace import used whole reads every export",
+    dead.unusedExports.some((each) => each.file === "packages/shapes/src/everything.ts"),
+    false,
+  )
+  const found = findings(dead)
+  same(
+    "each finding is keyed by file and name, and a dead file by its path",
+    [...found.keys()],
+    [
+      "packages/shapes/src/connector.ts",
+      "packages/shapes/src/lazy.ts",
+      "packages/shapes/src/only-tested.ts",
+      "apps/web/src/unpicked.ts#unpicked",
+      `apps/web/src/unpicked.ts#${"default"}`,
+      "packages/shapes/src/dynamic.ts#leftover",
+      "packages/shapes/src/dynamic.ts#unusedHere",
+      "packages/shapes/src/export.ts#unread",
+      "packages/shapes/src/used.ts#unused",
+      "packages/shapes/src/inside.ts#readInside",
+    ],
+  )
+  const listed = Object.fromEntries([...found.keys()].map((key) => [key, "kept on purpose"]))
+  same("a kept list that names every finding passes", ceiling(dead, listed), { fresh: [], stale: [], unexplained: [] })
+  const { fresh, stale, unexplained } = ceiling(dead, {
+    ...Object.fromEntries(Object.entries(listed).filter(([key]) => key !== "packages/shapes/src/inside.ts#readInside")),
+    "packages/shapes/src/used.ts#used": "now read",
+    "packages/shapes/src/export.ts#unread": " ",
+  })
+  same("a new unused export is named with its fix", fresh, [
+    "packages/shapes/src/inside.ts:1 readInside is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it.",
+  ])
+  same("a listed name nothing reports is stale", stale, [
+    `packages/shapes/src/used.ts#used is listed in ${keptFile} but nothing reports it now. Delete its line.`,
+  ])
+  same("a listed name with no reason is refused", unexplained, [
+    `packages/shapes/src/export.ts#unread in ${keptFile} has no reason. Say why it stays.`,
+  ])
+  same(
+    "the report ends with the counts",
+    report(dead).split("\n").at(-1),
+    "3 dead files, 6 dead declarations, 1 unused exports",
+  )
 } finally {
   fs.rmSync(repo, { recursive: true, force: true })
 }

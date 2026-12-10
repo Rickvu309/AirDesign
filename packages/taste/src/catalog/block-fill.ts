@@ -24,7 +24,7 @@ export type Stops = {
 }
 type Group = { readonly parent: Laid; readonly members: readonly Laid[]; readonly span: number; readonly depth: number }
 
-export type FillSort = "grow" | "centre" | "keep"
+type FillSort = "grow" | "centre" | "keep"
 
 export const keepsType = (name: string) => fills.keepType.includes(name)
 

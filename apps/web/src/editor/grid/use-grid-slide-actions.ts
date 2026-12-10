@@ -17,12 +17,7 @@ type OpenMenu = Omit<GridMenu, "index"> & { readonly slide: string }
 
 type Follow = { readonly grip: NodeId } | "current" | null
 
-export function gridMoveMessage(
-  groups: readonly GridRange[],
-  held: readonly number[],
-  at: number,
-  group: boolean,
-): string {
+function gridMoveMessage(groups: readonly GridRange[], held: readonly number[], at: number, group: boolean): string {
   const first = at - held.filter((index) => index < at).length
   if (!group)
     return held.length === 1

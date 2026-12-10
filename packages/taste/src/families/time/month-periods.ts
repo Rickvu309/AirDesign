@@ -11,7 +11,7 @@ const rules = {
   ...counts({ mostPeriods: 12 }),
 }
 export const periods = ["month", "quarter", "half", "year"] as const
-export type Period = (typeof periods)[number]
+type Period = (typeof periods)[number]
 
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 const monthPattern = /^(\d{4})-(0[1-9]|1[0-2])$/

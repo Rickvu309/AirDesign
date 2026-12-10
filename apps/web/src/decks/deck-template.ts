@@ -29,7 +29,7 @@ export function useMakeTemplate(open: (deck: string) => void = (deck) => window.
   return { making, make }
 }
 
-export type DeckTemplate = { readonly templateAccess?: GeneralAccess; readonly canMakeTemplate?: boolean }
+type DeckTemplate = { readonly templateAccess?: GeneralAccess; readonly canMakeTemplate?: boolean }
 
 export function useDeckTemplate(deck: string | null, known?: GeneralAccess): DeckTemplate {
   const [found, setFound] = useState<DeckTemplate>(() => ({

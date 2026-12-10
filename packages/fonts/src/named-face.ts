@@ -1,6 +1,6 @@
 import { catalogFamily } from "./catalog.js"
 
-export const fontWeights = [
+const fontWeights = [
   { name: "Thin", weight: 100 },
   { name: "ExtraLight", weight: 200 },
   { name: "Light", weight: 300 },

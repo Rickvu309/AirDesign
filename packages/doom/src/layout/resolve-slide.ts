@@ -339,7 +339,7 @@ export function resolveSlide(
   return layers === "stopped" ? [] : layers
 }
 
-export type LayoutLimits = { readonly limit?: number; readonly everyBox?: boolean; readonly placeLabels?: boolean }
+type LayoutLimits = { readonly limit?: number; readonly everyBox?: boolean; readonly placeLabels?: boolean }
 
 type Checked = { readonly layers: readonly Resolved[] | "stopped"; readonly work: number }
 

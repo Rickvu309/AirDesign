@@ -37,7 +37,7 @@ function lookFrom(font: string, style: Theme["textStyles"][TextStyleName], span:
   }
 }
 
-export function looksOf(text: Text, theme: Theme): readonly TextLook[] {
+function looksOf(text: Text, theme: Theme): readonly TextLook[] {
   const style = theme.textStyles[text.style]
   const themeFont = textFont(text, theme)
   if (text.spans.length === 0) return [lookFrom(themeFont, style, undefined)]

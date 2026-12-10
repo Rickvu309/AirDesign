@@ -16,7 +16,7 @@ export type Picture = { readonly width: number; readonly height: number } & (
   | { readonly kind: "svg"; readonly art: SvgArt }
 )
 
-export const rasterScale = 4
+const rasterScale = 4
 
 type Need = { w: number; h: number; filtered: boolean }
 

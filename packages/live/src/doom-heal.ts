@@ -21,7 +21,7 @@ export function healEdit(fold: doom.Doom, once: () => string, author: doom.Autho
 
 type Sent = { readonly ok: true; readonly rev: number } | { readonly ok: false }
 
-export type HealBy = {
+type HealBy = {
   readonly server: () => doom.Doom
   readonly edits: () => boolean
   readonly waiting: () => boolean

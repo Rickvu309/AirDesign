@@ -29,7 +29,7 @@ export const readPathData: Reader<string> = matching(/^[MmLlHhVvCcSsQqTtAaZz0-9e
 })
 
 export type Channel = { readonly axis: "x" | "y"; readonly at: Px }
-export const readChannel: Reader<Channel> = object({ axis: literal(["x", "y"]), at: px() })
+const readChannel: Reader<Channel> = object({ axis: literal(["x", "y"]), at: px() })
 
 export type Geometry =
   | { readonly kind: "rect" }

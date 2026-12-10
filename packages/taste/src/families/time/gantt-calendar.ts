@@ -35,7 +35,7 @@ function daysIn(year: number, month: number): number {
   return new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
 }
 
-export type Calendar = {
+type Calendar = {
   readonly first: number
   readonly total: number
   readonly months: number
