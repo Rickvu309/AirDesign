@@ -18,13 +18,50 @@ const faultCount = (message) => commitFaults({ ...owner, message }).length
 same("the owner with a plain message passes", commitFaults({ ...owner, message: "Add the deck list.\n" }), [])
 const second = { authorName: "Quan Vu", authorEmail: "193299474+quanvu309@users.noreply.github.com" }
 same("the owner under the second identity passes", commitFaults({ ...second, message: "Add the deck list.\n" }), [])
+for (const [authorName, authorEmail] of [
+  ["Jane Doe", "jane@example.com"],
+  ["Claude Martin", "claude.martin@example.fr"],
+  ["octocat", "583231+octocat@users.noreply.github.com"],
+  ["Rick", "a@b.c"],
+  ["Sam Lee", "sam@anthropic.com"],
+  ["Ana Ruiz", "ana@openai.com"],
+]) {
+  same(`an outside person's commit passes: ${authorName}`, commitFaults({ authorName, authorEmail, message: "A." }), [])
+}
+
+for (const [authorName, authorEmail] of [
+  ["factory-droid[bot]", "138933559+factory-droid[bot]@users.noreply.github.com"],
+  ["github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com"],
+  ["Copilot", "198982749+Copilot@users.noreply.github.com"],
+  ["Claude", "noreply@anthropic.com"],
+  ["Codex", "codex@openai.com"],
+  ["Jane Doe", "agent@cursor.com"],
+]) {
+  same(
+    `a machine author is refused: ${authorName} <${authorEmail}>`,
+    commitFaults({ authorName, authorEmail, message: "A." }),
+    [`the author ${authorName} <${authorEmail}> is a machine, and a commit is authored by the person who made it`],
+  )
+}
+
 same(
-  "one identity with the email of the other is refused",
-  commitFaults({ ...second, authorEmail: owner.authorEmail, message: "A." }).length,
-  1,
+  "an outside person's commit with a trailer is refused",
+  commitFaults({
+    authorName: "Jane Doe",
+    authorEmail: "jane@example.com",
+    message: "A.\n\nCo-authored-by: Claude <noreply@anthropic.com>\n",
+  }),
+  ["the message has a Co-authored-by trailer"],
 )
-same("another author name is refused", commitFaults({ ...owner, authorName: "Rick", message: "A." }).length, 1)
-same("another author email is refused", commitFaults({ ...owner, authorEmail: "a@b.c", message: "A." }).length, 1)
+same(
+  "an outside person's commit with a Generated line is refused",
+  commitFaults({
+    authorName: "Jane Doe",
+    authorEmail: "jane@example.com",
+    message: "A.\n\nGenerated with Claude Code\n",
+  }),
+  ["the message has an AI attribution line"],
+)
 same(
   "the real trailer is refused",
   commitFaults({
@@ -81,7 +118,7 @@ same(
   refusals([{ ...owner, hash: "a".repeat(40), message: "A.\n\nCo-authored-by: B <b@c.d>\n" }]),
   ["commit aaaaaaaa refused: the message has a Co-authored-by trailer.", commitFix],
 )
-same("the fix names the repo's git config", commitFix.includes("the repo's git config"), true)
+same("the fix asks for the person's own name", commitFix.includes("under your own name"), true)
 same("the fix says to drop the trailer", commitFix.includes("drop the trailer"), true)
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "commit-authors-"))
@@ -161,7 +198,9 @@ const refusedPr = step("pull_request")
 same("pull_request refuses a trailer behind GitHub's merge commit", refusedPr.status, 1)
 same("the step names the fix", refusedPr.err.includes(commitFix), true)
 setHead(prMerge(commit("Add a thing.", [base], bot)))
-same("pull_request refuses another author", step("pull_request").status, 1)
+same("pull_request refuses a bot author", step("pull_request").status, 1)
+setHead(prMerge(commit("Add a thing.", [base], "Jane Doe <jane@example.com>")))
+same("pull_request takes an outside person's commit", step("pull_request").status, 0)
 
 setMain(base)
 setHead(base)
@@ -200,7 +239,7 @@ const refusedPush = prePush(pushOf(faulty))
 same("pre-push refuses the pushed trailer", refusedPush.status, 1)
 same("pre-push names the fix", refusedPush.err.includes(commitFix), true)
 same("pre-push does not blame the check", refusedPush.err.includes("no passing pnpm check"), false)
-same("pre-push refuses another author", prePush(pushOf(commit("Add.", [base], bot))).status, 1)
+same("pre-push refuses a bot author", prePush(pushOf(commit("Add.", [base], bot))).status, 1)
 same("pre-push takes a clean commit", prePush(pushOf(fine)), { status: 0, err: "" })
 same("pre-push skips a deleted ref", prePush(`(delete) ${zero} refs/heads/b ${faulty}\n`), { status: 0, err: "" })
 

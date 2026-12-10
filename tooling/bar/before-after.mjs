@@ -36,11 +36,14 @@ export const proofImage = (repository) =>
     "i",
   )
 
+const droppedImage =
+  /(?:!\[[^\]]*\]\(|<img\b[^>]*\bsrc=["'])https:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]{36}\b/i
+
 export const hasBeforeAfter = (body, repository) => {
   const text = beforeAfterSection(body)
   if (text === undefined) return false
   if (noVisibleChange(body) !== undefined) return true
-  return proofImage(repository).test(text)
+  return proofImage(repository).test(text) || droppedImage.test(text)
 }
 
 export const beforeAfterNeed = ({ changedFiles, body, repository }) => {

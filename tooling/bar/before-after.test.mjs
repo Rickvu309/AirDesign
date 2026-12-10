@@ -137,3 +137,28 @@ for (const release of ["proof-other", "proof-2-extra"]) {
     false,
   )
 }
+
+const attached = "https://github.com/user-attachments/assets/0b6f7c1e-3d2a-4f5b-9c8d-7e6f5a4b3c2d"
+same(
+  "an image dropped into the pull request on GitHub counts",
+  hasBeforeAfter(`## Before / after\n\n![Before and after](${attached})\n`, repository),
+  true,
+)
+same(
+  "the img tag GitHub writes for a dropped image counts",
+  hasBeforeAfter(`## Before / after\n\n<img width="1200" alt="Before and after" src="${attached}" />\n`, repository),
+  true,
+)
+same(
+  "a link to a dropped image without showing it does not count",
+  hasBeforeAfter(`## Before / after\n\n[see the picture](${attached})\n`, repository),
+  false,
+)
+same(
+  "another host's attachments path does not count",
+  hasBeforeAfter(
+    `## Before / after\n\n![x](https://example.com/user-attachments/assets/0b6f7c1e-3d2a-4f5b-9c8d-7e6f5a4b3c2d)\n`,
+    repository,
+  ),
+  false,
+)
