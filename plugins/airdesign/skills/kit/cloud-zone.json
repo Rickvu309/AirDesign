@@ -1,0 +1,160 @@
+{
+  "type": "frame",
+  "name": "Zone",
+  "props": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": "{sizing.cloudZone.w}",
+      "h": "{sizing.cloudZone.h}",
+      "rotation": 0,
+      "flipH": false,
+      "flipV": false
+    },
+    "sizing": {
+      "w": "hug",
+      "h": "hug"
+    },
+    "strokes": [
+      {
+        "kind": "solid",
+        "color": {
+          "var": "text2"
+        }
+      }
+    ],
+    "stroke": {
+      "weight": "{stroke.thin}",
+      "align": "inside",
+      "dash": "dash"
+    },
+    "layout": {
+      "mode": "column",
+      "gap": "{space.200}",
+      "padding": {
+        "t": "{space.300}",
+        "r": "{space.300}",
+        "b": "{space.300}",
+        "l": "{space.300}"
+      },
+      "align": "top-left"
+    }
+  },
+  "children": [
+    {
+      "type": "frame",
+      "name": "Heading",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": "{sizing.icon.zone}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "hug",
+          "h": "hug",
+          "minH": "{sizing.icon.zone}"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": "{space.150}",
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-left"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Zone icon",
+          "props": {
+            "geometry": {
+              "kind": "icon",
+              "name": "aws/vpc-group"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.icon.zone}",
+              "h": "{sizing.icon.zone}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            }
+          }
+        },
+        {
+          "type": "shape",
+          "name": "Zone name",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "sizing": {
+              "w": "hug",
+              "h": "hug"
+            },
+            "text": {
+              "chars": "VPC",
+              "spans": [
+                {
+                  "end": 3,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [{}],
+              "style": "label",
+              "resize": "widthAndHeight",
+              "alignV": "top"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "name": "Contents",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "hug",
+          "h": "hug"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": "{space.1600}",
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-center"
+        }
+      },
+      "children": []
+    }
+  ]
+}

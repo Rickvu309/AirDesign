@@ -12,6 +12,7 @@ import { bodyFaults, githubOffBranch } from "./pr-body.mjs"
 import { baseFault } from "../land-pull/pull-base.mjs"
 import { measuredLive } from "../check/metrics.mjs"
 import { titleVerdict } from "../shared/title.mjs"
+import { mainTerms, pullTermsFaults } from "../licence/contributor-terms.mjs"
 
 const withoutReferences = (tsconfig) => JSON.stringify({ ...tsconfig, references: undefined })
 
@@ -275,7 +276,7 @@ export const readPullMeta = (repository, number, api = github) =>
     api([
       `repos/${repository}/pulls/${number}`,
       "--jq",
-      "{head: .head.sha, base: .base.sha, baseRef: .base.ref, files: .changed_files, body: .body, title: .title} | @json",
+      "{head: .head.sha, base: .base.sha, baseRef: .base.ref, files: .changed_files, body: .body, title: .title, author: {login: .user.login, type: .user.type, association: .author_association}} | @json",
     ]),
   )
 
@@ -296,6 +297,8 @@ export const pullBodyFaults = ({ api = github, repository, pull, changedFiles, b
     repository,
   })
 
+const barRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
+
 const readPull = (repository, number) => {
   const { pull, listed } = readPullHead(repository, number)
   const fork = github([
@@ -313,6 +316,7 @@ const readPull = (repository, number) => {
     body: pullBodyFaults({ repository, pull, changedFiles, body: pull.body }),
     wrongBase: baseFault(number, pull.baseRef),
     head: pull.head,
+    terms: pullTermsFaults({ ...mainTerms(barRoot), author: pull.author, listed }),
   }
 }
 
@@ -411,6 +415,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
       say(`Refused at ${read.head}: a countersign cannot pass a refusal. Fix each one above and push.`)
       process.exitCode = 1
     }
+    for (const fault of read.terms) say(`Contributor terms: ${fault}`)
+    if (read.terms.length > 0) process.exitCode = 1
     if (read.wrongBase !== undefined) {
       say(`Wrong base: ${read.wrongBase}`)
       process.exitCode = 1

@@ -28,6 +28,7 @@ import {
 import { versionFile, versionStale, writeVersion } from "./product-version.mjs"
 import { changelogFaults, changelogFile } from "../release/changelog.mjs"
 import { exampleFile, exampleStale, settingsFile, writeExample } from "./env-example.mjs"
+import { licenceInputs, licenceStale, licenceWrites, writeLicence } from "../licence/licence.mjs"
 
 const ceilingFile = "packwerk.yml"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
@@ -272,6 +273,19 @@ export const generators = [
     safe: true,
     stale: (ctx) => exampleStale(ctx.root),
     fix: (ctx) => writeExample(ctx.root),
+  },
+  {
+    name: "licence",
+    check: "licence",
+    writes: licenceWrites,
+    whole: ["NOTICE"],
+    inputs: licenceInputs,
+    command: ["pnpm", "regen", "--only", "licence"],
+    safe: true,
+    stale: (ctx) => licenceStale(ctx.root),
+    fix: (ctx) => {
+      writeLicence(ctx.root)
+    },
   },
   {
     name: "lockfile",

@@ -4,6 +4,7 @@ public: []
 max_public_names: 0
 max_lines: 0
 layout:
+  - .claude-plugin/marketplace.json
   - .dockerignore
   - .env.example
   - .gitignore
@@ -13,12 +14,15 @@ layout:
   - AGENTS.md
   - CHANGELOG.md
   - CHECKS.md
+  - CLA.md
   - CODE_OF_CONDUCT.md
   - COMMANDS.md
   - compose.yaml
   - CONTRIBUTING.md
   - Dockerfile
+  - LICENSE
   - metrics.json
+  - NOTICE
   - package.json
   - packwerk.yml
   - playwright.config.ts
@@ -29,6 +33,7 @@ layout:
   - README.md
   - SECURITY.md
   - skiair.config.mjs
+  - TRADEMARK.md
   - tsconfig.base.json
   - tsconfig.json
   - vitest.config.mts

@@ -1,0 +1,5 @@
+metadata:
+  purpose: The agent plugin that pnpm regen writes from the guides in packages/taste/files, under the MIT License.
+public: []
+max_public_names: 0
+max_lines: 0

@@ -34,3 +34,7 @@ pnpm gate
 - If people will see the change, add a `## Before / after` section with a picture of each. Drag the image into the pull request on GitHub. If nothing looks different, write `No visible change:` and the reason.
 
 CI runs the same checks as `pnpm gate`, and more. A red check names its fault and the fix.
+
+## Contribution terms
+
+Before your first pull request is merged, read the contributor licence agreement in `CLA.md` and agree to it by adding your GitHub login, on its own line, to `tooling/licence/signed.txt` in that pull request. You keep the copyright to your work. The agreement lets the copyright holder license your contribution under other terms too, such as the commercial licence sold beside AGPL-3.0. A check refuses a pull request from outside the project until its author has agreed; the owner, members and collaborators are not asked.

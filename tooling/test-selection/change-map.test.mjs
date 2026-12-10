@@ -62,6 +62,16 @@ same(
   [["source"], ["source", "scripts"]],
 )
 same(
+  "the licence, the notice and the skills plugin run only the source checks, where the licence step reads them",
+  [
+    on(map(["LICENSE"])),
+    on(map(["NOTICE"])),
+    on(map([".claude-plugin/marketplace.json"])),
+    on(map(["plugins/airdesign/.mcp.json"])),
+  ],
+  [["source"], ["source"], ["source"], ["source"]],
+)
+same(
   "a file in an app that a script test reads keeps its own parts and adds the script tests",
   on(mapReading(["apps/web/src/thin-deck.tsx"])),
   ["source", "scripts", "design", "browser", "journeys", "pdf"],

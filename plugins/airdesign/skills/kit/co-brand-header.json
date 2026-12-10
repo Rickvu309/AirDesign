@@ -1,0 +1,208 @@
+{
+  "type": "frame",
+  "name": "Co-brand header",
+  "props": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": "{sizing.coBrandHeader.w}",
+      "h": "{sizing.coBrandHeader.h}",
+      "rotation": 0,
+      "flipH": false,
+      "flipV": false
+    },
+    "sizing": {
+      "w": "hug",
+      "h": "hug"
+    },
+    "layout": {
+      "mode": "row",
+      "gap": "{space.600}",
+      "padding": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+      },
+      "align": "center-left"
+    }
+  },
+  "children": [
+    {
+      "type": "frame",
+      "name": "Cell 1",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.coBrandHeader.logo.w}",
+          "h": "{sizing.coBrandHeader.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "hug",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-right"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 1",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.coBrandHeader.logo.w}",
+              "h": "{sizing.coBrandHeader.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Your logo",
+              "spans": [
+                {
+                  "end": 9,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "right"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "name": "Divider",
+      "props": {
+        "geometry": {
+          "kind": "rect"
+        },
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.rule}",
+          "h": "{sizing.coBrandHeader.divider.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        },
+        "fills": [
+          {
+            "kind": "solid",
+            "color": {
+              "var": "text2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "frame",
+      "name": "Cell 2",
+      "props": {
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.coBrandHeader.logo.w}",
+          "h": "{sizing.coBrandHeader.h}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "hug",
+          "h": "fixed"
+        },
+        "layout": {
+          "mode": "row",
+          "gap": 0,
+          "padding": {
+            "t": 0,
+            "r": 0,
+            "b": 0,
+            "l": 0
+          },
+          "align": "center-left"
+        }
+      },
+      "children": [
+        {
+          "type": "shape",
+          "name": "Logo 2",
+          "props": {
+            "geometry": {
+              "kind": "rect"
+            },
+            "box": {
+              "x": 0,
+              "y": 0,
+              "w": "{sizing.coBrandHeader.logo.w}",
+              "h": "{sizing.coBrandHeader.h}",
+              "rotation": 0,
+              "flipH": false,
+              "flipV": false
+            },
+            "sizing": {
+              "w": "fixed",
+              "h": "fixed"
+            },
+            "text": {
+              "chars": "Partner logo",
+              "spans": [
+                {
+                  "end": 12,
+                  "color": {
+                    "var": "text2"
+                  }
+                }
+              ],
+              "paras": [
+                {
+                  "align": "left"
+                }
+              ],
+              "style": "label",
+              "resize": "fixed",
+              "alignV": "center"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

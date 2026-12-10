@@ -1,0 +1,126 @@
+{
+  "type": "frame",
+  "name": "Service",
+  "props": {
+    "box": {
+      "x": 0,
+      "y": 0,
+      "w": "{sizing.serviceCard.w}",
+      "h": "{sizing.serviceCard.h}",
+      "rotation": 0,
+      "flipH": false,
+      "flipV": false
+    },
+    "sizing": {
+      "w": "fixed",
+      "h": "hug"
+    },
+    "radius": "{radius.card}",
+    "fills": [
+      {
+        "kind": "solid",
+        "color": {
+          "var": "background2"
+        }
+      }
+    ],
+    "layout": {
+      "mode": "column",
+      "gap": "{space.100}",
+      "padding": {
+        "t": "{space.150}",
+        "r": "{space.150}",
+        "b": "{space.150}",
+        "l": "{space.150}"
+      },
+      "align": "top-center"
+    }
+  },
+  "children": [
+    {
+      "type": "shape",
+      "name": "Icon",
+      "props": {
+        "geometry": {
+          "kind": "icon",
+          "name": "aws/lambda"
+        },
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": "{sizing.icon.small}",
+          "h": "{sizing.icon.small}",
+          "rotation": 0,
+          "flipH": false,
+          "flipV": false
+        },
+        "sizing": {
+          "w": "fixed",
+          "h": "fixed"
+        }
+      }
+    },
+    {
+      "type": "shape",
+      "name": "Title",
+      "props": {
+        "geometry": {
+          "kind": "rect"
+        },
+        "sizing": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "text": {
+          "chars": "Orders function",
+          "spans": [
+            {
+              "end": 15,
+              "bold": true
+            }
+          ],
+          "paras": [
+            {
+              "align": "center"
+            }
+          ],
+          "style": "caption",
+          "resize": "height",
+          "alignV": "top"
+        }
+      }
+    },
+    {
+      "type": "shape",
+      "name": "Spec",
+      "props": {
+        "geometry": {
+          "kind": "rect"
+        },
+        "sizing": {
+          "w": "fill",
+          "h": "hug"
+        },
+        "text": {
+          "chars": "Lambda, Node.js",
+          "spans": [
+            {
+              "end": 15,
+              "color": {
+                "var": "text2"
+              }
+            }
+          ],
+          "paras": [
+            {
+              "align": "center"
+            }
+          ],
+          "style": "caption",
+          "resize": "height",
+          "alignV": "top"
+        }
+      }
+    }
+  ]
+}

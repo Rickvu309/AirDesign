@@ -51,6 +51,9 @@ const sourceOnly = [
   /^Dockerfile$/,
   /^compose\.yaml$/,
   /^\.dockerignore$/,
+  /^(?:LICENSE|NOTICE)$/,
+  /^\.claude-plugin\//,
+  /^plugins\//,
 ]
 
 const servedBy = {

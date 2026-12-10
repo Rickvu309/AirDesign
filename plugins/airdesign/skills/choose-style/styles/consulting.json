@@ -1,0 +1,164 @@
+{
+  "id": "consulting",
+  "name": "Consulting",
+  "icons": "none",
+  "colors": {
+    "text": "#051c2c",
+    "background": "#ffffff",
+    "text2": "#656565",
+    "background2": "#f0f0f0",
+    "accent1": "#2251ff",
+    "accent2": "#061f79",
+    "accent3": "#0863aa",
+    "accent4": "#2b5580",
+    "accent5": "#4d4d4d",
+    "accent6": "#d51f31",
+    "link": "#2251ff",
+    "positive": "#08402a",
+    "negative": "#d51f31",
+    "total": "#4d4d4d"
+  },
+  "fonts": {
+    "heading": "Source Serif 4",
+    "body": "Source Sans 3"
+  },
+  "textStyles": {
+    "display": {
+      "size": 88,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1.02,
+      "tracking": -2
+    },
+    "bigNumber": {
+      "size": 88,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1,
+      "tracking": -1.5
+    },
+    "title": {
+      "size": 64,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1.08,
+      "tracking": -1
+    },
+    "heading": {
+      "size": 40,
+      "font": "heading",
+      "weight": 600,
+      "lineHeight": 1.13,
+      "tracking": -0.25
+    },
+    "body": {
+      "size": 36,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.4,
+      "tracking": 0
+    },
+    "body2": {
+      "size": 28,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.38,
+      "tracking": 0
+    },
+    "caption": {
+      "size": 24,
+      "font": "body",
+      "weight": 400,
+      "lineHeight": 1.3,
+      "tracking": 0
+    },
+    "label": {
+      "size": 24,
+      "font": "body",
+      "weight": 600,
+      "lineHeight": 1.2,
+      "tracking": 0.45
+    }
+  },
+  "effectStyles": {
+    "soft": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "text"
+        },
+        "opacity": 0.08,
+        "x": 0,
+        "y": 2,
+        "blur": 8,
+        "spread": 0
+      }
+    ],
+    "lifted": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "text"
+        },
+        "opacity": 0.16,
+        "x": 0,
+        "y": 12,
+        "blur": 32,
+        "spread": 0
+      }
+    ],
+    "glow": [
+      {
+        "kind": "dropShadow",
+        "color": {
+          "var": "accent2"
+        },
+        "opacity": 0.5,
+        "x": 0,
+        "y": 0,
+        "blur": 28,
+        "spread": 0
+      }
+    ]
+  },
+  "variables": {
+    "sizing.rows.icons": 0,
+    "sizing.hybridConnectivity.icons": 0,
+    "sizing.stageLayout.icons": 0,
+    "color.palette.followedLink": "#061f79",
+    "color.palette.caution": "#a85c00",
+    "color.series.7": "#00857c",
+    "color.series.8": "#8a6100",
+    "color.series.9": "#6d4bc4",
+    "color.series.10": "#3c7a3e",
+    "radius.card": "{radius.small}",
+    "font.mono": "Source Code Pro",
+    "part.tick-box.size": "{space.300}",
+    "part.tick-box.glyph": "{space.200}",
+    "part.big-number.medium": "{size.64}"
+  },
+  "variants": {
+    "dense": {
+      "variables": {
+        "part.header.minor": "{size.24}",
+        "part.label.minor": "{size.24}"
+      },
+      "textStyles": {
+        "heading": {
+          "size": 36
+        },
+        "body": {
+          "size": 32,
+          "lineHeight": 1.35
+        },
+        "body2": {
+          "size": 24,
+          "lineHeight": 1.35
+        }
+      }
+    }
+  },
+  "powerPoint": {
+    "map": "light"
+  }
+}
