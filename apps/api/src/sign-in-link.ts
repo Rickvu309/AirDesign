@@ -3,6 +3,8 @@ import type { IncomingMessage } from "node:http"
 import { readUrl } from "./platform/resource.js"
 import { isLocalHost } from "./platform/start-settings.js"
 
+const proxyHeaders = ["forwarded", "x-forwarded-for", "x-forwarded-host", "x-real-ip", "via"] as const
+
 type LinkOptions = { readonly showSignInLink?: boolean; readonly publicOrigin: string }
 
 export function requireLocalLink(options: LinkOptions): void {
@@ -16,6 +18,7 @@ export function shownLink(
   link: string | undefined,
 ): { readonly ok: true; readonly link?: string } {
   const host = readUrl(`http://${req.headers.host ?? ""}`)?.hostname
-  const local = host !== undefined && isLocalHost(host)
+  const proxied = proxyHeaders.some((name) => req.headers[name] !== undefined)
+  const local = host !== undefined && isLocalHost(host) && !proxied
   return options.showSignInLink === true && link !== undefined && local ? { ok: true, link } : { ok: true }
 }

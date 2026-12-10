@@ -110,7 +110,7 @@ describe("readStartSettings", () => {
         key: undefined,
         secret: undefined,
         model: undefined,
-        limits: { allowance: Number.POSITIVE_INFINITY, countries: false },
+        limits: { allowance: 4_000_000_000, countries: true },
       },
       compareFontLayout: false,
       signals: { key: undefined, host: undefined, internalEmails: undefined },

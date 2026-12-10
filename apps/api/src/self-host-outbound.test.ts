@@ -19,6 +19,16 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, askForm, cookieFrom, postgresInfo, verifierPair } from "./testing/harness.js"
 import { startApi, type Started } from "./start-api.js"
+import { envExample, settings } from "./platform/settings-table.js"
+
+const databaseNames = new Set(settings.filter(({ group }) => group === "Database").map(({ name }) => name))
+const exampleSettings = Object.fromEntries(
+  envExample()
+    .split("\n")
+    .map((line) => /^([A-Z0-9_]+)=(.*)$/.exec(line))
+    .filter((match): match is RegExpExecArray => match !== null && !databaseNames.has(match[1] ?? ""))
+    .map((match) => [match[1], match[2]]),
+)
 
 type Attempt = { readonly host: string; readonly port: number }
 
@@ -192,6 +202,7 @@ function selfHost(
           DECK_DATABASE_URL: info.deck,
           LISTEN_DATABASE_URL: info.listen,
           FILES_FOLDER: folder,
+          ...exampleSettings,
           ...extra,
         },
         (_, line) => lines.push(line),
@@ -221,7 +232,7 @@ function selfHost(
 }
 
 selfHost("a self-host started with the font library off", { FONT_LIBRARY: "off" }, [])
-selfHost("a self-host started with default settings", {}, [fontLibrary])
+selfHost("a self-host started with the settings .env.example gives", {}, [fontLibrary])
 selfHost(
   "a self-host whose operator sets a PostHog key",
   { POSTHOG_KEY: "phc_test_not_real", AIRA_USER_SECRET: "test-user-secret-not-real-0123456789abcdef" },

@@ -27,7 +27,7 @@ describe("readStartSettings for a self-host", () => {
   }
 
   it("starts on localhost with only the database settings, with every service of ours off", () => {
-    expect(readStartSettings(databases)).toMatchObject({
+    expect(readStartSettings({ ...databases, AIRA_WEEKLY_ALLOWANCE: "off", AIRA_COUNTRY_CHECK: "off" })).toMatchObject({
       port: 3000,
       listenHost: "127.0.0.1",
       showSignInLink: true,
@@ -44,6 +44,12 @@ describe("readStartSettings for a self-host", () => {
       linear: undefined,
       logoDevKey: undefined,
       intercom: undefined,
+    })
+  })
+
+  it("keeps the hosted Aira allowance and country check until the operator turns them off", () => {
+    expect(readStartSettings(databases)).toMatchObject({
+      aira: { limits: { allowance: 4_000_000_000, countries: true } },
     })
   })
 
@@ -92,6 +98,7 @@ describe("readStartSettings for a self-host", () => {
       sentence({ AIRA_COUNTRY_CHECK: "yes" }),
       sentence({ AIRA_MODEL: "claude sonnet" }),
       sentence({ FONT_LIBRARY: "maybe" }),
+      sentence({ RESEND_API_KEY: undefined, RESEND_FROM: undefined }),
     ]
     for (const outcome of outcomes) {
       expect(outcome).toMatch(/^[A-Z0-9_]+ [^:\n]+: set it to [^\n]+, such as [^\n]+\.$/)
@@ -115,6 +122,9 @@ describe("readStartSettings for Aira's model and limits", () => {
     })
     expect(readStartSettings({ ...good, AIRA_WEEKLY_ALLOWANCE: "0" })).toMatchObject({
       aira: { limits: { allowance: 0 } },
+    })
+    expect(readStartSettings({ ...good, AIRA_WEEKLY_ALLOWANCE: "off", AIRA_COUNTRY_CHECK: "off" })).toMatchObject({
+      aira: { limits: { allowance: Number.POSITIVE_INFINITY, countries: false } },
     })
   })
 
@@ -151,9 +161,9 @@ describe("where a self-host listens", () => {
     expect(readStartSettings(databases)).toMatchObject({ showSignInLink: true, listenHost: "127.0.0.1" })
     const smtp = { SMTP_URL: "smtp://mail.example", SMTP_FROM: "a@example.com" }
     expect(readStartSettings({ ...databases, ...smtp })).toMatchObject({ showSignInLink: false, listenHost: "0.0.0.0" })
-    expect(readStartSettings({ ...databases, PUBLIC_ORIGIN: "https://decks.example.com" })).toMatchObject({
-      showSignInLink: false,
-      listenHost: "0.0.0.0",
+    expect(readStartSettings({ ...databases, PUBLIC_ORIGIN: "https://decks.example.com" })).toEqual({
+      refusal:
+        "SMTP_URL is missing while PUBLIC_ORIGIN is not on localhost: set it to an smtp:// or smtps:// address, such as smtps://user:password@mail.example.com:465.",
     })
   })
 })
