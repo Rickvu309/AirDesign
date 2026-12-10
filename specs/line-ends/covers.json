@@ -28,8 +28,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["endsOnly", "onStandingOnly", "undo"],
-      "digest": "29ded43768f9",
-      "blob": "3503f90e3af5d71b1064b957ea5cdeb66f32f268"
+      "digest": "a27e8d994f6c",
+      "blob": "b7a4db58da9bfd2b8ed622cd637f4f6ceffad64f"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

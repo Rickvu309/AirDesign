@@ -10,8 +10,8 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
-      "digest": "a6f2bba4200e",
-      "blob": "3503f90e3af5d71b1064b957ea5cdeb66f32f268"
+      "digest": "bb100f48cbc2",
+      "blob": "b7a4db58da9bfd2b8ed622cd637f4f6ceffad64f"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
