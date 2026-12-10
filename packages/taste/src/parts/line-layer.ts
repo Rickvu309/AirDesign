@@ -66,7 +66,7 @@ type Joins = {
 
 type LineMark = Extract<Geometry, { kind: "line" }>["arrows"][number]
 
-export type LineLook = {
+type LineLook = {
   readonly colors: Readonly<Record<Emphasis, ColorVar>>
   readonly weights: Readonly<Record<Emphasis, `{${string}}`>>
   readonly head: LineMark

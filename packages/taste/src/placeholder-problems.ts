@@ -189,7 +189,7 @@ function shown(chars: string, { at, words, key }: Found): string {
   return chars.slice(Math.max(start, at), Math.min(end, at + words.length)).trim()
 }
 
-export function placeholderIn(chars: string): string | undefined {
+function placeholderIn(chars: string): string | undefined {
   for (const each of placeholders) {
     const found = each(chars)
     if (found !== undefined) return shown(chars, found)

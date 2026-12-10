@@ -311,7 +311,7 @@ try {
     "packages/shapes/src/export.ts#unread": " ",
   })
   same("a new unused export is named with its fix", fresh, [
-    "packages/shapes/src/inside.ts:1 readInside is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it.",
+    "packages/shapes/src/inside.ts:1 readInside is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it. If a later pull request will read it, add it in that pull request.",
   ])
   same("a listed name nothing reports is stale", stale, [
     `packages/shapes/src/used.ts#used is listed in ${keptFile} but nothing reports it now. Delete its line.`,
@@ -323,6 +323,26 @@ try {
     "the report ends with the counts",
     report(dead).split("\n").at(-1),
     "3 dead files, 6 dead declarations, 1 unused exports",
+  )
+  write(
+    "packages/shapes/src/folder.test.ts",
+    `import { readdirSync } from "node:fs"\nreaddirSync(new URL("./", import.meta.url))\n`,
+  )
+  const folderRead = deadCode(repo)
+  same(
+    "a test that lists its folder neither reads every export there nor becomes the reader of its dead files",
+    [
+      folderRead.unusedExports.map((each) => [each.file, each.names]),
+      folderRead.deadFiles.map((each) => [each.file, each.tests]),
+    ],
+    [
+      [["packages/shapes/src/inside.ts", ["readInside"]]],
+      [
+        ["packages/shapes/src/connector.ts", []],
+        ["packages/shapes/src/lazy.ts", ["packages/shapes/src/lazy.test.ts"]],
+        ["packages/shapes/src/only-tested.ts", ["packages/shapes/src/only-tested.test.ts"]],
+      ],
+    ],
   )
 } finally {
   fs.rmSync(repo, { recursive: true, force: true })
