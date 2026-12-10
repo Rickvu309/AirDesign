@@ -117,3 +117,26 @@ it("redoes a data change onto the chart's new data after another tab dimmed it a
   expect(textOf(mine, value)).toBe("57 m")
   expect(valueOf(mine, root)).toBe("57 m")
 })
+
+it("keeps a chart linked to its old data when a person undoes a data change after another tab moved the whole chart", async () => {
+  const { mine, theirs } = await tabs(styled)
+  const { root, value } = await placedChart(mine)
+  const change = doom.intentWrites(
+    mine.view(),
+    [{ op: "rebuild", target: root, base: block("42 m"), next: block("57 m") }],
+    { mint: mine.mint, placement, starts },
+  )
+  if ("refused" in change) throw new Error(JSON.stringify(change))
+  expect(mine.push(change.writes).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  const at = doom.orderKeyBetween(null, doom.parentOf(theirs.view().nodes.get(root))!.at)
+  expect(theirs.push([{ node: root, prop: "parent", value: { id: slide, at } }]).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  expect(mine.undo().ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  expect(textOf(mine, value)).toBe("42 m")
+  expect(valueOf(mine, root)).toBe("42 m")
+})
