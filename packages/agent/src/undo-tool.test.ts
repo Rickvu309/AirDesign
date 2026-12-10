@@ -165,7 +165,7 @@ describe("undo_run", () => {
       ok: false,
       reason: "changed",
       changed: [title],
-      note: "Unable to redo. “Headline” was changed after the undo, and redo would overwrite that. Undo that change first, or make the run's change again.",
+      note: "Unable to redo. “Headline” was changed after the undo, and redo would overwrite that. Make the run's change again instead.",
     })
     expect(doom.propOf(by.decks.decks.get(deck as never)!.nodes.get(title), "name")).toBe("Headline")
   })

@@ -78,4 +78,11 @@ describe("redo of a run someone undid", () => {
     const redone = redo({ ...back, log: back.log.slice(0, -1) })
     expect(redone).toEqual({ changed: [ids.title] })
   })
+
+  it("checks every layer the undo wrote, whichever one changed since", () => {
+    for (const id of ["card", "title"] as const) {
+      const back = by(undone(ran()), person, [{ node: ids[id], prop: "opacity", value: 0.9 }])
+      expect(redo({ ...back, log: back.log.slice(0, -1) })).toEqual({ changed: [ids[id]] })
+    }
+  })
 })

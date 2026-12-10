@@ -47,10 +47,9 @@ export function agentRunMeta(run: {
 }
 
 export function redoBlocked(layers: readonly string[]): string {
-  if (layers.length === 0)
-    return "Unable to redo. Something it changed was changed after the undo. Undo that change first."
+  if (layers.length === 0) return "Unable to redo. Something it changed was changed after the undo."
   const named = listedNames(layers)
   return plural.select(layers.length) === "one"
-    ? `Unable to redo. ${named} was changed after the undo. Undo that change first.`
-    : `Unable to redo. ${named} were changed after the undo. Undo those changes first.`
+    ? `Unable to redo. ${named} was changed after the undo.`
+    : `Unable to redo. ${named} were changed after the undo.`
 }
