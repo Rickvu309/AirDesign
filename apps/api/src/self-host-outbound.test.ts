@@ -21,7 +21,7 @@ import { ask, askForm, cookieFrom, postgresInfo, verifierPair } from "./testing/
 import { startApi, type Started } from "./start-api.js"
 import { envExample, settings } from "./platform/settings-table.js"
 
-const databaseNames = new Set(settings.filter(({ group }) => group === "Database").map(({ name }) => name))
+const databaseNames = new Set<string>(settings.filter(({ group }) => group === "Database").map(({ name }) => name))
 const exampleSettings = Object.fromEntries(
   envExample()
     .split("\n")
