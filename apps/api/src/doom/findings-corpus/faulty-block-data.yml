@@ -3,7 +3,7 @@
     - stale-number
   script: |
     const s = slide()
-    title(s, "Revenue rose every quarter to $59M in Q4 26")
+    title(s, "Revenue rose every quarter")
     block(s, "column", { title: "", subtitle: "Group revenue by quarter, $M", rows: [["Q1 25", 38], ["Q2 25", 41], ["Q3 25", 43], ["Q4 25", 46], ["Q1 26", 48], ["Q2 26", 52], ["Q3 26", 55], ["Q4 26", 59]], source: "Source: FY26 segment report" })
   then: |
     update({ target: layer("Value: Q4 26"), text: "**64**" })
@@ -12,7 +12,7 @@
     - block-detached
   script: |
     const s = slide()
-    title(s, "Revenue rose every quarter to $59M in Q4 26")
+    title(s, "Revenue rose every quarter")
     block(s, "column", { title: "", subtitle: "Group revenue by quarter, $M", rows: [["Q1 25", 38], ["Q2 25", 41], ["Q3 25", 43], ["Q4 25", 46], ["Q1 26", 48], ["Q2 26", 52], ["Q3 26", 55], ["Q4 26", 59]], source: "Source: FY26 segment report" })
   then: |
     update({ target: layer("Column: Q4 26"), box: { h: 300 } })
