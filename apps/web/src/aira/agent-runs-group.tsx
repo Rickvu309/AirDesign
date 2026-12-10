@@ -9,6 +9,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 import { EditorIcon } from "@/components/ui/editor-icons"
+import { cn } from "@/lib/class-names"
 import { agentRunMeta, agentRunsCopy, agentShownName, redoBlocked } from "@/copy/agent-runs-copy"
 import { age } from "@/copy/deck-time-copy"
 import { undoCopy } from "@/copy/undo-copy"
@@ -144,9 +145,7 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
     <>
       <DropdownMenuSeparator />
       <DropdownMenuGroup data-agent-runs="">
-        <DropdownMenuLabel className="text-[length:var(--type-caption)] text-muted-foreground">
-          {agentRunsCopy.title}
-        </DropdownMenuLabel>
+        <DropdownMenuLabel variant="caption">{agentRunsCopy.title}</DropdownMenuLabel>
         {rows.map((row) => {
           const at = times.get(row.id)
           const tooOld = at !== undefined && now - at > doom.limits.undoDays * dayLength
@@ -187,7 +186,7 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
                 </span>
                 <span className={noteClass}>{meta}</span>
                 {note === undefined || note === "" ? null : (
-                  <span className={`${noteClass} pt-0.5`} data-agent-run-note="">
+                  <span className={cn(noteClass, "pt-0.5")} data-agent-run-note="">
                     {note}
                   </span>
                 )}
@@ -198,7 +197,8 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
                   disabled={busy || (action === "redo" && found === undefined)}
                   aria-label={`${action === "undo" ? undoCopy.undo : undoCopy.redo} ${name}'s changes`}
                   data-agent-run-action={action}
-                  className="h-6 shrink-0 gap-1 px-1.5 text-xs text-muted-foreground"
+                  variant="quiet"
+                  className="h-6 shrink-0 gap-1"
                   onClick={() => void (action === "undo" ? undo(row.id) : redo(row.id))}
                 >
                   <EditorIcon name={action} size={13} />

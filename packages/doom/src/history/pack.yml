@@ -19,6 +19,7 @@ door:
     lost-ends.ts: [leavingRoots, linesBack, lostEnds, mayHoldLineEnds, returningRoots]
     move-to-slide.ts: [moveToSlide, slidePlace]
     rebuild-renames.ts: [labelRenamed, renamedBy]
+    redo-run.ts: [Redoing, RunTurn, RunTurnJson, readRunTurn, redoRun]
     replant.ts: [worldMatrix]
     standing-layers.ts: [LayerPositions, heldFrames, onStandingLayers]
     undo.ts: [Pressed, UndoBy, Undoable, Undoing, undo]
