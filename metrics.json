@@ -36,12 +36,12 @@
     "limit": 50
   },
   "mutation-score packages/doom/src/model/hand-marks.ts": {
-    "now": 86.9,
+    "now": 87.3,
     "goal": 100,
     "better": "higher"
   },
   "mutation-score packages/doom/src/model/color.ts": {
-    "now": 91.6,
+    "now": 89.3,
     "goal": 100,
     "better": "higher"
   },
