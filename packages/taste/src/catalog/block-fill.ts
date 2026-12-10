@@ -11,7 +11,6 @@ import fills from "../../files/blocks/fill.json" with { type: "json" }
 import { problemRules } from "../problem-rules.js"
 import { fitMeasure } from "../variables/index.js"
 import { laidOut } from "./laid-out.js"
-import { type StyleSize, zoomed } from "./block-zoom.js"
 
 type Settable = Exclude<NonNullable<TreeNode["props"]>, (...args: never[]) => unknown>
 type Layout = NonNullable<Settable["layout"]>
@@ -21,9 +20,6 @@ type Room = { readonly w?: number; readonly h?: number }
 type Laid = { readonly node: TreeNode; readonly drawn: Resolved; readonly kids: readonly Laid[] }
 export type Stops = {
   readonly most: number
-  readonly zoom: number
-  readonly sizeOf: StyleSize
-  readonly stepOf: (from: number, k: number) => number
   readonly keepType: boolean
 }
 type Group = { readonly parent: Laid; readonly members: readonly Laid[]; readonly span: number; readonly depth: number }
@@ -68,32 +64,6 @@ function placed(tree: TreeNode, deck: Deck, room: Room) {
 
 function laid(tree: TreeNode, deck: Deck, room: Room): Laid {
   return paired(tree, placed(tree, deck, room).drawn)
-}
-
-const zoomSteps = 1
-
-function largest(tree: TreeNode, room: Room & { readonly h: number }, stops: Stops, deck: Deck, h: number) {
-  const top = Math.min(stops.zoom, room.h / h)
-  if (top <= 1) return undefined
-  let base: string | undefined
-  const fits = (k: number) => {
-    const made = zoomed(tree, k, stops)
-    const tried = placed(made, deck, room)
-    if (tried.drawn.box.h > room.h) return undefined
-    base ??= placed(tree, deck, room).faults()
-    return tried.faults() === base ? { made, tried: paired(made, tried.drawn) } : undefined
-  }
-  const best = fits(top)
-  if (best !== undefined) return best
-  let [low, high] = [1, top]
-  let found: ReturnType<typeof fits>
-  for (let step = 0; step < zoomSteps; step += 1) {
-    const middle = (low + high) / 2
-    const tried = fits(middle)
-    if (tried === undefined) high = middle
-    else [low, found] = [middle, tried]
-  }
-  return found
 }
 
 function spanOf(mode: string, members: readonly Laid[]) {
@@ -289,14 +259,9 @@ export function filled(
   if (sizing?.h !== "hug" && sizing?.h !== "fixed") return tree
   const plain = known === undefined ? laid(tree, deck, room) : paired(tree, known)
   if (room.h - plain.drawn.box.h < 1) return tree
-  const steps = sizing.h === "hug" && !stops.keepType
-  const zoom = steps ? largest(tree, { ...room, h: room.h }, stops, deck, plain.drawn.box.h) : undefined
-  const [start, first] = zoom === undefined ? [tree, plain] : [zoom.made, zoom.tried]
-  const spare = room.h - first.drawn.box.h
-  const growing = sort === "grow" && sizing.h === "hug" && spare >= 1
-  const { tree: grew, centre } = growing
-    ? grown(first, spare, stops.most, !stops.keepType)
-    : { tree: start, centre: true }
-  const left = room.h - (grew === start ? first : laid(grew, deck, room)).drawn.box.h
+  const spare = room.h - plain.drawn.box.h
+  const growing = sort === "grow" && sizing.h === "hug"
+  const { tree: grew, centre } = growing ? grown(plain, spare, stops.most, !stops.keepType) : { tree, centre: true }
+  const left = room.h - (grew === tree ? plain : laid(grew, deck, room)).drawn.box.h
   return held(grew, room.h, centre ? Math.max(0, left) / 2 : 0)
 }

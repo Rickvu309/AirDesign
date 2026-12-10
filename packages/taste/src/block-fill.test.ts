@@ -8,14 +8,13 @@ const estimate = doom.measureWith({})
 const { size } = formats[0]!
 const theme = styles.find((style) => style.id === "consulting")!.theme
 const most = 0.75
-const zoom = 1
 const scale = new Set(Object.values(theme.textStyles).map(({ size: own }) => own))
 
 function stepped(own: readonly number[], grown: readonly number[]) {
   expect(grown).toHaveLength(own.length)
   grown.forEach((size, at) => {
     expect(size).toBeGreaterThanOrEqual(own[at]!)
-    expect(size).toBeLessThanOrEqual(own[at]! * zoom + 0.5)
+    expect(size).toBeLessThanOrEqual(own[at]! + 0.5)
     if (size !== own[at]) expect(scale.has(size)).toBe(true)
   })
 }
@@ -82,14 +81,27 @@ describe("a block fills the box it is given", () => {
       })
   })
 
-  it("grows each row of a list to at most its zoom and three quarters more", () => {
+  it("grows each row of a list to at most three quarters more", () => {
     const own = drawn("takeaways").root.children
     const tall = drawn("takeaways", { w: 1680, h: 2_000 }).root
     tall.children.forEach((row, at) => {
-      expect(row.box.h).toBeLessThanOrEqual(own[at]!.box.h * zoom * (1 + most) + 1)
+      expect(row.box.h).toBeLessThanOrEqual(own[at]!.box.h * (1 + most) + 1)
     })
     expect(tall.box.h).toBe(2_000)
   })
+
+  it.each(["takeaways", "the-ask", "card-grid"])(
+    "%s draws the same when a deck stores a zoom value, since no zoom is read",
+    (name) => {
+      const values = { "layout.fill.zoom": 2 }
+      expect(
+        doom.sameValue(
+          block(name, {}, { theme, size, room: body, values }),
+          block(name, {}, { theme, size, room: body }),
+        ),
+      ).toBe(true)
+    },
+  )
 
   it.each(fills.keep)("%s is one painted card, so it keeps its own height", (name) => {
     expect(drawn(name, body).root.box.h).toBe(drawn(name).root.box.h)
