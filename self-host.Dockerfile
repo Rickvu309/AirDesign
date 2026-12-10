@@ -1,4 +1,4 @@
-FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS build
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS build
 WORKDIR /src
 RUN npm install --global --no-fund --no-audit pnpm@12.10.1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -10,7 +10,7 @@ RUN pnpm --filter "@airdesign/api..." --filter "web..." --filter "@airdesign/sit
 RUN pnpm --filter @airdesign/site exec astro build
 RUN pnpm --filter @airdesign/api deploy --prod --legacy /app/apps/api
 
-FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 ENV NODE_ENV=production
 COPY --from=build /app/apps/api /app/apps/api
 COPY --from=build /src/apps/web/dist /app/apps/web/dist

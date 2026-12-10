@@ -78,6 +78,30 @@ export const managerFaults = ({ packageJson, dockerfile }) => {
     )
 }
 
+export const postgresTag = (text) => /^\s+image:\s*postgres:(\d+)\.(\d+)-/m.exec(text)?.slice(1).map(Number)
+export const ciPostgres = (text) => /^server="postgresql-\d+_(\d+)\.(\d+)-/m.exec(text)?.slice(1).map(Number)
+export const packagesIndex = "https://apt.postgresql.org/pub/repos/apt/dists/noble-pgdg/main/binary-amd64/Packages.gz"
+
+export const postgresFaults = ({ compose, script, walk }) => {
+  const pinned = postgresTag(compose)
+  if (pinned === undefined) return []
+  const release = pinned.join(".")
+  const ci = ciPostgres(script)
+  const from = /^upgrade_from=postgres:(\d+)\.(\d+)-\S*@sha256:[0-9a-f]{64}$/m.exec(walk)?.slice(1).map(Number)
+  return [
+    ...(ci?.join(".") === release
+      ? []
+      : [
+          `tooling/ci/postgres.sh installs PostgreSQL ${ci?.join(".") ?? "of no named release"}, but compose.yaml pins ${release}, so CI tests another database than the self-host image. Write its server and client lines for ${release}: the Filename and SHA256 of postgresql-${String(pinned[0])} and libpq5 ${release} in ${packagesIndex}.`,
+        ]),
+    ...(from !== undefined && from[0] === pinned[0] && from[1] < pinned[1]
+      ? []
+      : [
+          `tests/self-host/walk.sh upgrade_from must be the PostgreSQL ${String(pinned[0])} image compose.yaml pinned before ${release}, by digest, so the walk upgrades a deck onto ${release}. Write upgrade_from=<the image: line compose.yaml had before>.`,
+        ]),
+  ]
+}
+
 const ciFile = (file) => /^\.github\/(workflows|actions)\/.+\.ya?ml$/.test(file)
 
 export const pinFaults = (files, read) => [
@@ -92,6 +116,13 @@ export const pinFaults = (files, read) => [
   ...files.filter((file) => /(^|\/)[^/]*Dockerfile$/i.test(file)).flatMap((file) => dockerfileFaults(file, read(file))),
   ...files.filter((file) => /(^|\/)compose\.ya?ml$/.test(file)).flatMap((file) => composeFaults(file, read(file))),
   ...managerFaults({ packageJson: read("package.json"), dockerfile: read("self-host.Dockerfile") }),
+  ...(files.includes("compose.yaml") && files.includes("tooling/ci/postgres.sh")
+    ? postgresFaults({
+        compose: read("compose.yaml"),
+        script: read("tooling/ci/postgres.sh"),
+        walk: files.includes("tests/self-host/walk.sh") ? read("tests/self-host/walk.sh") : "",
+      })
+    : []),
 ]
 
 export const repoFloatingPins = (root) => [

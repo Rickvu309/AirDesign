@@ -3,7 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import test from "node:test"
 import { fileURLToPath } from "node:url"
-import { pinFaults, repoFloatingPins } from "./pins.mjs"
+import { pinFaults, postgresFaults, repoFloatingPins } from "./pins.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const sha = "55cc8345863c7cc4c66a329aec7e433d2d1c52a9"
@@ -74,4 +74,47 @@ test("a literal Node, a floating pnpm or a Dockerfile pnpm apart from the pin is
 
 test("the hosting-files step runs the pin check", () => {
   assert.match(fs.readFileSync(path.join(root, "tooling/source-checks/hosting-files.mjs"), "utf8"), /repoFloatingPins/)
+})
+
+const postgres = ({ image = "18.7", server = "18.7", from = "18.6" } = {}) =>
+  postgresFaults({
+    compose: `services:\n  postgres:\n    image: postgres:${image}-bookworm@${digest}\n`,
+    script: `set -e\n\nserver="postgresql-18_${server}-1.pgdg24.04+5_amd64.deb ${"b".repeat(64)}"\n`,
+    walk: `upgrade_from=postgres:${from}-bookworm@${digest}\n`,
+  })
+
+test("CI's PostgreSQL, the self-host image and the walk's upgrade agree", () => {
+  assert.deepEqual(postgres(), [])
+})
+
+test("CI on another PostgreSQL than the self-host image is refused with the lines to write", () => {
+  const faults = postgres({ server: "18.6" })
+  assert.equal(faults.length, 1)
+  assert.match(
+    faults[0],
+    /installs PostgreSQL 18\.6, but compose\.yaml pins 18\.7.*libpq5 18\.7 in https:\/\/apt\.postgresql\.org/,
+  )
+})
+
+test("an install that names no release, as main had before this rule, is refused", () => {
+  const faults = postgresFaults({
+    compose: `services:\n  postgres:\n    image: postgres:18.7-bookworm@${digest}\n`,
+    script: "awk '$1 == \"Package:\"' | sort -V | tail -1\n",
+    walk: `upgrade_from=postgres:18.6-bookworm@${digest}\n`,
+  })
+  assert.equal(faults.length, 1)
+  assert.match(faults[0], /of no named release/)
+})
+
+test("an upgrade from the same, a newer or another major PostgreSQL, or none, is refused", () => {
+  for (const from of ["18.7", "18.8", "17.9"]) {
+    const faults = postgres({ from })
+    assert.equal(faults.length, 1, from)
+    assert.match(faults[0], /upgrade_from must be the PostgreSQL 18 image compose\.yaml pinned before 18\.7/)
+  }
+  assert.equal(
+    postgresFaults({ compose: `  postgres:\n    image: postgres:18.7-bookworm@${digest}\n`, script: "", walk: "" })
+      .length,
+    2,
+  )
 })

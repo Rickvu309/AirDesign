@@ -1,0 +1,7 @@
+# pnpm release refuses to cut a version while a pinned runtime is behind a security release of its own line
+
+Before it bumps, `pnpm release patch` or `pnpm release minor` (`tooling/release/runtime-pins.mjs`) reads each pinned runtime: Node in `.node-version`, the Node image in `self-host.Dockerfile`, the PostgreSQL image in `compose.yaml` and CI's PostgreSQL in `tooling/ci/postgres.sh`. It compares each with the newest release of the same major upstream (nodejs.org's release index and its `security` flag; postgresql.org's `versions.json`, and its security page for which minors fixed a CVE) and prints one line per pin: current, newest, and any security release in between. A security release in between refuses the release and prints each edit to make, digests and package checksums included. A release that fixes no CVE is printed and the release goes on. With no network it says it could not compare and stops. `--stale-runtime "<why>"` cuts it anyway and writes the reason into the new section of `CHANGELOG.md`.
+
+It asks the network only when an agent cuts a release: never in the gate, in CI or on a schedule, so a release upstream never turns an unrelated pull request red. `tooling/release/runtime-pins.test.mjs` replays recorded upstream answers for each case.
+
+Production's Node comes from `engines.node` (the platform takes the newest `24.x`) and its PostgreSQL from the platform, so neither is a pin this compares.

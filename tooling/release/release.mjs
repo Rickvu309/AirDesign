@@ -15,6 +15,7 @@ import {
   sortPull,
 } from "./changelog.mjs"
 import { packPlugin, packReport } from "../licence/pack.mjs"
+import { runtimeCheck } from "./runtime-pins.mjs"
 
 export class ReleaseRefusal extends Error {}
 
@@ -94,7 +95,7 @@ export const mergedSince = ({ run, through, head }) => {
     .sort((a, b) => b.number - a.number)
 }
 
-export const sectionOf = ({ version, date, through, pulls, namesFirm }) => {
+export const sectionOf = ({ version, date, through, pulls, namesFirm, note }) => {
   const cleaned = pulls.map((pull) => ({ ...pull, cleaned: cleanTitle(pull.title, namesFirm) }))
   const refused = cleaned.filter((pull) => pull.cleaned.refused)
   if (refused.length > 0)
@@ -119,6 +120,7 @@ export const sectionOf = ({ version, date, through, pulls, namesFirm }) => {
       ]),
     ),
     internal: sorted.filter((pull) => pull.group === "internal").length,
+    ...(note === undefined ? {} : { note }),
   }
 }
 
@@ -126,7 +128,7 @@ const tagged = (run, tag) =>
   succeeds(run, "git", ["rev-parse", "-q", "--verify", `refs/tags/${tag}`]) ||
   run("git", ["ls-remote", "--tags", "origin", `refs/tags/${tag}`]) !== ""
 
-export const release = ({ root, part, now, run = runIn(root), fetchPulls = mergedSince, namesFirm }) => {
+export const release = ({ root, part, now, run = runIn(root), fetchPulls = mergedSince, namesFirm, note }) => {
   if (part !== "patch" && part !== "minor") refuse("name the part to bump: pnpm release patch, or pnpm release minor")
   if (run("git", ["status", "--porcelain"]) !== "")
     refuse(
@@ -151,7 +153,7 @@ export const release = ({ root, part, now, run = runIn(root), fetchPulls = merge
   const pulls = fetchPulls({ run, through: top.through, head })
   if (pulls.length === 0)
     refuse(`nothing was merged into main since ${current} at ${top.through}; there is nothing to release`)
-  const section = sectionOf({ version: next, date: ictDate(now), through: head.slice(0, 10), pulls, namesFirm })
+  const section = sectionOf({ version: next, date: ictDate(now), through: head.slice(0, 10), pulls, namesFirm, note })
   const text = fs.readFileSync(manifest, "utf8")
   fs.writeFileSync(manifest, text.replace(`"version": "${current}"`, `"version": "${next}"`))
   writeVersion(root)
@@ -186,6 +188,21 @@ export const notes = (root, version) => {
   return renderSection(found).split("\n").slice(2).join("\n")
 }
 
+export const staleReason = (args, namesFirm) => {
+  const at = args.indexOf("--stale-runtime")
+  if (at === -1) return undefined
+  const cleaned = cleanTitle(args[at + 1] ?? "", namesFirm)
+  if (cleaned.refused) refuse(`--stale-runtime needs the reason it goes into ${changelogFile} with: ${cleaned.refused}`)
+  return cleaned.title
+}
+
+export const cut = async ({ root, args, now, fetch, namesFirm, run, fetchPulls, print = () => {} }) => {
+  const reason = staleReason(args, namesFirm)
+  const runtime = await runtimeCheck({ root, fetch, reason, refuse })
+  for (const line of runtime.lines) print(line)
+  return release({ root, part: args[0], now, namesFirm, note: runtime.note, run, fetchPulls })
+}
+
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const root = path.resolve(path.dirname(self), "../..")
@@ -197,7 +214,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
       const packed = packPlugin({ root, out: path.resolve(version) })
       process.stdout.write(`${packReport(packed)}\n`)
       if (packed.faults.length > 0) process.exitCode = 1
-    } else process.stdout.write(`${nextSteps(release({ root, part, now: new Date(), namesFirm: namesFirm() }))}\n`)
+    } else {
+      const done = await cut({
+        root,
+        args: process.argv.slice(2),
+        now: new Date(),
+        namesFirm: namesFirm(),
+        print: (line) => process.stdout.write(`${line}\n`),
+      })
+      process.stdout.write(`${nextSteps(done)}\n`)
+    }
   } catch (error) {
     if (!(error instanceof ReleaseRefusal)) throw error
     process.stderr.write(`release: ${error.message}\n`)
