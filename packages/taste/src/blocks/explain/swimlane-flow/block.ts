@@ -44,7 +44,10 @@ export const swimlaneFlow = defineBlock({
     const given = steps as readonly Step[]
     for (const { lane, step } of given) {
       if (!owners.includes(lane.trim()))
-        refuse("steps", `${quote(step)} sits in ${quote(lane)}, which is not a lane; add the lane of the owner who does it`)
+        refuse(
+          "steps",
+          `${quote(step)} sits in ${quote(lane)}, which is not a lane; add the lane of the owner who does it`,
+        )
       if (step.trim() === "") refuse("steps", "name every step with a verb and its object")
     }
     const used = new Set(given.map(({ lane }) => lane.trim()))
