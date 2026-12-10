@@ -7,6 +7,6 @@ description: "Apply when placing a slide's main exhibit."
 
 The main exhibit fills the body, from `layout.region.body.y` for `layout.region.body.h`. An empty band over a quarter of the slide means the slide is unfinished.
 
-An exhibit fills the box it is given. Its repeated parts share the spare height, each up to a stop, starting from the top; a drawing that has nothing to repeat keeps its size and centres. Words keep their size. Place an exhibit with no box, or with only x, y and w, and it starts at that top: one that grows takes the free body below it, one that cannot keeps its height there and leaves the band under it for a second exhibit. On a slide you made, the problem names the box or move that closes the band.
+An exhibit fills the box it is given. Its repeated parts share the spare height, each up to a stop, starting from the top; a drawing that has nothing to repeat keeps its size and centres. Words keep their size. Under a title, an exhibit placed with no box, or with only x, y and w, starts at that top: one that grows takes the free body below it, one that cannot keeps its height there and leaves the band under it for a second exhibit. With no title above, it centres. On a slide you made, the problem names the box or move that closes the band.
 
 `get()` checks it: problem `empty-band`.
