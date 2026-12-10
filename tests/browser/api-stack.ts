@@ -163,6 +163,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const { DeckListen } = await import("../../apps/api/src/platform/listen.js")
       const { createApi } = await import("../../apps/api/src/server.js")
       const { editDoom } = await import("../../apps/api/src/doom/doom-deck.js")
+      const { standIn } = await import("../../apps/api/src/testing/stand-in.js")
       const { Replay } = await import("../../apps/api/src/testing/aira-replay.js")
       const { readSignInMail } = await import("../../apps/api/src/account/testing/read-sign-in-mail.js")
       const { mcpRoutes, signInRoutes, accountRoutes } = await import("../../packages/catalog/src/index.ts")
@@ -228,7 +229,11 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         mcp: mcpRoutes.mcp.path,
         post,
         agentEdit: async (deckId, edit, cookie) =>
-          (await editDoom(deck, { deck: deckId as never, edit }, owners.get(cookie) ?? "")) as Answer["json"],
+          (await editDoom(
+            deck,
+            { deck: deckId as never, edit },
+            standIn(owners.get(cookie) ?? "", edit.author as { kind: string; id: string }),
+          )) as Answer["json"],
         toolBlocks: toolBlocker(origin, mcpRoutes.mcp.path),
         async signIn() {
           const email = `person${randomBytes(4).toString("hex")}@example.com`

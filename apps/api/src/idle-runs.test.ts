@@ -10,6 +10,7 @@ import { heldQueries } from "./testing/held-queries.js"
 import { editDoom } from "./doom/doom-deck.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
 import { startIds } from "./doom/doom-start.js"
+import { standIn } from "./testing/stand-in.js"
 
 const mails: Mail[] = []
 let base = ""
@@ -73,9 +74,21 @@ async function runsOf(deck: string): Promise<ReadonlyMap<string, Run>> {
 
 it("stops a run whose last write landed before the cutoff, as its own agent, and leaves a newer run running", async () => {
   const deck = await madeDeck()
-  expect(await editDoom(decks, { deck, edit: started("quiet", "claude") }, owner.email)).toMatchObject({ ok: true })
+  expect(
+    await editDoom(
+      decks,
+      { deck, edit: started("quiet", "claude") },
+      standIn(owner.email, { kind: "agent", id: "claude" }),
+    ),
+  ).toMatchObject({ ok: true })
   await admin.query("update deck.doom_edit set landed = now() - interval '11 minutes' where deck = $1", [deck])
-  expect(await editDoom(decks, { deck, edit: started("busy", "codex") }, owner.email)).toMatchObject({ ok: true })
+  expect(
+    await editDoom(
+      decks,
+      { deck, edit: started("busy", "codex") },
+      standIn(owner.email, { kind: "agent", id: "codex" }),
+    ),
+  ).toMatchObject({ ok: true })
   await endIdleRuns(decks, new Date(Date.now() - runIdle))
   const runs = await runsOf(deck)
   expect(runs.get("quiet")).toMatchObject({ phase: "stopped", agent: "claude" })
@@ -91,7 +104,13 @@ it("stops a run whose last write landed before the cutoff, as its own agent, and
 
 it("keeps a run open through five quiet minutes, so the agent's next write continues the same run", async () => {
   const deck = await madeDeck()
-  expect(await editDoom(decks, { deck, edit: started("thinking", "claude") }, owner.email)).toMatchObject({ ok: true })
+  expect(
+    await editDoom(
+      decks,
+      { deck, edit: started("thinking", "claude") },
+      standIn(owner.email, { kind: "agent", id: "claude" }),
+    ),
+  ).toMatchObject({ ok: true })
   await admin.query("update deck.doom_edit set landed = now() - interval '5 minutes' where deck = $1", [deck])
   await endIdleRuns(decks, new Date(Date.now() - runIdle))
   expect((await runsOf(deck)).get("thinking")).toMatchObject({ phase: "running" })
@@ -105,7 +124,7 @@ it("keeps a run open through five quiet minutes, so the agent's next write conti
         writes: [{ node: startIds.deck, prop: "name", value: "Later" }],
       },
     },
-    owner.email,
+    standIn(owner.email, { kind: "agent", id: "claude" }),
   )
   expect(later).toMatchObject({ ok: true })
   expect((await runsOf(deck)).get("thinking")).toMatchObject({ phase: "running", wrote: later.ok ? later.rev : -1 })
@@ -113,7 +132,13 @@ it("keeps a run open through five quiet minutes, so the agent's next write conti
 
 it("leaves a run open when its agent writes after the sweep chose it and before the stop lands", async () => {
   const deck = await madeDeck()
-  expect(await editDoom(decks, { deck, edit: started("racing", "claude") }, owner.email)).toMatchObject({ ok: true })
+  expect(
+    await editDoom(
+      decks,
+      { deck, edit: started("racing", "claude") },
+      standIn(owner.email, { kind: "agent", id: "claude" }),
+    ),
+  ).toMatchObject({ ok: true })
   await admin.query("update deck.doom_edit set landed = now() - interval '11 minutes' where deck = $1", [deck])
   const held = heldQueries(decks)
   const stop = held.hold("with updated as")
@@ -129,7 +154,7 @@ it("leaves a run open when its agent writes after the sweep chose it and before 
         writes: [{ node: startIds.deck, prop: "name", value: "Just in time" }],
       },
     },
-    owner.email,
+    standIn(owner.email, { kind: "agent", id: "claude" }),
   )
   expect(write).toMatchObject({ ok: true })
   stop.release()

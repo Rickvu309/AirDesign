@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
-import { editDoom, removeDeletedLayers } from "./doom/doom-deck.js"
+import { byPerson, editDoom, removeDeletedLayers } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { scriptOf } from "@airdesign/agent/testing/evals"
 import type { Sql } from "./platform/pool.js"
@@ -206,7 +206,7 @@ describe("removing deleted layers no undo can reach", () => {
         deck: deck as DeckId,
         edit: { once: "restore", author: person, writes: [{ node: frame, prop: "parent", value: at(startIds.slide) }] },
       },
-      owner.email,
+      byPerson(owner.email),
     )
     expect(overtaken).toBe(true)
     const left = await rows(deck)

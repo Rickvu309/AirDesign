@@ -9,6 +9,7 @@ import { openPool } from "./index.js"
 import type { Sql } from "./platform/pool.js"
 import { createDoom, editDoom, runDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
+import { standIn } from "./testing/stand-in.js"
 
 let db: Sql
 let admin = new Client()
@@ -59,7 +60,7 @@ it("refuses a run past its byte bound before the run's edits leave the database"
     const landed = await editDoom(
       db,
       { deck, edit: { once: `big-${String(at)}`, author, writes, ...(at === 0 ? { phase: "start" } : {}) } },
-      email,
+      standIn(email, author),
     )
     expect(landed.ok).toBe(true)
   }

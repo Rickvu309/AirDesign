@@ -8,7 +8,7 @@ import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
 import type { Sql } from "./platform/pool.js"
 import { DeckCache } from "./doom/deck-cache.js"
-import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom } from "./doom/doom-deck.js"
 import { deleteDecks, trashDeck } from "./doom/deck-list.js"
 import { startIds } from "./doom/doom-start.js"
 
@@ -68,7 +68,11 @@ function counting(): { readonly sql: Sql; readonly count: () => number } {
 let edits = 0
 async function edit(deck: DeckId, email: string, writes: readonly Record<string, unknown>[]) {
   edits += 1
-  const landed = await editDoom(db, { deck, edit: { once: `cache-${String(edits)}`, author: person, writes } }, email)
+  const landed = await editDoom(
+    db,
+    { deck, edit: { once: `cache-${String(edits)}`, author: person, writes } },
+    byPerson(email),
+  )
   expect(landed.ok).toBe(true)
 }
 

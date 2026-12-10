@@ -19,6 +19,7 @@ import type { Sql } from "../platform/pool.js"
 import { roomForDeck } from "./account-room.js"
 import { createDoom, editDoom, openDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
 import { canEditDeck } from "./deck-access.js"
+import { byPerson } from "./edit-by.js"
 import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck-list.js"
 import { downloadMedia, mediaBytes, uploadMedia } from "./media.js"
 import type { Track } from "../signals/signals.js"
@@ -134,13 +135,6 @@ async function keptScreenshots(
 
 const viewHold = 25_000
 
-const personAuthored = (edit: Readonly<Record<string, unknown>>) => {
-  const author: unknown = edit.author
-  return typeof author === "object" && author !== null && (author as { readonly kind?: unknown }).kind === "person"
-}
-
-const notPerson = { ok: false, refusal: "edit", refused: "shape" } as const
-
 async function answerRead<R extends Read<{ readonly ok: boolean }>>(
   read: R,
   raw: unknown,
@@ -208,17 +202,15 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
       ),
     ),
     deckRoute(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
-    deckRoute(doomRoutes.edit, async (visit, parsed, email) =>
-      personAuthored(parsed.edit)
-        ? editDoom(
-            visit.options.deck,
-            parsed,
-            email,
-            undefined,
-            accountLimitsOf(visit.options).stored,
-            visit.options.trimHistory,
-          )
-        : notPerson,
+    deckRoute(doomRoutes.edit, (visit, parsed, email) =>
+      editDoom(
+        visit.options.deck,
+        parsed,
+        byPerson(email),
+        undefined,
+        accountLimitsOf(visit.options).stored,
+        visit.options.trimHistory,
+      ),
     ),
     deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
     deckRoute(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),

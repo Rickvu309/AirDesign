@@ -5,7 +5,7 @@ import fc from "fast-check"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./platform/pool.js"
@@ -109,7 +109,7 @@ it("lands every edit on the partial fold as it lands on the whole deck: same ans
                 { ...read, rev: doom.rev(before.rev + 1) },
                 { accepting: true, counts: () => doom.countsOf(before), deck: () => doom.hasDeck(before) },
               )
-          const answer = await editDoom(pool, { deck, edit: raw }, email)
+          const answer = await editDoom(pool, { deck, edit: raw }, byPerson(email))
           expect(answer.ok, JSON.stringify({ writes, answer })).toBe(!doom.isRefusal(landing))
           if (doom.isRefusal(landing)) continue
           whole = landing.doom

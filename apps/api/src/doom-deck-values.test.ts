@@ -6,7 +6,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
-import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 
 let admin = new Client()
@@ -48,7 +48,7 @@ it("opens a deck holding its own values, and lands an edit beside them", async (
   const renamed = await editDoom(
     pool,
     { deck, edit: { once: "rename", author: person, writes: [{ node: startIds.deck, prop: "name", value: "Brand" }] } },
-    email,
+    byPerson(email),
   )
   expect(renamed).toMatchObject({ ok: true })
 })
@@ -56,7 +56,7 @@ it("opens a deck holding its own values, and lands an edit beside them", async (
 it("lands value cells on the tab's edit route for an editor, refuses a whole map and a bad value, and stores only what landed", async () => {
   const deck = await deckHolding({ "radius.card": 14 })
   const edit = (once: string, writes: readonly object[], by = email) =>
-    editDoom(pool, { deck, edit: { once, author: person, writes } }, by)
+    editDoom(pool, { deck, edit: { once, author: person, writes } }, byPerson(by))
   for (const [once, write] of [
     ["whole", { node: startIds.deck, prop: "values", value: { "radius.card": 12 } }],
     ["negative", { node: startIds.deck, prop: "values.radius.card", value: -5 }],
@@ -81,7 +81,7 @@ it("leaves a deck whose stored map breaks the reader unread by the tab, and refu
   const edited = await editDoom(
     pool,
     { deck, edit: { once: "rename", author: person, writes: [{ node: startIds.deck, prop: "name", value: "Brand" }] } },
-    email,
+    byPerson(email),
   )
   expect(edited).toMatchObject({ ok: false, refusal: "payload" })
 })

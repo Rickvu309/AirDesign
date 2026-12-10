@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+import { standIn } from "./testing/stand-in.js"
 
 let stack: SharingStack
 let owner: Person
@@ -52,7 +53,7 @@ async function ranDeck(): Promise<string> {
         writes: [{ node: startIds.title, prop: "box", value: box(40) }],
       },
     },
-    owner.email,
+    standIn(owner.email, claude),
   )
   expect(ran.ok).toBe(true)
   return deck

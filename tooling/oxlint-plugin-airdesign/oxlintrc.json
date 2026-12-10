@@ -124,6 +124,7 @@
     {
       "files": ["**/apps/*/src/**", "**/packages/*/src/**"],
       "rules": {
+        "airdesign/brand-minted-once": "error",
         "airdesign/no-regexp-from-data": "error"
       }
     },

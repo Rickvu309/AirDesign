@@ -1,3 +1,4 @@
+import brandMintedOnce from "./rules/security/brand-minted-once.js"
 import deckTextQuoted from "./rules/deck-text-quoted.js"
 import noComments from "./rules/no-comments.js"
 import noBareTest from "./rules/no-bare-test.js"
@@ -21,6 +22,7 @@ import noJsonTextCompare from "./rules/codemods/no-json-text-compare.js"
 const plugin = {
   meta: { name: "airdesign" },
   rules: {
+    "brand-minted-once": brandMintedOnce,
     "deck-text-quoted": deckTextQuoted,
     "no-bare-test": noBareTest,
     "no-blind-wait": noBlindWait,

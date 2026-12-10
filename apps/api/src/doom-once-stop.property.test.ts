@@ -5,7 +5,7 @@ import fc from "fast-check"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { createDoom, editDoom, openDoom, spendOnce } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom, openDoom, spendOnce } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./platform/pool.js"
@@ -62,7 +62,8 @@ it("lands each call at most once, and never once a Stop has spent it, in any ord
         if (kind === "stop") expect(await spendOnce(pool, email, deck, name)).toBeUndefined()
         else
           expect(
-            (await editDoom(pool, { deck, edit: { once: name, author: person, writes: call(once) } }, email)).ok,
+            (await editDoom(pool, { deck, edit: { once: name, author: person, writes: call(once) } }, byPerson(email)))
+              .ok,
           ).toBe(true)
         if (kind === "land" && !reached.has(once)) landed.add(once)
         reached.add(once)

@@ -11,6 +11,7 @@ import { readRunRecord, readRunTimes } from "./doom-run-record.js"
 import { trimAfterSave } from "./history-trim.js"
 import { positionRows } from "./doom-run-positions.js"
 import { startAuthor, startEdit, type DeckStart } from "./doom-start.js"
+import { byPerson, type EditBy } from "./edit-by.js"
 import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 
 const headSql =
@@ -217,11 +218,13 @@ const runUndoRoom = 1.1
 export async function editDoom(
   db: Sql,
   parsed: { readonly deck: DeckId; readonly edit: Readonly<Record<string, unknown>> },
-  email: string,
+  by: EditBy,
   still: (part: doom.Doom) => boolean = () => true,
   stores = Number.POSITIVE_INFINITY,
   trim = false,
 ) {
+  if (!by.authors(parsed.edit)) return editRefusal({ refused: "shape" })
+  const { email } = by
   const { seeds, regrouped, removed: nulled, relinked } = seedsOf(parsed.edit)
   let removed = nulled
   let back: string[] = relinked
@@ -416,7 +419,8 @@ where ${editorSql("deck.doom.id", "$1")} and deck.doom_edit.deck = $2 and deck.d
 
 export async function spendOnce(db: Sql, email: string, deck: string, once: string): Promise<string | undefined> {
   const named = readDeckId(deck)
-  if (named.ok) await editDoom(db, { deck: named.deck, edit: { once, author: startAuthor, writes: [] } }, email)
+  if (named.ok)
+    await editDoom(db, { deck: named.deck, edit: { once, author: startAuthor, writes: [] } }, byPerson(email))
   return (await db.query<{ run: string | null }>(onceRunSql, [email, deck, once])).rows[0]?.run ?? undefined
 }
 
@@ -460,3 +464,4 @@ export async function removeDeletedLayers(db: Sql, batch = 1000): Promise<number
   ])
   return rows[0]?.removed ?? 0
 }
+export { byAgent, byPerson, type EditBy } from "./edit-by.js"

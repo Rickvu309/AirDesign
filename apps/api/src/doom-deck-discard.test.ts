@@ -5,7 +5,7 @@ import { starts } from "@airdesign/doom/testing"
 import { Client } from "pg"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { editDoom } from "./doom/doom-deck.js"
+import { byPerson, editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
@@ -131,7 +131,7 @@ it.each(["undo", "cell edit"] as const)("rechecks a calendar after the %s wins t
   const [first, second] = winner === "undo" ? [discard, renameCell] : [renameCell, discard]
   const held = heldQueries(stack.decks)
   const write = held.hold("with updated as")
-  const late = editDoom(held.db, { deck: parsed.deck, edit: edit([second]) }, owner.email)
+  const late = editDoom(held.db, { deck: parsed.deck, edit: edit([second]) }, byPerson(owner.email))
   await write.reached
   try {
     expect((await send(deck, [first])).json).toMatchObject({ ok: true, rev: 3 })

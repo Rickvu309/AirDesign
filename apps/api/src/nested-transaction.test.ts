@@ -3,7 +3,7 @@ import type { DeckId } from "@airdesign/catalog"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest"
 
-import { createDoom, editDoom } from "./doom/doom-deck.js"
+import { createDoom, byPerson, editDoom } from "./doom/doom-deck.js"
 import { withDoomWrite } from "./doom/doom-write.js"
 import { startIds } from "./doom/doom-start.js"
 import { postgresInfo } from "./testing/harness.js"
@@ -87,7 +87,7 @@ it("answers the rev an edit first landed at when its once lands between the read
       },
     })
     try {
-      return await editDoom(client, { deck, edit }, email)
+      return await editDoom(client, { deck, edit }, byPerson(email))
     } finally {
       Object.assign(client, { query })
     }

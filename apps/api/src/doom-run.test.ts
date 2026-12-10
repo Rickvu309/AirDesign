@@ -12,6 +12,7 @@ import { DeckListen, openPool, type Mail } from "./index.js"
 import { editDoom, runPositions } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
 import type { Sql } from "./platform/pool.js"
+import { standIn } from "./testing/stand-in.js"
 
 const mails: Mail[] = []
 let base = ""
@@ -70,7 +71,7 @@ async function deckWithRun() {
   const send = async (edit: Record<string, unknown> & { readonly author: doom.Author }) =>
     expect(
       edit.author.kind === "agent"
-        ? (await editDoom(decks, { deck: deck as never, edit }, owner.email)).ok
+        ? (await editDoom(decks, { deck: deck as never, edit }, standIn(owner.email, edit.author))).ok
         : (await post(doomRoutes.edit.path, { deck, edit })).ok,
     ).toBe(true)
   await send({ once: "p1", author: person, writes: [{ node: startIds.title, prop: "box", value: box(5) }] })

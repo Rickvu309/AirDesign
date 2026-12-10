@@ -8,6 +8,7 @@ import { startIds } from "./doom/doom-start.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import type { Sql } from "./platform/pool.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
+import { standIn } from "./testing/stand-in.js"
 
 let base = ""
 let cookie = ""
@@ -53,7 +54,9 @@ const post = (route: keyof typeof doomRoutes, body: unknown) => ask(base, "POST"
 const send = async (deck: DeckId, author: doom.Author, writes: readonly doom.Write[], extra: object = {}) => {
   const edit = { once: crypto.randomUUID(), author, writes, ...extra }
   const landed =
-    author.kind === "agent" ? await editDoom(decks, { deck, edit }, email) : (await post("edit", { deck, edit })).json
+    author.kind === "agent"
+      ? await editDoom(decks, { deck, edit }, standIn(email, author))
+      : (await post("edit", { deck, edit })).json
   return landed as { readonly ok: boolean; readonly rev: number; readonly refused?: string }
 }
 

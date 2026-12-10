@@ -18,7 +18,7 @@ import {
 } from "@airdesign/catalog"
 import { accountPeople, findAccess, openSmokeSession } from "./account/account.js"
 import { filterForwardedHeaders } from "./platform/forward-secret.js"
-import { agentKey, airaName } from "./oauth/agent-key.js"
+import { type AgentKey, agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
 import { accountRouteList } from "./account/account-route.js"
 import { intercomTokenHttp } from "./account/intercom-token.js"
@@ -216,7 +216,7 @@ async function deckLimit({ options, now }: Visit, email: string): Promise<string
 
 type Caller = {
   readonly email: string
-  readonly agentKey: string
+  readonly agentKey: AgentKey
   readonly agentName: string
   readonly client: string
   readonly source: "aira" | "mcp"
@@ -318,6 +318,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
       ...agentHost({
         deck: options.deck,
         email: called.email,
+        agent: called.agentKey,
         people: (emails) => accountPeople(options.session, emails),
         tell: mailTeller(options.send, options.publicOrigin, options.inviteMails),
         mint,
