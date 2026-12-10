@@ -68,11 +68,6 @@
     insert({ parent: s, kind: "text", name: "Col B", text: "2025", box: { x: 400, y: 300, w: 200, h: 40 } })
     insert({ parent: s, kind: "shape", shape: "rect", name: "Span", fill: "text2", box: { x: 160, y: 350, w: 440, h: 3 } })
     insert({ parent: s, kind: "text", name: "Span label", text: "Two-year plan", box: { x: 160, y: 360, w: 440, h: 40 } })
-- name: a coloured strip across the top of a section header
-  script: |
-    const s = slide()
-    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 1920, h: 8 } })
-    insert({ parent: s, kind: "text", name: "Kicker", text: "Section 2", box: { x: 160, y: 20, w: 400, h: 40 } })
 - name: a rule under a table header
   script: |
     const s = slide()

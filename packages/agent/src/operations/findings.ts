@@ -50,6 +50,7 @@ const worstFirst = [
   "figure-slabs",
   "em-dash",
   "middle-dot",
+  "accent-bar",
 ]
 
 const rank = (code: string) => (worstFirst.includes(code) ? worstFirst.indexOf(code) : worstFirst.length)
@@ -62,7 +63,7 @@ const blind = {
   pictures: "Pictures went unchecked: the server could not read picture files.",
 }
 const ownChecks =
-  "placeholder text, icons, figures, em dashes and middle dots, and colours, type sizes and fonts off the deck's own"
+  "placeholder text, icons, figures, em dashes and middle dots, accent bars, and colours, type sizes and fonts off the deck's own"
 
 const counted = (count: number, one: string) => `${String(count)} ${one}${count === 1 ? "" : "s"}`
 

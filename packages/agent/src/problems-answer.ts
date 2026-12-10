@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { figureProblems, iconProblems, lineProblems, problemRules } from "@airdesign/taste"
+import { accentBars, figureProblems, iconProblems, lineProblems, problemRules } from "@airdesign/taste"
 
 import { layoutChecked, namedIds, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
@@ -296,7 +296,7 @@ async function checkSlide(
     look,
     held,
     boxes,
-    layout: [...laid.problems, ...lines],
+    layout: [...laid.problems, ...lines, ...accentBars(layers, look.theme, look.size).filter(({ certain }) => certain)],
     pictured: doom.pictureProblems(fold, new Map([[slide, layers]]), pictures.sizes, problemRules, pictures.unread),
     unread: unread(),
     ...(problemRules.shape === undefined ? {} : { shape: doom.slideShape(fold, slide, layers, problemRules.shape) }),

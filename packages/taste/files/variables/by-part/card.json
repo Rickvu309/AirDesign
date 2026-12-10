@@ -1,4 +1,5 @@
 {
   "part.card.radius": "{radius.card}",
-  "part.card.weight": "{stroke.regular}"
+  "part.card.weight": "{stroke.regular}",
+  "part.card.tint": 0.15
 }

@@ -1,6 +1,6 @@
 {
   "block": "themes",
-  "definition": "sha256:24a92e72bf56c103a137ea91922aed3bdd57fcbc1b98f38d0b856744659cd10e",
+  "definition": "sha256:9e09e8a7e12def708ba183bfe03efc075a74f86e3e1aafd86010ffef2cd11ada",
   "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
   "judge": {
     "vendor": "anthropic",
@@ -8,66 +8,136 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:8978fe15aec4f646f3d62494e118a9a96118710a041c42b086113c8632312d7a"
+    "house": "sha256:4bd3a4d1848b7542f61726a4d0588c974589bfc5cd14baa12220f981acabed9d"
   },
   "answers": {
     "house": {
       "th-finding": {
         "answer": "yes",
-        "evidence": "Themes are findings, e.g. 'Managers need the rota two weeks ahead', 'Staff swap shifts by text, outside the app'."
+        "evidence": "Themes are findings, e.g. 'Managers need the rota two weeks ahead' and 'Staff swap shifts by text, outside the app'."
       },
       "th-quote": {
         "answer": "yes",
-        "evidence": "Each theme has one direct quote in the right column, e.g. 'Nobody uses the app to swap...'."
+        "evidence": "Each of the three themes has a quoted manager remark in the right column."
       },
       "th-attributed": {
         "answer": "yes",
-        "evidence": "Quotes are attributed to a role and city: 'Store manager, Lyon', 'Store manager, Lille', 'Store manager, Nantes'; no personal names."
+        "evidence": "Quotes are attributed to roles with location (Store manager, Lyon / Lille / Nantes), and counts say x of 18 managers."
       },
       "th-quote-brief": {
         "answer": "yes",
-        "evidence": "Quotes run two lines each, the longest (Nantes) about 25 words."
+        "evidence": "Longest quote, about cutting two people before Christmas, is about 25 words; the others are about 20."
       },
       "th-quote-set-apart": {
         "answer": "yes",
-        "evidence": "Quotes sit in their own right column behind a grey vertical bar, in curly quotation marks."
+        "evidence": "Quotes sit in their own right-hand column inside curly quotation marks, apart from the bold theme text."
       },
       "th-same-shape": {
         "answer": "yes",
-        "evidence": "Each row has the same parts in order: bold theme, grey count, then bar-marked quote and grey attribution, in equal-width columns."
+        "evidence": "Each row: bold theme, grey count, then quote and grey attribution on the right, same column widths."
       },
       "th-supported": {
         "answer": "yes",
-        "evidence": "Each theme shows a count: '12 of 18 managers', '9 of 18 managers', '7 of 18 managers'."
+        "evidence": "Each theme shows a count: 12, 9 and 7 of 18 managers."
       },
       "tag-short": {
         "answer": "n/a",
-        "evidence": "No tags: counts such as '12 of 18 managers' are plain grey text under each theme, not filled pills."
+        "evidence": "No tags: counts like '12 of 18 managers' are plain grey text under each theme, not tag chips."
       },
       "tag-one-line": {
         "answer": "n/a",
-        "evidence": "No tags: the slide uses bold theme text, grey counts and quotes with attributions, no tag chips."
+        "evidence": "No tags: the slide has bold theme lines, grey counts and quotes, without pill tags."
       },
       "tag-status-phrase": {
         "answer": "n/a",
-        "evidence": "No status tags: the only secondary text is grey counts and role attributions like 'Store manager, Lille'."
+        "evidence": "No status tags: themes carry manager counts in plain grey text instead."
       },
       "tag-visible-meaning": {
         "answer": "n/a",
-        "evidence": "No tags: nothing carries a fill colour; themes and counts are plain text on white."
+        "evidence": "No tags: there are no filled chips, only text rows of theme, count and quote."
       },
       "tag-consistent-colour": {
         "answer": "n/a",
-        "evidence": "No repeated status tag: rows show counts 12, 9 and 7 of 18 managers as plain grey text."
+        "evidence": "No repeated status tag: the only repeated element is grey 'Store manager' attribution text."
       },
       "tag-contrast": {
         "answer": "n/a",
-        "evidence": "No tags: no filled labels appear, only text beside grey quote bars."
+        "evidence": "No tags on this slide: each theme shows a bold finding, a grey count like '9 of 18 managers' and a quote attributed to a store manager in Lyon, Lille or Nantes."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark navy theme headings on white, high contrast."
+        "evidence": "Bold theme headings such as 'Managers trust their own forecast over the system's' are dark navy on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:24a92e72bf56c103a137ea91922aed3bdd57fcbc1b98f38d0b856744659cd10e",
+      "checklist": "sha256:976e6e2693380132b5064170bae991eddba5cbb30a9fa544451f324bd1382a36",
+      "images": {
+        "house": "sha256:8978fe15aec4f646f3d62494e118a9a96118710a041c42b086113c8632312d7a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "th-finding": {
+            "answer": "yes",
+            "evidence": "Themes are findings, e.g. 'Managers need the rota two weeks ahead', 'Staff swap shifts by text, outside the app'."
+          },
+          "th-quote": {
+            "answer": "yes",
+            "evidence": "Each theme has one direct quote in the right column, e.g. 'Nobody uses the app to swap...'."
+          },
+          "th-attributed": {
+            "answer": "yes",
+            "evidence": "Quotes are attributed to a role and city: 'Store manager, Lyon', 'Store manager, Lille', 'Store manager, Nantes'; no personal names."
+          },
+          "th-quote-brief": {
+            "answer": "yes",
+            "evidence": "Quotes run two lines each, the longest (Nantes) about 25 words."
+          },
+          "th-quote-set-apart": {
+            "answer": "yes",
+            "evidence": "Quotes sit in their own right column behind a grey vertical bar, in curly quotation marks."
+          },
+          "th-same-shape": {
+            "answer": "yes",
+            "evidence": "Each row has the same parts in order: bold theme, grey count, then bar-marked quote and grey attribution, in equal-width columns."
+          },
+          "th-supported": {
+            "answer": "yes",
+            "evidence": "Each theme shows a count: '12 of 18 managers', '9 of 18 managers', '7 of 18 managers'."
+          },
+          "tag-short": {
+            "answer": "n/a",
+            "evidence": "No tags: counts such as '12 of 18 managers' are plain grey text under each theme, not filled pills."
+          },
+          "tag-one-line": {
+            "answer": "n/a",
+            "evidence": "No tags: the slide uses bold theme text, grey counts and quotes with attributions, no tag chips."
+          },
+          "tag-status-phrase": {
+            "answer": "n/a",
+            "evidence": "No status tags: the only secondary text is grey counts and role attributions like 'Store manager, Lille'."
+          },
+          "tag-visible-meaning": {
+            "answer": "n/a",
+            "evidence": "No tags: nothing carries a fill colour; themes and counts are plain text on white."
+          },
+          "tag-consistent-colour": {
+            "answer": "n/a",
+            "evidence": "No repeated status tag: rows show counts 12, 9 and 7 of 18 managers as plain grey text."
+          },
+          "tag-contrast": {
+            "answer": "n/a",
+            "evidence": "No tags: no filled labels appear, only text beside grey quote bars."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy theme headings on white, high contrast."
+          }
+        }
+      }
+    }
+  ]
 }

@@ -95,12 +95,10 @@ describe("kit pieces", () => {
     )
   })
 
-  it("binds the cover's accent mark to its sizing names, so a style switch can resize it", () => {
-    const mark = piece("cover", neutral)!.tree.children![0]!.props as Partial<doom.Props>
-    expect(mark).toMatchObject({
-      box: { w: neutral["sizing.accent.w"], h: neutral["sizing.accent.h"] },
-      bound: { "box.w": "sizing.accent.w", "box.h": "sizing.accent.h" },
-    })
+  it("opens the cover with its title, with no accent mark above it", () => {
+    const names = piece("cover", neutral)!.tree.children!.map((child) => child.name)
+    expect(names[0]).toBe("Title")
+    expect(names).not.toContain("Mark")
   })
 
   it("refuses a piece that names a variable the deck does not have", () => {

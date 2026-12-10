@@ -1,0 +1,135 @@
+- name: "an accent bar: callout 4px blue left border"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Callout", box: { x: 160, y: 300, w: 900, h: 160 }, fill: "background2" })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 4, h: 160 } })
+    insert({ parent: c, kind: "text", name: "Words", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 32, y: 24, w: 800, h: 110 } })
+- name: "an accent bar: callout left border, one line"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Callout", box: { x: 160, y: 300, w: 900, h: 100 }, fill: "background2" })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 4, h: 100 } })
+    insert({ parent: c, kind: "text", name: "Words", text: "Revenue grew 12%", box: { x: 32, y: 24, w: 800, h: 50 } })
+- name: "an accent bar: full-width strip across slide top"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 1920, h: 8 } })
+    insert({ parent: s, kind: "text", name: "Title", text: "Revenue grew 12% on two markets", box: { x: 160, y: 80, w: 1600, h: 90 }, textStyle: "title" })
+- name: "an accent bar: full-width strip, title right under"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 1920, h: 8 } })
+    insert({ parent: s, kind: "text", name: "Title", text: "Revenue grew 12% on two markets", box: { x: 160, y: 40, w: 1600, h: 90 }, textStyle: "title" })
+- name: "an accent bar: short dash above title"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 160, y: 80, w: 80, h: 6 } })
+    insert({ parent: s, kind: "text", name: "Title", text: "Revenue grew 12% on two markets", box: { x: 160, y: 100, w: 1600, h: 90 }, textStyle: "title" })
+- name: "an accent bar: short dash above title, 24px gap"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 160, y: 60, w: 80, h: 6 } })
+    insert({ parent: s, kind: "text", name: "Title", text: "Revenue grew 12% on two markets", box: { x: 160, y: 90, w: 1600, h: 90 }, textStyle: "title" })
+- name: "an accent bar: rotated bar (horizontal rect turned 90) on card left"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Callout", box: { x: 160, y: 300, w: 900, h: 160 }, fill: "background2" })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: -78, y: 78, w: 160, h: 4 }, rotation: 90 })
+    insert({ parent: c, kind: "text", name: "Words", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 32, y: 24, w: 800, h: 110 } })
+- name: "an accent bar: gradient top bar on card"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Card", box: { x: 160, y: 300, w: 600, h: 240 }, fill: "background2" })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "BAR", fill: { gradient: ["accent1", "accent2"], angle: 0 }, box: { x: 0, y: 0, w: 600, h: 4 } })
+    insert({ parent: c, kind: "text", name: "Words", text: "Revenue grew 12%", box: { x: 24, y: 32, w: 500, h: 60 } })
+- name: "an accent bar: thin frame as bar on card left"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Callout", box: { x: 160, y: 300, w: 900, h: 160 }, fill: "background2" })
+    const b = insert({ parent: c, kind: "frame", name: "BAR", box: { x: 0, y: 0, w: 4, h: 160 }, fill: "accent1" })
+    insert({ parent: c, kind: "text", name: "Words", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 32, y: 24, w: 800, h: 110 } })
+- name: "an accent bar: 13px wide left bar"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Callout", box: { x: 160, y: 300, w: 900, h: 160 }, fill: "background2" })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 13, h: 160 } })
+    insert({ parent: c, kind: "text", name: "Words", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 32, y: 24, w: 800, h: 110 } })
+- name: "an accent bar: line down card left"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Callout", box: { x: 160, y: 300, w: 900, h: 160 }, fill: "background2" })
+    insert({ parent: c, kind: "line", name: "BAR", from: { x: 2, y: 0 }, to: { x: 2, y: 160 }, stroke: "accent1", strokeWidth: 4 })
+    insert({ parent: c, kind: "text", name: "Words", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 32, y: 24, w: 800, h: 110 } })
+- name: "an accent bar: line across card top"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Card", box: { x: 160, y: 300, w: 600, h: 240 }, fill: "background2" })
+    insert({ parent: c, kind: "line", name: "BAR", from: { x: 0, y: 2 }, to: { x: 600, y: 2 }, stroke: "accent1", strokeWidth: 4 })
+    insert({ parent: c, kind: "text", name: "Words", text: "Revenue grew 12%", box: { x: 24, y: 32, w: 500, h: 60 } })
+- name: "an accent bar: top bar card on slide, siblings in grid (3 cards)"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c0 = insert({ parent: s, kind: "frame", name: "Card 0", box: { x: 160, y: 300, w: 500, h: 240 }, fill: "background2" })
+    insert({ parent: c0, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 500, h: 4 } })
+    insert({ parent: c0, kind: "text", name: "Words", text: "Revenue grew 12%", box: { x: 24, y: 32, w: 400, h: 60 } })
+    const c1 = insert({ parent: s, kind: "frame", name: "Card 1", box: { x: 700, y: 300, w: 500, h: 240 }, fill: "background2" })
+    insert({ parent: c1, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 500, h: 4 } })
+    insert({ parent: c1, kind: "text", name: "Words", text: "Revenue grew 12%", box: { x: 24, y: 32, w: 400, h: 60 } })
+    const c2 = insert({ parent: s, kind: "frame", name: "Card 2", box: { x: 1240, y: 300, w: 500, h: 240 }, fill: "background2" })
+    insert({ parent: c2, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 500, h: 4 } })
+    insert({ parent: c2, kind: "text", name: "Words", text: "Revenue grew 12%", box: { x: 24, y: 32, w: 400, h: 60 } })
+- name: "an accent bar: slide-level left bar beside title"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 140, y: 80, w: 6, h: 90 } })
+    insert({ parent: s, kind: "text", name: "Title", text: "Revenue grew 12% on two markets", box: { x: 160, y: 80, w: 1600, h: 90 }, textStyle: "title" })
+- name: "an accent bar: quote with grey left rule, sibling-level"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "text2", box: { x: 160, y: 300, w: 3, h: 120 } })
+    insert({ parent: s, kind: "text", name: "Quote", text: "\u201cFirst line of the point that wraps\nSecond line of the same point\u201d", box: { x: 184, y: 300, w: 1000, h: 120 } })
+- name: "an accent bar: bar in auto-layout row frame"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    const c = insert({ parent: s, kind: "frame", name: "Callout", box: { x: 160, y: 300, w: 900, h: 160 }, fill: "background2", layout: "row", gap: 24 })
+    insert({ parent: c, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 4, h: 160 } })
+    insert({ parent: c, kind: "text", name: "Words", text: "First line of the point that wraps\nSecond line of the same point", box: { x: 0, y: 0, w: 800, h: 110 } })
+- name: "an accent bar: coloured strip across the top of a section header"
+  finds:
+    - accent-bar
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "shape", shape: "rect", name: "BAR", fill: "accent1", box: { x: 0, y: 0, w: 1920, h: 8 } })
+    insert({ parent: s, kind: "text", name: "Kicker", text: "Section 2", box: { x: 160, y: 20, w: 400, h: 40 } })

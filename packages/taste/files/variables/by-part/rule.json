@@ -5,7 +5,5 @@
   "part.rule.weight.emphasised": "{stroke.heavy}",
   "part.rule.weight.muted": "{stroke.thin}",
   "part.rule.table.weight": "{part.row.weight}",
-  "part.rule.table.color": "{part.row.color}",
-  "part.rule.quote.weight": "{part.quote.weight}",
-  "part.rule.quote.color": "{part.quote.rule}"
+  "part.rule.table.color": "{part.row.color}"
 }

@@ -131,6 +131,7 @@
     "color.series.8": "#b4506a",
     "color.series.9": "#3f7f6a",
     "color.series.10": "#76702a",
+    "part.card.tint": "{opacity.200}",
     "radius.card": "{radius.none}",
     "font.mono": "Source Code Pro",
     "color.rule": "text+80",

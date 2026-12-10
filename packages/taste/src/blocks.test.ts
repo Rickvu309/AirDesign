@@ -259,7 +259,7 @@ describe("part settings", () => {
       { treatment: "range", emphasis: "muted" },
     ],
     "code-mark": [{ treatment: "line", line: "let count = 1" }],
-    rule: [{ treatment: "quote", emphasis: "muted" }],
+    rule: [{ treatment: "table-divider", emphasis: "muted" }],
     region: [{ edge: "map", fill: "missing" }],
     "leader-line": [{ backing: "photo", end: "arrow" }],
     "flow-arrow": [{ from: "Start", to: "End", ends: "clear" }],

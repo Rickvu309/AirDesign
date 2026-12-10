@@ -22,7 +22,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 - How something works, a mechanism, or an idea to make physical → `figure`: a real machine in 3D.
 - A slide to build → `block-first`, `kit`. A logo, photo, screen or service the material names → `show-the-real-thing`.
 - A deck the person already made → `keep-the-persons-work`.
-- Words you write on a slide → never an em dash or a middle dot: use a comma, a colon, parentheses, a new sentence or a line break, and n/a for a missing value.
+- Words and marks on a slide → never an em dash or a middle dot (use a comma, a colon, parentheses, a new sentence or a line break, and n/a for a missing value); no coloured bar on the top or left edge of a card, callout, quote, title or slide, no rule down the left of a quote, no short rule above a title: give emphasis by weight, space, a light accent tint on the card, or the signal colour on the one figure that matters.
 
 ## Principles
 

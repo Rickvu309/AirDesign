@@ -1,6 +1,6 @@
 {
   "block": "disclaimer",
-  "definition": "sha256:0f6ca7c45b19fa3f40eca1fb7b420e861cbe9b1ca5e1055b1fccf1b086f5df6a",
+  "definition": "sha256:4143cdf24b0b0cb84020c45c45e15e18afca36b4390c53362fe4dab6c2bae391",
   "checklist": "sha256:a5a16598c7edc2815f299b321ff5cc29d2b488be6212bf774979fc980465870f",
   "judge": {
     "vendor": "anthropic",
@@ -8,37 +8,37 @@
   },
   "date": "2026-12-09",
   "images": {
-    "house": "sha256:6e5d02a8d2e6ebc92c0c97c9abe5a034331777e16aebb62ff2d8a4b82af67a42"
+    "house": "sha256:b5db17881d9fe094922ec4a4b95eb61b81366b6bfc60192f9f4d85909cf8c3c3"
   },
   "answers": {
     "house": {
       "disclaimer-01": {
         "answer": "yes",
-        "evidence": "It names the \"2027 warehouse openings and capacity estimates\" as forward-looking statements and lists factors (permit delays, vendor milestones, staff availability) that could make results differ materially."
+        "evidence": "It calls the 2027 openings and capacity estimates forward-looking and lists permit delays, vendor milestone misses and staff shortages as factors."
       },
       "disclaimer-02": {
         "answer": "yes",
-        "evidence": "The bold headings \"Forward-looking statements\" and \"Scope of operating-cost estimates\" say what kind of notice each is."
+        "evidence": "Headings read 'Forward-looking statements' and 'Scope of operating-cost estimates'."
       },
       "disclaimer-03": {
         "answer": "yes",
-        "evidence": "The scope is explicit: the 2027 openings and capacity estimates, and operating costs that cover utilities, staffing and maintenance but exclude construction, land and financing."
+        "evidence": "Scope is stated: 2027 warehouse openings and capacity estimates; operating costs cover utilities, staffing, maintenance and exclude construction, land, financing."
       },
       "disclaimer-04": {
         "answer": "yes",
-        "evidence": "It names where the risk factors are: \"See the Risk Factors appendix to this presentation for additional factors.\""
+        "evidence": "It points to 'the Risk Factors appendix to this presentation' by name."
       },
       "disclaimer-05": {
         "answer": "yes",
-        "evidence": "The two notices are separate, each under its own blue rule and bold heading."
+        "evidence": "Two notices, each under its own bold heading and separated by a dark rule."
       },
       "disclaimer-prominence": {
         "answer": "yes",
-        "evidence": "The notice text is regular body-size near-black on white, not shrunk or tinted into fine print."
+        "evidence": "Notice text is body-size dark navy on white, not shrunk or greyed into fine print."
       },
       "disclaimer-proximity": {
         "answer": "n/a",
-        "evidence": "No single claim qualified on this slide: it holds only the two notices, covering the deck's 2027 openings, capacity and cost estimates."
+        "evidence": "No notice qualifying one claim: both notices cover the whole presentation's estimates on a dedicated disclaimer slide."
       },
       "label-identifies-target": {
         "answer": "n/a",
@@ -46,16 +46,74 @@
       },
       "label-plain-terms": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: there is no chart, only blue-ruled notice sections."
+        "evidence": "No exhibit labels: only ruled headings and paragraphs about forward-looking statements and cost scope."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide holds only text notices."
+        "evidence": "No horizontal bars: just two text notices separated by dark rules."
       },
       "label-contrast": {
         "answer": "n/a",
-        "evidence": "No exhibit labels: the text is the bold headings and regular paragraphs on white."
+        "evidence": "No exhibit labels: content is paragraph notice text under bold headings."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:0f6ca7c45b19fa3f40eca1fb7b420e861cbe9b1ca5e1055b1fccf1b086f5df6a",
+      "checklist": "sha256:a5a16598c7edc2815f299b321ff5cc29d2b488be6212bf774979fc980465870f",
+      "images": {
+        "house": "sha256:6e5d02a8d2e6ebc92c0c97c9abe5a034331777e16aebb62ff2d8a4b82af67a42"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "disclaimer-01": {
+            "answer": "yes",
+            "evidence": "It names the \"2027 warehouse openings and capacity estimates\" as forward-looking statements and lists factors (permit delays, vendor milestones, staff availability) that could make results differ materially."
+          },
+          "disclaimer-02": {
+            "answer": "yes",
+            "evidence": "The bold headings \"Forward-looking statements\" and \"Scope of operating-cost estimates\" say what kind of notice each is."
+          },
+          "disclaimer-03": {
+            "answer": "yes",
+            "evidence": "The scope is explicit: the 2027 openings and capacity estimates, and operating costs that cover utilities, staffing and maintenance but exclude construction, land and financing."
+          },
+          "disclaimer-04": {
+            "answer": "yes",
+            "evidence": "It names where the risk factors are: \"See the Risk Factors appendix to this presentation for additional factors.\""
+          },
+          "disclaimer-05": {
+            "answer": "yes",
+            "evidence": "The two notices are separate, each under its own blue rule and bold heading."
+          },
+          "disclaimer-prominence": {
+            "answer": "yes",
+            "evidence": "The notice text is regular body-size near-black on white, not shrunk or tinted into fine print."
+          },
+          "disclaimer-proximity": {
+            "answer": "n/a",
+            "evidence": "No single claim qualified on this slide: it holds only the two notices, covering the deck's 2027 openings, capacity and cost estimates."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the slide is two headed paragraphs of notice text."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: there is no chart, only blue-ruled notice sections."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide holds only text notices."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels: the text is the bold headings and regular paragraphs on white."
+          }
+        }
+      }
+    }
+  ]
 }
