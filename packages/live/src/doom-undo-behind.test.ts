@@ -114,7 +114,7 @@ it.each(["an edit of this tab", "nothing"])(
     cut.off = true
     expect(mine.push([{ node: child, prop: "parent", value: null }]).ok).toBe(true)
     expect(mine.undo().ok).toBe(true)
-    expect(theirs.push([{ node: root, prop: "opacity", value: 0.9 }]).ok).toBe(true)
+    expect(theirs.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
     expect(await theirs.sync()).toEqual({ ok: true })
     typed.deck = mine
     cut.off = false
@@ -123,7 +123,7 @@ it.each(["an edit of this tab", "nothing"])(
     await theirs.catchUp()
     expect(doom.parentOf(theirs.view().nodes.get(child))?.id).toBe(root)
     expect(originOf(theirs, root)).toBeUndefined()
-    expect(doom.propOf(theirs.view().nodes.get(root), "opacity")).toBe(0.9)
+    expect(doom.propOf(theirs.view().nodes.get(root), "radius")).toBe(12)
   },
 )
 
@@ -154,7 +154,7 @@ it("saves a behind tab's queued undo while an agent lands an edit during every s
   expect(mine.undo().ok).toBe(true)
   for (let x = 0; x < 6; x += 1)
     expect(mine.push([{ node: title, prop: "name", value: `Typed ${String(x)}` }]).ok).toBe(true)
-  expect(theirs.push([{ node: root, prop: "opacity", value: 0.9 }]).ok).toBe(true)
+  expect(theirs.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
   expect(await theirs.sync()).toEqual({ ok: true })
   writing.deck = mine
   cut.off = false
@@ -173,7 +173,7 @@ it("detaches a block with a move made inside it when the queued edit that had de
   expect(
     mine.push([
       { node: root, prop: "fills", value: paint("accent2") },
-      { node: root, prop: "opacity", value: 0.5 },
+      { node: root, prop: "radius", value: 12 },
     ]).ok,
   ).toBe(true)
   expect(mine.push([{ node: child, prop: "box", value: sized(90, 200) }]).ok).toBe(true)

@@ -186,14 +186,14 @@ it("leaves a block unlinked when another tab changed it after a person pressed U
   held.sends = true
   expect((await mine.undoRun("run-1")).ok).toBe(true)
   await theirs.catchUp()
-  expect(theirs.push([{ node: root, prop: "opacity", value: 0.2 }]).ok).toBe(true)
+  expect(theirs.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
   expect(await theirs.sync()).toEqual({ ok: true })
   held.sends = false
   expect(await mine.sync()).toEqual({ ok: true })
   await mine.catchUp()
   const server = mine.server()
   expect(doom.parentOf(server.nodes.get(label))?.id).toBe(root)
-  expect(doom.propOf(server.nodes.get(root), "opacity")).toBe(0.2)
+  expect(doom.propOf(server.nodes.get(root), "radius")).toBe(12)
   expect(doom.propOf(server.nodes.get(root), "origin")).toBeUndefined()
 })
 

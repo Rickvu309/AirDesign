@@ -37,10 +37,7 @@ const fill: Field = {
 const fade: Field = {
   prop: "opacity",
   drawn: (f) => ({ opacity: fades[f] }),
-  set: (bar, f) => [
-    { node: bar, prop: "opacity", value: fades[f] },
-    { node: bar, prop: "hand.opacity" as never, value: true },
-  ],
+  set: (bar, f) => [{ node: bar, prop: "opacity", value: fades[f] }],
   shown: (bar) => Number(Object.entries(fades).find(([, each]) => each === doom.propOf(bar, "opacity"))?.[0] ?? -1),
 }
 
@@ -180,7 +177,7 @@ function seen(world: World) {
 
 it.each([
   ["a fill, which the tab marks", fill],
-  ["an opacity, sent with its mark as a writing tab sends it", fade],
+  ["an opacity, which the tab marks", fade],
 ])(
   "replays every edge of the hand marks model through Doom's land, undo and redraw, for %s",
   async (_, kind) => {

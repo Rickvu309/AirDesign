@@ -82,7 +82,7 @@ it("keeps a chart another tab detached when a page reloads with an undo of the p
   expect(mine.push([{ node: label, prop: "parent", value: null }]).ok).toBe(true)
   const undone = mine.undo()
   expect(undone.ok).toBe(true)
-  expect(theirs.push([{ node: root, prop: "opacity", value: 0.5 }]).ok).toBe(true)
+  expect(theirs.push([{ node: root, prop: "radius", value: 12 }]).ok).toBe(true)
   expect(await theirs.sync()).toEqual({ ok: true })
   await mine.saved()
 
@@ -94,7 +94,7 @@ it("keeps a chart another tab detached when a page reloads with an undo of the p
   const stored = await remote.open({ deck: "replay" })
   if (!stored.ok) throw new Error(JSON.stringify(stored))
   const held = stored.fold.nodes.get(root)
-  expect(doom.propOf(held, "opacity")).toBe(0.5)
+  expect(doom.propOf(held, "radius")).toBe(12)
   expect(doom.propOf(held, "origin")).toBeUndefined()
   expect(doom.parentOf(stored.fold.nodes.get(label))?.id).toBe(root)
   expect(again.notices()).toEqual([])
