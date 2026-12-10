@@ -250,9 +250,14 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
   }
   const fresh = drawnFresh(target)
   const older = draft.placement.olderDrawing ?? (() => false)
+  const freed = intent.release
+  const released = (marks: Hand, node: Node | undefined): Hand =>
+    freed === undefined || node?.id !== freed.node
+      ? marks
+      : Object.fromEntries(Object.keys(marks).flatMap((field) => (freed.fields.includes(field) ? [] : [[field, true]])))
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
     const made = { current, base: was, next: wanted, fresh }
-    pairs.push({ ...made, marks: keptMarks(made, older) })
+    pairs.push({ ...made, marks: released(keptMarks(made, older), current) })
     ids.set(wanted.id, current?.id ?? draft.mint())
     if (current !== undefined) kept.add(current.id)
     const nows = current === undefined ? [] : childrenOf(draft.doom, current.id)

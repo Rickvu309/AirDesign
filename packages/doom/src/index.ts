@@ -248,6 +248,8 @@ export {
   foldToJson,
   fontSamples,
   graphemes,
+  blockMark,
+  handOf,
   healWrites,
   holdsLineEnd,
   holdsText,

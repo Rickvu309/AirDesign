@@ -6,6 +6,7 @@ import {
   iconProblems,
   lineProblems,
   problemRules,
+  staleNumbers,
 } from "@airdesign/taste"
 
 import { layoutChecked, namedIds, shownProblems } from "./budget.js"
@@ -396,7 +397,11 @@ export async function checkedOf(
 ): Promise<Checked> {
   try {
     const slides = touched()
-    const offStyle = worded(fold, [...iconProblems(fold, slides), ...figureProblems(fold, slides)])
+    const offStyle = worded(fold, [
+      ...staleNumbers(fold, slides),
+      ...iconProblems(fold, slides),
+      ...figureProblems(fold, slides),
+    ])
     if (slides.length === 0 || host.measure === undefined) return { laid: { problems: offStyle, layout: "untouched" } }
     const look = doom.deckOf(fold)
     const found = new Map<doom.NodeId, SlideCheck>()

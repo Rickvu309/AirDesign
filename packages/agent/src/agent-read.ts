@@ -16,6 +16,7 @@ import {
   layerKind,
   childrenOf,
   cropSides,
+  handOf,
   isLaidOut,
   isLive,
   paintedFace,
@@ -173,8 +174,34 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
     if (detail) out.push(`d=${quoted(geometry.d)}`)
   }
   if (geometry?.kind === "line") out.push(...lineWords(geometry))
+  const kept = keptWords(node)
+  if (kept !== undefined) out.push(`kept=${kept}`)
   if (text !== undefined) out.push(`text=${quoted(textToMarkdown(text))}`)
   return out
+}
+
+const keptNames: Readonly<Record<string, string>> = { text: "text", fills: "fill", strokes: "stroke", hidden: "hidden" }
+
+function keptWords(node: Node): string | undefined {
+  const fields = Object.keys(handOf(node)).flatMap((field) => {
+    const name = keptNames[field.split(".")[0]!]
+    return name === undefined ? [] : [name]
+  })
+  return fields.length === 0 ? undefined : [...new Set(fields)].join(",")
+}
+
+const propsShown = 1500
+
+function blockWords(node: Node): readonly string[] {
+  const origin = propOf(node, "origin")
+  if (origin === undefined) return []
+  const props = JSON.stringify(origin.props)
+  const shown = props.length <= propsShown ? props : `get({ target: ${quoted(node.id)} }).origin.props`
+  return [
+    `block=${origin.block}`,
+    `props=${shown}`,
+    `(its layers draw from props: change its data with update({ target: ${quoted(node.id)}, props }))`,
+  ]
 }
 
 const sideWords = { t: "top", r: "right", b: "bottom", l: "left", c: "center" } as const
@@ -248,7 +275,7 @@ function lineOf(
   const role = propOf(node, "role")
   const kind = `${layerKind(node)}${role === undefined ? "" : `:${role}`}`
   const place = placeWords(doom, node, boxes)
-  return `${"  ".repeat(depth)}${[node.id, kind, ...(place === undefined ? [] : [place]), ...looksOf(node, node.id === detail)].join(" ")}`
+  return `${"  ".repeat(depth)}${[node.id, kind, ...(place === undefined ? [] : [place]), ...looksOf(node, node.id === detail), ...blockWords(node)].join(" ")}`
 }
 
 function walk(

@@ -1,0 +1,135 @@
+import { catalog, projectTools } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { expect, it } from "vitest"
+
+import { callTool, type Answer, type Session } from "./index.js"
+import { memoryDecks } from "./testing/memory-decks.js"
+
+const tools = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<string, string>
+const start = () => doom.doomFromTree({ theme: testTheme, slides: [{ name: "One", children: [] }] }).doom
+
+type Problem = { readonly code: string; readonly node: string; readonly note: string }
+
+const rows = (last: number) => [
+  ["Q1 25", 38],
+  ["Q2 25", 41],
+  ["Q3 25", 43],
+  ["Q4 25", 46],
+  ["Q1 26", 48],
+  ["Q2 26", 52],
+  ["Q3 26", 55],
+  ["Q4 26", last],
+]
+
+async function chart() {
+  const decks = memoryDecks(start)
+  let minted = 0
+  let calls = 0
+  const session: Session = { agent: "drawn", name: "drawn", mint: () => `m${String((minted += 1))}` }
+  const call = async (op: string, args: unknown): Promise<Answer> => {
+    session.once = `drawn-${String((calls += 1))}`
+    return callTool(tools[op] ?? op, args, session, decks)
+  }
+  const made = await call("execute", { script: 'createDeck({ name: "Drawn", style: "house" })' })
+  const deck = made.fields.deck as string
+  const run = async (script: string) => {
+    const answer = await call("execute", { deck, script })
+    expect(answer.ok, `${script}\n${JSON.stringify(answer.fields)}`).toBe(true)
+    return answer.fields as {
+      readonly result?: unknown
+      readonly problems: readonly Problem[]
+      readonly runId?: string
+    }
+  }
+  const placed = await run(
+    `const s = get().slides[0]; insert({ kind: "block", block: "column", parent: s, box: { x: 120, y: 240 }, rows: ${JSON.stringify(rows(59))} })`,
+  )
+  const block = placed.result as string
+  const listing = async () => (await run("get({ target: get().slides[0] }).layers")).result as string
+  const named = async (name: string) => {
+    const line = (await listing()).split("\n").find((each) => each.includes(`name="${name}"`))
+    return line?.trim().split(" ")[0] ?? ""
+  }
+  return { call, deck, run, block, listing, named }
+}
+
+const stale = (problems: readonly Problem[]) => problems.filter(({ code }) => code === "stale-number")
+
+it("lists a block with its props and the call that changes its data", async () => {
+  const { block, listing } = await chart()
+  const line = (await listing()).split("\n").find((each) => each.trim().startsWith(`${block} `))!
+  expect(line).toContain("block=column")
+  expect(line).toContain(`props={"title":`)
+  expect(line).toContain(`["Q4 26",59]`)
+  expect(line).toContain(`update({ target: "${block}", props })`)
+})
+
+it("tells an agent that retypes a chart's number, gives the props call, and says it once", async () => {
+  const { run, named, block } = await chart()
+  const label = await named("Value: Q4 26")
+  const typed = await run(`update({ target: "${label}", text: "**64**" })`)
+  const [found] = stale(typed.problems)
+  expect(found?.node).toBe(label)
+  expect(found?.note).toContain('prints "64"')
+  expect(found?.note).toContain('gives "59"')
+  expect(found?.note).toContain(`update({ target: "${label}", release: ["text"] })`)
+  expect(found?.note).toContain(`update({ target: "${block}", props }), rows[7][1] being 64`)
+  const listed = (await run(`get({ target: "${block}" }).layers`)).result as string
+  expect(listed.split("\n").find((line) => line.trim().startsWith(`${label} `))).toContain("kept=text")
+
+  const elsewhere = await run(
+    `const s = get().slides[0]; insert({ parent: s, kind: "text", text: "Note 12", box: { x: 120, y: 960, w: 400, h: 60 } })`,
+  )
+  expect(stale(elsewhere.problems)).toEqual([])
+  const read = await run("get({ target: get().slides[0] }).problems")
+  expect(stale(read.result as readonly Problem[]).map(({ node }) => node)).toEqual([label])
+})
+
+it("stays quiet on words around the same number, and speaks when the data moves under them", async () => {
+  const { run, named, block } = await chart()
+  const label = await named("Value: Q4 26")
+  const title = await named("Title")
+  const reworded = await run(
+    `update({ target: "${label}", text: "**59 tỷ**" }); update({ target: "${title}", text: "Revenue reached 70 in Q4 26" })`,
+  )
+  expect(stale(reworded.problems)).toEqual([])
+  const changed = await run(`update({ target: "${block}", props: { rows: ${JSON.stringify(rows(64))} } })`)
+  const [found] = stale(changed.problems)
+  expect(found?.node).toBe(label)
+  expect(found?.note).toContain('prints "59 tỷ"')
+  expect(found?.note).toContain('gives "64"')
+  expect(stale(changed.problems)).toHaveLength(1)
+})
+
+it("releases a kept label in one undoable edit that prints the data again", async () => {
+  const { call, deck, run, named, block } = await chart()
+  const label = await named("Value: Q4 26")
+  await run(`update({ target: "${label}", text: "**59 tỷ**" })`)
+  await run(`update({ target: "${block}", props: { rows: ${JSON.stringify(rows(64))} } })`)
+  const words = async () => ((await run(`get({ target: "${label}" }).layers`)).result as string).split("\n")[0]!.trim()
+  const freed = await run(`update({ target: "${label}", release: ["text"] })`)
+  expect(stale(freed.problems)).toEqual([])
+  expect(await words()).toMatch(/text="\*\*64\*\*"$/u)
+  expect(await words()).not.toContain("kept=")
+  const undone = await call("undo_run", { deck, runId: freed.runId })
+  expect(undone.ok, JSON.stringify(undone.fields)).toBe(true)
+  expect(await words()).toContain('kept=text text="**59 tỷ**"')
+
+  const refused = await call("execute", {
+    deck,
+    script: `update({ target: "${await named("Name: Q1 25")}", release: ["text"] })`,
+  })
+  expect(refused.ok).toBe(false)
+  expect(JSON.stringify(refused.fields)).toContain("keeps no field by hand")
+})
+
+it("tells an agent that moves a bar that the chart let go of its data", async () => {
+  const { run, named, block } = await chart()
+  const bar = await named("Column: Q4 26")
+  const moved = await run(`update({ target: "${bar}", box: { y: 10, h: 300 } })`)
+  const found = moved.problems.find(({ code }) => code === "block-detached")
+  expect(found?.node).toBe(block)
+  expect(found?.note).toContain("box of")
+  expect(found?.note).toContain(`update({ target: "${block}", props })`)
+})
