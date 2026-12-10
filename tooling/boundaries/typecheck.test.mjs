@@ -93,6 +93,14 @@ try {
   same("a project that extends the base but turns a flag off is named", looserThanBase(root), [
     loose("apps/web/tsconfig.app.json", "strict"),
   ])
+  write("apps/web/tsconfig.app.json", {
+    extends: "../../tsconfig.base.json",
+    compilerOptions: { noEmit: true, strictNullChecks: false },
+    include: ["src"],
+  })
+  same("a project that keeps strict but turns off a flag strict sets is named", looserThanBase(root), [
+    loose("apps/web/tsconfig.app.json", "strictNullChecks"),
+  ])
 
   const repo = path.resolve(import.meta.dirname, "..", "..")
   same("in the repo, pnpm typecheck reaches every tsconfig and TypeScript file", leftOut(repo, worktreeFiles(repo)), [])

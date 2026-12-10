@@ -47,12 +47,16 @@ export const baseConfig = "tsconfig.base.json"
 
 export const looserThanBase = (root) => {
   const base = ts.readConfigFile(path.join(root, baseConfig), ts.sys.readFile).config?.compilerOptions ?? {}
-  const flags = Object.keys(base).filter((flag) => base[flag] === true)
+  const strictFamily = ts.optionDeclarations.filter((option) => option.strictFlag).map((option) => option.name)
+  const flags = Object.keys(base)
+    .filter((flag) => base[flag] === true)
+    .flatMap((flag) => (flag === "strict" ? [flag, ...strictFamily] : [flag]))
+  const on = (options, flag) => (strictFamily.includes(flag) ? options[flag] !== false : options[flag] === true)
   const { projects } = reach(root)
   return [...projects]
     .filter(([config, parsed]) => parsed.fileNames.length > 0 && !failsOnPurpose(root, path.relative(root, config)))
     .flatMap(([config, parsed]) => {
-      const off = flags.filter((flag) => parsed.options[flag] !== true)
+      const off = flags.filter((flag) => !on(parsed.options, flag))
       if (off.length === 0) return []
       const file = path.relative(root, config)
       const extend = path.relative(path.dirname(config), path.join(root, baseConfig))

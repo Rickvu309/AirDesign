@@ -42,7 +42,10 @@ export type Least = ReadonlyMap<
   doom.NodeId,
   {
     readonly node: doom.Node
-    readonly least: (asked: { readonly w: number; readonly h: number }, ratio: boolean) => Limits
+    readonly least: (
+      asked: { readonly w: number; readonly h: number },
+      ratio: boolean,
+    ) => { readonly minW: number; readonly minH: number }
   }
 >
 
@@ -146,11 +149,8 @@ function held(
   const own = limitsOf(view, id)
   const fit = asked === undefined ? undefined : least?.get(id)?.least(asked, ratio)
   if (fit === undefined) return own
-  const most = (a: number | undefined, b: number | undefined) =>
-    a === undefined ? b : b === undefined ? a : Math.max(a, b)
-  const minW = most(own.minW, fit.minW)
-  const minH = most(own.minH, fit.minH)
-  return { ...own, ...(minW === undefined ? {} : { minW }), ...(minH === undefined ? {} : { minH }) }
+  const most = (a: number | undefined, b: number) => (a === undefined ? b : Math.max(a, b))
+  return { ...own, minW: most(own.minW, fit.minW), minH: most(own.minH, fit.minH) }
 }
 
 function resized(
