@@ -98,12 +98,7 @@ const cyl = (name, tone, at, radius, height, more) => part(name, 'cylinder', ton
 const box = (name, tone, at, size, more) => part(name, 'box', tone, { at, size, ...more });
 const gears = { group: 'gears' };
 const top = { group: 'bridge' };
-const corners = (dx, dy) => [
-  [-dx, -dy],
-  [dx, -dy],
-  [-dx, dy],
-  [dx, dy],
-];
+const corners = (dx, dy) => [[-dx, -dy], [dx, -dy], [-dx, dy], [dx, dy]];
 insert({ parent: slide, kind: 'text', textStyle: 'title', text: 'Three turns of the crank make one turn of the wheel' });
 const figure = {
   camera: { azimuth: 125, elevation: 32 },
@@ -116,15 +111,7 @@ const figure = {
     ...corners(78, 38).map(([x, y], i) => cyl(`Foot ${i + 1}`, 'base', [x, y, -12], 6, 4)),
     ...corners(82, 42).map(([x, y], i) => cyl(`Corner screw ${i + 1}`, 'base', [x, y, 0], 2.5, 1)),
     box('Ruler strip', 'base', [-74, 38, 0], [100, 6, 0.8], { round: 1 }),
-    part('Ruler ticks', 'ticks', 'base', {
-      on: 'Ruler strip',
-      at: [-72, 44, 0.8],
-      axis: 'x',
-      length: 96,
-      every: 4,
-      major: 5,
-      mark: -1.5,
-    }),
+    part('Ruler ticks', 'ticks', 'base', { on: 'Ruler strip', at: [-72, 44, 0.8], axis: 'x', length: 96, every: 4, major: 5, mark: -1.5 }),
     box('Label plate', 'base', [36, 36, 0], [36, 10, 0.8], { round: 1 }),
     ...[39, 69].map((x, i) => cyl(`Label screw ${i + 1}`, 'base', [x, 41, 0.8], 1.2, 0.5)),
     cyl('Input pad', 'structure', [-36, 0, 0], 8, 4),
@@ -146,15 +133,7 @@ const figure = {
     ]),
     box('Bridge', 'structure', [-70, -10, 40], [140, 20, 6], { round: 3, bevel: 1, ...top }),
     cyl('Input dial', 'structure', [-36, 0, 46], 10, 2, top),
-    part('Input scale', 'ticks', 'structure', {
-      on: 'Input dial',
-      at: [-36, 0, 48],
-      axis: 'round',
-      radius: 9.5,
-      count: 12,
-      major: 3,
-      mark: 1.2,
-    }),
+    part('Input scale', 'ticks', 'structure', { on: 'Input dial', at: [-36, 0, 48], axis: 'round', radius: 9.5, count: 12, major: 3, mark: 1.2 }),
     cyl('Input stub', 'structure', [-36, 0, 48], 3, 4, top),
     box('Crank arm', 'subject', [-40, -4, 52], [8, 34, 4], { round: 2, bevel: 0.6, ...top }),
     cyl('Crank cap', 'subject', [-36, 0, 56], 5, 2, top),
@@ -162,15 +141,7 @@ const figure = {
     part('Handle grip', 'knurl', 'structure', { on: 'Crank handle', count: 24 }),
     cyl('Output stub', 'structure', [12, 0, 46], 3, 4, top),
     cyl('Output dial', 'subject', [12, 0, 50], 18, 3, top),
-    part('Output scale', 'ticks', 'structure', {
-      on: 'Output dial',
-      at: [12, 0, 53],
-      axis: 'round',
-      radius: 17,
-      count: 36,
-      major: 9,
-      mark: 1.5,
-    }),
+    part('Output scale', 'ticks', 'structure', { on: 'Output dial', at: [12, 0, 53], axis: 'round', radius: 17, count: 36, major: 9, mark: 1.5 }),
     part('Output needle', 'needle', 'structure', { on: 'Output dial', at: [12, 0, 53], length: 14, turn: 0.25 }),
   ],
   pins: [

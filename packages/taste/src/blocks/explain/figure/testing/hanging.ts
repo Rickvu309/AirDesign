@@ -36,6 +36,7 @@ const lift = (rope: Raw): Scene => ({
 })
 
 export const elevator = lift(carRope(-32))
+export const tagged = { ...elevator, parts: [...elevator.parts, box("Car lamp post", [-50, -10, 140], [2, 2, 12])] }
 export const looseRope = lift(carRope(-33))
 
 const gears = (pinion: number): Scene => ({
@@ -56,6 +57,26 @@ const gears = (pinion: number): Scene => ({
 })
 
 export const meshed = gears(-36)
+export const told = { ...meshed, pins: [{ on: "Pinion", label: "Pinion driven by the motor" }] }
+
+export const spaced: Scene = {
+  camera: { azimuth: 40, elevation: 30 },
+  parts: [
+    box("Base plate", [-80, -60, -8], [160, 120, 8], "base"),
+    cyl("Hub", [0, 0, 0], 10, 20),
+    cyl("Spacer", [0, 0, 20], 12, 3),
+    cyl("Disc", [0, 0, 23], 40, 4, "lit"),
+    cyl("Hub cap", [0, 0, 27], 8, 3),
+    ...[0, 90, 180, 270].map((turn, at) =>
+      cyl(
+        `Bolt ${String(at + 1)}`,
+        [30 * Math.cos((turn * Math.PI) / 180), 30 * Math.sin((turn * Math.PI) / 180), 27],
+        2,
+        2,
+      ),
+    ),
+  ],
+}
 export const shortPinion = gears(-38)
 
 export const hungRows = (count: number): Scene => ({
