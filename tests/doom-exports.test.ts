@@ -28,11 +28,11 @@ it("hands other packs only the Doom names they import", () => {
     ResolvedPaint ResolvedRun Rev RevisionKey Rgb RunEdit RunTurn Secrets Sides Site SlideContent Slot Span StartRules StrokeStyle
     TableGeometry TableKind Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable
     Undoing Undone VariableLayer Variables Write WriteKey acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead
-    artMatrix bakeLayout bakeTextLayers bindable boundValue bytesOf categoryOf channels charsByFace childrenOf
+    artMatrix bakeLayout bakeTextLayers bindable blockMark boundValue bytesOf categoryOf channels charsByFace childrenOf
     cleanedMedia colorVariable compileIntents completedEdit contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckBands deckName
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf doomFaces doomFromTree
     duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift fitsDeckValues flows foldToJson fontFace fontSamples freedEnds
-    graphemes hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
+    graphemes handOf hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
     intentWrites intentsSchema invertMatrix isCardinality isDefinitionWriteKey isInstanceFault isLaidOut isLive isRefusal keptByHand keptByMark labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize mediaTypeOf
