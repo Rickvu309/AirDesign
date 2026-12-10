@@ -117,4 +117,33 @@ describe("the line block's point values", () => {
     const { texts } = laid(saved, 1680, 680)
     expect(texts.some(({ name }) => name.startsWith("Point value"))).toBe(false)
   })
+
+  it.for([
+    ["the minimum box", 624, 560],
+    ["the whole body", 1680, 680],
+  ] as const)("keeps every printed value true to its data, off every line and apart, at %s", ([, w, h]) => {
+    const periods = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"]
+    const series = [
+      ["North", [1234567.25, 1534567.5, 1134567.75, 1934567.25, 1234567.5, 1834567.75, 1334567.25, 2134567.5]],
+      ["South", [1534567.5, 1134567.75, 1834567.25, 1234567.5, 1734567.75, 1234567.25, 1634567.5, 1534567.75]],
+      ["East", [1334567.75, 1434567.25, 1534567.5, 1434567.75, 1334567.25, 1534567.5, 1434567.75, 934567.25]],
+      ["West", [1934567.25, 1834567.5, 1734567.75, 1634567.25, 1534567.5, 1434567.75, 1334567.25, 334567.5]],
+    ] as const
+    for (const values of ["all", "key"])
+      for (const style of ["house", "consulting", "editorial"]) {
+        const { texts, lines } = laid({ ...cloud, periods, series, suffix: "", values, focus: "North" }, w, h, style)
+        const printed = texts.filter(({ name }) => name.startsWith("Point value"))
+        if (w === 1680 && values === "key") expect(printed.length, style).toBeGreaterThan(0)
+        for (const value of printed) {
+          const [, key, at] = value.name.match(/^Point value: (.+) (\d+)$/)!
+          const data = series.find(([name]) => name === key)![1][Number(at) - 1]!
+          expect(value.chars, value.name).toBe(data.toFixed(2))
+          for (const { points } of lines)
+            for (const [step, from] of points.slice(0, -1).entries())
+              expect(crosses(value.ink, from, points[step + 1]!), `${style} ${value.name}`).toBe(false)
+          for (const other of texts)
+            if (other !== value) expect(apart(value.ink, other.ink), `${style} ${value.name} ${other.name}`).toBe(true)
+        }
+      }
+  })
 })
