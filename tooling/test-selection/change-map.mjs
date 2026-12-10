@@ -44,7 +44,14 @@ const inert = [/^\.claude\//]
 const readByChecks = [/\.md$/, /^metrics\.json$/]
 const readByChecksScripts = ["tooling/specs/spec-sync.mjs"]
 
-const sourceOnly = [/^\.gitignore$/, /^\.oxfmtrc\.json$/, /^\.railway\//]
+const sourceOnly = [
+  /^\.gitignore$/,
+  /^\.oxfmtrc\.json$/,
+  /^\.railway\//,
+  /^Dockerfile$/,
+  /^compose\.yaml$/,
+  /^\.dockerignore$/,
+]
 
 const servedBy = {
   web: ["browser", "design", "journeys"],

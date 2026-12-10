@@ -8,7 +8,22 @@ It is for people who make slides with an AI agent, such as Claude Code or Codex,
 
 - **Try it:** [studio.airdesign.app](https://studio.airdesign.app), sign in with your email.
 - **Connect your agent:** [airdesign.app/mcp](https://airdesign.app/mcp) has the one or two lines for Claude Code, Codex and Antigravity. Any other agent adds `https://studio.airdesign.app/mcp` as a remote MCP server and signs in with your browser. There is no API key.
+- **Run it yourself:** [one command](#run-it-yourself), with no account anywhere.
 - **Docs:** [airdesign.app/llms.txt](https://airdesign.app/llms.txt). Once connected, your agent reads the rest from the server's own guides.
+
+## Run it yourself
+
+```sh
+git clone https://github.com/Rickvu309/AirDesign.git
+cd AirDesign
+docker compose up
+```
+
+Open http://localhost:3000 and sign in with any email address.
+
+It needs Docker with Compose 2.24 or later, on x86 or ARM. The image is about IMAGE_SIZE and the product uses about MEMORY of memory.
+
+Settings go in a `.env` file beside `compose.yaml`; [`.env.example`](.env.example) lists them all. If port 3000 is taken, set `PORT`. For Aira, set `AIRA_ANTHROPIC_KEY`. On your own domain, set `PUBLIC_ORIGIN`, `SMTP_URL` and `SMTP_FROM`, and put a TLS proxy in front of it.
 
 ## What it can do today
 

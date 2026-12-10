@@ -31,6 +31,7 @@ public:
       schema.ts,
       site-icons.ts,
       secrets.ts,
+      self-host-environment.ts,
       start-origins.ts,
       settings-table.ts,
       start-settings.ts,

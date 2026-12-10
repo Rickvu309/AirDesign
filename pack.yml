@@ -4,6 +4,7 @@ public: []
 max_public_names: 0
 max_lines: 0
 layout:
+  - .dockerignore
   - .env.example
   - .gitignore
   - .node-version
@@ -14,7 +15,9 @@ layout:
   - CHECKS.md
   - CODE_OF_CONDUCT.md
   - COMMANDS.md
+  - compose.yaml
   - CONTRIBUTING.md
+  - Dockerfile
   - metrics.json
   - package.json
   - packwerk.yml

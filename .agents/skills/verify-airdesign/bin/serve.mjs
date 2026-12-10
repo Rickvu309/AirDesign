@@ -1,5 +1,5 @@
-import { appendFileSync, createReadStream, existsSync, readFileSync, statSync } from "node:fs"
-import { request as httpRequest, createServer } from "node:http"
+import { appendFileSync, existsSync } from "node:fs"
+import { createServer } from "node:http"
 import path from "node:path"
 import { buildApi } from "./launch-build.mjs"
 import { runPostgres, writeAtomic } from "./leftover-runs.mjs"
@@ -8,73 +8,11 @@ import { fontShelf, shelfFolder, shelveFonts } from "../../../../tooling/pdf/fon
 import { countedTransport } from "./aira-counts.mjs"
 import { scriptedAira } from "./scripted-aira.mjs"
 import { verifyImages } from "./verify-images.mjs"
-import { fakeOrigins, moveLocation, siteFile, withAppOrigin } from "./site.mjs"
+import { fakeOrigins, moveLocation, withAppOrigin } from "./site.mjs"
 import { pathToFileURL } from "node:url"
 import { packageBuild, packageEntry } from "../../../../tooling/shared/package-build.mjs"
 
-const types = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript",
-  ".mjs": "text/javascript",
-  ".css": "text/css",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".woff2": "font/woff2",
-  ".wasm": "application/wasm",
-  ".json": "application/json",
-  ".ico": "image/x-icon",
-}
-
-function forward(req, res, apiPort, countryHeader, origins) {
-  const headers = { ...req.headers, [countryHeader]: req.headers[countryHeader] ?? "US" }
-  const outgoing = httpRequest(
-    { host: "127.0.0.1", port: apiPort, method: req.method, path: req.url, headers },
-    (answer) => {
-      const location = moveLocation(answer.headers.location, origins)
-      res.writeHead(answer.statusCode ?? 502, location === undefined ? answer.headers : { ...answer.headers, location })
-      answer.pipe(res)
-    },
-  )
-  outgoing.on("error", () => {
-    if (res.destroyed) return
-    res.writeHead(502)
-    res.end()
-  })
-  res.once("close", () => {
-    if (!res.writableEnded) outgoing.destroy()
-  })
-  req.pipe(outgoing)
-}
-
-function servedFile(wanted, webDist) {
-  for (const each of [wanted, `${wanted}.html`])
-    if (each.startsWith(webDist) && existsSync(each) && statSync(each).isFile()) return each
-  return path.join(webDist, "index.html")
-}
-
-function serveFile(pathname, res, webDist) {
-  const file = servedFile(path.join(webDist, path.normalize(decodeURIComponent(pathname))), webDist)
-  res.writeHead(200, {
-    "content-type": types[path.extname(file)] ?? "application/octet-stream",
-    "access-control-allow-origin": "*",
-  })
-  createReadStream(file).pipe(res)
-}
-
-function serveSite(pathname, res, siteDist, appOrigin) {
-  const file = siteFile(siteDist, pathname)
-  if (file === null) {
-    res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("Not found")
-    return
-  }
-  const type = types[path.extname(file)] ?? "application/octet-stream"
-  res.writeHead(200, { "content-type": type })
-  if (type.startsWith("text/") || type === "image/svg+xml")
-    res.end(withAppOrigin(readFileSync(file, "utf8"), appOrigin))
-  else createReadStream(file).pipe(res)
-}
-
-async function serveSignInPage(signInWorker, req, res, siteDist, appOrigin) {
+async function serveSignInPage(front, signInWorker, req, res, appOrigin) {
   const url = new URL(req.url ?? "/", "http://site")
   let page = false
   const answer = await signInWorker.fetch(
@@ -89,7 +27,7 @@ async function serveSignInPage(signInWorker, req, res, siteDist, appOrigin) {
       },
     },
   )
-  if (page) serveSite(url.pathname, res, siteDist, appOrigin)
+  if (page) front.serveShelf(front.site, url.pathname, req, res)
   else res.writeHead(answer.status, Object.fromEntries(answer.headers)).end()
 }
 
@@ -172,7 +110,12 @@ async function startStack(
   const imageNet = existsSync(path.join(apiDist, "platform/image-fetch.js"))
     ? verifyImages(repo, (await packageBuild(repo, "@airdesign/api", "platform/image-fetch.js")).nodeNet)
     : undefined
-  const startCluster = await clusterStarter(repo, toolRepo)
+  const { startOwnedEmptyCluster: startCluster } = await packageFromRepoOrTool(
+    repo,
+    toolRepo,
+    "testing/postgres-setup.js",
+    "startOwnedEmptyCluster",
+  )
   signal.throwIfAborted()
   const postgres = runPostgres(scratchDir(run))
   const state = {
@@ -261,52 +204,57 @@ async function startStack(
   const signInWorker = await import(pathToFileURL(path.join(repo, "apps/site/worker/sign-in-forward.ts")).href)
   const signInPages = new Set(signInWorker.signInPagePaths ?? [])
   const origins = { app: "", site: "" }
+  const shelves = await packageFromRepoOrTool(repo, toolRepo, "front.js", "serveFront")
+  const door = {
+    web: shelves.shelf(webDist),
+    site: shelves.shelf(siteDist, (text) => withAppOrigin(text, origins.app)),
+    apiPaths,
+    api: {
+      port: apiPort,
+      headers: (req) => ({ [countryHeader]: req.headers[countryHeader] ?? "US" }),
+      location: (location) => moveLocation(location, origins),
+    },
+  }
+  const front = { ...shelves, site: door.site }
   const site = createServer((req, res) => {
     const pathname = new URL(req.url ?? "/", "http://front").pathname
-    if (sitePaths.has(pathname)) forward(req, res, apiPort, countryHeader, origins)
-    else if (signInPages.has(pathname)) void serveSignInPage(signInWorker.default, req, res, siteDist, origins.app)
-    else serveSite(pathname, res, siteDist, origins.app)
+    if (sitePaths.has(pathname)) shelves.forwardToApi(door.api, req, res)
+    else if (signInPages.has(pathname)) void serveSignInPage(front, signInWorker.default, req, res, origins.app)
+    else shelves.serveShelf(door.site, pathname, req, res)
   })
-  const front = createServer((req, res) => {
+  const frontServer = createServer((req, res) => {
     const pathname = new URL(req.url ?? "/", "http://front").pathname
-    if (pathname.startsWith(`${originalBase}/`)) {
-      serveOriginal(originals, pathname, req, res)
-      return
-    }
-    if (apiPaths.has(pathname) && !(req.method === "GET" && pathname.startsWith("/oauth/authorize"))) {
-      forward(req, res, apiPort, countryHeader, origins)
-      return
-    }
-    if (signInPages.has(pathname)) void serveSignInPage(signInWorker.default, req, res, siteDist, origins.app)
-    else if (pathname.startsWith("/sign-in/") || pathname.startsWith("/_astro/"))
-      serveSite(pathname, res, siteDist, origins.app)
-    else serveFile(pathname, res, webDist)
+    if (pathname.startsWith(`${originalBase}/`)) serveOriginal(originals, pathname, req, res)
+    else if (signInPages.has(pathname)) void serveSignInPage(front, signInWorker.default, req, res, origins.app)
+    else shelves.serveFront(door, req, res)
   })
   open.push(() => closeServer(site))
-  open.push(() => closeServer(front))
+  open.push(() => closeServer(frontServer))
   await new Promise((resolve) => site.listen(0, "127.0.0.1", resolve))
-  await new Promise((resolve) => front.listen(0, "127.0.0.1", resolve))
+  await new Promise((resolve) => frontServer.listen(0, "127.0.0.1", resolve))
   origins.site = `http://127.0.0.1:${String(site.address().port)}`
-  const origin = `http://127.0.0.1:${String(front.address().port)}`
+  const origin = `http://127.0.0.1:${String(frontServer.address().port)}`
   origins.app = origin
   signal.throwIfAborted()
   saveState({ ...state, apiPort, origin, siteOrigin: origins.site, mail: mailFile, airaCounts, ready: true })
   log(`ready ${origin}`)
 }
 
-async function clusterStarter(repo, toolRepo) {
-  const fromRepo = await packageBuild(repo, "@airdesign/api", "testing/postgres-setup.js")
-  if (fromRepo.startOwnedEmptyCluster !== undefined) return fromRepo.startOwnedEmptyCluster
-  if (repo === toolRepo) throw new Error("rebuild the API to start a run-owned Postgres cluster")
-  const entry = path.join(path.dirname(packageEntry(toolRepo, "@airdesign/api")), "testing/postgres-setup.js")
+async function packageFromRepoOrTool(repo, toolRepo, file, name) {
+  const fromRepo = existsSync(path.join(path.dirname(packageEntry(repo, "@airdesign/api")), file))
+    ? await packageBuild(repo, "@airdesign/api", file)
+    : {}
+  if (fromRepo[name] !== undefined) return fromRepo
+  if (repo === toolRepo) throw new Error(`rebuild the API to load ${file}`)
+  const entry = path.join(path.dirname(packageEntry(toolRepo, "@airdesign/api")), file)
   const url = pathToFileURL(entry)
   if (existsSync(entry)) {
-    const { startOwnedEmptyCluster } = await import(url.href)
-    if (startOwnedEmptyCluster !== undefined) return startOwnedEmptyCluster
+    const fromTool = await import(url.href)
+    if (fromTool[name] !== undefined) return fromTool
   }
   buildApi(toolRepo)
   url.searchParams.set("rebuilt", "1")
-  const { startOwnedEmptyCluster } = await import(url.href)
-  if (startOwnedEmptyCluster === undefined) throw new Error("rebuild the API to start a run-owned Postgres cluster")
-  return startOwnedEmptyCluster
+  const rebuilt = await import(url.href)
+  if (rebuilt[name] === undefined) throw new Error(`rebuild the API to load ${file}`)
+  return rebuilt
 }
