@@ -1,13 +1,13 @@
-import { readDeckId, type DeckId, type SlideScreenshots } from "@airdesign/catalog"
+import { readDeckId, type SlideScreenshots } from "@airdesign/catalog"
 import { screenshotsWantedMilliseconds } from "@airdesign/catalog"
 import { nodeId, type NodeId } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { DeckScreenshots } from "./deck-screenshots.js"
+import { DeckScreenshots, type Shelf, shelfOf } from "./deck-screenshots.js"
 
-function deckOf(name: string): DeckId {
+function deckOf(name: string): Shelf {
   const read = readDeckId(name)
   if (!read.ok) throw new Error(name)
-  return read.deck
+  return shelfOf(read.deck, "owner@example.com")
 }
 
 const deck = deckOf("deck")
@@ -263,5 +263,26 @@ describe("the slides an agent has asked to see", () => {
     const left = screenshots.lease(deck, gone.signal)
     gone.abort()
     expect(await left).toBe(false)
+  })
+
+  it("holds each account's screenshots of one deck apart, and asks only that account's tab to paint for its agent", async () => {
+    const screenshots = new DeckScreenshots()
+    const read = readDeckId("shared")
+    if (!read.ok) throw new Error("shared")
+    const [mine, theirs] = [shelfOf(read.deck, "owner@example.com"), shelfOf(read.deck, "editor@example.com")]
+    const asked = new AbortController()
+    let woken: boolean | undefined
+    void screenshots.lease(theirs, asked.signal).then((wanted) => (woken = wanted))
+    screenshots.keep(theirs, 1, report([[first, "a"]], [image(first, "a", "WldX")]))
+    expect(await screenshots.take(mine, [{ slide: first, key: key("a") }], 1_000)).toBe("no painter")
+    screenshots.keep(mine, 1, report([[first, "a"]]))
+    const taking = screenshots.take(mine, [{ slide: first, key: key("a") }], 1_000)
+    expect(screenshots.wantedAmong(mine, [first])).toEqual([first])
+    expect(screenshots.wantedAmong(theirs, [first])).toEqual([])
+    expect(screenshots.keep(mine, 1, report([[first, "a"]], [image(first, "a")]))).toEqual([])
+    expect(await taking).toEqual(new Map([[first, "QUFB"]]))
+    expect(screenshots.fresh(theirs, first, key("a"))).toBe("WldX")
+    expect(woken).toBeUndefined()
+    asked.abort()
   })
 })

@@ -8,8 +8,7 @@ async function drive(kit) {
   const deck = Object.values(fold.nodes).find((node) => node.theme !== undefined)
   if (deck === undefined) throw new Error("No saved theme")
   const edit = {
-    author: { kind: "agent", id: "aira", run: "theme-preview" },
-    phase: "start",
+    author: { kind: "person", id: "other-tab" },
     once: "tweak-accent",
     writes: [{ node: deck.id, prop: "theme.colors.accent1", value: "#a63678" }],
   }

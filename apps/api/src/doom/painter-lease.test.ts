@@ -1,12 +1,12 @@
-import { readDeckId, type DeckId, type SlideScreenshots } from "@airdesign/catalog"
+import { readDeckId, type SlideScreenshots } from "@airdesign/catalog"
 import { nodeId } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { DeckScreenshots, leaseGrace } from "./deck-screenshots.js"
+import { DeckScreenshots, leaseGrace, type Shelf, shelfOf } from "./deck-screenshots.js"
 
-function deckOf(name: string): DeckId {
+function deckOf(name: string): Shelf {
   const read = readDeckId(name)
   if (!read.ok) throw new Error(name)
-  return read.deck
+  return shelfOf(read.deck, "owner@example.com")
 }
 
 const deck = deckOf("deck")

@@ -145,14 +145,14 @@ export async function storedPixelSize(
 ): Promise<StoredSize | null | undefined> {
   const row = await held(db, deck, sha256)
   if (row === undefined || store === undefined) return undefined
-  const known = pixelSizes.get(sha256)
+  const known = pixelSizes.get(row.key)
   if (known !== undefined) return known
   const bytes = namedBytes(await store.read(row.key), sha256)
   if (bytes === undefined) return undefined
   const found = mediaSize(bytes)
   const size =
     found === null ? null : { ...found, alpha: mediaAlpha(bytes), vector: mediaTypeOf(bytes) === "image/svg+xml" }
-  pixelSizes.set(sha256, size)
+  pixelSizes.set(row.key, size)
   if (pixelSizes.size > pixelSizesKept) pixelSizes.delete(pixelSizes.keys().next().value!)
   return size
 }

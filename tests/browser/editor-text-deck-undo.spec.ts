@@ -136,7 +136,7 @@ test("an undo inside the text refused after an agent wrote the title still leave
       },
     ],
   }
-  expect((await stack.post(doomRoutes.edit.path, { deck: opened.deck, edit: run }, opened.cookie)).json.ok).toBe(true)
+  expect((await stack.agentEdit(opened.deck, run, opened.cookie)).ok).toBe(true)
   const reversal = page.waitForResponse(
     (response) =>
       response.url().endsWith(doomRoutes.edit.path) && response.request().postData()?.includes(original!) === true,

@@ -1,6 +1,6 @@
 import { packageBuild } from "../../../../tooling/shared/package-build.mjs"
 
-const author = { kind: "agent", id: "aira", run: "bench-run" }
+const author = { kind: "person", id: "bench-tab" }
 
 async function readOpen(kit, deck, cookie) {
   const doom = await packageBuild(kit.repo, "@airdesign/doom")
@@ -8,7 +8,7 @@ async function readOpen(kit, deck, cookie) {
   return doom.readFold(opened.json.fold)
 }
 
-async function land(kit, deck, cookie, changes, once, counter, phase) {
+async function land(kit, deck, cookie, changes, once, counter) {
   const doom = await packageBuild(kit.repo, "@airdesign/doom")
   const { compileIntents, placement, starts } = await packageBuild(kit.repo, "@airdesign/doom", "testing/index.js")
   const fold = await readOpen(kit, deck, cookie)
@@ -19,7 +19,6 @@ async function land(kit, deck, cookie, changes, once, counter, phase) {
     mint,
     placement,
     starts,
-    ...(phase === undefined ? {} : { phase }),
   })
   if ("refused" in compiled) throw new Error(`bench deck refused ${JSON.stringify(compiled)}`)
   const landed = await kit.post(kit.doomRoutes.edit, { deck, edit: compiled.edit }, cookie)
@@ -39,7 +38,6 @@ export async function boardDeck(kit, cookie, slideCount, deck) {
     Array.from({ length: slideCount - 1 }, () => ({ op: "insert", kind: "slide" })),
     "bench-slides",
     counter,
-    "start",
   )
   const slides = [first, ...added]
   for (let at = 0; at < slides.length; at += 5) {
@@ -88,7 +86,6 @@ export async function openFullDeck(kit, slideCount, per) {
     Array.from({ length: slideCount - 1 }, () => ({ op: "insert", kind: "slide" })),
     "bench-full-slides",
     counter,
-    "start",
   )
   const slides = [first, ...added]
   for (const [number, slide] of slides.entries())

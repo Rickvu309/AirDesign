@@ -1,8 +1,16 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 
-import { deckRoutes, doomRoutes, formatHeader, stampFormat, viewMedia, type TabSelection } from "@airdesign/catalog"
+import {
+  deckRoutes,
+  doomRoutes,
+  formatHeader,
+  stampFormat,
+  viewMedia,
+  type DeckId,
+  type TabSelection,
+} from "@airdesign/catalog"
 
-import type { DeckScreenshots } from "./deck-screenshots.js"
+import { type DeckScreenshots, shelfOf } from "./deck-screenshots.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
 import type { DeckListen } from "../platform/listen.js"
 import type { OriginalStore } from "../platform/original-store.js"
@@ -36,13 +44,22 @@ function fromChat(options: DoomOptions, email: string, raw: unknown): unknown {
 
 type DoomHttp<Visit> = JsonHttp<Visit> & { readonly gone: (res: ServerResponse) => AbortSignal }
 
-type Painting = { readonly deck: string; readonly screenshots?: boolean | undefined; readonly paints: boolean }
+type Painting = {
+  readonly deck: DeckId
+  readonly screenshots?: boolean | undefined
+  readonly paints: boolean
+}
 
-const owed = (options: DoomVisit["options"], parsed: Painting) =>
-  parsed.paints && parsed.screenshots !== true && options.screenshots.wanted(parsed.deck as never)
+const owed = (options: DoomVisit["options"], parsed: Painting, email: string) =>
+  parsed.paints && parsed.screenshots !== true && options.screenshots.wanted(shelfOf(parsed.deck, email))
 
-function withScreenshots<Caught extends object>(options: DoomVisit["options"], parsed: Painting, caught: Caught) {
-  return owed(options, parsed) ? { ...caught, screenshots: true as const } : caught
+function withScreenshots<Caught extends object>(
+  options: DoomVisit["options"],
+  parsed: Painting,
+  email: string,
+  caught: Caught,
+) {
+  return owed(options, parsed, email) ? { ...caught, screenshots: true as const } : caught
 }
 
 async function heldSince(
@@ -63,15 +80,15 @@ async function heldSince(
     const answered = new AbortController()
     const hold = AbortSignal.any([signal, answered.signal])
     const woken = options.listen.wait(hold, { deck: parsed.deck }).then(() => false)
-    const jobs = parsed.paints ? options.screenshots.lease(parsed.deck, hold) : woken
+    const jobs = parsed.paints ? options.screenshots.lease(shelfOf(parsed.deck, email), hold) : woken
     try {
       await options.listen.ready()
       if (signal.aborted) return undefined
       const caught = await sinceDoom(options.deck, parsed, email)
       if (!caught.ok) return caught
       first = first === null ? caught.role : first
-      if (caught.edits.length > 0 || caught.role !== first || owed(options, parsed))
-        return withScreenshots(options, parsed, caught)
+      if (caught.edits.length > 0 || caught.role !== first || owed(options, parsed, email))
+        return withScreenshots(options, parsed, email, caught)
       options.screenshots.watchTab(email, { deck: parsed.deck, selection: parsed.selection }, hold)
       const wanted = await Promise.race([woken, jobs])
       if (signal.aborted) return undefined
@@ -94,7 +111,7 @@ async function painting(options: DoomOptions, parsed: Parsed<typeof doomRoutes.s
 
 async function unheldSince(options: DoomOptions, parsed: Since, email: string) {
   const caught = await sinceDoom(options.deck, parsed, email)
-  return caught.ok ? withScreenshots(options, parsed, caught) : caught
+  return caught.ok ? withScreenshots(options, parsed, email, caught) : caught
 }
 
 async function keptScreenshots(
@@ -106,11 +123,19 @@ async function keptScreenshots(
   if (!known.ok) return known
   if (parsed.rev > known.rev) return { ok: false, refusal: "stale" }
   if (!(await canEditDeck(options.deck, email, parsed.deck))) return { ok: false, refusal: "owner" }
-  const missing = options.screenshots.keep(parsed.deck, parsed.rev, parsed.screenshots)
-  return { ok: true, deck: parsed.deck, missing: options.screenshots.wantedAmong(parsed.deck, missing) }
+  const shelf = shelfOf(parsed.deck, email)
+  const missing = options.screenshots.keep(shelf, parsed.rev, parsed.screenshots)
+  return { ok: true, deck: parsed.deck, missing: options.screenshots.wantedAmong(shelf, missing) }
 }
 
 export const viewHold = 25_000
+
+const personAuthored = (edit: Readonly<Record<string, unknown>>) => {
+  const author: unknown = edit.author
+  return typeof author === "object" && author !== null && (author as { readonly kind?: unknown }).kind === "person"
+}
+
+const notPerson = { ok: false, refusal: "edit", refused: "shape" } as const
 
 async function answerRead<R extends Read<{ readonly ok: boolean }>>(
   read: R,
@@ -174,7 +199,9 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
       ),
     ),
     deckRoute(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
-    deckRoute(doomRoutes.edit, (visit, parsed, email) => editDoom(visit.options.deck, parsed, email)),
+    deckRoute(doomRoutes.edit, async (visit, parsed, email) =>
+      personAuthored(parsed.edit) ? editDoom(visit.options.deck, parsed, email) : notPerson,
+    ),
     deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
     deckRoute(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.runs, (visit, parsed, email) => runTimesDoom(visit.options.deck, parsed, email)),

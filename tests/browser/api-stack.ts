@@ -23,6 +23,7 @@ export type Stack = {
   readonly hop: string
   readonly mcp: string
   readonly post: (path: string, body: unknown, cookie?: string) => Promise<Answer>
+  readonly agentEdit: (deck: string, edit: Record<string, unknown>, cookie: string) => Promise<Answer["json"]>
   readonly toolBlocks: (name: string, args: unknown, cookie: string) => Promise<readonly ToolBlock[]>
   readonly signIn: () => Promise<string>
   readonly emailOf: (cookie: string) => Promise<string>
@@ -115,6 +116,7 @@ async function deployedStack(production: Production): Promise<Stack> {
     hop: production.web,
     mcp: mcpRoutes.mcp.path,
     post: poster(production.web),
+    agentEdit: localOnly("agentEdit"),
     toolBlocks: toolBlocker(production.web, mcpRoutes.mcp.path),
     signIn: async () => cookie,
     emailOf: localOnly("emailOf"),
@@ -153,6 +155,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const { openPool } = await import("../../apps/api/src/platform/pool.js")
       const { DeckListen } = await import("../../apps/api/src/platform/listen.js")
       const { createApi } = await import("../../apps/api/src/server.js")
+      const { editDoom } = await import("../../apps/api/src/doom/doom-deck.js")
       const { Replay } = await import("../../apps/api/src/testing/aira-replay.js")
       const { readSignInMail } = await import("../../apps/api/src/account/testing/read-sign-in-mail.js")
       const { mcpRoutes, signInRoutes, accountRoutes } = await import("../../packages/catalog/src/index.ts")
@@ -216,6 +219,8 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         hop: hop.origin,
         mcp: mcpRoutes.mcp.path,
         post,
+        agentEdit: async (deckId, edit, cookie) =>
+          (await editDoom(deck, { deck: deckId as never, edit }, owners.get(cookie) ?? "")) as Answer["json"],
         toolBlocks: toolBlocker(origin, mcpRoutes.mcp.path),
         async signIn() {
           const email = `person${randomBytes(4).toString("hex")}@example.com`

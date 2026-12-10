@@ -9,7 +9,7 @@ const nodesHeld = 50_000
 const replayedEdits = 50
 
 const headSql = `
-select s.rev, s.removals, s.runs, s.trashed is not null as trashed, deck.deck_role(s.id, $2) as role,
+select s.rev, s.removals, (extract(epoch from s.created) * 1000000)::bigint::text as created, s.runs, s.trashed is not null as trashed, deck.deck_role(s.id, $2) as role,
   (select count(*) from deck.doom_node r where r.deck = s.id)::integer as nodes,
   case when $3::integer is not null and s.rev > $3 and s.rev - $3 <= ${String(replayedEdits)} then
     (select jsonb_agg(e.edit || jsonb_build_object('rev', e.rev) order by e.rev)
@@ -20,6 +20,7 @@ from deck.doom s where s.id = $1`
 type Head = {
   readonly rev: number
   readonly removals: number
+  readonly created: string
   readonly runs: unknown
   readonly trashed: boolean
   readonly role: DeckRole | null
@@ -27,7 +28,7 @@ type Head = {
   readonly edits: readonly unknown[] | null
 }
 
-type Held = { readonly fold: doom.Doom; readonly removals: number }
+type Held = { readonly fold: doom.Doom; readonly removals: number; readonly created: string }
 
 export type CachedOpen =
   | { readonly ok: true; readonly deck: DeckId; readonly rev: number; readonly fold: doom.Doom }
@@ -60,13 +61,14 @@ export class DeckCache {
     if (head === undefined) return { ok: false, refusal: "deck" }
     if (head.role === null) return { ok: false, refusal: "owner" }
     if (head.trashed) return { ok: false, refusal: "deck" }
-    const kept = was === undefined || was.removals !== head.removals ? undefined : this.current(was.fold, head)
-    if (kept !== undefined) return this.keep(deck, kept, head.removals)
+    const same = was !== undefined && was.removals === head.removals && was.created === head.created
+    const kept = same ? this.current(was.fold, head) : undefined
+    if (kept !== undefined) return this.keep(deck, kept, head)
     const answer = await openDoom(db, { deck, onces: [] }, email)
     if (!answer.ok) return { ok: false, refusal: answer.refusal === "owner" ? "owner" : "deck" }
     const fold = doom.readFold(answer.fold)
     if (fold === undefined) return { ok: false, refusal: "payload" }
-    return this.keep(deck, fold, head.removals)
+    return this.keep(deck, fold, head)
   }
 
   private current(fold: doom.Doom, head: Head): doom.Doom | undefined {
@@ -76,9 +78,9 @@ export class DeckCache {
     return runs === undefined ? undefined : { ...next, onces: new Map(), runs }
   }
 
-  private keep(deck: DeckId, fold: doom.Doom, removals: number): CachedOpen {
+  private keep(deck: DeckId, fold: doom.Doom, head: Head): CachedOpen {
     this.forget(deck)
-    this.held.set(deck, { fold, removals })
+    this.held.set(deck, { fold, removals: head.removals, created: head.created })
     this.nodes += fold.nodes.size
     for (const each of this.held.keys()) {
       if (this.nodes <= this.budget || each === deck) break

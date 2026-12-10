@@ -1,0 +1,59 @@
+import { doomRoutes, shareRoutes } from "@airdesign/catalog"
+import { afterAll, beforeAll, expect, it } from "vitest"
+
+import { editDoom } from "./doom/doom-deck.js"
+import { startIds } from "./doom/doom-start.js"
+import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+
+let stack: SharingStack
+let owner: Person
+let editor: Person
+let deck = ""
+
+const ownerAgent = { kind: "agent", id: "owner-agent", name: "Claude", run: "owner-run" } as const
+
+beforeAll(async () => {
+  stack = await sharingStack()
+  owner = await stack.person("owner")
+  editor = await stack.person("editor")
+  deck = await stack.deckOf(owner)
+  await stack.post(shareRoutes.share.path, { deck, email: editor.email, role: "can-edit" }, owner)
+  const started = await editDoom(
+    stack.deck,
+    { deck: deck as never, edit: { once: "owner-run-start", author: ownerAgent, phase: "start", writes: [] } },
+    owner.email,
+  )
+  expect(started.ok).toBe(true)
+})
+
+afterAll(async () => {
+  await stack.close()
+})
+
+const held = async () =>
+  (
+    await stack.admin.query<{ runs: unknown; rev: number; edits: number }>(
+      `select runs, rev, (select count(*) from deck.doom_edit where deck = $1)::integer as edits
+      from deck.doom where id = $1`,
+      [deck],
+    )
+  ).rows[0]
+
+const box = { x: 9, y: 9, w: 100, h: 50, rotation: 0, flipH: false, flipV: false }
+
+it("lands no edit authored as an agent from a signed-in tab, so a collaborator cannot stop, start or add to another account's agent run", async () => {
+  const before = await held()
+  const asAgent = (who: Person, once: string, edit: Record<string, unknown>) =>
+    stack.post(doomRoutes.edit.path, { deck, edit: { once, author: ownerAgent, writes: [], ...edit } }, who)
+  for (const [who, once, edit] of [
+    [editor, "stop", { phase: "stop" }],
+    [editor, "add", { writes: [{ node: startIds.title, prop: "box", value: box }] }],
+    [editor, "start", { phase: "start", author: { ...ownerAgent, run: "planted-run" } }],
+    [owner, "own-tab", { writes: [{ node: startIds.title, prop: "box", value: box }] }],
+  ] as const)
+    expect(await asAgent(who, once, edit)).toMatchObject({ ok: false, refusal: "edit", refused: "shape" })
+  expect(await held()).toEqual(before)
+  expect(await stack.edit(editor, deck, [{ node: startIds.title, prop: "box", value: box }])).toMatchObject({
+    ok: true,
+  })
+})
