@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { mkdtempSync, rmSync } from "node:fs"
 import { createServer, type Server } from "node:http"
 import { tmpdir } from "node:os"
@@ -9,8 +10,10 @@ import { FolderOriginalStore } from "./platform/folder-original-store.js"
 import { bodyOnce } from "./request-body.js"
 
 const origin = "http://localhost:3000"
-const key = "media/0f/deck-1/abc"
+const named = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex")
+const keyOf = (bytes: string | Buffer) => `media/0f/deck-1/${named(bytes)}`
 const picture = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
+const key = keyOf(picture)
 
 function pngHeader(width: number, height: number): Buffer {
   const header = Buffer.alloc(33)
@@ -69,7 +72,7 @@ describe("the /files route", () => {
     expect((await put(`${picture} `)).status).toBe(400)
     expect((await put(picture, {})).status).toBe(400)
     expect((await put(picture)).status).toBe(200)
-    expect((await put(picture.replace("1", "2"))).status).toBe(412)
+    expect((await put(picture)).status).toBe(412)
     const download = await fetch(moved((await store.download(key)).url, base))
     expect(download.status).toBe(200)
     expect(download.headers.get("content-disposition")).toBe("attachment")
@@ -82,15 +85,26 @@ describe("the /files route", () => {
     const store = new FolderOriginalStore(folder(), origin)
     const base = await served(store)
     const put = async (body: Buffer) =>
-      fetch(moved((await store.upload(key, body.length)).url, base), {
+      fetch(moved((await store.upload(keyOf(body), body.length)).url, base), {
         method: "PUT",
         headers: { "if-none-match": "*" },
         body: new Uint8Array(body),
       })
     expect((await put(Buffer.from("hello"))).status).toBe(415)
     expect((await put(pngHeader(30_000, 30_000))).status).toBe(415)
-    expect(await store.read(key)).toBeUndefined()
+    expect(await store.read(keyOf(pngHeader(30_000, 30_000)))).toBeUndefined()
     expect((await put(pngHeader(6_000, 4_000))).status).toBe(200)
+  })
+
+  it("refuses bytes that are not the picture its address names, so no one stores other bytes under its hash", async () => {
+    const store = new FolderOriginalStore(folder(), origin)
+    const base = await served(store)
+    const upload = await store.upload(key, picture.length)
+    const put = (body: string) =>
+      fetch(moved(upload.url, base), { method: "PUT", headers: { "if-none-match": "*" }, body })
+    expect((await put(picture.replace("1", "2"))).status).toBe(400)
+    expect(await store.read(key)).toBeUndefined()
+    expect((await put(picture)).status).toBe(200)
   })
 
   it("refuses an address it did not sign, and a missing file", async () => {
@@ -98,7 +112,7 @@ describe("the /files route", () => {
     const base = await served(store)
     const download = new URL((await store.download(key)).url)
     expect((await fetch(moved(download.href, base))).status).toBe(404)
-    download.searchParams.set("key", "media/0f/deck-2/abc")
+    download.searchParams.set("key", `media/0f/deck-2/${named("hello")}`)
     expect((await fetch(moved(download.href, base))).status).toBe(403)
     expect((await fetch(`${base}/files`)).status).toBe(403)
   })

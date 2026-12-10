@@ -100,6 +100,23 @@ type Stored = {
 }
 const refusal = (kind: Exclude<DoomRefusal, { refusal: "edit" }>["refusal"]) => ({ ok: false, refusal: kind }) as const
 
+const storedAsset = /^[0-9a-f]{64}$/
+
+const picturesOf = (paints: unknown): readonly string[] =>
+  Array.isArray(paints)
+    ? (paints as readonly doom.Paint[]).flatMap((paint) => (paint.kind === "image" ? [paint.asset] : []))
+    : []
+
+function unstoredPicture(part: doom.Doom, writes: readonly doom.Write[]): doom.Refusal | undefined {
+  for (const { node, prop, value } of writes) {
+    if (prop !== "fills" && prop !== "strokes") continue
+    const held = new Set(picturesOf(doom.propOf(part.nodes.get(node), prop)))
+    if (picturesOf(value).some((asset) => !storedAsset.test(asset) && !held.has(asset)))
+      return { refused: "shape", node, prop, field: "asset" }
+  }
+  return undefined
+}
+
 function editRefusal(refused: doom.Refusal) {
   return { ok: false, refusal: "edit", ...refused } as const
 }
@@ -212,6 +229,8 @@ export async function editDoom(
     const unsafe = definitionRefused(part, asked.writes)
     if (unsafe !== undefined)
       return editRefusal({ refused: "shape", prop: unsafe.field as doom.WriteKey, field: unsafe.note })
+    const unstored = unstoredPicture(part, asked.writes)
+    if (unstored !== undefined) return editRefusal(unstored)
     const read = doom.completedEdit(part, asked)
     const landed = { ...read, rev: doom.rev(part.rev + 1) }
     const landing = doom.landEdit(part, landed, {

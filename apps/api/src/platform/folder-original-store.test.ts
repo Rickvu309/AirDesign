@@ -51,6 +51,19 @@ describe("FolderOriginalStore", () => {
     expect(text(await store.read("fonts/abc/ofl/inter/Inter[opsz,wght].ttf"))).toBe("font")
   })
 
+  it("keeps keys that differ only in case apart, on a disk that folds case too", async () => {
+    const root = folder()
+    const store = new FolderOriginalStore(root, origin)
+    await store.write("media/0f/abc/s", bytes("kept"))
+    await store.write("media/0f/ABC/s", bytes("other"))
+    await store.delete("media/0f/ABC/s")
+    expect(text(await store.read("media/0f/abc/s"))).toBe("kept")
+    await store.write("fonts/abc/ofl/inter/Inter[opsz,wght].ttf", bytes("font"))
+    const names = readdirSync(root, { recursive: true, encoding: "utf8" })
+    expect(names.filter((name) => name !== name.toLowerCase())).toEqual([])
+    expect(new Set(names.map((name) => name.toLowerCase())).size).toBe(names.length)
+  })
+
   it("refuses a key that could leave its folder", async () => {
     const root = folder()
     const store = new FolderOriginalStore(path.join(root, "files"), origin)

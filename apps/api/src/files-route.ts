@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import type { IncomingMessage, ServerResponse } from "node:http"
 import { cleanedMedia, limits } from "@airdesign/doom"
 
@@ -46,7 +47,8 @@ async function serveFiles({ options, req, res, query, body }: FilesVisit): Promi
     answer(res, 413, "This file is larger than its upload address allows.")
     return
   }
-  if (req.headers["if-none-match"] !== "*" || sent.byteLength !== permit.bytes) {
+  const named = createHash("sha256").update(sent).digest("hex") === permit.key.split("/").at(-1)
+  if (req.headers["if-none-match"] !== "*" || sent.byteLength !== permit.bytes || !named) {
     answer(res, 400, "This upload does not match its upload address.")
     return
   }

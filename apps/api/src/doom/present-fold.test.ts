@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { sketchAt } from "@airdesign/taste"
 import { expect, it, vi } from "vitest"
 
 import { startEdit, startIds } from "./doom-start.js"
@@ -105,6 +106,55 @@ it("keeps a figure's scene, which its drawing already shows, so a viewer can tur
   const scene = { block: "figure", props: { camera: { azimuth: 30, elevation: 30 }, parts: [] } }
   const source = landed(deck(), [{ node: doom.nodeId("b:1"), prop: "origin", value: scene }])
   expect(doom.propOf(presentFold(source)!.nodes.get(doom.nodeId("b:1")), "origin")).toEqual(scene)
+})
+
+it("keeps no words a figure was made with, so an overtyped title or a hidden pin label stays with the owner", () => {
+  const replaced = ["Old title the owner overtyped", "Subtitle the owner cleared", "Pin label the owner hid"]
+  const figure = {
+    block: "figure",
+    props: {
+      title: replaced[0],
+      subtitle: replaced[1],
+      camera: { azimuth: 30, elevation: 30 },
+      highlight: "Bench plate",
+      pins: [
+        { on: "Bench plate", label: replaced[2] },
+        { on: "Swivel base", label: "Swivel" },
+      ],
+    },
+  }
+  const source = landed(deck(), [{ node: doom.nodeId("b:1"), prop: "origin", value: figure }])
+  const shown = presentFold(source)!
+  const sent = JSON.stringify(doom.foldToJson(shown))
+  for (const words of [...replaced, 'Swivel"']) expect(sent).not.toContain(words)
+  const origin = doom.propOf(shown.nodes.get(doom.nodeId("b:1")), "origin")!
+  const room = { w: 640, h: 400 }
+  expect(sketchAt(origin, doom.deckOf(shown), room)).toEqual(
+    sketchAt(doom.propOf(source.nodes.get(doom.nodeId("b:1")), "origin")!, doom.deckOf(source), room),
+  )
+})
+
+it("keeps no marks of editing, and no paint that is switched off", () => {
+  const hidden = "a".repeat(64)
+  const shownAsset = "b".repeat(64)
+  const source = landed(deck(), [
+    { node: startIds.title, prop: "locked", value: true },
+    { node: doom.nodeId("b:1"), prop: "hand.block" as never, value: true },
+    {
+      node: doom.nodeId("b:1"),
+      prop: "fills",
+      value: [
+        { kind: "image", asset: hidden, fit: "fill", visible: false },
+        { kind: "image", asset: shownAsset, fit: "fill" },
+      ],
+    },
+  ])
+  const shown = presentFold(source)!
+  expect(doom.propOf(source.nodes.get(startIds.deck), "nameFollows")).toBe(true)
+  expect(doom.propOf(shown.nodes.get(startIds.title), "locked")).toBeUndefined()
+  expect(doom.propOf(shown.nodes.get(doom.nodeId("b:1")), "hand")).toBeUndefined()
+  expect(doom.propOf(shown.nodes.get(startIds.deck), "nameFollows")).toBeUndefined()
+  expect([...doom.imageAssets(shown)]).toEqual([shownAsset])
 })
 
 it("builds the shown deck a reader would read from its JSON, without reading it again", () => {
