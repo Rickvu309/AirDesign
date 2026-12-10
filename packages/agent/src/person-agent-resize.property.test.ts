@@ -59,10 +59,9 @@ const sameVerdict = (one: Verdict, two: Verdict) =>
     ? one.lands.w === two.lands.w && one.lands.h === two.lands.h
     : "refused" in one && "refused" in two
 
-const tallerThanBody =
-  "a block resized taller than the slide's body lands, then every data change on it is refused as taller than the body"
-
-const bodyHeight = Number(variablesOf(style("house")!.theme, formats[0]!.size)["layout.region.body.h"])
+const bodyRegion = variablesOf(style("house")!.theme, formats[0]!.size)
+const bodyHeight = Number(bodyRegion["layout.region.body.h"])
+const bodyWidth = Number(bodyRegion["layout.region.body.w"])
 
 const listed = blocks()
 const names = listed.map(({ name }) => name)
@@ -104,7 +103,6 @@ it("gives a person's drag and an agent's update the same verdict for one block, 
           `${block} at ${String(was.w)} x ${String(was.h)} asked ${String(asked.w)} x ${String(asked.h)}: person ${JSON.stringify(mine)}, agent ${JSON.stringify(theirs)}`,
         ).toBe(true)
         const ended = sizeOf(by.saved(), id)
-        if (ended.h > bodyHeight) return
         const again = await by.execute(`update({ target: "${id}", props: ${ownData(block)} })`, deck)
         expect(
           again.fields.ok === true ? undefined : String(again.fields.note).slice(0, 400),
@@ -116,13 +114,26 @@ it("gives a person's drag and an agent's update the same verdict for one block, 
   )
 }, 60_000)
 
-it("still refuses data changes on a block resized taller than the body, a known failure: fix it, then remove this test and the skip", async () => {
-  const by = agent()
-  const { deck } = (await by.execute('createDeck({ style: "house" })')).fields
-  const id = (await by.execute('insert({ kind: "block", block: "area", parent: get().slides[0] })', deck)).fields
-    .result as doom.NodeId
-  const taller = { ...sizeOf(by.saved(), id), h: bodyHeight + 1 }
-  expect((await by.execute(`update({ target: "${id}", box: ${JSON.stringify(taller)} })`, deck)).fields.ok).toBe(true)
-  const again = await by.execute(`update({ target: "${id}", props: ${ownData("area")} })`, deck)
-  expect(again.fields.ok, tallerThanBody).toBe(false)
-})
+it.each([
+  ["h", 1, { h: 1 }],
+  ["w", 1, { w: 1 }],
+  ["h", 400, { h: 400 }],
+] as const)(
+  "lets a person and an agent grow a block past the body's %s by %i px alike, and change its data at that size",
+  async (_, __, past) => {
+    const by = agent()
+    const { deck } = (await by.execute('createDeck({ style: "house" })')).fields
+    const id = (await by.execute('insert({ kind: "block", block: "area", parent: get().slides[0] })', deck)).fields
+      .result as doom.NodeId
+    const before = by.saved()
+    const was = sizeOf(before, id)
+    const asked = { w: "w" in past ? bodyWidth + past.w : was.w, h: "h" in past ? bodyHeight + past.h : was.h }
+    const told = await by.execute(`update({ target: "${id}", box: ${JSON.stringify(asked)} })`, deck)
+    const theirs = agentVerdict(told.fields, sizeOf(by.saved(), id), asked)
+    expect(theirs).toEqual({ lands: asked })
+    expect(personVerdict(before, id, asked)).toEqual(theirs)
+    const again = await by.execute(`update({ target: "${id}", props: ${ownData("area")} })`, deck)
+    expect(again.fields.ok, String(again.fields.note)).toBe(true)
+    expect(sizeOf(by.saved(), id)).toEqual(asked)
+  },
+)

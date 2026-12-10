@@ -105,6 +105,13 @@ const person = {
     if (box === undefined) return { ok: false, why: "no block" }
     return pushed(tab.deck.push([{ node: root, prop: "box", value: { ...box, w: box.w + 160, h: box.h + 90 } }]))
   },
+  growPastBody: (tab) => {
+    const view = tab.deck.view()
+    const root = blockRoot(tab.code, view)
+    const box = root === undefined ? undefined : boxOf(tab, root)
+    if (box === undefined) return { ok: false, why: "no block" }
+    return pushed(tab.deck.push([{ node: root, prop: "box", value: { ...box, h: 760 } }]))
+  },
   recolour: (tab, world) => {
     const view = tab.deck.view()
     const root = blockRoot(tab.code, view)

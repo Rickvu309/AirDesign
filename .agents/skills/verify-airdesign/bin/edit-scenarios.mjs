@@ -344,4 +344,19 @@ export const scenarios = [
     ],
     expect: [{ released: "fills" }, { linked: true }],
   },
+  {
+    name: "a block grown past the slide's body by hand, then redrawn from another tab with new data",
+    steps: [
+      ["a", "paste"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["a", "growPastBody"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["b", "redraw"],
+      ["b", "sync"],
+      ["a", "catchUp"],
+    ],
+    expect: [{ linked: true, landed: true }],
+  },
 ]
