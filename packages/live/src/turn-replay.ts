@@ -187,7 +187,7 @@ export async function onStanding(
   })
   if (
     !doom.isRefusal(rebuilt) &&
-    JSON.stringify(rebuilt.edit.writes) === JSON.stringify(head.edit.writes) &&
+    doom.sameValue(rebuilt.edit.writes, head.edit.writes) &&
     head.edit.readBase === rebuilt.edit.readBase
   )
     return undefined

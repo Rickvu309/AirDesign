@@ -18,7 +18,7 @@ export function runsDiff(server: doom.Doom, page: doom.Doom): string | undefined
     const left = fieldsOf(was)
     const right = fieldsOf(now)
     for (const field of new Set([...Object.keys(left), ...Object.keys(right)]))
-      if (JSON.stringify(left[field]) !== JSON.stringify(right[field]))
+      if (!doom.sameValue(left[field], right[field]))
         return `runs.${name}.${field}: server ${JSON.stringify(left[field])}, page ${JSON.stringify(right[field])}`
   }
   return undefined

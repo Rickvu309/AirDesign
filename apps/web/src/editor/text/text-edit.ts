@@ -21,9 +21,8 @@ export function withMark(look: Look, mark: Mark, on: boolean, base: Base): Look 
 
 const sameLook = (one: Look, two: Look): boolean => {
   const keys = new Set([...Object.keys(one), ...Object.keys(two)])
-  return [...keys].every(
-    (key) =>
-      JSON.stringify((one as Record<string, unknown>)[key]) === JSON.stringify((two as Record<string, unknown>)[key]),
+  return [...keys].every((key) =>
+    doom.sameValue((one as Record<string, unknown>)[key], (two as Record<string, unknown>)[key]),
   )
 }
 

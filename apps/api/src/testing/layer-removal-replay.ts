@@ -5,7 +5,7 @@ import type { Pool, PoolClient } from "pg"
 import { createDoom, editDoom, removeDeletedLayers } from "../doom/doom-deck.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Sql } from "../platform/pool.js"
-import { pathsFrom, same, walks, type Graph, type SpecState } from "./spec-graph.js"
+import { pathsFrom, walks, type Graph, type SpecState } from "./spec-graph.js"
 
 const frame = doom.nodeId("r:1")
 const card = doom.nodeId("r:2")
@@ -220,7 +220,7 @@ export async function replayLayerRemoval(graph: Graph, pool: Pool, email: string
             edges += 1
             actions.add(action)
             const found = await picture(run)
-            if (!same(found, expected(target))) {
+            if (!doom.sameValue(found, expected(target))) {
               failures.push(
                 `${JSON.stringify(from)} -${action}-> ${JSON.stringify(expected(target))}; the code: ${JSON.stringify(found)}`,
               )

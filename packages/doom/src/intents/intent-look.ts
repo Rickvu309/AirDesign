@@ -2,7 +2,7 @@ import type { IntentColor, IntentFill, IntentLook } from "./intent-read.js"
 import { labelStyle } from "../layout/index.js"
 import type { Arrow } from "../model/index.js"
 import { shapeGeometry } from "../layout/index.js"
-import { namedColor, sameColor as samePaint } from "../model/index.js"
+import { namedColor, sameColor as samePaint, sameValue } from "../model/index.js"
 import type { Values } from "./intent-draft.js"
 import type { Align9, Layout } from "../model/index.js"
 import { withScheme } from "../model/index.js"
@@ -242,11 +242,9 @@ export function layoutOf(look: IntentLook, now: Layout | undefined, fallbackGap:
   }
 }
 
-const sameColor = (a: Color | undefined, b: Color | undefined) => JSON.stringify(a) === JSON.stringify(b)
-
 export function uniformColor(text: Text): Color | undefined {
   const first = text.spans[0]?.color
-  return first !== undefined && text.spans.every((span) => sameColor(span.color, first)) ? first : undefined
+  return first !== undefined && text.spans.every((span) => sameValue(span.color, first)) ? first : undefined
 }
 
 export function uniformAlign(text: Text): Text["paras"][number]["align"] {

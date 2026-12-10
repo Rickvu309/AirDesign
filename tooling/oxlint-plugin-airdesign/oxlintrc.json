@@ -116,6 +116,7 @@
     "airdesign/no-raw": "error",
     "airdesign/no-route-literal": "error",
     "airdesign/no-stamp-literal": "error",
+    "airdesign/no-json-text-compare": "error",
     "airdesign/no-testing-import": "error",
     "airdesign/no-wall-time-metrics": "error"
   },

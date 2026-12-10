@@ -16,6 +16,7 @@ import noTestingImport from "./rules/no-testing-import.js"
 import noRouteLiteral from "./rules/no-route-literal.js"
 import noStampLiteral from "./rules/no-stamp-literal.js"
 import noWallTimeMetrics from "./rules/no-wall-time-metrics.js"
+import noJsonTextCompare from "./rules/codemods/no-json-text-compare.js"
 
 const plugin = {
   meta: { name: "airdesign" },
@@ -38,6 +39,7 @@ const plugin = {
     "no-route-literal": noRouteLiteral,
     "no-stamp-literal": noStampLiteral,
     "no-wall-time-metrics": noWallTimeMetrics,
+    "no-json-text-compare": noJsonTextCompare,
   },
 }
 

@@ -54,7 +54,7 @@ it("keeps a block's definition through layer renames, and changes it exactly whe
         }
         const relaid = attempt(() => drawingsOf(name, { ...ownCode, doom: { ...doom, measureWith: narrowed(share) } }))
         if (relaid === undefined) return
-        const moved = JSON.stringify(boxesOf(relaid)) !== JSON.stringify(boxesOf(own))
+        const moved = !doom.sameValue(boxesOf(relaid), boxesOf(own))
         if (moved) expect(digest(relaid)).not.toBe(definition)
         seen[moved ? "moved" : "still"] += 1
       },

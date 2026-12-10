@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises"
 import { gunzipSync } from "node:zlib"
 import bidiFactory from "bidi-js"
+import { packageBuild } from "../../../tooling/shared/package-build.mjs"
 
 const bidi = bidiFactory()
 const hex = (value) => Number.parseInt(value, 16)
 const numbers = (field) => field.trim().split(/\s+/).map(Number)
-const same = (left, right) => JSON.stringify(left) === JSON.stringify(right)
+const { sameValue } = await packageBuild(process.cwd(), "@airdesign/doom")
 
 async function readSuite(name, version, visit) {
   const file = new URL(`./unicode/${name}.txt.gz`, import.meta.url)
@@ -34,7 +35,7 @@ function checkBreaks(boundaries, allowFirst) {
     }
     const offsets = boundaries(text)
     const actual = allowFirst ? offsets : offsets.slice(1)
-    if (!same(actual, expected)) return { expected, actual }
+    if (!sameValue(actual, expected)) return { expected, actual }
   }
 }
 
@@ -64,7 +65,7 @@ function checkBidi(data) {
       .filter(retained),
   }
   const expected = { level: Number(level), levels: officialLevels, order: numbers(order) }
-  if (!same(actual, expected)) return { expected, actual }
+  if (!sameValue(actual, expected)) return { expected, actual }
 }
 
 export function breakResults(icu, version) {

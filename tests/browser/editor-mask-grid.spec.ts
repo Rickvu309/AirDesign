@@ -194,7 +194,7 @@ for (const [name, runs] of Object.entries(scenes))
       }
       await page.mouse.click(spot.x + 0.5, spot.y + 0.5)
       got = await selectedIds(page)
-      if (JSON.stringify(got) !== JSON.stringify(expected))
+      if (!doom.sameValue(got, expected))
         wrong.push(
           `(${grid[index]!.x.toFixed(0)}, ${grid[index]!.y.toFixed(0)}) painted ${JSON.stringify(expected)}, selected ${JSON.stringify(got)}`,
         )

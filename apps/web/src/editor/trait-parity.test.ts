@@ -131,7 +131,7 @@ function optionWords(desc: Desc): readonly string[] {
   }
 }
 
-const painted = (from: doom.Doom) => JSON.stringify(doom.resolveSlide(from, slide, doom.measureWith({})))
+const painted = (from: doom.Doom) => doom.resolveSlide(from, slide, doom.measureWith({}))
 
 function landedBy(writes: readonly doom.Write[], author: doom.Author = { kind: "person", id: "quan" }) {
   const landed: doom.Landed = {
@@ -180,19 +180,10 @@ function agentProps(name: string): ReadonlySet<string> {
   return found
 }
 
-function sorted(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(sorted)
-  if (typeof value !== "object" || value === null) return value
-  return Object.fromEntries(
-    Object.entries(value)
-      .filter(([key]) => key !== "rev")
-      .sort(([left], [right]) => left.localeCompare(right))
-      .map(([key, each]) => [key, sorted(each)]),
-  )
-}
-
 const sameNodes = (left: doom.Doom, right: doom.Doom) =>
-  [...left.nodes].every(([key, node]) => JSON.stringify(sorted(node)) === JSON.stringify(sorted(right.nodes.get(key))))
+  [...left.nodes].every(([key, node]) =>
+    doom.sameValue({ ...node, rev: undefined }, { ...right.nodes.get(key), rev: undefined }),
+  )
 
 function controlProblems(name: string, control: PanelControl, agent: ReadonlySet<string>): Problem[] {
   const key = `${control.trait}.${control.field}`
@@ -211,13 +202,13 @@ function controlProblems(name: string, control: PanelControl, agent: ReadonlySet
     const landing = writes.length === 0 ? null : landedBy(writes)
     return landing === null ? [] : [{ writes, ...landing }]
   })
-  const landing = landings.find((each) => painted(each.after) !== painted(view)) ?? landings[0]
+  const landing = landings.find((each) => !doom.sameValue(painted(each.after), painted(view))) ?? landings[0]
   if (landing === undefined) {
     if (!writesNothingOnDoom.includes(key)) problems.push({ control: named, missing: "write" })
     return problems
   }
   const { writes } = landing
-  if (!paintsNothing.includes(key) && painted(landing.after) === painted(view))
+  if (!paintsNothing.includes(key) && doom.sameValue(painted(landing.after), painted(view)))
     problems.push({ control: named, missing: "paint" })
   const back = invert(view, landing.after, landing.landed)
   const undone = doom.applyEdit(landing.after, {
@@ -285,7 +276,7 @@ describe("every control of Doom's design panel reaches every layer", () => {
           paintsNothing.includes(key) &&
           candidates(control).some((value) => {
             const landing = landedBy(changeWrites(context, control, value))
-            return landing !== null && painted(landing.after) !== painted(view)
+            return landing !== null && !doom.sameValue(painted(landing.after), painted(view))
           })
         )
       }),

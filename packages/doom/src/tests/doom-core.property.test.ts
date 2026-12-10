@@ -107,8 +107,7 @@ describe("a map derived from another", () => {
     expect([...derived.keys()]).toEqual([...model.keys()])
     expect([...derived.values()]).toEqual([...model.values()])
     for (const [map, was] of other === undefined ? older : [...older, other])
-      if (map.size !== was.size || JSON.stringify([...map]) !== JSON.stringify([...was]))
-        expect([...map]).toEqual([...was])
+      if (map.size !== was.size || !sameValue([...map], [...was])) expect([...map]).toEqual([...was])
   }
 
   it("answers get, has, size and its entries in order like a plain map with the same history, and leaves older versions alone", () => {

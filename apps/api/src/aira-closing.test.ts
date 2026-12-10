@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import { randomBytes } from "node:crypto"
 
 import { Client } from "pg"
@@ -7,7 +8,7 @@ import { Closing, type Followed } from "./aira/aira-closing.js"
 import { postgresInfo } from "./testing/harness.js"
 import { heldQueries, type HeldQueries } from "./testing/held-queries.js"
 import { DeckListen, openPool, type Sql } from "./index.js"
-import { same, specGraph, type Graph, type SpecState } from "./testing/spec-graph.js"
+import { specGraph, type Graph, type SpecState } from "./testing/spec-graph.js"
 
 type Seen = {
   readonly call: string
@@ -106,7 +107,7 @@ function quiet(ids: ReadonlySet<string>): Set<string> {
     grew = false
     for (const edge of graph.edges) {
       if (!found.has(edge.from) || found.has(edge.to)) continue
-      if (!same(shown(graph.states.get(edge.from)), shown(graph.states.get(edge.to)))) continue
+      if (!sameValue(shown(graph.states.get(edge.from)), shown(graph.states.get(edge.to)))) continue
       found.add(edge.to)
       grew = true
     }
@@ -127,7 +128,7 @@ function after(ids: ReadonlySet<string>, actions: readonly string[]): Set<string
 function initial(): Set<string> {
   const start: SpecState = { call: "none", model: "unsent", row: "none", charges: 0, stop: "idle", next: "idle" }
   const unset: SpecState = { reached: false, late: false, wake: false }
-  const ids = [...graph.states].filter(([, state]) => same(state, { ...start, ...unset }))
+  const ids = [...graph.states].filter(([, state]) => sameValue(state, { ...start, ...unset }))
   return new Set(ids.map(([id]) => id))
 }
 
@@ -141,7 +142,7 @@ async function replay(steps: readonly Step[]): Promise<void> {
     await step.act(run)
     const now = await seen(run)
     const reached = [...after(ids, step.actions)]
-    const matched = reached.filter((id) => same(shown(graph.states.get(id)), now))
+    const matched = reached.filter((id) => sameValue(shown(graph.states.get(id)), now))
     if (matched.length === 0) {
       const sample = reached.slice(0, 6).map((id) => shown(graph.states.get(id)))
       expect({ step: step.actions.join(" "), matched: false, now, reached: reached.length, sample }).toEqual({

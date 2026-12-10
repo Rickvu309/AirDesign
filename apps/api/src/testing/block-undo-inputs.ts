@@ -1,4 +1,4 @@
-import { bytesOf, limits, TreeRefused } from "@airdesign/doom"
+import { bytesOf, limits, TreeRefused, sameValue } from "@airdesign/doom"
 import { block, BlockPropertyError, blocks, formats, newDeckTheme, variablesOf } from "@airdesign/taste"
 
 type Props = Readonly<Record<string, unknown>>
@@ -160,7 +160,7 @@ function expandedText(props: Props, admit: (props: Props) => Props | undefined) 
   let next = props
   for (const [field, value] of Object.entries(props)) {
     const text = textFields.test(field)
-    if (JSON.stringify(padded(value, 2, text)) === JSON.stringify(value)) continue
+    if (sameValue(padded(value, 2, text), value)) continue
     const admitted = most(2, limits.valueBytes, (added) => {
       const longer = padded(value, added, text)
       const candidate = { ...next, [field]: longer }

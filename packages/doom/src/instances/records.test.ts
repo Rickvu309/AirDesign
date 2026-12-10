@@ -1,5 +1,5 @@
 import fc from "fast-check"
-import { definitionLimits, limits } from "../model/index.js"
+import { definitionLimits, limits, sameValue } from "../model/index.js"
 import { describe, expect, it } from "vitest"
 
 import { type Definition, instanceLimits, type Layer, type Parts } from "./definition.js"
@@ -94,9 +94,7 @@ describe("a list whose items are records", () => {
         const changed = given.map((card, index) => (index === at ? { ...card, [field]: value } : card))
         const before = cardsOf({ cards: given })
         const after = cardsOf({ cards: changed })
-        const moved = before.flatMap((card, index) =>
-          JSON.stringify(card) === JSON.stringify(after[index]) ? [] : [index],
-        )
+        const moved = before.flatMap((card, index) => (sameValue(card, after[index]) ? [] : [index]))
         expect(moved).toEqual([at])
       }),
     )

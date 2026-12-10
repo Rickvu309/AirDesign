@@ -3,6 +3,9 @@ import { createRequire } from "node:module"
 import { fixtureBytes, manifest } from "./fixture-faces.mjs"
 import { corpus, historical, systemFaceReasons } from "./cases.mjs"
 import { Faces, hbVersion, historicalWidth, lineWidth, plan, wrap } from "./reference-shape.mjs"
+import { packageBuild } from "../../../tooling/shared/package-build.mjs"
+
+const { sameValue } = await packageBuild(process.cwd(), "@airdesign/doom")
 
 const readFixture = (name) => readFile(new URL(name, import.meta.url))
 const readJson = async (name) => JSON.parse(await readFixture(name))
@@ -262,7 +265,7 @@ export async function compareLayout(page, icu, revision, engine) {
     if (pinnedProbes?.length !== snapshots.length) {
       failures.push(`${item.id}: expected ${pinnedProbes?.length ?? 0} probes, got ${snapshots.length}`)
     } else {
-      const changed = snapshots.findIndex((probe, at) => JSON.stringify(probe) !== JSON.stringify(pinnedProbes[at]))
+      const changed = snapshots.findIndex((probe, at) => !sameValue(probe, pinnedProbes[at]))
       if (changed !== -1)
         failures.push(
           `${item.id}: probe ${changed + 1} changed from ${JSON.stringify(pinnedProbes[changed])} to ${JSON.stringify(snapshots[changed])}`,

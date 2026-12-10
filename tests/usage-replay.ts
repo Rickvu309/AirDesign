@@ -1,3 +1,4 @@
+import { sameValue } from "@airdesign/doom"
 import { usage, type Command, type Ledger } from "@airdesign/usage"
 
 type Spec = Record<string, boolean | number | string>
@@ -13,10 +14,6 @@ function text(spec: Spec, key: string): string {
   const value = spec[key]
   if (typeof value !== "string") throw new Error(`${key} is not text`)
   return value
-}
-
-function same(left: unknown, right: unknown): boolean {
-  return JSON.stringify(left) === JSON.stringify(right)
 }
 
 const nanodollarsPerMicrodollar = 1_000
@@ -113,11 +110,11 @@ export function replayUsage(
     const result = usage(usageLedger(source), command)
     const actual = usagePicture(result.ledger)
     const expected = usagePicture(usageLedger(target))
-    if (!same(actual, expected)) {
+    if (!sameValue(actual, expected)) {
       failures.push(`usage ${shown}\n  actual ${JSON.stringify(actual)}\n  expected ${JSON.stringify(expected)}`)
       continue
     }
-    const changed = !same(usagePicture(usageLedger(source)), expected)
+    const changed = !sameValue(usagePicture(usageLedger(source)), expected)
     if (changed !== result.accepted) {
       failures.push(`usage ${shown} accepted ${String(result.accepted)}`)
       continue

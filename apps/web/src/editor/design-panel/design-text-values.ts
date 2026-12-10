@@ -1,6 +1,7 @@
 import {
   familyOf,
   paintedFace,
+  sameValue,
   storedFace,
   textFont,
   type Color,
@@ -78,8 +79,7 @@ export type TextShown = {
 function agreed<T>(values: readonly T[]): { readonly value: T; readonly mixed: boolean } {
   const [first] = values
   if (first === undefined) throw new Error("No values")
-  const key = JSON.stringify(first)
-  return { value: first, mixed: values.some((value) => JSON.stringify(value) !== key) }
+  return { value: first, mixed: values.some((value) => !sameValue(value, first)) }
 }
 
 export function shownText(text: Text, theme: Theme): TextShown {
