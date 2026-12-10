@@ -9,7 +9,7 @@ It is for people who make slides with an AI agent, such as Claude Code or Codex,
 - **Try it:** [studio.airdesign.app](https://studio.airdesign.app), sign in with your email.
 - **Connect your agent:** [airdesign.app/mcp](https://airdesign.app/mcp) has the one or two lines for Claude Code, Codex and Antigravity. Any other agent adds `https://studio.airdesign.app/mcp` as a remote MCP server and signs in with your browser. There is no API key.
 - **Run it yourself:** [one command](#run-it-yourself), with no account anywhere.
-- **Docs:** [airdesign.app/llms.txt](https://airdesign.app/llms.txt). Once connected, your agent reads the rest from the server's own guides.
+- **Docs:** [airdesign.app/docs](https://airdesign.app/docs/), with a door for people, agents and developers. Agents can start at [llms.txt](https://airdesign.app/llms.txt).
 
 ## Run it yourself
 

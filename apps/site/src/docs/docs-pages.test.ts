@@ -1,0 +1,39 @@
+import { readFileSync } from "node:fs"
+import { expect, it } from "vitest"
+import { renderLlmsTxt } from "../install/install-guide"
+import { docsPageOf, docsPages, readableMarkdown } from "./docs-pages"
+
+const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "utf8")
+const shellBlock = (markdown: string) => /```sh\n([\s\S]*?)```/.exec(markdown)?.[1]
+
+it("opens with three doors, for a person, an agent and a developer, and links every other docs page", () => {
+  const entry = docsPageOf("/docs")?.markdown ?? ""
+  const doors = [...entry.matchAll(/^## \[.+\]\((\/docs\/[a-z]+\/)\)$/gm)].map((match) => match[1])
+  expect(doors).toEqual(["/docs/person/", "/docs/agent/", "/docs/developer/"])
+  for (const page of docsPages.filter((each) => each.route !== "/docs"))
+    expect(entry, `${page.route} is not linked from the docs entry page`).toContain(`](${page.route}/)`)
+})
+
+it("runs it yourself with the README's own command", () => {
+  const command = shellBlock(readme.slice(readme.indexOf("## Run it yourself")))
+  expect(command).toContain("docker compose up")
+  expect(shellBlock(docsPageOf("/docs/developer")?.markdown ?? "")).toBe(command)
+})
+
+it("lists every docs page in llms.txt, linked to its markdown", () => {
+  const text = renderLlmsTxt("https://studio.airdesign.app")
+  for (const page of docsPages)
+    expect(text).toContain(`- [${page.title}](https://airdesign.app/docs/${page.slug}.md): ${page.description}`)
+})
+
+it("serves markdown whose links leave the page whole for a reader with no site around it", () => {
+  for (const page of docsPages) {
+    const markdown = readableMarkdown(page, "https://airdesign.app")
+    expect(markdown, page.slug).not.toMatch(/\]\(\//)
+    for (const [, target] of markdown.matchAll(/\]\(https:\/\/airdesign\.app\/docs\/([a-z-]+)\.md/g))
+      expect(
+        docsPages.map((each) => each.slug),
+        `${page.slug} links ${String(target)}`,
+      ).toContain(target)
+  }
+})

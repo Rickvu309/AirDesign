@@ -1,4 +1,5 @@
 import { signInPaths, signOutPaths } from "@airdesign/catalog"
+import { docsPageOf, docsPages, type DocsRoute } from "../docs/docs-pages"
 
 export const siteOrigin = "https://airdesign.app"
 export const siteName = "AirDesign"
@@ -24,8 +25,10 @@ export type SiteRoute =
   | "/terms"
   | "/mcp"
 
+export type PageRoute = SiteRoute | DocsRoute
+
 export type PageMetadata = {
-  readonly route: SiteRoute
+  readonly route: PageRoute
   readonly indexable: boolean
   readonly title: string
   readonly description: string
@@ -94,12 +97,18 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
 
 const allRoutes = Object.keys(pageMetadata) as SiteRoute[]
 
-export function canonicalUrlFor(route: SiteRoute): string {
+export function metadataOf(route: PageRoute): PageMetadata {
+  const page = docsPageOf(route)
+  if (page !== undefined) return { route, indexable: true, title: page.title, description: page.description }
+  return pageMetadata[route as SiteRoute]
+}
+
+export function canonicalUrlFor(route: PageRoute): string {
   return route === "/" ? `${siteOrigin}/` : `${siteOrigin}${route}/`
 }
 
-export function indexableRoutes(): SiteRoute[] {
-  return allRoutes.filter((route) => pageMetadata[route].indexable)
+export function indexableRoutes(): PageRoute[] {
+  return [...allRoutes.filter((route) => pageMetadata[route].indexable), ...docsPages.map((page) => page.route)]
 }
 
 export function renderRobotsTxt(): string {
@@ -127,7 +136,7 @@ export function renderSitemapXml(): string {
   ].join("\n")
 }
 
-export function structuredDataFor(route: SiteRoute): Record<string, unknown> | null {
+export function structuredDataFor(route: PageRoute): Record<string, unknown> | null {
   if (route !== "/") return null
   const home = pageMetadata["/"]
   return {
