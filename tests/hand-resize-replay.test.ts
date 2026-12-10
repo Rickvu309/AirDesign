@@ -1,0 +1,179 @@
+import * as doom from "@airdesign/doom"
+import { block, placementRules, rebuildOf, refitBlocks, startRules, style, variablesOf } from "@airdesign/taste"
+import { expect, it } from "vitest"
+import { topics } from "../tooling/specs/check-specs.mjs"
+import * as view from "../specs/hand-resize/view.mjs"
+import { dumpTopics } from "./spec-dump.js"
+import { parseListDot, type ListGraph } from "./spec-graph.js"
+
+type Edge = ListGraph["edges"][number]
+
+const theme = style("house")!.theme
+const size = { w: 1920, h: 1080 }
+const measure = doom.measureWith({})
+const person: doom.Author = { kind: "person", id: "tab-a" }
+const agent: doom.Author = { kind: "person", id: "agent" }
+const other: doom.Author = { kind: "person", id: "other" }
+let turn = 0
+let minted = 0
+const handFill = [{ kind: "solid" as const, color: { var: "text2" as const } }]
+
+function must<T>(made: T | doom.Refusal): T {
+  if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+  return made
+}
+
+type Step = { readonly step: doom.Landed; readonly before: doom.Doom }
+type World = {
+  server: doom.Doom
+  root: doom.NodeId
+  layer: doom.NodeId
+  placed: doom.Props["box"]
+  resize?: Step
+  resizeUndo?: Step
+  run?: Step
+}
+
+function landed(
+  world: World,
+  writes: readonly doom.Write[],
+  author: doom.Author,
+): Step & { readonly after: doom.Doom } {
+  const landing = must(
+    doom.land(world.server, writes, {
+      author,
+      once: `w-${String((turn += 1))}`,
+      measure,
+      starts: startRules,
+      variables: variablesOf,
+      refit: refitBlocks,
+    }),
+  )
+  return { step: { ...landing.edit, rev: landing.after.rev }, before: world.server, after: landing.after }
+}
+
+function undone(world: World, { step, before }: Step): Step & { readonly after: doom.Doom } {
+  const back = must(
+    doom.undo(
+      world.server,
+      { step, before },
+      {
+        author: step.author,
+        once: `u-${String((turn += 1))}`,
+        measure,
+        owned: new Set([step.rev]),
+        variables: variablesOf,
+      },
+    ),
+  )
+  return { step: { ...back.edit, rev: back.after.rev }, before: world.server, after: back.after }
+}
+
+function fresh(): World {
+  const empty = doom.doomFromTree({ theme, size, slides: [{ children: [] }] }).doom
+  const slide = doom.slidesOf(empty)[0]!.id
+  const world: World = { server: empty, root: slide, layer: slide, placed: undefined as never }
+  const piece = block("options-table", {}, { theme, size, room: {} })
+  const made = doom.intentWrites(empty, [{ op: "paste", parent: slide, piece }], {
+    mint: () => doom.nodeId(`p:${String((minted += 1))}`),
+    placement: placementRules,
+    starts: startRules,
+  })
+  if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+  world.server = landed(world, made.writes, person).after
+  world.root = doom.childrenOf(world.server, slide)[0]!.id
+  world.layer = doom
+    .descendantsOf(world.server, world.root)
+    .find((node) => doom.propOf(node, "fills") !== undefined)!.id
+  world.placed = doom.propOf(world.server.nodes.get(world.root), "box")!
+  return world
+}
+
+function act(world: World, action: string): World {
+  if (action === "Resize") {
+    const box = doom.propOf(world.server.nodes.get(world.root), "box")!
+    const made = landed(
+      world,
+      [{ node: world.root, prop: "box", value: { ...box, w: box.w + 200, h: box.h + 120 } }],
+      person,
+    )
+    return { ...world, server: made.after, resize: made }
+  }
+  if (action === "Undo") {
+    const back = undone(world, world.resize!)
+    return { ...world, server: back.after, resizeUndo: back }
+  }
+  if (action === "Redo") return { ...world, server: undone(world, world.resizeUndo!).after }
+  if (action === "AgentSets") {
+    const made = landed(world, [{ node: world.layer, prop: "fills", value: handFill }], agent)
+    return { ...world, server: made.after, run: made }
+  }
+  if (action === "RunUndo") return { ...world, server: undone(world, world.run!).after }
+  if (action === "DataChange") {
+    const root = world.server.nodes.get(world.root)!
+    const { w, h } = doom.propOf(root, "box")!
+    const { base, next } = rebuildOf(
+      doom.propOf(root, "origin")!,
+      { focus: "Partner" },
+      { theme, size, room: { w, h } },
+    )
+    const made = doom.intentWrites(world.server, [{ op: "rebuild", target: world.root, base, next }], {
+      mint: () => doom.nodeId(`d:${String((minted += 1))}`),
+      placement: placementRules,
+      starts: startRules,
+      measure,
+    })
+    if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+    return { ...world, server: landed(world, made.writes, other).after }
+  }
+  throw new Error(`no step for ${action}`)
+}
+
+function seen(world: World) {
+  const root = world.server.nodes.get(world.root)
+  const layer = world.server.nodes.get(world.layer)
+  const sized = !doom.sameValue(
+    [doom.propOf(root, "box")?.w, doom.propOf(root, "box")?.h],
+    [world.placed.w, world.placed.h],
+  )
+  const marks = Object.keys(doom.propOf(root, "hand") ?? {}).filter((field) => field.startsWith("box."))
+  return {
+    z: sized ? 1 : 0,
+    zm: marks.length > 0,
+    hand: doom.sameValue(doom.propOf(layer, "fills"), handFill),
+    m: doom.propOf(layer, "hand")?.fills === true,
+    linked: doom.propOf(root, "origin") !== undefined,
+  }
+}
+
+it("replays every edge of the hand resize model through Doom's land, refit, undo and redraw", async () => {
+  const spec = topics(process.cwd()).find((topic: { name: string }) => topic.name === "hand-resize")
+  if (spec === undefined) throw new Error("no hand-resize spec")
+  const [dump] = await dumpTopics([spec])
+  if (dump === undefined) throw new Error("no graph")
+  const graph = parseListDot(dump.graph)
+  const first = [...graph.states].find(([, state]) => state.a === "idle" && state.run === "idle" && state.data === 0)
+  if (first === undefined) throw new Error("no start state")
+  const paths = new Map<string, Edge[]>([[first[0], []]])
+  let checked = 0
+  for (const [from, path] of paths) {
+    for (const edge of graph.edges.filter((each) => each.from === from)) {
+      const route = [...path, edge]
+      let world = fresh()
+      for (const each of route) world = act(world, each.action)
+      const target = graph.states.get(edge.to)!
+      const trail = `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`
+      expect(seen(world), trail).toEqual({
+        z: target.z,
+        zm: target.zm,
+        hand: target.f === 7,
+        m: target.m,
+        linked: true,
+      })
+      checked += 1
+      if (!paths.has(edge.to)) paths.set(edge.to, route)
+    }
+  }
+  expect(checked).toBe(graph.edges.length)
+  expect(paths.size).toBe(graph.states.size)
+}, 180_000)

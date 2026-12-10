@@ -36,6 +36,10 @@ A deck that opens with a bound field out of step, as a tab on old code or a heal
 
 A field set by hand inside a block drawn fresh carries its mark, and a redraw keeps a marked field and draws every other. A person's set, perhaps replayed after being offline, its undo and redo, an agent run and its undo, and another tab's style switch worked out from what it saw land in any order. A mark goes and comes with its field: an undo or redo never puts back a mark whose field another edit wrote since, so a field holds a hand value exactly when it is marked. Leaves out blocks saved before marks, which keep today's comparison for unmarked fields (`packages/doom/src/tests/hand-writes.test.ts`), sub-field marks of a box or text, and an undo that puts back a drawing the next redraw brings up to date.
 
+## hand-resize
+
+A person resizes a block drawn fresh, which marks its size and redraws it for the new size in the same step, then undoes and redoes it, while an agent sets a field inside it by hand and may undo its run, and another writer changes its data. The size and its mark agree, a fill holds a hand value exactly when it is marked, and an undo puts back each cell the resize wrote that no one wrote since. Leaves out the resize's own drawing faults (`pnpm prove --block`), and the unlink a smaller resize writes today, which undo also takes back.
+
 ## run-undo-heal
 
 An agent's run undo on the server puts back what the server held before the run's edits, then, under the same write lock, heals the layers that came back to the deck's look before anyone else writes: a style switch passed over them while they were deleted. A hand-set field stays as set and unbound, and the deck's own values win over the style. Leaves out the pieces the heal is cut into, each landing on the revision it was computed from (`packages/agent/src/undo-run-style.test.ts`), the block redo, which writes the look into the redo itself (`apps/api/src/undo-run-style.test.ts`), and a tab, which heals on its own (deck-values).

@@ -172,16 +172,14 @@ export function undone(before: doom.Doom, landing: Landing): doom.Doom | string 
   return doom.isRefusal(back) ? short(back) : back.after
 }
 
-export function subtree(fold: doom.Doom, root: doom.NodeId): string {
+export function subtree(fold: doom.Doom, root: doom.NodeId): readonly unknown[] {
   const { nodes } = doom.foldToJson(fold) as {
     readonly nodes: Readonly<Record<string, Readonly<Record<string, unknown>>>>
   }
-  return JSON.stringify(
-    [root, ...doom.descendantsOf(fold, root).map(({ id }) => id)].map((id) => {
-      const { rev: _rev, ...kept } = nodes[id] ?? {}
-      return kept
-    }),
-  )
+  return [root, ...doom.descendantsOf(fold, root).map(({ id }) => id)].map((id) => {
+    const { rev: _rev, ...kept } = nodes[id] ?? {}
+    return kept
+  })
 }
 
 export const pass = (box: string, evidence: string): Box => ({ box, status: "PASS", evidence })

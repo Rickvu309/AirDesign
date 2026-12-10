@@ -169,6 +169,21 @@ export const scenarios = [
     ],
   },
   {
+    name: "a block resized by hand, undone, redone and undone again while another tab redraws it",
+    steps: [
+      ["a", "paste"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["a", "resizeBlock"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["a", "undo"],
+      ["a", "redo"],
+      ["b", "redraw"],
+      ["a", "undo"],
+    ],
+  },
+  {
     name: "a recolour by hand through redraws, its undo and its redo",
     steps: [
       ["a", "paste"],

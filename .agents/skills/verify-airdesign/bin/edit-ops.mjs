@@ -87,6 +87,13 @@ const person = {
     const made = root === undefined ? undefined : tab.code.blocks.rebuilt(view, root, choice)
     return made === undefined ? { ok: false, why: "no block" } : pushed(intent(tab, () => made))
   },
+  resizeBlock: (tab) => {
+    const view = tab.deck.view()
+    const root = blockRoot(tab.code, view)
+    const box = root === undefined ? undefined : boxOf(tab, root)
+    if (box === undefined) return { ok: false, why: "no block" }
+    return pushed(tab.deck.push([{ node: root, prop: "box", value: { ...box, w: box.w + 160, h: box.h + 90 } }]))
+  },
   recolour: (tab, world) => {
     const view = tab.deck.view()
     const root = blockRoot(tab.code, view)
