@@ -63,7 +63,7 @@ function resizes(name: string, deck: Deck, format: string, tree: doom.TreeNode):
       if (found.length > 0) faults.push({ what: `${label}: ${found[0]!}`, input: { block: name, box: size } })
       const back = undone(fold, landing)
       if (typeof back === "string") faults.push({ what: `${label}, then undo: refused ${back}` })
-      else if (subtree(back, root.id) !== was)
+      else if (!doom.sameValue(subtree(back, root.id), was))
         faults.push({ what: `${label}, then undo: the block differs from before` })
     }
   return faults
