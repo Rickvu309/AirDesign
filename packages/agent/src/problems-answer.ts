@@ -25,6 +25,7 @@ export type Heavy = {
   readonly chars?: number
   readonly connectors?: number
   readonly labels?: true
+  readonly numbers?: true
 }
 export type Problems = {
   readonly problems: readonly Problem[]
@@ -78,7 +79,14 @@ const words = {
     const one = nodes.length === 1
     return `${namesOf(nodes)} ${one ? "has a character" : "have characters"} the deck's fonts lack, so ${one ? "its" : "their"} overflow and overlap are unknown. Check ${one ? "it" : "them"} by eye, or change the font or the ${one ? "character" : "characters"}.`
   },
-  heavy: (slides: readonly Heavy[]) => {
+  heavy: (all: readonly Heavy[]) => {
+    const numbers = all.filter((each) => each.numbers === true).map(({ slide }) => slide)
+    const typed =
+      numbers.length === 0
+        ? ""
+        : `Numbers typed by hand into charts went unchecked against their data on ${namesOf(numbers)}: the slide has more charts with such numbers than one answer compares, so a number its data no longer gives may go unnamed. Check those labels by eye, or retype them with the chart's own numbers.`
+    const slides = all.filter((each) => each.numbers !== true)
+    if (slides.length === 0) return typed
     const why = slides
       .slice(0, namedIds)
       .map(({ slide, texts, chars, connectors, labels }) =>
@@ -94,7 +102,8 @@ const words = {
       )
     const more = slides.length - why.length
     const one = slides.length === 1
-    return `The layout went unchecked on ${one ? "one slide" : `${String(slides.length)} slides`}: ${why.join("; ")}${more > 0 ? `; and ${String(more)} more` : ""}. Overflow, overlap and picture problems there are unknown: split ${one ? "it" : "them"} across slides or remove layers.`
+    const layout = `The layout went unchecked on ${one ? "one slide" : `${String(slides.length)} slides`}: ${why.join("; ")}${more > 0 ? `; and ${String(more)} more` : ""}. Overflow, overlap and picture problems there are unknown: split ${one ? "it" : "them"} across slides or remove layers.`
+    return typed === "" ? layout : `${layout} ${typed}`
   },
   unchecked: {
     fonts: "the deck's fonts could not be read",
@@ -397,11 +406,9 @@ export async function checkedOf(
 ): Promise<Checked> {
   try {
     const slides = touched()
-    const offStyle = worded(fold, [
-      ...staleNumbers(fold, slides),
-      ...iconProblems(fold, slides),
-      ...figureProblems(fold, slides),
-    ])
+    const stale = staleNumbers(fold, slides)
+    const numbers = stale.unchecked.map((slide) => ({ slide, numbers: true as const }))
+    const offStyle = worded(fold, [...stale.found, ...iconProblems(fold, slides), ...figureProblems(fold, slides)])
     if (slides.length === 0 || host.measure === undefined) return { laid: { problems: offStyle, layout: "untouched" } }
     const look = doom.deckOf(fold)
     const found = new Map<doom.NodeId, SlideCheck>()
@@ -468,7 +475,9 @@ export async function checkedOf(
           return check?.shape === undefined || !stillHolds(check, fold, id, look) ? [] : [check.shape]
         })
       : []
-    return { each, offStyle, ...(skipped.length === 0 ? {} : { heavy: skipped }), blind, around }
+    const unweighed = numbers.filter(({ slide }) => !skipped.some((each) => each.slide === slide))
+    const unchecked = [...skipped, ...unweighed]
+    return { each, offStyle, ...(unchecked.length === 0 ? {} : { heavy: unchecked }), blind, around }
   } catch {
     return { laid: { problems: [], layout: "fault" } }
   }
