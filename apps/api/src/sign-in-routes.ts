@@ -95,8 +95,18 @@ async function linkRoute({ options, query, req, res }: SignInVisit): Promise<voi
 
 export function signInRouteList<Visit extends SignInVisit>(json: Json<Visit>) {
   return [
-    { method: "POST", path: signInRoutes.email.path, serve: (visit: Visit) => emailRoute(json, visit) },
-    { method: "POST", path: signInRoutes.code.path, serve: (visit: Visit) => codeRoute(json, visit) },
-    { method: "GET", path: signInRoutes.link.path, serve: (visit: Visit) => linkRoute(visit) },
+    {
+      method: "POST",
+      caller: "anyone",
+      path: signInRoutes.email.path,
+      serve: (visit: Visit) => emailRoute(json, visit),
+    },
+    {
+      method: "POST",
+      caller: "own-page",
+      path: signInRoutes.code.path,
+      serve: (visit: Visit) => codeRoute(json, visit),
+    },
+    { method: "GET", caller: "anyone", path: signInRoutes.link.path, serve: (visit: Visit) => linkRoute(visit) },
   ] as const
 }

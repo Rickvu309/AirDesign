@@ -44,11 +44,13 @@ export function intercomTokenHttp<Visit extends TokenVisit>(
   http: TokenHttp<Visit>,
 ): {
   readonly method: typeof intercomTokenRoute.method
+  readonly caller: "own-page"
   readonly path: typeof intercomTokenRoute.path
   readonly serve: (visit: Visit) => Promise<void>
 } {
   return {
     method: intercomTokenRoute.method,
+    caller: "own-page",
     path: intercomTokenRoute.path,
     serve: async (visit) => {
       const email = await http.signedIn(visit)

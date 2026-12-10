@@ -102,6 +102,7 @@ export function imageUploadRoute<Visit extends UploadVisit>(
 ) {
   return {
     method: "POST" as const,
+    caller: "anyone" as const,
     path: imageUploadPath,
     cap: limits.media,
     serve: async ({ options, query, res, body }: Visit) => {

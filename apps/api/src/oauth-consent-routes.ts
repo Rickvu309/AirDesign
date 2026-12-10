@@ -9,6 +9,7 @@ export function oauthConsentRoutes({ signedJson, sendJson }: JsonHttp<Visit>): r
   return [
     {
       method: "POST",
+      caller: "own-page",
       path: oauthRoutes.client.path,
       serve: async (visit) => {
         const { options, now, res } = visit
@@ -28,6 +29,7 @@ export function oauthConsentRoutes({ signedJson, sendJson }: JsonHttp<Visit>): r
     },
     {
       method: "POST",
+      caller: "own-page",
       path: oauthRoutes.approve.path,
       serve: async (visit) => {
         const { options, now, res } = visit

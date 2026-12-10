@@ -43,6 +43,7 @@ export type AccountHttp<Visit extends AccountVisit> = JsonHttp<Visit> & {
 
 type AccountRoute<Visit> = {
   readonly method: "POST"
+  readonly caller: "own-page"
   readonly path: string
   readonly serve: (visit: Visit) => Promise<void>
 }
@@ -236,13 +237,33 @@ async function signOut<Visit extends AccountVisit>(http: AccountHttp<Visit>, vis
 
 export function accountRouteList<Visit extends AccountVisit>(http: AccountHttp<Visit>): readonly AccountRoute<Visit>[] {
   return [
-    { method: "POST", path: accountRoutes.profile.path, serve: (visit) => profile(http, visit, false) },
-    { method: "POST", path: accountRoutes.name.path, serve: (visit) => profile(http, visit, true) },
-    { method: "POST", path: accountRoutes.format.path, serve: (visit) => format(http, visit) },
-    { method: "POST", path: accountRoutes.delete.path, serve: (visit) => deleteAccount(http, visit) },
-    { method: "POST", path: accountRoutes.agents.path, serve: (visit) => listAgents(http, visit) },
-    { method: "POST", path: accountRoutes.revokeAgent.path, serve: (visit) => revokeAgent(http, visit) },
-    { method: "POST", path: creatorRoutes.profile.path, serve: (visit) => creatorProfile(http, visit) },
-    { method: "POST", path: signOutRoutes.session.path, serve: (visit) => signOut(http, visit) },
+    {
+      method: "POST",
+      caller: "own-page",
+      path: accountRoutes.profile.path,
+      serve: (visit) => profile(http, visit, false),
+    },
+    { method: "POST", caller: "own-page", path: accountRoutes.name.path, serve: (visit) => profile(http, visit, true) },
+    { method: "POST", caller: "own-page", path: accountRoutes.format.path, serve: (visit) => format(http, visit) },
+    {
+      method: "POST",
+      caller: "own-page",
+      path: accountRoutes.delete.path,
+      serve: (visit) => deleteAccount(http, visit),
+    },
+    { method: "POST", caller: "own-page", path: accountRoutes.agents.path, serve: (visit) => listAgents(http, visit) },
+    {
+      method: "POST",
+      caller: "own-page",
+      path: accountRoutes.revokeAgent.path,
+      serve: (visit) => revokeAgent(http, visit),
+    },
+    {
+      method: "POST",
+      caller: "own-page",
+      path: creatorRoutes.profile.path,
+      serve: (visit) => creatorProfile(http, visit),
+    },
+    { method: "POST", caller: "own-page", path: signOutRoutes.session.path, serve: (visit) => signOut(http, visit) },
   ]
 }

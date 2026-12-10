@@ -28,6 +28,7 @@ export function crashReportRoute({ signedJson }: CrashHttp): Route {
   }
   return {
     method: crashRoute.method,
+    caller: "own-page",
     path: crashRoute.path,
     cap: crashRoute.cap,
     serve: async (visit) => {

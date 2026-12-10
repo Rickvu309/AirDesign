@@ -25,6 +25,7 @@ type PresentVisit = {
 
 type Route<Visit> = {
   readonly method: "GET" | "POST"
+  readonly caller: "own-page" | "anyone"
   readonly path: string
   readonly serve: (visit: Visit) => Promise<void>
 }
@@ -38,6 +39,7 @@ export function presentRouteList<Visit extends PresentVisit>(
     http.jsonRoute(presentRoutes.link, (visit, parsed, email) => presentLink(visit.options.deck, parsed, email)),
     {
       method: "GET",
+      caller: "anyone",
       path: presentRoutes.fold.path,
       serve: async (visit) => {
         await visit.body()
@@ -52,6 +54,7 @@ export function presentRouteList<Visit extends PresentVisit>(
     },
     {
       method: "GET",
+      caller: "anyone",
       path: presentRoutes.media.path,
       serve: async (visit) => {
         await visit.body()
@@ -65,6 +68,7 @@ export function presentRouteList<Visit extends PresentVisit>(
     },
     {
       method: "GET",
+      caller: "anyone",
       path: guestRoutes.fold.path,
       serve: async (visit) => {
         await visit.body()
@@ -78,6 +82,7 @@ export function presentRouteList<Visit extends PresentVisit>(
     },
     {
       method: "GET",
+      caller: "anyone",
       path: guestRoutes.media.path,
       serve: async (visit) => {
         await visit.body()

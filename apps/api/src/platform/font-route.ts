@@ -66,6 +66,7 @@ type FontVisit = {
 
 export const fontRouteList = answers.map(({ path, answer }) => ({
   method: "GET" as const,
+  caller: "anyone" as const,
   path,
   serve: ({ options, query, res }: FontVisit) => answer({ fonts: options.fonts, query, res }),
 }))

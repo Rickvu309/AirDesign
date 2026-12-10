@@ -8,6 +8,7 @@ type Visit = Parameters<Route["serve"]>[0]
 export function exportRoute({ signedJson, sendJson }: JsonHttp<Visit>): Route {
   return {
     method: deckExportRoute.method,
+    caller: "own-page",
     path: deckExportRoute.path,
     cap: limits.form,
     serve: async (visit) => {

@@ -79,6 +79,7 @@ type FeedbackVisit = AccountVisit & { options: { reports: FeedbackReports } }
 export function feedbackHttp<Visit extends FeedbackVisit>(http: AccountHttp<Visit>) {
   return {
     method: feedbackRoute.method,
+    caller: "own-page" as const,
     path: feedbackRoute.path,
     serve: async (visit: Visit) => {
       const session = await sessionJson(http, visit)

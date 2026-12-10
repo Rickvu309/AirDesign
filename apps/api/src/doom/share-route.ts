@@ -52,6 +52,7 @@ type ShareHttp<Visit> = JsonHttp<Visit> & {
 
 type Route<Visit> = {
   readonly method: "GET" | "POST"
+  readonly caller: "own-page" | "anyone"
   readonly path: string
   readonly serve: (visit: Visit) => Promise<void>
 }
@@ -104,6 +105,7 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
     route(templateRoutes.preview, (visit, parsed, email) => previewTemplate(db(visit), parsed, email)),
     {
       method: "GET",
+      caller: "own-page",
       path: templateMediaRoute.path,
       serve: async (visit) => {
         const email = await http.signedIn(visit)
