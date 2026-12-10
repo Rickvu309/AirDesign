@@ -1,6 +1,7 @@
 import { accountRoutes, shareRoutes } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
+import { mailboxOf } from "./platform/mail-limit.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
@@ -59,4 +60,11 @@ it("keeps only a deleted sender's last day of invite counts, with no address but
     [leaving.email, reader],
   )
   expect(kept.rows).toEqual([{ owner: "", target: "", email: "", mailbox: reader }])
+})
+
+it("counts every spelling of one Gmail mailbox as that mailbox", () => {
+  expect(new Set(["Ann.Lee+deck@googlemail.com", "annlee@gmail.com", "ANN.LEE@Gmail.com"].map(mailboxOf))).toEqual(
+    new Set(["annlee@gmail.com"]),
+  )
+  expect(mailboxOf("ann+deck@example.com")).toBe("ann@example.com")
 })
