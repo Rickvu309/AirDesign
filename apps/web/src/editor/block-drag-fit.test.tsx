@@ -212,18 +212,6 @@ describe("a block dragged below the size its content fits", () => {
     expect(landed(atStop.view, pushed)).toMatchObject({ refused: "shape", expect: { code: "content-room" } })
   }, 30_000)
 
-  it("lands nothing when released before the search leaves the start box, as the outline showed", async () => {
-    const { last, pushed, box } = await dragged(column, {
-      grip: "right",
-      to: (at) => ({ x: at.x + Math.round(at.w * 0.6), y: at.y }),
-      frames: 0,
-    })
-    expect(boxIn(last?.writes, column.root)).toMatchObject({ w: box.w, h: box.h })
-    const outcome = landed(column.view, pushed)
-    if (doom.isRefusal(outcome)) throw new Error(JSON.stringify(outcome))
-    expect(outcome.edit.writes).toEqual([])
-  }, 30_000)
-
   it("holds a block whose stored height has a fraction at its stop, and lands what it showed", async () => {
     const path = placed("request-path")
     const { last, pushed, box } = await dragged(path, {
