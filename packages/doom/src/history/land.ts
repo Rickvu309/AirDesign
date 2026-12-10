@@ -5,7 +5,7 @@ import { type DeckNameRules, nameFromTitleWrites } from "./deck-name-from-title.
 import type { Author, Doom, Edit, Write } from "../model/index.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import { type Rev, rev } from "../model/index.js"
-import { detachingWrites, handWrites } from "../model/index.js"
+import { detachingWrites, freedSizing, handWrites } from "../model/index.js"
 import type { Measure } from "../layout/index.js"
 import { type Refusal, isRefusal } from "../model/index.js"
 import { onTop } from "./view-of.js"
@@ -51,12 +51,15 @@ export function land(fold: Doom, asked: readonly Write[], by: LandBy): Landing |
   return landCompiled(fold, asked, by)
 }
 
-export const settledStep = (fold: Doom, writes: readonly Write[]): readonly Write[] => [
-  ...writes,
-  ...handWrites(fold, writes),
-  ...detachingWrites(fold, writes),
-  ...unboundWrites(fold, writes),
-]
+export function settledStep(fold: Doom, writes: readonly Write[]): readonly Write[] {
+  const settled = [
+    ...writes,
+    ...handWrites(fold, writes),
+    ...detachingWrites(fold, writes),
+    ...unboundWrites(fold, writes),
+  ]
+  return freedSizing(fold, settled)
+}
 
 export function landCompiled(fold: Doom, asked: readonly Write[], by: LandBy): Landing | Refusal {
   const edit = (writes: readonly Write[]): Edit => ({
