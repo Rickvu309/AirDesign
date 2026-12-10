@@ -1,14 +1,14 @@
 - name: a chart value reworded around the number its data holds
   script: |
     const s = slide()
-    title(s, "Revenue rose every quarter to $59M in Q4 26")
+    title(s, "Revenue rose every quarter")
     block(s, "column", { title: "", subtitle: "Group revenue by quarter, $M", rows: [["Q1 25", 38], ["Q2 25", 41], ["Q3 25", 43], ["Q4 25", 46], ["Q1 26", 48], ["Q2 26", 52], ["Q3 26", 55], ["Q4 26", 59]], source: "Source: FY26 segment report" })
   then: |
     update({ target: layer("Value: Q4 26"), text: "**$59M**" })
 - name: a waterfall total reworded with the block's own rounding
   script: |
     const s = slide()
-    title(s, "Price and volume lifted EBITDA to 74 billion")
+    title(s, "Price and volume lifted EBITDA")
     block(s, "waterfall", { title: "", subtitle: "Group EBITDA bridge, FY25 to FY26, VND billion", start: ["FY25", 58], steps: [["Price", 14.2], ["Volume", 11], ["Delivery mix", 6], ["Rent", -9], ["Wages", -6]], end: "FY26", source: "Source: management accounts FY26" })
   then: |
     update({ target: layer("Value: Price"), text: "+14" })
