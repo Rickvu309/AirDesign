@@ -55,14 +55,37 @@ function webpSize(bytes: Uint8Array, view: DataView): PixelSize | null {
   return chunk === "VP8X" ? { width: uint24(bytes, 24) + 1, height: uint24(bytes, 27) + 1 } : null
 }
 
+function gifSize(bytes: Uint8Array, view: DataView): PixelSize | null {
+  if (bytes.length < 13) return null
+  let width = view.getUint16(6, true)
+  let height = view.getUint16(8, true)
+  const table = (flags: number) => ((flags & 0x80) === 0 ? 0 : 3 << ((flags & 7) + 1))
+  const skipBlocks = (from: number) => {
+    let at = from
+    while (at < bytes.length && bytes[at] !== 0) at += (bytes[at] ?? 0) + 1
+    return at + 1
+  }
+  let at = 13 + table(bytes[10] ?? 0)
+  while (at < bytes.length) {
+    const kind = bytes[at]
+    if (kind === 0x21) at = skipBlocks(at + 2)
+    else if (kind === 0x2c && at + 10 <= bytes.length) {
+      width = Math.max(width, view.getUint16(at + 1, true) + view.getUint16(at + 5, true))
+      height = Math.max(height, view.getUint16(at + 3, true) + view.getUint16(at + 7, true))
+      at = skipBlocks(at + 11 + table(bytes[at + 9] ?? 0))
+    } else break
+  }
+  return { width, height }
+}
+
 export function rasterSize(bytes: Uint8Array): PixelSize | null {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   const type = rasterType(bytes)
   const size =
     type === "image/png" && bytes.length >= 24
       ? { width: view.getUint32(16), height: view.getUint32(20) }
-      : type === "image/gif" && bytes.length >= 10
-        ? { width: view.getUint16(6, true), height: view.getUint16(8, true) }
+      : type === "image/gif"
+        ? gifSize(bytes, view)
         : type === "image/jpeg"
           ? jpegSize(bytes, view)
           : type === "image/webp"

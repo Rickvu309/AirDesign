@@ -165,4 +165,20 @@ describe("a stored picture is shown only when it would pass the gate today", () 
     expect(cleanedMedia(extended(false).map((byte, at) => (at >= 24 && at < 30 ? 0xff : byte)))).toBeNull()
     expect(cleanedMedia(png(0, 10))).toBeNull()
   })
+
+  it("sizes a GIF by its largest frame, as a browser draws it, not by the screen it declares", () => {
+    const pair = (n: number) => [n & 0xff, n >> 8]
+    const framed = (left: number, width: number) =>
+      new Uint8Array([
+        ...[0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 1, 0, 1, 0, 0x80, 0, 0, 0, 0, 0, 255, 255, 255],
+        ...[0x21, 0xf9, 4, 0, 0, 0, 0, 0],
+        ...[0x2c, ...pair(left), ...pair(left), ...pair(width), ...pair(width), 0],
+        ...[2, 2, 0x4c, 1, 0, 0x3b],
+      ])
+    expect(mediaSize(framed(0, 1))).toEqual({ width: 1, height: 1 })
+    expect(mediaSize(framed(0, 20_000))).toEqual({ width: 20_000, height: 20_000 })
+    expect(cleanedMedia(framed(0, 20_000))).toBeNull()
+    expect(cleanedMedia(framed(19_999, 1))).toBeNull()
+    expect(cleanedMedia(gif)?.bytes).toBe(gif)
+  })
 })
