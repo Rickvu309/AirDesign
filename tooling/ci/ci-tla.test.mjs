@@ -52,7 +52,7 @@ same("the action keeps the jar where the replays look for it", cache.with.path, 
 same(
   "the cache key names the jar the replays accept",
   cache.with.key,
-  `tla2tools-${"${{ runner.os }}-${{ runner.arch }}"}-${tlaHash}`,
+  `tla2tools-${"${{ runner.os }}-${{ runner.arch }}"}-cold13-${tlaHash}`,
 )
 const install = steps.find((step) => /curl/.test(step.run ?? ""))
 same("the action downloads only when the jar is missing", install.if, `steps.${cache.id}.outputs.cache-hit != 'true'`)

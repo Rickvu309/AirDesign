@@ -7,7 +7,7 @@ runs:
       id: tla
       with:
         path: ~/.local/tla/tla2tools.jar
-        key: tla2tools-${{ runner.os }}-${{ runner.arch }}-936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+        key: tla2tools-${{ runner.os }}-${{ runner.arch }}-cold13-936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
     - if: steps.tla.outputs.cache-hit != 'true'
       shell: bash
       run: |
