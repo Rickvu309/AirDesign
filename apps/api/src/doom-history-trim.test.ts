@@ -2,13 +2,13 @@ import { randomBytes } from "node:crypto"
 import { doomRoutes, mcpRoutes, readDeckId, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
-import { Client } from "pg"
+import { Client, type Pool } from "pg"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { editDoom, runPositions } from "./doom/doom-deck.js"
-import { historyToTrim, trimBound, trimHistory } from "./doom/history-trim.js"
+import { historyToTrim, trimAfterSave, trimBound, trimHistory } from "./doom/history-trim.js"
 import { startIds } from "./doom/doom-start.js"
 import type { Sql } from "./platform/pool.js"
 
@@ -38,6 +38,7 @@ beforeAll(async () => {
     publicOrigin: "https://app.example",
     siteOrigin: "https://site.example",
     send: async (mail) => void mails.push(mail),
+    trimHistory: true,
   })
   base = served.base
   const email = `trim${randomBytes(4).toString("hex")}@example.com`
@@ -211,6 +212,22 @@ describe("trimming edit history older than 7 days", () => {
     expect(await floorOf(deck)).toBe(trimBound.rows * 2)
     await moved(deck, "save-2", 2)
     expect(await floorOf(deck)).toBe(edge + many)
+  })
+
+  it("skips the trim after a save while every connection is busy, and trims on a later save", async () => {
+    const deck = await newDeck()
+    const young = await moved(deck, "young", 5)
+    await age(deck, young, "8 days")
+    const pool = decks as Pool
+    const held = await Promise.all(Array.from({ length: pool.options.max }, () => pool.connect()))
+    try {
+      await trimAfterSave(pool, deck, true)
+    } finally {
+      for (const client of held) client.release()
+    }
+    expect(await floorOf(deck)).toBe(0)
+    await trimAfterSave(pool, deck, true)
+    expect(await floorOf(deck)).toBe(young)
   })
 
   it("counts in a dry run exactly what a real run then trims, and changes nothing while counting", async () => {

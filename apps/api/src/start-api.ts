@@ -14,6 +14,7 @@ import { noFrontLine, readStartSettings, type StartRefusal } from "./platform/st
 import { drainOriginals } from "./doom/original.js"
 import { removeDeletedLayers } from "./doom/doom-deck.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
+import { countOldHistory, historyTrimOn } from "./doom/history-trim.js"
 import { R2OriginalStore } from "./platform/r2-original-store.js"
 import { FolderOriginalStore } from "./platform/folder-original-store.js"
 import { FontSource } from "./platform/font-source.js"
@@ -33,6 +34,7 @@ export type Started = {
 export function startApi(
   env: Environment,
   write: (stream: "stdout" | "stderr", line: string) => void,
+  trimHistory = historyTrimOn,
 ): Started | StartRefusal {
   const settings = readStartSettings(env)
   if ("refusal" in settings) return settings
@@ -116,12 +118,17 @@ export function startApi(
     crash: track.crash,
     instrumentMcp: track.mcp,
     ...(intercom && { intercom }),
+    trimHistory,
     ...(compareFontLayout
       ? {
           recordFontComparison: (result: LayoutComparison) => console.info("Served font comparison", result),
         }
       : {}),
   })
+  if (!trimHistory)
+    server.once("listening", () => {
+      void countOldHistory(deckUrl, (line) => write("stdout", line))
+    })
   const sockets = new Set<Socket>()
   server.on("connection", (socket) => {
     sockets.add(socket)
