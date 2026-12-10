@@ -6,9 +6,8 @@ import {
   type IconProblem,
   type LineProblem,
   type MarkProblem,
-  type PanelNumber,
   type PlaceholderProblem,
-  type TitleNumber,
+  type headlineProblems,
   variablesOf,
 } from "@airdesign/taste"
 
@@ -30,8 +29,7 @@ export type Finding =
   | PlaceholderProblem
   | ReturnType<typeof doom.shapeProblems>[number]
   | AccentBar
-  | TitleNumber
-  | PanelNumber
+  | ReturnType<typeof headlineProblems>[number]
   | Band
   | DroppedEdits
 export type Problem = Finding & { readonly note: string }
@@ -164,7 +162,10 @@ function bandNote(fold: doom.Doom, { node, empty, fix }: Band): string {
   return `${said}; put the takeaway or a second exhibit in that band.`
 }
 
-function titleNumberNote(fold: doom.Doom, { node, figure, value, panel, fix }: TitleNumber): string {
+function titleNumberNote(
+  fold: doom.Doom,
+  { node, figure, value, panel, fix }: Extract<Finding, { code: "title-number" }>,
+): string {
   const said = `${slideNamed(fold, node)}: the title claims ${figure} and nothing on the slide shows it large`
   const insert = `insert({ kind: "block", block: "headline-number", parent: "${node}", box: ${boxed(panel)}, value: "${value}", words: "what ${value} counts, in one line" }).`
   if (fix.kind === "put") return `${said}; keep it in the title and add ${insert}`
@@ -174,7 +175,7 @@ function titleNumberNote(fold: doom.Doom, { node, figure, value, panel, fix }: T
   return `${said}; keep it in the title, set the box of ${named(fold, fix.exhibit)} to ${boxed(fix.box)}${around}, and add ${insert}`
 }
 
-function panelNumberNote({ node, value, near }: PanelNumber): string {
+function panelNumberNote({ node, value, near }: Extract<Finding, { code: "panel-number" }>): string {
   return near === undefined
     ? `${node}: the headline number says ${value} and the title claims no such figure; set value to the title's figure, or delete the block if the title claims none.`
     : `${node}: the headline number says ${value} and the exhibit beside it says ${near}; use one rounding for both.`
