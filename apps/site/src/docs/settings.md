@@ -6,7 +6,7 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 45 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
+AirDesign reads these 47 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
 
 ## Database
 
@@ -118,6 +118,20 @@ Sends mail through Resend instead of SMTP.
 The sender of mail sent through Resend.
 
 - Value: a mail address, such as `AirDesign <sign-in@example.com>`.
+
+### INVITE_MAILS_PER_ADDRESS
+
+Caps the share invites mailed to one mailbox in a day, from every sender together. Plus tags count as the same mailbox. A share past the cap still lands; only its mail is held.
+
+- Value: a whole number of mails, such as `10`.
+- Default: `10`.
+
+### INVITE_MAILS_PER_DAY
+
+Caps the share invites this server mails in a day, from every sender to every address. A share past the cap still lands; only its mail is held.
+
+- Value: a whole number of mails, such as `2000`.
+- Default: `2000`.
 
 ## Files
 
