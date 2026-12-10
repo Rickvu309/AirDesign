@@ -1,9 +1,9 @@
-import { spawn } from "node:child_process"
+import { execFileSync, spawn } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { worktreeFiles } from "../shared/git-files.mjs"
+import { changedFiles, worktreeFiles } from "../shared/git-files.mjs"
 import { rawExtensions, rawFindings } from "./rules/no-raw.js"
 import { scanSource, scannedExtensions } from "./scan-comments.js"
 import { glossaryFindings, nameFindings, wordExtensions, wordFindings } from "./scan-names.js"
@@ -57,10 +57,32 @@ const workspacePasses = (folders) => {
   return [...(plain.length > 0 ? [pnpm(["exec", "oxlint", ...threads, ...plain])] : []), ...own]
 }
 
+const typedConfig = "tooling/oxlint-plugin-airdesign/type-aware.json"
+const typedFile = (file) =>
+  /^(apps|packages)\/[^/]+\/src\/.+\.tsx?$/u.test(file) &&
+  !/\.(test|spec)\.tsx?$|\.d\.ts$/u.test(file) &&
+  !file.split("/").some((part) => part === "testing" || part === "tests")
+
+const changedTyped = () => {
+  try {
+    const base = execFileSync("git", ["merge-base", "origin/main", "HEAD"], { cwd: root, encoding: "utf8" }).trim()
+    return changedFiles(root, base, { untracked: true }).filter(
+      (file) => typedFile(file) && fs.existsSync(path.join(root, file)),
+    )
+  } catch {
+    return ["apps", "packages"]
+  }
+}
+
+const typedPaths = onCi || process.argv.includes("--all") ? ["apps", "packages"] : changedTyped()
+
 const folders = workspaceFolders()
 const passes = [
   ...(folders === undefined ? [] : workspacePasses(folders)),
   pnpm(["exec", "oxlint", ...threads, "--config", "tooling/oxlint-plugin-airdesign/oxlintrc.json", ...lintPaths]),
+  ...(typedPaths.length > 0
+    ? [pnpm(["exec", "oxlint", "--type-aware", ...threads, "--config", typedConfig, ...typedPaths])]
+    : []),
 ]
 
 const hits = glossaryFindings()
