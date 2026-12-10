@@ -275,6 +275,11 @@ describe("an undo links a block again only when nobody has since changed it in a
     const faded = by(removed.after, other, [{ node: value, prop: "opacity", value: 0.5 }])
     const after = undoneBy(doom, faded.after, removed.edit)
     expect([linked(after, root), propOf(after.nodes.get(value), "opacity")]).toEqual([true, 0.5])
+    const run = by(doom, agent(runName), [{ node: delta, prop: "parent", value: null }])
+    const later = by(run.after, person, [{ node: value, prop: "opacity", value: 0.5 }])
+    expect(runUndone(doom, later.after, run.edit)).toContainEqual(
+      expect.objectContaining({ node: root, prop: "origin" }),
+    )
   })
 
   it("puts a redraw's origin back when another person since recoloured a layer in it or moved it, which marks those fields", () => {
