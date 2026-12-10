@@ -257,7 +257,7 @@ Turns Aira off while keeping its key.
 
 ### POSTHOG_KEY
 
-Sends product events to PostHog.
+Sends product events, and once a minute the server's thread timings, to PostHog.
 
 - Value: a PostHog project key, such as `phc_your_key`.
 - Default: `off`.
@@ -278,7 +278,7 @@ Accounts whose events PostHog marks as your team's, separated by commas.
 
 ### SENTRY_DSN
 
-Reports server errors to Sentry.
+Reports server errors, request counts and sampled request timings to Sentry.
 
 - Value: a Sentry DSN, such as `https://key@o0.ingest.sentry.io/0`.
 - Default: `off`.

@@ -29,7 +29,7 @@ const events = [
   { event: "thread_delay", properties: { worst_ms: 41, p50_ms: 20, p99_ms: 39, held: 0 } },
   {
     event: "thread_held",
-    properties: { held_ms: 2_412, route: "any /mcp", tool: "airdesign_execute", running: 1 },
+    properties: { held_ms: 2_412, cpu_ms: 2_398, route: "any /mcp", tool: "airdesign_execute", running: 1 },
   },
 ] satisfies readonly Signal[]
 
@@ -90,7 +90,7 @@ it("rejects unlisted names and properties at the send boundary", () => {
   const called = { tool: "airdesign_execute", ok: false, client: "Example Client", refusal: "script" }
   Reflect.apply(track, undefined, [email, { event: "mcp_tool_called", properties: { ...called, note: "private" } }])
   Reflect.apply(track, undefined, [email, { event: "mcp_tool_called", properties: { ...called, refusal: "Private" } }])
-  const held = { held_ms: 2_412, route: "any /mcp", tool: "airdesign_execute", running: 1 }
+  const held = { held_ms: 2_412, cpu_ms: 2_398, route: "any /mcp", tool: "airdesign_execute", running: 1 }
   Reflect.apply(track, undefined, [
     undefined,
     { event: "thread_held", properties: { ...held, route: "GET /p/Qx7_kP2mZr9a?x=1" } },

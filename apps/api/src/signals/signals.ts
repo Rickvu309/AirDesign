@@ -30,7 +30,7 @@ const allowed = {
     surface: (value: unknown) => value === "app" || value === "chat" || value === "present" || value === "guest",
   },
   thread_delay: { worst_ms: number, p50_ms: number, p99_ms: number, held: number },
-  thread_held: { held_ms: number, route: routeName, tool: refusal, running: number },
+  thread_held: { held_ms: number, cpu_ms: number, route: routeName, tool: refusal, running: number },
 } satisfies Record<string, Record<string, (value: unknown) => boolean>>
 
 type Name = keyof typeof allowed

@@ -90,6 +90,10 @@ export function startApi(
   const track = createSignals({ ...signals, secret: aira.secret, commit })
   const watch = watchThread({
     now: () => performance.now(),
+    cpu: () => {
+      const { user, system } = process.threadCpuUsage()
+      return (user + system) / 1_000
+    },
     minute: (numbers) => {
       write(
         "stdout",
