@@ -121,6 +121,16 @@ describe("an agent's words with a banned mark", () => {
     ])
   })
 
+  it.each([
+    ["a long run of spaces around the mark", `left${" ".repeat(3_000)}—${" ".repeat(3_000)}right`],
+    ["a long run of accents after the mark", `left —${"́".repeat(3_000)} right`],
+  ])("quotes a short line when the text holds %s", (_, chars) => {
+    const [problem] = found(chars)
+    expect(problem!.words.length).toBeLessThan(110)
+    expect(problem!.words).toContain("—")
+    expect(problem!.to.length).toBeLessThan(110)
+  })
+
   it("does not name a mark the text held before the edit, such as a person's dash restyled by an agent", () => {
     const { fold, ids } = deckOf("Revenue grew — a person wrote this")
     expect(markProblems(fold, writesOf(fold, ids), fold)).toEqual([])

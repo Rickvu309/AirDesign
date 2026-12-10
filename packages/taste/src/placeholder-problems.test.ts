@@ -55,6 +55,17 @@ it.each([
   expect(words).toContain("TBD")
 })
 
+it.each([
+  ["opens with a long run of spaces", `${" ".repeat(3_000)}TODO`, "TODO"],
+  ["is one long word", `$${"X".repeat(3_000)}`, "$XXX"],
+  ["holds a long run of accents", `[TBD${"́".repeat(3_000)}${" more".repeat(100)}]`, "TBD"],
+])("echoes a few words of a placeholder that %s", (_, chars, start) => {
+  const [words] = wordsIn(chars)
+  expect(words!.length).toBeGreaterThan(0)
+  expect(words!.length).toBeLessThanOrEqual(120)
+  expect(words).toContain(start)
+})
+
 const cases: readonly (readonly [string, string | undefined])[] = [
   ["[TBD]", "[TBD]"],
   ["Revenue [to be confirmed] in Q3", "[to be confirmed]"],

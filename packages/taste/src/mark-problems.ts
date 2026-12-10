@@ -1,6 +1,6 @@
 import { type Doom, type NodeId, type Write, propOf } from "@airdesign/doom"
 
-import { excerpt } from "./excerpt.js"
+import { around, excerpt } from "./excerpt.js"
 
 export type MarkCode = "em-dash" | "middle-dot"
 
@@ -75,10 +75,12 @@ function problemsIn(node: NodeId, chars: string, before: string | undefined): re
   return (["em-dash", "middle-dot"] as const).flatMap((code) => {
     const found = marksOf(chars, code)
     if (found.length === 0 || found.length <= (before === undefined ? 0 : marksIn(before, code))) return []
-    const first = found[0]!
-    const { start, end } = excerpt(chars, first.index, first[0].length)
+    const { index: at, 0: mark } = found[0]!
+    const { start, end } = excerpt(chars, at, mark.length)
     const words = chars.slice(start, end).trim()
-    return [{ node, code, count: found.length, words, to: rewritten(words, code) }]
+    const said = mark.length > around ? ` ${mark.trim()} ` : mark
+    const quoted = `${chars.slice(start, at)}${said}${chars.slice(at + mark.length, end)}`.trim()
+    return [{ node, code, count: found.length, words: quoted, to: rewritten(words, code) }]
   })
 }
 
