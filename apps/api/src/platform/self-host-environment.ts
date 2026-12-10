@@ -42,6 +42,24 @@ function keptSecret(file: string, random: (bytes: number) => string): string {
   return kept
 }
 
+function routeAddress(hex: string): string {
+  return [6, 4, 2, 0].map((at) => String(Number.parseInt(hex.slice(at, at + 2), 16))).join(".")
+}
+
+export function machineAddresses(routeTable: string): ReadonlySet<string> {
+  const gateways = routeTable
+    .split("\n")
+    .map((line) => line.trim().split(/\s+/))
+    .filter(([, destination, gateway]) => destination === "00000000" && /^[0-9A-F]{8}$/i.test(gateway ?? ""))
+    .map(([, , gateway]) => routeAddress(gateway ?? ""))
+  return new Set(["127.0.0.1", "::1", ...gateways.filter((each) => each !== "0.0.0.0")])
+}
+
+export function peerHeaders(machine: ReadonlySet<string>, address: string | undefined): Record<string, string> {
+  const peer = (address ?? "").replace(/^::ffff:/, "")
+  return machine.has(peer) ? {} : { "x-forwarded-for": peer }
+}
+
 export type SelfHostOptions = { readonly random?: (bytes: number) => string }
 
 export function selfHostEnvironment(env: Environment, options: SelfHostOptions = {}): Environment {
