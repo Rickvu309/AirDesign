@@ -8,6 +8,7 @@ import {
   text,
   keysOf,
   counts,
+  quote,
 } from "../../../tree/index.js"
 import { type Child, drawBlock, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -40,7 +41,7 @@ function fitPhases({ drawn, variables }: Laid) {
     if (lines > rules.nameLines)
       throw new BlockPropertyError(
         "phases",
-        `phases: "${wordsIn(chevron)}" takes ${String(lines)} lines inside its chevron, which holds ${String(rules.nameLines)}. Name the phase with a verb and its object. ${grouping}`,
+        `phases: ${quote(wordsIn(chevron))} takes ${String(lines)} lines inside its chevron, which holds ${String(rules.nameLines)}. Name the phase with a verb and its object. ${grouping}`,
       )
   }
 }
@@ -117,7 +118,10 @@ export const phases = defineBlock({
     const names = phases.map(({ name }) => name)
     const twice = names.find((name, at) => names.indexOf(name) !== at)
     if (twice !== undefined)
-      throw new BlockPropertyError("phases", `phases: two phases are named "${twice}"; give each phase its own name`)
+      throw new BlockPropertyError(
+        "phases",
+        `phases: two phases are named ${quote(twice)}; give each phase its own name`,
+      )
     const now = names.indexOf(focusIn("phases", focus, names))
     const dated = phases.some(({ dates }) => dates.trim() !== "")
     const keys = keysOf(names)

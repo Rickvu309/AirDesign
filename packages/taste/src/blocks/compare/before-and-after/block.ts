@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, type Item, items, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, filled, type Item, items, keysOf, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -64,7 +64,7 @@ function changeOf(kit: Kit, aspect: string, change: string): Child {
   if (bare.test(words))
     throw new BlockPropertyError(
       "aspects",
-      `before-and-after: the change "${words}" needs a sign. Write how much changed as "+24 pts" or "−18% of stock", say it in words, or leave it empty and let the arrow carry the change.`,
+      `before-and-after: the change ${quote(words)} needs a sign. Write how much changed as "+24 pts" or "−18% of stock", say it in words, or leave it empty and let the arrow carry the change.`,
     )
   return besideOf(`${aspect} change`, "change", [
     kit.part("delta", { name: "Amount", wording: words, align: "right", treatment: "table" }),
@@ -143,7 +143,7 @@ export const beforeAndAfter = defineBlock({
     if (twice !== undefined)
       throw new BlockPropertyError(
         "aspects",
-        `before-and-after: two aspects are named "${twice}". Name each aspect of the change once.`,
+        `before-and-after: two aspects are named ${quote(twice)}. Name each aspect of the change once.`,
       )
     const blank = names.findIndex((name) => name === "")
     if (blank >= 0)

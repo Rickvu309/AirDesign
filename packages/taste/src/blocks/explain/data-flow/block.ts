@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -46,18 +46,19 @@ function partsOf(elements: readonly Element[], expand: string) {
   for (const { name: raw, type: given, layer, number } of elements) {
     const name = raw.trim()
     const type = dfdRoles.find((role) => role === given)
-    if (type === undefined) refuse("elements", `set the type of "${name}" to entity, process or store`)
-    if (layer !== "parent" && layer !== "child") refuse("elements", `give "${name}" the parent or child layer`)
+    if (type === undefined) refuse("elements", `set the type of ${quote(name)} to entity, process or store`)
+    if (layer !== "parent" && layer !== "child") refuse("elements", `give ${quote(name)} the parent or child layer`)
     if (name === "" || parts.has(name)) refuse("elements", "give every part a unique name")
     if (type === "entity" && layer !== "parent")
-      refuse("elements", `name "${name}" as a parent counterpart and reference it on the child flows`)
+      refuse("elements", `name ${quote(name)} as a parent counterpart and reference it on the child flows`)
     if (type === "process") {
       const pattern = layer === "parent" ? parentNumber : childNumber
       if (number === undefined || !pattern.test(number))
-        refuse("elements", `number "${name}" as ${layer === "parent" ? "2" : "2.1"}`)
-      if (numbers.has(number)) refuse("elements", `process number "${number}" appears twice`)
+        refuse("elements", `number ${quote(name)} as ${layer === "parent" ? "2" : "2.1"}`)
+      if (numbers.has(number)) refuse("elements", `process number ${quote(number)} appears twice`)
       numbers.add(number)
-    } else if (number !== undefined) refuse("elements", `give a process number only to a process, such as "${expand}"`)
+    } else if (number !== undefined)
+      refuse("elements", `give a process number only to a process, such as ${quote(expand)}`)
     parts.set(name, { name, type, layer, ...(number === undefined ? {} : { number }) })
   }
   const all = [...parts.values()]
@@ -80,7 +81,7 @@ function partsOf(elements: readonly Element[], expand: string) {
     refuse("elements", "show up to two data stores")
   for (const part of children)
     if (!part.number?.startsWith(`${number}.`))
-      refuse("elements", `number "${part.name}" under ${number}, such as ${number}.1`)
+      refuse("elements", `number ${quote(part.name)} under ${number}, such as ${number}.1`)
   return { parts, parent, child, number }
 }
 
@@ -98,17 +99,17 @@ function linksOf(
     const a = parts.get(from)
     const b = parts.get(to)
     if (a === undefined || b === undefined || from === to)
-      return refuse(field, `join two different named parts on "${from} → ${to}"`)
-    if (says === "") refuse(field, `name the payload in says on "${from} → ${to}"`)
-    if (a.type !== "process" && b.type !== "process") refuse(field, `route "${says}" through a process`)
+      return refuse(field, `join two different named parts on ${quote(`${from} → ${to}`)}`)
+    if (says === "") refuse(field, `name the payload in says on ${quote(`${from} → ${to}`)}`)
+    if (a.type !== "process" && b.type !== "process") refuse(field, `route ${quote(says)} through a process`)
     if (
       field === "links"
         ? a.layer !== "parent" || b.layer !== "parent"
         : (a.layer === "parent" && b.layer === "parent") || from === expand || to === expand
     )
-      refuse(field, `"${says}" must stay at its diagram level or join a child process to a parent counterpart`)
+      refuse(field, `${quote(says)} must stay at its diagram level or join a child process to a parent counterpart`)
     const key = JSON.stringify([from, to, says])
-    if (connected.has(key)) refuse(field, `"${says}" is drawn twice from "${from}" to "${to}"`)
+    if (connected.has(key)) refuse(field, `${quote(says)} is drawn twice from ${quote(from)} to ${quote(to)}`)
     connected.add(key)
     return { from, to, says }
   })
@@ -127,7 +128,7 @@ function balance(
       link.to === expand || link.from === expand ? [[boundary(link, link.to === expand), link]] : [],
     ),
   )
-  if (expected.size === 0) refuse("links", `give "${expand}" at least one named boundary flow`)
+  if (expected.size === 0) refuse("links", `give ${quote(expand)} at least one named boundary flow`)
   const extra = []
   for (const link of child) {
     const incoming = counterparts.has(link.from)
@@ -138,13 +139,13 @@ function balance(
   if (missing.length + extra.length > 0)
     refuse(
       "childLinks",
-      `unbalanced expansion of "${expand}"${missing.length > 0 ? `; repeat ${missing.join(", ")}` : ""}${extra.length > 0 ? `; reconcile unmatched boundary payloads ${extra.join(", ")}` : ""}`,
+      `unbalanced expansion of ${quote(expand)}${missing.length > 0 ? `; repeat ${missing.join(", ")}` : ""}${extra.length > 0 ? `; reconcile unmatched boundary payloads ${extra.join(", ")}` : ""}`,
     )
 }
 
 function unused(parts: readonly DfdPart[], links: readonly DfdLink[], field: string) {
   const used = new Set(links.flatMap(({ from, to }) => [from, to]))
-  for (const { name } of parts) if (!used.has(name)) refuse(field, `connect "${name}" with a named flow`)
+  for (const { name } of parts) if (!used.has(name)) refuse(field, `connect ${quote(name)} with a named flow`)
 }
 
 function unsupported(block: string) {

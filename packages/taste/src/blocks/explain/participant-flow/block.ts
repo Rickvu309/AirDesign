@@ -1,4 +1,4 @@
-import { filled, items, text, counts } from "../../../tree/index.js"
+import { filled, items, text, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
@@ -181,9 +181,9 @@ export const participantFlow = defineBlock({
       const analysed = n(arm.analysed, "analysed")
       const stopped = arm.discontinued === "not applicable" ? undefined : n(arm.discontinued, "discontinued")
       if (received > allocated || completed > received || (stopped ?? 0) !== received - completed)
-        refuse("arms", `reconcile allocation, receipt, completion and discontinuation for "${name}"`)
+        refuse("arms", `reconcile allocation, receipt, completion and discontinuation for ${quote(name)}`)
       if (followed + lost !== allocated || analysed > allocated)
-        refuse("arms", `reconcile follow-up and analysis with allocation for "${name}"`)
+        refuse("arms", `reconcile follow-up and analysis with allocation for ${quote(name)}`)
       const col = at * 2 + 1
       const allocation = `Allocation: ${key}`
       const followUp = `Follow-up: ${key}`

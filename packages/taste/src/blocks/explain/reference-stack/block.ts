@@ -7,6 +7,7 @@ import {
   text,
   type Item,
   type Property,
+  quote,
 } from "../../../tree/index.js"
 import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame, type Place } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -153,7 +154,7 @@ function checked({ bands: list, rails }: Input, limits: Limits, form: "slide" | 
     for (const name of names) {
       const said = name.trim().toLowerCase()
       if (said === "") refuse(field, `name every ${kind}`)
-      if (seen.has(said)) refuse(field, `two ${kind}s are named "${name.trim()}"; name each once`)
+      if (seen.has(said)) refuse(field, `two ${kind}s are named ${quote(name.trim())}; name each once`)
       seen.add(said)
     }
   }

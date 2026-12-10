@@ -8,6 +8,6 @@ export const templateAccess = defineAccountOperation({
   fields: shareAskFields.templateAccess,
   deck: "optional",
   guide: "execute",
-  example: 'templateAccess({ template: templates({ scope: "mine" })[0].id, visibility: "community" })',
+  example: 'templateAccess({ template: templates({ scope: "mine" })[0].id, visibility: "restricted" })',
   run: (at, fields) => sharedBy(at, "templateAccess", fields),
 })

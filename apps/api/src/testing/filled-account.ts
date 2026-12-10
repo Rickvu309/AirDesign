@@ -72,7 +72,7 @@ async function pairOf(served: Served, fields: Record<string, string>): Promise<{
   return { access: body.access_token, refresh: body.refresh_token }
 }
 
-async function connected(
+export async function connected(
   served: Served,
   cookie: string,
 ): Promise<{ clientId: string; access: string; refresh: string }> {

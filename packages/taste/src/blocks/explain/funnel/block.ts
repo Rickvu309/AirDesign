@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Stage, stages, keysOf, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Stage, stages, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -26,17 +26,17 @@ function checked(given: readonly Stage[]): readonly Stage[] {
     )
   const named = given.map(({ name }) => name)
   const twice = named.find((name, at) => named.indexOf(name) !== at)
-  if (twice !== undefined) refuse(`two stages are named "${twice}"; give each stage its own name`)
+  if (twice !== undefined) refuse(`two stages are named ${quote(twice)}; give each stage its own name`)
   const [first] = given
   if (first?.reason?.trim())
     refuse(
-      `"${first.name}" is the first stage and loses nothing, so it takes no reason; add the stage it narrows from, or leave its reason empty`,
+      `${quote(first.name)} is the first stage and loses nothing, so it takes no reason; add the stage it narrows from, or leave its reason empty`,
     )
   given.reduce<number | undefined>((before, { name, count }) => {
     if (typeof count !== "number") return before
     if (before !== undefined && count > before)
       refuse(
-        `"${name}" holds more than a stage before it; a funnel only narrows, so show a rise with a column chart or a waterfall`,
+        `${quote(name)} holds more than a stage before it; a funnel only narrows, so show a rise with a column chart or a waterfall`,
       )
     return count
   }, undefined)

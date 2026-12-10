@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { columnFrame, originBox, rowFrame } from "../../../tree/index.js"
@@ -20,9 +20,9 @@ function checkCauses(causes: readonly Cause[], effect: string): void {
   const names = causes.map(({ name }) => name.trim())
   if (names.includes("")) refuse("causes", "name every cause")
   const twice = names.find((name, at) => names.indexOf(name) !== at)
-  if (twice !== undefined) refuse("causes", `two causes are named "${twice}"; give each cause its own name`)
+  if (twice !== undefined) refuse("causes", `two causes are named ${quote(twice)}; give each cause its own name`)
   const odd = causes.find(({ role }) => !roles.includes(role))
-  if (odd !== undefined) refuse("causes", `${odd.name} must be a main or a contributing cause, not "${odd.role}"`)
+  if (odd !== undefined) refuse("causes", `${odd.name} must be a main or a contributing cause, not ${quote(odd.role)}`)
   if (!causes.some(({ role }) => role === "main")) refuse("causes", "name at least one main cause")
 }
 

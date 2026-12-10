@@ -1,4 +1,4 @@
-import { counts, type Item } from "../../../tree/index.js"
+import { counts, type Item, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import { joinLastWords } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -55,11 +55,11 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     for (let at = layer; !seen.has(at);) {
       seen.add(at)
       const zone = byZone.get(at)
-      if (zone === undefined) refuse("elements", `name the zone for layer "${layer}" in zones`)
+      if (zone === undefined) refuse("elements", `name the zone for layer ${quote(layer)} in zones`)
       if (!zone.within?.trim()) return at
       at = zone.within.trim()
     }
-    return refuse("zones", `place "${layer}" inside an estate without a cycle in within`)
+    return refuse("zones", `place ${quote(layer)} inside an estate without a cycle in within`)
   }
   const homeOf = new Map(elements.map(({ name, layer }) => [name.trim(), estateOf(layer.trim())]))
   const provider = estates.length === poster.estates ? estates[1]!.name.trim() : undefined
@@ -77,7 +77,7 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
       .map((part) => (name.trim() === provider ? { ...part, layer: `${provider} column`, zone: provider } : part)),
   )
   for (const { name } of estates)
-    if (![...homeOf.values()].includes(name.trim())) refuse("elements", `give "${name}" a part. ${alternative}`)
+    if (![...homeOf.values()].includes(name.trim())) refuse("elements", `give ${quote(name)} a part. ${alternative}`)
   const empty = ordered.find(({ does }) => does.trim() === "")
   if (empty !== undefined)
     refuse("elements", `give ${empty.name} a does line, such as "Primary route to AWS": poster cards show it`)
@@ -95,11 +95,11 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
   for (const { from, to, over } of transport) {
     for (const name of [from, to])
       if (!gateway.test(byName.get(name.trim())!.type))
-        refuse("links", `"${name}" needs a terminating gateway, router or VPN device in elements. ${alternative}`)
+        refuse("links", `${quote(name)} needs a terminating gateway, router or VPN device in elements. ${alternative}`)
     if (!bandwidth.test(over))
-      refuse("links", `give "${from}" to "${to}" its bandwidth in Mbps or Gbps in over. ${alternative}`)
+      refuse("links", `give ${quote(from)} to ${quote(to)} its bandwidth in Mbps or Gbps in over. ${alternative}`)
     if (!/\p{L}/u.test(over.replace(bandwidth, "")))
-      refuse("links", `name the circuit or tunnel for "${from}" to "${to}" in over. ${alternative}`)
+      refuse("links", `name the circuit or tunnel for ${quote(from)} to ${quote(to)} in over. ${alternative}`)
   }
   if (path.length === 1 || path.length > poster.path || (transport.length > 1 && path.length === 0))
     refuse("path", "give the parts of the normal route in order, two to four. A single link can leave path empty")
@@ -108,11 +108,12 @@ export function hybridPoster({ title, elements, zones, links, path }: Input, kit
     if (saysOf(link) === "")
       refuse(
         "links",
-        `use says to name what "${link.from}" to "${link.to}" does, as a verb phrase such as "Carries normal traffic"`,
+        `use says to name what ${quote(link.from)} to ${quote(link.to)} does, as a verb phrase such as "Carries normal traffic"`,
       )
   }
   for (const link of transport.filter((each) => !onPath(each) && transport.length > 1))
-    if (saysOf(link) === "") refuse("links", `use says to say when traffic uses "${link.from}" to "${link.to}"`)
+    if (saysOf(link) === "")
+      refuse("links", `use says to say when traffic uses ${quote(link.from)} to ${quote(link.to)}`)
   const drawn = links.map((link) =>
     onPath(link)
       ? { ...link, over: joinLastWords(link.over.trim()) }

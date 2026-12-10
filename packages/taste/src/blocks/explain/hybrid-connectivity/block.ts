@@ -1,4 +1,4 @@
-import { choice, counts, items, names, text, type Item } from "../../../tree/index.js"
+import { choice, counts, items, names, text, type Item, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
 import { protocolWord } from "../../../families/labels/index.js"
@@ -98,20 +98,20 @@ function connections(
     for (let at = layer; !seen.has(at);) {
       seen.add(at)
       const zone = byZone.get(at)
-      if (zone === undefined) refuse("elements", `name the zone for layer "${layer}" in zones`)
+      if (zone === undefined) refuse("elements", `name the zone for layer ${quote(layer)} in zones`)
       if (!zone.within?.trim()) return at
       at = zone.within.trim()
     }
-    return refuse("zones", `place "${layer}" inside an estate without a cycle in within`)
+    return refuse("zones", `place ${quote(layer)} inside an estate without a cycle in within`)
   }
   const across = kit.number("{sizing.hybridConnectivity.parts}")
   const ordered = estates.flatMap(({ name }) => {
     const parts = elements.filter(({ layer }) => estateOf(layer.trim()) === name.trim())
-    if (parts.length === 0) refuse("elements", `give "${name}" a terminating gateway. ${alternative}`)
+    if (parts.length === 0) refuse("elements", `give ${quote(name)} a terminating gateway. ${alternative}`)
     if (parts.length > across)
-      refuse("elements", `"${name}" holds more than ${String(across)} parts on this slide: split it`)
+      refuse("elements", `${quote(name)} holds more than ${String(across)} parts on this slide: split it`)
     if (new Set(parts.map(({ layer }) => layer.trim())).size > 1)
-      refuse("elements", `give "${name}" one layer so gateways meet across one gutter: split it`)
+      refuse("elements", `give ${quote(name)} one layer so gateways meet across one gutter: split it`)
     return parts
   })
   const byName = new Map(ordered.map((part) => [part.name, part]))
@@ -119,15 +119,15 @@ function connections(
     const source = byName.get(from)
     const target = byName.get(to)
     if (source === undefined || !gateway.test(source.type))
-      refuse("links", `"${from}" needs a terminating gateway, router or VPN device in elements. ${alternative}`)
+      refuse("links", `${quote(from)} needs a terminating gateway, router or VPN device in elements. ${alternative}`)
     if (target === undefined || !gateway.test(target.type))
-      refuse("links", `"${to}" needs a terminating gateway, router or VPN device in elements. ${alternative}`)
+      refuse("links", `${quote(to)} needs a terminating gateway, router or VPN device in elements. ${alternative}`)
     if (estateOf(source.layer.trim()) === estateOf(target.layer.trim()))
-      refuse("links", `"${from}" to "${to}" needs a gateway in each estate. ${alternative}`)
+      refuse("links", `${quote(from)} to ${quote(to)} needs a gateway in each estate. ${alternative}`)
     if (!bandwidth.test(over))
-      refuse("links", `give "${from}" to "${to}" its bandwidth in Mbps or Gbps in over. ${alternative}`)
+      refuse("links", `give ${quote(from)} to ${quote(to)} its bandwidth in Mbps or Gbps in over. ${alternative}`)
     if (!/\p{L}/u.test(over.replace(bandwidth, "")))
-      refuse("links", `name the circuit or tunnel for "${from}" to "${to}" in over. ${alternative}`)
+      refuse("links", `name the circuit or tunnel for ${quote(from)} to ${quote(to)} in over. ${alternative}`)
   }
   if (path.length === 1 || (links.length > 1 && path.length !== limits.path))
     refuse("path", "give both gateways on the normal route. A single link can leave path empty")
@@ -135,7 +135,10 @@ function connections(
     for (const { from, to, says } of links) {
       if (says?.trim()) continue
       const normal = from === path[0] && to === path[1]
-      refuse("links", `use says to ${normal ? "name the traffic on" : "say when traffic uses"} "${from}" to "${to}"`)
+      refuse(
+        "links",
+        `use says to ${normal ? "name the traffic on" : "say when traffic uses"} ${quote(from)} to ${quote(to)}`,
+      )
     }
   }
   return ordered

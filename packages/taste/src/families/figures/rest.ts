@@ -1,3 +1,4 @@
+import { quote } from "../../tree/index.js"
 import { type Axis, type Core, type Work, coreOf, firstContact, meets } from "./contact.js"
 import { figureFacts as f } from "./facts.js"
 import { shareVolume } from "./overlap.js"
@@ -32,7 +33,7 @@ export function amount(value: number, { unit }: Sizes, round: "up" | "down"): st
 }
 
 export const quoted = (names: readonly string[]) => {
-  const all = names.map((name) => `"${name}"`)
+  const all = names.map((name) => `${quote(name)}`)
   return all.length < 2 ? all.join("") : `${all.slice(0, -1).join(", ")} and ${all.at(-1)!}`
 }
 
@@ -63,7 +64,7 @@ function riders(scene: Scene, moved: ReadonlySet<string>): readonly string[] {
 export function moveWords(scene: Scene, names: readonly string[], axis: Axis, sign: 1 | -1, by: string) {
   const details = riders(scene, new Set(names))
   const one = names.length === 1
-  const what = one ? `"${names[0]!}"` : `${briefly(names)} together`
+  const what = one ? `${quote(names[0]!)}` : `${briefly(names)} together`
   const way = axis === 2 ? (sign > 0 ? "up" : "down") : `along ${sign > 0 ? "+" : "-"}${"xyz"[axis]!}`
   const change = sign > 0 ? `add ${by} to` : `subtract ${by} from`
   const also =
@@ -110,7 +111,7 @@ export function sinkSays(
   }
   const by = amount(deep, sizes, "up")
   const names = [...carried].map((at) => cores[at]!.name)
-  return `"${cores[mover]!.name}" sinks ${by} into "${cores[base]!.name}". ${moveWords(scene, names, axis, sign, by)}, so they only touch.`
+  return `${quote(cores[mover]!.name)} sinks ${by} into ${quote(cores[base]!.name)}. ${moveWords(scene, names, axis, sign, by)}, so they only touch.`
 }
 
 export function atRest(scene: Scene): readonly Core[] {
@@ -137,7 +138,7 @@ export function restProblems(
         if (boundsGap(cores[i]!, cores[j]!) > 0 || !shareVolume(cores[i]!, cores[j]!)) continue
         const said =
           sinkSays(scene, cores, [i, j], sizes, tally) ??
-          `"${cores[i]!.name}" and "${cores[j]!.name}" pass through each other. Move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face.`
+          `${quote(cores[i]!.name)} and ${quote(cores[j]!.name)} pass through each other. Move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face.`
         found.push({ code: "figure-sunk", says: `Put together (apart 0), ${said}` })
       }
   const floor = Math.min(...cores.map(({ bounds }) => bounds[2][0]))
@@ -181,7 +182,7 @@ export function restProblems(
       if (least >= drop.by) break
       tally.work += 1
       const by = firstContact(cores[at]!, cores[index]!)
-      if (by !== undefined && by < drop.by) drop = { by, onto: `"${cores[index]!.name}"` }
+      if (by !== undefined && by < drop.by) drop = { by, onto: `${quote(cores[index]!.name)}` }
     }
     const names = [
       ...new Set(
@@ -189,7 +190,7 @@ export function restProblems(
       ),
     ]
     const one = names.length === 1
-    const who = one ? `"${names[0]!}"` : briefly(names)
+    const who = one ? `${quote(names[0]!)}` : briefly(names)
     const by = amount(drop.by, sizes, "down")
     const move = moveWords(scene, names, 2, -1, by)
     const rest = `so ${one ? "it rests" : "they rest"} on ${drop.onto}`

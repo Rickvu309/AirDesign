@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -77,7 +77,7 @@ export const hubAndSpoke = defineBlock({
     named.forEach((name, at) => {
       if (name === "") throw new BlockPropertyError("items", "hub-and-spoke: name every item")
       if (named.indexOf(name) !== at)
-        throw new BlockPropertyError("items", `hub-and-spoke: two items are named "${name}"; name each item once`)
+        throw new BlockPropertyError("items", `hub-and-spoke: two items are named ${quote(name)}; name each item once`)
     })
     const keys = keysOf(named)
     const left = Math.ceil(given.length / 2)

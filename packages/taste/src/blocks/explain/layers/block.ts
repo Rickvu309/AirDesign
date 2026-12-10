@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -32,23 +32,25 @@ function checked(bands: readonly Band[], groups: readonly Group[]) {
   const named = bands.map(({ name }) => name.trim())
   named.forEach((name, at) => {
     if (name === "") refuse("bands", "name every band")
-    if (named.indexOf(name) !== at) refuse("bands", `two bands are named "${name}"; draw one band per level`)
+    if (named.indexOf(name) !== at) refuse("bands", `two bands are named ${quote(name)}; draw one band per level`)
   })
   for (const band of bands)
     if (partsOf(band).length > rules.mostParts)
       refuse(
         "bands",
-        `"${band.name}" holds ${String(partsOf(band).length)} parts; keep ${String(rules.mostParts)} at most and show the finer detail on a slide of its own`,
+        `${quote(band.name)} holds ${String(partsOf(band).length)} parts; keep ${String(rules.mostParts)} at most and show the finer detail on a slide of its own`,
       )
   const taken = new Set<number>()
   return groups.map(({ name, from, to }) => {
     const top = named.indexOf(from.trim())
     const bottom = named.indexOf(to.trim())
     if (name.trim() === "") refuse("groups", "name every group")
-    if (top < 0 || bottom < 0) refuse("groups", `"${name}" must run from one band's name to another's`)
-    if (bottom < top) refuse("groups", `"${name}" runs from "${from}" down to "${to}"; give the upper band first`)
+    if (top < 0 || bottom < 0) refuse("groups", `${quote(name)} must run from one band's name to another's`)
+    if (bottom < top)
+      refuse("groups", `${quote(name)} runs from ${quote(from)} down to ${quote(to)}; give the upper band first`)
     for (let at = top; at <= bottom; at += 1) {
-      if (taken.has(at)) refuse("groups", `"${named[at]!}" sits in two groups; a band belongs to one group at most`)
+      if (taken.has(at))
+        refuse("groups", `${quote(named[at]!)} sits in two groups; a band belongs to one group at most`)
       taken.add(at)
     }
     return { name, top, rows: bottom - top + 1 }

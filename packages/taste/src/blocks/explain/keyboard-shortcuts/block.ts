@@ -1,5 +1,5 @@
 import { textLayer } from "../../../parts/index.js"
-import { BlockPropertyError, type Item, items, keysOf } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, quote } from "../../../tree/index.js"
 import { drawBlock, type Child, type LayoutFrame, columnFrame, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -86,7 +86,7 @@ export function stepsOf(keys: string): readonly (readonly string[])[] {
     if (pressed.some((key) => key === ""))
       throw new BlockPropertyError(
         "shortcuts",
-        `keyboard-shortcuts: "${keys}" has an empty key. Join keys pressed together with +, keys pressed in turn with a comma, and spell out the Plus sign and Comma keys.`,
+        `keyboard-shortcuts: ${quote(keys)} has an empty key. Join keys pressed together with +, keys pressed in turn with a comma, and spell out the Plus sign and Comma keys.`,
       )
     return pressed.map(nameOf).sort((a, b) => rank(a) - rank(b))
   })
@@ -116,7 +116,7 @@ function groupsOf(shortcuts: readonly Shortcut[]) {
   if (repeated !== undefined)
     throw new BlockPropertyError(
       "shortcuts",
-      `keyboard-shortcuts: list the shortcuts of the group "${repeated}" together, one group after another.`,
+      `keyboard-shortcuts: list the shortcuts of the group ${quote(repeated)} together, one group after another.`,
     )
   return groups
 }

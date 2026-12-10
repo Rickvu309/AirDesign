@@ -1,4 +1,4 @@
-import { filled, items, text, counts } from "../../../tree/index.js"
+import { filled, items, text, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
@@ -117,13 +117,14 @@ export const systemContext = defineBlock({
     for (const [at, neighbour] of [...all.values()].entries()) {
       const { name, kind, description, direction, interaction, key } = neighbour
       if (name === system.trim()) refuse("neighbours", "give every neighbour a name distinct from the system")
-      if (kind !== "person" && kind !== "system") refuse("neighbours", `set the kind of "${name}" to person or system`)
+      if (kind !== "person" && kind !== "system")
+        refuse("neighbours", `set the kind of ${quote(name)} to person or system`)
       if (direction !== "in" && direction !== "out")
-        refuse("neighbours", `set the direction for "${name}" to in or out`)
-      if (!filled("").accepts(description)) refuse("neighbours", `give "${name}" a short description`)
+        refuse("neighbours", `set the direction for ${quote(name)} to in or out`)
+      if (!filled("").accepts(description)) refuse("neighbours", `give ${quote(name)} a short description`)
       const label = interaction.trim()
       if (label.split(/\s+/).length < limits.words || /^uses[.!]?$/iu.test(label))
-        refuse("neighbours", `state the intent of the relationship with "${name}" in a specific action`)
+        refuse("neighbours", `state the intent of the relationship with ${quote(name)} in a specific action`)
       const { row, col, direction: inward, reverse, port } = positions[at]!
       const place = `Place: ${key}`
       const body = kit.part(

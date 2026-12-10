@@ -1,5 +1,5 @@
 import type { Box, Point } from "@airdesign/doom"
-import { type Child, type LayoutFrame, type Place } from "../../tree/index.js"
+import { type Child, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { markPlate } from "./dark-marks.js"
 import { type Channel, type Gutter, NoGutter, rowsLanes } from "./rows-lanes.js"
@@ -54,12 +54,12 @@ function bands(parts: readonly ZonePart[], zones: readonly Zone[], refuse: RowsI
     const key = name.trim()
     if (key === "" || names.has(key))
       refuse("elements", "give each part a name distinct from the other parts and boundaries")
-    if (!type.trim() || !does.trim()) refuse("elements", `give "${key}" a type and a short description`)
+    if (!type.trim() || !does.trim()) refuse("elements", `give ${quote(key)} a type and a short description`)
     names.add(key)
   }
   const enclosed = zones.map((zone) => {
     const members = parts.filter(({ layer }) => layer.trim() === zone.name.trim())
-    if (members.length === 0) refuse("zones", `"${zone.name}" is empty. Put its parts in that boundary`)
+    if (members.length === 0) refuse("zones", `${quote(zone.name)} is empty. Put its parts in that boundary`)
     return { zone, members }
   })
   const outside = parts.filter(({ layer }) => !enclosed.some(({ zone }) => zone.name.trim() === layer.trim()))
@@ -238,7 +238,7 @@ function rowsOnce(
     const headingHeight = Math.max(zoneIcon, heading.h)
     const outerWidth = span(count)
     if (headingWidth > outerWidth - 2 * inset)
-      refuse("zones", `give "${zone.name}" a shorter display name for the boundary`)
+      refuse("zones", `give ${quote(zone.name)} a shorter display name for the boundary`)
     const kind = zone.kind?.trim().toUpperCase() ?? ""
     const job = [kind, zone.does?.trim() ?? ""].filter(Boolean).join("\n")
     const jobSize = kit.labelSize(job, "caption", space(count))

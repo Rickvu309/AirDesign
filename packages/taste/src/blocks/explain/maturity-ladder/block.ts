@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import {
   type Child,
   type LayoutFrame,
@@ -42,18 +42,19 @@ function checked(levels: readonly Level[], current: string, target: string) {
   const names = levels.map(({ name }) => name.trim())
   names.forEach((name, at) => {
     if (name === "") refuse("levels", `name level ${String(at + 1)}`)
-    if (names.indexOf(name) !== at) refuse("levels", `two levels are named "${name}"; give each level its own name`)
+    if (names.indexOf(name) !== at)
+      refuse("levels", `two levels are named ${quote(name)}; give each level its own name`)
   })
   const top = levels.at(-1)!
   if (top.next.trim() !== "")
     refuse(
       "levels",
-      `"${top.name}" is the top level, so nothing lies above it; leave its next empty and say what is true there in its description`,
+      `${quote(top.name)} is the top level, so nothing lies above it; leave its next empty and say what is true there in its description`,
     )
   const now = placed(names, "current", current)
   const aim = placed(names, "target", target)
   if (now >= 0 && aim >= 0 && aim <= now)
-    refuse("target", `the target must be a level above the current level, "${names[now]!}"`)
+    refuse("target", `the target must be a level above the current level, ${quote(names[now]!)}`)
   return { now, aim }
 }
 

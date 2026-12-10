@@ -1,5 +1,5 @@
 import { type NodeId, propOf } from "@airdesign/doom"
-import { BlockPropertyError, choice, items, names, counts } from "../../../tree/index.js"
+import { BlockPropertyError, choice, items, names, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
@@ -190,7 +190,7 @@ export const architecture = defineBlock({
     const name = (id: string) => propOf(doom.nodes.get(id as NodeId), "name") ?? "a link"
     refuse(
       "links",
-      `"${name(pair[0])}" and "${name(pair[1])}" would touch and read as one line: link fewer parts across the same gap, or list the parts in another order`,
+      `${quote(name(pair[0]))} and ${quote(name(pair[1]))} would touch and read as one line: link fewer parts across the same gap, or list the parts in another order`,
     )
   },
   build: (given, kit) => {
@@ -204,7 +204,7 @@ export const architecture = defineBlock({
         const after = elements[middle]?.name ?? "the data tier"
         return refuse(
           field,
-          `${note}. To fit it, split it into two diagrams between "${before}" and "${after}" and use a handoff in both.`,
+          `${note}. To fit it, split it into two diagrams between ${quote(before)} and ${quote(after)} and use a handoff in both.`,
         )
       }
       if (!fits(input, poster, poster.layers))

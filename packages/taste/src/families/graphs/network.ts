@@ -1,4 +1,4 @@
-import { BlockPropertyError, filled, keysOf } from "../../tree/index.js"
+import { BlockPropertyError, filled, keysOf, quote } from "../../tree/index.js"
 import type { LayoutFrame } from "../../tree/index.js"
 
 export const rankNames = ["1", "2", "3", "4"] as const
@@ -25,11 +25,11 @@ export function networkRules(block: string, advice: string) {
     return links.map((link) => {
       const from = link.from.trim()
       const to = link.to.trim()
-      const start = nodes.get(from) ?? refuse("links", `name a listed source for "${link.from}"`)
-      const end = nodes.get(to) ?? refuse("links", `name a listed target or prerequisite for "${link.to}"`)
-      if (start === end) refuse("links", `"${from}" must link to a different item`)
+      const start = nodes.get(from) ?? refuse("links", `name a listed source for ${quote(link.from)}`)
+      const end = nodes.get(to) ?? refuse("links", `name a listed target or prerequisite for ${quote(link.to)}`)
+      if (start === end) refuse("links", `${quote(from)} must link to a different item`)
       const pair = JSON.stringify([from, to])
-      if (seen.has(pair)) refuse("links", `"${from}" to "${to}" is listed twice`)
+      if (seen.has(pair)) refuse("links", `${quote(from)} to ${quote(to)} is listed twice`)
       seen.add(pair)
       return { ...link, from, to, name: `${start.key} → ${end.key}`, start: start.key, end: end.key }
     })

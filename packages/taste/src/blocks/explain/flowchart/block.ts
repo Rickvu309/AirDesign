@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -23,7 +23,8 @@ const refuse = (field: string, note: string): never => {
 function checkLine(steps: readonly Step[]): readonly Kind[] {
   const kinds = steps.map(({ name, kind }) => {
     if (name.trim() === "") refuse("steps", "name every step")
-    if (!kindsOnLine.includes(kind)) refuse("steps", `${name} must be a start, step, decision or end, not "${kind}"`)
+    if (!kindsOnLine.includes(kind))
+      refuse("steps", `${name} must be a start, step, decision or end, not ${quote(kind)}`)
     return kind as Kind
   })
   if (kinds[0] !== "start") refuse("steps", "begin the main line with its start")
@@ -51,14 +52,14 @@ function checkBranches(steps: readonly Step[], kinds: readonly Kind[], branches:
   const main = steps.map(({ name }) => name)
   const all = [...main, ...branches.map(({ name }) => name)]
   const twice = all.find((name, at) => all.indexOf(name) !== at)
-  if (twice !== undefined) refuse("branches", `two nodes are named "${twice}"; give each node its own name`)
+  if (twice !== undefined) refuse("branches", `two nodes are named ${quote(twice)}; give each node its own name`)
   for (const { from, says, name, to } of branches) {
     const at = main.indexOf(from)
     if (at === -1 || kinds[at] !== "decision") refuse("branches", `${from} is no decision on the main line`)
     if (name.trim() === "") refuse("branches", `name the step after ${from}`)
     if (says.trim() === "") refuse("branches", `${from} to ${name}: say the answer this exit stands for, such as "No"`)
     if (says.trim() === steps[at]!.says.trim())
-      refuse("branches", `${from}: each exit stands for a different answer, but both say "${says}"`)
+      refuse("branches", `${from}: each exit stands for a different answer, but both say ${quote(says)}`)
     if (to !== "" && !main.includes(to)) refuse("branches", `${name} goes on to ${to}, which is not on the main line`)
     if (to === from || to === main[0])
       refuse("branches", `${name} cannot return to ${to}; return to a step after the start and before ${from}`)

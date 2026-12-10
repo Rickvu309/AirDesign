@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, gridFrame, noPadding, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -24,7 +24,7 @@ function checked(tiers: readonly Tier[], order: string): readonly Tier[] {
   const named = tiers.map(({ name }) => name.trim())
   named.forEach((name, at) => {
     if (name === "") refuse("tiers", `name tier ${String(at + 1)}`)
-    if (named.indexOf(name) !== at) refuse("tiers", `two tiers are named "${name}"; give each level its own name`)
+    if (named.indexOf(name) !== at) refuse("tiers", `two tiers are named ${quote(name)}; give each level its own name`)
   })
   if (order.trim() === "")
     refuse(

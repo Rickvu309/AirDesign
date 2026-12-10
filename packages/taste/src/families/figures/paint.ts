@@ -1,4 +1,4 @@
-import { BlockPropertyError, type TemplateProps } from "../../tree/index.js"
+import { BlockPropertyError, type TemplateProps, quote } from "../../tree/index.js"
 import { type Flat, project, viewOf } from "./camera.js"
 import { type FigurePiece, layersOf, placedOf } from "./paths.js"
 import { type Piece, type Tally, isRound, overlapOnScreen, paintOrder, planesOf, pointsOf } from "./depth.js"
@@ -233,7 +233,7 @@ export function sketchFigure(
   if (shared !== undefined) {
     throw new BlockPropertyError(
       "parts",
-      `figure: ${shared[0] === shared[1] ? `"${shared[0]}" passes through itself` : `${quoted(shared)} pass through each other`}. Parts meet flush, tangent or rim on surface: move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face`,
+      `figure: ${shared[0] === shared[1] ? `${quote(shared[0])} passes through itself` : `${quoted(shared)} pass through each other`}. Parts meet flush, tangent or rim on surface: move one so they only touch, and write a shaft through a housing as the pieces that show, each ending on the housing's face`,
     )
   }
   const view = viewOf(scene.camera)

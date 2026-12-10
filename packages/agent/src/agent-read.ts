@@ -27,10 +27,10 @@ import {
   uniformAlign,
   uniformColor,
 } from "@airdesign/doom"
+import { verbatim } from "@airdesign/taste"
 
 type Line = Extract<Geometry, { kind: "line" }>
 
-const quoted = (words: string) => JSON.stringify(words)
 const num = (value: number) => String(Number(value.toPrecision(12)))
 const iconWords = (name: string) => (name.startsWith("lucide/") ? name.slice("lucide/".length) : name)
 
@@ -122,7 +122,7 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   const opacity = propOf(node, "opacity")
   const text = propOf(node, "text")
   const geometry = propOf(node, "geometry")
-  if (name !== undefined) out.push(`name=${quoted(name)}`)
+  if (name !== undefined) out.push(`name=${verbatim(name)}`)
   if (fills !== undefined && fills.length > 0) out.push(`fill=${paintWords(fills)}`)
   if (strokes !== undefined && strokes.length > 0) out.push(`stroke=${paintWords(strokes)}`)
   if (stroke !== undefined && strokes !== undefined && strokes.length > 0) out.push(`strokeWidth=${num(stroke.weight)}`)
@@ -171,12 +171,12 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   if (geometry?.kind === "icon") out.push(`icon=${iconWords(geometry.name)}`)
   if (geometry?.kind === "path") {
     out.push(`fillStroke=${String(geometry.fillStroke === true)}`)
-    if (detail) out.push(`d=${quoted(geometry.d)}`)
+    if (detail) out.push(`d=${verbatim(geometry.d)}`)
   }
   if (geometry?.kind === "line") out.push(...lineWords(geometry))
   const kept = keptWords(node)
   if (kept !== undefined) out.push(`kept=${kept}`)
-  if (text !== undefined) out.push(`text=${quoted(textToMarkdown(text))}`)
+  if (text !== undefined) out.push(`text=${verbatim(textToMarkdown(text))}`)
   return out
 }
 
@@ -208,12 +208,12 @@ function blockWords(node: Node): readonly string[] {
   const origin = propOf(node, "origin")
   if (origin === undefined) return []
   const props = inert(JSON.stringify(origin.props))
-  const shown = props.length <= propsShown ? props : `get({ target: ${quoted(node.id)} }).origin.props`
+  const shown = props.length <= propsShown ? props : `get({ target: ${verbatim(node.id)} }).origin.props`
   const name = inert(origin.block)
   return [
-    `block=${name.length <= blockShown && !/\s/u.test(name) ? name : quoted(name.slice(0, blockShown))}`,
+    `block=${name.length <= blockShown && !/\s/u.test(name) ? name : verbatim(name.slice(0, blockShown))}`,
     `props=${shown}`,
-    `(its layers draw from props: change its data with update({ target: ${quoted(node.id)}, props }))`,
+    `(its layers draw from props: change its data with update({ target: ${verbatim(node.id)}, props }))`,
   ]
 }
 
@@ -252,7 +252,7 @@ function faceWords(font: string | undefined, bold: boolean | undefined): readonl
   if (font === undefined) return bold === undefined ? [] : [`weight=${bold ? "Bold" : "Regular"}`]
   const painted = paintedFace(font, 400, bold)
   const resting = bold === undefined && painted.family === font
-  return [`font=${quoted(painted.family)}`, ...(resting ? [] : [`weight=${painted.name}`])]
+  return [`font=${verbatim(painted.family)}`, ...(resting ? [] : [`weight=${painted.name}`])]
 }
 
 function overrideWords(text: Text): readonly string[] {
@@ -312,12 +312,12 @@ function slideLine(node: Node): string {
   return [
     "slide",
     node.id,
-    ...(name === undefined ? [] : [quoted(name)]),
+    ...(name === undefined ? [] : [verbatim(name)]),
     ...(propOf(node, "hidden") === true ? ["hidden"] : []),
     ...(propOf(node, "skipped") === true ? ["skipped"] : []),
     ...(transition === undefined ? [] : [`transition=${transition.kind}/${String(transition.ms)}`]),
     ...(fills !== undefined && fills.length > 0 ? [`fill=${paintWords(fills)}`] : []),
-    ...(notes === undefined || notes.chars === "" ? [] : [`notes=${quoted(notes.chars)}`]),
+    ...(notes === undefined || notes.chars === "" ? [] : [`notes=${verbatim(notes.chars)}`]),
     ...(group === undefined ? [] : [`group=${group}`]),
   ].join(" ")
 }

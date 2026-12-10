@@ -1,6 +1,6 @@
 import { type Doom, type NodeId, deckOf, descendantsOf, propOf } from "@airdesign/doom"
 
-import { BlockPropertyError } from "./tree/index.js"
+import { BlockPropertyError, quote } from "./tree/index.js"
 import { definitionNamed } from "./catalog/index.js"
 import {
   type FigureProblem as Found,
@@ -25,7 +25,7 @@ function hiddenLabels(doom: Doom, figure: NodeId, pins: unknown): readonly Figur
           {
             node: figure,
             code: "figure-label-hidden" as const,
-            says: `"${on}" is hidden or seen edge-on at this angle, so its label "${label}" is not drawn. Turn the camera until "${on}" shows, or name a part the reader can see.`,
+            says: `${quote(on)} is hidden or seen edge-on at this angle, so its label ${quote(label)} is not drawn. Turn the camera until ${quote(on)} shows, or name a part the reader can see.`,
           },
         ],
   )

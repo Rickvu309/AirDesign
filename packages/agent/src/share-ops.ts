@@ -8,6 +8,18 @@ import type { AccountContext, AccountHost } from "./operation.js"
 export const shareOwnerOnly =
   "Only the owner can change who has access, change a template's access, or publish it. Ask the owner to do it."
 
+export const personWidens =
+  "Only the person can let more people see a deck or template. They do it in the editor with Share, or with Present for a present link. Nothing changed: tell them what to share and with whom."
+
+function widens(ask: ShareAsk): boolean {
+  if (ask.verb === "share") return true
+  if (ask.verb === "shareLink") return ask.access !== "restricted"
+  if (ask.verb === "presentLink") return ask.on
+  if (ask.verb === "templateAccess") return ask.visibility !== "restricted"
+  if (ask.verb === "publishTemplate") return ask.visibility !== undefined && ask.visibility !== "restricted"
+  return false
+}
+
 const whichOne = "Send either deck or template, not both. Leave both out to mean the deck this call opened."
 const needsDeck = "Send deck, or call this with a deck open."
 const needsRole = 'A deck share needs role: "can-view" or "can-edit".'
@@ -51,6 +63,7 @@ async function runShareOp(
     const { ok: _ok, refusal, ...detail } = read
     return { ok: false, answer: refused(refusal, detail) }
   }
+  if (widens(read.ask)) return { ok: false, answer: refused("person", { note: personWidens }) }
   const ask = aimed(read.ask, open)
   if (typeof ask === "string") return { ok: false, answer: refused("field", { note: ask }) }
   if (host.sharing === undefined) return { ok: false, answer: refused("store") }

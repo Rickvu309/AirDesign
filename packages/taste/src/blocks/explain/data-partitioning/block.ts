@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, counts, type Item, items, keysOf, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, type Item, items, keysOf, text, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { partitionExample } from "./partition-example.js"
@@ -39,7 +39,8 @@ function byName<T extends { readonly name: string }>(list: readonly T[], field: 
 
 function shardOrder(shards: readonly Part[], ranges: readonly Range[], strategy: string): readonly string[] {
   const named = byName(shards, "parts")
-  for (const { label, shard } of ranges) if (!named.has(shard)) refuse("ranges", `assign "${label}" to a named shard`)
+  for (const { label, shard } of ranges)
+    if (!named.has(shard)) refuse("ranges", `assign ${quote(label)} to a named shard`)
   const order = [...new Set(ranges.map(({ shard }) => shard))]
   if (order.length !== shards.length) refuse("ranges", "assign at least one range or bucket to every shard")
   const groups = ranges.filter(({ shard }, index) => index === 0 || ranges[index - 1]?.shard !== shard)
@@ -94,13 +95,13 @@ function groupsOf(
     group.set(to, replica)
   }
   for (const replica of replicas) {
-    if (!owned.has(replica.name)) signature("links", `link replica "${replica.name}" from its shard`)
-    if (!replica.role?.trim()) signature("parts", `give replica "${replica.name}" its role`)
+    if (!owned.has(replica.name)) signature("links", `link replica ${quote(replica.name)} from its shard`)
+    if (!replica.role?.trim()) signature("parts", `give replica ${quote(replica.name)} its role`)
     if (!hosts.has(replica.layer))
-      refuse("zones", `name the host zone "${replica.layer}" for replica "${replica.name}"`)
+      refuse("zones", `name the host zone ${quote(replica.layer)} for replica ${quote(replica.name)}`)
   }
   for (const [shard, group] of byShard)
-    if (group.size === 0) signature("links", `link at least one replica from "${shard}"`)
+    if (group.size === 0) signature("links", `link at least one replica from ${quote(shard)}`)
   return { shards, byShard }
 }
 
@@ -126,7 +127,7 @@ function replicaWords(replicas: readonly Part[], hosts: ReadonlyMap<string, stri
     const stacked = `**${role}**\n${places.join(", ")}`
     const tall = kit.number("{sizing.dataPartitioning.replica.tall}")
     if (kit.labelSize(stacked, "caption", width).h <= tall) return stacked
-    return refuse("parts", `shorten the role or host list for "${first.name}" so both fit in two lines`)
+    return refuse("parts", `shorten the role or host list for ${quote(first.name)} so both fit in two lines`)
   })
 }
 

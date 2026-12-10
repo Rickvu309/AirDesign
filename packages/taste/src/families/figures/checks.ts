@@ -1,3 +1,4 @@
+import { quote } from "../../tree/index.js"
 import { type Sized, detailProblems } from "./ends.js"
 import { figureFacts as f } from "./facts.js"
 import type { Work } from "./contact.js"
@@ -87,7 +88,7 @@ function slabProblems(scene: Scene): readonly Found[] {
   return [
     {
       code: "figure-slabs",
-      says: `"${solids[most]!.name}" holds ${String(Math.floor(share * f.percent))}% of the figure's volume, so it reads as one plain slab. Build it from the parts it is made of (a base, a frame, panels, a door with its handle), each a box, cylinder or rod of its own.`,
+      says: `${quote(solids[most]!.name)} holds ${String(Math.floor(share * f.percent))}% of the figure's volume, so it reads as one plain slab. Build it from the parts it is made of (a base, a frame, panels, a door with its handle), each a box, cylinder or rod of its own.`,
     },
   ]
 }

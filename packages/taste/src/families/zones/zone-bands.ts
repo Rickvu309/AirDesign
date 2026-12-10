@@ -1,4 +1,4 @@
-import { type Child, drawBlock, type Place } from "../../tree/index.js"
+import { type Child, drawBlock, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { Refuse, Zone, ZonePart } from "./zone-layout.js"
 import type { Cable, Gutter } from "./zone-links.js"
@@ -58,7 +58,7 @@ export function bandsOf(
     const name = bandName(part)
     if (name === "") continue
     if (!named.includes(name))
-      refuse("elements", `${part.name} names an unknown zone "${name}": add it to zones, or fix its spelling`)
+      refuse("elements", `${part.name} names an unknown zone ${quote(name)}: add it to zones, or fix its spelling`)
     const ranks = ranksByBand.get(name) ?? new Set()
     ranks.add(rankOf.get(part.name)!)
     ranksByBand.set(name, ranks)
@@ -67,9 +67,9 @@ export function bandsOf(
     const name = raw.trim()
     const ranks = ranksByBand.get(name)
     if (ranks === undefined) return []
-    if (named.indexOf(name) !== index) refuse("zones", `two zones are named "${name}"; give each its own name`)
+    if (named.indexOf(name) !== index) refuse("zones", `two zones are named ${quote(name)}; give each its own name`)
     if (parts.some((part) => part.name.trim() === name))
-      refuse("zones", `"${name}" names a part and a zone; name the zone apart from its parts`)
+      refuse("zones", `${quote(name)} names a part and a zone; name the zone apart from its parts`)
     if (layers.includes(name)) refuse("zones", `${name} is a band and a layer: give the band its own name`)
     if (zones.some(({ within }) => within?.trim() === name))
       refuse("zones", `${name} is a band: move its child zones within a column zone, or leave their within empty`)

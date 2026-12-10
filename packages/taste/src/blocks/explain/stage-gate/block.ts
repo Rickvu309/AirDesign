@@ -8,6 +8,7 @@ import {
   keysOf,
   text,
   counts,
+  quote,
 } from "../../../tree/index.js"
 import {
   type Child,
@@ -52,7 +53,8 @@ function checked(stages: readonly Stage[], gates: readonly Gate[]) {
   const names = stages.map(({ name }) => name.trim())
   names.forEach((name, at) => {
     if (name === "") refuse("stages", `name stage ${String(at + 1)}`)
-    if (names.indexOf(name) !== at) refuse("stages", `two stages are named "${name}"; give each stage its own name`)
+    if (names.indexOf(name) !== at)
+      refuse("stages", `two stages are named ${quote(name)}; give each stage its own name`)
   })
   gates.forEach(({ name }, at) => {
     if (name.trim() === "")

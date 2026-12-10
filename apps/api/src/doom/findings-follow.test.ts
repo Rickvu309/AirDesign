@@ -179,13 +179,13 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "figure-near-miss": figureMove,
   "figure-hanging": figureMove,
   "figure-detail-off": (said, script) => {
-    const [, name, length] = said.note.match(/"(.+?)" runs past the edge.+Shorten its length to ([\d.]+)/)!
+    const [, name, length] = said.note.match(/: "([^"]+)" runs past the edge.+Shorten its length to ([\d.]+)/)!
     const figure = figureOf(script)
     for (const part of figure.parts) if (part.name === name) part.length = Number(length)
     return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
   },
   "figure-arrow-backward": (said, script) => {
-    const [, name, move] = said.note.match(/"(.+?)" is named for .+Set its move to "(\w+)"/)!
+    const [, name, move] = said.note.match(/: "([^"]+)" is named for .+Set its move to "(\w+)"/)!
     const figure = figureOf(script)
     for (const part of figure.parts) if (part.name === name) part.move = move!
     return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`

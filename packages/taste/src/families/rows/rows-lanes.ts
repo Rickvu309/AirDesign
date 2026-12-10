@@ -1,5 +1,5 @@
 import type { Box, Geometry, Point } from "@airdesign/doom"
-import { type Child, drawBlock, spendBuild } from "../../tree/index.js"
+import { type Child, drawBlock, spendBuild, quote } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { protocolWord } from "../labels/index.js"
@@ -160,7 +160,7 @@ function gutterLimit(name: string, says: string, over: string, laneFor: (what: s
   const fits = (what: string, how: string) => over.length <= labelChars && laneFor(what, how) !== undefined
   const saysRoom = longestHeld(says, (words) => fits(words, over))
   if (saysRoom > 0)
-    return `shorten "${says}" on ${name} to ${String(saysRoom)} characters or fewer so its label fits a clear gutter, in two words or more`
+    return `shorten ${quote(says)} on ${name} to ${String(saysRoom)} characters or fewer so its label fits a clear gutter, in two words or more`
   const overRoom = Math.max(
     0,
     mostThatFits(
@@ -170,9 +170,9 @@ function gutterLimit(name: string, says: string, over: string, laneFor: (what: s
     ),
   )
   if (overRoom === over.length)
-    return `shorten "${says}" on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as "${twoWords}", so its label fits a clear gutter`
+    return `shorten ${quote(says)} on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as ${quote(twoWords)}, so its label fits a clear gutter`
   return overRoom > 0
-    ? `shorten over "${over}" on ${name} to ${String(overRoom)} characters or fewer so its label fits a clear gutter and says keeps two words`
+    ? `shorten over ${quote(over)} on ${name} to ${String(overRoom)} characters or fewer so its label fits a clear gutter and says keeps two words`
     : undefined
 }
 
@@ -181,7 +181,7 @@ export class NoGutter extends Error {
   readonly to: string
   readonly cards: ReadonlyMap<string, Rect>
   constructor(from: string, to: string, cards: ReadonlyMap<string, Rect>) {
-    super(`there is no clear gutter for "${from} to ${to}"`)
+    super(`there is no clear gutter for ${quote(`${from} to ${to}`)}`)
     this.from = from
     this.to = to
     this.cards = cards

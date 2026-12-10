@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Finding, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Finding, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Branch, branches } from "../../../tree-props.js"
 import { type Child, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -20,18 +20,20 @@ function placed(question: string, tree: readonly Branch[]): readonly Placed[] {
   const walk = (branch: Branch, depth: number, parent: string | undefined) => {
     const kids = branch.children ?? []
     if (kids.length === 1 || kids.length > rules.split)
-      refuse(`"${branch.text}" splits into ${String(kids.length)}; a split takes 2 to ${String(rules.split)} parts`)
+      refuse(
+        `${quote(branch.text)} splits into ${String(kids.length)}; a split takes 2 to ${String(rules.split)} parts`,
+      )
     if (kids.length > 0 && branch.status !== undefined)
-      refuse(`"${branch.text}" has children, so they carry its status; remove its status`)
+      refuse(`${quote(branch.text)} has children, so they carry its status; remove its status`)
     if (kids.length === 0 && branch.status === undefined)
-      refuse(`"${branch.text}" needs a status: proven, disproven or open`)
+      refuse(`${quote(branch.text)} needs a status: proven, disproven or open`)
     all.push({ branch, depth, parent })
     for (const kid of kids) walk(kid, depth + 1, branch.text)
   }
   walk({ text: question, children: tree }, 0, undefined)
   const said = all.map(({ branch }) => branch.text)
   const twice = said.find((each, at) => said.indexOf(each) !== at)
-  if (twice !== undefined) refuse(`"${twice}" appears twice; each node in a tree says something different`)
+  if (twice !== undefined) refuse(`${quote(twice)} appears twice; each node in a tree says something different`)
   return all
 }
 

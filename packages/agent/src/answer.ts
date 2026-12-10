@@ -24,6 +24,7 @@ export const refusalWords = {
     "That run has stopped, never started, or is another agent's, and nothing landed. Send the call without runId to start a new run.",
   "last-slide":
     "A deck keeps at least one slide, so nothing landed. Leave one slide in the deck, or add the new slide in the same call.",
+  person: "Only the person can do this, in the editor, and nothing changed.",
   payload: "The deck is too large for this call, and nothing landed.",
   store: "The deck could not be read or saved, and nothing changed. Send the call again.",
   fonts:

@@ -1,7 +1,8 @@
-import { accountRoutes, doomRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { accountRoutes, doomRoutes, presentRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
+import { connected } from "./testing/filled-account.js"
 import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
@@ -24,11 +25,19 @@ afterAll(async () => {
   await stack.close()
 })
 
-async function agentOf(who: Person) {
+type Caller = "aira" | "grant"
+
+async function headersOf(who: Person, caller: Caller): Promise<Record<string, string>> {
+  if (caller === "aira") return { cookie: who.cookie }
+  const { access } = await connected({ base: stack.base, mails: [], store: stack.store }, who.cookie)
+  return { authorization: `Bearer ${access}` }
+}
+
+async function agentOf(who: Person, caller: Caller = "aira") {
   const client = new Client({ name: "airdesign-test", version: "0.0.0" })
   await client.connect(
     new StreamableHTTPClientTransport(new URL(`${stack.base}/mcp`), {
-      requestInit: { headers: { cookie: who.cookie } },
+      requestInit: { headers: await headersOf(who, caller) },
     }),
   )
   clients.push(client)
@@ -46,72 +55,71 @@ async function agentOf(who: Person) {
 
 const roleOf = async (who: Person, deck: string) => (await stack.post(doomRoutes.open.path, { deck }, who)).role
 
-describe("an agent shares a deck through airdesign_execute", () => {
-  it("invites with a role, changes it, removes it, and emails the person once", async () => {
+const personOnly = { ok: false, refusal: "person", note: expect.stringContaining("Only the person") }
+
+describe.each(["aira", "grant"] as const)("through %s, an agent never lets more people see a deck", (caller) => {
+  it("refuses to invite anyone, open the link or turn on a present link, and nothing changes", async () => {
     const deck = await stack.deckOf(owner)
-    const execute = await agentOf(owner)
-    const shared = await execute(`share({ deck: "${deck}", email: "${viewer.email}", role: "can-view" })`)
-    expect(shared).toMatchObject({ ok: true, note: expect.stringContaining("Sharing changed") })
-    expect(shared.result.people).toEqual([
-      expect.objectContaining({ role: "owner", email: owner.email }),
-      expect.objectContaining({ role: "can-view", email: viewer.email }),
+    const execute = await agentOf(owner, caller)
+    for (const script of [
+      `share({ deck: "${deck}", email: "${viewer.email}", role: "can-view" })`,
+      `share({ email: "${viewer.email}", role: "can-edit" })`,
+      `shareLink({ access: "everyone", role: "can-view" })`,
+      `shareLink({ access: "everyone", role: "can-edit" })`,
+      "presentLink({ on: true })",
     ])
-    expect(await roleOf(viewer, deck)).toBe("can-view")
-    await execute(`share({ email: "${viewer.email}", role: "can-edit" })`, deck)
-    expect(await roleOf(viewer, deck)).toBe("can-edit")
-    expect(stack.mailsTo(viewer.email).filter((mail) => mail.text.includes(deck))).toHaveLength(1)
-    const people = await execute(`unshare({ email: "${viewer.email}" }); people({})`, deck)
-    expect(people.result.people).toHaveLength(1)
+      expect(await execute(script, deck)).toMatchObject(personOnly)
     expect((await stack.post(doomRoutes.open.path, { deck }, viewer)).ok).toBe(false)
+    expect((await stack.post(doomRoutes.open.path, { deck }, stranger)).ok).toBe(false)
+    expect(stack.mailsTo(viewer.email).filter((mail) => mail.text.includes(deck))).toHaveLength(0)
+    const people = await stack.post(shareRoutes.people.path, { deck }, owner)
+    expect(people.present).toBeNull()
+    expect(people.people).toHaveLength(1)
   })
 
-  it("opens the deck to anyone signed in with the link, at the link's role", async () => {
+  it("still narrows who can see it: removes a person, closes the link, turns off the present link", async () => {
     const deck = await stack.deckOf(owner)
-    const execute = await agentOf(owner)
-    expect((await stack.post(doomRoutes.open.path, { deck }, stranger)).ok).toBe(false)
-    expect(await execute(`shareLink({ access: "everyone", role: "can-view" })`, deck)).toMatchObject({
-      ok: true,
-      result: { link: { access: "everyone", role: "can-view" } },
-    })
-    expect(await roleOf(stranger, deck)).toBe("can-view")
-    await execute(`shareLink({ access: "restricted", role: "can-view" })`, deck)
-    expect((await stack.post(doomRoutes.open.path, { deck }, stranger)).ok).toBe(false)
-  })
-
-  it("gets the deck's present link, the same one twice, and turns it off; others are refused", async () => {
-    const deck = await stack.deckOf(owner)
-    const execute = await agentOf(owner)
-    const on = await execute("presentLink({ on: true })", deck)
-    expect(on).toMatchObject({ ok: true, result: { token: expect.stringMatching(/^[\w-]{22}$/) } })
-    expect(on.result.url).toBe(`https://app.example/p/${String(on.result.token)}`)
-    expect((await execute("presentLink({ on: true })", deck)).result.token).toBe(on.result.token)
+    const execute = await agentOf(owner, caller)
     await stack.post(shareRoutes.share.path, { deck, email: viewer.email, role: "can-edit" }, owner)
-    const other = await agentOf(viewer)
-    for (const script of ["presentLink({ on: true })", "presentLink({ on: false })"])
-      expect(await other(script, deck)).toMatchObject({ ok: false, refusal: "owner" })
-    expect((await stack.post(shareRoutes.people.path, { deck }, owner)).present).toBe(on.result.token)
+    await stack.post(shareRoutes.link.path, { deck, access: "everyone", role: "can-view" }, owner)
+    await stack.post(presentRoutes.link.path, { deck, on: true }, owner)
+    expect(await roleOf(viewer, deck)).toBe("can-edit")
+    expect(await roleOf(stranger, deck)).toBe("can-view")
+    const seen = await execute("people({})", deck)
+    expect(seen.result.people).toHaveLength(2)
+    expect(await execute(`unshare({ email: "${viewer.email}" })`, deck)).toMatchObject({ ok: true })
+    expect(await execute(`shareLink({ access: "restricted", role: "can-view" })`, deck)).toMatchObject({ ok: true })
     expect(await execute("presentLink({ on: false })", deck)).toMatchObject({
       ok: true,
       result: { token: null, url: null },
     })
+    expect((await stack.post(doomRoutes.open.path, { deck }, viewer)).ok).toBe(false)
+    expect((await stack.post(doomRoutes.open.path, { deck }, stranger)).ok).toBe(false)
     expect((await stack.post(shareRoutes.people.path, { deck }, owner)).present).toBeNull()
   })
+})
 
-  it("refuses sharing changes from anyone but the owner, and changes nothing", async () => {
+describe("an agent on a deck it does not own", () => {
+  it("is refused every sharing change, and changes nothing", async () => {
     const deck = await stack.deckOf(owner)
-    const own = await agentOf(owner)
-    await own(`share({ email: "${viewer.email}", role: "can-edit" })`, deck)
+    await stack.post(shareRoutes.share.path, { deck, email: viewer.email, role: "can-edit" }, owner)
     const execute = await agentOf(viewer)
     for (const script of [
-      `share({ email: "${stranger.email}", role: "can-view" })`,
       `unshare({ email: "${viewer.email}" })`,
-      `shareLink({ access: "everyone", role: "can-edit" })`,
+      `shareLink({ access: "restricted", role: "can-view" })`,
+      "presentLink({ on: false })",
     ])
       expect(await execute(script, deck)).toMatchObject({
         ok: false,
         refusal: "owner",
         note: expect.stringContaining("Only the owner"),
       })
+    for (const script of [
+      `share({ email: "${stranger.email}", role: "can-view" })`,
+      `shareLink({ access: "everyone", role: "can-edit" })`,
+      "presentLink({ on: true })",
+    ])
+      expect(await execute(script, deck)).toMatchObject(personOnly)
     expect((await stack.post(doomRoutes.open.path, { deck }, stranger)).ok).toBe(false)
     const seen = await execute("people({})", deck)
     expect(seen).toMatchObject({ ok: true })
@@ -121,16 +129,7 @@ describe("an agent shares a deck through airdesign_execute", () => {
   it("names the field an ask gets wrong", async () => {
     const deck = await stack.deckOf(owner)
     const execute = await agentOf(owner)
-    expect(await execute(`share({ email: "${viewer.email}" })`, deck)).toMatchObject({
-      ok: false,
-      refusal: "field",
-      note: expect.stringContaining("needs role"),
-    })
     expect(await execute(`share({ email: "not an email", role: "can-view" })`, deck)).toMatchObject({
-      ok: false,
-      field: "email",
-    })
-    expect(await execute(`share({ email: "${owner.email}", role: "can-view" })`, deck)).toMatchObject({
       ok: false,
       field: "email",
     })
@@ -153,56 +152,52 @@ describe("an agent shares and publishes a template through airdesign_execute", (
       (each) => each.template,
     )
 
-  it("publishes, opens to Everyone, lists in Community, and keeps later edits out until published again", async () => {
+  it("publishes for the people who can already see it, and leaves opening it up to the person", async () => {
     const execute = await agentOf(owner)
     const published = await execute(
       `publishTemplate({ template: "${template}", description: "For board packs", tags: ["Board"] })`,
     )
     expect(published).toMatchObject({
       ok: true,
-      result: { template: { description: "For board packs", tags: ["Board"] } },
+      result: { template: { description: "For board packs", tags: ["Board"], visibility: "restricted" } },
     })
     const first = published.result.template.publishedRev as number
+    for (const script of [
+      `templateAccess({ template: "${template}", visibility: "everyone" })`,
+      `templateAccess({ template: "${template}", visibility: "community" })`,
+      `publishTemplate({ template: "${template}", visibility: "community" })`,
+      `share({ template: "${template}", email: "${stack.emailOf("invitee")}" })`,
+    ])
+      expect(await execute(script)).toMatchObject(personOnly)
     expect(await readBy(stranger)).toMatchObject({ ok: false })
-    await execute(`templateAccess({ template: "${template}", visibility: "everyone" })`)
-    expect(await readBy(stranger)).toMatchObject({ ok: true })
     expect(await listedIn(stranger)).not.toContain(template)
-    await execute(`templateAccess({ template: "${template}", visibility: "community" })`)
+    await stack.post(templateRoutes.visibility.path, { template, visibility: "community" }, owner)
     expect(await listedIn(stranger)).toContain(template)
     expect(await stack.retitle(owner, deck, "Work in progress")).toMatchObject({ ok: true })
     expect(await readBy(stranger)).toMatchObject({ template: { publishedRev: first } })
     const again = await execute(`publishTemplate({ template: "${template}" })`)
     expect(again.result.template.publishedRev).toBeGreaterThan(first)
-    const listedAtOnce = await stack.seedTemplate(await stack.deckOf(owner), owner, "Listed at once")
-    expect(await execute(`publishTemplate({ template: "${listedAtOnce}", visibility: "community" })`)).toMatchObject({
+    expect(await execute(`templateAccess({ template: "${template}", visibility: "restricted" })`)).toMatchObject({
       ok: true,
-      result: { template: { visibility: "community" } },
     })
-    expect(await listedIn(stranger)).toContain(listedAtOnce)
+    expect(await listedIn(stranger)).not.toContain(template)
   })
 
-  it("invites and removes a person, and refuses another account's changes", async () => {
+  it("removes a person the owner invited, and refuses another account's changes", async () => {
     const execute = await agentOf(owner)
     const invitee = stack.emailOf("invitee")
-    const shared = await execute(`share({ template: "${template}", email: "${invitee}" })`)
-    expect(shared.result.people).toEqual([
-      expect.objectContaining({ role: "owner" }),
-      expect.objectContaining({ role: "can-use", email: invitee }),
-    ])
+    await stack.post(templateRoutes.share.path, { template, email: invitee }, owner)
     expect(stack.mailsTo(invitee)).toHaveLength(1)
     expect((await execute(`unshare({ template: "${template}", email: "${invitee}" })`)).result.people).toHaveLength(1)
-    expect(await execute(`share({ template: "${template}", email: "${invitee}", role: "can-view" })`)).toMatchObject({
-      ok: false,
-      refusal: "field",
-    })
+    await stack.post(templateRoutes.visibility.path, { template, visibility: "community" }, owner)
     const other = await agentOf(stranger)
     for (const script of [
       `templateAccess({ template: "${template}", visibility: "restricted" })`,
       `publishTemplate({ template: "${template}" })`,
-      `share({ template: "${template}", email: "${invitee}" })`,
+      `unshare({ template: "${template}", email: "${invitee}" })`,
     ])
       expect(await other(script)).toMatchObject({ ok: false, refusal: "owner" })
-    expect(await other(`templateAccess({ template: "t0000000000000000", visibility: "community" })`)).toMatchObject({
+    expect(await other(`templateAccess({ template: "t0000000000000000", visibility: "restricted" })`)).toMatchObject({
       ok: false,
       field: "template",
     })

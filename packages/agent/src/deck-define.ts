@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { quote } from "@airdesign/taste"
 
 type Json = doom.DeckDefinitions[string]
 type Fault = { readonly field: string; readonly note: string }
@@ -119,7 +120,7 @@ function kindOf(node: doom.Node, color: boolean): Kind {
   if (doom.propOf(node, "text") !== undefined) return "text"
   return refuse(
     "slots",
-    `${nameOf(node)} holds no words, icon or picture. Mark its fill colour with { color: id }, or leave it out of the slots.`,
+    `${quote(nameOf(node))} holds no words, icon or picture. Mark its fill colour with { color: id }, or leave it out of the slots.`,
   )
 }
 
@@ -147,7 +148,7 @@ function follow(view: doom.Doom, root: doom.NodeId, path: readonly string[]): do
 
 function solid(node: doom.Node, field: string) {
   const fill = doom.propOf(node, "fills")?.[0]
-  return fill?.kind === "solid" ? fill : refuse(field, `${nameOf(node)} has no solid fill to mark as a colour.`)
+  return fill?.kind === "solid" ? fill : refuse(field, `${quote(nameOf(node))} has no solid fill to mark as a colour.`)
 }
 
 const colorName = (color: doom.Color): string =>
@@ -165,9 +166,9 @@ function valueAt(node: doom.Node, kind: Kind, field: string): string {
   if (kind === "text") {
     const text = doom.propOf(node, "text")!
     if (text.paras.length > 1)
-      refuse(field, `${nameOf(node)} holds ${String(text.paras.length)} paragraphs, and a slot holds one.`)
+      refuse(field, `${quote(nameOf(node))} holds ${String(text.paras.length)} paragraphs, and a slot holds one.`)
     if (new Set(text.spans.map(({ end: _end, ...style }) => JSON.stringify(style))).size > 1)
-      refuse(field, `${nameOf(node)} mixes styles in its words, and a slot's words share one style.`)
+      refuse(field, `${quote(nameOf(node))} mixes styles in its words, and a slot's words share one style.`)
     return text.chars
   }
   if (kind === "icon") {
@@ -240,7 +241,7 @@ function layerOf(reading: Reading, node: doom.Node, root: boolean, field: string
   if (twin !== undefined && first !== undefined)
     refuse(
       field,
-      `${label(node)} holds two layers named ${label(twin)}, ${first.id} and ${twin.id}. Rename one with update({ target: "${twin.id}", name }), or mark them as rows.`,
+      `${quote(label(node))} holds two layers named ${quote(label(twin))}, ${first.id} and ${twin.id}. Rename one with update({ target: "${twin.id}", name }), or mark them as rows.`,
     )
   const kids = children.flatMap((child) => {
     if (reading.rows === undefined || !reading.rows.ids.includes(child.id))
@@ -305,7 +306,7 @@ export function savedFrom(view: doom.Doom, name: string, v: number, target: doom
     if (target.type !== "frame")
       refuse(
         "target",
-        `A saved block's root is a frame, and ${nameOf(target)} is not. Put it in a frame and save the frame.`,
+        `A saved block's root is a frame, and ${quote(nameOf(target))} is not. Put it in a frame and save the frame.`,
       )
     const { marks: read, rows } = readMarks(view, target, slots)
     const inRow = (id: doom.NodeId) => rows !== undefined && inside(view, id, rows.ids[0]!)
@@ -318,7 +319,7 @@ export function savedFrom(view: doom.Doom, name: string, v: number, target: doom
       const node = view.nodes.get(id)!
       const field = `slots.${mark.slot}`
       if (rows !== undefined && !inRow(id) && rows.ids.some((row) => inside(view, id, row)))
-        refuse(field, `Mark the fields of a row in its first row, ${nameOf(view.nodes.get(rows.ids[0]!)!)}.`)
+        refuse(field, `Mark the fields of a row in its first row, ${quote(nameOf(view.nodes.get(rows.ids[0]!)!))}.`)
       const value = valueAt(node, mark.kind, field)
       if (rows !== undefined && inRow(id)) {
         fields[mark.slot] = slotOf(node, mark.kind, field, mark.slot === rows.key ? "" : value)

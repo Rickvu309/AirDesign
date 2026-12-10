@@ -1,6 +1,6 @@
 import { fallbackFont, servedFontName } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { brandProblems, markProblems } from "@airdesign/taste"
+import { brandProblems, markProblems, quote } from "@airdesign/taste"
 
 import { hostRefused, refused, type Answer } from "./answer.js"
 import { detachedBlocks, writtenNow } from "./block-detached.js"
@@ -127,7 +127,7 @@ function bakeRefusal(
 ): Answer {
   const layerNames = layers.map((layer) => doom.propOf(bake.fold.nodes.get(layer), "name") ?? "")
   const named = layerNames.every((name) => name !== "")
-    ? new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(layerNames.map((name) => `“${name}”`))
+    ? new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(layerNames.map(quote))
     : layers.length === 1
       ? "1 text layer"
       : `${layers.length} text layers`

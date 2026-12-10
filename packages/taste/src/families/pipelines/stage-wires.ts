@@ -2,6 +2,7 @@ import { protocolWord } from "../labels/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { keysFor, ZonePart } from "../zones/index.js"
 import { type Channel, laneArrow } from "../zones/index.js"
+import { quote } from "../../tree/index.js"
 
 export type Refuse = (field: string, note: string) => never
 export type Cell = {
@@ -72,13 +73,13 @@ export function laneLimit(
   const fits = (what: string, how: string) => labelIn({ says: what, over: how }, room, kit, most) !== undefined
   const saysRoom = longestWords(says, (words) => fits(words, over))
   if (saysRoom > 0)
-    return `shorten "${says}" on ${name} to ${String(saysRoom)} characters or fewer for this lane, in two words or more. Keep how it travels in over`
+    return `shorten ${quote(says)} on ${name} to ${String(saysRoom)} characters or fewer for this lane, in two words or more. Keep how it travels in over`
   const overRoom = longest((length) => fits(twoWords, over.slice(0, length).trim()), over.length)
   if (overRoom === over.length)
-    return `shorten "${says}" on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as "${twoWords}", for this lane`
+    return `shorten ${quote(says)} on ${name} to two words of ${String(twoWords.length)} characters or fewer, such as ${quote(twoWords)}, for this lane`
   return overRoom === 0
     ? `${name} has a ${String(Math.max(0, Math.floor(room)))} px lane, too narrow for a label: give its stages fewer parts or split the flow`
-    : `shorten over "${over}" on ${name} to ${String(overRoom)} characters or fewer for this lane, so says keeps two words`
+    : `shorten over ${quote(over)} on ${name} to ${String(overRoom)} characters or fewer for this lane, so says keeps two words`
 }
 
 export function spread({

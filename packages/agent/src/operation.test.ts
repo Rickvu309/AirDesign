@@ -180,6 +180,8 @@ async function readsOf(operation: Any, given: Record<string, unknown>) {
   return read
 }
 
+const personOnly = new Set(["share"])
+
 const fileOf = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
 
 describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the %s operation", (key, operation) => {
@@ -235,6 +237,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
     expect(airaTools.map((tool) => tool.name)).toContain("airdesign_execute")
     const { call, deck } = agent()
     const answer = await call("execute", calling(operation, await deck(), script(operation, operation.example)))
+    if (personOnly.has(operation.name)) return expect(answer.fields).toMatchObject({ ok: false, refusal: "person" })
     expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
     expect(Buffer.byteLength(JSON.stringify(answer.fields))).toBeLessThanOrEqual(answerBytes)
   })

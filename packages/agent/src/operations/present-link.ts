@@ -8,6 +8,6 @@ export const presentLink = defineAccountOperation({
   fields: shareAskFields.presentLink,
   deck: "optional",
   guide: "execute",
-  example: "presentLink({ on: true })",
+  example: "presentLink({ on: false })",
   run: (at, fields) => sharedBy(at, "presentLink", fields),
 })

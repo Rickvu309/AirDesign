@@ -76,7 +76,7 @@ describe("a title's figure that nothing shows large is named in the edit's answe
     expect(made.ok, JSON.stringify(made)).toBe(true)
     const [named] = of(made.problems, "title-number")
     expect(named?.note, JSON.stringify(made.problems)).toMatch(
-      /the title claims 38% and nothing on the slide shows it large/,
+      /the title claims "38%" and nothing on the slide shows it large/,
     )
     const fixed = await run(followed(named!.note), deck)
     expect(fixed.ok, JSON.stringify(fixed)).toBe(true)
@@ -106,7 +106,7 @@ insert({ parent: s, kind: "text", textStyle: "label", text: "${String(41 + at * 
       .join("\n")
     const made = await run(`${titled("Automated warehouses ship twice as many orders per worker")}${bars}`, deck)
     const note = of(made.problems, "title-number")[0]?.note ?? ""
-    expect(note, JSON.stringify(made.problems)).toMatch(/the title claims twice .* fit its layers from \{ x: 140/)
+    expect(note, JSON.stringify(made.problems)).toMatch(/the title claims "twice" .* fit its layers from \{ x: 140/)
     expect(note).toMatch(/value: "2x"/)
   })
 })
@@ -187,7 +187,7 @@ describe("a headline number must say the title's figure in the exhibit's roundin
     const { deck } = await run("createDeck()")
     const made = await run(`${titled(said)}${lending(89)}\n${panel("90%")}`, deck)
     expect(of(made.problems, "panel-number")[0]?.note, JSON.stringify(made.problems)).toMatch(
-      /says 90% and the exhibit beside it says 89%; the title, the headline number and the exhibit must give one figure/,
+      /says "90%" and the exhibit beside it says "89%"; the title, the headline number and the exhibit must give one figure/,
     )
   })
 
@@ -196,7 +196,7 @@ describe("a headline number must say the title's figure in the exhibit's roundin
     const { deck } = await run("createDeck()")
     const made = await run(`${titled(said)}${lending(90)}\n${panel("84%")}`, deck)
     expect(of(made.problems, "panel-number")[0]?.note, JSON.stringify(made.problems)).toMatch(
-      /says 84% and the title claims no such figure/,
+      /says "84%" and the title claims no such figure/,
     )
   })
 

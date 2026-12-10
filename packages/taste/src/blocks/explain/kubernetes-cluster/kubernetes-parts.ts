@@ -1,5 +1,5 @@
 import type { Item } from "../../../tree/index.js"
-import { type Child, originBox } from "../../../tree/index.js"
+import { type Child, originBox, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { iconBeside } from "../../../families/labels/index.js"
 import { beside } from "../../../families/services/index.js"
@@ -82,7 +82,7 @@ export function clusterParts(
     ...given.map(({ name }) => name.trim()),
     ...workloads.map(({ name }) => podsOf(name)),
   ])
-  if (repeated !== undefined) refuse("workloads", `two parts are named "${repeated}"; give each its own name`)
+  if (repeated !== undefined) refuse("workloads", `two parts are named ${quote(repeated)}; give each its own name`)
   const pools = [...new Set(workloads.map(({ pool }) => pool.trim()))]
   if (pools.includes("")) refuse("workloads", "give every workload the node group it runs on in pool")
   if (pools.length > limits.pools)

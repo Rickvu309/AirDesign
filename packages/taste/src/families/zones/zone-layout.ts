@@ -1,4 +1,4 @@
-import { fixedFacts } from "../../tree/index.js"
+import { fixedFacts, quote } from "../../tree/index.js"
 import { type Item, keysOf } from "../../tree/index.js"
 import { type Child, type LayoutFrame, type Place } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
@@ -48,7 +48,7 @@ export function layersOf(
   const named = elements.map(({ name }) => name.trim())
   if (named.includes("")) refuse("elements", "name every part")
   const repeated = twice(named)
-  if (repeated !== undefined) refuse("elements", `two parts are named "${repeated}"; give each its own name`)
+  if (repeated !== undefined) refuse("elements", `two parts are named ${quote(repeated)}; give each its own name`)
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   if (layers.includes("")) refuse("elements", "put every part in a layer")
   if (layers.length < 2 || layers.length > most)
@@ -87,9 +87,10 @@ export function zonesOf(
   const named = zones.map(({ name }) => name.trim())
   if (named.includes("")) refuse("zones", "name every zone")
   const repeated = twice(named)
-  if (repeated !== undefined) refuse("zones", `two zones are named "${repeated}"; give each its own name`)
+  if (repeated !== undefined) refuse("zones", `two zones are named ${quote(repeated)}; give each its own name`)
   const clash = named.find((name) => parts.includes(name))
-  if (clash !== undefined) refuse("zones", `"${clash}" names a part and a zone; name the zone apart from its parts`)
+  if (clash !== undefined)
+    refuse("zones", `${quote(clash)} names a part and a zone; name the zone apart from its parts`)
   const within = new Map(zones.map(({ name, within = "" }) => [name.trim(), within.trim()]))
   for (const [name, outer] of within) {
     if (outer !== "" && !within.has(outer))
@@ -108,7 +109,7 @@ export function zonesOf(
   for (const zone of named) {
     const held = ranks(zone)
     if (held.length === 0)
-      refuse("zones", `${zone} holds no layer: name a layer after it, or set another zone's within to "${zone}"`)
+      refuse("zones", `${zone} holds no layer: name a layer after it, or set another zone's within to ${quote(zone)}`)
     const missing = layers.findIndex((_, rank) => rank > held[0]! && rank < held.at(-1)! && !held.includes(rank))
     if (missing !== -1)
       refuse(

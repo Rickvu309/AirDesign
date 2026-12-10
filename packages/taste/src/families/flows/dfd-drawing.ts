@@ -1,4 +1,4 @@
-import { drawBlock, type LayoutFrame, type Place } from "../../tree/index.js"
+import { drawBlock, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { ZonePart } from "../zones/index.js"
 import type { ZoneLink } from "../zones/index.js"
@@ -145,7 +145,7 @@ function drawNode(kit: Kit, part: DfdPart, rect: Rect, refuse: (field: string, n
   const labelW = rect.w - inset * 2
   const title = kit.labelSize(name, "caption", labelW)
   const numberH = number === "" ? 0 : kit.labelSize(number, "caption", labelW).h
-  if (numberH + title.h > rect.h) return refuse("elements", `shorten the name "${name}" to fit its DFD symbol`)
+  if (numberH + title.h > rect.h) return refuse("elements", `shorten the name ${quote(name)} to fit its DFD symbol`)
   const wordBox = { x: inset, y: (rect.h - title.h) / 2, w: labelW, h: title.h }
   const children =
     type === "entity"
@@ -209,7 +209,7 @@ export function drawDfd(
     const incoming = !roles.has(link.from)
     const outgoing = !roles.has(link.to)
     if (!incoming && !outgoing) return []
-    if (incoming && outgoing) return refuse("links", `"${link.says}" must meet a process in ${name}`)
+    if (incoming && outgoing) return refuse("links", `${quote(link.says)} must meet a process in ${name}`)
     return [{ link, incoming, inside: incoming ? link.to : link.from }]
   })
   const { parallelGap, cellW, gapX, gapY, labelInset: inset, stub } = spacing
@@ -224,7 +224,7 @@ export function drawDfd(
   for (const [first, second, extra] of pairs.values()) {
     if (first === undefined || second === undefined) continue
     if (extra !== undefined)
-      refuse("links", `show at most two payloads between "${first.from}" and "${first.to}" in this view`)
+      refuse("links", `show at most two payloads between ${quote(first.from)} and ${quote(first.to)} in this view`)
     across.set(first, -parallelGap)
     across.set(second, parallelGap)
   }
@@ -286,8 +286,8 @@ export function drawDfd(
       inside === undefined
         ? undefined
         : { x: side === "left" ? inside.x - stub : inside.x + inside.w + stub, y: inside.y + inside.h / 2, w: 0, h: 0 }
-    const a = start ?? boundary ?? refuse("links", `cannot place the start of "${says}"`)
-    const b = end ?? boundary ?? refuse("links", `cannot place the end of "${says}"`)
+    const a = start ?? boundary ?? refuse("links", `cannot place the start of ${quote(says)}`)
+    const b = end ?? boundary ?? refuse("links", `cannot place the end of ${quote(says)}`)
     const offset = across.get(link) ?? 0
     const startCenter = center(a)
     const endCenter = center(b)
@@ -305,7 +305,7 @@ export function drawDfd(
     const labelW = horizontal ? Math.min(maxLabelW, Math.abs(line.from.x - line.to.x) - inset) : maxLabelW
     const size = kit.labelSize(says, "caption", labelW)
     const labelH = size.h
-    if (labelH > spacing.labelHeight) refuse("links", `shorten the payload "${says}" to two short lines`)
+    if (labelH > spacing.labelHeight) refuse("links", `shorten the payload ${quote(says)} to two short lines`)
     const labelRect = horizontal
       ? { x: middle.x - labelW / 2, y: offset > 0 ? middle.y + inset : middle.y - labelH - inset, w: labelW, h: labelH }
       : { x: offset < 0 ? middle.x - labelW - inset : middle.x + inset, y: middle.y - labelH / 2, w: labelW, h: labelH }

@@ -1,4 +1,4 @@
-import { guide, guides, offeredStyles, styleText } from "@airdesign/taste"
+import { guide, guides, offeredStyles, quote, styleText } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
 import { offeredStyle, retiredNote } from "./style-choice.js"
@@ -57,7 +57,7 @@ export function readSkillTool(raw: unknown): Answer {
   const found = guide(nameIn(parsed.name))
   if (found === undefined) {
     const available = guides().map((entry) => entry.name)
-    const note = `No skill named "${parsed.name}". Available skills: ${available.join(", ")}.`
+    const note = `No skill named ${quote(parsed.name)}. Available skills: ${available.join(", ")}.`
     return refused("field", { field: "name", available, note })
   }
   return answered(`Skill ${found.name}.`, { ok: true, name: found.name, text: found.markdown })
@@ -77,7 +77,7 @@ export function getStyleTool(raw: unknown): Answer {
   const text = found === undefined ? undefined : styleText(found.style.id)
   if (found === undefined || text === undefined) {
     const available = offeredStyles.map(({ id }) => id)
-    const note = `No style named "${parsed.name}". Available styles: ${available.join(", ")}.`
+    const note = `No style named ${quote(parsed.name)}. Available styles: ${available.join(", ")}.`
     return refused("field", { field: "name", available, note })
   }
   const name = found.style.id

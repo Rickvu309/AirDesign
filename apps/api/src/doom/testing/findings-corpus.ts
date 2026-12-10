@@ -136,7 +136,7 @@ export type Reader = ((script: string) => Promise<Heard>) & { readonly copy: () 
 
 let copies = 0
 
-function opener(style: string, decks: ReadonlyMap<string, doom.Doom>, once: () => string) {
+export function corpusHost(style: string, decks: ReadonlyMap<string, doom.Doom> = new Map()) {
   const memory = memoryDecks(
     () => doom.doomFromTree({ theme: themeOf(style), slides: [{ children: [] }] }).doom,
     new Map(decks),
@@ -146,6 +146,11 @@ function opener(style: string, decks: ReadonlyMap<string, doom.Doom>, once: () =
     images,
     measure: (folds, layers, extra, scope) => metrics.measure(folds, Number.POSITIVE_INFINITY, layers, extra, scope),
   }
+  return { memory, host }
+}
+
+function opener(style: string, decks: ReadonlyMap<string, doom.Doom>, once: () => string) {
+  const { memory, host } = corpusHost(style, decks)
   let calls = 0
   const session: Session = { agent: "corpus", mint: () => `c${String(calls)}` }
   const run = async (said: string, deck?: string) => {

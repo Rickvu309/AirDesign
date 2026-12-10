@@ -1,5 +1,5 @@
 import type { Box } from "@airdesign/doom"
-import { counts } from "../../tree/index.js"
+import { counts, quote } from "../../tree/index.js"
 import { cutAdvice, type Raw, type Verdict } from "./block-cuts.js"
 import type { NoGutter } from "./rows-lanes.js"
 import { twoWords } from "../pipelines/index.js"
@@ -42,7 +42,7 @@ export function gutterLead(
       .map(([name]) => name)
     return jumped.length === 0 ? [] : [`${link.from.trim()} to ${link.to.trim()} skips ${jumped.join(" and ")}`]
   })
-  return `there is no clear gutter for "${from} to ${to}"${skips.length === 0 ? "" : `: ${skips.join("; ")}`}`
+  return `there is no clear gutter for ${quote(`${from} to ${to}`)}${skips.length === 0 ? "" : `: ${skips.join("; ")}`}`
 }
 
 function orders(count: number): readonly (readonly number[])[] {

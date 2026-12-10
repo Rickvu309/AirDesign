@@ -1,4 +1,4 @@
-import { BlockPropertyError, choice, filled, keysOf, text, counts } from "../../../tree/index.js"
+import { BlockPropertyError, choice, filled, keysOf, text, counts, quote } from "../../../tree/index.js"
 import { type Post, posts } from "../../../org-posts.js"
 import { orgChartComparisonSample } from "./comparison-sample.js"
 import { type Child, type LayoutFrame, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
@@ -27,7 +27,7 @@ function placed(head: Post): readonly Placed[] {
     const staff = reportsOf(post).filter((each) => each.staff === true)
     if (staff.length > 1)
       refuse(
-        `${roleOf(post)} has ${String(staff.length)} staff posts: draw one office that names them, such as "${roleOf(post)} office"`,
+        `${roleOf(post)} has ${String(staff.length)} staff posts: draw one office that names them, such as ${quote(`${roleOf(post)} office`)}`,
       )
     all.push({ post, rank, manager })
     for (const report of reportsOf(post)) {
@@ -48,7 +48,7 @@ function placed(head: Post): readonly Placed[] {
     refuse(
       managers.length > 1
         ? `${twice} reports to ${managers.join(" and ")}: draw it under the manager who runs it. If most posts have two managers, use the architecture block`
-        : `two posts are named ${twice}: give each its own name, such as "${twice} (North)"`,
+        : `two posts are named ${quote(twice)}: give each its own name, such as ${quote(`${twice} (North)`)}`,
     )
   }
   if (all.length > rules.posts)

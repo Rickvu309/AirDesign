@@ -1,3 +1,4 @@
+import { quote } from "../../tree/index.js"
 import type { Core, Work } from "./contact.js"
 import { figureFacts as f } from "./facts.js"
 import { type Found, type Sizes, quoted } from "./rest.js"
@@ -54,7 +55,7 @@ export function standProblems(
     const one = all.length === 1
     found.push({
       code: "figure-stand",
-      says: `"${core.name}" only holds the machine up, so the figure reads as a lab rig, not the machine a textbook draws. Remove ${quoted(all)} from the figure block's parts${inBlock} The parts on ${one ? "it" : "them"} then stand on the ground.`,
+      says: `${quote(core.name)} only holds the machine up, so the figure reads as a lab rig, not the machine a textbook draws. Remove ${quoted(all)} from the figure block's parts${inBlock} The parts on ${one ? "it" : "them"} then stand on the ground.`,
     })
   })
   return found.slice(0, 1)
@@ -68,7 +69,7 @@ export function outsideProblems(scene: Scene): readonly Found[] {
   return [
     {
       code: "figure-arrows-outside",
-      says: `Every arrow shows what flows in or out, so the reader does not see the work inside. Add an arrow on "${lit.name}", the part the slide is about: move or turn it, or through for what passes through it. If a part covers it, give that part the tone ghost. Change the figure block's parts${inBlock}`,
+      says: `Every arrow shows what flows in or out, so the reader does not see the work inside. Add an arrow on ${quote(lit.name)}, the part the slide is about: move or turn it, or through for what passes through it. If a part covers it, give that part the tone ghost. Change the figure block's parts${inBlock}`,
     },
   ]
 }

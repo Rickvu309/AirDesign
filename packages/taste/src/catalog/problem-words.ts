@@ -1,11 +1,12 @@
 import { type Doom, type LayoutProblem, type NodeId, propOf } from "@airdesign/doom"
 import type { LineProblem } from "../line-problems.js"
+import { quote } from "../tree/index.js"
 
 export const px = (value: number) => `${String(Math.ceil(value))} px`
 
 function layerName(fold: Doom, id: NodeId): string {
   const name = propOf(fold.nodes.get(id), "name")
-  return name === undefined || name === "" ? "a layer" : `"${name}"`
+  return name === undefined || name === "" ? "a layer" : `${quote(name)}`
 }
 
 export type ContentProblem = Exclude<LayoutProblem, { readonly code: "low-contrast" | "small-text" }>
@@ -44,6 +45,6 @@ export function problemWords(fold: Doom, problem: ContentProblem | LineProblem):
     case "lone-word":
       return `${it} leaves one word alone on its last line`
     case "broken-word":
-      return `${it} breaks "${problem.word}" across two lines`
+      return `${it} breaks ${quote(problem.word)} across two lines`
   }
 }

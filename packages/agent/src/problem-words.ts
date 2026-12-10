@@ -9,6 +9,7 @@ import {
   type PlaceholderProblem,
   type headlineProblems,
   type StaleNumber,
+  quote,
   variablesOf,
 } from "@airdesign/taste"
 
@@ -47,7 +48,7 @@ type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
 function named(fold: doom.Doom, id: doom.NodeId): string {
   const label = doom.propOf(fold.nodes.get(id), "name")
-  return label ? `${label} (${id})` : id
+  return label ? `${quote(label)} (${id})` : id
 }
 
 function slideNamed(fold: doom.Doom, slide: doom.NodeId): string {
@@ -184,8 +185,8 @@ function titleNumberNote(
   fold: doom.Doom,
   { node, figure, value, panel, fix }: Extract<Finding, { code: "title-number" }>,
 ): string {
-  const said = `${slideNamed(fold, node)}: the title claims ${figure} and nothing on the slide shows it large`
-  const insert = `insert({ kind: "block", block: "headline-number", parent: "${node}", box: ${boxed(panel)}, value: "${value}", words: "what ${value} counts, in one line" }).`
+  const said = `${slideNamed(fold, node)}: the title claims ${quote(figure)} and nothing on the slide shows it large`
+  const insert = `insert({ kind: "block", block: "headline-number", parent: "${node}", box: ${boxed(panel)}, value: ${quote(value)}, words: ${quote(`what ${value} counts, in one line`)} }).`
   if (fix.kind === "put") return `${said}; keep it in the title and add ${insert}`
   if (fix.kind === "fit")
     return `${said}; keep it in the title, fit its layers from ${boxed(fix.from)} into ${boxed(fix.box)} with the marks scaled and the words at their size, and add ${insert}`
@@ -195,8 +196,8 @@ function titleNumberNote(
 
 function panelNumberNote({ node, value, near }: Extract<Finding, { code: "panel-number" }>): string {
   return near === undefined
-    ? `${node}: the headline number says ${value} and the title claims no such figure; set value to the title's figure, or delete the block if the title claims none.`
-    : `${node}: the headline number says ${value} and the exhibit beside it says ${near}; the title, the headline number and the exhibit must give one figure, so correct the one that is wrong.`
+    ? `${node}: the headline number says ${quote(value)} and the title claims no such figure; set value to the title's figure, or delete the block if the title claims none.`
+    : `${node}: the headline number says ${quote(value)} and the exhibit beside it says ${quote(near)}; the title, the headline number and the exhibit must give one figure, so correct the one that is wrong.`
 }
 
 function smallNote(problem: Extract<Finding, { code: "small-text" }>): string {
@@ -255,7 +256,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
         ? `${node}: Shorten the text or widen its box by ${String(problem.extra)} px to keep the last word with the rest.`
         : `${node}: Shorten the text to keep the last word with the rest.`
     case "broken-word":
-      return `${node}: "${problem.word}" breaks across two lines; give the box room for its longest word or use fewer words.`
+      return `${node}: ${quote(problem.word)} breaks across two lines; give the box room for its longest word or use fewer words.`
     case "off-scale":
       if ("corner" in problem)
         return `${node}: radius ${String(problem.corner)} is off the deck's corner scale; the nearest is ${String(problem.to)}.`
@@ -263,7 +264,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
     case "off-palette":
       return `${node}: ${problem.color} is not a theme colour, so a new template will not recolour it; the nearest is ${problem.to} (${doom.deckOf(fold).theme.colors[problem.to]}).`
     case "off-font":
-      return `${node}: ${problem.font} is not the deck's heading or body font (${problem.to.join(", ")}).`
+      return `${node}: ${quote(problem.font)} is not the deck's heading or body font (${problem.to.map(quote).join(", ")}).`
     case "missing-image":
       if (problem.unreadable === true)
         return `${named(fold, node)}: its picture file cannot be read, so it shows empty; give it the picture again, or remove it.`
@@ -271,7 +272,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
     case "low-resolution":
       return `${named(fold, node)}: its picture is drawn at ${String(problem.scale)} times its own pixels, past the ${String(problem.max)} that stays sharp; give it a larger picture or make the layer smaller.`
     case "placeholder":
-      return `${onSlide(fold, node)}: "${problem.words}" is placeholder text that no one can send; write the real words in its place.`
+      return `${onSlide(fold, node)}: ${quote(problem.words)} is placeholder text that no one can send; write the real words in its place.`
     case "empty-band":
       return bandNote(fold, problem)
     case "title-number":
@@ -299,18 +300,18 @@ export function problemNote(fold: doom.Doom, problem: Finding): string {
       return `The point colour accent1 (${problem.color}) sits ${String(problem.gap)} degrees of hue from the ${problem.near === "negative" ? "loss" : "gain"} colour ${problem.near} (${problem.nearColor}), so a reader can take the highlight for a ${problem.near === "negative" ? "loss" : "gain"}. Move accent1 at least ${String(problem.min)} degrees away, or set ${problem.near} to a colour that differs from it.`
     case "font-pair":
       return problem.bodyText
-        ? `${problem.heading} over ${problem.body} is a pairing that reads as a mistake. Use one family for both, or a serif heading over a sans body.`
-        : `${problem.body} is a display face, hard to read at body size. Set the body in a sans or serif text face, or use ${problem.heading} for both.`
+        ? `${quote(problem.heading)} over ${quote(problem.body)} is a pairing that reads as a mistake. Use one family for both, or a serif heading over a sans body.`
+        : `${quote(problem.body)} is a display face, hard to read at body size. Set the body in a sans or serif text face, or use ${quote(problem.heading)} for both.`
     case "icon-off-style":
       return `${named(fold, node)}: the ${problem.style} style uses no icons; remove this icon and let the words say what it meant.`
     case "em-dash":
       return problem.to === "n/a"
         ? `${named(fold, node)}: a lone dash marks a missing value; write "n/a".`
-        : `${named(fold, node)}: "${problem.words}" uses ${problem.count === 1 ? "a dash" : `${String(problem.count)} dashes`} as punctuation; write "${problem.to}", or use a colon, parentheses, two sentences, or "to" for a range.`
+        : `${named(fold, node)}: ${quote(problem.words)} uses ${problem.count === 1 ? "a dash" : `${String(problem.count)} dashes`} as punctuation; write ${quote(problem.to)}, or use a colon, parentheses, two sentences, or "to" for a range.`
     case "accent-bar":
       return `${named(fold, node)}: ${accentBarNote(problem)}`
     case "middle-dot":
-      return `${named(fold, node)}: "${problem.words}" joins labels with ${problem.count === 1 ? "a dot" : `${String(problem.count)} dots`}; write "${problem.to}", or put each label on its own line.`
+      return `${named(fold, node)}: ${quote(problem.words)} joins labels with ${problem.count === 1 ? "a dot" : `${String(problem.count)} dots`}; write ${quote(problem.to)}, or put each label on its own line.`
   }
 }
 

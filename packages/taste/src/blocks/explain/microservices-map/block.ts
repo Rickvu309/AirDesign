@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, filled, items } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
 import type { Item } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -66,7 +66,8 @@ const laneName = ({ name, team }: Lane) => `${name.trim()} (${team.trim()})`
 
 function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
   if (zones.length < 2) refuse("zones", `Give two or more domain lanes, each named with its owning team. ${neighbours}`)
-  for (const { name, team } of zones) if (!team.trim()) refuse("zones", `Name the team that owns "${name}" in team.`)
+  for (const { name, team } of zones)
+    if (!team.trim()) refuse("zones", `Name the team that owns ${quote(name)} in team.`)
   const laneOf = new Map<string, string>()
   for (const { name, layer } of elements) {
     const lane = zones.find((zone) => zone.name.trim() === layer.trim())
@@ -79,7 +80,7 @@ function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
     if (services.length !== 1 || stores.length !== 1)
       refuse(
         "elements",
-        `Put one service and the store it owns in "${zone.name}". A stateless service belongs in container-view. ${split}`,
+        `Put one service and the store it owns in ${quote(zone.name)}. A stateless service belongs in container-view. ${split}`,
       )
     return { service: services[0]!, store: stores[0]! }
   })
@@ -94,14 +95,18 @@ function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
     )
   for (const { name, type } of outside)
     if (type.trim().toLowerCase() === "person" && gateways.length === 0)
-      refuse("elements", `Put "${name}" in front of a gateway, or leave people out of a map with only an event bus.`)
+      refuse(
+        "elements",
+        `Put ${quote(name)} in front of a gateway, or leave people out of a map with only an event bus.`,
+      )
   for (const link of links) {
     if (!(kinds as readonly string[]).includes(link.kind.trim()))
-      refuse("links", `Give "${link.from} to ${link.to}" kind call or event.`)
-    if (!link.says?.trim()) refuse("links", `Name the operation or event on "${link.from} to ${link.to}" in says.`)
+      refuse("links", `Give ${quote(`${link.from} to ${link.to}`)} kind call or event.`)
+    if (!link.says?.trim())
+      refuse("links", `Name the operation or event on ${quote(`${link.from} to ${link.to}`)} in says.`)
     const store = [link.from.trim(), link.to.trim()].find((end) => stores.has(end))
     if (store !== undefined)
-      refuse("links", `Leave "${store}" unlinked. Its lane pairs it with the service that owns it.`)
+      refuse("links", `Leave ${quote(store)} unlinked. Its lane pairs it with the service that owns it.`)
   }
   if (!links.some(({ kind }) => kind.trim() === "call") || !links.some(({ kind }) => kind.trim() === "event"))
     refuse("links", `Show at least one synchronous call and one asynchronous event. ${neighbours}`)

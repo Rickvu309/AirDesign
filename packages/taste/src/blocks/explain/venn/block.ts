@@ -1,4 +1,4 @@
-import { BlockPropertyError, type Item, items, keysOf, counts } from "../../../tree/index.js"
+import { BlockPropertyError, type Item, items, keysOf, counts, quote } from "../../../tree/index.js"
 import { type Child, originBox, plotFrame, rowFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -115,9 +115,12 @@ export const venn = defineBlock({
     const named = sets.map(({ name }: Set) => name.trim())
     named.forEach((name, place) => {
       if (name === "") refuse("sets", "name every set")
-      if (named.indexOf(name) !== place) refuse("sets", `two sets are named "${name}"; name each set once`)
+      if (named.indexOf(name) !== place) refuse("sets", `two sets are named ${quote(name)}; name each set once`)
       if (name.length > rules.nameChars)
-        refuse("sets", `"${name}" is longer than ${String(rules.nameChars)} characters; name the set in fewer words`)
+        refuse(
+          "sets",
+          `${quote(name)} is longer than ${String(rules.nameChars)} characters; name the set in fewer words`,
+        )
     })
     const layout = named.length === rules.most ? trio(kit) : pair(kit, form === "compact")
     const said = new Map<string, string>()
@@ -125,12 +128,12 @@ export const venn = defineBlock({
       const members = inside.split("+").map((each) => each.trim())
       const places = members.map((each) => named.indexOf(each)).toSorted((one, two) => one - two)
       if (places.some((place) => place < 0) || places.length < 2 || new Set(places).size !== places.length)
-        refuse("zones", `"${inside}" must name two or more of the sets, joined by " + "`)
+        refuse("zones", `${quote(inside)} must name two or more of the sets, joined by " + "`)
       const key = places.join("+")
-      if (said.has(key)) refuse("zones", `the zone "${inside}" is described twice`)
+      if (said.has(key)) refuse("zones", `the zone ${quote(inside)} is described twice`)
       const most = places.length === rules.fewest && named.length === rules.most ? rules.sideChars : rules.zoneChars
       if (says.trim().length > most)
-        refuse("zones", `"${says}" is longer than ${String(most)} characters; say it in fewer words`)
+        refuse("zones", `${quote(says)} is longer than ${String(most)} characters; say it in fewer words`)
       said.set(key, says.trim() === "" ? none : says.trim())
     }
     const keys = keysOf(named)

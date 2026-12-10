@@ -25,6 +25,7 @@ export { placeholderProblems, type PlaceholderProblem } from "./placeholder-prob
 export { accentBars, type AccentBar } from "./accent-bars.js"
 export { headlineProblems } from "./headline-problems.js"
 export { markProblems, type MarkProblem } from "./mark-problems.js"
+export { quote, verbatim } from "./tree/index.js"
 export type { LineProblem } from "./line-problems.js"
 export { piece, type Piece, pieces } from "./pieces.js"
 export { placementRules } from "./placement-rules.js"

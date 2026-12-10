@@ -1,4 +1,4 @@
-import { items, text, counts } from "../../../tree/index.js"
+import { items, text, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, networkRules, rankNames } from "../../../families/graphs/index.js"
@@ -63,7 +63,7 @@ export const conceptMap = defineBlock({
     const reached = new Set([rows[0]![0]!.name])
     for (const node of byName.values()) {
       if (!edges.some(({ from, to }) => from === node.name || to === node.name))
-        refuse("concepts", `connect "${node.name}" with a proposition`)
+        refuse("concepts", `connect ${quote(node.name)} with a proposition`)
     }
     for (const _ of byName)
       for (const { from, to } of edges) {
@@ -104,12 +104,12 @@ export const conceptMap = defineBlock({
       }),
     )
     const lines = edges.map(({ from, to, start, end, name, says }) => {
-      if (says.trim() === "") refuse("links", `give "${from}" to "${to}" a linking phrase`)
+      if (says.trim() === "") refuse("links", `give ${quote(from)} to ${quote(to)} a linking phrase`)
       const one = byName.get(from)!
       const two = byName.get(to)!
       const rank = rankNames.findIndex((name) => name === one.rank)
       const step = rankNames.findIndex((name) => name === two.rank) - rank
-      if (Math.abs(step) > 1) refuse("links", `keep "${from}" to "${to}" in the same or neighbouring ranks`)
+      if (Math.abs(step) > 1) refuse("links", `keep ${quote(from)} to ${quote(to)} in the same or neighbouring ranks`)
       const direction =
         step === 0 ? (rows[rank]!.indexOf(one) < rows[rank]!.indexOf(two) ? "right" : "left") : step > 0 ? "down" : "up"
       return kit.part("connector", {

@@ -4,6 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
 import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
+import { quote } from "../../../tree/index.js"
 
 export type Router = Item<"name" | "type" | "technology" | "does", "icon" | "over">
 export type Role = Item<"name" | "type" | "technology" | "does" | "over", "icon">
@@ -60,7 +61,7 @@ export function cellParts(
     refuse("cells", `give ${unkeyed.name} the keys the router sends to it in keys, such as Names A–M`)
   const names = cells.map(({ name }) => name.trim())
   const repeated = twice([...names, ...router.map(({ name }) => name.trim()), ...roles.map(({ name }) => name.trim())])
-  if (repeated !== undefined) refuse("cells", `two parts or cells are named "${repeated}"; give each its own name`)
+  if (repeated !== undefined) refuse("cells", `two parts or cells are named ${quote(repeated)}; give each its own name`)
   if (!names.includes(failed.trim()))
     refuse(
       "failed",

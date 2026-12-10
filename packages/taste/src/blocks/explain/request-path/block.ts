@@ -1,4 +1,4 @@
-import { BlockPropertyError, counts, items, type Property, text } from "../../../tree/index.js"
+import { BlockPropertyError, counts, items, type Property, text, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import { joinNumberUnits } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
@@ -280,8 +280,8 @@ export const requestPath = defineBlock({
       refuse(
         "links",
         words === ""
-          ? `shorten over "${over.trim()}" on ${name} to ${String(overRoom)} characters or fewer so its label fits the lane between cards`
-          : `shorten "${words}" on ${name} to ${String(Math.max(twoWords.length, charRoom - spare))} characters or fewer in total, spaces included, such as "${twoWords}", so its label fits the lane between cards`,
+          ? `shorten over ${quote(over.trim())} on ${name} to ${String(overRoom)} characters or fewer so its label fits the lane between cards`
+          : `shorten ${quote(words)} on ${name} to ${String(Math.max(twoWords.length, charRoom - spare))} characters or fewer in total, spaces included, such as ${quote(twoWords)}, so its label fits the lane between cards`,
       )
     }
     const labels = path.map((name, at) =>

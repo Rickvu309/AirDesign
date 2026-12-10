@@ -1,5 +1,5 @@
 import { figureCaps, figureFacts as f } from "./facts.js"
-import { BlockPropertyError } from "../../tree/index.js"
+import { BlockPropertyError, quote } from "../../tree/index.js"
 import { exact, fail, isRecord, listed } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import type { Camera } from "./camera.js"
@@ -123,7 +123,7 @@ const named =
   (value, where) =>
     typeof value === "string" && value.length <= f.nameLength && nameRule.test(value)
       ? value
-      : fail(field, `${where} is ${nameWords}; ${JSON.stringify(value)} is not`)
+      : fail(field, `${where} is ${nameWords}; ${quote(String(value))} is not`)
 const nameOf = named("parts")
 
 const shared = { name: nameOf, tone: choice(tones) }
@@ -233,7 +233,7 @@ const needed = {
 
 function readPart(raw: unknown, at: number): Part {
   if (!isRecord(raw)) return fail("parts", `part ${String(at + 1)} is an object with a name, a kind and a tone`)
-  const label = typeof raw.name === "string" ? `"${raw.name}"` : `part ${String(at + 1)}`
+  const label = typeof raw.name === "string" ? `${quote(raw.name)}` : `part ${String(at + 1)}`
   const kind = kinds.find((each) => each === raw.kind)
   if (kind === undefined)
     return fail("parts", `${label} has kind ${JSON.stringify(raw.kind)}; a figure draws ${listed([...kinds, "arrow"])}`)
@@ -304,7 +304,7 @@ function readGroups(raw: unknown): readonly Group[] {
     if (!isRecord(group)) return fail("groups", `${label} is { name, apart: [x, y, z] }`)
     exact(group, "groups", ["name", "apart"], `${label} takes name and apart`)
     const name = named("groups")(group.name, `${label} name`)
-    if (seen.has(name)) fail("groups", `two groups are named "${name}"; give each group its own name`)
+    if (seen.has(name)) fail("groups", `two groups are named ${quote(name)}; give each group its own name`)
     seen.add(name)
     const apart = group.apart === undefined ? ([0, 0, 0] as const) : groupPlace(group.apart, `${label} apart`)
     return { name, apart }
@@ -326,7 +326,7 @@ function settled(parts: readonly Part[], groups: readonly Group[]): readonly Par
     if (part.group !== undefined && bodies.has(part.kind) && !groupNames.has(part.group))
       fail(
         "parts",
-        `"${part.name}" is in group "${part.group}", which groups does not name: add { name: "${part.group}" } to groups, or leave group out for a part that stays put`,
+        `${quote(part.name)} is in group ${quote(part.group)}, which groups does not name: add { name: ${quote(part.group)} } to groups, or leave group out for a part that stays put`,
       )
   const dots = parts.reduce((sum, part) => sum + (part.kind === "dots" ? part.columns * part.rows : 0), 0)
   if (dots > figureCaps.dots)
@@ -338,11 +338,11 @@ function settled(parts: readonly Part[], groups: readonly Group[]): readonly Par
       `a figure draws at most ${grouped(figureCaps.lines)} ticks, knurl lines and needles; these details draw ${grouped(lines)}: space the ticks wider or use fewer`,
     )
   for (const part of parts) {
-    if (byName.has(part.name)) fail("parts", `two parts are named "${part.name}"; give each part its own name`)
+    if (byName.has(part.name)) fail("parts", `two parts are named ${quote(part.name)}; give each part its own name`)
     byName.set(part.name, part)
   }
   const litHost = (part: Part) => ("on" in part && byName.get(part.on)?.tone === "lit" ? part.on : part.name)
-  const lit = [...new Set(parts.filter((part) => part.tone === "lit").map(litHost))].map((name) => `"${name}"`)
+  const lit = [...new Set(parts.filter((part) => part.tone === "lit").map(litHost))].map((name) => `${quote(name)}`)
   const lead = "give exactly one part the tone lit, the part the slide is about"
   if (lit.length === 0) fail("parts", `${lead}; none is lit`)
   if (lit.length === 2) fail("parts", `${lead}; ${lit[0]!} and ${lit[1]!} are both lit`)
@@ -351,13 +351,16 @@ function settled(parts: readonly Part[], groups: readonly Group[]): readonly Par
     if (!("on" in part)) return part
     const host = byName.get(part.on)
     if (host === undefined || !solids.has(host.kind))
-      return fail("parts", `"${part.name}" sits on "${part.on}", but no box, cylinder or rod has that name`)
+      return fail("parts", `${quote(part.name)} sits on ${quote(part.on)}, but no box, cylinder or rod has that name`)
     if (part.kind === "knurl" && host.kind === "box")
-      return fail("parts", `"${part.name}" is a knurl, which sits on a cylinder or a rod; "${host.name}" is a box`)
+      return fail(
+        "parts",
+        `${quote(part.name)} is a knurl, which sits on a cylinder or a rod; ${quote(host.name)} is a box`,
+      )
     if (part.group !== undefined && part.group !== host.group)
       return fail(
         "parts",
-        `"${part.name}" moves with "${host.name}": give it ${host.group === undefined ? "no group" : `the group ${host.group}`} or none`,
+        `${quote(part.name)} moves with ${quote(host.name)}: give it ${host.group === undefined ? "no group" : `the group ${host.group}`} or none`,
       )
     return host.group === undefined ? part : { ...part, group: host.group }
   })
@@ -392,7 +395,7 @@ export function readScene(raw: unknown): Scene {
   const arrows = parts.flatMap((part: unknown, at) => {
     if (!isArrow(part)) return []
     const raw = part as Readonly<Record<string, unknown>>
-    const label = typeof raw.name === "string" ? `"${raw.name}"` : `part ${String(at + 1)}`
+    const label = typeof raw.name === "string" ? `${quote(raw.name)}` : `part ${String(at + 1)}`
     const shown = {
       name: nameOf(raw.name, `${label} name`),
       tone: raw.tone === undefined ? ("subject" as const) : choice(tones)(raw.tone, `${label} tone`),
@@ -401,7 +404,7 @@ export function readScene(raw: unknown): Scene {
   })
   const taken = new Set(all.map(({ name }) => name))
   for (const arrow of arrows) {
-    if (taken.has(arrow.name)) fail("parts", `two parts are named "${arrow.name}"; give each part its own name`)
+    if (taken.has(arrow.name)) fail("parts", `two parts are named ${quote(arrow.name)}; give each part its own name`)
     taken.add(arrow.name)
   }
   const bodyNames = all.filter((part) => bodies.has(part.kind)).map(({ name }) => name)

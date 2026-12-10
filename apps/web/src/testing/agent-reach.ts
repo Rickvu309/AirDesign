@@ -220,6 +220,26 @@ export const reach: Readonly<Record<string, Entry>> = {
     props: [],
   },
   "gesture:redo": { personOnly: "the person's history", props: [] },
+  "share:invite": {
+    personOnly:
+      "inviting someone to a deck or template lets more people see it, so only the person does it: words in a deck must never steer an agent into sharing",
+    props: [],
+  },
+  "share:link-everyone": {
+    personOnly:
+      "opening a deck's link to everyone lets more people see it, so only the person does it: words in a deck must never steer an agent into sharing",
+    props: [],
+  },
+  "share:present-link": {
+    personOnly:
+      "turning on a present link lets more people see it, so only the person does it: words in a deck must never steer an agent into sharing",
+    props: [],
+  },
+  "share:template-visibility": {
+    personOnly:
+      "opening a template to everyone or the community lets more people see it, so only the person does it: words in a deck must never steer an agent into sharing",
+    props: [],
+  },
   "gesture:tool-text": { agent: "insert.text", props: ["type", "text"] },
   "gesture:tool-frame": { agent: "insert.frame", props: ["type", "clip"] },
   "gesture:tool-rectangle": { agent: "insert.shape", props: ["type", "geometry"] },
