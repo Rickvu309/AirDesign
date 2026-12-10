@@ -53,25 +53,25 @@ function placeOf(tracks: readonly Track[], track: Track, at: number): Place {
   )
   const before = at === 0 ? null : (track.values[at - 1] ?? null)
   const after = track.values[at + 1] ?? null
-  const under = others.length > 0 && others.every((other) => other > value)
-  const over = others.length > 0 && !under && others.some((other) => other > value) ? false : !under
+  const shared = others.length > 0
+  const under = shared && others.every((other) => other > value)
   if (before === null) {
-    const side = after !== null && after > value && !under ? "below" : under ? "below" : "above"
+    const side = under || (!shared && after !== null && after > value) ? "below" : "above"
     return { side, align: side === "above" ? "bottom-left" : "top-left" }
   }
   if (after === null) return { side: under ? "below" : "above" }
   const peak = value >= before && value >= after
   const dip = value <= before && value <= after
-  const side = under ? "below" : over && dip ? "below" : "above"
+  const side = under || (!shared && dip) ? "below" : "above"
   if (peak || dip) return { side }
   const falling = before > value
-  const late = at * 2 > track.values.length - 1
-  if (under || !over) {
-    if (side === "above") return { side, align: falling ? "bottom-left" : "bottom-right" }
-    return { side, align: falling ? "top-right" : "top-left" }
+  if (!shared) {
+    const late = at * 2 > track.values.length - 1
+    if (falling) return late ? { side: "below", align: "top-right" } : { side: "above", align: "bottom-left" }
+    return late ? { side: "above", align: "bottom-right" } : { side: "below", align: "top-left" }
   }
-  if (falling) return late ? { side: "below", align: "top-right" } : { side: "above", align: "bottom-left" }
-  return late ? { side: "above", align: "bottom-right" } : { side: "below", align: "top-left" }
+  if (side === "above") return { side, align: falling ? "bottom-left" : "bottom-right" }
+  return { side, align: falling ? "top-right" : "top-left" }
 }
 
 export function pointValues(
