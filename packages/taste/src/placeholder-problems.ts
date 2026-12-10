@@ -132,7 +132,7 @@ function yourIn(chars: string): Found | undefined {
 }
 
 const standIn =
-  /^(?:\p{L}+ ){0,3}(?:to be (?:agreed|confirmed|decided|defined|determined|set)|not yet (?:known|assessed|researched|costed|defined|decided|set))\.?$|^(?:unassigned|(?:speaker|owner) unknown)\.?$/iu
+  /^(?:\p{L}+ ){0,3}to be (?:agreed|confirmed|decided|defined|determined|set)\.?$|^not yet (?:known|assessed|researched|costed|defined|decided|set)\.?$|^(?:unassigned|(?:speaker|owner) unknown)\.?$/iu
 const longestStandIn = 80
 
 function standInLine(chars: string): Found | undefined {

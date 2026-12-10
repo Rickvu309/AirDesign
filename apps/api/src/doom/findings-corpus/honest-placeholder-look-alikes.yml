@@ -149,3 +149,9 @@
     title(s, "Two claims decide the pilot")
     block(s, "hypothesis", { hypotheses: [{ hypothesis: "Stores fill vans by noon", test: "Vans leave full on 9 of 10 days", status: "" }, { hypothesis: "Crews take one day to train", test: "Crews pass the check after one day", status: "Testing" }], basis: "" })
     source(s)
+- name: a line that says the board has not yet decided
+  script: |
+    const s = slide()
+    title(s, "Germany waits for the board")
+    text(s, "body", "Benelux opens in May. Germany waits for the board.\nThe board has not yet decided", { x: left, y: v["layout.region.body.y"], w: 1600, h: 600 })
+    source(s)

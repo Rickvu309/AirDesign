@@ -80,6 +80,11 @@ const cases: readonly (readonly [string, string | undefined])[] = [
   ["[TBD\n]", undefined],
   ["// TODO: later", undefined],
   ["Your team is here", undefined],
+  ["Owner to be agreed", "Owner to be agreed"],
+  ["Status\nNot yet researched", "Not yet researched"],
+  ["The board has not yet decided", undefined],
+  ["Terms to be agreed at the March board", undefined],
+  ["Not yet tested", undefined],
 ]
 
 it.each(cases.map(([chars, words], at) => ({ at, chars, words })))("finds $words in text $at", ({ chars, words }) => {
