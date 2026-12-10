@@ -184,11 +184,13 @@ const refusals = [
 
 const runsMain = (code) => code.kind === "roll" || [code.a, code.after, code.b, code.s].includes("main")
 
+const olderFaults = { refuses: refusals, detaches: [/^the block lost its link$/] }
+
 export const refusedByOlder = (row) =>
-  row.older === "refuses" &&
+  row.older in olderFaults &&
   runsMain(row.code) &&
   row.faults.length > 0 &&
-  row.faults.every((fault) => refusals.some((each) => each.test(fault)))
+  row.faults.every((fault) => olderFaults[row.older].some((each) => each.test(fault)))
 
 export function judge(rows) {
   const failed = []

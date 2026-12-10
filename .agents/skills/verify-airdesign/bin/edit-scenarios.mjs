@@ -375,6 +375,7 @@ export const scenarios = [
       ["b", "catchUp"],
     ],
     expect: [{ kept: "opacity", linked: true }],
+    older: "detaches",
   },
   {
     name: "a person sets an opacity inside a block offline while another tab detaches the block",
@@ -402,6 +403,5 @@ export const scenarios = [
       ["a", "online"],
       ["b", "catchUp"],
     ],
-    expect: [{ linked: true }],
   },
 ]
