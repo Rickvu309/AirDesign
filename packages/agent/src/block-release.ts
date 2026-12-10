@@ -1,12 +1,15 @@
 import * as doom from "@airdesign/doom"
 import { rebuildOf, roomOfLayer } from "@airdesign/taste"
 
+import { keptNames } from "./agent-read.js"
 import { refused } from "./answer.js"
 import { expanded } from "./block-edit.js"
 import { deckRedraw, drawnFromDeck } from "./deck-redraw.js"
 import type { OperationContext } from "./operation.js"
 
-const fieldsOf: Readonly<Record<string, string>> = { text: "text", fill: "fills", stroke: "strokes", hidden: "hidden" }
+const fieldsOf: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(keptNames).map(([field, name]) => [name, field]),
+)
 const names = Object.keys(fieldsOf)
 
 function blockHolding(view: doom.Doom, node: doom.Node): doom.Node | undefined {
@@ -22,8 +25,8 @@ export async function release(at: OperationContext, target: unknown, asked: unkn
   const node = at.node(target, "target")
   const root = blockHolding(at.view, node)
   const kept = Object.keys(doom.handOf(node)).filter((field) => field !== doom.blockMark)
-  const keptNames = names.filter((name) => kept.some((field) => field.split(".")[0] === fieldsOf[name]))
-  const holds = keptNames.length === 0 ? "keeps no field by hand" : `keeps ${keptNames.join(", ")} by hand`
+  const heldNames = names.filter((name) => kept.some((field) => field.split(".")[0] === fieldsOf[name]))
+  const holds = heldNames.length === 0 ? "keeps no field by hand" : `keeps ${heldNames.join(", ")} by hand`
   if (root === undefined)
     return at.refuse(
       refused("field", { field: "target", note: `${node.id} is not in a block, so there is nothing to release.` }),
@@ -39,7 +42,7 @@ export async function release(at: OperationContext, target: unknown, asked: unkn
         note: `Give release a list of fields from ${names.join(", ")}. ${node.id} ${holds}.`,
       }),
     )
-  const loose = (asked as string[]).find((name) => !keptNames.includes(name))
+  const loose = (asked as string[]).find((name) => !heldNames.includes(name))
   if (loose !== undefined)
     return at.refuse(
       refused("field", { field: "release", note: `${node.id} does not keep ${loose} by hand: it ${holds}.` }),
