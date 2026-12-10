@@ -143,7 +143,7 @@ export function ActionsPanel(props: {
         .filter((each) => each.actions.length > 0)
   const feedback = !all && feedbackCopy.title.toLowerCase().includes(words.toLowerCase())
   const logoSearch = useLogoSearch(all ? "" : words)
-  const stored = all ? [] : storedLogos(props.run, words)
+  const stored = all || logoSearch.state === "waiting" ? [] : storedLogos(props.run, words)
   const found = foundLogos(logoSearch)
   const logos: readonly LogoRow[] = [
     ...stored.map((logo) => ({

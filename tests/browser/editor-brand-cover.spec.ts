@@ -140,6 +140,55 @@ test("a logo already in the deck is listed first and placed on three slides from
   expect(finds).toHaveLength(1)
 })
 
+test("a logo in the deck stays where a person aimed while the found logos arrive", async ({ page, context, stack }) => {
+  await serveOriginals(page, stack.originals)
+  const opened = await openEditor(page, context, stack)
+  await placeFromActions(page, "stripe", "logos")
+  await expect(pictures(page)).toHaveCount(1)
+  const [first] = await pictureIds(page)
+  await expect.poll(async () => (await assetOf(stack, opened, first!))?.asset).toBeTruthy()
+  const kept = (await assetOf(stack, opened, first!))!.asset
+  await page.getByRole("button", { name: slideListCopy.addSlide }).first().click()
+  await expect(pictures(page)).toHaveCount(0)
+  await page.reload()
+  await page.locator("[data-editor-ready]").waitFor()
+  await expect(pictures(page)).toHaveCount(0)
+  let release = () => {}
+  const held = new Promise<void>((resolve) => {
+    void page.route("**/logos/find", async (route) => {
+      resolve()
+      await new Promise<void>((done) => {
+        release = done
+      })
+      await route.fallback()
+    })
+  })
+  await page.getByRole("button", { name: editorCopy.actions, exact: true }).click()
+  const panel = page.locator('[data-slot="popover-content"]').filter({ has: page.locator("[data-actions-panel]") })
+  await expect(panel).not.toHaveAttribute("data-starting-style")
+  await panel.evaluate((element) => Promise.all(element.getAnimations().map((each) => each.finished)))
+  await page.evaluate(() => {
+    let aimed: number | undefined
+    const watch = new MutationObserver(() => {
+      const row = document.querySelector('[data-logo-option="stored"]')
+      if (row === null) return
+      aimed ??= row.getBoundingClientRect().top
+      if (document.querySelector('[data-logo-option="logos"]') === null) return
+      watch.disconnect()
+      document.body.dataset.storedMoved = String(row.getBoundingClientRect().top - aimed)
+    })
+    watch.observe(document.body, { subtree: true, childList: true })
+  })
+  await search(page).fill("stripe")
+  await held
+  release()
+  await expect(page.locator("body")).toHaveAttribute("data-stored-moved", "0")
+  await page.locator('[data-logo-option="stored"]').click()
+  await expect(pictures(page)).toHaveCount(1)
+  const [placed] = await pictureIds(page)
+  await expect.poll(async () => (await assetOf(stack, opened, placed!))?.asset).toBe(kept)
+})
+
 test("a branded cover exports as a PDF for the poppler check, with the logo and the brand accent @pdf", async ({
   page,
   context,
