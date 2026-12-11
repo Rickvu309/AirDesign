@@ -58,6 +58,11 @@ export function faultsOf(scenario, result, S, pairing) {
     if (each.onHead === true && !allHead(pairing)) continue
     if (each.onHeadServer === true && !(pairing === undefined || (pairing.kind === "pair" && pairing.s === "head")))
       continue
+    if (
+      each.onHeadTab === true &&
+      !(pairing === undefined || (pairing.kind === "pair" && pairing.a === "head" && pairing.after === "head"))
+    )
+      continue
     const node = each.node === undefined ? undefined : result.end.fold.nodes.get(S.deck[each.node])
     const bound = S.doom.propOf(node, "bound") ?? {}
     if (each.bound !== undefined && !(each.bound in bound))

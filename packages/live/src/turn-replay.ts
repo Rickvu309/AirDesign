@@ -157,7 +157,9 @@ export async function onStanding(
   once: string,
   measure: doom.Measure,
   { now = performance.now, nextTask: yieldTask = nextTask }: Slices = {},
+  redraw?: doom.UndoBy["redraw"],
 ): Promise<Replayed | undefined> {
+  const redrawn = redraw === undefined ? {} : { redraw }
   const head = queue[0]
   const pressed = turned.get(once)
   if (head === undefined || pressed === undefined) return undefined
@@ -184,6 +186,7 @@ export async function onStanding(
     measure,
     owned: headOwned,
     variables: variablesOf,
+    ...redrawn,
   })
   if (
     !doom.isRefusal(rebuilt) &&
@@ -248,7 +251,13 @@ export async function onStanding(
           extra.push(at)
         }
         const step = { step: { ...prior.edit, author: each.edit.author, rev }, before: prior.before }
-        const undone = doom.undo(view, step, { ...each.edit, measure, owned: mine, variables: variablesOf })
+        const undone = doom.undo(view, step, {
+          ...each.edit,
+          measure,
+          owned: mine,
+          variables: variablesOf,
+          ...redrawn,
+        })
         for (const at of extra) mine.delete(at)
         const writes = landing(name, undone)
         const built = writes.length === 0 ? undefined : queueEditOn(server, view, provisional, { ...each.edit, writes })

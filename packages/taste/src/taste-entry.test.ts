@@ -51,6 +51,7 @@ describe("the taste entry", () => {
       "quote",
       "readableAccent",
       "rebuildOf",
+      "redrawBlocks",
       "refitBlocks",
       "restyleSteps",
       "roomOfLayer",

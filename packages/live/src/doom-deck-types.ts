@@ -105,6 +105,7 @@ export type DoomOptions = {
   readonly now?: () => number
   readonly slices?: Slices
   readonly refit?: doom.Refit
+  readonly redraw?: doom.UndoBy["redraw"]
 }
 
 export type Opened = { readonly ok: true; readonly deck: DoomDeck } | Exclude<DoomRefusal, { readonly refusal: "edit" }>

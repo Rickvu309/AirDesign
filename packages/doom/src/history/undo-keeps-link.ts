@@ -21,8 +21,16 @@ export type LinkedBefore = {
   readonly mine: (at: Rev) => boolean
 }
 
+export function dataSince(fold: Doom, root: NodeId, was: LinkedBefore): boolean {
+  const at = fold.revs.get(root)?.get("origin")
+  const left = was.wrote.has(root) ? was.wrote.get(root) : was.origin(root)
+  return at !== undefined && at > was.since && !sameValue(propOf(fold.nodes.get(root), "origin"), left)
+}
+
 function changedSince(fold: Doom, root: NodeId, was: LinkedBefore): boolean {
   const nodes = new Set([root, ...descendantsOf(fold, root).map((node) => node.id), ...was.inside(root)])
+  const data = fold.revs.get(root)?.get("origin")
+  if (data !== undefined && !was.mine(data) && dataSince(fold, root, was)) return true
   return [...nodes].some((node) =>
     [...(fold.revs.get(node) ?? [])].some(
       ([key, at]) =>

@@ -1,19 +1,113 @@
 import { type VariablesOf, reboundAfter } from "../model/index.js"
 import type { Author, Doom, Edit, Landed, RunUndo, Write } from "../model/index.js"
-import { type Bound, descendantsOf, propOf, sameValue } from "../model/index.js"
+import {
+  type Bound,
+  changingWrites,
+  descendantsOf,
+  detachingWrites,
+  parentOf,
+  propOf,
+  sameValue,
+} from "../model/index.js"
 import { blockMark, handFieldOf, isHandWriteKey } from "../model/index.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import type { NodeId, Rev, WriteKey } from "../model/index.js"
 import { invert } from "./invert.js"
 import { boundBack } from "./bound-in-fold.js"
 import { type RunEdit, type Undone, invertRun, valueIn } from "./invert-run.js"
-import { type LinkedBefore, keepsLink } from "./undo-keeps-link.js"
-import { landOn } from "./land.js"
+import { type LinkedBefore, dataSince, keepsLink } from "./undo-keeps-link.js"
+import { landOn, refitOver } from "./land.js"
 import { lineEndsBack } from "./line-ends-back.js"
 import { blockRead, linkKeptOff } from "./link-back.js"
 import type { Measure } from "../layout/index.js"
 import { type Refusal, isRefusal } from "../model/index.js"
 import { type LayerPositions, onStandingLayers } from "./standing-layers.js"
+
+type Redraw = (fold: Doom, roots: readonly NodeId[]) => readonly Write[] | Refusal
+
+function linkedRoot(fold: Doom, node: NodeId): NodeId | undefined {
+  for (let at: NodeId | undefined = node, hops = 0; at !== undefined && hops <= fold.nodes.size; hops += 1) {
+    const each = fold.nodes.get(at)
+    if (propOf(each, "origin") !== undefined) return at
+    at = parentOf(each)?.id
+  }
+  return undefined
+}
+
+const linked = (fold: Doom, node: NodeId) => propOf(fold.nodes.get(node), "origin") !== undefined
+
+const resized = (fold: Doom, { node, prop, value }: Write) => {
+  const now = propOf(fold.nodes.get(node), "box")
+  const box = value as { readonly w?: unknown; readonly h?: unknown } | null
+  return prop === "box" && now !== undefined && (box?.w !== now.w || box?.h !== now.h)
+}
+
+type DataSince = (root: NodeId) => boolean
+
+function redrawnRoots(fold: Doom, writes: readonly Write[], before: Doom, dataSince: DataSince) {
+  const held = (node: NodeId) => linked(fold, node) && linked(before, node)
+  const inside = new Set(writes.flatMap((write) => (linked(fold, write.node) ? [] : [linkedRoot(fold, write.node)])))
+  const fromInside = new Set(
+    detachingWrites(
+      fold,
+      writes.filter((write) => !linked(fold, write.node)),
+    ).map(({ node }) => node),
+  )
+  const unlinked = new Set([
+    ...detachingWrites(fold, writes).flatMap(({ node }) => (held(node) && fromInside.has(node) ? [node] : [])),
+    ...writes.flatMap((write) =>
+      resized(fold, write) && held(write.node) && !inside.has(write.node) && dataSince(write.node) ? [write.node] : [],
+    ),
+  ])
+  const released = new Set(
+    writes.flatMap((write) => {
+      if (!isHandWriteKey(write.prop) || write.value === true) return []
+      const root = linkedRoot(fold, write.node)
+      return root === undefined || root === write.node || unlinked.has(root) || !held(root) || !dataSince(root)
+        ? []
+        : [write.node]
+    }),
+  )
+  return { unlinked, released }
+}
+
+function redrawnOver(
+  fold: Doom,
+  writes: readonly Write[],
+  redraw: Redraw,
+  land: (writes: readonly Write[]) => Doom | Refusal,
+  before: Doom,
+  dataSince: DataSince,
+): { readonly kept: readonly Write[]; readonly drawn: readonly Write[] } | Refusal | undefined {
+  const { unlinked, released } = redrawnRoots(fold, writes, before, dataSince)
+  if (unlinked.size === 0 && released.size === 0) return undefined
+  const kept = writes.filter((write) => {
+    const root = linkedRoot(fold, write.node)
+    return (
+      root === undefined ||
+      root === write.node ||
+      !unlinked.has(root) ||
+      !detachingWrites(fold, [write]).some(({ node }) => node === root)
+    )
+  })
+  const after = land(kept)
+  if (isRefusal(after)) return after
+  const whole = unlinked.size === 0 ? [] : redraw(after, [...unlinked])
+  if (isRefusal(whole)) return whole
+  const roots = new Set([...released].map((node) => linkedRoot(fold, node)!))
+  const fields = roots.size === 0 ? [] : redraw(after, [...roots])
+  if (isRefusal(fields)) return fields
+  const drawn = changingWrites(after, [
+    ...whole.filter((write) => !unlinked.has(write.node) || write.prop === "origin"),
+    ...fields.filter((write) => released.has(write.node)),
+  ])
+  const relinked = [...unlinked].flatMap((root): Write[] =>
+    drawn.some((write) => write.node === root && write.prop === "origin")
+      ? []
+      : [{ node: root, prop: "origin", value: propOf(after.nodes.get(root), "origin") }],
+  )
+  return unlinked.size === 0 && drawn.length === 0 ? undefined : { kept, drawn: [...drawn, ...relinked] }
+}
 
 export type Pressed = {
   readonly writes: readonly Write[]
@@ -35,6 +129,7 @@ export type UndoBy = {
   readonly readBase?: Rev
   readonly runUndo?: RunUndo
   readonly variables?: VariablesOf
+  readonly redraw?: Redraw
 }
 
 export type Undoing = { readonly after: Doom; readonly edit: Edit } & Omit<Undone, "writes">
@@ -128,19 +223,40 @@ function marksWithFields(fold: Doom, writes: readonly Write[]): readonly Write[]
   })
 }
 
+function redrawn(fold: Doom, edit: Edit, by: UndoBy, was: LinkedBefore | undefined, last: Doom): Edit | Refusal {
+  if (was === undefined || by.redraw === undefined) return edit
+  const made = redrawnOver(
+    fold,
+    edit.writes,
+    by.redraw,
+    (writes) => landOn(fold, { ...edit, writes }),
+    last,
+    (root) => dataSince(fold, root, was),
+  )
+  if (made === undefined || isRefusal(made)) return made ?? edit
+  return { ...edit, writes: refitOver(fold, made.kept, made.drawn) }
+}
+
 export function undo(fold: Doom, undoable: Undoable, by: UndoBy): Undoing | Refusal {
   const { writes: restored, last, ...stays } = inverse(fold, undoable, by.owned)
   const was = linkedBefore(fold, undoable, by.owned)
   const inverted = was === undefined ? restored : [...restored, ...keepsLink(fold, restored, was)]
-  const edit: Edit = {
-    once: by.once,
-    author: by.author,
-    writes: freeLineEnds(fold, marksWithFields(fold, inverted), by.measure, fold, last).map((write) =>
-      blockRead(fold, write),
-    ),
-    ...(by.readBase === undefined ? {} : { readBase: by.readBase }),
-    ...(by.runUndo === undefined ? {} : { runUndo: by.runUndo }),
-  }
+  const edit = redrawn(
+    fold,
+    {
+      once: by.once,
+      author: by.author,
+      writes: freeLineEnds(fold, marksWithFields(fold, inverted), by.measure, fold, last).map((write) =>
+        blockRead(fold, write),
+      ),
+      ...(by.readBase === undefined ? {} : { readBase: by.readBase }),
+      ...(by.runUndo === undefined ? {} : { runUndo: by.runUndo }),
+    },
+    by,
+    was,
+    last,
+  )
+  if (isRefusal(edit)) return edit
   if (edit.writes.length === 0) return { after: fold, edit, ...stays }
   const after = landOn(fold, edit)
   if (isRefusal(after)) return after

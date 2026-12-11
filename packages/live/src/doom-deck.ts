@@ -11,6 +11,7 @@ import {
   ownedAt,
   queueEditOn,
   readGap,
+  relinksOverOthers,
   sendable,
   settled,
   queueProjection,
@@ -175,6 +176,7 @@ export function connected(
     }
     rebuildNotice = droppedAt
     ;[undoSteps, redoSteps] = relayLanded(turned, laid, undoSteps, redoSteps)
+    queue = relinksOverOthers(queue, laid)
     if (next !== server) adopt(next)
     watched.reached(server.rev)
     if (healer.wanted()) void sync()
@@ -248,7 +250,7 @@ export function connected(
     const fold = server
     const pending = queue
     const slices = reworked < 3 ? options.slices : { ...options.slices, now: () => 0 }
-    const kept = await onStanding(fold, pending, turned, once, measure(), slices)
+    const kept = await onStanding(fold, pending, turned, once, measure(), slices, options.redraw)
     if (gone) return true
     if (server !== fold || queue !== pending) {
       reworked += 1
@@ -429,6 +431,7 @@ export function connected(
       measure: measure(),
       owned: ownedRevs([...turned.keys(), ...step.onces]),
       variables: variablesOf,
+      ...(options.redraw === undefined ? {} : { redraw: options.redraw }),
       ...(step.run === undefined ? {} : { runUndo: { run: step.run, undone: to === redoSteps } }),
       ...(guarded ? { readBase: now.rev } : {}),
     })

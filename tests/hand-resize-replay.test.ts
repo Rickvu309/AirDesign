@@ -1,5 +1,14 @@
 import * as doom from "@airdesign/doom"
-import { block, placementRules, rebuildOf, refitBlocks, startRules, style, variablesOf } from "@airdesign/taste"
+import {
+  block,
+  placementRules,
+  rebuildOf,
+  redrawBlocks,
+  refitBlocks,
+  startRules,
+  style,
+  variablesOf,
+} from "@airdesign/taste"
 import { expect, it } from "vitest"
 import { topics } from "../tooling/specs/check-specs.mjs"
 import * as view from "../specs/hand-resize/view.mjs"
@@ -16,8 +25,14 @@ const agent: doom.Author = { kind: "person", id: "agent" }
 const other: doom.Author = { kind: "person", id: "other" }
 let turn = 0
 let minted = 0
-const replayed = "tornado"
-const changedData = { title: "Margin moves most with price" }
+const replayed = "bar"
+const rowsOf = (south: number) => [
+  ["North", 58],
+  ["South", south],
+  ["East", 9],
+]
+const printed = (d: number) => String(14 + 3 * d)
+const typed = "14 pts"
 const handFill = [{ kind: "solid" as const, color: { var: "text2" as const } }]
 
 function must<T>(made: T | doom.Refusal): T {
@@ -30,9 +45,12 @@ type World = {
   server: doom.Doom
   root: doom.NodeId
   layer: doom.NodeId
+  label: doom.NodeId
   placed: doom.Props["box"]
   resize?: Step
   resizeUndo?: Step
+  retype?: Step
+  retypeUndo?: Step
   run?: Step
   saved: boolean
 }
@@ -66,17 +84,28 @@ function undone(world: World, { step, before }: Step): Step & { readonly after: 
         measure,
         owned: new Set([step.rev]),
         variables: variablesOf,
+        redraw: redrawBlocks,
       },
     ),
   )
   return { step: { ...back.edit, rev: back.after.rev }, before: world.server, after: back.after }
 }
 
+const labelOf = (fold: doom.Doom, root: doom.NodeId) =>
+  doom.descendantsOf(fold, root).find((node) => doom.propOf(node, "name") === "Value: South")!.id
+
 function fresh(): World {
   const empty = doom.doomFromTree({ theme, size, slides: [{ children: [] }] }).doom
   const slide = doom.slidesOf(empty)[0]!.id
-  const world: World = { server: empty, root: slide, layer: slide, placed: undefined as never, saved: true }
-  const piece = block(replayed, {}, { theme, size, room: {} })
+  const world: World = {
+    server: empty,
+    root: slide,
+    layer: slide,
+    label: slide,
+    placed: undefined as never,
+    saved: true,
+  }
+  const piece = block(replayed, { rows: rowsOf(14) }, { theme, size, room: {} })
   const made = doom.intentWrites(empty, [{ op: "paste", parent: slide, piece }], {
     mint: () => doom.nodeId(`p:${String((minted += 1))}`),
     placement: placementRules,
@@ -88,6 +117,7 @@ function fresh(): World {
   world.layer = doom
     .descendantsOf(world.server, world.root)
     .find((node) => doom.propOf(node, "fills") !== undefined)!.id
+  world.label = labelOf(world.server, world.root)
   world.placed = doom.propOf(world.server.nodes.get(world.root), "box")!
   return world
 }
@@ -113,6 +143,19 @@ function act(world: World, action: string): World {
     return { ...world, server: back.after, resizeUndo: back }
   }
   if (action === "Redo") return { ...world, server: undone(world, world.resizeUndo!).after }
+  if (action === "Retype") {
+    const text = doom.propOf(world.server.nodes.get(world.label), "text")!
+    const made = landed(world, [{ node: world.label, prop: "text", value: { ...text, chars: typed } }], person)
+    return { ...world, server: made.after, retype: made }
+  }
+  if (action === "UndoRetype") {
+    const back = undone(world, world.retype!)
+    return { ...world, server: back.after, retypeUndo: back }
+  }
+  if (action === "RedoRetype") {
+    const again = undone(world, world.retypeUndo!)
+    return { ...world, server: again.after, retype: again }
+  }
   if (action === "AgentSets") {
     const made = landed(world, [{ node: world.layer, prop: "fills", value: handFill }], agent)
     return { ...world, server: made.after, run: made }
@@ -121,7 +164,11 @@ function act(world: World, action: string): World {
   if (action === "DataChange") {
     const root = world.server.nodes.get(world.root)!
     const { w, h } = doom.propOf(root, "box")!
-    const { base, next } = rebuildOf(doom.propOf(root, "origin")!, changedData, { theme, size, room: { w, h } })
+    const { base, next } = rebuildOf(
+      doom.propOf(root, "origin")!,
+      { rows: rowsOf(17) },
+      { theme, size, room: { w, h } },
+    )
     const made = doom.intentWrites(world.server, [{ op: "rebuild", target: world.root, base, next }], {
       mint: () => doom.nodeId(`d:${String((minted += 1))}`),
       placement: placementRules,
@@ -132,6 +179,16 @@ function act(world: World, action: string): World {
     return { ...world, server: landed(world, made.writes, other).after }
   }
   throw new Error(`no step for ${action}`)
+}
+
+function labelSeen(world: World): number {
+  const label = world.server.nodes.get(world.label)
+  const chars = doom.propOf(label, "text")?.chars
+  const marked = Object.keys(doom.propOf(label, "hand") ?? {}).some((field) => field.startsWith("text"))
+  const rows = (doom.propOf(world.server.nodes.get(world.root), "origin")?.props as { rows: [string, number][] }).rows
+  const d = rows[1]![1] === 17 ? 1 : 0
+  if (chars === typed && marked) return 99
+  return chars === printed(d) && !marked ? 20 + d : -1
 }
 
 function seen(world: World) {
@@ -149,6 +206,7 @@ function seen(world: World) {
     m: doom.propOf(layer, "hand")?.fills === true,
     linked: doom.propOf(root, "origin") !== undefined,
     saved: world.saved,
+    t: labelSeen(world),
   }
 }
 
@@ -158,7 +216,9 @@ it("replays every edge of the hand resize model through Doom's land, refit, undo
   const [dump] = await dumpTopics([spec])
   if (dump === undefined) throw new Error("no graph")
   const graph = parseListDot(dump.graph)
-  const first = [...graph.states].find(([, state]) => state.a === "idle" && state.run === "idle" && state.data === 0)
+  const first = [...graph.states].find(
+    ([, state]) => state.a === "idle" && state.run === "idle" && state.d === 0 && state.l === "idle",
+  )
   if (first === undefined) throw new Error("no start state")
   const paths = new Map<string, Edge[]>([[first[0], []]])
   let checked = 0
@@ -174,8 +234,9 @@ it("replays every edge of the hand resize model through Doom's land, refit, undo
         zm: target.zm,
         hand: target.f === 7,
         m: target.m,
-        linked: true,
+        linked: target.linked,
         saved: target.saved,
+        t: target.t,
       })
       checked += 1
       if (!paths.has(edge.to)) paths.set(edge.to, route)

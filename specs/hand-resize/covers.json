@@ -3,21 +3,21 @@
   "covers": [
     {
       "file": "packages/taste/src/refit-blocks.ts",
-      "names": ["refitBlocks"],
-      "digest": "047f521f47c1",
-      "blob": "046f9e693e89773ca59f3924f04fd6b2539c32f0"
+      "names": ["redrawBlocks", "refitBlocks"],
+      "digest": "ef4a1a28a34d",
+      "blob": "07b6797f06bf3483235c7983ec3b2728ec6c0445"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
-      "names": ["marksWithFields", "undo"],
-      "digest": "5dc2afdad411",
-      "blob": "f58b94e03274b5f753741fd7ce60f531aa56d18a"
+      "names": ["marksWithFields", "redrawnOver", "undo"],
+      "digest": "823a5cd8de66",
+      "blob": "1dc7c1b33f3195db4b78ba89663cfc8b29815ea2"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["handWrites"],
       "digest": "391c4e304188",
-      "blob": "9754d731cce9567b656f7a4d2cf07aff6e5c05b1"
+      "blob": "3755ec44043c8d2ffec2e812ce43b0115a475764"
     }
   ]
 }

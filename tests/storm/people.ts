@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { openDoomDeck, type DoomDeck, type DoomRemote } from "@airdesign/live"
-import { startRules, variablesOf } from "@airdesign/taste"
+import { redrawBlocks, startRules, variablesOf } from "@airdesign/taste"
 import { blockRoots, intentWrites, placedPiece, rebuilt, recolour, restyle, skippedBlock } from "./blocks.js"
 import { holdsSaved, savedStep } from "./saved-blocks.js"
 import { card, deckName, deckNode, frame, layers, placed, slide, title, under, words } from "./deck.js"
@@ -108,6 +108,7 @@ export function crowdOf(
     })
     const never = new Promise<void>(() => undefined)
     openDoomDeck(remote, deckName, {
+      redraw: redrawBlocks,
       client: page.name,
       once: () => `${page.name}-${String((minted += 1))}`,
       storage: {

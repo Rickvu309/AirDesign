@@ -1,9 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { block, startRules, variablesOf } from "@airdesign/taste"
 import { expect, it } from "vitest"
-import { blockRoots, intentWrites } from "./blocks.js"
+import { intentWrites } from "./blocks.js"
 import { slide, start } from "./deck.js"
-import { ledgerOf } from "./ledger.js"
 import { numbersOff } from "./numbers-follow.js"
 
 function landed(fold: doom.Doom, once: string, writes: readonly doom.Write[]): doom.Doom {
@@ -49,9 +48,9 @@ function placedBar() {
 
 it("names a linked chart's label that prints a number its data no longer says", () => {
   const { fold, retyped } = placedBar()
-  expect(numbersOff(fold, ledgerOf())).toEqual({ typed: 0, relinked: 0 })
+  expect(numbersOff(fold)).toEqual({ typed: 0 })
   const stale = landed(fold, "stale", [retyped("410")])
-  expect(numbersOff(stale, ledgerOf()).off).toMatch(/Value: South prints "410" for 300/)
+  expect(numbersOff(stale).off).toMatch(/Value: South prints "410" for 300/)
 })
 
 it("leaves a label a person typed to the stale-number finding, which names it", () => {
@@ -65,29 +64,26 @@ it("leaves a label a person typed to the stale-number finding, which names it", 
   })
   if (doom.isRefusal(kept)) throw new Error(JSON.stringify(kept))
   expect(Object.keys(doom.propOf(kept.after.nodes.get(label), "hand") ?? {})).toContain("text.chars")
-  expect(numbersOff(kept.after, ledgerOf())).toEqual({ typed: 1, relinked: 0 })
+  expect(numbersOff(kept.after)).toEqual({ typed: 1 })
 })
 
-it("counts a typed label that still says its data", () => {
-  const { fold, label, retyped } = placedBar()
-  const write = retyped("about 410")
-  const ledger = ledgerOf()
-  ledger.hand.set("typed", [{ node: label, prop: "text", value: write.value }])
-  expect(numbersOff(landed(fold, "typed", [write]), ledger)).toEqual({ typed: 1, relinked: 0 })
-})
-
-it("leaves out a chart an undo linked again, a known failure: an undo over a newer data change links the old data under the new drawing", () => {
+it("holds a label to its data again once an undo takes its typed words and their mark back", () => {
   const { fold, retyped } = placedBar()
-  const stale = landed(fold, "stale", [retyped("410")])
-  const [root] = blockRoots(stale)
-  const ledger = ledgerOf()
-  ledger.landings.push({
-    once: "undo",
-    rev: stale.rev,
-    kind: "undo",
-    written: new Set([`${root!}/origin`]),
-    hand: new Set(),
-    detached: new Set(),
-  })
-  expect(numbersOff(stale, ledger)).toEqual({ typed: 0, relinked: 1 })
+  const by = {
+    author: { kind: "person", id: "numbers" },
+    measure: doom.measureWith({}),
+    starts: startRules,
+    variables: variablesOf,
+  } as const
+  const typed = doom.land(fold, [retyped("about 300")], { ...by, once: "typed" })
+  if (doom.isRefusal(typed)) throw new Error(JSON.stringify(typed))
+  expect(numbersOff(typed.after)).toEqual({ typed: 1 })
+  const back = doom.undo(
+    typed.after,
+    { step: { ...typed.edit, rev: typed.after.rev }, before: fold },
+    { ...by, once: "back", owned: new Set() },
+  )
+  if (doom.isRefusal(back)) throw new Error(JSON.stringify(back))
+  expect(numbersOff(back.after)).toEqual({ typed: 0 })
+  expect(numbersOff(landed(back.after, "old", [retyped("410")])).off).toMatch(/Value: South prints "410" for 300/)
 })
