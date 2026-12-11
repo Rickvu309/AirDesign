@@ -1,6 +1,7 @@
 import { readJobLog } from "../shared/job-logs.mjs"
 import { failuresOf, findPull, SetupError } from "./remote.mjs"
 import { softTitles } from "../ci/part-report.mjs"
+import { ownRunsOn, untrustedCi } from "../shared/own-runs.mjs"
 
 const fine = new Set(["SUCCESS", "SKIPPED", "NEUTRAL"])
 const unsettled = new Set(["PENDING", "EXPECTED"])
@@ -127,6 +128,16 @@ export const softFailures = ({ gh, repository, head }) => {
   return [...found.values()]
 }
 
+const trustedCi = ({ gh, repository, number, head, checks, said }) => {
+  if (said.exit !== 0) return said
+  const ci = checks.find((check) => check.workflow === "ci" && check.name === "ci")
+  if (ci === undefined || !fine.has(ci.conclusion)) return said
+  const own = ownRunsOn({ gh, repository, head })
+  if (own.why !== undefined) return { exit: 1, line: `NOT READY ${number} ${head}: ${own.why}` }
+  if (own.runs[0]?.conclusion === "success") return said
+  return { exit: 1, line: `NOT READY ${number} ${head}: ${untrustedCi(head, own.runs[0])}` }
+}
+
 const readPull = (gh, repository, number) => {
   const answer = gh(readyArgs(repository, number))
   if (answer.status !== 0)
@@ -165,6 +176,7 @@ export const ready = async ({ args, gh, repository, branch, say, now, sleep }) =
     if (said.waiting === undefined) {
       const soft = softFailures({ gh, repository, head: pull.head })
       if (soft.length > 0) said = readiness({ ...pull, checks: [...pull.checks, ...soft], expected: args.expectRed })
+      said = trustedCi({ gh, repository, number, head: pull.head, checks: pull.checks, said })
       say(said.line)
       for (const note of said.notes ?? []) say(note)
       if (said.red !== undefined) for (const line of redLines({ red: said.red, repository, gh })) say(line)

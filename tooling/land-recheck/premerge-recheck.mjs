@@ -8,7 +8,7 @@ import { changedNames } from "../shared/git-files.mjs"
 import { runner, succeeds } from "../land-pull/land-git.mjs"
 import { mainWhenRunStarted } from "../land-follow/land-report.mjs"
 import { readPull } from "../land-pull/land-pull.mjs"
-import { ciRunsArgs, ownRuns } from "../shared/own-runs.mjs"
+import { ownRunsOn, untrustedCi } from "../shared/own-runs.mjs"
 import { readCounts, touchesTaste, verdictFault, verdictRecheckNeeded, verdictTest } from "./verdict-guard.mjs"
 
 const short = (sha) => sha.slice(0, 8)
@@ -20,13 +20,8 @@ const forPull = (run, number) =>
   run.conclusion === "success" &&
   (number === undefined || run.pulls.some((pull) => pull.number === number && pull.base === run.repository))
 
-const newestRunOn = ({ gh, repository, head, number }) => {
-  const answer = gh(ciRunsArgs({ repository, query: `head_sha=${head}&event=pull_request&per_page=30` }))
-  return answer.status === 0 ? ownRuns(answer.stdout).find((run) => forPull(run, number)) : undefined
-}
-
-const testedBase = ({ gh, git, repository, head, number, main }) => {
-  const run = newestRunOn({ gh, repository, head, number })
+const testedBase = ({ gh, git, repository, head, number, main, runs }) => {
+  const run = runs.find((each) => forPull(each, number))
   const fromRun = run === undefined ? undefined : mainWhenRunStarted({ repository, run, gh })
   if (fromRun !== undefined) return { sha: fromRun, how: `ci run ${run.id}` }
   const shared = succeeds(git(["merge-base", head, main]), `could not find where ${short(head)} left main`).trim()
@@ -86,7 +81,11 @@ const rebaseAdvice =
 export const premergeRecheck = async ({ git, gh, repository, head, number, gate, now = Date.now }) => {
   succeeds(git(["fetch", "origin", "main"]), "could not fetch origin/main")
   const main = succeeds(git(["rev-parse", "--verify", "origin/main^{commit}"]), "could not read origin/main").trim()
-  const tested = testedBase({ gh, git, repository, head, number, main })
+  const own = ownRunsOn({ gh, repository, head })
+  if (own.why !== undefined) return { ok: false, lines: [`${own.why}. Nothing merged. Run pnpm land --watch again.`] }
+  const runs = own.runs
+  if (runs[0]?.conclusion !== "success") return { ok: false, lines: [`Nothing merged: ${untrustedCi(head, runs[0])}.`] }
+  const tested = testedBase({ gh, git, repository, head, number, main, runs })
   const moved = commitsBetween(git, tested.sha, main)
   const since = `ci tested ${short(head)} on main ${short(tested.sha)} (${tested.how})`
   if (moved.length === 0)

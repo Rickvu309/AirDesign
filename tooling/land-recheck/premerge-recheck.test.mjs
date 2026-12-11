@@ -171,10 +171,24 @@ same(
   true,
 )
 
-const unknown = replay({ runs: [] })
+const unknown = replay({
+  runs: [
+    {
+      id: 44668286213,
+      event: "pull_request",
+      branch: "t3/canvas-duplicate-layers-figma",
+      head,
+      createdAt: "2026-11-20T03:31:16Z",
+      conclusion: "success",
+      repository: ourRepository,
+      headRepository: ourRepository,
+      pulls: [],
+    },
+  ],
+})
 await unknown.run()
 same(
-  "with no ci run on the head, the merge base stands in for the tested base",
+  "with this head's own run listed without its pull request, the merge base stands in for the tested base",
   unknown.log.some((line) => line.startsWith("git merge-base")),
   true,
 )
@@ -286,9 +300,26 @@ for (const [what, run] of planted) {
   )
 }
 const forkOnly = replay({ runs: [{ ...ownRun, ...after, id: 2, headRepository: 99, pulls: [] }] })
-await forkOnly.run()
+const refusedFork = await forkOnly.run()
 same(
-  "with only a fork's run on the head, the merge base stands in and the recheck runs",
-  [forkOnly.log.some((line) => line.startsWith("git merge-base")), forkOnly.gated.length],
-  [true, 1],
+  "with only a fork's run on the head, nothing is gated or merged, and land says how a collaborator lands it",
+  [
+    refusedFork.ok,
+    forkOnly.gated.length,
+    refusedFork.lines[0]?.includes(`git push origin ${head}:refs/heads/<branch>`),
+  ],
+  [false, 0, true],
+)
+const overridden = replay({
+  runs: [
+    { ...ownRun, ...after, id: 44668286300, headRepository: 99, pulls: [] },
+    { ...ownRun, id: 44668286250, conclusion: "failure" },
+    ownRun,
+  ],
+})
+const refusedOverride = await overridden.run()
+same(
+  "a fork's passing run after this head's own run failed does not make the head green: nothing is gated or merged",
+  [refusedOverride.ok, overridden.gated.length, refusedOverride.lines[0]?.includes("run 44668286250, failure")],
+  [false, 0, true],
 )

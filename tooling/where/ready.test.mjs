@@ -27,7 +27,18 @@ const pull = (checks, fields = {}) => ({
   ...fields,
 })
 
-const forge = (answers, annotations = []) => {
+const ourRepository = 1442933337
+const ownRun = {
+  id: 20,
+  event: "pull_request",
+  head,
+  conclusion: "success",
+  repository: ourRepository,
+  headRepository: ourRepository,
+  pulls: [{ number: 41, base: ourRepository }],
+}
+
+const forge = (answers, annotations = [], runs = [ownRun]) => {
   const asked = []
   let at = 0
   const gh = (args) => {
@@ -40,6 +51,8 @@ const forge = (answers, annotations = []) => {
     }
     if (said.startsWith("api repos/Owner/AirDesign/pulls?head="))
       return ok(JSON.stringify([{ number: 41, headRefName: "stage-columns", isCrossRepository: false }]))
+    const runHead = /actions\/workflows\/ci\.yml\/runs\?head_sha=(\w+)/.exec(said)?.[1]
+    if (runHead !== undefined) return ok(JSON.stringify(runs.map((run) => ({ ...run, head: runHead }))))
     if (said.startsWith(`api repos/Owner/AirDesign/commits/${head}/check-runs`))
       return ok(JSON.stringify(annotations.length === 0 ? [] : [{ id: 5, url: "https://github.com/run/1/job/5" }]))
     if (said.startsWith("api repos/Owner/AirDesign/check-runs/5/annotations")) return ok(JSON.stringify(annotations))
@@ -57,10 +70,10 @@ const git = (args) => {
   return { status: 1, stdout: "", stderr: `no recorded answer for git ${said}` }
 }
 
-const ready = async (argv, answers, annotations) => {
+const ready = async (argv, answers, annotations, runs) => {
   const lines = []
   let clock = Date.parse("2026-12-09T03:10:00Z")
-  const github = forge(answers, annotations)
+  const github = forge(answers, annotations, runs)
   const code = await where({
     args: parseArgs(["--ready", ...argv]),
     git,
@@ -225,3 +238,27 @@ same("a head with green checks but no ci run is waited for, never READY", untest
   `WAITING 41 ${head}: ci, which has not started on this head, still running after 30 s. Run again: pnpm where --ready 41`,
 ])
 same("and exits 2", untested.code, 2)
+
+const forkRun = { ...ownRun, id: 30, headRepository: 99, pulls: [] }
+const overridden = await ready(
+  ["41"],
+  [pull([check("bar"), check("ci")])],
+  [],
+  [forkRun, { ...ownRun, id: 25, conclusion: "failure" }, ownRun],
+)
+same(
+  "a fork's passing ci on this head after the head's own run failed is NOT READY, naming the own run",
+  [
+    overridden.code,
+    overridden.lines[0]?.startsWith(
+      `NOT READY 41 ${head}: the newest ci run of aaaaaaaa from a branch of this repository, run 25, failure`,
+    ),
+  ],
+  [1, true],
+)
+const forkOnly = await ready(["41"], [pull([check("bar"), check("ci")])], [], [forkRun])
+same(
+  "a pull request whose ci ran only from a fork is NOT READY and says how a collaborator lands it",
+  [forkOnly.code, forkOnly.lines[0]?.includes(`git push origin ${head}:refs/heads/<branch>`)],
+  [1, true],
+)
