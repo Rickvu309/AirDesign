@@ -35,3 +35,19 @@ it("paints an SVG another person or agent added only from the server's drawing o
   expect(asked).toEqual([mediaViewPath("deck", "theirs")])
   expect(arrived.sort()).toEqual(["mine", "photo", "theirs"])
 })
+
+it("paints the stored SVG cleaned while the server is a release behind and has no drawing route yet", async () => {
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }))
+  const { acceptedMedia } = await import("@airdesign/doom")
+  const { readViews } = await import("./use-asset-urls")
+  const views = await readViews("deck", ["theirs"])
+  const cleaned = acceptedMedia(svg)
+  expect(typeof cleaned === "string" ? cleaned : cleaned.bytes).toEqual(views.get("theirs"))
+})
+
+it("never paints the stored SVG when the server refuses to draw it", async () => {
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 404, headers: { "cache-control": "no-store" } }))
+  const { readViews } = await import("./use-asset-urls")
+  const views = await readViews("deck", ["theirs"])
+  expect(views.has("theirs")).toBe(false)
+})
