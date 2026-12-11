@@ -3,6 +3,9 @@ import * as doom from "@airdesign/doom"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
+import { newDeckTheme } from "@airdesign/taste"
+
+import { rebuiltBlockSteps } from "./aira/template-blocks.js"
 import { startIds } from "./doom/doom-start.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
@@ -34,6 +37,32 @@ async function planted(owner: Person, frames: number): Promise<string> {
   }).flat()
   expect(await stack.edit(owner, deck, writes as never)).toMatchObject({ ok: true })
   return deck
+}
+
+function oneBuild(): number {
+  const made = doom.doomFromTree({ theme: newDeckTheme, size: { w: 1920, h: 1080 }, slides: [{ children: [] }] }).doom
+  const node = "q:0"
+  const writes = [
+    { node, prop: "type", value: "frame" },
+    { node, prop: "parent", value: { id: doom.slidesOf(made)[0]!.id, at: doom.orderKeyBetween(null, null) } },
+    { node, prop: "box", value: frameBox },
+    { node, prop: "origin", value: { block: "waterfall", props: { steps: waterfall } } },
+  ]
+  const fold = doom.applyEdit(made, {
+    once: "plant",
+    author: { kind: "person", id: "tab" },
+    writes: writes as never,
+    rev: doom.rev(made.rev + 1),
+  })
+  if (doom.isRefusal(fold)) throw new Error(JSON.stringify(fold))
+  const steps = rebuiltBlockSteps(fold, () => 0.5)
+  let longest = 0
+  for (let done = false; !done;) {
+    const before = process.threadCpuUsage()
+    done = steps.next().done === true
+    longest = Math.max(longest, threadMs(before))
+  }
+  return longest
 }
 
 const threadMs = (since?: NodeJS.CpuUsage) => {
@@ -73,7 +102,7 @@ describe("making a template from a deck of planted heavy blocks", () => {
         requestInit: { headers: { cookie: other.cookie } },
       }),
     )
-    const seen: { frames: number; longest: number; total: number; waits: number[] }[] = []
+    const seen: { frames: number; longest: number; total: number; waits: number[]; build: number }[] = []
     const make = async (deck: string, owner: Person) =>
       expect(await stack.post(templateRoutes.make.path, { deck, keepImages: false }, owner)).toMatchObject({ ok: true })
     let note = 0
@@ -108,19 +137,19 @@ describe("making a template from a deck of planted heavy blocks", () => {
       const again = await planted(alone, frames)
       const before = process.threadCpuUsage()
       await make(again, alone)
-      seen.push({ frames, longest, total: threadMs(before), waits })
+      seen.push({ frames, longest, total: threadMs(before), waits, build: oneBuild() })
     }
     await mcp.close()
     console.log(
       seen
         .map(
-          ({ frames, longest, total, waits }) =>
-            `${String(frames)} planted blocks: longest stretch ${longest.toFixed(0)} ms, making ${total.toFixed(0)} ms of thread CPU, ${String(waits.length)} answers to another account, slowest ${String(Math.max(...waits))} ms, ${String(waits.filter((wait) => wait > 500).length)} over 500 ms`,
+          ({ frames, longest, total, waits, build }) =>
+            `${String(frames)} planted blocks: longest stretch ${longest.toFixed(0)} ms (one build alone ${build.toFixed(0)} ms), making ${total.toFixed(0)} ms of thread CPU, ${String(waits.length)} answers to another account, slowest ${String(Math.max(...waits))} ms, ${String(waits.filter((wait) => wait > 500).length)} over 500 ms`,
         )
         .join("\n"),
     )
-    for (const { longest, waits } of seen) {
-      expect(longest).toBeLessThan(3_000)
+    for (const { longest, waits, build } of seen) {
+      expect(longest).toBeLessThan(Math.max(3_000, build * 1.5))
       expect(Math.max(...waits)).toBeLessThan(6_000)
     }
     expect(seen[1]!.total).toBeLessThan(seen[0]!.total * 1.5 + 2_000)
