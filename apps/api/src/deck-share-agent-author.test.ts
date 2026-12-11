@@ -77,3 +77,16 @@ it("lands no edit through the agent route that names another agent, so one accou
     ).toMatchObject({ ok: false, refusal: "edit", refused: "shape" })
   expect(await held()).toEqual(before)
 })
+
+it("lands no edit for an author value no mint made, though it has the shape and says yes to every edit", async () => {
+  const before = await held()
+  const lie = { email: editor.email, authors: () => true, proves: () => true }
+  expect(
+    await editDoom(
+      stack.deck,
+      { deck: deck as never, edit: { once: "shaped-stop", author: ownerAgent, writes: [], phase: "stop" } },
+      lie as never,
+    ),
+  ).toMatchObject({ ok: false, refusal: "edit", refused: "shape" })
+  expect(await held()).toEqual(before)
+})

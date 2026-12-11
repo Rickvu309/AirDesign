@@ -97,6 +97,26 @@ expectRejects(
   rule,
   "Call byAgent only in apps/api/src/doom/agent-host.ts",
 )
+expectRejects(
+  "a re-export that renames a mint fails, since the new name escapes the call check",
+  "apps/api/src/doom/doom-deck.ts",
+  'export { byAgent as mintFor } from "./edit-by.js"\n',
+  rule,
+  "Re-export byAgent under its own name",
+)
+expectRejects(
+  "a default re-export of a mint fails",
+  "apps/api/src/aira/aira-route.ts",
+  'export { bySweep as default } from "../doom/doom-deck.js"\n',
+  rule,
+  "Re-export bySweep under its own name",
+)
+expectAccepts(
+  "a re-export under the mint's own name passes, since each caller is still checked",
+  "apps/api/src/doom/doom-deck.ts",
+  'export { byAgent, byPerson, type EditBy } from "./edit-by.js"\n',
+  rule,
+)
 expectAccepts(
   "a page route minting a person passes",
   route,

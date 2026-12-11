@@ -1,6 +1,6 @@
 # A value that proves who called, or what a picture or a word is, is made once where the proof is, and nowhere else
 
-`airdesign/brand-minted-once` fails, in `apps/*/src` and `packages/*/src` outside tests and `testing` folders, a cast (`as`, `as unknown as`, `<T>`, a brand inside an intersection) to a guarded type outside the file that declares it, and an import, namespace read or destructure of a guarded mint outside the files allowed to call it. The table is at the top of `brand-minted-once.js`:
+`airdesign/brand-minted-once` fails, in `apps/*/src` and `packages/*/src` outside tests and `testing` folders, a cast (`as`, `as unknown as`, `<T>`, a brand inside an intersection) to a guarded type outside the file that declares it, an import, namespace read or destructure of a guarded mint outside the files allowed to call it, and a re-export that gives a mint another name. The table is at the top of `brand-minted-once.js`:
 
 - `EditBy` (`apps/api/src/doom/edit-by.ts`): `editDoom` takes one and lands an edit only when its author matches. A page route makes `byPerson(email)`; only the agent host calls `byAgent(email, key)`; only the idle-run sweep calls `bySweep(owner, run)`, which lands nothing but an empty stop of that run.
 - `AgentKey` (`apps/api/src/oauth/agent-key.ts`): made by `agentKey()`, called only in `apps/api/src/server.ts`'s `caller()` on a grant a bearer token proved or an email a session proved.
