@@ -16,26 +16,32 @@
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "381b45ad7679",
-      "blob": "3cfb9a699d79b9bd8a04831dcebe996ac142f467"
+      "digest": "a82649b301be",
+      "blob": "f44dc670286df1978c186cd955933bc5f9a10ebd"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",
       "names": ["airaRouteList"],
       "digest": "91be7b7ea4c4",
-      "blob": "3f4dd81a83af0101ce3f7e8b38e40ca960296712"
+      "blob": "45592f6a121c42b83fb93a0d5c4397f5644e7664"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
-      "names": ["spendOnce", "editDoom"],
-      "digest": "ccaa5f968328",
-      "blob": "3045d49592f00bbebdb241488d0d6e9f9bab19a4"
+      "names": ["editDoom"],
+      "digest": "97eb64bb40ef",
+      "blob": "02aaf4c60bec3e6c925d5335362a34776d29c694"
+    },
+    {
+      "file": "apps/api/src/doom/spend-once.ts",
+      "names": ["spendOnce"],
+      "digest": "b5a36e1c2fee",
+      "blob": "cff6b2c4f825a5d545d4fdacd607b1521a267584"
     },
     {
       "file": "apps/api/src/mcp/mcp.ts",
       "names": ["serveMcp"],
       "digest": "cde7a1b650ef",
-      "blob": "db01b2b442b5ed96a0c16d08146b4544c341da72"
+      "blob": "25e50741b118ec1a95b16fc044d1c5cfae3ede14"
     },
     {
       "file": "packages/mcp/src/http.ts",
