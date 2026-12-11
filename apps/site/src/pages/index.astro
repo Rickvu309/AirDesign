@@ -21,7 +21,8 @@ import SiteDocument from "../site/site-document.astro";
     document.querySelectorAll("[data-fit-frame]").forEach((frame) => {
       const naturalWidth = Number(frame.style.getPropertyValue("--frame-width"));
       new ResizeObserver(() => {
-        frame.style.setProperty("--fit", String(frame.clientWidth / naturalWidth));
+        const viewWidth = Number(getComputedStyle(frame).getPropertyValue("--view-width")) || naturalWidth;
+        frame.style.setProperty("--fit", String(frame.clientWidth / viewWidth));
       }).observe(frame);
     });
   </script>

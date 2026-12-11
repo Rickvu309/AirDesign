@@ -256,7 +256,7 @@
 
   .fit-frame {
     position: relative;
-    aspect-ratio: var(--frame-width) / var(--frame-height);
+    aspect-ratio: var(--view-width, var(--frame-width)) / var(--view-height, var(--frame-height));
     overflow: clip;
   }
 
@@ -266,8 +266,17 @@
     left: 0;
     width: calc(var(--frame-width) * 1px);
     height: calc(var(--frame-height) * 1px);
-    transform: scale(var(--fit, 1));
+    transform: scale(var(--fit, 1)) translate(calc(var(--view-x, 0) * -1px), calc(var(--view-y, 0) * -1px));
     transform-origin: 0 0;
+  }
+
+  @media (max-width: 639px) {
+    .fit-frame-slide {
+      --view-x: 222;
+      --view-y: 58;
+      --view-width: 714;
+      --view-height: 414;
+    }
   }
 
   .ticker-track {
