@@ -73,19 +73,17 @@ export default async function drive(kit) {
 
   const opacity = page.locator("[data-design-panel]").getByRole("textbox", { name: designCopy.opacity, exact: true })
   await expect(opacity, "the faded bar shows its opacity, so the person sees why it paints pale").toHaveValue("46")
-  await expect(page.locator("[data-design-panel]").getByText(designCopy.opacityDetaches)).toBeVisible()
   await opacity.fill("100")
   await opacity.press("Enter")
   await expect.poll(async () => (await nodes())[bar.id]?.opacity ?? 1, settled).toBe(1)
-  await expect(page.getByText(blockCopy.detached("column"))).toBeVisible()
-  expect(await linked()).toBe(false)
-  await capture("person-opacity-detached")
+  expect(await linked(), "an opacity set inside the chart keeps it linked to its data").toBe(true)
+  expect((await nodes())[bar.id]?.hand?.opacity, "the opacity is marked as the person's own").toBe(true)
+  await expect(page.getByText(blockCopy.detached("column"))).toHaveCount(0)
+  await capture("person-opacity-kept")
   await pressUndo(page)
-  await expect.poll(linked, settled).toBe(true)
-  expect((await nodes())[bar.id]?.opacity).toBe(0.46)
-  note(
-    "Opacity showed 46% with the detach warning; setting 100% detached the chart with a notice, and undo linked it again.",
-  )
+  await expect.poll(async () => (await nodes())[bar.id]?.opacity, settled).toBe(0.46)
+  expect(await linked()).toBe(true)
+  note("Opacity showed 46%; setting 100% kept the chart linked with no notice, and undo put 46% back.")
 
   await retype(page, label.id, typedLabel)
   await expect.poll(async () => (await nodes())[label.id]?.text?.chars, settled).toBe(typedLabel)
