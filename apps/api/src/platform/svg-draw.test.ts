@@ -36,3 +36,28 @@ it("draws one account's pictures in turn with another's, and answers past its sh
   expect(done.slice(0, 3)).toEqual(["flood 6 busy", "flood 7 busy", "flood 8 busy"])
   expect(done.indexOf("honest")).toBeLessThan(done.indexOf("flood 3"))
 }, 30_000)
+
+it("draws an SVG's words in the faces AirDesign ships, whatever fonts the server has", async () => {
+  const worker = new PictureWorker()
+  const inkWidth = async (family: string) => {
+    const words = new TextEncoder().encode(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="100"><text x="0" y="70" font-family="${family}" font-size="60">Quarterly revenue</text></svg>`,
+    )
+    const drawn = await worker.draw("reader@example.com", {
+      bytes: words,
+      density: 72,
+      width: 800,
+      height: 100,
+      fit: "fill",
+    })
+    if (drawn === undefined || drawn === busy) throw new Error("not drawn")
+    let widest = 0
+    for (let at = 3; at < drawn.rgba.length; at += 4)
+      if (drawn.rgba[at]! > 0) widest = Math.max(widest, ((at - 3) / 4) % drawn.width)
+    return widest
+  }
+  const narrow = await inkWidth("Liberation Sans Narrow")
+  const geist = await inkWidth("Geist")
+  expect(narrow).toBeGreaterThan(100)
+  expect(narrow / geist).toBeLessThan(0.9)
+}, 30_000)

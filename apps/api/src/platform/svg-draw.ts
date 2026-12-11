@@ -69,6 +69,7 @@ const ownFile = fileURLToPath(import.meta.url)
 const childFile = new URL(`./svg-draw-child${extname(ownFile)}`, import.meta.url)
 const sourceHooks = new URL("../source-hooks.ts", import.meta.url).href
 const appFolder = fileURLToPath(new URL("../../../../", import.meta.url))
+const svgFonts = fileURLToPath(new URL("../../fonts/svg-fonts.conf", import.meta.url))
 
 type Settled = Done | undefined
 type Job = { readonly ask: PictureAsk; readonly settle: (done: Settled) => void }
@@ -141,7 +142,7 @@ export class PictureWorker {
         `--allow-fs-read=${realpathSync(appFolder)}`,
         "--allow-addons",
       ],
-      env: {},
+      env: { FONTCONFIG_FILE: svgFonts },
       serialization: "advanced",
       stdio: ["ignore", "ignore", "ignore", "ipc"],
     })
