@@ -78,6 +78,10 @@ describe("the number with picture block", () => {
     expect(map.text(`Figure: ${only}`)).toBe("38%")
   })
 
+  it("credits no one until the person or agent names who took the picture", () => {
+    expect(drawn({ picture: photo }).has("Credit")).toBe(false)
+  })
+
   it("stacks a second figure under the first beside the one picture, and drops an empty credit", () => {
     const map = drawn({
       picture: photo,

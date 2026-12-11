@@ -122,9 +122,9 @@ it.each([
   {
     name: "card-grid",
     key: "cards",
-    label: "Ship-to-shore crane",
-    renamed: "Quay crane",
-    words: "Lifts each box between the ship and the quay.",
+    label: "Concrete armour",
+    renamed: "Armour units",
+    words: "Breaks each wave before it reaches the shore.",
   },
 ])("keeps a hand edit when a $name item is renamed", ({ name, key, label, renamed, words }) => {
   const items = blocks().find((definition) => definition.name === name)?.props[key]?.default
