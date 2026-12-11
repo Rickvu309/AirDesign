@@ -26,7 +26,6 @@ function changedSince(fold: Doom, root: NodeId, was: LinkedBefore): boolean {
         at > was.since &&
         !was.mine(at) &&
         changedByHand(cellOf(key), fold.nodes.get(node), node === root) &&
-        !(node === root && key === "parent") &&
         was.changed(node, key),
     ),
   )

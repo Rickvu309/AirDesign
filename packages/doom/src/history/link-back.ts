@@ -52,3 +52,13 @@ export function linkKeptOff(
     (write) => write.prop !== "origin" || write.value === null || !detachedSince(now, write.node, since, mine, then),
   )
 }
+
+export function relinkKeptOff(
+  now: Doom,
+  writes: readonly Write[],
+  since: Rev,
+  mine: (at: Rev) => boolean,
+  then?: Parent,
+): readonly Write[] {
+  return writes.filter((write) => !relinks(now, write) || !detachedSince(now, write.node, since, mine, then))
+}

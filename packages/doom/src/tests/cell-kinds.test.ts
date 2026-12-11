@@ -38,7 +38,11 @@ const oldUnmarked = (node: Node | undefined, prop: string) => {
   return hand[prop] !== true && !Object.keys(hand).some((field) => field.startsWith(`${prop}.`))
 }
 const oldChanged = (key: string, node: Node | undefined, root: boolean) =>
-  key !== "origin" && key !== "bound" && oldFamily(key) !== "hand" && (!oldKept(key, root) || oldUnmarked(node, key))
+  key !== "origin" &&
+  key !== "bound" &&
+  !(root && key === "parent") &&
+  oldFamily(key) !== "hand" &&
+  (!oldKept(key, root) || oldUnmarked(node, key))
 
 const familyOf = (cell: Cell) =>
   cell.kind === "mark"
@@ -108,7 +112,7 @@ describe("one classifier for every write and cell key", () => {
       }
   })
 
-  it("counts a later write inside a block as a hand change exactly as link-back and keep-link did", () => {
+  it("counts a later write inside a block as a hand change exactly as keep-link did, the block's own move not among them", () => {
     const marked = [undefined, { fills: true }, { "text.chars": true }, { block: true }] as const
     for (const key of keys)
       for (const root of [true, false])

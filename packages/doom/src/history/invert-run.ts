@@ -6,7 +6,7 @@ import { changedBlockLayers, keepInsertedRoots, linkedInserts } from "./inserted
 import type { WriteKey } from "../model/index.js"
 import { readWriteKey } from "../model/index.js"
 import { lineEndsBack } from "./line-ends-back.js"
-import { linkKeptOff } from "./link-back.js"
+import { relinkKeptOff } from "./link-back.js"
 import { onStandingLayers, type LayerPositions } from "./standing-layers.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import { cellValue, themeKeys } from "../model/index.js"
@@ -133,7 +133,7 @@ function settle(
   )
   const gone = (node: NodeId) => (parents.has(node) ? parents.get(node) === null : deleted(now, node))
   const then = started === undefined ? undefined : "nodes" in started ? framesOf(started) : started.parent
-  const writes = linkKeptOff(
+  const writes = relinkKeptOff(
     now,
     restored
       .filter(({ cell }) => cell.key === "parent" || !gone(cell.node))
@@ -161,6 +161,9 @@ function settle(
     .filter((each) => each.prop === "parent" && each.value !== null && !standing.includes(each))
     .map((each) => each.node)
   const back = standing.filter((each) => each.prop === "parent" && each.value !== null).map((each) => each.node)
+  const standsOn = writes
+    .filter((each) => each.prop === "parent" && each.value === null && !standing.includes(each))
+    .map((each) => each.node)
   const unshown = unshownOf(now, standing, [...left, ...back])
   const inserted = new Set(
     edits.flatMap(({ replaced }) =>
@@ -172,7 +175,7 @@ function settle(
       now,
       keepInsertedRoots(now, standing, (node) => inserted.has(node)),
     ),
-    kept: roots,
+    kept: [...new Set([...roots, ...standsOn])],
     left: left.filter((node) => !unshown.has(node)),
     waiting: [...left, ...back].filter((node) => unshown.get(node) === true),
   }

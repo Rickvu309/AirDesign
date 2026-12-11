@@ -10,8 +10,8 @@
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "feaa1eadaad2",
-      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
+      "digest": "f758c2ebb6f3",
+      "blob": "a354da4649da3ab86d161d2fc11c4b952427e68d"
     },
     {
       "file": "packages/doom/src/history/view-of.ts",

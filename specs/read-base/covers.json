@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "27df8e74cfa2",
-      "blob": "9d2636df057c4322d9de1aae79079f42023c1f40"
+      "digest": "a0815f500f02",
+      "blob": "cda7ae3ed9bcfeb79806f8f569e0c06d915a6584"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -34,8 +34,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql"],
-      "digest": "3419e7dcc1b3",
-      "blob": "09edc4e6aa5c7ce39dd04a2988212120e54eb8cf"
+      "digest": "89c10d433d07",
+      "blob": "d58a821e1231a4005d06c2fb09036ef654829f8c"
     },
     {
       "file": "packages/doom/src/history/land.ts",

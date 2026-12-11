@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { BlockPropertyError, CallBudgetError } from "./tree/index.js"
+import { BlockPropertyError, CallBudgetError, drawingUpTo } from "./tree/index.js"
 import { definitionNamed, drawnAt, faultAt, roomOfLayer } from "./catalog/index.js"
 import { placementRules } from "./placement-rules.js"
 import { startRules } from "./start-rules.js"
@@ -217,7 +217,7 @@ export const redrawBlocks: NonNullable<doom.UndoBy["redraw"]> = (fold, roots) =>
       const origin = doom.propOf(node, "origin")
       if (origin === undefined) return []
       try {
-        const { tree } = drawnAt(origin, doom.deckOf(fold), roomOfLayer(node))
+        const { tree } = drawingUpTo(doom.limits.elements, () => drawnAt(origin, doom.deckOf(fold), roomOfLayer(node)))
         return [{ op: "rebuild", target: id, base: tree, next: tree }]
       } catch (error) {
         if (!(error instanceof BlockPropertyError)) throw error

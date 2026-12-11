@@ -154,7 +154,8 @@ it("redoes an agent's data run after a person undid it and then undid their own 
   await theirs.catchUp()
   const author: doom.Author = { kind: "agent", id: "aira", run: "run-1" }
   const writes = dataWrites(theirs, root)
-  expect((await remote.edit({ deck: "replay", edit: { once: "r-1", author, phase: "start", writes } })).ok).toBe(true)
+  const sent = await remote.edit({ deck: "replay", edit: { once: "r-1", author, phase: "start", writes } })
+  expect(sent, JSON.stringify(sent)).toMatchObject({ ok: true })
   expect((await remote.edit({ deck: "replay", edit: { once: "r-2", author, phase: "stop", writes: [] } })).ok).toBe(
     true,
   )
@@ -172,6 +173,73 @@ it("redoes an agent's data run after a person undid it and then undid their own 
   if (redone.ok) await redone.saved
   expect(await mine.sync()).toEqual({ ok: true })
   expect(seen(mine, root)).toEqual(follows)
+})
+
+it.fails.each(["bar"])(
+  "prints a %s chart's data at every step when a person undoes an agent's data run after their own resize, undoes and redoes the resize, and redoes the run",
+  async (kind) => {
+    const { remote, mine, theirs } = await tabs()
+    const root = await placed(kind, mine, theirs)
+    await theirs.catchUp()
+    const author: doom.Author = { kind: "agent", id: "aira", run: "run-1" }
+    const writes = dataWrites(theirs, root)
+    const sent = await remote.edit({ deck: "replay", edit: { once: "r-1", author, phase: "start", writes } })
+    expect(sent, JSON.stringify(sent)).toMatchObject({ ok: true })
+    expect((await remote.edit({ deck: "replay", edit: { once: "r-2", author, phase: "stop", writes: [] } })).ok).toBe(
+      true,
+    )
+    await mine.catchUp()
+    const box = doom.propOf(mine.view().nodes.get(root), "box")!
+    expect(mine.push([{ node: root, prop: "box", value: { ...box, w: 700 } }]).ok).toBe(true)
+    expect(await mine.sync()).toEqual({ ok: true })
+    const before = { linked: true, data: first, printed: ["58", "14", "9"], named: [] }
+    const undone = await mine.undoRun("run-1")
+    if (!undone.ok) throw new Error(undone.reason)
+    await undone.saved
+    expect(await mine.sync()).toEqual({ ok: true })
+    const steps: unknown[] = [seen(mine, root)]
+    for (const key of ["undo", "redo"] as const) {
+      expect(mine[key]().ok).toBe(true)
+      expect(await mine.sync()).toEqual({ ok: true })
+      steps.push(seen(mine, root))
+    }
+    const redone = await mine.redoRun("run-1")
+    if (!redone.ok) throw new Error(redone.reason)
+    await redone.saved
+    expect(await mine.sync()).toEqual({ ok: true })
+    steps.push(seen(mine, root))
+    expect(steps).toEqual([before, before, before, follows])
+  },
+)
+
+it.fails("keeps a move a person undid and redid after an agent's run moved the chart, when they then undo the run", async () => {
+  const { remote, mine, theirs } = await tabs()
+  const root = await placed("bar", mine, theirs)
+  await theirs.catchUp()
+  const placedBox = doom.propOf(theirs.view().nodes.get(root), "box")!
+  const base = theirs.view().revs.get(root)?.get("box")
+  const author: doom.Author = { kind: "agent", id: "aira", run: "run-1" }
+  const writes: doom.Write[] = [
+    { node: root, prop: "box", value: { ...placedBox, x: placedBox.x + 80 }, ...(base === undefined ? {} : { base }) },
+  ]
+  const sent = await remote.edit({ deck: "replay", edit: { once: "r-1", author, phase: "start", writes } })
+  expect(sent, JSON.stringify(sent)).toMatchObject({ ok: true })
+  expect((await remote.edit({ deck: "replay", edit: { once: "r-2", author, phase: "stop", writes: [] } })).ok).toBe(
+    true,
+  )
+  await mine.catchUp()
+  const box = doom.propOf(mine.view().nodes.get(root), "box")!
+  expect(mine.push([{ node: root, prop: "box", value: { ...box, x: box.x + 40 } }]).ok).toBe(true)
+  for (const key of ["undo", "redo"] as const) {
+    expect(await mine.sync()).toEqual({ ok: true })
+    expect(mine[key]().ok).toBe(true)
+  }
+  expect(await mine.sync()).toEqual({ ok: true })
+  const undone = await mine.undoRun("run-1")
+  if (undone.ok) await undone.saved
+  expect(await mine.sync()).toEqual({ ok: true })
+  const stored = mine.server().nodes.get(root)
+  expect([doom.propOf(stored, "box")?.x, doom.propOf(stored, "hand")?.["box.x"]]).toEqual([box.x + 40, true])
 })
 
 it("writes only a person's own cells when they undo and redo a recolour inside a block with no other writer", async () => {

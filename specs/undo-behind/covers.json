@@ -4,20 +4,20 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "bedab0fcf224",
-      "blob": "e6419168881a4b446a4d823ca957757d2d826537"
+      "digest": "a0815f500f02",
+      "blob": "cda7ae3ed9bcfeb79806f8f569e0c06d915a6584"
     },
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["landedOnHeld", "relayLanded", "relayDue", "onStanding", "firstTurned"],
-      "digest": "654114399807",
-      "blob": "7882a61e72ab77e5dad8d0385e98e7e0f81c4410"
+      "digest": "83109527e31b",
+      "blob": "011734826f6ad1c3589f3d8a02d3c528fb900e50"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["followedEdit", "shownAfter", "appliedOn"],
       "digest": "1b8985cbf0c5",
-      "blob": "d8b333078ef21ec6e385169a6d3a56763940b809"
+      "blob": "e5d9fdf8e27a4ed46a33e60cc2d3ff2ef0bd25e3"
     },
     {
       "file": "packages/live/src/reopen-gap.ts",
@@ -29,7 +29,7 @@
       "file": "packages/live/src/doom-steps.ts",
       "names": ["markUnread", "topStep"],
       "digest": "4fdd46e7005d",
-      "blob": "61673f353066428505afa272d8f1d7058d484dac"
+      "blob": "febe29006f9b423ad1b4c86aab6ef20108a1202d"
     }
   ]
 }

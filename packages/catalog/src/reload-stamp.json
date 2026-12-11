@@ -1,4 +1,4 @@
 {
-  "stamp": 8,
-  "oldTabsSafe": "Moved to 8 when an undo began to redraw a chart another writer changed: an older tab undoes a resize or a typed label as before, so after an agent's data change it can unlink the chart silently or leave a label printing a number its data no longer holds."
+  "stamp": 9,
+  "oldTabsSafe": "Moved to 9 when a run undo began to write a linked chart's data back after another writer moved or redrew inside it: an older tab still puts the labels back without the data, so a chart it shares can print numbers its data no longer holds."
 }

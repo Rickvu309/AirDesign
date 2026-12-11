@@ -25,8 +25,10 @@ const changesInside: ByKind<boolean, "field"> = {
   whole: true,
 }
 
-export const changedByHand = (cell: Cell, node: Node | undefined, root: boolean): boolean =>
-  cell.kind === "field" ? !keptByHand(cell.prop, root) || unmarkedHandEdit(node, cell.prop) : changesInside[cell.kind]
+export const changedByHand = (cell: Cell, node: Node | undefined, root: boolean): boolean => {
+  if (cell.kind === "field") return !keptByHand(cell.prop, root) || unmarkedHandEdit(node, cell.prop)
+  return cell.kind === "parent" ? !root : changesInside[cell.kind]
+}
 
 type Up = (id: NodeId) => NodeId | undefined
 

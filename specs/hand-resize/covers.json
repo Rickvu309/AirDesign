@@ -4,8 +4,8 @@
     {
       "file": "packages/taste/src/refit-blocks.ts",
       "names": ["redrawBlocks", "refitBlocks"],
-      "digest": "ef4a1a28a34d",
-      "blob": "7128ea036e3e4014cdddd95e3ace4f78c8c4dbc1"
+      "digest": "3c858eb898d2",
+      "blob": "f1c29b1f4b3a8412f9783e9a7cc8927c8b5325de"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
@@ -15,9 +15,15 @@
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
-      "names": ["handWrites"],
-      "digest": "eac9a184c63e",
-      "blob": "dd4ee93617aab41bebce8b395dab2be2ee6cb38d"
+      "names": ["detachingWrites", "handWrites"],
+      "digest": "b2d54e703650",
+      "blob": "103e6768dfb0079587021c69cdf4bc9b91772375"
+    },
+    {
+      "file": "packages/doom/src/history/undo-keeps-link.ts",
+      "names": ["keepsLink"],
+      "digest": "e5168417efb7",
+      "blob": "817f561f2e9087a7503223af6dc80f1b25143066"
     }
   ]
 }

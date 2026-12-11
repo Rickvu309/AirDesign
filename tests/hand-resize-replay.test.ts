@@ -52,6 +52,8 @@ type World = {
   retype?: Step
   retypeUndo?: Step
   run?: Step
+  detach?: Step
+  data: number
   saved: boolean
 }
 
@@ -103,6 +105,7 @@ function fresh(): World {
     layer: slide,
     label: slide,
     placed: undefined as never,
+    data: 0,
     saved: true,
   }
   const piece = block(replayed, { rows: rowsOf(14) }, { theme, size, room: {} })
@@ -161,6 +164,11 @@ function act(world: World, action: string): World {
     return { ...world, server: made.after, run: made }
   }
   if (action === "RunUndo") return { ...world, server: undone(world, world.run!).after }
+  if (action === "Detach") {
+    const made = landed(world, [{ node: world.root, prop: "radius", value: 12 }], other)
+    return { ...world, server: made.after, detach: made }
+  }
+  if (action === "UndoDetach") return { ...world, server: undone(world, world.detach!).after }
   if (action === "DataChange") {
     const root = world.server.nodes.get(world.root)!
     const { w, h } = doom.propOf(root, "box")!
@@ -176,7 +184,7 @@ function act(world: World, action: string): World {
       measure,
     })
     if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
-    return { ...world, server: landed(world, made.writes, other).after }
+    return { ...world, server: landed(world, made.writes, other).after, data: 1 }
   }
   throw new Error(`no step for ${action}`)
 }
@@ -185,8 +193,9 @@ function labelSeen(world: World): number {
   const label = world.server.nodes.get(world.label)
   const chars = doom.propOf(label, "text")?.chars
   const marked = Object.keys(doom.propOf(label, "hand") ?? {}).some((field) => field.startsWith("text"))
-  const rows = (doom.propOf(world.server.nodes.get(world.root), "origin")?.props as { rows: [string, number][] }).rows
-  const d = rows[1]![1] === 17 ? 1 : 0
+  const origin = doom.propOf(world.server.nodes.get(world.root), "origin")
+  const rows = (origin?.props as { rows: [string, number][] } | undefined)?.rows
+  const d = rows === undefined ? world.data : rows[1]![1] === 17 ? 1 : 0
   if (chars === typed && marked) return 99
   return chars === printed(d) && !marked ? 20 + d : -1
 }
@@ -205,6 +214,7 @@ function seen(world: World) {
     hand: doom.sameValue(doom.propOf(layer, "fills"), handFill),
     m: doom.propOf(layer, "hand")?.fills === true,
     linked: doom.propOf(root, "origin") !== undefined,
+    r: doom.propOf(root, "radius") === 12,
     saved: world.saved,
     t: labelSeen(world),
   }
@@ -235,6 +245,7 @@ it("replays every edge of the hand resize model through Doom's land, refit, undo
         hand: target.f === 7,
         m: target.m,
         linked: target.linked,
+        r: target.r,
         saved: target.saved,
         t: target.t,
       })
