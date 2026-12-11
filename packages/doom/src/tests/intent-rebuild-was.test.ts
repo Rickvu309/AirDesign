@@ -5,7 +5,7 @@ import { solid } from "../testing/kpi-block.js"
 import { measure, spot, words } from "../testing/doom-fixtures-art.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
-import { childrenOf, isRefusal, propOf } from "../model/index.js"
+import { childrenOf, isRefusal, parentOf, propOf } from "../model/index.js"
 import type { TreeNode } from "../history/index.js"
 import type { Doom, NodeId, Write } from "../model/index.js"
 import { land } from "../history/index.js"
@@ -131,7 +131,7 @@ function redrawn(doom: Doom, root: NodeId, base: TreeNode, next: TreeNode) {
 }
 
 const parentName = (doom: Doom, id: NodeId) => {
-  const up = doom.nodes.get(id)?.parent?.id
+  const up = parentOf(doom.nodes.get(id))?.id
   return up === undefined ? undefined : propOf(doom.nodes.get(up), "name")
 }
 
