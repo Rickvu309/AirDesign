@@ -22,6 +22,11 @@ export const marks = (prop: string) => prop.startsWith(prefix)`,
   "a regex on the family": `export const marks = (prop: string) => /^hand\\./.test(prop)`,
   "a regex over two families": `export const cells = (prop: string) => /^(values|definitions)\\./.test(prop)`,
   "a storm checker filter": `export const kept = (keys: readonly string[]) => keys.filter((key) => !key.startsWith("hand."))`,
+  "a sliced prefix compared": `export const marks = (prop: string) => prop.slice(0, 5) === "hand."`,
+  "a first segment compared": `export const values = (prop: string) => prop.split(".")[0] === "values"`,
+  "a first segment read with at": `export const themed = (prop: string) => "theme" !== prop.split(".").at(0)`,
+  "a prefix found by index": `export const defined = (prop: string) => prop.indexOf("definitions.") === 0`,
+  "a prefix tested from an offset": `export const marks = (prop: string) => prop.startsWith("hand.", 0)`,
 }
 
 const honest = {
@@ -33,6 +38,42 @@ const honest = {
 export const wanted = expect.stringMatching(/^values\.chart/)`,
 }
 
+const switchMessage = "End a switch over cell kinds with `default: return unclassified(cell)`"
+const cellSwitch = (fallback) => `declare const cell: { kind: "field" | "mark" | "binding" | "value" }
+declare const unclassified: (cell: never) => never
+export function kept(): boolean {
+  switch (cell.kind) {
+    case "field":
+      return true
+    case "mark":
+    case "binding":
+      return false
+${fallback}  }
+}`
+const kindSwitches = {
+  "a switch over cell kinds with a plain default": cellSwitch("    default:\n      return true\n"),
+  "a switch over cell kinds with no default": cellSwitch(""),
+}
+const closedSwitches = {
+  "a switch over cell kinds that ends unclassified": cellSwitch(
+    "    default:\n      return unclassified(cell as never)\n",
+  ),
+  "a switch over another union that shares a word": `declare const desc: { kind: string }
+export function control(): string {
+  switch (desc.kind) {
+    case "flag":
+    case "mark":
+      return "toggle"
+    default:
+      return "other"
+  }
+}`,
+  "a whole theme write compared exactly": `export const whole = (prop: string) => prop === "theme"`,
+  "a field's first segment compared": `export const texts = (field: string) => field.split(".")[0] === "text"`,
+}
+
+for (const [name, source] of Object.entries(kindSwitches)) expectRejects(name, file, source, rule, switchMessage)
+for (const [name, source] of Object.entries(closedSwitches)) expectAccepts(name, file, source, rule)
 for (const [name, source] of Object.entries(offending)) expectRejects(name, file, source, rule, message)
 for (const [name, source] of Object.entries(honest)) expectAccepts(name, file, source, rule)
 expectAccepts(
