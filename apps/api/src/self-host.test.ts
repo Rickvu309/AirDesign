@@ -15,6 +15,7 @@ import {
   selfHostRefusal,
 } from "./platform/self-host-environment.js"
 import { readStartSettings } from "./platform/start-settings.js"
+import { settings, type Setting } from "./platform/settings-table.js"
 import { readyLines } from "./self-host-lines.js"
 import { localAsk } from "./sign-in-link.js"
 
@@ -174,8 +175,11 @@ describe("the compose file and the image", () => {
     expect(compose.services.postgres?.command).toContain("listen_addresses=127.0.0.1")
   })
 
-  it("turns off the hosted service's Aira allowance and country check", () => {
-    expect(compose.services.app?.environment).toMatchObject({ AIRA_WEEKLY_ALLOWANCE: "off", AIRA_COUNTRY_CHECK: "off" })
+  it("starts through the self-host entry, which alone turns off the hosted service's limits", () => {
+    expect(dockerfile).toMatch(/^CMD \[.*"dist\/self-host\.js".*\]$/m)
+    const ownServer = settings.flatMap((each: Setting) => (each.ownServer === undefined ? [] : [each.name]))
+    expect(ownServer.length).toBeGreaterThan(0)
+    expect(Object.keys(compose.services.app?.environment ?? {}).filter((name) => ownServer.includes(name))).toEqual([])
   })
 
   it("runs as the unprivileged node user and bakes no secret into the image", () => {

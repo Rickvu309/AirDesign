@@ -2,9 +2,10 @@ import { createServer } from "node:http"
 
 const slideCall = "toolu_walk_add_slide"
 const port = Number(process.argv[2] ?? 8080)
+const outputTokens = Number(process.argv[3] ?? 10)
 
 function said(body) {
-  return JSON.stringify(body.messages ?? []).includes(slideCall)
+  return JSON.stringify((body.messages ?? []).at(-1) ?? {}).includes(slideCall)
 }
 
 function systemText(body) {
@@ -34,7 +35,12 @@ function reply(body) {
   }
 }
 
-const usage = { input_tokens: 10, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, output_tokens: 10 }
+const usage = {
+  input_tokens: 10,
+  cache_creation_input_tokens: 0,
+  cache_read_input_tokens: 0,
+  output_tokens: outputTokens,
+}
 
 function streamed(model, { blocks, stop }) {
   const events = [

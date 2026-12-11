@@ -246,8 +246,11 @@ const settingLines = ({ name, what, shape, example, fallback, ownServer, hostedO
   prose(what),
   "",
   `- Value: ${prose(shape)}${example.startsWith("the output of ") ? `, such as ${example}` : `, such as \`${example}\``}.`,
-  ...(fallback === undefined ? [] : [`- Default: ${valueOf(fallback)}.`]),
-  ...(ownServer === undefined ? [] : [`- On your own server: \`${ownServer}\`.`]),
+  ...(fallback === undefined
+    ? []
+    : ownServer === undefined
+      ? [`- Default: ${valueOf(fallback)}.`]
+      : [`- Default: \`${ownServer}\` on your own server, \`${fallback}\` at the hosted service.`]),
   ...(hostedOnly === true
     ? ["- Hosted service only: studio.airdesign.app uses it. Leave it unset on your own server."]
     : []),
@@ -266,7 +269,7 @@ export function settingsPage({ settings, composeSets }) {
     "",
     `AirDesign reads these ${String(settings.length)} settings. With \`docker compose\`, put them in a file named \`.env\` beside \`compose.yaml\`. Compose sets ${listed(composeSets.map((name) => `\`${name}\``))} itself, so \`.env\` cannot change them.`,
     "",
-    `Some default to the hosted service's values: ${listed(ownServerSettings.map(({ name, fallback }) => `\`${name}\` is \`${String(fallback)}\``))}. On your own server set ${listed(ownServerSettings.map(({ name, ownServer }) => `\`${name}=${String(ownServer)}\``))}. A copy of \`.env.example\` already does, and compose sets ${listed(ownServerSettings.filter(({ name }) => composeSets.includes(name)).map(({ name }) => `\`${name}\``))} itself.`,
+    `On your own server no allowance or plan limit of the hosted service applies until you set it: ${listed(ownServerSettings.map(({ name, ownServer }) => `\`${name}\` is \`${String(ownServer)}\``))}. The hosted service uses ${listed(ownServerSettings.map(({ name, fallback }) => `\`${name}=${String(fallback)}\``))}. The limits that keep one account from overloading your machine or your mail stay on.`,
     "",
     `A setting marked "Hosted service only" matters only to studio.airdesign.app: ${listed(settings.filter((each) => each.hostedOnly === true).map(({ name }) => `\`${name}\``))}.`,
     ...groups.flatMap((group) => [

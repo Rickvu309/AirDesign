@@ -22,6 +22,8 @@ import { ask, askForm, cookieFrom, postgresInfo, verifierPair } from "./testing/
 import { readLoggedSignInMail } from "./account/testing/read-sign-in-mail.js"
 import { startApi, type Started } from "./start-api.js"
 import { envExample, settings } from "./platform/settings-table.js"
+import { selfHostEnvironment } from "./platform/self-host-environment.js"
+import { readStartSettings } from "./platform/start-settings.js"
 
 const databaseNames = new Set<string>(settings.filter(({ group }) => group === "Database").map(({ name }) => name))
 const exampleSettings = Object.fromEntries(
@@ -205,14 +207,14 @@ function selfHost(name: string, extra: Record<string, string>, outside: readonly
       folders.push(folder)
       from = guard.attempts.length
       const answer = startApi(
-        {
+        selfHostEnvironment({
           SESSION_DATABASE_URL: info.session,
           DECK_DATABASE_URL: info.deck,
           LISTEN_DATABASE_URL: info.listen,
-          FILES_FOLDER: folder,
+          FILES_FOLDER: path.join(folder, "files"),
           ...exampleSettings,
           ...extra,
-        },
+        }),
         (_, line) => lines.push(line),
       )
       if ("refusal" in answer) throw new Error(answer.refusal)
@@ -245,3 +247,27 @@ selfHost(
   { POSTHOG_KEY: "phc_test_not_real", AIRA_USER_SECRET: "test-user-secret-not-real-0123456789abcdef" },
   [fontLibrary, "us.i.posthog.com"],
 )
+
+describe("a self-host started the README's way, with nothing set but an Aira key", () => {
+  it("applies no allowance, shared ceiling, country check or plan limit of the hosted service", () => {
+    const folder = mkdtempSync(path.join(tmpdir(), "self-host-readme-"))
+    const database = "postgres://test:test@localhost/test"
+    const started = readStartSettings(
+      selfHostEnvironment({
+        SESSION_DATABASE_URL: database,
+        DECK_DATABASE_URL: database,
+        LISTEN_DATABASE_URL: database,
+        FILES_FOLDER: path.join(folder, "files"),
+        AIRA_ANTHROPIC_KEY: "test-key-not-real",
+      }),
+    )
+    rmSync(folder, { recursive: true, force: true })
+    if ("refusal" in started) throw new Error(started.refusal)
+    expect(started.aira.limits).toEqual({
+      allowance: Number.POSITIVE_INFINITY,
+      countries: false,
+      ceiling: Number.POSITIVE_INFINITY,
+    })
+    expect(started.accountLimits).toMatchObject({ decks: Number.POSITIVE_INFINITY, stored: Number.POSITIVE_INFINITY })
+  })
+})
