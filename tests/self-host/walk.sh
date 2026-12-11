@@ -17,6 +17,12 @@ dummy_key=sk-ant-walk-dummy-not-a-real-key
 operator_model=claude-opus-5-5
 upgrade_from=postgres:18.6-bookworm@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5
 compose() { docker compose "$@"; }
+found() {
+  local text
+  text=$(cat)
+  grep -q "$@" <<< "$text"
+}
+export -f found
 seconds_since() { echo $(($(date +%s) - $1)); }
 say() { printf '%s\n' "$1" | tee -a "$summary"; }
 step() { echo "step $1: $2 s" | tee -a "$out/steps.txt"; }
@@ -131,7 +137,7 @@ last=$(compose logs --no-color --no-log-prefix app | tail -n 1)
 echo "last start line: $last"
 case "$last" in "AirDesign is ready at $origin. Sign in with any email address"*) ;; *) fail "the start log does not end with the address and how to sign in" ;; esac
 aira_off_log="Aira is off: set AIRA_ANTHROPIC_KEY to your Anthropic key to turn it on."
-compose logs --no-color --no-log-prefix app | grep -qx "$aira_off_log" || fail "the start log does not say how to turn Aira on"
+compose logs --no-color --no-log-prefix app | found -x "$aira_off_log" || fail "the start log does not say how to turn Aira on"
 
 browser_walk first
 total=$(seconds_since "$begun")
@@ -157,8 +163,8 @@ lan=$(hostname -I | awk '{ print $1 }')
 if curl --silent --max-time 3 "http://$lan:$port/health" > /dev/null; then fail "port $port answers on $lan, another machine could sign in"; fi
 echo "reach: $origin answers; http://$lan:$port, the address another machine would use, does not"
 ask_link='const http = require("node:http"); const [host, port, email] = process.argv.slice(1); http.request({ host, port, method: "POST", path: "/sign-in/email", headers: { host: `localhost:${port}`, "content-type": "application/json" } }, (answer) => answer.pipe(process.stdout)).end(JSON.stringify({ email }))'
-node -e "$ask_link" 127.0.0.1 "$port" host@example.com | grep -q '"mailInLog":true' || fail "this machine is not pointed at the server log once an account exists"
-compose logs --no-color --no-log-prefix app | grep -qF "this mail to host@example.com is shown here instead." || fail "the server log holds no sign-in mail for a second account"
+node -e "$ask_link" 127.0.0.1 "$port" host@example.com | found '"mailInLog":true' || fail "this machine is not pointed at the server log once an account exists"
+compose logs --no-color --no-log-prefix app | found -F "this mail to host@example.com is shown here instead." || fail "the server log holds no sign-in mail for a second account"
 beside=$(docker run --rm --network airdesign_default --entrypoint node airdesign:local -e "$ask_link" app "$port" neighbour@example.com)
 [ "$beside" = '{"ok":true}' ] || fail "a container beside the app that sends a local Host was answered $beside, not a sign-in with no link"
 echo "link: once an account exists this machine is pointed at the log, which holds the link; a container beside the app that sends Host localhost gets no link"
@@ -169,7 +175,7 @@ echo "published: $published"
 [ "$(compose exec -T app id -u)" != "0" ] || fail "the app runs as root"
 echo "files volume: $(compose exec -T app stat -c '%U %a %n' /data /data/files /data/aira-user-secret | tr '\n' ';')"
 secret=$(compose exec -T app cat /data/aira-user-secret)
-if compose logs --no-color | grep -qF "$secret"; then fail "the generated secret is in the log"; fi
+if compose logs --no-color | found -F "$secret"; then fail "the generated secret is in the log"; fi
 echo "image: $(docker image inspect airdesign:local --format '{{.Size}}' | awk '{ printf "%.0f MB", $1 / 1000000 }')"
 echo "memory after the walk: $(docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' $(compose ps -q) | tr '\n' ';')"
 
@@ -182,7 +188,7 @@ say ""
 stop_stack
 cp .env.example .env
 start_stack up-2 "second start, with .env.example copied" 300
-compose logs --no-color --no-log-prefix app | grep -q "migrations 0 applied" || fail "the second start did not run setup over the kept data"
+compose logs --no-color --no-log-prefix app | found "migrations 0 applied" || fail "the second start did not run setup over the kept data"
 browser_walk again
 addresses="$addresses $(container_addresses)"
 say "## Copying .env.example"
@@ -205,17 +211,17 @@ say ""
 stop_stack
 printf '%s\n' "AIRA_ANTHROPIC_KEY=$dummy_key" "AIRA_MODEL=$operator_model" "ANTHROPIC_BASE_URL=http://$stand_in:8080" >> .env
 start_stack up-3 "third start, with an Aira key" 300
-if compose logs --no-color --no-log-prefix app | grep -qF "$aira_off_log"; then fail "the start with a key still says Aira is off"; fi
+if compose logs --no-color --no-log-prefix app | found -F "$aira_off_log"; then fail "the start with a key still says Aira is off"; fi
 docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 > /dev/null
-timeout 30 bash -c "until docker logs $stand_in 2>&1 | grep -q 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
+timeout 30 bash -c "until docker logs $stand_in 2>&1 | found 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
 addresses="$addresses $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
 browser_walk aira
 addresses="$addresses $(container_addresses) $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
 docker logs "$stand_in" > "$out/stand-in.log" 2>&1
 asked=$(grep -c '"path":"/v1/messages' "$out/stand-in.log" || true)
 [ "$asked" -gt 0 ] || fail "Aira's stand-in for Anthropic was never asked"
-if grep '"path"' "$out/stand-in.log" | grep -v "\"key\":\"$dummy_key\"" | grep -q .; then fail "a request reached the stand-in without the operator's key"; fi
-if grep '"path"' "$out/stand-in.log" | grep -v "\"model\":\"$operator_model\"" | grep -q .; then fail "a request reached the stand-in without the operator's model"; fi
+if grep '"path"' "$out/stand-in.log" | grep -v "\"key\":\"$dummy_key\"" | found .; then fail "a request reached the stand-in without the operator's key"; fi
+if grep '"path"' "$out/stand-in.log" | grep -v "\"model\":\"$operator_model\"" | found .; then fail "a request reached the stand-in without the operator's model"; fi
 if grep -q '"answered":"404"' "$out/stand-in.log"; then fail "Aira asked the stand-in for something other than a message"; fi
 slides=$(node -p 'const s = require(process.argv[1]).airaSlides; `${s.before} to ${s.after}`' "$out/walk.json")
 say "## Aira on the operator's own key"
@@ -242,7 +248,7 @@ start_stack up-5 "fifth start, the same volumes on compose.yaml's Postgres" 300
 after=$(server_version)
 [ "$before" != "$after" ] || fail "the upgrade started and ended on PostgreSQL $before"
 case "$upgrade_to" in "postgres:$after-"*) ;; *) fail "the upgrade ended on PostgreSQL $after, not $upgrade_to" ;; esac
-compose logs --no-color --no-log-prefix app | grep -q "migrations 0 applied" || fail "the start on PostgreSQL $after did not run setup over the kept data"
+compose logs --no-color --no-log-prefix app | found "migrations 0 applied" || fail "the start on PostgreSQL $after did not run setup over the kept data"
 browser_walk again "$out/upgrade"
 stop_stack
 say "## Upgrading PostgreSQL"
