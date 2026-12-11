@@ -464,3 +464,34 @@ describe("the model spend of making a template", () => {
     expect(most).toBe(2 * asksEach)
   })
 })
+
+describe("template making beside other work on the thread", () => {
+  it("runs one long step of any account's making between two answers to other requests", async () => {
+    const order: string[] = []
+    const makers = await Promise.all([1, 2].map(() => account()))
+    const cpu = (who: string) => {
+      let now = 0
+      return () => {
+        if (order.at(-1) !== who) order.push(who)
+        return (now += 120)
+      }
+    }
+    let making = true
+    const probing = (async () => {
+      while (making) {
+        await db.query("select 1")
+        order.push("answer")
+      }
+    })()
+    await Promise.all(
+      makers.map((each) => redacted(host(undefined, { cpu: cpu(each) }), each, privacyCorpus[1]!.doom, options)),
+    )
+    making = false
+    await probing
+    const between = order
+      .join(" ")
+      .split("answer")
+      .map((stretch) => new Set(stretch.trim().split(" ").filter(Boolean)).size)
+    expect(Math.max(...between)).toBe(1)
+  }, 120_000)
+})

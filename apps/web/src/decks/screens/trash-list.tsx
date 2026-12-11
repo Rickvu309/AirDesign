@@ -34,7 +34,7 @@ export function EmptyTrashDialog({
       body={productCopy.trashEmptyBody}
       action={productCopy.trashEmptyAction}
       busy={busy}
-      className={children === undefined ? "h-[207.5px]" : "pb-6"}
+      className="pb-6"
       onCancel={onCancel}
       onConfirm={onConfirm}
     >

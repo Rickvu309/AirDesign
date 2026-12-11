@@ -334,20 +334,29 @@ async function oneAtATime<T>(account: string, work: () => Promise<T>): Promise<T
 
 const longStretch = 100
 
-async function stepped<T>(steps: Generator<void, T>, cpu: () => number): Promise<T> {
-  let since = cpu()
-  let step = steps.next()
-  while (step.done !== true) {
+let thread: Promise<unknown> = Promise.resolve()
+
+function rested<T>(steps: Generator<void, T>, cpu: () => number): Promise<IteratorResult<void, T>> {
+  const mine = thread.then(async () => {
+    const since = cpu()
+    const step = steps.next()
     const worked = cpu() - since
     if (worked >= longStretch) await new Promise((resolve) => setTimeout(resolve, worked))
     else {
       await turn()
       await turn()
     }
-    since = cpu()
-    step = steps.next()
+    return step
+  })
+  thread = mine.catch(() => undefined)
+  return mine
+}
+
+async function stepped<T>(steps: Generator<void, T>, cpu: () => number): Promise<T> {
+  for (;;) {
+    const step = await rested(steps, cpu)
+    if (step.done === true) return step.value
   }
-  return step.value
 }
 
 async function askedWithin(

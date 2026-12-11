@@ -285,3 +285,15 @@ describe("making a template past this week's Aira limit", () => {
     }
   })
 })
+
+describe("an agent's eleventh template in an hour", () => {
+  it("is told it made too many templates, not that a share is full", async () => {
+    const maker = await stack.person("maker")
+    const deck = await stack.deckOf(maker)
+    const run = await agentOf(maker)
+    for (let made = 0; made < 10; made += 1) expect(await run("makeTemplate({})", deck)).toMatchObject({ ok: true })
+    const eleventh = await run("makeTemplate({})", deck)
+    expect(eleventh).toMatchObject({ ok: false, refusal: "limit", note: expect.stringContaining("ten templates") })
+    expect(JSON.stringify(eleventh)).not.toContain("most people")
+  }, 120_000)
+})
