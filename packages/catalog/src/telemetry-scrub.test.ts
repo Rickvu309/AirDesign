@@ -93,6 +93,20 @@ it("hides the account and deck in a signed storage address the browser reads a p
   )
 })
 
+it("hides a secret in a bare query string, as the server's spans keep it apart from the path", () => {
+  const deck = "kV3pQ9xZ2mLw7RtYb8NcJd4F"
+  const span = scrubbed({
+    "url.query": { value: `deck=${deck}`, type: "string" },
+    "url.full": { value: `http://api/decks/guest/fold?deck=${deck}`, type: "string" },
+  })
+  expect(span).toEqual({
+    "url.query": { value: "deck=[Filtered]", type: "string" },
+    "url.full": { value: "http://api/decks/guest/fold?deck=[Filtered]", type: "string" },
+  })
+  expect(scrubbedText(`template=${deck}&sha256=c`)).toBe("template=[Filtered]&sha256=c")
+  expect(scrubbedText("view=grid&q=plan")).toBe("view=grid&q=plan")
+})
+
 it("leaves other paths that hold an s or t segment and other query keys alone", () => {
   expect(scrubbedText("/screens/s53-01-templates-community-explore?decks=2&tab=mine")).toBe(
     "/screens/s53-01-templates-community-explore?decks=2&tab=mine",
