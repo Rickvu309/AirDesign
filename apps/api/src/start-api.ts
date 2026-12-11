@@ -96,13 +96,12 @@ export function startApi(
       return (user + system) / 1_000
     },
     minute: (numbers) => {
-      const broken = truth.drain()
+      const broken = truth.flush((found) => track(undefined, { event: "truth_broken", properties: scrubbed(found) }))
       write(
         "stdout",
-        `thread worst ${String(numbers.worst_ms)} ms p50 ${String(numbers.p50_ms)} ms p99 ${String(numbers.p99_ms)} ms held ${String(numbers.held)} broken ${String(broken.reduce((sum, { count }) => sum + count, 0))}`,
+        `thread worst ${String(numbers.worst_ms)} ms p50 ${String(numbers.p50_ms)} ms p99 ${String(numbers.p99_ms)} ms held ${String(numbers.held)} broken ${String(broken)}`,
       )
       track(undefined, { event: "thread_delay", properties: scrubbed(numbers) })
-      for (const found of broken) track(undefined, { event: "truth_broken", properties: scrubbed(found) })
     },
     held: (hold) => track(undefined, { event: "thread_held", properties: scrubbed(hold) }),
   })

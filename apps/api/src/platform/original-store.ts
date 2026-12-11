@@ -13,7 +13,7 @@ export interface OriginalStore {
   download(key: string): Promise<SignedOriginal>
   size(key: string): Promise<number | undefined>
   delete(key: string): Promise<void>
-  readonly misnamed?: () => void
+  readonly misnamed?: (fault?: true) => void
 }
 
 export const originalLifetime = 15 * 60 * 1000

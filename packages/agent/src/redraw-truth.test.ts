@@ -4,7 +4,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
 
 import { callTool, type Session } from "./index.js"
-import { type Broken, redrawBroken, sampledRedraw } from "./redraw-truth.js"
+import { type Broken, redrawBroken, sampledRedraw, tellRedraws } from "./redraw-truth.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const tools = Object.fromEntries(projectTools(catalog).map((tool) => [tool.op, tool.name])) as Record<string, string>
@@ -194,4 +194,39 @@ it("picks the same redraws every time, about one in twenty, from ids the call al
   expect(pick()).toEqual(first)
   expect(first.length).toBeGreaterThan(150)
   expect(first.length).toBeLessThan(250)
+})
+
+it("counts one fault, and throws nothing, when the redrawn layers cannot be read or the counter fails", async () => {
+  const { fold, root } = await drawn("bar")
+  const unreadable = {
+    ...fold,
+    nodes: {
+      get: () => {
+        throw new Error("planted layer fault")
+      },
+    },
+  } as unknown as doom.Doom
+  const redraw = redrawOf(fold, fold, root)
+  const found: Broken[] = []
+  const fault = [{ invariant: "numbers-follow-data", kind: "fault", block: "none" }]
+  tellRedraws({ truth: { broken: (each) => found.push(...each) } }, [{ ...redraw, after: unreadable }])
+  expect(found).toEqual(fault)
+  const late: Broken[] = []
+  let first = true
+  const counter = (each: readonly Broken[]) => {
+    if (!first) return void late.push(...each)
+    first = false
+    return Promise.reject(new Error("planted late rejection")) as never
+  }
+  const label = named(fold, root, "Value: ")
+  const wrong = edited(fold, label.id, { text: { ...doom.propOf(label, "text")!, chars: "4242.42" } })
+  tellRedraws({ truth: { broken: counter } }, [redrawOf(fold, wrong, root)])
+  await new Promise<void>((resolve) => setImmediate(resolve))
+  expect(late).toEqual(fault)
+  const planted = {
+    get truth(): never {
+      throw new Error("planted host fault")
+    },
+  }
+  expect(() => tellRedraws(planted, [redraw])).not.toThrow()
 })

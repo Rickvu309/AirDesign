@@ -4,6 +4,7 @@ import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize, mediaTypeO
 
 import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
+import { quietly } from "../signals/truth-tally.js"
 import { accountStoredSql } from "./account-room.js"
 import { canEditDeck, deckRole, editorSql } from "./deck-access.js"
 
@@ -50,11 +51,12 @@ export function namedBytes(
 ): Uint8Array | undefined {
   if (bytes === undefined) return undefined
   if (digestOf(bytes) === sha256) return bytes
-  try {
-    read?.misnamed?.()
-  } catch {
-    return undefined
-  }
+  const counter = read?.misnamed
+  if (counter !== undefined)
+    quietly(
+      () => counter(),
+      () => counter(true),
+    )
   return undefined
 }
 

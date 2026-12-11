@@ -175,6 +175,38 @@ describe("a present link", () => {
     Object.assign(stack.store, { misnamed: undefined })
   })
 
+  it("serves the same 404 for a misnamed picture when its count throws or rejects, and counts one fault", async () => {
+    const deck = await fourSlides()
+    const real = square(5)
+    const sha256 = createHash("sha256").update(real).digest("hex")
+    const signed = await stack.post(deckRoutes.mediaUpload.path, { deck, bytes: real.length, sha256 }, owner)
+    stack.store.put(signed.url, square(6), signed.headers)
+    const placed = await stack.edit(owner, deck, [
+      { node: "b:1", prop: "fills", value: [{ kind: "image", asset: sha256, fit: "fill" }] },
+    ] as never)
+    expect(placed.ok).toBe(true)
+    const token = await tokenOf(deck)
+    const unhandled: unknown[] = []
+    const watching = (reason: unknown) => unhandled.push(reason)
+    process.on("unhandledRejection", watching)
+    const plants = [
+      () => {
+        throw new Error("planted count fault")
+      },
+      () => Promise.reject(new Error("planted late rejection")),
+    ]
+    for (const planted of plants) {
+      const misnamed = vi.fn(planted)
+      Object.assign(stack.store, { misnamed })
+      expect((await picture(token, sha256)).status).toBe(404)
+      await new Promise<void>((resolve) => setImmediate(resolve))
+      expect(misnamed.mock.calls).toEqual([[], [true]])
+    }
+    process.off("unhandledRejection", watching)
+    Object.assign(stack.store, { misnamed: undefined })
+    expect(unhandled).toEqual([])
+  })
+
   it("reads the shown deck once per rev for all its pictures, and still refuses hidden, deleted and trashed ones", async () => {
     const deck = await fourSlides()
     const shas: string[] = []

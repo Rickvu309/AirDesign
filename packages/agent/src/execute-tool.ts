@@ -10,7 +10,7 @@ import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } f
 import type { AccountContext, AccountOperation, Creation } from "./operation.js"
 import { operationOf, verbs, type Verb } from "./verb-fields.js"
 import { landEdit, landedBefore, type Agent, type Landed } from "./land-edit.js"
-import { type Broken, type Redrawn, redrawBroken } from "./redraw-truth.js"
+import { tellRedraws } from "./redraw-truth.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { problemsNote, listed } from "./problems-answer.js"
 import { onceIds } from "./once-ids.js"
@@ -463,22 +463,6 @@ async function executeOn(
     opened.fold,
     agent.id,
   )
-  if (landed !== undefined && landed.unchanged !== true) tellBroken(host, plan.redraws)
+  if (landed !== undefined && landed.unchanged !== true) tellRedraws(host, plan.redraws)
   return { ...result, screenshots: shots.images }
-}
-
-function tellBroken(host: DeckHost, redraws: readonly Redrawn[]): void {
-  const truth = host.truth
-  if (redraws.length === 0 || truth === undefined) return
-  let found: readonly Broken[]
-  try {
-    found = redrawBroken(redraws)
-  } catch {
-    found = [{ invariant: "numbers-follow-data", kind: "fault", block: "none" }]
-  }
-  try {
-    if (found.length > 0) truth.broken(found)
-  } catch {
-    return
-  }
 }

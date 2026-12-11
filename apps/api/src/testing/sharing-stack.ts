@@ -11,6 +11,7 @@ import type { AccountLimits } from "../platform/account-limits.js"
 import { LocalOriginalStore } from "../platform/local-original-store.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Track } from "../signals/signals.js"
+import type { Tally } from "../signals/truth-tally.js"
 
 export type Person = { readonly email: string; readonly cookie: string }
 export type Answer = Record<string, any>
@@ -32,6 +33,7 @@ export async function sharingStack(
     readonly inviteMails?: { readonly perAddress: number; readonly perDay: number }
     readonly accountLimits?: AccountLimits
     readonly aira?: AiraSettings
+    readonly truth?: Tally
   } = {},
 ) {
   const info = await postgresInfo()
