@@ -6,6 +6,7 @@ import {
   signInPaths,
   signOutPaths,
   visitorAddressHeader,
+  waitlistPaths,
 } from "@airdesign/catalog"
 import { signedInDestination } from "../src/access/app-destination.ts"
 
@@ -19,7 +20,7 @@ type Env = {
 
 export const signInPagePaths = ["/sign-in", "/sign-in/"]
 
-const forwardedPaths = [...signInPaths, ...signOutPaths, frontRoute.path]
+export const forwardedPaths = [...signInPaths, ...signOutPaths, ...waitlistPaths, frontRoute.path]
 
 export default {
   fetch(request: Request, env: Env): Promise<Response> | Response {

@@ -1,6 +1,7 @@
 ---
 import CheckIcon from "../site/check-icon.astro";
 import { arrangedHeading, plannedMark, plans } from "./plans";
+import { leaveTokenKey, waitlistCopy } from "./waitlist";
 ---
 
 <div class="grid w-full max-w-[1120px] gap-5 text-left md:grid-cols-3">
@@ -14,7 +15,6 @@ import { arrangedHeading, plannedMark, plans } from "./plans";
             <h3 class="text-[length:var(--type-title)] font-semibold">{plan.name}</h3>
             <div class="flex min-h-12 items-end gap-2">
               <span class:list={["leading-none font-semibold", plan.price.startsWith("$") ? "text-[48px] tracking-[-1.5px]" : "text-[32px] tracking-[-0.8px]"]}>{plan.price}</span>
-              {plan.unit && <span class="pb-1 text-[length:var(--type-section)] text-quiet">{plan.unit}</span>}
             </div>
             <p class="text-[length:var(--type-section)] text-quiet">{plan.note}</p>
           </div>
@@ -41,12 +41,108 @@ import { arrangedHeading, plannedMark, plans } from "./plans";
             {plan.more && <a href={plan.more.href} class="text-link touch-target self-center text-[length:var(--type-dense)] text-muted-foreground underline underline-offset-2">{plan.more.label}</a>}
             {plan.action ? (
               <a href={plan.action.href} class:list={["h-11 rounded-[var(--shape-card)] px-4 text-[length:var(--type-section)]", plan.action.href.startsWith("mailto:") ? "touch-target pressable font-medium shadow-[inset_0_0_0_1px_var(--sheet)]" : "primary-button signature-button"]}>{plan.action.label}</a>
-            ) : (
-              <p class="flex h-11 items-center justify-center rounded-[var(--shape-card)] bg-[var(--navy-4)] text-[length:var(--type-section)] text-quiet">Not on sale yet</p>
-            )}
+            ) : plan.waitlist ? (
+              <div class="group flex flex-col gap-3" data-waitlist>
+                <form class="flex flex-col gap-3 group-data-[joined]:hidden" novalidate data-waitlist-form>
+                  <p id="waitlist-error" class="text-[length:var(--type-dense)] leading-[1.31] text-danger-text" role="alert" hidden data-waitlist-error></p>
+                  <label class="sr-only" for="waitlist-email">{waitlistCopy.label}</label>
+                  <input
+                    id="waitlist-email"
+                    class="sign-in-email h-11 w-full rounded-[var(--shape-card)] bg-background px-3.5 text-[length:var(--type-section)] placeholder:text-quiet"
+                    name="email"
+                    type="email"
+                    placeholder={waitlistCopy.placeholder}
+                    autocomplete="email"
+                    inputmode="email"
+                    autocapitalize="none"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="go"
+                    required
+                  />
+                  <button class="touch-target pressable h-11 cursor-pointer rounded-[var(--shape-card)] px-4 text-[length:var(--type-section)] font-medium shadow-[inset_0_0_0_1px_var(--sheet)] disabled:cursor-default" type="submit" data-waitlist-join>{waitlistCopy.join}</button>
+                </form>
+                <div class="hidden flex-col gap-3 group-data-[joined]:flex" data-waitlist-joined>
+                  <p tabindex="-1" data-focus-edge class="order-last flex h-11 items-center justify-center rounded-[var(--shape-card)] bg-[var(--navy-4)] text-[length:var(--type-section)] text-muted-foreground outline-none" data-waitlist-status>{waitlistCopy.joined}</p>
+                  <p class="text-center text-[length:var(--type-dense)] text-muted-foreground">{waitlistCopy.later}</p>
+                  <p class="text-center text-[length:var(--type-dense)] leading-[1.31] text-danger-text" role="alert" hidden data-waitlist-leave-error>{waitlistCopy.leaveFailed}</p>
+                  <button type="button" class="text-link touch-target cursor-pointer self-center text-[length:var(--type-dense)] text-muted-foreground underline underline-offset-2" data-waitlist-leave>{waitlistCopy.leave}</button>
+                </div>
+                <p class="sr-only" role="status" data-waitlist-said></p>
+              </div>
+              <script is:inline define:vars={{ leaveTokenKey }}>
+                try {
+                  if (localStorage.getItem(leaveTokenKey)) for (const box of document.querySelectorAll("[data-waitlist]")) box.dataset.joined = "";
+                } catch {}
+              </script>
+            ) : null}
           </div>
         </section>
       );
     })
   }
 </div>
+
+<script>
+  import { joinWaitlist, leaveWaitlist, waitlistCopy } from "./waitlist";
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-waitlist]")) {
+    const form = box.querySelector<HTMLFormElement>("[data-waitlist-form]");
+    const input = box.querySelector<HTMLInputElement>("input[name=email]");
+    const error = box.querySelector<HTMLElement>("[data-waitlist-error]");
+    const join = box.querySelector<HTMLButtonElement>("[data-waitlist-join]");
+    const leave = box.querySelector<HTMLButtonElement>("[data-waitlist-leave]");
+    const leaveError = box.querySelector<HTMLElement>("[data-waitlist-leave-error]");
+    const status = box.querySelector<HTMLElement>("[data-waitlist-status]");
+    const said = box.querySelector<HTMLElement>("[data-waitlist-said]");
+    if (!form || !input || !error || !join || !leave || !leaveError || !status || !said) continue;
+
+    const clearError = () => {
+      error.hidden = true;
+      error.textContent = "";
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    };
+
+    input.addEventListener("input", clearError);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (join.disabled) return;
+      clearError();
+      said.textContent = "";
+      join.disabled = true;
+      join.textContent = waitlistCopy.joining;
+      const answer = await joinWaitlist("", input.value);
+      join.disabled = false;
+      join.textContent = waitlistCopy.join;
+      if (answer.joined) {
+        input.value = "";
+        leaveError.hidden = true;
+        box.dataset.joined = "";
+        status.focus();
+        return;
+      }
+      error.textContent = answer.message;
+      error.hidden = false;
+      input.setAttribute("aria-describedby", error.id);
+      if (answer.badAddress) input.setAttribute("aria-invalid", "true");
+      input.focus();
+    });
+
+    leave.addEventListener("click", async () => {
+      if (leave.disabled) return;
+      leave.disabled = true;
+      leaveError.hidden = true;
+      const left = await leaveWaitlist("");
+      leave.disabled = false;
+      if (!left) {
+        leaveError.hidden = false;
+        return;
+      }
+      delete box.dataset.joined;
+      said.textContent = waitlistCopy.left;
+      input.focus();
+    });
+  }
+</script>

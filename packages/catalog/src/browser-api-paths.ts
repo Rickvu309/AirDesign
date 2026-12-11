@@ -1,5 +1,13 @@
 import { fontRoutes } from "@airdesign/fonts"
-import { accountPaths, airaPaths, deckPaths, oauthPaths, signInPaths, signOutPaths } from "./deck-routes.js"
+import {
+  accountPaths,
+  airaPaths,
+  deckPaths,
+  oauthPaths,
+  signInPaths,
+  signOutPaths,
+  waitlistPaths,
+} from "./deck-routes.js"
 import { doomPaths } from "./doom-wire.js"
 import { crashRoute } from "./crash.js"
 import { feedbackRoute } from "./feedback.js"
@@ -14,6 +22,7 @@ export const browserApiPaths: readonly string[] = [
   ...accountPaths,
   ...signInPaths,
   ...signOutPaths,
+  ...waitlistPaths,
   ...deckPaths,
   ...doomPaths,
   ...oauthPaths,

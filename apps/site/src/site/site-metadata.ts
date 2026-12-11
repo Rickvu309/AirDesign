@@ -101,8 +101,7 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
     route: "/pricing",
     indexable: true,
     title: "AirDesign plans: Free, Pro and Enterprise",
-    description:
-      "What is free in AirDesign today, what Pro will add for $12 per editor a month, and what a company can arrange.",
+    description: "What is free in AirDesign today, what Pro will add, and what a company can arrange.",
   },
   "/licence": {
     route: "/licence",

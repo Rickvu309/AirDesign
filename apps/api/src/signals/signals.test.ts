@@ -19,6 +19,8 @@ const events = [
   },
   { event: "aira_limit_reached", properties: {} },
   { event: "credits_waitlist_joined", properties: {} },
+  { event: "pro_waitlist_joined", properties: {} },
+  { event: "pro_waitlist_left", properties: {} },
   { event: "mcp_connected", properties: { client: "Example Client" } },
   {
     event: "mcp_tool_called",
@@ -39,7 +41,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it("sends exactly the twelve personless event payloads, each with the commit and version it was built from", () => {
+it("sends exactly the fourteen personless event payloads, each with the commit and version it was built from", () => {
   const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
   vi.stubGlobal("fetch", fetch)
   const timeout = vi.spyOn(AbortSignal, "timeout")

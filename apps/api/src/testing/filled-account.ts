@@ -12,6 +12,7 @@ import {
   shareRoutes,
   signInRoutes,
   templateRoutes,
+  waitlistRoutes,
 } from "@airdesign/catalog"
 
 import { ask, browser, askForm, cookieFrom, verifierPair } from "./harness.js"
@@ -133,6 +134,7 @@ export async function fillAccount(served: Served, sql: Sql, email: string): Prom
   if (turn.status !== 200) throw new Error(turn.text)
   const asker = browser()
   await asker.ask(served.base, "POST", signInRoutes.email.path, { email })
+  await asker.ask(served.base, "POST", waitlistRoutes.join.path, { email })
   await sql.query("insert into session.credits (email, cents) values ($1, 500)", [email])
   await sql.query("insert into session.credit_history (email, once, at, cents) values ($1, 'reset', now(), -500)", [
     email,
@@ -152,6 +154,7 @@ export const accountTables = [
   ["session.aira_ledger", "email = $1", "email"],
   ["session.aira_turn", "email = $1", "email"],
   ["session.aira_ask", "email = $1", "email"],
+  ["session.waitlist", "email = $1", "email"],
   ["session.caller_log", "email = $1", "email"],
   ["session.agent_turn", "email = $1", "email"],
   ["session.credits", "email = $1", "email"],

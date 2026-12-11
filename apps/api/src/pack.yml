@@ -15,6 +15,7 @@ dependencies:
   - apps/api/src/picture
   - apps/api/src/platform#testing
   - apps/api/src/usage
+  - apps/api/src/waitlist
   - packages/agent#testing
   - packages/taste#runtime
   - packages/taste#testing

@@ -124,6 +124,19 @@ expectRejects(
   rule,
   message,
 )
+expectAccepts(
+  "pro-waitlist.ts passes the whole object to the session database reader",
+  "apps/api/src/pro-waitlist.ts",
+  `import { readSessionDatabase } from "./platform/start-settings.js"\nexport const url = readSessionDatabase(process.env)\n`,
+  rule,
+)
+expectRejects(
+  "pro-waitlist.ts reading one name fails",
+  "apps/api/src/pro-waitlist.ts",
+  `export const url = process.env.SESSION_DATABASE_URL\n`,
+  rule,
+  message,
+)
 expectRejects(
   "self-host.ts reading one name fails",
   "apps/api/src/self-host.ts",

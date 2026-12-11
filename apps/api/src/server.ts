@@ -55,7 +55,7 @@ import { countedFinder } from "./logo-lookups.js"
 import { sendJson, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { answeredAtMcpDoor } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
-import { jsonTyped, keepSessionFor, ownPage, type RouteCaller } from "./own-page.js"
+import { jsonTyped, keepSessionFor, ownPage, sentJson, type RouteCaller } from "./own-page.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import type { Work } from "./signals/thread-watch.js"
@@ -63,6 +63,7 @@ import { exportRoute } from "./deck-export-route.js"
 import { filesRoute } from "./files-route.js"
 import { requireLocalLink } from "./sign-in-link.js"
 import { signInRouteList } from "./sign-in-routes.js"
+import { waitlistRouteList } from "./waitlist/waitlist-routes.js"
 import { crashReportRoute } from "./crash-route.js"
 import { answerThrow, rememberSignedIn } from "./throw-answer.js"
 import { startBackgroundJobs } from "./background-jobs.js"
@@ -408,6 +409,7 @@ export const routes: readonly Route[] = [
   { method: "POST", caller: "oauth-client", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
   { method: "POST", caller: "oauth-client", path: oauthRoutes.revoke.path, serve: revokeRoute, cap: limits.form },
   ...signInRouteList(jsonBody),
+  ...waitlistRouteList({ ownPage, jsonBody, sentJson, sendJson }),
   exportRoute(http),
   filesRoute,
   crashReportRoute(http),

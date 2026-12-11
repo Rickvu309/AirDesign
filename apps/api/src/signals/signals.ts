@@ -22,6 +22,8 @@ const allowed = {
   aira_turn_completed: { outcome: text, cost_cents: number, latency_ms: number, model: text },
   aira_limit_reached: {},
   credits_waitlist_joined: {},
+  pro_waitlist_joined: {},
+  pro_waitlist_left: {},
   mcp_connected: { client: text },
   mcp_tool_called: { tool: text, ok: boolean, client: text, refusal },
   feedback_sent: { from: (value: unknown) => value === "person" || value === "agent" },
