@@ -28,7 +28,7 @@ const texts = Array.from({ length: 60 }, (_, at): doom.TreeNode => {
 const grown = doom.doomFromTree({ theme: testTheme, slides: [{ children: texts }] })
 const moved = Array.from({ length: 40 }, (_, at) => grown.ids[`t${String(at)}`]!)
 
-const author: doom.Author = { kind: "agent", id: "agent", run: "run" }
+const author: doom.Author = { kind: "person", id: "person" }
 const compiled = (intent: doom.Intent, measure?: doom.Measure) => {
   let made = 0
   const session = doom.intentSession(grown.doom, {
@@ -40,7 +40,8 @@ const compiled = (intent: doom.Intent, measure?: doom.Measure) => {
   })
   const step = session.step(intent, false, measure).next()
   if (!step.done) throw new Error("unexpected bake")
-  return "refused" in step.value ? step.value : step.value.changedWrites
+  if ("refused" in step.value) throw new Error(`refused ${JSON.stringify(step.value)}`)
+  return step.value.changedWrites
 }
 
 it(
