@@ -4,8 +4,9 @@ import { BlockPropertyError } from "./property-error.js"
 import { fixedFacts } from "./fixed-facts.js"
 
 export const buildSteps = fixedFacts.blockBuildSteps
+export const drawnLayers = fixedFacts.blockDrawnLayers
 
-type Running = { readonly block: string; work: number; readonly limit: number }
+type Running = { readonly block: string; work: number; readonly limit: number; drawn: number }
 
 let running: Running | undefined
 
@@ -49,6 +50,29 @@ export function spendBuild(units: number): void {
   if (running.work > running.limit) throw new BuildBudgetError(running.block, running.limit)
 }
 
+export function layerMade(): void {
+  if (running === undefined) return
+  running.drawn += 1
+  if (running.drawn > drawnLayers) throw new BuildBudgetError(running.block, running.limit)
+  spendBuild(1)
+}
+
+export function oneDrawing<T>(draw: () => T): T {
+  const own = running
+  if (own === undefined) return draw()
+  const outer = own.drawn
+  own.drawn = 0
+  try {
+    return draw()
+  } finally {
+    own.drawn += outer
+  }
+}
+
+export function wholeDrawing(layers: number): void {
+  if (running !== undefined && layers > drawnLayers) throw new BuildBudgetError(running.block, running.limit)
+}
+
 export const stepsLeft = (): number =>
   running === undefined ? Number.POSITIVE_INFINITY : Math.max(0, running.limit - running.work)
 
@@ -66,7 +90,7 @@ function counted<T>(own: Running, build: () => T): T {
 }
 
 export const withinBudget = <T>(block: string, build: () => T): T =>
-  running === undefined ? counted({ block, work: 0, limit: buildSteps }, build) : build()
+  running === undefined ? counted({ block, work: 0, limit: buildSteps, drawn: 0 }, build) : build()
 
 export function unlessSpent<T>(work: () => T, spent: T): T {
   try {
@@ -78,7 +102,7 @@ export function unlessSpent<T>(work: () => T, spent: T): T {
 }
 
 export function stepsOf(block: string, build: () => unknown, limit: number = buildSteps) {
-  const own: Running = { block, work: 0, limit }
+  const own: Running = { block, work: 0, limit, drawn: 0 }
   try {
     counted(own, build)
     return { work: own.work, refused: undefined }

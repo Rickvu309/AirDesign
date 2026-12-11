@@ -5,9 +5,13 @@ import {
   buildSteps,
   callBudgetsFrom,
   CallBudgetError,
+  drawnLayers,
+  layerMade,
+  oneDrawing,
   spendBuild,
   stepsLeft,
   unlessSpent,
+  wholeDrawing,
   withinBudget,
 } from "./build-budget.js"
 import { stepsOf } from "./build-budget.js"
@@ -47,6 +51,41 @@ describe("a block build runs inside one budget of counted steps", () => {
       expect(unlessSpent(spent, "spent")).toBe("spent")
     })
     expect(advice.refused).toBeUndefined()
+  })
+})
+
+describe("one drawing of a block holds at most drawnLayers layers", () => {
+  const made = (count: number) => () => {
+    for (let at = 0; at < count; at += 1) layerMade()
+  }
+
+  it("refuses a drawing as its layer past the most is made, naming the block, and spends a step for each", () => {
+    let reached = 0
+    const { work, refused } = stepsOf("waterfall", () =>
+      oneDrawing(() => {
+        for (; reached < drawnLayers * 2; reached += 1) layerMade()
+      }),
+    )
+    expect(refused).toBeInstanceOf(BuildBudgetError)
+    expect(refused?.message.startsWith("waterfall: ")).toBe(true)
+    expect(reached).toBe(drawnLayers)
+    expect(work).toBe(drawnLayers)
+  })
+
+  it("counts each drawing of a build on its own, and the drawings inside one as part of it", () => {
+    expect(stepsOf("calendar", () => [1, 2, 3].forEach(() => oneDrawing(made(drawnLayers)))).refused).toBeUndefined()
+    const inside = stepsOf("small-multiples", () =>
+      oneDrawing(() => {
+        oneDrawing(made(drawnLayers / 2))
+        made(drawnLayers / 2 + 1)()
+      }),
+    )
+    expect(inside.refused).toBeInstanceOf(BuildBudgetError)
+  })
+
+  it("refuses a whole drawing of more layers before it is laid out", () => {
+    expect(stepsOf("fill", () => wholeDrawing(drawnLayers)).refused).toBeUndefined()
+    expect(stepsOf("column", () => wholeDrawing(drawnLayers + 1)).refused?.message.startsWith("column: ")).toBe(true)
   })
 })
 

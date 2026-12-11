@@ -3,9 +3,10 @@ import {
   BlockPropertyError,
   type Schema,
   type Values,
+  layerMade,
+  oneDrawing,
   readProps,
   sentRefusal,
-  spendBuild,
   withinBudget,
 } from "../../tree/index.js"
 import { checkLayout, type LayoutFrame, type PartNode, type TemplateNode } from "../../tree/index.js"
@@ -164,11 +165,11 @@ export function defineBlock<const S extends Schema, const F extends string = "de
       })
     },
     build(raw: unknown, kit: Kit, form = forms[0]!, width?: number, height?: number) {
-      return withinBudget(definition.name, () => built(raw, kit, form, width, height))
+      return withinBudget(definition.name, () => oneDrawing(() => built(raw, kit, form, width, height)))
     },
   }
   const built = (raw: unknown, kit: Kit, form: string, width?: number, height?: number) => {
-    spendBuild(1)
+    layerMade()
     const props = read(raw)
     const draw = (given: Values<S>) => definition.build(given, kit, form as F, width, height)
     const drawn = named(raw, props, draw)

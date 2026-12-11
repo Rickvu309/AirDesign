@@ -77,11 +77,15 @@ export {
   CallBudgetError,
   buildSteps,
   callBudgetsFrom,
+  drawnLayers,
+  layerMade,
+  oneDrawing,
   givenProps,
   spendBuild,
   stepsLeft,
   stepsOf,
   unlessSpent,
+  wholeDrawing,
   withinBudget,
 } from "./build-budget.js"
 export { codeExcerpt, codeLineLimit, codeLines } from "./code-property.js"
