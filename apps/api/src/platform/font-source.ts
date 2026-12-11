@@ -21,7 +21,7 @@ function nearestHeldWeight(faces: readonly FontFile[], weight: number): number |
   return Math.max(low, Math.min(high, weight))
 }
 
-type FontStore = Pick<OriginalStore, "read" | "write">
+type FontStore = Pick<OriginalStore, "read"> & { write(key: string, bytes: Uint8Array): Promise<unknown> }
 
 const upstream = `https://raw.githubusercontent.com/google/fonts/${fontRevision}`
 const prefix = `fonts/${fontRevision}`

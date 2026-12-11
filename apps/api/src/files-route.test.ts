@@ -135,4 +135,26 @@ describe("the /files route", () => {
     const url = moved((await store.download(key)).url, `http://127.0.0.1:${String(address.port)}`)
     expect((await fetch(url)).status).toBe(403)
   })
+
+  it("serves a stored file only as a file to save, whatever type it was sent with or a download address asks for", async () => {
+    const store = new FolderOriginalStore(folder(), origin)
+    const base = await served(store)
+    const upload = await store.upload(key, picture.length)
+    const put = await fetch(moved(upload.url, base), {
+      method: "PUT",
+      headers: { "if-none-match": "*", "content-type": "text/html" },
+      body: picture,
+    })
+    expect(put.status).toBe(200)
+    const address = new URL(moved((await store.download(key)).url, base))
+    address.searchParams.set("response-content-type", "image/svg+xml")
+    address.searchParams.set("response-content-disposition", "inline")
+    const download = await fetch(address)
+    expect(download.status).toBe(200)
+    expect(download.headers.get("content-type")).toBe("application/octet-stream")
+    expect(download.headers.get("content-disposition")).toBe("attachment")
+    expect(download.headers.get("x-content-type-options")).toBe("nosniff")
+    address.searchParams.set("key", `${key}.svg`)
+    expect((await fetch(address)).status).toBe(403)
+  })
 })

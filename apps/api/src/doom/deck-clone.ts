@@ -6,6 +6,7 @@ import type { Sql } from "../platform/pool.js"
 import { chargedSql } from "./account-room.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { mediaKey } from "./media.js"
+import { viewKeys } from "./picture-view.js"
 
 const cloneSql = `
 with inserted as (
@@ -21,9 +22,9 @@ landed as (select id from inserted),
 written as (${writeNodesSql.replace("$NODES", "$8")}),
 ${chargedSql("inserted", "$2", "octet_length($7::jsonb::text)")},
 copied as (
-  insert into deck.media (key, deck, sha256, bytes, account)
-  select m.key, landed.id, m.sha256, m.bytes, $2
-  from landed, jsonb_to_recordset($9::jsonb) as m(key text, sha256 text, bytes integer)
+  insert into deck.media (key, deck, sha256, bytes, account, view_bytes)
+  select m.key, landed.id, m.sha256, m.bytes, $2, m.views
+  from landed, jsonb_to_recordset($9::jsonb) as m(key text, sha256 text, bytes integer, views bigint)
 ),
 used as (
   update deck.template set use_count = use_count + 1 where id = $10 and exists (select 1 from inserted)
@@ -53,6 +54,7 @@ delete from deck.original_delete where key in (
 const copiesTogether = 8
 
 export type Held = { readonly key: string; readonly sha256: StoredPicture; readonly bytes: number }
+type Copied = Held & { readonly views: number }
 type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" | "limit" }
 
 type CloneFrom = {
@@ -63,7 +65,7 @@ type CloneInto = {
   readonly deck: DeckId
   readonly email: string
   readonly name?: string | undefined
-  readonly room?: () => Promise<boolean>
+  readonly room?: (bytes: number) => Promise<boolean>
 }
 type CloneFor =
   | { readonly used: string }
@@ -79,6 +81,17 @@ type CloneFor =
       }
     }
 
+export const copiedBytes = (copies: readonly Copied[]): number =>
+  copies.reduce((sum, copy) => sum + copy.bytes + copy.views, 0)
+
+async function copiedViews(store: OriginalStore, from: string, to: string): Promise<number> {
+  const into = viewKeys(to)
+  let bytes = 0
+  for (const [at, view] of viewKeys(from).entries())
+    if (await store.copy(view, into[at]!)) bytes += (await store.size(into[at]!)) ?? 0
+  return bytes
+}
+
 export async function dropCopies(db: Sql, copies: readonly Held[], email: string): Promise<void> {
   if (copies.length > 0) await db.query(queueSql, [copies.map((copy) => copy.key), email])
 }
@@ -89,17 +102,23 @@ export async function copyObjects(
   sources: readonly Held[],
   keyOf: (sha256: StoredPicture) => string,
   email: string,
-): Promise<readonly Held[] | Refused> {
+): Promise<readonly Copied[] | Refused> {
   if (sources.length === 0) return []
   if (store === undefined) return { ok: false, refusal: "storage" }
   await db.query(unqueueSql, [sources.map((source) => keyOf(source.sha256))])
-  const copied: Held[] = []
+  const copied: Copied[] = []
   const queue = [...sources]
   let missing = false
   const worker = async () => {
     for (let source = queue.shift(); source !== undefined && !missing; source = queue.shift()) {
       const key = keyOf(source.sha256)
-      if (await store.copy(source.key, key)) copied.push({ key, sha256: source.sha256, bytes: source.bytes })
+      if (await store.copy(source.key, key))
+        copied.push({
+          key,
+          sha256: source.sha256,
+          bytes: source.bytes,
+          views: await copiedViews(store, source.key, key),
+        })
       else missing = true
     }
   }
@@ -144,10 +163,14 @@ export async function cloneDeck(
   if (doom.isRefusal(read)) return { ok: false, refusal: "payload" }
   const landed = doom.applyEdit(doom.emptyDoom, { ...read, rev: doom.rev(1) })
   if (doom.isRefusal(landed)) return { ok: false, refusal: "payload" }
-  if (into.room !== undefined && !(await into.room())) return { ok: false, refusal: "limit" }
+  if (into.room !== undefined && !(await into.room(0))) return { ok: false, refusal: "limit" }
   const sources = await from.media([...doom.imageAssets(landed)].flatMap((asset) => readStoredPicture(asset) ?? []))
   const copied = await copyObjects(db, store, sources, (sha) => mediaKey(into.email, into.deck, sha), into.email)
   if (!Array.isArray(copied)) return copied as Refused
+  if (into.room !== undefined && copied.length > 0 && !(await into.room(copiedBytes(copied)))) {
+    await dropCopies(db, copied, into.email)
+    return { ok: false, refusal: "limit" }
+  }
   const counts = doom.countsOf(landed)
   try {
     const inserted = await db.query(cloneSql, [

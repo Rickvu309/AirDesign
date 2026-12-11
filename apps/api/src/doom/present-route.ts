@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import { formatHeader, guestRoutes, presentRoutes, stampFormat } from "@airdesign/catalog"
 
 import type { JsonHttp } from "../platform/json-route.js"
+import { type AccountLimits, accountLimitsOf } from "../platform/account-limits.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { PeopleOf } from "./deck-share.js"
@@ -16,6 +17,7 @@ type PresentVisit = {
     readonly deck: Sql
     readonly countClient: CountClient
     readonly originals?: OriginalStore | undefined
+    readonly accountLimits?: AccountLimits
   }
   readonly query: URLSearchParams
   readonly req: IncomingMessage
@@ -61,7 +63,14 @@ export function presentRouteList<Visit extends PresentVisit>(
         const parsed = presentRoutes.media.read(Object.fromEntries(visit.query))
         sendPicture(
           visit.res,
-          parsed.ok ? await presentMedia(visit.options.deck, parsed, visit.options.originals) : undefined,
+          parsed.ok
+            ? await presentMedia(
+                visit.options.deck,
+                parsed,
+                visit.options.originals,
+                accountLimitsOf(visit.options).stored,
+              )
+            : undefined,
           unlisted,
         )
       },
@@ -89,7 +98,14 @@ export function presentRouteList<Visit extends PresentVisit>(
         const parsed = guestRoutes.media.read(Object.fromEntries(visit.query))
         sendPicture(
           visit.res,
-          parsed.ok ? await guestMedia(visit.options.deck, parsed, visit.options.originals) : undefined,
+          parsed.ok
+            ? await guestMedia(
+                visit.options.deck,
+                parsed,
+                visit.options.originals,
+                accountLimitsOf(visit.options).stored,
+              )
+            : undefined,
           unlisted,
         )
       },

@@ -83,9 +83,10 @@ export async function paintedMedia(
   head: ShownHead | undefined,
   sha256: StoredPicture,
   store: OriginalStore | undefined,
+  stores: number,
 ): Promise<Uint8Array | undefined | "busy"> {
   if (head === undefined || (await shownAssets(db, head))?.has(sha256) !== true) return undefined
-  return storedMedia(db, head.id, sha256, store)
+  return storedMedia(db, head.id, sha256, store, stores)
 }
 
 export async function presentShow(db: Sql, parsed: { readonly token: string }) {
@@ -98,6 +99,7 @@ export async function presentMedia(
   db: Sql,
   parsed: { readonly token: string; readonly sha256: StoredPicture },
   store: OriginalStore | undefined,
+  stores: number,
 ): Promise<Uint8Array | undefined | "busy"> {
-  return paintedMedia(db, await shownDeck(db, parsed.token), parsed.sha256, store)
+  return paintedMedia(db, await shownDeck(db, parsed.token), parsed.sha256, store, stores)
 }

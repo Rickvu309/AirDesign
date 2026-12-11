@@ -17,7 +17,7 @@ import {
   readTokenRequest,
   type FormPairs,
 } from "@airdesign/catalog"
-import { accountPeople, findAccess, openSmokeSession } from "./account/account.js"
+import { accountMade, accountPeople, findAccess, openSmokeSession } from "./account/account.js"
 import { filterForwardedHeaders } from "./platform/forward-secret.js"
 import { type AgentKey, agentKey, airaName } from "./oauth/agent-key.js"
 import { FeedbackReports, feedbackHttp } from "./account/feedback.js"
@@ -31,6 +31,7 @@ import { creditsRouteList } from "./usage/credits-route.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
 import { readRegistration, registerClient } from "./oauth/clients.js"
 import { sourceOf } from "./account/sign-in-source.js"
+import { drawingBudget, newcomer } from "./platform/svg-draw.js"
 import { ClientDocuments } from "./oauth/cimd.js"
 import { oauthConsentRoutes } from "./oauth-consent-routes.js"
 import { agentHost } from "./doom/agent-host.js"
@@ -504,6 +505,7 @@ export function createApi(given: ApiOptions): Server {
   checkedResource(options.resource)
   const now = options.now ?? Date.now
   const mint = options.mint ?? randomUUID
+  drawingBudget.judge(async (lane) => newcomer(await accountMade(options.session, lane), now()), now)
   void options.listen.open().catch(() => undefined)
   const server = createServer((req, res) => {
     handle({ options, now, mint, req, res })

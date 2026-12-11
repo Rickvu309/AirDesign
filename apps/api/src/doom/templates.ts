@@ -11,7 +11,7 @@ import { styleOf } from "@airdesign/taste"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
-import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck-clone.js"
+import { type Held, cleanFold, cloneDeck, copiedBytes, copyObjects, dropCopies } from "./deck-clone.js"
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
 import type { RedactTemplate } from "./redact-template.js"
@@ -112,9 +112,9 @@ with published as (
   where t.id = $1 and t.owner = $2 and exists (select 1 from deck.doom d where d.id = t.deck and d.owner = t.owner)
   returning t.id
 ), kept as (
-  insert into deck.template_media (template_id, sha256, key, bytes)
-  select published.id, m.sha256, m.key, m.bytes
-  from published, jsonb_to_recordset($14::jsonb) as m(sha256 text, key text, bytes integer)
+  insert into deck.template_media (template_id, sha256, key, bytes, view_bytes)
+  select published.id, m.sha256, m.key, m.bytes, m.views
+  from published, jsonb_to_recordset($14::jsonb) as m(sha256 text, key text, bytes integer, views bigint)
   on conflict do nothing
 ), unheld as (
   delete from deck.template_media media using published
@@ -191,7 +191,7 @@ export async function makeTemplate(
     readonly mint: () => string
     readonly people: PeopleOf
     readonly redact: RedactTemplate
-    readonly room?: () => Promise<boolean>
+    readonly room?: (bytes: number) => Promise<boolean>
   },
 ) {
   const opened = await openDoom(db, { deck: parsed.deck, onces: [] }, email)
@@ -258,10 +258,11 @@ export async function setTemplateVisibility(
   parsed: { readonly template: string; readonly visibility: TemplateVisibility },
   email: string,
   store: OriginalStore | undefined,
+  stores: number,
 ) {
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
-  if (parsed.visibility === "community" && (await shownTooLarge(db, parsed.template, email, store)))
+  if (parsed.visibility === "community" && (await shownTooLarge(db, parsed.template, email, store, stores)))
     return refused("pictures")
   await db.query("update deck.template set visibility = $3 where id = $1 and owner = $2", [
     parsed.template,
@@ -374,6 +375,7 @@ export async function publishTemplate(
   email: string,
   people: PeopleOf,
   store: OriginalStore | undefined,
+  room?: (bytes: number) => Promise<boolean>,
 ) {
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
@@ -398,6 +400,10 @@ export async function publishTemplate(
   const sources = (await db.query<Held>(sourcesSql, [row.deck, [...doom.imageAssets(clean)], parsed.template])).rows
   const copied = await copyObjects(db, store, sources, (sha) => templateKey(parsed.template, sha), email)
   if (!Array.isArray(copied)) return copied as Refused
+  if (room !== undefined && copied.length > 0 && !(await room(copiedBytes(copied)))) {
+    await dropCopies(db, copied, email)
+    return refused("limit")
+  }
   const landed = await db.query(publishSql, [
     parsed.template,
     email,
@@ -429,7 +435,7 @@ export async function useTemplate(
   email: string,
   store: OriginalStore | undefined,
   mint: () => string,
-  room?: () => Promise<boolean>,
+  room?: (bytes: number) => Promise<boolean>,
 ) {
   const { rows } = await db.query<{ fold: unknown }>(
     `select t.published_fold as fold from deck.template t

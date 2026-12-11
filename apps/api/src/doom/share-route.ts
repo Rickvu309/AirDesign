@@ -8,7 +8,7 @@ import type { Sender } from "../platform/mail.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { type PeopleOf, type Tell, deckPeople, linkDeck, shareDeck, sharedDecks, unshareDeck } from "./deck-share.js"
-import { roomForDeck } from "./account-room.js"
+import { roomForCopies, roomForDeck } from "./account-room.js"
 import { sendPicture } from "./picture-answer.js"
 import { mailTeller } from "./share-mail.js"
 import type { InviteMails } from "../platform/mail-limit.js"
@@ -79,12 +79,12 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
         mint: visit.mint,
         people: http.people(visit),
         redact: http.redact(visit),
-        room: () => roomForDeck(db(visit), email, accountLimitsOf(visit.options)),
+        room: (bytes) => roomForDeck(db(visit), email, accountLimitsOf(visit.options), bytes),
       }),
     ),
     route(templateRoutes.list, (visit, parsed, email) => listTemplates(db(visit), parsed, email)),
     route(templateRoutes.visibility, (visit, parsed, email) =>
-      setTemplateVisibility(db(visit), parsed, email, visit.options.originals),
+      setTemplateVisibility(db(visit), parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored),
     ),
     route(templateRoutes.people, (visit, parsed, email) =>
       templatePeople(db(visit), parsed, email, http.people(visit)),
@@ -96,13 +96,15 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       unshareTemplate(db(visit), parsed, email, http.people(visit)),
     ),
     route(templateRoutes.publish, (visit, parsed, email) =>
-      publishTemplate(db(visit), parsed, email, http.people(visit), visit.options.originals),
+      publishTemplate(db(visit), parsed, email, http.people(visit), visit.options.originals, (bytes) =>
+        roomForCopies(db(visit), email, accountLimitsOf(visit.options), bytes),
+      ),
     ),
     route(templateRoutes.use, async (visit, parsed, email) => {
       const note = await http.deckLimit(visit, email)
       if (note !== undefined) return { ok: false, refusal: "rate", note }
-      return useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint, () =>
-        roomForDeck(db(visit), email, accountLimitsOf(visit.options)),
+      return useTemplate(db(visit), parsed, email, visit.options.originals, visit.mint, (bytes) =>
+        roomForDeck(db(visit), email, accountLimitsOf(visit.options), bytes),
       )
     }),
     route(templateRoutes.preview, (visit, parsed, email) => previewTemplate(db(visit), parsed, email)),
@@ -118,7 +120,16 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
         const viewed = size === "card" ? "card" : "full"
         sendPicture(
           visit.res,
-          parsed.ok ? await templateMediaBytes(db(visit), parsed, email, visit.options.originals, viewed) : undefined,
+          parsed.ok
+            ? await templateMediaBytes(
+                db(visit),
+                parsed,
+                email,
+                visit.options.originals,
+                accountLimitsOf(visit.options).stored,
+                viewed,
+              )
+            : undefined,
         )
       },
     },
@@ -132,7 +143,9 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
         const parsed = deckRoutes.media.read(Object.fromEntries(visit.query))
         sendPicture(
           visit.res,
-          parsed.ok ? await mediaView(db(visit), parsed, email, visit.options.originals) : undefined,
+          parsed.ok
+            ? await mediaView(db(visit), parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored)
+            : undefined,
         )
       },
     },

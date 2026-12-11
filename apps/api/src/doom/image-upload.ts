@@ -84,6 +84,8 @@ async function uploadImage(
   }
   if (kept.refusal === "owner") return refusedUpload(403, "owner", lost)
   if (kept.refusal === "limit") return refusedUpload(413, "full", notUsed(imageReasons.full))
+  if (kept.refusal === "busy") return refusedUpload(503, "busy", notUsed(imageReasons.busy))
+  if (kept.refusal === "size") return refusedUpload(415, "size", notUsed(imageReasons.size))
   return refusedUpload(503, "store", notUsed(imageReasons.store))
 }
 

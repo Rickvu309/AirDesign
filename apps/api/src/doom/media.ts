@@ -6,13 +6,16 @@ import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { quietly } from "../signals/truth-tally.js"
 import { anonymousLane } from "../platform/fair-queue.js"
-import { busy, sizeSvg } from "../platform/svg-draw.js"
+import { busy, sizeSvg, spent } from "../platform/svg-draw.js"
 import { accountStoredSql } from "./account-room.js"
-import { type ViewSize, viewOf } from "./picture-view.js"
+import { type ViewSize, drawingBytes, drawingRoom, drawingsOf, keepDrawings, viewOf } from "./picture-view.js"
 import { canEditDeck, deckRole, editorSql } from "./deck-access.js"
 
+export { accountStoredSql } from "./account-room.js"
+export { type ViewSize, drawingRoom, viewKeys, viewSides } from "./picture-view.js"
+
 type MediaRow = { readonly key: string; readonly bytes: number }
-type HeldRow = MediaRow & { readonly account: string | null }
+type HeldRow = MediaRow & { readonly account: string | null; readonly fits: boolean }
 
 const refused = (refusal: WireRefusal) => ({ ok: false as const, refusal })
 
@@ -24,9 +27,9 @@ with live as (
 ), account as (
   select ${accountStoredSql("$2")} as total
 ), inserted as (
-  insert into deck.media (key, deck, sha256, bytes, account)
-  select $3::text, live.id, $4::text, $5::integer, $2::text from live, held, account
-  where held.total + $5::integer < $6::bigint and account.total + $5::integer <= $7::float8
+  insert into deck.media (key, deck, sha256, bytes, account, view_bytes)
+  select $3::text, live.id, $4::text, $5::integer, $2::text, $8::bigint from live, held, account
+  where held.total + $5::integer < $6::bigint and account.total + $5::integer + $8::bigint + $9::bigint <= $7::float8
   on conflict (deck, sha256) do nothing
   returning key, bytes
 ), unqueued as (
@@ -34,9 +37,13 @@ with live as (
 )
 select key, bytes from inserted`
 
-const heldSql = "select key, bytes, account from deck.media where deck = $1 and sha256 = $2"
+const heldSql = "select key, bytes, account, fits from deck.media where deck = $1 and sha256 = $2"
 
-const chargeSql = "update deck.media set view_bytes = view_bytes + $2 where key = $1"
+const chargeSql = `
+update deck.media drawn set view_bytes = greatest(drawn.view_bytes + $2, 0)
+where drawn.key = $1 and ($2 <= 0 or not drawn.fits
+  or (drawn.account is not null and ${accountStoredSql("drawn.account")} + $2 <= $3::float8))
+returning drawn.key`
 
 const claimSql = "update deck.media set claims = claims + 1 where deck = $1 and sha256 = $2 returning key, bytes"
 
@@ -83,18 +90,31 @@ async function held(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<HeldR
 
 type Placed = { readonly deck: DeckId; readonly bytes: number; readonly sha256: StoredPicture }
 
+type Priced = { readonly views: number; readonly room: number }
+
 async function placedMedia(
   db: Sql,
   parsed: Placed,
   email: string,
   stores: number,
+  priced: Priced,
 ): Promise<{ readonly ok: true; readonly row: MediaRow; readonly fresh: boolean } | ReturnType<typeof refused>> {
   const missing = await unowned(db, parsed.deck, email)
   if (missing !== undefined) return missing
   if (parsed.bytes < 1 || parsed.bytes >= limits.media) return refused("limit")
   const key = mediaKey(email, parsed.deck, parsed.sha256)
   const inserted = await withLock(db, `media:${parsed.deck}`, (client) =>
-    client.query<MediaRow>(insertSql, [parsed.deck, email, key, parsed.sha256, parsed.bytes, limits.bytes, stores]),
+    client.query<MediaRow>(insertSql, [
+      parsed.deck,
+      email,
+      key,
+      parsed.sha256,
+      parsed.bytes,
+      limits.bytes,
+      stores,
+      priced.views,
+      priced.room,
+    ]),
   )
   const fresh = inserted.rows[0]
   const row = fresh ?? (await db.query<MediaRow>(claimSql, [parsed.deck, parsed.sha256])).rows[0]
@@ -110,7 +130,7 @@ export async function uploadMedia(
   stores = Number.POSITIVE_INFINITY,
 ): Promise<unknown> {
   if (store === undefined) return (await unowned(db, parsed.deck, email)) ?? refused("storage")
-  const placed = await placedMedia(db, parsed, email, stores)
+  const placed = await placedMedia(db, parsed, email, stores, { views: 0, room: drawingRoom(stores) })
   if (!placed.ok) return placed
   if (!placed.fresh) await freed(store, placed.row.key, parsed.sha256)
   return { ok: true, ...(await store.upload(placed.row.key, placed.row.bytes)) }
@@ -127,10 +147,17 @@ export async function keepMedia(
   { readonly ok: true; readonly sha256: StoredPicture; readonly fresh: boolean } | ReturnType<typeof refused>
 > {
   if (store === undefined) return refused("storage")
+  const missing = await unowned(db, deck, email)
+  if (missing !== undefined) return missing
   const sha256 = digestOf(bytes)
-  const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email, stores)
+  const views = (await held(db, deck, sha256)) === undefined ? await drawingsOf(email, bytes) : new Map()
+  if (views === busy || views === spent) return refused("busy")
+  if (views === "type") return refused("size")
+  const priced = { views: drawingBytes(views), room: 0 }
+  const placed = await placedMedia(db, { deck, bytes: bytes.byteLength, sha256 }, email, stores, priced)
   if (!placed.ok) return placed
   if (await freed(store, placed.row.key, sha256)) await store.write(placed.row.key, bytes)
+  if (placed.fresh) await keepDrawings(store, placed.row.key, views)
   return { ok: true, sha256, fresh: placed.fresh }
 }
 
@@ -156,6 +183,7 @@ export async function storedMedia(
   deck: DeckId,
   sha256: StoredPicture,
   store: OriginalStore | undefined,
+  stores: number,
   size: ViewSize = "full",
 ): Promise<Uint8Array | undefined | typeof busy> {
   const row = await held(db, deck, sha256)
@@ -167,9 +195,8 @@ export async function storedMedia(
     store,
     lane: row.account ?? anonymousLane,
     size,
-    charge: async (bytes) => {
-      await db.query(chargeSql, [row.key, bytes])
-    },
+    fresh: row.fits,
+    charge: async (bytes) => (await db.query(chargeSql, [row.key, bytes, stores])).rows.length > 0,
   })
 }
 
@@ -220,9 +247,10 @@ export async function mediaView(
   parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
   email: string,
   store: OriginalStore | undefined,
+  stores: number,
 ): Promise<Uint8Array | undefined | typeof busy> {
   if ((await unreadable(db, parsed.deck, email)) !== undefined) return undefined
-  return storedMedia(db, parsed.deck, parsed.sha256, store)
+  return storedMedia(db, parsed.deck, parsed.sha256, store, stores)
 }
 
 export async function mediaBytes(
@@ -230,11 +258,12 @@ export async function mediaBytes(
   parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
   email: string,
   store: OriginalStore | undefined,
+  stores: number,
 ): Promise<unknown> {
   const missing = await unreadable(db, parsed.deck, email)
   if (missing !== undefined) return missing
   if (store === undefined) return refused("storage")
-  const bytes = await storedMedia(db, parsed.deck, parsed.sha256, store)
+  const bytes = await storedMedia(db, parsed.deck, parsed.sha256, store, stores)
   if (bytes === busy) return refused("busy")
   if (bytes === undefined) return refused("missing")
   return { ok: true, deck: parsed.deck, sha256: parsed.sha256, data: Buffer.from(bytes).toString("base64") }

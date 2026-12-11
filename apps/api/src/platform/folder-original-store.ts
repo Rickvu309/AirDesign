@@ -102,8 +102,8 @@ export class FolderOriginalStore implements OriginalStore {
     }
   }
 
-  async write(key: string, bytes: Uint8Array): Promise<void> {
-    await this.create(key, bytes)
+  async write(key: string, bytes: Uint8Array): Promise<boolean> {
+    return this.create(key, bytes)
   }
 
   async copy(from: string, to: string): Promise<boolean> {

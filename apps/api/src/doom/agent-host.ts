@@ -38,7 +38,7 @@ import {
 } from "./doom-deck.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
-import { roomForDeck } from "./account-room.js"
+import { roomForCopies, roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
 import { dropMedia, keepMedia, storedMedia, storedPixelSize } from "./media.js"
@@ -88,6 +88,9 @@ type Fetched = {
   readonly type: string
   readonly brand?: { readonly name: string; readonly color?: doom.Hex }
 }
+const keptRefusal = (refusal: string) =>
+  refusal === "limit" ? "full" : refusal === "busy" || refusal === "size" ? refusal : "store"
+
 type Unfetched = { readonly refusal: Exclude<Extract<NamedImage, { readonly ok: false }>["refusal"], "ask"> }
 type Unasked = { readonly ask: string }
 
@@ -171,7 +174,7 @@ async function namedImage(
     return { ok: false, refusal: "ask", ask: { kind: "fetch", address: fetched.ask, allow: `fetch:${fetched.ask}` } }
   if ("refusal" in fetched) return { ok: false, refusal: fetched.refusal, ...named }
   const stored = await keepMedia(db, deck, fetched.bytes, email, images.originals, images.stores)
-  if (!stored.ok) return { ok: false, refusal: stored.refusal === "limit" ? "full" : "store", ...named }
+  if (!stored.ok) return { ok: false, refusal: keptRefusal(stored.refusal), ...named }
   if (stored.fresh) kept(stored.sha256)
   const { width, height, alpha, brand } = fetched
   const vector = fetched.type === "image/svg+xml"
@@ -332,7 +335,9 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           mint: deps.mint,
           redact: deps.redact,
           origin: deps.origin,
-          room: () => roomForDeck(db, email, limits),
+          room: (bytes) => roomForDeck(db, email, limits, bytes),
+          stores: limits.stored,
+          copies: (bytes) => roomForCopies(db, email, limits, bytes),
         })
       } catch {
         return { ok: false, refusal: "server" }
@@ -357,7 +362,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         email,
         deps.originals,
         () => id.deck,
-        () => roomForDeck(db, email, limits),
+        (bytes) => roomForDeck(db, email, limits, bytes),
       )
       if (!used.ok && used.refusal === "missing") {
         const readable = await getTemplate(db, { template }, email)
@@ -439,7 +444,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             const taken = await shots.take(shelfOf(deck, email), keys, wait)
             if (taken !== "no painter") return taken
             const asset = async (sha256: StoredPicture) => {
-              const view = await storedMedia(db, deck, sha256, deps.originals)
+              const view = await storedMedia(db, deck, sha256, deps.originals, limits.stored)
               return view === "busy" ? undefined : view
             }
             const sources = { fonts, asset }

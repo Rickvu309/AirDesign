@@ -169,7 +169,9 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
         keptScreenshots(options, parsed, email),
       ),
     media: (raw: unknown) =>
-      answerRead(viewMedia.read, raw, (parsed) => mediaBytes(options.deck, parsed, email, options.originals)),
+      answerRead(viewMedia.read, raw, (parsed) =>
+        mediaBytes(options.deck, parsed, email, options.originals, accountLimitsOf(options).stored),
+      ),
   }
 }
 
