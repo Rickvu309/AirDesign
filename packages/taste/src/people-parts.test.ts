@@ -171,14 +171,14 @@ describe("the picture mask", () => {
 describe("the picture with caption", () => {
   it.each(looks)("sets the titled sample above its credited photo in $label", ({ theme, format }) => {
     const layers = layersOf("picture-with-caption", theme, format)
-    const title = layers.find(({ chars }) => chars === "The CMA CGM Tosca at dusk")
+    const title = layers.find(({ chars }) => chars === "The harbour breakwater in late light")
     const picture = layers.find(({ name }) => name === "Evidence picture")
     const caption = layers.find(({ name }) => name === "Evidence caption")
 
     expect(title).toBeDefined()
     expect(picture).toBeDefined()
     expect(title!.box.y + title!.box.h).toBeLessThan(picture!.box.y)
-    expect(caption?.chars).toContain("Alf van Beem, Wikimedia Commons, CC0.")
+    expect(caption?.chars).toContain("Wilfredo Rodríguez, Wikimedia Commons, CC0.")
   })
 
   it.each(looks)("keeps the caption narrower than the picture and below it in $label", ({ theme, format }) => {
