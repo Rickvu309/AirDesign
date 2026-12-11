@@ -6,7 +6,7 @@ import { runner } from "../land-pull/land-git.mjs"
 import { buildReport, inMotion, localMotion } from "./report.mjs"
 import { ready } from "./ready.mjs"
 import { repositoryOf, SetupError } from "./remote.mjs"
-import { deploymentsOf, liveCommits, parseErrorsArgs, sentryReader, whereErrors } from "./errors.mjs"
+import { deploymentsOf, liveCommits, parseErrorsArgs, sentryReader, tokenVariable, whereErrors } from "./errors.mjs"
 
 export const usage =
   "usage: pnpm where [<pull request number>] [--local] [--wait [--timeout <seconds>]] [--json]\n       pnpm where --ready [<pull request number>] [--expect-red <check>=<why>]... [--timeout <seconds>]\n       pnpm where errors --since <commit>"
@@ -287,14 +287,21 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const root = process.cwd()
   const git = runner("git", root)
   if (process.argv[2] === "errors") {
+    const env = { ...process.env }
+    delete process.env[tokenVariable]
     const code = await whereErrors({
       args: parseErrorsArgs(process.argv.slice(3)),
-      env: process.env,
+      env,
       git,
       reader: sentryReader,
-      deployments: (commits) => deploymentsOf({ commits }),
+      deployments: (commits, since) => deploymentsOf({ commits, since }),
       live: liveCommits,
       say: (text) => console.log(text),
+    }).catch((error) => {
+      console.log(
+        `where errors: stopped on ${error instanceof Error ? error.name : "an error"} before it could tell. Run it again.`,
+      )
+      return 2
     })
     process.exit(code)
   }
