@@ -6,7 +6,7 @@ import { fixedFacts } from "./fixed-facts.js"
 export const buildSteps = fixedFacts.blockBuildSteps
 export const drawnLayers = fixedFacts.blockDrawnLayers
 
-type Running = { readonly block: string; work: number; readonly limit: number; drawn: number }
+type Running = { readonly block: string; work: number; readonly limit: number; drawn: number; most: number }
 
 let running: Running | undefined
 
@@ -53,7 +53,7 @@ export function spendBuild(units: number): void {
 export function layerMade(): void {
   if (running === undefined) return
   running.drawn += 1
-  if (running.drawn > drawnLayers) throw new BuildBudgetError(running.block, running.limit)
+  if (running.drawn > running.most) throw new BuildBudgetError(running.block, running.limit)
   spendBuild(1)
 }
 
@@ -69,8 +69,22 @@ export function oneDrawing<T>(draw: () => T): T {
   }
 }
 
+export function drawingUpTo<T>(most: number, draw: () => T): T {
+  const own = running
+  if (own === undefined) return draw()
+  const was = own.most
+  own.most = most
+  try {
+    return draw()
+  } finally {
+    own.most = was
+  }
+}
+
+export const layersHeld = (): number => running?.most ?? drawnLayers
+
 export function wholeDrawing(layers: number): void {
-  if (running !== undefined && layers > drawnLayers) throw new BuildBudgetError(running.block, running.limit)
+  if (running !== undefined && layers > running.most) throw new BuildBudgetError(running.block, running.limit)
 }
 
 export const stepsLeft = (): number =>
@@ -90,7 +104,7 @@ function counted<T>(own: Running, build: () => T): T {
 }
 
 export const withinBudget = <T>(block: string, build: () => T): T =>
-  running === undefined ? counted({ block, work: 0, limit: buildSteps, drawn: 0 }, build) : build()
+  running === undefined ? counted({ block, work: 0, limit: buildSteps, drawn: 0, most: drawnLayers }, build) : build()
 
 export function unlessSpent<T>(work: () => T, spent: T): T {
   try {
@@ -102,7 +116,7 @@ export function unlessSpent<T>(work: () => T, spent: T): T {
 }
 
 export function stepsOf(block: string, build: () => unknown, limit: number = buildSteps) {
-  const own: Running = { block, work: 0, limit, drawn: 0 }
+  const own: Running = { block, work: 0, limit, drawn: 0, most: drawnLayers }
   try {
     counted(own, build)
     return { work: own.work, refused: undefined }

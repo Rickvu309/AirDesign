@@ -1,7 +1,7 @@
 import { loadFontLayout } from "@airdesign/fonts"
 import { beforeAll, expect, it } from "vitest"
 
-import { drawnAt } from "./catalog/index.js"
+import { drawnAt, rebuildOf } from "./catalog/index.js"
 import { block, style } from "./index.js"
 import { BuildBudgetError, drawnLayers } from "./tree/index.js"
 import { stepsOf } from "./tree/testing.js"
@@ -56,3 +56,23 @@ it.for([
     expect(work).toBeLessThan(drawnLayers * 2)
   },
 )
+
+it("redraws a stored block past the count when a data change brings its data under it", () => {
+  const stored = { block: "waterfall", props: { steps: steps(600) } }
+  const deck = { theme, size: { w: 1_920, h: 1_080 }, room: { w: 1_720, h: 760 } }
+  let layers = 0
+  const { refused } = stepsOf("waterfall", () => {
+    const pending = [rebuildOf(structuredClone(stored) as never, { steps: steps(8) }, deck as never).next]
+    for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
+      layers += 1
+      pending.push(...(node.children ?? []))
+    }
+  })
+  expect(refused).toBeUndefined()
+  expect(layers).toBeGreaterThan(0)
+  expect(layers).toBeLessThan(drawnLayers)
+  const again = stepsOf("waterfall", () =>
+    rebuildOf(structuredClone(stored) as never, { steps: steps(599) }, deck as never),
+  )
+  expect(again.refused).toBeInstanceOf(BuildBudgetError)
+})

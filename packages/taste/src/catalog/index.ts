@@ -6,6 +6,7 @@ import {
   type TreeNode,
   type Variables,
   boundValue,
+  limits,
   numberVariable,
   resolveSlide,
   resolveVariables,
@@ -14,6 +15,7 @@ import {
   BlockPropertyError,
   CallBudgetError,
   BuildBudgetError,
+  drawingUpTo,
   givenProps,
   spendBuild,
   unlessSpent,
@@ -440,7 +442,7 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
     definition.props,
     () =>
       withinBudget(definition.name, () => {
-        const base = fresh(drawnAt(origin, deck, room).tree)
+        const base = fresh(drawingUpTo(limits.elements, () => drawnAt(origin, deck, room)).tree)
         const next = fresh(fittedAdvised(definition, given, room, deck))
         return keepTableSlots({ ...origin, block: definition.name }, base, next)
       }),
