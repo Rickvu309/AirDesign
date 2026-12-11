@@ -7,7 +7,7 @@ import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
-import { budgeted, CallRefused, charged, handBackIfDrawn, unlessRefused } from "./call-budget.js"
+import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
@@ -386,6 +386,7 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   const open =
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)
+  await owedRest()
   return budgeted(async () => {
     try {
       return await operation.run(contextOf(plan, op, verb), fields)

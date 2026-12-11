@@ -2,7 +2,7 @@ import { CallBudgetError } from "@airdesign/taste"
 import { withinBudget } from "@airdesign/taste/testing"
 import { expect, it } from "vitest"
 
-import { budgeted, CallRefused, handBackIfDrawn, unlessRefused } from "./call-budget.js"
+import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 
 const threadMs = () => {
   const { user, system } = process.threadCpuUsage()
@@ -69,4 +69,31 @@ it("rests after a long stretch of drawing as long as it drew, so a caller that n
     },
     { stretchMs: 1_000, callMs: 5_000 },
   )
+})
+
+it("never lets two calls' long stretches run back to back: each waits out the rest another call owes the thread", async () => {
+  await turn()
+  let turns = 0
+  let done = false
+  const other = (async () => {
+    for (; !done; turns += 1) await turn()
+  })()
+  const started: { readonly call: string; readonly turns: number }[] = []
+  const heavy = (call: string) =>
+    budgeted(
+      async () => {
+        for (let at = 0; at < 3; at += 1) {
+          await owedRest()
+          started.push({ call, turns })
+          drawing(120)
+          await handBackIfDrawn()
+        }
+      },
+      { stretchMs: 1_000, callMs: 5_000 },
+    )
+  await Promise.all([heavy("a"), heavy("b"), heavy("c")])
+  done = true
+  await other
+  expect(started).toHaveLength(9)
+  for (let at = 1; at < started.length; at += 1) expect(started[at]!.turns).toBeGreaterThan(started[at - 1]!.turns)
 })
