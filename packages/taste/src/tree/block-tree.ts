@@ -25,7 +25,7 @@ export type TemplateNode = {
   readonly type: TreeNode["type"]
   readonly name: string
   readonly key?: string
-  readonly was?: readonly string[]
+  readonly was?: readonly (readonly string[])[]
   readonly props?: TemplateProps
   readonly children?: readonly TemplateNode[]
   readonly [plotPartNode]?: true

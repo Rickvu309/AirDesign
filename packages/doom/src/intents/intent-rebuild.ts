@@ -18,8 +18,9 @@ type Tree = {
   readonly root: Node
   readonly keys: ReadonlyMap<string, Node>
   readonly paths: ReadonlyMap<NodeId, readonly string[]>
-  readonly was: ReadonlyMap<NodeId, readonly string[]>
+  readonly was: ReadonlyMap<NodeId, readonly Place[]>
 }
+type Place = readonly string[]
 type Pair = {
   readonly current: Node | undefined
   readonly base: Node | undefined
@@ -61,7 +62,7 @@ function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
   const root = childrenOf(grown.doom, grown.slides[0]!)[0]!
   const keys = new Map<string, Node>()
   const paths = new Map<NodeId, readonly string[]>([[root.id, []]])
-  const was = new Map<NodeId, readonly string[]>()
+  const was = new Map<NodeId, readonly Place[]>()
   const walk = (node: Node, template: TreeNode): void => {
     const children = childrenOf(grown.doom, node.id)
     const names = new Set(children.map(nameOf))
@@ -82,10 +83,29 @@ function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
   return { doom: grown.doom, root, keys, paths, was }
 }
 
-function layerAt(doom: Doom, root: Node, names: readonly string[]): Node | undefined {
+const kindOf = (node: Node) => [node.type, propOf(node, "text") === undefined, propOf(node, "geometry")?.kind]
+
+const sameKind = (one: Node | undefined, two: Node): one is Node =>
+  one !== undefined && sameValue(kindOf(one), kindOf(two))
+
+function layerAt(doom: Doom, root: Node, place: Place, rename: (name: string) => string): Node | undefined {
   let at: Node | undefined = root
-  for (const name of names) at = at && childrenOf(doom, at.id).find((child) => nameOf(child) === name)
+  for (const name of place) {
+    const children: readonly Node[] = at === undefined ? [] : childrenOf(doom, at.id)
+    const renamed = children.filter((child) => rename(nameOf(child) ?? "") === name)
+    at = children.find((child) => nameOf(child) === name) ?? (renamed.length === 1 ? renamed[0] : undefined)
+  }
   return at
+}
+
+function olderPlaces(tree: Tree): ReadonlyMap<string, Node | null> {
+  const places = new Map<string, Node | null>()
+  for (const [id, older] of tree.was)
+    for (const place of older) {
+      const key = place.join("\n")
+      places.set(key, places.has(key) ? null : tree.doom.nodes.get(id)!)
+    }
+  return places
 }
 
 function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): ReadonlyMap<NodeId, KeyMatch> {
@@ -279,6 +299,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     freed === undefined || node?.id !== freed.node
       ? marks
       : Object.fromEntries(Object.keys(marks).flatMap((field) => (freed.fields.includes(field) ? [] : [[field, true]])))
+  const later: Node[] = []
   const pair = (current: Node | undefined, was: Node | undefined, wanted: Node): void => {
     const made = { current, base: was, next: wanted, fresh }
     pairs.push({ ...made, marks: released(keptMarks(made, older), current) })
@@ -322,23 +343,33 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
           }
         }
       }
-      const older = next.was.get(child.id)
-      const old = older === undefined ? undefined : layerAt(draft.doom, target, older)
-      if (old?.type === child.type && !kept.has(old.id) && !reserved.has(old.id)) {
-        pair(old, layerAt(base.doom, base.root, next.paths.get(child.id)!), child)
-        continue
-      }
-      pair(undefined, undefined, child)
+      if (next.was.has(child.id)) later.push(child)
+      else pair(undefined, undefined, child)
     }
   }
   pair(target, base.root, next.root)
+  for (const child of later) {
+    const free = (node: Node | undefined) => sameKind(node, child) && !kept.has(node.id) && !reserved.has(node.id)
+    const old = next.was
+      .get(child.id)!
+      .map((place) => layerAt(draft.doom, target, place, rename))
+      .find(free)
+    const was = layerAt(base.doom, base.root, next.paths.get(child.id)!, rename)
+    if (old !== undefined && sameKind(was, child)) pair(old, was, child)
+    else pair(undefined, undefined, child)
+  }
   const baseByCurrent = new Map<NodeId, Node>()
-  const findBase = (current: Node, was: Node): void => {
-    baseByCurrent.set(current.id, was)
-    const children = childrenOf(base.doom, was.id)
+  const olderBase = olderPlaces(base)
+  const findBase = (current: Node, was: Node | undefined, place: Place): void => {
+    if (was !== undefined) baseByCurrent.set(current.id, was)
+    const children = was === undefined ? [] : childrenOf(base.doom, was.id)
     for (const node of childrenOf(draft.doom, current.id)) {
-      const child = matchingLayer(children, node)
-      if (child !== undefined) findBase(node, child)
+      const at = [...place, nameOf(node) ?? ""]
+      const name = nameOf(node)
+      const once = name !== undefined && onceNow.has(name) ? onceBase.get(name) : undefined
+      const older = olderBase.get(at.join("\n")) ?? undefined
+      const child = matchingLayer(children, node) ?? [older, once].find((each) => sameKind(each, node))
+      findBase(node, child, at)
     }
   }
   const merge: Merge = { ids, older }
@@ -364,7 +395,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     return [...(edited ? [node.id] : []), ...childrenOf(draft.doom, node.id).flatMap(lostEdits)]
   }
   const dropped = [...kept].flatMap((id) => childrenOf(draft.doom, id).filter((child) => !kept.has(child.id)))
-  if (dropped.length > 0 && !fresh) findBase(target, base.root)
+  if (dropped.length > 0 && !fresh) findBase(target, base.root, [])
   const writes = draft.writes
   const first = writes.length
   for (const each of pairs) {

@@ -158,10 +158,20 @@ function namesFrom(doom: Doom, root: NodeId, node: Node): readonly string[] | un
   return names
 }
 
+const layersIn = (node: TreeNode): readonly TreeNode[] =>
+  (node.children ?? []).flatMap((child) => [child, ...layersIn(child)])
+
+const sameNames = (one: readonly string[], two: readonly string[]) =>
+  one.length === two.length && one.every((name, at) => name === two[at])
+
 function drawnBy(tree: TreeNode | undefined, names: readonly string[]): TreeNode | undefined {
   let at = tree
   for (const name of names) at = at?.children?.find((child) => child.name === name)
-  return at
+  if (at !== undefined || tree === undefined) return at
+  const layers = layersIn(tree)
+  const older = layers.filter((layer) => layer.was?.some((place) => sameNames(place, names)) === true)
+  const named = layers.filter((layer) => layer.name === names.at(-1))
+  return older.length === 1 ? older[0] : named.length === 1 ? named[0] : undefined
 }
 
 type Leaf = { readonly path: string; readonly key: readonly (string | number)[]; readonly value: number }

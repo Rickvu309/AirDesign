@@ -21,7 +21,7 @@ type Side = (typeof sides)[number]
 
 type Half = { readonly side: Side; readonly group: string; readonly key: string; readonly row: number }
 
-const olderPlace = (frame: string, layer: string) => ["Plot", frame, layer]
+const olderPlace = (frame: string, layer: string) => [["Plot", frame, layer]]
 
 function halfOf(kit: Kit, { side, group, key, row }: Half, rows: RowStack, value: number | null, words: string) {
   const sign = side === "left" ? -1 : 1
