@@ -230,11 +230,12 @@ say ""
 stop_stack
 rm .env
 printf '%s\n' "AIRA_ANTHROPIC_KEY=$dummy_key" "AIRA_MODEL=$operator_model" "ANTHROPIC_BASE_URL=http://$stand_in:8080" > .env
+compose create > "$out/create-3.log" 2>&1 || fail "docker compose create did not make the stack's network: $(tail -n 3 "$out/create-3.log" | tr '\n' ' ')"
+docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 "$stand_in_tokens" > /dev/null
+timeout 30 bash -c "until docker logs $stand_in 2>&1 | found 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
 start_stack up-3 "third start, the README's way: a .env with only an Aira key, no copy of .env.example" 300
 logs=$(compose logs --no-color --no-log-prefix app)
 if found -F "$aira_off_log" <<< "$logs"; then fail "the start with a key still says Aira is off"; fi
-docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 "$stand_in_tokens" > /dev/null
-timeout 30 bash -c "until docker logs $stand_in 2>&1 | found 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
 addresses="$addresses $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
 browser_walk aira
 addresses="$addresses $(container_addresses) $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
@@ -248,7 +249,7 @@ slides=$(node -p 'const s = require(process.argv[1]).airaSlides; `${s.before} to
 spent=$(node -p 'const s = require(process.argv[1]).airaSpent; `${s.first.toFixed(2)} dollars after the first request and ${s.after.toFixed(2)} after the second`' "$out/walk.json")
 say "## Aira on the operator's own key, the README's way"
 say ""
-say "The third start followed the README: it removed \`.env\` and wrote one with only three lines, no copy of \`.env.example\`: \`AIRA_ANTHROPIC_KEY=$dummy_key\` (a dummy, not a real key), \`AIRA_MODEL=$operator_model\` and \`ANTHROPIC_BASE_URL=http://$stand_in:8080\`, a small stand-in for Anthropic's Messages API running beside the app. In the browser the walk asked Aira \"Add a slide.\" twice and the deck went from $slides slides."
+say "The third start followed the README: it removed \`.env\` and wrote one with only three lines, no copy of \`.env.example\`: \`AIRA_ANTHROPIC_KEY=$dummy_key\` (a dummy, not a real key), \`AIRA_MODEL=$operator_model\` and \`ANTHROPIC_BASE_URL=http://$stand_in:8080\`, a small stand-in for Anthropic's Messages API running beside the app. The stand-in joined the stack's network before \`$start\`, so no container joins it while the browser loads a page. In the browser the walk asked Aira \"Add a slide.\" twice and the deck went from $slides slides."
 say ""
 say "- No allowance, shared ceiling or country check of the hosted service applied: the stand-in counted $stand_in_tokens output tokens for each answer, so this account, made minutes before, had spent $spent: past the hosted service's 4 dollars an account and 50 dollars shared by new accounts, and the second request was still answered. Aira's usage said no allowance and no country check."
 say ""
