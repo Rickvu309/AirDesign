@@ -1,6 +1,6 @@
 {
   "block": "storyboard",
-  "definition": "sha256:8b85c5d87ec536713fdf2b0db91c07814ae8ee3f24738a1b2b42778ee6b227f6",
+  "definition": "sha256:2d6bba033a418c65b33eba961c6220ec567d48185bf875306d9aa5072c88660d",
   "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-11",
   "images": {
-    "house": "sha256:2181e1f3ea2a64255c2f9d06206dc5b3efa5038ff25934d48240581773180cc2"
+    "house": "sha256:c6d5e17e0593d81809ceff5ef32d7d250e6ac9b260653921a0eb74443a3e2783"
   },
   "answers": {
     "house": {
       "storyboard-01": {
         "answer": "yes",
-        "evidence": "Header 'A storm tide meets the coast's four defences' sets the actor (the storm tide) and situation (the coast) before frame 1."
+        "evidence": "The title \"A storm tide meets the coast's four defences\" sets one scenario: a storm tide (the actor) hitting the coast, and frame 1 starts with the concrete blocks facing the sea."
       },
       "storyboard-02": {
         "answer": "yes",
-        "evidence": "Frames run armour breaking first waves, marsh soaking surge, dunes stopping the rest, then cliff returning sand, in the order the tide meets them."
+        "evidence": "Frames run in the order the surge meets them: 1 concrete blocks first, 2 salt marsh, 3 dunes, 4 cliff giving sand back after the storm tide."
       },
       "storyboard-03": {
         "answer": "yes",
-        "evidence": "Each of the four frames shows one defence and one step of the tide's path, numbered 1 to 4."
+        "evidence": "Each of the four photos shows one defence with one numbered caption: tetrapod blocks, green salt marsh, grassy dunes, eroding cliff above a beach."
       },
       "storyboard-04": {
         "answer": "yes",
-        "evidence": "Each caption is a single short sentence, such as 'The dunes stop what is left'."
+        "evidence": "Every caption is a single short sentence of about 6 to 9 words, for example \"The salt marsh soaks up the storm tide\", wrapping to at most two lines."
       },
       "storyboard-05": {
         "answer": "yes",
-        "evidence": "Frames wrap into a 2x2 grid and dark circled numbers 1 to 4 show the route."
+        "evidence": "The frames wrap into a 2x2 grid, and dark navy circles numbered 1 to 4 beside each caption show the route: 1, 2 on the top row, 3, 4 on the bottom row."
       },
       "storyboard-one-path": {
         "answer": "yes",
-        "evidence": "One storm-tide sequence is followed through four defences; no alternative branch is shown."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No labels on parts of the pictures; each frame has only a numbered caption below it."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels shown; the frames carry numbered sentence captions only."
+        "evidence": "All four frames follow a single storm tide moving inland through the defences. No branch or alternative outcome is shown, so no second storyboard is needed."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels; four photos in a 2x2 grid."
-      },
-      "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No exhibit labels; only the numbered grey captions under each photo."
+        "evidence": "No horizontal bars or category labels: the exhibit is a 2x2 grid of landscape photos (blocks, marsh, dunes, cliff) with captions below."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy header on white, and grey captions on white at about 5:1, with white numerals on navy circles."
+        "evidence": "The bold near-black navy title and the white numerals in dark navy circles have high contrast on white. The slate-grey caption text on white looks to be about 5:1 or better."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each photo has a dark navy numbered badge (1-4) and caption directly beneath it, e.g. badge 2 'The salt marsh soaks up the storm tide' under the green marsh photo, so each label clearly names its picture."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Captions use plain words that match the title 'A storm tide meets the coast's four defences': 'concrete blocks', 'salt marsh', 'dunes', 'cliff' and the same 'storm tide' phrase in all four, with no jargon like tetrapods or revetment."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Captions are medium slate-grey (about #5a6672) at roughly 26px on a plain white background, which is around 5.5:1, above the 4.5:1 minimum; the white numerals in the near-black navy circles and the dark bold title are higher still."
       }
     }
   },
@@ -135,6 +135,86 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Captions are mid-dark grey text on white (roughly 5:1 or better) at fairly large size, and the white numerals sit on near-black circles, so both pass AA."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8b85c5d87ec536713fdf2b0db91c07814ae8ee3f24738a1b2b42778ee6b227f6",
+      "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
+      "images": {
+        "house": "sha256:2181e1f3ea2a64255c2f9d06206dc5b3efa5038ff25934d48240581773180cc2"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "storyboard-01": {
+            "answer": "yes",
+            "evidence": "Header 'A storm tide meets the coast's four defences' sets the actor (the storm tide) and situation (the coast) before frame 1."
+          },
+          "storyboard-02": {
+            "answer": "yes",
+            "evidence": "Frames run armour breaking first waves, marsh soaking surge, dunes stopping the rest, then cliff returning sand, in the order the tide meets them."
+          },
+          "storyboard-03": {
+            "answer": "yes",
+            "evidence": "Each of the four frames shows one defence and one step of the tide's path, numbered 1 to 4."
+          },
+          "storyboard-04": {
+            "answer": "yes",
+            "evidence": "Each caption is a single short sentence, such as 'The dunes stop what is left'."
+          },
+          "storyboard-05": {
+            "answer": "yes",
+            "evidence": "Frames wrap into a 2x2 grid and dark circled numbers 1 to 4 show the route."
+          },
+          "storyboard-one-path": {
+            "answer": "yes",
+            "evidence": "One storm-tide sequence is followed through four defences; no alternative branch is shown."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No labels on parts of the pictures; each frame has only a numbered caption below it."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels shown; the frames carry numbered sentence captions only."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels; four photos in a 2x2 grid."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels; only the numbered grey captions under each photo."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy header on white, and grey captions on white at about 5:1, with white numerals on navy circles."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2d6bba033a418c65b33eba961c6220ec567d48185bf875306d9aa5072c88660d",
+      "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
+      "images": {
+        "house": "sha256:c6d5e17e0593d81809ceff5ef32d7d250e6ac9b260653921a0eb74443a3e2783"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No labels on the exhibit: each photo has only a numbered caption sentence underneath, with no callout or label pointing at a part of an image."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels on the exhibit: the only text is the title and four numbered caption sentences below the photos, and there are no separate label terms to compare."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No labels on the exhibit: the photos carry no label text, only the captions below on a white background, which are covered by the header-contrast rule."
           }
         }
       }
