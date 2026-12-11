@@ -21,10 +21,10 @@ async function listed(key: string, sha256: string): Promise<void> {
 
 const queued = (deck: string) => hashes(queueKey(deck))
 
-export async function keepMedia(deck: string, bytes: Uint8Array): Promise<string> {
+export async function keepMedia(deck: string, bytes: Uint8Array, own = true): Promise<string> {
   const sha256 = await putPart(bytes)
   await listed(heldKey(deck), sha256)
-  await listed(ownKey(deck), sha256)
+  if (own) await listed(ownKey(deck), sha256)
   await listed(queueKey(deck), sha256)
   return sha256
 }

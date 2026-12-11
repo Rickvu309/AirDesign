@@ -190,3 +190,11 @@ it("remembers which pictures this device added to a deck, and no other deck's", 
   expect(await ownMedia("deck-one")).toEqual(new Set([sha256]))
   expect(await ownMedia("deck-two")).toEqual(new Set())
 })
+
+it("keeps a picture carried from another deck without counting it as this device's own", async () => {
+  installParts()
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")))
+  const sha256 = await keepMedia("deck-into", bytes, false)
+  expect(await ownMedia("deck-into")).toEqual(new Set())
+  expect((await readMedia("deck-into", [sha256])).get(sha256)).toEqual(bytes)
+})

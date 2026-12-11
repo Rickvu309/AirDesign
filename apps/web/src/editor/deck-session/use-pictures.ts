@@ -1,8 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
-import { keepMedia, readMedia } from "@airdesign/live"
+import { keepMedia } from "@airdesign/live"
 import { useCallback, useEffect, useRef, useState, type DragEvent, type RefObject } from "react"
 import { readPicture, type PictureFile } from "@/editing/picture-file"
+import { readViews } from "@/editing/use-asset-urls"
 import type { ThinNotice } from "./thin-notice"
 import { intentWrites } from "./editor-intents"
 import { flushPictures } from "./use-media-flush"
@@ -104,7 +105,7 @@ export function useDoomPictures(args: {
 
   const reuse = useCallback(
     async (asset: string, name: string) => {
-      const bytes = (await readMedia(latest.current.deck, [asset])).get(asset)
+      const bytes = (await readViews(latest.current.deck, [asset])).get(asset)
       const picture = bytes === undefined ? "unread" : await readPicture(new Blob([new Uint8Array(bytes)]))
       if (typeof picture === "string") {
         setNotice(`picture-${picture}`)
