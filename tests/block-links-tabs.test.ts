@@ -165,6 +165,8 @@ const inside: Readonly<Record<string, (label: doom.NodeId) => readonly doom.Writ
   resizes: (label) => [{ node: label, prop: "box", value: { ...box(0, 100), w: 500 } }],
   moves: (label) => [{ node: label, prop: "box", value: box(90, 140) }],
   rounds: (label) => [{ node: label, prop: "radius", value: 12 }],
+  dims: (label) => [{ node: label, prop: "opacity", value: 0.4 }],
+  recolours: (label) => [{ node: label, prop: "fills", value: [{ kind: "solid", color: { var: "accent3" } }] }],
   "does nothing to": () => [],
 }
 
@@ -173,10 +175,12 @@ it.each([
   ["resizes", 3],
   ["moves", 1],
   ["rounds", 2],
+  ["dims", 2],
+  ["recolours", 1],
   ["does nothing to", 1],
   ["does nothing to", 3],
 ] as const)(
-  "an undo of an unlink made offline links the block again only when no other tab changed a layer inside it: the other tab %s a layer, behind %i queued undos",
+  "an undo of an unlink made offline links the block again only when no other tab changed a layer inside it, unmarked while the block was unlinked: the other tab %s a layer, behind %i queued undos",
   async (change, steps) => {
     const { cut, behind, ahead } = await tabs()
     expect(behind.push(written(behind, { op: "paste", piece: block("42 m"), parent: slide })).ok).toBe(true)

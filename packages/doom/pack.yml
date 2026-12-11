@@ -92,6 +92,7 @@ door:
         descendantsOf,
         completedEdit,
         keptByHand,
+        unmarkedHandEdit,
         blockMark,
         handOf,
         doomFaces,

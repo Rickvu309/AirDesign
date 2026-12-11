@@ -7,6 +7,7 @@ import {
   keptByHand,
   propOf,
   sameValue,
+  unmarkedHandEdit,
 } from "../model/index.js"
 
 const bindings: ReadonlySet<WriteKey> = new Set(["origin", "bound"])
@@ -28,7 +29,7 @@ function changedSince(fold: Doom, root: NodeId, was: LinkedBefore): boolean {
         at > was.since &&
         !was.mine(at) &&
         !bindings.has(key) &&
-        !keptByHand(key, node === root) &&
+        (!keptByHand(key, node === root) || unmarkedHandEdit(fold.nodes.get(node), key)) &&
         !(node === root && key === "parent") &&
         !isHandWriteKey(key) &&
         was.changed(node, key),

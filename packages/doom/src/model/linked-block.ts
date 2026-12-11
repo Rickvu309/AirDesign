@@ -21,6 +21,12 @@ const rootPlacement: ReadonlySet<WriteKey> = new Set([
 export const keptByHand = (prop: WriteKey, root: boolean): boolean =>
   handEdits.has(prop) || (root && rootPlacement.has(prop))
 
+export function unmarkedHandEdit(node: Node | undefined, prop: WriteKey): boolean {
+  if (!handEdits.has(prop)) return false
+  const hand: Readonly<Record<string, true>> = propOf(node, "hand") ?? {}
+  return hand[prop] !== true && !Object.keys(hand).some((field) => field.startsWith(`${prop}.`))
+}
+
 type Up = (id: NodeId) => NodeId | undefined
 
 function rootsHolding(fold: Doom, from: NodeId | undefined, up: Up): readonly NodeId[] {
