@@ -75,6 +75,12 @@ export function emptyTrashTitleOf(count: number): string {
   return `Delete ${new Intl.NumberFormat("en").format(count)} ${decks} for good?`
 }
 
+export function emptyTrashBodyOf(count: number): string {
+  return new Intl.PluralRules("en").select(count) === "one"
+    ? "If this deck is a template, it's removed for everyone. Decks already made from it stay. This can't be undone."
+    : "Templates among these decks are removed for everyone. Decks already made from them stay. This can't be undone."
+}
+
 export const productCopy = {
   noDecksTitle: "No decks yet",
   nameEmpty: "Enter a name for this deck.",
@@ -106,8 +112,6 @@ export const productCopy = {
   dismiss: "Dismiss",
   textRefused: "Unable to save this text. Copy it or try again.",
   editSetAsideTooLarge: "Edit undone. It was too large to save.",
-  trashEmptyBody:
-    "Templates among these decks are removed for everyone. Decks already made from them stay. This can't be undone.",
   trashEmptyAction: "Delete for good",
   moveToTrash: "Move to Trash",
   starred: "Starred",
