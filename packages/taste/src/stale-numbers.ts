@@ -13,7 +13,7 @@ import {
 } from "@airdesign/doom"
 
 import { drawnAt, roomOfLayer } from "./catalog/index.js"
-import { CallBudgetError } from "./tree/index.js"
+import { BuildBudgetError, CallBudgetError } from "./tree/index.js"
 
 export type StaleNumber = {
   readonly node: NodeId
@@ -115,19 +115,20 @@ const drawings = new WeakMap<object, Drawn>()
 
 export const drawsPerCheck = 8
 
-type Check = { draws: number; readonly unchecked: Set<NodeId> }
+type Check = { draws: number; readonly unchecked: Set<NodeId>; readonly undrawn: Set<NodeId> }
 
-function draw(check: Check, origin: Origin, look: Look, room: Room): TreeNode | undefined | "spent" {
+function draw(check: Check, origin: Origin, look: Look, room: Room): TreeNode | undefined | "spent" | "undrawn" {
   if (check.draws >= drawsPerCheck) return "spent"
   check.draws += 1
   try {
     return drawnAt(origin, look, room).tree
   } catch (error) {
-    return error instanceof CallBudgetError ? "spent" : undefined
+    if (error instanceof CallBudgetError) return "spent"
+    return error instanceof BuildBudgetError ? "undrawn" : undefined
   }
 }
 
-function drawingOf(check: Check, doom: Doom, root: Node, origin: Origin): Drawn | "spent" {
+function drawingOf(check: Check, doom: Doom, root: Node, origin: Origin): Drawn | "spent" | "undrawn" {
   const look = deckOf(doom)
   const room = roomOfLayer(root)
   const held = drawings.get(origin)
@@ -141,7 +142,7 @@ function drawingOf(check: Check, doom: Doom, root: Node, origin: Origin): Drawn 
   )
     return held
   const tree = draw(check, origin, look, room)
-  if (tree === "spent") return "spent"
+  if (tree === "spent" || tree === "undrawn") return tree
   const made = { look, ...room, tree, changes: new Map<string, Change | null>() }
   drawings.set(origin, made)
   return made
@@ -221,6 +222,7 @@ function searched(
   const props = withLeaf(origin.props, leaf.key, value) as Origin["props"]
   const tree = draw(check, { ...origin, props }, deckOf(doom), roomOfLayer(root))
   if (tree === "spent") return "spent"
+  if (tree === "undrawn") return undefined
   const words = charsOf(drawnBy(tree, names))
   if (words === undefined || printsOtherNumber(kept, words) || unmatched(typed, figuresIn(words)).length > 0)
     return undefined
@@ -269,6 +271,10 @@ function staleIn(check: Check, slide: NodeId, doom: Doom, root: Node, origin: Or
     check.unchecked.add(slide)
     return []
   }
+  if (drawn === "undrawn") {
+    check.undrawn.add(root.id)
+    return []
+  }
   if (drawn.tree === undefined) return []
   const own = wordsIn(origin.props, new Set())
   return marked.flatMap((node) => {
@@ -280,10 +286,14 @@ function staleIn(check: Check, slide: NodeId, doom: Doom, root: Node, origin: Or
   })
 }
 
-export type StaleNumbers = { readonly found: readonly StaleNumber[]; readonly unchecked: readonly NodeId[] }
+export type StaleNumbers = {
+  readonly found: readonly StaleNumber[]
+  readonly unchecked: readonly NodeId[]
+  readonly undrawn: readonly NodeId[]
+}
 
 export function staleNumbers(doom: Doom, slides: readonly NodeId[]): StaleNumbers {
-  const check: Check = { draws: 0, unchecked: new Set() }
+  const check: Check = { draws: 0, unchecked: new Set(), undrawn: new Set() }
   const found: Found[] = []
   const walk = (slide: NodeId, id: NodeId) => {
     for (const child of childrenOf(doom, id)) {
@@ -306,5 +316,6 @@ export function staleNumbers(doom: Doom, slides: readonly NodeId[]): StaleNumber
       }
     }),
     unchecked: [...check.unchecked],
+    undrawn: [...check.undrawn],
   }
 }

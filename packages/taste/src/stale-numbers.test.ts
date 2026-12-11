@@ -113,3 +113,23 @@ it("draws a few blocks in one check, names the slide it left, and goes on from t
   expect(next.found).toHaveLength(charts.length)
   expect(next.unchecked).toEqual([])
 })
+
+it("names a block whose stored data draws more layers than one drawing holds as too large to redraw", () => {
+  const typed = typedOver(fresh("waterfall", bridge), "74", "80")
+  const root = [...typed.nodes.values()].find((node) => doom.propOf(node, "origin") !== undefined)!
+  const steps = Array.from({ length: 998 }, (_, at) => [`s${String(at)}`, at % 2 === 0 ? 3 : -2])
+  const planted = doom.land(
+    typed,
+    [{ node: root.id, prop: "origin", value: { block: "waterfall", props: { steps } } }],
+    {
+      author: { kind: "person", id: "tab" },
+      once: "planted",
+      measure,
+      starts: startRules,
+      variables: variablesOf,
+    },
+  )
+  if (doom.isRefusal(planted)) throw new Error(JSON.stringify(planted))
+  const slides = doom.slidesOf(planted.after).map(({ id }) => id)
+  expect(staleNumbers(planted.after, slides)).toEqual({ found: [], unchecked: [], undrawn: [root.id] })
+})
