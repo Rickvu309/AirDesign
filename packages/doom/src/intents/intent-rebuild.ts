@@ -6,6 +6,7 @@ import type { TreeNode } from "../history/index.js"
 import type { Doom, Node } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { grownPiece } from "./intent-copy.js"
+import { type Place, olderPlaces, placesIn, sameKind } from "./rebuild-places.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { labelRenamed, renamedBy } from "../history/index.js"
@@ -20,7 +21,6 @@ type Tree = {
   readonly paths: ReadonlyMap<NodeId, readonly string[]>
   readonly was: ReadonlyMap<NodeId, readonly Place[]>
 }
-type Place = readonly string[]
 type Pair = {
   readonly current: Node | undefined
   readonly base: Node | undefined
@@ -81,51 +81,6 @@ function treeOf(draft: Draft, piece: TreeNode, field: "base" | "next"): Tree {
   }
   walk(root, piece)
   return { doom: grown.doom, root, keys, paths, was }
-}
-
-const kindOf = (node: Node) => [node.type, propOf(node, "text") === undefined, propOf(node, "geometry")?.kind]
-
-const sameKind = (one: Node | undefined, two: Node): one is Node =>
-  one !== undefined && sameValue(kindOf(one), kindOf(two))
-
-type Named = { readonly own: ReadonlyMap<string, Node>; readonly renamed: ReadonlyMap<string, Node | null> }
-
-function placesIn(doom: Doom, root: Node, rename: (name: string) => string): (place: Place) => Node | undefined {
-  const named = new Map<NodeId, Named>()
-  const namedIn = (id: NodeId): Named => {
-    const held = named.get(id)
-    if (held !== undefined) return held
-    const own = new Map<string, Node>()
-    const renamed = new Map<string, Node | null>()
-    for (const child of childrenOf(doom, id)) {
-      const name = nameOf(child) ?? ""
-      if (!own.has(name)) own.set(name, child)
-      const now = rename(name)
-      renamed.set(now, renamed.has(now) ? null : child)
-    }
-    const made = { own, renamed }
-    named.set(id, made)
-    return made
-  }
-  return (place) => {
-    let at: Node | undefined = root
-    for (const name of place) {
-      if (at === undefined) return undefined
-      const { own, renamed } = namedIn(at.id)
-      at = own.get(name) ?? renamed.get(name) ?? undefined
-    }
-    return at
-  }
-}
-
-function olderPlaces(tree: Tree): ReadonlyMap<string, Node | null> {
-  const places = new Map<string, Node | null>()
-  for (const [id, older] of tree.was)
-    for (const place of older) {
-      const key = place.join("\n")
-      places.set(key, places.has(key) ? null : tree.doom.nodes.get(id)!)
-    }
-  return places
 }
 
 function keyedMatches(fold: Doom, target: Node, base: Tree, next: Tree): ReadonlyMap<NodeId, KeyMatch> {
@@ -378,7 +333,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     else pair(undefined, undefined, child)
   }
   const baseByCurrent = new Map<NodeId, Node>()
-  const olderBase = olderPlaces(base)
+  const olderBase = olderPlaces(base.doom, base.was)
   const findBase = (current: Node, was: Node | undefined, place: Place): void => {
     if (was !== undefined) baseByCurrent.set(current.id, was)
     const children = was === undefined ? [] : childrenOf(base.doom, was.id)
