@@ -4,9 +4,9 @@ import { defineBlock } from "../../../families/kit/index.js"
 const rules = counts({ fewest: 2, most: 6, columns: 3, points: 2 })
 const sample = [
   { caption: "Concrete armour breaks the storm tide" },
-  { caption: "The salt marsh soaks up the storm tide" },
-  { caption: "The dunes hold back the storm tide" },
-  { caption: "The cliff gives the beach new sand" },
+  { caption: "Next, the salt marsh soaks it up" },
+  { caption: "The dunes stop what is left of it" },
+  { caption: "Then the cliff gives sand back" },
 ]
 
 const scenesProperty = records({ picture: picture(), caption: text("") }, sample, {

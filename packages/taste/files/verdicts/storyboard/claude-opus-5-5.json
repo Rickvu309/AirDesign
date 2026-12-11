@@ -1,6 +1,6 @@
 {
   "block": "storyboard",
-  "definition": "sha256:2d6bba033a418c65b33eba961c6220ec567d48185bf875306d9aa5072c88660d",
+  "definition": "sha256:4f1f58022e50ea3b2b258095c9276e49d4fce18f691d32a54292bf5d4a6ee264",
   "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-11",
   "images": {
-    "house": "sha256:c6d5e17e0593d81809ceff5ef32d7d250e6ac9b260653921a0eb74443a3e2783"
+    "house": "sha256:6bc8bb51f98948616a752e9ada3e995a0029273a372eb38b869e15c0d829954c"
   },
   "answers": {
     "house": {
       "storyboard-01": {
         "answer": "yes",
-        "evidence": "The title 'A storm tide meets the coast's four defences' sets up one scenario, with the storm tide as the actor, and frame 1 shows the tide hitting the concrete tetrapods first."
+        "evidence": "Header 'A storm tide meets the coast's four defences' sets one scenario up front: the storm tide is the actor and the coast the situation, carried into frame 1 where concrete tetrapods break it."
       },
       "storyboard-02": {
         "answer": "yes",
-        "evidence": "The events run in time order: blocks break the tide 'first', then the salt marsh soaks it up, then the dunes stop 'what is left', and frame 4 is 'After the storm tide'."
+        "evidence": "Frames follow the tide inland in order: armour breaks it (1), marsh soaks it up (2), dunes hold it back (3), then the cliff gives the beach new sand afterwards (4)."
       },
       "storyboard-03": {
         "answer": "yes",
-        "evidence": "Each of the four photos shows one defence in sequence: concrete tetrapods, the green salt marsh, grassy sand dunes, then the eroding cliff above a seaweed-strewn beach."
+        "evidence": "Each of the four photos shows one step with one numbered caption: tetrapods, flooded green marsh, grassy dune gap, eroding sandy cliff over a seaweed beach."
       },
       "storyboard-04": {
         "answer": "yes",
-        "evidence": "Each caption is one short sentence of 7 to 9 words, for example 'The salt marsh soaks up the storm tide', so none goes past one point."
+        "evidence": "Each caption is one short clause of five to seven words, e.g. 'The dunes hold back the storm tide'; none runs to a second point."
       },
       "storyboard-05": {
         "answer": "yes",
-        "evidence": "The 2x2 grid wraps after frame 2, and navy circled numbers 1 and 2 on the top row, then 3 and 4 on the bottom row, make the left-to-right, row-by-row route clear."
+        "evidence": "The 2x2 grid wraps after frame 2, and navy circled numbers 1-4 before each caption show the route left-right then down to row two."
       },
       "storyboard-one-path": {
         "answer": "yes",
-        "evidence": "A single linear path, tide hits blocks then marsh then dunes then cliff recovery, with no branches or alternative outcomes in the four frames."
-      },
-      "label-bar-category-alignment": {
-        "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a 2x2 grid of coastal photos with numbered captions underneath, not a bar chart with category labels."
-      },
-      "header-contrast": {
-        "answer": "yes",
-        "evidence": "The bold near-black navy headline 'A storm tide meets the coast's four defences' sits on plain white, giving very high contrast, far above 4.5:1."
+        "evidence": "One path only: a single storm tide passes armour, marsh, dunes and cliff in turn; no branch or alternative outcome appears in the four frames."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each numbered caption (1-4) sits directly under its own photo and names what it shows: 'Concrete blocks' under the tetrapod pile, 'salt marsh' under the green flooded grassland, 'dunes' under the grassy sand hills, 'cliff' under the eroding sandy bluff."
+        "evidence": "Each numbered caption sits directly under its photo and names what is shown, e.g. 'The salt marsh soaks up the storm tide' under the green flooded marsh."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title 'A storm tide meets the coast's four defences' and all four captions use the same plain term 'storm tide'; the captions name the four defences in everyday words (concrete blocks, salt marsh, dunes, cliff) with no jargon such as tetrapods or revetment."
+        "evidence": "Captions reuse the header's plain term 'storm tide' in frames 1-3 and name defences in everyday words: concrete armour, salt marsh, dunes, cliff."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: the exhibit is four landscape photos in a 2x2 grid with numbered captions beneath."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Captions are a mid-dark slate grey on plain white at roughly 26px and read clearly (visually well above 4.5:1); the step numbers are white on near-black navy circles and the title is bold dark navy on white, all high contrast."
+        "evidence": "Captions are mid slate-grey on plain white at a fairly large size, and the white numerals sit on solid navy circles; both read clearly above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold header is near-black navy on white, far above 4.5:1; captions below are slate grey on white and also legible at AA."
       }
     }
   },
@@ -215,6 +215,62 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "The captions are mid-grey slate text, about 26px, on a plain white background, and the white numerals sit in solid dark navy circles. Both look well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2d6bba033a418c65b33eba961c6220ec567d48185bf875306d9aa5072c88660d",
+      "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
+      "images": {
+        "house": "sha256:c6d5e17e0593d81809ceff5ef32d7d250e6ac9b260653921a0eb74443a3e2783"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "storyboard-01": {
+            "answer": "yes",
+            "evidence": "The title 'A storm tide meets the coast's four defences' sets up one scenario, with the storm tide as the actor, and frame 1 shows the tide hitting the concrete tetrapods first."
+          },
+          "storyboard-02": {
+            "answer": "yes",
+            "evidence": "The events run in time order: blocks break the tide 'first', then the salt marsh soaks it up, then the dunes stop 'what is left', and frame 4 is 'After the storm tide'."
+          },
+          "storyboard-03": {
+            "answer": "yes",
+            "evidence": "Each of the four photos shows one defence in sequence: concrete tetrapods, the green salt marsh, grassy sand dunes, then the eroding cliff above a seaweed-strewn beach."
+          },
+          "storyboard-04": {
+            "answer": "yes",
+            "evidence": "Each caption is one short sentence of 7 to 9 words, for example 'The salt marsh soaks up the storm tide', so none goes past one point."
+          },
+          "storyboard-05": {
+            "answer": "yes",
+            "evidence": "The 2x2 grid wraps after frame 2, and navy circled numbers 1 and 2 on the top row, then 3 and 4 on the bottom row, make the left-to-right, row-by-row route clear."
+          },
+          "storyboard-one-path": {
+            "answer": "yes",
+            "evidence": "A single linear path, tide hits blocks then marsh then dunes then cliff recovery, with no branches or alternative outcomes in the four frames."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a 2x2 grid of coastal photos with numbered captions underneath, not a bar chart with category labels."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black navy headline 'A storm tide meets the coast's four defences' sits on plain white, giving very high contrast, far above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each numbered caption (1-4) sits directly under its own photo and names what it shows: 'Concrete blocks' under the tetrapod pile, 'salt marsh' under the green flooded grassland, 'dunes' under the grassy sand hills, 'cliff' under the eroding sandy bluff."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title 'A storm tide meets the coast's four defences' and all four captions use the same plain term 'storm tide'; the captions name the four defences in everyday words (concrete blocks, salt marsh, dunes, cliff) with no jargon such as tetrapods or revetment."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Captions are a mid-dark slate grey on plain white at roughly 26px and read clearly (visually well above 4.5:1); the step numbers are white on near-black navy circles and the title is bold dark navy on white, all high contrast."
           }
         }
       }
