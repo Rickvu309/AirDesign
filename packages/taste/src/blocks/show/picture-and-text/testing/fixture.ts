@@ -3,12 +3,12 @@ import { samplePictures } from "../../../../testing/sample-pictures.js"
 
 export const pictureAndText = {
   sample: {
-    picture: samplePictures["rock-breakwater.jpg"],
-    header: "The breakwater shelters the harbour mouth",
+    picture: samplePictures["lighthouse-at-dusk.jpg"],
+    header: "The light still marks the breakwater",
     points: [
-      "One rock arm runs out from the shore.",
-      "A beacon marks its seaward end.",
-      "The water behind it lies calm.",
+      "It stands on the last rocks of the breakwater.",
+      "Its lamp is already lit at dusk.",
+      "Open water lies all around it.",
     ],
   },
   parts: ["picture-mask", "header", "list-item", "caption"],

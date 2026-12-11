@@ -3,10 +3,10 @@ import { samplePictures } from "../../../../testing/sample-pictures.js"
 
 export const pictureWithCaption = {
   sample: {
-    title: "The breakwater light at dusk",
-    picture: samplePictures["lighthouse-at-dusk.jpg"],
+    title: "The harbour breakwater in late light",
+    picture: samplePictures["rock-breakwater.jpg"],
     caption:
-      "A lighthouse stands on the end of a rock breakwater at dusk in Delaware Bay, 12 November 2014. Photo: William Spinrad Jr., Wikimedia Commons, CC0.",
+      "A rock breakwater with a small beacon guards the harbour entrance in the bay of Chacachacare, Margarita Island, 24 May 2013. Photo: Wilfredo Rodríguez, Wikimedia Commons, CC0.",
   },
   parts: ["picture-mask", "caption"],
 } satisfies Fixture
