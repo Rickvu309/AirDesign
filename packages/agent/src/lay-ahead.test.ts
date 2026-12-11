@@ -75,3 +75,62 @@ it(
     }
   },
 )
+
+it(
+  "hands the thread back between long texts of one paragraph as it does between texts of many lines",
+  { timeout: 60_000 },
+  async () => {
+    const chars = "revenue grew in every region ".repeat(276).slice(0, 7_990)
+    const wordy = Array.from({ length: 40 }, (_, at): doom.TreeNode => ({
+      type: "shape",
+      name: `w${String(at)}`,
+      props: {
+        box: { x: at, y: 10, w: 400, h: 60, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        text: { chars, spans: [], paras: [{}], style: "body", resize: "height", alignV: "top" },
+      },
+    }))
+    const planted = doom.doomFromTree({ theme: testTheme, slides: [{ children: wordy }] })
+    const targets = Array.from({ length: 40 }, (_, at) => planted.ids[`w${String(at)}`]!)
+    let turns = 0
+    let laying = true
+    const count = () => {
+      turns += 1
+      if (laying) setImmediate(count)
+    }
+    setImmediate(count)
+    await laidAhead(planted.doom, { op: "move", targets, box: { x: 20, y: 20 } } as doom.Intent, undefined)
+    laying = false
+    expect(turns).toBeGreaterThanOrEqual(targets.length / 4 - 1)
+  },
+)
+
+it(
+  "lays out many small top layers in a few passes over the slide, not one pass each",
+  { timeout: 60_000 },
+  async () => {
+    const shapes = Array.from({ length: 1_000 }, (_, at): doom.TreeNode => ({
+      type: "shape",
+      name: `s${String(at)}`,
+      props: { box: { x: at, y: 10, w: 40, h: 40, rotation: 0, flipH: false, flipV: false } },
+    }))
+    const planted = doom.doomFromTree({ theme: testTheme, slides: [{ children: shapes }] })
+    const slide = planted.slides[0]!
+    let read = 0
+    const children = new Proxy(planted.doom.children, {
+      get(target, key) {
+        const value = Reflect.get(target, key, target) as unknown
+        if (key !== "get" || typeof value !== "function")
+          return typeof value === "function" ? value.bind(target) : value
+        return (id: doom.NodeId) => {
+          if (id === slide) read += 1
+          return (value as (id: doom.NodeId) => unknown).call(target, id)
+        }
+      },
+    })
+    const view = { ...planted.doom, children } as doom.Doom
+    const targets = Array.from({ length: 1_000 }, (_, at) => planted.ids[`s${String(at)}`]!)
+    await laidAhead(view, { op: "move", targets, box: { x: 20, y: 20 } } as doom.Intent, undefined)
+    expect(read).toBeLessThanOrEqual(30)
+  },
+)

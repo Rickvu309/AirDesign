@@ -2,7 +2,8 @@ import * as doom from "@airdesign/doom"
 
 import { turns } from "./hand-back.js"
 
-const linesPerTurn = 2_000
+const workPerTurn = 2_000
+const charsPerLine = 16
 const arranging = new Set(["move", "group", "ungroup"])
 
 function measuredOnce(measure: doom.Measure): doom.Measure {
@@ -35,11 +36,13 @@ const idsOf = (intent: doom.Intent): readonly doom.NodeId[] => {
   ]
 }
 
-function linesIn(view: doom.Doom, top: doom.NodeId): number {
-  let lines = 1
-  for (const node of [view.nodes.get(top), ...doom.descendantsOf(view, top)])
-    lines += node === undefined ? 0 : (doom.propOf(node, "text")?.paras.length ?? 0)
-  return lines
+function workIn(view: doom.Doom, top: doom.NodeId): number {
+  let work = 1
+  for (const node of [view.nodes.get(top), ...doom.descendantsOf(view, top)]) {
+    const text = node === undefined ? undefined : doom.propOf(node, "text")
+    if (text !== undefined) work += text.paras.length + text.spans.length + Math.ceil(text.chars.length / charsPerLine)
+  }
+  return work
 }
 
 export async function laidAhead(
@@ -50,12 +53,25 @@ export async function laidAhead(
   if (!arranging.has(intent.op)) return measure
   const once = measuredOnce(measure ?? doom.measureWith({}))
   const ids = idsOf(intent)
-  const turn = turns(linesPerTurn)
-  for (const slide of new Set(ids.flatMap((id) => doom.slideOf(view, id) ?? [])))
-    for (const top of doom.joinedTops(view, slide, ids)) {
+  const turn = turns(workPerTurn)
+  for (const slide of new Set(ids.flatMap((id) => doom.slideOf(view, id) ?? []))) {
+    let chunk = new Set<doom.NodeId>()
+    let work = 0
+    const lay = async () => {
+      if (chunk.size === 0) return
       await turn.give()
-      doom.solveLayout(view, slide, once, undefined, new Set([top]))
-      turn.spend(linesIn(view, top))
+      doom.solveLayout(view, slide, once, undefined, chunk)
+      turn.spend(work)
+      chunk = new Set()
+      work = 0
     }
+    for (const top of doom.joinedTops(view, slide, ids)) {
+      const more = workIn(view, top)
+      if (work + more > workPerTurn) await lay()
+      chunk.add(top)
+      work += more
+    }
+    await lay()
+  }
   return once
 }
