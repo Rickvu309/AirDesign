@@ -45,3 +45,17 @@ export function forwardedHeaderFaults(front, forged) {
   }
   return faults
 }
+
+const landingSetting = "Check that FORWARD_SECRET on the airdesign-landing worker is set and equals Railway's."
+
+export function siteFrontFaults(answer) {
+  if (answer.status !== 200) {
+    return [
+      `The site's front check answered status ${String(answer.status)}, so whether the hosted API believes the site's front server could not be read. Check that the site serves the deployed commit.`,
+    ]
+  }
+  if (answer.json?.frontVouched === true) return []
+  return [
+    `The hosted API does not believe the site's front server, so sign-in mail started from the site is not capped per visitor. ${landingSetting}`,
+  ]
+}

@@ -71,6 +71,7 @@ export {
   oauthRoutes,
   oauthPaths,
   signInElsewherePath,
+  frontRoute,
   signInRoutes,
   signInPaths,
   signOutRoutes,

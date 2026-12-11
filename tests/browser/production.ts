@@ -5,12 +5,14 @@ import { pathToFileURL } from "node:url"
 
 export type Production = {
   readonly web: string
+  readonly site: string
   readonly api: string
   readonly state: string
 }
 
 export const deployed: Production = {
   web: "https://studio.airdesign.app",
+  site: "https://airdesign.app",
   api: "https://api-production-f919c062.up.railway.app",
   state: join(tmpdir(), "airdesign-production-session.json"),
 }

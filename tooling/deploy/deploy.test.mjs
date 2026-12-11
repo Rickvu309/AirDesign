@@ -190,14 +190,14 @@ same("the production journey tests the deployed commit", journeySteps[1].with, {
 })
 const waitStep = journeySteps.findIndex((step) => (step.run ?? "").includes("tooling/deploy/production-commit.mjs"))
 same(
-  "the production journey waits until the web app and the API serve the deployed commit before it runs",
+  "the production journey waits until the site, the web app and the API serve the deployed commit before it runs",
   waitStep !== -1 && waitStep < journeySteps.findIndex((step) => step.run === "pnpm test:production"),
   true,
 )
 same(
   "the wait reads the deployed commit from its environment, not the event",
   [journeySteps[waitStep].env?.WANTED, journeySteps[waitStep].run, /\$\{\{/.test(journeySteps[waitStep].run)],
-  ["${{ steps.wanted.outputs.sha }}", 'node tooling/deploy/production-commit.mjs "$WANTED" web api', false],
+  ["${{ steps.wanted.outputs.sha }}", 'node tooling/deploy/production-commit.mjs "$WANTED" site web api', false],
 )
 same("the journey can read the deploy run's artifact", journey.permissions.actions, "read")
 same(

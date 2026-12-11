@@ -7,7 +7,7 @@ const rootVersion = (
 ).version
 
 import worker, { signInPagePaths } from "./sign-in-forward.js"
-import { forwardSecretHeader, signInRoutes, signOutRoutes, visitorAddressHeader } from "@airdesign/catalog"
+import { forwardSecretHeader, frontRoute, signInRoutes, signOutRoutes, visitorAddressHeader } from "@airdesign/catalog"
 
 type Seen = {
   method: string | undefined
@@ -104,6 +104,30 @@ describe("sign-in forwarding", () => {
       { forwardSecret: "landing-secret", visitor: "203.0.113.5" },
       { forwardSecret: undefined, visitor: undefined },
     ])
+  })
+
+  it("forwards the API's front check with the shared secret, so a deploy can read whether the API trusts this worker", async () => {
+    const asked = () =>
+      new Request(`https://airdesign.app${frontRoute.path}`, {
+        method: frontRoute.method,
+        headers: {
+          "cf-connecting-ip": "203.0.113.5",
+          [forwardSecretHeader]: "guess",
+          [visitorAddressHeader]: "1.2.3.4",
+        },
+      })
+    await worker.fetch(asked(), { API_ORIGIN: origin, ASSETS: assets, FORWARD_SECRET: "landing-secret" })
+    await worker.fetch(asked(), { API_ORIGIN: origin, ASSETS: assets })
+    expect(seen.map(({ method, url, forwardSecret, visitor }) => ({ method, url, forwardSecret, visitor }))).toEqual([
+      { method: "GET", url: frontRoute.path, forwardSecret: "landing-secret", visitor: "203.0.113.5" },
+      { method: "GET", url: frontRoute.path, forwardSecret: undefined, visitor: undefined },
+    ])
+  })
+
+  it("requires the forward secret at deploy without committing a value", () => {
+    const text = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8")
+    const config = JSON.parse(text.replace(/,(\s*[}\]])/g, "$1")) as { secrets?: { required?: string[] } }
+    expect(config.secrets?.required).toContain("FORWARD_SECRET")
   })
 
   it("returns the link redirect and cookie without following it", async () => {

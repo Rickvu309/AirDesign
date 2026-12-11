@@ -1,4 +1,4 @@
-import { forwardedHeaderFaults, hostedAiraFaults } from "./hosted-aira.mjs"
+import { forwardedHeaderFaults, hostedAiraFaults, siteFrontFaults } from "./hosted-aira.mjs"
 import { same } from "../shared/same.mjs"
 
 const hosted = { status: 200, json: { ok: true, usage: { used: 0, allowed: 4 }, available: true, countryCheck: true } }
@@ -85,4 +85,22 @@ same(
   "a refused forged request is named by its status",
   forwardedHeaderFaults(vouched, { status: 401, json: { ok: false } }),
   ["The forged usage answer was refused with status 401, so whether forged headers are believed could not be read."],
+)
+
+same("a site front the API believes has no fault", siteFrontFaults({ status: 200, json: { frontVouched: true } }), [])
+
+same(
+  "a site front the API does not believe names the landing worker's secret",
+  siteFrontFaults({ status: 200, json: { frontVouched: false } }),
+  [
+    "The hosted API does not believe the site's front server, so sign-in mail started from the site is not capped per visitor. Check that FORWARD_SECRET on the airdesign-landing worker is set and equals Railway's.",
+  ],
+)
+
+same(
+  "a site that does not forward the front check is named by its status",
+  siteFrontFaults({ status: 404, json: {} }),
+  [
+    "The site's front check answered status 404, so whether the hosted API believes the site's front server could not be read. Check that the site serves the deployed commit.",
+  ],
 )

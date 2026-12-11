@@ -1,6 +1,7 @@
 import {
   countryHeader,
   forwardSecretHeader,
+  frontRoute,
   productVersion,
   signInPaths,
   signOutPaths,
@@ -18,7 +19,7 @@ type Env = {
 
 export const signInPagePaths = ["/sign-in", "/sign-in/"]
 
-const forwardedPaths = [...signInPaths, ...signOutPaths]
+const forwardedPaths = [...signInPaths, ...signOutPaths, frontRoute.path]
 
 export default {
   fetch(request: Request, env: Env): Promise<Response> | Response {

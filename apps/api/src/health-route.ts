@@ -1,10 +1,15 @@
-import type { ServerResponse } from "node:http"
+import type { IncomingMessage, ServerResponse } from "node:http"
 
-import { productVersion } from "@airdesign/catalog"
+import { frontRoute, productVersion } from "@airdesign/catalog"
 
 import { sendJson } from "./http-response.js"
+import { vouchedByFront } from "./platform/forward-secret.js"
 
-type HealthVisit = { readonly options: { readonly commit?: string | undefined }; readonly res: ServerResponse }
+type HealthVisit = {
+  readonly options: { readonly commit?: string | undefined }
+  readonly req: IncomingMessage
+  readonly res: ServerResponse
+}
 
 export const healthRoutes = [
   {
@@ -19,6 +24,15 @@ export const healthRoutes = [
     path: "/version",
     serve: async ({ options, res }: HealthVisit) =>
       sendJson(res, 200, { version: productVersion, commit: options.commit ?? "unknown" }),
+  },
+  {
+    method: frontRoute.method,
+    caller: "anyone" as const,
+    path: frontRoute.path,
+    serve: async ({ req, res }: HealthVisit) => {
+      res.setHeader("cache-control", "no-store")
+      sendJson(res, 200, { frontVouched: vouchedByFront(req.headers) })
+    },
   },
 ]
 

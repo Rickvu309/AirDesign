@@ -54,12 +54,12 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-      - name: wait for the deployed web app and API
+      - name: wait for the deployed site, web app and API
         env:
           WANTED: ${{ steps.wanted.outputs.sha }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: node tooling/deploy/production-commit.mjs "$WANTED" web api
+        run: node tooling/deploy/production-commit.mjs "$WANTED" site web api
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/playwright
       - run: pnpm --filter '@airdesign/catalog...' run build

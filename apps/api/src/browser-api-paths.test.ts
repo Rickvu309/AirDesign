@@ -1,10 +1,11 @@
-import { browserApiPaths } from "@airdesign/catalog"
+import { browserApiPaths, frontRoute } from "@airdesign/catalog"
 import { expect, it } from "vitest"
 import { routes } from "./server.js"
 
 const originOnlyPaths = {
   deploymentHealthProbe: "/health",
   apiBuildVersionServedDirectly: "/version",
+  frontCheckAskedThroughTheSiteWorker: frontRoute.path,
   bearerProtectedDeploymentSmokeSession: "/smoke/session",
   signedFileAddressesOfASelfHostWithoutABucket: "/files",
 }
