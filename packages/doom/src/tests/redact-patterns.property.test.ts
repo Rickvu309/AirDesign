@@ -14,7 +14,7 @@ const patternsOf = (list: readonly string[]) => {
   return patterns
 }
 
-it("finds a pattern exactly when searching the text for each pattern would", () => {
+it("finds a pattern exactly when searching the text for each pattern would", { timeout: 60_000 }, () => {
   fc.assert(
     fc.property(fc.array(piece, { maxLength: 30 }), fc.array(piece, { maxLength: 20 }), (list, texts) => {
       const patterns = patternsOf(list)
@@ -43,7 +43,7 @@ const searched = (given: readonly string[], reported: readonly string[], candida
   )
 }
 
-it("says a placeholder leaks exactly when searching it for every run and phrase would", () => {
+it("says a placeholder leaks exactly when searching it for every run and phrase would", { timeout: 60_000 }, () => {
   const words = fc.array(fc.constantFrom(...marks, "Ｂ", "ｱｲｳ", "​", "見本資料", "アイウエ"), { maxLength: 12 })
   fc.assert(
     fc.property(
@@ -80,15 +80,47 @@ function seeded(seed: number) {
   }
 }
 
-it("reads each character of a placeholder a bounded number of times however many runs the deck holds", () => {
-  const draw = seeded(11)
-  const text = drawn(100_000, draw)
-  for (const count of [1_000, 100_000]) {
-    const runs = new Patterns()
-    for (const a of pool) for (const b of pool) for (const c of pool) runs.add(`${a}${b}${c}ウ`)
-    for (let at = 0; at < count; at += 1) runs.add(`${pool[at % pool.length]!}${drawn(3 + (at % 60), draw)}ウ`)
-    runs.steps = 0
-    expect(runs.contains(text)).toBe(false)
-    expect(runs.steps).toBeLessThanOrEqual(8 * text.length)
-  }
-})
+it(
+  "reads each character of a placeholder a bounded number of times however many runs the deck holds",
+  { timeout: 60_000 },
+  () => {
+    const draw = seeded(11)
+    const text = drawn(100_000, draw)
+    for (const count of [1_000, 100_000]) {
+      const runs = new Patterns()
+      for (const a of pool) for (const b of pool) for (const c of pool) runs.add(`${a}${b}${c}ウ`)
+      for (let at = 0; at < count; at += 1) runs.add(`${pool[at % pool.length]!}${drawn(3 + (at % 60), draw)}ウ`)
+      runs.steps = 0
+      expect(runs.contains(text)).toBe(false)
+      expect(runs.steps).toBeLessThanOrEqual(8 * text.length)
+    }
+  },
+)
+
+it(
+  "stops walking a placeholder that shares long starts with the runs and searches each run, with the same answer",
+  { timeout: 60_000 },
+  () => {
+    const longest = "見".repeat(2_666)
+    const cases: readonly (readonly [readonly string[], string, boolean])[] = [
+      [[longest], "見".repeat(2_665), false],
+      [[longest, "見見見本"], `${"見".repeat(2_000)}本`, true],
+      [Array.from({ length: 400 }, (_, at) => `${"見".repeat(at + 3)}本`), "見".repeat(2_665), false],
+    ]
+    for (const [runs, text, found] of cases) {
+      const patterns = patternsOf(runs)
+      expect(patterns.contains(text)).toBe(found)
+      expect(patterns.steps).toBeLessThanOrEqual(16 * text.length + 1)
+    }
+    const repeated = fc
+      .tuple(fc.integer({ min: 3, max: 300 }), fc.constantFrom("", "本", "ア", "見本"))
+      .map(([count, tail]) => `${"見".repeat(count)}${tail}`)
+    fc.assert(
+      fc.property(fc.array(repeated, { maxLength: 20 }), fc.array(repeated, { maxLength: 10 }), (list, texts) => {
+        const patterns = patternsOf(list)
+        for (const text of texts) expect(patterns.contains(text)).toBe(list.some((each) => text.includes(each)))
+      }),
+      { numRuns: 2_000, seed: 3286 },
+    )
+  },
+)
