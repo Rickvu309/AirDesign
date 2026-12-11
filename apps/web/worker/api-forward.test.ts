@@ -150,6 +150,29 @@ describe("API forwarding", () => {
     expect(routed("/version")).toBe(true)
   })
 
+  it("answers 404 for a hashed file the build does not have, never the app page Cloudflare falls back to", async () => {
+    const text = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8")
+    const config = JSON.parse(text.replace(/,(\s*[}\]])/g, "$1")) as { assets: { run_worker_first: string[] } }
+    expect(config.assets.run_worker_first).toContain("/assets/*")
+    const fallback = {
+      ...env(),
+      ASSETS: {
+        fetch: async (request: Request) =>
+          new URL(request.url).pathname === "/assets/app-1a.js"
+            ? new Response("export {}", { headers: { "content-type": "text/javascript" } })
+            : new Response("<p>app</p>", { headers: { "content-type": "text/html; charset=utf-8" } }),
+      },
+    }
+    const gone = await worker.fetch(new Request("https://example.com/assets/editor-gone.js"), fallback)
+    expect(gone.status).toBe(404)
+    expect(await gone.text()).toBe("")
+    expect(gone.headers.get("cache-control")).toBe("no-store")
+    const kept = await worker.fetch(new Request("https://example.com/assets/app-1a.js"), fallback)
+    expect([kept.status, await kept.text()]).toEqual([200, "export {}"])
+    const page = await worker.fetch(new Request("https://example.com/s/deck"), fallback)
+    expect(await page.text()).toBe("<p>app</p>")
+  })
+
   it("answers the product version and its own commit at /version and does not ask the API or the assets", async () => {
     const commit = "b".repeat(40)
     const stamped = await worker.fetch(new Request("https://studio.airdesign.app/version"), env({ COMMIT: commit }))

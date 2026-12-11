@@ -5,7 +5,7 @@ type CrashOptions = Record<"onUncaughtError" | "onCaughtError" | "onRecoverableE
 
 const reportsPerLoad = 10
 
-const post: Send = (report) => {
+export const sendCrash: Send = (report) => {
   void fetch(crashRoute.path, {
     method: crashRoute.method,
     headers: { "content-type": "application/json" },
@@ -20,7 +20,7 @@ function described(thrown: unknown, handled: boolean): CrashReport {
   return { type: thrown.name, stack: (thrown.stack ?? "").slice(0, crashStackLimit), handled }
 }
 
-export function watchCrashes(target: Window, send: Send = post): CrashOptions {
+export function watchCrashes(target: Window, send: Send = sendCrash): CrashOptions {
   const seen = new Set<string>()
   const appFrame = `${target.location.origin}/`
   const report = (thrown: unknown, handled: boolean) => {

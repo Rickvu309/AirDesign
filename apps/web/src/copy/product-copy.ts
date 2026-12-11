@@ -122,6 +122,7 @@ export const productCopy = {
   newerVersion: "AirDesign has a new version. Reload so your edits save.",
   newerVersionPage: "AirDesign has a new version. Reload this page in a minute.",
   reload: "Reload",
+  pageLoadFailed: "Unable to load this page. Check your connection and reload.",
   decksFailedTitle: "Unable to load your decks",
   decksFailedBody: "Check your connection and try again.",
   deleteFailed: "Unable to delete these decks. Check your connection and try again.",

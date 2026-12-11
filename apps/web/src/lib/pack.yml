@@ -9,6 +9,7 @@ public:
   - fields-of.ts
   - gestures.ts
   - newer-build.ts
+  - page-load.ts
   - page-mark.ts
   - quiet-focus.ts
   - screen-layout.ts

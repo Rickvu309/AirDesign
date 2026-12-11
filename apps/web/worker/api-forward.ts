@@ -16,6 +16,7 @@ type Env = {
 }
 
 const wellKnown = "/.well-known/"
+const hashed = "/assets/"
 
 function sameText(given: string, expected: string): boolean {
   let differs = given.length ^ expected.length
@@ -33,7 +34,10 @@ export default {
       return Response.json({ version: productVersion, commit })
     }
     if (!browserApiPaths.includes(url.pathname)) {
-      return url.pathname.startsWith(wellKnown) ? new Response(null, { status: 404 }) : env.ASSETS.fetch(request)
+      if (url.pathname.startsWith(wellKnown)) return new Response(null, { status: 404 })
+      const asset = await env.ASSETS.fetch(request)
+      const fallback = url.pathname.startsWith(hashed) && asset.headers.get("content-type")?.startsWith("text/html")
+      return fallback ? new Response(null, { status: 404, headers: { "cache-control": "no-store" } }) : asset
     }
     if (!env.API_ORIGIN) return new Response(null, { status: 503 })
     const destination = new URL(url.pathname + url.search, env.API_ORIGIN)
