@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test"
-import { pageLoadCopy, productCopy } from "../../apps/web/src/copy/product-copy"
+import { pageLoadCopy } from "../../apps/web/src/copy/page-load-copy"
+import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { test } from "./api-stack"
 import { clickSlide, openEditor, savedNode } from "./editor-deck"
 

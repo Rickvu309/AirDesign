@@ -20,7 +20,8 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 
 const { createRoot } = await import("react-dom/client")
-const { pageLoadCopy, productCopy } = await import("@/copy/product-copy")
+const { pageLoadCopy } = await import("@/copy/page-load-copy")
+const { productCopy } = await import("@/copy/product-copy")
 const { lazyPage, loadFailedReport } = await import("./page-load-failed")
 
 afterAll(() => {

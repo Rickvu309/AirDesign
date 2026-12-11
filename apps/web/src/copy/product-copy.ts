@@ -137,10 +137,6 @@ export const productCopy = {
   blankDeck: "Blank deck",
 } as const
 
-export const pageLoadCopy = {
-  failed: "Unable to load this page. Check your connection and reload.",
-} as const
-
 export const zoomCopy = {
   field: "Zoom",
   zoomIn: "Zoom in",

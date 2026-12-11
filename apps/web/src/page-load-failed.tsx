@@ -1,7 +1,8 @@
 import { crashStackLimit, scrubbedText, type CrashReport } from "@airdesign/catalog"
 import { lazy, useEffect, useRef, type ComponentType } from "react"
 import { Button } from "@/components/ui/button"
-import { pageLoadCopy, productCopy } from "@/copy/product-copy"
+import { pageLoadCopy } from "@/copy/page-load-copy"
+import { productCopy } from "@/copy/product-copy"
 import { browserRecovery, recovered, type Recovery } from "@/lib/page-load"
 import { sendCrash } from "./crash-report"
 
