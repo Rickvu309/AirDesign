@@ -10,8 +10,8 @@
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert", "boundOf", "unboundBy"],
-      "digest": "c6fc7ab99226",
-      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
+      "digest": "d20fdd125395",
+      "blob": "a354da4649da3ab86d161d2fc11c4b952427e68d"
     },
     {
       "file": "packages/doom/src/history/undo.ts",

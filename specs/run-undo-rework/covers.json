@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "e01fab3c0ba0",
-      "blob": "4eb1c6a335baee9f67b412ff6278632a144bfa1b"
+      "digest": "a0815f500f02",
+      "blob": "cda7ae3ed9bcfeb79806f8f569e0c06d915a6584"
     },
     {
       "file": "packages/live/src/run-undo-rework.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["onStanding"],
-      "digest": "470829dd5e9e",
-      "blob": "00c66d533898fc0324eb664bc7178d0a7c3a2a30"
+      "digest": "6b9b500fdee1",
+      "blob": "011734826f6ad1c3589f3d8a02d3c528fb900e50"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",

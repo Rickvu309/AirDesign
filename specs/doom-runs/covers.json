@@ -11,13 +11,13 @@
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["invertRun", "replacedBy"],
       "digest": "b159261b2a1f",
-      "blob": "f001126d8e39f1faf82471e866257d3ad44a13a3"
+      "blob": "8d16aef9143d33d3e4710f80802d6236d294cc85"
     },
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "27df8e74cfa2",
-      "blob": "9d2636df057c4322d9de1aae79079f42023c1f40"
+      "digest": "a0815f500f02",
+      "blob": "cda7ae3ed9bcfeb79806f8f569e0c06d915a6584"
     },
     {
       "file": "packages/live/src/doom-deck-open.ts",

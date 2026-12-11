@@ -101,6 +101,20 @@ describe("redoing an agent's run a person undid", () => {
 })
 
 describe("undoing an agent's run", () => {
+  it("takes the run's move back when the person moved the layer and then undid their own move", async () => {
+    const remote = memoryDoomRemote(start)
+    const mine = await join(remote, "create")
+    await ranRun(remote)
+    await mine.catchUp()
+    expect(mine.push([{ node: title, prop: "box", value: box(70) }]).ok).toBe(true)
+    expect((await mine.sync()).ok).toBe(true)
+    expect(mine.undo().ok).toBe(true)
+    expect((await mine.sync()).ok).toBe(true)
+    expect(xOf(mine.view())).toBe(10)
+    const undone = await mine.undoRun("run-1")
+    expect([undone.ok, xOf(mine.view())]).toEqual([true, 0])
+  })
+
   it("takes every edit of the run back in one step and paints it at once", async () => {
     const remote = memoryDoomRemote(start)
     const mine = await join(remote, "create")

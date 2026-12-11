@@ -28,6 +28,7 @@ const changesInside: doom.ByKind<boolean, "field"> = {
 
 function handChange(pressed: doom.Doom, node: doom.NodeId, prop: doom.WriteKey, root: boolean): boolean {
   const cell = doom.cellOf(prop)
+  if (cell.kind === "parent") return !root
   if (cell.kind !== "field") return changesInside[cell.kind]
   return !doom.keptByHand(cell.prop, root) || doom.unmarkedHandEdit(pressed.nodes.get(node), cell.prop)
 }

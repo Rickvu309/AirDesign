@@ -8,12 +8,13 @@ import {
   applyEdit,
   isRefusal,
   measureWith,
+  nodeId,
   redoRun,
   replacedBy,
   rev,
   undo,
 } from "../index.js"
-import { ids, once, person, sampleDeck } from "../testing/sample-deck.js"
+import { box, create, ids, once, person, sampleDeck } from "../testing/sample-deck.js"
 
 const claude: Author = { kind: "agent", id: "claude", run: "a" }
 const measure = measureWith({})
@@ -85,4 +86,32 @@ describe("redo of a run someone undid", () => {
       expect(redo({ ...back, log: back.log.slice(0, -1) })).toEqual({ changed: [ids[id]] })
     }
   })
+})
+
+it("names as staying a frame a redone run brought back when another agent since added a layer to it", () => {
+  const frame = nodeId("a:1")
+  let world: World = { doom: sampleDeck(), log: [] }
+  world = by(world, claude, create(frame, "frame", ids.slide, { node: frame, prop: "box", value: box(10) }), {
+    phase: "start",
+  })
+  const made = world.log[0]!
+  world = undone(world)
+  const redone = redoRun(
+    world.doom,
+    { undo: world.log.at(-1)!, inserts: [made] },
+    { author: person, once: once(), measure, owned: new Set(), runUndo: { run: "a", undone: false } },
+  )
+  if (isRefusal(redone) || "changed" in redone) throw new Error(JSON.stringify(redone))
+  world = by(world, person, redone.edit.writes, { runUndo: { run: "a", undone: false } })
+  expect(world.doom.children.get(ids.slide)).toContain(frame)
+  const other: Author = { kind: "agent", id: "aira", run: "b" }
+  world = by(world, other, create(nodeId("b:1"), "shape", frame), { phase: "start" })
+  const again = undo(
+    world.doom,
+    { run: [world.log.at(-2)!] },
+    { author: person, once: once(), measure, owned: new Set(), runUndo: { run: "a", undone: true } },
+  )
+  if (isRefusal(again)) throw new Error(JSON.stringify(again))
+  expect(again.edit.writes.filter((write) => write.node === frame)).toEqual([])
+  expect(again.kept).toEqual([frame])
 })
