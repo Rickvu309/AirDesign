@@ -154,7 +154,8 @@ export default async function drive(kit) {
     ["the resize past the fit", async (now) => now[block].box.w === startWidth],
     [
       "the typed label",
-      async (now) => now[label.id]?.hand?.["text.chars"] !== true && now[label.id]?.text?.chars !== typedLabel,
+      async (now) =>
+        now[label.id]?.hand?.["text.chars"] !== true && plainWords(now[label.id]?.text?.chars ?? "") === "17",
     ],
     [
       "the recolour",
@@ -168,9 +169,10 @@ export default async function drive(kit) {
       .poll(async () => undone(await nodes()), { ...settled, message: `Ctrl+Z takes back ${step}` })
       .toBe(true)
     expect(await fresh(), `after undoing ${step} the bars and printed numbers still follow the agent's data`).toBe(true)
+    expect(await linked(), `after undoing ${step} the chart is still linked to its data`).toBe(true)
   }
   await capture("undone-to-the-first")
   note(
-    "Ctrl+Z took back the resize back, the resize past the fit, the typed label and the recolour, one at a time, and the agent's data stayed drawn.",
+    "Ctrl+Z took back the resize back, the resize past the fit, the typed label and the recolour, one at a time; the chart stayed linked, the label printed 17 again and the agent's data stayed drawn.",
   )
 }
