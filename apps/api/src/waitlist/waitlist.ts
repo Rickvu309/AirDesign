@@ -23,7 +23,7 @@ function leaveKey(token: string): string {
   return createHash("sha256").update(token).digest("hex")
 }
 
-export type Joined = { readonly token: string } | { readonly minutes: number }
+type Joined = { readonly token: string } | { readonly minutes: number }
 
 export async function joinWaitlist(db: Sql, email: string, source: string | undefined): Promise<Joined> {
   const token = randomBytes(32).toString("base64url")
