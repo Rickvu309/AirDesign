@@ -12,6 +12,15 @@ for (const file of [
   "apps/api/src/testing/prove-block/sizes.ts",
   ".agents/skills/verify-airdesign/bin/prove-block.mjs",
   "pnpm-lock.yaml",
+  "apps/api/fonts/Geist[wght].ttf",
+  "apps/api/fonts/7af0d90b4d532ffa4b041937b560c6df4e7b1e95/ofl/ibmplexsans/IBMPlexSans[wdth,wght].ttf",
+  "packages/taste/files/fonts/served-widths.json",
+  "packages/fonts/src/layout.ts",
+  "packages/render/src/icon-packs/aws.json",
+  "tooling/test-selection/block-proof.mjs",
+  "tooling/shared/package-build.mjs",
+  "tooling/vitest/no-network.mjs",
+  "apps/api/package.json",
 ])
   same(`a push that changes ${file} runs the block proof`, blockProofReads([file]), file)
 

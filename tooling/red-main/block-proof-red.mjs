@@ -4,11 +4,17 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-export const issueTitle = "block proof is red on main"
+export const issueTitle = "block proof failed on main"
 
 const short = (sha) => sha.slice(0, 9)
 
 export const rerunLine = ({ block, box }) => `pnpm prove --block ${block} --only "${box}"`
+
+export const code = (text) => {
+  const flat = String(text).replace(/\s+/g, " ").trim()
+  const fence = "`".repeat(Math.max(0, ...[...flat.matchAll(/`+/g)].map((run) => run[0].length)) + 1)
+  return `${fence} ${flat} ${fence}`
+}
 
 export const failingPairs = (results) =>
   results.flatMap(({ name, boxes }) =>
@@ -41,7 +47,7 @@ export const judgeProof = ({ failing, again, earlier }) => {
 }
 
 const pairLine = (each) =>
-  `- ${each.block}, ${each.box}: ${each.verdict}, ${each.why}. First fault: ${each.evidence}. Rerun: \`${rerunLine(each)}\``
+  `- ${code(`${each.block}, ${each.box}`)}: ${each.verdict}, ${each.why}. First fault: ${code(each.evidence)}. Rerun: ${code(rerunLine(each))}`
 
 export const proofReport = ({ action, judged, sha, before, pull, runUrl }) => {
   const from = `${short(sha)}${pull === undefined ? "" : ` from pull request ${String(pull)}`}`
@@ -66,9 +72,9 @@ const openIssue = ({ gh, repository }) => {
     "--search",
     `"${issueTitle}" in:title`,
     "--json",
-    "number",
+    "number,title",
     "--jq",
-    ".[0].number // empty",
+    `map(select(.title == ${JSON.stringify(issueTitle)}))[0].number // empty`,
   ])
   if (listed.status !== 0) throw new Error(`could not list issues: ${listed.stderr}`)
   return listed.stdout.trim() || undefined
@@ -112,6 +118,8 @@ export const reportGreen = ({ gh, repository, sha, runUrl, say }) => {
   say(`closed issue #${open}`)
 }
 
+const withoutToken = (env) => Object.fromEntries(Object.entries(env).filter(([name]) => name !== "GH_TOKEN"))
+
 const proveOne = (repo) => (pair) => {
   const ran = spawnSync(
     "node",
@@ -126,7 +134,7 @@ const proveOne = (repo) => (pair) => {
       "HEAD",
       "--json",
     ],
-    { cwd: repo, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+    { cwd: repo, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, env: withoutToken(process.env) },
   )
   try {
     const read = JSON.parse(ran.stdout.trim().split("\n").at(-1))

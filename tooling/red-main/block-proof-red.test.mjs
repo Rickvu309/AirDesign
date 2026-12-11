@@ -1,5 +1,9 @@
 import assert from "node:assert/strict"
+import { readdirSync, readFileSync } from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 import {
+  code,
   failingPairs,
   issueTitle,
   judgeProof,
@@ -149,5 +153,46 @@ const base = {
     "a green proof closes the bot's issue",
     calls.filter((call) => call.args[1] !== "list").map((call) => call.args.slice(0, 3)),
     [["issue", "close", "41"]],
+  )
+}
+
+{
+  const hostile = {
+    block: "chart`@owner",
+    box: "Sizes",
+    evidence: 'label "@owner ``$(touch /tmp/x)``"\nlies 3 px outside <b>',
+  }
+  const { gh } = fakeGithub({})
+  const done = reportRed({ ...base, failing: [hostile], gh, again: always("fails"), earlier: always("passes") })
+  const bare = done.body.replaceAll(/(`+) .*? \1/g, "")
+  same(
+    "text from a block or its fault reaches the issue only inside code, on one line, so it mentions no one",
+    [bare.includes("@"), bare.includes("$("), done.body.split("\n").filter((line) => line.startsWith("- ")).length],
+    [false, false, 1],
+  )
+  same("a code span outlasts every backtick run in its text", code("a ``b` c"), "``` a ``b` c ```")
+}
+
+{
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
+  const read = (file) => readFileSync(path.join(root, file), "utf8")
+  const sources = [
+    ...readdirSync(path.join(root, ".github/workflows")).map((file) => read(`.github/workflows/${file}`)),
+    read("tooling/red-main/red-main.sh"),
+  ].join("\n")
+  const others = [
+    ...[...sources.matchAll(/"([^"$]+)" in:title/g)].map((match) => match[1]),
+    ...[...sources.matchAll(/RED_TITLE(?::-|: )([^}\n"]+)/g)].map((match) => match[1].trim()),
+  ].filter((title) => title !== issueTitle)
+  const words = (title) =>
+    title
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((word) => !["is", "or", "on", "a", "the"].includes(word))
+  const finds = (search, title) => words(search).every((word) => words(title).includes(word))
+  same(
+    "GitHub's title search ignores word order, so no other bot's search finds this issue and this search finds none of theirs",
+    [others.length > 3, others.filter((other) => finds(other, issueTitle) || finds(issueTitle, other))],
+    [true, []],
   )
 }
