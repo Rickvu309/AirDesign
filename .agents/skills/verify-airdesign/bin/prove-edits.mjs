@@ -50,7 +50,7 @@ export function readPairings(answer, again) {
     refused.length === 0
       ? []
       : [
-          `  expected: ${String(refused.length)} refusals by main's code, which cannot read what their scenario stores`,
+          `  expected: ${String(refused.length)} refusals by main's code, which cannot read what their scenario stores or refuses the edit head fixes`,
           ...[...new Set(refused.map((each) => `    ${each.scenario} | ${each.pairing}: ${each.fault}`))].slice(
             0,
             shownLimit,

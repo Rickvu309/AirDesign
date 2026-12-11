@@ -358,5 +358,6 @@ export const scenarios = [
       ["a", "catchUp"],
     ],
     expect: [{ linked: true, landed: true }],
+    older: "refuses",
   },
 ]

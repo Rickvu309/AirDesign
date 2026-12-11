@@ -130,11 +130,14 @@ describe("the pairings box", () => {
       refused(pure("head", false), ["tab a cannot read the server's deck"]),
       refused(mixed, ["tab a cannot read the server's deck", "the opacity set with its mark was lost (opacity 1)"]),
       { ...row("t", mixed), faults: ["tab a cannot read the server's deck"] },
+      refused(pure("main", false), ["a step was refused: b redraw (refused: no block)"]),
+      refused(pure("head", false), ["a step was refused: b redraw (refused: no block)"]),
     ])
     expect(verdict.expected.map((each) => each.pairing)).toEqual([
       "a m, b h, server h",
       "a m, b h, server h",
       "head everywhere, then main everywhere with an edit waiting",
+      "a m, b m, server m",
       "a m, b m, server m",
     ])
     expect(verdict.failed.map((each) => `${each.scenario} | ${each.pairing}: ${each.fault}`)).toEqual([
@@ -142,6 +145,7 @@ describe("the pairings box", () => {
       "s | a m, b h, server h: tab a cannot read the server's deck",
       "s | a m, b h, server h: the opacity set with its mark was lost (opacity 1)",
       "t | a m, b h, server h: tab a cannot read the server's deck",
+      "s | a h, b h, server h: a step was refused: b redraw (refused: no block)",
     ])
   })
 
@@ -209,7 +213,7 @@ describe("the pairings box's table", () => {
       status: "PASS",
       evidence: [
         "15 scenarios in 190 runs: every pairing ends equal, nothing lost, stored twice or waiting",
-        "  expected: 1 refusals by main's code, which cannot read what their scenario stores",
+        "  expected: 1 refusals by main's code, which cannot read what their scenario stores or refuses the edit head fixes",
         "    plant | a m, b m, server m: the mark was refused (shape)",
       ].join("\n"),
     })
