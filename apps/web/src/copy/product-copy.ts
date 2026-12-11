@@ -106,7 +106,8 @@ export const productCopy = {
   dismiss: "Dismiss",
   textRefused: "Unable to save this text. Copy it or try again.",
   editSetAsideTooLarge: "Edit undone. It was too large to save.",
-  trashEmptyBody: "This can't be undone.",
+  trashEmptyBody:
+    "Templates among these decks are removed for everyone. Decks already made from them stay. This can't be undone.",
   trashEmptyAction: "Delete for good",
   moveToTrash: "Move to Trash",
   starred: "Starred",

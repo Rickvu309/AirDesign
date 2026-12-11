@@ -27,6 +27,7 @@ const noRole = "A template has one role, can use, so send no role."
 const notYou = "Share with someone other than the owner."
 const weekUsed =
   "This account has hit this week's Aira limit, and making a template uses Aira. Its weekly usage resets on Monday at 00:00 UTC. Tell the person, and make the template then."
+const madeTooOften = "This account made ten templates in the last hour. Make the next one later."
 const full = `This has reached the most people it can be shared with: ${String(templateLimits.people)}.`
 
 function aimed(ask: ShareAsk, open: DeckId | undefined): ShareAsk | string {
@@ -45,10 +46,10 @@ function aimed(ask: ShareAsk, open: DeckId | undefined): ShareAsk | string {
   return { ...ask, deck }
 }
 
-function refusedShare(failed: Extract<Shared, { ok: false }>) {
+function refusedShare(failed: Extract<Shared, { ok: false }>, verb: ShareVerb) {
   if (failed.refusal === "owner") return refused("owner", { note: shareOwnerOnly })
   if (failed.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
-  if (failed.refusal === "limit") return refused("limit", { note: full })
+  if (failed.refusal === "limit") return refused("limit", { note: verb === "makeTemplate" ? madeTooOften : full })
   if (failed.refusal === "allowance") return refused("limit", { note: weekUsed })
   if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
   if (failed.refusal === "deck") return refused("deck")
@@ -71,7 +72,7 @@ async function runShareOp(
   if (typeof ask === "string") return { ok: false, answer: refused("field", { note: ask }) }
   if (host.sharing === undefined) return { ok: false, answer: refused("store") }
   const done = await host.sharing(ask)
-  return done.ok ? { ok: true, value: done.value } : { ok: false, answer: refusedShare(done) }
+  return done.ok ? { ok: true, value: done.value } : { ok: false, answer: refusedShare(done, verb) }
 }
 
 export async function sharedBy(at: AccountContext, verb: ShareVerb, fields: unknown) {
