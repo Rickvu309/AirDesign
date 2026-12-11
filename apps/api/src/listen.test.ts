@@ -8,9 +8,12 @@ import os from "node:os"
 import path from "node:path"
 import { afterEach, beforeAll, describe, expect, it } from "vitest"
 
-import { ask, cookieFrom, postgresInfo } from "./testing/harness.js"
+import { airaRoutes, signInRoutes } from "@airdesign/catalog"
+
+import { ask, browser, cookieFrom, postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
+import { settings, type Setting } from "./platform/settings-table.js"
 
 const entry = path.join(process.cwd(), "apps/api/src/start.ts")
 const sourceHooks = path.join(process.cwd(), "apps/api/src/source-hooks.ts")
@@ -405,6 +408,64 @@ describe("start entry", () => {
     await untilHealth(port, child)
     const response = await ask(`http://127.0.0.1:${String(port)}`, "POST", "/sign-in/email", { email })
     expect(response.status).toBe(202)
+  }, 20_000)
+
+  it("keeps every hosted limit when started with only what Railway sets, never the self-host defaults", async () => {
+    const info = await postgresInfo()
+    const ownServer = (settings as readonly Setting[]).filter((each) => each.ownServer !== undefined)
+    expect(ownServer.map(({ name }) => name)).toEqual(
+      expect.arrayContaining([
+        "AIRA_WEEKLY_ALLOWANCE",
+        "AIRA_WEEKLY_CEILING",
+        "AIRA_COUNTRY_CHECK",
+        "ACCOUNT_DECKS",
+        "ACCOUNT_STORAGE_GB",
+      ]),
+    )
+    const stem = path.join(os.tmpdir(), `airdesign-hosted-${randomBytes(4).toString("hex")}`)
+    const preload = `${stem}.mjs`
+    const capture = `${stem}.json`
+    await writeFile(
+      preload,
+      [
+        'import { writeFileSync } from "node:fs"',
+        "globalThis.fetch = async (_url, init) => {",
+        `  writeFileSync(${JSON.stringify(capture)}, String(init.body))`,
+        '  return new Response("{}", { status: 200 })',
+        "}",
+        "",
+      ].join("\n"),
+    )
+    try {
+      child = spawnEntry(
+        childEnv({
+          ...Object.fromEntries(ownServer.map(({ name }) => [name, undefined])),
+          SESSION_DATABASE_URL: info.session,
+          DECK_DATABASE_URL: info.deck,
+          LISTEN_DATABASE_URL: info.listen,
+          FORWARD_SECRET: "forward-secret-not-real",
+          AIRA_ANTHROPIC_KEY: "test-key-not-real",
+          AIRA_USER_SECRET: "test-user-secret-not-real-0123456789abcdef",
+          RAILWAY_ENVIRONMENT_NAME: "production",
+          RAILWAY_GIT_COMMIT_SHA: "4acc95d3ec",
+        }),
+        ["--import", preload],
+      )
+      const { port } = await reportedPort(child)
+      await untilHealth(port, child)
+      const base = `http://127.0.0.1:${String(port)}`
+      const person = browser()
+      const email = `hosted${randomBytes(4).toString("hex")}@example.com`
+      expect((await person.ask(base, "POST", signInRoutes.email.path, { email })).status).toBe(202)
+      const posted = JSON.parse(await readFile(capture, "utf8")) as { readonly text: string }
+      const { code } = readSignInMail(posted.text)
+      expect((await person.ask(base, "POST", signInRoutes.code.path, { email, code })).status).toBe(200)
+      const usage = await person.ask(base, airaRoutes.usage.method, airaRoutes.usage.path, {})
+      expect(usage.json).toMatchObject({ ok: true, off: false, countryCheck: true, usage: { used: 0, allowed: 4 } })
+    } finally {
+      await rm(preload, { force: true })
+      await rm(capture, { force: true })
+    }
   }, 20_000)
 
   it("starts with an empty cookie domain", async () => {
