@@ -32,7 +32,7 @@ it("hands other packs only the Doom names they import", () => {
     cleanSvg colorVariable compileIntents completedEdit contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckBands deckName
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf doomFaces doomFromTree
     duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift fitsDeckValues flows foldToJson fontFace fontSamples freedEnds
-    graphemes handOf hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
+    graphemes grownTree handOf hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
     intentWrites intentsSchema invertMatrix isCardinality isInstanceFault isLaidOut isLive isRefusal keptByHand labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize mediaTypeOf
