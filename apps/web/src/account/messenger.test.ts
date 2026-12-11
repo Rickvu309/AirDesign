@@ -127,6 +127,42 @@ it("tells Intercom nothing about a page it stays off on, such as a present link"
   expect(sdk.update).not.toHaveBeenCalled()
 })
 
+it("shuts the Messenger down on a page whose address opens a deck or template, and starts it again after", async () => {
+  const { sdk } = fakeSdk()
+  const start = () =>
+    startMessenger({
+      appId: "n4l1ah7n",
+      color: "primary-strong",
+      send: answering(200, { token: "jwt" }),
+      load: async () => sdk,
+    })
+  await start()
+  updateMessenger(false)
+  expect(sdk.shutdown).toHaveBeenCalledOnce()
+  expect(messengerState().ready).toBe(false)
+  await start()
+  expect(sdk.default).toHaveBeenCalledTimes(2)
+  expect(messengerState().ready).toBe(true)
+})
+
+it("never boots a Messenger whose start finishes after the person moved to such a page", async () => {
+  const { sdk } = fakeSdk()
+  let loaded = (_: MessengerSdk) => {}
+  const starting = startMessenger({
+    appId: "n4l1ah7n",
+    color: "primary-strong",
+    send: answering(200, { token: "jwt" }),
+    load: () => new Promise<MessengerSdk>((resolve) => (loaded = resolve)),
+  })
+  await Promise.resolve()
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  updateMessenger(false)
+  loaded(sdk)
+  await starting
+  expect(sdk.default).not.toHaveBeenCalled()
+  expect(messengerState().ready).toBe(false)
+})
+
 it("shuts the Messenger down and clears Intercom's cookies on sign-out", async () => {
   const { sdk } = fakeSdk()
   await startMessenger({

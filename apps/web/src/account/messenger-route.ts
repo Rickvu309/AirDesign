@@ -1,6 +1,5 @@
-import type { ScreenLayout } from "@/lib/screen-layout"
+const linkedPage = /^\/[pst]\/[A-Za-z0-9_-]{1,64}$/
 
-export function messengerRoute(path: string, layout: ScreenLayout): boolean {
-  if (path === "/screens" || path.startsWith("/screens/") || path.startsWith("/p/")) return false
-  return !(layout === "aira" && /^\/s\/[A-Za-z0-9_-]{1,64}$/.test(path))
+export function messengerRoute(path: string): boolean {
+  return !(path === "/screens" || path.startsWith("/screens/") || path.startsWith("/p/") || linkedPage.test(path))
 }

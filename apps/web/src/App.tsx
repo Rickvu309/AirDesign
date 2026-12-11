@@ -16,6 +16,7 @@ import { creatorAt, templateAt, templatePaths } from "./templates/template-route
 
 import { AccountProfile } from "./account/account-profile"
 import { signInAddress } from "./account/sign-in-address"
+import { updateMessenger } from "./account/messenger"
 import { messengerRoute } from "./account/messenger-route"
 import { useMessenger } from "./account/use-messenger"
 import { followDeckLinks } from "./lib/deck-links"
@@ -67,8 +68,9 @@ function AppRoutes() {
     window.addEventListener("popstate", reload)
     return () => window.removeEventListener("popstate", reload)
   }, [])
-  useMessenger(path, messengerRoute(path, layout) && !isOAuthConsentPath(window.location.pathname))
+  useMessenger(path, messengerRoute(path) && !isOAuthConsentPath(window.location.pathname))
   function navigate(next: string) {
+    if (!messengerRoute(new URL(next, window.location.origin).pathname)) updateMessenger(false)
     window.history.pushState(null, "", next)
     setRoute({ path: next, layout, fromAira: false })
   }
