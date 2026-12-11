@@ -192,6 +192,25 @@ describe("an agent's layout check is bounded by counted steps, not by the clock"
     },
   )
 
+  it(
+    "gives turns back while it turns a slide of long texts into words for get and reads them for placeholders in findings",
+    { timeout: 120_000 },
+    async () => {
+      const lines = () => deck(many(120, (at) => text("a\n".repeat(3_990), box(at, 100, 400, 60))))
+      for (const script of ["get({ target: get().slides[0] }).nodes.length", "findings().note ?? ''"]) {
+        const { run, decks } = await agentOn(lines)
+        for (const id of decks.keys()) decks.set(id, lines())
+        const immediate = vi.spyOn(globalThis, "setImmediate")
+        try {
+          await run(script)
+          expect(immediate.mock.calls.length).toBeGreaterThanOrEqual(2 * 3)
+        } finally {
+          immediate.mockRestore()
+        }
+      }
+    },
+  )
+
   it("gives turns back inside placing one slide's line labels", { timeout: 120_000 }, async () => {
     expect(await turnsDuring(acrossTheSlide)).toBeGreaterThanOrEqual(2 * 6)
   })

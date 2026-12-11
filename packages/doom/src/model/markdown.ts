@@ -35,51 +35,64 @@ function runAt(source: string, at: number, mark: string): number {
 
 const starRunAt = (source: string, at: number) => runAt(source, at, "*")
 
-function markClosesLater(source: string, from: number, mark: string): boolean {
-  for (let at = from; at < source.length; at += 1) {
-    if (source[at] === "\\") at += 1
-    else if (source[at] === mark) {
-      const count = runAt(source, at, mark)
-      if (count === 2 && !isSpace(source[at - 1])) return true
-      at += count - 1
-    }
-  }
-  return false
+type Ahead = {
+  readonly italic: readonly boolean[]
+  readonly bold: readonly boolean[]
+  readonly underline: readonly boolean[]
+  readonly strike: readonly boolean[]
+  readonly close: readonly number[]
+  readonly stop: readonly number[]
 }
 
-function closesLater(source: string, from: number, flag: Flag): boolean {
-  for (let at = from; at < source.length; at += 1) {
-    if (source[at] === "\\") at += 1
-    else if (source[at] === "*") {
-      const count = starRunAt(source, at)
-      if (flagsOf(count).includes(flag) && !isSpace(source[at - 1])) return true
-      at += count - 1
-    }
+function aheadOf(source: string): Ahead {
+  const size = source.length
+  const flags = () => Array.from({ length: size + 2 }, () => false)
+  const ends = () => Array.from({ length: size + 2 }, (_, at) => at)
+  const run = Array.from({ length: size + 1 }, () => 1)
+  const spaced = flags()
+  for (let at = size - 2; at >= 0; at -= 1) if (source[at + 1] === source[at]) run[at] = run[at + 1]! + 1
+  for (let at = 0; at < size; at += 1) spaced[at] = isSpace(source[at])
+  const [italic, bold, underline, strike] = [flags(), flags(), flags(), flags()]
+  const [close, stop] = [ends(), ends()]
+  for (let at = size - 1; at >= 0; at -= 1) {
+    const char = source[at]
+    const count = run[at]!
+    const after = at === 0 || !spaced[at - 1]
+    const next = at + (char === "\\" ? 2 : 1)
+    const closing = (flag: readonly boolean[], mark: string, closes: boolean) =>
+      char === mark ? (closes && after) || flag[at + count]! : flag[next]!
+    italic[at] = closing(italic, "*", count === 1 || count === 3)
+    bold[at] = closing(bold, "*", count === 2 || count === 3)
+    underline[at] = closing(underline, "+", count === 2)
+    strike[at] = closing(strike, "~", count === 2)
+    close[at] = char === "]" ? at : close[next]!
+    stop[at] = char === ")" || spaced[at] ? at : stop[char === "\\" && at + 1 < size ? at + 2 : at + 1]!
   }
-  return false
+  return { italic, bold, underline, strike, close, stop }
 }
 
 function linkAt(
   source: string,
   at: number,
+  ahead: Ahead,
 ): { readonly label: string; readonly url: string; readonly end: number } | undefined {
-  let close = at + 1
-  while (close < source.length && source[close] !== "]") close += source[close] === "\\" ? 2 : 1
+  const close = ahead.close[at + 1]!
   if (close >= source.length || close === at + 1 || source[close + 1] !== "(") return undefined
+  const stop = ahead.stop[close + 2]!
+  if (source[stop] !== ")" || stop === close + 2) return undefined
   let url = ""
-  let cursor = close + 2
-  while (cursor < source.length && source[cursor] !== ")" && !isSpace(source[cursor])) {
+  for (let cursor = close + 2; cursor < stop; cursor += 1) {
     if (source[cursor] === "\\" && cursor + 1 < source.length) cursor += 1
     url += source[cursor]
-    cursor += 1
   }
-  if (source[cursor] !== ")" || url === "") return undefined
-  return { label: source.slice(at + 1, close), url, end: cursor + 1 }
+  return { label: source.slice(at + 1, close), url, end: stop + 1 }
 }
 
 function inline(source: string, base: Look): readonly Piece[] {
   const pieces: Piece[] = []
   let look = base
+  let known: Ahead | undefined
+  const ahead = () => (known ??= aheadOf(source))
   const add = (text: string, as: Look) => {
     const last = pieces[pieces.length - 1]
     if (last !== undefined && sameLook(last.look, as)) pieces[pieces.length - 1] = { text: last.text + text, look: as }
@@ -101,7 +114,7 @@ function inline(source: string, base: Look): readonly Piece[] {
         flags.length > 0 &&
         (opens.length === 0 || (after < source.length && !isSpace(source[after]))) &&
         (closes.length === 0 || (at > 0 && !isSpace(source[at - 1]))) &&
-        opens.every((flag) => closesLater(source, after, flag))
+        opens.every((flag) => ahead()[flag][after])
       if (valid)
         look = {
           ...look,
@@ -115,14 +128,13 @@ function inline(source: string, base: Look): readonly Piece[] {
       const after = at + count
       const flag = char === "+" ? "underline" : "strike"
       const pair = count === 2
-      const opens =
-        pair && !look[flag] && after < source.length && !isSpace(source[after]) && markClosesLater(source, after, char)
+      const opens = pair && !look[flag] && after < source.length && !isSpace(source[after]) && ahead()[flag][after]!
       const closes = pair && look[flag] && !isSpace(source[at - 1])
       if (opens || closes) look = { ...look, [flag]: !look[flag] }
       else add(source.slice(at, after), look)
       at = after
     } else if (char === "[") {
-      const found = linkAt(source, at)
+      const found = linkAt(source, at, ahead())
       if (found === undefined) {
         add(char, look)
         at += 1
@@ -154,17 +166,30 @@ function itemOf(line: string): Item | undefined {
   return { kind: (found[2] as string).endsWith(".") ? "number" : "bullet", level }
 }
 
-function inLooseList(lines: readonly string[], at: number, blank: (line: string) => boolean): boolean {
-  const before = lines.slice(0, at).findLast((line) => !blank(line))
-  const after = lines.slice(at + 1).find((line) => !blank(line))
-  const next = after === undefined ? undefined : itemOf(after)
-  if (before === undefined || next === undefined || itemOf(before) === undefined) return false
-  if (next.level > itemOf(before)!.level) return true
-  const sibling = lines
-    .slice(0, at)
-    .map(itemOf)
-    .findLast((item) => item !== undefined && item.level <= next.level)
-  return sibling !== undefined && sibling.level === next.level && sibling.kind === next.kind
+function looseBlanks(lines: readonly string[], blank: (line: string) => boolean): readonly boolean[] {
+  const items = lines.map(itemOf)
+  const ahead: (Item | undefined)[] = []
+  let next: Item | undefined
+  for (let at = lines.length - 1; at >= 0; at -= 1) {
+    ahead[at] = next
+    if (!blank(lines[at]!)) next = items[at]
+  }
+  const loose: boolean[] = []
+  const atMost: (Item | undefined)[] = []
+  let before: Item | undefined
+  for (const [at, line] of lines.entries()) {
+    const after = ahead[at]
+    if (!blank(line)) before = items[at]
+    else if (before !== undefined && after !== undefined) {
+      const sibling = atMost[after.level]
+      loose[at] =
+        after.level > before.level ||
+        (sibling !== undefined && sibling.level === after.level && sibling.kind === after.kind)
+    }
+    const item = items[at]
+    if (item !== undefined) for (let level = item.level; level <= maxLevel; level += 1) atMost[level] = item
+  }
+  return loose
 }
 
 export function textFromMarkdown(markdown: string, style: TextStyleName): Text {
@@ -176,8 +201,9 @@ export function textFromMarkdown(markdown: string, style: TextStyleName): Text {
   const lists: Para[] = []
   const written: number[] = []
   const pieces: Piece[] = []
+  const loose = looseBlanks(kept, blank)
   for (const [at, line] of kept.entries()) {
-    if (blank(line) && inLooseList(kept, at, blank)) continue
+    if (blank(line) && loose[at] === true) continue
     const found = listMarkOf(line)
     const body = found === undefined ? line.trimStart() : (found[3] as string)
     const parsed = blank(line) ? [] : inline(body, plain)
@@ -246,16 +272,18 @@ const lookOf = (span: Span | undefined): Look => ({
   ...(span?.link === undefined ? {} : { link: span.link }),
 })
 
-const escapeWords = (words: string) => words.replace(/[\\*[\]+~]/g, (char) => `\\${char}`)
+const escapeWords = (words: string) => words.replace(/[\\*[\]+~]/g, "\\$&")
 const escapeAddress = (address: string) => address.replace(/[\\)]/g, (char) => `\\${char}`)
 const styled = (look: Look) => look.bold || look.italic || look.underline || look.strike || look.link !== undefined
 
-function runsOf(text: Text, from: number, to: number): readonly Piece[] {
-  const spans = text.spans.length === 0 ? [{ end: text.chars.length }] : text.spans
+type Ends = readonly (Span | { readonly end: number })[]
+
+function runsOf(chars: string, spans: Ends, first: number, from: number, to: number): readonly Piece[] {
   const pieces: Piece[] = []
-  let start = 0
-  for (const span of spans) {
-    const part = text.chars.slice(Math.max(start, from), Math.min(span.end, to))
+  let start = first === 0 ? 0 : spans[first - 1]!.end
+  for (let at = first; at < spans.length && start < to; at += 1) {
+    const span = spans[at]!
+    const part = chars.slice(Math.max(start, from), Math.min(span.end, to))
     start = span.end
     if (part === "") continue
     const look = lookOf(span)
@@ -294,10 +322,10 @@ function markerDelta(from: Look, to: Look): string {
   return out + "*".repeat(starsOf(to))
 }
 
-function lineOf(text: Text, from: number, to: number): string {
+function lineOf(chars: string, spans: Ends, first: number, from: number, to: number): string {
   let out = ""
   let state = plain
-  for (const { text: words, look } of runsOf(text, from, to)) {
+  for (const { text: words, look } of runsOf(chars, spans, first, from, to)) {
     out += markerDelta(state, look)
     state = { bold: look.bold, italic: look.italic, underline: look.underline, strike: look.strike }
     out += look.link === undefined ? escapeWords(words) : `[${escapeWords(words)}](${escapeAddress(look.link)})`
@@ -305,20 +333,22 @@ function lineOf(text: Text, from: number, to: number): string {
   return out + markerDelta(state, plain)
 }
 
+const readsAsMark = /^(?:\s|[-+] |\d+\. )/
+
 const asWords = (line: string) =>
-  line
-    .replace(/^(\s)/, "\\$1")
-    .replace(/^([-+]) /, "\\$1 ")
-    .replace(/^(\d+)\. /, "$1\\. ")
+  !readsAsMark.test(line) ? line : /^\d/.test(line) ? line.replace(/^(\d+)\. /, "$1\\. ") : `\\${line}`
 
 export function textToMarkdown(text: Text): string {
   const numbers = listNumbers(text.paras)
+  const spans: Ends = text.spans.length === 0 ? [{ end: text.chars.length }] : text.spans
   const lines: string[] = []
   let from = 0
+  let first = 0
   text.chars.split("\n").forEach((chars, at) => {
     const para = text.paras[at] ?? {}
-    const body = lineOf(text, from, from + chars.length)
+    const body = lineOf(text.chars, spans, first, from, from + chars.length)
     from += chars.length + 1
+    while (first < spans.length && spans[first]!.end <= from) first += 1
     const level = para.level ?? 0
     const marker =
       para.list === undefined ? "" : `${"  ".repeat(level)}${para.list === "bullet" ? "-" : `${numbers[at]}.`} `

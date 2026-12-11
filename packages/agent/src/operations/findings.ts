@@ -14,7 +14,9 @@ import { refused } from "../answer.js"
 import { blockPictures, roomOf } from "../block-edit.js"
 import { blockFreeBox } from "../block-free-box.js"
 import { belowMinimum } from "../box-minimum.js"
-import { shownProblems } from "../budget.js"
+import { layoutChecked, shownProblems } from "../budget.js"
+import { textWork } from "../agent-read.js"
+import { turns } from "../hand-back.js"
 import { blockIconRefusal } from "../icon-names.js"
 import { pasteBox } from "../kit-paste.js"
 import { defineOperation, targeted, type OperationContext } from "../operation.js"
@@ -103,9 +105,17 @@ async function answer(at: OperationContext, { view, slides, where, inside, sketc
     inside === undefined ? undefined : (each) => holds(each.node) || ("with" in each && holds(each.with)),
   )
   const layers = slides.flatMap((slide) => doom.descendantsOf(view, slide).map(({ id }) => id)).filter(holds)
+  const checking = placeholderProblems(view, slides)
+  const turn = turns(layoutChecked.turn)
+  let step = checking.next()
+  while (step.done !== true) {
+    turn.spend(textWork(step.value))
+    await turn.give()
+    step = checking.next()
+  }
   const shaped = [
     ...(problemRules.shape === undefined ? [] : doom.shapeProblems(laid.shapes ?? [], problemRules.shape)),
-    ...placeholderProblems(view, slides),
+    ...step.value,
   ]
   const found = [
     ...laid.problems,

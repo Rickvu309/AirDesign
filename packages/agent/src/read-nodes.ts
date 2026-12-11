@@ -1,7 +1,7 @@
 import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
-import { colorWords, paintWords } from "./agent-read.js"
+import { colorWords, paintWords, textRead } from "./agent-read.js"
 import type { DeckHost } from "./deck-host.js"
 import { type Checked, type Holds, type Laid, checkedOf, scoped } from "./problems-answer.js"
 
@@ -30,7 +30,8 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]): ReadN
   const box = boxes?.get(node.id) ?? doom.propOf(node, "box")
   const text = doom.propOf(node, "text")
   const fill = paintWords(doom.propOf(node, "fills") ?? [])
-  const color = text === undefined ? undefined : doom.uniformColor(text)
+  const read = text === undefined ? undefined : { ...textRead(text), style: text.style }
+  const color = read?.color
   const bound = doom.propOf(node, "bound")
   return {
     id: node.id,
@@ -38,7 +39,7 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"]): ReadN
     ...(role === undefined ? {} : { role }),
     parent: doom.parentOf(node)?.id,
     ...(box === undefined ? {} : { box: { x: box.x, y: box.y, w: box.w, h: box.h, rotation: box.rotation } }),
-    ...(text === undefined ? {} : { text: doom.textToMarkdown(text), textStyle: text.style }),
+    ...(read === undefined ? {} : { text: read.words, textStyle: read.style }),
     ...(fill === "" ? {} : { fill }),
     ...(color === undefined ? {} : { color: colorWords(color) }),
     ...(bound === undefined ? {} : { bound }),

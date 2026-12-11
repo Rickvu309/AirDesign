@@ -1,4 +1,4 @@
-import { type Doom, type NodeId, descendantsOf, propOf } from "@airdesign/doom"
+import { type Doom, type NodeId, type Text, descendantsOf, propOf } from "@airdesign/doom"
 
 import { around, excerpt } from "./excerpt.js"
 
@@ -197,13 +197,18 @@ function placeholderIn(chars: string): string | undefined {
   return undefined
 }
 
-export function placeholderProblems(doom: Doom, slides: readonly NodeId[]): readonly PlaceholderProblem[] {
-  return slides.flatMap((slide) =>
-    descendantsOf(doom, slide).flatMap((node) => {
-      const chars = propOf(node, "text")?.chars
-      if (chars === undefined || propOf(node, "hidden") === true) return []
-      const words = placeholderIn(chars)
-      return words === undefined ? [] : [{ node: node.id, code: "placeholder" as const, words }]
-    }),
-  )
+export function* placeholderProblems(
+  doom: Doom,
+  slides: readonly NodeId[],
+): Generator<Text, readonly PlaceholderProblem[], void> {
+  const found: PlaceholderProblem[] = []
+  for (const slide of slides)
+    for (const node of descendantsOf(doom, slide)) {
+      const text = propOf(node, "text")
+      if (text === undefined || propOf(node, "hidden") === true) continue
+      const words = placeholderIn(text.chars)
+      if (words !== undefined) found.push({ node: node.id, code: "placeholder", words })
+      yield text
+    }
+  return found
 }

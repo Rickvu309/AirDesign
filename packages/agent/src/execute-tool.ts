@@ -5,6 +5,7 @@ import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Ans
 import { scriptLimits, shotsPerCall } from "./budget.js"
 import { resultOf } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
+import { wordsAhead } from "./agent-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { otherJoin, slipNote } from "./script-slip.js"
 import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
@@ -216,11 +217,17 @@ async function makeDeck(creation: Creation, once: string, host: DeckHost): Promi
   return deck
 }
 
-const createdFields = (creation: Creation, deck: Opened) => ({
-  ...readAnswer(deck, {}).fields,
-  ...(creation.template === undefined ? {} : { template: creation.template }),
-  ...(creation.retired === undefined ? {} : { retired: creation.retired }),
-})
+async function createdFields(creation: Creation, deck: Opened) {
+  await wordsAhead(
+    deck.fold,
+    doom.slidesOf(deck.fold).map(({ id }) => id),
+  )
+  return {
+    ...readAnswer(deck, {}).fields,
+    ...(creation.template === undefined ? {} : { template: creation.template }),
+    ...(creation.retired === undefined ? {} : { retired: creation.retired }),
+  }
+}
 
 async function createThenRun(
   creation: Creation,
@@ -246,7 +253,7 @@ async function createThenRun(
         note: `Made deck ${deck.deck}: send its id, without createDeck. ${note}`,
       },
     }
-  return { ...ran, fields: { ...createdFields(creation, deck), ...ran.fields, note: `Made the deck. ${note}` } }
+  return { ...ran, fields: { ...(await createdFields(creation, deck)), ...ran.fields, note: `Made the deck. ${note}` } }
 }
 
 async function createFromScript(
@@ -342,7 +349,7 @@ async function createFromScript(
   }
   const deck = await makeDeck(creation, once, host)
   if (!("fold" in deck)) return deck
-  return told(true, { ...createdFields(creation, deck), ...kept, ...logs })
+  return told(true, { ...(await createdFields(creation, deck)), ...kept, ...logs })
 }
 
 export async function executeTool(

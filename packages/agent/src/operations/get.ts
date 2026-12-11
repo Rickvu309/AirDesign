@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { readForAgent } from "../agent-read.js"
+import { readForAgent, wordsAhead } from "../agent-read.js"
 import { refused } from "../answer.js"
 import { chosenSlides, readAnswer } from "../deck-read.js"
 import { layoutChecked } from "../budget.js"
@@ -18,6 +18,7 @@ async function deckRead(at: OperationContext, find: unknown, cursor: unknown) {
   const laid = query.find === undefined ? await at.laid(slides) : undefined
   const large = at.view.nodes.size >= layoutChecked.turn
   if (large) await handBack()
+  await wordsAhead(at.view, slides)
   const picked = query.find === undefined ? chosenSlides(at.opened, query) : undefined
   if (large) await handBack()
   const answered = readAnswer(at.opened, query, laid, picked)
@@ -33,6 +34,7 @@ async function nodeRead(at: OperationContext, target: unknown) {
   const inside = new Set([node.id, ...doom.descendantsOf(at.view, node.id).map((each) => each.id)])
   const laid = await at.laid([slide], undefined, (found) => found.node === undefined || inside.has(found.node))
   if (at.view.nodes.size >= layoutChecked.turn) await handBack()
+  await wordsAhead(at.view, [slide])
   const lines = readForAgent(at.view, [slide], laid.boxes, node.type === "slide" ? undefined : node.id).split("\n")
   const box = laid.boxes?.get(node.id) ?? doom.propOf(node, "box")
   const origin = doom.propOf(node, "origin")
