@@ -13,7 +13,7 @@ type WaitlistVisit = {
   readonly res: ServerResponse
 }
 
-export type WaitlistHttp<Visit extends WaitlistVisit> = {
+type WaitlistHttp<Visit extends WaitlistVisit> = {
   readonly ownPage: (visit: Visit) => Promise<boolean>
   readonly jsonBody: (visit: Visit) => Promise<{ readonly raw: unknown } | undefined>
   readonly sentJson: (req: IncomingMessage) => boolean
