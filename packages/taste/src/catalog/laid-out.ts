@@ -1,6 +1,6 @@
 import { type Doom, type Props, type Theme, type TreeNode, doomFromTree, propOf, TreeRefused } from "@airdesign/doom"
 
-import { BlockPropertyError, fixedFacts } from "../tree/index.js"
+import { BlockPropertyError, drawnLayers, fixedFacts, wholeDrawing } from "../tree/index.js"
 
 const undrawable =
   "these values cannot be drawn. If a figure, a running total or the axis around them passes ±1e15, use a larger unit, such as trillions, and name it in the subtitle. Give each series at least one value, and parts that add to more than zero"
@@ -26,7 +26,18 @@ function largestField(props: Props["origin"]["props"] = {}): string {
   return field
 }
 
+function layersIn(tree: TreeNode): number {
+  let layers = 0
+  const pending = [tree]
+  for (let node = pending.pop(); node !== undefined && layers <= drawnLayers; node = pending.pop()) {
+    layers += 1
+    pending.push(...(node.children ?? []))
+  }
+  return layers
+}
+
 export function laidOut(block: string, tree: TreeNode, deck: { readonly theme: Theme; readonly size: Props["size"] }) {
+  wholeDrawing(layersIn(tree))
   try {
     return doomFromTree({ ...deck, slides: [{ name: "Room", children: [tree] }] })
   } catch (error) {
