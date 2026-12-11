@@ -179,6 +179,7 @@ const refusals = [
   /^tab \w+ cannot read the server's deck$/,
   /^tab \w+ has \d+ edits left waiting \(set-aside\)$/,
   /^the .+ were refused \(.+\)$/,
+  /^a step was refused: \w+ \w+ \(refused: .+\)$/,
 ]
 
 const runsMain = (code) => code.kind === "roll" || [code.a, code.after, code.b, code.s].includes("main")
