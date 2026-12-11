@@ -282,7 +282,10 @@ export const deadCopy = (root, files = scannedFiles(root)) => {
   return unusedCopy(root, checker, units)
 }
 
-export const deadCode = (root, files = scannedFiles(root)) => {
+const keysOf = (entry) =>
+  entry.names === undefined ? [entry.file] : entry.names.map((name) => `${entry.file}#${name}`)
+
+export const deadCode = (root, { files = scannedFiles(root), kept = {} } = {}) => {
   const { isTest, isProduct, isRoot } = roles(ruleTestsOf(root), pageScriptsOf(root))
   const { program, checker, units, byFile, unitOf } = loadSources(root, files)
   const linked = { checker, root, byFile, unitOf }
@@ -350,7 +353,7 @@ export const deadCode = (root, files = scannedFiles(root)) => {
       const source = list[0].source
       const entry = { file, lines: lineOf(list[0], source.getEnd()), tests: [] }
       deadFiles.push(entry)
-      testsFor.push([entry, dead])
+      testsFor.push([entry, dead, list])
       continue
     }
     for (const unit of dead) {
@@ -358,15 +361,21 @@ export const deadCode = (root, files = scannedFiles(root)) => {
       const line = lineOf(unit, unit.node.getStart(unit.source))
       const entry = { file, names: unit.names, line, lines: lineOf(unit, unit.node.getEnd()) - line + 1, tests: [] }
       deadUnits.push(entry)
-      testsFor.push([entry, [unit]])
+      testsFor.push([entry, [unit], [unit]])
     }
   }
 
   const testUnits = [...units.values()].filter((unit) => isTest(unit.file))
   link({ ...linked, units: testUnits, folders: false })
 
+  const deleted = new Set(
+    testsFor.flatMap(([entry, , removed]) =>
+      keysOf(entry).some((key) => key in kept) ? [] : removed.map((unit) => unit.id),
+    ),
+  )
   const readers = new Map()
   for (const unit of units.values()) {
+    if (deleted.has(unit.id)) continue
     if (!isBody(unit.node) && !(ts.isExportDeclaration(unit.node) && isRoot(unit.file) && isProduct(unit.file)))
       continue
     for (const edge of unit.edges)
@@ -419,9 +428,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log(`${file}:${line} ${missing ? "missing copy key" : "unread copy key"} ${key}`)
     process.exit(unread.length === 0 ? 0 : 1)
   }
-  const dead = deadCode(root)
+  const kept = JSON.parse(fs.readFileSync(path.join(root, keptFile), "utf8"))
+  const dead = deadCode(root, { kept })
   if (argv.includes("--check")) {
-    const { fresh, stale, unexplained } = ceiling(dead, JSON.parse(fs.readFileSync(path.join(root, keptFile), "utf8")))
+    const { fresh, stale, unexplained } = ceiling(dead, kept)
     const faults = [...fresh, ...stale, ...unexplained]
     for (const fault of faults) console.error(fault)
     if (faults.length > 0) process.exit(1)

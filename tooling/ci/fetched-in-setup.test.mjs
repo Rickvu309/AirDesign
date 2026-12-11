@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -72,4 +73,35 @@ same(
   "pnpm where names the unfetched tool and its script, not a lint verdict",
   failuresOf(job(fetchLog)).map(({ file, error }) => ({ file, error })),
   [{ file: "tooling/ci/actionlint.mjs", error: line }],
+)
+
+const telemetryOff = "ASTRO_TELEMETRY_DISABLED"
+const tracked = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean)
+const scriptsRunningAstro = tracked
+  .filter((file) => file.endsWith("package.json"))
+  .flatMap((file) =>
+    Object.entries(JSON.parse(fs.readFileSync(path.join(root, file), "utf8")).scripts ?? {}).flatMap(([name, line]) =>
+      line
+        .split("&&")
+        .map((command) => command.trim())
+        .filter((command) => /(^|\s)astro\s/.test(command))
+        .map((command) => ({ where: `${file} ${name}`, off: command.startsWith(`${telemetryOff}=1 `) })),
+    ),
+  )
+const filesRunningAstro = tracked
+  .filter((file) => /\.(mjs|ts)$|Dockerfile$/.test(file))
+  .filter((file) => {
+    const text = fs.readFileSync(path.join(root, file), "utf8")
+    return /"exec",\s*"astro"|exec astro /.test(text)
+  })
+  .map((file) => ({ where: file, off: fs.readFileSync(path.join(root, file), "utf8").includes(`${telemetryOff}`) }))
+same(
+  "every astro command the repo runs (scripts, tests, journeys and the self-host image) turns Astro's telemetry off, so no build reaches telemetry.astro.build, the one outside host a test reached with outside connections refused",
+  [...scriptsRunningAstro, ...filesRunningAstro].filter(({ off }) => !off).map(({ where }) => where),
+  [],
+)
+same(
+  "the scan finds the astro commands it holds",
+  [scriptsRunningAstro.length >= 4, filesRunningAstro.length >= 4],
+  [true, true],
 )

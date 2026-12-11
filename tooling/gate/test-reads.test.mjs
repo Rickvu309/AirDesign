@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { proofPlan } from "../../.agents/skills/verify-airdesign/bin/prove-plan.mjs"
-import { readersOf, testReads } from "./test-reads.mjs"
+import { pinnedBy, readersOf, testReads } from "./test-reads.mjs"
 import { same } from "../shared/same.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
@@ -61,6 +61,11 @@ try {
   put("apps/web/src/site-favicon.test.ts", "readFileSync(new URL(`../../site/public/${name}`, import.meta.url))\n")
   put("apps/web/src/whole-app.test.ts", 'readdirSync(new URL("../../site/", import.meta.url))\n')
   put("apps/site/src/access/sign-in.test.ts", 'readFileSync(new URL("./sign-in/form.astro", import.meta.url))\n')
+  put("packages/pin/src/index.ts")
+  put(
+    "tests/pin-exports.test.ts",
+    'const namesIn = (file) => {\n  const text = readFileSync(path.join(root, file), "utf8")\n  return text\n}\n\n\n\nit("pins the door", () => {\n  expect(namesIn("packages/pin/src/index.ts")).toEqual([])\n})\n',
+  )
   const tracked = execFileSync("find", [".", "-type", "f"], { cwd: folder, encoding: "utf8" })
     .split("\n")
     .filter(Boolean)
@@ -145,6 +150,16 @@ try {
     [readersOf(reads, "apps/web/public/favicon-32.png"), readersOf(reads, "tests/browser/home.spec.ts")],
     [["apps/web/src/favicon.test.ts"], []],
   )
+  same(
+    "a path handed to the test's own helper that reads it is a read, as the Doom exports pin reads Doom's door, which PR 3271 met only in ci",
+    [readersOf(reads, "packages/pin/src/index.ts"), pinnedBy(reads, ["packages/pin/src/index.ts"])],
+    [["tests/pin-exports.test.ts"], ["tests/pin-exports.test.ts"]],
+  )
+  same(
+    "a folder read is no pin: only a test that reads the changed file itself is",
+    pinnedBy(reads, ["specs/doom-runs/DoomRuns.tla", "packages/doom/src/library/themes/new.json"]),
+    [],
+  )
   same("a script that is not a test is no reader", Object.keys(reads).includes("scripts/notscript.mjs"), false)
   same("a test with no path reads nothing", reads["scripts/quiet.test.mjs"], [])
 } finally {
@@ -182,6 +197,14 @@ same(
     ".agents/skills/verify-airdesign/journeys/new-journey.mjs",
     ".agents/skills/verify-airdesign/features/new-feature.md",
   ].map((file) => readersOf(real, file).includes(".agents/skills/verify-airdesign/features/features.test.mjs")),
+  [true, true],
+)
+same(
+  "the pins authors met only in ci are pins of what they pin",
+  [
+    pinnedBy(real, ["packages/doom/src/index.ts"]).includes("tests/doom-exports.test.ts"),
+    pinnedBy(real, ["packages/doom/src/testing/index.ts"]).includes("tests/doom-exports.test.ts"),
+  ],
   [true, true],
 )
 same("no test reads a path nobody wrote", readersOf(real, "no/such/file.txt"), [])

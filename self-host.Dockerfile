@@ -7,6 +7,7 @@ RUN pnpm fetch
 COPY . .
 RUN pnpm install --offline --frozen-lockfile --filter "@airdesign/api..." --filter "web..." --filter "@airdesign/site..."
 RUN pnpm --filter "@airdesign/api..." --filter "web..." --filter "@airdesign/site^..." run build
+ENV ASTRO_TELEMETRY_DISABLED=1
 RUN pnpm --filter @airdesign/site exec astro build
 RUN pnpm --filter @airdesign/api deploy --prod --legacy /app/apps/api
 

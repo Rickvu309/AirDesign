@@ -58,8 +58,21 @@ const readsAFile =
 const readsFromDisk =
   /\b(?:readFileSync|readFile|readdirSync|readdir|statSync|lstatSync|existsSync|globSync|createReadStream)\s*\(/
 const linesBefore = 3
+const helperLines = 3
+const helperStart = /(?:\bconst\s+(\w+)\s*=\s*(?:async\s*)?\(|\bfunction\s+(\w+)\s*\()/
 
-const namesIn = (text) => {
+const readingHelpers = (lines) =>
+  lines.flatMap((line, number) => {
+    const found = helperStart.exec(line)
+    const name = found?.[1] ?? found?.[2]
+    return name !== undefined && readsFromDisk.test(lines.slice(number, number + helperLines + 1).join("\n"))
+      ? [name]
+      : []
+  })
+
+const scriptTest = /^(?:scripts|tooling\/[^/]+)\/[^/]+\.test\.mjs$/
+
+const namesIn = (text, test) => {
   const lines = text.split("\n")
   const offsets = [0]
   for (const line of lines) offsets.push(offsets.at(-1) + line.length + 1)
@@ -73,7 +86,10 @@ const namesIn = (text) => {
     }
     return low
   }
-  const readingLines = lines.flatMap((line, number) => (readsAFile.test(line) ? [number] : []))
+  const helpers = scriptTest.test(test) ? [] : readingHelpers(lines)
+  const helperCall = helpers.length === 0 ? undefined : new RegExp(`\\b(?:${helpers.join("|")})\\s*\\(`)
+  const reads = (chunk) => readsAFile.test(chunk) || (helperCall?.test(chunk) ?? false)
+  const readingLines = lines.flatMap((line, number) => (reads(line) ? [number] : []))
   const usedInARead = (at) => {
     const name = /(?:const|let|var)\s+(\w+)\s*=\s*$/.exec(text.slice(Math.max(0, at - 80), at))?.[1]
     if (name === undefined) return false
@@ -82,7 +98,7 @@ const namesIn = (text) => {
     return readingLines.some((number) => number !== own && mention.test(lines[number]))
   }
   const nearARead = (at) =>
-    readsAFile.test(lines.slice(Math.max(0, lineOf(at) - linesBefore), lineOf(at) + 1).join("\n")) || usedInARead(at)
+    reads(lines.slice(Math.max(0, lineOf(at) - linesBefore), lineOf(at) + 1).join("\n")) || usedInARead(at)
   const direct = (at) => readsFromDisk.test(lines[lineOf(at)])
   const names = [...text.matchAll(single), ...text.matchAll(templateFolder)]
     .filter((match) => nearARead(match.index))
@@ -103,7 +119,7 @@ export const testReads = (root, files) => {
     files
       .filter((file) => testFile.test(file) && fs.existsSync(path.join(root, file)))
       .map((test) => {
-        const names = namesIn(fs.readFileSync(path.join(root, test), "utf8"))
+        const names = namesIn(fs.readFileSync(path.join(root, test), "utf8"), test)
         const links = names
           .flatMap((found) => linksFor({ ...found, from: test }, tracked, inFolder))
           .filter((link) => link !== test)
@@ -115,5 +131,11 @@ export const testReads = (root, files) => {
 export const readersOf = (reads, file) =>
   Object.entries(reads)
     .filter(([, links]) => links.some((link) => link === file || (link.endsWith("/") && file.startsWith(link))))
+    .map(([test]) => test)
+    .sort()
+
+export const pinnedBy = (reads, changed) =>
+  Object.entries(reads)
+    .filter(([, links]) => links.some((link) => changed.includes(link)))
     .map(([test]) => test)
     .sort()

@@ -73,7 +73,12 @@ export const findings = ({ deadFiles, deadUnits, unusedExports }) =>
 export const ceiling = (dead, kept) => {
   const found = findings(dead)
   return {
-    fresh: [...found].filter(([key]) => !(key in kept)).map(([, message]) => message),
+    fresh: [...found]
+      .filter(([key]) => !(key in kept))
+      .map(
+        ([key, message]) =>
+          `${message} To keep it on purpose, add this line to ${keptFile}: ${JSON.stringify(key)}: "<why it stays>",`,
+      ),
     stale: Object.keys(kept)
       .filter((key) => !found.has(key))
       .map((key) => `${key} is listed in ${keptFile} but nothing reports it now. Delete its line.`),

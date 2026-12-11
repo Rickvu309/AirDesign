@@ -17,6 +17,7 @@ import { unrecordedSeconds } from "../timings/spec-seconds.mjs"
 import { firstUnitTimings } from "../timings/timings.mjs"
 import { importGraph, scriptFolders, scriptTestsReached } from "./reached-script-tests.mjs"
 import { importsOf, relatedTestsOf, vitestScopes } from "./related-tests.mjs"
+import { pinnedBy } from "./test-reads.mjs"
 import {
   readUnitSeconds,
   testFilesByProject,
@@ -49,6 +50,7 @@ export const testsFor = ({
   firstTimings = {},
   distance = () => 0,
   blockScope,
+  pins = [],
 }) => {
   const reach = unitTestsIn(map.unitTests, inventory)
   const reached = new Set(reach.filter((file) => qualityCardTestIn(file, blockScope)))
@@ -57,7 +59,9 @@ export const testsFor = ({
   const weight = (file) => cost(estimate(file))
   const deferred = new Set(Object.keys(firstTimings).filter((file) => cost(firstTimings[file]) > unitSecondsBudget))
   const mandatory = new Set(
-    [...changed, ...ownTests(changed, [...reached])].filter((file) => reached.has(file) && !deferred.has(file)),
+    [...changed, ...ownTests(changed, [...reached]), ...pins].filter(
+      (file) => reached.has(file) && !deferred.has(file),
+    ),
   )
   const readers = new Set(map.readers)
   const candidates = [...new Set([...readers, ...(map.unitTests === "all" ? [] : related)])].filter(
@@ -212,6 +216,7 @@ export const selectLocalUnitTests = async ({
     inventory,
     changed,
     blockScope,
+    pins: pinnedBy(graph.reads ?? {}, changed),
     firstTimings: changed.includes(unitSecondsFile) ? firstUnitTimings(folderRoot, base) : {},
     seconds: related.length > 0 || map.readers.length > 0 ? estimatedSeconds(folderRoot) : {},
     distance: (file) =>

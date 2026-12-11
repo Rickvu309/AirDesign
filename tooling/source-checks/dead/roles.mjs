@@ -17,6 +17,22 @@ const scanned = [
 ]
 const sourceReadingTests = ["apps/web/src/editor/color-parity.test.ts", "tests/spec-replay.test.ts"]
 
+const shapesReads = [
+  /(^|\/)pack\.yml$/,
+  /^specs\/[^/]+\/covers\.json$/,
+  /(^|\/)package\.json$/,
+  /^apps\/[^/]+\/[^/]+\.html$/,
+  /\.rule\.md$/,
+]
+
+export const readsChange = (changed) =>
+  changed.some(
+    (file) =>
+      file === "tooling/source-checks/dead/kept.json" ||
+      shapesReads.some((pattern) => pattern.test(file)) ||
+      (code.test(file) && scanned.some((pattern) => pattern.test(file))),
+  )
+
 export const git = (root, args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean)
 

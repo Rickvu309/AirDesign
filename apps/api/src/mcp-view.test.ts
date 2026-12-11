@@ -146,13 +146,12 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
       const opened = (await agent.callTool({ name: viewTools.open, arguments: { deck: unseen } }))
         .structuredContent as Opened
       const [slide] = doom.slidesOf(doom.readFold(opened.fold)!).map((each) => each.id)
-      const asked = performance.now()
       const answer = await agent.callTool({
         name: "airdesign_execute",
         arguments: { deck: unseen, script: `screenshot({ target: ${JSON.stringify(slide)} })` },
       })
-      expect(answer.structuredContent).toMatchObject({ ok: true, deck: unseen })
-      expect(performance.now() - asked).toBeLessThan(3_000)
+      expect(answer.structuredContent).toMatchObject({ ok: true, deck: unseen, screenshots: [slide] })
+      expect((answer.content as readonly Block[]).filter((block) => block.type === "image")).toHaveLength(1)
     } finally {
       await agent.close()
       await app.close()

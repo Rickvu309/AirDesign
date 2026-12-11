@@ -187,6 +187,21 @@ export default async function drive(kit) {
       .end(chatHostPage(`${sandboxOrigin}/view`, shown))
   })
   const hostOrigin = `http://127.0.0.1:${String(await listen(host))}`
+  const sinceHeld = () =>
+    relayed.some((relay) => relay.name === "airdesign_view_since" && relay.answered === undefined && !relay.endedByHost)
+  let lastState
+  const openDeckOf = async (call) => {
+    lastState = await call("tools/call", { name: "airdesign_get_app_state", arguments: {} })
+    expect(lastState.result.structuredContent).toHaveProperty("openDeck")
+    return lastState.result.structuredContent.openDeck?.deck ?? null
+  }
+  const untilViewHolds = async (call) => {
+    await expect.poll(sinceHeld, { timeout: 30_000, message: "a view holds a wait for edits on the server" }).toBe(true)
+    await expect
+      .poll(() => openDeckOf(call), { timeout: 30_000, message: "the server names the deck its held view shows" })
+      .toBe(deck)
+    return lastState
+  }
   const seenBy = (name) => page.evaluate((name) => window.host[name], name)
   const tell = (name, method, params) =>
     page.evaluate(({ name, method, params }) => window.tell(name, method, params), { name, method, params })
@@ -263,6 +278,7 @@ export default async function drive(kit) {
       `An outside agent built slide ${slide} with a picture from ${verifyImageHost}; the open view followed, read the picture with airdesign_view_media and painted it from a data: URL.`,
     )
 
+    await untilViewHolds(agent)
     const shot = await execute(agent, { deck, script: `screenshot({ target: ${JSON.stringify(slide)} })` })
     expect(shot.structuredContent.screenshots).toEqual([slide])
     const images = shot.content.filter((block) => block.type === "image")
@@ -339,8 +355,7 @@ export default async function drive(kit) {
       unfaulted,
     })
 
-    const state = await chat("tools/call", { name: "airdesign_get_app_state", arguments: {} })
-    expect(state.result?.structuredContent).toMatchObject({ openDeck: { deck } })
+    const state = await untilViewHolds(chat)
     await page.evaluate(() => window.frameView("listed", { streams: true }))
     await expect.poll(async () => (await seenBy("listed"))?.heard).toContain("ui/notifications/initialized")
     await tell("listed", "ui/notifications/tool-result", state.result)
@@ -364,12 +379,7 @@ export default async function drive(kit) {
 
     await streamedInput({ page, deck, seenBy, tell, ask, unfaulted, capture, note })
 
-    const openDeck = async () => {
-      const state = await agent("tools/call", { name: "airdesign_get_app_state", arguments: {} })
-      expect(state.result.structuredContent).toHaveProperty("openDeck")
-      return state.result.structuredContent.openDeck?.deck ?? null
-    }
-    await expect.poll(openDeck).toBe(deck)
+    await untilViewHolds(agent)
     const tornDown = Date.now()
     const holding = []
     for (const name of ["view", "plain", "streamed", "cancelled"]) {
@@ -384,7 +394,7 @@ export default async function drive(kit) {
     const endedSince = () => relayed.filter((relay) => relay.name === "airdesign_view_since" && relay.endedByHost)
     await expect.poll(() => endedSince().length).toBeGreaterThanOrEqual(3)
     writeFileSync(path.join(out, "probe-relayed.json"), JSON.stringify({ tornDown, relayed }, null, 2))
-    await expect.poll(openDeck, { timeout: 2_000 }).toBeNull()
+    await expect.poll(() => openDeckOf(agent), { timeout: 2_000 }).toBeNull()
     note(
       `Every view cancelled its held calls before acknowledging teardown. The host ended ${String(endedSince().length)} waits to /mcp and the server cleared the open deck within two seconds.`,
     )

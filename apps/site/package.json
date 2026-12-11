@@ -5,9 +5,9 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "pnpm --filter @airdesign/site^... run build && astro check && astro build",
-    "preview": "astro preview",
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "pnpm --filter @airdesign/site^... run build && ASTRO_TELEMETRY_DISABLED=1 astro check && ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "deploy": "pnpm build --mode hosted && wrangler deploy --keep-vars --var COMMIT:$(git rev-parse HEAD)"
   },
   "dependencies": {

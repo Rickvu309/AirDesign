@@ -7,6 +7,7 @@ import { readSpecSeconds, specFiles, specFolder, weightedShares } from "../timin
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "../test-selection/unit-test-files.mjs"
 import { partsOf, validate } from "./validate-steps.mjs"
 import { reachesWebBuild } from "../ci/bundle-budgets/bundle-budgets.mjs"
+import { readsChange } from "../source-checks/dead/roles.mjs"
 
 export const specCache = path.join(os.homedir(), ".cache", "airdesign", "spec-results")
 export { designScans }
@@ -176,7 +177,7 @@ const rows = [
     preflight: true,
     gate: { order: 1 },
   },
-  { name: "dead-code", kind: "rule", command: "pnpm", args: ["dead-code", "--check"] },
+  { name: "dead-code", kind: "rule", command: "pnpm", args: ["dead-code", "--check"], beforePush: readsChange },
   { name: "dead-copy", kind: "rule", command: "pnpm", args: ["dead-code", "--copy"] },
   { name: "actionlint", kind: "rule", command: "node", args: ["tooling/ci/actionlint.mjs"], gate: { order: 17 } },
   {
@@ -565,8 +566,18 @@ export const defineCheckSteps = (rows) => {
       ]),
     skippedByGate: (changed) => {
       const ran = new Set(namedBy(changed).map((row) => row.name))
-      return outsideGate.filter((row) => !ran.has(row.name)).map((row) => row.name)
+      return outsideGate
+        .filter((row) => !ran.has(row.name))
+        .map((row) =>
+          row.beforePush?.(changed)
+            ? `${row.name} (pnpm land runs ${[row.command, ...row.args].join(" ")} before the push)`
+            : row.name,
+        )
     },
+    beforePush: (changed) =>
+      outsideGate
+        .filter((row) => row.beforePush?.(changed) && !namedBy(changed).includes(row))
+        .map((row) => tuple(row)),
     aloneCommand: (file) => rerun.gate.select({ tests: [file] }, tuple(rerun)).slice(1),
     rerunsAlone: (name) => name === rerun?.name,
     kindOf: (name) => byName.get(name)?.kind,

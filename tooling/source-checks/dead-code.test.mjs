@@ -311,7 +311,7 @@ try {
     "packages/shapes/src/export.ts#unread": " ",
   })
   same("a new unused export is named with its fix", fresh, [
-    "packages/shapes/src/inside.ts:1 readInside is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it. If a later pull request will read it, add it in that pull request.",
+    `packages/shapes/src/inside.ts:1 readInside is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it. If a later pull request will read it, add it in that pull request. To keep it on purpose, add this line to ${keptFile}: "packages/shapes/src/inside.ts#readInside": "<why it stays>",`,
   ])
   same("a listed name nothing reports is stale", stale, [
     `packages/shapes/src/used.ts#used is listed in ${keptFile} but nothing reports it now. Delete its line.`,
@@ -343,6 +343,31 @@ try {
         ["packages/shapes/src/only-tested.ts", ["packages/shapes/src/only-tested.test.ts"]],
       ],
     ],
+  )
+  write("packages/shapes/src/helped.ts", `export const helper = () => 27\nexport const helped = () => helper()\n`)
+  write("apps/web/worker/helped-use.ts", `import { helped } from "../../../packages/shapes/src/helped.ts"\nhelped()\n`)
+  write(
+    "packages/shapes/src/stale-reader.ts",
+    `import { helper } from "./helped.ts"\nexport const live = () => 28\nexport const staleReader = () => helper()\n`,
+  )
+  write("apps/web/worker/live-use.ts", `import { live } from "../../../packages/shapes/src/stale-reader.ts"\nlive()\n`)
+  const helperFinding = "packages/shapes/src/helped.ts#helper"
+  const readerKey = "packages/shapes/src/stale-reader.ts#staleReader"
+  const cascade = findings(deadCode(repo))
+  same(
+    "an export read only by a dead declaration is named in the same run, so deleting what the run names leaves nothing new",
+    [cascade.has(readerKey), cascade.has(helperFinding)],
+    [true, true],
+  )
+  same(
+    "a dead declaration kept on purpose still reads what it reads",
+    findings(deadCode(repo, { kept: { [readerKey]: "kept on purpose" } })).has(helperFinding),
+    false,
+  )
+  same(
+    "each new finding names both fixes: delete it, or the exact line that keeps it",
+    ceiling(deadCode(repo), {}).fresh.find((message) => message.startsWith("packages/shapes/src/helped.ts:1 helper")),
+    `packages/shapes/src/helped.ts:1 helper is exported and no other file reads it. Remove the export keyword; if nothing in the file reads it either, remove it, or use it. If a later pull request will read it, add it in that pull request. To keep it on purpose, add this line to ${keptFile}: "${helperFinding}": "<why it stays>",`,
   )
 } finally {
   fs.rmSync(repo, { recursive: true, force: true })
