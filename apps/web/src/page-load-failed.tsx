@@ -6,7 +6,7 @@ import { productCopy } from "@/copy/product-copy"
 import { browserRecovery, recovered, type Recovery } from "@/lib/page-load"
 import { sendCrash } from "./crash-report"
 
-export function PageLoadFailed({ onReload = () => window.location.reload() }: { readonly onReload?: () => void }) {
+function PageLoadFailed({ onReload = () => window.location.reload() }: { readonly onReload?: () => void }) {
   const reload = useRef<HTMLButtonElement>(null)
   useEffect(() => reload.current?.focus(), [])
   return (
