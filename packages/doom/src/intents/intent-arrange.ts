@@ -98,20 +98,22 @@ function topOf(doom: Doom, slide: NodeId, id: NodeId): NodeId | undefined {
 export function joinedTops(doom: Doom, slide: NodeId, ids: readonly NodeId[]): ReadonlySet<NodeId> {
   const links = new Map<NodeId, NodeId[]>()
   const link = (from: NodeId, to: NodeId) => links.set(from, [...(links.get(from) ?? []), to])
+  const queue = ids.flatMap((id) => topOf(doom, slide, id) ?? [])
   for (const node of descendantsOf(doom, slide)) {
     const line = propOf(node, "geometry")
     if (line?.kind !== "line") continue
     const own = topOf(doom, slide, node.id)
     if (own === undefined) continue
     for (const end of [line.start, line.end]) {
-      const top = "node" in end ? topOf(doom, slide, end.node) : undefined
+      if (!("node" in end)) continue
+      const top = topOf(doom, slide, end.node)
+      if (top === undefined) queue.push(own)
       if (top === undefined || top === own) continue
       link(own, top)
       link(top, own)
     }
   }
   const tops = new Set<NodeId>()
-  const queue = ids.flatMap((id) => topOf(doom, slide, id) ?? [])
   for (let at = 0; at < queue.length; at += 1) {
     const top = queue[at]!
     if (tops.has(top)) continue

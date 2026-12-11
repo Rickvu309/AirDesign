@@ -259,3 +259,40 @@ it("lays out only the layers a move joins, not every text on the slide", () => {
     expect(measured).toBeLessThanOrEqual(8)
   }
 })
+
+it("moves a line joined to layers on another slide as laying out the whole slide would", () => {
+  const box = (x: number, y: number) => ({ x, y, w: 120, h: 80, rotation: 0, flipH: false, flipV: false })
+  const grown = doomFromTree({
+    theme: plainTheme,
+    slides: [
+      { children: [{ type: "frame", name: "held", props: { box: box(400, 200) } }] },
+      {
+        children: [
+          { type: "shape", name: "near", props: { box: box(40, 40), fills: opaque } },
+          {
+            type: "shape",
+            name: "line",
+            props: (ids: Readonly<Record<string, NodeId>>) => ({
+              box: box(900, 600),
+              geometry: {
+                kind: "line" as const,
+                start: { node: ids.held!, site: "r" as const },
+                end: { node: ids.held!, site: "t" as const },
+                route: "elbow" as const,
+                arrows: ["none", "arrow"] as const,
+              },
+              strokes: opaque,
+            }),
+          },
+        ],
+      },
+    ],
+  })
+  const intent = { op: "move", targets: [grown.ids.held!, grown.ids.near!] } as Intent
+  const boxes = new Map<NodeId, Box>()
+  for (const slide of grown.slides)
+    for (const [id, each] of solveLayout(grown.doom, slide, estimate)) boxes.set(id, each)
+  expect(compileIntent(grown.doom, intent, minter(), placement, starts, { read: grown.doom })).toEqual(
+    compileIntent(grown.doom, intent, minter(), placement, starts, { read: grown.doom, boxes }),
+  )
+})
