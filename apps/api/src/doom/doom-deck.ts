@@ -11,7 +11,7 @@ import { readRunRecord, readRunTimes } from "./doom-run-record.js"
 import { trimAfterSave } from "./history-trim.js"
 import { positionRows } from "./doom-run-positions.js"
 import { startAuthor, startEdit, type DeckStart } from "./doom-start.js"
-import { byPerson, type EditBy } from "./edit-by.js"
+import { byPerson, proves, type EditBy } from "./edit-by.js"
 import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 
 const headSql =
@@ -223,7 +223,7 @@ export async function editDoom(
   stores = Number.POSITIVE_INFINITY,
   trim = false,
 ) {
-  if (!by.authors(parsed.edit)) return editRefusal({ refused: "shape" })
+  if (!proves(by, parsed.edit)) return editRefusal({ refused: "shape" })
   const { email } = by
   const { seeds, regrouped, removed: nulled, relinked } = seedsOf(parsed.edit)
   let removed = nulled

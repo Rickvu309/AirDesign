@@ -69,6 +69,9 @@ const inFile = (filename, home) => filename === home || filename.endsWith(`/${ho
 const castMessage = (name) =>
   `Cast to ${name} only in ${brands.get(name).home}, which mints it once from proof: ${brands.get(name).fix}.`
 
+const renamedMessage = (name) =>
+  `Re-export ${name} under its own name, so every file that calls it is still checked: ${mints.get(name).fix}.`
+
 const mintMessage = (name) => {
   const mint = mints.get(name)
   return `Call ${name} only in ${mint.homes[0]}, where the caller it names was proven: ${mint.fix}.`
@@ -117,6 +120,11 @@ const rule = {
       MemberExpression(node) {
         if (!node.computed) named(node, node.property?.name)
         else if (node.property?.type === "Literal") named(node, node.property.value)
+      },
+      ExportSpecifier(node) {
+        const local = node.local?.name ?? node.local?.value
+        const exported = node.exported?.name ?? node.exported?.value
+        if (mints.has(local) && exported !== local) context.report({ node, message: renamedMessage(local) })
       },
       Property(node) {
         if (node.parent?.type === "ObjectPattern" && !node.computed) named(node, node.key?.name ?? node.key?.value)

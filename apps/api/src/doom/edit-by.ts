@@ -12,6 +12,7 @@ export class EditBy {
     this.email = email
     this.#agent = agent
     this.#run = run
+    Object.freeze(this)
   }
 
   static byPerson(email: string): EditBy {
@@ -26,15 +27,16 @@ export class EditBy {
     return new EditBy(email, undefined, run)
   }
 
-  authors(edit: Readonly<Record<string, unknown>>): boolean {
+  static proves(by: EditBy, edit: Readonly<Record<string, unknown>>): boolean {
+    if (typeof by !== "object" || by === null || !(#agent in by)) return false
     const author = edit.author
     const kind = fieldOf(author, "kind")
-    if (this.#agent === undefined && this.#run === undefined) return kind === "person"
+    if (by.#agent === undefined && by.#run === undefined) return kind === "person"
     if (kind !== "agent") return false
-    if (this.#agent !== undefined) return fieldOf(author, "id") === this.#agent
+    if (by.#agent !== undefined) return fieldOf(author, "id") === by.#agent
     const writes = edit.writes
-    return fieldOf(author, "run") === this.#run && edit.phase === "stop" && Array.isArray(writes) && writes.length === 0
+    return fieldOf(author, "run") === by.#run && edit.phase === "stop" && Array.isArray(writes) && writes.length === 0
   }
 }
 
-export const { byPerson, byAgent, bySweep } = EditBy
+export const { byPerson, byAgent, bySweep, proves } = EditBy
