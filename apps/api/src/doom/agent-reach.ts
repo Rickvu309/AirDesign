@@ -12,6 +12,7 @@ export const reachCaps = { readsPerChat: 200, readsPerAccount: 2_000, titles: 5_
 const shownName = 60
 const namedSources = 3
 const allowCap = 2_100
+const nameSpare = 2
 
 type Crossing = Awaited<ReturnType<NonNullable<DeckHost["crossing"]>>>
 
@@ -222,7 +223,17 @@ async function unseenTitles(db: Sql, target: DeckId, matched: readonly Title[]):
   if (matched.length === 0) return matched
   const { rows } = await db.query<{ name: string }>(targetNameSql, [target])
   const named = wordsOf(rows[0]?.name ?? "")
-  return matched.filter(({ name }) => !named.includes(wordsOf(name)))
+  return matched.filter(({ name }) => !carried(named, wordsOf(name)))
+}
+
+function carried(name: string, title: string): boolean {
+  if (!name.startsWith(title)) return false
+  return (
+    name
+      .slice(title.length)
+      .split(" ")
+      .filter((word) => word !== "").length <= nameSpare
+  )
 }
 
 type Source = {
@@ -232,14 +243,15 @@ type Source = {
   readonly readers: number
 }
 
-function allowAll(held: readonly Source[], target: DeckId): string {
-  const decks: string[] = []
-  for (const { deck } of held) {
-    const next = [...decks, deck ?? "earlier"]
-    if (`copy:${next.join(",")}:${target}`.length > allowCap) break
-    decks.push(deck ?? "earlier")
+function allowedAtOnce(pending: readonly Source[], target: DeckId): readonly Source[] {
+  let length = `copy:${target}`.length
+  const covered: Source[] = []
+  for (const source of pending) {
+    length += (source.deck ?? "earlier").length + 1
+    if (covered.length > 0 && length > allowCap) break
+    covered.push(source)
   }
-  return `copy:${decks.join(",")}:${target}`
+  return covered
 }
 
 export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom.Edit): Promise<Crossing> {
@@ -283,7 +295,12 @@ export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom
   if (first === undefined) return {}
   const allowOf = (source: Source) => `copy:${source.deck ?? "earlier"}:${target}`
   const readers = audience.open ? null : audience.readers
-  const held = reach.asks ? sources.filter((source) => !reach.allowed.has(allowOf(source))) : []
+  const held = reach.asks
+    ? allowedAtOnce(
+        sources.filter((source) => !reach.allowed.has(allowOf(source))),
+        target,
+      )
+    : []
   const [one, ...rest] = held
   if (one !== undefined)
     return {
@@ -301,7 +318,7 @@ export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom
           fromReaders: source.readers,
         })),
         more: Math.max(0, held.length - namedSources),
-        allowAll: allowAll(held, target),
+        allowAll: `copy:${held.map((source) => source.deck ?? "earlier").join(",")}:${target}`,
       },
     }
   const run = edit.author.kind === "agent" ? edit.author.run : undefined

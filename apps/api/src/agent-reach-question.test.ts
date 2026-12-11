@@ -61,6 +61,35 @@ describe("a private title the target deck's readers already see", () => {
       ask: { from: JSON.stringify(name) },
     })
   })
+
+  it("asks when the name holds the title anywhere but its start, or with more than two words after it", async () => {
+    const { stack, collaborator, rename, agentOf, chat } = reach
+    const person = await stack.person("guesses")
+    const tag = randomBytes(3).toString("hex")
+    const titles = [`Layoff list ${tag}`, `Acquisition ${tag} terms`, `Board pay ${tag}`]
+    const names = [
+      `Notes ${titles.join(", ")}, ${Array.from({ length: 40 }, (_, at) => `Guess ${tag} ${String(at)}`).join(", ")}`,
+      `Team ${titles[1]!}`,
+      `${titles[2]!} one two three`,
+    ]
+    for (const title of titles) await rename(await stack.deckOf(person), title)
+    const targets: string[] = []
+    for (const name of names) {
+      const target = await stack.deckOf(person)
+      await rename(target, name)
+      await stack.post(shareRoutes.share.path, { deck: target, email: collaborator.email, role: "can-edit" }, person)
+      targets.push(target)
+    }
+    const aira = await agentOf(person, "aira")
+    const said = chat()
+    await aira.state(said)
+    const landed: string[] = []
+    for (const title of titles)
+      if ((await aira.execute(targets[0], insertText(title), said)).ok === true) landed.push(title)
+    for (const [at, title] of [titles[1]!, titles[2]!].entries())
+      if ((await aira.execute(targets[at + 1], insertText(title), said)).ok === true) landed.push(title)
+    expect(landed).toEqual([])
+  })
 })
 
 describe("one question for a write that copies from many decks", () => {
@@ -92,6 +121,38 @@ describe("one question for a write that copies from many decks", () => {
     expect(await aira.execute(shared, insertText("Summary"), { ...said, allowed: [asked.ask.allowAll] })).toMatchObject(
       { ok: true },
     )
+  })
+
+  it("counts only the decks one yes allows when their list is longer than an allowance holds", async () => {
+    const { stack, collaborator, agentOf, chat } = reach
+    const person = await stack.person("many-many")
+    const shared = await stack.deckOf(person)
+    await stack.post(shareRoutes.share.path, { deck: shared, email: collaborator.email, role: "can-edit" }, person)
+    const aira = await agentOf(person, "aira")
+    const said = chat()
+    const seed = await stack.deckOf(person)
+    await aira.execute(seed, "get()", said)
+    const copies = 150
+    await stack.admin.query(
+      `insert into deck.doom select (jsonb_populate_record(null::deck.doom, to_jsonb(d) || jsonb_build_object('id', $1 || lpad(n::text, 4, '0')))).* from deck.doom d, generate_series(1, $2) n where d.id = $1`,
+      [seed, copies],
+    )
+    await stack.admin.query(
+      `insert into deck.agent_read (scope, deck, made) select r.scope, $1 || lpad(n::text, 4, '0'), false from deck.agent_read r, generate_series(1, $2) n where r.deck = $1`,
+      [seed, copies],
+    )
+    let allowed: string[] = []
+    let counted = 0
+    for (let card = 0; card < 3; card += 1) {
+      const asked = await aira.execute(shared, insertText("Summary"), { ...said, allowed })
+      if (asked.ok === true) break
+      expect(asked.ask.allowAll.length).toBeLessThanOrEqual(2_100)
+      expect(1 + asked.ask.also.length + asked.ask.more).toBe(asked.ask.allowAll.split(":")[1].split(",").length)
+      counted += 1 + asked.ask.also.length + asked.ask.more
+      allowed = [...allowed, asked.ask.allowAll]
+    }
+    expect(counted).toBe(copies + 1)
+    expect(await aira.execute(shared, insertText("Summary"), { ...said, allowed })).toMatchObject({ ok: true })
   })
 
   it("never lets one deck's yes or a forged list reach a deck the person was not asked about", async () => {
