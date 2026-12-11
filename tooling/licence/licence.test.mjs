@@ -1,85 +1,20 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
-import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
-import { fileURLToPath } from "node:url"
-import { gzipSync } from "node:zlib"
+import { config, put, repo } from "./fixtures/licence-repo.mjs"
 import {
   answerFaults,
   configFile,
   holderNamed,
   legalKeys,
-  importFaults,
   licenceFaults,
-  manifestLicence,
   placeholder,
   setConfig,
   withLicence,
   writeLicence,
 } from "./licence.mjs"
-
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
-const agpl = fs.readFileSync(path.join(repoRoot, "LICENSE"))
-
-const put = (root, file, text) => {
-  fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true })
-  fs.writeFileSync(path.join(root, file), text)
-}
-
-const config = (extra = {}) => ({
-  holder: placeholder,
-  year: 2026,
-  product: "AGPL-3.0-only",
-  mit: ["plugins/airdesign"],
-  trademark: "draft",
-  contributorTerms: "off",
-  history: "unanswered",
-  marks: [{ name: "The Example mark", owner: "Example Inc", files: ["apps/web/src/example-mark.svg"] }],
-  ownArtwork: [{ file: "apps/web/public/favicon-art.svg", reason: "the tab icon, drawn by us" }],
-  thirdParty: [
-    { name: "Icons", licence: "ISC", files: ["apps/web/src/icons/LICENSE"], fingerprints: ["l16 6.5a.5.5 0 0 1"] },
-  ],
-  ...extra,
-})
-
-const repo = ({ licence = true, settings = config() } = {}) => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "licence-"))
-  execFileSync("git", ["init", "-q"], { cwd: root })
-  if (licence) fs.writeFileSync(path.join(root, "LICENSE"), agpl)
-  put(root, configFile, `${JSON.stringify(settings, null, 2)}\n`)
-  put(root, "package.json", '{\n  "name": "airdesign",\n  "version": "0.0.1",\n  "private": true\n}\n')
-  put(
-    root,
-    "packages/doom/package.json",
-    '{\n  "name": "@airdesign/doom",\n  "version": "0.0.0",\n  "private": true\n}\n',
-  )
-  put(root, "apps/web/package.json", '{\n  "name": "web",\n  "private": true\n}\n')
-  put(root, "apps/site/package.json", '{\n  "name": "@airdesign/site",\n  "private": true\n}\n')
-  put(root, "CONTRIBUTING.md", "# Contributing\n\nRun the checks.\n")
-  put(root, "apps/web/src/icons/LICENSE", "ISC License\n")
-  put(root, "tooling/assets/icon-packs/sources.yml", "k8s:\n  version: icons\n  terms: Apache-2.0\n")
-  put(root, "apps/api/logos/sources.json", '{ "sources": { "logos": { "version": "1", "licence": "CC0-1.0" } } }\n')
-  fs.writeFileSync(
-    path.join(root, "apps/api/logos/logo-set.json.gz"),
-    gzipSync(JSON.stringify({ made: "2026-12-04", brands: [{ name: "A" }, { name: "B" }] })),
-  )
-  put(root, "apps/web/src/example-mark.svg", '<svg viewBox="0 0 24 24"><path d="M1 1h2"/></svg>\n')
-  put(root, "apps/web/public/favicon-art.svg", '<svg viewBox="0 0 24 24"><path d="M1 1h2"/></svg>\n')
-  put(
-    root,
-    "packages/taste/files/air-mode/SKILL.md",
-    '---\nname: air-mode\ndescription: "Start here."\n---\n\nRead kit.\n',
-  )
-  put(root, "packages/taste/files/playbooks/new-deck/SKILL.md", '---\nname: new-deck\ndescription: "New."\n---\n')
-  put(root, "packages/taste/files/principles/plain-words/SKILL.md", '---\nname: plain-words\ndescription: "P."\n---\n')
-  put(root, "packages/taste/files/procedures/kit/SKILL.md", '---\nname: kit\ndescription: "K."\n---\n\n{{jobs}}\n')
-  put(root, "packages/taste/files/procedures/kit/notes.md", "A note.\n")
-  put(root, "packages/taste/files/rules/one-accent/SKILL.md", '---\nname: one-accent\ndescription: "R."\n---\n')
-  put(root, "packages/taste/files/cards/firm.md", "A card that must never ship in the plugin.\n")
-  return root
-}
 
 const holderFault = /has no copyright holder yet/
 
@@ -94,13 +29,7 @@ test("a placeholder, an empty name or a bracketed name is not a holder", () => {
   assert.equal(holderNamed("Example Studio Ltd"), true)
 })
 
-test("with no LICENSE at the root both steps pass, so they never fail a pull request on main", () => {
-  const root = repo({ licence: false })
-  assert.deepEqual(licenceFaults(root), [])
-  assert.deepEqual(answerFaults(root), [])
-})
-
-test("once LICENSE is there, the answers step fails until the holder is named and the trademark note is answered", () => {
+test("the answers step fails until the holder is named and the trademark note is answered", () => {
   const root = repo()
   writeLicence(root)
   assert.deepEqual(licenceFaults(root), [])
@@ -112,39 +41,29 @@ test("once LICENSE is there, the answers step fails until the holder is named an
   assert.match(fs.readFileSync(path.join(root, "NOTICE"), "utf8"), /<COPYRIGHT HOLDER>/)
   setConfig(root, ["holder=Example Studio Ltd", "trademark=yes", "history=kept"])
   assert.deepEqual([...licenceFaults(root), ...answerFaults(root)], [])
-  for (const file of ["NOTICE", "plugins/airdesign/LICENSE", "TRADEMARK.md"]) {
+  for (const file of ["LICENSE", "NOTICE", "plugins/airdesign/LICENSE", "TRADEMARK.md"]) {
     const text = fs.readFileSync(path.join(root, file), "utf8")
     assert.match(text, /Example Studio Ltd/, file)
     assert.doesNotMatch(text, /<COPYRIGHT HOLDER>|Draft:/, file)
   }
 })
 
-test("editing one written file by hand, or the LICENSE text by one byte, is refused", () => {
+test("editing one written file by hand, or LICENSE by one byte, is refused with the command that fixes it", () => {
   const root = repo({ settings: config({ holder: "Example Studio Ltd", trademark: "yes" }) })
   writeLicence(root)
   fs.appendFileSync(path.join(root, "NOTICE"), "x")
-  assert.match(licenceFaults(root).join("\n"), /NOTICE is not what pnpm regen --only licence writes/)
+  assert.match(
+    licenceFaults(root).join("\n"),
+    /NOTICE is not what pnpm regen --only licence writes\. Fix it: pnpm regen/,
+  )
   writeLicence(root)
-  const bytes = Buffer.from(agpl)
+  const bytes = fs.readFileSync(path.join(root, "LICENSE"))
   bytes[100] = bytes[100] === 0x20 ? 0x21 : 0x20
   fs.writeFileSync(path.join(root, "LICENSE"), bytes)
-  assert.match(licenceFaults(root).join("\n"), /LICENSE differs from the FSF's AGPL-3\.0 text/)
-})
-
-test("every manifest names its licence, MIT inside an MIT folder and both for a folder that holds one", () => {
-  const settings = config({ mit: ["plugins/airdesign", "tooling/kit"] })
-  assert.equal(manifestLicence(settings, "packages/doom/package.json"), "AGPL-3.0-only")
-  assert.equal(manifestLicence(settings, "tooling/kit/package.json"), "MIT")
-  assert.equal(manifestLicence(settings, "package.json"), "AGPL-3.0-only AND MIT")
-  const root = repo({ settings: config({ holder: "Example Studio Ltd", trademark: "yes" }) })
+  assert.match(licenceFaults(root).join("\n"), /^LICENSE is not what pnpm regen --only licence writes/m)
+  fs.rmSync(path.join(root, "LICENSE"))
+  assert.match(licenceFaults(root).join("\n"), /^LICENSE is not what pnpm regen --only licence writes/m)
   writeLicence(root)
-  put(root, "tooling/trial/package.json", '{\n  "name": "@airdesign/trial",\n  "private": true\n}\n')
-  assert.match(licenceFaults(root).join("\n"), /tooling\/trial\/package\.json must say "license": "AGPL-3\.0-only"/)
-  writeLicence(root)
-  assert.equal(
-    JSON.parse(fs.readFileSync(path.join(root, "tooling/trial/package.json"), "utf8")).license,
-    "AGPL-3.0-only",
-  )
   assert.deepEqual(licenceFaults(root), [])
 })
 
@@ -152,19 +71,7 @@ test("a licence field is put after the private, version or name line and replace
   const text = '{\n  "name": "a",\n  "version": "1.0.0",\n  "private": true,\n  "type": "module"\n}\n'
   const added = withLicence(text, "MIT")
   assert.match(added, /"private": true,\n {2}"license": "MIT",\n {2}"type"/)
-  assert.equal(withLicence(added, "AGPL-3.0-only"), added.replace('"MIT"', '"AGPL-3.0-only"'))
-})
-
-test("a file in an MIT folder that imports AGPL code is named, so the MIT folder never needs the product", () => {
-  const settings = config({ mit: ["tooling/kit"] })
-  const root = repo({ settings })
-  put(root, "tooling/kit/a.mjs", 'import { x } from "@airdesign/doom"\nimport { y } from "./b.mjs"\n')
-  put(root, "tooling/kit/b.mjs", 'const z = await import("../../packages/doom/src/index.ts")\n')
-  put(root, "tooling/kit/c.mjs", 'import fs from "node:fs"\n')
-  const faults = importFaults(root, settings)
-  assert.equal(faults.length, 2, faults.join("\n"))
-  assert.match(faults[0], /tooling\/kit\/a\.mjs imports @airdesign\/doom/)
-  assert.match(faults[1], /tooling\/kit\/b\.mjs imports \.\.\/\.\.\/packages\/doom\/src\/index\.ts/)
+  assert.equal(withLicence(added, "ISC"), added.replace('"MIT"', '"ISC"'))
 })
 
 test("a licence notice in the tree that NOTICE does not list is refused, and so is a listed file that is gone", () => {
@@ -217,7 +124,10 @@ test("the contribution terms paragraph follows the switch, and no trademark note
   const root = repo({ settings: config({ holder: "Example Studio Ltd", trademark: "no" }) })
   writeLicence(root)
   const contributing = () => fs.readFileSync(path.join(root, "CONTRIBUTING.md"), "utf8")
-  assert.match(contributing(), /## Contribution terms\n\nA contribution is licensed under the licence of the folder/)
+  assert.match(
+    contributing(),
+    /## Contribution terms\n\nBy sending a change, you agree that it is under the MIT License/,
+  )
   assert.equal(fs.existsSync(path.join(root, "TRADEMARK.md")), false)
   put(root, "README.md", "## Licence\n\nSee [TRADEMARK.md](TRADEMARK.md).\n")
   assert.match(licenceFaults(root).join("\n"), /README\.md is not what/)
@@ -266,13 +176,15 @@ test("other companies' marks and the logo set are written out of both grants, in
   put(root, "README.md", "# AirDesign\n\n## Contributing\n\nSee CONTRIBUTING.md.\n")
   writeLicence(root)
   const notice = fs.readFileSync(path.join(root, "NOTICE"), "utf8")
-  assert.match(notice, /marks in this repository are not under AGPL-3\.0 or MIT/)
+  assert.match(notice, /marks in this repository are not under the MIT License/)
   assert.match(notice, /^- The Example mark, owned by Example Inc: apps\/web\/src\/example-mark\.svg\.$/m)
-  assert.match(notice, /logo-set\.json\.gz holds the logos of 2 brands\. They are not under AGPL-3\.0 or MIT/)
+  assert.match(notice, /logo-set\.json\.gz holds the logos of 2 brands\. They are not under the MIT License/)
+  assert.match(notice, /^- k8s, icons: Apache-2\.0$/m)
+  assert.doesNotMatch(notice, /instead/)
   const readme = fs.readFileSync(path.join(root, "README.md"), "utf8")
   assert.match(
     readme,
-    /## Licence\n\nAirDesign is open source[\s\S]*are under neither licence[\s\S]*\n\n## Contributing/,
+    /## Licence\n\nAirDesign is open source under the \[MIT License\]\(LICENSE\)[\s\S]*are not under the MIT License[\s\S]*\n\n## Contributing/,
   )
 })
 
@@ -306,7 +218,7 @@ test("every place that repeats the holder is rewritten by the tool, and a hand e
   const root = repo({ settings: answered() })
   put(root, "README.md", "# AirDesign\n\n## Contributing\n\nSee CONTRIBUTING.md.\n")
   setConfig(root, ["contributorTerms=on"])
-  const repeats = ["README.md", "NOTICE", "TRADEMARK.md", "CLA.md", "plugins/airdesign/LICENSE"]
+  const repeats = ["README.md", "LICENSE", "NOTICE", "TRADEMARK.md", "CLA.md", "plugins/airdesign/LICENSE"]
   for (const file of repeats) {
     const target = path.join(root, file)
     fs.writeFileSync(target, fs.readFileSync(target, "utf8").replaceAll(holderOf, "Somebody Else"))

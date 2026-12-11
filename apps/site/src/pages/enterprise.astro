@@ -1,5 +1,5 @@
 ---
-import { holder, holderContact, mitFolders, sourceFile, sourceFolder } from "../legal/licence-config";
+import { holder, holderContact, sourceFile, sourceFolder } from "../legal/licence-config";
 import PlainPage from "../site/plain-page.astro";
 ---
 
@@ -12,9 +12,9 @@ import PlainPage from "../site/plain-page.astro";
     <li>Run all of AirDesign on your own server with Docker Compose: clone the repository and run <code>docker compose up</code>. It needs no account with us. On your own domain you add a mail server and a TLS proxy. The <a href={`${sourceFile("README.md")}#run-it-yourself`}>README</a> has the steps.</li>
     <li>Turn on Aira with your own Anthropic key, set once as <code>AIRA_ANTHROPIC_KEY</code>. <code>ANTHROPIC_BASE_URL</code> sends its model calls to another address that speaks Anthropic's API. Aira runs Claude models only.</li>
     <li>Connect your people's own agents to your server over MCP, the same way they connect to ours.</li>
-    {mitFolders.map((folder) => <li>Give your agents the AirDesign skills in <a href={sourceFolder(folder)}>{folder}</a>, under the MIT License.</li>)}
+    <li>Give your agents the AirDesign skills in <a href={sourceFolder("plugins/airdesign")}>plugins/airdesign</a>.</li>
   </ul>
-  <p>All of it is free under AGPL-3.0. The <a href="/licence">licence page</a> says what that asks of a company.</p>
+  <p>All of it is free under the MIT License, and you may keep your changes private. The <a href="/licence">licence page</a> says what the licence asks of a company.</p>
 
   <h2>By arrangement</h2>
   <p>None of these is built as a product today. Write to us about the one you need.</p>
@@ -23,7 +23,6 @@ import PlainPage from "../site/plain-page.astro";
     <li>Embedding AirDesign in your product</li>
     <li>Single sign-on</li>
     <li>Audit export</li>
-    <li>A commercial licence</li>
     <li>Support terms</li>
   </ul>
 

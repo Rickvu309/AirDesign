@@ -39,4 +39,4 @@ An agent bumps the version with `pnpm release patch` or `pnpm release minor`, wh
 
 ## Contribution terms
 
-Before your first pull request is merged, read the contributor licence agreement in `CLA.md` and agree to it by adding your GitHub login, on its own line, to `tooling/licence/signed.txt` in that pull request. You keep the copyright to your work. The agreement lets the copyright holder license your contribution under other terms too, such as the commercial licence sold beside AGPL-3.0. A check refuses a pull request from outside the project until its author has agreed; the owner, members and collaborators are not asked.
+By sending a change, you agree that it is under the MIT License, like the rest of AirDesign. You keep the copyright to your work.

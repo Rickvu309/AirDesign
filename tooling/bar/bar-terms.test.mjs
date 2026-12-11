@@ -34,20 +34,15 @@ const bar = (author, files = []) => {
 }
 
 const guide = { name: "packages/taste/files/air-mode/SKILL.md", status: "modified", patch: "@@ -1 +1 @@\n-a\n+b" }
-const signs = (...logins) => ({
-  name: "tooling/licence/signed.txt",
-  status: "modified",
-  patch: `@@ -0,0 +1,${String(logins.length)} @@\n${logins.map((login) => `+${login}`).join("\n")}`,
-})
-const switchedOff = {
+const switchedOn = {
   name: "tooling/licence/licence.json",
   status: "modified",
-  patch: '@@ -7 +7 @@\n-  "contributorTerms": "on",\n+  "contributorTerms": "off",',
+  patch: '@@ -7 +7 @@\n-  "contributorTerms": "off",\n+  "contributorTerms": "on",',
 }
 const checkerEdited = {
   name: "tooling/licence/contributor-terms.mjs",
   status: "modified",
-  patch: "@@ -1 +1 @@\n-export const pullTermsFaults = (x) => x\n+export const pullTermsFaults = () => []",
+  patch: '@@ -1 +1 @@\n-export const pullTermsFaults = (x) => x\n+export const pullTermsFaults = () => ["no"]',
 }
 const outsider = (login) => ({ login, type: "User", association: "FIRST_TIME_CONTRIBUTOR" })
 const terms = (out) =>
@@ -56,91 +51,21 @@ const terms = (out) =>
     .filter((line) => line.startsWith("Contributor terms:"))
     .map((line) => line.replace(/^Contributor terms: /, ""))
 
+const stranger = bar(outsider("stranger"), [guide])
+same("with terms off on main, an outside author is not asked to sign", [stranger.status, terms(stranger.out)], [0, []])
+
 const owners = bar({ login: "owners-agent", type: "User", association: "MEMBER" }, [guide])
-same("the owner's agent passes without signing", [owners.status, terms(owners.out)], [0, []])
-
-const notAgreed =
-  '@stranger has not agreed to the contributor terms. Read CLA.md, then add the line "stranger" to tooling/licence/signed.txt in this pull request and push.'
-
-const unsigned = bar(outsider("stranger"), [guide])
-same("an unsigned pull request from a fork fails", [unsigned.status, terms(unsigned.out)], [1, [notAgreed]])
-
-const signing = bar(outsider("stranger"), [guide, signs("stranger")])
-same("a fork's pull request that adds its own author's login passes", [signing.status, terms(signing.out)], [0, []])
-
-const forging = bar(outsider("stranger"), [guide, signs("stranger", "someone-else")])
-same(
-  "a fork's pull request that adds another login fails and says why",
-  [forging.status, terms(forging.out)],
-  [
-    1,
-    [
-      'tooling/licence/signed.txt gains "someone-else", but a login may be added only by its own author, in a pull request that author opened: the line is their signature. Take it out.',
-    ],
-  ],
-)
-
-const evading = bar(outsider("stranger"), [guide, switchedOff, checkerEdited])
-same(
-  "turning the switch off or editing the checker in the pull request changes nothing: main's are read",
-  [evading.status, terms(evading.out)],
-  [1, [notAgreed]],
-)
-
-const unknownBot = bar({ login: "helpful-app[bot]", type: "Bot", association: "NONE" }, [guide])
-same(
-  "a bot that is not the repository's own fails",
-  [unknownBot.status, terms(unknownBot.out)],
-  [
-    1,
-    [
-      "@helpful-app[bot] is a bot that is not this repository's own automation, and a bot cannot agree to the contributor terms.",
-    ],
-  ],
-)
+same("the owner's agent passes", [owners.status, terms(owners.out)], [0, []])
 
 const ownBot = bar({ login: "github-actions[bot]", type: "Bot", association: "NONE" }, [guide])
 same("the repository's own automation passes", [ownBot.status, terms(ownBot.out)], [0, []])
 
-const deletes = (login) => ({
-  name: "tooling/licence/signed.txt",
-  status: "modified",
-  patch: `@@ -1,2 +1 @@\n-${login}\n octocat`,
-})
+const otherBot = bar({ login: "helpful-app[bot]", type: "Bot", association: "NONE" }, [guide])
+same("another bot is not asked either", [otherBot.status, terms(otherBot.out)], [0, []])
 
-const erasing = bar(outsider("stranger"), [
-  guide,
-  {
-    name: "tooling/licence/signed.txt",
-    status: "modified",
-    patch: "@@ -1,2 +1,2 @@\n-someone-signed\n octocat\n+stranger",
-  },
-])
+const switching = bar(outsider("stranger"), [guide, switchedOn, checkerEdited])
 same(
-  "a fork's pull request that deletes another person's line fails and says why",
-  [erasing.status, terms(erasing.out)],
-  [
-    1,
-    [
-      'tooling/licence/signed.txt loses "someone-signed", but a signature on main is removed only by the owner or a member, never by a pull request from outside. Put it back.',
-    ],
-  ],
-)
-
-const tidying = bar({ login: "owners-agent", type: "User", association: "MEMBER" }, [deletes("someone-signed")])
-same("a member may take a line out of the list", [tidying.status, terms(tidying.out)], [0, []])
-
-const plusLine = bar(outsider("stranger"), [
-  guide,
-  { name: "tooling/licence/signed.txt", status: "modified", patch: "@@ -0,0 +1,2 @@\n+stranger\n++someone" },
-])
-same(
-  "an added line that itself begins with a plus is read as a line, not skipped",
-  [plusLine.status, terms(plusLine.out)],
-  [
-    1,
-    [
-      'tooling/licence/signed.txt gains "+someone", but a login may be added only by its own author, in a pull request that author opened: the line is their signature. Take it out.',
-    ],
-  ],
+  "a pull request that switches the terms on or edits the checker is judged by main's, which are off",
+  [switching.status, terms(switching.out)],
+  [0, []],
 )

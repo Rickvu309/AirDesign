@@ -1,6 +1,6 @@
 # The AirDesign name and logo
 
-The licences in LICENSE and NOTICE give you the code. They do not give you the name AirDesign or its logo.
+The MIT License in LICENSE gives you the code. It does not give you the name AirDesign or its logo.
 
 You may:
 

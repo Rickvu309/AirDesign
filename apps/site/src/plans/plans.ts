@@ -57,11 +57,11 @@ export const plans: readonly Plan[] = [
     features: [
       { words: "Run it on your own server with Docker Compose" },
       { words: "Aira on your own Anthropic key, or any service that speaks Anthropic's API" },
-      { words: "The agent skills, under the MIT License" },
+      { words: "Change it and keep your changes private, under the MIT License" },
       { words: "A private server we run for you", arranged: true },
       { words: "Embedding in your product", arranged: true },
       { words: "Single sign-on and audit export", arranged: true },
-      { words: "A commercial licence and support terms", arranged: true },
+      { words: "Support terms", arranged: true },
     ],
     action: { label: "Write to us", href: `mailto:${holderContact}` },
     more: { label: "What Enterprise includes", href: "/enterprise" },

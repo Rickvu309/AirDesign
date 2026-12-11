@@ -45,6 +45,34 @@ test("removing or renaming the list fails", () => {
   )
 })
 
+test("an outsider who takes another person's line out fails, and a member may tidy the list", () => {
+  const erases = {
+    name: "tooling/licence/signed.txt",
+    status: "modified",
+    patch: "@@ -1,2 +1,2 @@\n-someone-signed\n octocat\n+stranger",
+  }
+  assert.deepEqual(pullTermsFaults({ ...on, author: user("stranger"), listed: [guide, erases] }), [
+    'tooling/licence/signed.txt loses "someone-signed", but a signature on main is removed only by the owner or a member, never by a pull request from outside. Put it back.',
+  ])
+  const tidies = {
+    name: "tooling/licence/signed.txt",
+    status: "modified",
+    patch: "@@ -1,2 +1 @@\n-someone-signed\n octocat",
+  }
+  assert.deepEqual(pullTermsFaults({ ...on, author: user("owners-agent", "MEMBER"), listed: [tidies] }), [])
+})
+
+test("an added line that itself begins with a plus is read as a line, not skipped", () => {
+  const plus = {
+    name: "tooling/licence/signed.txt",
+    status: "modified",
+    patch: "@@ -0,0 +1,2 @@\n+stranger\n++someone",
+  }
+  assert.deepEqual(pullTermsFaults({ ...on, author: user("stranger"), listed: [guide, plus] }), [
+    'tooling/licence/signed.txt gains "+someone", but a login may be added only by its own author, in a pull request that author opened: the line is their signature. Take it out.',
+  ])
+})
+
 test("the owner, members and collaborators are not asked", () => {
   for (const association of ["OWNER", "MEMBER", "COLLABORATOR"])
     assert.deepEqual(pullTermsFaults({ ...on, author: user("insider", association), listed: [guide] }), [])
