@@ -31,3 +31,13 @@ it(
     expect(replayed.actions).toEqual(["Catch", "ClockBack", "LandPerson", "LandRun", "RunRead", "Tick", "Trim"])
   },
 )
+
+it(
+  "keeps to the history-trim model when another trim holds the deck through every save",
+  { timeout: 180_000 },
+  async () => {
+    const replayed = await replayHistoryTrim(graph, pool, email, true)
+    expect(replayed.failures.slice(0, 5)).toEqual([])
+    expect(replayed.edges).toBeGreaterThanOrEqual(graph.edges.length)
+  },
+)

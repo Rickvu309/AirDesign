@@ -9,7 +9,9 @@
 \* A trim call takes the next rows after the floor tr, at most Bound of them, while each is old, and leaves each as
 \* its marks: its once, its author, its run undo flag and its last box and parent writes. It moves tr up. One call
 \* is one transaction, so a call stopped inside changes nothing, and a stop between calls is any interleaving. Every
-\* save makes one call after it lands (Ride); the backlog command makes the same call (Trim).
+\* save makes one call after it lands (Ride); the backlog command makes the same call (Trim). A save's call may
+\* stop and change nothing: its time budget runs out, the pool is busy, or another call holds the deck. The next
+\* save or the backlog command takes those rows later.
 \* Readers. A tab catching up from any cursor k below n reads rows k+1..n (sinceDoom); below the floor it is told
 \* to read the deck again (refusal cursor), as every refused catch-up is today. A run's undo or redo reads every
 \* row of the run (readRunRecord) and is refused as expired when one is old or a mark; when it is not refused, the
@@ -38,7 +40,7 @@ Init == n = 0 /\ run = 0 /\ old = 0 /\ tr = 0 /\ told = "none" /\ marked = FALSE
 Cleared == told' = "none" /\ marked' = FALSE
 
 Top == IF old < tr + Bound THEN old ELSE tr + Bound
-Ride == tr' = IF Top > tr THEN Top ELSE tr
+Ride == tr' \in {tr, IF Top > tr THEN Top ELSE tr}
 
 LandPerson ==
   /\ n < Max /\ n' = n + 1 /\ Ride /\ Cleared
