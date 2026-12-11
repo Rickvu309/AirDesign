@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto"
+import { readFileSync } from "node:fs"
 import type { IncomingMessage, Server } from "node:http"
 import { connect } from "node:net"
 import type { Pool } from "pg"
@@ -22,17 +23,17 @@ import { routes } from "./server.js"
 const { body: bodyCap, form: formCap } = limits
 
 type Wire = {
-  readonly method: string
-  readonly target: string
-  readonly headers: readonly string[]
-  readonly body?: Buffer
-  readonly chunked?: true
-  readonly host?: string
+  method: string
+  target: string
+  headers: readonly string[]
+  body?: Buffer
+  chunked?: true
+  host?: string
 }
 
 type Answer = {
-  readonly status: number
-  readonly text: string
+  status: number
+  text: string
 }
 
 const smokeToken = "fuzz-smoke-token"
@@ -41,7 +42,7 @@ const formType = "application/x-www-form-urlencoded"
 const mcpAccept = "accept: application/json, text/event-stream"
 const unreadSentence = "The request could not be read."
 
-function complete(text: string, method: string): boolean {
+function complete(text: string, method: string) {
   const split = text.indexOf("\r\n\r\n")
   if (split < 0) return false
   const head = text.slice(0, split).toLowerCase()
@@ -106,17 +107,17 @@ function leaves(value: unknown, at: readonly (string | number)[] = []): (readonl
   return [at]
 }
 
-function encoded(fields: Readonly<Record<string, string>>): string {
+function encoded(fields: Readonly<Record<string, string>>) {
   return Object.entries(fields)
     .map(([name, value]) => `${name}=${value}`)
     .join("&")
 }
 
-function methodsOf(method: string): readonly string[] {
+function methodsOf(method: string) {
   return method === "any" ? ["POST", "GET", "DELETE", "PUT", "HEAD", "OPTIONS", "PATCH"] : [method]
 }
 
-function shapedWire(method: string, path: string, good: Good, cookie: readonly string[], fields: unknown): Wire {
+function shapedWire(method: string, path: string, good: Good, cookie: readonly string[], fields: unknown) {
   const headers = [...cookie, ...(good.headers ?? [])]
   if (good.shape === "json") {
     return {
@@ -140,7 +141,7 @@ function shapedWire(method: string, path: string, good: Good, cookie: readonly s
   return { method, target: path, headers }
 }
 
-function mutated(method: string, path: string, good: Good, cookie: readonly string[]): readonly [string, Wire][] {
+function mutated(method: string, path: string, good: Good, cookie: readonly string[]) {
   if (good.shape === "none") return []
   const paths = leaves(good.fields)
   const cases: [string, Wire][] = []
@@ -156,7 +157,7 @@ function mutated(method: string, path: string, good: Good, cookie: readonly stri
   return cases
 }
 
-function attackWire(method: string, path: string, attack: Attack, signedInCookie: string | undefined): Wire {
+function attackWire(method: string, path: string, attack: Attack, signedInCookie: string | undefined) {
   const cookie = [attack.cookie, signedInCookie].filter((part) => part !== undefined).join("; ")
   const body = typeof attack.body === "string" ? Buffer.from(attack.body, "latin1") : attack.body
   return {
@@ -174,12 +175,12 @@ function attackWire(method: string, path: string, attack: Attack, signedInCookie
   }
 }
 
-function wrongAnswer(answer: Answer): boolean {
+function wrongAnswer(answer: Answer) {
   if (answer.status < 100 || answer.status >= 500) return true
   return answer.text.includes(unreadSentence) || leaks.some((leak) => leak.test(answer.text))
 }
 
-function record(name: string, answer: Answer): string {
+function record(name: string, answer: Answer) {
   return `${name} answered ${String(answer.status)}: ${answer.text.slice(0, 300)}`
 }
 
@@ -342,7 +343,7 @@ describe("hostile input over every route", () => {
     await close()
   })
 
-  async function send(wire: Wire): Promise<Answer> {
+  async function send(wire: Wire) {
     await sessionDb?.query("delete from session.caller_log")
     return exchange(port, wire)
   }
@@ -352,7 +353,9 @@ describe("hostile input over every route", () => {
   const signedHeaders = () => [`cookie: ${cookie}`]
 
   it("names a good request for every route the server answers", () => {
-    expect(routes.map(keyOf).filter((key) => goods[key] === undefined)).toEqual([])
+    expect(readFileSync(new URL("./server.ts", import.meta.url), "utf8")).toContain("export const routes")
+    const missing = routes.map(keyOf).filter((key) => goods[key] === undefined)
+    expect(missing, "add each to testing/fuzz-good.ts").toEqual([])
   })
 
   it("is answered as it says when nothing is hostile, so the table reaches the code behind each reader", async () => {
@@ -485,7 +488,7 @@ describe("hostile input over every route", () => {
     }
   })
 
-  function mcpCall(toolArguments: unknown, headers: readonly string[]): Wire {
+  function mcpCall(toolArguments: unknown, headers: readonly string[]) {
     return {
       method: "POST",
       target: "/mcp",
@@ -521,11 +524,7 @@ describe("hostile input over every route", () => {
 
   it("takes the smoke token only in the Bearer scheme", async () => {
     for (const header of [smokeToken, `Basic ${smokeToken}`, `Basic  ${smokeToken}`, `Bearer ${smokeToken} x`]) {
-      const answer = await send({
-        method: "POST",
-        target: "/smoke/session",
-        headers: [`authorization: ${header}`],
-      })
+      const answer = await send({ method: "POST", target: "/smoke/session", headers: [`authorization: ${header}`] })
       expect(record(header.slice(0, 7), answer)).toContain("answered 404")
     }
   })
