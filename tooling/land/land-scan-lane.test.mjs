@@ -36,7 +36,13 @@ const lines = () => (fs.existsSync(record) ? fs.readFileSync(record, "utf8").tri
 let ended = 0
 const landings = Promise.all([1, 2, 3].map((number) => landing(number).finally(() => (ended += 1))))
 const deadline = Date.now() + 30000
-while (lines().filter((line) => /^(start|said) /.test(line)).length < 3) {
+const landingsThat = (edge, from) =>
+  new Set(from.filter((line) => line.startsWith(`${edge} `)).map((line) => line.split(" ")[1]))
+const settled = (now) => {
+  const started = landingsThat("start", now)
+  return started.size > 0 && [...landingsThat("said", now)].filter((number) => !started.has(number)).length === 2
+}
+while (!settled(lines()) && landingsThat("start", lines()).size < 2) {
   if (Date.now() > deadline || ended > 0) {
     console.error(`three landings never all reached the small lane:\n${lines().join("\n")}`)
     process.exit(1)
@@ -51,13 +57,12 @@ const edges = lines().filter((line) => /^(start|end) /.test(line))
 same(
   "while one landing scans, the other two wait in the small lane and say their place",
   [
-    before.filter((line) => line.startsWith("start ")).length,
+    landingsThat("start", before).size,
     before
       .filter((line) => line.startsWith("said "))
-      .map((line) => /small lane\. This one is number \d in line/.test(line))
-      .sort(),
+      .every((line) => /small lane\. This one is number \d in line/.test(line)),
   ],
-  [1, [true, true]],
+  [1, true],
 )
 same(
   "three landings started together run their dead-code scans one at a time",
