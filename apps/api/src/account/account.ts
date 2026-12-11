@@ -139,6 +139,15 @@ async function dropSend(db: Sql, email: string, id: string): Promise<void> {
   })
 }
 
+export async function accountMade(db: Sql, email: string): Promise<Date | "-infinity" | null> {
+  const { rows } = await db.query<{ created: Date | number }>("select created from session.account where email = $1", [
+    email,
+  ])
+  const created = rows[0]?.created
+  if (created === undefined) return null
+  return typeof created === "number" ? "-infinity" : created
+}
+
 export async function anyAccount(db: Sql): Promise<boolean> {
   const { rows } = await db.query<{ any: boolean }>("select exists (select 1 from session.account) as any")
   return rows[0]?.any === true

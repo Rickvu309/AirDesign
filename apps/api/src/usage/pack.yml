@@ -10,7 +10,8 @@ public:
   - mailbox.ts
 owns_tables:
   - session.aira_ledger
+  - session.aira_spend
   - session.credits
   - session.credit_history
 max_public_names: 21
-max_lines: 320
+max_lines: 365

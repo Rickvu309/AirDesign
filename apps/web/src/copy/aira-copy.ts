@@ -100,6 +100,10 @@ export function airaLimitBodyOn(when: string): string {
   return `Your weekly usage resets ${when}. Ask again then.`
 }
 
+export function airaNewcomersBodyOn(when: string): string {
+  return `New accounts can ask again ${when}. Until then, edit the deck yourself or with an agent you connect.`
+}
+
 export function airaHistoryNameOf(title: string): string {
   return `${title}, chat history`
 }
@@ -224,6 +228,7 @@ export const airaCopy = {
   shapingTitle: "Auto layout is still on",
   pendingFontTitle: "A font hasn’t loaded",
   offTitle: "Aira is switched off right now",
+  newcomersTitle: "Aira is busy for new accounts this week",
   offBody: "Asking again won't change that. You can keep editing this deck yourself.",
   malformedTitle: "Aira couldn't take this chat",
   malformedBody: "Asking again in this chat will fail the same way. Start a new chat and ask there.",

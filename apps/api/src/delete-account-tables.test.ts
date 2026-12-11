@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 import { accountTables } from "./testing/filled-account.js"
 import { postgresInfo } from "./testing/harness.js"
 
-const holdNoAccount = ["session.oauth_client", "deck.logo_file", "deck.logo_find"]
+const holdNoAccount = ["session.oauth_client", "session.aira_spend", "deck.logo_file", "deck.logo_find"]
 
 let admin = new Client()
 

@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto"
+import { createHash, randomBytes } from "node:crypto"
 
 import { airaTools, countryHeader, signInRoutes } from "@airdesign/catalog"
 import { bytesOf } from "@airdesign/doom"
@@ -85,11 +85,18 @@ const heldCeiling =
   (bytesOf(airaSystem(deck)) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(asked)) + 64) * 2_000 +
   airaMaxTokens * 10_000
 
-const spendAlmostAll = (email: string, mailbox: string) =>
-  admin.query(
+const hashed = (value: string) => createHash("sha256").update(value).digest("hex")
+
+const spendAlmostAll = async (email: string, mailbox: string) => {
+  await admin.query(
     "insert into session.aira_ledger (email, spent, monday, mailbox) values ($1, $2, '2026-11-09T00:00:00Z', $3)",
     [email, allowance - heldCeiling + 1, mailbox],
   )
+  await admin.query(
+    "insert into session.aira_spend (monday, who, box, spent, since) values ('2026-11-09T00:00:00Z', $1, $2, $3, '-infinity')",
+    [hashed(email), hashed(mailbox), allowance - heldCeiling + 1],
+  )
+}
 
 it("counts every address of one Gmail mailbox against one weekly allowance", async () => {
   const box = `aira${randomBytes(6).toString("hex")}`

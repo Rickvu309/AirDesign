@@ -20,7 +20,7 @@ import { bytesOf } from "@airdesign/doom"
 import { guides, instructions } from "@airdesign/agent"
 import { allowance, usage } from "@airdesign/usage"
 import { airaOffered, capOf, hostedLimits, type AiraLimits } from "./aira-limits.js"
-import { pastCeiling, sharedSpend } from "./shared-spend.js"
+import { ceilingRefusal, sharedSpend } from "./shared-spend.js"
 import {
   readLedger,
   writeLedger,
@@ -162,7 +162,7 @@ type Asked = {
 
 type Reserved =
   | { readonly ok: true; readonly ledger: Stored }
-  | { readonly ok: false; readonly refusal: "open" | "allowance"; readonly ledger: Stored }
+  | { readonly ok: false; readonly refusal: "open" | "allowance" | "newcomers"; readonly ledger: Stored }
   | { readonly ok: false; readonly refusal: "rate"; readonly text: string; readonly retryAfter: number }
 
 const noUsage = { search: 0, searchOn: false, usOnly: false } as const
@@ -310,14 +310,10 @@ async function reserveTurn(
       const shown = { ...ledger, spent: ledger.spent + others.mailbox }
       return { ok: false, refusal: ledger.open === null ? "allowance" : "open", ledger: shown }
     }
-    if (pastCeiling(settings, result.ledger, others)) {
+    const ceiling = ceilingRefusal(settings, result.ledger, ledger, others)
+    if (ceiling !== undefined) {
       if (ledger !== stored) await writeLedger(client, account, ledger)
-      const full = Number.isFinite(capOf(settings)) ? capOf(settings) : 0
-      return {
-        ok: false,
-        refusal: "allowance",
-        ledger: { ...ledger, spent: Math.max(ledger.spent + others.mailbox, full) },
-      }
+      return { ok: false, ...ceiling }
     }
     await writeLedger(client, account, result.ledger)
     await writeLog(client, account, admission.log)

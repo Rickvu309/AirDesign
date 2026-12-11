@@ -7,7 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import type { StepStatus } from "@/components/ai-elements/chain-of-thought"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
-import { airaFontIssue, airaFontRequest, airaCopy, airaLimitBodyOn } from "@/copy/aira-copy"
+import { airaFontIssue, airaFontRequest, airaCopy, airaLimitBodyOn, airaNewcomersBodyOn } from "@/copy/aira-copy"
 import { productCopy, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
 import { PopoverContent } from "@/components/ui/popover"
@@ -215,6 +215,18 @@ function CountryCard() {
   )
 }
 
+function NewcomersCard({ resets, edits }: { resets: string | undefined; edits: string }) {
+  return (
+    <div className={cardClass} data-aira-newcomers>
+      <span className="flex items-center gap-2">
+        <LimitMark />
+        <span className={cardTitle}>{airaCopy.newcomersTitle}</span>
+      </span>
+      <p className={cardBody}>{resets === undefined ? edits : `${edits} ${airaNewcomersBodyOn(resetsWhen(resets))}`}</p>
+    </div>
+  )
+}
+
 function LimitCard({ resets, edits }: { resets: string | undefined; edits: string }) {
   return (
     <div className={cardClass}>
@@ -249,9 +261,11 @@ function cardOf(
 ): ReactNode | null {
   const undoable = exchange.runs.length > 0
   const interruption = interrupted[exchange.end]
-  if (interruption !== undefined || exchange.end === "out-of-usage") {
+  const limited = exchange.end === "out-of-usage" || exchange.end === "newcomers"
+  if (interruption !== undefined || limited) {
     const uncertain = exchange.steps.some((step) => step.kind === "tool" && step.refusal === "unreached")
     const edits = uncertain ? airaCopy.editsUnconfirmed : undoable ? airaCopy.editsKept : airaCopy.noEdits
+    if (exchange.end === "newcomers") return <NewcomersCard resets={resets} edits={edits} />
     if (interruption === undefined) return <LimitCard resets={resets} edits={edits} />
     return (
       <FailedCard
@@ -357,7 +371,9 @@ function endingOf(
   const card = continuation ?? cardOf(exchange, resets, undoOffer, onRetry, onNewChat)
   if (card !== null) {
     const undoBelow =
-      continuation === null && undoable && (interrupted[exchange.end] !== undefined || exchange.end === "out-of-usage")
+      continuation === null &&
+      undoable &&
+      (interrupted[exchange.end] !== undefined || exchange.end === "out-of-usage" || exchange.end === "newcomers")
     return (
       <>
         {card}

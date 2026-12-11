@@ -142,6 +142,7 @@ describe("database migrations", () => {
       ["agent_turn", full],
       ["aira_ask", full],
       ["aira_ledger", noDelete],
+      ["aira_spend", full],
       ["aira_turn", noDelete],
       ["caller_log", full],
       ["code", full],
