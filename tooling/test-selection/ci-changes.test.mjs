@@ -303,6 +303,8 @@ same("the source part runs the unit test folders and model check that changes ch
   AIRDESIGN_MODEL_SPECS: "${{ needs.changes.outputs.model-specs }}",
   AIRDESIGN_BROWSER_SPECS: "${{ toJSON(matrix.browserSpecs) }}",
   AIRDESIGN_STYLES: "${{ needs.changes.outputs.styles }}",
+  NODE_OPTIONS:
+    "${{ (matrix.part == 'browser' || matrix.part == 'design') && format('--import={0}/tooling/ci/offline.mjs', github.workspace) || '' }}",
 })
 
 const saveSpecCache = check.steps.find(
