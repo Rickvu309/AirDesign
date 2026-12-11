@@ -89,6 +89,7 @@ export {
   type StartRules,
   compileIntents,
   contentAreaOf,
+  grownTree,
   intentSession,
   intentWrites,
   intentsSchema,

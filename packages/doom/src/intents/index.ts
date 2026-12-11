@@ -1,5 +1,6 @@
 export { insideMargins, largestFreeBox } from "./box-placement.js"
 export { compileIntent } from "./intent-compile.js"
+export { grownTree } from "./intent-copy.js"
 export { type Reading } from "./intent-draft.js"
 export {
   type Bake,

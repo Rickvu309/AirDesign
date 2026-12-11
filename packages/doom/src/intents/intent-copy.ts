@@ -1,9 +1,9 @@
 import type { Intent } from "./intent-read.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
-import { duplicateWrites, pasteWrites } from "../history/index.js"
-import { childrenOf, deckNode, definitionWriteKey, propOf } from "../model/index.js"
+import { countsOf, duplicateWrites, pasteWrites } from "../history/index.js"
+import { childrenOf, deckNode, definitionWriteKey, limits, propOf } from "../model/index.js"
 import { type Grown, type TreeNode, doomFromTree } from "../history/index.js"
-import type { Write } from "../model/index.js"
+import type { Doom, Theme, Write } from "../model/index.js"
 import type { Bound } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { deckOf as deckLookOf } from "../model/index.js"
@@ -20,9 +20,19 @@ export function compileCopy(draft: Draft, intent: Extract<Intent, { op: "copy" }
   draft.writes.push(...duplicateWrites(draft.doom, intent.targets, draft.mint).writes)
 }
 
+const grown = new WeakMap<TreeNode, { readonly theme: Theme; readonly made: Grown }>()
+
+export function grownTree(theme: Theme, piece: TreeNode): Grown {
+  const known = grown.get(piece)
+  if (known !== undefined && (known.theme === theme || sameValue(known.theme, theme))) return known.made
+  const made = doomFromTree({ theme, slides: [{ children: [piece] }] })
+  grown.set(piece, { theme, made })
+  return made
+}
+
 export function grownPiece(draft: Draft, piece: TreeNode, field: string): Grown {
   try {
-    return doomFromTree({ theme: deckLookOf(draft.doom).theme, slides: [{ children: [piece] }] })
+    return grownTree(deckLookOf(draft.doom).theme, piece)
   } catch {
     return stop("shape", undefined, field, "form", { code: "valid-piece" })
   }
@@ -53,6 +63,33 @@ export function compileDefine(draft: Draft, intent: Extract<Intent, { op: "defin
   for (const [entry, value] of Object.entries(intent.entries))
     draft.writes.push({ node: deck.id, prop: definitionWriteKey(entry), value })
   for (const each of intent.follow ?? []) compileRebuild(draft, { op: "rebuild", ...each })
+}
+
+function layersIn(tree: TreeNode): number {
+  let layers = 0
+  const pending = [tree]
+  for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
+    layers += 1
+    pending.push(...(node.children ?? []))
+  }
+  return layers
+}
+
+function layersUnder(doom: Doom, root: NodeId): number {
+  let layers = 0
+  const pending = [root]
+  for (let id = pending.pop(); id !== undefined; id = pending.pop()) {
+    layers += 1
+    pending.push(...(doom.children.get(id) ?? []))
+  }
+  return layers
+}
+
+function pastLimit(doom: Doom, rebuilds: readonly { readonly target: NodeId; readonly next: TreeNode }[]): boolean {
+  let grows = 0
+  for (const { target, next } of rebuilds)
+    grows += layersIn(next) - (doom.nodes.has(target) ? layersUnder(doom, target) : 0)
+  return grows > 0 && countsOf(doom).elements + grows > limits.elements
 }
 
 export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "variables" }>): void {
@@ -92,7 +129,9 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
   const resized = !sameValue(before.size, look.size)
   if (!resized && sameValue(before.theme, look.theme) && sameValue(before.values, own)) return
   const rebuilt = new Set<NodeId>()
-  for (const rebuild of draft.placement.restyle?.(draft.doom, look) ?? []) {
+  const rebuilds = [...(draft.placement.restyle?.(draft.doom, look) ?? [])]
+  if (pastLimit(draft.doom, rebuilds)) stop("limit")
+  for (const rebuild of rebuilds) {
     compileRebuild(draft, rebuild)
     rebuilt.add(rebuild.target)
   }
