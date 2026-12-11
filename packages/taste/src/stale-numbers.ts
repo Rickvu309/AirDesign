@@ -13,6 +13,7 @@ import {
 } from "@airdesign/doom"
 
 import { drawnAt, roomOfLayer } from "./catalog/index.js"
+import { CallBudgetError } from "./tree/index.js"
 
 export type StaleNumber = {
   readonly node: NodeId
@@ -121,8 +122,8 @@ function draw(check: Check, origin: Origin, look: Look, room: Room): TreeNode | 
   check.draws += 1
   try {
     return drawnAt(origin, look, room).tree
-  } catch {
-    return undefined
+  } catch (error) {
+    return error instanceof CallBudgetError ? "spent" : undefined
   }
 }
 

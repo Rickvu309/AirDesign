@@ -1,4 +1,4 @@
-export { BlockPropertyError } from "./tree/index.js"
+export { BlockPropertyError, callBudgetsFrom, CallBudgetError } from "./tree/index.js"
 export {
   block,
   blockOf,
@@ -32,6 +32,7 @@ export type { LineProblem } from "./line-problems.js"
 export { piece, type Piece, pieces } from "./pieces.js"
 export { placementRules } from "./placement-rules.js"
 export { fitAt, leastFit, refitBlocks } from "./refit-blocks.js"
+export { restyleSteps } from "./restyled-blocks.js"
 export { problemRules } from "./problem-rules.js"
 export { startContent } from "./start-content.js"
 export { startRules } from "./start-rules.js"

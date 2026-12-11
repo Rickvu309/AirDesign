@@ -2,3 +2,5 @@ export { memoryDecks, started, type MemoryDecks, type MemoryTemplate } from "./m
 export { evalDeckId, score } from "./score.js"
 export { suite, type SuiteRow } from "./suite.js"
 export { scriptOf, scriptOfEach } from "./change-script.js"
+export { operations } from "../operations/list.js"
+export { layoutChecked } from "../budget.js"

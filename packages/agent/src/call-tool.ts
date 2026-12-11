@@ -2,6 +2,7 @@ import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
 
 import { type Answer, refused, told, unadmitted } from "./answer.js"
 import { appStateTool } from "./app-state-tool.js"
+import { budgeted } from "./call-budget.js"
 import type { DeckHost } from "./deck-host.js"
 import { executeTool } from "./execute-tool.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
@@ -19,7 +20,15 @@ const tools = projectTools(catalog)
 
 const opOf = (name: string): AgentOp | undefined => tools.find((tool) => tool.name === name)?.op
 
-export async function callTool(
+export const callTool = (
+  name: string,
+  raw: unknown,
+  session: Session,
+  host: DeckHost,
+  pendingFonts: ReadonlySet<string> = new Set(),
+): Promise<Answer> => budgeted(() => toolCall(name, raw, session, host, pendingFonts))
+
+async function toolCall(
   name: string,
   raw: unknown,
   session: Session,

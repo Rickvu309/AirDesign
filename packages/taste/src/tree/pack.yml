@@ -85,7 +85,18 @@ door:
       ]
     bpmn-kinds.ts: [eventOf, processKinds]
     build-budget.ts:
-      [BuildBudgetError, buildSteps, givenProps, spendBuild, stepsLeft, stepsOf, unlessSpent, withinBudget]
+      [
+        BuildBudgetError,
+        buildSteps,
+        callBudgetsFrom,
+        CallBudgetError,
+        givenProps,
+        spendBuild,
+        stepsLeft,
+        stepsOf,
+        unlessSpent,
+        withinBudget,
+      ]
     code-property.ts: [codeExcerpt, codeLineLimit, codeLines]
     deck-words.ts: [bare, figureWords, joined, quote, quotedChars, say, Said, verbatim]
     decimal-places.ts: [decimalPlaces]

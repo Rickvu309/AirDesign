@@ -15,6 +15,7 @@ export const fixedFacts = facts({
   codeUnitHexDigits: 4,
   refusalListedNames: 6,
   refusalMeasureTries: 4,
+  drawingsKeptPerBlock: 4,
   chartPrecisionFloor: 1e-12,
   survivalTimeLimit: 10_000,
   valueMapMagnitudeLimit: 1e9,

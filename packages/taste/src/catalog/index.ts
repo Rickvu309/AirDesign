@@ -12,6 +12,7 @@ import {
 } from "@airdesign/doom"
 import {
   BlockPropertyError,
+  CallBudgetError,
   BuildBudgetError,
   givenProps,
   spendBuild,
@@ -43,6 +44,7 @@ import { filled, fillSortOf, keepsType, leftOf } from "./block-fill.js"
 import { fillStops } from "./fill-stops.js"
 import { definitionOf } from "./block-lookup.js"
 import { sentWords } from "./sent-words.js"
+import { drawnOnce } from "./drawn-once.js"
 export { propsAt, sketchAt } from "./block-sketch.js"
 import { checkJoins, resolved } from "./template-joins.js"
 
@@ -256,17 +258,21 @@ function plainAt(origin: Props["origin"], deck: Deck, room: Room) {
   return { definition, plain: draw(form, width, level, heightOf(definition, room)) }
 }
 
-export function drawnAt(origin: Props["origin"], deck: Deck, room: Room) {
-  const { definition, plain } = plainAt(origin, deck, room)
-  const tree = filledTree(definition, plain, room, deck)
-  return { tree, fills: tree !== plain }
-}
+export const drawnAt = (origin: Props["origin"], deck: Deck, room: Room) =>
+  drawnOnce(origin, deck, room, () =>
+    withinBudget(origin.block, () => {
+      const { definition, plain } = plainAt(origin, deck, room)
+      const tree = filledTree(definition, plain, room, deck)
+      return { tree, fills: tree !== plain }
+    }),
+  )
 
-export function spareOf(origin: Props["origin"], deck: Deck, room: Room & { readonly h: number }): number {
-  const { definition, plain } = plainAt(origin, deck, room)
-  const stops = fillStops(deck, keepsType(definition.name))
-  return leftOf(plain, room, fillSortOf(definition.name, definition.layout), stops, deck)
-}
+export const spareOf = (origin: Props["origin"], deck: Deck, room: Room & { readonly h: number }): number =>
+  withinBudget(origin.block, () => {
+    const { definition, plain } = plainAt(origin, deck, room)
+    const stops = fillStops(deck, keepsType(definition.name))
+    return leftOf(plain, room, fillSortOf(definition.name, definition.layout), stops, deck)
+  })
 
 function chooser(definition: Definition, draw: Draw, deck: Deck) {
   const { forms } = definition
@@ -476,12 +482,14 @@ export function leastBox(name: string, raw: unknown, deck: Deck): { readonly w: 
 export function faultAt(origin: Props["origin"], deck: Deck, room: Room, held?: Props["sizing"]): string | undefined {
   const definition = definitionOf(origin.block)
   try {
-    const { tree } = drawnAt(origin, deck, room)
-    const props = tree.props as Settable
-    const placed = held === undefined ? tree : { ...tree, props: { ...props, sizing: { ...props.sizing!, ...held } } }
-    return measured(placed, room, deck, definition, room.h).fault
+    return withinBudget(definition.name, () => {
+      const { tree } = drawnAt(origin, deck, room)
+      const props = tree.props as Settable
+      const placed = held === undefined ? tree : { ...tree, props: { ...props, sizing: { ...props.sizing!, ...held } } }
+      return measured(placed, room, deck, definition, room.h).fault
+    })
   } catch (error) {
-    if (error instanceof BlockPropertyError) return error.message
+    if (error instanceof BlockPropertyError && !(error instanceof CallBudgetError)) return error.message
     throw error
   }
 }

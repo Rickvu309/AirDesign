@@ -8,6 +8,7 @@ describe("the taste entry", () => {
   it("lists with a plural, reads with a singular and looks back with Of, and nothing else", () => {
     expect(Object.keys(taste).sort()).toEqual([
       "BlockPropertyError",
+      "CallBudgetError",
       "accentBars",
       "accentContrast",
       "accentRatios",
@@ -19,6 +20,7 @@ describe("the taste entry", () => {
       "blocks",
       "brandColor",
       "brandProblems",
+      "callBudgetsFrom",
       "figureProblems",
       "figureWords",
       "findKinds",
@@ -50,6 +52,7 @@ describe("the taste entry", () => {
       "readableAccent",
       "rebuildOf",
       "refitBlocks",
+      "restyleSteps",
       "roomOfLayer",
       "say",
       "shownOf",

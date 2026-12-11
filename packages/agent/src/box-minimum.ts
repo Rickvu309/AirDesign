@@ -39,7 +39,7 @@ export function belowMinimum(
 export function resizedBelowMinimum(view: doom.Doom, intent: doom.Intent): Answer | undefined {
   if ((intent.op !== "update" && intent.op !== "move") || intent.box === undefined) return undefined
   const targets: readonly string[] = intent.op === "update" ? [intent.target] : intent.targets
-  for (const id of targets) {
+  for (const id of new Set(targets)) {
     const node = view.nodes.get(id as doom.NodeId)
     if (node === undefined) continue
     const block = doom.propOf(node, "origin")?.block
@@ -60,24 +60,20 @@ const sizeWords = (box: Size, asked: Size) =>
       : `${String(box.w)} x ${String(box.h)}`
 
 export function resizedPastFit(view: doom.Doom, intent: doom.Intent): Answer | undefined {
-  if ((intent.op !== "update" && intent.op !== "move") || intent.box === undefined) return undefined
-  const targets: readonly string[] = intent.op === "update" ? [intent.target] : intent.targets
+  if (intent.op !== "update" || intent.box === undefined) return undefined
   const given = Object.fromEntries(Object.entries(intent.box).filter(([, value]) => typeof value === "number"))
-  for (const id of targets) {
-    const node = view.nodes.get(id as doom.NodeId)
-    const [block, box] = [doom.propOf(node, "origin")?.block, doom.propOf(node, "box")]
-    if (node === undefined || block === undefined || box === undefined) continue
-    const asked = { ...box, ...given }
-    if (asked.w === box.w && asked.h === box.h) continue
-    const fits = fitAt(view, node.id, asked)
-    if (fits === asked) continue
-    return refused("field", {
-      field: "box",
-      note:
-        fits === undefined
-          ? `${block} cannot draw its content in ${sizeWords(asked, box)}, and its content needs the box it has now. Keep box.w ${String(box.w)} and box.h ${String(box.h)}, or change its props.`
-          : `${block} cannot draw its content in ${sizeWords(asked, box)}. The nearest size that fits is ${String(fits.w)} x ${String(fits.h)}: give box { w: ${String(fits.w)}, h: ${String(fits.h)} }.`,
-    })
-  }
-  return undefined
+  const node = view.nodes.get(intent.target as doom.NodeId)
+  const [block, box] = [doom.propOf(node, "origin")?.block, doom.propOf(node, "box")]
+  if (node === undefined || block === undefined || box === undefined) return undefined
+  const asked = { ...box, ...given }
+  if (asked.w === box.w && asked.h === box.h) return undefined
+  const fits = fitAt(view, node.id, asked)
+  if (fits === asked) return undefined
+  return refused("field", {
+    field: "box",
+    note:
+      fits === undefined
+        ? `${block} cannot draw its content in ${sizeWords(asked, box)}, and its content needs the box it has now. Keep box.w ${String(box.w)} and box.h ${String(box.h)}, or change its props.`
+        : `${block} cannot draw its content in ${sizeWords(asked, box)}. The nearest size that fits is ${String(fits.w)} x ${String(fits.h)}: give box { w: ${String(fits.w)}, h: ${String(fits.h)} }.`,
+  })
 }

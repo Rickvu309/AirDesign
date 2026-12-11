@@ -2,6 +2,8 @@ import { loadFontLayout } from "@airdesign/fonts"
 import { blocks } from "@airdesign/taste"
 import { beforeAll, expect, it } from "vitest"
 
+import { layoutChecked } from "@airdesign/agent/testing/evals"
+
 import { corpus, findingKinds, slideFindings } from "./testing/findings-corpus.js"
 
 const most = 7_900
@@ -43,17 +45,27 @@ beforeAll(async () => {
 })
 
 const slides = corpus()
-const planted = (texts: readonly (readonly [string, string, string])[]) =>
-  texts.map((shape) => `text(first, "body", ${made(shape)}, across(200, 100))`).join("\n")
+const read = layoutChecked.chars - 4_000
+const planted = (texts: readonly (readonly [string, string, string])[], size: number, at: string) =>
+  texts.map((shape) => `text(first, "body", ${made(shape, size)}, ${at})`).join("\n")
+const placeFor = (kind: string) => (kind === "empty-band" ? "across(0, 100)" : "across(200, 100)")
 
-it.for(findingKinds())(
-  "answers the faulty slide for %s with every hostile text beside it within the bound",
+it.for(
+  findingKinds().flatMap((kind, at) => [
+    { kind, texts: shapes, size: Math.floor(read / shapes.length) },
+    { kind, texts: [shapes[at % shapes.length]!, shapes[(at + 1) % shapes.length]!], size: most },
+  ]),
+)(
+  "reads the faulty slide for $kind with $texts.length hostile texts of $size bytes beside it within the bound",
   { timeout: 300_000 },
-  async (kind) => {
+  async ({ kind, texts, size }) => {
     const slide = slides.find(({ finds }) => finds?.includes(kind))
     expect(slide, `finding ${kind} has no faulty slide in the corpus`).toBeDefined()
-    const heavy = await timed(() => slideFindings(`${slide!.script}\n${planted(shapes)}`))
+    const heavy = await timed(() =>
+      slideFindings(`${slide!.script}\n${planted(texts, size, placeFor(kind))}`, "consulting", slide!.then),
+    )
     expect(heavy.result).not.toHaveProperty("refused")
+    expect(heavy.result, `the reader for ${kind} never ran`).toHaveProperty("kinds", expect.arrayContaining([kind]))
     expect(heavy.ms).toBeLessThan(bound)
   },
 )
