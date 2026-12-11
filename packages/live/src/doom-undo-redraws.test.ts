@@ -198,3 +198,31 @@ it("writes only a person's own cells when they undo and redo a recolour inside a
     expect(linkedAt()).toBe(placedAt)
   }
 })
+
+it("keeps a chart unlinked with another tab's hand edits when a person undoes a resize after that tab changed the data and then unlinked it", async () => {
+  const { mine, theirs } = await tabs()
+  const root = await placed("bar", mine, theirs)
+  const wide = doom.propOf(mine.view().nodes.get(root), "box")!
+  expect(mine.push([{ node: root, prop: "box", value: { ...wide, w: 900 } }]).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await dataChange(theirs, root)
+  const bar = doom.descendantsOf(theirs.view(), root).find((each) => doom.propOf(each, "name") === "Bar: South")!
+  const red = [{ kind: "solid", color: "#ff0000" }] as const
+  expect(
+    theirs.push([
+      { node: root, prop: "radius", value: 12 },
+      { node: bar.id, prop: "fills", value: red },
+    ]).ok,
+  ).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  expect(mine.undo().ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await theirs.catchUp()
+  const stored = mine.server()
+  expect(doom.propOf(stored.nodes.get(root), "origin")).toBeUndefined()
+  expect(doom.propOf(stored.nodes.get(root), "radius")).toBe(12)
+  expect(doom.propOf(stored.nodes.get(bar.id), "fills")).toEqual(red)
+  expect(doom.propOf(stored.nodes.get(root), "box")!.w).toBe(wide.w)
+  expect(seen(mine, root).printed).toEqual(["61", "17", "9"])
+})
