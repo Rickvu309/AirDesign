@@ -22,4 +22,5 @@ door:
         redactable,
         redactionRules,
       ]
+    patterns.ts: [Patterns]
     redact-secrets.ts: [Secrets, leaks, plainText, secretsOf]

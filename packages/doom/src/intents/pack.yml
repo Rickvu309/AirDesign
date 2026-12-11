@@ -6,6 +6,7 @@ max_lines: 3700
 door:
   index.ts:
     box-placement.ts: [insideMargins, largestFreeBox]
+    intent-arrange.ts: [joinedTops]
     intent-compile.ts: [compileIntent]
     intent-copy.ts: [grownTree]
     intent-draft.ts: [Reading]

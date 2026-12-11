@@ -12,6 +12,7 @@ import type { DeckHost, Opened } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
+import { laidAhead } from "./lay-ahead.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { laidOnce } from "./read-nodes.js"
 import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
@@ -239,7 +240,7 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
     )
   unlessRefused()
   await handBackIfDrawn()
-  const measure = await leavingMeasure(plan.host, [plan.view], [intent])
+  const measure = await laidAhead(plan.view, intent, await leavingMeasure(plan.host, [plan.view], [intent]))
   const stepOnce = () => measuredSteps(plan.session.step(intent, true, measure), plan.host, plan.pendingFonts)
   const stepped = await stepOnce().catch(async (error: unknown) => {
     if (!(error instanceof RestyleAhead)) throw error

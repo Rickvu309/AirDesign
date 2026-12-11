@@ -9,7 +9,7 @@ import { sidesOf } from "./intent-look.js"
 import { defaultsOf } from "./intent-place.js"
 import type { NodeId } from "../model/index.js"
 import type { Layout } from "../model/index.js"
-import type { Node } from "../model/index.js"
+import type { Doom, Node } from "../model/index.js"
 import { boxOf, childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf, zeroBox } from "../model/index.js"
 import type { End } from "../model/index.js"
 import { measureWith } from "../layout/index.js"
@@ -85,6 +85,42 @@ function arrangeableNode(draft: Draft, id: NodeId, field: string): Node {
   return arrangeable(node) ? node : stop("shape", id, field, "form", { code: "layer" })
 }
 
+function topOf(doom: Doom, slide: NodeId, id: NodeId): NodeId | undefined {
+  let at = doom.nodes.get(id)
+  while (at !== undefined) {
+    const parent = parentOf(at)?.id
+    if (parent === slide) return at.id
+    at = parent == null ? undefined : doom.nodes.get(parent)
+  }
+  return undefined
+}
+
+export function joinedTops(doom: Doom, slide: NodeId, ids: readonly NodeId[]): ReadonlySet<NodeId> {
+  const links = new Map<NodeId, NodeId[]>()
+  const link = (from: NodeId, to: NodeId) => links.set(from, [...(links.get(from) ?? []), to])
+  for (const node of descendantsOf(doom, slide)) {
+    const line = propOf(node, "geometry")
+    if (line?.kind !== "line") continue
+    const own = topOf(doom, slide, node.id)
+    if (own === undefined) continue
+    for (const end of [line.start, line.end]) {
+      const top = "node" in end ? topOf(doom, slide, end.node) : undefined
+      if (top === undefined || top === own) continue
+      link(own, top)
+      link(top, own)
+    }
+  }
+  const tops = new Set<NodeId>()
+  const queue = ids.flatMap((id) => topOf(doom, slide, id) ?? [])
+  for (let at = 0; at < queue.length; at += 1) {
+    const top = queue[at]!
+    if (tops.has(top)) continue
+    tops.add(top)
+    queue.push(...(links.get(top) ?? []))
+  }
+  return tops
+}
+
 function sourceBoxes(draft: Draft, ids: readonly NodeId[]): ReadonlyMap<NodeId, Box> | undefined {
   if (draft.reading.boxes !== undefined) return draft.reading.boxes
   const measure = draft.reading.measure ?? measureWith({})
@@ -94,7 +130,9 @@ function sourceBoxes(draft: Draft, ids: readonly NodeId[]): ReadonlyMap<NodeId, 
     if (slide !== undefined) slides.add(slide)
   }
   const solved = new Map<NodeId, Box>()
-  for (const slide of slides) for (const [id, box] of solveLayout(draft.doom, slide, measure)) solved.set(id, box)
+  for (const slide of slides)
+    for (const [id, box] of solveLayout(draft.doom, slide, measure, undefined, joinedTops(draft.doom, slide, ids)))
+      solved.set(id, box)
   return solved.size === 0 ? undefined : solved
 }
 
@@ -180,7 +218,7 @@ function wrap(
     if (parentIdOf(node) !== parent) stop("shape", node.id, "targets", "form", { code: "same-parent" })
   const position = new Map(childrenOf(draft.doom, parent).map((child, at) => [child.id, at]))
   const ordered = [...nodes].sort((a, b) => (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0))
-  const boxes = sourceBoxes(draft, [parent])
+  const boxes = sourceBoxes(draft, [parent, ...ordered.map((node) => node.id)])
   const points = ordered.flatMap((node) => {
     const line = propOf(node, "geometry")
     const ends = line?.kind === "line" ? [line.start, line.end].flatMap((end) => ("node" in end ? [] : [end])) : []

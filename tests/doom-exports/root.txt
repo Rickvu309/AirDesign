@@ -194,6 +194,7 @@ isInstanceFault
 isLaidOut
 isLive
 isRefusal
+joinedTops
 keptByHand
 labelStyle
 land
