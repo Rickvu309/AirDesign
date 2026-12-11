@@ -316,3 +316,16 @@ test("pressing a button moves it, and with reduced motion it does not", async ({
   await page.emulateMedia({ reducedMotion: "reduce" })
   expect(await pressed()).toBe("none")
 })
+
+test("on a phone the demo shows the slide large enough to read, whole and inside its frame", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await open(page, "/")
+  const frame = page.locator("#product [data-fit-frame]")
+  const title = frame.getByText("Enterprise drove two thirds of growth since FY21", { exact: true })
+  await title.scrollIntoViewIfNeeded()
+  const [outer, words] = await Promise.all([frame.boundingBox(), title.boundingBox()])
+  expect(words?.height ?? 0).toBeGreaterThanOrEqual(11)
+  expect(words?.x ?? 0).toBeGreaterThanOrEqual(outer?.x ?? 0)
+  expect((words?.x ?? 0) + (words?.width ?? 0)).toBeLessThanOrEqual((outer?.x ?? 0) + (outer?.width ?? 0))
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(phone.width)
+})
