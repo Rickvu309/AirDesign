@@ -114,9 +114,16 @@ function planted({ slide }: Crafted, steps: number, count = frames) {
 
 const targets = (id: string) => JSON.stringify(Array.from({ length: 100 }, () => id))
 
-const worst: Readonly<Record<string, (at: Crafted) => string>> = {
+const own = "example"
+
+const worst: Readonly<Record<string, ((at: Crafted) => string) | typeof own>> = {
   insert: () =>
     `insert({ kind: "block", block: "waterfall", parent: slide, box: { x: 100, y: 200, w: 1720, h: 600 }, steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
+  replace: () =>
+    `replace({ target: "p:0", kind: "block", block: "waterfall", steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
+  balance: () => `balance({ targets: ${targets("p:0")} })`,
+  define: () => `define({ name: "planted", target: "p:0", slots: {} })`,
+  ungroup: () => `ungroup({ target: "p:0" })`,
   update: () => `update({ target: "p:0", box: { w: 700, h: 400 } })`,
   move: () => `move({ targets: ${targets("p:0")}, box: { x: 10, y: 200, w: 22100, h: 600 } })`,
   remove: () => `remove({ targets: ${targets("p:0")} })`,
@@ -125,6 +132,21 @@ const worst: Readonly<Record<string, (at: Crafted) => string>> = {
   variables: () => "variables({ colors: { accent1: variables({}).colors.accent2 } })",
   get: () => `get({ target: slide })`,
   findings: () => `findings({ target: slide })`,
+  find: own,
+  icons: own,
+  people: own,
+  screenshot: own,
+  template: own,
+  templates: own,
+  makeTemplate: own,
+  publishTemplate: own,
+  templateAccess: own,
+  presentLink: own,
+  shareLink: own,
+  share: own,
+  unshare: own,
+  uploadLink: own,
+  createDeck: own,
 }
 
 const tools: Readonly<Record<string, (at: Crafted) => Readonly<Record<string, unknown>>>> = {
@@ -143,11 +165,12 @@ beforeAll(async () => {
   made = await crafted()
 }, 600_000)
 
-type Shape = { readonly shape: string; readonly steps: number; readonly most: number }
+type Shape = { readonly shape: string; readonly steps: number; readonly most: number; readonly draws: boolean }
 
 const shapes: readonly Shape[] = [
-  { shape: "honest", steps: 128, most: bound },
-  { shape: "crafted", steps: 400, most: bound + headroom },
+  { shape: "honest", steps: 128, most: bound, draws: true },
+  { shape: "crafted", steps: 490, most: bound + headroom, draws: true },
+  { shape: "planted past one drawing", steps: 998, most: bound, draws: false },
 ]
 
 async function measured(
@@ -176,8 +199,9 @@ async function measured(
 
 const verbs = Object.keys(operations)
 
-it("names a worst call for every operation it sends one for, and every tool", () => {
+it("names a worst call, or its own example, for every operation, and every tool", () => {
   expect(Object.keys(worst).filter((verb) => !verbs.includes(verb))).toEqual([])
+  expect(verbs.filter((verb) => !Object.hasOwn(worst, verb))).toEqual([])
   expect(
     projectTools(catalog)
       .map(({ name }) => name)
@@ -190,7 +214,9 @@ it.for(shapes.flatMap((shape) => verbs.map((verb) => ({ ...shape, verb }))))(
   "holds the thread under the bound for the worst $verb an agent can send on $shape charts, while a second account is answered",
   { timeout: 600_000 },
   async ({ verb, steps, most }) => {
-    const script = worst[verb]?.(made) ?? (operations as Record<string, { example: string }>)[verb]!.example
+    const declared = worst[verb]!
+    const script =
+      declared === own ? (operations as Record<string, { example: string }>)[verb]!.example : declared(made)
     const { longest, waits, result } = await measured(
       (call, deck) => call("airdesign_execute", { deck, script: `const slide = "${made.slide}"\n${script}` }),
       steps,
@@ -217,7 +243,7 @@ it.for(Object.keys(tools))(
 it.for(shapes.flatMap((shape) => [1, frames].map((count) => ({ ...shape, count }))))(
   "reads the numbers typed into $count planted $shape charts, reporting one or naming the slide it left, within the bound",
   { timeout: 600_000 },
-  async ({ count, steps, most }) => {
+  async ({ count, steps, most, draws }) => {
     const { longest, result } = await measured(
       (call, deck) => call("airdesign_execute", { deck, script: `findings({ target: "${made.slide}" })` }),
       steps,
@@ -225,7 +251,9 @@ it.for(shapes.flatMap((shape) => [1, frames].map((count) => ({ ...shape, count }
     )
     const said = JSON.stringify(result)
     expect(longest, said.slice(0, 400)).toBeLessThan(most)
-    if (count === 1) expect(said).toContain('"code":"stale-number"')
+    if (!draws)
+      expect(said).toMatch(/more data than one block can draw, so (it keeps its|they keep their) last drawing/u)
+    else if (count === 1) expect(said).toContain('"code":"stale-number"')
     else expect(said).toMatch(/"code":"stale-number"|"stale-number":\d|went unchecked against their data/u)
   },
 )

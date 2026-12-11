@@ -39,6 +39,7 @@ type Heavy = {
   readonly connectors?: number
   readonly labels?: true
   readonly numbers?: true
+  readonly undrawn?: true
 }
 export type Problems = {
   readonly problems: readonly Problem[]
@@ -94,11 +95,19 @@ const words = {
   },
   heavy: (all: readonly Heavy[]) => {
     const numbers = all.filter((each) => each.numbers === true).map(({ slide }) => slide)
-    const typed =
+    const blocks = all.filter((each) => each.undrawn === true).map(({ slide }) => slide)
+    const single = blocks.length === 1
+    const typed = [
       numbers.length === 0
         ? ""
-        : `Numbers typed by hand into charts went unchecked against their data on ${namesOf(numbers)}: the slide has more charts with such numbers than one answer compares, so a number its data no longer gives may go unnamed. Check those labels by eye, or retype them with the chart's own numbers.`
-    const slides = all.filter((each) => each.numbers !== true)
+        : `Numbers typed by hand into charts went unchecked against their data on ${namesOf(numbers)}: the slide has more charts with such numbers than one answer compares, so a number its data no longer gives may go unnamed. Check those labels by eye, or retype them with the chart's own numbers.`,
+      blocks.length === 0
+        ? ""
+        : `${namesOf(blocks)} ${single ? "holds" : "hold"} more data than one block can draw, so ${single ? "it keeps its" : "they keep their"} last drawing and ${single ? "its" : "their"} numbers typed by hand went unchecked against ${single ? "its" : "their"} data. Split the data across blocks to draw ${single ? "it" : "them"} again.`,
+    ]
+      .filter(Boolean)
+      .join(" ")
+    const slides = all.filter((each) => each.numbers !== true && each.undrawn !== true)
     if (slides.length === 0) return typed
     const why = slides
       .slice(0, namedIds)
@@ -423,7 +432,10 @@ export async function checkedOf(
   try {
     const slides = touched()
     const stale = staleNumbers(fold, slides)
-    const numbers = stale.unchecked.map((slide) => ({ slide, numbers: true as const }))
+    const numbers = [
+      ...stale.unchecked.map((slide) => ({ slide, numbers: true as const })),
+      ...stale.undrawn.map((slide) => ({ slide, undrawn: true as const })),
+    ]
     const offStyle = worded(fold, [...stale.found, ...iconProblems(fold, slides), ...figureProblems(fold, slides)])
     if (slides.length === 0 || host.measure === undefined) return { laid: { problems: offStyle, layout: "untouched" } }
     const look = doom.deckOf(fold)
