@@ -1,45 +1,87 @@
 {
   "block": "hero-picture",
-  "definition": "sha256:4bd1859a10fd5e4862ef2af8ba9d5e221c1b1f78dc246a25e7d9fff48677bc46",
+  "definition": "sha256:8698b9b1e0e5717534c608feef3f4b9dcfcb81237061460fcc95a7e00544192d",
   "checklist": "sha256:4eab57f2e68a2a102f0124433c103b4ef8fe35284b63e5f8c2f994bb9099ac17",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:3cc42ddcf5e7dea7b19f10adf7e6713ce893672f21d024d8d9a9d620b99f106e"
+    "house": "sha256:a67167e33f92084596c098f4af4c27c09129fd7fb328d2ec801b76d03735d168"
   },
   "answers": {
     "house": {
       "hero-picture-contrast": {
         "answer": "yes",
-        "evidence": "The headline sits on a solid near-white panel over the photo, so its dark navy letters never touch the night port image."
+        "evidence": "The headline sits on an opaque pale grey panel in the lower left, not on the photo, so its dark navy letters keep high contrast everywhere."
       },
       "hero-picture-relevant": {
         "answer": "yes",
-        "evidence": "The photo shows a real place, the lit Altenwerder container terminal at night with gantry cranes and a Hapag-Lloyd ship, matching the headline."
+        "evidence": "The photo shows a real row of weathered timber groyne posts on a sandy beach at dusk, the exact subject of 'The groynes still hold the beach'."
       },
       "hero-picture-resolution": {
         "answer": "yes",
-        "evidence": "At full slide width the crane lattices, container stacks and the hull's Hapag-Lloyd lettering stay crisp, with no pixelation."
+        "evidence": "At full width the wood grain and moss on the right-hand posts and the distant post rows on the horizon stay crisp, with no pixelation or blur."
       },
       "hero-picture-glance": {
         "answer": "yes",
-        "evidence": "The headline is a short, very large phrase, \"Altenwerder works through the night\", that can be read in a moment."
+        "evidence": "Six plain words, 'The groynes still hold the beach', set very large in light-weight navy, read in about a second."
       },
       "hero-picture-two-lines": {
         "answer": "yes",
-        "evidence": "The headline breaks over two lines, \"Altenwerder works / through the night\", at full display size."
+        "evidence": "The headline breaks after 'hold' into exactly two lines at a large size rather than being shrunk."
       },
       "hero-picture-one-idea": {
         "answer": "yes",
-        "evidence": "Over the picture there is only the kicker \"HAMBURG TERMINAL VISIT\" and the headline, with no list or chart."
+        "evidence": "Only a small blue kicker 'COASTAL SURVEY' and the two-line headline appear; there is no list, chart or extra body text."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy headline and the blue uppercase kicker both sit on the pale grey panel, giving strong contrast."
+        "evidence": "Navy headline and bright blue bold kicker both sit on the pale grey panel; the navy is well above 7:1 and the blue kicker reads above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4bd1859a10fd5e4862ef2af8ba9d5e221c1b1f78dc246a25e7d9fff48677bc46",
+      "checklist": "sha256:4eab57f2e68a2a102f0124433c103b4ef8fe35284b63e5f8c2f994bb9099ac17",
+      "images": {
+        "house": "sha256:3cc42ddcf5e7dea7b19f10adf7e6713ce893672f21d024d8d9a9d620b99f106e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "The headline sits on a solid near-white panel over the photo, so its dark navy letters never touch the night port image."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "The photo shows a real place, the lit Altenwerder container terminal at night with gantry cranes and a Hapag-Lloyd ship, matching the headline."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "At full slide width the crane lattices, container stacks and the hull's Hapag-Lloyd lettering stay crisp, with no pixelation."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "The headline is a short, very large phrase, \"Altenwerder works through the night\", that can be read in a moment."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "The headline breaks over two lines, \"Altenwerder works / through the night\", at full display size."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "Over the picture there is only the kicker \"HAMBURG TERMINAL VISIT\" and the headline, with no list or chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy headline and the blue uppercase kicker both sit on the pale grey panel, giving strong contrast."
+          }
+        }
+      }
+    }
+  ]
 }

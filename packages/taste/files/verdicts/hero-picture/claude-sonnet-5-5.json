@@ -1,45 +1,87 @@
 {
   "block": "hero-picture",
-  "definition": "sha256:4bd1859a10fd5e4862ef2af8ba9d5e221c1b1f78dc246a25e7d9fff48677bc46",
+  "definition": "sha256:8698b9b1e0e5717534c608feef3f4b9dcfcb81237061460fcc95a7e00544192d",
   "checklist": "sha256:4eab57f2e68a2a102f0124433c103b4ef8fe35284b63e5f8c2f994bb9099ac17",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:3cc42ddcf5e7dea7b19f10adf7e6713ce893672f21d024d8d9a9d620b99f106e"
+    "house": "sha256:a67167e33f92084596c098f4af4c27c09129fd7fb328d2ec801b76d03735d168"
   },
   "answers": {
     "house": {
       "hero-picture-contrast": {
         "answer": "yes",
-        "evidence": "The headline is dark navy on a solid light grey panel, so the photo does not sit behind any letter, and the contrast is above 12:1."
+        "evidence": "Headline 'The groynes still hold the beach' is dark navy on a solid near-white panel, not on the photo, so every letter has high contrast."
       },
       "hero-picture-relevant": {
         "answer": "yes",
-        "evidence": "A real photo of a container ship and gantry cranes at night in a port, matching 'Hamburg terminal visit' and 'Altenwerder works through the night'."
+        "evidence": "Full-bleed photo of a real wooden groyne line on a beach at dusk, matching the headline about groynes."
       },
       "hero-picture-resolution": {
         "answer": "yes",
-        "evidence": "The cranes, containers and ship lettering look sharp across the full 1920 px width, with no visible pixelation."
+        "evidence": "Photo looks crisp across the full 1920px width, with wood grain and ripples sharp and no blur or pixelation."
       },
       "hero-picture-glance": {
         "answer": "yes",
-        "evidence": "The headline is set very large in one block and reads in a second or two."
+        "evidence": "Large six-word headline in big type on a plain panel reads instantly."
       },
       "hero-picture-two-lines": {
         "answer": "yes",
-        "evidence": "It breaks into two lines, 'Altenwerder works / through the night'."
+        "evidence": "Headline is broken into two lines, 'The groynes still hold' and 'the beach', at large size."
       },
       "hero-picture-one-idea": {
         "answer": "yes",
-        "evidence": "Only the small kicker 'HAMBURG TERMINAL VISIT' and the headline appear over the photo, with no list or chart."
+        "evidence": "Only a small blue kicker 'COASTAL SURVEY' and the headline sit over the picture; no list or chart."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The blue kicker is about 5:1 on the light panel and the navy headline is far higher."
+        "evidence": "Dark navy headline on near-white panel is high contrast, and the blue kicker on the same panel is readable at about 5:1 or better."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4bd1859a10fd5e4862ef2af8ba9d5e221c1b1f78dc246a25e7d9fff48677bc46",
+      "checklist": "sha256:4eab57f2e68a2a102f0124433c103b4ef8fe35284b63e5f8c2f994bb9099ac17",
+      "images": {
+        "house": "sha256:3cc42ddcf5e7dea7b19f10adf7e6713ce893672f21d024d8d9a9d620b99f106e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "hero-picture-contrast": {
+            "answer": "yes",
+            "evidence": "The headline is dark navy on a solid light grey panel, so the photo does not sit behind any letter, and the contrast is above 12:1."
+          },
+          "hero-picture-relevant": {
+            "answer": "yes",
+            "evidence": "A real photo of a container ship and gantry cranes at night in a port, matching 'Hamburg terminal visit' and 'Altenwerder works through the night'."
+          },
+          "hero-picture-resolution": {
+            "answer": "yes",
+            "evidence": "The cranes, containers and ship lettering look sharp across the full 1920 px width, with no visible pixelation."
+          },
+          "hero-picture-glance": {
+            "answer": "yes",
+            "evidence": "The headline is set very large in one block and reads in a second or two."
+          },
+          "hero-picture-two-lines": {
+            "answer": "yes",
+            "evidence": "It breaks into two lines, 'Altenwerder works / through the night'."
+          },
+          "hero-picture-one-idea": {
+            "answer": "yes",
+            "evidence": "Only the small kicker 'HAMBURG TERMINAL VISIT' and the headline appear over the photo, with no list or chart."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The blue kicker is about 5:1 on the light panel and the navy headline is far higher."
+          }
+        }
+      }
+    }
+  ]
 }

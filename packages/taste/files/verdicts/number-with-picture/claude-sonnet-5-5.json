@@ -1,61 +1,143 @@
 {
   "block": "number-with-picture",
-  "definition": "sha256:54ac1817e66ab77ac72825756c1d3c954433cc245b9c54a168c5b6060bd01a17",
+  "definition": "sha256:2f76f03b9b28be96d763fcc031d991dd12d47f4226cd4076f6c224fbb6caa735",
   "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:3ce0f661aa633ec99a735bb88c2d47caa0d86cc6ece9102cdfebf813d0ca6c22"
+    "house": "sha256:aaf42efb37ab0944ce728545d28092641e39c72219d8e7190520980bbaf44d37"
   },
   "answers": {
     "house": {
       "npic-real-subject": {
         "answer": "yes",
-        "evidence": "The photo shows a yellow straddle carrier lifting a container at a quay, which is exactly the equipment the text says moves 62% of the boxes."
+        "evidence": "Photo shows a real salt marsh with green grass and tidal pools, matching the figure about restored salt marsh."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "'62%' is set in very large thin navy type, much bigger than the two lines of description below it."
+        "evidence": "'38%' is set far larger than the label text beneath it, so it is read first."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Directly under 62% the text reads 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', saying what is counted and its unit."
+        "evidence": "Directly under 38% reads 'of our shoreline is now held by restored salt marsh, up from 21% in 2019', naming what it counts and the percent unit."
       },
       "npic-contrast": {
         "answer": "n/a",
-        "evidence": "No text sits over the picture; the figure and label are on plain white to the right of the photo."
+        "evidence": "No text over the picture: the photo sits left and the 38% and label are on white to its right."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "The 62% and its label are crisp typeset text on white, separate from the photograph."
+        "evidence": "The 38% and the label are crisp typeset text beside the photo, not baked into the image."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "The figure sits in the white area to the right of the photo, nowhere near the carrier or its cab."
+        "evidence": "The figure sits on white to the right of the marsh photo and covers none of the picture."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "A grey line at the lower right reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label says the 62% is the share of boxes in the Antwerp yard that move by straddle carrier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "'Boxes' and 'straddle carrier' are used once each in the label, and the photo shows that machine."
+        "evidence": "Source line at bottom right reads 'Photo: Z3lvs, CC0, via Wikimedia Commons'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars; the slide is a photo with a large number beside it."
+        "evidence": "No horizontal bars or category labels; the slide shows a photo and a large 38%."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No labels on the exhibit: the photo of green salt marsh and tidal pools has no callouts or tags, only a large dark navy 38% with a sentence beside it and a grey photo credit."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No labels to compare with the exhibit text: the left photo of marsh grass under a cloudy sky carries no annotations, and the right side has just the 38% figure, its sentence and the credit."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "Dark navy label text on white, far above 4.5:1; the grey credit line is also above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No labels in the exhibit: the picture is an unannotated marsh landscape; the only text is dark navy 38% and body sentence on white plus a grey photo credit line, none of it a label on the image."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:54ac1817e66ab77ac72825756c1d3c954433cc245b9c54a168c5b6060bd01a17",
+      "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
+      "images": {
+        "house": "sha256:3ce0f661aa633ec99a735bb88c2d47caa0d86cc6ece9102cdfebf813d0ca6c22"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo shows a yellow straddle carrier lifting a container at a quay, which is exactly the equipment the text says moves 62% of the boxes."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "'62%' is set in very large thin navy type, much bigger than the two lines of description below it."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly under 62% the text reads 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023', saying what is counted and its unit."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text sits over the picture; the figure and label are on plain white to the right of the photo."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The 62% and its label are crisp typeset text on white, separate from the photograph."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The figure sits in the white area to the right of the photo, nowhere near the carrier or its cab."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "A grey line at the lower right reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label says the 62% is the share of boxes in the Antwerp yard that move by straddle carrier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Boxes' and 'straddle carrier' are used once each in the label, and the photo shows that machine."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; the slide is a photo with a large number beside it."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy label text on white, far above 4.5:1; the grey credit line is also above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2f76f03b9b28be96d763fcc031d991dd12d47f4226cd4076f6c224fbb6caa735",
+      "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
+      "images": {
+        "house": "sha256:aaf42efb37ab0944ce728545d28092641e39c72219d8e7190520980bbaf44d37"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No chart labels: the slide has one big figure, a sentence under it and a photo."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels shown; only a single figure with its sentence beside a marsh photo."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No exhibit labels present; the text is the 38% and its sentence in dark navy on white."
+          }
+        }
+      }
+    }
+  ]
 }

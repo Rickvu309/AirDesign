@@ -1,49 +1,95 @@
 {
   "block": "card-grid",
-  "definition": "sha256:6380d7d26f377447d3032ddb5a495e56861ba7c4df41bd2ee2f96b9216d73e3e",
+  "definition": "sha256:4de5cc764e93249f4df018440394b19c8fa21f20dd0798912ce0a38dbe77600b",
   "checklist": "sha256:74b49be9dede81aea45ca078b6cc8be070d95509df62a37c8f5de47d88154a17",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:d964e39687009d7f251d467f23fba635fc114cf057becb2aa173352424ae3e06"
+    "house": "sha256:827e9f93f5ede83bed5042d16523a6dce6b340c9177570d5d253a9230bde3cfe"
   },
   "answers": {
     "house": {
       "card-grid-equal-cards": {
         "answer": "yes",
-        "evidence": "All four cards are about 402px wide and 410px tall in one row, with matching top and bottom edges."
+        "evidence": "Four light-grey cards each about 402px wide with photos ending at the same y and text panels ending at the same bottom edge in one row."
       },
       "card-grid-same-parts": {
         "answer": "yes",
-        "evidence": "Every card stacks photo, bold title and a two-line description on a light grey panel, with no card styled differently."
+        "evidence": "Each card stacks a square-ish photo, a bold title, then a two-line description in the same positions; no card is styled differently."
       },
       "card-grid-one-concept": {
         "answer": "yes",
-        "evidence": "Each card covers one machine with one short sentence, e.g. 'Reach stacker · Stacks the box up to five high in the yard.'"
+        "evidence": "Each card covers one defence (concrete armour, salt marsh, dunes, timber groynes) with only a title and one short sentence."
       },
       "card-grid-picture-is-example": {
         "answer": "yes",
-        "evidence": "Photos show a quay crane with a ship, a yellow straddle carrier lifting a container, a reach stacker among stacked boxes and a yard tractor, each matching its title."
+        "evidence": "Tetrapod blocks for Concrete armour, green marsh for Salt marsh, a sand dune for Dunes, a beach with a groyne line for Timber groynes."
       },
       "card-grid-one-crop": {
         "answer": "yes",
-        "evidence": "All four pictures share the same landscape crop of about 402×240px."
+        "evidence": "All four photos are cropped to the same near-square 402x440 box at the same size."
       },
       "card-grid-parallel": {
         "answer": "yes",
-        "evidence": "Titles are all two- or three-word machine names and each line starts with a verb (Lifts, Carries, Stacks, Pulls) running two lines."
+        "evidence": "Titles are all short noun phrases and each line is one two-line sentence of similar length, starting with a verb."
       },
       "card-grid-order": {
         "answer": "yes",
-        "evidence": "Cards read left to right in the ship-to-gate order of the headline: crane, straddle carrier, reach stacker, yard tractor."
+        "evidence": "Header says four defences with no ranking; cards run left to right from sea-side armour to marsh, dunes and groynes in one row."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold headline 'Four machines carry each box from the ship to the gate' on white."
+        "evidence": "Dark navy header and titles on white, and dark body text on pale grey card panels, are well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6380d7d26f377447d3032ddb5a495e56861ba7c4df41bd2ee2f96b9216d73e3e",
+      "checklist": "sha256:74b49be9dede81aea45ca078b6cc8be070d95509df62a37c8f5de47d88154a17",
+      "images": {
+        "house": "sha256:d964e39687009d7f251d467f23fba635fc114cf057becb2aa173352424ae3e06"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "card-grid-equal-cards": {
+            "answer": "yes",
+            "evidence": "All four cards are about 402px wide and 410px tall in one row, with matching top and bottom edges."
+          },
+          "card-grid-same-parts": {
+            "answer": "yes",
+            "evidence": "Every card stacks photo, bold title and a two-line description on a light grey panel, with no card styled differently."
+          },
+          "card-grid-one-concept": {
+            "answer": "yes",
+            "evidence": "Each card covers one machine with one short sentence, e.g. 'Reach stacker · Stacks the box up to five high in the yard.'"
+          },
+          "card-grid-picture-is-example": {
+            "answer": "yes",
+            "evidence": "Photos show a quay crane with a ship, a yellow straddle carrier lifting a container, a reach stacker among stacked boxes and a yard tractor, each matching its title."
+          },
+          "card-grid-one-crop": {
+            "answer": "yes",
+            "evidence": "All four pictures share the same landscape crop of about 402×240px."
+          },
+          "card-grid-parallel": {
+            "answer": "yes",
+            "evidence": "Titles are all two- or three-word machine names and each line starts with a verb (Lifts, Carries, Stacks, Pulls) running two lines."
+          },
+          "card-grid-order": {
+            "answer": "yes",
+            "evidence": "Cards read left to right in the ship-to-gate order of the headline: crane, straddle carrier, reach stacker, yard tractor."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold headline 'Four machines carry each box from the ship to the gate' on white."
+          }
+        }
+      }
+    }
+  ]
 }
