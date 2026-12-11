@@ -10,7 +10,7 @@ import { mediaKey } from "./media.js"
 const cloneSql = `
 with inserted as (
   insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored)
-  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5, octet_length($7::text))
+  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5, octet_length($7::jsonb::text))
   on conflict (id) do nothing
   returning id, rev
 ),
@@ -19,7 +19,7 @@ logged as (
 ),
 landed as (select id from inserted),
 written as (${writeNodesSql.replace("$NODES", "$8")}),
-${chargedSql("inserted", "$2", "octet_length($7::text)")},
+${chargedSql("inserted", "$2", "octet_length($7::jsonb::text)")},
 copied as (
   insert into deck.media (key, deck, sha256, bytes, account)
   select m.key, landed.id, m.sha256, m.bytes, $2
