@@ -59,6 +59,17 @@ callBudgetsFrom(() => {
 export const budgeted = <T>(work: () => T, limits: Limits = callDrawing, cpu: () => number = threadMs): T =>
   calls.run({ limits, cpu, used: 0, stretch: 0, open: false, depth: 0, since: 0, refused: false }, work)
 
+export function charged<T>(work: () => T): T {
+  const call = calls.getStore()
+  if (call === undefined) return work()
+  building(call)
+  try {
+    return work()
+  } finally {
+    built(call)
+  }
+}
+
 export class CallRefused extends Error {}
 
 export function unlessRefused(): void {

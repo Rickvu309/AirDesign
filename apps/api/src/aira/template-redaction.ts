@@ -1,3 +1,4 @@
+import { budgeted, threadMs } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { resolveFont } from "@airdesign/fonts"
 import { newDeckTheme, placeholderWords, problemRules, variablesOf } from "@airdesign/taste"
@@ -11,7 +12,7 @@ import type { Sql } from "../platform/pool.js"
 import type { AiraSettings } from "./aira.js"
 import type { AiraLimits } from "./aira-limits.js"
 import type { JsonAsk, JsonCall } from "./anthropic-transport.js"
-import { rebuiltBlockSteps, threadMs } from "./template-blocks.js"
+import { rebuildLimits, rebuiltBlockSteps } from "./template-blocks.js"
 import { askedTokens, chargeAsked, roomToAsk } from "./template-spend.js"
 
 const redactionModel = "claude-haiku-5-5"
@@ -395,7 +396,7 @@ async function redacted(
 ): Promise<TemplateRedaction | RedactionRefusal> {
   const draw = host.draw ?? cryptoDraw
   const cpu = host.cpu ?? threadMs
-  const rebuilt = await stepped(rebuiltBlockSteps(source, draw, cpu), cpu)
+  const rebuilt = await budgeted(() => stepped(rebuiltBlockSteps(source, draw), cpu), rebuildLimits, cpu)
   const redactable = doom.redactable(rebuilt)
   const asked = host.model === undefined ? undefined : await askedWithin(host, host.model, account, redactable, options)
   if (asked !== undefined && "refusal" in asked) return asked

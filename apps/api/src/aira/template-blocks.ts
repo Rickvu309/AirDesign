@@ -1,5 +1,6 @@
+import { charged } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
-import { blockOf, placementRules, rebuildOf, roomOfLayer, startRules } from "@airdesign/taste"
+import { blockOf, CallBudgetError, placementRules, rebuildOf, roomOfLayer, startRules } from "@airdesign/taste"
 
 const rebuilder: doom.Author = { kind: "person", id: "airdesign" }
 
@@ -60,24 +61,10 @@ function outermost(source: doom.Doom): readonly doom.Node[] {
 
 export const rebuildMs = 10_000
 
-export const threadMs = (): number => {
-  const { user, system } = process.threadCpuUsage()
-  return (user + system) / 1_000
-}
+export const rebuildLimits = { stretchMs: rebuildMs, callMs: rebuildMs } as const
 
-export function* rebuiltBlockSteps(
-  source: doom.Doom,
-  draw: doom.Draw,
-  cpu: () => number = threadMs,
-): Generator<void, doom.Doom> {
-  let used = 0
-  let since = cpu()
-  const spent = () => used + cpu() - since >= rebuildMs
-  function* handBack(): Generator<void, void> {
-    used += cpu() - since
-    yield
-    since = cpu()
-  }
+export function* rebuiltBlockSteps(source: doom.Doom, draw: doom.Draw): Generator<void, doom.Doom> {
+  let spent = false
   const { theme, size, values } = doom.deckOf(source)
   let minted = 0
   const mint = () => doom.nodeId(`kb:${String((minted += 1))}`)
@@ -106,11 +93,11 @@ export function* rebuiltBlockSteps(
   for (const node of outermost(source)) {
     const origin = doom.propOf(node, "origin")!
     const sample = sampleOf(origin.block)
-    if (spent()) {
+    if (spent) {
       unbuilt.push(node)
       continue
     }
-    yield* handBack()
+    yield
     if (sample === undefined) {
       view = detached([node])
       continue
@@ -118,28 +105,32 @@ export function* rebuiltBlockSteps(
     const room = roomOfLayer(node)
     const rebuilt = view
     for (const props of [jittered(sample, draw, undefined), sample]) {
-      if (spent()) break
-      yield* handBack()
+      if (spent) break
+      yield
       try {
-        const { base, next } = rebuildOf(origin, props, { theme, size, values, room })
-        const landed = doom.intentWrites(view, [{ op: "rebuild", target: node.id, base, next }], {
-          mint,
-          placement: placementRules,
-          starts: startRules,
+        const after = charged(() => {
+          const { base, next } = rebuildOf(origin, props, { theme, size, values, room })
+          const landed = doom.intentWrites(view, [{ op: "rebuild", target: node.id, base, next }], {
+            mint,
+            placement: placementRules,
+            starts: startRules,
+          })
+          if ("refused" in landed) return undefined
+          const applied = doom.applyEdit(view, {
+            ...doom.onTop(view, { once: `rebuild-${node.id}`, author: rebuilder, writes: landed.writes }),
+            rev: doom.rev(view.rev + 1),
+          })
+          return doom.isRefusal(applied) ? undefined : applied
         })
-        if ("refused" in landed) continue
-        const after = doom.applyEdit(view, {
-          ...doom.onTop(view, { once: `rebuild-${node.id}`, author: rebuilder, writes: landed.writes }),
-          rev: doom.rev(view.rev + 1),
-        })
-        if (doom.isRefusal(after)) continue
+        if (after === undefined) continue
         view = after
         break
-      } catch {
-        continue
+      } catch (error) {
+        spent = error instanceof CallBudgetError
       }
     }
-    if (view === rebuilt) view = detached([node])
+    if (spent && view === rebuilt) unbuilt.push(node)
+    else if (view === rebuilt) view = detached([node])
   }
   return detached(unbuilt)
 }
