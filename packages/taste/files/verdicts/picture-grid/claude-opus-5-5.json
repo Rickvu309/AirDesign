@@ -1,6 +1,6 @@
 {
   "block": "picture-grid",
-  "definition": "sha256:5281d2007168f6cc8c03278a9e34ee5b40012f133411a58ed193f296b3b59108",
+  "definition": "sha256:d3dab250690afa3164ded6ab41de5f4d3c2cfe47fc8ce52be5790a4995a7c64a",
   "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
   "judge": {
     "vendor": "anthropic",
@@ -8,37 +8,37 @@
   },
   "date": "2026-12-11",
   "images": {
-    "house": "sha256:3a30a2c214da78167ed447d06a0172a5f83328b7c42f4fea60c4f73682c2b2c0"
+    "house": "sha256:3c3f042f9cfb9c20ddbf851ddefe5683ef9abc332b9b91b7456ae0ace7870381"
   },
   "answers": {
     "house": {
       "picture-grid-equal-tiles": {
         "answer": "yes",
-        "evidence": "Four landscape tiles in one row, each about 408 by 300 px with tops and bottoms aligned at y=481 and y=782."
+        "evidence": "Four photo tiles in a single row, each the same landscape width and height with matching top and bottom edges and even gutters."
       },
       "picture-grid-one-treatment": {
         "answer": "yes",
-        "evidence": "All four photos use the same square-cornered landscape crop with no border, filter or highlight on any tile."
+        "evidence": "All four are full-colour, square-cornered landscape crops with no border, filter or overlay; no tile is styled apart."
       },
       "picture-grid-each-example": {
         "answer": "yes",
-        "evidence": "Tetrapods for concrete armour, green marsh with pools for salt marsh, a grassy dune ridge for dunes, and a faint line of posts out in the waves for timber groynes."
+        "evidence": "Each tile shows its defence: tetrapod armour, green salt marsh, grassy dunes, and a thin row of timber groyne posts across the surf in the fourth, though the groynes are small in frame."
       },
       "picture-grid-order": {
         "answer": "yes",
-        "evidence": "The header 'Four defences hold the coast' implies no ranking, and the one row reads left to right with no wrap."
+        "evidence": "One row reads left to right from armour at the sea's edge through marsh and dunes to groynes; the header 'Four defences hold the coast' implies a set and the captions follow tile order."
       },
       "picture-grid-captions-parallel": {
         "answer": "yes",
-        "evidence": "Each tile has a bold caption left-aligned just below it, all short noun phrases: Concrete armour, Salt marsh, Dunes, Timber groynes."
+        "evidence": "Every tile has a bold navy noun-phrase caption in the same spot below its left edge: 'Concrete armour', 'Salt marsh', 'Dunes', 'Timber groynes'."
       },
       "picture-grid-name-people": {
         "answer": "n/a",
-        "evidence": "No people in the tiles: the four tiles show beige concrete tetrapods on rocks, a green salt marsh with pools, a grassy sand dune, and a grey surf beach with a line of groyne posts."
+        "evidence": "No people in the tiles: they show concrete tetrapods, a marsh, sand dunes and a surf beach with groynes."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark navy header and captions on a white background, far above 4.5:1."
+        "evidence": "Header 'Four defences hold the coast' is bold dark navy on white, and the bold navy captions are on white too; both well above 4.5:1."
       }
     }
   },
@@ -79,6 +79,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold header \"Four machines move a box from ship to gate\" is near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5281d2007168f6cc8c03278a9e34ee5b40012f133411a58ed193f296b3b59108",
+      "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
+      "images": {
+        "house": "sha256:3a30a2c214da78167ed447d06a0172a5f83328b7c42f4fea60c4f73682c2b2c0"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "picture-grid-equal-tiles": {
+            "answer": "yes",
+            "evidence": "Four landscape tiles in one row, each about 408 by 300 px with tops and bottoms aligned at y=481 and y=782."
+          },
+          "picture-grid-one-treatment": {
+            "answer": "yes",
+            "evidence": "All four photos use the same square-cornered landscape crop with no border, filter or highlight on any tile."
+          },
+          "picture-grid-each-example": {
+            "answer": "yes",
+            "evidence": "Tetrapods for concrete armour, green marsh with pools for salt marsh, a grassy dune ridge for dunes, and a faint line of posts out in the waves for timber groynes."
+          },
+          "picture-grid-order": {
+            "answer": "yes",
+            "evidence": "The header 'Four defences hold the coast' implies no ranking, and the one row reads left to right with no wrap."
+          },
+          "picture-grid-captions-parallel": {
+            "answer": "yes",
+            "evidence": "Each tile has a bold caption left-aligned just below it, all short noun phrases: Concrete armour, Salt marsh, Dunes, Timber groynes."
+          },
+          "picture-grid-name-people": {
+            "answer": "n/a",
+            "evidence": "No people in the tiles: the four tiles show beige concrete tetrapods on rocks, a green salt marsh with pools, a grassy sand dune, and a grey surf beach with a line of groyne posts."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy header and captions on a white background, far above 4.5:1."
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "block": "storyboard",
-  "definition": "sha256:2d6bba033a418c65b33eba961c6220ec567d48185bf875306d9aa5072c88660d",
+  "definition": "sha256:4f1f58022e50ea3b2b258095c9276e49d4fce18f691d32a54292bf5d4a6ee264",
   "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-11",
   "images": {
-    "house": "sha256:c6d5e17e0593d81809ceff5ef32d7d250e6ac9b260653921a0eb74443a3e2783"
+    "house": "sha256:6bc8bb51f98948616a752e9ada3e995a0029273a372eb38b869e15c0d829954c"
   },
   "answers": {
     "house": {
       "storyboard-01": {
         "answer": "yes",
-        "evidence": "The title \"A storm tide meets the coast's four defences\" sets one scenario: a storm tide (the actor) hitting the coast, and frame 1 starts with the concrete blocks facing the sea."
+        "evidence": "Bold header 'A storm tide meets the coast's four defences' names the actor (the storm tide) and the situation (the coast) before frame 1."
       },
       "storyboard-02": {
-        "answer": "yes",
-        "evidence": "Frames run in the order the surge meets them: 1 concrete blocks first, 2 salt marsh, 3 dunes, 4 cliff giving sand back after the storm tide."
+        "answer": "no",
+        "evidence": "The four photos (tetrapod armour, salt marsh, dunes, eroding cliff) are four parallel defences, not events in time; nothing shows the tide advancing in order."
       },
       "storyboard-03": {
         "answer": "yes",
-        "evidence": "Each of the four photos shows one defence with one numbered caption: tetrapod blocks, green salt marsh, grassy dunes, eroding cliff above a beach."
+        "evidence": "Each of the four frames shows a single scene with one caption, and navy numbered badges 1 to 4 put them in sequence."
       },
       "storyboard-04": {
         "answer": "yes",
-        "evidence": "Every caption is a single short sentence of about 6 to 9 words, for example \"The salt marsh soaks up the storm tide\", wrapping to at most two lines."
+        "evidence": "Captions such as 'The dunes hold back the storm tide' are one short sentence, a single point each, under the photo."
       },
       "storyboard-05": {
         "answer": "yes",
-        "evidence": "The frames wrap into a 2x2 grid, and dark navy circles numbered 1 to 4 beside each caption show the route: 1, 2 on the top row, 3, 4 on the bottom row."
+        "evidence": "Frames wrap from a top row (1, 2) to a bottom row (3, 4), and navy circular badges with white numerals 1 to 4 mark the reading route."
       },
       "storyboard-one-path": {
         "answer": "yes",
-        "evidence": "All four frames follow a single storm tide moving inland through the defences. No branch or alternative outcome is shown, so no second storyboard is needed."
+        "evidence": "One storm-tide scenario runs through all four numbered frames; no alternative branch or second path is mixed in."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No data labels pointing at marks: only a caption line under each photo, e.g. '2 The salt marsh soaks up the storm tide' beside a number badge."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No separate exhibit labels to compare: the photos carry only sentence captions and numbered badges, with no other exhibit text naming the same things."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels: the exhibit is a 2x2 grid of landscape photos (blocks, marsh, dunes, cliff) with captions below."
+        "evidence": "No horizontal bars: the slide is a 2x2 grid of landscape photos with captions left-aligned under each."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels over marks; only grey captions on plain white under each photo (and white numerals on navy badges), which read clearly."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black navy title and the white numerals in dark navy circles have high contrast on white. The slate-grey caption text on white looks to be about 5:1 or better."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Each photo has a dark navy numbered badge (1-4) and caption directly beneath it, e.g. badge 2 'The salt marsh soaks up the storm tide' under the green marsh photo, so each label clearly names its picture."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Captions use plain words that match the title 'A storm tide meets the coast's four defences': 'concrete blocks', 'salt marsh', 'dunes', 'cliff' and the same 'storm tide' phrase in all four, with no jargon like tetrapods or revetment."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Captions are medium slate-grey (about #5a6672) at roughly 26px on a plain white background, which is around 5.5:1, above the 4.5:1 minimum; the white numerals in the near-black navy circles and the dark bold title are higher still."
+        "evidence": "The bold near-black navy header sits on plain white, well above 4.5:1; the grey captions on white are also readable."
       }
     }
   },
@@ -215,6 +215,62 @@
           "label-contrast": {
             "answer": "n/a",
             "evidence": "No labels on the exhibit: the photos carry no label text, only the captions below on a white background, which are covered by the header-contrast rule."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2d6bba033a418c65b33eba961c6220ec567d48185bf875306d9aa5072c88660d",
+      "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
+      "images": {
+        "house": "sha256:c6d5e17e0593d81809ceff5ef32d7d250e6ac9b260653921a0eb74443a3e2783"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "storyboard-01": {
+            "answer": "yes",
+            "evidence": "The title \"A storm tide meets the coast's four defences\" sets one scenario: a storm tide (the actor) hitting the coast, and frame 1 starts with the concrete blocks facing the sea."
+          },
+          "storyboard-02": {
+            "answer": "yes",
+            "evidence": "Frames run in the order the surge meets them: 1 concrete blocks first, 2 salt marsh, 3 dunes, 4 cliff giving sand back after the storm tide."
+          },
+          "storyboard-03": {
+            "answer": "yes",
+            "evidence": "Each of the four photos shows one defence with one numbered caption: tetrapod blocks, green salt marsh, grassy dunes, eroding cliff above a beach."
+          },
+          "storyboard-04": {
+            "answer": "yes",
+            "evidence": "Every caption is a single short sentence of about 6 to 9 words, for example \"The salt marsh soaks up the storm tide\", wrapping to at most two lines."
+          },
+          "storyboard-05": {
+            "answer": "yes",
+            "evidence": "The frames wrap into a 2x2 grid, and dark navy circles numbered 1 to 4 beside each caption show the route: 1, 2 on the top row, 3, 4 on the bottom row."
+          },
+          "storyboard-one-path": {
+            "answer": "yes",
+            "evidence": "All four frames follow a single storm tide moving inland through the defences. No branch or alternative outcome is shown, so no second storyboard is needed."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels: the exhibit is a 2x2 grid of landscape photos (blocks, marsh, dunes, cliff) with captions below."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black navy title and the white numerals in dark navy circles have high contrast on white. The slate-grey caption text on white looks to be about 5:1 or better."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each photo has a dark navy numbered badge (1-4) and caption directly beneath it, e.g. badge 2 'The salt marsh soaks up the storm tide' under the green marsh photo, so each label clearly names its picture."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Captions use plain words that match the title 'A storm tide meets the coast's four defences': 'concrete blocks', 'salt marsh', 'dunes', 'cliff' and the same 'storm tide' phrase in all four, with no jargon like tetrapods or revetment."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Captions are medium slate-grey (about #5a6672) at roughly 26px on a plain white background, which is around 5.5:1, above the 4.5:1 minimum; the white numerals in the near-black navy circles and the dark bold title are higher still."
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "block": "card-grid",
-  "definition": "sha256:4de5cc764e93249f4df018440394b19c8fa21f20dd0798912ce0a38dbe77600b",
+  "definition": "sha256:b459f7912478a6eefbfd442e991c970fa4b66fafe0941f33d8a40afc39e92421",
   "checklist": "sha256:74b49be9dede81aea45ca078b6cc8be070d95509df62a37c8f5de47d88154a17",
   "judge": {
     "vendor": "anthropic",
@@ -8,41 +8,41 @@
   },
   "date": "2026-12-11",
   "images": {
-    "house": "sha256:827e9f93f5ede83bed5042d16523a6dce6b340c9177570d5d253a9230bde3cfe"
+    "house": "sha256:7b8d7fe9f4d042f57a2455e0a4013d7e468253c2a231cacf44a39438eb3c159a"
   },
   "answers": {
     "house": {
       "card-grid-equal-cards": {
         "answer": "yes",
-        "evidence": "Four light-grey cards each about 402px wide with photos ending at the same y and text panels ending at the same bottom edge in one row."
+        "evidence": "Four cards each about 402px wide and from y=349 to y=960, in one row with equal gutters."
       },
       "card-grid-same-parts": {
         "answer": "yes",
-        "evidence": "Each card stacks a square-ish photo, a bold title, then a two-line description in the same positions; no card is styled differently."
+        "evidence": "Each card has a square-ish photo, then a bold title, then a two-line description on the same pale grey panel."
       },
       "card-grid-one-concept": {
         "answer": "yes",
-        "evidence": "Each card covers one defence (concrete armour, salt marsh, dunes, timber groynes) with only a title and one short sentence."
+        "evidence": "Each card covers one defence, with a title and one short sentence such as 'Slows the water and traps the silt.'"
       },
       "card-grid-picture-is-example": {
         "answer": "yes",
-        "evidence": "Tetrapod blocks for Concrete armour, green marsh for Salt marsh, a sand dune for Dunes, a beach with a groyne line for Timber groynes."
+        "evidence": "Tetrapods for Concrete armour, grass marsh for Salt marsh, sand dune for Dunes, and a surf beach with a line of groynes for Timber groynes."
       },
       "card-grid-one-crop": {
         "answer": "yes",
-        "evidence": "All four photos are cropped to the same near-square 402x440 box at the same size."
+        "evidence": "All four photos fill the card width at about 402x440, the same portrait-leaning crop."
       },
       "card-grid-parallel": {
         "answer": "yes",
-        "evidence": "Titles are all short noun phrases and each line is one two-line sentence of similar length, starting with a verb."
+        "evidence": "Titles are all two-word noun phrases, and every description wraps to exactly two lines of similar length."
       },
       "card-grid-order": {
         "answer": "yes",
-        "evidence": "Header says four defences with no ranking; cards run left to right from sea-side armour to marsh, dunes and groynes in one row."
+        "evidence": "The header implies no ranking; the cards run left to right as armour, marsh, dunes, groynes, a sensible sea-to-land order."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy header and titles on white, and dark body text on pale grey card panels, are well above 4.5:1."
+        "evidence": "The bold dark navy header 'Four defences hold the coast against the sea' is on white, with strong contrast."
       }
     }
   },
@@ -87,6 +87,50 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Dark navy bold headline 'Four machines carry each box from the ship to the gate' on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4de5cc764e93249f4df018440394b19c8fa21f20dd0798912ce0a38dbe77600b",
+      "checklist": "sha256:74b49be9dede81aea45ca078b6cc8be070d95509df62a37c8f5de47d88154a17",
+      "images": {
+        "house": "sha256:827e9f93f5ede83bed5042d16523a6dce6b340c9177570d5d253a9230bde3cfe"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "card-grid-equal-cards": {
+            "answer": "yes",
+            "evidence": "Four light-grey cards each about 402px wide with photos ending at the same y and text panels ending at the same bottom edge in one row."
+          },
+          "card-grid-same-parts": {
+            "answer": "yes",
+            "evidence": "Each card stacks a square-ish photo, a bold title, then a two-line description in the same positions; no card is styled differently."
+          },
+          "card-grid-one-concept": {
+            "answer": "yes",
+            "evidence": "Each card covers one defence (concrete armour, salt marsh, dunes, timber groynes) with only a title and one short sentence."
+          },
+          "card-grid-picture-is-example": {
+            "answer": "yes",
+            "evidence": "Tetrapod blocks for Concrete armour, green marsh for Salt marsh, a sand dune for Dunes, a beach with a groyne line for Timber groynes."
+          },
+          "card-grid-one-crop": {
+            "answer": "yes",
+            "evidence": "All four photos are cropped to the same near-square 402x440 box at the same size."
+          },
+          "card-grid-parallel": {
+            "answer": "yes",
+            "evidence": "Titles are all short noun phrases and each line is one two-line sentence of similar length, starting with a verb."
+          },
+          "card-grid-order": {
+            "answer": "yes",
+            "evidence": "Header says four defences with no ranking; cards run left to right from sea-side armour to marsh, dunes and groynes in one row."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy header and titles on white, and dark body text on pale grey card panels, are well above 4.5:1."
           }
         }
       }

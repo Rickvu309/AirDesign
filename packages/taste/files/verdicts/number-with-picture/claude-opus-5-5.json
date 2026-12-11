@@ -1,6 +1,6 @@
 {
   "block": "number-with-picture",
-  "definition": "sha256:2f76f03b9b28be96d763fcc031d991dd12d47f4226cd4076f6c224fbb6caa735",
+  "definition": "sha256:b2c4d50326771ab6548594a596202fc10c69f5c39d4121bf7d196d3190fb891d",
   "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
   "judge": {
     "vendor": "anthropic",
@@ -8,53 +8,53 @@
   },
   "date": "2026-12-11",
   "images": {
-    "house": "sha256:aaf42efb37ab0944ce728545d28092641e39c72219d8e7190520980bbaf44d37"
+    "house": "sha256:ee81763fdb34b07225197551532ac5dbb2d7074eb493e76782673a2948df1992"
   },
   "answers": {
     "house": {
       "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "The photo shows a salt marsh with green cordgrass and tidal pools, the habitat the 38% of shoreline figure counts."
+        "answer": "no",
+        "evidence": "The figure counts 'our shoreline' held by restored salt marsh, but the photo is a generic marsh credited to a Wikimedia Commons contributor (Z3lvs, CC0), not shown as our restored site."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "'38%' is set far larger than anything else on the slide and sits above its label, so it is read first."
+        "evidence": "'38%' is set in very large light navy type, several times the size of the label beneath, so it is read first."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Directly under the figure: 'of our shoreline is now held by restored salt marsh, up from 21% in 2019', naming what is counted and its percent unit."
+        "evidence": "Directly under '38%' the label says what it counts and its base: 'of our shoreline is now held by restored salt marsh, up from 21% in 2019'."
       },
       "npic-contrast": {
         "answer": "n/a",
-        "evidence": "No text over the picture: the figure, label and credit sit on plain white to the right of the marsh photo."
+        "evidence": "No text over the picture: the figure and label sit on plain white to the right of the marsh photo."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "The 38%, its label and the credit are crisp typeset text in the white column, separate from the photo frame."
+        "evidence": "Figure, label and credit are set in the slide's sans-serif type on white beside the photo, not baked into the image."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "The figure sits in white space beside the photo, leaving the marsh grass and water completely uncovered."
+        "evidence": "The figure sits beside the photo in the white right half, leaving the marsh grass and tidal water fully uncovered."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "A grey source line at the bottom right reads 'Photo: Z3lvs, CC0, via Wikimedia Commons'."
+        "evidence": "Grey source line at bottom right reads 'Photo: Z3lvs, CC0, via Wikimedia Commons'."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "The label sits immediately under '38%' and names the share of shoreline held by restored salt marsh, so the number's target is clear."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "Label uses plain words 'shoreline' and 'restored salt marsh', matching the salt-marsh photo with no jargon."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the slide pairs one big percentage with a marsh photo, with no chart or category labels."
-      },
-      "label-identifies-target": {
-        "answer": "n/a",
-        "evidence": "No labels on the exhibit: the salt-marsh photo (green grass, tidal pools, distant treeline) carries no callouts or leader lines; the only text sits to its right as the 38% statistic and its sentence."
-      },
-      "label-plain-terms": {
-        "answer": "n/a",
-        "evidence": "No labels to compare: nothing names a part of the marsh photo, so the plain phrase 'restored salt marsh' appears only once, in the sentence under the large dark 38%."
+        "evidence": "No horizontal bars: the exhibit is one marsh photo with a large '38%' and a sentence label beside it."
       },
       "label-contrast": {
-        "answer": "n/a",
-        "evidence": "No labels overlaid on the photo or pointing into it; the text present is the dark navy 38% and body sentence on white plus a grey 'Photo: Z3lvs, CC0, via Wikimedia Commons' credit at the bottom right."
+        "answer": "yes",
+        "evidence": "The label is dark navy on white, well above 4.5:1; the grey photo credit on white is also readable."
       }
     }
   },
@@ -135,6 +135,62 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Label text is near-black navy on white, well above 4.5:1; the mid-grey credit line on white also reads above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2f76f03b9b28be96d763fcc031d991dd12d47f4226cd4076f6c224fbb6caa735",
+      "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
+      "images": {
+        "house": "sha256:aaf42efb37ab0944ce728545d28092641e39c72219d8e7190520980bbaf44d37"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo shows a salt marsh with green cordgrass and tidal pools, the habitat the 38% of shoreline figure counts."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "'38%' is set far larger than anything else on the slide and sits above its label, so it is read first."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly under the figure: 'of our shoreline is now held by restored salt marsh, up from 21% in 2019', naming what is counted and its percent unit."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text over the picture: the figure, label and credit sit on plain white to the right of the marsh photo."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The 38%, its label and the credit are crisp typeset text in the white column, separate from the photo frame."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "The figure sits in white space beside the photo, leaving the marsh grass and water completely uncovered."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "A grey source line at the bottom right reads 'Photo: Z3lvs, CC0, via Wikimedia Commons'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the slide pairs one big percentage with a marsh photo, with no chart or category labels."
+          },
+          "label-identifies-target": {
+            "answer": "n/a",
+            "evidence": "No labels on the exhibit: the salt-marsh photo (green grass, tidal pools, distant treeline) carries no callouts or leader lines; the only text sits to its right as the 38% statistic and its sentence."
+          },
+          "label-plain-terms": {
+            "answer": "n/a",
+            "evidence": "No labels to compare: nothing names a part of the marsh photo, so the plain phrase 'restored salt marsh' appears only once, in the sentence under the large dark 38%."
+          },
+          "label-contrast": {
+            "answer": "n/a",
+            "evidence": "No labels overlaid on the photo or pointing into it; the text present is the dark navy 38% and body sentence on white plus a grey 'Photo: Z3lvs, CC0, via Wikimedia Commons' credit at the bottom right."
           }
         }
       }

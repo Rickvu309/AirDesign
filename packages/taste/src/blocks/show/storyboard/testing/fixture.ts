@@ -6,9 +6,9 @@ export const storyboard = {
     title: "A storm tide meets the coast's four defences",
     scenes: [
       { picture: samplePictures["concrete-armour.jpg"], caption: "Concrete armour breaks the storm tide" },
-      { picture: samplePictures["salt-marsh.jpg"], caption: "The salt marsh soaks up the storm tide" },
-      { picture: samplePictures["grass-dunes.jpg"], caption: "The dunes hold back the storm tide" },
-      { picture: samplePictures["cliff-beach.jpg"], caption: "The cliff gives the beach new sand" },
+      { picture: samplePictures["salt-marsh.jpg"], caption: "Next, the salt marsh soaks it up" },
+      { picture: samplePictures["grass-dunes.jpg"], caption: "The dunes stop what is left of it" },
+      { picture: samplePictures["cliff-beach.jpg"], caption: "Then the cliff gives sand back" },
     ],
   },
   parts: ["tile", "picture-mask", "caption", "marker-number"],

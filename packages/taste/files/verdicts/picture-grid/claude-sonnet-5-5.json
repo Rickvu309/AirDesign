@@ -1,6 +1,6 @@
 {
   "block": "picture-grid",
-  "definition": "sha256:5281d2007168f6cc8c03278a9e34ee5b40012f133411a58ed193f296b3b59108",
+  "definition": "sha256:d3dab250690afa3164ded6ab41de5f4d3c2cfe47fc8ce52be5790a4995a7c64a",
   "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
   "judge": {
     "vendor": "anthropic",
@@ -8,37 +8,37 @@
   },
   "date": "2026-12-11",
   "images": {
-    "house": "sha256:3a30a2c214da78167ed447d06a0172a5f83328b7c42f4fea60c4f73682c2b2c0"
+    "house": "sha256:3c3f042f9cfb9c20ddbf851ddefe5683ef9abc332b9b91b7456ae0ace7870381"
   },
   "answers": {
     "house": {
       "picture-grid-equal-tiles": {
         "answer": "yes",
-        "evidence": "Four photo tiles each about 408x301 in one row with matching tops and bottoms."
+        "evidence": "Four photos in one row, each the same width (about 408px) and same height (about 300px), with equal gaps."
       },
       "picture-grid-one-treatment": {
         "answer": "yes",
-        "evidence": "All four are plain rectangular 4:3-ish crops with no borders, tints or rounded corners differing."
+        "evidence": "All four are plain landscape rectangles with square corners, no borders, filters or overlays, and none is styled differently."
       },
       "picture-grid-each-example": {
         "answer": "yes",
-        "evidence": "Header 'Four defences hold the coast' is matched by tetrapods, salt marsh, dunes and a groyne beach, each a real defence."
+        "evidence": "Header 'Four defences hold the coast' is matched by tetrapod armour, salt marsh, dunes and a beach with a line of timber groynes, so no filler picture appears."
       },
       "picture-grid-order": {
         "answer": "yes",
-        "evidence": "The header implies no order; tiles read left to right in one row from armour to groynes."
+        "evidence": "The single row reads left to right from hard concrete armour to salt marsh, dunes and timber groynes, and the captions list the same four in that order."
       },
       "picture-grid-captions-parallel": {
         "answer": "yes",
-        "evidence": "Each tile has a bold noun-phrase caption directly below at the left edge: Concrete armour, Salt marsh, Dunes, Timber groynes."
+        "evidence": "Every tile has a bold navy caption directly below its left edge, all short noun phrases: 'Concrete armour', 'Salt marsh', 'Dunes', 'Timber groynes'."
       },
       "picture-grid-name-people": {
         "answer": "n/a",
-        "evidence": "No people shown in any tile: the four photos are tetrapod blocks, a marsh, dunes and a shoreline."
+        "evidence": "No people in the tiles: the photos show rock armour, wetland grass, sand dunes and a surf beach."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy header and captions on white are very high contrast."
+        "evidence": "Bold dark navy header 'Four defences hold the coast' on a white background gives very high contrast."
       }
     }
   },
@@ -79,6 +79,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold headline 'Four machines move a box from ship to gate' is near-black on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5281d2007168f6cc8c03278a9e34ee5b40012f133411a58ed193f296b3b59108",
+      "checklist": "sha256:b198dc383e8ecd5aae3ad285aa8aade7d6a2f2a6b688579d76b883a19a27441f",
+      "images": {
+        "house": "sha256:3a30a2c214da78167ed447d06a0172a5f83328b7c42f4fea60c4f73682c2b2c0"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "picture-grid-equal-tiles": {
+            "answer": "yes",
+            "evidence": "Four photo tiles each about 408x301 in one row with matching tops and bottoms."
+          },
+          "picture-grid-one-treatment": {
+            "answer": "yes",
+            "evidence": "All four are plain rectangular 4:3-ish crops with no borders, tints or rounded corners differing."
+          },
+          "picture-grid-each-example": {
+            "answer": "yes",
+            "evidence": "Header 'Four defences hold the coast' is matched by tetrapods, salt marsh, dunes and a groyne beach, each a real defence."
+          },
+          "picture-grid-order": {
+            "answer": "yes",
+            "evidence": "The header implies no order; tiles read left to right in one row from armour to groynes."
+          },
+          "picture-grid-captions-parallel": {
+            "answer": "yes",
+            "evidence": "Each tile has a bold noun-phrase caption directly below at the left edge: Concrete armour, Salt marsh, Dunes, Timber groynes."
+          },
+          "picture-grid-name-people": {
+            "answer": "n/a",
+            "evidence": "No people shown in any tile: the four photos are tetrapod blocks, a marsh, dunes and a shoreline."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy header and captions on white are very high contrast."
           }
         }
       }
