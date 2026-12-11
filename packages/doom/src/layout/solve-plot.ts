@@ -75,17 +75,24 @@ function highsOf(all: readonly PlotReach[]): PlotReach[] {
   return kept
 }
 
-export function plotFit(reaches: readonly PlotReach[], room: number): PlotArea {
-  const all: readonly PlotReach[] = [{ from: 0, to: 1, before: 0, after: 0 }, ...reaches]
-  const lows = lowsOf(all)
-  const highs = highsOf(all)
+export const plotPairs = 100_000
+
+function fitSize(lows: readonly PlotReach[], highs: readonly PlotReach[], room: number): number {
   let size = room
+  let compared = 0
   for (const high of highs)
     for (const low of lows) {
       if (low.from >= high.to) break
+      compared += 1
+      if (compared > plotPairs) return size
       size = Math.min(size, (room - high.after + low.before) / (high.to - low.from))
     }
-  size = Math.max(0, size)
+  return size
+}
+
+export function plotFit(reaches: readonly PlotReach[], room: number): PlotArea {
+  const all: readonly PlotReach[] = [{ from: 0, to: 1, before: 0, after: 0 }, ...reaches]
+  const size = Math.max(0, fitSize(lowsOf(all), highsOf(all), room))
   return { start: Math.max(...all.map((each) => -each.before - each.from * size)), size }
 }
 

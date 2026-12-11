@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 
-import { type PlotArea, type PlotReach, plotFit } from "../layout/index.js"
+import { type PlotArea, type PlotReach, plotFit, plotPairs } from "../layout/index.js"
 
 function everyPair(reaches: readonly PlotReach[], room: number): PlotArea {
   const all: readonly PlotReach[] = [{ from: 0, to: 1, before: 0, after: 0 }, ...reaches]
@@ -111,5 +111,21 @@ describe("plot fit compares only marks that can set the plot's size", () => {
     })
     expect(plotFit(reaches, 1720).size).toBeGreaterThan(0)
     expect(reads).toBeLessThan(count * 50)
+  })
+
+  it("compares at most plotPairs pairs when every mark reaches past every later one", () => {
+    const count = 4_990
+    let reads = 0
+    const reaches = Array.from({ length: count }, (_, at) => ({
+      from: (at + 0.5) / count,
+      to: (at + 0.5) / count,
+      get before() {
+        reads += 1
+        return -(at + 1) * 0.25
+      },
+      after: (count - at) * 0.25,
+    }))
+    expect(plotFit(reaches, 1720).size).toBeGreaterThan(0)
+    expect(reads).toBeLessThan(count * 4 + plotPairs * 2)
   })
 })
