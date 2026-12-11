@@ -2,7 +2,7 @@ import { CallBudgetError } from "@airdesign/taste"
 import { withinBudget } from "@airdesign/taste/testing"
 import { expect, it } from "vitest"
 
-import { budgeted, CallRefused, unlessRefused } from "./call-budget.js"
+import { budgeted, CallRefused, handBackIfDrawn, unlessRefused } from "./call-budget.js"
 
 const threadMs = () => {
   const { user, system } = process.threadCpuUsage()
@@ -51,4 +51,22 @@ it("never charges one call's drawing to another call", async () => {
     drawing(5)
     unlessRefused()
   }, limits)
+})
+
+it("rests after a long stretch of drawing as long as it drew, so a caller that needs many turns finishes meanwhile", async () => {
+  await turn()
+  let turns = 0
+  const other = async () => {
+    for (; turns < 50; turns += 1) await turn()
+  }
+  await budgeted(
+    async () => {
+      drawing(150)
+      const waiting = other()
+      await handBackIfDrawn()
+      expect(turns).toBe(50)
+      await waiting
+    },
+    { stretchMs: 1_000, callMs: 5_000 },
+  )
 })

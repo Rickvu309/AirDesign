@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { placementRules, refitBlocks, restyleSteps, startRules, variablesOf } from "@airdesign/taste"
+import { CallBudgetError, placementRules, refitBlocks, restyleSteps, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { detachedNote, noteDetached } from "./detached-note.js"
@@ -79,6 +79,7 @@ async function restyleAhead(ahead: Ahead, { fold, look }: RestyleAhead): Promise
   const rebuilds: Rebuild[] = []
   for (const rebuild of restyleSteps(fold, look)) {
     if (rebuild !== undefined) rebuilds.push(rebuild)
+    await handBackIfDrawn()
     await handBack()
   }
   unlessRefused()
@@ -380,8 +381,11 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
     try {
       return await operation.run(contextOf(plan, op, verb), fields)
     } catch (error) {
-      if (error instanceof CallRefused) stop(plan, op, verb, refused("limit", { note: error.message }))
+      if (error instanceof CallRefused || error instanceof CallBudgetError)
+        stop(plan, op, verb, refused("limit", { note: error.message }))
       throw error
+    } finally {
+      await handBackIfDrawn()
     }
   })
 }
