@@ -36,6 +36,11 @@ async function nodeRead(at: OperationContext, target: unknown) {
   if (at.view.nodes.size >= layoutChecked.turn) await handBack()
   await wordsAhead(at.view, [slide])
   const lines = readForAgent(at.view, [slide], laid.boxes, node.type === "slide" ? undefined : node.id).split("\n")
+  const layers = (
+    node.type === "slide" ? lines : lines.filter((line) => inside.has(line.trim().split(" ")[0] as doom.NodeId))
+  ).join("\n")
+  const nodes = readNodes(at.view, node, laid.boxes)
+  if (at.view.nodes.size >= layoutChecked.turn) await handBack()
   const box = laid.boxes?.get(node.id) ?? doom.propOf(node, "box")
   const origin = doom.propOf(node, "origin")
   return {
@@ -45,11 +50,8 @@ async function nodeRead(at: OperationContext, target: unknown) {
     ...(box === undefined ? {} : { box: { x: box.x, y: box.y, w: box.w, h: box.h } }),
     ...(node.type === "slide" ? {} : { parent: doom.parentOf(node)?.id }),
     children: doom.childrenOf(at.view, node.id).map((child) => child.id),
-    nodes: readNodes(at.view, node, laid.boxes),
-    layers: (node.type === "slide"
-      ? lines
-      : lines.filter((line) => inside.has(line.trim().split(" ")[0] as doom.NodeId))
-    ).join("\n"),
+    nodes,
+    layers,
     problems: listed(
       laid.problems.filter((found) => found.node === undefined || inside.has(found.node as doom.NodeId)),
     ),

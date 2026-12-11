@@ -18,6 +18,7 @@ it("holds every cap on what one call answers in one place", () => {
       labels: 9_000_000,
       turn: 300,
       stepsPerLayer: 20_000,
+      stepsPerLine: 40,
       kept: 200,
     },
     namedIds: 5,
