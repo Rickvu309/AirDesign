@@ -10,8 +10,8 @@ import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { readRunRecord, readRunTimes } from "./doom-run-record.js"
 import { trimAfterSave } from "./history-trim.js"
 import { positionRows } from "./doom-run-positions.js"
-import { startAuthor, startEdit, type DeckStart } from "./doom-start.js"
-import { byPerson, proves, type EditBy } from "./edit-by.js"
+import { startEdit, type DeckStart } from "./doom-start.js"
+import { proves, type EditBy } from "./edit-by.js"
 import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 
 const headSql =
@@ -410,18 +410,6 @@ export async function listDoom(
   })
   const last = found.length > limit ? found[limit - 1] : undefined
   return { ok: true, decks, ...(last === undefined ? {} : { next: `${last.made}_${last.id}` }) }
-}
-
-const onceRunSql = `
-select edit -> 'author' ->> 'run' as run from deck.doom_edit
-join deck.doom on deck.doom.id = deck.doom_edit.deck
-where ${editorSql("deck.doom.id", "$1")} and deck.doom_edit.deck = $2 and deck.doom_edit.once = $3`
-
-export async function spendOnce(db: Sql, email: string, deck: string, once: string): Promise<string | undefined> {
-  const named = readDeckId(deck)
-  if (named.ok)
-    await editDoom(db, { deck: named.deck, edit: { once, author: startAuthor, writes: [] } }, byPerson(email))
-  return (await db.query<{ run: string | null }>(onceRunSql, [email, deck, once])).rows[0]?.run ?? undefined
 }
 
 export async function lastAgentRead(db: Sql, deck: DeckId, agent: string) {

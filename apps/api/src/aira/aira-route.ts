@@ -6,7 +6,7 @@ import { airaTurn, airaTurnCap, type AiraLine, type AiraSettings } from "./aira.
 import type { Closing } from "./aira-closing.js"
 import type { JsonHttp } from "../platform/json-route.js"
 import type { Sql } from "../platform/pool.js"
-import { spendOnce } from "../doom/doom-deck.js"
+import { spendOnce } from "../doom/spend-once.js"
 import type { Track } from "../signals/signals.js"
 
 type AiraVisit = {
