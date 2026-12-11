@@ -1,69 +1,135 @@
 {
   "block": "picture-and-text",
-  "definition": "sha256:bb69ec066427ffd1f1cdb50bfa9283b6a2dc875882493d02b2ac418b8941f8a7",
+  "definition": "sha256:517083b3319f7d6cd28bea9bf4cdb960e4dd1a25fd2132e7a1871bfbee52a060",
   "checklist": "sha256:12d27a97d2e33329da7c6a1ff37c39e8f25eaf551d8e48b9bfb0fa34e9ba2a53",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:8d7c1d1bd408fba3e8bb92296e5e0c162dc5296bca6167e4104a3c1af9c731d9"
+    "house": "sha256:c52db6dad827cc950252b883cb4c4f61386935f0650a15e310c593ce76e41b15"
   },
   "answers": {
     "house": {
       "picture-text-relevant": {
         "answer": "yes",
-        "evidence": "The photo shows a single loaded container ship with a red tug alongside on open water, which the bullets describe."
+        "evidence": "The photo shows the red lighthouse with its lit lamp on the end of a rock breakwater in open water, exactly what the bullets describe."
       },
       "picture-text-few-points": {
         "answer": "yes",
-        "evidence": "There are three bullets, each one short sentence, e.g. \"No other ship waits behind it.\""
+        "evidence": "Three bullets, each a single short sentence of under ten words."
       },
       "picture-text-points-about-picture": {
         "answer": "yes",
-        "evidence": "Each bullet describes the photo: the single tug, the containers stacked to the bridge, and the empty sea behind the ship."
+        "evidence": "Each point is visible in the photo: the tower on the last rocks, the glowing yellow lamp against an orange dusk sky, and water on all sides."
       },
       "picture-text-aligned": {
         "answer": "yes",
-        "evidence": "The text column's header \"Koper had no queue\" starts at about the same height as the photo's top edge (y≈280)."
+        "evidence": "The heading on the left starts near y=290, level with the photo's top edge at y=280 on the right."
       },
       "picture-text-sharp": {
         "answer": "yes",
-        "evidence": "The ship's containers, bridge and the tug's red hull are clear at the drawn size, with no visible pixelation."
+        "evidence": "The lighthouse railings, windows and lamp housing show clean edges at the drawn size, with no visible pixel blocks."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold header \"Koper had no queue\" is near-black on white."
+        "evidence": "The bold heading 'The light still marks the breakwater' is dark navy on white, far above 4.5:1."
       },
       "list-item-parallel": {
         "answer": "yes",
-        "evidence": "All three bullets are present-tense declarative sentences with a subject and verb: \"One ship comes…\", \"Its deck is…\", \"No other ship waits…\"."
+        "evidence": "All three items are full present-tense declarative sentences with subject then verb: 'It stands…', 'Its lamp is…', 'Open water lies…'."
       },
       "list-item-numbering": {
         "answer": "n/a",
-        "evidence": "Not ordered: the three observations about the ship are unranked and use round bullets."
+        "evidence": "Not ordered: the three points are independent observations about the lighthouse, shown with round bullets rather than steps or ranks."
       },
       "list-item-unordered": {
         "answer": "yes",
-        "evidence": "The three unranked observations each have a round bullet."
+        "evidence": "The unordered observations use plain round bullet dots."
       },
       "list-item-lead-in": {
         "answer": "yes",
-        "evidence": "The header \"Koper had no queue\" sits directly above the bullets and introduces them."
+        "evidence": "The bold heading 'The light still marks the breakwater' sits directly above and introduces the bullets."
       },
       "list-item-terminators": {
         "answer": "yes",
-        "evidence": "Each bullet ends with a full stop, with no trailing semicolon, comma or \"and\"."
+        "evidence": "Each bullet ends with a full stop; none ends in a semicolon, comma, 'and' or 'or'."
       },
       "list-item-icon-consistency": {
         "answer": "n/a",
-        "evidence": "No icons on list items: the three points use plain black round bullets."
+        "evidence": "No icons on the items: each point is marked only with the same small black bullet dot."
       },
       "list-item-contrast": {
         "answer": "yes",
-        "evidence": "The bullet text is near-black on white."
+        "evidence": "Bullet text is dark navy on white, well above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:bb69ec066427ffd1f1cdb50bfa9283b6a2dc875882493d02b2ac418b8941f8a7",
+      "checklist": "sha256:12d27a97d2e33329da7c6a1ff37c39e8f25eaf551d8e48b9bfb0fa34e9ba2a53",
+      "images": {
+        "house": "sha256:8d7c1d1bd408fba3e8bb92296e5e0c162dc5296bca6167e4104a3c1af9c731d9"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "picture-text-relevant": {
+            "answer": "yes",
+            "evidence": "The photo shows a single loaded container ship with a red tug alongside on open water, which the bullets describe."
+          },
+          "picture-text-few-points": {
+            "answer": "yes",
+            "evidence": "There are three bullets, each one short sentence, e.g. \"No other ship waits behind it.\""
+          },
+          "picture-text-points-about-picture": {
+            "answer": "yes",
+            "evidence": "Each bullet describes the photo: the single tug, the containers stacked to the bridge, and the empty sea behind the ship."
+          },
+          "picture-text-aligned": {
+            "answer": "yes",
+            "evidence": "The text column's header \"Koper had no queue\" starts at about the same height as the photo's top edge (y≈280)."
+          },
+          "picture-text-sharp": {
+            "answer": "yes",
+            "evidence": "The ship's containers, bridge and the tug's red hull are clear at the drawn size, with no visible pixelation."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold header \"Koper had no queue\" is near-black on white."
+          },
+          "list-item-parallel": {
+            "answer": "yes",
+            "evidence": "All three bullets are present-tense declarative sentences with a subject and verb: \"One ship comes…\", \"Its deck is…\", \"No other ship waits…\"."
+          },
+          "list-item-numbering": {
+            "answer": "n/a",
+            "evidence": "Not ordered: the three observations about the ship are unranked and use round bullets."
+          },
+          "list-item-unordered": {
+            "answer": "yes",
+            "evidence": "The three unranked observations each have a round bullet."
+          },
+          "list-item-lead-in": {
+            "answer": "yes",
+            "evidence": "The header \"Koper had no queue\" sits directly above the bullets and introduces them."
+          },
+          "list-item-terminators": {
+            "answer": "yes",
+            "evidence": "Each bullet ends with a full stop, with no trailing semicolon, comma or \"and\"."
+          },
+          "list-item-icon-consistency": {
+            "answer": "n/a",
+            "evidence": "No icons on list items: the three points use plain black round bullets."
+          },
+          "list-item-contrast": {
+            "answer": "yes",
+            "evidence": "The bullet text is near-black on white."
+          }
+        }
+      }
+    }
+  ]
 }

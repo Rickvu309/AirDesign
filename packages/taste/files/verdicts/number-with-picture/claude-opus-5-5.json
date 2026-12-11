@@ -1,61 +1,143 @@
 {
   "block": "number-with-picture",
-  "definition": "sha256:54ac1817e66ab77ac72825756c1d3c954433cc245b9c54a168c5b6060bd01a17",
+  "definition": "sha256:2f76f03b9b28be96d763fcc031d991dd12d47f4226cd4076f6c224fbb6caa735",
   "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:3ce0f661aa633ec99a735bb88c2d47caa0d86cc6ece9102cdfebf813d0ca6c22"
+    "house": "sha256:aaf42efb37ab0944ce728545d28092641e39c72219d8e7190520980bbaf44d37"
   },
   "answers": {
     "house": {
       "npic-real-subject": {
         "answer": "yes",
-        "evidence": "The photo shows a yellow straddle carrier lifting a red container in a port yard, the very equipment the 62% refers to."
+        "evidence": "The photo shows a salt marsh with green cordgrass and tidal pools, the habitat the 38% of shoreline figure counts."
       },
       "npic-figure-first": {
         "answer": "yes",
-        "evidence": "'62%' is the largest text on the slide, set well above the smaller sentence label."
+        "evidence": "'38%' is set far larger than anything else on the slide and sits above its label, so it is read first."
       },
       "npic-label": {
         "answer": "yes",
-        "evidence": "Directly under 62% the label reads 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023'; the unit % is on the figure."
+        "evidence": "Directly under the figure: 'of our shoreline is now held by restored salt marsh, up from 21% in 2019', naming what is counted and its percent unit."
       },
       "npic-contrast": {
         "answer": "n/a",
-        "evidence": "No text over the picture: the 62% and its label sit on white to the right of the photo."
+        "evidence": "No text over the picture: the figure, label and credit sit on plain white to the right of the marsh photo."
       },
       "npic-live-text": {
         "answer": "yes",
-        "evidence": "The figure, label and credit are set in the slide's typeface on the white area beside the photo, separate from the image."
+        "evidence": "The 38%, its label and the credit are crisp typeset text in the white column, separate from the photo frame."
       },
       "npic-clear-subject": {
         "answer": "yes",
-        "evidence": "All text sits to the right of the photo, leaving the straddle carrier and its cab unobstructed."
+        "evidence": "The figure sits in white space beside the photo, leaving the marsh grass and water completely uncovered."
       },
       "npic-credit": {
         "answer": "yes",
-        "evidence": "A grey line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "The label specifies what is counted: boxes in the Antwerp yard moved by straddle carrier."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "The label uses plain terms ('boxes', 'straddle carrier') consistent with the pictured machine."
+        "evidence": "A grey source line at the bottom right reads 'Photo: Z3lvs, CC0, via Wikimedia Commons'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the block is a photo beside a big number and sentence."
+        "evidence": "No horizontal bars: the slide pairs one big percentage with a marsh photo, with no chart or category labels."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No labels on the exhibit: the salt-marsh photo (green grass, tidal pools, distant treeline) carries no callouts or leader lines; the only text sits to its right as the 38% statistic and its sentence."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No labels to compare: nothing names a part of the marsh photo, so the plain phrase 'restored salt marsh' appears only once, in the sentence under the large dark 38%."
       },
       "label-contrast": {
-        "answer": "yes",
-        "evidence": "The label is near-black on white; the credit is mid-grey on white, above 4.5:1."
+        "answer": "n/a",
+        "evidence": "No labels overlaid on the photo or pointing into it; the text present is the dark navy 38% and body sentence on white plus a grey 'Photo: Z3lvs, CC0, via Wikimedia Commons' credit at the bottom right."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:54ac1817e66ab77ac72825756c1d3c954433cc245b9c54a168c5b6060bd01a17",
+      "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
+      "images": {
+        "house": "sha256:3ce0f661aa633ec99a735bb88c2d47caa0d86cc6ece9102cdfebf813d0ca6c22"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo shows a yellow straddle carrier lifting a red container in a port yard, the very equipment the 62% refers to."
+          },
+          "npic-figure-first": {
+            "answer": "yes",
+            "evidence": "'62%' is the largest text on the slide, set well above the smaller sentence label."
+          },
+          "npic-label": {
+            "answer": "yes",
+            "evidence": "Directly under 62% the label reads 'of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023'; the unit % is on the figure."
+          },
+          "npic-contrast": {
+            "answer": "n/a",
+            "evidence": "No text over the picture: the 62% and its label sit on white to the right of the photo."
+          },
+          "npic-live-text": {
+            "answer": "yes",
+            "evidence": "The figure, label and credit are set in the slide's typeface on the white area beside the photo, separate from the image."
+          },
+          "npic-clear-subject": {
+            "answer": "yes",
+            "evidence": "All text sits to the right of the photo, leaving the straddle carrier and its cab unobstructed."
+          },
+          "npic-credit": {
+            "answer": "yes",
+            "evidence": "A grey line reads 'Photo: Alf van Beem, CC0, via Wikimedia Commons'."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label specifies what is counted: boxes in the Antwerp yard moved by straddle carrier."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label uses plain terms ('boxes', 'straddle carrier') consistent with the pictured machine."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the block is a photo beside a big number and sentence."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The label is near-black on white; the credit is mid-grey on white, above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2f76f03b9b28be96d763fcc031d991dd12d47f4226cd4076f6c224fbb6caa735",
+      "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
+      "images": {
+        "house": "sha256:aaf42efb37ab0944ce728545d28092641e39c72219d8e7190520980bbaf44d37"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The label under 38% names its target plainly: the share of 'our shoreline' held by restored salt marsh."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The label says 'salt marsh' and 'shoreline', the same everyday terms the marsh photo depicts, with no jargon."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Label text is near-black navy on white, well above 4.5:1; the mid-grey credit line on white also reads above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

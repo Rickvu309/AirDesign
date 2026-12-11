@@ -1,49 +1,95 @@
 {
   "block": "picture-with-caption",
-  "definition": "sha256:4bc5fc56cf366d88f4cc091985baf3ec8e440a0499f4778c9d2fb4cdcda37880",
+  "definition": "sha256:6e5a0e285d80e47224839a1ea398fa8f0c45fb712b8e635c1b00dd85f1bec50a",
   "checklist": "sha256:55dcfac3a9c3edab897ce526f7f90e6e5b4ead9e552f154f4461ed31d5e53c3f",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:bd0dac2d678e9eca11d1f33fcebc014785a687f664b94babb2e5fec53d1d2d0d"
+    "house": "sha256:030514e5e38dad428e47e02a8d4859f6f3a152df0fa6838e5e466d071b470689"
   },
   "answers": {
     "house": {
       "picture-caption-evidence": {
         "answer": "yes",
-        "evidence": "The photo shows the CMA CGM-branded ship under lit cranes against a dusk sky, which is exactly what the header and caption name."
+        "evidence": "The wide photo shows a rock breakwater with a concrete beacon post in calm teal sea, matching the header and caption."
       },
       "picture-caption-sentence": {
         "answer": "yes",
-        "evidence": "The caption is a full sentence: \"The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.\""
+        "evidence": "The caption opens with a complete sentence, 'A rock breakwater with a small beacon guards the harbour entrance…', describing the scene."
       },
       "picture-caption-outside": {
         "answer": "yes",
-        "evidence": "The caption is grey text under the photo's bottom edge, on white, not laid over the image."
+        "evidence": "The caption is set in grey on white below the photo's bottom edge, not over the image."
       },
       "picture-caption-sharp": {
         "answer": "yes",
-        "evidence": "The crane girders, stacked containers and the \"CMA CGM\" hull lettering are distinct at the drawn width, with no pixelation."
+        "evidence": "Individual rocks and their shadows on the breakwater and the thin beacon pole stay crisp at the drawn width."
       },
       "picture-caption-credit": {
         "answer": "yes",
-        "evidence": "The second caption line gives the credit: \"Photo: Alf van Beem, Wikimedia Commons, CC0.\""
+        "evidence": "The second caption line gives the photo credit 'Photo: Wilfredo Rodríguez, Wikimedia Commons, CC0.' after the place and date."
       },
       "picture-caption-short": {
         "answer": "yes",
-        "evidence": "The caption runs two lines: the descriptive sentence and the photo credit."
+        "evidence": "The caption runs to two lines under the photo."
       },
       "picture-caption-no-text-image": {
         "answer": "yes",
-        "evidence": "The header and caption are live text; the only words in the photo are the ship's hull markings, which the reader doesn't need to read."
+        "evidence": "Header and caption are typeset live text; the photo itself contains no words the reader must read."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold header \"The CMA CGM Tosca at dusk\" is near-black on white."
+        "evidence": "The bold navy header on white is far above 4.5:1, and the mid-grey caption on white also clears 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:4bc5fc56cf366d88f4cc091985baf3ec8e440a0499f4778c9d2fb4cdcda37880",
+      "checklist": "sha256:55dcfac3a9c3edab897ce526f7f90e6e5b4ead9e552f154f4461ed31d5e53c3f",
+      "images": {
+        "house": "sha256:bd0dac2d678e9eca11d1f33fcebc014785a687f664b94babb2e5fec53d1d2d0d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "picture-caption-evidence": {
+            "answer": "yes",
+            "evidence": "The photo shows the CMA CGM-branded ship under lit cranes against a dusk sky, which is exactly what the header and caption name."
+          },
+          "picture-caption-sentence": {
+            "answer": "yes",
+            "evidence": "The caption is a full sentence: \"The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006.\""
+          },
+          "picture-caption-outside": {
+            "answer": "yes",
+            "evidence": "The caption is grey text under the photo's bottom edge, on white, not laid over the image."
+          },
+          "picture-caption-sharp": {
+            "answer": "yes",
+            "evidence": "The crane girders, stacked containers and the \"CMA CGM\" hull lettering are distinct at the drawn width, with no pixelation."
+          },
+          "picture-caption-credit": {
+            "answer": "yes",
+            "evidence": "The second caption line gives the credit: \"Photo: Alf van Beem, Wikimedia Commons, CC0.\""
+          },
+          "picture-caption-short": {
+            "answer": "yes",
+            "evidence": "The caption runs two lines: the descriptive sentence and the photo credit."
+          },
+          "picture-caption-no-text-image": {
+            "answer": "yes",
+            "evidence": "The header and caption are live text; the only words in the photo are the ship's hull markings, which the reader doesn't need to read."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold header \"The CMA CGM Tosca at dusk\" is near-black on white."
+          }
+        }
+      }
+    }
+  ]
 }

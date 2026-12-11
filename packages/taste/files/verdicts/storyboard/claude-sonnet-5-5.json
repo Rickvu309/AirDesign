@@ -1,60 +1,60 @@
 {
   "block": "storyboard",
-  "definition": "sha256:9305045b6226ec0cee7a6a832ffac36443aba439cbdea43949f720a82c4d9a9e",
+  "definition": "sha256:8b85c5d87ec536713fdf2b0db91c07814ae8ee3f24738a1b2b42778ee6b227f6",
   "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:396f552afe72f456e1e3fc817b40a3386c4172cf87360d98f27794112daeefd5"
+    "house": "sha256:2181e1f3ea2a64255c2f9d06206dc5b3efa5038ff25934d48240581773180cc2"
   },
   "answers": {
     "house": {
       "storyboard-01": {
         "answer": "yes",
-        "evidence": "The headline 'A port crew moves a container from ship to gate' names the actor (a port crew) and the situation."
+        "evidence": "Header 'A storm tide meets the coast's four defences' sets the actor (the storm tide) and situation (the coast) before frame 1."
       },
       "storyboard-02": {
         "answer": "yes",
-        "evidence": "Frames go from the quay crane lifting off the ship, to the carrier, to the stacker, to the tractor at the gate."
+        "evidence": "Frames run armour breaking first waves, marsh soaking surge, dunes stopping the rest, then cliff returning sand, in the order the tide meets them."
       },
       "storyboard-03": {
         "answer": "yes",
-        "evidence": "Each of the four photos shows a single machine doing one step, numbered 1 to 4."
+        "evidence": "Each of the four frames shows one defence and one step of the tide's path, numbered 1 to 4."
       },
       "storyboard-04": {
         "answer": "yes",
-        "evidence": "Captions are one short line each, with the longest wrapping to two lines, such as 'The quay crane lifts the container ashore'."
+        "evidence": "Each caption is a single short sentence, such as 'The dunes stop what is left'."
       },
       "storyboard-05": {
         "answer": "yes",
-        "evidence": "Dark numbered circles 1 to 4 sit beside the captions, so the route from the top row to the bottom row is clear."
+        "evidence": "Frames wrap into a 2x2 grid and dark circled numbers 1 to 4 show the route."
       },
       "storyboard-one-path": {
         "answer": "yes",
-        "evidence": "A single sequence of four steps covers one container's route, with no branches."
+        "evidence": "One storm-tide sequence is followed through four defences; no alternative branch is shown."
+      },
+      "label-identifies-target": {
+        "answer": "n/a",
+        "evidence": "No labels on parts of the pictures; each frame has only a numbered caption below it."
+      },
+      "label-plain-terms": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels shown; the frames carry numbered sentence captions only."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; the slide has a two-by-two photo grid."
+        "evidence": "No horizontal bars or category labels; four photos in a 2x2 grid."
+      },
+      "label-contrast": {
+        "answer": "n/a",
+        "evidence": "No exhibit labels; only the numbered grey captions under each photo."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'A port crew moves a container from ship to gate' is bold dark navy on white, well above 4.5:1."
-      },
-      "label-identifies-target": {
-        "answer": "yes",
-        "evidence": "Dark numbered badges 1-4 sit beside each caption directly under its photo (quay crane, carrier, stacker, tractor), so each label clearly names its own picture and the order."
-      },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Captions use plain words matching the title's 'container' and the photos: crane lifting a box, a carrier in the yard, a stacker in storage, a tractor hauling a blue container to the gate."
-      },
-      "label-contrast": {
-        "answer": "yes",
-        "evidence": "Captions are mid-dark grey text on white (roughly 5:1 or better) at fairly large size, and the white numerals sit on near-black circles, so both pass AA."
+        "evidence": "Dark navy header on white, and grey captions on white at about 5:1, with white numerals on navy circles."
       }
     }
   },
@@ -82,15 +82,62 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:9305045b6226ec0cee7a6a832ffac36443aba439cbdea43949f720a82c4d9a9e",
+      "checklist": "sha256:92defbfb304607bff446c524a7511916698eae8564a7bafb8bd8bd176788c240",
+      "images": {
+        "house": "sha256:396f552afe72f456e1e3fc817b40a3386c4172cf87360d98f27794112daeefd5"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "storyboard-01": {
+            "answer": "yes",
+            "evidence": "The headline 'A port crew moves a container from ship to gate' names the actor (a port crew) and the situation."
+          },
+          "storyboard-02": {
+            "answer": "yes",
+            "evidence": "Frames go from the quay crane lifting off the ship, to the carrier, to the stacker, to the tractor at the gate."
+          },
+          "storyboard-03": {
+            "answer": "yes",
+            "evidence": "Each of the four photos shows a single machine doing one step, numbered 1 to 4."
+          },
+          "storyboard-04": {
+            "answer": "yes",
+            "evidence": "Captions are one short line each, with the longest wrapping to two lines, such as 'The quay crane lifts the container ashore'."
+          },
+          "storyboard-05": {
+            "answer": "yes",
+            "evidence": "Dark numbered circles 1 to 4 sit beside the captions, so the route from the top row to the bottom row is clear."
+          },
+          "storyboard-one-path": {
+            "answer": "yes",
+            "evidence": "A single sequence of four steps covers one container's route, with no branches."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; the slide has a two-by-two photo grid."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'A port crew moves a container from ship to gate' is bold dark navy on white, well above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Dark numbered badges 1-4 sit beside each caption directly under its photo (quay crane, carrier, stacker, tractor), so each label clearly names its own picture and the order."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Captions use plain words matching the title's 'container' and the photos: crane lifting a box, a carrier in the yard, a stacker in storage, a tractor hauling a blue container to the gate."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Captions are mid-dark grey text on white (roughly 5:1 or better) at fairly large size, and the white numerals sit on near-black circles, so both pass AA."
+          }
+        }
+      }
     }
-  ],
-  "imageDiffs": {
-    "house": {
-      "judgedHash": "sha256:3fd9cc26477c382a3a554769e03ee76519161add0530b139b59cff921065699b",
-      "freshHash": "sha256:396f552afe72f456e1e3fc817b40a3386c4172cf87360d98f27794112daeefd5",
-      "channelDelta": 8,
-      "percentOverDelta": 0,
-      "maxChannelDelta": 8
-    }
-  }
+  ]
 }
