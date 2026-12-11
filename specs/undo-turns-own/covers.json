@@ -5,13 +5,13 @@
       "file": "packages/doom/src/history/standing-layers.ts",
       "names": ["boxLeftInPlace", "onStandingLayers", "turnsLeftInPlace"],
       "digest": "e7515b8c8835",
-      "blob": "caa6711cb834ec19a3e9c64343ea7539a5d34431"
+      "blob": "6c80e55c0cffaaa560624e54a7cf0c2490f66182"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
-      "digest": "c118be749163",
-      "blob": "f58b94e03274b5f753741fd7ce60f531aa56d18a"
+      "digest": "c120ddd8ddb3",
+      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
@@ -23,7 +23,7 @@
       "file": "packages/live/src/doom-queue.ts",
       "names": ["followedEdit", "shownAfter", "appliedOn"],
       "digest": "1b8985cbf0c5",
-      "blob": "0ff6c6b56620f869b5bdfbf9a2dd200d16f9057d"
+      "blob": "e5d9fdf8e27a4ed46a33e60cc2d3ff2ef0bd25e3"
     }
   ]
 }

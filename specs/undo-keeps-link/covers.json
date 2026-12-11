@@ -4,20 +4,20 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
-      "digest": "c118be749163",
-      "blob": "f58b94e03274b5f753741fd7ce60f531aa56d18a"
+      "digest": "c120ddd8ddb3",
+      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
     },
     {
       "file": "packages/doom/src/history/undo-keeps-link.ts",
       "names": ["keepsLink"],
       "digest": "e5168417efb7",
-      "blob": "cfac4df23116024c7b66e7e23ea928d4dd1d33e7"
+      "blob": "c350db2612d2337edcedf8362f96c7d8fff76c38"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["completedEdit", "detachingWrites"],
       "digest": "2b166f5cc3a8",
-      "blob": "9754d731cce9567b656f7a4d2cf07aff6e5c05b1"
+      "blob": "4b40f4212b16c4e27314c50b39191bc3d1f12860"
     }
   ]
 }
