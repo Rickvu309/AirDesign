@@ -1,7 +1,8 @@
 import { doomRoutes, shareRoutes } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { byAgent, editDoom } from "./doom/doom-deck.js"
+import { editDoom } from "./doom/doom-deck.js"
+import { byAgent } from "./doom/edit-by.js"
 import { startIds } from "./doom/doom-start.js"
 import { agentKey } from "./oauth/agent-key.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"

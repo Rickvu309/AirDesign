@@ -3,7 +3,8 @@ import { doomRoutes, readDeckId, type DeckId, stampFormat, stampedFormat } from 
 import * as doom from "@airdesign/doom"
 import { beforeAll, describe, expect, it } from "vitest"
 
-import { byPerson, editDoom } from "./doom/doom-deck.js"
+import { editDoom } from "./doom/doom-deck.js"
+import { byPerson } from "./doom/edit-by.js"
 import { startIds } from "./doom/doom-start.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"

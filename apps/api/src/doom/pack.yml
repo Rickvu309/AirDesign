@@ -19,6 +19,7 @@ public:
   - doom-route.ts
   - doom-start.ts
   - doom-write.ts
+  - edit-by.ts
   - history-backlog.ts
   - history-trim.ts
   - idle-runs.ts
