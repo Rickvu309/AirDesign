@@ -87,3 +87,37 @@ describe("an SVG is shown as a rendition made once, or as itself when it is one 
     expect(new TextDecoder().decode(view as Uint8Array)).toContain("<filter")
   }, 60_000)
 })
+
+describe("viewers of a slide full of SVGs all get their pictures the first time", () => {
+  const logoOf = (at: number) =>
+    encoded(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80"><rect width="80" height="80" fill="hsl(${String(at * 11)},70%,45%)"/><path d="M100 20h${String(40 + at)}v8H100z"/></svg>`,
+    )
+
+  it("answers every logo of a thirty-logo wall asked at once, not busy", async () => {
+    const store = new LocalOriginalStore()
+    const views = await Promise.all(
+      Array.from({ length: 30 }, (_, at) =>
+        viewOf(logoOf(at), { key: `media/wall/deck/${String(at)}`, store, lane: "author@example.com", size: "card" }),
+      ),
+    )
+    expect(views.map((view) => view instanceof Uint8Array && mediaTypeOf(view))).toEqual(
+      Array.from({ length: 30 }, () => "image/png"),
+    )
+  }, 120_000)
+
+  it("draws and charges a picture once when two viewers ask for it first at the same time", async () => {
+    const store = new LocalOriginalStore()
+    const charged: number[] = []
+    const viewing = {
+      key: "media/race/deck/logo",
+      store,
+      lane: "author@example.com",
+      size: "full",
+      charge: async (bytes: number) => void charged.push(bytes),
+    } as const
+    const [one, two] = await Promise.all([viewOf(logoOf(99), viewing), viewOf(logoOf(99), viewing)])
+    expect(one).toEqual(two)
+    expect(charged).toHaveLength(1)
+  }, 60_000)
+})

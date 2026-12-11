@@ -21,13 +21,21 @@ export type AssetSource = {
 
 const svg = "image/svg+xml"
 
-async function serverView(deck: string, sha256: string): Promise<Uint8Array | undefined> {
+const before = "before"
+
+async function serverView(deck: string, sha256: string): Promise<Uint8Array | typeof before | undefined> {
   try {
     const answer = await fetch(mediaViewPath(deck, sha256), { credentials: "same-origin" })
-    return answer.ok ? new Uint8Array(await answer.arrayBuffer()) : undefined
+    if (answer.ok) return new Uint8Array(await answer.arrayBuffer())
+    return answer.status === 404 && answer.headers.get("cache-control") === null ? before : undefined
   } catch {
     return undefined
   }
+}
+
+function cleaned(bytes: Uint8Array): Uint8Array | undefined {
+  const taken = doom.acceptedMedia(bytes)
+  return typeof taken === "string" ? undefined : taken.bytes
 }
 
 export const readViews: typeof readMedia = async (deck, hashes, arrived = () => {}) => {
@@ -43,7 +51,8 @@ export const readViews: typeof readMedia = async (deck, hashes, arrived = () => 
     else
       views.push(
         serverView(deck, sha256).then((view) => {
-          if (view !== undefined) show(sha256, view)
+          const shown = view === before ? cleaned(bytes) : view
+          if (shown !== undefined) show(sha256, shown)
         }),
       )
   })
