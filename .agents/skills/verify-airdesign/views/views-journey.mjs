@@ -66,6 +66,27 @@ export async function exported(page, format, file) {
   return named
 }
 
+const personTurnsPresentLinkOn = (page, deck) =>
+  page.evaluate(
+    async (body) => {
+      const response = await fetch("/decks/share/present", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      })
+      return { status: response.status, answer: await response.json().catch(() => null) }
+    },
+    { deck, on: true },
+  )
+
+export function guestAddress(origin, { status, answer }) {
+  if (typeof answer?.token !== "string")
+    throw new Error(
+      `the person could not turn the present link on (${String(status)}): ${JSON.stringify(answer).slice(0, 200)}`,
+    )
+  return new URL(`/p/${encodeURIComponent(answer.token)}`, origin).href
+}
+
 async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
   const { origin } = kit
   const made = await call("execute", {
@@ -140,11 +161,11 @@ async function drawOne({ kit, context, call, raw, style, script, out, limit }) {
     return done
   })
   await run("guest", async (file) => {
-    const link = await call("execute", { deck, script: "presentLink({ on: true })" })
-    const url = new URL(link?.result?.url ?? "")
+    await openDeck()
+    const address = guestAddress(origin, await personTurnsPresentLinkOn(page, deck))
     const guest = await context.browser().newPage({ viewport: page.viewportSize(), deviceScaleFactor: 2 })
     try {
-      await guest.goto(`${origin}${url.pathname}`)
+      await guest.goto(address)
       await guest.locator("[data-present-show] [data-present-slide]").first().waitFor({ timeout: 60_000 })
       for (let at = 1; at < index; at += 1) await guest.keyboard.press("ArrowRight")
       return await shot(guest.locator("[data-present-show] [data-present-slide]").first(), file)

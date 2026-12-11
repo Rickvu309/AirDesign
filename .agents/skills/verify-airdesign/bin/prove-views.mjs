@@ -113,6 +113,8 @@ export function rowOf(view, styles, before, after, compared) {
         : "INVALID on head"
     : undefined
   const fresh = freshNames.length
+  const cells = [...before, ...after].filter((cell) => !cell.fresh)
+  const painted = cells.filter((cell) => !cell.error && cell.picture !== undefined).length
   const newOnes = fresh > 0 && fresh < styles.length ? `; new on head: ${freshNames.join(", ")}` : ""
   const unique = [...new Set(faults)]
   const verdict =
@@ -127,6 +129,8 @@ export function rowOf(view, styles, before, after, compared) {
     view,
     title: viewTitles[view],
     failed: faults.length > 0,
+    painted,
+    expected: cells.length,
     differs: differs.length,
     fresh,
     verdict,
@@ -149,13 +153,18 @@ export function viewsTable(rows, styles) {
 
 export function viewsVerdict(rows, sheet) {
   const failed = rows.filter((row) => row.failed)
+  const missing = Object.keys(viewTitles).filter((view) => !rows.some((row) => row.view === view))
+  const count = (key) => rows.reduce((sum, row) => sum + (row[key] ?? 0), 0)
+  const painted = `painted ${String(count("painted"))} of ${String(count("expected"))} pictures in ${String(rows.length)} of ${String(Object.keys(viewTitles).length)} views`
+  if (missing.length > 0)
+    return { status: "FAIL", evidence: `${painted}; no row for ${missing.join(", ")}; sheet ${sheet}` }
   if (failed.length > 0) {
     const verdicts = [...new Set(failed.map((row) => row.verdict))]
     const said =
       verdicts.length === 1 && failed.length > 1
         ? `${String(failed.length)} views ${verdicts[0]}`
         : failed.map((row) => `${row.view} ${row.verdict}`).join("; ")
-    return { status: "FAIL", evidence: `${said.slice(0, 600)}; sheet ${sheet}` }
+    return { status: "FAIL", evidence: `${painted}; ${said.slice(0, 600)}; sheet ${sheet}` }
   }
   const differ = rows.filter((row) => row.differs > 0).map((row) => `${row.view} ${String(row.differs)}`)
   const fresh = rows.every((row) => row.fresh > 0)
@@ -163,7 +172,7 @@ export function viewsVerdict(rows, sheet) {
     [differ.length > 0 && `differ from main: ${differ.join(", ")}`, fresh && "new on head"]
       .filter(Boolean)
       .join("; ") || "every view the same as main"
-  return { status: "PASS", evidence: `${String(rows.length)} views captured, exports valid, ${said}; sheet ${sheet}` }
+  return { status: "PASS", evidence: `${painted}, exports valid, ${said}; sheet ${sheet}` }
 }
 
 const exec = (command, args, env) =>
