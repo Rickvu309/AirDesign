@@ -29,6 +29,7 @@ const workerFile = new URL(`./script-worker${extname(fileURLToPath(import.meta.u
 const cores = availableParallelism()
 const poolSize = Math.max(2, Math.min(4, cores - 1))
 const spinMs = cores >= 4 ? 1 : 0
+const accountsRemembered = 10_000
 
 function replyOf(answer: OpAnswer): OpReply {
   if (!answer.ok) return answer
@@ -64,11 +65,35 @@ export function scriptPool(verbs: readonly string[]) {
     return worker
   }
 
-  function wake(): void {
-    if (running.size >= poolSize) return
-    for (const [account, take] of waiting) {
+  const startedAt = new Map<string, number>()
+  const waitedFrom = new Map<string, number>()
+  let starts = 0
+
+  const lastStart = (account: string): number =>
+    startedAt.get(account) ?? (waitedFrom.get(account) ?? starts) - poolSize
+
+  function next(): string | undefined {
+    let chosen: string | undefined
+    for (const account of waiting.keys()) {
       if (running.has(account)) continue
+      if (chosen === undefined || lastStart(account) < lastStart(chosen)) chosen = account
+    }
+    return chosen
+  }
+
+  function started(account: string): void {
+    startedAt.delete(account)
+    startedAt.set(account, (starts += 1))
+    if (startedAt.size > accountsRemembered) startedAt.delete(startedAt.keys().next().value!)
+  }
+
+  function wake(): void {
+    while (running.size < poolSize) {
+      const account = next()
+      if (account === undefined) return
+      const take = waiting.get(account)!
       waiting.delete(account)
+      waitedFrom.delete(account)
       let worker: Worker
       try {
         worker = idle.pop() ?? startWorker()
@@ -77,6 +102,7 @@ export function scriptPool(verbs: readonly string[]) {
         continue
       }
       running.add(account)
+      started(account)
       take(worker)
       return
     }
@@ -86,6 +112,7 @@ export function scriptPool(verbs: readonly string[]) {
     if (waiting.has(account)) return Promise.resolve("busy")
     return new Promise((resolve) => {
       waiting.set(account, resolve)
+      waitedFrom.set(account, starts)
       wake()
     })
   }
