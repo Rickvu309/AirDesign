@@ -14,6 +14,10 @@ export function isUniqueViolation(error: unknown): boolean {
   return typeof error === "object" && error !== null && "code" in error && error.code === "23505"
 }
 
+export function isDeckFull(error: unknown): boolean {
+  return typeof error === "object" && error !== null && "code" in error && error.code === "AD413"
+}
+
 const open = new WeakSet<object>()
 
 export function inOpenTransaction(db: Sql): boolean {

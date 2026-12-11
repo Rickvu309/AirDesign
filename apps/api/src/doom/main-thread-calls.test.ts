@@ -112,14 +112,18 @@ function planted({ slide }: Crafted, steps: number, count = frames) {
   }).flat()
 }
 
-const lineBreaks = 3_990
+const lineBreaks = doom.limits.paragraphs
 const texts = 600
 
 function textsPlanted({ slide }: Crafted) {
-  const chars = Array.from({ length: lineBreaks }, () => "a").join("\n")
+  const width = Math.floor(doom.limits.valueBytes / lineBreaks) - 1
+  const chars = Array.from({ length: lineBreaks }, () => "a".repeat(width)).join("\n")
   const value = {
     chars,
-    spans: [],
+    spans: Array.from({ length: doom.limits.spans }, (_, at) => ({
+      end: Math.round(((at + 1) * chars.length) / doom.limits.spans),
+      ...(at % 2 === 0 ? { bold: true } : {}),
+    })),
     paras: chars.split("\n").map(() => ({})),
     style: "body",
     resize: "height",
@@ -204,7 +208,7 @@ const shapes: readonly Shape[] = [
 ]
 
 const textShape = {
-  shape: `${String(texts)} texts of ${String(lineBreaks)} lines, the most`,
+  shape: `${String(texts)} texts at the most paragraphs and changes of style`,
   steps: 0,
   most: bound,
   draws: true,

@@ -10,7 +10,7 @@ import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 
 import { definitionRefused } from "@airdesign/agent"
-import { inOpenTransaction, inTransaction, isUniqueViolation, type Sql } from "../platform/pool.js"
+import { inOpenTransaction, inTransaction, isDeckFull, isUniqueViolation, type Sql } from "../platform/pool.js"
 import { chargedSql } from "./account-room.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
@@ -306,6 +306,7 @@ export async function editDoom(
         return { ok: true, deck: parsed.deck, rev: landed.rev } as const
       }
     } catch (error) {
+      if (isDeckFull(error)) return editRefusal({ refused: "limit", field: "size" })
       if (!isUniqueViolation(error)) throw error
     }
   }

@@ -78,6 +78,8 @@ const fieldForms = {
   string
 >
 
+const counted = (count: number) => count.toLocaleString("en-US")
+
 function expectationWords(expect: Expectation): string {
   switch (expect.code) {
     case "number-range":
@@ -90,6 +92,10 @@ function expectationWords(expect: Expectation): string {
       return `One of ${expect.options.join(", ")}.`
     case "path-length":
       return `SVG path data, up to ${expect.max} characters.`
+    case "text-paragraphs":
+      return `A text of at most ${counted(expect.max)} paragraphs; this one has ${counted(expect.has)}. Split it across text layers.`
+    case "text-spans":
+      return `A text of at most ${counted(expect.max)} changes of style; this one has ${counted(expect.has)}. Split it across text layers.`
     default:
       return fieldForms[expect.code]
   }

@@ -61,9 +61,13 @@ const counted = new Intl.NumberFormat("en")
 export const refusalCopy = {
   layerLimit: (limit: number) => `A deck can have up to ${counted.format(limit)} layers.`,
   tooLarge: "Unable to make this change. It is too large to save.",
+  textTooLong: (most: number, what: "paragraphs" | "changes of style") =>
+    `Unable to make this change. A text holds up to ${counted.format(most)} ${what}, so split this one across text layers.`,
   accountFull:
     "Unable to save this change because this account is full. Move decks you no longer need to Trash, delete them for good, then try again.",
   deckFull: "Unable to save this change because this deck is full. Ask its owner to make the change.",
+  sizeFull:
+    "Unable to save this change because this deck is full. Remove layers or pictures it no longer needs, then try again.",
   cycle: "Unable to put a layer inside itself.",
   stale: "Unable to make this change. The deck changed, so try again.",
   refused: "Unable to make this change.",
