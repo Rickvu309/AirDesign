@@ -21,6 +21,7 @@ type Walk = {
   old: number
   told: string
   marked: boolean
+  stop: boolean
 }
 
 const trimCall = (walk: Walk, most: number) =>
@@ -32,14 +33,27 @@ async function opened(db: Pool, email: string): Promise<Walk> {
   await createDoom(db, { deck: named.deck }, email)
   const base = (await db.query<{ rev: number }>("select rev from deck.doom where id = $1", [named.deck])).rows[0]!.rev
   await db.query("update deck.doom_edit set landed = now() - interval '30 days' where deck = $1", [named.deck])
-  const walk: Walk = { db, email, deck: named.deck, base, old: 0, told: "none", marked: false }
+  const walk: Walk = { db, email, deck: named.deck, base, old: 0, told: "none", marked: false, stop: false }
   await trimCall(walk, base)
   return walk
 }
 
+async function held<T>(walk: Walk, then: () => Promise<T>): Promise<T> {
+  if (!walk.stop) return then()
+  const holder = await walk.db.connect()
+  try {
+    await holder.query("begin")
+    await holder.query("select pg_advisory_xact_lock(hashtextextended('trim history ' || $1, 0))", [walk.deck])
+    return await then()
+  } finally {
+    await holder.query("rollback")
+    holder.release()
+  }
+}
+
 async function landed(walk: Walk, edit: Record<string, unknown>) {
   const by = standIn(walk.email, edit.author as { readonly kind: string; readonly id: string })
-  const answer = await editDoom(walk.db, { deck: walk.deck, edit }, by, undefined, undefined, true)
+  const answer = await held(walk, () => editDoom(walk.db, { deck: walk.deck, edit }, by, undefined, undefined, true))
   if (!answer.ok) throw new Error(`the edit was refused: ${JSON.stringify(answer)}`)
 }
 
@@ -156,7 +170,15 @@ async function picture(walk: Walk) {
   }
 }
 
-export async function replayHistoryTrim(graph: Graph, db: Pool, email: string) {
+const lands = (action: string) => action === "LandPerson" || action === "LandRun"
+
+function stopped(graph: Graph, from: string, action: string, found: SpecState) {
+  return graph.edges.some(
+    (edge) => edge.from === from && edge.action === action && doom.sameValue(graph.states.get(edge.to), found),
+  )
+}
+
+export async function replayHistoryTrim(graph: Graph, db: Pool, email: string, stopEvery = false) {
   const failures: string[] = []
   const actions = new Set<string>()
   const left = walks(
@@ -167,19 +189,27 @@ export async function replayHistoryTrim(graph: Graph, db: Pool, email: string) {
   const worker = async () => {
     for (const path of left) {
       const walk = await opened(db, email)
-      let from = graph.states.get(path.root)!
+      let at = path.root
+      let from = graph.states.get(at)!
       for (const { action, to } of path.steps) {
         const target = graph.states.get(to)!
+        walk.stop = lands(action) && (stopEvery || target.tr === from.tr)
         await step(walk, action)
         edges += 1
         actions.add(action)
-        const found = await picture(walk)
+        let found = await picture(walk)
+        if (lands(action) && found.tr === from.tr && target.tr !== from.tr && stopped(graph, at, action, found)) {
+          await step(walk, "Trim")
+          edges += 1
+          found = await picture(walk)
+        }
         if (!doom.sameValue(found, target)) {
           failures.push(
             `${JSON.stringify(from)} -${action}-> ${JSON.stringify(target)}; the code: ${JSON.stringify(found)}`,
           )
           break
         }
+        at = to
         from = target
       }
     }
