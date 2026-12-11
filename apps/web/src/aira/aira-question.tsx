@@ -11,16 +11,23 @@ export function AiraQuestionCard({
   onAnswer: ((id: string, text: string) => void) | undefined
 }) {
   const title = useId()
+  const detail = useId()
   return (
     <div
       role="group"
       aria-labelledby={title}
+      aria-describedby={step.detail === undefined ? undefined : detail}
       data-aira-question
       className="flex flex-col gap-2.5 rounded-xl border border-line bg-white p-3 text-[length:var(--type-dense)]"
     >
       <p id={title} className="leading-snug font-semibold break-words">
         {step.question.question}
       </p>
+      {step.detail === undefined ? null : (
+        <p id={detail} className="leading-snug break-words" data-aira-question-detail>
+          {step.detail}
+        </p>
+      )}
       {step.answer !== undefined ? (
         <p className="break-words whitespace-pre-wrap text-quiet" data-aira-answer>
           {step.answer}

@@ -37,6 +37,8 @@ export function personQuestion(ask: NonNullable<ReturnType<typeof person.ask>>):
   readonly question: AiraQuestion
   readonly yes: string
   readonly refused: string
+  readonly allow: string
+  readonly detail: string | undefined
 } {
   if (ask.kind === "fetch")
     return {
@@ -46,10 +48,14 @@ export function personQuestion(ask: NonNullable<ReturnType<typeof person.ask>>):
       },
       yes: personAskCopy.fetchYes,
       refused: personAskCopy.fetchRefused(ask.address),
+      allow: ask.allow,
+      detail: undefined,
     }
   return {
     question: { question: personAskCopy.copy(ask), options: [personAskCopy.copyYes, personAskCopy.copyNo] },
     yes: personAskCopy.copyYes,
     refused: personAskCopy.copyRefused,
+    allow: ask.allowAll,
+    detail: personAskCopy.copyFrom(ask),
   }
 }

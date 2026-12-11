@@ -14,6 +14,8 @@ import { sendTool, type ToolOutcome } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
 import { airaCopy } from "@/copy/aira-copy"
 
+type Said = Parameters<typeof sendTool>[7]
+
 export type SlideMarks = ReadonlyMap<string, string>
 export type CheckedMarks = WeakMap<RunRow, string | undefined>
 
@@ -57,6 +59,7 @@ export async function changedSlidesRun({
   send,
   rpc,
   signal,
+  said,
 }: {
   readonly asked: string
   readonly slides: readonly string[]
@@ -64,12 +67,15 @@ export async function changedSlidesRun({
   readonly send: typeof fetch
   readonly rpc: number
   readonly signal: AbortSignal
+  readonly said?: Said
 }): Promise<Run | undefined> {
   if (slides.length < 2) return undefined
   const rows: RunRow[] = []
   for (const [at, slide] of slides.slice(0, rowLimit).entries()) {
     const script = runCheckScript(slide, false)
-    const outcome = await sendTool(send, rpc + at, executeTool, { deck, script }, signal).catch(() => undefined)
+    const outcome = await sendTool(send, rpc + at, executeTool, { deck, script }, signal, undefined, [], said).catch(
+      () => undefined,
+    )
     if (signal.aborted) return undefined
     const { validSlide, problems, measured, title } = slideReading(outcome, slide)
     if (!validSlide) continue
@@ -223,6 +229,7 @@ export async function callPlan({
   rpc,
   signal,
   update,
+  said,
 }: {
   readonly call: ToolCall
   readonly deck: string
@@ -232,12 +239,13 @@ export async function callPlan({
   readonly rpc: number
   readonly signal: AbortSignal
   readonly update: (event: PlanEvent) => void
+  readonly said?: Said
 }): Promise<void> {
   const input = readAiraPlan(call.input)
   const refuse = (message: string) => update({ type: "plan-result", answer: toolAnswer(call.id, message, false) })
   const slideGone = async (slide: string) => {
     const read = { deck, script: runCheckScript(slide, false) }
-    const outcome = await sendTool(send, rpc, executeTool, read, signal).catch(() => undefined)
+    const outcome = await sendTool(send, rpc, executeTool, read, signal, undefined, [], said).catch(() => undefined)
     return outcome?.ok === false && outcome.fields?.refusal === "dead"
   }
   if (input === undefined)
@@ -275,6 +283,9 @@ export async function callPlan({
     executeTool,
     { deck, script: runCheckScript(input.slide) },
     signal,
+    undefined,
+    [],
+    said,
   ).catch(() => undefined)
   if (signal.aborted) return refuse("The check stopped. Check the slide again before relying on it.")
   const checked = checkedRunRow({ id: call.id, row, slide: input.slide, outcome, answers })

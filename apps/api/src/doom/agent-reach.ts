@@ -10,6 +10,8 @@ import type { Sql } from "../platform/pool.js"
 export const reachCaps = { readsPerChat: 200, readsPerAccount: 2_000, titles: 5_000, matched: 200 } as const
 
 const shownName = 60
+const namedSources = 3
+const allowCap = 2_100
 
 type Crossing = Awaited<ReturnType<NonNullable<DeckHost["crossing"]>>>
 
@@ -43,8 +45,14 @@ export function reachOf(
     email: caller.email,
     started: caller.aira ? (conversation === undefined ? undefined : said?.started) : caller.connected,
     typed: caller.aira ? wordsOf(said?.words ?? "") : " ",
-    allowed: new Set(caller.aira ? (said?.allowed ?? []) : []),
+    allowed: new Set(caller.aira ? (said?.allowed ?? []).flatMap(allowances) : []),
   }
+}
+
+function allowances(item: string): readonly string[] {
+  const [kind, from, to, ...rest] = item.split(":")
+  if (kind !== "copy" || from === undefined || to === undefined || rest.length > 0) return [item]
+  return from.split(",").map((each) => `copy:${each}:${to}`)
 }
 
 type Scope = { readonly lost: boolean; readonly listed: boolean; readonly templates: boolean }
@@ -208,11 +216,30 @@ function matchedTitles(titles: readonly Title[], written: string, typed: string)
   })
 }
 
+export const targetNameSql = "select name from deck.doom where id = $1"
+
+async function unseenTitles(db: Sql, target: DeckId, matched: readonly Title[]): Promise<readonly Title[]> {
+  if (matched.length === 0) return matched
+  const { rows } = await db.query<{ name: string }>(targetNameSql, [target])
+  const named = wordsOf(rows[0]?.name ?? "")
+  return matched.filter(({ name }) => !named.includes(wordsOf(name)))
+}
+
 type Source = {
   readonly deck: string | null
   readonly name: string
   readonly template: boolean
   readonly readers: number
+}
+
+function allowAll(held: readonly Source[], target: DeckId): string {
+  const decks: string[] = []
+  for (const { deck } of held) {
+    const next = [...decks, deck ?? "earlier"]
+    if (`copy:${next.join(",")}:${target}`.length > allowCap) break
+    decks.push(deck ?? "earlier")
+  }
+  return `copy:${decks.join(",")}:${target}`
 }
 
 export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom.Edit): Promise<Crossing> {
@@ -231,7 +258,7 @@ export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom
       ? (await db.query<Title>(titlesSql, [reach.email, target, scope.listed, scope.templates, reachCaps.titles + 1]))
           .rows
       : []
-  const matched = matchedTitles(titles, written, reach.typed)
+  const matched = await unseenTitles(db, target, matchedTitles(titles, written, reach.typed))
   const lost = scope.lost || titles.length > reachCaps.titles || matched.length > reachCaps.matched
   const { rows } = await db.query<Audience>(audienceSql, [
     reach.scope,
@@ -256,17 +283,25 @@ export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom
   if (first === undefined) return {}
   const allowOf = (source: Source) => `copy:${source.deck ?? "earlier"}:${target}`
   const readers = audience.open ? null : audience.readers
-  const held = reach.asks ? sources.find((source) => !reach.allowed.has(allowOf(source))) : undefined
-  if (held !== undefined)
+  const held = reach.asks ? sources.filter((source) => !reach.allowed.has(allowOf(source))) : []
+  const [one, ...rest] = held
+  if (one !== undefined)
     return {
       hold: {
         kind: "copy",
-        from: held.deck === null ? null : shown(held.name),
-        template: held.template,
-        fromReaders: held.readers,
+        from: one.deck === null ? null : shown(one.name),
+        template: one.template,
+        fromReaders: one.readers,
         to: shown(audience.name),
         readers,
-        allow: allowOf(held),
+        allow: allowOf(one),
+        also: rest.slice(0, namedSources - 1).map((source) => ({
+          from: shown(source.name),
+          template: source.template,
+          fromReaders: source.readers,
+        })),
+        more: Math.max(0, held.length - namedSources),
+        allowAll: allowAll(held, target),
       },
     }
   const run = edit.author.kind === "agent" ? edit.author.run : undefined

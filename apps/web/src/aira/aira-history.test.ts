@@ -246,6 +246,22 @@ describe("a saved chat", () => {
     expect(readSavedChat(JSON.parse(JSON.stringify(kept)), deck)?.exchanges).toEqual([exchange])
   })
 
+  it("keeps a held question with the decks it names, and drops a list past its bound or on a question Aira asked", () => {
+    const chat = doneChat()
+    const asked5 = 'Copy words from 5 decks into "Team update", which 3 other people can see?'
+    const detail = `From ${'"Quarterly board pay review for the whole leadership team", which only you can see; '.repeat(3)}and 2 more.`
+    const options = ["Copy words", "Don't copy"]
+    const step = { kind: "question", id: "q1", question: { question: asked5, options }, answer: "Copy words" } as const
+    const exchange: AiraExchange = { asked, steps: [{ ...step, held: true, detail }], end: "done", runs: [] }
+    const kept = saved({ ...chat, exchanges: [exchange] })
+    expect(readSavedChat(JSON.parse(JSON.stringify(kept)), deck)?.exchanges).toEqual([exchange])
+    const read = (steps: AiraExchange["steps"]) =>
+      readSavedChat(JSON.parse(JSON.stringify(saved({ ...chat, exchanges: [{ ...exchange, steps }] }))), deck)
+        ?.exchanges[0]?.steps
+    expect(read([{ ...step, held: true, detail: "x".repeat(601) }])).toEqual([{ ...step, held: true }])
+    expect(read([{ ...step, detail }])).toEqual([step])
+  })
+
   it("keeps the summary Aira gave a step and drops one that does not read", () => {
     const chat = doneChat()
     const exchange: AiraExchange = {

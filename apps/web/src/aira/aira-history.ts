@@ -227,6 +227,8 @@ export function saveStep(
   return { queue: { writing: false, next: [] }, write: null }
 }
 
+const detailCap = 600
+
 function readStep(raw: unknown): AiraStep | undefined {
   const step = fieldsOf(raw)
   if (step === undefined) return undefined
@@ -236,6 +238,7 @@ function readStep(raw: unknown): AiraStep | undefined {
     return { kind: "added", text: step.text, ...(target === undefined ? {} : { target }) }
   }
   if (step.kind === "question" && typeof step.id === "string") {
+    const held = step.held === true
     const question = readAiraQuestion(step.question)
     if (question === undefined) return undefined
     return {
@@ -243,6 +246,8 @@ function readStep(raw: unknown): AiraStep | undefined {
       id: step.id,
       question,
       ...(typeof step.answer === "string" ? { answer: step.answer } : {}),
+      ...(held ? { held } : {}),
+      ...(held && typeof step.detail === "string" && step.detail.length <= detailCap ? { detail: step.detail } : {}),
     }
   }
   if (
