@@ -9,7 +9,7 @@ export const samplePictures = {
   "groynes-at-dusk.jpg": "bb3c478dd22e55ccf690adfe48ecadf92fa8a7591e371a3d4b0ab6d4aaeff5c5",
   "rock-breakwater.jpg": "7bf89f240a5fae28f34866c2fd1188db91b003272ddcdf322db17f445123b68e",
   "concrete-armour.jpg": "6134dfcda2fc3127a596e8b8714ca064202542a0b5818a0569ab18a14b2eb933",
-  "salt-marsh.jpg": "91f355de9dea2e77e63786fb33d8034d079b9663680847c0571cac11914265fb",
+  "salt-marsh.jpg": "24d1d02258bf56c0d89e70f837ba243ba5a88651047a52556c80e65040590e47",
   "grass-dunes.jpg": "2eb8628b756aef5de1416028cba8c544f702372438047f18f2e03ca0869cff61",
   "groynes-in-surf.jpg": "34a10c13f57d9bb2d9b2fa4d069a06d6a81cf8dfaee40645a659d415f362e766",
   "airdesign-agent-at-work.png": "fbb3f7dac98046b63836894c90ff223ec2945616ce01823f56e203e7851586cc",

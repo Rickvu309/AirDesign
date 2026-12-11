@@ -26,12 +26,12 @@ export const numberWithPicture = defineBlock({
     picture: picture(),
     figures: items(
       ["figure", "label"],
-      [{ figure: "62%", label: "of boxes in our Antwerp yard now move by straddle carrier, up from 35% in 2023" }],
+      [{ figure: "38%", label: "of our shoreline is now held by restored salt marsh, up from 21% in 2019" }],
       { min: 1, max: 2 },
       [],
       ". For three or more figures, use stat-strip",
     ),
-    credit: text("Photo: Alf van Beem, CC0, via Wikimedia Commons", 'text crediting the photo, or "" for your own'),
+    credit: text("", 'text crediting the photo, or "" for your own'),
   },
   variants: [],
   build: ({ picture, figures, credit }, kit) =>

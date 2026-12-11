@@ -12,13 +12,13 @@ export const pictureAndText = defineBlock({
   minimum: { w: "{sizing.pictureAndText.minimum.w}" },
   props: {
     picture: picture(),
-    header: text("Koper had no queue"),
+    header: text("The light still marks the breakwater"),
     points: list(
       filled(""),
       [
-        "One ship comes in with a single tug.",
-        "Its deck is stacked up to the bridge.",
-        "No other ship waits behind it.",
+        "It stands on the last rocks of the breakwater.",
+        "Its lamp is already lit at dusk.",
+        "Open water lies all around it.",
       ],
       5,
     ),

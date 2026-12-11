@@ -3,10 +3,10 @@ import { type LayoutFrame, columnFrame, gridFrame, noPadding, originBox, rowFram
 import { defineBlock } from "../../../families/kit/index.js"
 const rules = counts({ fewest: 2, most: 6, columns: 3, points: 2 })
 const sample = [
-  { caption: "The quay crane lifts the container ashore" },
-  { caption: "A carrier moves it to the yard" },
-  { caption: "A stacker lifts it into storage" },
-  { caption: "A tractor takes it to the gate" },
+  { caption: "Concrete armour breaks the storm tide" },
+  { caption: "The salt marsh soaks up the storm tide" },
+  { caption: "The dunes hold back the storm tide" },
+  { caption: "The cliff gives the beach new sand" },
 ]
 
 const scenesProperty = records({ picture: picture(), caption: text("") }, sample, {
@@ -23,7 +23,7 @@ export const storyboard = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.storyboard.minimum.w}", h: "{sizing.storyboard.minimum.h}" },
   props: {
-    title: filled("How a container gets from ship to gate"),
+    title: filled("A storm tide meets the coast's four defences"),
     scenes: { ...scenesProperty, type: `${scenesProperty.type}. Split longer sequences across storyboard blocks` },
   },
   variants: [],

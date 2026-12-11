@@ -24,7 +24,7 @@ export function backdropSamples(kit: Kit): readonly PartSample[] {
       sizing: fixed,
       clip: true,
       layout: { mode: "column", gap: 0, padding: { t: 24, r: 24, b: 24, l: 24 }, align: "bottom-left" },
-      children: [kit.part("header", { name: "Headline", text: "Altenwerder works through the night", size: "small" })],
+      children: [kit.part("header", { name: "Headline", text: "The groynes still hold the beach", size: "small" })],
     })
     return { props, node }
   })

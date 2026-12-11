@@ -19,11 +19,11 @@
     },
     "kicker": {
       "type": "text",
-      "default": "Hamburg terminal visit"
+      "default": "Coastal survey"
     },
     "headline": {
       "type": "text",
-      "default": "Altenwerder works through the night",
+      "default": "The groynes still hold the beach",
       "required": true
     },
     "side": {
