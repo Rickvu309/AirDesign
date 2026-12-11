@@ -6,6 +6,7 @@ import { callDrawing } from "./budget.js"
 type Limits = { readonly stretchMs: number; readonly callMs: number }
 type Call = {
   readonly limits: Limits
+  readonly cpu: () => number
   used: number
   stretch: number
   open: boolean
@@ -16,7 +17,7 @@ type Call = {
 
 const calls = new AsyncLocalStorage<Call>()
 
-const threadMs = () => {
+export const threadMs = (): number => {
   const { user, system } = process.threadCpuUsage()
   return (user + system) / 1000
 }
@@ -39,13 +40,13 @@ function building(call: Call): void {
     call.refused = true
     throw new CallBudgetError(callRefusal)
   }
-  call.since = threadMs()
+  call.since = call.cpu()
 }
 
 function built(call: Call): void {
   call.depth -= 1
   if (call.depth > 0) return
-  const spent = threadMs() - call.since
+  const spent = call.cpu() - call.since
   call.used += spent
   call.stretch += spent
 }
@@ -55,8 +56,8 @@ callBudgetsFrom(() => {
   return call === undefined ? undefined : { building: () => building(call), built: () => built(call) }
 })
 
-export const budgeted = <T>(work: () => T, limits: Limits = callDrawing): T =>
-  calls.run({ limits, used: 0, stretch: 0, open: false, depth: 0, since: 0, refused: false }, work)
+export const budgeted = <T>(work: () => T, limits: Limits = callDrawing, cpu: () => number = threadMs): T =>
+  calls.run({ limits, cpu, used: 0, stretch: 0, open: false, depth: 0, since: 0, refused: false }, work)
 
 export class CallRefused extends Error {}
 
@@ -64,7 +65,11 @@ export function unlessRefused(): void {
   if (calls.getStore()?.refused === true) throw new CallRefused(callRefusal)
 }
 
+const longStretch = 100
+
 export async function handBackIfDrawn(): Promise<void> {
   const call = calls.getStore()
-  if (call?.open === true && call.stretch > 0) await new Promise<void>((resolve) => setImmediate(resolve))
+  if (call?.open !== true || call.stretch <= 0) return
+  const drew = call.stretch
+  await new Promise<void>((resolve) => (drew < longStretch ? setImmediate(resolve) : setTimeout(resolve, drew)))
 }
