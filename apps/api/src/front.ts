@@ -223,5 +223,5 @@ export function serveFront(front: Front, req: IncomingMessage, res: ServerRespon
   else if (isApiRequest(front.apiPaths, req.method, pathname)) forwardToApi(front.api, req, res)
   else if (pathname.startsWith("/.well-known/")) answer(res, 404, "Not found")
   else if (sitePath(pathname)) serveShelf(front.site, pathname, req, res)
-  else serveShelf(front.web, pathname, req, res, "/index.html")
+  else serveShelf(front.web, pathname, req, res, pathname.startsWith("/assets/") ? undefined : "/index.html")
 }

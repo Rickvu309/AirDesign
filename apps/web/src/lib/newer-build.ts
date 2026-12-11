@@ -69,20 +69,28 @@ type ChunkWindow = EventTarget & {
   fetch(path: string, init: RequestInit): Promise<Response>
 }
 
-export function watchChunks(win: ChunkWindow = window, built: Stale = staleBuild): void {
+export async function servesNewerBuild(win: ChunkWindow = window): Promise<boolean> {
   const own = entryOf(win.document)
-  if (own === "") return
+  if (own === "") return false
+  try {
+    const page = await win.fetch(win.location.href, { cache: "no-store" })
+    const html = page.ok && page.headers.get("content-type")?.includes("text/html") === true
+    return html && !(await page.text()).includes(own)
+  } catch {
+    return false
+  }
+}
+
+export function watchChunks(win: ChunkWindow = window, built: Stale = staleBuild): void {
+  if (entryOf(win.document) === "") return
   let asking = false
   win.addEventListener("vite:preloadError", () => {
     if (asking || built.stale() || !win.navigator.onLine) return
     asking = true
-    win
-      .fetch(win.location.href, { cache: "no-store" })
-      .then(async (page) => {
-        const html = page.ok && page.headers.get("content-type")?.includes("text/html") === true
-        if (html && !(await page.text()).includes(own)) built.mark()
+    void servesNewerBuild(win)
+      .then((newer) => {
+        if (newer) built.mark()
       })
-      .catch(() => undefined)
       .finally(() => {
         asking = false
       })

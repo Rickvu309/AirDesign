@@ -1,5 +1,5 @@
 import { loadFontLayout } from "@airdesign/fonts"
-import { lazy, Suspense, useEffect, useEffectEvent, useState } from "react"
+import { Suspense, useEffect, useEffectEvent, useState } from "react"
 import { OAuthAuthorize } from "./connect/oauth-authorize"
 import { isOAuthConsentPath } from "./connect/oauth-consent-path"
 import { AiraPage } from "./decks/aira-page"
@@ -21,15 +21,16 @@ import { messengerRoute } from "./account/messenger-route"
 import { useMessenger } from "./account/use-messenger"
 import { followDeckLinks } from "./lib/deck-links"
 import { useScreenLayout } from "./lib/screen-layout"
+import { lazyPage } from "./page-load-failed"
 
-const ScreenRoute = lazy(() => import("./screen-routes"))
-const MobileDeckView = lazy(() => import("./deck-view/mobile-deck-view"))
+const ScreenRoute = lazyPage(() => import("./screen-routes").then((module) => module.default))
+const MobileDeckView = lazyPage(() => import("./deck-view/mobile-deck-view").then((module) => module.default))
 const editorModule = () => import("./editor/editor")
-const Editor = lazy(() => {
+const Editor = lazyPage(() => {
   void loadFontLayout().catch(() => undefined)
-  return editorModule().then((module) => ({ default: module.Editor }))
+  return editorModule().then((module) => module.Editor)
 })
-const PresentPage = lazy(() => import("./editor/present-page").then((module) => ({ default: module.PresentPage })))
+const PresentPage = lazyPage(() => import("./editor/present-page").then((module) => module.PresentPage))
 
 function afterPaint(run: () => void): () => void {
   let idle: number | undefined

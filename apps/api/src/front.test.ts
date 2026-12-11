@@ -129,6 +129,14 @@ describe("the front server of a self-host", () => {
       expect((await raw(pathname)).status, pathname).toBe(404)
   })
 
+  it("answers 404 for a missing hashed file so a page that asked for it knows it is gone", async () => {
+    const missing = await get("/assets/editor-gone.js")
+    expect(missing.status).toBe(404)
+    expect(missing.text).not.toContain("<p>app</p>")
+    expect(missing.headers.get("cache-control")).toBe("no-store")
+    expect((await get("/s/some-deck")).text).toBe("<p>app</p>")
+  })
+
   it("serves the sign-in pages and their files from the site", async () => {
     expect((await get("/sign-in")).text).toBe("<p>sign in</p>")
     expect((await get("/sign-in/")).text).toBe("<p>sign in</p>")
