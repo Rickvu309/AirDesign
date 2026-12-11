@@ -27,3 +27,17 @@ test("the hosted API believes forwarded headers only from its own front server",
   const faults = forwardedHeaderFaults(front, answer) as string[]
   expect(faults, faults.join(" ")).toEqual([])
 })
+
+test("the hosted API believes the site's front server", async ({ production }) => {
+  if (production === undefined) throw new Error("this spec reads the deployed API behind the site's front server")
+  const { frontRoute } = await import("../../packages/catalog/src/index.ts")
+  const { siteFrontFaults } = await import("../../tooling/deploy/hosted-aira.mjs")
+  const answer = await fetch(`${production.site}${frontRoute.path}`, {
+    method: frontRoute.method,
+    signal: AbortSignal.timeout(30_000),
+  })
+  const text = await answer.text()
+  const json = answer.headers.get("content-type")?.includes("json") === true ? (JSON.parse(text) as unknown) : {}
+  const faults = siteFrontFaults({ status: answer.status, json }) as string[]
+  expect(faults, faults.join(" ")).toEqual([])
+})

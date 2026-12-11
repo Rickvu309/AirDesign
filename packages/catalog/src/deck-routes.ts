@@ -223,6 +223,8 @@ export const oauthRoutes = {
 
 export const signInElsewherePath = "/sign-in/elsewhere"
 
+export const frontRoute = { path: "/front", method: "GET" } as const
+
 export const signInPaths: readonly string[] = Object.values(signInRoutes).map((route) => route.path)
 export const signOutPaths: readonly string[] = Object.values(signOutRoutes).map((route) => route.path)
 export const accountPaths: readonly string[] = Object.values(accountRoutes).map((route) => route.path)
