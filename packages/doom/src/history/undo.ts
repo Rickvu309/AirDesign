@@ -50,7 +50,7 @@ function redrawnRoots(fold: Doom, writes: readonly Write[], before: Doom, dataSi
   const fromInside = new Set(
     detachingWrites(
       fold,
-      writes.filter((write) => !linked(fold, write.node)),
+      writes.filter((write) => !linked(fold, write.node) && write.prop !== "bound"),
     ).map(({ node }) => node),
   )
   const unlinked = new Set([

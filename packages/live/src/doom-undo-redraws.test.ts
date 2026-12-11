@@ -173,3 +173,28 @@ it("redoes an agent's data run after a person undid it and then undid their own 
   expect(await mine.sync()).toEqual({ ok: true })
   expect(seen(mine, root)).toEqual(follows)
 })
+
+it("writes only a person's own cells when they undo and redo a recolour inside a block with no other writer", async () => {
+  const { mine, theirs } = await tabs()
+  const slide = doom.slidesOf(theirs.view())[0]!.id
+  const made = doom.intentWrites(
+    theirs.view(),
+    [{ op: "paste", parent: slide, piece: block("assumptions", {}, { theme, size, room: { w: 1280 } }) }],
+    { mint: theirs.mint, placement: placementRules, starts: startRules },
+  )
+  if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+  expect(theirs.push(made.writes).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  const root = doom.childrenOf(mine.view(), slide).at(-1)!.id
+  const filled = doom.descendantsOf(mine.view(), root).find((each) => (doom.propOf(each, "fills") ?? []).length > 0)!
+  expect(mine.push([{ node: filled.id, prop: "fills", value: [{ kind: "solid", color: "#ff0000" }] }]).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  const linkedAt = () => mine.server().revs.get(root)?.get("origin")
+  const placedAt = linkedAt()
+  for (const key of ["undo", "redo"] as const) {
+    expect(mine[key]().ok).toBe(true)
+    expect(await mine.sync()).toEqual({ ok: true })
+    expect(linkedAt()).toBe(placedAt)
+  }
+})
