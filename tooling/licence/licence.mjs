@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import { gunzipSync } from "node:zlib"
 import YAML from "yaml"
 import { worktreeFiles } from "../shared/git-files.mjs"
-import { artworkFaults } from "./artwork.mjs"
+import { artworkFaults, pictureFaults } from "./artwork.mjs"
 import { agreementFaults, agreementFile, agreementText, termsHeading, termsParagraph } from "./contributor-terms.mjs"
 import { guideFolder, pluginFiles, pluginOwns, pluginRoot } from "./skills-plugin.mjs"
 
@@ -90,6 +90,15 @@ const testLogos = (root) => {
       ]
 }
 
+const companyPictures = (config) => {
+  const pictures = (config.pictures ?? []).filter(({ company }) => company !== undefined)
+  return pictures.length === 0
+    ? []
+    : [
+        `- Photos used only by tests that show other companies' products or names, to be replaced with pictures that show none: ${pictures.map(({ file, company }) => `${file} (${company})`).join(", ")}.`,
+      ]
+}
+
 const npmFonts = (root) =>
   ["apps/web", "apps/site"]
     .flatMap((app) =>
@@ -116,6 +125,7 @@ export const noticeText = (root, config) =>
     "",
     ...config.marks.map((mark) => `- ${mark.name}, owned by ${mark.owner}: ${mark.files.join(", ")}.`),
     ...testLogos(root),
+    ...companyPictures(config),
     "",
     "Third-party material in this repository keeps its own licence. Each entry names its files.",
     "",
@@ -354,6 +364,7 @@ export const licenceFaults = (root) => {
     ...manifestFaults(root, config).map((file) => `${file} must say "license": "${config.product}". Fix it: ${write}`),
     ...staleFiles(root, config).map((file) => `${file} is not what ${write} writes. Fix it: ${write}`),
     ...artworkFaults(root, config, configFile),
+    ...pictureFaults(root, config, configFile),
     ...thirdPartyFaults(root, config),
     ...wordFaults(root, config),
     ...agreementFaults(root, config.contributorTerms),
