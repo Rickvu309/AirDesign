@@ -61,8 +61,24 @@ const installed = new WeakMap<Document, InstalledFace[]>()
 const exact = new WeakMap<Document, Map<string, FontFace>>()
 const reads = new Map<string, Promise<Uint8Array<ArrayBuffer>>>()
 
+const busyTries = 4
+
+const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
+
+async function untilServed(
+  ask: () => Promise<Response>,
+  wait: (ms: number) => Promise<void> = pause,
+): Promise<Response> {
+  for (let tried = 1; ; tried += 1) {
+    const answer = await ask()
+    if (answer.status !== 503 || tried >= busyTries) return answer
+    const said = Number(answer.headers.get("retry-after"))
+    await wait(Math.min(30, Number.isFinite(said) && said > 0 ? said : 2 ** tried) * 1000)
+  }
+}
+
 export const fetchServed = (path: string, init?: RequestInit): Promise<Response> =>
-  fetch(new URL(path, import.meta.url), init)
+  untilServed(() => fetch(new URL(path, import.meta.url), init))
 
 export function readServedFile(url: string): Promise<Uint8Array<ArrayBuffer>> {
   let pending = reads.get(url)

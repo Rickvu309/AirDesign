@@ -9,9 +9,14 @@ const pictureHeaders = {
 
 export function sendPicture(
   res: ServerResponse,
-  bytes: Uint8Array | undefined,
+  bytes: Uint8Array | undefined | "busy",
   more: Readonly<Record<string, string>> = {},
 ): void {
+  if (bytes === "busy") {
+    res.writeHead(503, { ...more, "cache-control": "no-store", "retry-after": "5" })
+    res.end()
+    return
+  }
   if (bytes === undefined) {
     res.writeHead(404, { ...more, "cache-control": "no-store" })
     res.end()

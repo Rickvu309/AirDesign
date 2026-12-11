@@ -15,14 +15,17 @@ it("reads a logo's brand colour from its own pixels, in SVG and raster", async (
       svg(
         `<rect width="160" height="80" fill="${art.caterpillar}"/><rect x="170" width="60" height="80" fill="${art.ink}"/>`,
       ),
+      "test@example.com",
     ),
   ).toBe(art.caterpillar)
   const png = await sharp({ create: { width: 120, height: 60, channels: 4, background: art.stripeOpaque } })
     .png()
     .toBuffer()
-  expect(await inkColor(new Uint8Array(png))).toBe(art.stripe)
+  expect(await inkColor(new Uint8Array(png), "test@example.com")).toBe(art.stripe)
 })
 
 it("finds no brand colour in a black wordmark", async () => {
-  expect(await inkColor(svg(`<rect width="240" height="80" fill="${art.wordmark}"/>`))).toBeUndefined()
+  expect(
+    await inkColor(svg(`<rect width="240" height="80" fill="${art.wordmark}"/>`), "test@example.com"),
+  ).toBeUndefined()
 })

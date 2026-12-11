@@ -13,6 +13,7 @@
     "apps/site/src/docs/tools.md",
     "apps/site/src/docs/routes.md",
     "apps/site/src/docs/settings.md",
+    "apps/api/logos/trusted-logos.json",
     "pnpm-lock.yaml",
     "apps/site/src/landing/product-demo/editor-demo-art.html",
     "dist",

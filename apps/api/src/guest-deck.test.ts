@@ -114,7 +114,7 @@ describe("a deck anyone with the link may open", () => {
     expect((await linked(deck, "everyone", "can-view")).ok).toBe(true)
     const own = await picture(deck, sha)
     expect(own.status).toBe(200)
-    expect(own.text).toContain('width="3"')
+    expect(own.headers["content-type"]).toBe("image/png")
     expect(own.headers["x-robots-tag"]).toBe("noindex, nofollow")
     expect(own.headers["x-content-type-options"]).toBe("nosniff")
     for (const refused of [hiddenSha, unplacedSha, otherSha]) expect((await picture(deck, refused)).status).toBe(404)

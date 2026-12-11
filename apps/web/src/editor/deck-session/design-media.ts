@@ -1,8 +1,8 @@
 import { type Hex, mediaAlpha } from "@airdesign/doom"
-import { keepMedia, readMedia } from "@airdesign/live"
+import { keepMedia } from "@airdesign/live"
 import { useEffect, useState } from "react"
 import { pictureColor, readPicture } from "@/editing/picture-file"
-import { mediaUrl } from "@/editing/use-asset-urls"
+import { mediaUrl, readViews } from "@/editing/use-asset-urls"
 import { flushPictures } from "./use-media-flush"
 
 const sha = /^[0-9a-f]{64}$/
@@ -23,7 +23,7 @@ export function useShownPicture(deck: string, asset: string | undefined): ShownP
     if (asset === undefined || !sha.test(asset)) return
     let current = true
     let made: string | null = null
-    void readMedia(deck, [asset]).then((found) => {
+    void readViews(deck, [asset]).then((found) => {
       const bytes = found.get(asset)
       if (!current || bytes === undefined) return
       made = mediaUrl(bytes)

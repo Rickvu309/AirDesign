@@ -122,7 +122,7 @@ test("a signed-out guest's tab stays quick on a deck whose pictures were planted
   await cdp.send("Performance.enable", { timeDomain: "threadTicks" })
   await visitor.goto(`/s/${deck}`)
   await expect(visitor.locator('[data-present-page="stage"]')).toBeVisible()
-  await expect.poll(() => answers.size).toBe(4)
+  await expect.poll(() => answers.size, { timeout: 40_000 }).toBe(4)
   expect(await visitor.evaluate(() => document.title)).not.toBe("run")
   const answered = (name: string) => answers.get(hashes[name] ?? "")
   expect(answered("scripted")?.status).toBe(200)

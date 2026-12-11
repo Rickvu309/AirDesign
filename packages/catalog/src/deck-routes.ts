@@ -46,6 +46,8 @@ const wireRefusals = [
   "code",
   "device",
   "newer",
+  "pictures",
+  "busy",
 ] as const
 
 export type EditRefusal = (typeof editRefusals)[number]
@@ -175,6 +177,11 @@ export const deckRoutes = {
   media: { path: "/decks/media", read: readMediaRequest, result: decode(mediaAnswer) },
 } as const
 
+export const mediaViewRoute = { path: "/decks/media/view", method: "GET" } as const
+
+export const mediaViewPath = (deck: string, sha256: string): string =>
+  `${mediaViewRoute.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}`
+
 export const deckExportRoute = {
   path: "/decks/export",
   method: "POST",
@@ -234,7 +241,9 @@ export const signInPaths: readonly string[] = Object.values(signInRoutes).map((r
 export const signOutPaths: readonly string[] = Object.values(signOutRoutes).map((route) => route.path)
 export const waitlistPaths: readonly string[] = Object.values(waitlistRoutes).map((route) => route.path)
 export const accountPaths: readonly string[] = Object.values(accountRoutes).map((route) => route.path)
-export const deckPaths: readonly string[] = [...Object.values(deckRoutes), deckExportRoute].map((route) => route.path)
+export const deckPaths: readonly string[] = [...Object.values(deckRoutes), deckExportRoute, mediaViewRoute].map(
+  (route) => route.path,
+)
 export const oauthPaths: readonly string[] = Object.values(oauthRoutes).map((route) => route.path)
 export const airaPaths: readonly string[] = [...Object.values(airaRoutes), ...Object.values(creditsRoutes)].map(
   (route) => route.path,

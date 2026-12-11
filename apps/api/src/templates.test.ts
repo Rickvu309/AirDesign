@@ -275,13 +275,13 @@ describe("what a template hands out", () => {
     expect(Buffer.from(stack.store.get(read.url))).toEqual(image)
   })
 
-  it("shows a published template's pictures to its readers and to no one else, cached for good", async () => {
+  it("shows a published template's pictures, an SVG as a drawing of it, to its readers and to no one else, cached for good", async () => {
     const picture = (template: string, who: Person) =>
       fetch(`${stack.base}${templateMediaPath(template, imageSha)}`, { headers: { cookie: who.cookie } })
     const listed = await published("community")
     const shown = await picture(listed.template, stranger)
     expect(shown.status).toBe(200)
-    expect(Buffer.from(await shown.arrayBuffer())).toEqual(image)
+    expect(shown.headers.get("content-type")).toBe("image/png")
     expect(shown.headers.get("cache-control")).toBe("private, max-age=31536000, immutable")
     expect(shown.headers.get("x-content-type-options")).toBe("nosniff")
     const kept = await published("restricted")

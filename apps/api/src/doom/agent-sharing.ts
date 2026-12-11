@@ -27,7 +27,7 @@ type SharingDeps = {
   readonly room?: () => Promise<boolean>
 }
 
-const known = ["deck", "owner", "missing", "limit", "field", "allowance"] as const
+const known = ["deck", "owner", "missing", "limit", "field", "allowance", "pictures"] as const
 
 function shared(result: { readonly ok: boolean; readonly refusal?: string }): Shared {
   if (result.ok) {
@@ -64,7 +64,9 @@ export async function agentSharing(ask: ShareAsk, deps: SharingDeps): Promise<Sh
         ? shared({ ok: false, refusal: "field" })
         : shared(await linkDeck(db, { deck, access: ask.access, role: ask.role }, email, people))
     case "templateAccess":
-      return shared(await setTemplateVisibility(db, { template: ask.template, visibility: ask.visibility }, email))
+      return shared(
+        await setTemplateVisibility(db, { template: ask.template, visibility: ask.visibility }, email, deps.originals),
+      )
     case "makeTemplate":
       return deck === undefined
         ? shared({ ok: false, refusal: "field" })

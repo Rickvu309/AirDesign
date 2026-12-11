@@ -1,3 +1,4 @@
+import { fontLane } from "./font-lane.js"
 import { fontRouteList } from "./platform/font-route.js"
 import { servedFontMetrics } from "./platform/font-metrics.js"
 import { FontSource } from "./platform/font-source.js"
@@ -397,7 +398,7 @@ async function authorizationMetadataRoute({ options, res }: Visit): Promise<void
 const http = { ownPage, signedIn, signedJson, jsonRoute, answerSize, sendJson, clearSessionCookie, gone, notFound }
 
 export const routes: readonly Route[] = [
-  ...fontRouteList,
+  ...fontRouteList(({ options, req }: Visit) => fontLane(options.session, req, options.forwardSecret)),
   { method: "GET", caller: "anyone", path: mcpRoutes.resourceMetadata.path, serve: resourceMetadataRoute },
   { method: "GET", caller: "anyone", path: mcpRoutes.resourceMetadataByPath.path, serve: resourceMetadataRoute },
   { method: "GET", caller: "anyone", path: mcpRoutes.authorizationMetadata.path, serve: authorizationMetadataRoute },

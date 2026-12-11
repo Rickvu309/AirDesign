@@ -296,156 +296,6 @@ function rebuilt(element: MarkupElement, embedded: Embedded): MarkupElement | un
   return { name: element.name, attributes, children }
 }
 
-const referenceHops = 16
-const paintOnly: ReadonlySet<string> = new Set([...paints, ...filterSteps])
-const urlTargets = /url\(\s*['"]?#([A-Za-z_][\w.:-]*)/gi
-const simpleSelector = /^[\w-]*(?:[.#][\w-]+)*$/
-const selectorParts = /^[\w-]+|[.#][\w-]+/g
-
-function uncommented(css: string): string {
-  const kept: string[] = []
-  let from = 0
-  for (let open = css.indexOf("/*"); open !== -1; open = css.indexOf("/*", from)) {
-    const close = css.indexOf("*/", open + 2)
-    if (close === -1) break
-    kept.push(css.slice(from, open))
-    from = close + 2
-  }
-  kept.push(css.slice(from))
-  return kept.join("")
-}
-
-function sheetRules(css: string): (readonly [string, string])[] {
-  const rules: (readonly [string, string])[] = []
-  let last = 0
-  let selector: string | undefined
-  for (let at = 0; at < css.length; at += 1) {
-    const char = css[at]
-    if (char !== "{" && char !== "}") continue
-    if (char === "{") selector = css.slice(last, at)
-    else if (selector !== undefined) {
-      rules.push([selector, css.slice(last, at)])
-      selector = undefined
-    }
-    last = at + 1
-  }
-  return rules
-}
-
-const elementsIn = (element: MarkupElement): MarkupElement[] =>
-  element.children.flatMap((child) => ("text" in child ? [] : [child]))
-
-function referenced(name: string, value: string): readonly string[] {
-  if (name === "href") return fragment.test(value) ? [value.slice(1)] : []
-  return [...value.matchAll(urlTargets)].map((found) => found[1]!)
-}
-
-function vertices(element: MarkupElement): number {
-  return Math.max(1, (attribute(element, "d") ?? attribute(element, "points") ?? "").match(/[\d.]+/g)?.length ?? 1)
-}
-
-function selectorKeys(selector: string): readonly string[] {
-  const trimmed = selector.trim()
-  return trimmed === "" || !simpleSelector.test(trimmed) ? ["*"] : (trimmed.match(selectorParts) ?? ["*"])
-}
-
-function elementKeys(element: MarkupElement): readonly string[] {
-  const id = attribute(element, "id")
-  const marks = (attribute(element, "class") ?? "").split(/\s+/).filter((mark) => mark !== "")
-  return ["*", element.name, ...marks.map((mark) => `.${mark}`), ...(id === undefined ? [] : [`#${id}`])]
-}
-
-function sheetTargets(styles: readonly MarkupElement[]): Map<string, Set<string>> {
-  const targets = new Map<string, Set<string>>()
-  for (const style of styles)
-    for (const child of style.children) {
-      if (!("text" in child)) continue
-      for (const [selectors, body] of sheetRules(uncommented(child.text))) {
-        const ids = referenced("style", body)
-        if (ids.length === 0) continue
-        for (const key of selectors.split(",").flatMap(selectorKeys)) {
-          const held = targets.get(key) ?? new Set<string>()
-          ids.forEach((id) => held.add(id))
-          targets.set(key, held)
-        }
-      }
-    }
-  return targets
-}
-
-type Drawn = { readonly drawn: number; readonly hops: number }
-type SheetDrawn = Drawn & { readonly marks: number }
-
-function boundDrawing(root: MarkupElement): void {
-  const styles: MarkupElement[] = []
-  const ids = new Map<string, MarkupElement>()
-  const visit = (element: MarkupElement) => {
-    if (element.name === "style") styles.push(element)
-    const id = attribute(element, "id")
-    if (id !== undefined && !ids.has(id)) ids.set(id, element)
-    elementsIn(element).forEach(visit)
-  }
-  visit(root)
-  const sheet = sheetTargets(styles)
-  const known = new Map<MarkupElement, Drawn | "open">()
-  const keyed = new Map<string, SheetDrawn | "open">()
-  const target = (id: string) => {
-    const found = ids.get(id)
-    return found === undefined || paintOnly.has(found.name) ? undefined : found
-  }
-  const through = (id: string, hops: number, times: number, markerTimes: number): Drawn => {
-    const found = target(id)
-    if (found === undefined) return { drawn: 0, hops: 0 }
-    const inner = count(found, hops + 1)
-    return { drawn: inner.drawn * (found.name === "marker" ? markerTimes : times), hops: inner.hops + 1 }
-  }
-  const bySheet = (key: string, hops: number): SheetDrawn => {
-    const was = keyed.get(key)
-    if (was === "open" || hops + (was?.hops ?? 0) > referenceHops) throw new Oversize()
-    if (was !== undefined) return was
-    keyed.set(key, "open")
-    let drawn = 0
-    let marks = 0
-    let deepest = 0
-    for (const id of sheet.get(key) ?? []) {
-      const found = target(id)
-      if (found === undefined) continue
-      const inner = count(found, hops + 1)
-      if (found.name === "marker") marks += inner.drawn
-      else drawn += inner.drawn
-      deepest = Math.max(deepest, inner.hops + 1)
-      if (drawn + marks > limits.svgDrawn) throw new Oversize()
-    }
-    const made = { drawn, marks, hops: deepest }
-    keyed.set(key, made)
-    return made
-  }
-  const count = (element: MarkupElement, hops: number): Drawn => {
-    const was = known.get(element)
-    if (was === "open" || hops + (was?.hops ?? 0) > referenceHops) throw new Oversize()
-    if (was !== undefined) return was
-    known.set(element, "open")
-    let drawn = 1
-    let deepest = 0
-    const add = (found: Drawn) => {
-      drawn += found.drawn
-      deepest = Math.max(deepest, found.hops)
-      if (drawn > limits.svgDrawn) throw new Oversize()
-    }
-    for (const child of elementsIn(element)) add(count(child, hops))
-    for (const [name, value] of element.attributes)
-      for (const id of referenced(name, value)) add(through(id, hops, 1, vertices(element)))
-    for (const key of elementKeys(element)) {
-      if (!sheet.has(key)) continue
-      const found = bySheet(key, hops)
-      add({ drawn: found.drawn + found.marks * vertices(element), hops: found.hops })
-    }
-    known.set(element, { drawn, hops: deepest })
-    return { drawn, hops: deepest }
-  }
-  count(root, 0)
-}
-
 const units: Readonly<Record<string, number>> = {
   "": 1,
   px: 1,
@@ -527,7 +377,6 @@ export function cleanSvg(bytes: Uint8Array): CleanSvg {
   let clean: MarkupElement | undefined
   try {
     clean = rebuilt(root, { pixels: 0 })
-    if (clean !== undefined) boundDrawing(clean)
   } catch (error) {
     if (error instanceof Unsafe) return { ok: false, refusal: "type" }
     if (error instanceof Oversize) return { ok: false, refusal: "size" }
@@ -536,6 +385,14 @@ export function cleanSvg(bytes: Uint8Array): CleanSvg {
   const shaped = frame(root)
   if (clean === undefined || shaped === undefined) return { ok: false, refusal: "type" }
   return { ok: true, bytes: written(clean, shaped.size, shaped.view), size: shaped.size }
+}
+
+export function svgSignature(bytes: Uint8Array): string | null {
+  const clean = cleanSvg(bytes)
+  const root = clean.ok ? parsed(clean.bytes) : "type"
+  if (typeof root === "string") return null
+  const kept = root.attributes.filter(([name]) => !rootSized.has(name) && name !== "xmlns")
+  return writeMarkup({ name: "svg", attributes: kept, children: root.children })
 }
 
 export function svgToInk(

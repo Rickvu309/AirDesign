@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import type { IncomingMessage, ServerResponse } from "node:http"
-import { cleanedMedia, limits } from "@airdesign/doom"
+import { limits, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import { FolderOriginalStore, filesPath } from "./platform/folder-original-store.js"
 import { savedAsFile, type OriginalStore } from "./platform/original-store.js"
@@ -52,7 +52,9 @@ async function serveFiles({ options, req, res, query, body }: FilesVisit): Promi
     answer(res, 400, "This upload does not match its upload address.")
     return
   }
-  if (cleanedMedia(sent) === null) {
+  const type = mediaTypeOf(sent)
+  const size = type === null || type === "image/svg+xml" ? undefined : mediaSize(sent)
+  if (type === null || (size !== undefined && (size === null || size.width * size.height > limits.pixels))) {
     answer(res, 415, "This file is not a picture AirDesign can show, or it is over 40 megapixels.")
     return
   }

@@ -104,12 +104,13 @@ async function fetchedImage(
   name: string,
   images: ImageStore,
   watch: FetchWatch,
+  email: string,
 ): Promise<Fetched | Unfetched | Unasked> {
   const brand = brandImage(name)
   if (brand === undefined) {
     const address = imageAddress(name)
     if (address === null) return { refusal: "address" }
-    const fetched = await fetchImage(address, images.net, {}, watch)
+    const fetched = await fetchImage(address, images.net, { lane: email }, watch)
     if (fetched.ok) return fetched
     return fetched.refusal === "ask" ? { ask: fetched.url } : { refusal: fetched.refusal }
   }
@@ -118,7 +119,7 @@ async function fetchedImage(
   const found = await findLogos(db, brand, watchedLogos(images.logos, watch.fetched))
   const [first] = found.ok ? found.logos : []
   if (first === undefined) return { refusal: found.ok ? "none" : found.miss === "limit" ? "lookups" : found.miss }
-  const color = first.color ?? (await inkColor(first.bytes).catch(() => undefined))
+  const color = first.color ?? (await inkColor(first.bytes, email).catch(() => undefined))
   return { ...first, brand: { name: first.name, ...(color === undefined ? {} : { color }) } }
 }
 
@@ -164,7 +165,7 @@ async function namedImage(
   }
   const addresses: string[] = []
   const watch: FetchWatch = { ...(rule === undefined ? {} : { may: rule.may }), fetched: (url) => addresses.push(url) }
-  const fetched = await fetchedImage(db, name, images, watch)
+  const fetched = await fetchedImage(db, name, images, watch, email)
   const named = addresses.length === 0 ? {} : { fetched: addresses }
   if ("ask" in fetched)
     return { ok: false, refusal: "ask", ask: { kind: "fetch", address: fetched.ask, allow: `fetch:${fetched.ask}` } }
@@ -437,7 +438,11 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
             const taken = await shots.take(shelfOf(deck, email), keys, wait)
             if (taken !== "no painter") return taken
-            const sources = { fonts, asset: (sha256: StoredPicture) => storedMedia(db, deck, sha256, deps.originals) }
+            const asset = async (sha256: StoredPicture) => {
+              const view = await storedMedia(db, deck, sha256, deps.originals)
+              return view === "busy" ? undefined : view
+            }
+            const sources = { fonts, asset }
             const painted = await Promise.all(
               keys.map(({ slide, key }) =>
                 shots.pictures.paint({ account: email, key: `${deck}:${key}`, fold, slide, sources }),

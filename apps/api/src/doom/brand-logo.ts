@@ -7,6 +7,7 @@ import { logoDevLogo, type LogoDev, type LogoDevLogo } from "../platform/logo-de
 import { bundledBrands, bundledSet, type LogoSet } from "../platform/logo-set.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import type { Sql } from "../platform/pool.js"
+import { anonymousLane } from "../platform/fair-queue.js"
 import { nodeNet } from "../platform/image-fetch.js"
 import { iconCap, pageNet, siteIcons, type FoundIcon } from "../platform/site-icons.js"
 
@@ -29,6 +30,7 @@ export type LogoFinder = {
   readonly wait?: number
   readonly admit?: () => Promise<boolean>
   readonly kept?: number
+  readonly lane?: string
 }
 
 const coldWait = 1_800
@@ -139,19 +141,31 @@ async function keep(
   await db.query(evictSql, [most])
 }
 
+type Missed = { readonly miss: LogoMiss; readonly sure: boolean }
+
 async function upstream(query: BrandQuery & { readonly domain: string }, finder: LogoFinder, deadline: number) {
   const steps: { readonly from: LogoSource; readonly licence: string; readonly run: () => Promise<LogoDevLogo> }[] = []
+  const lane = finder.lane ?? anonymousLane
   if (finder.page !== undefined && finder.image !== undefined) {
     const net = { page: finder.page, image: finder.image }
-    steps.push({ from: "site", licence: "the brand's own site", run: () => siteIcons(query.domain, net, deadline) })
+    steps.push({
+      from: "site",
+      licence: "the brand's own site",
+      run: () => siteIcons(query.domain, net, deadline, lane),
+    })
   }
   const { logoDev } = finder
   if (logoDev !== undefined)
-    steps.push({ from: "logo.dev", licence: "Logo.dev API", run: () => logoDevLogo(query.domain, logoDev, deadline) })
+    steps.push({
+      from: "logo.dev",
+      licence: "Logo.dev API",
+      run: () => logoDevLogo(query.domain, logoDev, deadline, lane),
+    })
   let miss: LogoMiss = "none"
+  let sure = true
   for (const step of steps) {
     const late = new Promise<LogoDevLogo>((done) => {
-      const timer = setTimeout(() => done({ ok: false, miss: "none" }), Math.max(0, deadline - Date.now()))
+      const timer = setTimeout(() => done({ ok: false, miss: "none", cut: true }), Math.max(0, deadline - Date.now()))
       timer.unref()
     })
     const answer = await Promise.race([step.run().catch((): LogoDevLogo => ({ ok: false, miss: "none" })), late])
@@ -163,8 +177,9 @@ async function upstream(query: BrandQuery & { readonly domain: string }, finder:
         ...(answer.color === undefined ? {} : { color: answer.color }),
       }
     if (answer.miss === "small") miss = "small"
+    if (answer.cut === true) sure = false
   }
-  return miss
+  return { miss, sure } satisfies Missed
 }
 
 export async function findLogos(db: Sql, query: BrandQuery, finder: LogoFinder = {}): Promise<LogosAnswer> {
@@ -181,10 +196,11 @@ export async function findLogos(db: Sql, query: BrandQuery, finder: LogoFinder =
   if (finder.admit !== undefined && !(await finder.admit())) return { ok: false, miss: "limit" }
   const most = finder.kept ?? keptFinds
   const fetched = await upstream({ ...query, domain: query.domain }, finder, now + (finder.wait ?? coldWait))
-  const got = typeof fetched !== "string" && fetched.icon.bytes.length > iconCap ? "none" : fetched
-  if (typeof got === "string") {
-    await keep(db, query.key, now, most, { found: [], miss: got })
-    return { ok: false, miss: got }
+  const got: typeof fetched =
+    "miss" in fetched || fetched.icon.bytes.length <= iconCap ? fetched : { miss: "none", sure: true }
+  if ("miss" in got) {
+    if (got.sure) await keep(db, query.key, now, most, { found: [], miss: got.miss })
+    return { ok: false, miss: got.miss }
   }
   const id = sha(got.icon.bytes)
   const each: Found = {

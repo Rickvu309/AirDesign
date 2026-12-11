@@ -12,6 +12,7 @@ const build = spawnSync("pnpm", ["--filter", "@airdesign/fonts", "--filter", "@a
 })
 if (build.status !== 0) throw new Error("Could not build fonts and doom", { cause: build.error })
 
+await import("../../apps/api/src/source-hooks.ts")
 const { FontSource } = await import("../../apps/api/src/platform/font-source.ts")
 const { storedFace, familyOf } = await packageBuild(repo, "@airdesign/doom")
 const { fontRevision, pickServedFace, regularWeight, boldWeight } = await packageBuild(repo, "@airdesign/fonts")

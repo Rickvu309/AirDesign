@@ -10,6 +10,7 @@ public:
       account-limits.ts,
       answer.ts,
       bake-measure.ts,
+      fair-queue.ts,
       json-route.ts,
       font-metrics.ts,
       font-route.ts,
@@ -33,6 +34,7 @@ public:
       resource.ts,
       schema.ts,
       site-icons.ts,
+      svg-draw.ts,
       secrets.ts,
       self-host-environment.ts,
       start-origins.ts,
@@ -40,5 +42,5 @@ public:
       start-settings.ts,
     ]
   testing: [testing/migrations.ts, testing/painted-sweep.ts]
-max_public_names: 127
-max_lines: 5820
+max_public_names: 161
+max_lines: 6400

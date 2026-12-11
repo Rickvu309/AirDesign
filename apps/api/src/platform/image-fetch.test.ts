@@ -7,7 +7,6 @@ import sharp from "sharp"
 import { describe, expect, it } from "vitest"
 import { fetchImage, readImage } from "./image-fetch.js"
 import { imageAddress } from "./web-address.js"
-import { svgLimits } from "./svg-draw.js"
 import { pinnedNet, publicAddress, type PinnedNet, type Resolved } from "./pinned-net.js"
 
 const web = (raw: string) => imageAddress(raw)!
@@ -291,18 +290,44 @@ describe("the logo corpus fetched by an agent", () => {
   )
 })
 
-describe("an SVG that takes long to draw", () => {
-  it("is refused within the drawing bound, while four of them leave the server's other work free", async () => {
-    const heavy = new TextEncoder().encode(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048"><defs><filter id="f" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="400"/><feMorphology operator="erode" radius="500"/><feConvolveMatrix order="9" kernelMatrix="${Array(81).fill(1).join(" ")}"/></filter></defs><rect x="10" y="10" width="2000" height="2000" filter="url(#f)"/></svg>`,
+describe("pictures are read in a child, each account in its turn", () => {
+  const logo = new TextEncoder().encode(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect x="50" y="50" width="100" height="100" fill="navy"/></svg>',
+  )
+
+  it("answers one account past its share that AirDesign is busy, never that the picture is unreadable, while another account's picture is read", async () => {
+    const mine = Array.from({ length: 6 }, () => readImage(logo, "flood@example.com"))
+    const theirs = readImage(logo, "honest@example.com")
+    const answers = await Promise.all(mine)
+    expect(answers.flatMap((answer) => (answer.ok ? [] : [answer.refusal]))).toEqual(["busy"])
+    expect(await theirs).toMatchObject({ ok: true, width: 100, height: 100 })
+  }, 30_000)
+
+  it("cuts large see-through pictures in the child, so the server's memory and files stay free", async () => {
+    const width = 8_000
+    const height = 5_000
+    const block = await sharp({ create: { width: 40, height: 30, channels: 4, background: "navy" } })
+      .png()
+      .toBuffer()
+    const sheer = new Uint8Array(
+      await sharp({ create: { width, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+        .composite([{ input: block, left: 4_000, top: 2_500 }])
+        .png()
+        .toBuffer(),
     )
-    const started = performance.now()
-    const drawn = Array.from({ length: 4 }, () => readImage(heavy))
-    await new Promise((done) => setTimeout(done, 500))
+    const before = process.memoryUsage.rss()
+    let peak = before
+    const watch = setInterval(() => {
+      peak = Math.max(peak, process.memoryUsage.rss())
+    }, 10)
+    const cut = Array.from({ length: 16 }, () => readImage(sheer, "flood@example.com"))
     const read = performance.now()
     await readFile(fileURLToPath(import.meta.url))
     expect(performance.now() - read).toBeLessThan(250)
-    for (const answer of await Promise.all(drawn)) expect(answer).toEqual({ ok: false, refusal: "type" })
-    expect(performance.now() - started).toBeLessThan(4 * (svgLimits.ms + 1_000))
-  }, 30_000)
+    const answers = await Promise.all(cut)
+    clearInterval(watch)
+    expect(answers.filter((answer) => answer.ok)).toHaveLength(5)
+    expect(answers[0]).toMatchObject({ ok: true, width: 40, height: 30 })
+    expect(peak - before).toBeLessThan(150_000_000)
+  }, 120_000)
 })

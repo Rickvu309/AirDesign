@@ -1,0 +1,89 @@
+import { mediaSize, mediaTypeOf } from "@airdesign/doom"
+import { gunzipSync } from "node:zlib"
+import { readFileSync } from "node:fs"
+import { describe, expect, it } from "vitest"
+
+import { LocalOriginalStore } from "../platform/local-original-store.js"
+import { viewKeys, viewOf, viewSides } from "./picture-view.js"
+
+const encoded = (text: string) => new TextEncoder().encode(text)
+const open = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 10 10">'
+
+const sheetOf = (count: number) => {
+  const names = Array.from({ length: count }, (_, at) => at.toString(36))
+  return encoded(
+    `${open}<style>${names.map((name) => `.c${name}`).join(",")}{mask:${names.map((name) => `url(#r${name})`).join(" ")}}</style><rect width="1" height="1"/></svg>`,
+  )
+}
+
+const pathOf = () =>
+  encoded(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M0 0${" 0".repeat(32_000)}" fill="${"url(#z)".repeat(2_000)}"/></svg>`,
+  )
+
+const threadMs = async (work: () => Promise<unknown>) => {
+  const before = process.threadCpuUsage()
+  const value = await work()
+  const { user, system } = process.threadCpuUsage(before)
+  return { value, ms: (user + system) / 1000 }
+}
+
+describe("a stored SVG is read in the child, never on the server's thread", () => {
+  it.for([
+    ["a style rule of 5,000 selectors and 5,000 references", () => sheetOf(5_000)],
+    ["a style rule of 20,000 selectors and 20,000 references", () => sheetOf(20_000)],
+    ["a long path whose fill names a picture many times", pathOf],
+  ] as const)("hands %s to the child in a few milliseconds of the thread", { timeout: 60_000 }, async ([, made]) => {
+    const store = new LocalOriginalStore()
+    const stored = made()
+    const viewing = {
+      key: `media/${String(stored.byteLength)}`,
+      store,
+      lane: "reader@example.com",
+      size: "full",
+    } as const
+    const asked = await threadMs(() => viewOf(stored, viewing))
+    expect(asked.ms).toBeLessThan(50)
+    expect(asked.value === undefined || mediaTypeOf(asked.value as Uint8Array) === "image/png").toBe(true)
+  })
+})
+
+describe("an SVG is shown as a rendition made once, or as itself when it is one of AirDesign's own logos", () => {
+  it("draws an uploaded SVG to a picture whose long side is the view's side, keeps it beside the original and reads it back", async () => {
+    const store = new LocalOriginalStore()
+    const charged: number[] = []
+    const logo = encoded(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><circle cx="50" cy="50" r="40" fill="red"/></svg>',
+    )
+    const viewing = {
+      key: "media/a/deck/logo",
+      store,
+      lane: "reader@example.com",
+      size: "full",
+      charge: async (bytes: number) => void charged.push(bytes),
+    } as const
+    const view = await viewOf(logo, viewing)
+    expect(view instanceof Uint8Array && mediaTypeOf(view)).toBe("image/png")
+    expect(mediaSize(view as Uint8Array)).toEqual({ width: viewSides.full, height: viewSides.full / 2 })
+    expect(await store.read("media/a/deck/logo.full")).toEqual(view)
+    expect(charged).toEqual([(view as Uint8Array).byteLength])
+    expect(viewKeys("media/a/deck/logo")).toEqual(["media/a/deck/logo.full", "media/a/deck/logo.card"])
+    const card = await viewOf(logo, { ...viewing, size: "card" })
+    expect(mediaSize(card as Uint8Array)).toEqual({ width: viewSides.card, height: viewSides.card / 2 })
+  }, 60_000)
+
+  it("hands back a bundled logo as the vector it is, filters and all", async () => {
+    const set = JSON.parse(
+      gunzipSync(readFileSync(new URL("../../logos/logo-set.json.gz", import.meta.url))).toString("utf8"),
+    ) as { brands: { name: string; logos: { svg?: string }[] }[] }
+    const filtered = set.brands.flatMap((brand) => brand.logos).find((logo) => logo.svg?.includes("<filter"))!.svg!
+    const view = await viewOf(encoded(filtered), {
+      key: "media/b/deck/bundled",
+      store: new LocalOriginalStore(),
+      lane: "reader@example.com",
+      size: "full",
+    })
+    expect(view instanceof Uint8Array && mediaTypeOf(view)).toBe("image/svg+xml")
+    expect(new TextDecoder().decode(view as Uint8Array)).toContain("<filter")
+  }, 60_000)
+})

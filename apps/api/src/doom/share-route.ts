@@ -1,6 +1,6 @@
 import type { ServerResponse } from "node:http"
 
-import { shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
+import { deckRoutes, mediaViewRoute, shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
 
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import type { JsonHttp } from "../platform/json-route.js"
@@ -28,6 +28,7 @@ import {
 } from "./templates.js"
 import type { RedactTemplate } from "./redact-template.js"
 import { templateMediaBytes } from "./template-media.js"
+import { mediaView } from "./media.js"
 
 type ShareVisit = {
   readonly options: {
@@ -82,7 +83,9 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       }),
     ),
     route(templateRoutes.list, (visit, parsed, email) => listTemplates(db(visit), parsed, email)),
-    route(templateRoutes.visibility, (visit, parsed, email) => setTemplateVisibility(db(visit), parsed, email)),
+    route(templateRoutes.visibility, (visit, parsed, email) =>
+      setTemplateVisibility(db(visit), parsed, email, visit.options.originals),
+    ),
     route(templateRoutes.people, (visit, parsed, email) =>
       templatePeople(db(visit), parsed, email, http.people(visit)),
     ),
@@ -110,10 +113,26 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       serve: async (visit) => {
         const email = await http.signedIn(visit)
         if (email === undefined) return
-        const parsed = templateMediaRoute.read(Object.fromEntries(visit.query))
+        const { size, ...asked } = Object.fromEntries(visit.query)
+        const parsed = templateMediaRoute.read(asked)
+        const viewed = size === "card" ? "card" : "full"
         sendPicture(
           visit.res,
-          parsed.ok ? await templateMediaBytes(db(visit), parsed, email, visit.options.originals) : undefined,
+          parsed.ok ? await templateMediaBytes(db(visit), parsed, email, visit.options.originals, viewed) : undefined,
+        )
+      },
+    },
+    {
+      method: "GET",
+      caller: "own-page",
+      path: mediaViewRoute.path,
+      serve: async (visit) => {
+        const email = await http.signedIn(visit)
+        if (email === undefined) return
+        const parsed = deckRoutes.media.read(Object.fromEntries(visit.query))
+        sendPicture(
+          visit.res,
+          parsed.ok ? await mediaView(db(visit), parsed, email, visit.options.originals) : undefined,
         )
       },
     },

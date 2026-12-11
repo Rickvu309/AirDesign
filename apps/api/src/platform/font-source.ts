@@ -11,6 +11,7 @@ import {
   type FontFamily,
   type FontFile,
 } from "@airdesign/fonts"
+import { FairQueue, type Shares } from "./fair-queue.js"
 import type { OriginalStore } from "./original-store.js"
 
 function nearestHeldWeight(faces: readonly FontFile[], weight: number): number | undefined {
@@ -27,6 +28,12 @@ const prefix = `fonts/${fontRevision}`
 const maximumFile = 32 * 1024 * 1024
 const bytesHeld = 64 * 1024 * 1024
 export const fontLoadsAtOnce = 4
+export const fontShares: Shares = { perLane: 64, anonymous: 32, total: 512, ceiling: 1024 }
+export const serverLane = "server"
+
+export class FontBusy extends Error {}
+
+type Ticket = { started: boolean; readonly run: () => void }
 const localFaces: Readonly<Record<string, readonly FontFile[]>> = {
   "Liberation Sans Narrow": [
     { file: "LiberationSansNarrow-Regular.ttf", style: "normal", weight: "400" },
@@ -43,19 +50,28 @@ const localFaces: Readonly<Record<string, readonly FontFile[]>> = {
 class LibraryOff extends Error {}
 
 export class FontSource {
-  private readonly pending = new Map<string, Promise<readonly FontFile[]>>()
+  private readonly pending = new Map<
+    string,
+    { readonly faces: Promise<readonly FontFile[]>; readonly lanes: Set<string> }
+  >()
   private readonly store: FontStore | undefined
   private readonly network: typeof fetch | null
   private readonly budget: number
-  private readonly held = new Map<string, { readonly bytes: Promise<Buffer>; size: number }>()
+  private readonly held = new Map<string, { bytes: Promise<Buffer>; size: number; ticket?: Ticket }>()
   private heldBytes = 0
   private loading = 0
-  private readonly queued: (() => void)[] = []
+  private readonly queued: FairQueue<Ticket>
 
-  constructor(store: FontStore | undefined, network: typeof fetch | null = fetch, budget = bytesHeld) {
+  constructor(
+    store: FontStore | undefined,
+    network: typeof fetch | null = fetch,
+    budget = bytesHeld,
+    shares = fontShares,
+  ) {
     this.store = store
     this.network = network
     this.budget = budget
+    this.queued = new FairQueue(shares)
   }
 
   private async request(url: string, init?: RequestInit): Promise<Response> {
@@ -80,15 +96,33 @@ export class FontSource {
     return `${prefix}/${family.folder}/${file}`
   }
 
-  private asset(family: FontFamily, file: string): Promise<Buffer> {
+  private joined(ticket: Ticket | undefined, lanes: Iterable<string>): boolean {
+    if (ticket === undefined || ticket.started) return false
+    let added = false
+    for (const lane of lanes) added = this.queued.add(lane, ticket) || added
+    if (added) this.pump()
+    return added
+  }
+
+  private asset(family: FontFamily, file: string, lanes: Iterable<string>): Promise<Buffer> {
     const key = `${family.folder}/${file}`
     const found = this.held.get(key)
     if (found !== undefined) {
       this.held.delete(key)
       this.held.set(key, found)
+      this.joined(found.ticket, lanes)
       return found.bytes
     }
-    const entry = { bytes: this.gated(() => this.load(family, file)), size: 0 }
+    const entry: { bytes: Promise<Buffer>; size: number; ticket?: Ticket } = {
+      bytes: Promise.resolve(Buffer.alloc(0)),
+      size: 0,
+    }
+    entry.bytes = this.carried(family, file).then((near) => {
+      if (near !== undefined) return near
+      const gated = this.gated(lanes, () => this.load(family, file))
+      if (gated.ticket !== undefined) entry.ticket = gated.ticket
+      return gated.bytes
+    })
     this.held.set(key, entry)
     entry.bytes.then(
       (bytes) => {
@@ -106,24 +140,48 @@ export class FontSource {
     return entry.bytes
   }
 
-  private async gated(load: () => Promise<Buffer>): Promise<Buffer> {
-    if (this.loading < fontLoadsAtOnce) this.loading += 1
-    else await new Promise<void>((given) => this.queued.push(given))
-    try {
-      return await load()
-    } finally {
-      const next = this.queued.shift()
-      if (next === undefined) this.loading -= 1
-      else next()
+  private gated(
+    lanes: Iterable<string>,
+    load: () => Promise<Buffer>,
+  ): { readonly bytes: Promise<Buffer>; readonly ticket?: Ticket } {
+    let ticket: Ticket | undefined
+    const bytes = new Promise<Buffer>((resolve, reject) => {
+      ticket = {
+        started: false,
+        run: () => {
+          load()
+            .then(resolve, reject)
+            .finally(() => {
+              this.loading -= 1
+              this.pump()
+            })
+        },
+      }
+    })
+    if (!this.joined(ticket, lanes)) return { bytes: Promise.reject(new FontBusy()) }
+    return { bytes, ticket: ticket! }
+  }
+
+  private pump(): void {
+    while (this.loading < fontLoadsAtOnce) {
+      const ticket = this.queued.next()
+      if (ticket === undefined) return
+      if (ticket.started) continue
+      ticket.started = true
+      this.loading += 1
+      ticket.run()
     }
   }
 
-  private async load(family: FontFamily, file: string): Promise<Buffer> {
+  private async carried(family: FontFamily, file: string): Promise<Buffer | undefined> {
     if (family.folder === "local" || file === "Tinos-LICENSE.txt")
       return readFile(new URL(`../../fonts/${file}`, import.meta.url))
     const key = this.key(family, file)
-    const carried = await readFile(new URL(`../../${key}`, import.meta.url)).catch(() => undefined)
-    if (carried !== undefined) return carried
+    return readFile(new URL(`../../${key}`, import.meta.url)).catch(() => undefined)
+  }
+
+  private async load(family: FontFamily, file: string): Promise<Buffer> {
+    const key = this.key(family, file)
     if (this.store === undefined) throw new Error("font storage")
     const stored = await this.store.read(key)
     if (stored !== undefined) return Buffer.from(stored)
@@ -132,30 +190,37 @@ export class FontSource {
     return bytes
   }
 
-  private async prepare(family: FontFamily): Promise<readonly FontFile[]> {
+  private async prepare(family: FontFamily, lanes: Set<string>): Promise<readonly FontFile[]> {
     if (family.folder === "local") return localFaces[family.family] ?? []
-    const metadata = (await this.asset(family, "METADATA.pb")).toString("utf8")
+    const metadata = (await this.asset(family, "METADATA.pb", lanes)).toString("utf8")
     const faces = fontFaces(family, metadata)
-    await this.asset(family, family.notice)
-    for (const face of faces) await this.asset(family, face.file)
+    await this.asset(family, family.notice, lanes)
+    for (const face of faces) await this.asset(family, face.file, lanes)
     return faces
   }
 
-  private ready(family: FontFamily): Promise<readonly FontFile[]> {
-    let pending = this.pending.get(family.family)
-    if (pending !== undefined) return pending
-    pending = this.prepare(family).catch((error: unknown) => {
+  private ready(family: FontFamily, lane: string): Promise<readonly FontFile[]> {
+    const pending = this.pending.get(family.family)
+    if (pending !== undefined) {
+      if (!pending.lanes.has(lane)) {
+        pending.lanes.add(lane)
+        for (const [key, held] of this.held) if (key.startsWith(`${family.folder}/`)) this.joined(held.ticket, [lane])
+      }
+      return pending.faces
+    }
+    const lanes = new Set([lane])
+    const faces = this.prepare(family, lanes).catch((error: unknown) => {
       this.pending.delete(family.family)
       throw error
     })
-    this.pending.set(family.family, pending)
-    return pending
+    this.pending.set(family.family, { faces, lanes })
+    return faces
   }
 
-  async family(name: string) {
+  async family(name: string, lane: string = serverLane) {
     const family = resolveFont(name)
     if (family === undefined) return { ok: false, refusal: "unknown", family: name } as const
-    const faces = await this.ready(family).catch((error: unknown) => {
+    const faces = await this.ready(family, lane).catch((error: unknown) => {
       if (error instanceof LibraryOff) return undefined
       throw error
     })
@@ -180,15 +245,15 @@ export class FontSource {
     } as const
   }
 
-  async file(name: string, file: string): Promise<Buffer | undefined> {
+  async file(name: string, file: string, lane: string = serverLane): Promise<Buffer | undefined> {
     const family = resolveFont(name)
     if (family === undefined) return undefined
-    const faces = await this.ready(family).catch((error: unknown) => {
+    const faces = await this.ready(family, lane).catch((error: unknown) => {
       if (error instanceof LibraryOff) return undefined
       throw error
     })
     if (faces === undefined) return undefined
     if (file !== family.notice && !faces.some((face) => face.file === file)) return undefined
-    return this.asset(family, file)
+    return this.asset(family, file, [lane])
   }
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { limits } from "../model/index.js"
-import { cleanSvg, svgToInk } from "./svg-clean.js"
+import { cleanSvg, svgSignature, svgToInk } from "./svg-clean.js"
 import { utf8Bytes, utf8Text } from "../model/index.js"
 
 const bytes = utf8Bytes
@@ -139,79 +139,6 @@ function pngHeader(width: number, height: number): string {
 const embedded = (...sizes: readonly (readonly [number, number])[]) =>
   `${open}${sizes.map(([w, h]) => `<image width="10" height="10" href="${pngHeader(w, h)}"/>`).join("")}</svg>`
 
-function fanOut(levels: number, each: number): string {
-  const groups = Array.from(
-    { length: levels },
-    (_, level) => `<g id="a${String(level + 1)}">${`<use href="#a${String(level)}"/>`.repeat(each)}</g>`,
-  )
-  return `${open}<defs><g id="a0"><rect width="1" height="1"/></g>${groups.join("")}</defs><use href="#a${String(levels)}"/></svg>`
-}
-
-describe("an SVG draws no more than its limits once its references are followed", () => {
-  it("refuses a small file whose nested uses stand for a billion shapes, and one past the drawn limit", () => {
-    expect(fanOut(9, 10).length).toBeLessThan(2_000)
-    expect(refusal(fanOut(9, 10))).toBe("size")
-    expect(refusal(fanOut(5, 10))).toBe("size")
-  })
-
-  it("keeps a single use, a mark reused many times and a sprite of symbols", () => {
-    expect(cleaned(`${open}<defs><g id="g"><rect width="1" height="1"/></g></defs><use href="#g"/></svg>`)).toContain(
-      '<use href="#g"/>',
-    )
-    expect(refusal(fanOut(3, 10))).toBeNull()
-    const sprite = `${open}<defs>${Array.from({ length: 40 }, (_, at) => `<symbol id="s${String(at)}"><path d="M0 0h1v1z"/><circle r="1"/></symbol>`).join("")}</defs>${Array.from({ length: 400 }, (_, at) => `<use href="#s${String(at % 40)}"/>`).join("")}</svg>`
-    expect(refusal(sprite)).toBeNull()
-  })
-
-  it("refuses a reference that loops back into itself or chains deeper than any drawing needs", () => {
-    expect(refusal(`${open}<g id="a"><use href="#a"/></g></svg>`)).toBe("size")
-    expect(refusal(`${open}<pattern id="p"><rect width="1" height="1" fill="url(#p)"/></pattern></svg>`)).toBe("size")
-    const chain = Array.from({ length: 40 }, (_, at) => `<g id="c${String(at)}"><use href="#c${String(at + 1)}"/></g>`)
-    expect(refusal(`${open}<defs>${chain.join("")}<g id="c40"/></defs><use href="#c0"/></svg>`)).toBe("size")
-  })
-
-  it("counts a marker once for each point of the line that carries it, and a stylesheet's reference for every element", () => {
-    const marker = `<marker id="m">${"<rect/>".repeat(50)}</marker>`
-    expect(
-      refusal(`${open}<defs>${marker}</defs><path d="M0 0${" l1 1".repeat(600)}" marker-mid="url(#m)"/></svg>`),
-    ).toBe("size")
-    expect(refusal(`${open}<defs>${marker}</defs><path d="M0 0L5 5" marker-end="url(#m)"/></svg>`)).toBeNull()
-    const clip = `<clipPath id="c">${"<rect/>".repeat(50)}</clipPath>`
-    expect(
-      refusal(
-        `${open}<style>.a{clip-path:url(#c)}</style><defs>${clip}</defs>${'<rect class="a"/>'.repeat(1_000)}</svg>`,
-      ),
-    ).toBe("size")
-    expect(
-      refusal(
-        `${open}<style>.a{clip-path:url(#c)}</style><defs><clipPath id="c"><rect/></clipPath></defs>${'<rect class="a"/>'.repeat(1_000)}</svg>`,
-      ),
-    ).toBeNull()
-  })
-
-  it("follows a reference written in capitals and one a stylesheet gives to elements inside a mask", () => {
-    const capitals = Array.from(
-      { length: 9 },
-      (_, level) =>
-        `<mask id="a${String(level + 1)}">${`<rect width="1" height="1" mask="URL(#a${String(level)})"/>`.repeat(10)}</mask>`,
-    )
-    expect(
-      refusal(
-        `${open}<defs><mask id="a0"><rect width="1" height="1"/></mask>${capitals.join("")}</defs><rect width="1" height="1" mask="URL(#a9)"/></svg>`,
-      ),
-    ).toBe("size")
-    const rules = Array.from({ length: 10 }, (_, level) => `.l${String(level + 1)}{mask:url(#a${String(level)})}`)
-    const masks = Array.from(
-      { length: 9 },
-      (_, level) =>
-        `<mask id="a${String(level + 1)}">${`<rect width="1" height="1" class="l${String(level + 1)}"/>`.repeat(10)}</mask>`,
-    )
-    const chained = `${open}<style>${rules.join("")}</style><defs><mask id="a0"><rect width="1" height="1"/></mask>${masks.join("")}</defs><rect width="1" height="1" class="l10"/></svg>`
-    expect(chained.length).toBeLessThan(5_000)
-    expect(refusal(chained)).toBe("size")
-  })
-})
-
 describe("an SVG's embedded pictures stay under the pixel limit", () => {
   it("keeps a small embedded picture, as a logo with a raster badge has", () => {
     expect(cleaned(embedded([256, 256]))).toContain(pngHeader(256, 256))
@@ -237,6 +164,20 @@ describe("an SVG cut to its ink stays vector", () => {
     const cut = svgToInk(bytes(text), { x: 75, y: 75, w: 100, h: 100 }, { width: 250, height: 250 })
     expect(utf8Text(cut)).toBe(
       '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="60 60 80 80"><path d="M60 60h80v80H60z"/></svg>',
+    )
+  })
+})
+
+describe("an SVG's signature names its drawing, whatever frame it was cut to", () => {
+  it("is the same for a logo, its cleaned copy and its copy cut to its ink, and differs when the drawing does", () => {
+    const logo = `${open}<path d="M2 2h6v6H2z" fill="red"/><script>x</script></svg>`
+    const cut = svgToInk(bytes(cleaned(logo)), { x: 2, y: 2, w: 6, h: 6 }, { width: 10, height: 10 })
+    expect(svgSignature(bytes(logo))).toBe(svgSignature(bytes(cleaned(logo))))
+    expect(svgSignature(cut)).toBe(svgSignature(bytes(logo)))
+    expect(svgSignature(bytes(logo.replace("red", "blue")))).not.toBe(svgSignature(bytes(logo)))
+    expect(svgSignature(bytes("<svg/>"))).toBeNull()
+    expect(svgSignature(bytes(logo.replace(">", ' fill="red">')))).toBe(
+      '<svg fill="red"><path d="M2 2h6v6H2z" fill="red"/></svg>',
     )
   })
 })

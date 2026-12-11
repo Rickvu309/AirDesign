@@ -178,6 +178,7 @@ export const servedFile = (face) => {
 }
 
 export async function fontSource() {
+  await import("../../apps/api/src/source-hooks.ts")
   const { FontSource } = await import("../../apps/api/src/platform/font-source.ts")
   const fonts = new FontSource(fontShelf(shelfFolder))
   return {

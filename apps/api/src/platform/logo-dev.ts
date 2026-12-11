@@ -42,7 +42,12 @@ function brandOf(bytes: Uint8Array): Brand {
   }
 }
 
-export async function logoDevLogo(domain: string, logoDev: LogoDev, deadline: number): Promise<LogoDevLogo> {
+export async function logoDevLogo(
+  domain: string,
+  logoDev: LogoDev,
+  deadline: number,
+  lane: string,
+): Promise<LogoDevLogo> {
   const left = () => Math.max(1, deadline - Date.now())
   const brands = imageAddress(`https://api.logo.dev/v2/brands?${new URLSearchParams({ domain })}`)
   const answer =
@@ -54,13 +59,20 @@ export async function logoDevLogo(domain: string, logoDev: LogoDev, deadline: nu
           headers: { authorization: `Bearer ${logoDev.key}`, accept: "application/json" },
         })
   const { download, color } = answer?.ok === true ? brandOf(answer.bytes) : {}
+  if (answer?.ok === false && answer.refusal === "timeout") return { ok: false, miss: "none", cut: true }
   if (download === undefined) return { ok: false, miss: "none" }
   download.searchParams.set("size", "800")
   download.searchParams.set("format", "png")
   const address = imageAddress(download.href)
   const fetched =
-    address === null ? undefined : await fetchImage(address, logoDev.image, { wait: left(), cap: iconCap })
-  if (fetched?.ok !== true) return { ok: false, miss: "none" }
+    address === null ? undefined : await fetchImage(address, logoDev.image, { wait: left(), cap: iconCap, lane })
+  if (fetched === undefined) return { ok: false, miss: "none" }
+  if (!fetched.ok)
+    return {
+      ok: false,
+      miss: "none",
+      ...(fetched.refusal === "busy" || fetched.refusal === "timeout" ? { cut: true } : {}),
+    }
   if (!sharpEnough(fetched)) return { ok: false, miss: "small" }
   return { ok: true, icon: fetched, ...(color === undefined ? {} : { color }) }
 }

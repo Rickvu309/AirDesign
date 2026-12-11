@@ -2,6 +2,9 @@ import { type ChildProcess, fork } from "node:child_process"
 import { realpathSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
+import { type inkBox, limits } from "@airdesign/doom"
+
+import { FairQueue, type Shares } from "./fair-queue.js"
 
 export type SvgAsk = {
   readonly bytes: Uint8Array
@@ -13,94 +16,187 @@ export type SvgAsk = {
 
 export type Drawn = { readonly rgba: Uint8Array; readonly width: number; readonly height: number }
 
-export type SvgDrawn = { readonly id: number } & (Drawn | { readonly failed: true })
+export type Cut = {
+  readonly width: number
+  readonly height: number
+  readonly ink: ReturnType<typeof inkBox>
+  readonly cut?: Uint8Array
+}
 
-export const svgLimits = { ms: 3_000, memoryMb: 512, waiting: 16, idleMs: 60_000 } as const
+type Refused = { readonly refusal: "type" | "size" }
+
+export type Accepted = { readonly bytes: Uint8Array; readonly width: number; readonly height: number } | Refused
+
+export type Viewed =
+  | { readonly kind: "svg"; readonly bytes: Uint8Array }
+  | { readonly kind: "png"; readonly bytes: Uint8Array; readonly width: number; readonly height: number }
+  | Refused
+
+export type PictureAsk =
+  | ({ readonly op: "draw" } & SvgAsk)
+  | { readonly op: "cut"; readonly bytes: Uint8Array }
+  | { readonly op: "accept"; readonly bytes: Uint8Array }
+  | { readonly op: "size"; readonly bytes: Uint8Array }
+  | { readonly op: "view"; readonly bytes: Uint8Array; readonly side: number }
+
+type Done = Drawn | Cut | Accepted | Viewed
+
+export type PictureDone = { readonly id: number } & (Done | { readonly failed: true })
+
+export type PictureAsked = PictureAsk & { readonly id: number; readonly pixels: number }
+
+type PictureLimits = Shares & {
+  readonly drawMs: number
+  readonly readMs: number
+  readonly memoryMb: number
+  readonly idleMs: number
+}
+
+export const busy = "busy"
+
+export const pictureLimits: PictureLimits = {
+  drawMs: 3_000,
+  readMs: 10_000,
+  memoryMb: 512,
+  perLane: 4,
+  anonymous: 4,
+  total: 16,
+  ceiling: 32,
+  idleMs: 60_000,
+}
 
 const ownFile = fileURLToPath(import.meta.url)
-const childFile = fileURLToPath(new URL(`./svg-draw-child${extname(ownFile)}`, import.meta.url))
+const childFile = new URL(`./svg-draw-child${extname(ownFile)}`, import.meta.url)
 const sourceHooks = new URL("../source-hooks.ts", import.meta.url).href
 const appFolder = fileURLToPath(new URL("../../../../", import.meta.url))
 
-type Job = { readonly ask: SvgAsk; readonly settle: (drawn: Drawn | undefined) => void }
+type Settled = Done | undefined
+type Job = { readonly ask: PictureAsk; readonly settle: (done: Settled) => void }
 
-let child: ChildProcess | undefined
-let current: { readonly id: number; readonly job: Job; readonly deadline: NodeJS.Timeout } | undefined
-let idle: NodeJS.Timeout | undefined
-let nextId = 0
-const queue: Job[] = []
+export class PictureWorker {
+  private child: ChildProcess | undefined
+  private current: { readonly id: number; readonly job: Job; readonly deadline: NodeJS.Timeout } | undefined
+  private idle: NodeJS.Timeout | undefined
+  private nextId = 0
+  private readonly queue: FairQueue<Job>
+  private readonly limits: PictureLimits
+  private readonly file: URL
 
-function stop(): void {
-  child?.kill("SIGKILL")
-  child = undefined
-}
-
-function finish(drawn: Drawn | undefined): void {
-  if (current === undefined) return
-  clearTimeout(current.deadline)
-  const { job } = current
-  current = undefined
-  job.settle(drawn)
-  pump()
-}
-
-function start(): ChildProcess {
-  const started = fork(childFile, [String(svgLimits.memoryMb)], {
-    execArgv: [
-      ...(extname(ownFile) === ".ts" ? ["--import", sourceHooks] : []),
-      "--permission",
-      `--allow-fs-read=${appFolder}`,
-      `--allow-fs-read=${realpathSync(appFolder)}`,
-      "--allow-addons",
-    ],
-    env: {},
-    serialization: "advanced",
-    stdio: ["ignore", "ignore", "ignore", "ipc"],
-  })
-  started.unref()
-  started.channel?.unref()
-  started.on("message", (drawn: SvgDrawn) => {
-    if (child === started && current?.id === drawn.id) finish("failed" in drawn ? undefined : drawn)
-  })
-  const lost = () => {
-    if (child !== started) return
-    child = undefined
-    finish(undefined)
+  constructor(given: PictureLimits = pictureLimits, file: URL = childFile) {
+    this.limits = given
+    this.file = file
+    this.queue = new FairQueue(given)
   }
-  started.on("error", lost)
-  started.on("exit", lost)
-  return started
+
+  draw(lane: string, ask: SvgAsk): Promise<Drawn | undefined | typeof busy> {
+    return this.asked(lane, { op: "draw", ...ask }) as Promise<Drawn | undefined | typeof busy>
+  }
+
+  cut(lane: string, bytes: Uint8Array): Promise<Cut | undefined | typeof busy> {
+    return this.asked(lane, { op: "cut", bytes }) as Promise<Cut | undefined | typeof busy>
+  }
+
+  accept(lane: string, bytes: Uint8Array): Promise<Accepted | undefined | typeof busy> {
+    return this.asked(lane, { op: "accept", bytes }) as Promise<Accepted | undefined | typeof busy>
+  }
+
+  size(lane: string, bytes: Uint8Array): Promise<Accepted | undefined | typeof busy> {
+    return this.asked(lane, { op: "size", bytes }) as Promise<Accepted | undefined | typeof busy>
+  }
+
+  view(lane: string, bytes: Uint8Array, side: number): Promise<Viewed | undefined | typeof busy> {
+    return this.asked(lane, { op: "view", bytes, side }) as Promise<Viewed | undefined | typeof busy>
+  }
+
+  private asked(lane: string, ask: PictureAsk): Promise<Settled | typeof busy> {
+    return new Promise((settle) => {
+      if (!this.queue.add(lane, { ask, settle })) {
+        settle(busy)
+        return
+      }
+      this.pump()
+    })
+  }
+
+  private stop(): void {
+    this.child?.kill("SIGKILL")
+    this.child = undefined
+  }
+
+  private finish(done: Settled): void {
+    if (this.current === undefined) return
+    clearTimeout(this.current.deadline)
+    const { job } = this.current
+    this.current = undefined
+    job.settle(done)
+    this.pump()
+  }
+
+  private start(): ChildProcess {
+    const started = fork(fileURLToPath(this.file), [String(this.limits.memoryMb)], {
+      execArgv: [
+        ...(extname(this.file.pathname) === ".ts" ? ["--import", sourceHooks] : []),
+        "--permission",
+        `--allow-fs-read=${appFolder}`,
+        `--allow-fs-read=${realpathSync(appFolder)}`,
+        "--allow-addons",
+      ],
+      env: {},
+      serialization: "advanced",
+      stdio: ["ignore", "ignore", "ignore", "ipc"],
+    })
+    started.unref()
+    started.channel?.unref()
+    started.on("message", (done: PictureDone) => {
+      if (this.child === started && this.current?.id === done.id) this.finish("failed" in done ? undefined : done)
+    })
+    const lost = () => {
+      if (this.child !== started) return
+      this.child = undefined
+      this.finish(undefined)
+    }
+    started.on("error", lost)
+    started.on("exit", lost)
+    return started
+  }
+
+  private pump(): void {
+    if (this.current !== undefined) return
+    clearTimeout(this.idle)
+    const job = this.queue.next()
+    if (job === undefined) {
+      this.idle = setTimeout(() => this.stop(), this.limits.idleMs)
+      this.idle.unref()
+      return
+    }
+    let child: ChildProcess
+    try {
+      child = this.child ??= this.start()
+    } catch {
+      job.settle(undefined)
+      this.pump()
+      return
+    }
+    const id = this.nextId++
+    const ms = job.ask.op === "draw" || job.ask.op === "accept" ? this.limits.drawMs : this.limits.readMs
+    const deadline = setTimeout(() => {
+      this.stop()
+      this.finish(undefined)
+    }, ms)
+    this.current = { id, job, deadline }
+    const asked: PictureAsked = { ...job.ask, id, pixels: limits.pixels }
+    child.send(asked)
+  }
 }
 
-function pump(): void {
-  if (current !== undefined) return
-  clearTimeout(idle)
-  const job = queue.shift()
-  if (job === undefined) {
-    idle = setTimeout(stop, svgLimits.idleMs)
-    idle.unref()
-    return
-  }
-  try {
-    child ??= start()
-  } catch {
-    job.settle(undefined)
-    pump()
-    return
-  }
-  const id = nextId++
-  const deadline = setTimeout(() => {
-    stop()
-    finish(undefined)
-  }, svgLimits.ms)
-  current = { id, job, deadline }
-  child.send({ id, ...job.ask })
-}
+const shared = new PictureWorker()
 
-export function drawSvg(ask: SvgAsk): Promise<Drawn | undefined> {
-  if (queue.length >= svgLimits.waiting) return Promise.resolve(undefined)
-  return new Promise((settle) => {
-    queue.push({ ask, settle })
-    pump()
-  })
-}
+export const drawSvg = (lane: string, ask: SvgAsk) => shared.draw(lane, ask)
+
+export const cutRaster = (lane: string, bytes: Uint8Array) => shared.cut(lane, bytes)
+
+export const acceptSvg = (lane: string, bytes: Uint8Array) => shared.accept(lane, bytes)
+
+export const sizeSvg = (lane: string, bytes: Uint8Array) => shared.size(lane, bytes)
+
+export const viewSvg = (lane: string, bytes: Uint8Array, side: number) => shared.view(lane, bytes, side)

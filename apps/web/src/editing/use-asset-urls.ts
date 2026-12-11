@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
-import { readMedia } from "@airdesign/live"
+import { mediaViewPath } from "@airdesign/catalog"
+import { ownMedia, readMedia } from "@airdesign/live"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 const sha = /^[0-9a-f]{64}$/
@@ -18,13 +19,46 @@ export type AssetSource = {
   readonly url: (bytes: Uint8Array, type: string) => string
 }
 
+const svg = "image/svg+xml"
+
+async function serverView(deck: string, sha256: string): Promise<Uint8Array | undefined> {
+  try {
+    const answer = await fetch(mediaViewPath(deck, sha256), { credentials: "same-origin" })
+    return answer.ok ? new Uint8Array(await answer.arrayBuffer()) : undefined
+  } catch {
+    return undefined
+  }
+}
+
+export const readViews: typeof readMedia = async (deck, hashes, arrived = () => {}) => {
+  const own = await ownMedia(deck)
+  const views: Promise<void>[] = []
+  const shown = new Map<string, Uint8Array>()
+  const show = (sha256: string, bytes: Uint8Array) => {
+    shown.set(sha256, bytes)
+    arrived(sha256, bytes)
+  }
+  await readMedia(deck, hashes, (sha256, bytes) => {
+    if (doom.mediaTypeOf(bytes) !== svg || own.has(sha256)) show(sha256, bytes)
+    else
+      views.push(
+        serverView(deck, sha256).then((view) => {
+          if (view !== undefined) show(sha256, view)
+        }),
+      )
+  })
+  await Promise.all(views)
+  return new Map(hashes.flatMap((sha256) => (shown.has(sha256) ? [[sha256, shown.get(sha256)!] as const] : [])))
+}
+
 const deviceAssets: AssetSource = {
-  read: readMedia,
+  read: readViews,
   url: (bytes, type) => URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type })),
 }
 
 function shownUrl(source: AssetSource, bytes: Uint8Array): string | null {
-  const shown = doom.cleanedMedia(bytes)
+  if (doom.mediaTypeOf(bytes) === svg) return source.url(bytes, svg)
+  const shown = doom.shownRaster(bytes)
   return shown === null ? null : source.url(shown.bytes, shown.type)
 }
 

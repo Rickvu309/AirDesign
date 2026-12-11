@@ -154,6 +154,22 @@ describe("bytes from a picture or a site cannot hold the main thread", () => {
     doubling(most, 6, svgWith(head, tail, fill))
   })
 
+  const half = (size: number, unit: string) => unit.repeat(Math.floor(size / 2 / unit.length))
+  it.for([
+    [
+      "a long path whose fill names a picture many times",
+      (size: number) =>
+        `${svg} width="10" height="10"><path d="M0 0${half(size, " 0")}" fill="${half(size, "url(#z)")}"/></svg>`,
+    ],
+    [
+      "a long path whose classes each take a sheet's picture",
+      (size: number) =>
+        `${svg} width="10" height="10"><style>.a{fill:url(#z)}</style><path class="${half(size, "a ")}" d="M0 0${half(size, " 0")}"/></svg>`,
+    ],
+  ] as const)("cleans %s up to its limit", { timeout: 300_000 }, ([, made]) => {
+    doubling(most, 6, (size) => doom.acceptedMedia(new TextEncoder().encode(made(size))))
+  })
+
   it.for([
     ["opened link tags", "<link", ""],
     ["one link tag of attributes", "<link", ' rel="'],

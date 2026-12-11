@@ -139,8 +139,7 @@ describe("a present link", () => {
     expect((await picture(token, unplacedSha)).status).toBe(404)
     const own = await picture(token, sha)
     expect(own.status).toBe(200)
-    expect(own.headers["content-type"]).toBe("image/svg+xml")
-    expect(own.text).toContain('width="3"')
+    expect(own.headers["content-type"]).toBe("image/png")
     expect(own.headers["x-robots-tag"]).toBe("noindex, nofollow")
     expect(own.headers["x-content-type-options"]).toBe("nosniff")
     expect((await picture(token, otherSha)).status).toBe(404)
@@ -170,7 +169,7 @@ describe("a present link", () => {
     expect(await stack.upload(owner, deck, real)).toBe(sha256)
     const shown = await picture(token, sha256)
     expect(shown.status).toBe(200)
-    expect(shown.text).toContain('width="7"')
+    expect(shown.headers["content-type"]).toBe("image/png")
     expect(misnamed).toHaveBeenCalledOnce()
     Object.assign(stack.store, { misnamed: undefined })
   })
@@ -207,7 +206,7 @@ describe("a present link", () => {
     expect(unhandled).toEqual([])
   })
 
-  it("reads the shown deck once per rev for all its pictures, and still refuses hidden, deleted and trashed ones", async () => {
+  it("reads the shown deck once per rev for all its pictures, charges each drawn SVG once, and still refuses hidden, deleted and trashed ones", async () => {
     const deck = await fourSlides()
     const shas: string[] = []
     for (const side of [3, 4, 6]) shas.push(await stack.upload(owner, deck, square(side)))
@@ -232,7 +231,7 @@ describe("a present link", () => {
       const shown = queries.mock.calls.length
       for (let round = 0; round < 3; round += 1) expect(await served()).toEqual([200, 200, 200])
       expect(folds()).toBe(1)
-      expect((queries.mock.calls.length - shown) / 9).toBe(2)
+      expect(queries.mock.calls.length - shown).toBe(9 * 2 + shas.length)
       expect((await stack.edit(owner, deck, [{ node: "p:2", prop: "hidden", value: true }] as never)).ok).toBe(true)
       queries.mockClear()
       for (let round = 0; round < 3; round += 1) expect(await served()).toEqual([200, 404, 200])

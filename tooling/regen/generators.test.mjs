@@ -34,6 +34,7 @@ test("the packs page, the lockfile and the feature index are safe, and the chang
       ["product-version", true],
       ["env-example", true],
       ["site-docs", true],
+      ["trusted-logos", true],
       ["licence", true],
       ["lockfile", true],
       ["changelog", false],

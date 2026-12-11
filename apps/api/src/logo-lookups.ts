@@ -18,4 +18,5 @@ function lookups({ options, now }: Looked, email: string): Pick<LogoFinder, "adm
 export const countedFinder = (visit: Looked, email: string): LogoFinder => ({
   ...logoFinder(visit.options),
   ...lookups(visit, email),
+  lane: email,
 })

@@ -26,7 +26,9 @@ export type FoundIcon = Extract<FetchedImage, { readonly ok: true }>
 
 export type SiteIcons =
   | { readonly ok: true; readonly icon: FoundIcon }
-  | { readonly ok: false; readonly miss: "none" | "small" }
+  | { readonly ok: false; readonly miss: "none" | "small"; readonly cut?: true }
+
+const shortOf = (refusal: string) => refusal === "busy" || refusal === "timeout"
 
 const attributes = {
   rel: /\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,
@@ -127,12 +129,14 @@ export async function siteIcons(
   domain: string,
   net: { readonly page: PinnedNet; readonly image: PinnedNet },
   deadline: number,
+  lane: string,
 ): Promise<SiteIcons> {
   const left = () => Math.max(1, deadline - Date.now())
   const home = imageAddress(`https://${domain}/`)
   const page =
     home === null ? undefined : await fetchBytes(home, net.page, { wait: left(), cap: pageCap, partial: true })
-  if (page?.ok !== true) return { ok: false, miss: "none" }
+  if (page === undefined) return { ok: false, miss: "none" }
+  if (!page.ok) return { ok: false, miss: "none", ...(shortOf(page.refusal) ? { cut: true } : {}) }
   const html = new TextDecoder().decode(page.bytes)
   const found = pageIcons(html, page.url)
   const manifest = found.manifest === undefined ? null : imageAddress(found.manifest)
@@ -147,13 +151,22 @@ export async function siteIcons(
   let small = ordered.length < new Set(listed.map((icon) => icon.href)).size
   const conventional = new URL("/apple-touch-icon.png", page.url).href
   const tries = [...ordered.slice(0, iconTries).map((icon) => icon.href), conventional]
+  let cut = false
   for (const href of new Set(tries)) {
-    if (left() <= 1) break
+    if (left() <= 1) {
+      cut = true
+      break
+    }
     const address = imageAddress(href)
-    const fetched = address === null ? undefined : await fetchImage(address, net.image, { wait: left(), cap: iconCap })
-    if (fetched?.ok !== true) continue
+    const fetched =
+      address === null ? undefined : await fetchImage(address, net.image, { wait: left(), cap: iconCap, lane })
+    if (fetched === undefined) continue
+    if (!fetched.ok) {
+      cut ||= shortOf(fetched.refusal)
+      continue
+    }
     if (sharpEnough(fetched)) return { ok: true, icon: fetched }
     small = true
   }
-  return { ok: false, miss: small ? "small" : "none" }
+  return { ok: false, miss: small ? "small" : "none", ...(cut ? { cut: true } : {}) }
 }

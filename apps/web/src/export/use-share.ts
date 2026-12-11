@@ -52,7 +52,14 @@ async function loadShare(deck: string): Promise<Loaded | undefined> {
 }
 
 function refused(answer: { readonly ok: boolean; readonly refusal?: string } | undefined) {
-  toast.refusal(answer?.ok === false && answer.refusal === "limit" ? templateCopy.shareFull : templateCopy.shareRefused)
+  const said = answer?.ok === false ? answer.refusal : undefined
+  toast.refusal(
+    said === "limit"
+      ? templateCopy.shareFull
+      : said === "pictures"
+        ? templateCopy.publishPictures
+        : templateCopy.shareRefused,
+  )
 }
 
 export function useShare(deck: string, rev: number, live: boolean, start: { readonly share?: ShareState }) {
@@ -121,7 +128,11 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       })
       const after = held.current
       if (answer?.ok !== true || after?.kind !== "template") {
-        toast.refusal(templateCopy.publishRefused)
+        toast.refusal(
+          answer?.ok === false && answer.refusal === "pictures"
+            ? templateCopy.publishPictures
+            : templateCopy.publishRefused,
+        )
         return false
       }
       setLoaded({ ...after, template: answer.template })

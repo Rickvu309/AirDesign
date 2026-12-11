@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
+import { sessionCookieName } from "@airdesign/catalog"
 import { expect, it } from "vitest"
 import { fontMiddleware, fontRouteList } from "./font-route.js"
 import { FontSource } from "./font-source.js"
@@ -13,6 +14,8 @@ const upstream: typeof fetch = async (input) => {
   if (url.endsWith("OFL.txt")) return new Response("SIL OPEN FONT LICENSE Version 1.1")
   return new Response(new Uint8Array([0, 1, 0, 0, 3]))
 }
+
+const anyone = fontRouteList(async () => "")
 
 const visit = (serve: ReturnType<typeof fontMiddleware>, url: string) =>
   new Promise<number | "next">((resolve) => {
@@ -49,7 +52,7 @@ it("the API's font route answers from the fonts its options give and asks no oth
   const offline: typeof fetch = async () => {
     throw new Error("offline")
   }
-  const [family] = fontRouteList
+  const [family] = anyone
   let status = 0
   await family?.serve({
     options: { fonts: new FontSource(store, offline) },
@@ -72,7 +75,7 @@ it("lets a view on another origin read the served fonts", async () => {
   const headersOf = (path: string, query: URLSearchParams) =>
     new Promise<Record<string, unknown>>((resolve) => {
       let seen: Record<string, unknown> = {}
-      const route = fontRouteList.find((each) => each.path === path)
+      const route = anyone.find((each) => each.path === path)
       void route?.serve({
         options: { fonts },
         query,
@@ -88,4 +91,34 @@ it("lets a view on another origin read the served fonts", async () => {
     "access-control-allow-origin": "*",
   })
   expect(await headersOf("/fonts/file", file!.searchParams)).toMatchObject({ "access-control-allow-origin": "*" })
+})
+
+it("answers an anonymous visitor past its share that the fonts are busy, and serves a signed-in person in their own turn", async () => {
+  const hanging = { read: () => new Promise<undefined>(() => undefined), write: async () => undefined }
+  const fonts = new FontSource(hanging, upstream, undefined, { perLane: 2, anonymous: 1, total: 8, ceiling: 16 })
+  type Asked = Parameters<ReturnType<typeof fontRouteList>[number]["serve"]>[0] & { readonly cookie?: string }
+  const routes = fontRouteList(async (visit: Asked) => (visit.cookie === undefined ? "" : "person@example.com"))
+  const answer = (family: string, cookie?: string) =>
+    new Promise<{ readonly status: number; readonly headers: Record<string, unknown> }>((resolve) => {
+      const route = routes.find((each) => each.path === "/fonts/family")
+      void route?.serve({
+        options: { fonts },
+        ...(cookie === undefined ? {} : { cookie }),
+        query: new URLSearchParams({ family }),
+        res: {
+          writeHead: (status: number, headers: Record<string, unknown> = {}) => resolve({ status, headers }),
+          end: () => undefined,
+        } as unknown as ServerResponse,
+      })
+    })
+  void answer("Lora")
+  void answer("Lato")
+  void answer("Roboto")
+  void answer("Oswald")
+  void answer("Raleway")
+  const turnedAway = await answer("Montserrat")
+  expect(turnedAway).toMatchObject({ status: 503, headers: { "retry-after": "5" } })
+  const signedIn = answer("Merriweather", `${sessionCookieName}=held`)
+  const raced = await Promise.race([signedIn, Promise.resolve("waiting")])
+  expect(raced).toBe("waiting")
 })

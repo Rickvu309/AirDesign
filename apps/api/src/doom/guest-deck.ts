@@ -30,6 +30,6 @@ export async function guestMedia(
   db: Sql,
   parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
   store: OriginalStore | undefined,
-): Promise<Uint8Array | undefined> {
+): Promise<Uint8Array | undefined | "busy"> {
   return paintedMedia(db, await guestDeck(db, parsed.deck), parsed.sha256, store)
 }

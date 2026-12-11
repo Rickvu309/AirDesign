@@ -325,13 +325,15 @@ door:
         MediaType,
         PixelSize,
         acceptedMedia,
-        cleanedMedia,
+        cleanSvg,
         inkBox,
         inkDrawSize,
         mediaAlpha,
         mediaSize,
         mediaTypeOf,
         mediaTypes,
+        shownRaster,
+        svgSignature,
         svgToInk,
       ]
     src/redact/index.ts:

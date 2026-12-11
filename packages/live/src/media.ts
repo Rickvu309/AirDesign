@@ -5,6 +5,7 @@ import { changeSlot, readSlot } from "./store.js"
 
 const queueKey = (deck: string) => `${deck}\u0003media`
 const heldKey = (deck: string) => `${deck}\u0003pictures`
+const ownKey = (deck: string) => `${deck}\u0003own`
 
 function hashList(stored: unknown): readonly string[] {
   return Array.isArray(stored) ? stored.filter((item): item is string => typeof item === "string") : []
@@ -23,8 +24,17 @@ const queued = (deck: string) => hashes(queueKey(deck))
 export async function keepMedia(deck: string, bytes: Uint8Array): Promise<string> {
   const sha256 = await putPart(bytes)
   await listed(heldKey(deck), sha256)
+  await listed(ownKey(deck), sha256)
   await listed(queueKey(deck), sha256)
   return sha256
+}
+
+export async function ownMedia(deck: string): Promise<ReadonlySet<string>> {
+  try {
+    return new Set(await hashes(ownKey(deck)))
+  } catch {
+    return new Set()
+  }
 }
 
 const lastingRefusals: ReadonlySet<string> = new Set(["limit", "present", "owner"])
