@@ -20,6 +20,24 @@ same(
   true,
 )
 
+const crash = "Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'tooling/source-checks/dead/copy.mjs'"
+const crashed = harness({
+  changed: "packages/taste/src/tree/build-budget.ts\n",
+  beforePush: { status: 1, output: `${crash}\n` },
+})
+same("a dead-code check that could not run stops before the push", await crashed.run(), 1)
+same(
+  "and says what it printed, how to run it alone and that a failure to run is fixed by its cause, never that ci would fail the same way",
+  crashed.said.some(
+    (line) =>
+      line.includes(crash) &&
+      line.includes("Run pnpm dead-code --check alone") &&
+      line.includes("when it failed to run at all") &&
+      !line.includes("would fail the same way"),
+  ),
+  true,
+)
+
 const clean = harness({ changed: "packages/taste/src/tree/build-budget.ts\n" })
 same("the same change with no dead code lands", await clean.run(), 0)
 same(
