@@ -34,7 +34,7 @@ function keep(name: string, view: Uint8Array | null): Uint8Array | undefined {
   return view ?? undefined
 }
 
-export const viewWait = { tries: 120, step: 250, bytes: 64_000_000 }
+const viewWait = { tries: 120, step: 250, bytes: 64_000_000 }
 let waitingBytes = 0
 
 const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
