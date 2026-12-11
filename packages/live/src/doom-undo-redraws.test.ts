@@ -48,7 +48,7 @@ async function tabs() {
     return opened.deck
   }
   const mine = await join("a", "create")
-  return { mine, theirs: await join("b", "open") }
+  return { remote, mine, theirs: await join("b", "open") }
 }
 
 async function placed(kind: string, mine: DoomDeck, theirs: DoomDeck) {
@@ -73,8 +73,7 @@ async function placed(kind: string, mine: DoomDeck, theirs: DoomDeck) {
   return doom.childrenOf(mine.view(), slide).at(-1)!.id
 }
 
-async function dataChange(theirs: DoomDeck, root: doom.NodeId) {
-  await theirs.catchUp()
+function dataWrites(theirs: DoomDeck, root: doom.NodeId) {
   const node = theirs.view().nodes.get(root)!
   const { w, h } = doom.propOf(node, "box")!
   const { base, next: drawn } = rebuildOf(doom.propOf(node, "origin")!, { rows: next }, { theme, size, room: { w, h } })
@@ -85,7 +84,12 @@ async function dataChange(theirs: DoomDeck, root: doom.NodeId) {
     measure: fitMeasure,
   })
   if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
-  expect(theirs.push(made.writes).ok).toBe(true)
+  return made.writes
+}
+
+async function dataChange(theirs: DoomDeck, root: doom.NodeId) {
+  await theirs.catchUp()
+  expect(theirs.push(dataWrites(theirs, root)).ok).toBe(true)
   expect(await theirs.sync()).toEqual({ ok: true })
 }
 
@@ -143,3 +147,29 @@ it.each(["column", "bar"])(
     expect(steps).toEqual([typed, typed, typed, follows, typed, typed, typed])
   },
 )
+
+it("redoes an agent's data run after a person undid it and then undid their own resize made after the run", async () => {
+  const { remote, mine, theirs } = await tabs()
+  const root = await placed("column", mine, theirs)
+  await theirs.catchUp()
+  const author: doom.Author = { kind: "agent", id: "aira", run: "run-1" }
+  const writes = dataWrites(theirs, root)
+  expect((await remote.edit({ deck: "replay", edit: { once: "r-1", author, phase: "start", writes } })).ok).toBe(true)
+  expect((await remote.edit({ deck: "replay", edit: { once: "r-2", author, phase: "stop", writes: [] } })).ok).toBe(
+    true,
+  )
+  await mine.catchUp()
+  const box = doom.propOf(mine.view().nodes.get(root), "box")!
+  expect(mine.push([{ node: root, prop: "box", value: { ...box, w: 700 } }]).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  const undone = await mine.undoRun("run-1")
+  if (!undone.ok) throw new Error(undone.reason)
+  await undone.saved
+  expect(mine.undo().ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  const redone = await mine.redoRun("run-1")
+  expect(redone.ok).toBe(true)
+  if (redone.ok) await redone.saved
+  expect(await mine.sync()).toEqual({ ok: true })
+  expect(seen(mine, root)).toEqual(follows)
+})
