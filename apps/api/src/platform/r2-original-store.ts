@@ -97,13 +97,13 @@ export class R2OriginalStore implements OriginalStore {
         "x-amz-metadata-directive": "REPLACE",
         ...savedAsFile,
       },
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(10_000),
     })
-    if (!response.ok) throw new Error("storage")
+    await response.body?.cancel()
   }
 
   async download(key: string): Promise<SignedOriginal> {
-    await this.savedAsFile(key)
+    await this.savedAsFile(key).catch(() => undefined)
     return this.signed(key, "GET", {})
   }
 

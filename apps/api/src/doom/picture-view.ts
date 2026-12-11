@@ -68,7 +68,7 @@ async function made(name: string, stored: Uint8Array, viewing: Viewing): Promise
   if (bytes === busy || bytes === spent) return busy
   if (bytes === undefined) return keep(name, null)
   const charge = viewing.charge ?? (async () => true)
-  if (!(await charge(bytes.byteLength))) return keep(name, null)
+  if (!(await charge(bytes.byteLength))) return undefined
   if (!(await viewing.store.write(name, bytes))) await charge(-bytes.byteLength)
   else if (!(await charge(0))) await viewing.store.delete(name)
   return keep(name, bytes)
