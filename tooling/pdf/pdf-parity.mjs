@@ -101,7 +101,7 @@ async function sampleAssets() {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "pdf-parity-pictures-"))
   for (const [kind, { make }] of Object.entries(decodedKinds)) {
     const file = path.join(folder, `decoded.${kind}`)
-    fs.writeFileSync(file, await make(sharp(path.join(fixtures, "koper-container-ship.jpg")).resize(640)))
+    fs.writeFileSync(file, await make(sharp(path.join(fixtures, "rock-breakwater.jpg")).resize(640)))
     assets.set(`decoded-${kind}`, file)
   }
   return assets

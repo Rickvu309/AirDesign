@@ -52,7 +52,7 @@ describe("the card grid", () => {
     "draws every card and its picture at one size, the title and line under the picture, in $id",
     ({ theme }) => {
       const { layers } = drawn(sampleOf("card-grid"), { theme })
-      const names = ["Ship-to-shore crane", "Straddle carrier", "Reach stacker", "Yard tractor"]
+      const names = ["Concrete armour", "Salt marsh", "Dunes", "Timber groynes"]
       const sizes = (part: string) =>
         new Set(
           names.map((name) =>
@@ -61,9 +61,9 @@ describe("the card grid", () => {
         )
       expect(sizes("").size).toBe(1)
       expect(sizes(" picture").size).toBe(1)
-      const picture = layers.get("Card: Yard tractor picture")!
-      expect(picture.y + picture.h).toBeLessThanOrEqual(layers.get("Card: Yard tractor title")!.y)
-      expect(layers.get("Card: Yard tractor title")!.y).toBeLessThan(layers.get("Card: Yard tractor line")!.y)
+      const picture = layers.get("Card: Timber groynes picture")!
+      expect(picture.y + picture.h).toBeLessThanOrEqual(layers.get("Card: Timber groynes title")!.y)
+      expect(layers.get("Card: Timber groynes title")!.y).toBeLessThan(layers.get("Card: Timber groynes line")!.y)
     },
   )
 

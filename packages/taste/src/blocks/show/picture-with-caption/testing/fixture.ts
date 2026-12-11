@@ -3,10 +3,10 @@ import { samplePictures } from "../../../../testing/sample-pictures.js"
 
 export const pictureWithCaption = {
   sample: {
-    title: "The CMA CGM Tosca at dusk",
-    picture: samplePictures["rotterdam-ship-at-night.jpg"],
+    title: "The breakwater light at dusk",
+    picture: samplePictures["lighthouse-at-dusk.jpg"],
     caption:
-      "The CMA CGM Tosca loads under floodlit cranes at dusk in the Port of Rotterdam, 29 January 2006. Photo: Alf van Beem, Wikimedia Commons, CC0.",
+      "A lighthouse stands on the end of a rock breakwater at dusk in Delaware Bay, 12 November 2014. Photo: William Spinrad Jr., Wikimedia Commons, CC0.",
   },
   parts: ["picture-mask", "caption"],
 } satisfies Fixture

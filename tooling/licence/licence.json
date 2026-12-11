@@ -173,44 +173,36 @@
       "shows": "a generated portrait of a fictional warehouse dispatcher"
     },
     {
-      "file": "tests/browser/fixtures/hamburg-terminal-at-night.jpg",
-      "shows": "a container ship at a terminal at night",
-      "company": "Hapag-Lloyd: its name on the ship's hull"
+      "file": "tests/browser/fixtures/groynes-at-dusk.jpg",
+      "shows": "a row of weathered timber groyne posts running across an empty sand beach at dusk; no company's name, logo or product is in it and no person is in it"
     },
     {
-      "file": "tests/browser/fixtures/koper-container-ship.jpg",
-      "shows": "a container ship and a tug at sea",
-      "company": "Evergreen: its name on containers aboard"
+      "file": "tests/browser/fixtures/rock-breakwater.jpg",
+      "shows": "a rock breakwater with a plain concrete beacon reaching into a calm sea under cloud; no company's name, logo or product is in it and no person is in it"
     },
     {
-      "file": "tests/browser/fixtures/reach-stacker.jpg",
-      "shows": "a reach stacker lifting a container in a yard",
-      "company": "Konecranes, Hamburg Sud and Hapag-Lloyd: the machine's maker and container names"
+      "file": "tests/browser/fixtures/grass-dunes.jpg",
+      "shows": "grass-topped sand dunes behind a flat beach with driftwood under grey cloud; no company's name, logo or product is in it and no person is in it"
     },
     {
-      "file": "tests/browser/fixtures/rotterdam-ship-at-night.jpg",
-      "shows": "a container ship under cranes at dusk",
-      "company": "CMA CGM: its name on the ship's hull"
+      "file": "tests/browser/fixtures/lighthouse-at-dusk.jpg",
+      "shows": "a brick lighthouse on the end of a rock breakwater at dusk, open water in front; no company's name, logo or product is in it and no person can be recognised"
     },
     {
-      "file": "tests/browser/fixtures/ship-to-shore-crane.jpg",
-      "shows": "ship-to-shore cranes over a container ship",
-      "company": "Eurogate, ZPMC and Maersk: names on the cranes, containers and ship"
+      "file": "tests/browser/fixtures/concrete-armour.jpg",
+      "shows": "interlocking concrete armour units on a bank of rocks above the sea; only cast serial numbers on the concrete, no company's name, logo or product, and no person is in it"
     },
     {
-      "file": "tests/browser/fixtures/straddle-carrier.jpg",
-      "shows": "a straddle carrier holding a container",
-      "company": "SISU Valmet and PSA: the machine's maker and operator"
+      "file": "tests/browser/fixtures/salt-marsh.jpg",
+      "shows": "green salt marsh grass around tidal pools under a pale sky, distant trees and houses on the far shore; no company's name, logo or product is in it and no person is in it"
     },
     {
-      "file": "tests/browser/fixtures/yard-tractor.jpg",
-      "shows": "a yard tractor beside a lorry",
-      "company": "Terberg, Scania and a haulier: the makers' and owner's names"
+      "file": "tests/browser/fixtures/groynes-in-surf.jpg",
+      "shows": "waves running up a sand beach with lines of groyne posts in the surf and a wooded headland; no company's name, logo or product is in it and no person is in it"
     },
     {
-      "file": "tests/browser/fixtures/zeebrugge-container-tractor.jpg",
-      "shows": "a terminal tractor pulling a container",
-      "company": "Bemo Rail and PSA: names on the container and the cab"
+      "file": "tests/browser/fixtures/cliff-beach.jpg",
+      "shows": "a sandy beach with seaweed and stones below a crumbling earth cliff, waves to the right; no company's name, logo or product is in it and no person is in it"
     },
     {
       "file": "tests/fixtures/logos/jpeg-white-box.jpg",

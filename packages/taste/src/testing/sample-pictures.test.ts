@@ -40,10 +40,10 @@ describe("the sample pictures", () => {
   )
 
   it("turns every sample asset inside props into the address the verify stack serves it from", () => {
-    const asset = samplePictures["rotterdam-ship-at-night.jpg"]
+    const asset = samplePictures["lighthouse-at-dusk.jpg"]
     expect(addressed({ picture: asset, tiles: [{ picture: asset, label: asset.slice(1) }] })).toEqual({
-      picture: "https://images.verify.test/rotterdam-ship-at-night.jpg",
-      tiles: [{ picture: "https://images.verify.test/rotterdam-ship-at-night.jpg", label: asset.slice(1) }],
+      picture: "https://images.verify.test/lighthouse-at-dusk.jpg",
+      tiles: [{ picture: "https://images.verify.test/lighthouse-at-dusk.jpg", label: asset.slice(1) }],
     })
   })
 

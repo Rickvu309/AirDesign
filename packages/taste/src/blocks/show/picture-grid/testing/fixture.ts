@@ -3,11 +3,12 @@ import { samplePictures } from "../../../../testing/sample-pictures.js"
 
 export const pictureGrid = {
   sample: {
+    title: "Four defences hold the coast",
     tiles: [
-      { picture: samplePictures["ship-to-shore-crane.jpg"], label: "Ship-to-shore crane" },
-      { picture: samplePictures["straddle-carrier.jpg"], label: "Straddle carrier" },
-      { picture: samplePictures["reach-stacker.jpg"], label: "Reach stacker" },
-      { picture: samplePictures["yard-tractor.jpg"], label: "Yard tractor" },
+      { picture: samplePictures["concrete-armour.jpg"], label: "Concrete armour" },
+      { picture: samplePictures["salt-marsh.jpg"], label: "Salt marsh" },
+      { picture: samplePictures["grass-dunes.jpg"], label: "Dunes" },
+      { picture: samplePictures["groynes-in-surf.jpg"], label: "Timber groynes" },
     ],
   },
   parts: ["tile", "picture-mask", "caption"],
