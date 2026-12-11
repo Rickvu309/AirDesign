@@ -5,25 +5,25 @@
       "file": "apps/api/src/mcp/mcp.ts",
       "names": ["serveMcp"],
       "digest": "cde7a1b650ef",
-      "blob": "db01b2b442b5ed96a0c16d08146b4544c341da72"
+      "blob": "25e50741b118ec1a95b16fc044d1c5cfae3ede14"
     },
     {
       "file": "apps/api/src/oauth/tokens.ts",
       "names": ["bearerPrincipal"],
       "digest": "33ed1a9400cb",
-      "blob": "210a4cb200c6a077101ccac1c8a94168ba3c93d5"
+      "blob": "19d86dbe681f2b83b767263dfcd6c68ee18e1ef2"
     },
     {
       "file": "apps/api/src/server.ts",
       "names": ["caller", "mcpRoute"],
-      "digest": "40ca45567675",
-      "blob": "2e9795b30356977a3af1877312c137ff1eb43bc6"
+      "digest": "c3e7b033ea65",
+      "blob": "99f4ae74d106a0118f021b5c2c903dfb57263d07"
     },
     {
       "file": "apps/api/src/doom/agent-host.ts",
       "names": ["agentHost"],
-      "digest": "577c3797d712",
-      "blob": "3c4e4fe09c06975148a4506f415f2bc0566f0230"
+      "digest": "eb95bd30ca46",
+      "blob": "f6d62f05d5f75defefd25e2e7a5ece01e2504fda"
     },
     {
       "file": "apps/api/src/doom/deck-cache.ts",
@@ -35,19 +35,25 @@
       "file": "apps/api/src/doom/doom-route.ts",
       "names": ["doomViewHost"],
       "digest": "b57184cb5626",
-      "blob": "47ebe1215ad732fd3a18a1bcb2a941a5db1f6148"
+      "blob": "1df9504b52cbc3df2e93de818c546b3f21fd1680"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
-      "names": ["createDoom", "openDoom", "editDoom", "sinceDoom", "runDoom", "runPositions", "doomRev", "spendOnce"],
-      "digest": "dfa87a5e3f17",
-      "blob": "3045d49592f00bbebdb241488d0d6e9f9bab19a4"
+      "names": ["createDoom", "openDoom", "editDoom", "sinceDoom", "runDoom", "runPositions", "doomRev"],
+      "digest": "df17b4d98634",
+      "blob": "02aaf4c60bec3e6c925d5335362a34776d29c694"
+    },
+    {
+      "file": "apps/api/src/doom/spend-once.ts",
+      "names": ["spendOnce"],
+      "digest": "b5a36e1c2fee",
+      "blob": "cff6b2c4f825a5d545d4fdacd607b1521a267584"
     },
     {
       "file": "apps/api/src/doom/media.ts",
       "names": ["mediaBytes"],
       "digest": "2afd70b657a2",
-      "blob": "3cb76fb9f3944eecbd540b7335a24dc547dd82f0"
+      "blob": "26bdbdb19b5de4e51a29eb0cd4a1fdab0f19c570"
     },
     {
       "file": "apps/api/src/doom/doom-write.ts",
