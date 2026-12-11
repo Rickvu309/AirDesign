@@ -26,7 +26,7 @@ for (const [name, value] of Object.entries({
 const { createRoot } = await import("react-dom/client")
 const { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } = await import("@/components/ui/dropdown-menu")
 const { AgentRunsGroup } = await import("@/aira/agent-runs-group")
-const { redoBlocked } = await import("@/copy/agent-runs-copy")
+const { agentRunRead, redoBlocked } = await import("@/copy/agent-runs-copy")
 
 let unmount = () => {}
 
@@ -72,7 +72,14 @@ function stopped(fold: doom.Doom, run: string) {
   return next
 }
 
-function deckOf(start: doom.Doom, redoable: Redoable = { ok: true }) {
+function deckOf(
+  start: doom.Doom,
+  redoable: Redoable = { ok: true },
+  reads: readonly (readonly [
+    string,
+    { readonly from: string | null; readonly template: boolean; readonly readers: number | null },
+  ])[] = [],
+) {
   let view = start
   const listeners = new Set<() => void>()
   const set = (next: doom.Doom) => {
@@ -99,7 +106,10 @@ function deckOf(start: doom.Doom, redoable: Redoable = { ok: true }) {
       return { ok: true, once: "r", saved: Promise.resolve() } as const
     }),
     redoable: vi.fn(async () => redoable),
-    runTimes: vi.fn(async (runs: readonly string[]) => new Map(runs.map((run) => [run, Date.now() - 60_000]))),
+    runTimes: vi.fn(async (runs: readonly string[]) => ({
+      times: new Map(runs.map((run) => [run, Date.now() - 60_000])),
+      reads: new Map(reads),
+    })),
   }
   return deck
 }
@@ -160,4 +170,15 @@ it("shows a run still writing as editing now, with nothing to press, beside Aira
   expect(page().querySelector('[data-agent-run="claude"]')?.textContent).toContain("Editing now")
   expect(action("claude", "undo")).toBeNull()
   expect(action("aira", "undo")).not.toBeNull()
+})
+
+it("says when a run read another deck and wrote here, beside its undo, and nothing for other runs", async () => {
+  const both = ran(stopped(ran(grown.doom, "aira", "Aira", title), "aira"), "claude", "Claude Code", other)
+  const read = { from: '"Board plan"', template: false, readers: 3 }
+  const page = await mount(deckOf(stopped(both, "claude"), { ok: true }, [["claude", read]]))
+  const marked = page().querySelector('[data-agent-run="claude"] [data-agent-run-read]')
+  expect(marked?.textContent).toBe(agentRunRead(read))
+  expect(marked?.textContent).toBe('Read "Board plan", then wrote here, where 3 other people can see it.')
+  expect(action("claude", "undo")).not.toBeNull()
+  expect(page().querySelector('[data-agent-run="aira"] [data-agent-run-read]')).toBeNull()
 })

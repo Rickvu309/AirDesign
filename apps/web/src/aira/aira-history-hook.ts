@@ -166,5 +166,6 @@ export function useChatHistory({
   }
 
   const current = chats.find((chat) => chat.id === openId)
-  return { chats, current, openId, remember, start, pick }
+  const conversation = () => open.current ?? undefined
+  return { chats, current, openId, conversation, remember, start, pick }
 }

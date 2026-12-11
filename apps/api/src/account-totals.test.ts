@@ -9,6 +9,7 @@ import { startIds } from "./doom/doom-start.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
+import { freshChat } from "./testing/reach-stack.js"
 
 const mails: Mail[] = []
 let clock = Date.UTC(2026, 11, 10, 6)
@@ -78,8 +79,13 @@ async function signedIn(base: string) {
   const mcp = new McpClient({ name: "airdesign-test", version: "0.0.0" })
   await mcp.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: { cookie } } }))
   const execute = async (script: string, deck?: string) =>
-    (await mcp.callTool({ name: "airdesign_execute", arguments: { script, ...(deck === undefined ? {} : { deck }) } }))
-      .structuredContent as Record<string, unknown>
+    (
+      await mcp.callTool({
+        name: "airdesign_execute",
+        arguments: { script, ...(deck === undefined ? {} : { deck }) },
+        _meta: freshChat(),
+      })
+    ).structuredContent as Record<string, unknown>
   return { email, post, create, write, execute }
 }
 

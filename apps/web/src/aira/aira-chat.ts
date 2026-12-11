@@ -14,7 +14,13 @@ type ReviewStep =
 export type AiraStep =
   | { readonly kind: "text"; readonly text: string }
   | ({ readonly kind: "added" } & AiraRequest)
-  | { readonly kind: "question"; readonly id: string; readonly question: AiraQuestion; readonly answer?: string }
+  | {
+      readonly kind: "question"
+      readonly id: string
+      readonly question: AiraQuestion
+      readonly answer?: string
+      readonly held?: true
+    }
   | {
       readonly kind: "tool"
       readonly id: string

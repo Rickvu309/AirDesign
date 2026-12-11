@@ -1,4 +1,4 @@
-import { catalog, projectTools, type AgentOp, type ToolAnswer, type ToolCall } from "@airdesign/catalog"
+import { catalog, person, projectTools, type AgentOp, type ToolAnswer, type ToolCall } from "@airdesign/catalog"
 import { readFontIssue, stringList, toolAnswer, type FontIssue } from "@/aira/aira-answers"
 import { sendTool } from "@/aira/aira-wire"
 
@@ -12,6 +12,7 @@ type Called = {
   readonly bakedLayouts?: readonly string[] | undefined
   readonly fontIssue?: FontIssue
   readonly landed?: { readonly deck: string; readonly rev: number }
+  readonly ask?: NonNullable<ReturnType<typeof person.ask>>
 }
 
 const tools = projectTools(catalog)
@@ -39,6 +40,7 @@ export async function callTool(
   signal: AbortSignal,
   once: string,
   pendingFonts: (() => readonly string[]) | undefined,
+  said?: Parameters<typeof sendTool>[7],
   again = true,
 ): Promise<Called> {
   const sent = changes(call) ? once : undefined
@@ -51,6 +53,7 @@ export async function callTool(
       signal,
       sent,
       sent === undefined ? [] : pendingFonts?.(),
+      said,
     )
     const run = outcome.fields?.runId
     const edited = outcome.ok && changes(call) && typeof run === "string"
@@ -62,6 +65,8 @@ export async function callTool(
       const landed = edited && typeof deck === "string" && typeof rev === "number" ? { landed: { deck, rev } } : {}
       return { answer, ok: outcome.ok, run: edited ? run : undefined, bakedLayouts, ...landed }
     }
+    const ask = refusal === "person" ? person.ask(outcome.fields?.ask) : undefined
+    if (ask !== undefined) return { answer, ok: false, run: undefined, refusal, ask }
     const fontIssue = refusal === "fonts" ? readFontIssue(outcome.fields) : undefined
     return { answer, ok: false, run: undefined, refusal, ...(fontIssue === undefined ? {} : { fontIssue }) }
   } catch {
@@ -69,7 +74,7 @@ export async function callTool(
       const stopped = { answer: interruptedAnswer(call), ok: false, run: undefined, stopped: true } as const
       return sent === undefined ? stopped : { ...stopped, cut: sent }
     }
-    if (sent !== undefined && again) return callTool(send, rpc, call, signal, once, pendingFonts, false)
+    if (sent !== undefined && again) return callTool(send, rpc, call, signal, once, pendingFonts, said, false)
     const lost =
       sent === undefined
         ? "The call did not reach the server. Nothing landed."

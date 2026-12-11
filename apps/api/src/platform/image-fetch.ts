@@ -16,9 +16,14 @@ export type FetchedImage =
     }
   | { readonly ok: false; readonly refusal: FetchRefusal }
 
+type Unasked = { readonly ok: false; readonly refusal: "ask"; readonly url: string }
+
+export type FetchWatch = { readonly may?: (url: URL) => boolean; readonly fetched?: (url: string) => void }
+
 type FetchedBytes =
   | { readonly ok: true; readonly bytes: Uint8Array; readonly url: URL; readonly status: number }
   | { readonly ok: false; readonly refusal: FetchRefusal }
+  | Unasked
 
 const imageWait = 10_000
 
@@ -37,12 +42,15 @@ async function fetchedBytes(
   headers: Readonly<Record<string, string>>,
   kept: ReadonlySet<number>,
   partial: boolean,
+  watch: FetchWatch,
 ): Promise<FetchedBytes> {
   let address = start
   for (let hop = 0; hop <= redirects; hop += 1) {
     const url = address.url
+    if (watch.may?.(url) === false) return { ok: false, refusal: "ask", url: url.href }
     const at = await pinnedAddress(url, net, signal)
     if (typeof at === "string") return refused(at)
+    watch.fetched?.(url.href)
     const answer = await net.get(url, at, signal, headers)
     if (moved.has(answer.status) && answer.location !== undefined) {
       answer.cancel()
@@ -78,6 +86,7 @@ export async function fetchBytes(
     readonly statuses?: ReadonlySet<number>
     readonly partial?: boolean
   },
+  watch: FetchWatch = {},
 ): Promise<FetchedBytes> {
   const signal = AbortSignal.timeout(bounds.wait)
   try {
@@ -89,6 +98,7 @@ export async function fetchBytes(
       bounds.headers ?? {},
       bounds.statuses ?? new Set([200]),
       bounds.partial === true,
+      watch,
     )
   } catch {
     return refused(signal.aborted ? "timeout" : "unreachable")
@@ -99,8 +109,9 @@ export async function fetchImage(
   url: WebAddress,
   net: PinnedNet = nodeNet,
   bounds: { readonly wait?: number; readonly cap?: number } = {},
-): Promise<FetchedImage> {
-  const got = await fetchBytes(url, net, { wait: bounds.wait ?? imageWait, cap: bounds.cap ?? limits.media })
+  watch: FetchWatch = {},
+): Promise<FetchedImage | Unasked> {
+  const got = await fetchBytes(url, net, { wait: bounds.wait ?? imageWait, cap: bounds.cap ?? limits.media }, watch)
   return got.ok ? readImage(got.bytes) : got
 }
 

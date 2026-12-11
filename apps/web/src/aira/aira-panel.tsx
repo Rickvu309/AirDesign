@@ -264,6 +264,7 @@ export function AiraPanel({
       ...(pendingFonts === undefined ? {} : { pendingFonts }),
       ...(captureReview === undefined ? {} : { captureReview }),
       ...(changedSlides === undefined ? {} : { changedSlides }),
+      conversation: history.conversation,
     })
     finishing.current = asking
     const done = await asking

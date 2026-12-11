@@ -98,7 +98,15 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
     case "question":
       return changeLast(chat, (last) => ({
         ...last,
-        steps: [...last.steps, { kind: "question", id: event.id, question: event.question }],
+        steps: [
+          ...last.steps,
+          {
+            kind: "question",
+            id: event.id,
+            question: event.question,
+            ...(event.held === undefined ? {} : { held: event.held }),
+          },
+        ],
       }))
     case "question-answered":
       return changeLast(chat, (last) => ({

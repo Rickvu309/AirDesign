@@ -6,6 +6,7 @@ import { afterAll, beforeAll, expect } from "vitest"
 import { ask, askForm, signInByCode, verifierPair, postgresInfo, serve } from "./harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "../index.js"
 import { openSql } from "../doom/doom-deck.js"
+import { freshChat } from "./reach-stack.js"
 
 export const own = "https://mcp.example.test/mcp"
 export const callback = "http://127.0.0.1:8124/owner"
@@ -180,7 +181,11 @@ export function ownerStack() {
         jsonrpc: "2.0",
         id: 1,
         method: "tools/call",
-        params: { name, arguments: { ...claim.args, ...args } },
+        params: {
+          name,
+          arguments: { ...claim.args, ...args },
+          ...("cookie" in credential ? { _meta: freshChat() } : {}),
+        },
       }),
     })
     const body = await response.text()

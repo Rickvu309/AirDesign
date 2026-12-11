@@ -221,6 +221,7 @@ type Caller = {
   readonly agentName: string
   readonly client: string
   readonly source: "aira" | "mcp"
+  readonly connected?: number | undefined
 }
 
 async function caller(visit: Visit): Promise<Caller | undefined> {
@@ -249,6 +250,7 @@ async function caller(visit: Visit): Promise<Caller | undefined> {
       agentName: bearer.agentName,
       client: bearer.client,
       source: "mcp",
+      connected: bearer.connected,
     }
   }
   await visit.body()
@@ -314,6 +316,11 @@ async function mcpRoute(visit: Visit): Promise<void> {
     return
   }
   const at = now()
+  const session: Parameters<typeof serveMcp>[1] = {
+    agent: called.agentKey,
+    name: called.agentName,
+    mint: () => `${called.agentKey}-${mint()}`,
+  }
   await serveMcp(
     {
       ...agentHost({
@@ -343,16 +350,13 @@ async function mcpRoute(visit: Visit): Promise<void> {
         screenshotWait: options.screenshotWait,
         deckCreated: () =>
           options.track(called.email, { event: "deck_created", properties: { source: called.source } }),
+        reach: { aira: called.source === "aira", connected: called.connected, said: () => session.said },
       }),
       sendFeedback: (text, once) => options.reports.save(called.email, { text }, "agent", once),
       ...(options.truth === undefined ? {} : { truth: options.truth }),
       admit: (kind) => admitCaller(options.session, called.email, kind, at, called.agentKey),
     },
-    {
-      agent: called.agentKey,
-      name: called.agentName,
-      mint: () => `${called.agentKey}-${mint()}`,
-    },
+    session,
     {
       hosts: options.hosts ?? localHosts,
       origins: originsOf(options),

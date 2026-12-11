@@ -1,4 +1,5 @@
 import { brandImage, readStoredPicture, type StoredPicture, webImage } from "@airdesign/catalog"
+import type { PersonAsk } from "./deck-host.js"
 import * as doom from "@airdesign/doom"
 
 import { told, type Answer } from "./answer.js"
@@ -30,8 +31,10 @@ export type NamedImage =
       readonly alpha?: boolean
       readonly vector?: boolean
       readonly brand?: { readonly name: string; readonly color?: doom.Hex }
+      readonly fetched?: readonly string[]
     }
-  | { readonly ok: false; readonly refusal: ImageRefusal }
+  | { readonly ok: false; readonly refusal: ImageRefusal; readonly fetched?: readonly string[] }
+  | { readonly ok: false; readonly refusal: "ask"; readonly ask: PersonAsk }
 
 export type NamedImages = ReadonlyMap<string, NamedImage>
 
@@ -91,8 +94,13 @@ export function withAsset(intent: doom.Intent, images: NamedImages): doom.Intent
   return { ...intent, fill: { image: found.asset }, ...(named ? { name: found.brand!.name } : {}) } as doom.Intent
 }
 
+const personFetches =
+  "AirDesign fetches a picture address only when the person gave it, or from a known picture source. Only the person can allow this one, and nothing landed: ask them for the picture, or use one already in the deck."
+
 export function pictureProblem(address: string, field: string, images: NamedImages | undefined): Answer | undefined {
   const found = images?.get(address)
+  if (found !== undefined && "ask" in found)
+    return told(false, { ok: false, refusal: "person", field, ask: found.ask, note: personFetches })
   const reason = !usable(address)
     ? imageReasons.unknown
     : images === undefined || found?.ok === true
@@ -113,6 +121,10 @@ export function imageProblem(intent: doom.Intent, images: NamedImages | undefine
   const fill = "fill" in intent ? intent.fill : undefined
   const address = typeof fill === "object" && "image" in fill ? fill.image : undefined
   return address === undefined ? undefined : pictureProblem(address, "fill", images)
+}
+
+export function fetchedAddresses(images: Iterable<NamedImage>): readonly string[] {
+  return [...images].flatMap((image) => ("fetched" in image ? (image.fetched ?? []) : []))
 }
 
 export function storedAssets(images: NamedImages): ReadonlyMap<string, StoredPicture> {

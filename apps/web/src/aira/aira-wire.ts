@@ -2,6 +2,7 @@ import {
   mcpRoutes,
   onceMeta,
   pendingFontsMeta,
+  person,
   screenshotType,
   type ReplyBlock,
   type ResultBlock,
@@ -157,13 +158,14 @@ export async function sendTool(
   signal?: AbortSignal,
   once?: string,
   pending: readonly string[] = [],
+  said?: Partial<ReturnType<typeof person.said>>,
 ): Promise<ToolOutcome> {
-  const meta =
-    once === undefined
-      ? {}
-      : {
-          _meta: { [onceMeta]: once, ...(pending.length === 0 ? {} : { [pendingFontsMeta]: pending }) },
-        }
+  const named = {
+    ...(once === undefined ? {} : { [onceMeta]: once }),
+    ...(once === undefined || pending.length === 0 ? {} : { [pendingFontsMeta]: pending }),
+    ...(said === undefined ? {} : { [person.meta]: said }),
+  }
+  const meta = Object.keys(named).length === 0 ? {} : { _meta: named }
   const response = await send(mcpRoutes.mcp.path, {
     method: mcpRoutes.mcp.method,
     headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },

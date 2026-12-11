@@ -1,4 +1,4 @@
-import { undoStaysNote } from "@airdesign/catalog"
+import { undoStaysNote, type DoomRunTimes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import type { DoomDeck, Redoable } from "@airdesign/live"
 import { useEffect, useState } from "react"
@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
-import { agentRunMeta, agentRunsCopy, agentShownName, redoBlocked } from "@/copy/agent-runs-copy"
+import { agentRunMeta, agentRunRead, agentRunsCopy, agentShownName, redoBlocked } from "@/copy/agent-runs-copy"
 import { age } from "@/copy/deck-time-copy"
 import { undoCopy } from "@/copy/undo-copy"
 import { useDoomSlice } from "@/lib/doom-slice"
@@ -18,6 +18,8 @@ import { undoAgentRun } from "./agent-undo"
 import { layerLabel } from "./layer-label"
 
 export type RunsDeck = Pick<DoomDeck, "deck" | "view" | "subscribe" | "undoRun" | "redoRun" | "redoable" | "runTimes">
+
+type RunRead = Extract<DoomRunTimes, { readonly ok: true }>["reads"][string]
 
 const shownRuns = 8
 const dayLength = 86_400_000
@@ -62,6 +64,7 @@ function redoNote(view: doom.Doom, found: Redoable | undefined): string | undefi
 export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonly now: number }) {
   const rows = useDoomSlice(deck, rowsOf, sameRows)
   const [times, setTimes] = useState<ReadonlyMap<string, number>>(new Map())
+  const [reads, setReads] = useState<ReadonlyMap<string, RunRead>>(new Map())
   const [redos, setRedos] = useState<ReadonlyMap<string, Redoable>>(new Map())
   const [turning, setTurning] = useState<ReadonlyMap<string, Turning>>(new Map())
   const ids = rows.map((row) => row.id).join(" ")
@@ -74,7 +77,10 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
     let current = true
     const runs = ids === "" ? [] : ids.split(" ")
     void deck.runTimes(runs).then((found) => {
-      if (current && found !== undefined) setTimes(found)
+      if (current && found !== undefined) {
+        setTimes(found.times)
+        setReads(found.reads)
+      }
     })
     return () => {
       current = false
@@ -162,6 +168,7 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
                   ? agentRunsCopy.undoTooOld(doom.limits.undoDays)
                   : blocked
           const name = agentShownName(row.name)
+          const read = reads.get(row.id)
           const meta =
             row.phase === "running"
               ? agentRunsCopy.editing
@@ -185,6 +192,11 @@ export function AgentRunsGroup({ deck, now }: { readonly deck: RunsDeck; readonl
                   {name}
                 </span>
                 <span className={noteClass}>{meta}</span>
+                {read === undefined ? null : (
+                  <span className={cn(noteClass, "pt-0.5 break-words")} data-agent-run-read="">
+                    {agentRunRead(read)}
+                  </span>
+                )}
                 {note === undefined || note === "" ? null : (
                   <span className={cn(noteClass, "pt-0.5")} data-agent-run-note="">
                     {note}

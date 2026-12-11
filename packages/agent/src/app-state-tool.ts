@@ -13,6 +13,14 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
   const decks = listed.decks.map(({ deck, name, rev }) => ({ deck, name, rev }))
   const tab = host.openTab?.()
   const opened = tab === undefined ? undefined : await host.open(tab.deck)
+  const titles = [...decks.map(({ deck }) => deck), ...(opened?.ok === true ? [opened.deck] : [])]
+  if (
+    (await host.noteRead?.(titles, false).then(
+      () => true,
+      () => false,
+    )) === false
+  )
+    return refused("store")
   const openDeck =
     opened?.ok === true && tab !== undefined
       ? {

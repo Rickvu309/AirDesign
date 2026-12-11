@@ -20,6 +20,7 @@ import { roomForDeck } from "./account-room.js"
 import { createDoom, editDoom, openDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
 import { canEditDeck } from "./deck-access.js"
 import { byPerson } from "./edit-by.js"
+import { runReads } from "./agent-reach.js"
 import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck-list.js"
 import { downloadMedia, mediaBytes, uploadMedia } from "./media.js"
 import type { Track } from "../signals/signals.js"
@@ -214,7 +215,10 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     ),
     deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),
     deckRoute(doomRoutes.run, (visit, parsed, email) => runDoom(visit.options.deck, parsed, email)),
-    deckRoute(doomRoutes.runs, (visit, parsed, email) => runTimesDoom(visit.options.deck, parsed, email)),
+    deckRoute(doomRoutes.runs, async (visit, parsed, email) => {
+      const timed = await runTimesDoom(visit.options.deck, parsed, email)
+      return timed.ok ? { ...timed, reads: await runReads(visit.options.deck, parsed.deck, email, parsed.runs) } : timed
+    }),
     deckRoute(doomRoutes.since, async (visit, read, email) => {
       const parsed = await painting(visit.options, read, email)
       if (parsed.wait !== true) return unheldSince(visit.options, parsed, email)

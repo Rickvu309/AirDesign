@@ -281,3 +281,34 @@ export function airaFontIssue(issue: {
 
 export const airaFontRequest = (layers: readonly string[], frame: string | undefined) =>
   `The Fix fonts button was clicked. Run the refused airdesign_execute script again with fonts that cover the text on ${layers.join(", ")}. Keep every other operation in the script, including removing auto layout${frame === undefined ? "" : ` from frame ${frame}`}. None of that script landed. Keep the existing edits and the text on layers you are only changing the font for.`
+
+const seenBy = (readers: number | null) =>
+  readers === null
+    ? "which anyone with the link can see"
+    : readers === 0
+      ? "which only you can see"
+      : englishPlural.select(readers) === "one"
+        ? "which 1 other person can see"
+        : `which ${englishNumber.format(readers)} other people can see`
+
+export const personAskCopy = {
+  copy: (ask: {
+    readonly from: string | null
+    readonly template: boolean
+    readonly fromReaders: number
+    readonly to: string
+    readonly readers: number | null
+  }) =>
+    ask.from === null
+      ? `Copy words this chat read from other decks into ${ask.to}, ${seenBy(ask.readers)}?`
+      : `Copy words from ${ask.template ? "the template " : ""}${ask.from}, ${seenBy(ask.fromReaders)}, into ${ask.to}, ${seenBy(ask.readers)}?`,
+  copyYes: "Copy words",
+  copyNo: "Don't copy",
+  fetch: (address: string) => `Get the picture at ${address}?`,
+  fetchYes: "Get picture",
+  fetchNo: "Don't get it",
+  copyRefused:
+    "The person chose not to copy these words into a deck more people can see, so nothing landed. Tell them you left that deck as it was, and do not copy the words another way.",
+  fetchRefused: (address: string) =>
+    `The person chose not to let AirDesign get ${address}, so nothing was fetched and nothing landed. Tell them, and use a picture they give you or one already in the deck.`,
+} as const

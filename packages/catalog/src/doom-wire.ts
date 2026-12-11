@@ -66,7 +66,13 @@ export type DoomUndoneTurn = {
   readonly expired: boolean
 }
 
-export type DoomRunTimes = DoomResult<{ readonly deck: DeckId; readonly times: Readonly<Record<string, string>> }>
+type RunRead = { readonly from: string | null; readonly template: boolean; readonly readers: number | null }
+
+export type DoomRunTimes = DoomResult<{
+  readonly deck: DeckId
+  readonly times: Readonly<Record<string, string>>
+  readonly reads: Readonly<Record<string, RunRead>>
+}>
 
 export type DoomRan = DoomResult<{
   readonly deck: DeckId
@@ -231,11 +237,24 @@ const ran = decode((body, deck) => {
   return undone === undefined ? answer : { ...answer, undone }
 })
 
+const runRead = (raw: unknown): RunRead | undefined => {
+  const read = recordOf(raw)
+  if (read === undefined || (typeof read.from !== "string" && read.from !== null)) return undefined
+  const readers = read.readers === null || (Number.isInteger(read.readers) && Number(read.readers) >= 1)
+  return readers
+    ? { from: read.from as string | null, template: read.template === true, readers: read.readers as number | null }
+    : undefined
+}
+
 const runTimes = decode((body, deck) => {
   const times = recordOf(body.times)
   if (times === undefined || Object.values(times).some((at) => typeof at !== "string" || Number.isNaN(Date.parse(at))))
     return undefined
-  return { deck, times: times as Record<string, string> }
+  const reads = Object.entries(recordOf(body.reads) ?? {}).flatMap(([run, raw]) => {
+    const read = runRead(raw)
+    return read === undefined ? [] : [[run, read] as const]
+  })
+  return { deck, times: times as Record<string, string>, reads: Object.fromEntries(reads) }
 })
 
 const screenshotsKept = decode((body, deck) =>

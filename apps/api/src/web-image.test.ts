@@ -8,6 +8,7 @@ import { ask, postgresInfo, serve, signInByCode, png } from "./testing/harness.j
 import type { PinnedNet, Resolved } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { connected } from "./testing/filled-account.js"
 import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
 
@@ -84,7 +85,9 @@ describe("an agent adds an image from the web to a Doom deck through the MCP add
   async function opened(): Promise<{ cookie: string; client: Client; made: Answer }> {
     const cookie = await signInByCode(base, mails, `image${randomBytes(4).toString("hex")}@example.com`)
     const transport = new StreamableHTTPClientTransport(new URL(`${base}/mcp`), {
-      requestInit: { headers: { cookie } },
+      requestInit: {
+        headers: { authorization: `Bearer ${(await connected({ base, mails, store }, cookie)).access}` },
+      },
     })
     const client = new Client({ name: "airdesign-test", version: "0.0.0" })
     await client.connect(transport)

@@ -1,7 +1,7 @@
 import { runTimesLimit, runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
-import type { Redoable, RedoneRun, Refused, Sent, TurnedRun } from "./doom-deck-types.js"
+import type { Redoable, RedoneRun, Refused, RunTimes, Sent, TurnedRun } from "./doom-deck-types.js"
 import type { DoomRemote } from "./doom-remote.js"
 import { type runReader, runToUndo, undoneTurnOf } from "./run-log.js"
 import { pressedOn, type Pressed } from "./turn-replay.js"
@@ -78,11 +78,14 @@ export function runTurnsOf(host: RunTurnsHost) {
       host.undone(run, now, pushed, pressed)
       return { ok: true, once: pushed.once, saved: pushed.saved, ...stays }
     },
-    async runTimes(runs: readonly string[]): Promise<ReadonlyMap<string, number> | undefined> {
-      if (runs.length === 0) return new Map()
+    async runTimes(runs: readonly string[]): Promise<RunTimes | undefined> {
+      if (runs.length === 0) return { times: new Map(), reads: new Map() }
       const answer = await remote.runs?.({ deck, runs: runs.slice(0, runTimesLimit) }).catch(() => undefined)
       return answer?.ok === true
-        ? new Map(Object.entries(answer.times).map(([run, at]) => [run, Date.parse(at)]))
+        ? {
+            times: new Map(Object.entries(answer.times).map(([run, at]) => [run, Date.parse(at)])),
+            reads: new Map(Object.entries(answer.reads)),
+          }
         : undefined
     },
     async redoable(run: string): Promise<Redoable> {

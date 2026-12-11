@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { ask } from "./testing/harness.js"
 import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+import { freshChat } from "./testing/reach-stack.js"
 
 let stack: SharingStack
 let owner: Person
@@ -36,6 +37,7 @@ async function agentOf(who: Person) {
       await client.callTool({
         name: "airdesign_execute",
         arguments: { script, ...(deck === undefined ? {} : { deck }) },
+        _meta: freshChat(),
       })
     ).structuredContent as Answer
 }

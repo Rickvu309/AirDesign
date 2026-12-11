@@ -4,6 +4,7 @@ import {
   productVersion,
   projectTools,
   readOnce,
+  person,
   toolInputSchema,
   viewTools,
 } from "@airdesign/catalog"
@@ -106,6 +107,7 @@ export function createServer(
         const named = readOnce(ctx.mcpReq._meta)
         if (!named.ok) return encode(refused("field"))
         session.once = named.once
+        session.said = person.said(ctx.mcpReq._meta)
         const claimed = ctx.mcpReq._meta?.[pendingFontsMeta]
         const pendingFonts = new Set<string>(
           Array.isArray(claimed)

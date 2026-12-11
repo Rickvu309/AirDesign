@@ -173,6 +173,9 @@ export const accountTables = [
   ["deck.original_delete", "owner = $1", "email"],
   ["deck.image_upload", "email = $1", "email"],
   ["deck.edit_bytes", "account = $1", "email"],
+  ["deck.agent_scope", "account = $1", "email"],
+  ["deck.agent_read", "scope in (select scope from deck.agent_scope where account = $1)", "email"],
+  ["deck.agent_run_read", "account = $1", "email"],
 ] as const
 
 export async function personalRows(sql: Sql, filled: Filled): Promise<Record<string, number>> {

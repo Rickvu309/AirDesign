@@ -16,7 +16,7 @@ const deck = {
   undoRun: async () => ({ ok: false, reason: "nothing" }) as const,
   redoRun: async () => ({ ok: false, reason: "nothing" }) as const,
   redoable: async () => ({ ok: false, reason: "nothing" }) as const,
-  runTimes: async () => new Map(),
+  runTimes: async () => ({ times: new Map(), reads: new Map() }),
 }
 const assetUrl = () => undefined
 const NoSlide = () => null
