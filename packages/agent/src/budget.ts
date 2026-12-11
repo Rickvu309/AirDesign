@@ -17,6 +17,7 @@ export const layoutChecked = {
   labels: 9_000_000,
   turn: 300,
   stepsPerLayer: 20_000,
+  stepsPerLine: 40,
   kept: 200,
 } as const
 

@@ -17,6 +17,7 @@ import {
   layerKind,
   childrenOf,
   cropSides,
+  descendantsOf,
   handOf,
   isLaidOut,
   isLive,
@@ -29,6 +30,9 @@ import {
   uniformColor,
 } from "@airdesign/doom"
 import { valuesNote, verbatim } from "@airdesign/taste"
+
+import { layoutChecked } from "./budget.js"
+import { turns } from "./hand-back.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
 
@@ -153,20 +157,7 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   if (layout !== undefined && node.type === "frame") out.push(...layoutWords(layout))
   const sizing = propOf(node, "sizing")
   for (const key of limitKeys) if (sizing?.[key] !== undefined) out.push(`${key}=${num(sizing[key])}`)
-  if (text !== undefined) {
-    out.push(`style=${text.style}`, `resize=${text.resize}`)
-    if (text.padding !== undefined) out.push(`padding=${sidesWords(text.padding)}`)
-    const align = uniformAlign(text)
-    if (align !== undefined && align !== "left") out.push(`align=${align}`)
-    const color = uniformColor(text)
-    if (color !== undefined && colorWords(color) !== "text") out.push(`color=${colorWords(color)}`)
-    out.push(...overrideWords(text))
-    if (text.alignV !== "top") out.push(`alignV=${text.alignV}`)
-    const before = uniformPara(text, "spaceBefore")
-    const after = uniformPara(text, "spaceAfter")
-    if (before !== undefined && before !== 0) out.push(`spaceBefore=${num(before)}`)
-    if (after !== undefined && after !== 0) out.push(`spaceAfter=${num(after)}`)
-  }
+  if (text !== undefined) out.push(...textRead(text).looks)
   if (geometry?.kind === "ellipse") out.push("shape=ellipse")
   if (geometry?.kind === "preset") out.push(`shape=${geometry.name}`)
   if (geometry?.kind === "icon") out.push(`icon=${iconWords(geometry.name)}`)
@@ -177,8 +168,42 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   if (geometry?.kind === "line") out.push(...lineWords(geometry))
   const kept = keptWords(node)
   if (kept !== undefined) out.push(`kept=${kept}`)
-  if (text !== undefined) out.push(`text=${verbatim(textToMarkdown(text))}`)
+  if (text !== undefined) out.push(textRead(text).shown)
   return out
+}
+
+function textLooks(text: Text, color: Color | undefined): readonly string[] {
+  const out = [`style=${text.style}`, `resize=${text.resize}`]
+  if (text.padding !== undefined) out.push(`padding=${sidesWords(text.padding)}`)
+  const align = uniformAlign(text)
+  if (align !== undefined && align !== "left") out.push(`align=${align}`)
+  if (color !== undefined && colorWords(color) !== "text") out.push(`color=${colorWords(color)}`)
+  out.push(...overrideWords(text))
+  if (text.alignV !== "top") out.push(`alignV=${text.alignV}`)
+  const before = uniformPara(text, "spaceBefore")
+  const after = uniformPara(text, "spaceAfter")
+  if (before !== undefined && before !== 0) out.push(`spaceBefore=${num(before)}`)
+  if (after !== undefined && after !== 0) out.push(`spaceAfter=${num(after)}`)
+  return out
+}
+
+type TextRead = {
+  readonly looks: readonly string[]
+  readonly color: Color | undefined
+  readonly words: string
+  readonly shown: string
+}
+
+const textReads = new WeakMap<Text, TextRead>()
+
+export function textRead(text: Text): TextRead {
+  const known = textReads.get(text)
+  if (known !== undefined) return known
+  const color = uniformColor(text)
+  const words = textToMarkdown(text)
+  const read = { looks: textLooks(text, color), color, words, shown: `text=${verbatim(words)}` }
+  textReads.set(text, read)
+  return read
 }
 
 export const keptNames = {
@@ -323,6 +348,25 @@ function slideLine(node: Node): string {
     ...(notes === undefined || notes.chars === "" ? [] : [`notes=${verbatim(notes.chars)}`]),
     ...(group === undefined ? [] : [`group=${group}`]),
   ].join(" ")
+}
+
+export const textWork = (text: Text): number =>
+  1 +
+  Math.floor(
+    (text.chars.length + layoutChecked.stepsPerLine * (text.paras.length + text.spans.length)) /
+      layoutChecked.stepsPerLayer,
+  )
+
+export async function wordsAhead(doom: Doom, slides: readonly NodeId[]): Promise<void> {
+  const turn = turns(layoutChecked.turn)
+  for (const slide of slides)
+    for (const node of descendantsOf(doom, slide)) {
+      const text = propOf(node, "text")
+      if (text === undefined || textReads.has(text)) continue
+      textRead(text)
+      turn.spend(textWork(text))
+      await turn.give()
+    }
 }
 
 export function readForAgent(

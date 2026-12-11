@@ -30,7 +30,10 @@ const wordsIn = (chars: string) => {
       },
     ],
   })
-  return placeholderProblems(fold, [doom.slidesOf(fold)[0]!.id]).map(({ words }) => words)
+  const checking = placeholderProblems(fold, [doom.slidesOf(fold)[0]!.id])
+  let step = checking.next()
+  while (step.done !== true) step = checking.next()
+  return step.value.map(({ words }) => words)
 }
 
 const filler = "The Nordic stores grew margin through the year. ".repeat(140)
