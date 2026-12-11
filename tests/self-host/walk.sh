@@ -175,7 +175,8 @@ echo "published: $published"
 [ "$(compose exec -T app id -u)" != "0" ] || fail "the app runs as root"
 echo "files volume: $(compose exec -T app stat -c '%U %a %n' /data /data/files /data/aira-user-secret | tr '\n' ';')"
 secret=$(compose exec -T app cat /data/aira-user-secret)
-if compose logs --no-color | found -F "$secret"; then fail "the generated secret is in the log"; fi
+logs=$(compose logs --no-color)
+if found -F "$secret" <<< "$logs"; then fail "the generated secret is in the log"; fi
 echo "image: $(docker image inspect airdesign:local --format '{{.Size}}' | awk '{ printf "%.0f MB", $1 / 1000000 }')"
 echo "memory after the walk: $(docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' $(compose ps -q) | tr '\n' ';')"
 
@@ -211,7 +212,8 @@ say ""
 stop_stack
 printf '%s\n' "AIRA_ANTHROPIC_KEY=$dummy_key" "AIRA_MODEL=$operator_model" "ANTHROPIC_BASE_URL=http://$stand_in:8080" >> .env
 start_stack up-3 "third start, with an Aira key" 300
-if compose logs --no-color --no-log-prefix app | found -F "$aira_off_log"; then fail "the start with a key still says Aira is off"; fi
+logs=$(compose logs --no-color --no-log-prefix app)
+if found -F "$aira_off_log" <<< "$logs"; then fail "the start with a key still says Aira is off"; fi
 docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 > /dev/null
 timeout 30 bash -c "until docker logs $stand_in 2>&1 | found 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
 addresses="$addresses $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
