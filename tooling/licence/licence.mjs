@@ -137,6 +137,11 @@ export const noticeText = (root, config) =>
     "",
     "Fonts that the API fetches by name at run time keep the licence of their source.",
     "",
+    "Packages installed from npm keep their own licences. Two of them ask more than the MIT License of anyone who hands out a built copy of the API:",
+    "",
+    "- libvips (@img/sharp-libvips-*), which sharp loads in the API as a shared library. Licence: LGPL-3.0-or-later. Pass on its licence and notice, offer its source, and leave it replaceable.",
+    "- The Sentry command-line tool (sentry), installed with @sentry/node and never run by AirDesign. Licence: FSL-1.1-Apache-2.0, which allows any use except one that competes with Sentry.",
+    "",
     `This file is written by ${write} from ${configFile} and the source lists it names.`,
     "",
   ].join("\n")
@@ -307,7 +312,7 @@ export const licenceStale = (root) => {
   }))
 }
 
-const oldWords = "\\bAGPL\\b|Affero|commercial licen[cs]e"
+const oldWords = "\\bAGPL|Affero|commercial[- ]licen[cs]e"
 export const mayNameOldWords = [
   "tooling/licence/licence.mjs",
   "tooling/licence/licence-mit.test.mjs",
