@@ -4,6 +4,9 @@ import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { type inkBox, limits } from "@airdesign/doom"
 
+import { DrawingBudget, type Budget, type Hold } from "./drawing-budget.js"
+
+export { newcomer } from "./drawing-budget.js"
 import { FairQueue, type Shares } from "./fair-queue.js"
 
 export type SvgAsk = {
@@ -54,6 +57,8 @@ type PictureLimits = Shares & {
 
 export const busy = "busy"
 
+export const spent = "spent"
+
 export const pictureLimits: PictureLimits = {
   drawMs: 3_000,
   readMs: 10_000,
@@ -72,46 +77,71 @@ const appFolder = fileURLToPath(new URL("../../../../", import.meta.url))
 const svgFonts = fileURLToPath(new URL("../../fonts/svg-fonts.conf", import.meta.url))
 
 type Settled = Done | undefined
-type Job = { readonly ask: PictureAsk; readonly settle: (done: Settled) => void }
+type Job = {
+  readonly ask: PictureAsk
+  readonly lane: string
+  readonly hold: Hold | undefined
+  readonly settle: (done: Settled) => void
+}
+
+type WorkerOptions = {
+  readonly limits?: PictureLimits
+  readonly file?: URL
+  readonly budget?: Budget
+  readonly now?: () => number
+}
 
 export class PictureWorker {
   private child: ChildProcess | undefined
-  private current: { readonly id: number; readonly job: Job; readonly deadline: NodeJS.Timeout } | undefined
+  private current:
+    | { readonly id: number; readonly job: Job; readonly deadline: NodeJS.Timeout; readonly started: number }
+    | undefined
   private idle: NodeJS.Timeout | undefined
   private nextId = 0
   private readonly queue: FairQueue<Job>
   private readonly limits: PictureLimits
   private readonly file: URL
+  private readonly now: () => number
+  readonly budget: Budget
 
-  constructor(given: PictureLimits = pictureLimits, file: URL = childFile) {
-    this.limits = given
-    this.file = file
-    this.queue = new FairQueue(given)
+  constructor(options: WorkerOptions = {}) {
+    this.limits = options.limits ?? pictureLimits
+    this.file = options.file ?? childFile
+    this.now = options.now ?? (() => this.budget.time?.() ?? 0)
+    this.budget = options.budget ?? new DrawingBudget({})
+    this.queue = new FairQueue(this.limits)
   }
 
-  draw(lane: string, ask: SvgAsk): Promise<Drawn | undefined | typeof busy> {
-    return this.asked(lane, { op: "draw", ...ask }) as Promise<Drawn | undefined | typeof busy>
+  draw(lane: string, ask: SvgAsk): Promise<Drawn | undefined | Turned> {
+    return this.asked(lane, { op: "draw", ...ask }, true) as Promise<Drawn | undefined | Turned>
   }
 
-  cut(lane: string, bytes: Uint8Array): Promise<Cut | undefined | typeof busy> {
-    return this.asked(lane, { op: "cut", bytes }) as Promise<Cut | undefined | typeof busy>
+  cut(lane: string, bytes: Uint8Array): Promise<Cut | undefined | Turned> {
+    return this.asked(lane, { op: "cut", bytes }, true) as Promise<Cut | undefined | Turned>
   }
 
-  accept(lane: string, bytes: Uint8Array): Promise<Accepted | undefined | typeof busy> {
-    return this.asked(lane, { op: "accept", bytes }) as Promise<Accepted | undefined | typeof busy>
+  accept(lane: string, bytes: Uint8Array): Promise<Accepted | undefined | Turned> {
+    return this.asked(lane, { op: "accept", bytes }, true) as Promise<Accepted | undefined | Turned>
   }
 
   size(lane: string, bytes: Uint8Array): Promise<Accepted | undefined | typeof busy> {
-    return this.asked(lane, { op: "size", bytes }) as Promise<Accepted | undefined | typeof busy>
+    return this.asked(lane, { op: "size", bytes }, false) as Promise<Accepted | undefined | typeof busy>
   }
 
-  view(lane: string, bytes: Uint8Array, side: number): Promise<Viewed | undefined | typeof busy> {
-    return this.asked(lane, { op: "view", bytes, side }) as Promise<Viewed | undefined | typeof busy>
+  view(lane: string, bytes: Uint8Array, side: number, fresh = false): Promise<Viewed | undefined | Turned> {
+    return this.asked(lane, { op: "view", bytes, side }, fresh) as Promise<Viewed | undefined | Turned>
   }
 
-  private asked(lane: string, ask: PictureAsk): Promise<Settled | typeof busy> {
+  private killMs(ask: PictureAsk): number {
+    return ask.op === "draw" || ask.op === "accept" ? this.limits.drawMs : this.limits.readMs
+  }
+
+  private async asked(lane: string, ask: PictureAsk, fresh: boolean): Promise<Settled | Turned> {
+    const hold = fresh ? await this.budget.admit(lane) : undefined
+    if (fresh && hold === undefined) return spent
     return new Promise((settle) => {
-      if (!this.queue.add(lane, { ask, settle })) {
+      if (!this.queue.add(lane, { ask, lane, hold, settle })) {
+        this.budget.spend(lane, 0, hold)
         settle(busy)
         return
       }
@@ -127,8 +157,9 @@ export class PictureWorker {
   private finish(done: Settled): void {
     if (this.current === undefined) return
     clearTimeout(this.current.deadline)
-    const { job } = this.current
+    const { job, started } = this.current
     this.current = undefined
+    this.budget.spend(job.lane, this.now() - started, job.hold)
     job.settle(done)
     this.pump()
   }
@@ -179,18 +210,22 @@ export class PictureWorker {
       return
     }
     const id = this.nextId++
-    const ms = job.ask.op === "draw" || job.ask.op === "accept" ? this.limits.drawMs : this.limits.readMs
+    const ms = this.killMs(job.ask)
     const deadline = setTimeout(() => {
       this.stop()
       this.finish(undefined)
     }, ms)
-    this.current = { id, job, deadline }
+    this.current = { id, job, deadline, started: this.now() }
     const asked: PictureAsked = { ...job.ask, id, pixels: limits.pixels }
     child.send(asked)
   }
 }
 
-const shared = new PictureWorker()
+type Turned = typeof busy | typeof spent
+
+export const drawingBudget = new DrawingBudget({})
+
+const shared = new PictureWorker({ budget: drawingBudget })
 
 export const drawSvg = (lane: string, ask: SvgAsk) => shared.draw(lane, ask)
 
@@ -200,4 +235,5 @@ export const acceptSvg = (lane: string, bytes: Uint8Array) => shared.accept(lane
 
 export const sizeSvg = (lane: string, bytes: Uint8Array) => shared.size(lane, bytes)
 
-export const viewSvg = (lane: string, bytes: Uint8Array, side: number) => shared.view(lane, bytes, side)
+export const viewSvg = (lane: string, bytes: Uint8Array, side: number, fresh = false) =>
+  shared.view(lane, bytes, side, fresh)

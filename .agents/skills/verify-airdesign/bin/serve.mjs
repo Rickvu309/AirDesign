@@ -33,18 +33,18 @@ async function serveSignInPage(front, signInWorker, req, res, appOrigin) {
 
 const originalBase = "/verify-original"
 
-function serveOriginal(originals, pathname, req, res) {
+function serveOriginal(originals, address, req, res) {
   const chunks = []
   req.on("data", (chunk) => chunks.push(chunk))
   req.on("end", () => {
     try {
       if (req.method === "PUT") {
-        originals.put(pathname, new Uint8Array(Buffer.concat(chunks)), req.headers)
+        originals.put(address, new Uint8Array(Buffer.concat(chunks)), req.headers)
         res.writeHead(200).end()
         return
       }
-      const bytes = originals.get(pathname)
-      res.writeHead(200, { "content-type": "application/octet-stream" }).end(Buffer.from(bytes))
+      const { bytes, headers } = originals.served(address)
+      res.writeHead(200, { ...headers, "x-content-type-options": "nosniff" }).end(Buffer.from(bytes))
     } catch (error) {
       res.writeHead(req.method === "PUT" ? 412 : 404).end(String(error.message ?? error))
     }
@@ -224,7 +224,7 @@ async function startStack(
   })
   const frontServer = createServer((req, res) => {
     const pathname = new URL(req.url ?? "/", "http://front").pathname
-    if (pathname.startsWith(`${originalBase}/`)) serveOriginal(originals, pathname, req, res)
+    if (pathname.startsWith(`${originalBase}/`)) serveOriginal(originals, req.url ?? pathname, req, res)
     else if (signInPages.has(pathname)) void serveSignInPage(front, signInWorker.default, req, res, origins.app)
     else shelves.serveFront(door, req, res)
   })

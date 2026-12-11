@@ -7,7 +7,7 @@ export type OriginalUpload = SignedOriginal & { readonly headers: Readonly<Recor
 
 export interface OriginalStore {
   read(key: string): Promise<Uint8Array | undefined>
-  write(key: string, bytes: Uint8Array): Promise<void>
+  write(key: string, bytes: Uint8Array): Promise<boolean>
   copy(from: string, to: string): Promise<boolean>
   upload(key: string, bytes: number): Promise<OriginalUpload>
   download(key: string): Promise<SignedOriginal>

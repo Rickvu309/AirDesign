@@ -1,11 +1,13 @@
 import { limits, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
-import { busy, viewSvg } from "../platform/svg-draw.js"
+import { busy, spent, viewSvg } from "../platform/svg-draw.js"
 
 export const viewSides = { full: 4096, card: 512 } as const
 
 const fallbackSide = 2048
+
+export const drawingRoom = (stores: number): number => Math.min(1_000_000, Math.floor(stores / 100))
 
 export type ViewSize = keyof typeof viewSides
 
@@ -16,7 +18,8 @@ type Viewing = {
   readonly store: OriginalStore
   readonly lane: string
   readonly size: ViewSize
-  readonly charge?: (bytes: number) => Promise<void>
+  readonly fresh?: boolean
+  readonly charge?: (bytes: number) => Promise<boolean>
 }
 
 const kept = new Map<string, Uint8Array | null>()
@@ -39,27 +42,36 @@ let waitingBytes = 0
 
 const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 
-async function drawnView(lane: string, stored: Uint8Array, side: number) {
+async function drawnView(lane: string, stored: Uint8Array, side: number, fresh: boolean) {
   for (let tried = 1; ; tried += 1) {
-    const made = await viewSvg(lane, stored, side)
-    if (made !== busy || tried >= viewWait.tries || waitingBytes + stored.byteLength > viewWait.bytes) return made
+    const made = await viewSvg(lane, stored, side, fresh)
+    const waits = made === busy || made === spent
+    if (!waits || tried >= viewWait.tries || waitingBytes + stored.byteLength > viewWait.bytes) return made
     waitingBytes += stored.byteLength
     await pause(viewWait.step)
     waitingBytes -= stored.byteLength
   }
 }
 
+async function drawn(lane: string, stored: Uint8Array, size: ViewSize, fresh: boolean) {
+  const side = viewSides[size]
+  const first = await drawnView(lane, stored, side, fresh)
+  const made = first === undefined && side > fallbackSide ? await drawnView(lane, stored, fallbackSide, fresh) : first
+  if (made === busy || made === spent) return made
+  return made === undefined || "refusal" in made ? undefined : made.bytes
+}
+
 async function made(name: string, stored: Uint8Array, viewing: Viewing): Promise<Uint8Array | undefined | typeof busy> {
   const durable = await viewing.store.read(name)
   if (durable !== undefined) return keep(name, durable)
-  const side = viewSides[viewing.size]
-  const first = await drawnView(viewing.lane, stored, side)
-  const drawn = first === undefined && side > fallbackSide ? await drawnView(viewing.lane, stored, fallbackSide) : first
-  if (drawn === busy) return busy
-  if (drawn === undefined || "refusal" in drawn) return keep(name, null)
-  await viewing.store.write(name, drawn.bytes)
-  await viewing.charge?.(drawn.bytes.byteLength)
-  return keep(name, drawn.bytes)
+  const bytes = await drawn(viewing.lane, stored, viewing.size, viewing.fresh === true)
+  if (bytes === busy || bytes === spent) return busy
+  if (bytes === undefined) return keep(name, null)
+  const charge = viewing.charge ?? (async () => true)
+  if (!(await charge(bytes.byteLength))) return keep(name, null)
+  if (!(await viewing.store.write(name, bytes))) await charge(-bytes.byteLength)
+  else if (!(await charge(0))) await viewing.store.delete(name)
+  return keep(name, bytes)
 }
 
 const making = new Map<string, Promise<Uint8Array | undefined | typeof busy>>()
@@ -84,4 +96,28 @@ export async function viewOf(stored: Uint8Array, viewing: Viewing): Promise<Uint
   const started = made(name, stored, viewing).finally(() => making.delete(name))
   making.set(name, started)
   return started
+}
+
+type Drawings = ReadonlyMap<ViewSize, Uint8Array>
+
+export async function drawingsOf(
+  lane: string,
+  stored: Uint8Array,
+): Promise<Drawings | "type" | typeof busy | typeof spent> {
+  if (mediaTypeOf(stored) !== "image/svg+xml") return new Map()
+  const views = new Map<ViewSize, Uint8Array>()
+  for (const size of Object.keys(viewSides) as ViewSize[]) {
+    const bytes = await drawn(lane, stored, size, true)
+    if (bytes === busy || bytes === spent) return bytes
+    if (bytes === undefined) return "type"
+    views.set(size, bytes)
+  }
+  return views
+}
+
+export const drawingBytes = (views: Drawings): number =>
+  [...views.values()].reduce((sum, bytes) => sum + bytes.byteLength, 0)
+
+export async function keepDrawings(store: OriginalStore, key: string, views: Drawings): Promise<void> {
+  await Promise.all([...views].map(([size, bytes]) => store.write(`${key}.${size}`, bytes)))
 }

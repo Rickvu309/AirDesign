@@ -60,7 +60,7 @@ describe("an SVG is shown as a rendition made once, or as itself when it is one 
       store,
       lane: "reader@example.com",
       size: "full",
-      charge: async (bytes: number) => void charged.push(bytes),
+      charge: async (bytes: number) => (bytes !== 0 && charged.push(bytes), true),
     } as const
     const view = await viewOf(logo, viewing)
     expect(view instanceof Uint8Array && mediaTypeOf(view)).toBe("image/png")
@@ -114,10 +114,66 @@ describe("viewers of a slide full of SVGs all get their pictures the first time"
       store,
       lane: "author@example.com",
       size: "full",
-      charge: async (bytes: number) => void charged.push(bytes),
+      charge: async (bytes: number) => (bytes !== 0 && charged.push(bytes), true),
     } as const
     const [one, two] = await Promise.all([viewOf(logoOf(99), viewing), viewOf(logoOf(99), viewing)])
     expect(one).toEqual(two)
     expect(charged).toHaveLength(1)
+  }, 60_000)
+})
+
+describe("a drawing is kept only once it is paid for, and only while its picture is kept", () => {
+  const logo = encoded(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><rect width="90" height="90" fill="teal"/></svg>',
+  )
+
+  it("keeps no drawing and charges nothing when its owner has no room for it", async () => {
+    const store = new LocalOriginalStore()
+    const asked: number[] = []
+    const view = await viewOf(logo, {
+      key: "media/full/deck/logo",
+      store,
+      lane: "full@example.com",
+      size: "full",
+      charge: async (bytes) => (asked.push(bytes), false),
+    })
+    expect(view).toBeUndefined()
+    expect(asked).toHaveLength(1)
+    expect(await store.read("media/full/deck/logo.full")).toBeUndefined()
+  }, 60_000)
+
+  it("gives the charge back when another server kept the same drawing first", async () => {
+    const store = new LocalOriginalStore()
+    const racing = Object.assign(Object.create(store) as LocalOriginalStore, {
+      read: async () => undefined,
+      write: async (key: string, bytes: Uint8Array) => (await store.write(key, bytes), false),
+    })
+    let charged = 0
+    const view = await viewOf(logo, {
+      key: "media/race2/deck/logo",
+      store: racing,
+      lane: "author@example.com",
+      size: "card",
+      charge: async (bytes) => ((charged += bytes), true),
+    })
+    expect(view instanceof Uint8Array).toBe(true)
+    expect(charged).toBe(0)
+  }, 60_000)
+
+  it("removes a drawing it kept while its picture was deleted", async () => {
+    const store = new LocalOriginalStore()
+    let held = true
+    const view = await viewOf(logo, {
+      key: "media/gone/deck/logo",
+      store,
+      lane: "author@example.com",
+      size: "card",
+      charge: async (bytes) => {
+        if (bytes !== 0) held = false
+        return bytes !== 0 || held
+      },
+    })
+    expect(view instanceof Uint8Array).toBe(true)
+    expect(await store.read("media/gone/deck/logo.card")).toBeUndefined()
   }, 60_000)
 })

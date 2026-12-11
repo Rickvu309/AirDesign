@@ -1,12 +1,12 @@
 import { type AcceptedMedia, type Hex, acceptedMedia } from "@airdesign/doom"
 import { brandColor } from "@airdesign/taste"
 
-import { busy, cutRaster, drawSvg } from "./svg-draw.js"
+import { busy, cutRaster, drawSvg, spent } from "./svg-draw.js"
 
 export class Busy extends Error {}
 
-function done<Done>(answer: Done | undefined | typeof busy): Done {
-  if (answer === busy) throw new Busy()
+function done<Done>(answer: Done | undefined | typeof busy | typeof spent): Done {
+  if (answer === busy || answer === spent) throw new Busy()
   if (answer === undefined) throw new Error("picture")
   return answer
 }
@@ -26,5 +26,5 @@ const colorSide = 160
 
 export async function inkColor(bytes: Uint8Array, lane: string): Promise<Hex | undefined> {
   const drawn = await drawSvg(lane, { bytes, density: 144, width: colorSide, height: colorSide, fit: "inside" })
-  return drawn === undefined || drawn === busy ? undefined : brandColor(drawn.rgba, 4)
+  return drawn === undefined || drawn === busy || drawn === spent ? undefined : brandColor(drawn.rgba, 4)
 }

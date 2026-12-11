@@ -30,7 +30,13 @@ it("signs an upload url with the size and no-overwrite headers and a known signa
   expect(signed.expires).toBe("2026-01-02T03:19:05.000Z")
 })
 
+const storedAs = (headers: Readonly<Record<string, string>>) =>
+  vi.fn(async (request: Request) =>
+    request.method === "HEAD" ? new Response(null, { headers }) : new Response(null, { status: 200 }),
+  )
+
 it("signs a download url that serves the bytes as a file to save, never as an image or a page, with a known signature", async () => {
+  vi.stubGlobal("fetch", storedAs({ "content-type": "application/octet-stream", "content-disposition": "attachment" }))
   const signed = await new R2OriginalStore(settings, now).download(key)
   const url = new URL(signed.url)
   expect(url.searchParams.get("response-content-type")).toBe("application/octet-stream")
@@ -86,4 +92,30 @@ it("copies an object inside the bucket without sending its bytes, and reports a 
   expect(request.url).toBe("https://account.r2.cloudflarestorage.com/originals/templates/t/one")
   expect(request.headers.get("x-amz-copy-source")).toBe("/originals/media/a%20b/one")
   expect(request.body).toBeNull()
+})
+
+it.for([
+  ["a page", { "content-type": "text/html" }],
+  ["an SVG", { "content-type": "image/svg+xml" }],
+  ["a file shown in place", { "content-type": "application/octet-stream", "content-disposition": "inline" }],
+] as const)(
+  "stores an object a tab sent as %s again as a file to save before it signs its download",
+  async ([, headers]) => {
+    const fetched = storedAs(headers)
+    vi.stubGlobal("fetch", fetched)
+    await new R2OriginalStore(settings, now).download(key)
+    const rewrite = fetched.mock.calls.map(([request]) => request).find((request) => request.method === "PUT")
+    expect(rewrite?.url).toBe("https://account.r2.cloudflarestorage.com/originals/originals/abc/deck/id")
+    expect(rewrite?.headers.get("x-amz-copy-source")).toBe("/originals/originals/abc/deck/id")
+    expect(rewrite?.headers.get("x-amz-metadata-directive")).toBe("REPLACE")
+    expect(rewrite?.headers.get("content-type")).toBe("application/octet-stream")
+    expect(rewrite?.headers.get("content-disposition")).toBe("attachment")
+  },
+)
+
+it("leaves an object already stored as a file to save as it is", async () => {
+  const fetched = storedAs({ "content-type": "application/octet-stream", "content-disposition": "attachment" })
+  vi.stubGlobal("fetch", fetched)
+  await new R2OriginalStore(settings, now).download(key)
+  expect(fetched.mock.calls.map(([request]) => request.method)).toEqual(["HEAD"])
 })

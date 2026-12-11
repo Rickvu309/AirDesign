@@ -28,7 +28,7 @@ beforeAll(async () => {
     },
     originals: {
       read: async () => undefined,
-      write: async () => {},
+      write: async () => true,
       copy: async () => false,
       upload: async () => ({ ...signed, headers: { "content-length": "5" } }),
       download: async () => signed,

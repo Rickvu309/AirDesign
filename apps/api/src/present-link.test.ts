@@ -231,7 +231,7 @@ describe("a present link", () => {
       const shown = queries.mock.calls.length
       for (let round = 0; round < 3; round += 1) expect(await served()).toEqual([200, 200, 200])
       expect(folds()).toBe(1)
-      expect(queries.mock.calls.length - shown).toBe(9 * 2 + shas.length)
+      expect(queries.mock.calls.length - shown).toBe(9 * 2 + shas.length * 2)
       expect((await stack.edit(owner, deck, [{ node: "p:2", prop: "hidden", value: true }] as never)).ok).toBe(true)
       queries.mockClear()
       for (let round = 0; round < 3; round += 1) expect(await served()).toEqual([200, 404, 200])

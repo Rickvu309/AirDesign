@@ -1,7 +1,7 @@
 import { acceptedMedia, limits, mediaTypeOf, mediaTypes, type MediaType } from "@airdesign/doom"
 import { anonymousLane } from "./fair-queue.js"
 import { Busy, cutToInk } from "./picture-ink.js"
-import { acceptSvg, busy } from "./svg-draw.js"
+import { acceptSvg, busy, spent } from "./svg-draw.js"
 import { collected, pinnedAddress, pinnedNet, type PinnedNet } from "./pinned-net.js"
 import { imageAddress, type WebAddress } from "./web-address.js"
 
@@ -120,7 +120,7 @@ export async function fetchImage(
 async function readSvg(raw: Uint8Array, lane: string): Promise<FetchedImage> {
   if (raw.byteLength > limits.svgBytes) return refused("size")
   const read = await acceptSvg(lane, raw)
-  if (read === busy) return refused("busy")
+  if (read === busy || read === spent) return refused("busy")
   if (read === undefined) return refused("type")
   if ("refusal" in read) return refused(read.refusal)
   return { ok: true, bytes: read.bytes, type: "image/svg+xml", width: read.width, height: read.height, alpha: true }

@@ -29,12 +29,18 @@ async function overShown(first: doom.Doom, pixels: Pixels): Promise<boolean> {
 
 const previewSql = "select preview_fold from deck.template where id = $1 and owner = $2"
 
-export async function shownTooLarge(db: Sql, template: string, email: string, store: OriginalStore | undefined) {
+export async function shownTooLarge(
+  db: Sql,
+  template: string,
+  email: string,
+  store: OriginalStore | undefined,
+  stores: number,
+) {
   const held = (await db.query<{ preview_fold: unknown }>(previewSql, [template, email])).rows[0]
   const first = held?.preview_fold === null || held === undefined ? undefined : doom.readFold(held.preview_fold)
   if (first === undefined) return false
   return overShown(first, async (sha256) => {
-    const bytes = await templateMediaBytes(db, { template, sha256 }, email, store, "card")
+    const bytes = await templateMediaBytes(db, { template, sha256 }, email, store, stores, "card")
     if (bytes === undefined || bytes === "busy") return undefined
     return doom.mediaTypeOf(bytes) === "image/svg+xml" ? { width: card, height: card } : doom.mediaSize(bytes)
   })

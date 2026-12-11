@@ -159,7 +159,7 @@ it("loads at most a few font files at once, so many asked families cannot hold m
         )
       return new Uint8Array(1_000_000)
     },
-    write: async () => {},
+    write: async () => true,
   }
   const source = new FontSource(store, async () => new Response(null, { status: 500 }))
   const answers = await Promise.all(families.map((family) => source.file(family, "Face.ttf")))
@@ -266,7 +266,7 @@ function slowStore(waitMs: number) {
         `name: "${family.family}"\nlicense: "${family.license}"\nfonts {\n style: "normal"\n weight: 400\n filename: "Face-Regular.ttf"\n}`,
       )
     },
-    write: async () => {},
+    write: async () => true,
   }
 }
 

@@ -56,14 +56,16 @@ export class R2OriginalStore implements OriginalStore {
     return new Uint8Array(await response.arrayBuffer())
   }
 
-  async write(key: string, bytes: Uint8Array): Promise<void> {
+  async write(key: string, bytes: Uint8Array): Promise<boolean> {
     const response = await this.signer.fetch(this.address(key), {
       method: "PUT",
       headers: { ...originalHeaders(bytes.length), "content-type": savedAsFile["content-type"] },
       body: Buffer.from(bytes),
       signal: AbortSignal.timeout(30_000),
     })
-    if (!response.ok && response.status !== 412) throw new Error("storage")
+    if (response.status === 412) return false
+    if (!response.ok) throw new Error("storage")
+    return true
   }
 
   async copy(from: string, to: string): Promise<boolean> {
@@ -83,7 +85,25 @@ export class R2OriginalStore implements OriginalStore {
     return { ...(await this.signed(key, "PUT", headers)), headers }
   }
 
+  private async savedAsFile(key: string): Promise<void> {
+    const head = await this.signer.fetch(this.address(key), { method: "HEAD", signal: AbortSignal.timeout(10_000) })
+    if (!head.ok) return
+    const kept = Object.entries(savedAsFile).every(([name, value]) => head.headers.get(name) === value)
+    if (kept) return
+    const response = await this.signer.fetch(this.address(key), {
+      method: "PUT",
+      headers: {
+        "x-amz-copy-source": new URL(this.address(key)).pathname,
+        "x-amz-metadata-directive": "REPLACE",
+        ...savedAsFile,
+      },
+      signal: AbortSignal.timeout(30_000),
+    })
+    if (!response.ok) throw new Error("storage")
+  }
+
   async download(key: string): Promise<SignedOriginal> {
+    await this.savedAsFile(key)
     return this.signed(key, "GET", {})
   }
 

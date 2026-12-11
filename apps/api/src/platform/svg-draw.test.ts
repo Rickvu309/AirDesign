@@ -24,7 +24,10 @@ it("stops admitting new lanes at its ceiling, however many accounts each ask for
 })
 
 it("draws one account's pictures in turn with another's, and answers past its share that it is busy", async () => {
-  const worker = new PictureWorker(pictureLimits, new URL("./testing/slow-picture-child.ts", import.meta.url))
+  const worker = new PictureWorker({
+    limits: pictureLimits,
+    file: new URL("./testing/slow-picture-child.ts", import.meta.url),
+  })
   const done: string[] = []
   const asked = (lane: string, name: string) =>
     worker.draw(lane, ask).then((answer) => {
@@ -50,7 +53,7 @@ it("draws an SVG's words in the faces AirDesign ships, whatever fonts the server
       height: 100,
       fit: "fill",
     })
-    if (drawn === undefined || drawn === busy) throw new Error("not drawn")
+    if (drawn === undefined || typeof drawn === "string") throw new Error("not drawn")
     let widest = 0
     for (let at = 3; at < drawn.rgba.length; at += 4)
       if (drawn.rgba[at]! > 0) widest = Math.max(widest, ((at - 3) / 4) % drawn.width)

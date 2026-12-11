@@ -12,7 +12,7 @@ const digestOf = (bytes: Uint8Array) => createHash("sha256").update(bytes).diges
 
 const readers = {
   storedMedia: (db: Sql, name: string, store: LocalOriginalStore) =>
-    storedMedia(db, "deck" as DeckId, storedPicture(name), store),
+    storedMedia(db, "deck" as DeckId, storedPicture(name), store, Number.POSITIVE_INFINITY),
   storedPixelSize: (db: Sql, name: string, store: LocalOriginalStore) =>
     storedPixelSize(db, "deck" as DeckId, storedPicture(name), store),
 }
