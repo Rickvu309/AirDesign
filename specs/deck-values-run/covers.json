@@ -10,8 +10,8 @@
     {
       "file": "packages/doom/src/history/value-rules.ts",
       "names": ["valuesAfter"],
-      "digest": "4fc66bb5d1ec",
-      "blob": "8d5b54afd0cb53848cfd1b7f49dcb1672f116515"
+      "digest": "6fbe2d95cc49",
+      "blob": "e533970d51c1154f6873e150474d95e3383c3381"
     },
     {
       "file": "packages/doom/src/intents/intent-copy.ts",

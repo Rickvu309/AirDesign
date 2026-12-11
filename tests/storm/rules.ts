@@ -363,7 +363,8 @@ const sameSet = (prop: string, one: unknown, two: unknown) =>
     : doom.sameValue(one ?? null, two ?? null)
 
 export function handOf(fold: doom.Doom, write: doom.Write): Hand | undefined {
-  if (write.prop === "bound" || write.prop.startsWith("hand.")) return undefined
+  const kind = doom.cellOf(write.prop).kind
+  if (kind === "binding" || kind === "mark") return undefined
   const was = valueOf(fold, write.node, write.prop)
   if (doom.sameValue(was ?? null, write.value ?? null)) return undefined
   const hand = { node: write.node, prop: write.prop, value: write.value }

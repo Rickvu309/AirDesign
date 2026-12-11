@@ -5,19 +5,19 @@
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
       "digest": "c120ddd8ddb3",
-      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
+      "blob": "19f4644ac3c2af5058a069a335ed66f397d31bc4"
     },
     {
       "file": "packages/doom/src/history/undo-keeps-link.ts",
       "names": ["keepsLink"],
       "digest": "e5168417efb7",
-      "blob": "c350db2612d2337edcedf8362f96c7d8fff76c38"
+      "blob": "d3b735a537124664ab2d27ad027cea5f777061c9"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["completedEdit", "detachingWrites"],
-      "digest": "2b166f5cc3a8",
-      "blob": "4b40f4212b16c4e27314c50b39191bc3d1f12860"
+      "digest": "037c7bbaf2ff",
+      "blob": "dd4ee93617aab41bebce8b395dab2be2ee6cb38d"
     }
   ]
 }

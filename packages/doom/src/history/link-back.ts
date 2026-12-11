@@ -1,10 +1,8 @@
 import type { Doom, Write } from "../model/index.js"
-import { descendantsOf, isHandWriteKey, keptByHand, parentOf, propOf, rev, unmarkedHandEdit } from "../model/index.js"
-import type { NodeId, Rev, WriteKey } from "../model/index.js"
+import { cellOf, changedByHand, descendantsOf, parentOf, propOf, rev } from "../model/index.js"
+import type { NodeId, Rev } from "../model/index.js"
 
 type Parent = (node: NodeId) => NodeId | undefined
-
-const bindings: ReadonlySet<WriteKey> = new Set(["origin", "bound"])
 
 function within(parent: Parent, node: NodeId, root: NodeId, most: number): boolean {
   for (let at = parent(node), hops = 0; at !== undefined && hops <= most; at = parent(at), hops += 1)
@@ -13,19 +11,18 @@ function within(parent: Parent, node: NodeId, root: NodeId, most: number): boole
 }
 
 function detachedSince(now: Doom, root: NodeId, since: Rev, mine: (at: Rev) => boolean, then?: Parent): boolean {
-  const later = (node: NodeId, detaches: (key: WriteKey) => boolean) =>
+  const later = (node: NodeId, isRoot: boolean) =>
     [...(now.revs.get(node) ?? [])].some(
-      ([key, at]) => at > since && !mine(at) && !bindings.has(key) && !isHandWriteKey(key) && detaches(key),
+      ([key, at]) => at > since && !mine(at) && changedByHand(cellOf(key), now.nodes.get(node), isRoot),
     )
-  const lost = (node: NodeId, key: WriteKey) => unmarkedHandEdit(now.nodes.get(node), key)
-  if (later(root, (key) => !keptByHand(key, true) || lost(root, key))) return true
+  if (later(root, true)) return true
   const parent: Parent = (node) => parentOf(now.nodes.get(node))?.id
   return [...now.nodes.keys()].some(
     (node) =>
       node !== root &&
       (within(parent, node, root, now.nodes.size) ||
         (then !== undefined && within(then, node, root, now.nodes.size))) &&
-      later(node, (key) => !keptByHand(key, false) || lost(node, key)),
+      later(node, false),
   )
 }
 

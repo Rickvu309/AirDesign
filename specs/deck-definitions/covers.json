@@ -4,14 +4,14 @@
     {
       "file": "packages/doom/src/history/definition-rules.ts",
       "names": ["definitionWriteRefusal", "definitionsRefusal", "pinnedSince"],
-      "digest": "42b708bdcfba",
-      "blob": "f9332c359bd622977aeab96f0803b235197e860a"
+      "digest": "2b0a0c7c510f",
+      "blob": "ebd42bad85399929ece2122f8eb3d35fa1c06a9b"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["settleDefinitions"],
       "digest": "f7823b83faef",
-      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
+      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
     },
     {
       "file": "packages/doom/src/history/invert.ts",

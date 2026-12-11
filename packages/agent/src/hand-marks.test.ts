@@ -67,7 +67,10 @@ const unmarked = (fold: doom.Doom) =>
         }),
       ),
       revs: new Map(
-        [...fold.revs].map(([id, revs]) => [id, new Map([...revs].filter(([key]) => !key.startsWith("hand.")))]),
+        [...fold.revs].map(([id, revs]) => [
+          id,
+          new Map([...revs].filter(([key]) => doom.cellOf(key)?.kind !== "mark")),
+        ]),
       ),
     }),
   )

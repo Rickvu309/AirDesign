@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "discardInsertedBlocks"],
-      "digest": "f51fa84fdaef",
-      "blob": "777e2c18b3ffca79f14ec108f764c5466610b314"
+      "digest": "ff919fdb7cd8",
+      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -23,13 +23,13 @@
       "file": "packages/doom/src/model/read-write.ts",
       "names": ["readWrite", "readEdit"],
       "digest": "3326e59e7221",
-      "blob": "3acb80a3645cc78b97a2dc25f70ca603489792b0"
+      "blob": "048f20cac56d93e1cbc95c2c95c1275b67b11831"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
       "digest": "c120ddd8ddb3",
-      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
+      "blob": "19f4644ac3c2af5058a069a335ed66f397d31bc4"
     },
     {
       "file": "packages/doom/src/history/land.ts",

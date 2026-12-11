@@ -35,7 +35,7 @@
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
       "digest": "30288a784d47",
-      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
+      "blob": "19f4644ac3c2af5058a069a335ed66f397d31bc4"
     },
     {
       "file": "packages/doom/src/model/parent-landing.ts",
@@ -46,8 +46,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
-      "digest": "d3ed7400ddbc",
-      "blob": "777e2c18b3ffca79f14ec108f764c5466610b314"
+      "digest": "9d597de4896a",
+      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { compileIntents, intentWrites } from "../intents/index.js"
 import { applyEdit, duplicateWrites, land, onTop, undo } from "../history/index.js"
 import type { TreeNode } from "../history/index.js"
-import { childrenOf, completedEdit, isRefusal, propOf, rev } from "../model/index.js"
+import { cellOf, childrenOf, completedEdit, isRefusal, propOf, rev } from "../model/index.js"
 import type { Author, Doom, Text, Write } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { agent, ids, person } from "../testing/sample-deck.js"
@@ -53,7 +53,7 @@ function redrawn(doom: Doom, root: NodeId, base: TreeNode, next: TreeNode) {
 }
 
 const handOf = (doom: Doom, node: NodeId) => propOf(doom.nodes.get(node), "hand")
-const marksIn = (writes: readonly Write[]) => writes.filter(({ prop }) => prop.startsWith("hand."))
+const marksIn = (writes: readonly Write[]) => writes.filter(({ prop }) => cellOf(prop)?.kind === "mark")
 const linked = (doom: Doom, root: NodeId) => propOf(doom.nodes.get(root), "origin") !== undefined
 const textAt = (doom: Doom, node: NodeId) => propOf(doom.nodes.get(node), "text")
 const bold = (text: Text): Text => ({ ...text, spans: [{ end: text.chars.length, bold: true }] })

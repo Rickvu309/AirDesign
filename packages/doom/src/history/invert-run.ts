@@ -1,17 +1,15 @@
 import type { Doom, Landed, Node, Write } from "../model/index.js"
-import { parentOf, propOf } from "../model/index.js"
+import { parentOf } from "../model/index.js"
 import { readLanded } from "../model/index.js"
 import { type NodeId, type Rev, readNodeId, readRev } from "../model/index.js"
 import { changedBlockLayers, keepInsertedRoots, linkedInserts } from "./inserted-roots.js"
-import type { PropName, WriteKey } from "../model/index.js"
+import type { WriteKey } from "../model/index.js"
 import { readWriteKey } from "../model/index.js"
 import { lineEndsBack } from "./line-ends-back.js"
 import { linkKeptOff } from "./link-back.js"
 import { onStandingLayers, type LayerPositions } from "./standing-layers.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
-import { type Theme, type ThemeKey, themeKeys, themeValueAt } from "../model/index.js"
-import { entryOf, isDefinitionWriteKey, isValueWriteKey, valueOf } from "../model/index.js"
-import { handFieldOf, isHandWriteKey } from "../model/index.js"
+import { cellValue, themeKeys } from "../model/index.js"
 import { pinnedSince } from "./definition-rules.js"
 import { followingLook, runBoundBack } from "./bound-in-fold.js"
 import type { Bound } from "../model/index.js"
@@ -44,19 +42,8 @@ export function cellsOf(edit: Pick<Landed, "writes">): readonly Cell[] {
   return [...cells.values()]
 }
 
-export function valueIn(node: Node | undefined, key: WriteKey): unknown {
-  if (node === undefined) return null
-  const value = key.startsWith("theme.")
-    ? themeValueAt((node as { theme: Theme }).theme, key as ThemeKey)
-    : isDefinitionWriteKey(key)
-      ? propOf(node, "definitions")?.[entryOf(key)]
-      : isValueWriteKey(key)
-        ? propOf(node, "values")?.[valueOf(key)]
-        : isHandWriteKey(key)
-          ? propOf(node, "hand")?.[handFieldOf(key)]
-          : (node as Record<string, unknown>)[key as PropName]
-  return value ?? null
-}
+export const valueIn = (node: Node | undefined, key: WriteKey): unknown =>
+  node === undefined ? null : (cellValue(node, key) ?? null)
 
 export function replacedBy(before: Doom, edit: Pick<Landed, "writes">): readonly Replaced[] {
   return cellsOf(edit)

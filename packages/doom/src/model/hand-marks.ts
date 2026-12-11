@@ -1,7 +1,7 @@
 import { propOf } from "./doom-walk.js"
 import type { Node } from "./doom.js"
 import type { NodeId } from "./ids.js"
-import { keptByHand } from "./linked-block.js"
+import { cellOf, fieldProps, keptByHand } from "./cell-kinds.js"
 import { type Reader, describe, naming, reject, shapeOf } from "./read-kit.js"
 import { type PropName, accepts, props } from "./props.js"
 import type { NodeType } from "./props.js"
@@ -25,7 +25,7 @@ let known: ReadonlySet<string> | undefined
 export function handFields(): ReadonlySet<string> {
   known ??= new Set([
     blockMark,
-    ...(Object.keys(props) as PropName[])
+    ...fieldProps
       .filter((prop) => keptByHand(prop, true))
       .flatMap((prop) => (markedInside.has(prop) ? keysOf(props[prop].read).map((key) => `${prop}.${key}`) : [prop])),
   ])
@@ -34,14 +34,11 @@ export function handFields(): ReadonlySet<string> {
 
 const marksHeldBy = (type: NodeType): boolean => (accepts[type] as readonly PropName[]).includes("hand")
 
-export const isHandWriteKey = (key: string): key is HandWriteKey => key.startsWith(prefix)
-
-export const handFieldOf = (key: HandWriteKey): string => key.slice(prefix.length)
-
 export const handWriteKey = (field: string): HandWriteKey => `${prefix}${field}`
 
 export function readHandWriteKey(raw: unknown): HandWriteKey | undefined {
-  return typeof raw === "string" && isHandWriteKey(raw) && handFields().has(handFieldOf(raw)) ? raw : undefined
+  const cell = typeof raw === "string" ? cellOf(raw) : undefined
+  return cell?.kind === "mark" && handFields().has(cell.field) ? (raw as HandWriteKey) : undefined
 }
 
 export const readHandMark = (raw: unknown): true => (raw === true ? true : reject())
@@ -68,8 +65,8 @@ export function withHandMark(hand: Hand | undefined, field: string, value: true 
   return Object.keys(next).length === 0 ? undefined : next
 }
 
-export function marksAfter(layer: Node, key: HandWriteKey, value: unknown, id: NodeId): Hand | null | Refusal {
-  const field = handFieldOf(key)
+export function marksAfter(layer: Node, field: string, value: unknown, id: NodeId): Hand | null | Refusal {
+  const key = handWriteKey(field)
   if (!marksHeldBy(layer.type) || !handFields().has(field) || (value !== true && value !== null))
     return refuse("shape", id, key)
   const hand = withHandMark(propOf(layer, "hand"), field, value)

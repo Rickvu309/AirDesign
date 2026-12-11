@@ -2,30 +2,31 @@ import { fieldValue, restyles, withValueAt } from "./bound.js"
 import { sameValue } from "./changing-writes.js"
 import type { Doom, Node, Write } from "./doom.js"
 import { isLive, parentOf, propOf } from "./doom-walk.js"
-import { handFields, handWriteKey, isHandWriteKey, markedInside } from "./hand-marks.js"
+import { type ByKind, type Cell, type FieldProp, cellKinds, cellOf, keptByHand } from "./cell-kinds.js"
+import { handFields, handWriteKey, markedInside } from "./hand-marks.js"
 import type { NodeId } from "./ids.js"
-import type { PropName, Props, WriteKey } from "./props.js"
+import type { Props, WriteKey } from "./props.js"
 
-const handEdits: ReadonlySet<WriteKey> = new Set(["text", "fills", "strokes", "hidden", "opacity"])
-const rootPlacement: ReadonlySet<WriteKey> = new Set([
-  "box",
-  "sizing",
-  "cell",
-  "plot",
-  "graph",
-  "absolute",
-  "name",
-  "locked",
-])
-
-export const keptByHand = (prop: WriteKey, root: boolean): boolean =>
-  handEdits.has(prop) || (root && rootPlacement.has(prop))
-
-export function unmarkedHandEdit(node: Node | undefined, prop: WriteKey): boolean {
-  if (!handEdits.has(prop)) return false
+export function unmarkedHandEdit(node: Node | undefined, prop: FieldProp): boolean {
+  if (cellKinds[prop] !== "kept") return false
   const hand: Readonly<Record<string, true>> = propOf(node, "hand") ?? {}
   return hand[prop] !== true && !Object.keys(hand).some((field) => field.startsWith(`${prop}.`))
 }
+
+const changesInside: ByKind<boolean, "field"> = {
+  type: true,
+  parent: true,
+  link: false,
+  binding: false,
+  mark: false,
+  value: true,
+  definition: true,
+  theme: true,
+  whole: true,
+}
+
+export const changedByHand = (cell: Cell, node: Node | undefined, root: boolean): boolean =>
+  cell.kind === "field" ? !keptByHand(cell.prop, root) || unmarkedHandEdit(node, cell.prop) : changesInside[cell.kind]
 
 type Up = (id: NodeId) => NodeId | undefined
 
@@ -41,6 +42,19 @@ const names = (fold: Doom, write: Write): boolean => {
   return Object.entries(write.value ?? {}).some(([field, name]) => held[field] !== name)
 }
 
+const detaches: ByKind<"never" | "moved" | "always" | "naming" | "unless-kept"> = {
+  field: "unless-kept",
+  parent: "moved",
+  binding: "naming",
+  link: "always",
+  type: "never",
+  mark: "never",
+  value: "never",
+  definition: "never",
+  theme: "never",
+  whole: "never",
+}
+
 export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly Write[] {
   const placed = new Map(
     writes.flatMap((write) => (write.prop === "parent" ? [[write.node, write.value as Props["parent"]] as const] : [])),
@@ -49,14 +63,16 @@ export function detachingWrites(fold: Doom, writes: readonly Write[]): readonly 
   const after: Up = (id) => (placed.has(id) ? placed.get(id)?.id : before(id))
   const detached = new Set<NodeId>()
   for (const write of writes) {
-    if (write.prop === "type" || isHandWriteKey(write.prop) || (write.prop === "bound" && !names(fold, write))) continue
-    if (write.prop === "parent") {
+    const cell = cellOf(write.prop)
+    const detach = detaches[cell.kind]
+    if (detach === "never" || (detach === "naming" && !names(fold, write))) continue
+    if (detach === "moved") {
       for (const root of rootsHolding(fold, before(write.node), before)) detached.add(root)
       for (const root of rootsHolding(fold, after(write.node), after)) detached.add(root)
       continue
     }
     for (const root of [...rootsHolding(fold, write.node, before), ...rootsHolding(fold, write.node, after)])
-      if (!keptByHand(write.prop, root === write.node)) detached.add(root)
+      if (cell.kind !== "field" || !keptByHand(cell.prop, root === write.node)) detached.add(root)
   }
   const relinked = new Set(writes.flatMap((write) => (write.prop === "origin" ? [write.node] : [])))
   return [...detached]
@@ -154,8 +170,7 @@ function changedKeys(was: Fields, now: Fields): readonly string[] {
   return changed.includes("chars") ? [...new Set([...changed, "spans"])] : changed
 }
 
-function fieldsWritten(node: Node, write: Write): readonly string[] {
-  const prop = write.prop as PropName
+function fieldsWritten(node: Node, write: Write, prop: FieldProp): readonly string[] {
   const was = propOf(node, prop) as unknown
   if (!markedInside.has(prop)) return sameValue(was ?? null, write.value ?? null) ? [] : [prop]
   return changedKeys((was ?? {}) as Fields, (write.value ?? {}) as Fields)
@@ -168,16 +183,19 @@ export function handWrites(fold: Doom, writes: readonly Write[]): readonly Write
     writes.flatMap((write) => (write.prop === "origin" && write.value !== null ? [write.node] : [])),
   )
   const created = new Set(writes.flatMap((write) => (write.prop === "type" ? [write.node] : [])))
-  const told = new Set(writes.flatMap((write) => (isHandWriteKey(write.prop) ? [`${write.node}/${write.prop}`] : [])))
+  const told = new Set(
+    writes.flatMap((write) => (cellOf(write.prop).kind === "mark" ? [`${write.node}/${write.prop}`] : [])),
+  )
   const before: Up = (id) => parentOf(fold.nodes.get(id))?.id
   const marks = new Map<string, Write>()
   for (const write of writes) {
     const node = fold.nodes.get(write.node)
-    if (node === undefined || created.has(write.node) || isHandWriteKey(write.prop)) continue
+    const cell = cellOf(write.prop)
+    if (node === undefined || created.has(write.node) || cell.kind !== "field") continue
     const roots = rootsHolding(fold, write.node, before)
     if (roots.length === 0 || roots.some((root) => redrawn.has(root))) continue
-    if (!keptByHand(write.prop, roots[0] === write.node)) continue
-    for (const field of fieldsWritten(node, write)) {
+    if (!keptByHand(cell.prop, roots[0] === write.node)) continue
+    for (const field of fieldsWritten(node, write, cell.prop)) {
       const prop = handWriteKey(field)
       const cell = `${write.node}/${prop}`
       if (!told.has(cell)) marks.set(cell, { node: write.node, prop, value: true })

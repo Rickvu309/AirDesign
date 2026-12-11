@@ -22,14 +22,14 @@
     {
       "file": "packages/doom/src/model/changing-writes.ts",
       "names": ["changingWrites"],
-      "digest": "731868579283",
-      "blob": "b0cc1b2af1d211300aae64f5e84211db289783eb"
+      "digest": "a9957ce5b8e6",
+      "blob": "1d1ae377bd05e08a8af755cb65cdc81adf8dcaba"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
       "digest": "30288a784d47",
-      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
+      "blob": "19f4644ac3c2af5058a069a335ed66f397d31bc4"
     },
     {
       "file": "packages/doom/src/history/land.ts",

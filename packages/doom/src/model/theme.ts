@@ -98,6 +98,8 @@ const partsOf = (key: ThemeKey) => {
   return { group: group as keyof Theme, name }
 }
 
+export const themeGroupOf = (key: ThemeKey): keyof Theme => partsOf(key).group
+
 export const readThemeValue = (key: ThemeKey): Reader<unknown> => keyReaders[partsOf(key).group]
 
 export function themeValueAt(theme: Theme, key: ThemeKey): unknown {

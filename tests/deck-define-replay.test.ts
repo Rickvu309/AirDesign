@@ -167,8 +167,12 @@ it("replays every order of two agents saving one block, a tab placing it offline
       const who = action === "SendA" ? next.a : next.c
       if (who === "refused") {
         expect(sent, action).toMatchObject({ refused: "stale" })
-        const entry = pending.writes.find(({ prop, value }) => doom.isDefinitionWriteKey(prop) && value !== null)!
-        const held = doom.propOf(doom.deckNode(server), "definitions")?.[entry.prop.slice("definitions.".length)]
+        const entry = pending.writes.find(
+          ({ prop, value }) => doom.cellOf(prop).kind === "definition" && value !== null,
+        )!
+        const cell = doom.cellOf(entry.prop)
+        const held =
+          cell.kind === "definition" ? doom.propOf(doom.deckNode(server), "definitions")?.[cell.entry] : undefined
         if (held !== undefined && !doom.sameValue(held, entry.value)) {
           overwrites += 1
           expect(send(server, { ...pending, writes: [entry] }, true), action).toMatchObject({ refused: "stale" })

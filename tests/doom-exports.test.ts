@@ -18,22 +18,22 @@ const exportedNames = (file: string) => {
 
 it("hands other packs only the Doom names they import", () => {
   expect(exportedNames("packages/doom/src/index.ts")).toEqual(
-    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box Clipboard Color ColorVar Copies DeckDefinitions DeckLook DeckValues
+    `AcceptedMedia Align9 Arrowhead Author Bake Bounds Box ByKind Clipboard Color ColorVar Copies DeckDefinitions DeckLook DeckValues
     Defaults Definition Direction Doom Draw Edit Effect End Expectation Face FaceNeeds FadeStep FontFace FontWidths
     Geometry Grown Hex ImageCrop ImagePaint InstanceFault Intent IntentEdit IntentRefusal IntentSession IntentWrites
-    LandBy Landed Layer LayerPositions Layout LayoutProblem ListedRun Matrix Measure MeasureLayout MeasureProbe MediaType
+    KeptProp LandBy Landed Layer LayerPositions Layout LayoutProblem ListedRun Matrix Measure MeasureLayout MeasureProbe MediaType
     MissingGlyphs Natural Node NodeId NodeKind NodeType OrderKey Outline Paint Para Paragraphs Parts PictureProblem
     PixelSize PlacedBox Placeholder PlaceholderVocabulary Placeholders PlacementRules Point Pressed ProblemRules PropName
     Props RedactName RedactText Redactable Refit Refusal Replaced Resolved ResolvedEffect ResolvedFace ResolvedLine
     ResolvedPaint ResolvedRun Rev RevisionKey Rgb RunEdit RunTurn Secrets Sides Site SlideContent Slot Span StartRules StrokeStyle
     TableGeometry TableKind Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable
     Undoing Undone VariableLayer Variables Write WriteKey acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead
-    artMatrix bakeLayout bakeTextLayers bindable blockMark blockRead boundValue bytesOf categoryOf channels charsByFace childrenOf
+    artMatrix bakeLayout bakeTextLayers bindable blockMark blockRead boundValue bytesOf categoryOf cellOf channels charsByFace childrenOf
     cleanSvg colorVariable compileIntents completedEdit contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckBands deckName
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf doomFaces doomFromTree
     duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift fitsDeckValues flows foldToJson fontFace fontSamples freedEnds
     graphemes handOf hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
-    intentWrites intentsSchema invertMatrix isCardinality isDefinitionWriteKey isInstanceFault isLaidOut isLive isRefusal keptByHand labelStyle land
+    intentWrites intentsSchema invertMatrix isCardinality isInstanceFault isLaidOut isLive isRefusal keptByHand labelStyle land
     landEdit layerKind layoutProblems leaks leavingRoots limits lineArrowheads lineIcon liveClone liveRuns lockedIn
     lookFieldsOf lookNames lookWrite lostBy mayLeaveDeck measureWith measureWithLayout mediaAlpha mediaSize mediaTypeOf
     mediaTypes misbinding missingGlyphsIn moveToSlide namedColor noPlaceholders nodeId nodeKinds numberVariable

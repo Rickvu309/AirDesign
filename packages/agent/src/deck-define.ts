@@ -88,9 +88,10 @@ export function unusedNames(view: doom.Doom): readonly string[] {
 
 export function versionsOf(view: doom.Doom, name: string): readonly number[] {
   const deck = doom.deckNode(view)
-  const written = [...(view.revs.get(deck?.id as doom.NodeId)?.keys() ?? [])].flatMap((key) =>
-    doom.isDefinitionWriteKey(key) ? [key.slice("definitions.".length)] : [],
-  )
+  const written = [...(view.revs.get(deck?.id as doom.NodeId)?.keys() ?? [])].flatMap((key) => {
+    const cell = doom.cellOf(key)
+    return cell.kind === "definition" ? [cell.entry] : []
+  })
   const keys = new Set([...Object.keys(doom.propOf(deck, "definitions") ?? {}), ...written])
   return [...keys]
     .map(doom.readDefinitionKey)
@@ -377,13 +378,15 @@ export function definitionRefused(
   fold: doom.Doom,
   writes: readonly { readonly prop: string; readonly value?: unknown }[],
 ): Fault | undefined {
-  const added = writes.filter(({ prop, value }) => doom.isDefinitionWriteKey(prop) && value != null)
+  const added = writes.flatMap(({ prop, value }) => {
+    const cell = doom.cellOf(prop)
+    return cell?.kind === "definition" && value != null ? [{ prop, entry: cell.entry, value }] : []
+  })
   if (added.length === 0) return undefined
   const map: Record<string, Json> = { ...doom.propOf(doom.deckNode(fold), "definitions") }
-  for (const { prop, value } of added) map[prop.slice("definitions.".length)] = value as Json
+  for (const { entry, value } of added) map[entry] = value as Json
   const { definition, parts } = doom.deckParts(map)
-  for (const { prop } of added) {
-    const entry = prop.slice("definitions.".length)
+  for (const { prop, entry } of added) {
     const found = definition(entry)
     const drawn = doom.isInstanceFault(found) ? found : doom.expand(found, undefined, parts)
     if (doom.isInstanceFault(drawn))

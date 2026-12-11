@@ -14,7 +14,23 @@ export const writtenAfter =
   (node, prop) =>
     (fold.revs.get(node)?.get(prop as doom.WriteKey) ?? 0) > rev
 
-const linkFields: ReadonlySet<string> = new Set(["origin", "bound"])
+const changesInside: doom.ByKind<boolean, "field"> = {
+  type: true,
+  parent: true,
+  link: false,
+  binding: false,
+  mark: false,
+  value: true,
+  definition: true,
+  theme: true,
+  whole: true,
+}
+
+function handChange(pressed: doom.Doom, node: doom.NodeId, prop: doom.WriteKey, root: boolean): boolean {
+  const cell = doom.cellOf(prop)
+  if (cell.kind !== "field") return changesInside[cell.kind]
+  return !doom.keptByHand(cell.prop, root) || doom.unmarkedHandEdit(pressed.nodes.get(node), cell.prop)
+}
 
 export function detachedSince(
   pressed: doom.Doom,
@@ -25,11 +41,7 @@ export function detachedSince(
   const inside = new Set(folds.flatMap((fold) => doom.descendantsOf(fold, root).map((node) => node.id)))
   return [root, ...inside].some((node) =>
     [...(pressed.revs.get(node)?.keys() ?? [])].some(
-      (prop) =>
-        !linkFields.has(prop) &&
-        !prop.startsWith("hand.") &&
-        theirs(node, prop) &&
-        (!doom.keptByHand(prop, node === root) || doom.unmarkedHandEdit(pressed.nodes.get(node), prop)),
+      (prop) => theirs(node, prop) && handChange(pressed, node, prop, node === root),
     ),
   )
 }

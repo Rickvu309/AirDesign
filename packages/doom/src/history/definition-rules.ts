@@ -2,11 +2,11 @@ import type { Doom, Landed, Node, NodeId, Refusal, Rev, Write } from "../model/i
 import {
   type DeckDefinitions,
   type Props,
+  cellOf,
+  definitionWriteKey,
   descendantsOf,
-  entryOf,
   fitsDefinitions,
   isDeckBlock,
-  isDefinitionWriteKey,
   deckNode,
   namedDefinition,
   onDeck,
@@ -19,10 +19,11 @@ import {
 const definitionsOf = (node: Node | undefined): DeckDefinitions | undefined =>
   node?.type === "deck" ? propOf(node, "definitions") : undefined
 
-export function definitionWriteRefusal(deck: Node, key: string, value: unknown, id: NodeId): Refusal | undefined {
-  if (deck.type !== "deck") return refuse("shape", id, key as never)
-  const held = definitionsOf(deck)?.[entryOf(key as never)]
-  if (value !== null && held !== undefined && !sameValue(held, value)) return refuse("stale", id, key as never)
+export function definitionWriteRefusal(deck: Node, entry: string, value: unknown, id: NodeId): Refusal | undefined {
+  const key = definitionWriteKey(entry)
+  if (deck.type !== "deck") return refuse("shape", id, key)
+  const held = definitionsOf(deck)?.[entry]
+  if (value !== null && held !== undefined && !sameValue(held, value)) return refuse("stale", id, key)
   return undefined
 }
 
@@ -58,7 +59,7 @@ export function definitionsRefusal(
   const held = definitionsOf(deck)
   let defined = false
   for (const write of writes) {
-    defined ||= isDefinitionWriteKey(write.prop)
+    defined ||= cellOf(write.prop).kind === "definition"
     if (write.prop !== "origin") continue
     const origin = propOf(nodes.get(write.node), "origin")
     if (origin?.v !== undefined && !isDeckBlock(origin.block)) return refuse("shape", write.node, "origin")
@@ -91,8 +92,9 @@ export function settledDefinitions(before: Doom, after: Doom, writes: readonly W
   const was = propOf(deckNode(before), "definitions")
   let held = propOf(deckNode(after), "definitions")
   for (const { prop, value } of writes) {
-    if (!isDefinitionWriteKey(prop) || value !== null) continue
-    const entry = entryOf(prop as never)
+    const cell = cellOf(prop)
+    if (cell.kind !== "definition" || value !== null) continue
+    const entry = cell.entry
     const kept = was?.[entry]
     if (kept === undefined || held?.[entry] !== undefined || !namesDefinition(after.nodes, entry)) continue
     held = withDefinition(held, entry, kept)

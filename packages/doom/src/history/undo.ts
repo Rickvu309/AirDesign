@@ -9,7 +9,7 @@ import {
   propOf,
   sameValue,
 } from "../model/index.js"
-import { blockMark, handFieldOf, isHandWriteKey } from "../model/index.js"
+import { blockMark, cellOf } from "../model/index.js"
 import { freeLineEnds } from "./freed-line-ends.js"
 import type { NodeId, Rev, WriteKey } from "../model/index.js"
 import { invert } from "./invert.js"
@@ -61,7 +61,7 @@ function redrawnRoots(fold: Doom, writes: readonly Write[], before: Doom, dataSi
   ])
   const released = new Set(
     writes.flatMap((write) => {
-      if (!isHandWriteKey(write.prop) || write.value === true) return []
+      if (cellOf(write.prop).kind !== "mark" || write.value === true) return []
       const root = linkedRoot(fold, write.node)
       return root === undefined || root === write.node || unlinked.has(root) || !held(root) || !dataSince(root)
         ? []
@@ -215,10 +215,9 @@ function inverse(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): Undon
 function marksWithFields(fold: Doom, writes: readonly Write[]): readonly Write[] {
   const fields = new Set(writes.map(({ node, prop }) => `${node}/${prop}`))
   return writes.filter(({ node, prop }) => {
-    if (!isHandWriteKey(prop)) return true
-    const field = handFieldOf(prop)
-    if (field === blockMark) return true
-    const held = field.split(".")[0] as WriteKey
+    const cell = cellOf(prop)
+    if (cell.kind !== "mark" || cell.field === blockMark) return true
+    const held = cell.field.split(".")[0] as WriteKey
     const revs = fold.revs.get(node)
     return fields.has(`${node}/${held}`) || (revs?.get(held) ?? 0) <= (revs?.get(prop) ?? 0)
   })

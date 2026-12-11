@@ -1,12 +1,15 @@
 import type { Doom, Node, Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
+import type { PropName, WriteKey } from "./props.js"
 import { readWrite } from "./read-write.js"
 import { isRefusal } from "./refusal.js"
-import { type Theme, type ThemeKey, themeValueAt, withThemeValue } from "./theme.js"
-import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "./deck-definitions.js"
+import { type Theme, themeValueAt, withThemeValue } from "./theme.js"
+import { type DeckDefinitions, withDefinition } from "./deck-definitions.js"
 import type { JsonObject } from "./read-kit.js"
-import { type DeckValues, isValueWriteKey, valueOf, withDeckValue } from "./deck-values.js"
-import { type Hand, handFieldOf, isHandWriteKey, withHandMark } from "./hand-marks.js"
+import { type DeckValues, withDeckValue } from "./deck-values.js"
+import { type Hand, withHandMark } from "./hand-marks.js"
+import { type Cell, cellOf, unclassified } from "./cell-kinds.js"
+import { holderOf } from "./read-write.js"
 
 type Values = Readonly<Record<string, unknown>>
 
@@ -42,45 +45,62 @@ export function sameValue(one: unknown, two: unknown): boolean {
   return leftCount === rightCount && (leftCount > 0 || (plain(left) && plain(right)))
 }
 
-function valueAt(values: Values, key: string): unknown {
-  if (key.startsWith("theme.")) return themeValueAt(values.theme as Theme, key as ThemeKey)
-  if (isDefinitionWriteKey(key)) return (values.definitions as DeckDefinitions | undefined)?.[entryOf(key)] ?? null
-  if (isValueWriteKey(key)) return (values.values as DeckValues | undefined)?.[valueOf(key)] ?? null
-  if (isHandWriteKey(key)) return (values.hand as Hand | undefined)?.[handFieldOf(key)] ?? null
-  return key === "parent" ? values.parent : (values[key] ?? null)
-}
-
-function withValue(values: Values, key: string, value: unknown): Values {
-  if (isHandWriteKey(key))
-    return { ...values, hand: withHandMark(values.hand as Hand | undefined, handFieldOf(key), value as true | null) }
-  if (isValueWriteKey(key))
-    return { ...values, values: withDeckValue(values.values as DeckValues | undefined, valueOf(key), value as never) }
-  if (key.startsWith("theme.")) return { ...values, theme: withThemeValue(values.theme as Theme, key as never, value) }
-  if (isDefinitionWriteKey(key)) {
-    const definitions = withDefinition(
-      values.definitions as DeckDefinitions | undefined,
-      entryOf(key),
-      value as JsonObject | null,
-    )
-    return { ...values, definitions }
+export function cellValue(values: Values, key: WriteKey): unknown {
+  const cell = cellOf(key)
+  switch (cell.kind) {
+    case "theme":
+      return themeValueAt(values.theme as Theme, cell.key)
+    case "definition":
+      return (values.definitions as DeckDefinitions | undefined)?.[cell.entry] ?? null
+    case "value":
+      return (values.values as DeckValues | undefined)?.[cell.name] ?? null
+    case "mark":
+      return (values.hand as Hand | undefined)?.[cell.field] ?? null
+    case "parent":
+      return values.parent
+    case "field":
+    case "whole":
+    case "type":
+    case "link":
+    case "binding":
+      return values[key] ?? null
+    default:
+      return unclassified(cell)
   }
-  return { ...values, [key]: value }
 }
 
-const propertyOf = (prop: string) =>
-  prop.startsWith("theme")
-    ? "theme"
-    : isDefinitionWriteKey(prop)
-      ? "definitions"
-      : isValueWriteKey(prop)
-        ? "values"
-        : isHandWriteKey(prop)
-          ? "hand"
-          : prop
+function withValue(values: Values, key: WriteKey, cell: Cell, value: unknown): Values {
+  switch (cell.kind) {
+    case "mark":
+      return { ...values, hand: withHandMark(values.hand as Hand | undefined, cell.field, value as true | null) }
+    case "value":
+      return { ...values, values: withDeckValue(values.values as DeckValues | undefined, cell.name, value as never) }
+    case "theme":
+      return { ...values, theme: withThemeValue(values.theme as Theme, cell.key, value) }
+    case "definition":
+      return {
+        ...values,
+        definitions: withDefinition(
+          values.definitions as DeckDefinitions | undefined,
+          cell.entry,
+          value as JsonObject | null,
+        ),
+      }
+    case "field":
+    case "whole":
+    case "type":
+    case "parent":
+    case "link":
+    case "binding":
+      return { ...values, [key]: value }
+    default:
+      return unclassified(cell)
+  }
+}
 
 export function changingWrites(doom: Doom, writes: readonly Write[]): readonly Write[] {
   const now = new Map<NodeId, Values>()
-  const judged = new Map<Write, string>()
+  const judged = new Map<Write, PropName>()
   const detached = new Set<NodeId>()
   const kept = writes.filter((write) => {
     const values: Values | undefined = now.get(write.node) ?? (doom.nodes.get(write.node) as Node | undefined)
@@ -92,18 +112,19 @@ export function changingWrites(doom: Doom, writes: readonly Write[]): readonly W
       detached.add(write.node)
       return true
     }
-    if (read.prop.startsWith("theme.") && values.theme === undefined) return true
-    if (sameValue(valueAt(values, read.prop), read.value))
-      return (read.prop === "origin" || read.prop === "bound") && read.base !== undefined
-    now.set(write.node, withValue(values, read.prop, read.value))
-    judged.set(write, propertyOf(read.prop))
+    const cell = cellOf(read.prop)
+    if (cell.kind === "theme" && values.theme === undefined) return true
+    if (sameValue(cellValue(values, read.prop), read.value))
+      return (cell.kind === "link" || cell.kind === "binding") && read.base !== undefined
+    now.set(write.node, withValue(values, read.prop, cell, read.value))
+    judged.set(write, holderOf(cell))
     return true
   })
   const changed = kept.filter((write) => {
     const property = judged.get(write)
     if (property === undefined || (property === "parent" && detached.has(write.node))) return true
     const was = doom.nodes.get(write.node) as Values
-    return !sameValue(valueAt(was, property), valueAt(now.get(write.node)!, property))
+    return !sameValue(cellValue(was, property), cellValue(now.get(write.node)!, property))
   })
   return changed
 }

@@ -4,14 +4,14 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["applyEdit", "landEdit", "write", "protect"],
-      "digest": "e4295bb71573",
-      "blob": "777e2c18b3ffca79f14ec108f764c5466610b314"
+      "digest": "57afb5935dbe",
+      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["invertRun", "replacedBy"],
       "digest": "b159261b2a1f",
-      "blob": "fbfb2c9a09f52f50532f644e6655257ba619c7a8"
+      "blob": "f001126d8e39f1faf82471e866257d3ad44a13a3"
     },
     {
       "file": "packages/live/src/doom-deck.ts",
@@ -29,7 +29,7 @@
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo"],
       "digest": "c120ddd8ddb3",
-      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
+      "blob": "19f4644ac3c2af5058a069a335ed66f397d31bc4"
     },
     {
       "file": "packages/doom/src/history/run-guard.ts",

@@ -18,7 +18,8 @@ door:
         unboundWrites,
         withValueAt,
       ]
-    changing-writes.ts: [changingWrites, sameValue]
+    cell-kinds.ts: [ByKind, Cell, FieldProp, KeptProp, cellOf, keptByHand, unclassified]
+    changing-writes.ts: [cellValue, changingWrites, sameValue]
     color.ts: [Rgb, channels, contrastRatio, namedColor, over, readColor, resolveColor, sameColor, tinted]
     deck-definitions.ts:
       [
@@ -27,10 +28,8 @@ door:
         definitionKey,
         definitionLimits,
         definitionWriteKey,
-        entryOf,
         fitsDefinitions,
         isDeckBlock,
-        isDefinitionWriteKey,
         namedDefinition,
         readDefinitionKey,
         withDefinition,
@@ -41,16 +40,14 @@ door:
         DeckValues,
         ValueChanges,
         fitsDeckValues,
-        isValueWriteKey,
         readValueChanges,
         valueCells,
         valueFault,
         valueLimits,
-        valueOf,
         valueWriteKey,
         withDeckValue,
       ]
-    hand-marks.ts: [blockMark, drawnFresh, handFieldOf, handOf, handWriteKey, isHandWriteKey, marksAfter]
+    hand-marks.ts: [blockMark, drawnFresh, handOf, handWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:
       [
@@ -101,7 +98,7 @@ door:
     limits.ts: [bytesOf, firstPiece, limits]
     line-end-holder.ts: [holdsLineEnd]
     link.ts: [readLinkAddress, withScheme]
-    linked-block.ts: [completedEdit, detachingWrites, freedSizing, handWrites, keptByHand, unmarkedHandEdit]
+    linked-block.ts: [changedByHand, completedEdit, detachingWrites, freedSizing, handWrites, unmarkedHandEdit]
     list-numbers.ts: [listNumbers]
     live-runs.ts: [ListedRun, liveRuns, runsOf]
     markdown.ts: [textFromMarkdown, textToMarkdown]
@@ -153,7 +150,7 @@ door:
         words,
         wrongForm,
       ]
-    read-write.ts: [readEdit, readWrite, readWriteIn, readWriteKey]
+    read-write.ts: [holderOf, readEdit, readWrite, readWriteIn, readWriteKey]
     refusal.ts: [Expectation, Refusal, isRefusal, refusalKinds, refuse]
     resolved.ts:
       [
@@ -178,7 +175,7 @@ door:
     text-faces.ts: [Face, FaceNeeds, doomFaces]
     text-writes.ts: [TextPatch, lookWrite, paraWrite, styleWrite]
     text.ts: [Para, Span, Text, TextStyleName, paragraphAligns, readText, textLimits, textStyleNames]
-    theme.ts: [Theme, ThemeKey, parseTheme, readTheme, textFont, themeKeys, themeValueAt, withThemeValue]
+    theme.ts: [Theme, ThemeKey, parseTheme, readTheme, textFont, themeGroupOf, themeKeys, themeValueAt, withThemeValue]
     utf8.ts: [utf8Bytes, utf8Text]
     variables.ts:
       [

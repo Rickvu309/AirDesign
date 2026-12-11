@@ -1,3 +1,4 @@
+import { cellOf } from "./cell-kinds.js"
 import { type Reader, describe, naming, reject } from "./read-kit.js"
 import type { Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
@@ -20,14 +21,10 @@ function valueNameFault(name: string): ValueNameFault | undefined {
   return categoryOf(name) === undefined ? "category" : undefined
 }
 
-export const isValueWriteKey = (key: string): key is ValueWriteKey => key.startsWith(writePrefix)
-
 export function readValueWriteKey(raw: unknown): ValueWriteKey | undefined {
-  if (typeof raw !== "string" || !isValueWriteKey(raw)) return undefined
-  return valueNameFault(raw.slice(writePrefix.length)) === undefined ? raw : undefined
+  const cell = typeof raw === "string" ? cellOf(raw) : undefined
+  return cell?.kind === "value" && valueNameFault(cell.name) === undefined ? (raw as ValueWriteKey) : undefined
 }
-
-export const valueOf = (key: ValueWriteKey): string => key.slice(writePrefix.length)
 
 export const valueWriteKey = (name: string): ValueWriteKey => `${writePrefix}${name}`
 

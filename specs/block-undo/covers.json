@@ -11,25 +11,25 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["discardInsertedBlocks"],
       "digest": "6ea02143ead8",
-      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
+      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
     },
     {
       "file": "packages/doom/src/history/invert-run.ts",
       "names": ["keptOf"],
       "digest": "2eab604d6a09",
-      "blob": "fbfb2c9a09f52f50532f644e6655257ba619c7a8"
+      "blob": "f001126d8e39f1faf82471e866257d3ad44a13a3"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["detachingWrites"],
-      "digest": "56ae978ac79e",
-      "blob": "9754d731cce9567b656f7a4d2cf07aff6e5c05b1"
+      "digest": "b83ca51ecfc9",
+      "blob": "dd4ee93617aab41bebce8b395dab2be2ee6cb38d"
     },
     {
       "file": "apps/api/src/doom/doom-run-record.ts",
       "names": ["readRunRecord"],
       "digest": "0662504e684d",
-      "blob": "d3562cf20505358d66a2321b0cc43b47ee55ac63"
+      "blob": "14c5d23a4594dacee4e6037bcfbc77f1d6c90e31"
     }
   ]
 }

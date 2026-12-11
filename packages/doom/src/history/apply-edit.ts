@@ -15,8 +15,8 @@ import { deltaOver } from "../model/index.js"
 import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, settledDefinitions } from "./definition-rules.js"
-import { type DeckDefinitions, entryOf, isDefinitionWriteKey, withDefinition } from "../model/index.js"
-import { isHandWriteKey, isValueWriteKey, marksAfter } from "../model/index.js"
+import { type DeckDefinitions, withDefinition } from "../model/index.js"
+import { cellOf, holderOf, marksAfter, unclassified } from "../model/index.js"
 import { valuesAfter } from "./value-rules.js"
 import { guardRun } from "./run-guard.js"
 import { boundInFold } from "./bound-in-fold.js"
@@ -217,73 +217,84 @@ function write(
     if (guarded?.has(id) || (key === "parent" && guarded !== undefined && holdsAny(work, id, guarded)))
       return refuse("person", id, key)
   }
+  const cell = cellOf(key)
   const was = doom.revs.get(id)?.get(key)
   if (was !== undefined) {
-    const spec = key.startsWith("theme.") ? undefined : props[key as PropName]
-    const stale = read.base === undefined ? spec?.conflict === "base" : read.base < was
-    if (stale && key !== "bound" && !holdsAlready(node, read)) return refuse("stale", id, key)
+    const stale = read.base === undefined ? props[holderOf(cell)].conflict === "base" : read.base < was
+    if (stale && cell.kind !== "binding" && !holdsAlready(node, read, cell)) return refuse("stale", id, key)
   }
   if (relinkedOver(doom, read)) return refuse("stale", id, key)
 
-  if (key === "parent") {
-    const parent = value as Parent | null
-    const restoringBlock = read.blockUndo === "restore"
-    if (restoringBlock && (!work.created.has(id) || propOf(node, "origin") === undefined))
-      return refuse("shape", id, key)
-    if (parent !== null) {
-      const target = work.nodes.get(parent.id)
-      if (
-        target === undefined ||
-        (parentOf(target) === null && !restoringBlock && !takesBackDelete(doom, read)) ||
-        underLayerDeletedHere(work, doom, parent.id)
-      )
-        return refuse("missing", id, key)
-      if (!(holds[target.type] as readonly NodeType[]).includes(node.type)) return refuse("shape", id, key)
-      if (reaches(work, parent.id, id)) return refuse("cycle", id, key)
+  switch (cell.kind) {
+    case "parent":
+      return landParent(work, doom, read, node, value as Parent | null, landed.rev)
+    case "theme": {
+      const theme = (node as { theme?: Theme }).theme
+      if (theme === undefined) return refuse("missing", id, key)
+      setProp(work, node, "theme", withThemeValue(theme, cell.key, value), landed.rev)
+      stamp(work, id, ["theme", key], landed.rev)
+      return undefined
     }
-    place(work, node, parent, landed.rev)
-    stampOne(work, id, "parent", landed.rev)
-    return undefined
+    case "mark": {
+      const hand = marksAfter(node, cell.field, value, id)
+      if (isRefusal(hand)) return hand
+      setProp(work, node, "hand", hand, landed.rev)
+      stampOne(work, id, key, landed.rev)
+      return undefined
+    }
+    case "value": {
+      const values = valuesAfter(node, cell.name, value, id)
+      if (isRefusal(values)) return values
+      setProp(work, node, "values", values, landed.rev)
+      stampOne(work, id, key, landed.rev)
+      return undefined
+    }
+    case "definition": {
+      const refused = definitionWriteRefusal(node, cell.entry, value, id)
+      if (refused !== undefined) return refused
+      if (value === null && propOf(node, "definitions")?.[cell.entry] === undefined) return undefined
+      const definitions = withDefinition(
+        propOf(node, "definitions"),
+        cell.entry,
+        value as DeckDefinitions[string] | null,
+      )
+      setProp(work, node, "definitions", definitions ?? null, landed.rev)
+      stampOne(work, id, key, landed.rev)
+      return undefined
+    }
+    case "field":
+    case "whole":
+    case "link":
+    case "binding":
+    case "type":
+      if (key === "hand") return refuse("shape", id, key)
+      setProp(work, node, key as PropName, value, landed.rev)
+      if (key === "theme") stamp(work, id, ["theme", ...themeKeys], landed.rev)
+      else stampOne(work, id, key, landed.rev)
+      if (key === "hidden") work.regrouped = true
+      return undefined
+    default:
+      return unclassified(cell)
   }
-  if (key.startsWith("theme.")) {
-    const theme = (node as { theme?: Theme }).theme
-    if (theme === undefined) return refuse("missing", id, key)
-    setProp(work, node, "theme", withThemeValue(theme, key as never, value), landed.rev)
-    stamp(work, id, ["theme", key], landed.rev)
-    return undefined
-  }
-  if (isHandWriteKey(key)) {
-    const hand = marksAfter(node, key, value, id)
-    if (isRefusal(hand)) return hand
-    setProp(work, node, "hand", hand, landed.rev)
-    stampOne(work, id, key, landed.rev)
-    return undefined
-  }
-  if (key === "hand") return refuse("shape", id, key)
-  if (isValueWriteKey(key)) {
-    const values = valuesAfter(node, key, value, id)
-    if (isRefusal(values)) return values
-    setProp(work, node, "values", values, landed.rev)
-    stampOne(work, id, key, landed.rev)
-    return undefined
-  }
-  if (isDefinitionWriteKey(key)) {
-    const refused = definitionWriteRefusal(node, key, value, id)
-    if (refused !== undefined) return refused
-    if (value === null && propOf(node, "definitions")?.[entryOf(key)] === undefined) return undefined
-    const definitions = withDefinition(
-      propOf(node, "definitions"),
-      entryOf(key),
-      value as DeckDefinitions[string] | null,
+}
+
+function landParent(work: Working, doom: Doom, read: Write, node: Node, parent: Parent | null, at: Rev) {
+  const { node: id, prop: key } = read
+  const restoringBlock = read.blockUndo === "restore"
+  if (restoringBlock && (!work.created.has(id) || propOf(node, "origin") === undefined)) return refuse("shape", id, key)
+  if (parent !== null) {
+    const target = work.nodes.get(parent.id)
+    if (
+      target === undefined ||
+      (parentOf(target) === null && !restoringBlock && !takesBackDelete(doom, read)) ||
+      underLayerDeletedHere(work, doom, parent.id)
     )
-    setProp(work, node, "definitions", definitions ?? null, landed.rev)
-    stampOne(work, id, key, landed.rev)
-    return undefined
+      return refuse("missing", id, key)
+    if (!(holds[target.type] as readonly NodeType[]).includes(node.type)) return refuse("shape", id, key)
+    if (reaches(work, parent.id, id)) return refuse("cycle", id, key)
   }
-  setProp(work, node, key as PropName, value, landed.rev)
-  if (key === "theme") stamp(work, id, ["theme", ...themeKeys], landed.rev)
-  else stampOne(work, id, key, landed.rev)
-  if (key === "hidden") work.regrouped = true
+  place(work, node, parent, at)
+  stampOne(work, id, "parent", at)
   return undefined
 }
 
@@ -434,7 +445,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
       landed.runUndo === undefined &&
       landed.writes.some(
         ({ node, prop }) =>
-          work.nodes.get(node)?.type === "deck" && (prop === "size" || prop === "theme" || prop.startsWith("theme.")),
+          work.nodes.get(node)?.type === "deck" && (prop === "size" || holderOf(cellOf(prop)) === "theme"),
       )
     work.runs.set(name, {
       ...own,
@@ -450,7 +461,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   if (discarded !== undefined) return discarded
   if (
     known.scratch !== true &&
-    landed.writes.some(({ prop }) => prop === "origin" || prop === "parent" || isDefinitionWriteKey(prop))
+    landed.writes.some(({ prop }) => prop === "origin" || prop === "parent" || cellOf(prop).kind === "definition")
   ) {
     const refused = settleDefinitions(work, doom, landed)
     if (refused !== undefined) return refused

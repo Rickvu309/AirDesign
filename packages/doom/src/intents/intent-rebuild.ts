@@ -10,8 +10,8 @@ import { type Place, olderPlaces, placesIn, sameKind } from "./rebuild-places.js
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { labelRenamed, renamedBy } from "../history/index.js"
-import { drawnFresh, handOf, handWriteKey, keptByHand } from "../model/index.js"
-import type { Bound, PropName, Props } from "../model/index.js"
+import { cellOf, drawnFresh, handOf, handWriteKey, keptByHand } from "../model/index.js"
+import type { Bound, ByKind, Cell, FieldProp, PropName, Props } from "../model/index.js"
 import type { Text } from "../model/index.js"
 
 type Tree = {
@@ -160,8 +160,9 @@ function mergedBound(pair: Pair, root: boolean, merge: Merge): Bound | undefined
   const now = propOf(pair.current, "bound") ?? {}
   const was = propOf(pair.base, "bound") ?? {}
   const handSet = (field: string) => {
-    const prop = field.split(".")[0] as PropName
-    if (!keptByHand(prop, root)) return false
+    const cell = cellOf(field.split(".")[0]!)
+    if (cell?.kind !== "field" || !keptByHand(cell.prop, root)) return false
+    const prop = cell.prop
     if (keptByHand(prop, false) && marked(pair.marks, field)) return true
     if (keptByHand(prop, false) && pair.fresh) return false
     if (pair.current !== undefined && was[field] !== undefined && now[field] === undefined) return true
@@ -186,7 +187,7 @@ const inLayer =
   (saved, drawn) =>
     older(saved, drawn, node === undefined ? undefined : nameOf(node))
 
-function guessed(prop: PropName, pair: Pair, wanted: unknown, older: Merge["older"]): unknown {
+function guessed(prop: FieldProp, pair: Pair, wanted: unknown, older: Merge["older"]): unknown {
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
@@ -217,7 +218,13 @@ function heldFields(marks: Hand, now: Fields, drawn: Fields): Fields {
 function mergedValue(prop: PropName, pair: Pair, root: boolean, merge: Merge): unknown {
   if (prop === "bound") return mergedBound(pair, root, merge)
   const wanted = remappedValue(prop, propOf(pair.next, prop), merge.ids)
-  if (pair.current === undefined || pair.base === undefined || !keptByHand(prop, root)) return wanted
+  const cell = cellOf(prop)
+  if (pair.current === undefined || pair.base === undefined || cell.kind !== "field") return wanted
+  return mergedField(cell.prop, pair, root, merge, wanted)
+}
+
+function mergedField(prop: FieldProp, pair: Pair, root: boolean, merge: Merge, wanted: unknown): unknown {
+  if (!keptByHand(prop, root)) return wanted
   if (!keptByHand(prop, false)) return guessed(prop, pair, wanted, merge.older)
   const drawn = pair.fresh ? wanted : guessed(prop, pair, wanted, merge.older)
   const now = propOf(pair.current, prop)
@@ -226,6 +233,21 @@ function mergedValue(prop: PropName, pair: Pair, root: boolean, merge: Merge): u
   if (now === undefined || drawn === undefined) return now ?? drawn
   return heldText(pair.marks, now as Text, drawn as Text)
 }
+
+const writtenWhole: ByKind<boolean, "field"> = {
+  link: true,
+  binding: true,
+  type: false,
+  parent: false,
+  mark: false,
+  value: false,
+  definition: false,
+  theme: false,
+  whole: false,
+}
+
+const writtenAsCell = (cell: Cell): boolean =>
+  cell.kind === "field" ? keptByHand(cell.prop, false) : writtenWhole[cell.kind]
 
 function keptMarks(pair: Omit<Pair, "marks">, older: Merge["older"]): Hand {
   const marks = handOf(pair.current)
@@ -390,7 +412,7 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
       const asserts = prop === "bound" && Object.keys(value ?? {}).some((field) => wrote.has(field.split(".")[0]!))
       if (sameValue(propOf(each.current, prop), value) && !asserts) continue
       wrote.add(prop)
-      if (prop === "origin" || prop === "bound" || keptByHand(prop, false)) {
+      if (writtenAsCell(cellOf(prop))) {
         const base = seen.revs.get(id)?.get(prop)
         writes.push({ node: id, prop, value: value ?? null, ...(base === undefined ? {} : { base }) })
       } else put(draft, id, { [prop]: value ?? null })

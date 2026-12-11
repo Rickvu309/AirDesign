@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { isRefusal, nodeId, type Doom } from "../index.js"
+import { cellOf, isRefusal, nodeId, type Doom } from "../index.js"
 import { invert } from "../history/index.js"
 import {
   box,
@@ -179,7 +179,7 @@ describe("invert", () => {
     ])
     const writes = invert(next.before, next.after, next.edit)
     expect(writes.length).toBeGreaterThan(1)
-    expect(writes.every((write) => String(write.prop).startsWith("theme."))).toBe(true)
+    expect(writes.every((write) => cellOf(String(write.prop))?.kind === "theme")).toBe(true)
     const undone = tryLand(next.after, writes) as Doom
     expect(valuesOf(undone)[ids.deck]).toEqual(valuesOf(original)[ids.deck])
   })

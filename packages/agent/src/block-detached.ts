@@ -9,18 +9,29 @@ const fieldWords: Readonly<Record<string, string>> = {
   strokes: "stroke",
 }
 
+const unlinksBy: doom.ByKind<boolean, "field" | "parent"> = {
+  link: true,
+  binding: true,
+  type: false,
+  mark: false,
+  value: false,
+  definition: false,
+  theme: false,
+  whole: false,
+}
+
+function unlinks(write: doom.Write): boolean {
+  const cell = doom.cellOf(write.prop)
+  if (cell.kind === "field") return !doom.keptByHand(cell.prop, false)
+  return cell.kind === "parent" ? write.value !== null : unlinksBy[cell.kind]
+}
+
 export function detachedBlocks(before: doom.Doom, writes: readonly doom.Write[]): readonly BlockDetached[] {
   return writes.flatMap((write) => {
     if (write.prop !== "origin" || write.value !== null) return []
     if (doom.propOf(before.nodes.get(write.node), "origin") === undefined) return []
     const inside = new Set(doom.descendantsOf(before, write.node).map(({ id }) => id))
-    const cause = writes.find(
-      (each) =>
-        inside.has(each.node) &&
-        each.prop !== "type" &&
-        !(each.prop === "parent" && each.value === null) &&
-        !doom.keptByHand(each.prop, false),
-    )
+    const cause = writes.find((each) => inside.has(each.node) && unlinks(each))
     if (cause === undefined) return []
     return [
       {
