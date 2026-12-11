@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test"
-import { productCopy } from "../../apps/web/src/copy/product-copy"
+import { pageLoadCopy, productCopy } from "../../apps/web/src/copy/product-copy"
 import { test } from "./api-stack"
 import { clickSlide, openEditor, savedNode } from "./editor-deck"
 
@@ -11,7 +11,7 @@ const chunk = (name: string) => new RegExp(`/assets/${name}-[\\w-]{8}\\.js$`)
 const editorChunk = chunk("editor")
 const nextEntry = "/assets/next-build-entry.js"
 
-const failure = (page: Page) => page.getByRole("alert").filter({ hasText: productCopy.pageLoadFailed })
+const failure = (page: Page) => page.getByRole("alert").filter({ hasText: pageLoadCopy.failed })
 const reloadButton = (page: Page) => page.getByRole("button", { name: productCopy.reload, exact: true })
 
 function loads(page: Page) {

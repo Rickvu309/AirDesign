@@ -1,7 +1,7 @@
 import { crashStackLimit, scrubbedText, type CrashReport } from "@airdesign/catalog"
 import { lazy, useEffect, useRef, type ComponentType } from "react"
 import { Button } from "@/components/ui/button"
-import { productCopy } from "@/copy/product-copy"
+import { pageLoadCopy, productCopy } from "@/copy/product-copy"
 import { browserRecovery, recovered, type Recovery } from "@/lib/page-load"
 import { sendCrash } from "./crash-report"
 
@@ -14,12 +14,12 @@ export function PageLoadFailed({ onReload = () => window.location.reload() }: { 
       data-page-load-failed
     >
       <p
-        className="max-w-[30rem] text-balance text-[length:var(--type-body)] leading-[var(--leading-body)] text-foreground"
+        className="max-w-120 text-balance text-[length:var(--type-body)] leading-[var(--leading-body)] text-foreground"
         role="alert"
       >
-        {productCopy.pageLoadFailed}
+        {pageLoadCopy.failed}
       </p>
-      <Button ref={reload} size="lg" className="h-9 px-3.5" onClick={onReload}>
+      <Button ref={reload} size="lg" onClick={onReload}>
         {productCopy.reload}
       </Button>
     </main>

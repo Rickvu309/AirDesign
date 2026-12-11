@@ -20,7 +20,7 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 
 const { createRoot } = await import("react-dom/client")
-const { productCopy } = await import("@/copy/product-copy")
+const { pageLoadCopy, productCopy } = await import("@/copy/product-copy")
 const { lazyPage, loadFailedReport } = await import("./page-load-failed")
 
 afterAll(() => {
@@ -73,7 +73,7 @@ it("a page that cannot load says one sentence, focuses Reload and reports one fa
   const Page = lazyPage<object>(() => Promise.reject(gone()), loader)
   const { host, errors, unmount } = await shown(() => <Page />)
   const alert = host.querySelector('[role="alert"]')
-  expect(alert?.textContent).toBe(productCopy.pageLoadFailed)
+  expect(alert?.textContent).toBe(pageLoadCopy.failed)
   const button = host.querySelector("button")
   expect(button?.textContent).toBe(productCopy.reload)
   expect(document.activeElement).toBe(button)
