@@ -7,6 +7,13 @@ it("passes a block whose resize and undo bring back every field, mark and link, 
   expect(sizesBox("options-table")).toMatchObject({ box: "Sizes", status: "PASS" })
 })
 
+it.each(["context-map", "threat-model"])(
+  "passes %s, whose labels beside a link in the last column stay inside its frame at every size and resize",
+  (name) => {
+    expect(sizesBox(name)).toMatchObject({ box: "Sizes", status: "PASS" })
+  },
+)
+
 const painted = (tree: doom.TreeNode, name: string): doom.TreeNode => ({
   ...tree,
   ...(tree.name === name ? { props: { ...tree.props, fills: [{ kind: "solid", color: { var: "accent1" } }] } } : {}),

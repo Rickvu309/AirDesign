@@ -15,6 +15,7 @@ type Grid = { readonly columns: number; readonly rows: number }
 type Side = "left" | "right" | "up" | "down"
 export type DfdWire = { readonly from: Point; readonly to: Point }
 type Wire = DfdWire
+type Flow = Wire & { readonly labelLeft: boolean }
 type DfdPlaceable = (part: DfdPart, cell: DfdCell, placed: ReadonlyMap<string, DfdCell>) => boolean
 type DfdLabelAt = (
   link: DfdLink,
@@ -201,7 +202,7 @@ export function drawDfd(
 ): {
   readonly drawing: LayoutFrame
   readonly nodes: ReadonlyMap<string, Rect>
-  readonly flows: ReadonlyMap<string, Wire>
+  readonly flows: ReadonlyMap<string, Flow>
 } {
   const roles = new Map(parts.map(({ name, type }) => [name, type]))
   const local = links.filter(({ from, to }) => roles.has(from) && roles.has(to))
@@ -273,7 +274,7 @@ export function drawDfd(
   const usedRows = Math.max(minRows, Math.max(...[...layout.values()].map(({ row }) => row + 1)))
   const height = top + usedRows * cellH + (usedRows - 1) * gapY + (across.size === 0 ? 0 : parallelGap)
   const anchors = new Map<string, LayoutFrame[]>()
-  const flows = new Map<string, Wire>()
+  const flows = new Map<string, Flow>()
   const connections = links.flatMap((link) => {
     const { from, to, says } = link
     const name = dfdLinkName(link)
@@ -298,7 +299,6 @@ export function drawDfd(
       from: rim(a, horizontal, offset, sign, roles.get(from)),
       to: rim(b, horizontal, offset, -sign, roles.get(to)),
     }
-    flows.set(name, line)
     const placedLabel = labelAt?.(link, line, rects)
     const middle = placedLabel ?? { x: (line.from.x + line.to.x) / 2, y: (line.from.y + line.to.y) / 2 }
     const maxLabelW = placedLabel?.w ?? spacing.labelWidth
@@ -306,9 +306,11 @@ export function drawDfd(
     const size = kit.labelSize(says, "caption", labelW)
     const labelH = size.h
     if (labelH > spacing.labelHeight) refuse("links", `shorten the payload ${quote(says)} to two short lines`)
+    const labelLeft = !horizontal && (offset < 0 || (offset === 0 && middle.x + inset + labelW > width))
+    flows.set(name, { ...line, labelLeft })
     const labelRect = horizontal
       ? { x: middle.x - labelW / 2, y: offset > 0 ? middle.y + inset : middle.y - labelH - inset, w: labelW, h: labelH }
-      : { x: offset < 0 ? middle.x - labelW - inset : middle.x + inset, y: middle.y - labelH / 2, w: labelW, h: labelH }
+      : { x: labelLeft ? middle.x - labelW - inset : middle.x + inset, y: middle.y - labelH / 2, w: labelW, h: labelH }
     const [first, second] = [`${name} start`, `${name} end`]
     const anchor = (id: string, point: Point, owner: string): readonly LayoutFrame[] => {
       const rect = rects.get(owner)
@@ -334,7 +336,7 @@ export function drawDfd(
         `Label: ${name}`,
         says,
         labelRect,
-        horizontal ? "center" : offset < 0 ? "right" : "left",
+        horizontal ? "center" : labelLeft ? "right" : "left",
         horizontal ? (offset > 0 ? "top" : "bottom") : "center",
       ),
     ]

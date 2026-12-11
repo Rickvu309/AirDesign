@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { readBlockArgs, table, UsageError } from "./prove-block.mjs"
+import { readBlockArgs, table, UsageError, verdictLine } from "./prove-block.mjs"
 
 const box = (name, status, evidence = "ok", more = {}) => ({ box: name, status, evidence, seconds: 1, ...more })
 const all = (status) =>
@@ -57,5 +57,15 @@ describe("prove --block shows one table", () => {
     expect(lines.find((line) => line.trim().startsWith("Views"))).toMatch(/0 fail, +1 could not run/)
     expect(lines).toContain("  bar Sizes: resize overlaps")
     expect(lines).toContain('    next: pnpm prove --block bar --only "Sizes"')
+  })
+
+  it("names every failing block in the verdict line, so a red run says which blocks without the table", () => {
+    const failing = (name) => ({ name, boxes: [box("Old decks", "FAIL", "label kept its old number")] })
+    const passing = (name) => ({ name, boxes: all("PASS") })
+    const three = [failing("context-map"), passing("bar"), failing("gap-analysis"), failing("threat-model")]
+    expect(verdictLine(table(three), 253)).toBe(
+      "FAIL: 3 of 253 blocks fail a box (context-map, gap-analysis, threat-model)",
+    )
+    expect(verdictLine(table([passing("bar")]), 1)).toBe("PASS: 0 of 1 block fail a box")
   })
 })

@@ -157,7 +157,8 @@ export function table(results) {
       if (box.input !== undefined) lines.push(`${"".padEnd(28)}input: ${short(box.input)}`)
       if (box.status === "FAIL") lines.push(`${"".padEnd(28)}next: ${rerun(name, box.box)}`)
     }
-    return { lines, failed: done.some((box) => box.status === "FAIL") ? 1 : 0 }
+    const failing = done.some((box) => box.status === "FAIL") ? [name] : []
+    return { lines, failed: failing.length, failing }
   }
   const width = Math.max(5, ...results.map(({ name }) => name.length))
   lines.push(`${"block".padEnd(width)} ${boxes.map((box) => box.padEnd(9)).join(" ")} seconds`)
@@ -179,8 +180,12 @@ export function table(results) {
   for (const { name, boxes: done } of results)
     for (const box of done.filter((each) => each.status === "FAIL"))
       lines.push(`  ${name} ${box.box}: ${box.evidence}`, `    next: ${rerun(name, box.box)}`)
-  return { lines, failed: results.filter(({ boxes: done }) => done.some((box) => box.status === "FAIL")).length }
+  const failing = results.filter(({ boxes: done }) => done.some((box) => box.status === "FAIL")).map(({ name }) => name)
+  return { lines, failed: failing.length, failing }
 }
+
+export const verdictLine = ({ failed, failing }, count) =>
+  `${failed === 0 ? "PASS" : "FAIL"}: ${String(failed)} of ${String(count)} block${count === 1 ? "" : "s"} fail a box${failed === 0 ? "" : ` (${failing.join(", ")})`}`
 
 export async function proveBlockCommand(args, { repo, out = process.stdout, err = process.stderr }) {
   let flags
@@ -244,7 +249,7 @@ export async function proveBlockCommand(args, { repo, out = process.stdout, err 
   else {
     for (const line of shown.lines) say(line)
     say(
-      `${shown.failed === 0 ? "PASS" : "FAIL"}: ${String(shown.failed)} of ${String(names.length)} block${names.length === 1 ? "" : "s"} fail a box, in ${String(seconds)} s with ${String(jobs)} job${jobs === 1 ? "" : "s"}, ${loadLine()}`,
+      `${verdictLine(shown, names.length)}, in ${String(seconds)} s with ${String(jobs)} job${jobs === 1 ? "" : "s"}, ${loadLine()}`,
     )
     say(`every input and box: ${path.join(folder, "result.json")}`)
   }
