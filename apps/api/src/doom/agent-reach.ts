@@ -6,6 +6,7 @@ import type * as doom from "@airdesign/doom"
 import { quote } from "@airdesign/taste"
 
 import type { Sql } from "../platform/pool.js"
+import { titleMatcher } from "./title-match.js"
 
 export const reachCaps = { readsPerChat: 200, readsPerAccount: 2_000, titles: 5_000, matched: 200 } as const
 
@@ -27,7 +28,7 @@ export type Reach = {
 
 const hashed = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 32)
 
-const wordsOf = (text: string) =>
+export const wordsOf = (text: string) =>
   ` ${text
     .normalize("NFKC")
     .toLowerCase()
@@ -207,14 +208,19 @@ function stringsOf(value: unknown, into: string[]): string[] {
   return into
 }
 
-function matchedTitles(titles: readonly Title[], written: string, typed: string): readonly Title[] {
-  const present = new Set(written.trim().split(" "))
-  return titles.filter(({ name }) => {
-    const title = wordsOf(name)
-    const words = title.trim().split(" ")
-    if (words.length < 2 || !present.has(words[0]!)) return false
-    return written.includes(title) && !typed.includes(title)
-  })
+export function matchedTitles<Named extends { readonly name: string }>(
+  titles: readonly Named[],
+  written: string,
+  typed: string,
+): { readonly matched: readonly Named[]; readonly steps: number } {
+  const words = titles.map(({ name }) => wordsOf(name).trim().split(" "))
+  const find = titleMatcher(words)
+  const inWritten = find(written.trim().split(" "))
+  const inTyped = find(typed.trim().split(" "))
+  return {
+    matched: titles.filter((_, at) => words[at]!.length >= 2 && inWritten.found.has(at) && !inTyped.found.has(at)),
+    steps: inWritten.steps + inTyped.steps,
+  }
 }
 
 export const targetNameSql = "select name from deck.doom where id = $1"
@@ -270,7 +276,7 @@ export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom
       ? (await db.query<Title>(titlesSql, [reach.email, target, scope.listed, scope.templates, reachCaps.titles + 1]))
           .rows
       : []
-  const matched = await unseenTitles(db, target, matchedTitles(titles, written, reach.typed))
+  const matched = await unseenTitles(db, target, matchedTitles(titles, written, reach.typed).matched)
   const lost = scope.lost || titles.length > reachCaps.titles || matched.length > reachCaps.matched
   const { rows } = await db.query<Audience>(audienceSql, [
     reach.scope,

@@ -203,16 +203,20 @@ export function textLooks(text: Text, theme: Theme): readonly CasedLook[] {
   return (text.spans.length === 0 ? [undefined] : text.spans).map((span) => lookOf(span, base, theme))
 }
 
+const plainChar = (char: string): boolean => char.length === 1 && char.charCodeAt(0) < 0x80
+
 function facesFound(text: Text, theme: Theme): ReadonlyMap<string, ReadonlySet<string>> {
-  const looks = textLooks(text, theme)
+  const faces = textLooks(text, theme).map((look) => fontFace(look.font, look.bold, look.italic))
   const found = new Map<string, Set<string>>()
-  for (const item of styledChars(text)) {
-    if (item === "break") continue
-    const look = looks[item.run] ?? looks[looks.length - 1]!
-    const face = fontFace(look.font, look.bold, look.italic)
+  const sets = faces.map((face) => () => {
     let chars = found.get(face)
     if (chars === undefined) found.set(face, (chars = new Set()))
-    chars.add(item.char.normalize("NFC"))
+    return chars
+  })
+  for (const item of styledChars(text)) {
+    if (item === "break") continue
+    const chars = (sets[item.run] ?? sets[sets.length - 1]!)()
+    chars.add(plainChar(item.char) ? item.char : item.char.normalize("NFC"))
     if (text.overflow === "ellipsis") chars.add("…")
   }
   return found

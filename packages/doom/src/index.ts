@@ -93,6 +93,7 @@ export {
   intentSession,
   intentWrites,
   intentsSchema,
+  joinedTops,
   lookNames,
   pictureFit,
   readIntent,

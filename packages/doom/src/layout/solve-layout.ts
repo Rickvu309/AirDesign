@@ -1,10 +1,9 @@
 import { deckOf } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
-import type { Align9, Layout, Sizing } from "../model/index.js"
+import type { Align9, Layout } from "../model/index.js"
 import { lineRoute, routeBox } from "./line-ends.js"
 import { apply, boxMatrix, fitShift, identity, unfittedBox } from "../model/index.js"
 import { type LayoutMeasure, type Size, keptLeafSize } from "./leaf-sizes.js"
-import type { Props, PropName } from "../model/index.js"
 import type { Box, LayoutBox } from "../model/index.js"
 import { cellsOf, offsetOf, spanOf, tracksOf } from "./grid-cells.js"
 import { graphEdges } from "./graph-routes.js"
@@ -13,10 +12,21 @@ import { boxAroundWords } from "./preset-geometry.js"
 import { type Range, fillShares, held } from "./fill-shares.js"
 import { type GraphChild, graphBoxes } from "./solve-graph.js"
 import { plotBoxes } from "./solve-plot.js"
+import {
+  type Mode,
+  factor,
+  freeGroup,
+  isLine,
+  layoutOf,
+  modes,
+  nothing,
+  pinned,
+  prop,
+  storedBox,
+} from "./layout-node.js"
 import type { Node, Doom } from "../model/index.js"
 import type { Theme } from "../model/index.js"
 
-type Mode = Sizing["w"]
 type Context = {
   readonly doom: Doom
   readonly theme: Theme
@@ -24,6 +34,7 @@ type Context = {
   readonly sizes: Map<string, Size>
   readonly plans: Map<string, Plan>
   readonly showHidden?: NodeId
+  readonly within?: { readonly slide: NodeId; readonly tops: ReadonlySet<NodeId> }
 }
 type Placed = { readonly id: NodeId; readonly box: LayoutBox }
 type Plan = { readonly size: Size; readonly kids: readonly Placed[] }
@@ -32,46 +43,11 @@ type Grid = Extract<Layout, { mode: "grid" }>
 type Plot = Extract<Layout, { mode: "plot" }>
 type Graph = Extract<Layout, { mode: "graph" }>
 
-const nothing: Box = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false }
-const factor = { top: 0, left: 0, center: 0.5, bottom: 1, right: 1 } as const
-
-const prop = <K extends PropName>(node: Node, key: K): Props[K] | undefined => (node as Partial<Props>)[key]
-const storedBox = (node: Node): Box => prop(node, "box") ?? nothing
-const layoutOf = (node: Node): Layout => prop(node, "layout") ?? { mode: "none" }
-const isLine = (node: Node) => prop(node, "geometry")?.kind === "line"
-
-function freeGroup(node: Node): boolean {
-  const sizing = prop(node, "sizing")
-  return (
-    node.type === "frame" &&
-    sizing?.w === "hug" &&
-    sizing.h === "hug" &&
-    layoutOf(node).mode === "none" &&
-    (prop(node, "fills") ?? []).length === 0 &&
-    (prop(node, "strokes") ?? []).length === 0 &&
-    prop(node, "clip") !== true &&
-    prop(node, "mask") !== true
-  )
-}
-
-function modes(node: Node): { readonly w: Mode; readonly h: Mode } {
-  const sizing = prop(node, "sizing") ?? { w: "fixed", h: "fixed" }
-  const resize = node.type === "shape" ? prop(node, "text")?.resize : undefined
-  return {
-    w: sizing.w !== "fixed" ? sizing.w : resize === "widthAndHeight" ? "hug" : "fixed",
-    h: sizing.h !== "fixed" ? sizing.h : resize === "height" || resize === "widthAndHeight" ? "hug" : "fixed",
-  }
-}
-
-function pinned(node: Node): number {
-  const text = node.type === "shape" ? prop(node, "text") : undefined
-  return text?.resize === "height" ? factor[text.alignV] : 0
-}
-
 function childrenOf(context: Context, id: NodeId): readonly Node[] {
+  const within = context.within?.slide === id ? context.within.tops : undefined
   return (context.doom.children.get(id) ?? []).flatMap((child) => {
     const node = context.doom.nodes.get(child)
-    if (node === undefined) return []
+    if (node === undefined || (within !== undefined && !within.has(child))) return []
     if (context.showHidden !== id && prop(node, "hidden") === true) return []
     return [node]
   })
@@ -478,12 +454,22 @@ export function solveLayout(
   root: NodeId,
   measure: LayoutMeasure,
   path?: readonly NodeId[],
+  tops?: ReadonlySet<NodeId>,
 ): ReadonlyMap<NodeId, LayoutBox> {
   const node = doom.nodes.get(root)
   const boxes = new Map<NodeId, LayoutBox>()
   if (node === undefined) return boxes
   const { theme, size } = deckOf(doom)
-  const context = { doom, theme, measure, sizes: new Map<string, Size>(), plans: new Map<string, Plan>() }
+  const within =
+    tops !== undefined && node.type === "slide" && layoutOf(node).mode === "none" ? { slide: root, tops } : undefined
+  const context: Context = {
+    doom,
+    theme,
+    measure,
+    sizes: new Map<string, Size>(),
+    plans: new Map<string, Plan>(),
+    ...(within === undefined ? {} : { within }),
+  }
   if (node.type === "slide") {
     boxes.set(root, { ...nothing, w: size.w, h: size.h })
     arrange(context, boxes, node, size.w, size.h, path)

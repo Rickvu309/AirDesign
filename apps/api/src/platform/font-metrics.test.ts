@@ -359,3 +359,32 @@ it("lays out a slide measured on its own exactly as when the whole deck is measu
     doom.solveLayout(grown.doom, slide!, whole.measure),
   )
 })
+
+it("hands the thread back while it reads the letters of a deck at the layer limit and samples their pairs", async () => {
+  const words = "revenue grew in every region ".repeat(276).slice(0, 7_990)
+  const texts = Array.from({ length: 400 }, (_, at): doom.TreeNode => ({
+    type: "shape",
+    name: `t${String(at)}`,
+    props: {
+      box: { x: at, y: 10, w: 400, h: 60, rotation: 0, flipH: false, flipV: false },
+      text: doom.textFromMarkdown(`${String(at)} ${words}`.slice(0, 7_990), "body"),
+    },
+  }))
+  const grown = doom.doomFromTree({
+    theme: { ...testTheme, fonts: { heading: family, body: family } },
+    slides: [{ children: texts }],
+  })
+  const metrics = new FontMetrics(new FontSource(undefined))
+  await metrics.measure([deckIn({ heading: family, body: family }, words).doom])
+  let turns = 0
+  let reading = true
+  const count = () => {
+    turns += 1
+    if (reading) setImmediate(count)
+  }
+  setImmediate(count)
+  const measured = await metrics.measure([grown.doom])
+  reading = false
+  expect(typeof measured).not.toBe("string")
+  expect(turns).toBeGreaterThanOrEqual(2 * Math.floor((400 * words.length) / 200_000))
+})

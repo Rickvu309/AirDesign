@@ -17,6 +17,29 @@ const heldLimit = 200_000
 const facesHeld = 20
 const bytesHeld = 48 * 1024 * 1024
 const failedFor = 60_000
+const charsPerTurn = 200_000
+const turn = () => new Promise<void>((resolve) => setImmediate(resolve))
+
+async function samplesOf(texts: readonly string[]) {
+  const chars = new Set<string>()
+  const pairs = new Map<string, readonly [string, string]>()
+  let batch: string[] = []
+  let letters = 0
+  const take = () => {
+    for (const [key, pair] of doom.fontSamples(batch, chars).pairs) if (!pairs.has(key)) pairs.set(key, pair)
+    batch = []
+    letters = 0
+  }
+  for (const text of texts) {
+    batch.push(text)
+    letters += text.length
+    if (letters < charsPerTurn) continue
+    take()
+    await turn()
+  }
+  take()
+  return { chars, pairs }
+}
 
 type Shaper = {
   readonly bytes: number
@@ -236,7 +259,7 @@ export class FontMetrics {
     used: ReadonlyMap<string, ReadonlySet<string>> = new Map(),
     budget = Number.POSITIVE_INFINITY,
   ): Promise<Widths | Unmeasured> {
-    const { chars, pairs } = doom.fontSamples(needs.texts)
+    const { chars, pairs } = await samplesOf(needs.texts)
     const release: (() => void)[] = []
     try {
       const stacks = await Promise.all(
@@ -318,16 +341,23 @@ export class FontMetrics {
   ): Promise<Measured | Unmeasured> {
     const sampled = layers ?? scope
     const used = new Map<string, Set<string>>()
+    let letters = 0
     for (const fold of folds) {
       const { theme } = doom.deckOf(fold)
-      const nodes = sampled === undefined ? fold.nodes.values() : sampled.map((id) => fold.nodes.get(id))
-      for (const node of nodes)
-        if (node?.type === "shape" && node.text !== undefined)
-          for (const [face, chars] of doom.charsByFace(node.text, theme)) {
-            let held = used.get(face)
-            if (held === undefined) used.set(face, (held = new Set()))
-            for (const char of chars) held.add(char)
-          }
+      const nodes = sampled === undefined ? [...fold.nodes.values()] : sampled.map((id) => fold.nodes.get(id))
+      for (const node of nodes) {
+        if (node?.type !== "shape" || node.text === undefined) continue
+        letters += node.text.chars.length
+        if (letters >= charsPerTurn) {
+          letters = 0
+          await turn()
+        }
+        for (const [face, chars] of doom.charsByFace(node.text, theme)) {
+          let held = used.get(face)
+          if (held === undefined) used.set(face, (held = new Set()))
+          for (const char of chars) held.add(char)
+        }
+      }
     }
     const each = folds.map((fold) => doom.doomFaces(fold, sampled))
     const faces = new Map(

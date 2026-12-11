@@ -1,6 +1,6 @@
+export { Patterns } from "./patterns.js"
 export { type Draw, type PlaceholderVocabulary, graphemeCount, placeholderMaker } from "./placeholder-words.js"
 export { dataPath } from "./redact-chart.js"
-export { overflowsOf } from "./redact-growth.js"
 export {
   type Paragraphs,
   type Placeholders,
@@ -14,4 +14,5 @@ export {
   redactable,
   redactionRules,
 } from "./redact-deck.js"
+export { overflowsOf } from "./redact-growth.js"
 export { type Secrets, leaks, plainText, secretsOf } from "./redact-secrets.js"

@@ -112,23 +112,53 @@ function planted({ slide }: Crafted, steps: number, count = frames) {
   }).flat()
 }
 
-const targets = (id: string) => JSON.stringify(Array.from({ length: 100 }, () => id))
+const lineBreaks = 3_990
+const texts = 600
+
+function textsPlanted({ slide }: Crafted) {
+  const chars = Array.from({ length: lineBreaks }, () => "a").join("\n")
+  const value = {
+    chars,
+    spans: [],
+    paras: chars.split("\n").map(() => ({})),
+    style: "body",
+    resize: "height",
+    alignV: "top",
+  }
+  let after: string | null = null
+  return Array.from({ length: texts }, (_, at) => {
+    const node = `p:${String(at)}`
+    after = doom.orderKeyBetween(after as never, null)
+    return [
+      { node, prop: "type", value: "shape" },
+      { node, prop: "parent", value: { id: slide, at: after } },
+      { node, prop: "box", value: { x: 10 + at, y: 10, w: 400, h: 60, rotation: 0, flipH: false, flipV: false } },
+      { node, prop: "sizing", value: { w: "fixed", h: "hug" } },
+      { node, prop: "text", value },
+    ]
+  }).flat()
+}
+
+const targets = ({ layers }: Swept) =>
+  JSON.stringify(Array.from({ length: 100 }, (_, at) => layers[at % layers.length]))
+
+type Swept = Crafted & { readonly layers: readonly string[] }
 
 const own = "example"
 
-const worst: Readonly<Record<string, ((at: Crafted) => string) | typeof own>> = {
+const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   insert: () =>
     `insert({ kind: "block", block: "waterfall", parent: slide, box: { x: 100, y: 200, w: 1720, h: 600 }, steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
   replace: () =>
     `replace({ target: "p:0", kind: "block", block: "waterfall", steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
-  balance: () => `balance({ targets: ${targets("p:0")} })`,
+  balance: (at) => `balance({ targets: ${targets(at)} })`,
   define: () => `define({ name: "planted", target: "p:0", slots: {} })`,
   ungroup: () => `ungroup({ target: "p:0" })`,
   update: () => `update({ target: "p:0", box: { w: 700, h: 400 } })`,
-  move: () => `move({ targets: ${targets("p:0")}, box: { x: 10, y: 200, w: 22100, h: 600 } })`,
-  remove: () => `remove({ targets: ${targets("p:0")} })`,
-  group: () => `group({ targets: ${targets("p:0")} })`,
-  copy: () => `copy({ targets: ${targets("p:0")} })`,
+  move: (at) => `move({ targets: ${targets(at)}, box: { x: 10, y: 200, w: 22100, h: 600 } })`,
+  remove: (at) => `remove({ targets: ${targets(at)} })`,
+  group: (at) => `group({ targets: ${targets(at)} })`,
+  copy: (at) => `copy({ targets: ${targets(at)} })`,
   variables: () => "variables({ colors: { accent1: variables({}).colors.accent2 } })",
   get: () => `get({ target: slide })`,
   findings: () => `findings({ target: slide })`,
@@ -173,6 +203,13 @@ const shapes: readonly Shape[] = [
   { shape: "planted past one drawing", steps: 998, most: bound, draws: false },
 ]
 
+const textShape = {
+  shape: `${String(texts)} texts of ${String(lineBreaks)} lines, the most`,
+  steps: 0,
+  most: bound,
+  draws: true,
+}
+
 async function measured(
   send: (call: ReturnType<typeof caller>, deck: string) => Promise<Answered>,
   steps: number,
@@ -184,7 +221,7 @@ async function measured(
     {
       once: "tab-plant",
       author: { kind: "person", id: "tab" },
-      writes: planted(made, steps, count),
+      writes: steps === 0 ? textsPlanted(made) : planted(made, steps, count),
     } as never,
   )
   if (!plant.ok) throw new Error(JSON.stringify(plant))
@@ -198,6 +235,26 @@ async function measured(
 }
 
 const verbs = Object.keys(operations)
+
+async function swept({ verb, steps, most }: { readonly verb: string; readonly steps: number; readonly most: number }) {
+  const declared = worst[verb]!
+  const layers = steps === 0 ? Array.from({ length: texts }, (_, at) => `p:${String(at)}`) : ["p:0"]
+  const script =
+    declared === own
+      ? (operations as Record<string, { example: string }>)[verb]!.example
+      : declared({ ...made, layers })
+  const { longest, waits, result } = await measured(
+    (call, deck) => call("airdesign_execute", { deck, script: `const slide = "${made.slide}"\n${script}` }),
+    steps,
+  )
+  const said = `${verb} ${result.ok ? "landed" : String(result.note)}`
+  expect(longest, said).toBeLessThan(most)
+  expect(waits.length, said).toBeGreaterThan(0)
+  expect(
+    waits.reduce((slowest, wait) => Math.max(slowest, wait), 0),
+    said,
+  ).toBeLessThan(most * turnsAnswered)
+}
 
 it("names a worst call, or its own example, for every operation, and every tool", () => {
   expect(Object.keys(worst).filter((verb) => !verbs.includes(verb))).toEqual([])
@@ -213,22 +270,13 @@ it("names a worst call, or its own example, for every operation, and every tool"
 it.for(shapes.flatMap((shape) => verbs.map((verb) => ({ ...shape, verb }))))(
   "holds the thread under the bound for the worst $verb an agent can send on $shape charts, while a second account is answered",
   { timeout: 600_000 },
-  async ({ verb, steps, most }) => {
-    const declared = worst[verb]!
-    const script =
-      declared === own ? (operations as Record<string, { example: string }>)[verb]!.example : declared(made)
-    const { longest, waits, result } = await measured(
-      (call, deck) => call("airdesign_execute", { deck, script: `const slide = "${made.slide}"\n${script}` }),
-      steps,
-    )
-    const said = `${verb} ${result.ok ? "landed" : String(result.note)}`
-    expect(longest, said).toBeLessThan(most)
-    expect(waits.length, said).toBeGreaterThan(0)
-    expect(
-      waits.reduce((slowest, wait) => Math.max(slowest, wait), 0),
-      said,
-    ).toBeLessThan(most * turnsAnswered)
-  },
+  swept,
+)
+
+it.for(verbs.map((verb) => ({ ...textShape, verb })))(
+  "holds the thread under the bound for the worst $verb an agent can send on a slide of $shape, while a second account is answered",
+  { timeout: 600_000 },
+  swept,
 )
 
 it.for(Object.keys(tools))(
