@@ -25,7 +25,7 @@ const compile = (directory) =>
   new Promise((resolve) =>
     execFile(
       process.execPath,
-      [tsc, "-p", directory, "--pretty", "false", "--noEmit"],
+      [tsc, "-p", path.relative(root, directory), "--pretty", "false", "--noEmit"],
       { encoding: "utf8", cwd: root, maxBuffer: 64 * 1024 * 1024 },
       (error, stdout, stderr) => resolve({ status: error ? (error.code ?? 1) : 0, stdout, stderr }),
     ),
