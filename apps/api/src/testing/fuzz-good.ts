@@ -10,5 +10,6 @@ export type Good = {
 export const plainGoods: Readonly<Record<string, readonly Good[]>> = {
   "GET /health": [{ shape: "none", answers: 200 }],
   "GET /version": [{ shape: "none", answers: 200 }],
+  "GET /front": [{ shape: "none", answers: 200, says: "frontVouched" }],
   "any /files": [{ method: "GET", shape: "none", answers: 403, says: "wrong or has expired" }],
 }
