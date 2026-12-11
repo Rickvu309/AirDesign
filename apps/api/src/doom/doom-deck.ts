@@ -60,7 +60,7 @@ const askedHeldSql = openWith(askedOnces, callerRole, heldNodes("$5"))
 const insertSql = `
 with inserted as (
   insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored)
-  values ($1, $2, $3, $4, $5::jsonb, $6, $7, octet_length($9::text))
+  values ($1, $2, $3, $4, $5::jsonb, $6, $7, octet_length($9::jsonb::text))
   on conflict (id) do nothing
   returning id, rev
 ),
@@ -68,7 +68,7 @@ logged as (
   insert into deck.doom_edit (deck, rev, once, edit) select id, rev, $8, $9::jsonb from inserted returning deck, rev
 ),
 landed as (select id from inserted),
-${chargedSql("inserted", "$2", "octet_length($9::text)")},
+${chargedSql("inserted", "$2", "octet_length($9::jsonb::text)")},
 written as (${writeNodesSql.replace("$NODES", "$10")})
 select pg_notify('deck', deck || ':' || rev::text) as notified from logged`
 
@@ -76,7 +76,7 @@ const updateSql = `
 with updated as (
   update deck.doom
   set rev = $2, runs = coalesce($3::jsonb, runs), elements = $4, slides = $5, name = coalesce($6, name), edited = now(),
-    stored = stored + octet_length($9::text) + coalesce(octet_length($11::text), 0)
+    stored = stored + octet_length($9::jsonb::text) + coalesce(octet_length($11::jsonb::text), 0)
   where id = $1 and rev = $7 and removals = $14 and ${editorSql("id", "$13")} and trashed is null
   returning id, rev
 ),
@@ -84,7 +84,7 @@ logged as (
   insert into deck.doom_edit (deck, rev, once, edit, replaced) select id, rev, $8, $9::jsonb, $11::jsonb from updated returning deck, rev
 ),
 landed as (select id from updated),
-${chargedSql("updated", "$13", "octet_length($9::text) + coalesce(octet_length($11::text), 0)")},
+${chargedSql("updated", "$13", "octet_length($9::jsonb::text) + coalesce(octet_length($11::jsonb::text), 0)")},
 written as (${writeNodesSql.replace("$NODES", "$10")})
 select rev, pg_notify('deck', deck || ':' || rev::text) as notified,
   case when $12::integer > 0 then deck.discard_undo_rows(deck, $13, rev, $12) end as discarded
