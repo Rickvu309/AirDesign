@@ -1,8 +1,9 @@
+import { budgeted } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { block, newDeckTheme } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
-import { rebuildMs, rebuiltBlockSteps } from "./template-blocks.js"
+import { rebuildLimits, rebuildMs, rebuiltBlockSteps } from "./template-blocks.js"
 
 const size = { w: 1920, h: 1080 }
 const room = { w: 1400, h: 640 }
@@ -20,14 +21,20 @@ function deckHolding(name: string) {
 }
 
 function rebuiltBlocks(source: doom.Doom, draw: doom.Draw, cpu?: () => number) {
-  const steps = rebuiltBlockSteps(source, draw, cpu)
-  let step = steps.next()
-  let turns = 0
-  while (step.done !== true) {
-    turns += 1
-    step = steps.next()
-  }
-  return Object.assign(step.value, { turns })
+  return budgeted(
+    () => {
+      const steps = rebuiltBlockSteps(source, draw)
+      let step = steps.next()
+      let turns = 0
+      while (step.done !== true) {
+        turns += 1
+        step = steps.next()
+      }
+      return Object.assign(step.value, { turns })
+    },
+    rebuildLimits,
+    cpu,
+  )
 }
 
 function planted(frames: number): doom.Doom {
@@ -65,7 +72,7 @@ describe("rebuilding blocks for a template", () => {
   it("stops rebuilding once its own work on the thread reaches the bound, and detaches the blocks left", () => {
     for (const frames of [8, 16]) {
       let now = 0
-      const cpu = () => (now += rebuildMs / 12)
+      const cpu = () => (now += rebuildMs / 3)
       const source = planted(frames)
       expect(linkedIn(source)).toBe(frames)
       const after = rebuiltBlocks(source, half, cpu)
@@ -81,13 +88,20 @@ describe("rebuilding blocks for a template", () => {
 
   it("counts only its own stretches on the thread, not the work others do while it waits", () => {
     let now = 0
-    const steps = rebuiltBlockSteps(planted(8), half, () => now)
-    let step = steps.next()
-    while (step.done !== true) {
-      now += rebuildMs
-      step = steps.next()
-    }
-    expect(linkedIn(step.value)).toBe(8)
+    const after = budgeted(
+      () => {
+        const steps = rebuiltBlockSteps(planted(8), half)
+        let step = steps.next()
+        while (step.done !== true) {
+          now += rebuildMs
+          step = steps.next()
+        }
+        return step.value
+      },
+      rebuildLimits,
+      () => now,
+    )
+    expect(linkedIn(after)).toBe(8)
   })
 
   it("hands the thread back before each block and each try", () => {

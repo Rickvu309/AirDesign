@@ -198,7 +198,10 @@ it.for(shapes.flatMap((shape) => verbs.map((verb) => ({ ...shape, verb }))))(
     const said = `${verb} ${result.ok ? "landed" : String(result.note)}`
     expect(longest, said).toBeLessThan(most)
     expect(waits.length, said).toBeGreaterThan(0)
-    expect(Math.max(...waits), said).toBeLessThan(most * turnsAnswered)
+    expect(
+      waits.reduce((slowest, wait) => Math.max(slowest, wait), 0),
+      said,
+    ).toBeLessThan(most * turnsAnswered)
   },
 )
 
