@@ -5,6 +5,7 @@ const secretName =
   /token|secret|password|passwd|cookie|authorization|credential|signature|session|code|state|key|^sig$|^deck$|^template$/i
 const presentPath = /(\/p\/)[A-Za-z0-9_-]{8,64}/g
 const linkPath = /(\/[st]\/)[A-Za-z0-9_-]{1,64}(?![A-Za-z0-9_-])/g
+const storedMedia = /(\/media\/)[0-9a-f]{64}\/[A-Za-z0-9_-]{1,64}(?=\/[0-9a-f]{64})/g
 const secretParam = /([?&#;]([A-Za-z0-9_.-]+)=)([^&#\s"'<>]*)/g
 const scheme = /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/gi
 const deepest = 24
@@ -13,6 +14,7 @@ export function scrubbedText(text: string): string {
   return text
     .replace(presentPath, `$1${scrubbedValue}`)
     .replace(linkPath, `$1${scrubbedValue}`)
+    .replace(storedMedia, `$1${scrubbedValue}`)
     .replace(secretParam, (whole, head: string, name: string) =>
       secretName.test(name) ? `${head}${scrubbedValue}` : whole,
     )
