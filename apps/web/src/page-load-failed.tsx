@@ -14,7 +14,7 @@ export function PageLoadFailed({ onReload = () => window.location.reload() }: { 
       data-page-load-failed
     >
       <p
-        className="max-w-[30rem] text-[length:var(--type-body)] leading-[var(--leading-body)] text-foreground"
+        className="max-w-[30rem] text-balance text-[length:var(--type-body)] leading-[var(--leading-body)] text-foreground"
         role="alert"
       >
         {productCopy.pageLoadFailed}
