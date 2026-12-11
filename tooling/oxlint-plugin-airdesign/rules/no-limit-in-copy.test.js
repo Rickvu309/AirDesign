@@ -48,7 +48,7 @@ expectRejects(
   source,
   `export const long = "Names stop at 200 characters."\n`,
   rule,
-  "200 is limits.name or limits.clientName",
+  "200 is limits.paragraphs or limits.name or limits.clientName",
 )
 expectRejects(
   "a limit in megabytes fails",

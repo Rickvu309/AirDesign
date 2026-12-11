@@ -75,6 +75,7 @@ export type Expectation =
   | { readonly code: "list-min"; readonly min: number }
   | { readonly code: "one-of"; readonly options: readonly string[] }
   | { readonly code: "path-length"; readonly max: number }
+  | { readonly code: "text-paragraphs" | "text-spans"; readonly max: number; readonly has: number }
 
 export const refusalKinds = [
   "shape",

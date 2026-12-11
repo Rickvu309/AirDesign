@@ -9,6 +9,8 @@ export const limits = {
   svgElements: 10_000,
   pixels: 40_000_000,
   valueBytes: 8_000,
+  paragraphs: 200,
+  spans: 400,
   elements: 5_000,
   body: 1_000_000,
   form: 16_384,

@@ -23,6 +23,7 @@ const notices = {
   "set-aside-too-large": { text: productCopy.editSetAsideTooLarge },
   "account-full": { text: refusalCopy.accountFull },
   "deck-full": { text: refusalCopy.deckFull },
+  "size-full": { text: refusalCopy.sizeFull },
   newer: { text: productCopy.newerVersion, action: productCopy.reload },
 } satisfies Record<string, Shown>
 

@@ -10,6 +10,7 @@ type SaveNotice =
   | "set-aside-too-large"
   | "account-full"
   | "deck-full"
+  | "size-full"
 export type Saving = { readonly status: DeckStatus; readonly online: boolean }
 export type SaveShown = { readonly notice: SaveNotice | null; readonly save: SaveStatus }
 

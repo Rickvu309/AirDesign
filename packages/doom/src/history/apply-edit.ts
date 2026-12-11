@@ -1,5 +1,4 @@
 import type { RevisionKey } from "../model/index.js"
-import { limits } from "../model/index.js"
 import type { NodeId, Rev } from "../model/index.js"
 import { type NodeType, type PropName, holds, props } from "../model/index.js"
 import { readWriteIn } from "../model/index.js"
@@ -18,6 +17,7 @@ import { definitionWriteRefusal, definitionsRefusal, settledDefinitions } from "
 import { type DeckDefinitions, withDefinition } from "../model/index.js"
 import { cellOf, holderOf, marksAfter, unclassified } from "../model/index.js"
 import { valuesAfter } from "./value-rules.js"
+import { overLimit, textPastLimit } from "./edit-limits.js"
 import { guardRun } from "./run-guard.js"
 import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
@@ -340,14 +340,6 @@ type Known = {
 }
 export type Landing = { readonly doom: Doom; readonly delta: Counts }
 
-function overLimit(delta: Counts, known: Known): Refusal | undefined {
-  if (delta.elements <= 0 && delta.slides <= 0) return undefined
-  const was = known.counts()
-  if (delta.elements > 0 && was.elements + delta.elements > limits.elements) return refuse("limit")
-  if (delta.slides > 0 && was.slides + delta.slides > limits.slides) return refuse("limit")
-  return undefined
-}
-
 function protect(work: Working, landed: Landed): void {
   if (landed.author.kind !== "person") return
   const touched = landed.writes.flatMap((each) => (work.nodes.has(each.node) ? [each.node] : []))
@@ -425,7 +417,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   }
   dropUnshownCreated(work, landed.writes)
   const delta = countDelta(work, doom, landed)
-  const crowded = overLimit(delta, known)
+  const crowded = overLimit(delta, known.counts) ?? textPastLimit(work.nodes, doom, landed.writes)
   if (crowded !== undefined) return crowded
   if (known.partial !== true && delta.slides < 0 && known.counts().slides + delta.slides <= 0)
     return refuse("last-slide")

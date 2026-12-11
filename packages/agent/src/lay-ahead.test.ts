@@ -5,8 +5,8 @@ import { expect, it } from "vitest"
 
 import { laidAhead } from "./lay-ahead.js"
 
-const lines = 2_000
-const texts = Array.from({ length: 60 }, (_, at): doom.TreeNode => {
+const lines = doom.limits.paragraphs
+const texts = Array.from({ length: 300 }, (_, at): doom.TreeNode => {
   const chars = Array.from({ length: lines }, () => "a").join("\n")
   return {
     type: "shape",
@@ -26,7 +26,7 @@ const texts = Array.from({ length: 60 }, (_, at): doom.TreeNode => {
   }
 })
 const grown = doom.doomFromTree({ theme: testTheme, slides: [{ children: texts }] })
-const moved = Array.from({ length: 40 }, (_, at) => grown.ids[`t${String(at)}`]!)
+const moved = Array.from({ length: 200 }, (_, at) => grown.ids[`t${String(at)}`]!)
 
 const author: doom.Author = { kind: "person", id: "person" }
 const compiled = (intent: doom.Intent, measure?: doom.Measure) => {
@@ -50,7 +50,7 @@ it(
   async () => {
     for (const intent of [
       { op: "move", targets: moved, box: { x: 20, y: 20 } },
-      { op: "group", targets: moved.slice(0, 20) },
+      { op: "group", targets: moved.slice(0, 100) },
     ] as doom.Intent[]) {
       let turns = 0
       let laying = true
@@ -67,8 +67,8 @@ it(
       }
       const ahead = await laidAhead(grown.doom, intent, counted)
       laying = false
-      const reached = "box" in intent ? moved.length : 20
-      expect(turns).toBeGreaterThanOrEqual(reached - 1)
+      const reached = "box" in intent ? moved.length : 100
+      expect(turns).toBeGreaterThanOrEqual(Math.floor((reached * lines) / 2_000))
       const before = measured
       expect(compiled(intent, ahead)).toEqual(compiled(intent))
       expect(measured).toBe(before)

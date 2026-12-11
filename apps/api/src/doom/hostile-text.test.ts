@@ -1,5 +1,6 @@
 import { loadFontLayout } from "@airdesign/fonts"
 import { blocks } from "@airdesign/taste"
+import { limits } from "@airdesign/doom"
 import { beforeAll, expect, it } from "vitest"
 
 import { layoutChecked } from "@airdesign/agent/testing/evals"
@@ -28,8 +29,13 @@ const shapes: readonly (readonly [string, string, string])[] = [
   ["", "Doanh thu t\u0103ng m\u1ea1nh ", ""],
 ]
 
+const repeats = ([before, unit, after]: readonly [string, string, string], size: number) => {
+  const fits = Math.floor((size - bytes(before + after)) / bytes(unit))
+  return unit.includes("\n") ? Math.min(fits, limits.paragraphs - 1) : fits
+}
+
 const made = ([before, unit, after]: readonly [string, string, string], size = most) =>
-  `${JSON.stringify(before)} + ${JSON.stringify(unit)}.repeat(${String(Math.floor((size - bytes(before + after)) / bytes(unit)))}) + ${JSON.stringify(after)}`
+  `${JSON.stringify(before)} + ${JSON.stringify(unit)}.repeat(${String(repeats([before, unit, after], size))}) + ${JSON.stringify(after)}`
 
 const bound = 2_000
 
