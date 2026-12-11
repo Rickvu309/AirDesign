@@ -78,6 +78,8 @@ test("no file names AGPL, Affero or a commercial licence, except a third party's
   put(root, "apps/site/src/pages/enterprise.astro", "<p>Free under AGPL-3.0.</p>\n")
   put(root, "docs/history.md", "The GNU Affero licence.\n")
   put(root, "apps/site/src/plans/plans.ts", 'export const x = "A Commercial Licence"\n')
+  put(root, "apps/site/src/pages/licence.astro", "<p>Licensed under AGPLv3.</p>\n")
+  put(root, "docs/sales.md", "Ask for a commercial-licence.\n")
   put(root, "apps/web/src/slide-list-drag.ts", "export const dragPlace = 1\n")
   put(root, "packages/taste/files/cards/box-plot.json", '{ "note": "bagplots" }\n')
   put(root, "apps/web/src/icons/LICENSE", "ISC License, not AGPL.\n")
@@ -85,7 +87,13 @@ test("no file names AGPL, Affero or a commercial licence, except a third party's
   const faults = licenceFaults(root)
   assert.deepEqual(
     faults.map((fault) => fault.slice(0, fault.indexOf(" "))),
-    ["apps/site/src/pages/enterprise.astro", "apps/site/src/plans/plans.ts", "docs/history.md"],
+    [
+      "apps/site/src/pages/enterprise.astro",
+      "apps/site/src/pages/licence.astro",
+      "apps/site/src/plans/plans.ts",
+      "docs/history.md",
+      "docs/sales.md",
+    ],
   )
   assert.match(faults[0], /names AGPL, Affero or a commercial licence, but AirDesign is under the MIT License alone/)
 })
