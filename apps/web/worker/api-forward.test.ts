@@ -141,7 +141,12 @@ describe("API forwarding", () => {
     const routed = (path: string) =>
       entries.some((entry) => !entry.startsWith("!") && matches(entry, path)) &&
       !entries.some((entry) => entry.startsWith("!") && matches(entry.slice(1), path))
-    expect(browserApiPaths.filter((path) => !routed(path))).toEqual([])
+    const paths = readFileSync(new URL("../../../packages/catalog/src/browser-api-paths.ts", import.meta.url), "utf8")
+    expect(paths).toContain("export const browserApiPaths")
+    expect(
+      browserApiPaths.filter((path) => !routed(path)),
+      "add each path to assets.run_worker_first in apps/web/wrangler.jsonc",
+    ).toEqual([])
     expect(routed("/version")).toBe(true)
   })
 

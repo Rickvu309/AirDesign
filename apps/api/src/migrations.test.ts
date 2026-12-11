@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto"
+import { readFileSync } from "node:fs"
 import { Client } from "pg"
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
 
@@ -19,10 +20,11 @@ const secrets = {
 }
 
 const latest = migrations.length
+const ids = migrations.map(({ id }) => id)
 
 const first: Migration = migrations[0] ?? { id: 0, sql: "" }
 
-function line(applied: number, at: number): string {
+function line(applied: number, at: number) {
   return `setup: roles 3, migrations ${String(applied)} applied, now at ${String(at)}`
 }
 
@@ -40,9 +42,9 @@ describe("database migrations", () => {
   let counter = 0
   const opened: Client[] = []
 
-  const superUrl = (database: string): string => `postgres://postgres@127.0.0.1:${String(cluster.port)}/${database}`
+  const superUrl = (database: string) => `postgres://postgres@127.0.0.1:${String(cluster.port)}/${database}`
 
-  const roleUrl = (role: keyof typeof secrets, database: string): string =>
+  const roleUrl = (role: keyof typeof secrets, database: string) =>
     `postgres://${role}:${secrets[role]}@127.0.0.1:${String(cluster.port)}/${database}`
 
   async function open(url: string, applicationName = "migrations-test"): Promise<Client> {
@@ -62,7 +64,7 @@ describe("database migrations", () => {
     }
   }
 
-  async function emptyDatabase(): Promise<string> {
+  async function emptyDatabase() {
     counter += 1
     const database = `migrate_${String(counter)}`
     const admin = await open(superUrl("postgres"))
@@ -70,7 +72,7 @@ describe("database migrations", () => {
     return database
   }
 
-  async function bootstrappedDatabase(): Promise<string> {
+  async function bootstrappedDatabase() {
     const database = await emptyDatabase()
     expect(await capture(runBootstrap, environmentOf(database))).toEqual({
       code: 0,
@@ -84,12 +86,12 @@ describe("database migrations", () => {
     return { MIGRATOR_DATABASE_URL: roleUrl("migrator", database) }
   }
 
-  async function recordedIds(client: Client): Promise<number[]> {
+  async function recordedIds(client: Client) {
     const found = await client.query<{ id: number }>("select id from setup.migration order by id")
     return found.rows.map((row) => row.id)
   }
 
-  async function waitForAdvisoryLock(watcher: Client, names: readonly string[]): Promise<void> {
+  async function waitForAdvisoryLock(watcher: Client, names: readonly string[]) {
     const started = Date.now()
     for (;;) {
       const found = await watcher.query<{ waiting: number }>(
@@ -115,8 +117,9 @@ describe("database migrations", () => {
     await cluster.stop()
   })
 
-  it("numbers the migrations from 1 with no gap", () => {
-    expect(migrations.map((migration) => migration.id)).toEqual(migrations.map((_migration, index) => index + 1))
+  it("numbers the migrations as the frozen record does, from 1 with no gap", () => {
+    const frozen = readFileSync(new URL("./platform/frozen-migrations.json", import.meta.url), "utf8")
+    expect(ids).toEqual((JSON.parse(frozen) as { id: number }[]).map(({ id }) => id))
   })
 
   it("keeps migration 1 byte for byte as the old setup ran it", () => {
@@ -133,10 +136,11 @@ describe("database migrations", () => {
       stderr: [],
     })
     const admin = await open(superUrl(database))
-    expect(await recordedIds(admin)).toEqual(migrations.map((migration) => migration.id))
+    expect(await recordedIds(admin)).toEqual(ids)
     const full = "DELETE INSERT SELECT UPDATE"
     const noDelete = "INSERT SELECT UPDATE"
-    const sessionRights: readonly (readonly [string, string])[] = [
+    const noUpdate = "DELETE INSERT SELECT"
+    const sessionRights = [
       ["access", full],
       ["account", full],
       ["agent_turn", full],
@@ -153,29 +157,29 @@ describe("database migrations", () => {
       ["oauth_grant", noDelete],
       ["oauth_token", noDelete],
       ["sent", full],
-      ["waitlist", "DELETE INSERT SELECT"],
-      ["waitlist_ask", "DELETE INSERT SELECT"],
-    ]
+      ["waitlist", noUpdate],
+      ["waitlist_ask", noUpdate],
+    ] as const
     const deckRights = [
       ["account_format", noDelete],
       ["agent_reach", "SELECT"],
-      ["agent_read", "DELETE INSERT SELECT"],
+      ["agent_read", noUpdate],
       ["agent_run_read", "INSERT SELECT"],
-      ["agent_scope", "INSERT SELECT UPDATE"],
+      ["agent_scope", noDelete],
       ["deck_share", full],
       ["doom", full],
       ["doom_agent_read", noDelete],
       ["doom_edit", "INSERT SELECT"],
       ["doom_node", noDelete],
       ["edit_bytes", noDelete],
-      ["image_upload", "DELETE INSERT SELECT"],
-      ["invite_mail", "DELETE INSERT SELECT"],
+      ["image_upload", noUpdate],
+      ["invite_mail", noUpdate],
       ["logo_file", full],
       ["logo_find", full],
-      ["media", "DELETE INSERT SELECT"],
+      ["media", noUpdate],
       ["original_delete", full],
       ["template", full],
-      ["template_media", "DELETE INSERT SELECT"],
+      ["template_media", noUpdate],
       ["template_share", full],
     ] as const
     const tables = await admin.query<{ name: string; tableowner: string }>(
@@ -187,7 +191,9 @@ describe("database migrations", () => {
       ...sessionRights.map(([table]) => `session.${table}`),
       "setup.migration",
     ]
-    expect(tables.rows).toEqual(named.map((name) => ({ name, tableowner: "migrator" })))
+    expect(tables.rows, "list each table and its rights above").toEqual(
+      named.map((name) => ({ name, tableowner: "migrator" })),
+    )
     const grants = await admin.query<{ grantee: string; name: string; rights: string }>(
       `select grantee, table_schema || '.' || table_name as name,
          string_agg(privilege_type, ' ' order by privilege_type) as rights
@@ -328,7 +334,7 @@ describe("database migrations", () => {
       stdout: [line(latest - 1, latest)],
       stderr: [],
     })
-    expect(await recordedIds(admin)).toEqual(migrations.map((migration) => migration.id))
+    expect(await recordedIds(admin)).toEqual(ids)
     const accounts = await admin.query("select email from session.account")
     expect(accounts.rows).toEqual([{ email: "old@example.com" }])
     const owners = await admin.query<{ owner: string }>(
