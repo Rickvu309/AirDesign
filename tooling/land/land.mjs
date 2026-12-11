@@ -299,6 +299,9 @@ export const land = async (ctx) => {
     const early = markerFault(filesWithMarkers(git))
     if (early !== undefined) stop("markers", early)
     line("markers", "no conflict marker in the commit")
+    const beforePush = checkSteps
+      .beforePush(changedOnBranch(git))
+      .map((step) => ctx.beforePush(step).then((ran) => ({ step, ran })))
     line("gate", "running pnpm gate: the cheap checks, then the build and the tests this diff reaches")
     const commit = succeeds(git(["rev-parse", "HEAD"]), "could not read HEAD").trim()
     const tree = ctx.tree()
@@ -321,6 +324,16 @@ export const land = async (ctx) => {
     if (!verdict.passed) stop("gate", verdict.how)
     ctx.stamp(tree)
     line("gate", `${verdict.how}; the commit is stamped for the push guard, and ci runs every step of pnpm check`)
+    for (const { step, ran } of await Promise.all(beforePush)) {
+      const command = [step[1], ...step[2]].join(" ")
+      const said = ran.output.trim()
+      if (ran.status !== 0)
+        stop(
+          step[0],
+          `${said}\nci runs ${command} too and would fail the same way. Fix each line above, then run pnpm land again; ${command} alone shows the same list.`,
+        )
+      line(step[0], `${command}: ${said.split("\n").at(-1)}`)
+    }
     if (args.checkOnly) return 0
     const late = markerFault(filesWithMarkers(git))
     if (late !== undefined) stop("markers", late)
@@ -396,6 +409,25 @@ const tee = (command, argv, env, cwd) =>
     child.on("close", (status) => resolve({ status: status ?? 1, output }))
   })
 
+const quietly = (command, argv, env, cwd) =>
+  new Promise((resolve) => {
+    const child = spawn(command, argv, { cwd, env })
+    const stopChild = () => child.kill()
+    process.on("exit", stopChild)
+    let output = ""
+    child.stdout.on("data", (chunk) => (output += chunk))
+    child.stderr.on("data", (chunk) => (output += chunk))
+    const done = (status) => {
+      process.off("exit", stopChild)
+      resolve({ status, output })
+    }
+    child.on("error", (error) => {
+      output += `${error.message}\n`
+      done(1)
+    })
+    child.on("close", (status) => done(status ?? 1))
+  })
+
 const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const root = path.resolve(path.dirname(self), "..", "..")
@@ -409,6 +441,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === self) {
     git,
     gh,
     check: () => tee(process.execPath, ["tooling/gate/gate.mjs"], process.env, root),
+    beforePush: ([, command, argv]) => quietly(command, argv, process.env, root),
     rerun: async (file) => {
       const release = await takeMachineLock({ job: "rerun", lane: "small", say: console.error })
       const tree = workingTree(root)

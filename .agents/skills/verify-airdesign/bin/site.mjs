@@ -49,7 +49,7 @@ export function astroBuild(repo, outDir) {
     cwd: path.join(repo, "apps/site"),
     stdio: ["ignore", "pipe", "pipe"],
     maxBuffer: 1 << 28,
-    env: { ...process.env, PUBLIC_APP_ORIGIN: appPlaceholder },
+    env: { ...process.env, PUBLIC_APP_ORIGIN: appPlaceholder, ASTRO_TELEMETRY_DISABLED: "1" },
   })
 }
 

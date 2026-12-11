@@ -22,6 +22,7 @@ it.each(["hosted", "production", "development", "preview", "test"])(
         cwd: site,
         env: {
           ...process.env,
+          ASTRO_TELEMETRY_DISABLED: "1",
           NODE_ENV: "production",
           ...(mode === "hosted" ? {} : { PUBLIC_POSTHOG_KEY: "phc_test", PUBLIC_INTERCOM_APP_ID: "test_app" }),
         },

@@ -73,6 +73,10 @@ export const harness = (options = {}) => {
     staleLog = "",
     checkRuns = [{ status: 0, output: "ok lint 1s\n" }],
     alone = { status: 0, output: "" },
+    beforePush = {
+      status: 0,
+      output: "0 dead files, each kept for a reason in tooling/source-checks/dead/kept.json\n",
+    },
     changed = "",
     offBranch = [],
     issues = ok(""),
@@ -157,6 +161,10 @@ export const harness = (options = {}) => {
     check: async () => {
       if (options.editDuringCheck) tree = "edited-tree"
       return checkRuns[Math.min(checkAt++, checkRuns.length - 1)]
+    },
+    beforePush: async ([name]) => {
+      log.push(`before-push ${name}`)
+      return beforePush
     },
     rerun: async (file) => {
       log.push(`rerun ${file}`)

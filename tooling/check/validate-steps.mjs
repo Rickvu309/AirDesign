@@ -47,6 +47,8 @@ export const validate = (rows) => {
       rerun = row
     }
     if (row.stampOnFailure && !row.judgedOnCi) refuse("set judgedOnCi to allow a stamp after failure")
+    if (row.beforePush !== undefined && (typeof row.beforePush !== "function" || gate !== undefined || where === "ci"))
+      refuse("make beforePush a function on a step the gate leaves out and that runs locally")
     if (row.narrow !== undefined && (typeof row.narrow !== "function" || preflight || lane !== undefined))
       refuse("make narrow a function on a step outside the preflight and the lanes")
   }

@@ -14,7 +14,7 @@ test("sends a site page view through our PostHog proxy without URL queries or fr
   try {
     execFileSync("pnpm", ["exec", "astro", "build", "--mode", "hosted", "--outDir", output], {
       cwd: site,
-      env: { ...process.env, PUBLIC_POSTHOG_KEY: "phc_test" },
+      env: { ...process.env, PUBLIC_POSTHOG_KEY: "phc_test", ASTRO_TELEMETRY_DISABLED: "1" },
     })
     const served = await serveSite(output)
     try {
