@@ -31,6 +31,7 @@ public:
   - present-route.ts
   - share-mail.ts
   - share-route.ts
+  - spend-once.ts
   - templates.ts
 owns_tables:
   - deck.deck_share
