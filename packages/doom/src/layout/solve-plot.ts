@@ -25,8 +25,8 @@ type Along = {
   readonly fills: boolean
   readonly marks: boolean
 }
-type Reach = { readonly from: number; readonly to: number; readonly before: number; readonly after: number }
-type Area = { readonly start: number; readonly size: number }
+export type PlotReach = { readonly from: number; readonly to: number; readonly before: number; readonly after: number }
+export type PlotArea = { readonly start: number; readonly size: number }
 type Span = { readonly at: number; readonly size: number }
 
 const factor = { top: 0, left: 0, center: 0.5, bottom: 1, right: 1 } as const
@@ -39,7 +39,7 @@ function fraction(axis: Axis, value: number): number {
   return axis.vertical ? 1 - share : share
 }
 
-function reach(axis: Axis, along: Along, own: number): Reach {
+function reach(axis: Axis, along: Along, own: number): PlotReach {
   const { at, shift } = along
   if (at === undefined) return { from: 0, to: 1, before: shift, after: shift }
   if (at === "start") return { from: 0, to: 0, before: shift - own, after: shift }
@@ -53,13 +53,37 @@ function reach(axis: Axis, along: Along, own: number): Reach {
   return { from: Math.min(a, b), to: Math.max(a, b), before: shift, after: shift }
 }
 
-function fit(reaches: readonly Reach[], room: number): Area {
-  const all: readonly Reach[] = [{ from: 0, to: 1, before: 0, after: 0 }, ...reaches]
+function lowsOf(all: readonly PlotReach[]): PlotReach[] {
+  const kept: PlotReach[] = []
+  let least = Number.POSITIVE_INFINITY
+  for (const reach of all.toSorted((a, b) => a.from - b.from || a.before - b.before))
+    if (reach.before < least) {
+      kept.push(reach)
+      least = reach.before
+    }
+  return kept
+}
+
+function highsOf(all: readonly PlotReach[]): PlotReach[] {
+  const kept: PlotReach[] = []
+  let most = Number.NEGATIVE_INFINITY
+  for (const reach of all.toSorted((a, b) => b.to - a.to || b.after - a.after))
+    if (reach.after > most) {
+      kept.push(reach)
+      most = reach.after
+    }
+  return kept
+}
+
+export function plotFit(reaches: readonly PlotReach[], room: number): PlotArea {
+  const all: readonly PlotReach[] = [{ from: 0, to: 1, before: 0, after: 0 }, ...reaches]
+  const lows = lowsOf(all)
+  const highs = highsOf(all)
   let size = room
-  for (const low of all)
-    for (const high of all) {
-      const span = high.to - low.from
-      if (span > 0) size = Math.min(size, (room - high.after + low.before) / span)
+  for (const high of highs)
+    for (const low of lows) {
+      if (low.from >= high.to) break
+      size = Math.min(size, (room - high.after + low.before) / (high.to - low.from))
     }
   size = Math.max(0, size)
   return { start: Math.max(...all.map((each) => -each.before - each.from * size)), size }
@@ -75,7 +99,7 @@ function sizing(axis: Axis, along: Along): "area" | "mark" | "room" | "own" {
 function solveAxis(axis: Axis, alongs: readonly Along[], own: (index: number) => number): readonly Span[] {
   const kinds = alongs.map((along) => sizing(axis, along))
   const owned = kinds.map((kind, index) => (kind === "own" ? own(index) : 0))
-  const area = fit(
+  const area = plotFit(
     alongs.flatMap((along, index) =>
       kinds[index] === "own" || kinds[index] === "area" ? [reach(axis, along, owned[index]!)] : [],
     ),
