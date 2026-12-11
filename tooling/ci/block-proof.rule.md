@@ -1,0 +1,7 @@
+# Every push to main that changes what a block draws runs the full block proof beside ci, and a red proof reaches the bot's issue
+
+`.github/workflows/block-proof.yml` runs `pnpm prove --block all` (every kit block in every box) on a push to main, in its own workflow so `deploy`, which waits on `ci` alone, never waits on it. It skips a push that changes nothing the proof reads (`blockProofReads` in `tooling/test-selection/block-proof.mjs`: docs, the site, the web app, browser specs and most tooling). The fonts the Styles box paints are shelved before the run, and `tooling/ci/offline.mjs` fails the run if anything in it opens an outside connection.
+
+A red proof goes to `tooling/red-main/block-proof-red.mjs`, which reruns each of the first six failures at the red commit and at the commit before the push. A failure that passes again is a flake and posts nothing. One that fails again and passes before the push belongs to this push: the bot opens or comments on its "block proof is red on main" issue with the commit, its pull request, the `git revert` line, each failing block and box with its first fault, and `pnpm prove --block <name> --only "<box>"`. The red-main bot's revert path reads `ci` runs only, so this issue asks for the revert and opens none. A green proof closes the issue.
+
+`pnpm gate` ends by naming the proof for the blocks a change touches (`blockProofLine`). Tested in `tooling/ci/block-proof.test.mjs`, `tooling/test-selection/block-proof.test.mjs` and `tooling/red-main/block-proof-red.test.mjs`.
