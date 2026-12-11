@@ -2,7 +2,8 @@ import { readExecute, readNamedDeck, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { answered, doomRefused, hostRefused, refused, told, unadmitted, type Answer } from "./answer.js"
-import { resultChars, scriptLimits, shotsPerCall } from "./budget.js"
+import { scriptLimits, shotsPerCall } from "./budget.js"
+import { resultOf } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { otherJoin, slipNote } from "./script-slip.js"
@@ -17,6 +18,7 @@ import { onceIds } from "./once-ids.js"
 import { withOtherRuns } from "./other-runs.js"
 import { scriptPool, type OpAnswer, type ScriptEnd } from "./script-pool.js"
 import { templateImagesMissing, templateMissing } from "./template-ops.js"
+import { crossed, fetchedOf, marked, noted, withFetched } from "./person-hold.js"
 
 export const scriptFunctions: readonly string[] = verbs
 const scripts = scriptPool(scriptFunctions)
@@ -173,16 +175,6 @@ async function screenshots(plan: Plan, host: DeckHost) {
       `Screenshots of the first ${String(shotsPerCall)} slides asked for only. Ask for the rest in another call.`,
     )
   return { images, shown, notes, rev: now.rev }
-}
-
-function resultOf(end: Extract<ScriptEnd, { ok: true }>): { readonly result?: unknown; readonly cut?: string } {
-  if (end.result === undefined) return {}
-  const text = JSON.stringify(end.result) ?? ""
-  if (text.length <= resultChars) return { result: end.result }
-  return {
-    result: `${text.slice(0, resultChars)}…`,
-    cut: `The result was cut at ${resultChars.toLocaleString("en")} characters: return less, or read in parts.`,
-  }
 }
 
 function leadOf(landed: Landed | undefined, shared: boolean): string {
@@ -361,6 +353,7 @@ export async function executeTool(
   if (!named.ok && named.refusal === "deck") return refused("deck")
   const opened = named.ok ? await host.open(named.deck) : undefined
   if (opened?.ok === false) return hostRefused(opened)
+  if (opened !== undefined && !(await noted(host, opened.deck))) return refused("store")
   const input = readExecute(raw)
   if (!input.ok) {
     const { ok: _ok, refusal, ...detail } = input
@@ -413,12 +406,14 @@ async function executeOn(
       return { ok: true, value: undefined }
     },
   })
-  if (!end.ok) return stopped(plan, end, input.script)
+  if (!end.ok) return withFetched(stopped(plan, end, input.script), plan.found)
   const compiled =
     plan.intents.length === 0
       ? undefined
       : plan.session.finish(await leavingMeasure(host, [opened.fold, plan.view], plan.intents))
   if (compiled !== undefined && "refused" in compiled) return landRefused(plan, compiled, opened.rev)
+  const crossing = await crossed(host, opened.deck, compiled?.edit, plan.found)
+  if ("fields" in crossing) return crossing
   if (lastRead === undefined || (compiled === undefined && plan.read)) {
     try {
       await host.agentReads.remember(opened.deck, agent.id, opened.fold.rev)
@@ -429,6 +424,7 @@ async function executeOn(
   const sent = compiled === undefined ? undefined : await landEdit(opened, compiled, host, lastRead ?? opened.fold.rev)
   if (sent !== undefined && !("landed" in sent)) return nothingLanded(sent.fields)
   const landed = sent
+  await marked(crossing, landed)
   const shots = await screenshots(plan, host)
   const slide = compiled === undefined || shots.shown.length > 0 ? undefined : lastEditedSlide(plan, compiled)
   const rev = landed?.rev ?? opened.rev
@@ -454,6 +450,7 @@ async function executeOn(
       ...(landed?.unchanged === true ? { unchanged: true } : {}),
       ...(landed === undefined || landed.bakedLayouts.length === 0 ? {} : { bakedLayouts: landed.bakedLayouts }),
       ...(kept.result === undefined ? {} : { result: kept.result }),
+      ...fetchedOf(plan.found),
       ...(end.logs.length === 0 ? {} : { logs: end.logs }),
       ...(shots.shown.length === 0 ? {} : { screenshots: shots.shown }),
       ...(shots.status === undefined ? {} : { screenshotStatus: shots.status }),

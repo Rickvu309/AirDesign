@@ -41,4 +41,4 @@ public:
     ]
   testing: [testing/migrations.ts, testing/painted-sweep.ts]
 max_public_names: 127
-max_lines: 5270
+max_lines: 5820

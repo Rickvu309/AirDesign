@@ -7,6 +7,7 @@ import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import type { PinnedNet, Resolved } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { connected } from "./testing/filled-account.js"
 
 const run = randomBytes(4).toString("hex")
 const asked: string[] = []
@@ -55,6 +56,12 @@ beforeAll(async () => {
   }
 })
 
+async function outside(cookie: string) {
+  return {
+    authorization: `Bearer ${(await connected({ base, mails, store: new LocalOriginalStore() }, cookie)).access}`,
+  }
+}
+
 afterAll(async () => {
   await close()
 })
@@ -73,7 +80,7 @@ it("refuses a person's and an agent's new brand lookups past the hourly count, a
   expect(await find("stripe.com")).toMatchObject({ ok: true })
   const client = new Client({ name: "airdesign-test", version: "0.0.0" })
   await client.connect(
-    new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: { cookie } } }),
+    new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: await outside(cookie) } }),
   )
   const call = async (script: string, deck?: string) =>
     (await client.callTool({ name: "airdesign_execute", arguments: { script, ...(deck ? { deck } : {}) } }))

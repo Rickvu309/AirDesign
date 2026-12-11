@@ -1,4 +1,4 @@
-import type { DeckId, DoomScreenshotsKept, DoomRefusal, SlideScreenshots } from "@airdesign/catalog"
+import type { DeckId, DoomRunTimes, DoomScreenshotsKept, DoomRefusal, SlideScreenshots } from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
 import type { DeckStatus } from "./doom-status.js"
 import type { DoomStorage } from "./doom-storage.js"
@@ -87,7 +87,7 @@ export type DoomDeck = DoomView & {
   undoRun(run: string): Promise<TurnedRun>
   redoRun(run: string): Promise<RedoneRun>
   redoable(run: string): Promise<Redoable>
-  runTimes(runs: readonly string[]): Promise<ReadonlyMap<string, number> | undefined>
+  runTimes(runs: readonly string[]): Promise<RunTimes | undefined>
   sync(): Promise<Synced>
   catchUp(): Promise<{ readonly ok: boolean }>
   reportSelection(selection: { readonly slide: doom.NodeId; readonly ids: readonly doom.NodeId[] } | undefined): void
@@ -109,3 +109,10 @@ export type DoomOptions = {
 }
 
 export type Opened = { readonly ok: true; readonly deck: DoomDeck } | Exclude<DoomRefusal, { readonly refusal: "edit" }>
+
+type RunRead = Extract<DoomRunTimes, { readonly ok: true }>["reads"][string]
+
+export type RunTimes = {
+  readonly times: ReadonlyMap<string, number>
+  readonly reads: ReadonlyMap<string, RunRead>
+}

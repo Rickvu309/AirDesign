@@ -49,7 +49,7 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
   it("cuts the edit call at once, names it in the stop, keeps the run it landed for Undo, shows its step done and stops that run", async () => {
     const { first, link } = await stoppedBeforeAnswer(true)
     const sent = link.sent.find((each) => each.path === mcpRoutes.mcp.path)?.body.params as { _meta?: unknown }
-    expect(sent._meta).toEqual({ [onceMeta]: "ask-1-1" })
+    expect(sent._meta).toMatchObject({ [onceMeta]: "ask-1-1" })
     const done = await first
     expect(stopsSent(link)).toEqual([{ ask: "ask-1", call: { deck, once: "ask-1-1" } }])
     expect(done.exchanges[0]).toMatchObject({ end: "stopped", runs: ["run-1"] })

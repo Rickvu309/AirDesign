@@ -8,6 +8,7 @@ import { postgresInfo, serve, signInByCode, png } from "./testing/harness.js"
 import type { PinnedNet } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
+import { connected } from "./testing/filled-account.js"
 import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
 
@@ -75,6 +76,10 @@ beforeAll(async () => {
   }
 })
 
+async function outside(cookie: string) {
+  return { authorization: `Bearer ${(await connected({ base, mails, store: store }, cookie)).access}` }
+}
+
 afterAll(async () => {
   await close()
 })
@@ -83,7 +88,7 @@ async function agentWithDeck() {
   const cookie = await signInByCode(base, mails, `pictures${randomBytes(4).toString("hex")}@example.com`)
   const client = new Client({ name: "airdesign-test", version: "0.0.0" })
   await client.connect(
-    new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: { cookie } } }),
+    new StreamableHTTPClientTransport(new URL(`${base}/mcp`), { requestInit: { headers: await outside(cookie) } }),
   )
   const run = async (script: string, deck?: string) =>
     (
@@ -101,7 +106,7 @@ async function agentWithDeck() {
   const second = new Client({ name: "airdesign-test", version: "0.0.0" })
   await second.connect(
     new StreamableHTTPClientTransport(new URL(`${base}/mcp`), {
-      requestInit: { headers: { cookie: await signInByCode(base, mails, editor) } },
+      requestInit: { headers: await outside(await signInByCode(base, mails, editor)) },
     }),
   )
   const runSecond = async (script: string, deck: string) =>

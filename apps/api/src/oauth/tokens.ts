@@ -29,6 +29,7 @@ export type Bearer =
       readonly grant: string
       readonly agentName: string
       readonly client: string
+      readonly connected: number | undefined
     }
   | { readonly ok: false }
 
@@ -123,7 +124,7 @@ export async function revokeToken(db: Sql, secret: string | undefined): Promise<
 
 const bearerSql = `
 select t.generation as used, t.kind, t.expires, g.id, g.principal, g.code, g.generation, g.revoked, g.rotates,
-  g.rotated, g.redirect_uri, c.name, c.redirect_uris
+  g.rotated, g.redirect_uri, g.connected, c.name, c.redirect_uris
 from session.oauth_token t
 join session.oauth_grant g on g.id = t.grant_id
 left join session.oauth_client c on c.id = g.client_id
@@ -141,6 +142,7 @@ type BearerRow = {
   readonly rotates: boolean
   readonly rotated: number | null
   readonly redirect_uri: string
+  readonly connected: Date | null
   readonly name: string | null
   readonly redirect_uris: string[] | null
 }
@@ -168,5 +170,6 @@ export async function bearerPrincipal(db: Sql, secret: string, now: number): Pro
         ? ""
         : agentNameOf({ name: row.name, redirectUris: row.redirect_uris }, row.redirect_uri),
     client: registeredClientName(row.name),
+    connected: row.connected?.getTime(),
   }
 }

@@ -1,4 +1,4 @@
-import { catalog, projectTools, type AgentOp } from "@airdesign/catalog"
+import { catalog, projectTools, type AgentOp, type person } from "@airdesign/catalog"
 
 import { type Answer, refused, told, unadmitted } from "./answer.js"
 import { appStateTool } from "./app-state-tool.js"
@@ -14,6 +14,7 @@ export type Session = {
   readonly name?: string
   readonly mint: () => string
   once?: string | undefined
+  said?: ReturnType<typeof person.said>
 }
 
 const tools = projectTools(catalog)

@@ -10,6 +10,7 @@ const holdNoAccount = [
   "session.waitlist_ask",
   "deck.logo_file",
   "deck.logo_find",
+  "deck.agent_reach",
 ]
 
 let admin = new Client()

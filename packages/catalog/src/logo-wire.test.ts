@@ -8,7 +8,12 @@ it("reads a brand as a domain when it has one, else as a name", () => {
     domain: "stripe.com",
     word: "stripe",
   })
-  expect(brandQuery("info.cern.ch")).toEqual({ key: "domain:info.cern.ch", domain: "info.cern.ch", word: "infocernch" })
+  expect(brandQuery("info.cern.ch")).toEqual({
+    key: "domain:info.cern.ch",
+    domain: "info.cern.ch",
+    word: "infocernch",
+    deeper: true,
+  })
   expect(brandQuery("  Home Depot ")).toEqual({ key: "name:homedepot", word: "homedepot" })
   expect(brandQuery("Trigger.dev")).toEqual({ key: "domain:trigger.dev", domain: "trigger.dev", word: "trigger" })
   expect(brandQuery("bbc.co.uk")?.word).toBe("bbc")

@@ -158,6 +158,10 @@ describe("database migrations", () => {
     ]
     const deckRights = [
       ["account_format", noDelete],
+      ["agent_reach", "SELECT"],
+      ["agent_read", "DELETE INSERT SELECT"],
+      ["agent_run_read", "INSERT SELECT"],
+      ["agent_scope", "INSERT SELECT UPDATE"],
       ["deck_share", full],
       ["doom", full],
       ["doom_agent_read", noDelete],

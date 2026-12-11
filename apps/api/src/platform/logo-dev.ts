@@ -10,6 +10,9 @@ const downloadHost = "img.logo.dev"
 const downloadPath = "/assets/"
 const hex = /^#[0-9a-f]{6}$/i
 
+export const shownLogoAddress = (url: URL): string =>
+  url.hostname === downloadHost ? `${url.origin}${url.pathname}` : url.href
+
 export type LogoDev = { readonly key: string; readonly net: PinnedNet; readonly image: PinnedNet }
 
 export type LogoDevLogo = SiteIcons & { readonly color?: Hex }

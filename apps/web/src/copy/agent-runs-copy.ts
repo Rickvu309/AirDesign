@@ -53,3 +53,18 @@ export function redoBlocked(layers: readonly string[]): string {
     ? `Unable to redo. ${named} was changed after the undo.`
     : `Unable to redo. ${named} were changed after the undo.`
 }
+
+export function agentRunRead(read: {
+  readonly from: string | null
+  readonly template: boolean
+  readonly readers: number | null
+}): string {
+  const where =
+    read.readers === null
+      ? "where anyone with the link can see it"
+      : plural.select(read.readers) === "one"
+        ? "where 1 other person can see it"
+        : `where ${String(read.readers)} other people can see it`
+  if (read.from === null) return `Read other decks earlier, then wrote here, ${where}.`
+  return `Read ${read.template ? "the template " : ""}${read.from}, then wrote here, ${where}.`
+}

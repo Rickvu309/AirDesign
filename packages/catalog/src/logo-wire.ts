@@ -4,7 +4,12 @@ import { fieldRefusal, readInput } from "./wire.js"
 const brandPrefix = "brand:"
 const brandLength = 100
 
-export type BrandQuery = { readonly key: string; readonly domain?: string; readonly word: string }
+export type BrandQuery = {
+  readonly key: string
+  readonly domain?: string
+  readonly word: string
+  readonly deeper?: true
+}
 
 const wordOf = (text: string) =>
   text
@@ -39,17 +44,29 @@ const pairSuffixes = new Set([
   "co.za",
 ])
 
+const suffixLabels = (labels: readonly string[]) => (pairSuffixes.has(labels.slice(-2).join(".")) ? 2 : 1)
+
+function siteOnly(domain: string): boolean {
+  const labels = domain.split(".")
+  return labels.length === suffixLabels(labels) + 1
+}
+
 function nameOfDomain(domain: string): string {
   const labels = domain.split(".")
-  const suffix = pairSuffixes.has(labels.slice(-2).join(".")) ? 2 : 1
-  return labels.length === suffix + 1 ? wordOf(labels[0]!) : wordOf(domain)
+  return siteOnly(domain) ? wordOf(labels[0]!) : wordOf(domain)
 }
 
 export function brandQuery(raw: string): BrandQuery | undefined {
   const text = raw.trim()
   if (text === "" || text.length > brandLength) return undefined
   const domain = /\s/.test(text) ? undefined : domainOf(text)
-  if (domain !== undefined) return { key: `domain:${domain}`, domain, word: nameOfDomain(domain) }
+  if (domain !== undefined)
+    return {
+      key: `domain:${domain}`,
+      domain,
+      word: nameOfDomain(domain),
+      ...(siteOnly(domain) ? {} : { deeper: true }),
+    }
   const word = wordOf(text)
   return word === "" ? undefined : { key: `name:${word}`, word }
 }

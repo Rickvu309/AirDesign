@@ -12,6 +12,7 @@ import { LocalOriginalStore } from "../platform/local-original-store.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Track } from "../signals/signals.js"
 import type { Tally } from "../signals/truth-tally.js"
+import type { PinnedNet } from "../platform/pinned-net.js"
 
 export type Person = { readonly email: string; readonly cookie: string }
 export type Answer = Record<string, any>
@@ -35,6 +36,8 @@ export async function sharingStack(
     readonly accountLimits?: AccountLimits
     readonly aira?: AiraSettings
     readonly truth?: Tally
+    readonly imageNet?: PinnedNet
+    readonly logoNet?: PinnedNet
   } = {},
 ) {
   const info = await postgresInfo()

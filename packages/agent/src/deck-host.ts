@@ -4,6 +4,7 @@ import type {
   DoomRefusal,
   DoomUndoneTurn,
   FeedbackResult,
+  person,
   SlideFormat,
   TabSelection,
   ShareAsk,
@@ -68,6 +69,12 @@ export type UploadLink =
   | { readonly ok: true; readonly url: string; readonly expires: string }
   | { readonly ok: false; readonly refusal: "owner" | "server" }
 
+export type PersonAsk = NonNullable<ReturnType<typeof person.ask>>
+
+export type Crossing =
+  | { readonly hold: Extract<PersonAsk, { readonly kind: "copy" }> }
+  | { readonly mark?: () => Promise<void> }
+
 export type Admitted = { readonly ok: true } | { readonly ok: false; readonly text: string }
 
 export type DeckHost = {
@@ -97,6 +104,8 @@ export type DeckHost = {
     once: string,
   ) => Promise<Opened | TemplateMissing | TemplateImagesGone | DoomRefusal>
   readonly sharing?: (ask: ShareAsk) => Promise<Shared>
+  readonly crossing?: (deck: DeckId, edit: doom.Edit) => Promise<Crossing>
+  readonly noteRead?: (decks: readonly DeckId[], whole: boolean) => Promise<void>
   readonly open: (deck: DeckId) => Promise<Opened | DoomRefusal>
   readonly edit: (deck: DeckId, edit: doom.Edit) => Promise<Landed | DoomRefusal>
   readonly run: (deck: DeckId, run: string) => Promise<RunLog | DoomRefusal>

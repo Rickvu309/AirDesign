@@ -40,15 +40,17 @@ export function AiraQuestionCard({
               {option}
             </Button>
           ))}
-          <Button
-            type="button"
-            variant="ghost-line"
-            size="wrap-dense"
-            className="justify-start"
-            onClick={() => onAnswer(step.id, airaCopy.useJudgment)}
-          >
-            {airaCopy.useJudgment}
-          </Button>
+          {step.held === true ? null : (
+            <Button
+              type="button"
+              variant="ghost-line"
+              size="wrap-dense"
+              className="justify-start"
+              onClick={() => onAnswer(step.id, airaCopy.useJudgment)}
+            >
+              {airaCopy.useJudgment}
+            </Button>
+          )}
         </div>
       )}
     </div>
