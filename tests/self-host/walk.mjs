@@ -269,12 +269,21 @@ async function firstVisit(page) {
       expect(second.normalize("NFC"), "the PDF lacks the agent's Vietnamese line").toContain(vietnamese)
       await page.evaluate(() => window.dispatchEvent(new Event("afterprint")))
       const notice = page.getByText(designCopy.slidesFontFailed)
-      await expect(notice, "the editor did not say a font of the deck was missing").toBeVisible()
+      await expect(notice, "the editor did not say a font of the deck was missing").toBeInViewport()
+      await expect
+        .poll(() => notice.evaluate(shownOpacity), { message: "the font notice never finished appearing" })
+        .toBe(1)
       await page.screenshot({ path: path.join(out, "library-off-notice.png") })
       seen.libraryOff = { pages: opened.numPages, line: vietnamese, notice: (await notice.innerText()).trim() }
     }
     await loading.destroy()
   })
+}
+
+function shownOpacity(element) {
+  let opacity = 1
+  for (let at = element; at !== null; at = at.parentElement) opacity *= Number(getComputedStyle(at).opacity)
+  return opacity
 }
 
 async function signBackIn(page, name) {

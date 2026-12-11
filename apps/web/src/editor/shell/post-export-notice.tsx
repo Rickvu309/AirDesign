@@ -70,7 +70,7 @@ export function PostExportNotice({
       </div>
 
       <div className="px-1.5 pt-2.5 pb-1">
-        <p className="text-[length:var(--type-dense)] leading-4.5 font-medium tracking-[-0.01em] text-foreground">
+        <p className="text-[length:var(--type-dense)] leading-4.5 font-medium text-foreground">
           {templateCopy.exportedNudgeHeadline}
         </p>
         <Button
