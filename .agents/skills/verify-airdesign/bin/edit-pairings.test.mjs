@@ -113,6 +113,19 @@ describe("the pairings box", () => {
     expect(faultsOf({ expect: kept }, lost, S, { kind: "roll", from: "main", to: "head" })).toEqual([])
   })
 
+  it("judges a fix the undoing tab holds only where that tab runs head's code from start to end", () => {
+    const unlinked = { ...ended(), end: { ...ended().end, fold: { nodes: new Map() } } }
+    const linked = [{ linked: true, onHeadTab: true }]
+    const blocks = { blockRoots: () => [] }
+    const S = { deck: {}, blocks, doom: { propOf: () => undefined, sameValue: (one, two) => one === two } }
+    const pair = (a, after) => ({ kind: "pair", a, after, b: "main", s: "main", control: false })
+    expect(faultsOf({ expect: linked }, unlinked, S, pair("head", "head"))).toEqual(["the block lost its link"])
+    expect(faultsOf({ expect: linked }, unlinked, S)).toEqual(["the block lost its link"])
+    expect(faultsOf({ expect: linked }, unlinked, S, pair("main", "main"))).toEqual([])
+    expect(faultsOf({ expect: linked }, unlinked, S, pair("head", "main"))).toEqual([])
+    expect(faultsOf({ expect: linked }, unlinked, S, { kind: "roll", from: "main", to: "head" })).toEqual([])
+  })
+
   it("reads a scenario main's code refuses as expected only where main runs and every fault is a refusal", () => {
     const fade = { node: "w:6", opacity: 0.25 }
     expect(

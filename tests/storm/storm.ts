@@ -234,9 +234,8 @@ export async function storm(options: Options): Promise<Outcome> {
 
   function numbersHeld(fold: doom.Doom) {
     schedule.count("check-numbers-follow-data")
-    const { off, kind, typed, relinked } = numbersOff(fold, ledger)
+    const { off, kind, typed } = numbersOff(fold)
     for (let each = 0; each < typed; each += 1) schedule.count("check-numbers-typed-by-hand")
-    for (let each = 0; each < relinked; each += 1) schedule.count("check-numbers-relinked-by-undo")
     if (off !== undefined)
       stop({ rule: "numbers-follow-data", ...(kind === undefined ? {} : { kind }), field: "text", detail: off })
   }

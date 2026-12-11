@@ -38,7 +38,7 @@ A field set by hand inside a block drawn fresh carries its mark, and a redraw ke
 
 ## hand-resize
 
-A person resizes a block drawn fresh, which marks its size and redraws it for the new size in the same step, then undoes and redoes it, while an agent sets a field inside it by hand and may undo its run, and another writer changes its data. The size and its mark agree, a fill holds a hand value exactly when it is marked, and an undo puts back each cell the resize wrote that no one wrote since. Leaves out the resize's own drawing faults (`pnpm prove --block`), and the unlink a smaller resize writes today, which undo also takes back.
+A person types over a printed number in a block drawn fresh and resizes the block, which marks its size and redraws it for the new size in the same step, then undoes and redoes both from one stack, while an agent sets a field inside it by hand and may undo its run, and another writer changes its data. The size and its mark agree, a fill holds a hand value exactly when it is marked, the block stays linked, a label prints its data unless it carries its typed mark, and a layer that follows the size alone is drawn for the size the block has. An undo puts back each cell the resize wrote that no one wrote since while that is still the whole drawing; once another writer redrew part of it, the undo puts back the size and draws the block again for today's data, and an undo that takes a typed label's mark off prints the label from today's data. Leaves out the resize's own drawing faults (`pnpm prove --block`), and the unlink a smaller resize writes today, which undo also takes back.
 
 ## run-undo-heal
 

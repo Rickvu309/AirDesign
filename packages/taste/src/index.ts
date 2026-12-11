@@ -31,7 +31,7 @@ export { bare, figureWords, joined, quote, say, verbatim, type Said } from "./tr
 export type { LineProblem } from "./line-problems.js"
 export { piece, type Piece, pieces } from "./pieces.js"
 export { placementRules } from "./placement-rules.js"
-export { fitAt, leastFit, refitBlocks } from "./refit-blocks.js"
+export { fitAt, leastFit, redrawBlocks, refitBlocks } from "./refit-blocks.js"
 export { restyleSteps } from "./restyled-blocks.js"
 export { problemRules } from "./problem-rules.js"
 export { startContent } from "./start-content.js"

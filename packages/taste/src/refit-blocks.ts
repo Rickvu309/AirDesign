@@ -163,7 +163,7 @@ export const refitBlocks: doom.Refit = (before, writes, after) => {
   const touched = new Set(writes.map(({ node }) => node))
   const resized = [...new Set(writes.flatMap((write) => (write.prop === "box" ? [write.node] : [])))]
   const sizes: doom.Write[] = []
-  const intents: Extract<doom.Intent, { op: "rebuild" }>[] = []
+  const intents: Rebuild[] = []
   for (const id of resized) {
     const node = after.nodes.get(id)
     const origin = doom.propOf(node, "origin")
@@ -189,11 +189,39 @@ export const refitBlocks: doom.Refit = (before, writes, after) => {
       if (!(error instanceof BlockPropertyError)) throw error
     }
   }
-  if (intents.length === 0) return sizes
-  const compiled = doom.intentWrites(after, intents, {
-    mint: mintAfter(after),
+  return [...sizes, ...rebuilt(after, intents)]
+}
+
+type Rebuild = Extract<doom.Intent, { op: "rebuild" }>
+
+function rebuilt(fold: doom.Doom, intents: readonly Rebuild[]): readonly doom.Write[] {
+  if (intents.length === 0) return []
+  const compiled = doom.intentWrites(fold, intents, {
+    mint: mintAfter(fold),
     placement: placementRules,
     starts: startRules,
   })
-  return doom.isRefusal(compiled) ? sizes : [...sizes, ...compiled.writes]
+  return doom.isRefusal(compiled) ? [] : compiled.writes
 }
+
+const looked = (fold: doom.Doom) => {
+  const deck = doom.deckNode(fold)
+  return deck?.theme !== undefined && deck.size !== undefined
+}
+
+export const redrawBlocks: NonNullable<doom.UndoBy["redraw"]> = (fold, roots) =>
+  rebuilt(
+    fold,
+    (looked(fold) ? roots : []).flatMap((id): Rebuild[] => {
+      const node = fold.nodes.get(id)
+      const origin = doom.propOf(node, "origin")
+      if (origin === undefined) return []
+      try {
+        const { tree } = drawnAt(origin, doom.deckOf(fold), roomOfLayer(node))
+        return [{ op: "rebuild", target: id, base: tree, next: tree }]
+      } catch (error) {
+        if (!(error instanceof BlockPropertyError)) throw error
+        return []
+      }
+    }),
+  )

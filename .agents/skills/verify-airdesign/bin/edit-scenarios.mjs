@@ -184,6 +184,22 @@ export const scenarios = [
     ],
   },
   {
+    name: "a block resized by hand, then its data changed by another tab, then the resize undone",
+    steps: [
+      ["a", "paste"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["a", "resizeBlock"],
+      ["a", "sync"],
+      ["b", "catchUp"],
+      ["b", "redraw"],
+      ["b", "sync"],
+      ["a", "catchUp"],
+      ["a", "undo"],
+    ],
+    expect: [{ linked: true, onHeadTab: true }],
+  },
+  {
     name: "a recolour by hand through redraws, its undo and its redo",
     steps: [
       ["a", "paste"],

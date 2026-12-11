@@ -319,3 +319,26 @@ export function ownedAt(view: doom.Doom, onces: Iterable<string>): Set<doom.Rev>
   }
   return owned
 }
+
+export function relinksOverOthers(
+  queue: readonly Queued[],
+  caught: ReadonlyMap<string, { readonly writes: readonly doom.Write[] }>,
+): readonly Queued[] {
+  const own = new Set(queue.map(({ edit }) => edit.once))
+  const changed = new Set<doom.NodeId>()
+  for (const [once, { writes }] of caught)
+    if (!own.has(once)) for (const write of writes) if (write.prop === "origin") changed.add(write.node)
+  if (changed.size === 0) return queue
+  const released = new Map<string, Released>()
+  return queue.map((was) => {
+    const each = releaseBases(was, released)
+    if (each.pressed === undefined) return each
+    const keep = each.edit.writes.map(
+      (write) => write.prop !== "origin" || write.value === null || !changed.has(write.node),
+    )
+    if (keep.every(Boolean)) return each
+    const writes = each.edit.writes.filter((_, index) => keep[index])
+    released.set(each.edit.once, releasedBases(each, writes))
+    return { ...each, edit: { ...each.edit, writes }, after: each.after.filter((_, index) => keep[index]) }
+  })
+}

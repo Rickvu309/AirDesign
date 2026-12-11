@@ -1,0 +1,145 @@
+import * as doom from "@airdesign/doom"
+import {
+  block,
+  fitMeasure,
+  placementRules,
+  rebuildOf,
+  redrawBlocks,
+  refitBlocks,
+  staleNumbers,
+  startRules,
+  style,
+} from "@airdesign/taste"
+import { expect, it } from "vitest"
+import { createDoomDeck, openDoomDeck } from "./doom-deck-open.js"
+import type { DoomDeck } from "./doom-deck-types.js"
+import { memoryDoomRemote } from "./doom-remote.js"
+import { memoryStorage } from "./doom-storage.js"
+import { deckNode, start } from "./testing/offline-tabs.js"
+
+const theme = style("house")!.theme
+const size = { w: 1920, h: 1080 }
+const styled: doom.Edit = {
+  ...start,
+  writes: [
+    ...start.writes,
+    { node: deckNode, prop: "theme", value: theme },
+    { node: deckNode, prop: "size", value: size },
+  ],
+}
+const regions = ["North", "South", "East"]
+const rowsOf = (values: readonly number[]) => regions.map((name, at) => [name, values[at]!])
+const [first, next] = [rowsOf([58, 14, 9]), rowsOf([61, 17, 9])]
+
+async function tabs() {
+  const remote = memoryDoomRemote(styled)
+  const join = async (client: string, how: "create" | "open") => {
+    let made = 0
+    const opened = await (how === "create" ? createDoomDeck : openDoomDeck)(remote, "replay", {
+      once: () => `${client}-${String((made += 1))}`,
+      client,
+      storage: memoryStorage(),
+      pause: () => Promise.resolve(),
+      measure: () => fitMeasure,
+      refit: refitBlocks,
+      redraw: redrawBlocks,
+    })
+    if (!opened.ok) throw new Error(JSON.stringify(opened))
+    return opened.deck
+  }
+  const mine = await join("a", "create")
+  return { mine, theirs: await join("b", "open") }
+}
+
+async function placed(kind: string, mine: DoomDeck, theirs: DoomDeck) {
+  const slide = doom.slidesOf(theirs.view())[0]!.id
+  const piece = block(kind, { title: "Sales by region", rows: first }, { theme, size, room: { w: 1280 } })
+  const made = doom.intentWrites(
+    theirs.view(),
+    [
+      {
+        op: "paste",
+        parent: slide,
+        piece,
+        box: { x: 120, y: 280 },
+      },
+    ],
+    { mint: theirs.mint, placement: placementRules, starts: startRules },
+  )
+  if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+  expect(theirs.push(made.writes).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  return doom.childrenOf(mine.view(), slide).at(-1)!.id
+}
+
+async function dataChange(theirs: DoomDeck, root: doom.NodeId) {
+  await theirs.catchUp()
+  const node = theirs.view().nodes.get(root)!
+  const { w, h } = doom.propOf(node, "box")!
+  const { base, next: drawn } = rebuildOf(doom.propOf(node, "origin")!, { rows: next }, { theme, size, room: { w, h } })
+  const made = doom.intentWrites(theirs.view(), [{ op: "rebuild", target: root, base, next: drawn }], {
+    mint: theirs.mint,
+    placement: placementRules,
+    starts: startRules,
+    measure: fitMeasure,
+  })
+  if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+  expect(theirs.push(made.writes).ok).toBe(true)
+  expect(await theirs.sync()).toEqual({ ok: true })
+}
+
+function seen(deck: DoomDeck, root: doom.NodeId) {
+  const fold = deck.server()
+  const node = fold.nodes.get(root)
+  const printed = (name: string) =>
+    doom.propOf(
+      doom.descendantsOf(fold, root).find((each) => doom.propOf(each, "name") === `Value: ${name}`),
+      "text",
+    )?.chars
+  const stale = staleNumbers(
+    fold,
+    doom.slidesOf(fold).map(({ id }) => id),
+  )
+  return {
+    linked: doom.propOf(node, "origin") !== undefined,
+    data: (doom.propOf(node, "origin")?.props as { readonly rows?: unknown } | undefined)?.rows,
+    printed: regions.map(printed),
+    named: stale.found.map(({ kept }) => kept),
+  }
+}
+
+const follows = { linked: true, data: next, printed: ["61", "17", "9"], named: [] }
+const typed = { linked: true, data: next, printed: ["61", "14 pts", "9"], named: ["14 pts"] }
+
+async function walk(kind: string) {
+  const { mine, theirs } = await tabs()
+  const root = await placed(kind, mine, theirs)
+  const label = doom.descendantsOf(mine.view(), root).find((each) => doom.propOf(each, "name") === "Value: South")!
+  expect(
+    mine.push([{ node: label.id, prop: "text", value: { ...doom.propOf(label, "text")!, chars: "14 pts" } }]).ok,
+  ).toBe(true)
+  const wide = doom.propOf(mine.view().nodes.get(root), "box")!
+  expect(mine.push([{ node: root, prop: "box", value: { ...wide, w: 700 } }]).ok).toBe(true)
+  const narrow = doom.propOf(mine.view().nodes.get(root), "box")!
+  expect(mine.push([{ node: root, prop: "box", value: { ...narrow, w: wide.w } }]).ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await dataChange(theirs, root)
+  await mine.catchUp()
+  const steps: unknown[] = [seen(mine, root)]
+  for (const key of ["undo", "undo", "undo", "redo", "redo", "redo"] as const) {
+    expect(mine[key]().ok).toBe(true)
+    expect(await mine.sync()).toEqual({ ok: true })
+    await mine.catchUp()
+    steps.push(seen(mine, root))
+  }
+  return { steps, width: () => doom.propOf(mine.server().nodes.get(root), "box")!.w, wide, narrow }
+}
+
+it.each(["column", "bar"])(
+  "keeps a %s chart linked and printing its data at every undo and redo of a person's resizes and typed label made before another writer changed the data",
+  async (kind) => {
+    const { steps } = await walk(kind)
+    expect(steps).toEqual([typed, typed, typed, follows, typed, typed, typed])
+  },
+)
