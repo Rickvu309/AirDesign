@@ -105,6 +105,7 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
             id: event.id,
             question: event.question,
             ...(event.held === undefined ? {} : { held: event.held }),
+            ...(event.detail === undefined ? {} : { detail: event.detail }),
           },
         ],
       }))

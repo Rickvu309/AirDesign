@@ -291,17 +291,38 @@ const seenBy = (readers: number | null) =>
         ? "which 1 other person can see"
         : `which ${englishNumber.format(readers)} other people can see`
 
+type CopySource = { readonly from: string; readonly template: boolean; readonly fromReaders: number }
+
+const sourceOf = (source: CopySource) =>
+  `${source.template ? "the template " : ""}${source.from}, ${seenBy(source.fromReaders)}`
+
+type CopyAsk = {
+  readonly from: string | null
+  readonly template: boolean
+  readonly fromReaders: number
+  readonly to: string
+  readonly readers: number | null
+  readonly also?: readonly CopySource[]
+  readonly more?: number
+}
+
+const othersOf = (ask: CopyAsk) => (ask.also ?? []).length + (ask.more ?? 0)
+
 export const personAskCopy = {
-  copy: (ask: {
-    readonly from: string | null
-    readonly template: boolean
-    readonly fromReaders: number
-    readonly to: string
-    readonly readers: number | null
-  }) =>
+  copy: (ask: CopyAsk) =>
     ask.from === null
       ? `Copy words this chat read from other decks into ${ask.to}, ${seenBy(ask.readers)}?`
-      : `Copy words from ${ask.template ? "the template " : ""}${ask.from}, ${seenBy(ask.fromReaders)}, into ${ask.to}, ${seenBy(ask.readers)}?`,
+      : othersOf(ask) === 0
+        ? `Copy words from ${sourceOf({ ...ask, from: ask.from })}, into ${ask.to}, ${seenBy(ask.readers)}?`
+        : `Copy words from ${englishNumber.format(1 + othersOf(ask))} decks into ${ask.to}, ${seenBy(ask.readers)}?`,
+  copyFrom: (ask: CopyAsk) => {
+    if (ask.from === null || othersOf(ask) === 0) return undefined
+    const named = [{ ...ask, from: ask.from }, ...(ask.also ?? [])].map(sourceOf)
+    const more = ask.more ?? 0
+    const listed =
+      more === 0 ? [...named.slice(0, -1), `and ${named.at(-1) ?? ""}`] : [...named, `and ${String(more)} more`]
+    return `From ${listed.join("; ")}.`
+  },
   copyYes: "Copy words",
   copyNo: "Don't copy",
   fetch: (address: string) => `Get the picture at ${address}?`,

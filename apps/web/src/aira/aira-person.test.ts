@@ -2,7 +2,7 @@ import { mcpRoutes, person } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import { airaChat, askAira, type AiraChat } from "./aira-loop"
 import { personAskCopy } from "@/copy/aira-copy"
-import { personHosts } from "./aira-person"
+import { personHosts, personQuestion } from "./aira-person"
 import { call, deck, edit, ended, said, scripted } from "./testing/aira-loop-script"
 
 const allow = "copy:board:team"
@@ -99,6 +99,39 @@ describe("Aira asks the person before a held call lands", () => {
   })
 })
 
+describe("Aira's plan check", () => {
+  it("reads its own deck with the chat's id, like every other Aira call", async () => {
+    const rows = [
+      { key: "s1", job: "results", title: "Revenue is on plan" },
+      { key: "s2", job: "drivers", title: "Renewals drove growth" },
+    ]
+    const plan = (id: string, input: Record<string, unknown>) => ({
+      lines: [ended([call(id, "airdesign_plan", input)])],
+    })
+    const finished = { lines: [ended([{ type: "text", text: "Done" }])] }
+    const wire = scripted(
+      [
+        plan("plan", { brief: { audience: "Board", answer: "On plan", style: "Quiet" }, rows }),
+        plan("check", { check: "s1", slide: "s:256" }),
+        finished,
+        finished,
+      ],
+      [{ structuredContent: { ok: true, result: { id: "s:256", kind: "slide", problems: [] }, screenshots: [] } }],
+    )
+    await askAira(airaChat(deck), typed, {
+      signal: new AbortController().signal,
+      fetch: wire.send,
+      conversation: () => ({ id: "chat-1", started: 1_700_000_000_000 }),
+      show: () => undefined,
+    })
+    const metas = wire.sent
+      .filter((each) => each.path === mcpRoutes.mcp.path)
+      .map((each) => (each.body.params as { _meta?: Record<string, unknown> })._meta?.[person.meta])
+    expect(metas.length).toBeGreaterThan(0)
+    expect(metas).toEqual(metas.map(() => ({ ...context, allowed: [] })))
+  })
+})
+
 describe("the hosts a person named", () => {
   it("come only from the person's own words, never from Aira or a tool answer", () => {
     const chat: AiraChat = {
@@ -125,6 +158,60 @@ describe("the card's sentence", () => {
     expect(personAskCopy.copy(ask)).toBe(
       'Copy words from "Board plan", which only you can see, into "Board plan", which 1 other person can see?',
     )
+  })
+
+  it("asks once for many decks, naming three by who can see each and counting the rest", () => {
+    const also = [
+      { from: '"Pay review"', template: true, fromReaders: 1 },
+      { from: '"Board plan"', template: false, fromReaders: 0 },
+    ]
+    const three = { ...ask, to: '"Team update"', readers: 3, also, more: 0 }
+    expect(personAskCopy.copy(three)).toBe('Copy words from 3 decks into "Team update", which 3 other people can see?')
+    expect(personAskCopy.copyFrom(three)).toBe(
+      'From "Board plan", which only you can see; the template "Pay review", which 1 other person can see; and "Board plan", which only you can see.',
+    )
+    const seven = { ...ask, to: '"Team update"', readers: null, also, more: 4 }
+    expect(personAskCopy.copy(seven)).toBe(
+      'Copy words from 7 decks into "Team update", which anyone with the link can see?',
+    )
+    expect(personAskCopy.copyFrom(seven)).toBe(
+      'From "Board plan", which only you can see; the template "Pay review", which 1 other person can see; "Board plan", which only you can see; and 4 more.',
+    )
+    expect(personAskCopy.copyFrom(ask)).toBeUndefined()
+  })
+
+  it("lets one yes allow every deck the card counts, and reads a malformed list as the first deck only", () => {
+    const wire = {
+      kind: "copy",
+      from: '"Board plan"',
+      template: false,
+      fromReaders: 0,
+      to: '"Team update"',
+      readers: 3,
+      allow: "copy:a:t",
+      also: [{ from: '"Pay review"', template: false, fromReaders: 0 }],
+      more: 3,
+      allowAll: "copy:a,b,c,d,e:t",
+    }
+    const many = person.ask(wire)
+    expect(many === undefined ? undefined : personQuestion(many)).toMatchObject({
+      allow: "copy:a,b,c,d,e:t",
+      question: { question: 'Copy words from 5 decks into "Team update", which 3 other people can see?' },
+      detail: 'From "Board plan", which only you can see; "Pay review", which only you can see; and 3 more.',
+    })
+    for (const broken of [
+      { ...wire, also: [{ from: 3 }] },
+      { ...wire, also: [...wire.also, ...wire.also, ...wire.also] },
+      { ...wire, more: -1 },
+      { ...wire, allowAll: 5 },
+      { ...wire, allowAll: "x".repeat(2_101) },
+    ]) {
+      const read = person.ask(broken)
+      expect(read).toMatchObject({ also: [], more: 0, allowAll: "copy:a:t" })
+      expect(read === undefined ? "" : personQuestion(read).question.question).toBe(
+        'Copy words from "Board plan", which only you can see, into "Team update", which 3 other people can see?',
+      )
+    }
   })
 
   it("names a template, a deck open by link, and words the chat read earlier", () => {

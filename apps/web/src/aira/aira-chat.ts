@@ -20,6 +20,7 @@ export type AiraStep =
       readonly question: AiraQuestion
       readonly answer?: string
       readonly held?: true
+      readonly detail?: string
     }
   | {
       readonly kind: "tool"

@@ -25,6 +25,22 @@ function readPersonSaid(meta: unknown) {
 }
 
 const count = (raw: unknown) => Number.isInteger(raw) && Number(raw) >= 0
+const alsoCap = 2
+
+function readSource(raw: unknown) {
+  if (typeof raw !== "object" || raw === null) return undefined
+  const source = raw as Record<string, unknown>
+  if (typeof source.from !== "string" || !count(source.fromReaders)) return undefined
+  return { from: source.from, template: source.template === true, fromReaders: source.fromReaders as number } as const
+}
+
+function readMore(ask: Record<string, unknown>) {
+  if (!Array.isArray(ask.also) || ask.also.length > alsoCap || !count(ask.more)) return undefined
+  if (typeof ask.allowAll !== "string" || ask.allowAll === "" || ask.allowAll.length > allowCap) return undefined
+  const also = ask.also.map(readSource)
+  if (also.some((source) => source === undefined)) return undefined
+  return { also: also as NonNullable<(typeof also)[number]>[], more: ask.more as number, allowAll: ask.allowAll }
+}
 
 function readPersonAsk(raw: unknown) {
   if (typeof raw !== "object" || raw === null) return undefined
@@ -44,6 +60,7 @@ function readPersonAsk(raw: unknown) {
     to: ask.to,
     readers: ask.readers as number | null,
     allow: ask.allow,
+    ...((ask.from === null ? undefined : readMore(ask)) ?? { also: [], more: 0, allowAll: ask.allow }),
   } as const
 }
 

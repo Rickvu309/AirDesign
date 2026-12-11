@@ -49,7 +49,13 @@ export type AiraEvent =
     } & AiraRequest)
   | { readonly type: "retry" }
   | ({ readonly type: "add" } & AiraRequest)
-  | { readonly type: "question"; readonly id: string; readonly question: AiraQuestion; readonly held?: true }
+  | {
+      readonly type: "question"
+      readonly id: string
+      readonly question: AiraQuestion
+      readonly held?: true
+      readonly detail?: string
+    }
   | { readonly type: "question-answered"; readonly id: string; readonly text: string }
   | { readonly type: "text"; readonly text: string; readonly fresh?: true }
   | { readonly type: "tool"; readonly id: string; readonly name: string }
@@ -184,9 +190,11 @@ async function askQuestion(
   receive: NonNullable<AskOptions["question"]>,
   signal: AbortSignal,
   update: (event: AiraEvent) => void,
-  held?: true,
+  held?: { readonly detail: string | undefined },
 ): Promise<string | undefined> {
-  update({ type: "question", id, question, ...(held === undefined ? {} : { held }) })
+  const marks =
+    held === undefined ? {} : { held: true as const, ...(held.detail === undefined ? {} : { detail: held.detail }) }
+  update({ type: "question", id, question, ...marks })
   if (signal.aborted) return undefined
   const text = await new Promise<string | undefined>((resolve) => {
     function finish(answer: string | undefined) {
@@ -238,6 +246,7 @@ async function converse(
   let cut: { readonly once: string; readonly id: string } | undefined
   const checked: CheckedMarks = new WeakMap()
   const allowed = new Set<string>()
+  const said = () => personSaid(chat, options.conversation?.(), allowed)
   const slideMarks = () => options.changedSlides?.(chat.exchanges.at(-1)?.runs ?? [], landedRev, signal)
   for (;;) {
     const run = chat.exchanges.at(-1)?.run
@@ -283,7 +292,15 @@ async function converse(
       let run = exchange?.run
       if (run === undefined && exchange !== undefined && options.changedSlides !== undefined) {
         const slides = [...(await options.changedSlides(exchange.runs, landedRev, signal)).keys()]
-        run = await changedSlidesRun({ asked: exchange.asked, slides, deck: chat.deck, send, rpc, signal })
+        run = await changedSlidesRun({
+          asked: exchange.asked,
+          slides,
+          deck: chat.deck,
+          send,
+          rpc,
+          signal,
+          said: said(),
+        })
         rpc += slides.length
         if (signal.aborted) {
           update({ type: "end", end: "stopped" })
@@ -373,6 +390,7 @@ async function converse(
           rpc,
           signal,
           update,
+          said: said(),
         })
         rpc += 2
         continue
@@ -382,7 +400,6 @@ async function converse(
       if (baseline !== undefined) markCheckedRows(unmarked, checked, baseline)
       options.onToolStart?.(call)
       const once = `${ask}-${String(rpc)}`
-      const said = () => personSaid(chat, options.conversation?.(), allowed)
       let called = await callTool(send, rpc, call, signal, once, options.pendingFonts, said())
       rpc += 1
       for (let asked = 0; called.ask !== undefined && asked < personAsks; asked += 1) {
@@ -391,13 +408,13 @@ async function converse(
         const text =
           receive === undefined
             ? undefined
-            : await askQuestion(`${call.id}-person-${String(asked)}`, held.question, receive, signal, update, true)
+            : await askQuestion(`${call.id}-person-${String(asked)}`, held.question, receive, signal, update, held)
         if (text !== held.yes) {
           const { ask: _ask, ...rest } = called
           called = { ...rest, answer: signal.aborted ? stoppedAnswer(call) : toolAnswer(call.id, held.refused, false) }
           break
         }
-        allowed.add(called.ask.allow)
+        allowed.add(held.allow)
         called = await callTool(send, rpc, call, signal, once, options.pendingFonts, said())
         rpc += 1
       }

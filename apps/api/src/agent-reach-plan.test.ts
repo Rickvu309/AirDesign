@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto"
 
 import { afterAll, beforeAll, expect, it } from "vitest"
 
-import { audienceSql, reachCaps } from "./doom/agent-reach.js"
+import { audienceSql, reachCaps, targetNameSql } from "./doom/agent-reach.js"
 import { type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
@@ -82,6 +82,11 @@ it("checks the largest audience the caps allow in one pass that grows with sourc
     `audience at the caps: ${String(sources)} sources by ${String(readers)} readers, ${String(touched)} plan rows, ${String(Math.round(performance.now() - started))} ms`,
   )
   expect(answer.rows[0]).toMatchObject({ readers: readers - 1, narrower: [] })
+  const named = await stack.admin.query<{ "QUERY PLAN": readonly { Plan: PlanNode }[] }>(
+    `explain (analyze, format json) ${targetNameSql}`,
+    [target],
+  )
+  expect(rowsTouched(named.rows[0]!["QUERY PLAN"][0]!.Plan)).toBe(1)
 }, 120_000)
 
 it("bounds the check and asks when a chat holds more reads than the cap, without reading them all", async () => {
