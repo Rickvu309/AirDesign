@@ -1,8 +1,8 @@
 import { expect, it } from "vitest"
 import { deckOf } from "../model/index.js"
 import type { Doom } from "../model/index.js"
-import { doomFromTree } from "../history/index.js"
-import { propOf, zeroBox } from "../model/index.js"
+import { doomFromTree, type TreeNode } from "../history/index.js"
+import { limits, propOf, zeroBox } from "../model/index.js"
 import { compileIntents } from "../intents/index.js"
 import { measureWith } from "../layout/index.js"
 import { isRefusal } from "../model/index.js"
@@ -111,4 +111,39 @@ it("restores exact boxes on undo and keeps their size on a round trip", () => {
     expect(box(roundTrip, name), name).toEqual(box(doom, name))
   }
   expect(box(after, "shape")?.w).toBe(150)
+})
+
+function restyledInto(next: (base: TreeNode) => TreeNode) {
+  const block: TreeNode = {
+    type: "frame",
+    name: "chart",
+    props: { box: { ...zeroBox, x: 120, y: 280, w: 1680, h: 600 }, origin: { block: "column", props: {} } },
+    children: [{ type: "shape", name: "Bar: a", props: { box: { ...zeroBox, w: 40, h: 80 } } }],
+  }
+  const { doom, ids } = doomFromTree({ theme: theme(), size: wide, slides: [{ children: [block] }] })
+  return compileIntents(doom, [{ op: "variables", size: standard }], {
+    author: person,
+    once: "restyle-past-limit",
+    mint: minter(),
+    measure,
+    placement: {
+      ...placement,
+      restyle: () => [{ op: "rebuild", target: ids.chart!, base: block, next: next(block) }],
+    },
+    starts,
+  })
+}
+
+const bars = (count: number, named: (at: number) => string): TreeNode[] =>
+  Array.from({ length: count }, (_, at) => ({
+    type: "shape",
+    name: named(at),
+    props: { box: { ...zeroBox, w: 4, h: 8 } },
+  }))
+
+it("refuses a restyle whose rebuilt blocks would hold more layers than a deck may before growing any of them", () => {
+  const past = restyledInto((base) => ({ ...base, children: bars(limits.elements, () => "Bar: same") }))
+  expect(past).toMatchObject({ refused: "limit" })
+  const within = restyledInto((base) => ({ ...base, children: bars(limits.elements - 10, () => "Bar: same") }))
+  expect(within).toMatchObject({ refused: "shape", fault: "form", expect: { code: "unique-names" } })
 })

@@ -7,7 +7,7 @@ import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
-import { budgeted, CallRefused, handBackIfDrawn, unlessRefused } from "./call-budget.js"
+import { budgeted, CallRefused, charged, handBackIfDrawn, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
@@ -75,10 +75,23 @@ const refitWithin: doom.Refit = (before, writes, after) => {
   return refitted
 }
 
+function grownAhead(theme: doom.Theme, { base, next }: Rebuild): void {
+  for (const piece of [base, next])
+    try {
+      doom.grownTree(theme, piece)
+    } catch {
+      return
+    }
+}
+
 async function restyleAhead(ahead: Ahead, { fold, look }: RestyleAhead): Promise<void> {
   const rebuilds: Rebuild[] = []
+  const { theme } = doom.deckOf(fold)
   for (const rebuild of restyleSteps(fold, look)) {
-    if (rebuild !== undefined) rebuilds.push(rebuild)
+    if (rebuild !== undefined) {
+      rebuilds.push(rebuild)
+      charged(() => grownAhead(theme, rebuild))
+    }
     await handBackIfDrawn()
     await handBack()
   }
