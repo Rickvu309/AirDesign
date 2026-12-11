@@ -70,6 +70,21 @@ it.for(
   },
 )
 
+it.for(shapes)(
+  "reads a slide whose title claims a figure in hostile words %j beside the chart it claims it of, within the bound",
+  { timeout: 300_000 },
+  async (shape) => {
+    const slide = slides.find(({ finds }) => finds?.includes("title-number"))!
+    const claimed = /title\(s, "[^"]*"\)/u
+    expect(slide.script).toMatch(claimed)
+    const words = `"Spend rose 38% " + ${made(shape, most - 16)}`
+    const heavy = await timed(() =>
+      slideFindings(slide.script.replace(claimed, `title(s, ${words})`), "consulting", slide.then),
+    )
+    expect(heavy.ms).toBeLessThan(bound)
+  },
+)
+
 const strings = (value: unknown): number =>
   typeof value === "string"
     ? 1

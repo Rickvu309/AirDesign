@@ -14,6 +14,7 @@ export type ScriptEnd =
       readonly name?: string
       readonly message?: string
       readonly line?: number
+      readonly working?: string
       readonly logs: readonly string[]
     }
 
@@ -116,7 +117,11 @@ export function scriptPool(verbs: readonly string[]) {
         resolve(end)
       }
       const crashed = () => finish({ ok: false, stop: "crash", logs }, false)
-      const timer = setTimeout(() => finish({ ok: false, stop: "time", logs }, false), ms)
+      let working: string | undefined
+      const timer = setTimeout(
+        () => finish({ ok: false, stop: "time", ...(working === undefined ? {} : { working }), logs }, false),
+        ms,
+      )
       worker.once("error", crashed)
       worker.once("exit", crashed)
       port1.on("message", (message: FromScript) => {
@@ -129,10 +134,12 @@ export function scriptPool(verbs: readonly string[]) {
           finish(end.ok ? { ...end, logs } : { ...end, stop: "threw", logs }, true)
           return
         }
+        working = message.verb
         void operation(message.verb, message.json === undefined ? undefined : JSON.parse(message.json))
           .catch((error: unknown): OpAnswer => ({ ok: false, message: `${message.verb} failed: ${String(error)}` }))
           .then((answer) => {
             if (settled) return
+            working = undefined
             port1.postMessage(replyOf(answer))
             Atomics.store(flag, 0, 1)
             Atomics.notify(flag, 0)
