@@ -185,8 +185,11 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
   const scripts = assets.filter((file) => file.endsWith(".js"))
   const deckView = scripts.filter((file) => /^deck-view-[\w-]{8}\.js$/.test(file))
   expect(deckView.length).toBeLessThanOrEqual(2)
-  const blocks = scripts.filter((file) => /^block-[a-z0-9-]+-[\w-]{8}\.js$/.test(file))
-  expect(scripts.length - deckView.length - blocks.length).toBeLessThanOrEqual(2_123)
+  const { budgets, command, sharedChunkCount } = await import("../../tooling/ci/bundle-budgets/bundle-budgets.mjs")
+  expect(
+    sharedChunkCount("apps/web/dist"),
+    `the web build has more shared chunks than its cap: run ${command}`,
+  ).toBeLessThanOrEqual(budgets.sharedChunks)
   const home = await readFile("apps/web/dist/index.html", "utf8")
   expect([...home.matchAll(/(?:src|href)="\/assets\/([^"]+)-[\w-]{8}\.js"/g)].map(([, name]) => name)).toEqual([
     "index",

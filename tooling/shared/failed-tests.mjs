@@ -107,6 +107,29 @@ export const failedTests = (text, { evidence = false } = {}) => {
   return [...found.values()]
 }
 
+export const notFetchedLine = ({ tool, version, why, script }) =>
+  `${tool} ${version} could not be fetched (${why}) by ${script}: this is not a verdict on the change. Push again, or run pnpm land, which takes one fresh run.`
+const notFetched = /^(\S+) (\S+) could not be fetched \((.+)\) by (\S+): this is not a verdict on the change\./
+
+export const unfetchedTools = (text) =>
+  plainLog(text)
+    .split("\n")
+    .flatMap((line) => {
+      const found = notFetched.exec(line.trim())
+      return found === null
+        ? []
+        : [
+            {
+              file: found[4],
+              name: `fetch ${found[1]} ${found[2]}`,
+              error: line.trim(),
+              step: found[1],
+              unfetched: true,
+            },
+          ]
+    })
+    .filter((each, at, all) => all.findIndex((other) => other.name === each.name) === at)
+
 const marker = /^(?:ok|fail|warn|start) \S/
 const scriptFailure = /^fail (\S+\.(?:test\.mjs|js))$/
 const stepFailure = /^fail ([a-z][a-z:-]*) [\d.]+s$/

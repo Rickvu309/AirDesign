@@ -96,6 +96,12 @@ jobs:
           restore-keys: spec-results-${{ runner.os }}-${{ runner.arch }}-
       - if: steps.work.outputs.needed == 'true' && (matrix.part != 'scripts' || matrix.also == 'pdf') && (!(matrix.part == 'source' && matrix.unitTests == '[]') || steps.work.outputs.mutation == 'true')
         uses: ./.github/actions/postgres
+      - if: steps.work.outputs.needed == 'true' && matrix.part == 'source' && !matrix.shard
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        continue-on-error: true
+        with:
+          path: node_modules/.cache/actionlint
+          key: actionlint-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tooling/ci/actionlint.mjs') }}
       - if: matrix.part != 'pdf' && steps.work.outputs.needed == 'true'
         id: part
         run: pnpm check --part=${{ matrix.part }}${{ matrix.shard && format(' --shard={0}', matrix.shard) || '' }}

@@ -6,6 +6,7 @@ import { smallLaneCommand } from "./machine-lock.mjs"
 import { readSpecSeconds, specFiles, specFolder, weightedShares } from "../timings/spec-seconds.mjs"
 import { unitTestsIn } from "../test-selection/unit-test-files.mjs"
 import { partsOf, validate } from "./validate-steps.mjs"
+import { reachesWebBuild } from "../ci/bundle-budgets/bundle-budgets.mjs"
 
 export const specCache = path.join(os.homedir(), ".cache", "airdesign", "spec-results")
 export { designScans }
@@ -110,7 +111,15 @@ const gateDrawings = ({ packages }, [name, command]) =>
 const gateStorm = ({ packages }, [name, command, args]) =>
   packages?.some((folder) => stormReaches.includes(folder)) ? [name, command, args] : undefined
 
-const gateBuild = ({ packages }, [name, command]) =>
+export const bundleBudgetsStep = ["bundle-budgets", "node", ["tooling/ci/bundle-budgets/bundle-budgets.mjs"]]
+
+const gateBuild = ({ packages }, step) => {
+  const build = buildStep({ packages }, step)
+  if (build === undefined || !reachesWebBuild(root, packages)) return build
+  return [build, bundleBudgetsStep]
+}
+
+const buildStep = ({ packages }, [name, command]) =>
   packages?.length
     ? [
         name,

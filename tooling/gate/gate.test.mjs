@@ -361,7 +361,12 @@ same("the cheap checks are the steps that wait for nothing and the fast repo rul
   "licence",
   "hosting-files",
 ])
-same("then the gate builds and tests what the diff reaches", named(full), ["build", "unit-tests", "script-tests"])
+same("then the gate builds and tests what the diff reaches", named(full), [
+  "build",
+  "bundle-budgets",
+  "unit-tests",
+  "script-tests",
+])
 for (const name of [
   "browser-tests",
   "model-check",

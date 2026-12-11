@@ -1,0 +1,74 @@
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+import { parse } from "yaml"
+import { outsideTheDiff } from "../fresh-run/fresh-run.mjs"
+import { notFetchedLine, unfetchedTools } from "../shared/failed-tests.mjs"
+import { same } from "../shared/same.mjs"
+import { failuresOf } from "../where/remote.mjs"
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
+const read = (file) => parse(fs.readFileSync(path.join(root, file), "utf8"))
+
+const check = read(".github/workflows/ci.yml").jobs.check.steps
+const lintCache = check.findIndex((step) => step.with?.path === "node_modules/.cache/actionlint")
+same(
+  "the source job keeps actionlint in the runner cache under a key that names the system, the architecture and the pinned script, before pnpm check runs it",
+  [
+    lintCache !== -1 && lintCache < check.findIndex((step) => step.id === "part"),
+    check[lintCache]?.with?.key,
+    /matrix\.part == 'source' && !matrix\.shard/.test(check[lintCache]?.if ?? ""),
+  ],
+  [true, "actionlint-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tooling/ci/actionlint.mjs') }}", true],
+)
+
+const playwright = read(".github/actions/playwright/action.yml").runs.steps
+const shelfCache = playwright.findIndex((step) => step.with?.path === "~/.cache/airdesign/fonts")
+const shelving = playwright.findIndex((step) => /shelveEveryTestFont\(\)/.test(step.run ?? ""))
+same(
+  "every job that runs browser specs, journeys or API tests shelves its fonts in setup, after the shelf cache and with no condition, so no test waits on a font host",
+  [shelfCache !== -1, shelving > shelfCache, playwright[shelving]?.if],
+  [true, true, undefined],
+)
+
+const line = notFetchedLine({
+  tool: "actionlint",
+  version: "1.7.12",
+  why: "HTTP 504",
+  script: "tooling/ci/actionlint.mjs",
+})
+const fetchLog = [
+  `2026-12-10T22:42:01.0000000Z ${line}`,
+  "2026-12-10T22:42:01.1000000Z fail actionlint 0.8s",
+  "2026-12-10T22:44:01.0000000Z failed: actionlint",
+].join("\n")
+const lintLog = [
+  '.github/workflows/ci.yml:12:9: property "shard" is not defined [expression]',
+  "fail actionlint 0.8s",
+  "failed: actionlint",
+].join("\n")
+const job = (log) => [{ name: "check (source)", log }]
+
+same(
+  "a tool that could not be fetched is named as such, with the script that fetches it",
+  unfetchedTools(fetchLog).map(({ file, name, step }) => ({ file, name, step })),
+  [{ file: "tooling/ci/actionlint.mjs", name: "fetch actionlint 1.7.12", step: "actionlint" }],
+)
+same(
+  "land takes its one fresh run for a tool that could not be fetched, unless the pull request edits the script that fetches it",
+  [
+    outsideTheDiff({ jobs: job(fetchLog), files: ["apps/web/src/main.tsx"] }).outside,
+    outsideTheDiff({ jobs: job(fetchLog), files: ["tooling/ci/actionlint.mjs"] }).owned,
+  ],
+  [true, true],
+)
+same(
+  "a real workflow lint failure stays the change's",
+  outsideTheDiff({ jobs: job(lintLog), files: ["apps/web/src/main.tsx"] }).outside,
+  false,
+)
+same(
+  "pnpm where names the unfetched tool and its script, not a lint verdict",
+  failuresOf(job(fetchLog)).map(({ file, error }) => ({ file, error })),
+  [{ file: "tooling/ci/actionlint.mjs", error: line }],
+)
