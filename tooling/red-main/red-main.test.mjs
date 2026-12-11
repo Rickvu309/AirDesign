@@ -18,6 +18,7 @@ fs.writeFileSync(
   '#!/bin/bash\necho "gh $*" >> "$LOG"\nif [ "$1 $2" = "issue list" ]; then echo "$OPEN"; else cat >> "$LOG"; fi\n',
   { mode: 0o755 },
 )
+const lists = []
 const redMainSays = (body, { open = true, existingOnly = false } = {}) => {
   const log = path.join(fakeBin, `log-${body.length}`)
   const run = spawnSync("bash", [path.join(root, "tooling/red-main/red-main.sh")], {
@@ -35,7 +36,9 @@ const redMainSays = (body, { open = true, existingOnly = false } = {}) => {
       RED_BODY: body,
     },
   })
-  const actions = fs.readFileSync(log, "utf8").split("\n").slice(1).join("\n")
+  const [listed, ...rest] = fs.readFileSync(log, "utf8").split("\n")
+  lists.push(listed)
+  const actions = rest.join("\n")
   return existingOnly && !open ? `${run.stdout.trim()}${actions}` : actions
 }
 same(
@@ -53,5 +56,10 @@ same(
   "a drill reports an absent open issue in the log without opening one",
   redMainSays("drill outcome", { open: false, existingOnly: true }),
   "No open main is red issue. The drill result is recorded in the workflow log.",
+)
+same(
+  "red-main.sh looks only at issues the workflow bot opened, so an outsider's issue with the same title gets no alarm",
+  lists.every((listed) => listed.includes(" --author app/github-actions ")),
+  true,
 )
 fs.rmSync(fakeBin, { recursive: true, force: true })
