@@ -88,14 +88,34 @@ const kindOf = (node: Node) => [node.type, propOf(node, "text") === undefined, p
 const sameKind = (one: Node | undefined, two: Node): one is Node =>
   one !== undefined && sameValue(kindOf(one), kindOf(two))
 
-function layerAt(doom: Doom, root: Node, place: Place, rename: (name: string) => string): Node | undefined {
-  let at: Node | undefined = root
-  for (const name of place) {
-    const children: readonly Node[] = at === undefined ? [] : childrenOf(doom, at.id)
-    const renamed = children.filter((child) => rename(nameOf(child) ?? "") === name)
-    at = children.find((child) => nameOf(child) === name) ?? (renamed.length === 1 ? renamed[0] : undefined)
+type Named = { readonly own: ReadonlyMap<string, Node>; readonly renamed: ReadonlyMap<string, Node | null> }
+
+function placesIn(doom: Doom, root: Node, rename: (name: string) => string): (place: Place) => Node | undefined {
+  const named = new Map<NodeId, Named>()
+  const namedIn = (id: NodeId): Named => {
+    const held = named.get(id)
+    if (held !== undefined) return held
+    const own = new Map<string, Node>()
+    const renamed = new Map<string, Node | null>()
+    for (const child of childrenOf(doom, id)) {
+      const name = nameOf(child) ?? ""
+      if (!own.has(name)) own.set(name, child)
+      const now = rename(name)
+      renamed.set(now, renamed.has(now) ? null : child)
+    }
+    const made = { own, renamed }
+    named.set(id, made)
+    return made
   }
-  return at
+  return (place) => {
+    let at: Node | undefined = root
+    for (const name of place) {
+      if (at === undefined) return undefined
+      const { own, renamed } = namedIn(at.id)
+      at = own.get(name) ?? renamed.get(name) ?? undefined
+    }
+    return at
+  }
 }
 
 function olderPlaces(tree: Tree): ReadonlyMap<string, Node | null> {
@@ -348,13 +368,12 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     }
   }
   pair(target, base.root, next.root)
+  const savedAt = placesIn(draft.doom, target, rename)
+  const drawnAt = placesIn(base.doom, base.root, rename)
   for (const child of later) {
     const free = (node: Node | undefined) => sameKind(node, child) && !kept.has(node.id) && !reserved.has(node.id)
-    const old = next.was
-      .get(child.id)!
-      .map((place) => layerAt(draft.doom, target, place, rename))
-      .find(free)
-    const was = layerAt(base.doom, base.root, next.paths.get(child.id)!, rename)
+    const old = next.was.get(child.id)!.map(savedAt).find(free)
+    const was = drawnAt(next.paths.get(child.id)!)
     if (old !== undefined && sameKind(was, child)) pair(old, was, child)
     else pair(undefined, undefined, child)
   }
