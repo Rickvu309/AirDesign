@@ -20,6 +20,35 @@
   </head>
   <body>
     <div id="root"></div>
+    <main
+      id="page-load-failed"
+      class="min-h-dvh flex-col items-center justify-center gap-5 bg-background px-4 text-center font-sans"
+      style="display: none"
+    >
+      <p class="max-w-120 text-balance text-[length:var(--type-body)] leading-[var(--leading-body)] text-foreground">
+        Unable to load this page. Check your connection and reload.
+      </p>
+      <button
+        type="button"
+        class="h-9 rounded-lg bg-primary-strong px-2.5 text-sm font-medium text-primary-foreground"
+        onclick="location.reload()"
+      >
+        Reload
+      </button>
+    </main>
+    <script>
+      addEventListener(
+        "error",
+        (event) => {
+          if (!(event.target instanceof HTMLScriptElement) || event.target.type !== "module") return
+          const failed = document.getElementById("page-load-failed")
+          failed.style.display = "flex"
+          failed.firstElementChild.setAttribute("role", "alert")
+          failed.lastElementChild.focus()
+        },
+        true,
+      )
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
