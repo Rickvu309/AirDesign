@@ -7,7 +7,7 @@ const repositorySelectors = new Set([
   "GIT_ALTERNATE_OBJECT_DIRECTORIES",
 ])
 
-const providerPrefixes = ["ANTHROPIC_", "CLAUDE_", "CODEX_", "OPENAI_"]
+const providerPrefixes = ["ANTHROPIC_", "CLAUDE_", "CODEX_", "OPENAI_", "AIRDESIGN_SENTRY_"]
 
 const providerNames = new Set(["CLAUDECODE"])
 

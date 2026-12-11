@@ -4,6 +4,7 @@ import { ciFailureLines } from "./land-report.mjs"
 import { mainGreenComment, mainRedLine, mainsFault } from "../fresh-run/main-red.mjs"
 import { queueLine, readPull, requiredState } from "../land-pull/land-pull.mjs"
 import { forceTheGap } from "../fresh-run/race-issue.mjs"
+import { afterMergeLine } from "../where/errors.mjs"
 
 const runsOf = ({ gh, repository, branch }) => {
   const fields =
@@ -66,6 +67,7 @@ export const followPull = async ({
   limitMs = 4 * 60 * 60 * 1000,
   merge,
   onMerged,
+  env = process.env,
 }) => {
   const started = now()
   let confirmedHead
@@ -158,6 +160,8 @@ export const followPull = async ({
     const pull = readPull({ read, repository, number })
     if (pull.merged) {
       speak(`merged. pull request ${number} is on main.`)
+      const errors = afterMergeLine(env, pull.mergeCommit)
+      if (errors !== undefined) say(`follow: ${errors}`)
       onMerged?.(pull.head)
       return 0
     }

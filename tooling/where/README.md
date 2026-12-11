@@ -9,6 +9,7 @@ pnpm where 2499            another pull request, for a lead checking a worker
 pnpm where --wait          block until nothing is in motion, then report
 pnpm where --ready [<n>]   wait for every check on the head, then print READY, READY-EXCEPT or NOT READY: the hand-in
 pnpm where --json          the same report as JSON
+pnpm where errors --since <commit>   what production errors changed at or after a merged commit (errors.rule.md)
 ```
 
 Through `pnpm` each call takes about 2 s, nearly all of it pnpm starting. The same script run directly skips that: `node tooling/where/where.mjs --local` answers in about 0.4 s, and it takes every argument above.
