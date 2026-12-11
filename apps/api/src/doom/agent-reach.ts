@@ -146,7 +146,7 @@ with tr as (
 ), people as (
   select coalesce(array_agg(who), '{}') as who, count(*) as n from tr
 ), src as (
-  select deck from deck.agent_read where scope = $1 and deck <> $2 and not made
+  select deck from (select deck from deck.agent_read where scope = $1 and deck <> $2 and not made limit $5) kept
   union select id from unnest($4::text[]) as c(id) where id <> $2
 ), target as (
   select d.name,
@@ -156,6 +156,7 @@ with tr as (
   from deck.doom d where d.id = $2
 )
 select target.name, target.open, target.readers,
+  (select count(*) from deck.agent_read where scope = $1) > $5 as over,
   exists (select 1 from deck.agent_read r where r.scope = $1
     and not exists (select 1 from deck.doom g where g.id = r.deck)) as gone, (
   select coalesce(json_agg(json_build_object('deck', s.deck, 'name', sd.name, 'readers', (
@@ -177,6 +178,7 @@ select target.name, target.open, target.readers,
 from target, people`
 
 type Audience = {
+  readonly over: boolean
   readonly gone: boolean
   readonly name: string
   readonly open: boolean
@@ -236,12 +238,13 @@ export async function crossing(db: Sql, reach: Reach, target: DeckId, edit: doom
     target,
     reach.email,
     lost ? [] : matched.map(({ id }) => id),
+    reachCaps.readsPerChat,
   ])
   const audience = rows[0]
   if (audience === undefined || (!audience.open && audience.readers === 0)) return {}
   const named = new Map(matched.map((title) => [title.id, title]))
   const sources: readonly Source[] =
-    lost || audience.gone
+    lost || audience.over || audience.gone
       ? [{ deck: null, name: "", template: false, readers: 0 }]
       : audience.narrower.map((row) => ({
           deck: row.deck,
