@@ -6,9 +6,9 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 51 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL`, `FILES_FOLDER`, `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself, so `.env` cannot change them.
+AirDesign reads these 51 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
 
-Some default to the hosted service's values: `AIRA_WEEKLY_ALLOWANCE` is `4`, `AIRA_WEEKLY_CEILING` is `200` and `AIRA_COUNTRY_CHECK` is `on`. On your own server set `AIRA_WEEKLY_ALLOWANCE=off`, `AIRA_WEEKLY_CEILING=off` and `AIRA_COUNTRY_CHECK=off`. A copy of `.env.example` already does, and compose sets `AIRA_WEEKLY_ALLOWANCE` and `AIRA_COUNTRY_CHECK` itself.
+On your own server no allowance or plan limit of the hosted service applies until you set it: `AIRA_WEEKLY_ALLOWANCE` is `off`, `AIRA_WEEKLY_CEILING` is `off`, `AIRA_COUNTRY_CHECK` is `off`, `ACCOUNT_DECKS` is `off` and `ACCOUNT_STORAGE_GB` is `off`. The hosted service uses `AIRA_WEEKLY_ALLOWANCE=4`, `AIRA_WEEKLY_CEILING=200`, `AIRA_COUNTRY_CHECK=on`, `ACCOUNT_DECKS=5000` and `ACCOUNT_STORAGE_GB=20`. The limits that keep one account from overloading your machine or your mail stay on.
 
 A setting marked "Hosted service only" matters only to studio.airdesign.app: `RAILWAY_ENVIRONMENT_NAME`, `RAILWAY_GIT_COMMIT_SHA` and `SMOKE_TOKEN`.
 
@@ -180,17 +180,17 @@ The R2 bucket name.
 
 ### ACCOUNT_DECKS
 
-How many decks one account may keep, trashed decks included. An account at the limit still opens, edits and deletes its decks; only a new deck is refused. With nothing set it is 5000. Set off for no limit.
+How many decks one account may keep, trashed decks included. An account at the limit still opens, edits and deletes its decks; only a new deck is refused.
 
 - Value: a whole number, or off, such as `5000`.
-- Default: `5000`.
+- Default: `off` on your own server, `5000` at the hosted service.
 
 ### ACCOUNT_STORAGE_GB
 
-How much one account's decks may store, in gigabytes: their pictures and every edit saved from now on, counted on the deck's owner. An account past it still opens its decks, deletes them and undoes an agent's run; new pictures, decks and edits are refused until decks are deleted. With nothing set it is 20. Set off for no limit.
+How much one account's decks may store, in gigabytes: their pictures and every edit saved from now on, counted on the deck's owner. An account past it still opens its decks, deletes them and undoes an agent's run; new pictures, decks and edits are refused until decks are deleted.
 
 - Value: a whole number of gigabytes, or off, such as `20`.
-- Default: `20`.
+- Default: `off` on your own server, `20` at the hosted service.
 
 ## Aira
 
@@ -203,7 +203,7 @@ Turns on Aira, the agent inside the app, with your own Anthropic key. Without it
 
 ### AIRA_USER_SECRET
 
-A secret that turns each account into an id that Anthropic, PostHog and Intercom see instead of the address.
+A secret that turns each account into an id, sent instead of the address to the services this server reaches: Anthropic once Aira has a key, and PostHog and Intercom only when their keys are set.
 
 - Value: 32 or more random characters, such as the output of openssl rand -hex 32.
 - Default: in the container, one made on first start and kept beside FILES_FOLDER.
@@ -224,27 +224,24 @@ Sends Aira's model calls to this address instead of Anthropic's. The Anthropic S
 
 ### AIRA_WEEKLY_ALLOWANCE
 
-Caps what each account spends on Aira's model each week, in US dollars, reset every Monday. With nothing set the cap is 4 dollars, the hosted service's own cap, so a server that sets nothing never spends without a limit. On your own server set off for no cap, or your own amount.
+Caps what each account spends on Aira's model each week, in US dollars, reset every Monday.
 
 - Value: an amount of US dollars, or off, such as `off`.
-- Default: `4`.
-- On your own server: `off`.
+- Default: `off` on your own server, `4` at the hosted service.
 
 ### AIRA_WEEKLY_CEILING
 
-Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. Accounts younger than a week share a quarter of it, so new accounts cannot use up the rest. With nothing set the cap is 200 dollars. On your own server set off for no shared cap, or your own amount.
+Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. Accounts younger than a week share a quarter of it, so new accounts cannot use up the rest.
 
 - Value: an amount of US dollars, or off, such as `off`.
-- Default: `200`.
-- On your own server: `off`.
+- Default: `off` on your own server, `200` at the hosted service.
 
 ### AIRA_COUNTRY_CHECK
 
-on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends with FORWARD_SECRET. With nothing set the check is on, as on the hosted service, and a visitor whose country is not known, as every visitor is without FORWARD_SECRET, cannot use Aira. On your own server set off.
+on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends with FORWARD_SECRET. A visitor whose country is not known, as every visitor is without FORWARD_SECRET, then cannot use Aira.
 
 - Value: on or off, such as `off`.
-- Default: `on`.
-- On your own server: `off`.
+- Default: `off` on your own server, `on` at the hosted service.
 
 ### AIRA
 

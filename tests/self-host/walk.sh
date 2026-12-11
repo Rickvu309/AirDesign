@@ -15,6 +15,7 @@ addresses=""
 stand_in=aira-stand-in
 dummy_key=sk-ant-walk-dummy-not-a-real-key
 operator_model=claude-opus-5-5
+stand_in_tokens=15000000
 upgrade_from=postgres:18.6-bookworm@sha256:f1ea2a1a4fb7b68d4836be1fdcb8a6466a89b072158bf9d97663600538c294c5
 compose() { docker compose "$@"; }
 found() {
@@ -188,8 +189,14 @@ echo "files volume: $(compose exec -T app stat -c '%U %a %n' /data /data/files /
 secret=$(compose exec -T app cat /data/aira-user-secret)
 logs=$(compose logs --no-color)
 if found -F "$secret" <<< "$logs"; then fail "the generated secret is in the log"; fi
-echo "image: $(docker image inspect airdesign:local --format '{{.Size}}' | awk '{ printf "%.0f MB", $1 / 1000000 }')"
-echo "memory after the walk: $(docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' $(compose ps -q) | tr '\n' ';')"
+image_mb=$(docker image inspect airdesign:local --format '{{.Size}}' | awk '{ printf "%.0f", $1 / 1000000 }')
+echo "image: $image_mb MB"
+memory=$(docker stats --no-stream --format '{{.Name}} {{.MemUsage}}' $(compose ps -q))
+echo "memory after the walk: $(tr '\n' ';' <<< "$memory")"
+memory_mb=$(node "$harness/tests/self-host/readme-sizes.mjs" memory <<< "$memory")
+readme_sizes=$(node "$harness/tests/self-host/readme-sizes.mjs" check "$image_mb" "$memory_mb" < README.md) || fail "$readme_sizes"
+say "$readme_sizes"
+say ""
 
 say "## Aira with no key"
 say ""
@@ -221,11 +228,12 @@ refused_start PUBLC_ORIGIN "PUBLC_ORIGIN=https://decks.example.com"
 say ""
 
 stop_stack
-printf '%s\n' "AIRA_ANTHROPIC_KEY=$dummy_key" "AIRA_MODEL=$operator_model" "ANTHROPIC_BASE_URL=http://$stand_in:8080" >> .env
-start_stack up-3 "third start, with an Aira key" 300
+rm .env
+printf '%s\n' "AIRA_ANTHROPIC_KEY=$dummy_key" "AIRA_MODEL=$operator_model" "ANTHROPIC_BASE_URL=http://$stand_in:8080" > .env
+start_stack up-3 "third start, the README's way: a .env with only an Aira key, no copy of .env.example" 300
 logs=$(compose logs --no-color --no-log-prefix app)
 if found -F "$aira_off_log" <<< "$logs"; then fail "the start with a key still says Aira is off"; fi
-docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 > /dev/null
+docker run --detach --name "$stand_in" --network airdesign_default --volume "$harness/tests/self-host:/stand-in:ro" --entrypoint node airdesign:local /stand-in/anthropic-stand-in.mjs 8080 "$stand_in_tokens" > /dev/null
 timeout 30 bash -c "until docker logs $stand_in 2>&1 | found 'stand-in listening'; do sleep 1; done" || fail "the stand-in for Anthropic did not start"
 addresses="$addresses $(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{end}}' "$stand_in")"
 browser_walk aira
@@ -237,9 +245,12 @@ if grep '"path"' "$out/stand-in.log" | grep -v "\"key\":\"$dummy_key\"" | found 
 if grep '"path"' "$out/stand-in.log" | grep -v "\"model\":\"$operator_model\"" | found .; then fail "a request reached the stand-in without the operator's model"; fi
 if grep -q '"answered":"404"' "$out/stand-in.log"; then fail "Aira asked the stand-in for something other than a message"; fi
 slides=$(node -p 'const s = require(process.argv[1]).airaSlides; `${s.before} to ${s.after}`' "$out/walk.json")
-say "## Aira on the operator's own key"
+spent=$(node -p 'const s = require(process.argv[1]).airaSpent; `${s.first.toFixed(2)} dollars after the first request and ${s.after.toFixed(2)} after the second`' "$out/walk.json")
+say "## Aira on the operator's own key, the README's way"
 say ""
-say "The third start added three lines to \`.env\`: \`AIRA_ANTHROPIC_KEY=$dummy_key\` (a dummy, not a real key), \`AIRA_MODEL=$operator_model\` and \`ANTHROPIC_BASE_URL=http://$stand_in:8080\`, a small stand-in for Anthropic's Messages API running beside the app. In the browser the walk asked Aira \"Add a slide.\" and the deck went from $slides slides."
+say "The third start followed the README: it removed \`.env\` and wrote one with only three lines, no copy of \`.env.example\`: \`AIRA_ANTHROPIC_KEY=$dummy_key\` (a dummy, not a real key), \`AIRA_MODEL=$operator_model\` and \`ANTHROPIC_BASE_URL=http://$stand_in:8080\`, a small stand-in for Anthropic's Messages API running beside the app. In the browser the walk asked Aira \"Add a slide.\" twice and the deck went from $slides slides."
+say ""
+say "- No allowance, shared ceiling or country check of the hosted service applied: the stand-in counted $stand_in_tokens output tokens for each answer, so this account, made minutes before, had spent $spent: past the hosted service's 4 dollars an account and 50 dollars shared by new accounts, and the second request was still answered. Aira's usage said no allowance and no country check."
 say ""
 say "- The stand-in answered $asked requests, every one with the key \`$dummy_key\` and the model \`$operator_model\`."
 say "- No request went to Anthropic or to any host of ours: the list below is every outside host the containers reached."

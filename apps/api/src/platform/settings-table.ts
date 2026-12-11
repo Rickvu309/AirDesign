@@ -234,7 +234,7 @@ export const settings = [
   {
     name: "AIRA_USER_SECRET",
     group: "Aira",
-    what: "A secret that turns each account into an id that Anthropic, PostHog and Intercom see instead of the address.",
+    what: "A secret that turns each account into an id, sent instead of the address to the services this server reaches: Anthropic once Aira has a key, and PostHog and Intercom only when their keys are set.",
     shape: "32 or more random characters",
     example: "the output of openssl rand -hex 32",
     fallback: "in the container, one made on first start and kept beside FILES_FOLDER",
@@ -261,7 +261,7 @@ export const settings = [
   {
     name: "AIRA_WEEKLY_ALLOWANCE",
     group: "Aira",
-    what: "Caps what each account spends on Aira's model each week, in US dollars, reset every Monday. With nothing set the cap is 4 dollars, the hosted service's own cap, so a server that sets nothing never spends without a limit. On your own server set off for no cap, or your own amount.",
+    what: "Caps what each account spends on Aira's model each week, in US dollars, reset every Monday.",
     shape: "an amount of US dollars, or off",
     example: "off",
     fallback: "4",
@@ -271,7 +271,7 @@ export const settings = [
   {
     name: "AIRA_WEEKLY_CEILING",
     group: "Aira",
-    what: "Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. Accounts younger than a week share a quarter of it, so new accounts cannot use up the rest. With nothing set the cap is 200 dollars. On your own server set off for no shared cap, or your own amount.",
+    what: "Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. Accounts younger than a week share a quarter of it, so new accounts cannot use up the rest.",
     shape: "an amount of US dollars, or off",
     example: "off",
     fallback: "200",
@@ -281,7 +281,7 @@ export const settings = [
   {
     name: "AIRA_COUNTRY_CHECK",
     group: "Aira",
-    what: "on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends with FORWARD_SECRET. With nothing set the check is on, as on the hosted service, and a visitor whose country is not known, as every visitor is without FORWARD_SECRET, cannot use Aira. On your own server set off.",
+    what: "on keeps Aira from visitors in countries Anthropic does not serve, read from the visitor-country header a front server sends with FORWARD_SECRET. A visitor whose country is not known, as every visitor is without FORWARD_SECRET, then cannot use Aira.",
     shape: "on or off",
     example: "off",
     fallback: "on",
@@ -406,19 +406,21 @@ export const settings = [
   {
     name: "ACCOUNT_DECKS",
     group: "Files",
-    what: "How many decks one account may keep, trashed decks included. An account at the limit still opens, edits and deletes its decks; only a new deck is refused. With nothing set it is 5000. Set off for no limit.",
+    what: "How many decks one account may keep, trashed decks included. An account at the limit still opens, edits and deletes its decks; only a new deck is refused.",
     shape: "a whole number, or off",
     example: "5000",
     fallback: "5000",
+    ownServer: "off",
     readBy: ["start"],
   },
   {
     name: "ACCOUNT_STORAGE_GB",
     group: "Files",
-    what: "How much one account's decks may store, in gigabytes: their pictures and every edit saved from now on, counted on the deck's owner. An account past it still opens its decks, deletes them and undoes an agent's run; new pictures, decks and edits are refused until decks are deleted. With nothing set it is 20. Set off for no limit.",
+    what: "How much one account's decks may store, in gigabytes: their pictures and every edit saved from now on, counted on the deck's owner. An account past it still opens its decks, deletes them and undoes an agent's run; new pictures, decks and edits are refused until decks are deleted.",
     shape: "a whole number of gigabytes, or off",
     example: "20",
     fallback: "20",
+    ownServer: "off",
     readBy: ["start"],
   },
   {
@@ -477,13 +479,18 @@ export const hostedOnlyNote =
   "Only the hosted service at studio.airdesign.app uses it: leave it unset on your own server."
 
 function exampleLine(setting: Setting): string {
-  if (setting.ownServer !== undefined) return `${setting.name}=${setting.ownServer}`
   return `# ${setting.name}=${setting.example.startsWith("the output of ") ? "" : setting.example}`
+}
+
+export function defaultOf(setting: Setting): string | undefined {
+  if (setting.ownServer === undefined) return setting.fallback
+  return `${setting.ownServer} on your own server, ${String(setting.fallback)} at the hosted service`
 }
 
 function note(setting: Setting): string {
   const what = setting.hostedOnly === true ? `${setting.what} ${hostedOnlyNote}` : setting.what
-  if (setting.fallback !== undefined) return `${what} Default: ${setting.fallback}.`
+  const fallback = defaultOf(setting)
+  if (fallback !== undefined) return `${what} Default: ${fallback}.`
   if (setting.group === "Database") return `${what} Read by ${setting.readBy.join(" and ")}.`
   return what
 }
@@ -493,7 +500,7 @@ export function envExample(): string {
     "# Every setting AirDesign reads. Generated from apps/api/src/platform/settings-table.ts by pnpm regen.",
     "# With docker compose, copy this file to .env as it is and start: compose sets the database itself.",
     "# Without compose, also set the database addresses below, and AirDesign runs on http://localhost:3000.",
-    "# The lines left on turn off limits only the hosted service needs; keep them on your own server.",
+    "# On your own server the hosted service's limits on Aira, decks and storage are off until you set them.",
     "# A default start reaches one outside host, raw.githubusercontent.com, for the fonts a deck names; FONT_LIBRARY=off stops that.",
   ]
   for (const group of groups) {

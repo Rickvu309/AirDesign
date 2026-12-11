@@ -17,8 +17,6 @@ services:
       PORT: ${PORT:-3000}
       ADMIN_DATABASE_URL: postgres://postgres@localhost/airdesign?host=/run/postgresql
       FILES_FOLDER: /data/files
-      AIRA_WEEKLY_ALLOWANCE: "off"
-      AIRA_COUNTRY_CHECK: "off"
     volumes:
       - files:/data
       - socket:/run/postgresql

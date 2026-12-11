@@ -1,4 +1,7 @@
 import { randomBytes } from "node:crypto"
+import { mkdtempSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import path from "node:path"
 
 import { airaRoutes } from "@airdesign/catalog"
 import { allowance } from "@airdesign/usage"
@@ -8,13 +11,27 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
+import { selfHostEnvironment } from "./platform/self-host-environment.js"
+import { readStartSettings } from "./platform/start-settings.js"
 
 const origins = { publicOrigin: "https://decks.example", siteOrigin: "https://decks.example" }
 const secret = "test-user-secret-not-real-0123456789abcdef"
 const wednesday = Date.UTC(2026, 10, 11, 12)
 const mails: Mail[] = []
 const replay = new Replay()
-const limits = { allowance: Number.POSITIVE_INFINITY, countries: false }
+const files = mkdtempSync(path.join(tmpdir(), "aira-self-host-"))
+const database = "postgres://test:test@localhost/test"
+const readmeStart = readStartSettings(
+  selfHostEnvironment({
+    SESSION_DATABASE_URL: database,
+    DECK_DATABASE_URL: database,
+    LISTEN_DATABASE_URL: database,
+    FILES_FOLDER: path.join(files, "files"),
+    AIRA_ANTHROPIC_KEY: "test-key-not-real",
+  }),
+)
+if ("refusal" in readmeStart) throw new Error(readmeStart.refusal)
+const limits = readmeStart.aira.limits
 let main = ""
 let keyless = ""
 let admin = new Client()
@@ -59,6 +76,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await close()
+  rmSync(files, { recursive: true, force: true })
 })
 
 async function signIn(): Promise<{ email: string; cookie: string }> {
@@ -69,7 +87,7 @@ async function signIn(): Promise<{ email: string; cookie: string }> {
 const usageOf = (base: string, cookie: string) => ask(base, airaRoutes.usage.method, airaRoutes.usage.path, {}, cookie)
 
 describe("Aira on a self-host with the operator's own key", () => {
-  it("applies no weekly cap and no country check of ours", async () => {
+  it("applies no weekly cap, shared ceiling or country check of ours when started the README's way", async () => {
     const account = await signIn()
     expect((await usageOf(main, account.cookie)).json).toMatchObject({
       usage: { used: 0, allowed: null },
@@ -80,7 +98,7 @@ describe("Aira on a self-host with the operator's own key", () => {
     await ask(main, airaRoutes.usage.method, airaRoutes.usage.path, {}, account.cookie)
     await admin.query(
       "insert into session.aira_ledger (email, monday, spent) values ($1, $2, $3) on conflict (email) do update set spent = $3",
-      [account.email, new Date(Date.UTC(2026, 10, 9)), allowance * 10],
+      [account.email, new Date(Date.UTC(2026, 10, 9)), allowance * 75],
     )
     replay.play({ name: "turn.sse" })
     const turned = await ask(

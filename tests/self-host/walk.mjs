@@ -293,26 +293,50 @@ async function signBackIn(page, name) {
   })
 }
 
+async function askAiraForSlide(page, slides, want) {
+  await page.locator("[data-editor-panel]").getByRole("textbox", { name: airaCopy.askAira }).fill("Add a slide.")
+  await page.keyboard.press("Enter")
+  await expect(
+    slides,
+    "Aira did not add a slide: stand-in.log shows what reached the stand-in for Anthropic",
+  ).toHaveCount(want, { timeout: 60_000 })
+  await expect(page.locator('[data-save-status="saved"]')).toHaveCount(1)
+  await expect
+    .poll(async () => (await savedDeck(page, deck.id)).filter((node) => node.type === "slide").length, {
+      timeout: 30_000,
+    })
+    .toBe(want)
+}
+
+async function airaUsage(page) {
+  const answer = await page.request.post(new URL("/aira/usage", origin).href, { data: {} })
+  expect(answer.status()).toBe(200)
+  return await answer.json()
+}
+
+const hostedNewcomerShare = 50
+
 async function airaAddsSlide(page) {
   await signBackIn(page, "sign in again with Aira on")
   const slides = page.locator("[data-slide-entry]")
   const before = await slides.count()
   await step("ask Aira for a slide and see it appear", async () => {
-    await page.locator("[data-editor-panel]").getByRole("textbox", { name: airaCopy.askAira }).fill("Add a slide.")
-    await page.keyboard.press("Enter")
-    await expect(
-      slides,
-      "Aira did not add a slide: stand-in.log shows what reached the stand-in for Anthropic",
-    ).toHaveCount(before + 1, { timeout: 60_000 })
-    await expect(page.locator('[data-save-status="saved"]')).toHaveCount(1)
-    await expect
-      .poll(async () => (await savedDeck(page, deck.id)).filter((node) => node.type === "slide").length, {
-        timeout: 30_000,
-      })
-      .toBe(before + 1)
+    await askAiraForSlide(page, slides, before + 1)
     await page.screenshot({ path: path.join(out, "aira-slide.png") })
   })
+  const spent = await step("spend past the hosted service's share for new accounts and still be answered", async () => {
+    const first = await airaUsage(page)
+    expect(first.usage.used, "the stand-in's spend did not reach the account's week").toBeGreaterThan(
+      hostedNewcomerShare,
+    )
+    await askAiraForSlide(page, slides, before + 2)
+    const after = await airaUsage(page)
+    expect(after.usage.allowed, "an allowance applies on a self-host").toBeNull()
+    expect(after.countryCheck, "the country check is on on a self-host").toBe(false)
+    return { first: first.usage.used, after: after.usage.used }
+  })
   seen.airaSlides = { before, after: await slides.count() }
+  seen.airaSpent = spent
 }
 
 const browser = await chromium.launch()

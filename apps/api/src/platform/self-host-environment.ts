@@ -7,7 +7,7 @@ import { forwardSecretHeader, visitorAddressHeader } from "@airdesign/catalog"
 
 import { sameSecret } from "./secrets.js"
 import { readBootstrapSettings, type StartRefusal } from "./start-settings.js"
-import { settings, type SettingName } from "./settings-table.js"
+import { settings, type Setting, type SettingName } from "./settings-table.js"
 
 type Environment = Readonly<Record<string, string | undefined>>
 
@@ -91,8 +91,14 @@ export function selfHostEnvironment(env: Environment, options: SelfHostOptions =
     }
   const filesFolder = given(env, "FILES_FOLDER") ?? "data/files"
   const secretFile = path.join(path.dirname(path.resolve(filesFolder)), "aira-user-secret")
+  const ownServer = Object.fromEntries(
+    (settings as readonly Setting[]).flatMap(({ name, ownServer: own }) =>
+      own === undefined || given(env, name as SettingName) !== undefined ? [] : [[name, own]],
+    ),
+  )
   return {
     ...env,
+    ...ownServer,
     ...roles,
     FILES_FOLDER: filesFolder,
     AIRA_USER_SECRET: given(env, "AIRA_USER_SECRET") ?? keptSecret(secretFile, random),
