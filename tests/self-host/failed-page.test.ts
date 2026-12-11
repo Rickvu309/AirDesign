@@ -56,6 +56,7 @@ async function keepFault(over: { text?: string; log?: string } = {}) {
     url: () => `http://localhost:3000/api/guest?key=${key}`,
     request: () => ({ method: () => "POST" }),
   })
+  for (let again = 0; again < 3; again++) page.emit("requestfailed", request("GET", "http://localhost:3000/again"))
   page.emit("response", {
     status: () => 200,
     url: () => "http://localhost:3000/ok",
@@ -90,9 +91,12 @@ it("names the step, the address, the title, the first console error and the firs
   expect(kept.summary).toContain("Reload to get the newer version")
   expect(kept.summary).toContain("Failed to load https://x.test/a?token=")
   expect(kept.summary).toContain("GET http://localhost:3000/doom/open?token= -> net::ERR_CONNECTION_REFUSED")
+  expect(kept.summary).toContain("The page says: `A newer version of AirDesign is ready. Reload`")
+  expect(kept.summary).toContain("POST http://localhost:3000/api/guest?key= -> 503")
   expect(files["report.md"]).toContain("A newer version of AirDesign is ready.")
   expect(files["report.md"]).toContain("page error: boom in the page")
   expect(files["report.md"]).toContain("POST http://localhost:3000/api/guest?key= -> 503")
+  expect(files["report.md"]).toContain("GET http://localhost:3000/again -> net::ERR_CONNECTION_REFUSED (x3)")
   expect(files["report.md"]).not.toContain("/ok -> 200")
   expect(files["report.md"]).not.toContain("not an error")
 })

@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
-export const limits = { text: 4000, log: 200, entries: 40, line: 300, wait: 10_000 }
+export const limits = { text: 4000, log: 200, entries: 40, line: 300, wait: 10_000, start: 120, listed: 6 }
 
 const removed = "[removed]"
 
@@ -34,6 +34,12 @@ export function scrub(text, secrets) {
 function line(text, secrets) {
   const flat = scrub(text, secrets).replace(/\s+/g, " ").trim()
   return flat.length > limits.line ? `${flat.slice(0, limits.line)}...` : flat
+}
+
+function distinct(entries) {
+  const counts = new Map()
+  for (const entry of entries) counts.set(entry, (counts.get(entry) ?? 0) + 1)
+  return [...counts].map(([entry, count]) => (count === 1 ? entry : `${entry} (x${String(count)})`))
 }
 
 function code(text) {
@@ -103,8 +109,10 @@ export async function keepFailedPage({ page, step, error, activity, log, secrets
   )
   const address = cleanAddress(seen.address)
   const title = line(seen.title, secrets)
-  const failed = activity.requests.map((entry) => `${entry.method} ${cleanAddress(entry.address)} -> ${entry.status}`)
-  const errors = activity.console.map((entry) => line(entry, secrets))
+  const failed = distinct(
+    activity.requests.map((entry) => `${entry.method} ${cleanAddress(entry.address)} -> ${entry.status}`),
+  )
+  const errors = distinct(activity.console.map((entry) => line(entry, secrets)))
   const reason = line(
     error instanceof Error ? (error.message.split("\n").find((row) => row.trim() !== "") ?? error.name) : error,
     secrets,
@@ -112,13 +120,16 @@ export async function keepFailedPage({ page, step, error, activity, log, secrets
   const tail = scrub(log.split("\n").slice(-limits.log).join("\n"), secrets)
   const text = scrub(seen.text, secrets).slice(0, limits.text)
 
-  const headline = `step '${step}' failed on ${address} titled '${title}'; console: ${errors[0] ?? "no error"}; requests: ${failed[0] ?? "none failed"}`
+  const start = line(text, secrets).slice(0, limits.start)
+  const headline = `step '${step}' failed on ${address} titled '${title}', page text '${start}'; console: ${errors[0] ?? "no error"}; requests: ${failed[0] ?? "none failed"}`
   const summary = [
     `### The walk failed in step ${code(step)}`,
     "",
     `- Page: ${code(address)}, titled ${code(title)}`,
+    `- The page says: ${start === "" ? "nothing" : code(start)}`,
     `- First console error: ${errors[0] === undefined ? "none" : code(errors[0])}`,
     `- First failed or non-2xx request: ${failed[0] === undefined ? "none" : code(failed[0])}`,
+    `- Every distinct failed or non-2xx request, up to ${limits.listed}: ${failed.length === 0 ? "none" : failed.slice(0, limits.listed).map(code).join(", ")}`,
     `- The error: ${code(reason)}`,
     `- The artifact keeps the whole page (${dir.split(path.sep).slice(-2).join("/")}): report.md and ${shot}`,
     "",
