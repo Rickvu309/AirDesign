@@ -6,7 +6,7 @@ let queue = Promise.resolve()
 
 const answered = new AsyncLocalStorage<() => boolean>()
 
-export class ScriptAnswered extends Error {}
+class ScriptAnswered extends Error {}
 
 export const untilAnswered = <T>(over: () => boolean, work: () => T): T => answered.run(over, work)
 
