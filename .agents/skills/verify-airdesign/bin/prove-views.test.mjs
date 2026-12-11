@@ -2,7 +2,17 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { captureSides, cellOf, judgedStyles, rowOf, viewsScript, viewsTable, viewsVerdict } from "./prove-views.mjs"
+import {
+  captureSides,
+  cellOf,
+  judgedStyles,
+  rowOf,
+  viewTitles,
+  viewsScript,
+  viewsTable,
+  viewsVerdict,
+} from "./prove-views.mjs"
+import { viewNames } from "../views/views-journey.mjs"
 
 const styles = ["neutral", "midnight"]
 const picture = (file) => ({ picture: file })
@@ -145,8 +155,9 @@ describe("one row per view", () => {
     expect(cellOf(after, "neutral", "pdf")).toEqual({ error: cause, side: true })
     const row = rowOf("pdf", ["neutral", "midnight"], cells(before), cells(after), [undefined, undefined])
     expect(row).toMatchObject({ failed: true, valid: "not drawn", verdict: `FAILED: ${cause}` })
-    expect(viewsVerdict([row, { ...row, view: "png" }], "/s.png").evidence).toBe(
-      `2 views FAILED: ${cause}; sheet /s.png`,
+    const rows = Object.keys(viewTitles).map((view) => ({ ...row, view }))
+    expect(viewsVerdict(rows, "/s.png").evidence).toBe(
+      `painted 20 of 40 pictures in 10 of 10 views; 10 views FAILED: ${cause}; sheet /s.png`,
     )
   })
 })
@@ -156,34 +167,77 @@ describe("the views box", () => {
     view,
     title: view,
     failed: false,
+    painted: 2,
+    expected: 2,
     differs: 0,
     fresh: 0,
     verdict: "same in 1 of 1",
     mainInvalid: [],
     ...extra,
   })
+  const every = (extras = {}) => Object.keys(viewTitles).map((view) => row(view, extras[view]))
 
   it("fails when any view failed and names it", () => {
     const verdict = viewsVerdict(
-      [row("editor"), row("server", { failed: true, verdict: "FAILED: head neutral: no picture" })],
+      every({ server: { failed: true, painted: 1, verdict: "FAILED: head neutral: no picture" } }),
       "/s.png",
     )
-    expect(verdict).toEqual({ status: "FAIL", evidence: "server FAILED: head neutral: no picture; sheet /s.png" })
+    expect(verdict).toEqual({
+      status: "FAIL",
+      evidence: "painted 19 of 20 pictures in 10 of 10 views; server FAILED: head neutral: no picture; sheet /s.png",
+    })
   })
 
   it("says the views that differ when a style is also new on head", () => {
-    const verdict = viewsVerdict([row("editor", { differs: 1, fresh: 1 }), row("pdf", { fresh: 1 })], "/s.png")
+    const verdict = viewsVerdict(
+      every({ editor: { differs: 1, fresh: 1, expected: 1, painted: 1 }, pdf: { fresh: 1, expected: 1, painted: 1 } }),
+      "/s.png",
+    )
     expect(verdict.evidence).toBe(
-      "2 views captured, exports valid, differ from main: editor 1; new on head; sheet /s.png",
+      "painted 18 of 18 pictures in 10 of 10 views, exports valid, differ from main: editor 1; sheet /s.png",
     )
   })
 
   it("passes and lists the views that differ", () => {
-    const verdict = viewsVerdict([row("editor", { differs: 2 }), row("pdf")], "/s.png")
+    const verdict = viewsVerdict(every({ editor: { differs: 2 } }), "/s.png")
     expect(verdict).toEqual({
       status: "PASS",
-      evidence: "2 views captured, exports valid, differ from main: editor 2; sheet /s.png",
+      evidence: "painted 20 of 20 pictures in 10 of 10 views, exports valid, differ from main: editor 2; sheet /s.png",
     })
+  })
+
+  it("fails a view with no row, even when every row it has passed", () => {
+    const verdict = viewsVerdict(
+      every().filter((each) => each.view !== "guest"),
+      "/s.png",
+    )
+    expect(verdict).toEqual({
+      status: "FAIL",
+      evidence: "painted 18 of 18 pictures in 9 of 10 views; no row for guest; sheet /s.png",
+    })
+  })
+
+  it("fails a view the journey dropped, counted against the pictures expected", () => {
+    const views = Object.fromEntries(
+      Object.keys(viewTitles)
+        .filter((view) => view !== "guest")
+        .map((view) => [view, { file: `/${view}.png` }]),
+    )
+    const exported = (_, file) => ({ valid: true, picture: file, why: "checked" })
+    const before = side("before", { neutral: drawnIn(views) }, exported)
+    const after = side("after", { neutral: drawnIn(views) }, exported)
+    const rows = Object.keys(viewTitles).map((view) =>
+      rowOf(view, ["neutral"], [cellOf(before, "neutral", view)], [cellOf(after, "neutral", view)], [{ same: true }]),
+    )
+    expect(viewsVerdict(rows, "/s.png")).toEqual({
+      status: "FAIL",
+      evidence:
+        "painted 18 of 20 pictures in 10 of 10 views; guest FAILED: main neutral: guest was not reached and 1 more; sheet /s.png",
+    })
+  })
+
+  it("expects every view the journey draws", () => {
+    expect(Object.keys(viewTitles)).toEqual(viewNames)
   })
 
   it("prints one markdown row per view with its export check", () => {
