@@ -44,7 +44,7 @@ const resized = (fold: Doom, { node, prop, value }: Write) => {
 
 type DataSince = (root: NodeId) => boolean
 
-function redrawnRoots(fold: Doom, writes: readonly Write[], before: Doom, dataSince: DataSince) {
+function redrawnRoots(fold: Doom, writes: readonly Write[], before: Doom, dataSince: DataSince, theirs: DataSince) {
   const held = (node: NodeId) => linked(fold, node) && linked(before, node)
   const inside = new Set(writes.flatMap((write) => (linked(fold, write.node) ? [] : [linkedRoot(fold, write.node)])))
   const fromInside = new Set(
@@ -56,7 +56,7 @@ function redrawnRoots(fold: Doom, writes: readonly Write[], before: Doom, dataSi
   const unlinked = new Set([
     ...detachingWrites(fold, writes).flatMap(({ node }) => (held(node) && fromInside.has(node) ? [node] : [])),
     ...writes.flatMap((write) =>
-      resized(fold, write) && held(write.node) && !inside.has(write.node) && dataSince(write.node) ? [write.node] : [],
+      resized(fold, write) && held(write.node) && !inside.has(write.node) && theirs(write.node) ? [write.node] : [],
     ),
   ])
   const released = new Set(
@@ -78,8 +78,9 @@ function redrawnOver(
   land: (writes: readonly Write[]) => Doom | Refusal,
   before: Doom,
   dataSince: DataSince,
+  theirs: DataSince,
 ): { readonly kept: readonly Write[]; readonly drawn: readonly Write[] } | Refusal | undefined {
-  const { unlinked, released } = redrawnRoots(fold, writes, before, dataSince)
+  const { unlinked, released } = redrawnRoots(fold, writes, before, dataSince, theirs)
   if (unlinked.size === 0 && released.size === 0) return undefined
   const kept = writes.filter((write) => {
     const root = linkedRoot(fold, write.node)
@@ -232,6 +233,7 @@ function redrawn(fold: Doom, edit: Edit, by: UndoBy, was: LinkedBefore | undefin
     (writes) => landOn(fold, { ...edit, writes }),
     last,
     (root) => dataSince(fold, root, was),
+    (root) => !was.mine(fold.revs.get(root)?.get("origin") ?? was.since) && dataSince(fold, root, was),
   )
   if (made === undefined || isRefusal(made)) return made ?? edit
   return { ...edit, writes: refitOver(fold, made.kept, made.drawn) }
