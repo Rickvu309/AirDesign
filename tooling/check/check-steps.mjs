@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { designScans, editorSpeedSpec } from "../test-selection/browser-change-map.mjs"
 import { smallLaneCommand } from "./machine-lock.mjs"
 import { readSpecSeconds, specFiles, specFolder, weightedShares } from "../timings/spec-seconds.mjs"
-import { unitTestsIn } from "../test-selection/unit-test-files.mjs"
+import { readUnitSeconds, unitTestFiles, unitTestsIn } from "../test-selection/unit-test-files.mjs"
 import { partsOf, validate } from "./validate-steps.mjs"
 import { reachesWebBuild } from "../ci/bundle-budgets/bundle-budgets.mjs"
 
@@ -50,9 +50,6 @@ const browserArgs = (part, shard, { browserSpecs = "all" }) => {
   return selected.includes(speedSpec) || selected[0] === "--grep-invert" ? ["--workers=1", ...selected] : selected
 }
 
-const unitShardArgs = (part, shard) =>
-  part === "source" && shard !== undefined ? [`--shard=${shard.current}/${shard.total}`] : []
-
 const metricsShardEnv = (part, shard) =>
   part === "source" && shard !== undefined ? { [unitShardVariable]: `${shard.current}/${shard.total}` } : undefined
 
@@ -77,9 +74,13 @@ export const changesFrom = (env) => ({
 
 export const everyChange = { unitTests: "all", modelCheck: true, modelSpecs: "all", browserSpecs: "all" }
 
-const changedUnitTests = ({ unitTests }, step) => {
-  if (unitTests === "all") return step
-  const files = unitTestsIn(unitTests)
+export const unitPart = (files, { current, total }, seconds = readUnitSeconds(root)) =>
+  weightedShares({ keys: files, seconds, total }).shares[current - 1]
+
+const changedUnitTests = ({ unitTests }, step, shard) => {
+  if (unitTests === "all" && shard === undefined) return step
+  const reached = unitTests === "all" ? unitTestFiles(root) : unitTestsIn(unitTests)
+  const files = shard === undefined ? reached : unitPart(reached, shard)
   if (files.length === 0) return undefined
   const [name, command, args, ...env] = step
   return [name, command, [...args, ...files], ...env]
@@ -184,7 +185,6 @@ const rows = [
     command: "node",
     args: ["node_modules/vitest/vitest.mjs", "run"],
     env: { AIRDESIGN_SPEC_CACHE: specCache },
-    partArgs: unitShardArgs,
     sharded: true,
     gate: { order: 2, select: gateTests },
     narrow: changedUnitTests,
@@ -510,7 +510,7 @@ const stageFor = (rows, part, shard, changes) => {
   const entries = []
   for (const row of rows) {
     const fullStep = tuple(row, part, shard, changes)
-    const step = row.narrow === undefined ? fullStep : row.narrow(changes, fullStep)
+    const step = row.narrow === undefined ? fullStep : row.narrow(changes, fullStep, shard)
     if (step === undefined) continue
     if (row.lane === undefined) {
       entries.push(step)

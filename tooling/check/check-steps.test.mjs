@@ -244,9 +244,12 @@ const stepOf = (name, shard) =>
     .flatMap(stepsOf)
     .find(([step]) => step === name)
 assert.deepEqual(
-  stepOf("unit-tests", { current: 2, total: 3 }).at(2).slice(-1),
-  ["--shard=2/3"],
-  "a shard hands its place to Vitest",
+  stepOf("unit-tests", { current: 2, total: 3 })
+    .at(2)
+    .slice(2)
+    .filter((word) => word.startsWith("-")),
+  [],
+  "a part names its own unit test files and hands Vitest no shard",
 )
 assert.equal(
   stepOf("unit-tests", undefined)
