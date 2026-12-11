@@ -7,12 +7,13 @@ export type Tally = {
   readonly drain: () => readonly Counted[]
 }
 
-export function truthTally(store: "folder" | "r2", most = 64): Tally {
+export function truthTally(store: "folder" | "r2", most = 8): Tally {
   let counted = new Map<string, Counted>()
-  const add = ({ invariant, kind, block }: Found) => {
-    const key = `${invariant}\n${kind}\n${block}`
+  const add = (found: Found) => {
+    const key = `${found.invariant}\n${found.kind}`
     const held = counted.get(key)
     if (held === undefined && counted.size >= most) return
+    const { invariant, kind, block } = held ?? found
     counted.set(key, { invariant, kind, block, count: (held?.count ?? 0) + 1 })
   }
   return {
