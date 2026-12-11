@@ -1,0 +1,72 @@
+{
+  "id": "9f1c2d3e4f5a46b7a8b9c0d1e2f3a4b5",
+  "eventID": "9f1c2d3e4f5a46b7a8b9c0d1e2f3a4b5",
+  "groupID": "6100000002",
+  "title": "Error: Could not export deck \"Acme Q4 board plan\"",
+  "message": "",
+  "platform": "node",
+  "dateCreated": "2026-12-11T08:05:11.000000Z",
+  "user": { "id": "user_8812", "email": "ana.lopez@example.com", "ip_address": "203.0.113.7", "username": null },
+  "tags": [
+    { "key": "release", "value": "airdesign@0.0.1+cccccccccccccccccccccccccccccccccccccccc" },
+    { "key": "commit", "value": "cccccccccccccccccccccccccccccccccccccccc" },
+    { "key": "version", "value": "0.0.1" }
+  ],
+  "context": { "deck": "Acme Q4 board plan" },
+  "entries": [
+    {
+      "type": "exception",
+      "data": {
+        "values": [
+          {
+            "type": "Error",
+            "value": "Could not export deck \"Acme Q4 board plan\"",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "node:internal/process/task_queues",
+                  "lineNo": 105,
+                  "function": "processTicksAndRejections",
+                  "inApp": false
+                },
+                {
+                  "filename": "/app/apps/api/src/export/pdf.ts",
+                  "lineNo": 88,
+                  "function": "renderPages",
+                  "inApp": true
+                },
+                {
+                  "filename": "https://studio.airdesign.app/assets/export-4f2a9c1b.js?deck=8f0e1d2c3b4a59687766554433221100",
+                  "lineNo": 212,
+                  "function": "exportDeck",
+                  "inApp": true
+                },
+                {
+                  "filename": "/app/node_modules/pdfkit/js/pdfkit.js",
+                  "lineNo": 4410,
+                  "function": "end",
+                  "inApp": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "breadcrumbs",
+      "data": {
+        "values": [
+          { "category": "navigation", "message": "/d/8f0e1d2c3b4a59687766554433221100 renamed Acme Q4 board plan" }
+        ]
+      }
+    },
+    {
+      "type": "request",
+      "data": {
+        "url": "https://api-production.example/decks/8f0e1d2c3b4a59687766554433221100/export",
+        "data": { "name": "Acme Q4 board plan" }
+      }
+    }
+  ]
+}

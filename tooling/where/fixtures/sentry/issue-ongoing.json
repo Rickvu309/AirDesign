@@ -1,0 +1,19 @@
+{
+  "id": "6000000100",
+  "shortId": "AIRDESIGN-3",
+  "title": "AbortError: The operation was aborted.",
+  "culprit": "fetched(apps/web/src/live/fetch)",
+  "permalink": "https://example-org.sentry.io/issues/6000000100/",
+  "level": "error",
+  "status": "unresolved",
+  "substatus": "ongoing",
+  "count": "1022",
+  "userCount": 40,
+  "firstSeen": "2026-10-02T03:00:00.000000Z",
+  "lastSeen": "2026-12-11T09:30:00.000000Z",
+  "metadata": { "type": "AbortError", "value": "The operation was aborted." },
+  "project": { "id": "4508123456789012", "name": "airdesign", "slug": "airdesign" },
+  "type": "default",
+  "issueType": "error",
+  "issueCategory": "error"
+}

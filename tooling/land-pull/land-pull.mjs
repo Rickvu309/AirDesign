@@ -1,4 +1,4 @@
-const pullQuery = `query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){pullRequest(number:$number){state merged baseRefName headRefOid mergeable mergeStateStatus autoMergeRequest{enabledAt mergeMethod} commits(last:1){nodes{commit{statusCheckRollup{state contexts(first:100){nodes{__typename ... on CheckRun{databaseId name conclusion status isRequired(pullRequestNumber:$number) checkSuite{workflowRun{databaseId workflow{databaseId}}}} ... on StatusContext{context state isRequired(pullRequestNumber:$number)}}}}}}}} ref(qualifiedName:"refs/heads/main"){refUpdateRule{requiredStatusCheckContexts}}}}`
+const pullQuery = `query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){pullRequest(number:$number){state merged baseRefName headRefOid mergeCommit{oid} mergeable mergeStateStatus autoMergeRequest{enabledAt mergeMethod} commits(last:1){nodes{commit{statusCheckRollup{state contexts(first:100){nodes{__typename ... on CheckRun{databaseId name conclusion status isRequired(pullRequestNumber:$number) checkSuite{workflowRun{databaseId workflow{databaseId}}}} ... on StatusContext{context state isRequired(pullRequestNumber:$number)}}}}}}}} ref(qualifiedName:"refs/heads/main"){refUpdateRule{requiredStatusCheckContexts}}}}`
 
 export const pullArgs = (repository, number) => {
   const [owner, name] = repository.split("/")
@@ -94,6 +94,7 @@ export const parsePull = (text) => {
     merged: pullRequest.merged,
     base: pullRequest.baseRefName,
     head: pullRequest.headRefOid,
+    mergeCommit: pullRequest.mergeCommit?.oid,
     mergeable: pullRequest.mergeable,
     mergeState: pullRequest.mergeStateStatus,
     armed: pullRequest.autoMergeRequest !== null,

@@ -1,0 +1,25 @@
+{
+  "id": "6000000417",
+  "shortId": "AIRDESIGN-9",
+  "title": "RangeError: Maximum call stack size exceeded",
+  "culprit": "layoutText(packages/fonts/src/layout)",
+  "permalink": "https://example-org.sentry.io/issues/6000000417/",
+  "level": "error",
+  "status": "unresolved",
+  "substatus": "regressed",
+  "isUnhandled": true,
+  "count": "311",
+  "userCount": 9,
+  "firstSeen": "2026-11-20T03:00:00.000000Z",
+  "lastSeen": "2026-12-11T09:00:00.000000Z",
+  "metadata": {
+    "type": "RangeError",
+    "value": "Maximum call stack size exceeded",
+    "filename": "/app/packages/fonts/dist/layout.js",
+    "function": "layoutText"
+  },
+  "project": { "id": "4508123456789012", "name": "airdesign", "slug": "airdesign" },
+  "type": "default",
+  "issueType": "error",
+  "issueCategory": "error"
+}

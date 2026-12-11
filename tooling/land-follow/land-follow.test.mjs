@@ -14,7 +14,7 @@ const pass = [{ __typename: "CheckRun", name: "ci", conclusion: "SUCCESS", statu
 const running = [{ __typename: "CheckRun", name: "ci", conclusion: null, status: "IN_PROGRESS" }]
 const fail = [{ __typename: "CheckRun", name: "ci", conclusion: "FAILURE", status: "COMPLETED" }]
 
-const answer = ({ armed = false, merged = false, contexts = pass, mergeable = "MERGEABLE" } = {}) =>
+const answer = ({ armed = false, merged = false, contexts = pass, mergeable = "MERGEABLE", mergeCommit = null } = {}) =>
   JSON.stringify({
     data: {
       repository: {
@@ -23,6 +23,7 @@ const answer = ({ armed = false, merged = false, contexts = pass, mergeable = "M
           merged,
           baseRefName: "main",
           headRefOid: "aaaa1111",
+          mergeCommit,
           mergeable,
           mergeStateStatus: "CLEAN",
           autoMergeRequest: armed ? { enabledAt: "x", mergeMethod: "REBASE" } : null,
@@ -33,7 +34,7 @@ const answer = ({ armed = false, merged = false, contexts = pass, mergeable = "M
     },
   })
 
-const follow = async ({ reads, runs = [], merge }) => {
+const follow = async ({ reads, runs = [], merge, env = {} }) => {
   const said = []
   const asked = []
   let clock = 0
@@ -60,6 +61,7 @@ const follow = async ({ reads, runs = [], merge }) => {
     interval: 30000,
     limitMs: 3600000,
     merge,
+    env,
   })
   return { code, said, asked }
 }
@@ -68,6 +70,20 @@ const merged = await follow({ reads: [answer({ contexts: running }), answer({ me
 same("a pull request that merges ends the follow with 0", merged.code, 0)
 same("each state is said once, in order", merged.said, [
   "follow: required checks are running: ci; main has no merge queue; land merges the head itself once ci passes and the recheck passes",
+  "follow: merged. pull request 394 is on main.",
+])
+
+const sentryEnv = { AIRDESIGN_SENTRY_TOKEN: "t", AIRDESIGN_SENTRY_ORG: "o", AIRDESIGN_SENTRY_PROJECT: "p" }
+const named = await follow({ reads: [answer({ merged: true, mergeCommit: { oid: "c".repeat(40) } })], env: sentryEnv })
+same("with the three Sentry variables set, a merge names the command that reads its errors", named.said, [
+  "follow: merged. pull request 394 is on main.",
+  `follow: once production serves cccccccccc, read the errors since: pnpm where errors --since ${"c".repeat(40)}`,
+])
+const unnamed = await follow({
+  reads: [answer({ merged: true, mergeCommit: { oid: "c".repeat(40) } })],
+  env: { ...sentryEnv, AIRDESIGN_SENTRY_TOKEN: "" },
+})
+same("without them, nobody is told to run a command that cannot work", unnamed.said, [
   "follow: merged. pull request 394 is on main.",
 ])
 

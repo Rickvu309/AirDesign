@@ -1,0 +1,26 @@
+{
+  "id": "6100000001",
+  "shortId": "AIRDESIGN-2K",
+  "title": "TypeError: Cannot read properties of undefined (reading 'frame')",
+  "culprit": "placeImage(apps/web/src/editor/canvas/place-image)",
+  "permalink": "https://example-org.sentry.io/issues/6100000001/",
+  "level": "error",
+  "status": "unresolved",
+  "substatus": "new",
+  "isUnhandled": true,
+  "count": "14",
+  "userCount": 3,
+  "firstSeen": "2026-12-11T07:10:04.000000Z",
+  "lastSeen": "2026-12-11T09:41:55.000000Z",
+  "metadata": {
+    "type": "TypeError",
+    "value": "Cannot read properties of undefined (reading 'frame')",
+    "filename": "/assets/index-4f2a9c1b.js",
+    "function": "placeImage",
+    "in_app_frame_mix": "mixed"
+  },
+  "project": { "id": "4508123456789012", "name": "airdesign", "slug": "airdesign" },
+  "type": "default",
+  "issueType": "error",
+  "issueCategory": "error"
+}

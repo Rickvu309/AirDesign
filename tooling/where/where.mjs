@@ -6,9 +6,10 @@ import { runner } from "../land-pull/land-git.mjs"
 import { buildReport, inMotion, localMotion } from "./report.mjs"
 import { ready } from "./ready.mjs"
 import { repositoryOf, SetupError } from "./remote.mjs"
+import { deploymentsOf, liveCommits, parseErrorsArgs, sentryReader, whereErrors } from "./errors.mjs"
 
 export const usage =
-  "usage: pnpm where [<pull request number>] [--local] [--wait [--timeout <seconds>]] [--json]\n       pnpm where --ready [<pull request number>] [--expect-red <check>=<why>]... [--timeout <seconds>]"
+  "usage: pnpm where [<pull request number>] [--local] [--wait [--timeout <seconds>]] [--json]\n       pnpm where --ready [<pull request number>] [--expect-red <check>=<why>]... [--timeout <seconds>]\n       pnpm where errors --since <commit>"
 
 export const parseArgs = (argv) => {
   const json = argv.includes("--json")
@@ -285,6 +286,18 @@ export const where = async ({
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = process.cwd()
   const git = runner("git", root)
+  if (process.argv[2] === "errors") {
+    const code = await whereErrors({
+      args: parseErrorsArgs(process.argv.slice(3)),
+      env: process.env,
+      git,
+      reader: sentryReader,
+      deployments: (commits) => deploymentsOf({ commits }),
+      live: liveCommits,
+      say: (text) => console.log(text),
+    })
+    process.exit(code)
+  }
   const args = parseArgs(process.argv.slice(2))
   const top = git(["rev-parse", "--show-toplevel"])
   if (top.status !== 0 && args.fault === undefined && !args.help) {

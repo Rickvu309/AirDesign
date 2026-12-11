@@ -1,0 +1,9 @@
+# `pnpm where errors --since <commit>` says what a merge changed in production, reading only, and prints no person's data and no part of its token
+
+Run it after `pnpm land` prints merged and production serves the commit, for a change a person sees or the API answers. Land prints the command with its commit after a merge when the three variables are set. Nothing runs it on a schedule or in CI.
+
+The range comes from git, since releases are named `airdesign@<version>+<commit>` and commit names have no order: every commit on `origin/main` that contains `<commit>`. A commit not on main is refused. The served line reads the platform's deployment records and each app's `/version`; when no app contains the commit yet it says production does not serve it and reads nothing from Sentry.
+
+It reads Sentry with a token from `AIRDESIGN_SENTRY_TOKEN` (scopes `event:read` and `project:read` only) and the slugs in `AIRDESIGN_SENTRY_ORG` and `AIRDESIGN_SENTRY_PROJECT`, never from a file or an argument. It prints new groups by their first release, older groups that regressed or escalate in those releases, and the HogQL for `thread_held` by commit, since PostHog is read through its connector. A title prints as its type and 80 characters of its value after the telemetry scrubber, with quoted text, emails, links, paths and long ids cut; a frame prints as its path and line.
+
+`tooling/where/errors.test.mjs` replays recorded Sentry answers: nothing new, two new groups across two pages, a regressed group, a title holding a deck name, an email, a share link and a token, a release Sentry never saw, a 429 and a 401 in one sentence each, a reverted commit and its revert in the range, a commit off main, the newest commit not served yet. It asserts the token is in no output, error, URL or the child process's own arguments.

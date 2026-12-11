@@ -1,0 +1,25 @@
+{
+  "id": "6100000002",
+  "shortId": "AIRDESIGN-2L",
+  "title": "Error: Could not export deck \"Acme Q4 board plan\" for ana.lopez@example.com from https://studio.airdesign.app/s/Zx81kQpLmN2r?token=linksecret42",
+  "culprit": "exportDeck(apps/api/src/export)",
+  "permalink": "https://example-org.sentry.io/issues/6100000002/",
+  "level": "error",
+  "status": "unresolved",
+  "substatus": "new",
+  "isUnhandled": false,
+  "count": "2",
+  "userCount": 1,
+  "firstSeen": "2026-12-11T08:02:30.000000Z",
+  "lastSeen": "2026-12-11T08:05:11.000000Z",
+  "metadata": {
+    "type": "Error",
+    "value": "Could not export deck \"Acme Q4 board plan\" for ana.lopez@example.com from https://studio.airdesign.app/s/Zx81kQpLmN2r?token=linksecret42 at /s/Qw81kQpLmN2r and /p/abcdefghijkl",
+    "filename": "/app/apps/api/dist/export.js",
+    "function": "exportDeck"
+  },
+  "project": { "id": "4508123456789012", "name": "airdesign", "slug": "airdesign" },
+  "type": "default",
+  "issueType": "error",
+  "issueCategory": "error"
+}
