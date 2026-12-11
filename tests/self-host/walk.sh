@@ -37,10 +37,21 @@ app_health() {
   id=$(compose ps -q app 2> /dev/null || true)
   [ -n "$id" ] && docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{end}} {{.RestartCount}}' "$id" 2> /dev/null || true
 }
+failed_page() {
+  local kept=$1/failed-page
+  [ -f "$kept/headline.txt" ] || return 0
+  printf '\n' >> "$summary"
+  cat "$kept/summary.md" >> "$summary"
+  echo "kept the failed page: ${kept#"$out"/}"
+  fail "the browser walk ($2) failed: $(cut -c 1-300 "$kept/headline.txt")"
+}
 browser_walk() {
   local folder=${2:-$out}
   mkdir -p "$folder"
-  node "$harness/tests/self-host/walk.mjs" "$origin" "$folder" "$1" 2>&1 | tee "$folder/browser-$1.log" || fail "the browser walk ($1) failed: $(grep -m 1 -E 'Error|expect' "$folder/browser-$1.log" | cut -c 1-300)"
+  node "$harness/tests/self-host/walk.mjs" "$origin" "$folder" "$1" 2>&1 | tee "$folder/browser-$1.log" || {
+    failed_page "$folder" "$1"
+    fail "the browser walk ($1) failed: $(grep -m 1 -E 'Error|expect' "$folder/browser-$1.log" | cut -c 1-300)"
+  }
 }
 
 start_stack() {

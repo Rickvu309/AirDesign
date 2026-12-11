@@ -13,6 +13,7 @@ import {
   productCopy,
   templateCopy,
 } from "../../.agents/skills/verify-airdesign/bin/product-copy.mjs"
+import { keepFailedPage, watch } from "./failed-page.mjs"
 
 const fromApi = createRequire(new URL("../../apps/api/package.json", import.meta.url))
 const { Client, StreamableHTTPClientTransport, UnauthorizedError } = fromApi("@modelcontextprotocol/client")
@@ -31,9 +32,16 @@ const timings = []
 const outside = []
 const seen = {}
 
+let watching
+let page
+
 async function step(name, work) {
   const from = performance.now()
-  const result = await work()
+  watching?.reset()
+  const result = await work().catch((error) => {
+    if (error !== null && typeof error === "object") error.walkStep ??= name
+    throw error
+  })
   const seconds = (performance.now() - from) / 1000
   timings.push({ name, seconds })
   process.stdout.write(`step ${name}: ${seconds.toFixed(1)} s\n`)
@@ -123,18 +131,52 @@ async function openContext() {
     (url) => url.protocol.startsWith("http") && !loopback.has(url.hostname),
     (route) => route.abort(),
   )
-  const page = await context.newPage()
-  await page.addInitScript(() => {
+  const opened = await context.newPage()
+  await opened.addInitScript(() => {
     window.print = () => {}
   })
-  return page
+  watching = watch(opened)
+  return opened
 }
 
-function loggedLink(address) {
-  const log = execFileSync("docker", ["compose", "logs", "--no-color", "--no-log-prefix", "app"], {
+function appLog() {
+  return execFileSync("docker", ["compose", "logs", "--no-color", "--no-log-prefix", "app"], {
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
   })
+}
+
+function appSecret() {
+  return execFileSync("docker", ["compose", "exec", "-T", "app", "cat", "/data/aira-user-secret"], {
+    encoding: "utf8",
+  }).trim()
+}
+
+async function keepFailure(error) {
+  const secrets = []
+  const read = (work, fallback) => {
+    try {
+      return work()
+    } catch (problem) {
+      return fallback(problem)
+    }
+  }
+  secrets.push(read(appSecret, () => ""))
+  const log = read(appLog, (problem) => `(the app's log could not be read: ${String(problem).split("\n")[0]})`)
+  const kept = await keepFailedPage({
+    page,
+    step: error?.walkStep ?? "outside any step",
+    error,
+    activity: watching?.activity ?? { console: [], requests: [] },
+    log,
+    secrets,
+    dir: path.join(out, "failed-page"),
+  })
+  process.stdout.write(`kept the failed page: ${kept.headline}\n`)
+}
+
+function loggedLink(address) {
+  const log = appLog()
   const mail = (log.split(`this mail to ${address} is shown here instead.`).at(-1) ?? "").split("\n")[0] ?? ""
   const link = mail.split(" ").find((line) => line.trim().startsWith(`${origin}/`) && line.includes("?token="))
   if (link === undefined) throw new Error(`the server log holds no sign-in link for ${address}`)
@@ -278,7 +320,7 @@ const earlier = mode !== "first" ? JSON.parse(readFileSync(path.join(out, "walk.
 const email = earlier?.email ?? `stranger${Date.now().toString(36)}@example.com`
 let deck = earlier?.deck
 try {
-  const page = await openContext()
+  page = await openContext()
   if (earlier === undefined || mode === "library-off") await firstVisit(page)
   else if (mode === "aira") await airaAddsSlide(page)
   else {
@@ -286,6 +328,12 @@ try {
     await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   }
   expect(outside, "the browser asked a host other than this machine").toEqual([])
+} catch (error) {
+  if (page !== undefined)
+    await keepFailure(error).catch((problem) =>
+      process.stdout.write(`could not keep the failed page: ${String(problem)}\n`),
+    )
+  throw error
 } finally {
   await browser.close()
   const record = {
