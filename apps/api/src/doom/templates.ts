@@ -15,10 +15,11 @@ import { type Held, cleanFold, cloneDeck, copyObjects, dropCopies } from "./deck
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
 import type { RedactTemplate } from "./redact-template.js"
+import { firstTooLarge, shownTooLarge } from "./template-pictures.js"
 
 type Refused = {
   readonly ok: false
-  readonly refusal: "missing" | "owner" | "field" | "limit" | "deck" | "payload" | "storage"
+  readonly refusal: "missing" | "owner" | "field" | "limit" | "deck" | "payload" | "storage" | "pictures"
 }
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
@@ -256,9 +257,12 @@ export async function setTemplateVisibility(
   db: Sql,
   parsed: { readonly template: string; readonly visibility: TemplateVisibility },
   email: string,
+  store: OriginalStore | undefined,
 ) {
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
+  if (parsed.visibility === "community" && (await shownTooLarge(db, parsed.template, email, store)))
+    return refused("pictures")
   await db.query("update deck.template set visibility = $3 where id = $1 and owner = $2", [
     parsed.template,
     email,
@@ -389,6 +393,7 @@ export async function publishTemplate(
       ? undefined
       : doom.applyEdit(doom.emptyDoom, { ...doom.slideClone(clean, first.id), rev: doom.rev(1) })
   if (preview === undefined || doom.isRefusal(preview)) return refused("payload")
+  if (await firstTooLarge(db, row.deck, preview, store)) return refused("pictures")
   const author = (await people([email])).get(email)
   const sources = (await db.query<Held>(sourcesSql, [row.deck, [...doom.imageAssets(clean)], parsed.template])).rows
   const copied = await copyObjects(db, store, sources, (sha) => templateKey(parsed.template, sha), email)

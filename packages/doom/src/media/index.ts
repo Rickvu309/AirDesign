@@ -4,10 +4,10 @@ export {
   type MediaType,
   type PixelSize,
   acceptedMedia,
-  cleanedMedia,
   mediaAlpha,
   mediaSize,
   mediaTypeOf,
   mediaTypes,
+  shownRaster,
 } from "./media-bytes.js"
-export { svgToInk } from "./svg-clean.js"
+export { cleanSvg, svgSignature, svgToInk } from "./svg-clean.js"

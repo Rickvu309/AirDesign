@@ -1,11 +1,11 @@
 dependencies: [packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 15
-max_lines: 1100
+max_public_names: 17
+max_lines: 970
 door:
   index.ts:
     ink-box.ts: [InkBox, inkBox, inkDrawSize]
     media-bytes.ts:
-      [AcceptedMedia, MediaType, PixelSize, acceptedMedia, cleanedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes]
-    svg-clean.ts: [svgToInk]
+      [AcceptedMedia, MediaType, PixelSize, acceptedMedia, mediaAlpha, mediaSize, mediaTypeOf, mediaTypes, shownRaster]
+    svg-clean.ts: [cleanSvg, svgSignature, svgToInk]

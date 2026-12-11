@@ -151,13 +151,15 @@ export {
   type MediaType,
   type PixelSize,
   acceptedMedia,
-  cleanedMedia,
   inkBox,
   inkDrawSize,
   mediaAlpha,
   mediaSize,
   mediaTypeOf,
   mediaTypes,
+  shownRaster,
+  cleanSvg,
+  svgSignature,
   svgToInk,
 } from "./media/index.js"
 export {

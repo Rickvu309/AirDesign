@@ -29,7 +29,7 @@ it("hands other packs only the Doom names they import", () => {
     TableGeometry TableKind Text TextPatch TextStyleName Theme ThemeProblem TreeNode TreeRefused TreeSlide UndoBy Undoable
     Undoing Undone VariableLayer Variables Write WriteKey acceptedMedia adjustDefaults applyEdit applyMatrix arrowhead
     artMatrix bakeLayout bakeTextLayers bindable blockMark blockRead boundValue bytesOf categoryOf channels charsByFace childrenOf
-    cleanedMedia colorVariable compileIntents completedEdit contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckBands deckName
+    cleanSvg colorVariable compileIntents completedEdit contentAreaOf contrastRatio copiedMove countsOf coverCrop cropSides deckBands deckName
     deckNameFollows deckNode deckOf deckParts deckPictures deckTexts definitionKey definitionLimits definitionWriteKey descendantsOf doomFaces doomFromTree
     duplicateWrites ellipsePath emptyDoom expand familyOf firstPiece fitShift fitsDeckValues flows foldToJson fontFace fontSamples freedEnds
     graphemes handOf hasDeck healWrites holdsLineEnd holdsText identityMatrix imageAssets inKindTable inkBox inkDrawSize intentSession
@@ -42,9 +42,9 @@ it("hands other packs only the Doom names they import", () => {
     presetHolds presetOutline propOf props readColor readDefinition readDefinitionKey readEdit readFold readIntent readLanded
     readLinkAddress readNodeId readRunEdit readRunTurn readRuns readStoredNode reboundWrites redactDeck redactDeckSteps redactable redoRun refitBox refusalKinds
     reorderWrites replacedBy resolveColor resolveRoleTarget resolveSlide resolveSlideChecked resolveSlideSteps resolveVariables restyles returningRoots rev revsToJson
-    roundedRectPath routeDistance routeSpots runsOf runsToJson sameColor sameValue shapeNames shapeProblems siblingOrder siteSpot
+    roundedRectPath routeDistance routeSpots runsOf runsToJson sameColor sameValue shapeNames shapeProblems shownRaster siblingOrder siteSpot
     slideBackground slideClone slideGroups slideKeyText slideLayoutChecked slideLayoutProblems slideOf slideShape slidesOf solveLayout spotAlong
-    staleBindings storedFace storedShape strokeDash styleWrite svgToInk textArea textFont textFromMarkdown textLimits
+    staleBindings storedFace storedShape strokeDash styleWrite svgSignature svgToInk textArea textFont textFromMarkdown textLimits
     textLooks textToMarkdown themeProblems themeVariables tinted touchedSlides undo unfittedBox uniformAlign uniformColor
     unmarkedHandEdit unmeasuredTexts valueFault valueLimits viewOf withDeckValue wrapDegrees wrapRotation`.split(/\s+/),
   )

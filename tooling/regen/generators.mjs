@@ -29,6 +29,7 @@ import { versionFile, versionStale, writeVersion } from "./product-version.mjs"
 import { changelogFaults, changelogFile } from "../release/changelog.mjs"
 import { exampleFile, exampleStale, settingsFile, writeExample } from "./env-example.mjs"
 import { docsInputs, docsStale, docsWrites, writeDocs } from "./site-docs.mjs"
+import { trustedFile, trustedInputs, trustedStale, writeTrusted } from "./trusted-logos.mjs"
 import { licenceInputs, licenceStale, licenceWrites, writeLicence } from "../licence/licence.mjs"
 
 const ceilingFile = "packwerk.yml"
@@ -285,6 +286,17 @@ export const generators = [
     safe: true,
     stale: docsStale,
     fix: writeDocs,
+  },
+  {
+    name: "trusted-logos",
+    check: "unit-tests",
+    writes: [trustedFile],
+    whole: [trustedFile],
+    inputs: trustedInputs,
+    command: ["pnpm", "regen", "--only", "trusted-logos"],
+    safe: true,
+    stale: (ctx) => trustedStale(ctx.root),
+    fix: (ctx) => writeTrusted(ctx.root),
   },
   {
     name: "licence",

@@ -6,7 +6,7 @@ order: 5
 
 # API routes
 
-The AirDesign server answers these 80 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
+The AirDesign server answers these 81 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
 
 Caller: who the route says may call it. Our page is the editor or the site in a browser, agent is an agent over MCP or Aira, and OAuth client is an agent's sign-in software.
 
@@ -14,8 +14,8 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 
 | Method | Caller | Sign-in | Path |
 | --- | --- | --- | --- |
-| GET | anyone | no | `/fonts/family` |
-| GET | anyone | no | `/fonts/file` |
+| GET | our page | no | `/fonts/family` |
+| GET | our page | no | `/fonts/file` |
 | GET | anyone | no | `/.well-known/oauth-protected-resource` |
 | GET | anyone | no | `/.well-known/oauth-protected-resource/mcp` |
 | GET | anyone | no | `/.well-known/oauth-authorization-server` |
@@ -80,6 +80,7 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | our page | yes | `/templates/use` |
 | POST | our page | yes | `/templates/preview` |
 | GET | our page | yes | `/templates/media` |
+| GET | our page | yes | `/decks/media/view` |
 | POST | our page | yes | `/templates/published` |
 | POST | our page | yes | `/decks/share/present` |
 | GET | link or token | link or token | `/decks/present/fold` |

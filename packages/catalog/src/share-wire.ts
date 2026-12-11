@@ -253,8 +253,9 @@ const readTemplateMedia = readInput(
 
 export const templateMediaRoute = { path: "/templates/media", read: readTemplateMedia } as const
 
-export function templateMediaPath(template: string, sha256: string): string {
-  return `${templateMediaRoute.path}?template=${encodeURIComponent(template)}&sha256=${encodeURIComponent(sha256)}`
+export function templateMediaPath(template: string, sha256: string, card = false): string {
+  const asked = `${templateMediaRoute.path}?template=${encodeURIComponent(template)}&sha256=${encodeURIComponent(sha256)}`
+  return card ? `${asked}&size=card` : asked
 }
 
 export const creatorRoutes = {

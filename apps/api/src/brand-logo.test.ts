@@ -16,6 +16,7 @@ const run = randomBytes(4).toString("hex")
 const sharp = `sharp-${run}.example.com`
 const blurry = `blurry-${run}.example.com`
 const empty = `empty-${run}.example.com`
+const slow = `slow-${run}.example.com`
 const served: Record<string, Uint8Array> = {
   [`https://${sharp}/`]: site(
     `<link rel="icon" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/touch.png">`,
@@ -29,8 +30,10 @@ const asked: string[] = []
 
 const net: PinnedNet = {
   resolve: async (): Promise<readonly Resolved[]> => [{ address: "93.184.216.34", family: 4 }],
-  get: async (url) => {
+  get: async (url, _at, signal) => {
     asked.push(url.href)
+    if (url.hostname === slow)
+      await new Promise((_, refuse) => signal.addEventListener("abort", () => refuse(signal.reason), { once: true }))
     const body = served[url.href] ?? new Uint8Array()
     return {
       status: body.byteLength > 0 ? 200 : 404,
@@ -148,6 +151,14 @@ it("refuses a site that only has blurry icons, says why, and remembers the miss"
   await place(`brand:${empty}`)
   expect(pagesOf(empty)).toBe(1)
 })
+
+it("does not remember a miss for a site that could not answer in time, so the next lookup asks again", async () => {
+  const { place } = await agent()
+  const once = await place(`brand:${slow}`)
+  expect(once.placed).toMatchObject({ ok: false })
+  await place(`brand:${slow}`)
+  expect(pagesOf(slow)).toBe(2)
+}, 30_000)
 
 it("reuses one stored logo on three slides: one deck.media row and no second fetch", async () => {
   const { call } = await agent()

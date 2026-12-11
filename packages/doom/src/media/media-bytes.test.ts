@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { limits } from "../model/index.js"
 import {
   acceptedMedia,
-  cleanedMedia,
+  shownRaster,
   mediaAlpha,
   mediaSize,
   mediaTypeOf,
@@ -153,17 +153,21 @@ it("accepts PNG, JPEG, GIF, WebP and SVG and keeps one picture under its own lim
   expect(limits.media).toBeLessThan(limits.bytes)
 })
 
-describe("a stored picture is shown only when it would pass the gate today", () => {
+describe("a stored raster is shown only when it would pass the gate today, and an SVG never shows itself", () => {
   it("shows a large honest photo under the pixel limit as it was stored", () => {
     const photo = png(8_000, 5_000)
-    expect(cleanedMedia(photo)).toEqual({ bytes: photo, type: "image/png" })
-    expect(cleanedMedia(jpeg)?.bytes).toBe(jpeg)
+    expect(shownRaster(photo)).toEqual({ bytes: photo, type: "image/png" })
+    expect(shownRaster(jpeg)?.bytes).toBe(jpeg)
+  })
+
+  it("leaves every SVG to the server's view of it", () => {
+    expect(shownRaster(utf8Bytes('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'))).toBeNull()
   })
 
   it("shows nothing for a stored raster over the pixel limit or with no size it declares", () => {
-    expect(cleanedMedia(png(30_000, 30_000))).toBeNull()
-    expect(cleanedMedia(extended(false).map((byte, at) => (at >= 24 && at < 30 ? 0xff : byte)))).toBeNull()
-    expect(cleanedMedia(png(0, 10))).toBeNull()
+    expect(shownRaster(png(30_000, 30_000))).toBeNull()
+    expect(shownRaster(extended(false).map((byte, at) => (at >= 24 && at < 30 ? 0xff : byte)))).toBeNull()
+    expect(shownRaster(png(0, 10))).toBeNull()
   })
 
   it("sizes a GIF by its largest frame, as a browser draws it, not by the screen it declares", () => {
@@ -177,8 +181,8 @@ describe("a stored picture is shown only when it would pass the gate today", () 
       ])
     expect(mediaSize(framed(0, 1))).toEqual({ width: 1, height: 1 })
     expect(mediaSize(framed(0, 20_000))).toEqual({ width: 20_000, height: 20_000 })
-    expect(cleanedMedia(framed(0, 20_000))).toBeNull()
-    expect(cleanedMedia(framed(19_999, 1))).toBeNull()
-    expect(cleanedMedia(gif)?.bytes).toBe(gif)
+    expect(shownRaster(framed(0, 20_000))).toBeNull()
+    expect(shownRaster(framed(19_999, 1))).toBeNull()
+    expect(shownRaster(gif)?.bytes).toBe(gif)
   })
 })

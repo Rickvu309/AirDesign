@@ -21,6 +21,7 @@ type ImageRefusal =
   | "none"
   | "small"
   | "lookups"
+  | "busy"
 
 export type NamedImage =
   | {
@@ -44,7 +45,7 @@ export const imageReasons = {
   unreachable: "its server could not be reached, or it redirected more than three times.",
   status: "its server did not answer with the file.",
   type: "the file is not a PNG, JPEG, GIF, WebP or SVG that AirDesign can read.",
-  size: "the file is 10 MB or more, the image or the pictures inside an SVG are over 40 megapixels, or the SVG is over 1 MB, 10,000 elements or 50,000 drawn shapes.",
+  size: "the file is 10 MB or more, the image or the pictures inside an SVG are over 40 megapixels, or the SVG is over 1 MB or 10,000 elements or would take a browser too long to draw.",
   timeout: "its server did not send the file within 10 seconds.",
   unknown: "it is not an https address, brand:<name or domain>, or an image hash from this deck or uploadLink().",
   absent: "this deck holds no picture with that hash.",
@@ -55,6 +56,7 @@ export const imageReasons = {
   small: "its site only offers icons under 64 px, which print blurry.",
   lookups:
     "this account looked up as many new brands this hour as this server allows. Use an image already in the deck, or try again later.",
+  busy: "AirDesign is busy reading other pictures right now. Try again in a minute.",
 } as const satisfies Record<ImageRefusal, string>
 
 const usable = (name: string) =>

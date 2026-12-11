@@ -41,14 +41,21 @@ const download = "https://img.logo.dev/assets/recorded-logo-signed-path?size=800
 it("takes the signed download from a recorded Logo.dev answer, with its first brand colour", async () => {
   const asked: string[] = []
   const net = fakeNet({ [answerUrl]: new Uint8Array(recorded), [download]: await square(400) }, asked)
-  const found = await logoDevLogo("deere.com", { key: "test-key", net, image: net }, Date.now() + 5_000)
+  const found = await logoDevLogo(
+    "deere.com",
+    { key: "test-key", net, image: net },
+    Date.now() + 5_000,
+    "test@example.com",
+  )
   expect(found).toMatchObject({ ok: true, color: art.deere, icon: { type: "image/png", width: 400, height: 400 } })
   expect(asked).toEqual([answerUrl, download])
 })
 
 it("refuses a download under 64 px", async () => {
   const net = fakeNet({ [answerUrl]: new Uint8Array(recorded), [download]: await square(32) }, [])
-  expect(await logoDevLogo("deere.com", { key: "test-key", net, image: net }, Date.now() + 5_000)).toEqual({
+  expect(
+    await logoDevLogo("deere.com", { key: "test-key", net, image: net }, Date.now() + 5_000, "test@example.com"),
+  ).toEqual({
     ok: false,
     miss: "small",
   })
@@ -60,7 +67,9 @@ it("never fetches the publishable-key CDN or another host", async () => {
     answer.data.logo.url = url
     const asked: string[] = []
     const net = fakeNet({ [answerUrl]: new TextEncoder().encode(JSON.stringify(answer)) }, asked)
-    expect(await logoDevLogo("deere.com", { key: "test-key", net, image: net }, Date.now() + 5_000)).toEqual({
+    expect(
+      await logoDevLogo("deere.com", { key: "test-key", net, image: net }, Date.now() + 5_000, "test@example.com"),
+    ).toEqual({
       ok: false,
       miss: "none",
     })

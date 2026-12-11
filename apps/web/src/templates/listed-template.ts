@@ -68,8 +68,8 @@ export function avatarTone(handle: string): string {
   return avatarTones[sum % avatarTones.length] ?? avatarTones[0]
 }
 
-export function templateAssets(template: string): AssetUrl {
-  return (asset) => (/^[0-9a-f]{64}$/.test(asset) ? templateMediaPath(template, asset) : undefined)
+export function templateAssets(template: string, card = false): AssetUrl {
+  return (asset) => (/^[0-9a-f]{64}$/.test(asset) ? templateMediaPath(template, asset, card) : undefined)
 }
 
 function previewOf(summary: TemplateSummary): SlidePreview | undefined {
@@ -77,7 +77,7 @@ function previewOf(summary: TemplateSummary): SlidePreview | undefined {
   const slide = fold === undefined ? undefined : doom.slidesOf(fold)[0]
   return fold === undefined || slide === undefined
     ? undefined
-    : { doom: fold, slide: slide.id, assetUrl: templateAssets(summary.template) }
+    : { doom: fold, slide: slide.id, assetUrl: templateAssets(summary.template, true) }
 }
 
 const tagged = (template: ListedTemplate, category: string) =>

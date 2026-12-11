@@ -29,6 +29,8 @@ const weekUsed =
   "This account has hit this week's Aira limit, and making a template uses Aira. Its weekly usage resets on Monday at 00:00 UTC. Tell the person, and make the template then."
 const madeTooOften = "This account made ten templates in the last hour. Make the next one later."
 const full = `This has reached the most people it can be shared with: ${String(templateLimits.people)}.`
+const firstSlidePictures =
+  "The pictures on the template's first slide add up to more than one full-size picture, which the template gallery shows to everyone who browses it, so nothing was published. Use fewer or smaller pictures on the first slide, then publish again."
 
 function aimed(ask: ShareAsk, open: DeckId | undefined): ShareAsk | string {
   if (ask.verb === "templateAccess" || ask.verb === "publishTemplate") return ask
@@ -51,6 +53,7 @@ function refusedShare(failed: Extract<Shared, { ok: false }>, verb: ShareVerb) {
   if (failed.refusal === "missing") return refused("field", { field: "template", note: templateMissing })
   if (failed.refusal === "limit") return refused("limit", { note: verb === "makeTemplate" ? madeTooOften : full })
   if (failed.refusal === "allowance") return refused("limit", { note: weekUsed })
+  if (failed.refusal === "pictures") return refused("limit", { note: firstSlidePictures })
   if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
   if (failed.refusal === "deck") return refused("deck")
   return refused("store")

@@ -102,17 +102,13 @@ export function mediaAlpha(bytes: Uint8Array): boolean {
   return chunk === "VP8L" && ((view.getUint32(21, true) >>> 28) & 1) === 1
 }
 
-export type CleanedMedia = { readonly bytes: Uint8Array; readonly type: MediaType }
+export type ShownRaster = { readonly bytes: Uint8Array; readonly type: Exclude<MediaType, "image/svg+xml"> }
 
-export function cleanedMedia(stored: Uint8Array): CleanedMedia | null {
-  const type = mediaTypeOf(stored)
+export function shownRaster(stored: Uint8Array): ShownRaster | null {
+  const type = rasterType(stored)
   if (type === null) return null
-  if (type !== "image/svg+xml") {
-    const size = rasterSize(stored)
-    return size === null || overPixelLimit(size) ? null : { bytes: stored, type }
-  }
-  const svg = cleanSvg(stored)
-  return svg.ok ? { bytes: svg.bytes, type } : null
+  const size = rasterSize(stored)
+  return size === null || overPixelLimit(size) ? null : { bytes: stored, type }
 }
 
 export function acceptedMedia(raw: Uint8Array): AcceptedMedia | MediaRefusal {

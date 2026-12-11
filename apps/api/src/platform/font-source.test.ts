@@ -1,6 +1,6 @@
 import { resolveFont } from "@airdesign/fonts"
 import { expect, it } from "vitest"
-import { FontSource, fontLoadsAtOnce } from "./font-source.js"
+import { FontBusy, FontSource, fontLoadsAtOnce, fontShares } from "./font-source.js"
 import { LocalOriginalStore } from "./local-original-store.js"
 
 it("fetches each licensed family once, stores it and serves it after a restart", async () => {
@@ -182,4 +182,146 @@ it("with the font library off, serves every family an offered style names from t
   expect(await source.family("Lora")).toEqual({ ok: false, refusal: "off", family: "Lora" })
   expect(await source.file("Lora", "OFL.txt")).toBeUndefined()
   expect(await source.family("Geist")).toMatchObject({ ok: true, family: "Geist" })
+})
+
+const named = [
+  "Roboto",
+  "Open Sans",
+  "Lato",
+  "Montserrat",
+  "Oswald",
+  "Raleway",
+  "Poppins",
+  "Merriweather",
+  "Nunito",
+  "Playfair Display",
+  "Rubik",
+  "Ubuntu",
+  "PT Sans",
+  "Lora",
+  "Work Sans",
+  "Fira Sans",
+  "Quicksand",
+  "Mulish",
+  "Barlow",
+  "Inconsolata",
+  "Titillium Web",
+  "Karla",
+  "Josefin Sans",
+  "Libre Baskerville",
+  "Arimo",
+  "Cabin",
+  "Dosis",
+  "Bitter",
+  "Anton",
+  "Heebo",
+  "Hind",
+  "Crimson Text",
+  "Libre Franklin",
+  "Source Code Pro",
+  "Oxygen",
+  "Exo 2",
+  "Kanit",
+  "Manrope",
+  "Inter",
+  "DM Sans",
+  "Space Grotesk",
+  "IBM Plex Sans",
+  "Cormorant Garamond",
+  "EB Garamond",
+  "Archivo",
+  "Bebas Neue",
+  "Abril Fatface",
+  "Pacifico",
+  "Dancing Script",
+  "Lobster",
+  "Comfortaa",
+  "Righteous",
+  "Cairo",
+  "Assistant",
+  "Prompt",
+  "Overpass",
+  "Varela Round",
+  "Signika",
+  "Asap",
+  "Maven Pro",
+]
+const catalogued = [
+  ...new Map(
+    named
+      .map((name) => resolveFont(name))
+      .filter((family) => family !== undefined && family.folder !== "local")
+      .map((family) => [family!.folder, family!] as const),
+  ).values(),
+]
+
+function slowStore(waitMs: number) {
+  return {
+    read: async (key: string) => {
+      await new Promise((done) => setTimeout(done, waitMs))
+      const folder = key.split("/").slice(2, -1).join("/")
+      const family = catalogued.find((each) => each.folder === folder)!
+      if (!key.endsWith("METADATA.pb")) return new Uint8Array(16)
+      return new TextEncoder().encode(
+        `name: "${family.family}"\nlicense: "${family.license}"\nfonts {\n style: "normal"\n weight: 400\n filename: "Face-Regular.ttf"\n}`,
+      )
+    },
+    write: async () => {},
+  }
+}
+
+it("loads a signed-in person's font in their own turn while anonymous callers flood the loader, and turns the flood away past its share", async () => {
+  expect(catalogued.length).toBeGreaterThan(50)
+  const [honest, ...flooding] = catalogued
+  const source = new FontSource(slowStore(40), () => Promise.reject(new Error("no network")))
+  const flood = flooding.map((family) =>
+    source.file(family.family, "Face-Regular.ttf", "").then(
+      () => "served",
+      (error: unknown) => (error instanceof FontBusy ? "busy" : "failed"),
+    ),
+  )
+  const started = performance.now()
+  expect(await source.file(honest!.family, "Face-Regular.ttf", "person@example.com")).toBeDefined()
+  expect(performance.now() - started).toBeLessThan(400)
+  const answers = await Promise.all(flood)
+  expect(answers.filter((answer) => answer === "busy").length).toBeGreaterThanOrEqual(
+    flooding.length - fontShares.anonymous - fontLoadsAtOnce,
+  )
+  expect(answers.filter((answer) => answer === "failed")).toEqual([])
+})
+
+it("lets a second caller of a family pull its waiting load into their own turn", async () => {
+  const [shared, ...flooding] = catalogued
+  const source = new FontSource(slowStore(40), () => Promise.reject(new Error("no network")))
+  const flood = flooding
+    .slice(0, 30)
+    .map((family) => source.file(family.family, "Face-Regular.ttf", "").catch(() => undefined))
+  const anonymous = source.file(shared!.family, "Face-Regular.ttf", "").catch(() => undefined)
+  const started = performance.now()
+  expect(await source.file(shared!.family, "Face-Regular.ttf", "person@example.com")).toBeDefined()
+  expect(performance.now() - started).toBeLessThan(400)
+  await Promise.all([...flood, anonymous])
+})
+
+it("keeps one visitor's flood in that visitor's lane, so another visitor is queued, not refused, and bundled fonts answer at once", async () => {
+  const hanging = { read: () => new Promise<undefined>(() => undefined), write: async () => undefined }
+  const source = new FontSource(hanging, () => Promise.reject(new Error("no network")), undefined, {
+    perLane: 8,
+    anonymous: 1,
+    total: 16,
+    ceiling: 64,
+  })
+  const flood = catalogued.slice(1).map((family) =>
+    source.file(family.family, "Face-Regular.ttf", "visitor 198.51.100.9").then(
+      () => "served",
+      (error: unknown) => (error instanceof FontBusy ? "busy" : "failed"),
+    ),
+  )
+  const other = source.family(catalogued[0]!.family, "visitor 203.0.113.7").then(
+    () => "served",
+    (error: unknown) => (error instanceof FontBusy ? "busy" : "failed"),
+  )
+  expect(await Promise.race([other, Promise.resolve("queued")])).toBe("queued")
+  expect(await source.family("Geist", "visitor 203.0.113.7")).toMatchObject({ ok: true, family: "Geist" })
+  expect(new Set(await Promise.all(flood.slice(-10)))).toEqual(new Set(["busy"]))
 })

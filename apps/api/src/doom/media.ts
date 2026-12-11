@@ -1,14 +1,18 @@
 import { createHash } from "node:crypto"
 import { type DeckId, type StoredPicture, type WireRefusal, storedPicture } from "@airdesign/catalog"
-import { type PixelSize, cleanedMedia, limits, mediaAlpha, mediaSize, mediaTypeOf } from "@airdesign/doom"
+import { type PixelSize, limits, mediaAlpha, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { quietly } from "../signals/truth-tally.js"
+import { anonymousLane } from "../platform/fair-queue.js"
+import { busy, sizeSvg } from "../platform/svg-draw.js"
 import { accountStoredSql } from "./account-room.js"
+import { type ViewSize, viewOf } from "./picture-view.js"
 import { canEditDeck, deckRole, editorSql } from "./deck-access.js"
 
 type MediaRow = { readonly key: string; readonly bytes: number }
+type HeldRow = MediaRow & { readonly account: string | null }
 
 const refused = (refusal: WireRefusal) => ({ ok: false as const, refusal })
 
@@ -30,7 +34,9 @@ with live as (
 )
 select key, bytes from inserted`
 
-const heldSql = "select key, bytes from deck.media where deck = $1 and sha256 = $2"
+const heldSql = "select key, bytes, account from deck.media where deck = $1 and sha256 = $2"
+
+const chargeSql = "update deck.media set view_bytes = view_bytes + $2 where key = $1"
 
 const claimSql = "update deck.media set claims = claims + 1 where deck = $1 and sha256 = $2 returning key, bytes"
 
@@ -71,8 +77,8 @@ export function mediaKey(email: string, deck: DeckId, sha256: StoredPicture): st
   return `media/${createHash("sha256").update(email).digest("hex")}/${deck}/${sha256}`
 }
 
-async function held(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<MediaRow | undefined> {
-  return (await db.query<MediaRow>(heldSql, [deck, sha256])).rows[0]
+async function held(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<HeldRow | undefined> {
+  return (await db.query<HeldRow>(heldSql, [deck, sha256])).rows[0]
 }
 
 type Placed = { readonly deck: DeckId; readonly bytes: number; readonly sha256: StoredPicture }
@@ -145,19 +151,26 @@ export async function dropMedia(
   if (sha256s.length > 0) await db.query(dropSql, [deck, sha256s, email])
 }
 
-export const shownMedia = (stored: Uint8Array | undefined): Uint8Array | undefined =>
-  stored === undefined ? undefined : (cleanedMedia(stored)?.bytes ?? undefined)
-
 export async function storedMedia(
   db: Sql,
   deck: DeckId,
   sha256: StoredPicture,
   store: OriginalStore | undefined,
-): Promise<Uint8Array | undefined> {
+  size: ViewSize = "full",
+): Promise<Uint8Array | undefined | typeof busy> {
   const row = await held(db, deck, sha256)
-  return shownMedia(
-    row === undefined || store === undefined ? undefined : namedBytes(await store.read(row.key), sha256, store),
-  )
+  if (row === undefined || store === undefined) return undefined
+  const stored = namedBytes(await store.read(row.key), sha256, store)
+  if (stored === undefined) return undefined
+  return viewOf(stored, {
+    key: row.key,
+    store,
+    lane: row.account ?? anonymousLane,
+    size,
+    charge: async (bytes) => {
+      await db.query(chargeSql, [row.key, bytes])
+    },
+  })
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }
@@ -177,9 +190,12 @@ export async function storedPixelSize(
   if (known !== undefined) return known
   const bytes = namedBytes(await store.read(row.key), sha256, store)
   if (bytes === undefined) return undefined
-  const found = mediaSize(bytes)
+  const vector = mediaTypeOf(bytes) === "image/svg+xml"
+  const measured = vector ? await sizeSvg(row.account ?? anonymousLane, bytes) : mediaSize(bytes)
+  if (measured === busy) return undefined
+  const found = measured === null || measured === undefined || "refusal" in measured ? null : measured
   const size =
-    found === null ? null : { ...found, alpha: mediaAlpha(bytes), vector: mediaTypeOf(bytes) === "image/svg+xml" }
+    found === null ? null : { width: found.width, height: found.height, alpha: vector || mediaAlpha(bytes), vector }
   pixelSizes.set(row.key, size)
   if (pixelSizes.size > pixelSizesKept) pixelSizes.delete(pixelSizes.keys().next().value!)
   return size
@@ -199,6 +215,16 @@ export async function downloadMedia(
   return { ok: true, ...(await store.download(row.key)), bytes: row.bytes, sha256: parsed.sha256 }
 }
 
+export async function mediaView(
+  db: Sql,
+  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
+  email: string,
+  store: OriginalStore | undefined,
+): Promise<Uint8Array | undefined | typeof busy> {
+  if ((await unreadable(db, parsed.deck, email)) !== undefined) return undefined
+  return storedMedia(db, parsed.deck, parsed.sha256, store)
+}
+
 export async function mediaBytes(
   db: Sql,
   parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
@@ -209,6 +235,7 @@ export async function mediaBytes(
   if (missing !== undefined) return missing
   if (store === undefined) return refused("storage")
   const bytes = await storedMedia(db, parsed.deck, parsed.sha256, store)
+  if (bytes === busy) return refused("busy")
   if (bytes === undefined) return refused("missing")
   return { ok: true, deck: parsed.deck, sha256: parsed.sha256, data: Buffer.from(bytes).toString("base64") }
 }

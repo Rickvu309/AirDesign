@@ -135,4 +135,6 @@ export const templateCopy = {
   shareRefused: "Unable to change sharing. Try again.",
   shareFull: "This has reached the most people it can be shared with.",
   publishRefused: "Unable to publish the template. Try again.",
+  publishPictures:
+    "The first slide's pictures are too large for the template gallery. Use fewer or smaller pictures there, then publish again.",
 } as const

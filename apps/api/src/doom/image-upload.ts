@@ -65,8 +65,9 @@ async function uploadImage(
   const bytes = await body()
   if (held === undefined) return refusedUpload(404, "link", gone)
   if (bytes === undefined) return refusedUpload(413, "size", notUsed(imageReasons.size))
-  const image = await readImage(bytes)
-  if (!image.ok) return refusedUpload(415, image.refusal, notUsed(imageReasons[image.refusal]))
+  const image = await readImage(bytes, held.email)
+  if (!image.ok)
+    return refusedUpload(image.refusal === "busy" ? 503 : 415, image.refusal, notUsed(imageReasons[image.refusal]))
   const kept = await keepMedia(db, held.deck, image.bytes, held.email, store, stores)
   if (kept.ok) {
     const fill = JSON.stringify({ image: kept.sha256 })

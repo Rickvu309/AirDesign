@@ -67,6 +67,8 @@ export { storableText } from "./storable-text.js"
 export {
   deckRoutes,
   deckExportRoute,
+  mediaViewPath,
+  mediaViewRoute,
   deckPaths,
   oauthRoutes,
   oauthPaths,

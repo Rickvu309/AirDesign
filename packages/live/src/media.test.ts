@@ -1,7 +1,7 @@
 import { deckRoutes } from "@airdesign/catalog"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
 import { installIndexedDb, installParts } from "./browser-fixtures.js"
-import { deleteDatabase, flushMedia, keepMedia, readMedia } from "./index.js"
+import { deleteDatabase, flushMedia, keepMedia, ownMedia, readMedia } from "./index.js"
 
 const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 1, 2, 3])
 
@@ -181,4 +181,12 @@ it("reads pictures a few at a time and hands each over as it arrives", async () 
   for (const release of held.values()) release()
   expect([...(await reading).keys()]).toEqual(hashes)
   expect(arrived).toHaveLength(6)
+})
+
+it("remembers which pictures this device added to a deck, and no other deck's", async () => {
+  installParts()
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")))
+  const sha256 = await keepMedia("deck-one", bytes)
+  expect(await ownMedia("deck-one")).toEqual(new Set([sha256]))
+  expect(await ownMedia("deck-two")).toEqual(new Set())
 })
