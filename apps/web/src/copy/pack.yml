@@ -28,6 +28,7 @@ public:
   - messenger-copy.ts
   - notes-copy.ts
   - option-copy.ts
+  - page-load-copy.ts
   - picture-copy.ts
   - present-copy.ts
   - product-copy.ts
