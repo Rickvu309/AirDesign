@@ -188,7 +188,9 @@ it("writes only a person's own cells when they undo and redo a recolour inside a
   await mine.catchUp()
   const root = doom.childrenOf(mine.view(), slide).at(-1)!.id
   const filled = doom.descendantsOf(mine.view(), root).find((each) => (doom.propOf(each, "fills") ?? []).length > 0)!
-  expect(mine.push([{ node: filled.id, prop: "fills", value: [{ kind: "solid", color: "#ff0000" }] }]).ok).toBe(true)
+  expect(
+    mine.push([{ node: filled.id, prop: "fills", value: [{ kind: "solid", color: { var: "accent4" } }] }]).ok,
+  ).toBe(true)
   expect(await mine.sync()).toEqual({ ok: true })
   const linkedAt = () => mine.server().revs.get(root)?.get("origin")
   const placedAt = linkedAt()
@@ -207,11 +209,11 @@ it("keeps a chart unlinked with another tab's hand edits when a person undoes a 
   expect(await mine.sync()).toEqual({ ok: true })
   await dataChange(theirs, root)
   const bar = doom.descendantsOf(theirs.view(), root).find((each) => doom.propOf(each, "name") === "Bar: South")!
-  const red = [{ kind: "solid", color: "#ff0000" }] as const
+  const painted = [{ kind: "solid", color: { var: "accent4" } }] as const
   expect(
     theirs.push([
       { node: root, prop: "radius", value: 12 },
-      { node: bar.id, prop: "fills", value: red },
+      { node: bar.id, prop: "fills", value: painted },
     ]).ok,
   ).toBe(true)
   expect(await theirs.sync()).toEqual({ ok: true })
@@ -222,7 +224,7 @@ it("keeps a chart unlinked with another tab's hand edits when a person undoes a 
   const stored = mine.server()
   expect(doom.propOf(stored.nodes.get(root), "origin")).toBeUndefined()
   expect(doom.propOf(stored.nodes.get(root), "radius")).toBe(12)
-  expect(doom.propOf(stored.nodes.get(bar.id), "fills")).toEqual(red)
+  expect(doom.propOf(stored.nodes.get(bar.id), "fills")).toEqual(painted)
   expect(doom.propOf(stored.nodes.get(root), "box")!.w).toBe(wide.w)
   expect(seen(mine, root).printed).toEqual(["61", "17", "9"])
 })
