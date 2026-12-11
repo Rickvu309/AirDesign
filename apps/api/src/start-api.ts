@@ -144,7 +144,9 @@ export function startApi(
   })
   if (!trimHistory)
     server.once("listening", () => {
-      void countOldHistory(deckUrl, (line) => write("stdout", line))
+      countOldHistory(deckUrl, (line) => write("stdout", line)).catch(() => {
+        write("stderr", "api old history count failed")
+      })
     })
   const sockets = new Set<Socket>()
   server.on("connection", (socket) => {
