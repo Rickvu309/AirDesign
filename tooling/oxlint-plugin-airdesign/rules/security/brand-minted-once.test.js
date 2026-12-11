@@ -117,6 +117,26 @@ expectAccepts(
   'export { byAgent, byPerson, type EditBy } from "./edit-by.js"\n',
   rule,
 )
+expectRejects(
+  "an agent answer casting a deck's picture name fails",
+  "packages/agent/src/picture-sizes.ts",
+  'import type { StoredPicture } from "@airdesign/catalog"\nexport const held = (paint) => paint.asset as StoredPicture\n',
+  rule,
+  "Cast to StoredPicture only in packages/catalog/src/stored-picture.ts",
+)
+expectRejects(
+  "a fetch casting a raw address fails",
+  "apps/api/src/platform/site-icons.ts",
+  'import type { WebAddress } from "./web-address.js"\nexport const home = (raw) => raw as unknown as WebAddress\n',
+  rule,
+  "Cast to WebAddress only in apps/api/src/platform/web-address.ts",
+)
+expectAccepts(
+  "the stored picture reader casts once it has read the name",
+  "packages/catalog/src/stored-picture.ts",
+  "export const read = (raw) => (/^[0-9a-f]{64}$/.test(raw) ? (raw as StoredPicture) : undefined)\n",
+  rule,
+)
 expectAccepts(
   "a page route minting a person passes",
   route,

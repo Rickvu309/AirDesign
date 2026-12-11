@@ -1,4 +1,4 @@
-import type { DeckId, StoredPicture } from "@airdesign/catalog"
+import { type DeckId, readStoredPicture, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -57,7 +57,7 @@ type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "
 
 type CloneFrom = {
   readonly fold: doom.Doom
-  readonly media: (assets: readonly string[]) => Promise<readonly Held[]>
+  readonly media: (assets: readonly StoredPicture[]) => Promise<readonly Held[]>
 }
 type CloneInto = {
   readonly deck: DeckId
@@ -145,7 +145,7 @@ export async function cloneDeck(
   const landed = doom.applyEdit(doom.emptyDoom, { ...read, rev: doom.rev(1) })
   if (doom.isRefusal(landed)) return { ok: false, refusal: "payload" }
   if (into.room !== undefined && !(await into.room())) return { ok: false, refusal: "limit" }
-  const sources = await from.media([...doom.imageAssets(landed)])
+  const sources = await from.media([...doom.imageAssets(landed)].flatMap((asset) => readStoredPicture(asset) ?? []))
   const copied = await copyObjects(db, store, sources, (sha) => mediaKey(into.email, into.deck, sha), into.email)
   if (!Array.isArray(copied)) return copied as Refused
   const counts = doom.countsOf(landed)
