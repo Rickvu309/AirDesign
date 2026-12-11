@@ -162,7 +162,7 @@ function refusalOf(body: Record<string, unknown>): DoomRefusal {
       refused: refused as doom.Refusal["refused"],
       ...(typeof node === "string" ? { node: node as doom.NodeId } : {}),
       ...(typeof prop === "string" ? { prop: prop as doom.WriteKey } : {}),
-      ...(field === "account" ? { field } : {}),
+      ...(field === "account" || field === "deck" ? { field } : {}),
     }
   }
   return typeof refusal === "string" && (doomRefusals as readonly string[]).includes(refusal)

@@ -7,7 +7,12 @@ export type DeckStatus =
   | { readonly kind: "failing" }
   | { readonly kind: "blocked" }
   | { readonly kind: "storage-failed" }
-  | { readonly kind: "set-aside"; readonly edits: number; readonly tooLarge: boolean }
+  | {
+      readonly kind: "set-aside"
+      readonly edits: number
+      readonly tooLarge: boolean
+      readonly full?: "account" | "deck"
+    }
 
 export type Reach = "reached" | "offline" | "failing" | "blocked"
 
@@ -32,10 +37,12 @@ export function statusOf(
   const { aside } = shown
   if (aside.length > 0) {
     const edits = aside.length
-    const tooLarge = aside.some((notice) => notice.refused === "limit" && notice.field !== "account")
-    return last.kind === "set-aside" && last.edits === edits && last.tooLarge === tooLarge
+    const limited = aside.filter((notice) => notice.refused === "limit")
+    const full = limited.map((notice) => notice.field).find((field) => field === "account" || field === "deck")
+    const tooLarge = limited.some((notice) => notice.field !== "account" && notice.field !== "deck")
+    return last.kind === "set-aside" && last.edits === edits && last.tooLarge === tooLarge && last.full === full
       ? last
-      : { kind: "set-aside", edits, tooLarge }
+      : { kind: "set-aside", edits, tooLarge, ...(full === undefined ? {} : { full }) }
   }
   if (shown.unsent === 0) return plain.saved
   if (!shown.kept) return plain.storageFailed

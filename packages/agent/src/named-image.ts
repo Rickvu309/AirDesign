@@ -46,7 +46,7 @@ export const imageReasons = {
   unknown: "it is not an https address, brand:<name or domain>, or an image hash from this deck or uploadLink().",
   absent: "this deck holds no picture with that hash.",
   many: `the call names more than ${String(imagesPerCall)} images. Send the rest in another call.`,
-  full: "the deck or its owner's account is at its storage limit. Tell the person.",
+  full: "the deck or this account is at its storage limit. Tell the person.",
   store: "the file could not be stored. Try again later.",
   none: "no logo was found for that brand. Try its domain, such as brand:stripe.com.",
   small: "its site only offers icons under 64 px, which print blurry.",

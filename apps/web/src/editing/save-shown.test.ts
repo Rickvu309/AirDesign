@@ -41,4 +41,11 @@ describe("what the editor shows for a deck's status", () => {
     expect(aside(3, false)).toEqual({ notice: "set-aside", save: "unsaved" })
     expect(aside(2, true)).toEqual({ notice: "set-aside-too-large", save: "unsaved" })
   })
+
+  it("says the account or the deck is full when the server refused an edit for room", () => {
+    const full = (where: "account" | "deck") =>
+      saveShown({ status: { kind: "set-aside", edits: 1, tooLarge: false, full: where }, online: true })
+    expect(full("account")).toEqual({ notice: "account-full", save: "unsaved" })
+    expect(full("deck")).toEqual({ notice: "deck-full", save: "unsaved" })
+  })
 })

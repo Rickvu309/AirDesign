@@ -140,8 +140,11 @@ export function doomRefused(refusal: doom.IntentRefusal | doom.Refusal, more: Re
   })
 }
 
+const deckFull = "This deck is full, so nothing landed. Only its owner can change it now. Tell the person."
+
 export function hostRefused(refusal: DoomRefusal): Answer {
   if (refusal.refusal !== "edit") return refused(hostCodes[refusal.refusal])
   if (refusal.field === "account") return refused("full")
+  if (refusal.field === "deck") return refused("limit", { note: deckFull })
   return doomRefused(refusal)
 }
