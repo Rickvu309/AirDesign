@@ -232,7 +232,7 @@ Caps what each account spends on Aira's model each week, in US dollars, reset ev
 
 ### AIRA_WEEKLY_CEILING
 
-Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. With nothing set the cap is 200 dollars. On your own server set off for no shared cap, or your own amount.
+Caps what every account together spends on Aira's model each week, in US dollars, reset every Monday, so many accounts cannot add up to an unbounded bill. Accounts younger than a week share a quarter of it, so new accounts cannot use up the rest. With nothing set the cap is 200 dollars. On your own server set off for no shared cap, or your own amount.
 
 - Value: an amount of US dollars, or off, such as `off`.
 - Default: `200`.

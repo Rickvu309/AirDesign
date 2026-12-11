@@ -1,4 +1,7 @@
+import { createHash } from "node:crypto"
+
 import { allowance, usage, type Command, type Ledger } from "@airdesign/usage"
+import { accountMade } from "../account/account.js"
 import type { Sql } from "../platform/pool.js"
 import { mailboxOf } from "./mailbox.js"
 
@@ -22,16 +25,49 @@ export function weekUsage(ledger: Pick<Stored, "spent" | "monday">, cap: number 
   }
 }
 
-export type OthersSpent = { readonly mailbox: number; readonly everyone: number }
+export type OthersSpent = {
+  readonly mailbox: number
+  readonly everyone: number
+  readonly newcomers: number
+  readonly kept: number
+  readonly newcomer: boolean
+}
+
+function digest(value: string): string {
+  return createHash("sha256").update(value).digest("hex")
+}
 
 export async function othersSpent(db: Sql, account: string, now: number): Promise<OthersSpent> {
-  const found = await db.query<{ mailbox: string; everyone: string }>(
-    `select coalesce(sum(spent + hold) filter (where mailbox = $2), 0) as mailbox,
-       coalesce(sum(spent + hold), 0) as everyone
-     from session.aira_ledger where email <> $1 and monday >= $3`,
-    [account, mailboxOf(account), new Date(weekStart(now))],
+  await db.query("delete from session.aira_spend where monday < $1", [new Date(weekStart(now))])
+  const found = await db.query<{
+    mailbox: string
+    everyone: string
+    newcomers: string
+    kept: string
+    newcomer: boolean
+  }>(
+    `select coalesce(sum(spent) filter (where who <> $1 and box = $2), 0) as mailbox,
+       coalesce(sum(spent) filter (where who <> $1), 0) as everyone,
+       coalesce(sum(spent) filter (where who <> $1 and since > $4), 0) as newcomers,
+       coalesce(sum(spent) filter (where who = $1), 0) as kept,
+       coalesce(least($5::timestamptz, min(since) filter (where box = $2)) > $4, true) as newcomer
+     from session.aira_spend where monday >= $3`,
+    [
+      digest(account),
+      digest(mailboxOf(account)),
+      new Date(weekStart(now)),
+      new Date(now - weekLength),
+      await accountMade(db, account),
+    ],
   )
-  return { mailbox: Number(found.rows[0]?.mailbox ?? 0), everyone: Number(found.rows[0]?.everyone ?? 0) }
+  const row = found.rows[0]
+  return {
+    mailbox: Number(row?.mailbox ?? 0),
+    everyone: Number(row?.everyone ?? 0),
+    newcomers: Number(row?.newcomers ?? 0),
+    kept: Number(row?.kept ?? 0),
+    newcomer: row?.newcomer ?? true,
+  }
 }
 
 export async function readUsage(db: Sql, account: string, now: number, cap: number = allowance): Promise<WeekUsage> {
@@ -41,15 +77,18 @@ export async function readUsage(db: Sql, account: string, now: number, cap: numb
   )
   const row = found.rows[0]
   const current = weekStart(now)
-  const shared = (await othersSpent(db, account, now)).mailbox
-  if (row === undefined || row.monday.getTime() < current) return weekUsage({ spent: shared, monday: current }, cap)
-  return weekUsage({ spent: Number(row.spent) + shared, monday: row.monday.getTime() }, cap)
+  const others = await othersSpent(db, account, now)
+  if (row === undefined) return weekUsage({ spent: others.kept + others.mailbox, monday: current }, cap)
+  if (row.monday.getTime() < current) return weekUsage({ spent: others.mailbox, monday: current }, cap)
+  return weekUsage({ spent: Number(row.spent) + others.mailbox, monday: row.monday.getTime() }, cap)
 }
 
 export async function readLedger(db: Sql, account: string, now: number): Promise<Stored> {
   await db.query(
-    "insert into session.aira_ledger (email, monday, mailbox) values ($1, $2, $3) on conflict (email) do nothing",
-    [account, new Date(weekStart(now)), mailboxOf(account)],
+    `insert into session.aira_ledger (email, monday, mailbox, spent)
+     select $1, $2, $3, coalesce((select spent from session.aira_spend where monday = $2 and who = $4), 0)
+     on conflict (email) do nothing`,
+    [account, new Date(weekStart(now)), mailboxOf(account), digest(account)],
   )
   const found = await db.query<{
     spent: string
@@ -70,21 +109,37 @@ export async function readLedger(db: Sql, account: string, now: number): Promise
   }
 }
 
+const writeSql = `
+with written as (
+  update session.aira_ledger set spent = $2, hold = $3, turn = $4, week = $5, outside = $6, monday = $7, mailbox = $8
+  where email = $1
+  returning email
+), kept as (
+  insert into session.aira_spend (monday, who, box, spent, since)
+  select $7, $9, $10, $2 + $3,
+    coalesce(least($11::timestamptz, (select min(since) from session.aira_spend where box = $10 and monday >= $7)), $7)
+  from written
+  on conflict (monday, who) do update set box = excluded.box, spent = excluded.spent,
+    since = least(session.aira_spend.since, excluded.since)
+)
+delete from session.aira_spend where monday < $7 and exists (select 1 from written)
+`
+
 export async function writeLedger(db: Sql, account: string, ledger: Stored): Promise<void> {
-  await db.query(
-    `update session.aira_ledger set spent = $2, hold = $3, turn = $4, week = $5, outside = $6, monday = $7, mailbox = $8
-     where email = $1`,
-    [
-      account,
-      ledger.spent,
-      ledger.open?.hold ?? 0,
-      ledger.open?.turn ?? null,
-      ledger.week,
-      ledger.outside,
-      new Date(ledger.monday),
-      mailboxOf(account),
-    ],
-  )
+  const mailbox = mailboxOf(account)
+  await db.query(writeSql, [
+    account,
+    ledger.spent,
+    ledger.open?.hold ?? 0,
+    ledger.open?.turn ?? null,
+    ledger.week,
+    ledger.outside,
+    new Date(ledger.monday),
+    mailbox,
+    digest(account),
+    digest(mailbox),
+    await accountMade(db, account),
+  ])
 }
 
 export function applied(

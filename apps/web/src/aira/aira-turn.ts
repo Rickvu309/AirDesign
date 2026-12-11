@@ -31,6 +31,7 @@ async function refusedTurn(response: Response): Promise<Turned> {
     const seconds = Number(response.headers.get("retry-after"))
     if (Number.isSafeInteger(seconds) && seconds > 0 && seconds <= 300) return { kind: "wait", ms: seconds * 1_000 }
   }
+  if (response.status === 402 && body?.refusal === "newcomers") return { kind: "ended", end: "newcomers", usage }
   if (response.status === 402) return { kind: "ended", end: "out-of-usage", usage }
   if (response.status === 409 && body?.refusal === "open") return { kind: "ended", end: "turn-open", usage }
   if (response.status === 401) return { kind: "ended", end: "signed-out", usage }

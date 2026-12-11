@@ -111,6 +111,14 @@ describe("a request that could not finish", () => {
     },
   )
 
+  it("tells a new account that Aira is busy for new accounts and when it can ask again", () => {
+    const markup = plain(view(exchange([], "newcomers", ["r1"]), () => undefined))
+    expect(markup).toContain(airaCopy.newcomersTitle)
+    expect(markup).toContain(airaCopy.editsKept)
+    expect(markup).not.toContain(productCopy.usageLimitTitle)
+    expect(markup).not.toContain(airaCopy.retry)
+  })
+
   it("offers Try again when it failed and a retry can work", () => {
     expect(view(exchange([], "failed"), () => undefined)).toContain(airaCopy.retry)
   })

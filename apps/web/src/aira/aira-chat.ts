@@ -39,6 +39,7 @@ export type AiraEnd =
   | "turn-open"
   | "cut-off"
   | "out-of-usage"
+  | "newcomers"
   | "signed-out"
   | "country"
   | "off"

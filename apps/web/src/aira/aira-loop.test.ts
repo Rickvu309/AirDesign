@@ -330,6 +330,14 @@ describe("Aira's loop in the browser", () => {
     expect(done.exchanges[0]?.runs).toEqual(["run-1"])
   })
 
+  it("ends with the new account words when the server says the new account share is spent", async () => {
+    const mine = { used: 0.5, allowed: 4, resets: usage.resets }
+    const link = scripted([{ status: 402, body: { ok: false, refusal: "newcomers", usage: mine } }], [])
+    const { done } = await asking(airaChat(deck), "Retitle", link)
+    expect(done.exchanges[0]?.end).toBe("newcomers")
+    expect(done.usage).toEqual(mine)
+  })
+
   it("sends what the person added during the run with the next turn", async () => {
     const link = scripted(
       [{ lines: [ended([editCall])] }, { lines: [said("Ok"), ended([{ type: "text", text: "Ok" }])] }],

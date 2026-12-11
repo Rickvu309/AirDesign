@@ -14,6 +14,12 @@ export function ceilingOf(settings: { readonly limits?: AiraLimits } | undefined
   return (settings?.limits ?? hostedLimits).ceiling ?? Number.POSITIVE_INFINITY
 }
 
+const newcomerShare = 0.25
+
+export function newcomerCeilingOf(settings: { readonly limits?: AiraLimits } | undefined): number {
+  return Math.floor(ceilingOf(settings) * newcomerShare)
+}
+
 const supportedCountries: ReadonlySet<string> = new Set(
   (
     "AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CO KM CG CD " +

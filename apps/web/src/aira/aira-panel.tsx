@@ -136,7 +136,8 @@ export function AiraPanel({
     loaded,
     refresh: refreshUsage,
   } = useWeekUsage(chat.usage, online, start.usage)
-  const limit = last?.end === "out-of-usage" && usage !== null ? airaBackOn(resetsWhen(usage.resets)) : undefined
+  const limited = last?.end === "out-of-usage" || last?.end === "newcomers"
+  const limit = limited && usage !== null ? airaBackOn(resetsWhen(usage.resets)) : undefined
   const off = offHere || last?.end === "off"
   const notOffered = !available || last?.end === "country"
   const blocked = off
