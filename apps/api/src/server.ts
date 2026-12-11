@@ -344,6 +344,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
           options.track(called.email, { event: "deck_created", properties: { source: called.source } }),
       }),
       sendFeedback: (text, once) => options.reports.save(called.email, { text }, "agent", once),
+      ...(options.truth === undefined ? {} : { truth: options.truth }),
       admit: (kind) => admitCaller(options.session, called.email, kind, at, called.agentKey),
     },
     {

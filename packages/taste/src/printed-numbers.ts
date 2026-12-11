@@ -1,9 +1,10 @@
-import { keysOf } from "../tree/index.js"
+import { keysOf } from "./tree/index.js"
 
 export type Printed = { readonly lo: number; readonly hi: number; readonly unit: string }
 
 const scales: Readonly<Record<string, number>> = { k: 1e3, K: 1e3, m: 1e6, M: 1e6, bn: 1e9, B: 1e9, T: 1e12 }
-const numberShape = /(?<sign>[−+-]?)(?<digits>\d[\d,]*(?:\.\d+)?)(?<scale>bn|[kKmMBT])?(?![\p{L}\d])/gu
+const numberShape =
+  /(?<sign>[−+-]?)(?<![\d,])(?=(?<digits>\d[\d,]*(?:\.\d+)?))\k<digits>(?<scale>bn|[kKmMBT])?(?![\p{L}\d])/gu
 
 export function printedNumber(chars: string): Printed | undefined {
   const found = [...chars.matchAll(numberShape)]
@@ -79,11 +80,14 @@ export function dataOf(props: Readonly<Record<string, unknown>>): readonly Datum
   })
 }
 
+const withoutSuffix = (chars: string, suffix: unknown) =>
+  typeof suffix === "string" && suffix !== "" && chars.endsWith(suffix) ? chars.slice(0, -suffix.length) : chars
+
 export function numbersApart(props: Readonly<Record<string, unknown>>, texts: Texts): readonly string[] {
   return dataOf(props).flatMap(({ label, value }) => {
     const chars = label.flatMap((name) => texts.get(name) ?? [])
     if (chars.length !== 1) return []
-    const printed = printedNumber(chars[0]!)
+    const printed = printedNumber(withoutSuffix(chars[0]!, props.suffix))
     if (printed === undefined) return []
     const slack = 1e-9 * Math.max(1, Math.abs(value))
     return value >= printed.lo - slack && value <= printed.hi + slack

@@ -21,6 +21,7 @@ import { FolderOriginalStore } from "./platform/folder-original-store.js"
 import { FontSource } from "./platform/font-source.js"
 import { createSignals, type Signals } from "./signals/signals.js"
 import { watchThread } from "./signals/thread-watch.js"
+import { truthTally } from "./signals/truth-tally.js"
 
 type Environment = Readonly<Record<string, string | undefined>>
 
@@ -71,7 +72,9 @@ export function startApi(
   session.on("error", () => undefined)
   deck.on("error", () => undefined)
   const listen = new DeckListen(listenUrl)
-  const originals = r2 === undefined ? new FolderOriginalStore(filesFolder, publicOrigin) : new R2OriginalStore(r2)
+  const truth = truthTally(r2 === undefined ? "folder" : "r2")
+  const stored = r2 === undefined ? new FolderOriginalStore(filesFolder, publicOrigin) : new R2OriginalStore(r2)
+  const originals = Object.assign(stored, { misnamed: truth.misnamed })
   const send: Sender =
     mail.kind === "resend"
       ? (each) => sendWithResend(each, mail)
@@ -93,11 +96,13 @@ export function startApi(
       return (user + system) / 1_000
     },
     minute: (numbers) => {
+      const broken = truth.drain()
       write(
         "stdout",
-        `thread worst ${String(numbers.worst_ms)} ms p50 ${String(numbers.p50_ms)} ms p99 ${String(numbers.p99_ms)} ms held ${String(numbers.held)}`,
+        `thread worst ${String(numbers.worst_ms)} ms p50 ${String(numbers.p50_ms)} ms p99 ${String(numbers.p99_ms)} ms held ${String(numbers.held)} broken ${String(broken.reduce((sum, { count }) => sum + count, 0))}`,
       )
       track(undefined, { event: "thread_delay", properties: scrubbed(numbers) })
+      for (const found of broken) track(undefined, { event: "truth_broken", properties: scrubbed(found) })
     },
     held: (hold) => track(undefined, { event: "thread_held", properties: scrubbed(hold) }),
   })
@@ -134,6 +139,7 @@ export function startApi(
     crash: track.crash,
     instrumentMcp: track.mcp,
     watch,
+    truth,
     ...(intercom && { intercom }),
     trimHistory,
     ...(compareFontLayout

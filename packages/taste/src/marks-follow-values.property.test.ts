@@ -1,7 +1,8 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
 
-import { caseOf, defaultPropSets, drawingOf, kitBlocks, printedNumber, type Drawing } from "./testing/truth.js"
+import { printedNumber } from "./printed-numbers.js"
+import { caseOf, defaultPropSets, drawingOf, kitBlocks, type Drawing } from "./testing/truth.js"
 
 const countedFromFloor: Readonly<Record<string, string>> = {
   waterfall: "a total marked by an axis break starts at the broken axis's floor",

@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto"
 import { inspect } from "node:util"
 import { buildStamp, viewTools } from "@airdesign/catalog"
+import { blockOf } from "@airdesign/taste"
 import { instrument, PostHog } from "@posthog/mcp"
 import * as Sentry from "@sentry/node"
 import { crashProperties, type Crash } from "./crash.js"
@@ -14,6 +15,15 @@ const clientFormat = (value: unknown): value is string => typeof value === "stri
 const refusal = (value: unknown): value is string => typeof value === "string" && /^[a-z][a-z0-9_-]{0,39}$/.test(value)
 const routeName = (value: unknown): value is string =>
   typeof value === "string" && /^(none|(any|GET|POST) \/[A-Za-z0-9/._-]{0,80})$/.test(value)
+
+const oneOf =
+  (listed: readonly string[]) =>
+  (value: unknown): value is string =>
+    typeof value === "string" && listed.includes(value)
+const truths = oneOf(["numbers-follow-data", "redraw-keeps-hand", "picture-named"])
+const truthKinds = oneOf(["printed", "total", "changed", "unmarked", "fault", "folder", "r2", "other"])
+const kitBlock = (value: unknown): value is string =>
+  typeof value === "string" && (value === "none" || blockOf(value)?.name === value)
 
 const allowed = {
   signed_up: {},
@@ -33,6 +43,7 @@ const allowed = {
   },
   thread_delay: { worst_ms: number, p50_ms: number, p99_ms: number, held: number },
   thread_held: { held_ms: number, cpu_ms: number, route: routeName, tool: refusal, running: number },
+  truth_broken: { invariant: truths, kind: truthKinds, block: kitBlock, count: number },
 } satisfies Record<string, Record<string, (value: unknown) => boolean>>
 
 type Name = keyof typeof allowed

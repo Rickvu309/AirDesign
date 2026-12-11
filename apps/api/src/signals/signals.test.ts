@@ -33,6 +33,10 @@ const events = [
     event: "thread_held",
     properties: { held_ms: 2_412, cpu_ms: 2_398, route: "any /mcp", tool: "airdesign_execute", running: 1 },
   },
+  {
+    event: "truth_broken",
+    properties: { invariant: "redraw-keeps-hand", kind: "changed", block: "butterfly", count: 2 },
+  },
 ] satisfies readonly Signal[]
 
 afterEach(() => {
@@ -41,7 +45,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it("sends exactly the fourteen personless event payloads, each with the commit and version it was built from", () => {
+it("sends exactly the fifteen personless event payloads, each with the commit and version it was built from", () => {
   const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(new Response())
   vi.stubGlobal("fetch", fetch)
   const timeout = vi.spyOn(AbortSignal, "timeout")
@@ -101,6 +105,17 @@ it("rejects unlisted names and properties at the send boundary", () => {
     undefined,
     { event: "thread_held", properties: { ...held, tool: "Rewrite the plan" } },
   ])
+  const broken = { invariant: "numbers-follow-data", kind: "printed", block: "bar", count: 1 }
+  for (const leak of [
+    { block: "Revenue by region" },
+    { block: "deck/revenue" },
+    { block: "layer_9f2c" },
+    { kind: "4242.42" },
+    { invariant: "owner@example.com" },
+    { count: "4242.42" },
+    { deck: "d1" },
+  ])
+    Reflect.apply(track, undefined, [undefined, { event: "truth_broken", properties: { ...broken, ...leak } }])
   expect(fetch).not.toHaveBeenCalled()
 })
 

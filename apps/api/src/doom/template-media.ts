@@ -18,5 +18,5 @@ export async function templateMediaBytes(
   if (store === undefined) return undefined
   const key = (await db.query<{ key: string }>(templateMediaReadSql, [parsed.template, parsed.sha256, email])).rows[0]
     ?.key
-  return key === undefined ? undefined : shownMedia(namedBytes(await store.read(key), parsed.sha256))
+  return key === undefined ? undefined : shownMedia(namedBytes(await store.read(key), parsed.sha256, store))
 }

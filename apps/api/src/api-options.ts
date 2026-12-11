@@ -15,6 +15,7 @@ import type { AccountLimits } from "./platform/account-limits.js"
 import type { Sql } from "./platform/pool.js"
 import type { InstrumentMcp, ReportCrash, Track } from "./signals/signals.js"
 import type { ThreadWatch } from "./signals/thread-watch.js"
+import type { Tally } from "./signals/truth-tally.js"
 
 export type ApiOptions = {
   readonly session: Sql
@@ -51,6 +52,7 @@ export type ApiOptions = {
   readonly crash?: ReportCrash
   readonly instrumentMcp?: InstrumentMcp
   readonly watch?: ThreadWatch
+  readonly truth?: Tally
   readonly intercom?: IntercomSecrets
   readonly trimHistory?: boolean
 }

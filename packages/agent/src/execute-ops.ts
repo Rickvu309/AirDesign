@@ -15,6 +15,7 @@ import { leavingMeasure } from "./leaving-measure.js"
 import { laidOnce } from "./read-nodes.js"
 import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
+import { type Redrawn, redrawSample, sampledRedraw } from "./redraw-truth.js"
 import { stepped, type OperationContext } from "./operation.js"
 import { deckOperationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
@@ -22,6 +23,7 @@ export type Plan = {
   readonly opened: Opened
   readonly host: DeckHost
   readonly pendingFonts: ReadonlySet<string>
+  readonly once: string
   readonly run: string
   readonly session: doom.IntentSession
   readonly pictures: Map<string, doom.Natural>
@@ -35,6 +37,7 @@ export type Plan = {
   readonly intentOps: { readonly op: number; readonly verb: Verb }[]
   readonly detached: Map<doom.NodeId, number>
   readonly changedWrites: Set<doom.Write>
+  readonly redraws: Redrawn[]
   readonly names: Map<string, string>
   readonly shots: doom.NodeId[]
   retired?: string
@@ -83,6 +86,7 @@ export function newPlan(
     opened,
     host,
     pendingFonts,
+    once,
     run,
     session,
     pictures,
@@ -95,6 +99,7 @@ export function newPlan(
     intentOps: [],
     detached: new Map(),
     changedWrites: new Set(),
+    redraws: [],
     names: new Map(),
     shots: [],
   }
@@ -182,6 +187,12 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
   plan.intentOps.push({ op, verb })
   for (const write of stepped.changedWrites) plan.changedWrites.add(write)
   noteDetached(plan.detached, stepped.changedWrites, op)
+  const every = plan.host.truth === undefined ? undefined : (plan.host.truth.every ?? redrawSample)
+  const redrawn =
+    every === undefined
+      ? undefined
+      : sampledRedraw(plan.once, plan.view, stepped.view, intent, stepped.changedWrites, every)
+  if (redrawn !== undefined) plan.redraws.push(redrawn)
   plan.view = stepped.view
   return stepped.added
 }
