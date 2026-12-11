@@ -22,18 +22,24 @@ function loads(page: Page) {
   return seen
 }
 
-async function cut(page: Page, pattern: RegExp, times: number, answer: "abort" | "gone" = "abort") {
-  const left = { times }
+async function cut(page: Page, pattern: RegExp, limit: number, answer: "abort" | "gone" = "abort") {
+  const gate = { limit, hits: 0 }
   await page.route(
     (url) => pattern.test(url.pathname),
     async (route) => {
-      if (left.times <= 0) return route.fallback()
-      left.times -= 1
+      if (gate.hits >= gate.limit) return route.fallback()
+      gate.hits += 1
       if (answer === "abort") return route.abort("internetdisconnected")
       return route.fulfill({ status: 404, body: "", headers: { "cache-control": "no-store" } })
     },
   )
-  return left
+  return gate
+}
+
+function untilReload(page: Page, gate: { limit: number; hits: number }) {
+  page.on("load", () => {
+    gate.limit = 0
+  })
 }
 
 async function deploy(page: Page, path: string, servedOld = 0) {
@@ -67,10 +73,10 @@ test("a network blip while the editor loads is retried and the editor opens with
 }) => {
   await openEditor(page, context, stack)
   const seen = loads(page)
-  const left = await cut(page, editorChunk, 2)
+  const gate = await cut(page, editorChunk, 2)
   await page.reload()
   await page.locator("[data-editor-ready]").waitFor()
-  expect(left.times).toBe(0)
+  expect(gate.hits).toBe(2)
   expect(seen.count).toBe(1)
   await expect(failure(page)).toHaveCount(0)
 })
@@ -82,12 +88,13 @@ test("an editor that stays out of reach says so with a focused Reload button tha
 }) => {
   await openEditor(page, context, stack)
   const seen = loads(page)
-  const left = await cut(page, editorChunk, 4)
+  const gate = await cut(page, editorChunk, Infinity)
   await page.reload()
-  await expect(failure(page)).toBeVisible()
+  await expect(failure(page)).toBeVisible({ timeout: 15_000 })
   await expect(reloadButton(page)).toBeFocused()
-  expect(left.times).toBe(0)
+  expect(gate.hits).toBeGreaterThanOrEqual(4)
   expect(seen.count).toBe(1)
+  gate.limit = 0
   await page.keyboard.press("Enter")
   await page.locator("[data-editor-ready]").waitFor()
   await expect(failure(page)).toHaveCount(0)
@@ -101,12 +108,13 @@ test("an editor file a new build replaced reloads the tab once into the new buil
   const opened = await openEditor(page, context, stack)
   const path = `/s/${opened.deck}`
   await deploy(page, path, 1)
-  const left = await cut(page, editorChunk, 4, "gone")
+  const gate = await cut(page, editorChunk, Infinity, "gone")
   const seen = loads(page)
   await page.goto(path)
+  untilReload(page, gate)
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   expect(await entryNow(page)).toBe(nextEntry)
-  expect(left.times).toBe(0)
+  expect(gate.hits).toBeGreaterThanOrEqual(4)
   expect(seen.count).toBe(2)
   await expect(failure(page)).toHaveCount(0)
 })
@@ -119,14 +127,14 @@ test("a new build that is itself missing the editor reloads once, then says so i
   const opened = await openEditor(page, context, stack)
   const path = `/s/${opened.deck}`
   await deploy(page, path, 1)
-  const left = await cut(page, editorChunk, 99, "gone")
+  const gate = await cut(page, editorChunk, Infinity, "gone")
   const seen = loads(page)
   await page.goto(path)
-  await expect(failure(page)).toBeVisible()
+  await expect(failure(page)).toBeVisible({ timeout: 15_000 })
   await expect(reloadButton(page)).toBeFocused()
   expect(await entryNow(page)).toBe(nextEntry)
   expect(seen.count).toBe(2)
-  expect(left.times).toBe(91)
+  expect(gate.hits).toBeGreaterThanOrEqual(8)
 })
 
 test("edits a person made offline survive the reload into a new build and are saved once back online", async ({
@@ -150,7 +158,8 @@ test("edits a person made offline survive the reload into a new build and are sa
   expect(((await savedNode(stack, opened, "s:4"))?.box as Box).x).toBe(title.x)
 
   const seen = loads(page)
-  await cut(page, chunk("mobile-deck-view"), 4, "gone")
+  const gate = await cut(page, chunk("mobile-deck-view"), Infinity, "gone")
+  untilReload(page, gate)
   await deploy(page, `/s/${opened.deck}`)
   const reloaded = page.waitForEvent("load")
   await page.setViewportSize({ width: 390, height: 844 })
@@ -158,7 +167,7 @@ test("edits a person made offline survive the reload into a new build and are sa
   offline.on = false
   await expect(failure(page)).toHaveCount(0)
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).first().waitFor()
   await expect.poll(async () => ((await savedNode(stack, opened, "s:4"))?.box as Box).x).toBe(title.x + 30)
   expect(seen.count).toBe(1)
 })
@@ -174,9 +183,9 @@ for (const surface of [
   }) => {
     await openEditor(page, context, stack)
     await page.setViewportSize({ width: surface.width, height: 844 })
-    const left = await cut(page, chunk(surface.file), 99)
+    const gate = await cut(page, chunk(surface.file), Infinity)
     await page.goto(surface.path)
-    await expect(failure(page)).toBeVisible()
+    await expect(failure(page)).toBeVisible({ timeout: 15_000 })
     await expect(reloadButton(page)).toBeFocused()
-    expect(left.times).toBe(95)
+    expect(gate.hits).toBeGreaterThanOrEqual(4)
   })

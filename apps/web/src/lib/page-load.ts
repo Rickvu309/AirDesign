@@ -14,7 +14,7 @@ export type Recovery = {
 }
 
 export const browserRecovery = (report: (error: unknown) => void): Recovery => ({
-  waits: [500, 1_500, 3_000],
+  waits: [300, 1_000, 2_000],
   wait: (pause) => new Promise((done) => setTimeout(done, pause)),
   newerBuild: () => servesNewerBuild(),
   reload: () => reloadOnce(),
