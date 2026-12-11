@@ -119,3 +119,31 @@ it("leaves an object already stored as a file to save as it is", async () => {
   await new R2OriginalStore(settings, now).download(key)
   expect(fetched.mock.calls.map(([request]) => request.method)).toEqual(["HEAD"])
 })
+
+it.for([
+  [
+    "refuses the copy",
+    (request: Request) =>
+      new Response(null, { status: request.method === "HEAD" ? 200 : 403, headers: { "content-type": "image/png" } }),
+  ],
+  [
+    "fails the copy",
+    (request: Request) =>
+      new Response(null, { status: request.method === "HEAD" ? 200 : 501, headers: { "content-type": "text/html" } }),
+  ],
+  ["fails the header read", () => new Response(null, { status: 500 })],
+  [
+    "cannot be reached",
+    () => {
+      throw new TypeError("network")
+    },
+  ],
+] as const)("still signs a picture's download when the store %s, as a file to save", async ([, answer]) => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (request: Request) => answer(request)),
+  )
+  const url = new URL((await new R2OriginalStore(settings, now).download(key)).url)
+  expect(url.searchParams.get("response-content-type")).toBe("application/octet-stream")
+  expect(url.searchParams.get("response-content-disposition")).toBe("attachment")
+})

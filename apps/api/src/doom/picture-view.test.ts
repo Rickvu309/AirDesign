@@ -142,6 +142,22 @@ describe("a drawing is kept only once it is paid for, and only while its picture
     expect(await store.read("media/full/deck/logo.full")).toBeUndefined()
   }, 60_000)
 
+  it("draws a picture refused for lack of room once its owner has room again", async () => {
+    const store = new LocalOriginalStore()
+    let room = false
+    const viewing = {
+      key: "media/freed/deck/logo",
+      store,
+      lane: "freed@example.com",
+      size: "card",
+      charge: async () => room,
+    } as const
+    expect(await viewOf(logo, viewing)).toBeUndefined()
+    room = true
+    expect((await viewOf(logo, viewing)) instanceof Uint8Array).toBe(true)
+    expect(await store.read("media/freed/deck/logo.card")).toBeInstanceOf(Uint8Array)
+  }, 60_000)
+
   it("gives the charge back when another server kept the same drawing first", async () => {
     const store = new LocalOriginalStore()
     const racing = Object.assign(Object.create(store) as LocalOriginalStore, {
