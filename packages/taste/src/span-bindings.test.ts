@@ -83,7 +83,7 @@ it("reports an unbound mono span when its template requires a binding", () => {
 it("recovers legacy mono bindings and keeps a manually set font", () => {
   const placedBlock = placed()
   const [hand, ...original] = mono(placedBlock.doom)
-  const legacy = placedBlock.edit.writes.filter((write) => !write.prop.startsWith("hand."))
+  const legacy = placedBlock.edit.writes.filter((write) => doom.cellOf(write.prop)?.kind !== "mark")
   const writes = legacy.map((write) => {
     if (write.prop === "bound")
       return {

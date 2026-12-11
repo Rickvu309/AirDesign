@@ -1,3 +1,4 @@
+import { cellOf } from "./cell-kinds.js"
 import { bytesOf, limits } from "./limits.js"
 import { type JsonObject, type Reader, describe, naming, reject, unsafe } from "./read-kit.js"
 
@@ -21,14 +22,12 @@ export function readDefinitionKey(raw: unknown): DefinitionKey | undefined {
 
 export const definitionKey = (name: string, v: number): string => `${name}@${String(v)}`
 
-export const isDefinitionWriteKey = (key: string): key is DefinitionWriteKey => key.startsWith(writePrefix)
-
 export function readDefinitionWriteKey(raw: unknown): DefinitionWriteKey | undefined {
-  if (typeof raw !== "string" || !isDefinitionWriteKey(raw)) return undefined
-  return readDefinitionKey(raw.slice(writePrefix.length)) === undefined ? undefined : raw
+  const cell = typeof raw === "string" ? cellOf(raw) : undefined
+  return cell?.kind === "definition" && readDefinitionKey(cell.entry) !== undefined
+    ? (raw as DefinitionWriteKey)
+    : undefined
 }
-
-export const entryOf = (key: DefinitionWriteKey): string => key.slice(writePrefix.length)
 
 export const definitionWriteKey = (entry: string): DefinitionWriteKey => `${writePrefix}${entry}`
 

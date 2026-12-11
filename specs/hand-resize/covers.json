@@ -5,19 +5,19 @@
       "file": "packages/taste/src/refit-blocks.ts",
       "names": ["redrawBlocks", "refitBlocks"],
       "digest": "ef4a1a28a34d",
-      "blob": "07b6797f06bf3483235c7983ec3b2728ec6c0445"
+      "blob": "7128ea036e3e4014cdddd95e3ace4f78c8c4dbc1"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["marksWithFields", "redrawnOver", "undo"],
-      "digest": "31f065a224cf",
-      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
+      "digest": "58f188957245",
+      "blob": "19f4644ac3c2af5058a069a335ed66f397d31bc4"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["handWrites"],
-      "digest": "391c4e304188",
-      "blob": "4b40f4212b16c4e27314c50b39191bc3d1f12860"
+      "digest": "eac9a184c63e",
+      "blob": "dd4ee93617aab41bebce8b395dab2be2ee6cb38d"
     }
   ]
 }

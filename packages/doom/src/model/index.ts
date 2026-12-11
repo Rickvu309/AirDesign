@@ -10,7 +10,16 @@ export {
   unboundWrites,
   withValueAt,
 } from "./bound.js"
-export { changingWrites, sameValue } from "./changing-writes.js"
+export {
+  type ByKind,
+  type Cell,
+  type FieldProp,
+  type KeptProp,
+  cellOf,
+  keptByHand,
+  unclassified,
+} from "./cell-kinds.js"
+export { cellValue, changingWrites, sameValue } from "./changing-writes.js"
 export {
   type Rgb,
   channels,
@@ -28,10 +37,8 @@ export {
   definitionKey,
   definitionLimits,
   definitionWriteKey,
-  entryOf,
   fitsDefinitions,
   isDeckBlock,
-  isDefinitionWriteKey,
   namedDefinition,
   readDefinitionKey,
   withDefinition,
@@ -41,16 +48,13 @@ export {
   type DeckValues,
   type ValueChanges,
   fitsDeckValues,
-  isValueWriteKey,
   readValueChanges,
   valueCells,
   valueFault,
   valueLimits,
-  valueOf,
   valueWriteKey,
   withDeckValue,
 } from "./deck-values.js"
-export { blockMark, drawnFresh, handFieldOf, handOf, handWriteKey, isHandWriteKey, marksAfter } from "./hand-marks.js"
 export { deltaOver } from "./delta-map.js"
 export {
   boxOf,
@@ -100,6 +104,7 @@ export {
   readPathData,
 } from "./geometry.js"
 export { fontSamples, graphemes } from "./graphemes.js"
+export { blockMark, drawnFresh, handOf, handWriteKey, marksAfter } from "./hand-marks.js"
 export { type NodeId, type Rev, nodeId, readNodeId, readRev, rev } from "./ids.js"
 export { arrowField, startArrowField } from "./intent-arrow.js"
 export { cropField } from "./intent-crop.js"
@@ -150,11 +155,11 @@ export { bytesOf, firstPiece, limits } from "./limits.js"
 export { holdsLineEnd } from "./line-end-holder.js"
 export { readLinkAddress, withScheme } from "./link.js"
 export {
+  changedByHand,
   completedEdit,
   detachingWrites,
   freedSizing,
   handWrites,
-  keptByHand,
   unmarkedHandEdit,
 } from "./linked-block.js"
 export { listNumbers } from "./list-numbers.js"
@@ -237,7 +242,7 @@ export {
   words,
   wrongForm,
 } from "./read-kit.js"
-export { readEdit, readWrite, readWriteIn, readWriteKey } from "./read-write.js"
+export { holderOf, readEdit, readWrite, readWriteIn, readWriteKey } from "./read-write.js"
 export { type Expectation, type Refusal, isRefusal, refusalKinds, refuse } from "./refusal.js"
 export {
   type Box,
@@ -276,6 +281,7 @@ export {
   parseTheme,
   readTheme,
   textFont,
+  themeGroupOf,
   themeKeys,
   themeValueAt,
   withThemeValue,

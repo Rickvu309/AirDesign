@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { compileIntents, intentWrites } from "../intents/index.js"
 import { land, undo } from "../history/index.js"
 import type { TreeNode } from "../history/index.js"
-import { childrenOf, isRefusal, propOf } from "../model/index.js"
+import { cellOf, childrenOf, isRefusal, propOf } from "../model/index.js"
 import type { Doom, NodeId, Write } from "../model/index.js"
 import { agent, ids, person } from "../testing/sample-deck.js"
 import { agentDeck, build, lastChild, minter } from "../testing/agent-fixtures.js"
@@ -61,7 +61,7 @@ function redrawn(doom: Doom, root: NodeId, base: TreeNode, next: TreeNode) {
 
 const drawing = (props: KpiProps) => kpi(props)
 const handOf = (doom: Doom, node: NodeId) => propOf(doom.nodes.get(node), "hand")
-const marksIn = (writes: readonly Write[]) => writes.filter(({ prop }) => prop.startsWith("hand."))
+const marksIn = (writes: readonly Write[]) => writes.filter(({ prop }) => cellOf(prop)?.kind === "mark")
 const linked = (doom: Doom, root: NodeId) => propOf(doom.nodes.get(root), "origin") !== undefined
 const opacityOf = (doom: Doom, node: NodeId) => propOf(doom.nodes.get(node), "opacity")
 const boundOf = (doom: Doom, node: NodeId) => propOf(doom.nodes.get(node), "bound")

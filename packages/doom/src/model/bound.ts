@@ -3,7 +3,9 @@ import { deckOf } from "./deck-of.js"
 import { deckNode, descendantsOf, propOf } from "./doom-walk.js"
 import type { Doom, Node, Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
-import { type Bound, type PropName, props } from "./props.js"
+import { cellOf } from "./cell-kinds.js"
+import { holderOf } from "./read-write.js"
+import { type Bound, type PropName, type WriteKey, props } from "./props.js"
 import { isRefusal } from "./refusal.js"
 import type { DeckValues } from "./deck-values.js"
 import type { Theme } from "./theme.js"
@@ -25,8 +27,10 @@ export type StaleBinding = {
 
 type Values = Readonly<Record<string, unknown>>
 
-export const restyles = (prop: string): boolean =>
-  prop === "size" || prop.startsWith("theme") || prop.startsWith("values.")
+export function restyles(prop: WriteKey): boolean {
+  const cell = cellOf(prop)
+  return prop === "size" || cell.kind === "value" || holderOf(cell) === "theme"
+}
 
 const propOfField = (field: string): string => field.split(".")[0]!
 const insideOf = (field: string): readonly string[] => field.split(".").slice(1)

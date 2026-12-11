@@ -1,16 +1,5 @@
 import type { Doom, NodeId, Rev, Write, WriteKey } from "../model/index.js"
-import {
-  descendantsOf,
-  detachingWrites,
-  isHandWriteKey,
-  isLive,
-  keptByHand,
-  propOf,
-  sameValue,
-  unmarkedHandEdit,
-} from "../model/index.js"
-
-const bindings: ReadonlySet<WriteKey> = new Set(["origin", "bound"])
+import { cellOf, changedByHand, descendantsOf, detachingWrites, isLive, propOf, sameValue } from "../model/index.js"
 
 export type LinkedBefore = {
   readonly origin: (root: NodeId) => unknown
@@ -36,10 +25,8 @@ function changedSince(fold: Doom, root: NodeId, was: LinkedBefore): boolean {
       ([key, at]) =>
         at > was.since &&
         !was.mine(at) &&
-        !bindings.has(key) &&
-        (!keptByHand(key, node === root) || unmarkedHandEdit(fold.nodes.get(node), key)) &&
+        changedByHand(cellOf(key), fold.nodes.get(node), node === root) &&
         !(node === root && key === "parent") &&
-        !isHandWriteKey(key) &&
         was.changed(node, key),
     ),
   )

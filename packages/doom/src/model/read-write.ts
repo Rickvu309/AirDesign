@@ -5,9 +5,10 @@ import { Reject, boolean, list, object, reject, rejected, words, literal } from 
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Author, Edit, Doom, RunUndo, Write } from "./doom.js"
 import { readThemeKey, readThemeValue } from "./theme.js"
-import { entryOf, isDefinitionWriteKey, readDefinitionEntry, readDefinitionWriteKey } from "./deck-definitions.js"
-import { isValueWriteKey, readDeckValue, readValueWriteKey, valueOf } from "./deck-values.js"
-import { isHandWriteKey, readHandMark, readHandWriteKey } from "./hand-marks.js"
+import { readDefinitionEntry, readDefinitionWriteKey } from "./deck-definitions.js"
+import { readDeckValue, readValueWriteKey } from "./deck-values.js"
+import { readHandMark, readHandWriteKey } from "./hand-marks.js"
+import { type ByKind, type Cell, cellOf, unclassified } from "./cell-kinds.js"
 
 type Lookup = { readonly type: (node: NodeId) => NodeType | undefined }
 
@@ -61,36 +62,51 @@ export function readWriteKey(raw: unknown): WriteKey | undefined {
     : (readThemeKey(raw) ?? readDefinitionWriteKey(raw) ?? readValueWriteKey(raw) ?? readHandWriteKey(raw))
 }
 
-const baseKey = (key: WriteKey): PropName =>
-  key.startsWith("theme.")
-    ? "theme"
-    : isDefinitionWriteKey(key)
-      ? "definitions"
-      : isValueWriteKey(key)
-        ? "values"
-        : isHandWriteKey(key)
-          ? "hand"
-          : (key as PropName)
+const holders: ByKind<PropName, "field" | "whole"> = {
+  type: "type",
+  parent: "parent",
+  link: "origin",
+  binding: "bound",
+  mark: "hand",
+  value: "values",
+  definition: "definitions",
+  theme: "theme",
+}
 
-const cellReader = (key: WriteKey): ((raw: unknown) => unknown) =>
-  isDefinitionWriteKey(key)
-    ? (raw) => readDefinitionEntry(entryOf(key), raw)
-    : isValueWriteKey(key)
-      ? (raw) => readDeckValue(valueOf(key), raw)
-      : isHandWriteKey(key)
-        ? readHandMark
-        : readThemeValue(key as never)
+export const holderOf = (cell: Cell): PropName =>
+  cell.kind === "field" || cell.kind === "whole" ? cell.prop : holders[cell.kind]
 
-function readValue(key: WriteKey, raw: unknown): unknown | Refusal {
-  if (key.startsWith("theme.") || isDefinitionWriteKey(key) || isValueWriteKey(key) || isHandWriteKey(key)) {
-    try {
-      return cellReader(key)(raw)
-    } catch (thrown) {
-      if (!(thrown instanceof Reject)) throw thrown
-      return { refused: thrown.kind }
-    }
+function cellReader(cell: Cell): ((raw: unknown) => unknown) | undefined {
+  switch (cell.kind) {
+    case "definition":
+      return (raw) => readDefinitionEntry(cell.entry, raw)
+    case "value":
+      return (raw) => readDeckValue(cell.name, raw)
+    case "mark":
+      return readHandMark
+    case "theme":
+      return readThemeValue(cell.key)
+    case "field":
+    case "whole":
+    case "type":
+    case "parent":
+    case "link":
+    case "binding":
+      return undefined
+    default:
+      return unclassified(cell)
   }
-  return props[key as PropName].read(raw)
+}
+
+function readValue(key: WriteKey, cell: Cell, raw: unknown): unknown | Refusal {
+  const reader = cellReader(cell)
+  if (reader === undefined) return props[key as PropName].read(raw)
+  try {
+    return reader(raw)
+  } catch (thrown) {
+    if (!(thrown instanceof Reject)) throw thrown
+    return { refused: thrown.kind }
+  }
 }
 
 const readDroppedEdits = list((raw) => readNodeId(raw) ?? reject(), limits.elements)
@@ -141,13 +157,14 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
     return type === undefined || type === value ? { ...made, value: value as NodeType } : refuse("shape", node, key)
   }
   if (type === undefined) return refuse("missing", node, key)
-  const baseProp = baseKey(key)
+  const cell = cellOf(key)
+  const baseProp = holderOf(cell)
   if (!acceptsSet.get(type)?.has(baseProp)) return refuse("shape", node, key)
 
   if (found.value === null && key !== "parent") {
     return requiredSet.has(baseProp) ? refuse("shape", node, key) : { ...made, value: null }
   }
-  const value = readValue(key, found.value)
+  const value = readValue(key, cell, found.value)
   if (isRefusal(value)) return refuse(value.refused, node, key)
   const surelySmall =
     value === null ||

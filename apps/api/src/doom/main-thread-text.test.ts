@@ -60,7 +60,7 @@ function unmarkedWith(fold: doom.Doom, from: string, to: string): doom.Doom {
   for (const [node, props] of Object.entries(json.nodes)) {
     delete props.hand
     json.revs[node] = Object.fromEntries(
-      Object.entries(json.revs[node] ?? {}).filter(([key]) => !key.startsWith("hand.")),
+      Object.entries(json.revs[node] ?? {}).filter(([key]) => doom.cellOf(key)?.kind !== "mark"),
     )
     if (props.text !== undefined && props.text.chars.replace(/\u00a0/gu, " ") === from)
       props.text = { ...props.text, chars: to }

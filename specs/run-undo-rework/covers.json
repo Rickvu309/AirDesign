@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "bedab0fcf224",
-      "blob": "e6419168881a4b446a4d823ca957757d2d826537"
+      "digest": "e01fab3c0ba0",
+      "blob": "4eb1c6a335baee9f67b412ff6278632a144bfa1b"
     },
     {
       "file": "packages/live/src/run-undo-rework.ts",
@@ -16,14 +16,14 @@
     {
       "file": "packages/live/src/turn-replay.ts",
       "names": ["onStanding"],
-      "digest": "908905bf190f",
-      "blob": "7882a61e72ab77e5dad8d0385e98e7e0f81c4410"
+      "digest": "470829dd5e9e",
+      "blob": "00c66d533898fc0324eb664bc7178d0a7c3a2a30"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit"],
-      "digest": "6ee50bb257e0",
-      "blob": "df8470990dd91f38831c3ea78b02d20b94331a2b"
+      "digest": "a8ff295d8b25",
+      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
     },
     {
       "file": "packages/doom/src/history/run-undo-fence.ts",

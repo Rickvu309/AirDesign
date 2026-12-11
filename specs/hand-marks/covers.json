@@ -4,20 +4,20 @@
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["handWrites"],
-      "digest": "391c4e304188",
-      "blob": "9754d731cce9567b656f7a4d2cf07aff6e5c05b1"
+      "digest": "eac9a184c63e",
+      "blob": "dd4ee93617aab41bebce8b395dab2be2ee6cb38d"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["marksWithFields", "undo"],
-      "digest": "5dc2afdad411",
-      "blob": "f58b94e03274b5f753741fd7ce60f531aa56d18a"
+      "digest": "3acf32160400",
+      "blob": "19f4644ac3c2af5058a069a335ed66f397d31bc4"
     },
     {
       "file": "packages/doom/src/intents/intent-rebuild.ts",
       "names": ["mergedValue", "keptMarks", "compileRebuild"],
-      "digest": "f4106d9fdb8c",
-      "blob": "13aa9a1a24ec3a1e4a66a47a6d5c500494e1a815"
+      "digest": "d8afde748ea7",
+      "blob": "6a6c67388d4d652e2537316376877bf60a5b2fd1"
     },
     {
       "file": "packages/agent/src/block-release.ts",

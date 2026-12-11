@@ -4,7 +4,8 @@ import { loneWordExtra } from "./lone-words.js"
 import { type SmallText, smallText } from "./small-text.js"
 import { charsByFace } from "../layout/index.js"
 import { deckOf } from "../model/index.js"
-import type { Doom, Write } from "../model/index.js"
+import type { Doom, Write, WriteKey } from "../model/index.js"
+import { cellOf, themeGroupOf } from "../model/index.js"
 import { descendantsOf, propOf, slideOf, slidesOf } from "../model/index.js"
 import type { Rect } from "../model/index.js"
 import { readNodeId, type NodeId } from "../model/index.js"
@@ -419,8 +420,11 @@ export function unmeasuredTexts(doom: Doom, slides: readonly NodeId[], missing: 
   )
 }
 
-const laysOut = (prop: string) =>
-  prop === "theme" || prop === "size" || prop.startsWith("theme.fonts.") || prop.startsWith("theme.textStyles.")
+function laysOut(prop: WriteKey): boolean {
+  const cell = cellOf(prop)
+  if (cell.kind === "theme") return ["fonts", "textStyles"].includes(themeGroupOf(cell.key))
+  return prop === "theme" || prop === "size"
+}
 
 export function touchedSlides(
   before: Doom,

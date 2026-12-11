@@ -3,7 +3,7 @@ import { compileIntent } from "../intents/index.js"
 import { compileIntents } from "../intents/index.js"
 import type { Intent } from "../intents/index.js"
 import { duplicateWrites, pasteWrites } from "../history/index.js"
-import { childrenOf, parentOf, propOf } from "../model/index.js"
+import { cellOf, childrenOf, parentOf, propOf } from "../model/index.js"
 import type { Author, Doom, Landed, Write } from "../model/index.js"
 import { type NodeId, nodeId } from "../model/index.js"
 import { land, landOn } from "../history/index.js"
@@ -67,7 +67,7 @@ describe("a placed block stays linked to its definition", () => {
     ]
     for (const writes of edits) {
       const { after, edit } = landed(doom, writes)
-      expect(edit.writes.filter(({ prop }) => !prop.startsWith("hand."))).toEqual(writes)
+      expect(edit.writes.filter(({ prop }) => cellOf(prop)?.kind !== "mark")).toEqual(writes)
       expect(linked(after, root)).toBe(true)
     }
   })

@@ -5,6 +5,7 @@ import {
   type End,
   type Geometry,
   type ImagePaint,
+  type KeptProp,
   type Layout,
   type Node,
   type NodeId,
@@ -180,18 +181,18 @@ function looksOf(node: Node, detail: boolean): readonly string[] {
   return out
 }
 
-export const keptNames: Readonly<Record<string, string>> = {
+export const keptNames = {
   text: "text",
   fills: "fill",
   strokes: "stroke",
   hidden: "hidden",
   opacity: "opacity",
-}
+} as const satisfies { readonly [P in KeptProp]: string }
 
 function keptWords(node: Node): string | undefined {
   const fields = Object.keys(handOf(node)).flatMap((field) => {
-    const name = keptNames[field.split(".")[0]!]
-    return name === undefined ? [] : [name]
+    const prop = field.split(".")[0]!
+    return Object.hasOwn(keptNames, prop) ? [keptNames[prop as KeptProp]] : []
   })
   return fields.length === 0 ? undefined : [...new Set(fields)].join(",")
 }

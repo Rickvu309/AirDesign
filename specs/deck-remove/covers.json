@@ -5,19 +5,19 @@
       "file": "packages/doom/src/history/definition-rules.ts",
       "names": ["namesDefinition", "namingMissing"],
       "digest": "c039ee191d77",
-      "blob": "f9332c359bd622977aeab96f0803b235197e860a"
+      "blob": "ebd42bad85399929ece2122f8eb3d35fa1c06a9b"
     },
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["settleDefinitions"],
       "digest": "f7823b83faef",
-      "blob": "f66d878029a2e16f1fa9845d471d46c110c9de82"
+      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
     },
     {
       "file": "packages/agent/src/deck-define.ts",
       "names": ["removable", "usesOf", "versionsOf"],
-      "digest": "d785b93c503e",
-      "blob": "01622d746d4a48671ca9fc4646378b302d36086d"
+      "digest": "4da6f00b91f8",
+      "blob": "310708cba254f7731fc054658d6ee002b69c4d6a"
     }
   ]
 }
