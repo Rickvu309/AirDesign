@@ -22,7 +22,7 @@
     },
     "caption": {
       "type": "text",
-      "default": "A container ship loads under floodlit cranes at dusk in the Port of Rotterdam, seen from across the harbour.",
+      "default": "A rock breakwater with a small beacon guards the harbour entrance in late light.",
       "required": true
     },
     "shape": {

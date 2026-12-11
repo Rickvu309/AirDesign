@@ -147,12 +147,12 @@ describe("the origin a block drawn from data writes", () => {
     [
       "hero-picture",
       { side: "top" },
-      '{"block":"hero-picture","props":{"picture":"","kicker":"Hamburg terminal visit","headline":"Altenwerder works through the night","side":"top"}}',
+      '{"block":"hero-picture","props":{"picture":"","kicker":"Coastal survey","headline":"The groynes still hold the beach","side":"top"}}',
     ],
     [
       "picture-with-caption",
       { title: "Port" },
-      '{"block":"picture-with-caption","props":{"title":"Port","picture":"","caption":"A container ship loads under floodlit cranes at dusk in the Port of Rotterdam, seen from across the harbour.","shape":"rectangle"}}',
+      '{"block":"picture-with-caption","props":{"title":"Port","picture":"","caption":"A rock breakwater with a small beacon guards the harbour entrance in late light.","shape":"rectangle"}}',
     ],
   ])("holds the bytes main wrote for %s given %j, with no version", (name, props, bytes) => {
     const tree = block(name, props, deck)

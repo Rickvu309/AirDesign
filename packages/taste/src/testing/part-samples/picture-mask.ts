@@ -34,10 +34,10 @@ function caption(kit: Kit): readonly SampleNode[] {
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: 6, padding: sides(14, 18), align: "top-left" },
         children: [
-          kit.part("kicker", { name: "Kicker", text: "Hamburg terminal visit", emphasis: "emphasised" }),
+          kit.part("kicker", { name: "Kicker", text: "Coastal survey", emphasis: "emphasised" }),
           kit.part("header", {
             name: "Headline",
-            text: "Altenwerder works through the night",
+            text: "The groynes still hold the beach",
             size: "smaller",
           }),
         ],

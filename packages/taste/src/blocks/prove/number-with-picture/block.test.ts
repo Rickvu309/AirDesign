@@ -6,6 +6,7 @@ import { samplePictures } from "../../../testing/sample-pictures.js"
 
 const estimate = doom.measureWith({})
 const photo = samplePictures["salt-marsh.jpg"]
+const credit = "Photo: Z3lvs, CC0, via Wikimedia Commons"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
@@ -55,11 +56,11 @@ function drawn(props: object, style = "consulting", room: { readonly w?: number 
 
 const right = (box: Box) => box.x + box.w
 const bottom = (box: Box) => box.y + box.h
-const only = "of boxes in our Antwerp yard now move by straddle carrier, u"
+const only = "of our shoreline is now held by restored salt marsh, up from"
 
 describe("the number with picture block", () => {
   it.each(styles.map(({ id }) => id))("sets the figure beside the picture, clear of it, in %s", (style) => {
-    const map = drawn({ picture: photo }, style)
+    const map = drawn({ picture: photo, credit }, style)
     const picture = map.at("Picture")
     expect(map.fill("Picture")).toMatchObject({ kind: "image", asset: photo })
     for (const name of [`Figure: ${only}`, `Label: ${only}`, "Credit"])
@@ -74,7 +75,7 @@ describe("the number with picture block", () => {
     expect(map.size(`Figure: ${only}`)).toBeGreaterThan(2 * map.size(`Label: ${only}`)!)
     expect(map.at(`Label: ${only}`).y).toBeGreaterThanOrEqual(bottom(map.at(`Figure: ${only}`)))
     expect(map.at(`Label: ${only}`).y - bottom(map.at(`Figure: ${only}`))).toBeLessThan(map.size(`Label: ${only}`)!)
-    expect(map.text(`Figure: ${only}`)).toBe("62%")
+    expect(map.text(`Figure: ${only}`)).toBe("38%")
   })
 
   it("stacks a second figure under the first beside the one picture, and drops an empty credit", () => {
@@ -94,7 +95,7 @@ describe("the number with picture block", () => {
   })
 
   it.each(styles.map(({ id }) => id))("keeps every word inside the block at its minimum width in %s", (style) => {
-    const map = drawn({ picture: photo }, style, { w: 640 })
+    const map = drawn({ picture: photo, credit }, style, { w: 640 })
     const whole = map.at("Number with picture")
     expect(whole.w).toBe(640)
     for (const name of [`Figure: ${only}`, `Label: ${only}`, "Credit"])

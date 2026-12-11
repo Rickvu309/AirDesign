@@ -15,11 +15,11 @@ import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
 const tileRules = counts({ fewest: 2, most: 6, oneRow: 4, columnsInTwoRows: 3, listed: 12 })
-const terminalMachines: readonly Entry[] = [
-  { label: "Ship-to-shore crane" },
-  { label: "Straddle carrier" },
-  { label: "Reach stacker" },
-  { label: "Yard tractor" },
+const coastDefences: readonly Entry[] = [
+  { label: "Concrete armour" },
+  { label: "Salt marsh" },
+  { label: "Dunes" },
+  { label: "Timber groynes" },
 ]
 
 type Shape = "rectangle" | "rounded"
@@ -90,8 +90,8 @@ export const pictureGrid = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.pictureGrid.minimum.w}", h: "{sizing.pictureGrid.minimum.h}" },
   props: {
-    title: text("Four machines move a box from ship to gate", titleMeaning),
-    tiles: records({ picture: picture(), label: filled("Yard tractor") }, terminalMachines, {
+    title: text("Four defences hold the coast", titleMeaning),
+    tiles: records({ picture: picture(), label: filled("Timber groynes") }, coastDefences, {
       min: 1,
       max: tileRules.listed,
     }),

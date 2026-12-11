@@ -62,14 +62,14 @@ export const cardGrid = defineBlock({
   layout: "grid",
   minimum: { w: "{sizing.cardGrid.minimum.w}" },
   props: {
-    title: text("Four machines carry each box from the ship to the gate", titleMeaning),
+    title: text("Four defences hold the coast against the sea", titleMeaning),
     cards: records(
-      { picture: picture(), title: filled("Yard tractor"), line: text("") },
+      { picture: picture(), title: filled("Timber groynes"), line: text("") },
       [
-        { title: "Ship-to-shore crane", line: "Lifts each box between the ship and the quay." },
-        { title: "Straddle carrier", line: "Carries the box from the quay to the stack." },
-        { title: "Reach stacker", line: "Stacks the box up to five high in the yard." },
-        { title: "Yard tractor", line: "Pulls the box from the stack to the gate." },
+        { title: "Concrete armour", line: "Breaks each wave before it reaches the shore." },
+        { title: "Salt marsh", line: "Slows the water and traps the silt." },
+        { title: "Dunes", line: "Hold back the surge on open beaches." },
+        { title: "Timber groynes", line: "Stop the current carrying sand away." },
       ],
       { min: 1, max: cardGridRules.listed },
     ),
