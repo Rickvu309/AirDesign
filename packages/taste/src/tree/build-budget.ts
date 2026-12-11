@@ -9,6 +9,14 @@ type Running = { readonly block: string; work: number; readonly limit: number }
 
 let running: Running | undefined
 
+type CallBudget = { readonly building: () => void; readonly built: () => void }
+
+let callNow: () => CallBudget | undefined = () => undefined
+
+export function callBudgetsFrom(read: () => CallBudget | undefined): void {
+  callNow = read
+}
+
 export class BuildBudgetError extends BlockPropertyError {
   constructor(
     block: string,
@@ -17,6 +25,12 @@ export class BuildBudgetError extends BlockPropertyError {
     note = `${block}: drawing this took more than ${limit.toLocaleString("en-US")} steps, the most one block may take. Use fewer items or shorter text, or split it into two blocks.`,
   ) {
     super(field, note)
+  }
+}
+
+export class CallBudgetError extends BuildBudgetError {
+  constructor(note: string) {
+    super("call", 0, "block", note)
   }
 }
 
@@ -39,12 +53,15 @@ export const stepsLeft = (): number =>
   running === undefined ? Number.POSITIVE_INFINITY : Math.max(0, running.limit - running.work)
 
 function counted<T>(own: Running, build: () => T): T {
+  const call = callNow()
+  call?.building()
   const outer = running
   running = own
   try {
     return build()
   } finally {
     running = outer
+    call?.built()
   }
 }
 

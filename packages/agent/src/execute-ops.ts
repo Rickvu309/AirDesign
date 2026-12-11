@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { placementRules, refitBlocks, startRules, variablesOf } from "@airdesign/taste"
+import { placementRules, refitBlocks, restyleSteps, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, type Answer } from "./answer.js"
 import { detachedNote, noteDetached } from "./detached-note.js"
@@ -7,6 +7,7 @@ import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall } from "./budget.js"
+import { budgeted, CallRefused, handBackIfDrawn, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
@@ -14,6 +15,7 @@ import { measuredSteps } from "./land-edit.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { laidOnce } from "./read-nodes.js"
 import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
+import { handBack } from "./hand-back.js"
 import { onceIds } from "./once-ids.js"
 import { type Redrawn, redrawSample, sampledRedraw } from "./redraw-truth.js"
 import { stepped, type OperationContext } from "./operation.js"
@@ -42,6 +44,45 @@ export type Plan = {
   readonly shots: doom.NodeId[]
   retired?: string
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
+  readonly ahead: Ahead
+}
+
+type Look = Parameters<NonNullable<doom.PlacementRules["restyle"]>>[1]
+type Rebuild = Extract<doom.Intent, { op: "rebuild" }>
+type Ahead = { drawn?: { readonly fold: doom.Doom; readonly look: Look; readonly rebuilds: readonly Rebuild[] } }
+
+class RestyleAhead extends Error {
+  readonly fold: doom.Doom
+  readonly look: Look
+  constructor(fold: doom.Doom, look: Look) {
+    super("restyle the deck's blocks before the edit")
+    this.fold = fold
+    this.look = look
+  }
+}
+
+const restyledFrom =
+  (ahead: Ahead): NonNullable<doom.PlacementRules["restyle"]> =>
+  (fold, look) => {
+    const { drawn } = ahead
+    if (drawn !== undefined && drawn.fold === fold && doom.sameValue(drawn.look, look)) return drawn.rebuilds
+    throw new RestyleAhead(fold, look)
+  }
+
+const refitWithin: doom.Refit = (before, writes, after) => {
+  const refitted = refitBlocks(before, writes, after)
+  unlessRefused()
+  return refitted
+}
+
+async function restyleAhead(ahead: Ahead, { fold, look }: RestyleAhead): Promise<void> {
+  const rebuilds: Rebuild[] = []
+  for (const rebuild of restyleSteps(fold, look)) {
+    if (rebuild !== undefined) rebuilds.push(rebuild)
+    await handBack()
+  }
+  unlessRefused()
+  ahead.drawn = { fold, look, rebuilds }
 }
 
 export type OpAnswer = { readonly said: string; readonly fields: Readonly<Record<string, unknown>> }
@@ -67,6 +108,7 @@ export function newPlan(
   const ids = onceIds(once)
   const run = runId ?? ids.run
   const pictures = new Map<string, doom.Natural>()
+  const ahead: Ahead = {}
   const session = doom.intentSession(opened.fold, {
     author: {
       kind: "agent",
@@ -76,9 +118,9 @@ export function newPlan(
     },
     once,
     mint: ids.mint,
-    placement: placementRules,
+    placement: { ...placementRules, restyle: restyledFrom(ahead) },
     starts: startRules,
-    refit: refitBlocks,
+    refit: refitWithin,
     pictures,
     ...(runId === undefined ? { phase: "start" as const } : {}),
   })
@@ -102,6 +144,7 @@ export function newPlan(
     redraws: [],
     names: new Map(),
     shots: [],
+    ahead,
   }
 }
 
@@ -179,8 +222,15 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
         note: `One call makes at most ${String(doom.limits.batch)} changes, and this one reached that before this operation. Send the rest in a second call.`,
       }),
     )
+  unlessRefused()
+  await handBackIfDrawn()
   const measure = await leavingMeasure(plan.host, [plan.view], [intent])
-  const stepped = await measuredSteps(plan.session.step(intent, true, measure), plan.host, plan.pendingFonts)
+  const stepOnce = () => measuredSteps(plan.session.step(intent, true, measure), plan.host, plan.pendingFonts)
+  const stepped = await stepOnce().catch(async (error: unknown) => {
+    if (!(error instanceof RestyleAhead)) throw error
+    await restyleAhead(plan.ahead, error)
+    return stepOnce()
+  })
   if ("fields" in stepped) stop(plan, op, verb, stepped)
   if ("refused" in stepped) stopDoom(plan, op, verb, stepped, asked)
   plan.intents.push(intent)
@@ -326,5 +376,12 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   const open =
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)
-  return operation.run(contextOf(plan, op, verb), fields)
+  return budgeted(async () => {
+    try {
+      return await operation.run(contextOf(plan, op, verb), fields)
+    } catch (error) {
+      if (error instanceof CallRefused) stop(plan, op, verb, refused("limit", { note: error.message }))
+      throw error
+    }
+  })
 }

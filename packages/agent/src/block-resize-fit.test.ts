@@ -74,3 +74,15 @@ it("tells an agent the call that widens a block saved too narrow, so its data ch
   expect(both.fields).toMatchObject({ ok: true })
   expect(doom.propOf(by.saved().nodes.get(id), "origin")?.props).toMatchObject({ parts: JSON.parse(changed) })
 })
+
+it("moves a block named many times with a size a move never applies, without checking that size", async () => {
+  const by = agent()
+  const { deck } = (await by.execute('createDeck({ style: "consulting" })')).fields
+  const id = (await by.execute('insert({ kind: "block", block: "bump-chart", parent: get().slides[0] })', deck)).fields
+    .result as doom.NodeId
+  const box = doom.propOf(by.saved().nodes.get(id), "box")!
+  const targets = JSON.stringify(Array.from({ length: 100 }, () => id))
+  const moved = await by.execute(`move({ targets: ${targets}, box: { x: 40, y: 220, w: 730, h: 90 } })`, deck)
+  expect(moved.fields, String(moved.fields.note)).toMatchObject({ ok: true })
+  expect(doom.propOf(by.saved().nodes.get(id), "box")).toMatchObject({ x: 40, y: 220, w: box.w, h: box.h })
+})

@@ -5,6 +5,7 @@ export const foundLines = 400
 export const shownProblems = 10
 export const namedIds = 5
 export const imagesPerCall = 10
+export const callDrawing = { stretchMs: 1_000, callMs: 20_000 } as const
 export const deckPage = 50
 export const foundShown = 5
 export const foundBytes = 4_000

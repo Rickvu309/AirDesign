@@ -1,6 +1,15 @@
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it } from "vitest"
 
-import { BuildBudgetError, buildSteps, spendBuild, stepsLeft, unlessSpent, withinBudget } from "./build-budget.js"
+import {
+  BuildBudgetError,
+  buildSteps,
+  callBudgetsFrom,
+  CallBudgetError,
+  spendBuild,
+  stepsLeft,
+  unlessSpent,
+  withinBudget,
+} from "./build-budget.js"
 import { stepsOf } from "./build-budget.js"
 
 describe("a block build runs inside one budget of counted steps", () => {
@@ -38,5 +47,28 @@ describe("a block build runs inside one budget of counted steps", () => {
       expect(unlessSpent(spent, "spent")).toBe("spent")
     })
     expect(advice.refused).toBeUndefined()
+  })
+})
+
+describe("every block build asks the call that runs it", () => {
+  afterEach(() => {
+    callBudgetsFrom(() => undefined)
+  })
+
+  it("asks before the build and tells after it, once for a build and the builds inside it", () => {
+    const heard: string[] = []
+    callBudgetsFrom(() => ({ building: () => heard.push("building"), built: () => heard.push("built") }))
+    withinBudget("outer", () => withinBudget("inner", () => spendBuild(5)))
+    expect(heard).toEqual(["building", "built"])
+  })
+
+  it("keeps the plain refusal when the call refuses the advice that follows it", () => {
+    callBudgetsFrom(() => ({
+      building: () => {
+        throw new CallBudgetError("This call draws more blocks than one call may.")
+      },
+      built: () => undefined,
+    }))
+    expect(unlessSpent(() => withinBudget("bar", () => "wider"), "plain")).toBe("plain")
   })
 })

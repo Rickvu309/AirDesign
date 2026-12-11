@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import { BlockPropertyError } from "./tree/index.js"
+import { BlockPropertyError, CallBudgetError } from "./tree/index.js"
 import { definitionNamed, drawnAt, faultAt, roomOfLayer } from "./catalog/index.js"
 import { placementRules } from "./placement-rules.js"
 import { startRules } from "./start-rules.js"
@@ -44,9 +44,17 @@ function nearest(asked: Box, target: Box, fits: (box: Box) => boolean): Box {
 
 function nearestFit(asked: Box, was: Box, fits: (box: Box) => boolean): Box | undefined {
   if (fits(asked) || !fits(was)) return asked
+  const tried = (box: Box) => {
+    try {
+      return fits(box)
+    } catch (error) {
+      if (error instanceof CallBudgetError) return false
+      throw error
+    }
+  }
   const h = Math.max(was.h, asked.h)
   const taller = { ...asked, y: asked.y === was.y ? asked.y : asked.y + asked.h - h, h }
-  const found = taller.h > asked.h && fits(taller) ? nearest(asked, taller, fits) : nearest(asked, was, fits)
+  const found = taller.h > asked.h && tried(taller) ? nearest(asked, taller, tried) : nearest(asked, was, tried)
   return found.w === was.w && found.h === was.h ? undefined : found
 }
 
@@ -63,14 +71,24 @@ function fitTest(fold: doom.Doom, id: doom.NodeId, sizing: doom.Props["sizing"] 
   return { was, fits }
 }
 
+const fitted = new WeakMap<doom.Doom, Map<string, Box | "asked" | undefined>>()
+
 export function fitAt(
   fold: doom.Doom,
   id: doom.NodeId,
   asked: Box,
   sizing: doom.Props["sizing"] | undefined = doom.propOf(fold.nodes.get(id), "sizing"),
 ): Box | undefined {
-  const test = fitTest(fold, id, sizing)
-  return test === undefined ? asked : nearestFit(asked, test.was, test.fits)
+  const key = JSON.stringify([id, asked, sizing ?? null])
+  const known = fitted.get(fold) ?? new Map<string, Box | "asked" | undefined>()
+  if (!known.has(key)) {
+    const test = fitTest(fold, id, sizing)
+    const found = test === undefined ? asked : nearestFit(asked, test.was, test.fits)
+    known.set(key, found === asked ? "asked" : found)
+    fitted.set(fold, known)
+  }
+  const found = known.get(key)
+  return found === "asked" ? asked : found
 }
 
 type Size = { readonly w: number; readonly h: number }

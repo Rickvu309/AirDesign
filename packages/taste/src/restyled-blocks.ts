@@ -13,7 +13,7 @@ import {
   type TreeNode,
 } from "@airdesign/doom"
 
-import { BlockPropertyError, BuildBudgetError, withinBudget } from "./tree/index.js"
+import { BlockPropertyError, BuildBudgetError, CallBudgetError, withinBudget } from "./tree/index.js"
 import { variablesOf } from "./variables/index.js"
 import { block, definitionNamed, filledKit, filledTree, linkedTree, roomOfLayer } from "./catalog/index.js"
 
@@ -144,7 +144,12 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
   }
 }
 
-export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* (fold, { theme, size, values }) {
+type Rebuild = ReturnType<typeof restyledNode>
+
+export function* restyleSteps(
+  fold: Doom,
+  { theme, size, values }: Parameters<NonNullable<PlacementRules["restyle"]>>[1],
+): Generator<Rebuild> {
   const before = deckOf(fold)
   const prior = variablesOf(before.theme, before.size, before.values)
   const variables = variablesOf(theme, size, values)
@@ -161,13 +166,15 @@ export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* 
     if (origin === undefined || !onDeck(fold.nodes, node.id)) continue
     const definition = definitionNamed(origin.block)
     if (definition === undefined) continue
-    let restyled: ReturnType<typeof restyledNode>
     try {
-      restyled = withinBudget(definition.name, () => restyledNode(node, origin, definition, at))
+      yield withinBudget(definition.name, () => restyledNode(node, origin, definition, at))
     } catch (error) {
-      if (error instanceof BuildBudgetError) continue
-      throw error
+      if (!(error instanceof BuildBudgetError) || error instanceof CallBudgetError) throw error
+      yield undefined
     }
-    if (restyled !== undefined) yield restyled
   }
+}
+
+export const restyledBlocks: NonNullable<PlacementRules["restyle"]> = function* (fold, look) {
+  for (const restyled of restyleSteps(fold, look)) if (restyled !== undefined) yield restyled
 }

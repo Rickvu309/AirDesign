@@ -1,0 +1,228 @@
+import { catalog, projectTools } from "@airdesign/catalog"
+import { callTool, type DeckHost, type Session } from "@airdesign/agent"
+import { operations } from "@airdesign/agent/testing/evals"
+import * as doom from "@airdesign/doom"
+import { loadFontLayout } from "@airdesign/fonts"
+import { beforeAll, expect, it } from "vitest"
+
+import { corpusHost } from "./testing/findings-corpus.js"
+
+const bound = 2_000
+const headroom = 1_000
+const turnsAnswered = 2
+const style = "consulting"
+
+const threadMs = () => {
+  const { user, system } = process.threadCpuUsage()
+  return (user + system) / 1000
+}
+
+type Answered = { readonly ok: boolean; readonly note?: string; readonly deck?: string; readonly result?: unknown }
+
+function caller(host: DeckHost, agent: string) {
+  let calls = 0
+  const session: Session = { agent, mint: () => `${agent}${String(calls)}` }
+  return async (tool: string, input: Readonly<Record<string, unknown>>): Promise<Answered> => {
+    calls += 1
+    session.once = `${agent}-${String(calls)}`
+    return (await callTool(tool, input, session, host)).fields as Answered
+  }
+}
+
+async function held<T>(work: () => Promise<T>, other: () => Promise<unknown>) {
+  let last = threadMs()
+  let longest = 0
+  let done = false
+  const tick = () => {
+    const now = threadMs()
+    longest = Math.max(longest, now - last)
+    last = now
+    if (!done) setImmediate(tick)
+  }
+  setImmediate(tick)
+  const waits: number[] = []
+  const asking = (async () => {
+    while (!done) {
+      const asked = performance.now()
+      await new Promise<void>((resolve) => setImmediate(resolve))
+      await other()
+      waits.push(performance.now() - asked)
+    }
+  })()
+  const result = await work()
+  done = true
+  await asking
+  tick()
+  return { result, longest, waits }
+}
+
+const waterfall = (count: number) => ({
+  block: "waterfall",
+  props: { steps: Array.from({ length: count }, (_, at) => [`s${String(at)}`, at % 2 === 0 ? 3 : -2]) },
+})
+const charts = ["column", "line", "bar", "stacked-column", "mekko", "area", "table", "gantt"]
+const wide = { w: 24_200, h: 1_080 }
+const frames = 8
+
+async function crafted() {
+  const { memory, host } = corpusHost(style)
+  const call = caller(host, "maker")
+  const deck = (await call("airdesign_execute", { script: `createDeck({ style: "${style}" })` })).deck!
+  await call("airdesign_execute", {
+    deck,
+    script: `variables({ size: { w: ${String(wide.w)}, h: ${String(wide.h)} } })`,
+  })
+  for (let at = 0; at < 40; at += 8) {
+    const script = charts
+      .map((name) => `insert({ kind: "block", block: "${name}", parent: insert({ kind: "slide" }) })`)
+      .join("\n")
+    const made = await call("airdesign_execute", { deck, script })
+    if (!made.ok) throw new Error(String(made.note))
+  }
+  const fold = [...memory.decks.values()][0]!
+  const slide = doom.slidesOf(fold)[0]!.id
+  return { deck, slide, fold }
+}
+
+type Crafted = Awaited<ReturnType<typeof crafted>>
+
+function planted({ slide }: Crafted, steps: number, count = frames) {
+  const box = { x: 100, y: 200, w: 22_000, h: 600, rotation: 0, flipH: false, flipV: false }
+  const label = { x: 10, y: 10, w: 200, h: 60, rotation: 0, flipH: false, flipV: false }
+  let after: string | null = null
+  return Array.from({ length: count }, (_, at) => {
+    const [frame, plot, text] = [`p:${String(at)}`, `g:${String(at)}`, `q:${String(at)}`]
+    after = doom.orderKeyBetween(after as never, null)
+    return [
+      { node: frame, prop: "type", value: "frame" },
+      { node: frame, prop: "parent", value: { id: slide, at: after } },
+      { node: frame, prop: "box", value: box },
+      { node: frame, prop: "origin", value: waterfall(steps) },
+      { node: plot, prop: "type", value: "frame" },
+      { node: plot, prop: "parent", value: { id: frame, at: doom.orderKeyBetween(null, null) } },
+      { node: plot, prop: "name", value: "Plot" },
+      { node: plot, prop: "box", value: label },
+      { node: text, prop: "type", value: "shape" },
+      { node: text, prop: "parent", value: { id: plot, at: doom.orderKeyBetween(null, null) } },
+      { node: text, prop: "name", value: "Value: s0" },
+      { node: text, prop: "box", value: label },
+      { node: text, prop: "text", value: doom.textFromMarkdown("+9", "body") },
+      { node: text, prop: "hand.text.chars", value: true },
+    ]
+  }).flat()
+}
+
+const targets = (id: string) => JSON.stringify(Array.from({ length: 100 }, () => id))
+
+const worst: Readonly<Record<string, (at: Crafted) => string>> = {
+  insert: () =>
+    `insert({ kind: "block", block: "waterfall", parent: slide, box: { x: 100, y: 200, w: 1720, h: 600 }, steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
+  update: () => `update({ target: "p:0", box: { w: 700, h: 400 } })`,
+  move: () => `move({ targets: ${targets("p:0")}, box: { x: 10, y: 200, w: 22100, h: 600 } })`,
+  remove: () => `remove({ targets: ${targets("p:0")} })`,
+  group: () => `group({ targets: ${targets("p:0")} })`,
+  copy: () => `copy({ targets: ${targets("p:0")} })`,
+  variables: () => "variables({ colors: { accent1: variables({}).colors.accent2 } })",
+  get: () => `get({ target: slide })`,
+  findings: () => `findings({ target: slide })`,
+}
+
+const tools: Readonly<Record<string, (at: Crafted) => Readonly<Record<string, unknown>>>> = {
+  airdesign_get_app_state: () => ({}),
+  airdesign_read_skill: () => ({ name: "air-mode" }),
+  airdesign_get_style: () => ({ style }),
+  airdesign_send_feedback: () => ({ text: "A note." }),
+  airdesign_stop_run: ({ deck }) => ({ deck, runId: "run" }),
+  airdesign_undo_run: ({ deck }) => ({ deck, runId: "run" }),
+}
+
+let made: Crafted
+
+beforeAll(async () => {
+  await loadFontLayout()
+  made = await crafted()
+}, 600_000)
+
+type Shape = { readonly shape: string; readonly steps: number; readonly most: number }
+
+const shapes: readonly Shape[] = [
+  { shape: "honest", steps: 128, most: bound },
+  { shape: "crafted", steps: 400, most: bound + headroom },
+]
+
+async function measured(
+  send: (call: ReturnType<typeof caller>, deck: string) => Promise<Answered>,
+  steps: number,
+  count = frames,
+) {
+  const { host } = corpusHost(style, new Map([[made.deck, made.fold]]))
+  const plant = await host.edit(
+    made.deck as never,
+    {
+      once: "tab-plant",
+      author: { kind: "person", id: "tab" },
+      writes: planted(made, steps, count),
+    } as never,
+  )
+  if (!plant.ok) throw new Error(JSON.stringify(plant))
+  const other = corpusHost(style)
+  const second = caller(other.host, "second")
+  await second("airdesign_execute", { script: `createDeck({ style: "${style}" })` })
+  return held(
+    () => send(caller(host, "agent"), made.deck),
+    () => second("airdesign_get_app_state", {}),
+  )
+}
+
+const verbs = Object.keys(operations)
+
+it("names a worst call for every operation it sends one for, and every tool", () => {
+  expect(Object.keys(worst).filter((verb) => !verbs.includes(verb))).toEqual([])
+  expect(
+    projectTools(catalog)
+      .map(({ name }) => name)
+      .filter((name) => name !== "airdesign_execute")
+      .sort(),
+  ).toEqual(Object.keys(tools).sort())
+})
+
+it.for(shapes.flatMap((shape) => verbs.map((verb) => ({ ...shape, verb }))))(
+  "holds the thread under the bound for the worst $verb an agent can send on $shape charts, while a second account is answered",
+  { timeout: 600_000 },
+  async ({ verb, steps, most }) => {
+    const script = worst[verb]?.(made) ?? (operations as Record<string, { example: string }>)[verb]!.example
+    const { longest, waits, result } = await measured(
+      (call, deck) => call("airdesign_execute", { deck, script: `const slide = "${made.slide}"\n${script}` }),
+      steps,
+    )
+    const said = `${verb} ${result.ok ? "landed" : String(result.note)}`
+    expect(longest, said).toBeLessThan(most)
+    expect(waits.length, said).toBeGreaterThan(0)
+    expect(Math.max(...waits), said).toBeLessThan(most * turnsAnswered)
+  },
+)
+
+it.for(Object.keys(tools))(
+  "holds the thread under the bound for the worst %s call",
+  { timeout: 600_000 },
+  async (tool) => {
+    const { longest } = await measured((call) => call(tool, tools[tool]!(made)), shapes[0]!.steps)
+    expect(longest).toBeLessThan(bound)
+  },
+)
+
+it.for(shapes.flatMap((shape) => [1, frames].map((count) => ({ ...shape, count }))))(
+  "reads the numbers typed into $count planted $shape charts, reporting one or naming the slide it left, within the bound",
+  { timeout: 600_000 },
+  async ({ count, steps, most }) => {
+    const { longest, result } = await measured(
+      (call, deck) => call("airdesign_execute", { deck, script: `findings({ target: "${made.slide}" })` }),
+      steps,
+      count,
+    )
+    const said = JSON.stringify(result)
+    expect(longest, said.slice(0, 400)).toBeLessThan(most)
+    if (count === 1) expect(said).toContain('"code":"stale-number"')
+    else expect(said).toMatch(/"code":"stale-number"|"stale-number":\d|went unchecked against their data/u)
+  },
+)
