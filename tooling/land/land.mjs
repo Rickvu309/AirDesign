@@ -330,7 +330,7 @@ export const land = async (ctx) => {
       if (ran.status !== 0)
         stop(
           step[0],
-          `${said}\nci runs ${command} too and would fail the same way. Fix each line above, then run pnpm land again; ${command} alone shows the same list.`,
+          `${said}\n${command} exited ${ran.status} before the push, and ci runs it too. Run ${command} alone: it prints the same lines. Fix each finding it names, or, when it failed to run at all, the cause it prints; then run pnpm land again.`,
         )
       line(step[0], `${command}: ${said.split("\n").at(-1)}`)
     }
