@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { act, Suspense } from "react"
 import { afterAll, expect, it, vi } from "vitest"
 
@@ -39,7 +40,8 @@ function recovery() {
     recovery: {
       waits: [1],
       wait: async () => undefined,
-      newerBuild: async () => false,
+      servedBuild: async () => "none" as const,
+      reloaded: () => false,
       reload: () => false,
       report: (error: unknown) => void reports.push(error),
     },
@@ -103,4 +105,10 @@ it("reports a failed load as its own kind with deck addresses and secrets scrubb
   expect(report.stack).not.toContain("Deck_42")
   expect(report.stack).not.toContain("abc123")
   expect(report.stack).toContain("Failed to fetch dynamically imported module")
+})
+
+it("the page's own line for a first script that cannot load says the same sentence and button", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8")
+  expect(html).toContain(pageLoadCopy.failed)
+  expect(html).toMatch(new RegExp(`>\\s*${productCopy.reload}\\s*</button>`))
 })

@@ -185,8 +185,73 @@ for (const surface of [
     await openEditor(page, context, stack)
     await page.setViewportSize({ width: surface.width, height: 844 })
     const gate = await cut(page, chunk(surface.file), Infinity)
+    const seen = loads(page)
     await page.goto(surface.path)
-    await expect(failure(page)).toBeVisible({ timeout: 15_000 })
+    await expect(failure(page)).toBeVisible({ timeout: 20_000 })
     await expect(reloadButton(page)).toBeFocused()
-    expect(gate.hits).toBeGreaterThanOrEqual(4)
+    expect(gate.hits).toBeGreaterThanOrEqual(8)
+    expect(seen.count).toBe(2)
   })
+
+test("a tab that cannot keep its one-reload mark never reloads and says so instead", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "sessionStorage", {
+      get: () => {
+        throw new DOMException("The operation is insecure.", "SecurityError")
+      },
+    })
+  })
+  const path = `/s/${opened.deck}`
+  await deploy(page, path)
+  const gate = await cut(page, editorChunk, Infinity, "gone")
+  const seen = loads(page)
+  await page.goto(path)
+  await expect(failure(page)).toBeVisible({ timeout: 15_000 })
+  expect(seen.count).toBe(1)
+  expect(gate.hits).toBeGreaterThanOrEqual(4)
+})
+
+test("a page whose first script cannot load says so with a focused Reload button that brings it back", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const opened = await openEditor(page, context, stack)
+  const gate = await cut(page, chunk("index"), Infinity)
+  await page.goto(`/s/${opened.deck}`)
+  await expect(failure(page)).toBeVisible()
+  await expect(reloadButton(page)).toBeFocused()
+  gate.limit = 0
+  await page.keyboard.press("Enter")
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+  await expect(page.getByText(pageLoadCopy.failed)).toBeHidden()
+})
+
+test("a slow first script never shows the failure while it is still on its way", async ({ page, context, stack }) => {
+  const opened = await openEditor(page, context, stack)
+  const held = { release: () => undefined as void, asked: false }
+  const released = new Promise<void>((done) => {
+    held.release = done
+  })
+  await page.route(
+    (url) => chunk("index").test(url.pathname),
+    async (route) => {
+      held.asked = true
+      await released
+      await route.fallback()
+    },
+  )
+  const going = page.goto(`/s/${opened.deck}`, { waitUntil: "commit" })
+  await expect.poll(() => held.asked).toBe(true)
+  await going
+  await expect(page.locator("#page-load-failed")).toBeAttached()
+  await expect(page.getByText(pageLoadCopy.failed)).toBeHidden()
+  held.release()
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
+  await expect(page.getByText(pageLoadCopy.failed)).toBeHidden()
+})
