@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
-import { placementRules, rebuildOf, refitBlocks, roomOfLayer, startRules, variablesOf } from "../index.js"
+import { placementRules, rebuildOf, refitBlocks, roomOfLayer, staleNumbers, startRules, variablesOf } from "../index.js"
 import { charsOf, layersOf, measure, restyled, restyledTo, savedDecks, slideOnly } from "./saved-decks.js"
 
 let edits = 0
@@ -318,3 +318,53 @@ it.each(["butterfly", "ranked-list"])(
     expect(doom.propOf(landing.after.nodes.get(bar.id), "fills")).toEqual(fills)
   },
 )
+
+const renames = [
+  { block: "butterfly", path: "Left: Crew/Bar", row: "Crew", gone: "First class", now: "Bar: Female: Crew renamed" },
+  { block: "ranked-list", path: "Track: London/Bar: London", row: "London", gone: "Paris", now: "Bar: London renamed" },
+] as const
+
+it.each(renames)(
+  "keeps a hand colour on the row a person renames in a $block an older drawing placed, and names no hand edit when an unedited row goes",
+  ({ block, path, row, gone, now }) => {
+    const saved = savedBlock(block)
+    const bar = layerAt(saved.fold, saved.root, path)
+    const marked = landed(saved.fold, [{ node: bar.id, prop: "fills", value: fills }])
+    const origin = doom.propOf(marked.nodes.get(saved.root), "origin")!
+    const { rows, focus } = origin.props as {
+      readonly rows: readonly (readonly [string, unknown])[]
+      readonly focus?: string
+    }
+    const renamed = redrawn(marked, saved.root, {
+      rows: rows.map(([name, value]) => [name === row ? `${row} renamed` : name, value]),
+      ...(focus === row ? { focus: `${row} renamed` } : {}),
+    })
+    expect(renamed.dropped).toEqual([])
+    expect(doom.propOf(renamed.landing.after.nodes.get(bar.id), "name")).toBe(now)
+    expect(doom.propOf(renamed.landing.after.nodes.get(bar.id), "fills")).toEqual(fills)
+    const removed = redrawn(marked, saved.root, {
+      rows: rows.filter(([name]) => name !== gone),
+      ...(focus === gone ? { focus: "" } : {}),
+    })
+    expect(removed.dropped).toEqual([])
+    expect(doom.propOf(removed.landing.after.nodes.get(bar.id), "fills")).toEqual(fills)
+  },
+)
+
+it.each(cases)("names a value retyped on a $block an older drawing placed as a stale number", ({ block, retyped }) => {
+  const saved = savedBlock(block)
+  const value = layerAt(saved.fold, saved.root, retyped)
+  const text = doom.propOf(value, "text")!
+  const typed = landed(saved.fold, [
+    {
+      node: value.id,
+      prop: "text",
+      value: { ...text, chars: "77", spans: text.spans.slice(0, 1).map((span) => ({ ...span, end: 2 })) },
+    },
+  ])
+  const found = staleNumbers(
+    typed,
+    doom.slidesOf(typed).map(({ id }) => id),
+  ).found
+  expect(found.map(({ node, kept }) => [node, kept])).toEqual([[value.id, "77"]])
+})

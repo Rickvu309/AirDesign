@@ -1,4 +1,4 @@
 {
-  "stamp": 5,
-  "oldTabsSafe": "Moved to 5 with line point values: an older tab cannot redraw a line that holds values, so its resize keeps every printed value where this build would leave some out."
+  "stamp": 6,
+  "oldTabsSafe": "Moved to 6 when butterfly drew its rows in one plot: an older tab redraws a butterfly this build drew by its per-row layers, finds none of them, and sets aside every hand colour and typed word in it at its next resize or data change."
 }
