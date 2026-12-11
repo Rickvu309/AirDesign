@@ -34,16 +34,15 @@ function keep(name: string, view: Uint8Array | null): Uint8Array | undefined {
   return view ?? undefined
 }
 
-export const viewWait = { ms: 30_000, step: 250, bytes: 64_000_000 }
+export const viewWait = { tries: 120, step: 250, bytes: 64_000_000 }
 let waitingBytes = 0
 
 const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 
 async function drawnView(lane: string, stored: Uint8Array, side: number) {
-  const until = Date.now() + viewWait.ms
-  for (;;) {
+  for (let tried = 1; ; tried += 1) {
     const made = await viewSvg(lane, stored, side)
-    if (made !== busy || Date.now() >= until || waitingBytes + stored.byteLength > viewWait.bytes) return made
+    if (made !== busy || tried >= viewWait.tries || waitingBytes + stored.byteLength > viewWait.bytes) return made
     waitingBytes += stored.byteLength
     await pause(viewWait.step)
     waitingBytes -= stored.byteLength
