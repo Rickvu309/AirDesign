@@ -24,6 +24,7 @@ const listeners = new Set<() => void>()
 let state = closed
 let booted: MessengerSdk | undefined
 let starting = false
+let wanted = false
 
 function publish(next: MessengerState) {
   state = next
@@ -78,13 +79,14 @@ export async function startMessenger({
   send = fetch,
   load = loadMessengerSdk,
 }: MessengerStart): Promise<void> {
+  wanted = true
   if (!appId || booted !== undefined || starting) return
   starting = true
   try {
     const token = await signedToken(send)
     if (token === undefined) return
     const sdk = await load().catch(() => undefined)
-    if (sdk === undefined) return
+    if (sdk === undefined || !wanted) return
     sdk.default({
       app_id: appId,
       region: "us",
@@ -106,8 +108,16 @@ export function showMessenger(): void {
   booted?.show()
 }
 
+function pauseMessenger(): void {
+  wanted = false
+  booted?.shutdown()
+  booted = undefined
+  if (state !== closed) publish(closed)
+}
+
 export function updateMessenger(shown: boolean): void {
   if (shown) booted?.update({ last_request_at: Math.floor(Date.now() / 1000) })
+  else pauseMessenger()
 }
 
 function cookieDomains(hostname: string): readonly string[] {
@@ -116,8 +126,7 @@ function cookieDomains(hostname: string): readonly string[] {
 }
 
 export function stopMessenger(page: Document = document): void {
-  booted?.shutdown()
-  booted = undefined
+  pauseMessenger()
   const names = page.cookie
     .split(";")
     .map((pair) => pair.split("=")[0]?.trim() ?? "")
@@ -125,5 +134,4 @@ export function stopMessenger(page: Document = document): void {
   for (const name of names)
     for (const domain of ["", ...cookieDomains(page.location.hostname).map((each) => `; domain=${each}`)])
       page.cookie = `${name}=; max-age=0; path=/${domain}`
-  if (state !== closed) publish(closed)
 }
