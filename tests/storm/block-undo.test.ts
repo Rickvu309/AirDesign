@@ -33,7 +33,13 @@ it("lets an undo leave a block unlinked when someone else has since changed a la
   const after = landed(linked, "mine", writes)
   const resized = landed(after, "theirs", [{ node: card, prop: "box", value: placed(30) }], "b")
   expect(unrestored(made, resized, resized)).toBeUndefined()
-  const recoloured = landed(after, "theirs", [{ node: card, prop: "fills", value: red }], "b")
+  const unmarked = landed(after, "theirs", [{ node: card, prop: "fills", value: red }], "b")
+  expect(unrestored(made, unmarked, unmarked)).toBeUndefined()
+  const marking = [
+    { node: card, prop: "fills" as const, value: red },
+    { node: card, prop: "hand.fills" as const, value: true },
+  ]
+  const recoloured = landed(after, "theirs", marking, "b")
   expect(unrestored(made, recoloured, recoloured)?.detail).toContain(`${frame}/origin`)
   const run = [
     {
@@ -45,15 +51,20 @@ it("lets an undo leave a block unlinked when someone else has since changed a la
     },
   ] as const satisfies doom.RunEdit[]
   const stays = { kept: [], left: [], waiting: [] }
-  const later = (prop: "box" | "fills", value: unknown) =>
+  const later = (writes: readonly doom.Write[]) =>
     ({
       once: "b",
       author: { kind: "person", id: "b" },
       rev: doom.rev(after.rev + 1),
-      writes: [{ node: card, prop, value }],
+      writes,
     }) as const satisfies doom.Landed
-  expect(runUnrestored(run, stays, [later("box", placed(30))], resized, resized)).toBeUndefined()
-  expect(runUnrestored(run, stays, [later("fills", red)], recoloured, recoloured)?.detail).toContain(`${frame}/origin`)
+  expect(
+    runUnrestored(run, stays, [later([{ node: card, prop: "box", value: placed(30) }])], resized, resized),
+  ).toBeUndefined()
+  expect(
+    runUnrestored(run, stays, [later([{ node: card, prop: "fills", value: red }])], unmarked, unmarked),
+  ).toBeUndefined()
+  expect(runUnrestored(run, stays, [later(marking)], recoloured, recoloured)?.detail).toContain(`${frame}/origin`)
 })
 
 it("lets an undo keep a layer a block the edit made holds when someone else has since changed the frame holding it", () => {
