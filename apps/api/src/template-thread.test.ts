@@ -3,9 +3,8 @@ import * as doom from "@airdesign/doom"
 import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { newDeckTheme } from "@airdesign/taste"
+import { newDeckTheme, rebuildOf } from "@airdesign/taste"
 
-import { rebuiltBlockSteps } from "./aira/template-blocks.js"
 import { startIds } from "./doom/doom-start.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
@@ -40,29 +39,15 @@ async function planted(owner: Person, frames: number): Promise<string> {
 }
 
 function oneBuild(): number {
-  const made = doom.doomFromTree({ theme: newDeckTheme, size: { w: 1920, h: 1080 }, slides: [{ children: [] }] }).doom
-  const node = "q:0"
-  const writes = [
-    { node, prop: "type", value: "frame" },
-    { node, prop: "parent", value: { id: doom.slidesOf(made)[0]!.id, at: doom.orderKeyBetween(null, null) } },
-    { node, prop: "box", value: frameBox },
-    { node, prop: "origin", value: { block: "waterfall", props: { steps: waterfall } } },
-  ]
-  const fold = doom.applyEdit(made, {
-    once: "plant",
-    author: { kind: "person", id: "tab" },
-    writes: writes as never,
-    rev: doom.rev(made.rev + 1),
-  })
-  if (doom.isRefusal(fold)) throw new Error(JSON.stringify(fold))
-  const steps = rebuiltBlockSteps(fold, () => 0.5)
-  let longest = 0
-  for (let done = false; !done;) {
-    const before = process.threadCpuUsage()
-    done = steps.next().done === true
-    longest = Math.max(longest, threadMs(before))
-  }
-  return longest
+  const before = process.threadCpuUsage()
+  try {
+    rebuildOf(
+      { block: "waterfall", props: { steps: waterfall } },
+      {},
+      { theme: newDeckTheme, size: { w: 1920, h: 1080 }, values: {}, room: { w: frameBox.w, h: frameBox.h } },
+    )
+  } catch {}
+  return threadMs(before)
 }
 
 const threadMs = (since?: NodeJS.CpuUsage) => {
