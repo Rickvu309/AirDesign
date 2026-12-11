@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto"
+import { stat } from "node:fs/promises"
 import { monitorEventLoopDelay } from "node:perf_hooks"
 
 import * as doom from "@airdesign/doom"
@@ -477,12 +478,14 @@ describe("template making beside other work on the thread", () => {
       }
     }
     let making = true
-    const probing = (async () => {
-      while (making) {
-        await db.query("select 1")
-        order.push("answer")
-      }
-    })()
+    const probing = Promise.all(
+      [1, 2, 3, 4].map(async () => {
+        while (making) {
+          await stat(".")
+          if (order.at(-1) !== "answer") order.push("answer")
+        }
+      }),
+    )
     await Promise.all(
       makers.map((each) => redacted(host(undefined, { cpu: cpu(each) }), each, privacyCorpus[1]!.doom, options)),
     )
