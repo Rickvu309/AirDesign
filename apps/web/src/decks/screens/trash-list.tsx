@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
-import { emptyTrashBodyOf, emptyTrashTitleOf, productCopy } from "@/copy/product-copy"
+import { emptyTrashTitleOf, productCopy } from "@/copy/product-copy"
+import { emptyTrashBodyOf } from "@/copy/template-copy"
 import { DangerDialog } from "@/decks/danger-dialog"
 import { DeckBrowser } from "@/decks/deck-browser"
 import { DeckCard, DeckGrid } from "@/decks/deck-card"
