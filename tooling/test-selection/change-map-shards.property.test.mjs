@@ -4,9 +4,9 @@ import os from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import fc from "fast-check"
-import { checkJobsFor, unitShardBudget as budget } from "./check-jobs.mjs"
+import { checkJobsFor, sourcePartLimit, unitShardBudget as budget } from "./check-jobs.mjs"
 import { propertyParameters } from "../shared/property-seed.mjs"
-import { weightedShares } from "../timings/spec-seconds.mjs"
+import { unrecordedSeconds, weightedShares } from "../timings/spec-seconds.mjs"
 
 const folders = ["packages/oauth/", "packages/doom/", "apps/api/", "tests/"]
 const pool = folders.flatMap((folder) =>
@@ -51,11 +51,16 @@ try {
     fc.property(record, fc.subarray(folders, { minLength: 1 }), (seconds, selected) => {
       const keys = pool.filter((file) => selected.some((folder) => file.startsWith(folder)))
       const total = shardCount(jobsFor(selected, seconds))
-      if (!meets(keys, seconds, total) && total < keys.length)
+      if (total > sourcePartLimit) throw new Error(`${total} source shards, past the limit of ${sourcePartLimit}`)
+      if (!meets(keys, seconds, total) && total < keys.length && total < sourcePartLimit)
         throw new Error(`${total} shards leave one over ${budget} s with more than one file`)
       if (total > 1 && meets(keys, seconds, total - 1)) throw new Error(`${total - 1} shards would already do`)
     }),
-    parameters("counts the fewest source shards that keep each within the budget or to one file", 1, 60),
+    parameters(
+      "counts the fewest source shards that keep each within the budget or to one file, never past the limit",
+      1,
+      60,
+    ),
   )
 
   fc.assert(
@@ -72,14 +77,8 @@ try {
           throw new Error(`shares ${JSON.stringify(shares)} do not hold each of ${JSON.stringify(keys)} once`)
         if (serialKey !== undefined && !shares[0].includes(serialKey))
           throw new Error(`the serial key ${serialKey} left the first share`)
-        const middle = (values) => {
-          const sorted = values.toSorted((a, b) => a - b)
-          if (sorted.length === 0) return 1
-          const half = Math.floor(sorted.length / 2)
-          return sorted.length % 2 === 1 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2
-        }
-        const unrecorded = middle(Object.values(seconds))
-        const weigh = (key) => (Object.hasOwn(seconds, key) ? seconds[key] : unrecorded)
+        const unrecorded = unrecordedSeconds(seconds)
+        const weigh = (key) => (Object.hasOwn(seconds, key) ? seconds[key] : unrecorded(key))
         shares.forEach((share, index) => {
           const sum = share.reduce((all, key) => all + weigh(key), 0)
           if (Math.abs(sum - loads[index]) > 1e-6) throw new Error(`share ${index} loads ${loads[index]}, holds ${sum}`)

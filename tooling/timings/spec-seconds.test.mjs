@@ -8,6 +8,7 @@ import {
   narrowedRun,
   readSpecSeconds,
   specFiles,
+  unitDrift,
   unrecordedSeconds,
   weightedShares,
 } from "./spec-seconds.mjs"
@@ -25,6 +26,12 @@ const keys = [...Object.keys(seconds), "new.spec.ts"]
 const split = weightedShares({ keys, seconds, total: 2 })
 placedOnce(split.shares, keys)
 assert.equal(unrecordedSeconds(seconds)("new.spec.ts"), 20, "a file with no record weighs the median")
+const nested = { "a/x.test.ts": 30, "a/y.test.ts": 50, "b/z.test.ts": 1, "b/w.test.ts": 2, "c/v.test.ts": 3 }
+assert.deepEqual(
+  ["a/new.test.ts", "b/new.test.ts", "d/new.test.ts"].map(unrecordedSeconds(nested)),
+  [40, 1.5, 3],
+  "a new file weighs the median of its folder's records, or every record's median when its folder has none",
+)
 assert.deepEqual(split.loads, [70, 60])
 assert.deepEqual(split.shares, [
   ["a.spec.ts", "e.spec.ts", "new.spec.ts"],
@@ -86,6 +93,18 @@ const refreshed = foldedSeconds({
 assert.deepEqual(refreshed, {
   seconds: { "kept.spec.ts": 10, "new.spec.ts": 4, "partial.spec.ts": 10, "red.spec.ts": 10, "slower.spec.ts": 25 },
 })
+const unitFold = (recorded, now) =>
+  foldedSeconds({
+    record: { seconds: { "t.test.ts": recorded } },
+    measured: { seconds: { "t.test.ts": now } },
+    exists: () => true,
+    drift: unitDrift,
+  }).seconds["t.test.ts"]
+assert.deepEqual(
+  [unitFold(10, 12.4), unitFold(10, 13.5), unitFold(10, 7), unitFold(1, 1.9), unitFold(0.2, 0.9), unitFold(4, 1)],
+  [10, 13.5, 7, 1, 0.2, 1],
+  "a unit record is rewritten past 1.3 times either way and at least a second apart, so runner noise leaves it alone",
+)
 
 for (const argv of [["test"], ["test", "tests/browser/home.spec.ts"], ["test", "--workers=2"]]) {
   assert.equal(narrowedRun(argv), false, `${argv.join(" ")} runs whole files`)

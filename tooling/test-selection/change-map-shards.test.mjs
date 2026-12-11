@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { checkJobsFor } from "./check-jobs.mjs"
+import { checkJobsFor, sourcePartLimit, unitShardBudget } from "./check-jobs.mjs"
 import { same } from "../shared/same.mjs"
 
 const timedRepo = (seconds) => {
@@ -53,4 +53,24 @@ try {
 } finally {
   fs.rmSync(small, { recursive: true, force: true })
   fs.rmSync(large, { recursive: true, force: true })
+}
+
+const recorded = Object.fromEntries(
+  Array.from({ length: 9 }, (_, at) => [`apps/api/src/kept-${String(at)}.test.ts`, unitShardBudget - 10]),
+)
+const crowded = timedRepo(recorded)
+try {
+  for (let at = 0; at < 40; at += 1) fs.writeFileSync(path.join(crowded, `apps/api/src/new-${String(at)}.test.ts`), "")
+  const planned = checkJobsFor(
+    { parts: { source: true }, unitTests: ["apps/api/"], browserSpecs: [] },
+    sourceShards,
+    crowded,
+  ).filter((job) => job.shard !== undefined)
+  same(
+    "a pull request that adds 40 unrecorded test files, each weighed at its folder's median, still plans nine source parts, the most a pull request's 20 checks hold",
+    [planned.length, planned.at(-1).shard, sourcePartLimit],
+    [9, "9/9", 9],
+  )
+} finally {
+  fs.rmSync(crowded, { recursive: true, force: true })
 }

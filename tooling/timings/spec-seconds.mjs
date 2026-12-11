@@ -26,7 +26,25 @@ const middle = (values) => {
 
 export const unrecordedSeconds = (seconds) => {
   const unrecorded = middle(Object.values(seconds))
-  return (key) => seconds[key] ?? unrecorded
+  const byFolder = new Map()
+  for (const [key, value] of Object.entries(seconds)) {
+    const folder = path.posix.dirname(key)
+    byFolder.set(folder, [...(byFolder.get(folder) ?? []), value])
+  }
+  const folders = new Map([...byFolder].map(([folder, values]) => [folder, middle(values)]))
+  return (key) => seconds[key] ?? folders.get(path.posix.dirname(key)) ?? unrecorded
+}
+
+const pacedFiles = 10
+
+export const atRecordedPace = (measured, recorded) => {
+  const paces = Object.entries(measured)
+    .filter(([file]) => recorded[file] >= 1)
+    .map(([file, seconds]) => seconds / recorded[file])
+  const pace = paces.length < pacedFiles ? 1 : middle(paces)
+  return Object.fromEntries(
+    Object.entries(measured).map(([file, seconds]) => [file, Math.round((seconds / pace) * 10) / 10]),
+  )
 }
 
 export const weightedShares = ({ keys, seconds, total, serialKey }) => {
@@ -53,11 +71,16 @@ export const weightedShares = ({ keys, seconds, total, serialKey }) => {
 
 const tenths = (milliseconds) => Math.round(milliseconds / 100) / 10
 
-const drifted = (measured, recorded) => recorded === undefined || measured > recorded * 2 || measured < recorded / 2
+export const specDrift = { ratio: 2, floor: 0 }
+export const unitDrift = { ratio: 1.3, floor: 1 }
 
-const refreshed = (recorded, measured) => {
+const drifted = (measured, recorded, { ratio, floor }) =>
+  recorded === undefined ||
+  ((measured > recorded * ratio || measured < recorded / ratio) && Math.abs(measured - recorded) >= floor)
+
+const refreshed = (recorded, measured, drift) => {
   const kept = { ...recorded }
-  for (const [file, seconds] of measured) if (drifted(seconds, kept[file])) kept[file] = seconds
+  for (const [file, seconds] of measured) if (drifted(seconds, kept[file], drift)) kept[file] = seconds
   return kept
 }
 
@@ -88,9 +111,9 @@ export const keepMeasured = (file, measured) => {
   fs.writeFileSync(file, `${JSON.stringify(merged, null, 2)}\n`)
 }
 
-export const foldedSeconds = ({ record, measured, exists }) => {
+export const foldedSeconds = ({ record, measured, exists, drift = specDrift }) => {
   const present = (part) => Object.fromEntries(Object.entries(part).filter(([name]) => exists(name)))
   return {
-    seconds: sortedKeys(refreshed(present(record.seconds), Object.entries(measured.seconds))),
+    seconds: sortedKeys(refreshed(present(record.seconds), Object.entries(measured.seconds), drift)),
   }
 }
