@@ -6,14 +6,17 @@ import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.m
 const wholeSourceJob = (job) =>
   Object.fromEntries(Object.entries(job).filter(([key]) => key !== "shard" && key !== "unitTests"))
 
-export const unitShardBudget = 720
+export const unitShardBudget = 870
+
+export const sourcePartLimit = 9
 
 const unitShardCount = (keys, seconds) => {
-  for (let total = 1; total < keys.length; total += 1) {
+  const most = Math.min(Math.max(1, keys.length), sourcePartLimit)
+  for (let total = 1; total < most; total += 1) {
     const { loads, shares } = weightedShares({ keys, seconds, total })
     if (loads.every((load, index) => load <= unitShardBudget || shares[index].length === 1)) return total
   }
-  return Math.max(1, keys.length)
+  return most
 }
 
 const narrowedSourceJobs = (active, unitTests, root) => {

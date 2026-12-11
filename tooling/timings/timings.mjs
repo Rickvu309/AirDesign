@@ -6,7 +6,15 @@ import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf, journeySecondsName } from "../../tests/journeys/journey-shards.mjs"
 import { knowsMain } from "../gate/checked.mjs"
 import { changedFiles, renamedFiles } from "../shared/git-files.mjs"
-import { foldedSeconds, keepMeasured, measuredName, specFolder, specSecondsName } from "./spec-seconds.mjs"
+import {
+  atRecordedPace,
+  foldedSeconds,
+  keepMeasured,
+  measuredName,
+  specFolder,
+  specSecondsName,
+  unitDrift,
+} from "./spec-seconds.mjs"
 import { readUnitSeconds, unitSecondsFile, unitTestFiles } from "../test-selection/unit-test-files.mjs"
 import { unitSecondsResult } from "./vitest-metrics.mjs"
 
@@ -26,6 +34,7 @@ export const timingRecords = [
   {
     record: unitSecondsFile,
     flat: true,
+    drift: unitDrift,
     exists: (root) => (name) => fs.existsSync(path.join(root, name)),
   },
   {
@@ -41,7 +50,7 @@ export const timingRecords = [
 const recordFiles = timingRecords.map(({ record }) => record)
 
 export const foldTimings = (root) =>
-  timingRecords.flatMap(({ record, flat, exists }) => {
+  timingRecords.flatMap(({ record, flat, exists, drift }) => {
     const measuredFile = path.join(root, measuredName(record))
     const recordFile = path.join(root, record)
     if (!fs.existsSync(measuredFile) || !fs.existsSync(recordFile)) return []
@@ -51,6 +60,7 @@ export const foldTimings = (root) =>
       record: flat ? { seconds: kept } : kept,
       measured: JSON.parse(fs.readFileSync(measuredFile, "utf8")),
       exists: exists(root),
+      drift,
     })
     const after = `${JSON.stringify(flat ? folded.seconds : folded, null, 2)}\n`
     if (after !== before) fs.writeFileSync(recordFile, after)
@@ -62,9 +72,12 @@ export const keepCiUnitSeconds = (root, downloaded) => {
   const files = fs
     .readdirSync(downloaded, { recursive: true })
     .filter((file) => path.basename(file) === path.basename(unitSecondsResult))
+  const recorded = readUnitSeconds(root)
   const seconds = Object.assign(
     {},
-    ...files.map((file) => JSON.parse(fs.readFileSync(path.join(downloaded, file), "utf8")).seconds),
+    ...files.map((file) =>
+      atRecordedPace(JSON.parse(fs.readFileSync(path.join(downloaded, file), "utf8")).seconds, recorded),
+    ),
   )
   if (files.length > 0) keepMeasured(path.join(root, measuredName(unitSecondsFile)), { seconds })
   return files.length
@@ -90,14 +103,16 @@ const downloadCiUnitSeconds = (root) => {
   }
 }
 
+const tooling = (file) => file.startsWith("tooling/")
+
 export const timingRefusals = (paths, first = {}) => {
   const records = paths.filter((file) => recordFiles.includes(file))
-  if (records.length === paths.length) return []
+  if (paths.every((file) => recordFiles.includes(file) || tooling(file))) return []
   return records
     .filter((record) => record !== unitSecondsFile || Object.keys(first).length === 0)
     .map(
       (record) =>
-        `${record} changed beside other files. A local test run measures into ${measuredName(record)}, and only \`${timingsCommand}\` writes ${record}, in a pull request that changes nothing else. Put it back with: git checkout origin/main -- ${record}`,
+        `${record} changed beside other files. A local test run measures into ${measuredName(record)}, and only \`${timingsCommand}\` writes ${record}, in a pull request that changes nothing else outside tooling/. Put it back with: git checkout origin/main -- ${record}`,
     )
 }
 
@@ -214,7 +229,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
           .join(", ")}.`,
       )
     for (const { record, changed } of folded)
-      console.log(`${record}: ${changed ? "rewritten" : "unchanged, every measure is within half and double"}`)
+      console.log(`${record}: ${changed ? "rewritten" : "unchanged, every measure is within its drift"}`)
     if (folded.some(({ changed }) => changed))
       console.log("Commit timing updates in their own pull request. A new unit test can carry its first timing.")
   }

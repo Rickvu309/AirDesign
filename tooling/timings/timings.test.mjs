@@ -29,6 +29,21 @@ assert.deepEqual(
   [],
   "the pull request of pnpm timings changes only records, and passes",
 )
+assert.deepEqual(
+  timingRefusals([
+    "tests/unit-seconds.json",
+    "tooling/test-selection/check-jobs.mjs",
+    "tooling/timings/spec-seconds.mjs",
+    "tooling/timings/timings.mjs",
+  ]),
+  [],
+  "a change to the tooling that writes or reads the record may carry the record pnpm timings writes",
+)
+assert.equal(
+  timingRefusals(["tests/unit-seconds.json", "tooling/timings/timings.mjs", "scripts/pdf-check.mjs"]).length,
+  1,
+  "but not beside any other file",
+)
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "timings-"))
 try {

@@ -102,6 +102,19 @@ try {
     { "added.test.ts": 3, "drifted.test.ts": 25, "failed.test.ts": 1, "kept.test.ts": 10 },
     "pnpm timings records a new file from ci, refreshes one that moved past double, and drops one that is gone",
   )
+  const steady = Object.fromEntries(Array.from({ length: 12 }, (_, at) => [`steady-${String(at)}.test.ts`, 4 + at]))
+  for (const file of [...Object.keys(steady), "grown.test.ts"]) fs.writeFileSync(path.join(folder, file), "")
+  fs.writeFileSync(path.join(folder, unitSecondsFile), JSON.stringify({ ...steady, "grown.test.ts": 10 }))
+  fs.rmSync(downloaded, { recursive: true, force: true })
+  const slowRunner = Object.entries(steady).map(([file, seconds]) => [file, seconds * 1.6])
+  upload("unit-seconds-1", shardRun([...slowRunner, ["grown.test.ts", 10 * 1.6 * 1.5]]))
+  keepCiUnitSeconds(folder, downloaded)
+  foldTimings(folder)
+  assert.deepEqual(
+    JSON.parse(fs.readFileSync(path.join(folder, unitSecondsFile), "utf8")),
+    { ...steady, "grown.test.ts": 15 },
+    "pnpm timings divides a part's seconds by how much slower its runner ran, so only the file that grew is rewritten",
+  )
   assert.equal(
     fs.readFileSync(path.join(folder, unitSecondsFile), "utf8").endsWith("}\n"),
     true,
