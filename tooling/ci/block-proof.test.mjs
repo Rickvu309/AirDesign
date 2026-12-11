@@ -18,12 +18,23 @@ same(
 const waitsOn = (name) => workflow(name).on.workflow_run?.workflows ?? []
 same(
   "deploy waits on ci alone and the production journey on deploy alone, never on the block proof",
-  [waitsOn("deploy.yml"), waitsOn("production-journey.yml"), waitsOn("red-main-revert.yml")],
-  [["ci"], ["deploy"], ["ci"]],
+  [
+    waitsOn("deploy.yml"),
+    waitsOn("production-journey.yml"),
+    waitsOn("red-main-revert.yml"),
+    waitsOn("ci-failure-report.yml"),
+  ],
+  [["ci"], ["deploy"], ["ci"], ["ci"]],
 )
 same(
   "ci neither runs nor names the block proof, so deploy cannot wait on it through ci",
   fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8").includes("block-proof"),
+  false,
+)
+
+same(
+  "the checkout keeps no token in git's settings, so the code a push brings cannot borrow the issue token",
+  steps[0].with["persist-credentials"],
   false,
 )
 
