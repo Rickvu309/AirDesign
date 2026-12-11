@@ -7,7 +7,7 @@ import type { Sql } from "../platform/pool.js"
 import type { Track } from "../signals/signals.js"
 import { joinWaitlist, leaveWaitlist } from "./waitlist.js"
 
-export type WaitlistVisit = {
+type WaitlistVisit = {
   readonly options: { readonly session: Sql; readonly forwardSecret?: string | undefined; readonly track: Track }
   readonly req: IncomingMessage
   readonly res: ServerResponse
