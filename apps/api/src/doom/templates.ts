@@ -2,6 +2,7 @@ import {
   templateLimits,
   type AgentTemplateScope,
   type DeckId,
+  type StoredPicture,
   type TemplateScope,
   type TemplateVisibility,
 } from "@airdesign/catalog"
@@ -133,7 +134,7 @@ where m.deck = $1 and m.sha256 = any($2::text[])
 const templateMediaSql =
   "select sha256, key, bytes from deck.template_media where template_id = $1 and sha256 = any($2::text[])"
 
-const templateKey = (template: string, sha256: string) => `templates/${template}/${sha256}`
+const templateKey = (template: string, sha256: StoredPicture) => `templates/${template}/${sha256}`
 
 export function templateSummary(row: TemplateRow, email: string) {
   const mine = row.owner === email

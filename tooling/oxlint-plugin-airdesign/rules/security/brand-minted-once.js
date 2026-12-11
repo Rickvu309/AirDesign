@@ -14,6 +14,20 @@ const brands = new Map([
     },
   ],
   [
+    "StoredPicture",
+    {
+      home: "packages/catalog/src/stored-picture.ts",
+      fix: "parse the name with readStoredPicture(), or storedPictureInput in a route reader, which takes only 64 lowercase hex",
+    },
+  ],
+  [
+    "WebAddress",
+    {
+      home: "apps/api/src/platform/web-address.ts",
+      fix: "parse the address with imageAddress(), which takes only https with no user, password or port",
+    },
+  ],
+  [
     "Quoted",
     {
       home: "packages/taste/src/tree/deck-words.ts",

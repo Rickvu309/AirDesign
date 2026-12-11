@@ -4,6 +4,8 @@
 
 - `EditBy` (`apps/api/src/doom/edit-by.ts`): `editDoom` takes one and lands an edit only when its author matches. A page route makes `byPerson(email)`; only the agent host calls `byAgent(email, key)`; only the idle-run sweep calls `bySweep(owner, run)`, which lands nothing but an empty stop of that run.
 - `AgentKey` (`apps/api/src/oauth/agent-key.ts`): made by `agentKey()`, called only in `apps/api/src/server.ts`'s `caller()` on a grant a bearer token proved or an email a session proved.
+- `StoredPicture` (`packages/catalog/src/stored-picture.ts`): a picture held by its hash, made only by `readStoredPicture()` and the route readers' `storedPictureInput`. The media store, the server painter, the size cache and agent image answers take only this.
+- `WebAddress` (`apps/api/src/platform/web-address.ts`): an address the server may fetch, made only by `imageAddress()`. `fetchBytes` and `fetchImage` take only this, and still check each hop's resolved address.
 - `Quoted` and `Said`, with `figureWords`: deck words marked as data and words built for an agent, declared in `packages/taste/src/tree/deck-words.ts` by the change that types them; a row names a home that exists.
 
 `EditBy` is a class with a private field and a private constructor, so an object literal, a spread or `new` outside the class does not compile. What the compiler holds, line by line, is in `tooling/boundary-fixtures/forged-edit-author`: `tooling/boundaries/check-boundaries.mjs` compiles each and fails when a line its `expect.json` lists compiles. What neither holds: `as never` and a value typed `any` (a bare `JSON.parse`) pass any type; `typescript/no-unsafe-argument` would refuse the second. `brand-minted-once.test.js` holds each case.
