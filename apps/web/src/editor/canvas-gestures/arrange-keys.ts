@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { keepMedia, readMedia } from "@airdesign/live"
+import { keepMedia, ownMedia, readMedia } from "@airdesign/live"
 import type { GestureId } from "@/lib/gestures"
 import { flipIntents, ungrouped, wrapped } from "./arrange-intents"
 import { intentWrites, removeIntents } from "../deck-session/index"
@@ -49,7 +49,8 @@ function pictures(copy: Held): readonly string[] {
 
 async function carried(from: string, into: string, assets: readonly string[]): Promise<void> {
   const found = await readMedia(from, assets)
-  for (const bytes of found.values()) await keepMedia(into, bytes)
+  const own = await ownMedia(from)
+  for (const [sha256, bytes] of found) await keepMedia(into, bytes, own.has(sha256))
   void flushPictures(into)
 }
 
