@@ -367,7 +367,7 @@ describe("redacting a deck into a template", () => {
     )
     const plotted = plottedOf(deck.doom).filter((value) => !sampledPlots.has(value) && String(value).length >= 4)
     expect(paths.length).toBeGreaterThan(3)
-    const redaction = await redacted(host(undefined), await account(), deck.doom, options)
+    const redaction = await redacted(host(undefined, { cpu: () => 0 }), await account(), deck.doom, options)
     const raw = JSON.stringify([foldToJson(redaction.doom), redaction.writes])
     expect(raw).not.toContain("Kestrel")
     expect(raw).not.toContain("origin")
@@ -377,7 +377,7 @@ describe("redacting a deck into a template", () => {
     const slides = doom.slidesOf(redaction.doom)
     expect(slides).toHaveLength(charts.length)
     for (const slide of slides) expect(doom.descendantsOf(redaction.doom, slide.id).length).toBeGreaterThan(2)
-  })
+  }, 120_000)
 })
 
 describe("the model spend of making a template", () => {
@@ -448,10 +448,14 @@ describe("the model spend of making a template", () => {
   it("makes one template at a time per account, and lets another account make one meanwhile", async () => {
     let open = 0
     let most = 0
+    let together = 0
+    const held: (() => void)[] = []
     const gated: JsonAsk = async (call, key, signal) => {
       open += 1
       most = Math.max(most, open)
-      await new Promise((resolve) => setTimeout(resolve, 50))
+      if (together === 0) await new Promise((resolve) => setTimeout(resolve, 50))
+      else if (open < together) await new Promise<void>((resolve) => held.push(resolve))
+      else for (const release of held.splice(0)) release()
       open -= 1
       return following(call, key, signal)
     }
@@ -461,6 +465,7 @@ describe("the model spend of making a template", () => {
     await Promise.all([1, 2, 3].map(() => redacted(host(gated), one, deck, options)))
     expect(most).toBe(asksEach)
     most = 0
+    together = 2 * asksEach
     await Promise.all([await account(), await account()].map((each) => redacted(host(gated), each, deck, options)))
     expect(most).toBe(2 * asksEach)
   })

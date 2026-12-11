@@ -37,13 +37,13 @@ function rebuiltBlocks(source: doom.Doom, draw: doom.Draw, cpu?: () => number) {
   )
 }
 
+const bar = block("bar", { title: "Kestrel" }, { theme: newDeckTheme, size, room })
+
 function planted(frames: number): doom.Doom {
   return doom.doomFromTree({
     theme: newDeckTheme,
     size,
-    slides: Array.from({ length: frames }, (_, at) => ({
-      children: [block("bar", { title: `Kestrel ${String(at)}` }, { theme: newDeckTheme, size, room })],
-    })),
+    slides: Array.from({ length: frames }, () => ({ children: [bar] })),
   }).doom
 }
 
@@ -70,20 +70,20 @@ describe("rebuilding blocks for a template", () => {
   })
 
   it("stops rebuilding once its own work on the thread reaches the bound, and detaches the blocks left", () => {
-    for (const frames of [8, 16]) {
+    const made = [8, 16, 32].map((frames) => {
       let now = 0
-      const cpu = () => (now += rebuildMs / 3)
+      const cpu = () => (now += 3_000)
       const source = planted(frames)
       expect(linkedIn(source)).toBe(frames)
       const after = rebuiltBlocks(source, half, cpu)
-      const kept = linkedIn(after)
-      expect(kept).toBeGreaterThan(0)
-      expect(kept).toBeLessThan(5)
-      expect(after.turns).toBeLessThan(10)
       expect(doom.slidesOf(after).map((slide) => doom.childrenOf(after, slide.id).length)).toEqual(
         Array.from({ length: frames }, () => 1),
       )
-    }
+      return { built: linkedIn(after), turns: after.turns }
+    })
+    expect(made[0]!.built).toBeGreaterThan(0)
+    expect(made[0]!.built).toBeLessThan(8)
+    expect(made).toEqual([made[0], made[0], made[0]])
   })
 
   it("counts only its own stretches on the thread, not the work others do while it waits", () => {

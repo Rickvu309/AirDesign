@@ -29,6 +29,7 @@ export async function sharingStack(
   options: {
     readonly mint?: () => string
     readonly draw?: doom.Draw
+    readonly cpu?: () => number
     readonly track?: Track
     readonly inviteMails?: { readonly perAddress: number; readonly perDay: number }
     readonly accountLimits?: AccountLimits
