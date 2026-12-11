@@ -250,7 +250,8 @@ test("a slow first script never shows the failure while it is still on its way",
   await expect.poll(() => held.asked).toBe(true)
   await going
   await expect(page.locator("#page-load-failed")).toBeAttached()
-  await expect(page.getByText(pageLoadCopy.failed)).toBeHidden()
+  await expect(page.getByText(pageLoadCopy.failed)).toHaveCount(0)
+  await expect(page.locator("button")).toHaveCount(0)
   held.release()
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   await expect(page.getByText(pageLoadCopy.failed)).toBeHidden()
