@@ -78,19 +78,23 @@ export function unlessRefused(): void {
 
 const longStretch = 100
 
-let restUntil = 0
+let owed: Promise<unknown> = Promise.resolve()
 
 export async function owedRest(): Promise<void> {
-  await new Promise<void>((resolve) => setImmediate(resolve))
-  for (let left = restUntil - performance.now(); left > 0; left = restUntil - performance.now())
-    await new Promise<void>((resolve) => setTimeout(resolve, left))
+  for (;;) {
+    const waited = owed
+    await waited
+    await new Promise<void>((resolve) => setImmediate(resolve))
+    if (owed === waited) return
+  }
 }
 
 export async function handBackIfDrawn(): Promise<void> {
   const call = calls.getStore()
   if (call?.open !== true || call.stretch <= 0) return
   const drew = call.stretch
-  if (drew >= longStretch) restUntil = Math.max(restUntil, performance.now() + drew)
-  await new Promise<void>((resolve) => (drew < longStretch ? setImmediate(resolve) : setTimeout(resolve, drew)))
+  const rest = new Promise<void>((resolve) => (drew < longStretch ? setImmediate(resolve) : setTimeout(resolve, drew)))
+  if (drew >= longStretch) owed = Promise.all([owed, rest])
+  await rest
   await owedRest()
 }
