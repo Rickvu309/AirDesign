@@ -86,3 +86,12 @@ export const pictureFaults = (root, config, configFile) => {
       .map(({ file }) => `${configFile} marks the picture ${file} as another company's with no company named`),
   ]
 }
+
+export const companyPictures = (config) => {
+  const pictures = (config.pictures ?? []).filter(({ company }) => company !== undefined)
+  return pictures.length === 0
+    ? []
+    : [
+        `- Photos used only by tests that show other companies' products or names, to be replaced with pictures that show none: ${pictures.map(({ file, company }) => `${file} (${company})`).join(", ")}.`,
+      ]
+}
