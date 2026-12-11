@@ -81,6 +81,8 @@ export {
   forwardSecretHeader,
   visitorAddressHeader,
   signOutPaths,
+  waitlistRoutes,
+  waitlistPaths,
   type EditRefusal,
   type WireRefusal,
 } from "./deck-routes.js"
@@ -124,6 +126,7 @@ export {
   readGrantId,
   readHost,
   readLinkToken,
+  readLeaveToken,
   readNamedDeck,
   readNoFields,
   readRevokeRequest,

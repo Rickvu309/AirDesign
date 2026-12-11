@@ -9,12 +9,14 @@ it("shows three plans by the owner's names and no Team plan", () => {
   expect(JSON.stringify(plans)).not.toMatch(/\bteam plan\b/i)
 })
 
-it("prices Pro per editor a month, with viewers and agents free, and sells nothing yet", () => {
+it("shows no price for Pro, sells nothing and offers the waitlist in its place", () => {
   const pro = plans[1]!
-  expect(pro.price).toBe("$12")
-  expect(pro.unit).toBe("per editor a month")
-  expect(pro.note).toBe("Viewers and agents are free.")
+  expect(pro.price).toBe("Not yet")
+  expect(pro.note).toBe("No price or date set.")
   expect(pro.action).toBeUndefined()
+  expect(pro.waitlist).toBe(true)
+  expect(JSON.stringify(plans)).not.toMatch(/\$\d+ per|per editor|a month|\$12/)
+  expect(plans.filter((plan) => plan.waitlist)).toEqual([pro])
 })
 
 it("marks every Pro feature planned, since none is built", () => {

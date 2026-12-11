@@ -200,6 +200,11 @@ export const signInRoutes = {
   link: { path: "/sign-in/link", method: "GET" },
 } as const
 
+export const waitlistRoutes = {
+  join: { path: "/waitlist/join", method: "POST" },
+  leave: { path: "/waitlist/leave", method: "POST" },
+} as const
+
 export const signOutRoutes = {
   session: { path: "/sign-out", method: "POST" },
 } as const
@@ -227,6 +232,7 @@ export const frontRoute = { path: "/front", method: "GET" } as const
 
 export const signInPaths: readonly string[] = Object.values(signInRoutes).map((route) => route.path)
 export const signOutPaths: readonly string[] = Object.values(signOutRoutes).map((route) => route.path)
+export const waitlistPaths: readonly string[] = Object.values(waitlistRoutes).map((route) => route.path)
 export const accountPaths: readonly string[] = Object.values(accountRoutes).map((route) => route.path)
 export const deckPaths: readonly string[] = [...Object.values(deckRoutes), deckExportRoute].map((route) => route.path)
 export const oauthPaths: readonly string[] = Object.values(oauthRoutes).map((route) => route.path)

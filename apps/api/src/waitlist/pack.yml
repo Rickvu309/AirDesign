@@ -1,0 +1,12 @@
+layer: feature
+dependencies:
+  - apps/api/src/account
+  - apps/api/src/platform
+  - apps/api/src/signals
+public:
+  runtime: [waitlist.ts, waitlist-routes.ts]
+owns_tables:
+  - session.waitlist
+  - session.waitlist_ask
+max_public_names: 9
+max_lines: 140

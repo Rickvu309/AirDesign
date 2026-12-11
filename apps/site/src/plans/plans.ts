@@ -9,11 +9,11 @@ export type PlanFeature = {
 export type Plan = {
   readonly name: string
   readonly price: string
-  readonly unit?: string
   readonly note: string
   readonly features: readonly PlanFeature[]
   readonly action?: { readonly label: string; readonly href: string }
   readonly more?: { readonly label: string; readonly href: string }
+  readonly waitlist?: boolean
 }
 
 export const plannedMark = "Planned"
@@ -37,9 +37,8 @@ export const plans: readonly Plan[] = [
   },
   {
     name: "Pro",
-    price: "$12",
-    unit: "per editor a month",
-    note: "Viewers and agents are free.",
+    price: "Not yet",
+    note: "No price or date set.",
     features: [
       { words: "Everything in Free" },
       { words: "More Aira", planned: true },
@@ -49,6 +48,7 @@ export const plans: readonly Plan[] = [
       { words: "Locked templates", planned: true },
       { words: "Private fonts", planned: true },
     ],
+    waitlist: true,
   },
   {
     name: "Enterprise",

@@ -200,8 +200,8 @@ async function startStack(
   const apiPort = api.address().port
   const apiPaths = new Set(routes.map((route) => route.path))
   const { countryHeader, signInPaths, signOutPaths } = await packageBuild(repo, "@airdesign/catalog")
-  const sitePaths = new Set([...signInPaths, ...signOutPaths])
   const signInWorker = await import(pathToFileURL(path.join(repo, "apps/site/worker/sign-in-forward.ts")).href)
+  const sitePaths = new Set(signInWorker.forwardedPaths ?? [...signInPaths, ...signOutPaths])
   const signInPages = new Set(signInWorker.signInPagePaths ?? [])
   const origins = { app: "", site: "" }
   const shelves = await packageFromRepoOrTool(repo, toolRepo, "front.js", "serveFront")

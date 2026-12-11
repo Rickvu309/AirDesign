@@ -14,6 +14,7 @@ import {
   mcpRoutes,
   oauthRoutes,
   signInRoutes,
+  waitlistRoutes,
 } from "@airdesign/catalog"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -123,6 +124,10 @@ async function walk(started: Started, base: string, lines: readonly string[]): P
     cookie,
   )
   expect(turn.json).toMatchObject({ refusal: "off" })
+  const joined = await ask(base, "POST", waitlistRoutes.join.path, { email })
+  expect(joined.status).toBe(200)
+  const leave = { token: (joined.json as { token: string }).token }
+  expect((await ask(base, "POST", waitlistRoutes.leave.path, leave)).json).toEqual({ ok: true })
   for (const discovery of [mcpRoutes.resourceMetadata, mcpRoutes.authorizationMetadata, mcpRoutes.serverCard])
     seen.push(...links((await ask(base, "GET", discovery.path)).json))
   const challenge = await fetch(`${base}${mcpRoutes.mcp.path}`, { method: "POST" })

@@ -279,6 +279,16 @@ export function readHost(raw: unknown): string | undefined {
   return raw
 }
 
+const leaveTokenPattern = /^[A-Za-z0-9_-]{43}$/
+
+export function readLeaveToken(raw: unknown): { ok: true; token: string } | FieldRefusal {
+  const body = recordOf(raw)
+  if (body === undefined || !exactKeys(body, ["token"])) return fieldRefusal
+  const token = body.token
+  if (typeof token !== "string" || !leaveTokenPattern.test(token)) return fieldRefusal
+  return { ok: true, token }
+}
+
 export function readLinkToken(raw: unknown): string | undefined {
   if (!storableText(raw) || raw.length === 0) return undefined
   return raw

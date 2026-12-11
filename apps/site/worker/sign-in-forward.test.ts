@@ -7,7 +7,14 @@ const rootVersion = (
 ).version
 
 import worker, { signInPagePaths } from "./sign-in-forward.js"
-import { forwardSecretHeader, frontRoute, signInRoutes, signOutRoutes, visitorAddressHeader } from "@airdesign/catalog"
+import {
+  forwardSecretHeader,
+  frontRoute,
+  signInRoutes,
+  signOutRoutes,
+  visitorAddressHeader,
+  waitlistRoutes,
+} from "@airdesign/catalog"
 
 type Seen = {
   method: string | undefined
@@ -128,6 +135,32 @@ describe("sign-in forwarding", () => {
     const text = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8")
     const config = JSON.parse(text.replace(/,(\s*[}\]])/g, "$1")) as { secrets?: { required?: string[] } }
     expect(config.secrets?.required).toContain("FORWARD_SECRET")
+  })
+
+  it("forwards the waitlist's join and leave with the visitor address under the shared secret", async () => {
+    for (const route of Object.values(waitlistRoutes)) {
+      const body = '{"email":"ada@example.com"}'
+      const response = await worker.fetch(
+        new Request(`https://airdesign.app${route.path}`, {
+          method: route.method,
+          headers: {
+            "content-type": "application/json",
+            "cf-connecting-ip": "203.0.113.5",
+            [visitorAddressHeader]: "1.2.3.4",
+          },
+          body,
+        }),
+        { API_ORIGIN: origin, ASSETS: assets, FORWARD_SECRET: "landing-secret" },
+      )
+      expect(response.status).toBe(201)
+      expect(seen.at(-1)).toMatchObject({
+        method: "POST",
+        url: route.path,
+        body,
+        forwardSecret: "landing-secret",
+        visitor: "203.0.113.5",
+      })
+    }
   })
 
   it("returns the link redirect and cookie without following it", async () => {
