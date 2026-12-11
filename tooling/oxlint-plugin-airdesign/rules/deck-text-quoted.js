@@ -195,6 +195,9 @@ const hasWordsArgument = (call) =>
   !keyMethods.has(calleeName(call.callee)) &&
   call.arguments.some(isDeckWords)
 
+const sayCalled =
+  "Use say only as a tag, say`...`, so the compiler checks each spliced value: a list of words built by hand passes any words unquoted."
+
 const filenameOf = (context) => String(context.filename ?? context.getFilename?.() ?? "").replaceAll("\\", "/")
 
 const rule = {
@@ -240,6 +243,7 @@ const rule = {
       CallExpression(node) {
         if (isConcat(node) || isJoin(node)) text(node)
         const callee = unwrapped(node.callee)
+        if (callee?.type === "Identifier" && callee.name === "say") context.report({ node, message: sayCalled })
         if (callee?.type === "Identifier")
           node.arguments.forEach((argument, index) => {
             if (isDeckWords(argument)) calls.push({ key: `${callee.name}#${String(index)}`, argument })

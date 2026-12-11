@@ -11,12 +11,14 @@ type Marked = string & { readonly [mark: symbol]: true }
 
 type Spliced = number | Marked
 
-type Splice<Value> = Value extends Spliced
+type Fixed<Words extends string> = {} extends Record<Words, true> ? never : Words
+
+type Branded<Value> = [Exclude<keyof Value, keyof string>] extends [never] ? never : Value
+
+type Splice<Value> = Value extends number
   ? Value
   : Value extends string
-    ? string extends Value
-      ? Spliced
-      : Value
+    ? Branded<Value> | Fixed<Value> | Spliced
     : Spliced
 
 export const quotedChars = fixedFacts.quotedWordChars
@@ -43,13 +45,13 @@ export const seen = (words: string): string => words.replace(dropped, "").replac
 
 export const verbatim = (value: unknown): Quoted => JSON.stringify(value).replace(shownAsCode, escaped) as Quoted
 
-const plainWords = /^[\w.[\]]+$/u
+const plainWords = /^(?:[\w.[\]]+|#[0-9a-f]{6})$/u
 
 export const bare = (words: string): Said | undefined => (plainWords.test(words) ? (words as Said) : undefined)
 
 export const joined = <const Separator extends string>(
   parts: readonly (Quoted | Said)[],
-  separator: string extends Separator ? never : Separator,
+  separator: Fixed<Separator>,
 ): Said => parts.join(separator) as Said
 
 export const figureWords = (words: string): Said => words as Said

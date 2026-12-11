@@ -69,6 +69,8 @@ function onSlide(fold: doom.Doom, id: doom.NodeId): Said {
 const counted = (count: number, one: "layer" | "line" | "character") => say`${count} ${one}${count === 1 ? "" : "s"}`
 const moved = (by: number) => say`${by > 0 ? "down" : "up"} ${Math.abs(by)} px`
 
+const colourWords = (colour: string) => bare(colour) ?? quote(colour)
+
 const ruleGap = 16
 
 const holder = (fold: doom.Doom, id: doom.NodeId) => doom.parentOf(fold.nodes.get(id))?.id
@@ -269,7 +271,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
         return say`${node}: radius ${problem.corner} is off the deck's corner scale; the nearest is ${problem.to}.`
       return say`${node}: size ${problem.size} is off the deck's type scale; the nearest text style is ${problem.style} (${problem.to}).`
     case "off-palette":
-      return say`${node}: ${problem.color} is not a theme colour, so a new template will not recolour it; the nearest is ${problem.to} (${doom.deckOf(fold).theme.colors[problem.to]}).`
+      return say`${node}: ${colourWords(problem.color)} is not a theme colour, so a new template will not recolour it; the nearest is ${problem.to} (${colourWords(doom.deckOf(fold).theme.colors[problem.to])}).`
     case "off-font":
       return say`${node}: ${quote(problem.font)} is not the deck's heading or body font (${joined(problem.to.map(quote), ", ")}).`
     case "missing-image":
@@ -300,11 +302,11 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
       const fix =
         problem.readable === undefined
           ? "Darken it until it passes"
-          : say`Set accent1 to ${problem.readable}, the nearest shade that passes`
-      return say`The point colour accent1 (${problem.color}) reaches ${problem.ratio}:1 against the background, under the ${problem.min}:1 ${problem.marks ? "highlighted bars and shapes need" : "words in it need"}. ${fix}, or take it from the logo with colors: { accent1: "brand:<domain>" }, which keeps it readable.`
+          : say`Set accent1 to ${colourWords(problem.readable)}, the nearest shade that passes`
+      return say`The point colour accent1 (${colourWords(problem.color)}) reaches ${problem.ratio}:1 against the background, under the ${problem.min}:1 ${problem.marks ? "highlighted bars and shapes need" : "words in it need"}. ${fix}, or take it from the logo with colors: { accent1: "brand:<domain>" }, which keeps it readable.`
     }
     case "brand-hue":
-      return say`The point colour accent1 (${problem.color}) sits ${problem.gap} degrees of hue from the ${problem.near === "negative" ? "loss" : "gain"} colour ${problem.near} (${problem.nearColor}), so a reader can take the highlight for a ${problem.near === "negative" ? "loss" : "gain"}. Move accent1 at least ${problem.min} degrees away, or set ${problem.near} to a colour that differs from it.`
+      return say`The point colour accent1 (${colourWords(problem.color)}) sits ${problem.gap} degrees of hue from the ${problem.near === "negative" ? "loss" : "gain"} colour ${problem.near} (${colourWords(problem.nearColor)}), so a reader can take the highlight for a ${problem.near === "negative" ? "loss" : "gain"}. Move accent1 at least ${problem.min} degrees away, or set ${problem.near} to a colour that differs from it.`
     case "font-pair":
       return problem.bodyText
         ? say`${quote(problem.heading)} over ${quote(problem.body)} is a pairing that reads as a mistake. Use one family for both, or a serif heading over a sans body.`

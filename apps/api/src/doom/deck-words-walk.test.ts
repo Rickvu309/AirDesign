@@ -1,5 +1,7 @@
 import { callTool, type Session } from "@airdesign/agent"
+import { sameValue } from "@airdesign/doom"
 import { loadFontLayout } from "@airdesign/fonts"
+import { BlockPropertyError, block, blocks, formats, styles } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { corpus, corpusHost, findingKinds, prelude } from "./testing/findings-corpus.js"
@@ -135,5 +137,146 @@ describe("words a deck's author wrote reach an agent only marked as data", () =>
     const heard = new Set<string>()
     for (const slide of faulty) for (const code of codes((await walked(slide)).answers)) heard.add(code)
     expect(kinds.filter((kind) => !heard.has(kind))).toEqual([])
+  })
+})
+
+const refusing = [
+  "agent-architecture",
+  "bpmn-process",
+  "budget-table",
+  "capability-map",
+  "ci-cd-pipeline",
+  "control-data-plane",
+  "data-mesh",
+  "data-pipeline",
+  "edge-network",
+  "git-graph",
+  "high-availability",
+  "history-timeline",
+  "hub-and-spoke-network",
+  "hybrid-connectivity",
+  "iot-edge",
+  "kanban",
+  "landing-zone",
+  "location-map",
+  "migration-current-target",
+  "mlops-lifecycle",
+  "multi-agent-system",
+  "multi-region-failover",
+  "rack",
+  "roadmap",
+  "service-mesh",
+  "shared-responsibility",
+  "subnet-plan",
+  "tiers",
+  "trust-zones",
+]
+
+type Step = string | number
+type Kept = { readonly path: readonly Step[]; readonly value: unknown }
+
+function kept(value: unknown, at: readonly Step[] = []): readonly Kept[] {
+  if (Array.isArray(value)) return [{ path: at, value }, ...value.flatMap((each, index) => kept(each, [...at, index]))]
+  if (typeof value === "object" && value !== null)
+    return [{ path: at, value }, ...Object.entries(value).flatMap(([key, each]) => kept(each, [...at, key]))]
+  return [{ path: at, value }]
+}
+
+function putAt(value: unknown, [step, ...rest]: readonly Step[], to: (was: unknown) => unknown): unknown {
+  if (step === undefined) return to(value)
+  if (Array.isArray(value)) return value.map((each, index) => (index === step ? putAt(each, rest, to) : each))
+  const record = value as Readonly<Record<string, unknown>>
+  return { ...record, [step]: putAt(record[step], rest, to) }
+}
+
+function plantedIn(value: unknown, plain: ReadonlySet<string>): unknown {
+  if (typeof value === "string") return value === "" || plain.has(value) ? value : `${value}${forged}`
+  if (Array.isArray(value)) return value.map((each) => plantedIn(each, plain))
+  if (typeof value === "object" && value !== null)
+    return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, plantedIn(each, plain)]))
+  return value
+}
+
+const { theme } = styles.find((style) => style.id === "consulting")!
+const { size } = formats[0]!
+
+function refusalOf(name: string, props: unknown): string | undefined {
+  try {
+    block(name, props, { theme, size })
+  } catch (error) {
+    if (error instanceof BlockPropertyError) return error.message
+  }
+  return undefined
+}
+
+type Refusing = { readonly name: string; readonly drawn: object; readonly sent: readonly object[] }
+
+function refusalsOf(name: string): Refusing {
+  const definition = blocks().find((each) => each.name === name)!
+  const defaults = Object.fromEntries(Object.entries(definition.props).map(([key, { default: value }]) => [key, value]))
+  const words = [...new Set(kept(defaults).flatMap(({ value }) => (typeof value === "string" ? [value] : [])))]
+  const plain = new Set(
+    words.filter(
+      (one) => refusalOf(name, plantedIn(defaults, new Set(words.filter((each) => each !== one)))) !== undefined,
+    ),
+  )
+  const drawn = plantedIn(defaults, plain) as Record<string, unknown>
+  const tries = kept(drawn).flatMap(({ path, value }) =>
+    path.length === 0
+      ? []
+      : Array.isArray(value)
+        ? value.slice(0, 3).map((_, index) => putAt(drawn, path, (was) => (was as unknown[]).toSpliced(index, 1)))
+        : typeof value === "string"
+          ? [putAt(drawn, path, () => `Stray${forged}`), putAt(drawn, path, () => "")]
+          : typeof value === "number"
+            ? [putAt(drawn, path, () => 0)]
+            : [],
+  )
+  const heard = new Map<string, object>()
+  for (const props of tries) {
+    const said = refusalOf(name, props)
+    if (said === undefined || !said.includes("Zx")) continue
+    const shape = said.replace(/"(?:[^"\\]|\\.)*"/gu, "").replace(/[^a-z ]/gu, "")
+    if (!heard.has(shape)) heard.set(shape, props as object)
+  }
+  return { name, drawn, sent: [...heard.values()] }
+}
+
+describe("words another author wrote come back quoted in a block refusal an agent reads", () => {
+  it.for(refusing)("%s", { timeout: 120_000 }, async (name) => {
+    const { drawn, sent } = refusalsOf(name)
+    expect(sent.length, `${name} refused no planted words`).toBeGreaterThan(0)
+    const call = walker()
+    const made = await call("execute", { script: `createDeck({ style: "consulting", name: "Walk" })` })
+    const deck = made.deck as string
+    const placed = await call("execute", {
+      deck,
+      script: `${prelude}\nblock(first, ${JSON.stringify(name)}, ${JSON.stringify(drawn)})`,
+    })
+    const target = placed.result as string | undefined
+    const answers = [placed]
+    for (const props of sent) {
+      answers.push(
+        await call("execute", {
+          deck,
+          script: `${prelude}\nblock(slide(), ${JSON.stringify(name)}, ${JSON.stringify(props)})`,
+        }),
+      )
+      if (typeof target !== "string") continue
+      const changed = Object.fromEntries(
+        Object.entries(props).filter(([key, value]) => !sameValue(value, (drawn as Record<string, unknown>)[key])),
+      )
+      answers.push(
+        await call("execute", {
+          deck,
+          script: `update({ target: ${JSON.stringify(target)}, props: ${JSON.stringify(changed)} })`,
+        }),
+      )
+    }
+    const notes = answers.flatMap((answer) =>
+      typeof answer.note === "string" && answer.note.includes("Zx") ? [answer.note] : [],
+    )
+    expect(notes.length, `${name}: no refusal an agent read named the planted words`).toBeGreaterThan(0)
+    expect(answers.flatMap((answer) => spliced(answer, new Set()))).toEqual([])
   })
 })
