@@ -5,7 +5,7 @@ output=$(cd "$(dirname "$0")" && pwd)
 source=$(cd "${1:?Pass the ICU release-77-1 checkout}" && pwd)
 scratch=$(cd "${2:?Pass an empty build directory outside the repository}" && pwd)
 test "$(git -C "$source" rev-parse HEAD)" = 457157a92aa053e632cc7fcfd0e12f8a943b2d11
-emcc --version | head -1 | grep -q ' 4\.0\.23 '
+[[ "$(emcc --version)" == *" 4.0.23 "* ]]
 mkdir -p "$scratch/native" "$scratch/wasm/lib" "$scratch/data"
 
 (
