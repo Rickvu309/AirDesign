@@ -81,6 +81,20 @@ describe("script pool", () => {
     expect(await runScript("3")).toMatchObject({ ok: true, result: 3 })
   })
 
+  it("names the operation still working when the time cap stops a script, and none for a loop", async () => {
+    let held: (() => void) | undefined
+    const slow: Operation = (verb) =>
+      new Promise((resolve) => {
+        held = () => resolve({ ok: true, value: verb })
+      })
+    const waiting = await scripts.run({ account: "account-c", script: "insert({})", operation: slow, ms: 300 })
+    held?.()
+    expect(waiting).toMatchObject({ ok: false, stop: "time", working: "insert" })
+    const looping = await runScript("while (true) {}", "account-c", 300)
+    expect(looping).toMatchObject({ ok: false, stop: "time" })
+    expect(looping).not.toHaveProperty("working")
+  })
+
   it("stops a script that grows past its memory or its stack", async () => {
     const fits = await runScript("new ArrayBuffer(40 * 1024 * 1024).byteLength")
     expect(fits).toMatchObject({ ok: true, result: 40 * 1024 * 1024 })
