@@ -15,6 +15,7 @@ import {
   type Span,
   type Text,
   layerKind,
+  limits,
   childrenOf,
   cropSides,
   descendantsOf,
@@ -194,7 +195,9 @@ type TextRead = {
   readonly shown: string
 }
 
-const textReads = new WeakMap<Text, TextRead>()
+const charsHeld = 4 * limits.elements * limits.valueBytes
+let textReads = new WeakMap<Text, TextRead>()
+let held = 0
 
 export function textRead(text: Text): TextRead {
   const known = textReads.get(text)
@@ -202,6 +205,11 @@ export function textRead(text: Text): TextRead {
   const color = uniformColor(text)
   const words = textToMarkdown(text)
   const read = { looks: textLooks(text, color), color, words, shown: `text=${verbatim(words)}` }
+  held += words.length + read.shown.length
+  if (held > charsHeld) {
+    textReads = new WeakMap()
+    held = words.length + read.shown.length
+  }
   textReads.set(text, read)
   return read
 }

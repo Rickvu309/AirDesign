@@ -1,3 +1,5 @@
+import { availableParallelism } from "node:os"
+
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { resultChars, scriptLimits } from "./budget.js"
@@ -112,6 +114,91 @@ describe("script pool", () => {
     await new Promise((resolve) => setTimeout(resolve, 300))
     expect(end).toMatchObject({ ok: false, stop: "time", working: "insert" })
     expect(turnsAfter).toBe(0)
+  })
+
+  it("lets an account that waits take the next slot ahead of a busy account's next script", async () => {
+    const slots = Math.max(2, Math.min(4, availableParallelism() - 1))
+    const order: string[] = []
+    const held = new Map<string, () => void>()
+    const holding: Operation = (verb, fields) =>
+      new Promise((resolve) => {
+        const who = (fields as { who: string }).who
+        order.push(who)
+        held.set(who, () => resolve({ ok: true, value: verb }))
+      })
+    const runAs = (account: string, who: string) =>
+      scripts.run({ account, script: `insert({ who: "${who}" })`, operation: holding })
+    const busy = Array.from({ length: slots }, (_, at) => `busy-${String(at)}`)
+    const first = busy.map((account) => runAs(account, `${account} first`))
+    while (order.length < slots) await new Promise((resolve) => setImmediate(resolve))
+    const again = busy.map((account) => runAs(account, `${account} again`))
+    const waited = runAs("waiting", "waiting")
+    held.get(`${busy[0]!} first`)!()
+    await first[0]
+    while (order.length < slots + 1) await new Promise((resolve) => setImmediate(resolve))
+    expect(order[slots]).toBe("waiting")
+    let done = false
+    const all = Promise.all([...first, ...again, waited]).then(() => {
+      done = true
+    })
+    while (!done) {
+      for (const [who, release] of held) {
+        held.delete(who)
+        release()
+      }
+      await new Promise((resolve) => setImmediate(resolve))
+    }
+    await all
+    expect(order.slice(slots + 1).sort()).toEqual(busy.map((account) => `${account} again`).sort())
+  })
+
+  it("never lets an account that starts waiting later take a slot ahead of one that waits, however many accounts it brings", async () => {
+    const slots = Math.max(2, Math.min(4, availableParallelism() - 1))
+    const order: string[] = []
+    const held = new Map<string, () => void>()
+    const holding: Operation = (verb, fields) =>
+      new Promise((resolve) => {
+        const who = (fields as { who: string }).who
+        order.push(who)
+        held.set(who, () => resolve({ ok: true, value: verb }))
+      })
+    const runAs = (account: string, who: string) =>
+      scripts.run({ account, script: `insert({ who: "${who}" })`, operation: holding })
+    const release = async (who: string) => {
+      while (!held.has(who)) await new Promise((resolve) => setImmediate(resolve))
+      held.get(who)!()
+      held.delete(who)
+    }
+    const once = runAs("honest", "honest once")
+    await release("honest once")
+    await once
+    for (let at = 0; at < 3 * slots; at += 1) {
+      const filler = runAs(`filler-${String(at)}`, `filler-${String(at)}`)
+      await release(`filler-${String(at)}`)
+      await filler
+    }
+    const holds = Array.from({ length: slots }, (_, at) => runAs(`hold-${String(at)}`, `hold-${String(at)}`))
+    while (order.filter((who) => who.startsWith("hold-")).length < slots)
+      await new Promise((resolve) => setImmediate(resolve))
+    const honest = runAs("honest", "honest again")
+    const fresh = Array.from({ length: 3 * slots }, (_, at) => runAs(`fresh-${String(at)}`, `fresh-${String(at)}`))
+    const before = order.length
+    await release("hold-0")
+    while (order.length === before) await new Promise((resolve) => setImmediate(resolve))
+    const first = order[before]
+    const all = Promise.all([...holds, honest, ...fresh])
+    let done = false
+    void all.then(() => {
+      done = true
+    })
+    while (!done) {
+      for (const [who, free] of held) {
+        held.delete(who)
+        free()
+      }
+      await new Promise((resolve) => setImmediate(resolve))
+    }
+    expect(first).toBe("honest again")
   })
 
   it("stops a script that grows past its memory or its stack", async () => {
