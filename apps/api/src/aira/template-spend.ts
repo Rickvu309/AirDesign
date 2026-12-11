@@ -4,7 +4,7 @@ import { type Sql, withLock } from "../platform/pool.js"
 import { applied, readLedger, turnOver, weekUsage, writeLedger } from "../usage/aira-ledger.js"
 import { autoResetCredits } from "../usage/credits.js"
 import { type AiraLimits, capOf } from "./aira-limits.js"
-import { pastCeiling, sharedSpend } from "./shared-spend.js"
+import { ceilingRefusal, sharedSpend } from "./shared-spend.js"
 
 type Limits = { readonly limits?: AiraLimits } | undefined
 
@@ -34,7 +34,8 @@ export async function roomToAsk(
     const ledger = reset ? { ...turned, spent: 0 } : turned
     if (ledger !== stored) await writeLedger(client, account, ledger)
     const room =
-      fits(ledger.spent) && !pastCeiling(settings, { ...ledger, spent: ledger.spent + chargeOf(most) }, others)
+      fits(ledger.spent) &&
+      ceilingRefusal(settings, { ...ledger, spent: ledger.spent + chargeOf(most) }, ledger, others) === undefined
     return room ? { ok: true } : { ok: false, resets: weekUsage(ledger, cap).resets }
   })
 }
