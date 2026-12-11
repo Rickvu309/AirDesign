@@ -52,6 +52,7 @@ import { checkJoins, resolved } from "./template-joins.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
 export { picturesOf } from "./pictures-of.js"
+export { partsOf } from "./parts-of.js"
 export { roomOfLayer } from "./block-room.js"
 
 let defaultVariables: Variables | undefined
@@ -119,28 +120,6 @@ export function blockOf(name: string, variables: Variables = defaults(), theme =
 export function blockGuide(name: string) {
   const definition = definitionNamed(name)
   return definition === undefined ? undefined : guideOf(definition, defaults(), kitFor)
-}
-
-export function partsOf(
-  name: string,
-  props: unknown = {},
-  observe: (part: string, props: unknown) => void = () => {},
-): readonly string[] {
-  const definition = definitionNamed(name)
-  if (definition === undefined) return []
-  const used = new Set<string>()
-  definition.build(
-    props,
-    kitFor(definition, {
-      used: (part, owner, props) => {
-        if (owner !== "legend" || part !== "label") {
-          used.add(part)
-          observe(part, props)
-        }
-      },
-    }),
-  )
-  return [...used]
 }
 
 type Settable = Exclude<NonNullable<TreeNode["props"]>, (...args: never[]) => unknown>
