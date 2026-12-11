@@ -43,6 +43,7 @@
     "test:browser": "if [ \"${AIRDESIGN_WEB_BUILT:-}\" != 1 ]; then pnpm build:browser; fi && playwright test",
     "test:production": "playwright test -c playwright.production.config.ts",
     "test:journeys": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build && playwright test -c playwright.journeys.config.mts",
+    "bundle-budgets": "node tooling/ci/bundle-budgets/bundle-budgets.mjs",
     "build:browser": "pnpm --workspace-concurrency=1 --filter @airdesign/api --filter web build",
     "build": "pnpm -r --if-present run build",
     "aira-eval": "node tooling/aira-eval/aira-eval.mjs",

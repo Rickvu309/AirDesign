@@ -1,6 +1,13 @@
 import { heldPull } from "./held.mjs"
 import { jobsReachedBy } from "../test-selection/change-map.mjs"
-import { failedCauses, failedScripts, failedSteps, failedTests, githubErrors } from "../shared/failed-tests.mjs"
+import {
+  failedCauses,
+  failedScripts,
+  failedSteps,
+  failedTests,
+  githubErrors,
+  unfetchedTools,
+} from "../shared/failed-tests.mjs"
 import { ownedFailure } from "../fresh-run/failure-owners.mjs"
 import { freshRunState, outsideTheDiff } from "../fresh-run/fresh-run.mjs"
 import { failedJobLogs } from "../shared/job-logs.mjs"
@@ -140,7 +147,7 @@ const errorOf = (text) => (metricNoise.test(text) ? "" : text.replace(/^##\[erro
 const errorLike = /error|fatal|out of memory|exceeded|failed|refused|cannot|missing/i
 
 const jobFailures = (job) => {
-  const tests = [...failedTests(job.log, { evidence: true }), ...failedScripts(job.log)]
+  const tests = [...failedTests(job.log, { evidence: true }), ...failedScripts(job.log), ...unfetchedTools(job.log)]
   if (tests.length > 0)
     return tests.map((test) => ({
       file: test.file,

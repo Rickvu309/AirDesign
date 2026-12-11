@@ -240,6 +240,7 @@ test("workflow lint ignores generated workflows", () =>
     const runner = "tooling/ci/actionlint.mjs"
     copied(root, runner)
     copied(root, "tooling/shared/git-files.mjs")
+    copied(root, "tooling/shared/failed-tests.mjs")
     fs.symlinkSync(path.resolve("node_modules"), path.join(root, "node_modules"), "dir")
     put(".gitignore", `/${generated}\n/node_modules/\n`)
     put(

@@ -5,6 +5,7 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { worktreeFiles } from "../shared/git-files.mjs"
+import { notFetchedLine } from "../shared/failed-tests.mjs"
 
 const version = "1.7.12"
 const checksums = {
@@ -27,12 +28,17 @@ const asset = `actionlint_${version}_linux_${assetArch}.tar.gz`
 const binDir = path.join(root, "node_modules/.cache/actionlint", version, platform)
 const bin = path.join(binDir, "actionlint")
 
+const notFetched = (why) => {
+  console.error(notFetchedLine({ tool: "actionlint", version, why, script: "tooling/ci/actionlint.mjs" }))
+  process.exit(1)
+}
+
 if (!existsSync(bin)) {
-  const response = await fetch(`https://github.com/rhysd/actionlint/releases/download/v${version}/${asset}`)
-  if (!response.ok) {
-    console.error(`failed to download actionlint ${version}: ${response.status}`)
-    process.exit(1)
-  }
+  const url = `https://github.com/rhysd/actionlint/releases/download/v${version}/${asset}`
+  const response = await fetch(url, { signal: AbortSignal.timeout(60_000) }).catch((error) =>
+    notFetched(String(error.cause?.code ?? error.message)),
+  )
+  if (!response.ok) notFetched(`HTTP ${String(response.status)}`)
   const bytes = Buffer.from(await response.arrayBuffer())
   const hash = createHash("sha256").update(bytes).digest("hex")
   if (hash !== expected) {

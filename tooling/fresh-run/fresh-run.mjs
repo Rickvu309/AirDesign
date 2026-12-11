@@ -1,5 +1,5 @@
 import { jobsReachedBy } from "../test-selection/change-map.mjs"
-import { failedSteps, failedTests } from "../shared/failed-tests.mjs"
+import { failedSteps, failedTests, unfetchedTools } from "../shared/failed-tests.mjs"
 import { failedJobLogs } from "../shared/job-logs.mjs"
 import { readPull } from "../land-pull/land-pull.mjs"
 import {
@@ -17,12 +17,15 @@ export const freshRunMark = (head) => `This is the one fresh run for head ${head
 
 const isJourneys = (job) => /^journeys\b/.test(job.name)
 
+const failuresIn = (job) => [...failedTests(job.log), ...unfetchedTools(job.log)]
+
 const jobFault = (job) => {
-  if (failedTests(job.log).length === 0) return `the failed job ${job.name || "(no name)"} names no failed test`
+  if (failuresIn(job).length === 0) return `the failed job ${job.name || "(no name)"} names no failed test`
   if (isJourneys(job)) return undefined
   const steps = failedSteps(job.log)
   if (steps.length === 0) return `the failed job ${job.name || "(no name)"} names no failed step`
-  const other = steps.find((step) => step !== browserStep)
+  const fetched = new Set(unfetchedTools(job.log).map((tool) => tool.step))
+  const other = steps.find((step) => step !== browserStep && !fetched.has(step))
   return other === undefined ? undefined : `step ${other} failed, and it is not a browser or journeys step`
 }
 
@@ -37,7 +40,7 @@ export const outsideTheDiff = ({ jobs, files, byMap = false, read }) => {
       outside: false,
       why: "the files this pull request changes could not be read",
     }
-  const tests = jobs.flatMap((job) => failedTests(job.log))
+  const tests = jobs.flatMap(failuresIn)
   const namedDesign = tests.filter(namedDesignState)
   const designOnly = namedDesign.length > 0 && namedDesign.length === tests.length
   if (designOnly) {
@@ -206,12 +209,14 @@ export const confirmFreshRaces = ({ gh, repository, number, head, runs }) => {
     files: pullFiles({ gh, repository, number }),
   })
   if (!judged.outside) return {}
+  const raced = judged.tests.filter((test) => test.unfetched !== true)
+  if (raced.length === 0) return {}
   return recordRaces({
     gh,
     repository,
     run: first,
     head,
-    tests: judged.tests,
+    tests: raced,
     jobs: read.jobs,
     passed: fresh.id,
   })
