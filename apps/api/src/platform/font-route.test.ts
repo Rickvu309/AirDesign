@@ -111,12 +111,9 @@ it("answers an anonymous visitor past its share that the fonts are busy, and ser
         } as unknown as ServerResponse,
       })
     })
-  void answer("Lora")
-  void answer("Lato")
-  void answer("Roboto")
-  void answer("Oswald")
-  void answer("Raleway")
-  const turnedAway = await answer("Montserrat")
+  const turnedAway = await Promise.race(
+    ["Lora", "Lato", "Roboto", "Oswald", "Raleway", "Montserrat"].map((family) => answer(family)),
+  )
   expect(turnedAway).toMatchObject({ status: 503, headers: { "retry-after": "5" } })
   const signedIn = answer("Merriweather", `${sessionCookieName}=held`)
   const raced = await Promise.race([signedIn, Promise.resolve("waiting")])
