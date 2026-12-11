@@ -101,7 +101,7 @@ function stopped(plan: Pick<Plan, "ops" | "refused">, end: Extract<ScriptEnd, { 
       note:
         end.working === undefined
           ? `Nothing landed. The script ran past ${String(scriptLimits.ms / 1000)} seconds${reached} and was stopped. Look for a loop that never ends.`
-          : `Nothing landed. The script ran past ${String(scriptLimits.ms / 1000)} seconds${reached} while ${end.working} was still working, and was stopped. Name fewer targets or make a smaller change, and send the rest in another call.`,
+          : `Nothing landed. The script ran past ${String(scriptLimits.ms / 1000)} seconds${reached}, while ${end.working} was still working, and was stopped. Name fewer targets or make a smaller change, and send the rest in another call.`,
       ...logs,
     })
   if (end.stop === "crash")
