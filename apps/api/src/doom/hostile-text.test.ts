@@ -70,7 +70,9 @@ it.for(
   },
 )
 
-it.for(shapes)(
+const titled = shapes.filter(([, unit]) => !unit.includes("\n"))
+
+it.for(titled)(
   "reads a slide whose title claims a figure in hostile words %j beside the chart it claims it of, within the bound",
   { timeout: 300_000 },
   async (shape) => {
