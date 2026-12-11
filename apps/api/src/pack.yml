@@ -21,4 +21,4 @@ dependencies:
   - packages/taste#testing
 enforce_privacy: false
 max_public_names: 0
-max_lines: 2090
+max_lines: 1910
