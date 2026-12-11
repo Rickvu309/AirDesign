@@ -91,7 +91,7 @@ it("names the slide unchecked when the call's budget stops a stale-number drawin
   })
   if (doom.isRefusal(typed)) throw new Error(JSON.stringify(typed))
   allowing(0)
-  expect(staleNumbers(typed.after, [slide])).toEqual({ found: [], unchecked: [slide] })
+  expect(staleNumbers(typed.after, [slide])).toEqual({ found: [], unchecked: [slide], undrawn: [] })
 })
 
 it("refits a resize the fit search already checked by drawing only the size the block had", () => {
