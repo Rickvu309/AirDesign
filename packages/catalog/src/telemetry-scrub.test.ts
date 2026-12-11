@@ -80,6 +80,19 @@ it("hides the id of a deck or template in every address that opens it for anyone
   expect(JSON.stringify([seen, event])).not.toMatch(new RegExp(`${deck}|${template}`))
 })
 
+it("hides the account and deck in a signed storage address the browser reads a picture from, and keeps the picture's hash", () => {
+  const deck = "kV3pQ9xZ2mLw7RtYb8NcJd4F"
+  const account = "e".repeat(64)
+  const sha = "c".repeat(64)
+  const signed = `https://acct.r2.cloudflarestorage.com/bucket/media/${account}/${deck}/${sha}?X-Amz-Signature=s`
+  expect(scrubbedText(`GET ${signed}`)).toBe(
+    `GET https://acct.r2.cloudflarestorage.com/bucket/media/[Filtered]/${sha}?X-Amz-Signature=[Filtered]`,
+  )
+  expect(scrubbedText(`/verify-original/media/${account}/${deck}/${sha}`)).toBe(
+    `/verify-original/media/[Filtered]/${sha}`,
+  )
+})
+
 it("leaves other paths that hold an s or t segment and other query keys alone", () => {
   expect(scrubbedText("/screens/s53-01-templates-community-explore?decks=2&tab=mine")).toBe(
     "/screens/s53-01-templates-community-explore?decks=2&tab=mine",
