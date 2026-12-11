@@ -5,7 +5,7 @@ import type { Pool } from "pg"
 
 import { createDoom, editDoom, runDoom, runPositions, sinceDoom } from "../doom/doom-deck.js"
 import { startIds } from "../doom/doom-start.js"
-import { pathsFrom, same, walks, type Graph, type SpecState } from "./spec-graph.js"
+import { pathsFrom, walks, type Graph, type SpecState } from "./spec-graph.js"
 
 const run = "run-1"
 const bound = 2
@@ -172,7 +172,7 @@ export async function replayHistoryTrim(graph: Graph, db: Pool, email: string) {
         edges += 1
         actions.add(action)
         const found = await picture(walk)
-        if (!same(found, target)) {
+        if (!doom.sameValue(found, target)) {
           failures.push(
             `${JSON.stringify(from)} -${action}-> ${JSON.stringify(target)}; the code: ${JSON.stringify(found)}`,
           )
