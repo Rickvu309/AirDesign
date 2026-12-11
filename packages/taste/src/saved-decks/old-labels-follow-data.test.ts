@@ -97,3 +97,34 @@ it("keeps the capitals a person typed into another old peer label when one value
   if (typeof after === "string") throw new Error(after)
   expect(charsOf(after.nodes.get(east.id))).toBe("EAST HUB \u00b7 90")
 })
+
+const savedArea = () => {
+  const { saved } = savedDecks().find(({ file }) => file.startsWith("2026-12-04"))!
+  const stored = saved.decks.find(({ format, fold }) => format === "wide" && JSON.stringify(fold).includes(`"area"`))!
+  const opened = doom.readFold(stored.fold)!
+  for (const slide of doom.slidesOf(opened)) {
+    const found = doom
+      .descendantsOf(opened, slide.id)
+      .find(({ id }) => doom.propOf(opened.nodes.get(id), "origin")?.block === "area")
+    if (found === undefined) continue
+    const fold = slideOnly(stored.fold, slide.id)
+    return { fold, root: fold.nodes.get(found.id)! }
+  }
+  throw new Error("no area chart in the saved deck")
+}
+
+const typedBeforeMarks = (fold: doom.Doom, node: doom.Node, chars: string) => {
+  const json = doom.foldToJson(fold) as { readonly nodes: Record<string, object> }
+  const text = doom.propOf(node, "text")!
+  json.nodes[node.id] = { ...json.nodes[node.id], text: { ...text, chars, spans: [] } }
+  return doom.readFold(json)!
+}
+
+it("keeps a first word a person deleted from an old deck's title before hand marks, when the block redraws", () => {
+  const { fold, root } = savedArea()
+  const title = layersOf({ fold, root }).find(({ node }) => charsOf(node) === "Online reached 45% of orders in 2025")!
+  const edited = typedBeforeMarks(fold, title.node, "reached 45% of orders in 2025")
+  const after = rebuilt(edited, edited.nodes.get(root.id)!, {})
+  if (typeof after === "string") throw new Error(after)
+  expect(charsOf(after.nodes.get(title.node.id))).toBe("reached 45% of orders in 2025")
+})

@@ -20,10 +20,31 @@ it.each([
   [dash, "n/a"],
   [`74% ${dot} First 3`, "74.4% from the first 3"],
   [`Northern Ireland ${dot} ${enDash}`, "Northern Ireland: n/a"],
-  ["39 min", "Current 39 min"],
-  ["45\u00a0min", "Target 45 min"],
 ])("takes %j for an older drawing of %j", (saved, drawn) => {
   expect(olderDrawing(saved, drawn)).toBe(true)
+})
+
+it.each([
+  ["39\u00a0min", "Current 39\u00a0min", "Current value: Harbor"],
+  ["45\u00a0min", "Target 45\u00a0min", "Target value: North"],
+  ["x", "Current x", "Current value: East"],
+])("takes %j for a gap value drawn before it named its series, as %j in %j", (saved, drawn, layer) => {
+  expect(olderDrawing(saved, drawn, layer)).toBe(true)
+})
+
+it.each([
+  ["38\u00a0min", "Current 39\u00a0min", "Current value: Harbor"],
+  ["39\u00a0min", "Current Harbor 39\u00a0min", "Current value: Harbor"],
+  ["39\u00a0min", "current 39\u00a0min", "Current value: Harbor"],
+  ["39\u00a0min", "Target 39\u00a0min", "Current value: Harbor"],
+  ["39 min", "Current 39\u00a0min", "Current value: Harbor"],
+  ["39\u00a0min ", "Current 39\u00a0min", "Current value: Harbor"],
+  ["39\u00a0min", "Current 39\u00a0min", undefined],
+  ["50.9%", "Target 50.9%", "Comparison"],
+  ["2027", "Target 2027", "Name"],
+  ["traffic peaked in July 1960", "Airline traffic peaked in July 1960", "Title"],
+])("keeps %j as a person's edit of %j in %j", (saved, drawn, layer) => {
+  expect(olderDrawing(saved, drawn, layer)).toBe(false)
 })
 
 it.each([
@@ -74,10 +95,6 @@ it.each([
   ["West\nhub: 81", "West hub: 81"],
   [`74% ${dot} First 3`, "75.4% from the first 3"],
   [`West hub ${dot} 81 ${dot} 2025`, "West hub: 81"],
-  ["38 min", "Current 39 min"],
-  ["39 min", "Current Harbor 39 min"],
-  ["39 min", "current 39 min"],
-  ["Harbor", "Current Harbor"],
 ])("takes %j for a person's edit of %j", (saved, drawn) => {
   expect(olderDrawing(saved, drawn)).toBe(false)
 })
