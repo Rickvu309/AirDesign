@@ -105,10 +105,30 @@ export const verdictLines = ({ gzip, chunks, limits = budgets, growth, base }) =
   }
 }
 
-export const raisedSource = (source, { gzip, chunks }) =>
+export const raisedBudgets = ({ gzip, chunks }, limits = budgets) => ({
+  deckViewGzip: Math.max(gzip.total, limits.deckViewGzip),
+  sharedChunks: Math.max(chunks, limits.sharedChunks),
+})
+
+export const raisedSource = (source, raised) =>
   source
-    .replace(/deckViewGzip: \d+/, `deckViewGzip: ${String(Math.max(gzip.total, budgets.deckViewGzip))}`)
-    .replace(/sharedChunks: \d+/, `sharedChunks: ${String(Math.max(chunks, budgets.sharedChunks))}`)
+    .replace(/deckViewGzip: \d+/, `deckViewGzip: ${String(raised.deckViewGzip)}`)
+    .replace(/sharedChunks: \d+/, `sharedChunks: ${String(raised.sharedChunks)}`)
+
+export const raisedLines = (raised, limits = budgets) => {
+  const moved = Object.keys(raised).filter((name) => raised[name] !== limits[name])
+  return moved.length === 0
+    ? ["both budgets hold: nothing to raise"]
+    : [
+        ...moved.map((name) => `${name}: ${String(limits[name])} -> ${String(raised[name])}`),
+        `wrote into ${budgetsFile}; say why in the commit`,
+      ]
+}
+
+export const buildModeFault = (env) =>
+  (env.NODE_ENV ?? "production") === "production"
+    ? undefined
+    : `NODE_ENV=${env.NODE_ENV} builds a different web bundle than CI's: unset NODE_ENV and run ${command} --build`
 
 const segments = (line) =>
   line
@@ -189,7 +209,12 @@ const baseSizes = (root, home) => {
 
 const main = (argv, home = os.homedir()) => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..")
-  if (argv.includes("--build")) quiet(root, "pnpm", ["build:browser"])
+  const fault = buildModeFault(process.env)
+  if (fault !== undefined) {
+    console.error(fault)
+    return 1
+  }
+  if (argv.includes("--build") || argv.includes("--raise")) quiet(root, "pnpm", ["build:browser"])
   const dist = path.join(root, webFolder, "dist")
   if (!fs.existsSync(path.join(dist, "deck-view.html"))) {
     console.error(`no web build in ${webFolder}/dist: run ${command} --build`)
@@ -199,10 +224,9 @@ const main = (argv, home = os.homedir()) => {
   const chunks = sharedChunkCount(dist)
   if (argv.includes("--raise")) {
     const file = path.join(root, budgetsFile)
-    fs.writeFileSync(file, raisedSource(fs.readFileSync(file, "utf8"), { gzip, chunks }))
-    console.log(
-      `wrote ${String(gzip.total)} bytes and ${String(chunks)} chunks into ${budgetsFile}; say why in the commit`,
-    )
+    const raised = raisedBudgets({ gzip, chunks })
+    fs.writeFileSync(file, raisedSource(fs.readFileSync(file, "utf8"), raised))
+    for (const line of raisedLines(raised)) console.log(line)
     return 0
   }
   const behind = spawnSync("git", ["rev-list", "--count", "HEAD..origin/main"], {

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { spawnSync } from "node:child_process"
-import { chmod, mkdir, writeFile } from "node:fs/promises"
+import { chmod, mkdir, readFile, writeFile } from "node:fs/promises"
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -33,28 +33,30 @@ const notFetched = (why) => {
   process.exit(1)
 }
 
-if (!existsSync(bin)) {
+const archive = path.join(binDir, asset)
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex")
+const kept = existsSync(archive) && sha256(await readFile(archive)) === expected
+
+if (!kept) {
   const url = `https://github.com/rhysd/actionlint/releases/download/v${version}/${asset}`
   const response = await fetch(url, { signal: AbortSignal.timeout(60_000) }).catch((error) =>
     notFetched(String(error.cause?.code ?? error.message)),
   )
   if (!response.ok) notFetched(`HTTP ${String(response.status)}`)
   const bytes = Buffer.from(await response.arrayBuffer())
-  const hash = createHash("sha256").update(bytes).digest("hex")
-  if (hash !== expected) {
+  if (sha256(bytes) !== expected) {
     console.error("actionlint checksum mismatch")
     process.exit(1)
   }
   await mkdir(binDir, { recursive: true })
-  const archive = path.join(binDir, asset)
   await writeFile(archive, bytes)
-  const extracted = spawnSync("tar", ["-xzf", archive, "-C", binDir, "actionlint"], { encoding: "utf8" })
-  if (extracted.status !== 0) {
-    console.error(extracted.stderr)
-    process.exit(extracted.status ?? 1)
-  }
-  await chmod(bin, 0o755)
 }
+const extracted = spawnSync("tar", ["-xzf", archive, "-C", binDir, "actionlint"], { encoding: "utf8" })
+if (extracted.status !== 0) {
+  console.error(extracted.stderr)
+  process.exit(extracted.status ?? 1)
+}
+await chmod(bin, 0o755)
 
 const result = spawnSync(bin, ["-color=false", ...workflows], { cwd: root, encoding: "utf8" })
 if (result.stdout) {

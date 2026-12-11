@@ -8,10 +8,13 @@ import { gzipSync } from "node:zlib"
 import { checkSteps } from "../../check/check-steps.mjs"
 import {
   budgets,
+  buildModeFault,
   deckViewGzip,
   largestGrowth,
   moduleSizes,
   sourceSizes,
+  raisedBudgets,
+  raisedLines,
   raisedSource,
   reachesWebBuild,
   sharedChunkCount,
@@ -75,18 +78,32 @@ test("within both budgets the measure passes and says so", () => {
   assert.match(lines.at(-1), /within both/)
 })
 
-test("raising writes the measured numbers and never lowers a budget by itself", () => {
+test("raising writes the measured number of the budget that failed, keeps the other, never lowers one and says what moved", () => {
   const source = fs.readFileSync(path.join(root, "tooling/ci/bundle-budgets/bundle-budgets.mjs"), "utf8")
-  const raised = raisedSource(source, { gzip: { total: budgets.deckViewGzip + 7 }, chunks: budgets.sharedChunks - 4 })
-  assert.match(raised, new RegExp(`deckViewGzip: ${String(budgets.deckViewGzip + 7)}\\b`))
-  assert.match(raised, new RegExp(`sharedChunks: ${String(budgets.sharedChunks)}\\b`))
+  const raised = raisedBudgets({ gzip: { total: budgets.deckViewGzip + 7 }, chunks: budgets.sharedChunks - 4 })
+  const written = raisedSource(source, raised)
+  assert.match(written, new RegExp(`deckViewGzip: ${String(budgets.deckViewGzip + 7)}\\b`))
+  assert.match(written, new RegExp(`sharedChunks: ${String(budgets.sharedChunks)}\\b`))
+  assert.deepEqual(raisedLines(raised), [
+    `deckViewGzip: ${String(budgets.deckViewGzip)} -> ${String(budgets.deckViewGzip + 7)}`,
+    "wrote into tooling/ci/bundle-budgets/bundle-budgets.mjs; say why in the commit",
+  ])
+  assert.deepEqual(raisedLines(raisedBudgets({ gzip: { total: 1 }, chunks: 1 })), [
+    "both budgets hold: nothing to raise",
+  ])
+})
+
+test("a build made with a development NODE_ENV is refused, since it measures about 63 KB more than CI's", () => {
+  assert.equal(buildModeFault({}), undefined)
+  assert.equal(buildModeFault({ NODE_ENV: "production" }), undefined)
+  assert.match(buildModeFault({ NODE_ENV: "development" }) ?? "", /unset NODE_ENV/)
 })
 
 test("the gate measures right after its own build when the diff reaches the web build, and pays nothing otherwise", () => {
-  const lanes = (packages) =>
-    checkSteps.affectedGateStages({ packages, tests: [], tooling: [], changed: [] }).flat().filter(Array.isArray)
-  const measured = (packages) =>
-    lanes(packages).some(
+  const lanes = (packages, changed = []) =>
+    checkSteps.affectedGateStages({ packages, tests: [], tooling: [], changed }).flat().filter(Array.isArray)
+  const measured = (packages, changed) =>
+    lanes(packages, changed).some(
       (entry) => Array.isArray(entry[0]) && entry[0][0] === "build" && entry[1]?.[0] === "bundle-budgets",
     )
   assert.equal(measured(["packages/catalog"]), true)
@@ -95,6 +112,10 @@ test("the gate measures right after its own build when the diff reaches the web 
   assert.equal(measured(["apps/api"]), false)
   assert.equal(measured(["packages/oauth"]), false)
   assert.equal(measured([]), false)
+  assert.equal(measured([], ["pnpm-lock.yaml"]), true)
+  assert.equal(measured(["apps/api"], ["apps/api/package.json", "pnpm-lock.yaml"]), true)
+  assert.equal(measured([], ["package.json"]), true)
+  assert.equal(measured([], ["docs/glossary.md"]), false)
   assert.equal(reachesWebBuild(root, ["apps/site"]), false)
 })
 
