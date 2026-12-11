@@ -1,4 +1,4 @@
-import { accountEditsSql } from "./account-room.js"
+import { accountEditsSql, othersSql } from "./account-room.js"
 import type { DeckRole } from "./deck-access.js"
 import * as doom from "@airdesign/doom"
 
@@ -56,7 +56,7 @@ wanted as (
 )
 select deck.deck_role(s.id, $7) as role, s.rev, s.removals, s.runs, s.elements, s.slides, s.trashed is not null as trashed,
   exists (select 1 from deck.doom_node d where d.deck = s.id and d.type = 'deck') as has_deck,
-  ${accountEditsSql("$7")} as stored,
+  ${accountEditsSql("$7")} as stored, s.owner = $7 as owns, ${othersSql("s")} as others,
   (select e.rev from deck.doom_edit e where e.deck = s.id and e.once = $3) as landed,
   coalesce(
     (select jsonb_agg(jsonb_build_object('id', n.id, 'node', n.node, 'revs', n.revs))
@@ -75,6 +75,8 @@ export type Part = {
   readonly slides: number
   readonly has_deck: boolean
   readonly stored: string
+  readonly owns: boolean
+  readonly others: string
   readonly landed: number | null
   readonly nodes: readonly { readonly id: string; readonly node: unknown; readonly revs: unknown }[]
 }

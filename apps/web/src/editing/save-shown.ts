@@ -3,7 +3,13 @@ import { useEffect, useSyncExternalStore } from "react"
 import { productCopy } from "@/copy/product-copy"
 
 export type SaveStatus = "saved" | "saving" | "offline" | "unreached" | "unsaved"
-type SaveNotice = "storage-failed" | "set-aside" | "set-aside-one" | "set-aside-too-large"
+type SaveNotice =
+  | "storage-failed"
+  | "set-aside"
+  | "set-aside-one"
+  | "set-aside-too-large"
+  | "account-full"
+  | "deck-full"
 export type Saving = { readonly status: DeckStatus; readonly online: boolean }
 export type SaveShown = { readonly notice: SaveNotice | null; readonly save: SaveStatus }
 
@@ -24,6 +30,7 @@ export function saveShown({ status, online }: Saving): SaveShown {
   if (status.kind === "offline" && !online) return { notice: null, save: "offline" }
   if (status.kind === "offline" || status.kind === "failing" || status.kind === "blocked")
     return { notice: null, save: "unreached" }
+  if (status.full !== undefined) return { notice: `${status.full}-full`, save: "unsaved" }
   const notice = status.tooLarge ? "set-aside-too-large" : status.edits === 1 ? "set-aside-one" : "set-aside"
   return { notice, save: "unsaved" }
 }

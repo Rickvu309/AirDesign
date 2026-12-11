@@ -3,6 +3,7 @@ import { productCopy } from "@/copy/product-copy"
 import { EditorToast } from "@/editor/deck-session/editor-toast"
 import { pictureCopy } from "@/copy/picture-copy"
 import { exportCopy } from "@/copy/export-copy"
+import { refusalCopy } from "@/copy/editor-copy"
 
 type Shown = { readonly text: string; readonly action?: string }
 
@@ -20,6 +21,8 @@ const notices = {
   "block-edits-dropped": { text: productCopy.blockEditsDropped, action: productCopy.dismiss },
   "text-refused": { text: productCopy.textRefused },
   "set-aside-too-large": { text: productCopy.editSetAsideTooLarge },
+  "account-full": { text: refusalCopy.accountFull },
+  "deck-full": { text: refusalCopy.deckFull },
   newer: { text: productCopy.newerVersion, action: productCopy.reload },
 } satisfies Record<string, Shown>
 

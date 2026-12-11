@@ -63,6 +63,7 @@ export const refusalCopy = {
   tooLarge: "Unable to make this change. It is too large to save.",
   accountFull:
     "Unable to save this change because this account is full. Move decks you no longer need to Trash, delete them for good, then try again.",
+  deckFull: "Unable to save this change because this deck is full. Ask its owner to make the change.",
   cycle: "Unable to put a layer inside itself.",
   stale: "Unable to make this change. The deck changed, so try again.",
   refused: "Unable to make this change.",

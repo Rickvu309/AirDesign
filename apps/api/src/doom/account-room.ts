@@ -7,6 +7,10 @@ export const accountEditsSql = (account: string) => `(select coalesce(sum(o.stor
   cross join lateral (select sum(a.bytes) as total from deck.edit_bytes a where a.deck = b.deck) t
   where b.account = ${account} and t.total > 0)`
 
+export const othersSql = (deck: string) => `(select coalesce(${deck}.stored::numeric
+    * sum(b.bytes) filter (where b.account is distinct from ${deck}.owner) / nullif(sum(b.bytes), 0), 0)
+  from deck.edit_bytes b where b.deck = ${deck}.id)`
+
 export const accountStoredSql = (account: string) => `(
   ${accountEditsSql(account)}
   + (select coalesce(sum(m.bytes), 0) from deck.media m where m.account = ${account})

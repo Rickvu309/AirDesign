@@ -195,6 +195,18 @@ describe("a deck's status", () => {
     expect(mine.status()).toEqual({ kind: "set-aside", edits: 1, tooLarge: true })
   })
 
+  it.each(["account", "deck"] as const)(
+    "says an edit refused because the %s is full was set aside for that reason",
+    async (field) => {
+      const { steer, mine } = await pair()
+      steer.answer({ ok: false, refusal: "edit", refused: "limit", field })
+      mine.push([{ node: card, prop: "name", value: "Full" }])
+      steer.answer("server")
+      await mine.sync()
+      expect(mine.status()).toEqual({ kind: "set-aside", edits: 1, tooLarge: false, full: field })
+    },
+  )
+
   it("sends an edit AirDesign could not take again while following, with no new edit to wake it", async () => {
     const { steer, mine } = await pair()
     const stop = new AbortController()

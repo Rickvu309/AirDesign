@@ -232,8 +232,9 @@ export async function editDoom(
     if (refused !== undefined || stored === undefined) return refused ?? refusal("deck")
     if (!mayEdit(stored.role)) return refusal("owner")
     if (stored.landed !== null) return { ok: true, deck: parsed.deck, rev: stored.landed } as const
-    if (Number(stored.stored) >= (parsed.edit.runUndo === undefined ? stores : stores * runUndoRoom))
-      return editRefusal({ refused: "limit", field: "account" })
+    const room = parsed.edit.runUndo === undefined ? stores : stores * runUndoRoom
+    if (Number(stored.stored) >= room) return editRefusal({ refused: "limit", field: "account" })
+    if (!stored.owns && Number(stored.others) >= room) return editRefusal({ refused: "limit", field: "deck" })
     const part = partOf(stored)
     if (part === undefined) return refusal("payload")
     if (!still(part)) return refusal("stale")

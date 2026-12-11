@@ -265,6 +265,34 @@ describe("a deck shared with someone who edits it", () => {
     clock += 61_000
   }, 120_000)
 
+  it("refuses a new collaborator once a shared deck is as full as one account, and keeps its owner editing it", async () => {
+    const owner = await signedIn(bases.tight)
+    const first = await signedIn(bases.tight)
+    const { deck: shared } = await owner.create()
+    expect((await owner.post(shareRoutes.link.path, { deck: shared, access: "everyone", role: "can-edit" })).ok).toBe(
+      true,
+    )
+    expect((await fill(first, shared, "h")).last).toMatchObject({ refused: "limit", field: "account" })
+    expect((await first.post(accountRoutes.delete.path, { email: first.email })).ok).toBe(true)
+    const next = await signedIn(bases.tight)
+    expect(await next.write(shared, "next-1", "x".repeat(150))).toMatchObject({
+      ok: false,
+      refusal: "edit",
+      refused: "limit",
+      field: "deck",
+    })
+    expect(
+      await next.execute(
+        'insert({ parent: get().slides[0], kind: "text", text: "Agent", box: { x: 0, y: 0, w: 400, h: 80 } })',
+        shared,
+      ),
+    ).toMatchObject({ ok: false, refusal: "limit" })
+    expect((await owner.write(shared, "owner-full", "The owner's own deck")).ok).toBe(true)
+    const { deck: own } = await next.create()
+    expect((await next.write(own, "next-own", "A deck of their own")).ok).toBe(true)
+    clock += 61_000
+  }, 120_000)
+
   it("frees the collaborator's room when the owner deletes the deck for good", async () => {
     const owner = await signedIn(bases.tight)
     const editor = await signedIn(bases.tight)
