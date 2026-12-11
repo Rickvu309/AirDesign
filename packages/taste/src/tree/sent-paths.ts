@@ -85,9 +85,63 @@ const fewer = (note: string) =>
       : `${names.slice(0, listedMost - 1).join(", ")} and ${counted(names.length - listedMost + 1)} more`
   })
 
+const loose = /[\n\r\t\v\f\u0085\u2028\u2029"\\`\u00ab\u00bb\u201c-\u201f\u2033\u2036\u2039\u203a\u300c-\u300f\uff02]/u
+
+const named = /[\p{L}\p{N}]/u
+const namedLeast = fixedFacts.refusalLeadMarks
+
+function lead(form: string): string | undefined {
+  let marks = 0
+  let loosened = false
+  let at = 0
+  for (const char of form) {
+    at += char.length
+    if (named.test(char)) marks += 1
+    if (loose.test(char)) loosened = true
+    if (loosened && marks >= namedLeast) return form.slice(0, at)
+  }
+  return undefined
+}
+
+function fenced(note: string, texts: readonly string[]): string {
+  const fences = new Map<string, Map<string, string>>()
+  for (const text of new Set(texts.filter((each) => loose.test(each))))
+    for (const form of new Set([text, text.trim(), text.trim().replace(/\s+/gu, " ")].map(seen))) {
+      const start = lead(form)
+      if (start === undefined) continue
+      const forms = fences.get(start) ?? new Map<string, string>()
+      if (!forms.has(form)) forms.set(form, quote(text))
+      fences.set(start, forms)
+    }
+  const found = [...fences.keys()]
+    .flatMap((start) => {
+      const at: { readonly start: string; readonly index: number }[] = []
+      for (let index = note.indexOf(start); index !== -1; index = note.indexOf(start, index + 1))
+        if (note[index - 1] !== "\\") at.push({ start, index })
+      return at
+    })
+    .toSorted((left, right) => left.index - right.index || right.start.length - left.start.length)
+  let said = ""
+  let from = 0
+  for (const { start, index } of found) {
+    if (index < from) continue
+    const longest = [...fences.get(start)!]
+      .map(([form, quoted]) => {
+        let size = start.length
+        while (size < form.length && note[index + size] === form[size]) size += 1
+        return { size, quoted }
+      })
+      .toSorted((left, right) => right.size - left.size)[0]!
+    said += `${note.slice(from, index)}${longest.quoted}`
+    from = index + longest.size
+  }
+  return `${said}${note.slice(from)}`
+}
+
 export function clipped(note: string, sent: unknown, held: unknown = sent): string {
-  const long = [...textLeaves(sent), ...textLeaves(held)]
-    .flatMap(({ text }) => [
+  const texts = [...textLeaves(sent), ...textLeaves(held)].map(({ text }) => text)
+  const long = texts
+    .flatMap((text) => [
       text,
       text.trim(),
       text.trim().replace(/\s+/gu, " "),
@@ -98,7 +152,10 @@ export function clipped(note: string, sent: unknown, held: unknown = sent): stri
     .filter((text) => [...text].length > most)
     .toSorted((left, right) => right.length - left.length)
   return fewer(
-    long.reduce((said, text) => (said.includes(text) ? said.replaceAll(text, shortened(text)) : said), seen(note)),
+    long.reduce(
+      (said, text) => (said.includes(text) ? said.replaceAll(text, shortened(text)) : said),
+      fenced(seen(note), texts),
+    ),
   )
 }
 

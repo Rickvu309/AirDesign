@@ -103,6 +103,27 @@
       "args": {
         "script": "const s = insert({ kind: \"slide\" })\nconst b = insert({ parent: s, kind: \"block\", block: \"bar\", rows: Array.from({ length: 8 }, (_, at) => [\"Store \" + String(at + 1), at + 1]), focus: \"\" })\nupdate({ target: b, props: { rows: Array.from({ length: 500 }, (_, at) => [\"Store \" + String(at + 1), at + 1]) } })"
       }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"trust-zones\", zones: [{\"name\": \"Internet\",  \"rank\": \"untrusted\"}, {\"name\": \"Edge\",  \"rank\": \"low trust\"}], elements: [{\"name\": \"Customers\",  \"zone\": \"Internet\",  \"type\": \"Web browser\",  \"technology\": \"\",  \"does\": \"\"}, {\"name\": \"Application Gateway\",  \"zone\": \"Edgee\",  \"type\": \"Firewall\",  \"technology\": \"\",  \"does\": \"Allows HTTPS in\"}], links: [{\"from\": \"Customers\",  \"to\": \"Application Gateway\",  \"over\": \"HTTPS\"}] })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"rack\", devices: [{\"name\": \"Dell PowerEdge R760\",  \"role\": \"Server 01\",  \"start\": 10, \"units\": 2, \"kind\": \"device\"}, {\"name\": \"Dell PowerEdge R650\",  \"role\": \"Server 02\",  \"start\": 11, \"units\": 1, \"kind\": \"device\"}] })"
+      }
+    },
+    {
+      "tool": "airdesign_execute",
+      "deck": true,
+      "args": {
+        "script": "const s = insert({ kind: \"slide\" })\ninsert({ parent: s, kind: \"block\", block: \"location-map\", items: [[\"Birmingham depot\",  -1.89983, 52.48142], [\"Norwich depot\",  400, 52.62783]] })"
+      }
     }
   ],
   "each": [

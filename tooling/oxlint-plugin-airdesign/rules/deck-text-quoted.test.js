@@ -210,3 +210,17 @@ expectAccepts(
   "declare const counted: (n: number) => string\nexport const told = (limits: { chars: number }, layoutChecked: { chars: number }) => `cut at ${counted(limits.chars)} of ${counted(layoutChecked.chars)}`\n",
   rule,
 )
+
+expectRejects(
+  "say called as a plain function fails, since a hand-built list passes any words",
+  agentFile,
+  "declare const say: (parts: TemplateStringsArray) => string\nexport const told = (name: string) => say(Object.assign([name], { raw: [name] }))\n",
+  rule,
+  "Use say only as a tag",
+)
+expectAccepts(
+  "say as a tag passes",
+  agentFile,
+  "declare const say: (parts: TemplateStringsArray, ...values: unknown[]) => string\nexport const told = (count: number) => say`${count} layers`\n",
+  rule,
+)
