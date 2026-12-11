@@ -12,10 +12,6 @@
   },
   "answers": {
     "house": {
-      "npic-real-subject": {
-        "answer": "yes",
-        "evidence": "The photo is a real salt marsh with tidal pools and grass, which is the restored salt marsh the 38% figure is about."
-      },
       "npic-figure-first": {
         "answer": "yes",
         "evidence": "'38%' is set in very large light type, far bigger than the smaller sentence under it, so it is read first."
@@ -55,6 +51,10 @@
       "label-contrast": {
         "answer": "yes",
         "evidence": "The label is dark navy text on plain white, far above 4.5:1; the source line is mid-grey on white."
+      },
+      "npic-real-subject": {
+        "answer": "yes",
+        "evidence": "A real photograph of a tidal salt marsh with green cordgrass, shallow pools and a distant wooded shoreline under a cloudy sky, which is the restored salt marsh the 38% caption counts, not a generic stock scene; credited to a named photographer on Wikimedia Commons."
       }
     }
   },
@@ -194,6 +194,31 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:b2c4d50326771ab6548594a596202fc10c69f5c39d4121bf7d196d3190fb891d",
+      "checklist": "sha256:c9dc29d83dfd444ba3d4edc6a518c6dcfb72a56bb8aa077421079262bb13833b",
+      "images": {
+        "house": "sha256:ee81763fdb34b07225197551532ac5dbb2d7074eb493e76782673a2948df1992"
+      },
+      "date": "2026-12-11",
+      "answers": {
+        "house": {
+          "npic-real-subject": {
+            "answer": "yes",
+            "evidence": "The photo is a real salt marsh with tidal pools and grass, which is the restored salt marsh the 38% figure is about."
+          }
+        }
+      }
     }
-  ]
+  ],
+  "imageDiffs": {
+    "house": {
+      "judgedHash": "sha256:0d7315f3cadd16ffcddb8d55c6cecfacaaa7f7ed08b134f8d49550c5f1e05cbc",
+      "freshHash": "sha256:ee81763fdb34b07225197551532ac5dbb2d7074eb493e76782673a2948df1992",
+      "channelDelta": 8,
+      "percentOverDelta": 0,
+      "maxChannelDelta": 1
+    }
+  }
 }
