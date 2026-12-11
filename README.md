@@ -9,6 +9,7 @@ It is for people who make slides with an AI agent, such as Claude Code or Codex,
 - **Try it:** [studio.airdesign.app](https://studio.airdesign.app), sign in with your email.
 - **Connect your agent:** [airdesign.app/mcp](https://airdesign.app/mcp) has the one or two lines for Claude Code, Codex and Antigravity. Any other agent adds `https://studio.airdesign.app/mcp` as a remote MCP server and signs in with your browser. There is no API key.
 - **Run it yourself:** [one command](#run-it-yourself), with no account anywhere.
+- **Open source:** under the [MIT License](LICENSE), so you may change, host and sell it. [Licence](#licence) has the details.
 - **Docs:** [airdesign.app/docs](https://airdesign.app/docs/), with a door for people, agents and developers. Agents can start at [llms.txt](https://airdesign.app/llms.txt).
 
 ## Run it yourself
@@ -35,7 +36,7 @@ Settings go in a `.env` file beside `compose.yaml`; [`.env.example`](.env.exampl
 
 ## Licence
 
-AirDesign is open source under the [GNU Affero General Public License, version 3](LICENSE). You may run, change and share it, for any purpose. If you change it and let other people use your changed copy over a network, you must offer them its source code under the same licence. The agent skills in [plugins/airdesign](plugins/airdesign) are under the MIT License instead, so you can copy them into any agent or project with no such duty: they are instructions for agents, and they are most useful where any agent can carry them. Other companies' names, logos and marks in this repository, such as the agent logos and the bundled logo set, are under neither licence: they belong to their owners, and these licences give no right to use them. [NOTICE](NOTICE) lists them, and the third-party code, fonts, icons and pictures here with the licence each keeps. [TRADEMARK.md](TRADEMARK.md) says how the AirDesign name and logo may be used. For a commercial licence, or permission to use the name or logo, write to Rick Vu at minhquanvu3902@gmail.com.
+AirDesign is open source under the [MIT License](LICENSE). You may use, change, share, host and sell it, for any purpose, and keep your changes private. Keep the copyright and licence notice in every copy. Other companies' names, logos and marks in this repository, such as the agent logos and the bundled logo set, are not under the MIT License: they belong to their owners, and the licence gives no right to use them. [NOTICE](NOTICE) lists them, and the third-party code, fonts, icons and pictures here with the licence each keeps. [TRADEMARK.md](TRADEMARK.md) says how the AirDesign name and logo may be used. For permission to use the name or logo, write to Rick Vu at minhquanvu3902@gmail.com.
 
 ## Contributing
 

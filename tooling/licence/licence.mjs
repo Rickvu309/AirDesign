@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
@@ -11,8 +12,8 @@ import { guideFolder, pluginFiles, pluginOwns, pluginRoot } from "./skills-plugi
 
 export const configFile = "tooling/licence/licence.json"
 export const placeholder = "<COPYRIGHT HOLDER>"
-export const agplSha256 = "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
-export const productIds = ["AGPL-3.0-only", "AGPL-3.0-or-later"]
+export const mitSha256 = "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5"
+export const productIds = ["MIT"]
 const trademarkStates = ["draft", "yes", "no"]
 const termsStates = ["off", "on"]
 const write = "pnpm regen --only licence"
@@ -37,18 +38,26 @@ export const mitText = (config) =>
     "",
     copyrightLine(config),
     "",
-    'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:',
+    "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and",
+    'associated documentation files (the "Software"), to deal in the Software without restriction, including',
+    "without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+    "copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the",
+    "following conditions:",
     "",
-    "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+    "The above copyright notice and this permission notice shall be included in all copies or substantial",
+    "portions of the Software.",
     "",
-    'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.',
+    'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT',
+    "LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO",
+    "EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER",
+    "IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE",
+    "USE OR OTHER DEALINGS IN THE SOFTWARE.",
     "",
   ].join("\n")
 
-const productWords = {
-  "AGPL-3.0-only": "the GNU Affero General Public License, version 3 only (AGPL-3.0-only)",
-  "AGPL-3.0-or-later": "the GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later)",
-}
+export const spdxTemplate = { year: "<year>", holder: "<copyright holders>" }
+
+const productWords = { MIT: "the MIT License" }
 
 const iconPacks = (root) =>
   Object.entries(YAML.parse(read(root, "tooling/assets/icon-packs/sources.yml"))).map(
@@ -103,11 +112,7 @@ export const noticeText = (root, config) =>
     "",
     `AirDesign is licensed under ${productWords[config.product]}. Its text is in LICENSE.`,
     "",
-    "These folders are licensed under the MIT License instead, each with its own LICENSE file:",
-    "",
-    ...config.mit.map((folder) => `- ${folder}`),
-    "",
-    "Other companies' names, logos and marks in this repository are not under AGPL-3.0 or MIT. They belong to their owners, and these licences give no right to use them. These files hold them:",
+    `Other companies' names, logos and marks in this repository are not under ${productWords[config.product]}. They belong to their owners, and the licence gives no right to use them. These files hold them:`,
     "",
     ...config.marks.map((mark) => `- ${mark.name}, owned by ${mark.owner}: ${mark.files.join(", ")}.`),
     ...testLogos(root),
@@ -118,11 +123,11 @@ export const noticeText = (root, config) =>
       (entry) => `- ${entry.name}. Licence: ${entry.licence}. Files: ${entry.files.join(", ")}.`,
     ),
     "",
-    "Icon packs compiled into packages/render/src/icon-packs and packages/catalog/src/icon-packs, as tooling/assets/icon-packs/sources.yml records them. They are not under AGPL-3.0 or MIT: each pack is provided under its vendor's own terms, below, and may be removed at its owner's request. Logos and service icons remain trademarks of their owners.",
+    `Icon packs compiled into packages/render/src/icon-packs and packages/catalog/src/icon-packs, as tooling/assets/icon-packs/sources.yml records them. They are not under ${productWords[config.product]}: each pack is provided under its vendor's own terms, below, and may be removed at its owner's request. Logos and service icons remain trademarks of their owners.`,
     "",
     ...iconPacks(root),
     "",
-    `The logo set in apps/api/logos/logo-set.json.gz holds the logos of ${logoCount(root).toLocaleString("en-US")} brands. They are not under AGPL-3.0 or MIT: they belong to their owners, and each comes from a source below, as apps/api/logos/sources.json records it, with that source's terms.`,
+    `The logo set in apps/api/logos/logo-set.json.gz holds the logos of ${logoCount(root).toLocaleString("en-US")} brands. They are not under ${productWords[config.product]}: they belong to their owners, and each comes from a source below, as apps/api/logos/sources.json records it, with that source's terms.`,
     "",
     ...logoSets(root),
     "",
@@ -143,7 +148,7 @@ export const trademarkText = (config) =>
     ...(config.trademark === "draft"
       ? ["Draft: this note waits for the copyright holder's yes and is not in force yet.", ""]
       : []),
-    "The licences in LICENSE and NOTICE give you the code. They do not give you the name AirDesign or its logo.",
+    "The MIT License in LICENSE gives you the code. It does not give you the name AirDesign or its logo.",
     "",
     "You may:",
     "",
@@ -177,27 +182,23 @@ const withSection = (file, heading, paragraph, before) => sectionIn(`\n${file}`,
 
 export const readmeLicence = (config) =>
   [
-    "AirDesign is open source under the [GNU Affero General Public License, version 3](LICENSE). You may run, change and share it, for any purpose. If you change it and let other people use your changed copy over a network, you must offer them its source code under the same licence.",
-    ...config.mit.map(
-      (folder) =>
-        `The agent skills in [${folder}](${folder}) are under the MIT License instead, so you can copy them into any agent or project with no such duty: they are instructions for agents, and they are most useful where any agent can carry them.`,
-    ),
-    "Other companies' names, logos and marks in this repository, such as the agent logos and the bundled logo set, are under neither licence: they belong to their owners, and these licences give no right to use them. [NOTICE](NOTICE) lists them, and the third-party code, fonts, icons and pictures here with the licence each keeps.",
+    "AirDesign is open source under the [MIT License](LICENSE). You may use, change, share, host and sell it, for any purpose, and keep your changes private. Keep the copyright and licence notice in every copy.",
+    "Other companies' names, logos and marks in this repository, such as the agent logos and the bundled logo set, are not under the MIT License: they belong to their owners, and the licence gives no right to use them. [NOTICE](NOTICE) lists them, and the third-party code, fonts, icons and pictures here with the licence each keeps.",
     ...(config.trademark === "no"
       ? []
-      : ["[TRADEMARK.md](TRADEMARK.md) says how the AirDesign name and logo may be used."]),
-    ...(config.contact
-      ? [
-          `For a commercial licence${config.trademark === "no" ? "" : ", or permission to use the name or logo"}, write to ${config.holder} at ${config.contact}.`,
-        ]
-      : []),
+      : [
+          "[TRADEMARK.md](TRADEMARK.md) says how the AirDesign name and logo may be used.",
+          ...(config.contact
+            ? [`For permission to use the name or logo, write to ${config.holder} at ${config.contact}.`]
+            : []),
+        ]),
   ].join(" ")
 
 export const expectedFiles = (root, config) => {
   const version = JSON.parse(read(root, "package.json")).version
   const files = new Map(pluginFiles(root, { version, licence: mitText(config) }))
+  files.set("LICENSE", mitText(config))
   files.set("NOTICE", noticeText(root, config))
-  for (const folder of config.mit) files.set(`${folder}/LICENSE`, mitText(config))
   files.set("TRADEMARK.md", config.trademark === "no" ? null : trademarkText(config))
   files.set(
     "CONTRIBUTING.md",
@@ -207,15 +208,6 @@ export const expectedFiles = (root, config) => {
     files.set("README.md", withSection(read(root, "README.md"), "## Licence", readmeLicence(config), "## Contributing"))
   files.set(agreementFile, config.contributorTerms === "on" ? agreementText(config.holder) : null)
   return files
-}
-
-const inside = (folder, file) => folder === "." || file === folder || file.startsWith(`${folder}/`)
-
-export const manifestLicence = (config, manifest) => {
-  const folder = path.posix.dirname(manifest)
-  if (config.mit.some((mit) => inside(mit, folder))) return "MIT"
-  if (config.mit.some((mit) => inside(folder, mit))) return `${config.product} AND MIT`
-  return config.product
 }
 
 const manifests = (root) => worktreeFiles(root, ["package.json", ":(glob)**/package.json"])
@@ -230,33 +222,11 @@ export const withLicence = (text, licence) => {
   return [...lines.slice(0, at + 1), `  "license": "${licence}",`, ...lines.slice(at + 1)].join("\n")
 }
 
-const codeFile = /\.(?:[cm]?[jt]sx?)$/
-const specifiers = (text) =>
-  [...text.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|^\s*import\s+)["']([^"']+)["']/gm)].map(
-    (match) => match[1],
-  )
-
-export const importFaults = (root, config) =>
-  config.mit.flatMap((folder) =>
-    worktreeFiles(root, [folder])
-      .filter((file) => codeFile.test(file))
-      .flatMap((file) =>
-        specifiers(read(root, file))
-          .filter((spec) => {
-            if (spec.startsWith("@airdesign/")) return true
-            if (!spec.startsWith(".")) return false
-            const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), spec))
-            return !config.mit.some((mit) => inside(mit, target))
-          })
-          .map((spec) => `${file} imports ${spec}, which is not MIT, so ${folder} cannot be used without AGPL code`),
-      ),
-  )
-
 const licenceFile =
   /(?:^|\/)(?:(?:LICEN[CS]E|COPYING|NOTICE)(?:\.(?:txt|md))?|[^/]*-(?:LICEN[CS]E|OFL)\.txt)$|(?:^|\/)licenses\/[^/]+$/i
 
 export const thirdPartyFaults = (root, config) => {
-  const own = new Set(["LICENSE", "NOTICE", ...config.mit.map((folder) => `${folder}/LICENSE`)])
+  const own = new Set(["LICENSE", "NOTICE"])
   const listed = new Set(config.thirdParty.flatMap((entry) => entry.files))
   return [
     ...[...listed].filter((file) => !exists(root, file)).map((file) => `${configFile} lists ${file}, which is missing`),
@@ -267,7 +237,6 @@ export const thirdPartyFaults = (root, config) => {
 }
 
 export const answerFaults = (root) => {
-  if (!exists(root, "LICENSE")) return []
   const config = readConfig(root)
   return [
     ...(holderNamed(config.holder)
@@ -287,7 +256,9 @@ export const answerFaults = (root) => {
 }
 
 const configFaults = (config) => [
-  ...(productIds.includes(config.product) ? [] : [`product must be one of ${productIds.join(", ")}`]),
+  ...(productIds.includes(config.product)
+    ? []
+    : [`product must be ${productIds.join(" or ")}: AirDesign is under the MIT License, and the tool offers no other`]),
   ...(trademarkStates.includes(config.trademark) ? [] : [`trademark must be one of ${trademarkStates.join(", ")}`]),
   ...(termsStates.includes(config.contributorTerms)
     ? []
@@ -306,9 +277,10 @@ export const staleFiles = (root, config) => {
 }
 
 const manifestFaults = (root, config) =>
-  manifests(root).filter((file) => JSON.parse(read(root, file)).license !== manifestLicence(config, file))
+  manifests(root).filter((file) => JSON.parse(read(root, file)).license !== config.product)
 
 export const licenceWrites = [
+  "LICENSE",
   "NOTICE",
   "TRADEMARK.md",
   "CONTRIBUTING.md",
@@ -320,7 +292,6 @@ export const licenceWrites = [
 
 export const licenceInputs = [
   configFile,
-  "LICENSE",
   `${guideFolder}/**/SKILL.md`,
   `${guideFolder}/procedures/**`,
   "**/package.json",
@@ -329,7 +300,6 @@ export const licenceInputs = [
 ]
 
 export const licenceStale = (root) => {
-  if (!exists(root, "LICENSE")) return []
   const config = readConfig(root)
   return [...staleFiles(root, config), ...manifestFaults(root, config)].map((file) => ({
     file,
@@ -337,24 +307,51 @@ export const licenceStale = (root) => {
   }))
 }
 
+const oldWords = "\\bAGPL\\b|Affero|commercial licen[cs]e"
+export const mayNameOldWords = [
+  "tooling/licence/licence.mjs",
+  "tooling/licence/licence-mit.test.mjs",
+  "tooling/licence/licence.rule.md",
+]
+
+const filesNaming = (root, pattern) => {
+  const found = spawnSync("git", ["grep", "-l", "-z", "-I", "-i", "-E", "--untracked", "-e", pattern], {
+    cwd: root,
+    encoding: "utf8",
+    maxBuffer: 1 << 24,
+  })
+  if (found.status !== 0 && found.status !== 1) throw new Error(`git grep failed: ${found.stderr}`)
+  return found.stdout.split("\0").filter((file) => file !== "")
+}
+
+export const wordFaults = (root, config) => {
+  const allowed = new Set([...mayNameOldWords, ...config.thirdParty.flatMap((entry) => entry.files)])
+  return filesNaming(root, oldWords)
+    .filter((file) => !allowed.has(file))
+    .map(
+      (file) =>
+        `${file} names AGPL, Affero or a commercial licence, but AirDesign is under the MIT License alone: take the words out, or add the file to mayNameOldWords in tooling/licence/licence.mjs when it is a third party's own notice`,
+    )
+}
+
+const sha256 = (text) => createHash("sha256").update(text).digest("hex")
+
 export const licenceFaults = (root) => {
-  const terms = () => agreementFaults(root, readConfig(root).contributorTerms)
-  if (!exists(root, "LICENSE")) return exists(root, configFile) ? terms() : []
   const config = readConfig(root)
-  const hash = createHash("sha256")
-    .update(fs.readFileSync(path.join(root, "LICENSE")))
-    .digest("hex")
+  const settings = configFaults(config)
+  if (settings.length > 0) return settings
   return [
-    ...configFaults(config),
-    ...(hash === agplSha256
+    ...(sha256(mitText(spdxTemplate)) === mitSha256
       ? []
-      : ["LICENSE differs from the FSF's AGPL-3.0 text. Restore it from https://www.gnu.org/licenses/agpl-3.0.txt"]),
-    ...manifestFaults(root, config).map((file) => `${file} must say "license": "${manifestLicence(config, file)}"`),
-    ...staleFiles(root, config).map((file) => `${file} is not what ${write} writes`),
+      : [
+          "The MIT License text in tooling/licence/licence.mjs differs from SPDX's. Restore its lines from https://spdx.org/licenses/MIT.html",
+        ]),
+    ...manifestFaults(root, config).map((file) => `${file} must say "license": "${config.product}". Fix it: ${write}`),
+    ...staleFiles(root, config).map((file) => `${file} is not what ${write} writes. Fix it: ${write}`),
     ...artworkFaults(root, config, configFile),
-    ...importFaults(root, config),
     ...thirdPartyFaults(root, config),
-    ...terms(),
+    ...wordFaults(root, config),
+    ...agreementFaults(root, config.contributorTerms),
   ]
 }
 
@@ -374,7 +371,7 @@ export const writeLicence = (root) => {
     fs.rmSync(path.join(root, file))
   for (const file of manifests(root)) {
     const text = read(root, file)
-    const next = withLicence(text, manifestLicence(config, file))
+    const next = withLicence(text, config.product)
     if (next !== text) fs.writeFileSync(path.join(root, file), next)
   }
 }
@@ -424,6 +421,8 @@ export const setConfig = (root, pairs) => {
       throw new Error(`set takes key=value, with a key from: ${Object.keys(settable).join(", ")}`)
     config[key] = settable[key](pair.slice(at + 1))
   }
+  const faults = configFaults(config)
+  if (faults.length > 0) throw new Error(faults.join("\n"))
   fs.writeFileSync(path.join(root, configFile), `${JSON.stringify(config, null, 2)}\n`)
   writeLicence(root)
 }
@@ -432,10 +431,19 @@ const self = fileURLToPath(import.meta.url)
 if (process.argv[1] && path.resolve(process.argv[1]) === self) {
   const root = path.resolve(path.dirname(self), "../..")
   const [command, ...rest] = process.argv.slice(2)
-  if (command === "set") setConfig(root, rest)
-  else if (command === "write") writeLicence(root)
+  const refused = []
+  try {
+    if (command === "set") setConfig(root, rest)
+    else if (command === "write") writeLicence(root)
+  } catch (error) {
+    refused.push(`refused, nothing was written: ${error.message}`)
+  }
   const faults =
-    command === "--answers" ? answerFaults(root) : [...licenceFaults(root), ...(command ? answerFaults(root) : [])]
+    refused.length > 0
+      ? refused
+      : command === "--answers"
+        ? answerFaults(root)
+        : [...licenceFaults(root), ...(command ? answerFaults(root) : [])]
   if (faults.length > 0) {
     process.stderr.write(`licence:\n${faults.map((fault) => `  ${fault}`).join("\n")}\n`)
     process.exitCode = 1

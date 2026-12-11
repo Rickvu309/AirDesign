@@ -1,10 +1,9 @@
 {
   "holder": "Rick Vu",
   "year": 2026,
-  "product": "AGPL-3.0-only",
-  "mit": ["plugins/airdesign"],
+  "product": "MIT",
   "trademark": "yes",
-  "contributorTerms": "on",
+  "contributorTerms": "off",
   "history": "The 52 branches that reached the 2026-11-02 root (51 archive/* and planning/v0.1) were copied to a private archive repository and deleted from the public one on 2026-12-10 at about 19:00 ICT; main and green are untouched; 48 old pull request refs still reach that root until GitHub Support purges them, a request the owner sends.",
   "marks": [
     {

@@ -1,13 +1,9 @@
 AirDesign
 Copyright (c) 2026 Rick Vu <minhquanvu3902@gmail.com>
 
-AirDesign is licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). Its text is in LICENSE.
+AirDesign is licensed under the MIT License. Its text is in LICENSE.
 
-These folders are licensed under the MIT License instead, each with its own LICENSE file:
-
-- plugins/airdesign
-
-Other companies' names, logos and marks in this repository are not under AGPL-3.0 or MIT. They belong to their owners, and these licences give no right to use them. These files hold them:
+Other companies' names, logos and marks in this repository are not under the MIT License. They belong to their owners, and the licence gives no right to use them. These files hold them:
 
 - The Claude mark, owned by Anthropic: apps/web/src/decks/icon-paths.ts, apps/web/src/decks/agent-logos.ts, apps/web/src/connect/agent-marks.tsx, apps/web/src/settings/agent-tile.tsx, apps/web/src/decks/agent-promo.tsx, apps/site/src/landing/agents/agent-brand-logos.ts.
 - The OpenAI and Codex marks, owned by OpenAI: apps/web/src/decks/icon-paths.ts, apps/web/src/decks/agent-logos.ts, apps/web/src/connect/agent-marks.tsx, apps/web/src/settings/agent-tile.tsx, apps/web/src/decks/agent-promo.tsx, apps/site/src/landing/agents/agent-brand-logos.ts.
@@ -32,7 +28,7 @@ Third-party material in this repository keeps its own licence. Each entry names 
 - Pictures used only by tests, each with its author, source and licence. Licence: per file. Files: tests/browser/fixtures/sample-pictures.json.
 - Pale blue clouds photo on the credits waitlist, by Cuvii on Unsplash (https://unsplash.com/photos/soft-white-clouds-against-a-pale-blue-sky-dmQhktXQ0ew). Licence: Unsplash License. Files: apps/web/src/credits/waitlist-clouds.jpg.
 
-Icon packs compiled into packages/render/src/icon-packs and packages/catalog/src/icon-packs, as tooling/assets/icon-packs/sources.yml records them. They are not under AGPL-3.0 or MIT: each pack is provided under its vendor's own terms, below, and may be removed at its owner's request. Logos and service icons remain trademarks of their owners.
+Icon packs compiled into packages/render/src/icon-packs and packages/catalog/src/icon-packs, as tooling/assets/icon-packs/sources.yml records them. They are not under the MIT License: each pack is provided under its vendor's own terms, below, and may be removed at its owner's request. Logos and service icons remain trademarks of their owners.
 
 - aws, Icon-package_07312026: AWS Architecture Icons (https://aws.amazon.com/architecture/icons/): We allow customers and partners to use these toolkits and assets to create architecture diagrams.
 - gcp-core, core-products-icons, 2025 icon system: Google Cloud icon library (https://cloud.google.com/icons): Here you can find the Google Cloud product icons you need for your diagrams, technical documentation, and more.
@@ -41,7 +37,7 @@ Icon packs compiled into packages/render/src/icon-packs and packages/catalog/src
 - k8s, kubernetes/community icons/svg: Apache-2.0 (https://github.com/kubernetes/community/blob/66c4e8d5510591da8a44b1c30b4e8aa140607891/LICENSE)
 - logos, @iconify-json/logos 1.2.21: CC0-1.0 (@iconify-json/logos package.json license). Logos remain trademarks of their owners.
 
-The logo set in apps/api/logos/logo-set.json.gz holds the logos of 5,338 brands. They are not under AGPL-3.0 or MIT: they belong to their owners, and each comes from a source below, as apps/api/logos/sources.json records it, with that source's terms.
+The logo set in apps/api/logos/logo-set.json.gz holds the logos of 5,338 brands. They are not under the MIT License: they belong to their owners, and each comes from a source below, as apps/api/logos/sources.json records it, with that source's terms.
 
 - logos, @iconify-json/logos 1.2.21 (gilbarbara/logos): CC0-1.0 (https://raw.githubusercontent.com/gilbarbara/logos/master/LICENSE.txt). Logos remain trademarks of their owners.
 - svgl, pheralb/svgl static/library: MIT for the repository (https://github.com/pheralb/svgl/blob/main/LICENSE); contributors must have the right to share each file. Logos remain trademarks of their owners. Bundled from the git repository, never the live API.

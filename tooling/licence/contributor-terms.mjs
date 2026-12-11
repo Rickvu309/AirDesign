@@ -8,8 +8,8 @@ const insiders = new Set(["OWNER", "MEMBER", "COLLABORATOR"])
 export const termsHeading = "## Contribution terms"
 
 export const termsParagraph = {
-  off: "A contribution is licensed under the licence of the folder it changes: AGPL-3.0 for most of the repository, MIT for the folders `NOTICE` names. This is how GitHub's terms of service treat a contribution to a repository that has a licence.",
-  on: `Before your first pull request is merged, read the contributor licence agreement in \`${agreementFile}\` and agree to it by adding your GitHub login, on its own line, to \`${signedFile}\` in that pull request. You keep the copyright to your work. The agreement lets the copyright holder license your contribution under other terms too, such as the commercial licence sold beside AGPL-3.0. A check refuses a pull request from outside the project until its author has agreed; the owner, members and collaborators are not asked.`,
+  off: "By sending a change, you agree that it is under the MIT License, like the rest of AirDesign. You keep the copyright to your work.",
+  on: `Before your first pull request is merged, read the contributor licence agreement in \`${agreementFile}\` and agree to it by adding your GitHub login, on its own line, to \`${signedFile}\` in that pull request. You keep the copyright to your work. The agreement lets the copyright holder license your contribution under other terms too. A check refuses a pull request from outside the project until its author has agreed; the owner, members and collaborators are not asked.`,
 }
 
 export const signedLogins = (text) =>
@@ -90,7 +90,7 @@ export const agreementText = (holder) =>
   [
     "# AirDesign Individual Contributor License Agreement",
     "",
-    `This agreement is between you and ${holder}, who holds the copyright to AirDesign (the "Licensor"). It is based on the Apache Software Foundation's Individual Contributor License Agreement, version 2.2, with the Licensor in the Foundation's place. It lets the Licensor license your Contributions under other terms too, such as the commercial licence sold beside AGPL-3.0. You keep the copyright to your work and every right to use it for any other purpose.`,
+    `This agreement is between you and ${holder}, who holds the copyright to AirDesign (the "Licensor"). It is based on the Apache Software Foundation's Individual Contributor License Agreement, version 2.2, with the Licensor in the Foundation's place. It lets the Licensor license your Contributions under other terms too. You keep the copyright to your work and every right to use it for any other purpose.`,
     "",
     `You agree by adding your GitHub login, on its own line, to \`${signedFile}\` in a pull request you open, before your first pull request is merged. That line and its commit are your signature.`,
     "",

@@ -1,37 +1,33 @@
 ---
-import { holder, holderContact, mitFolders, sourceFile, sourceFolder } from "../legal/licence-config";
+import { holder, holderContact, sourceFile } from "../legal/licence-config";
 import PlainPage from "../site/plain-page.astro";
 ---
 
 <PlainPage route="/licence">
   <h1>Licence</h1>
-  <p class="legal-updated">Plain words to help you read the licences. This is not legal advice: the licence texts decide.</p>
+  <p class="legal-updated">Plain words to help you read the licence. This is not legal advice: the licence text decides.</p>
 
   <h2>AirDesign is open source</h2>
-  <p>AirDesign is under the <a href={sourceFile("LICENSE")}>GNU Affero General Public License, version 3 only</a> (AGPL-3.0). Your company may run it, change it and share it, for any purpose, and pays nothing for that.</p>
-  <p>Running a copy you have not changed asks nothing of you. The licence's main duties are these:</p>
+  <p>AirDesign is under the <a href={sourceFile("LICENSE")}>MIT License</a>. Your company may use it, change it, host it for other people and sell it, for any purpose, and pays nothing for that. You may keep your changes private.</p>
+
+  <h2>What the licence asks</h2>
+  <p>When you share a copy of AirDesign, or a large part of it, changed or not:</p>
   <ul>
-    <li>If you change AirDesign and let people use your changed copy over a network, offer everyone who uses it its source code under the same licence.</li>
-    <li>If you give someone a copy, changed or not, give it under the same licence, with its source code.</li>
+    <li>keep the copyright notice;</li>
+    <li>keep the licence text.</li>
+  </ul>
+  <p>AirDesign comes as it is, with no warranty.</p>
+
+  <h2>What the licence does not cover</h2>
+  <ul>
+    <li>The name AirDesign and its logo. You may say your work uses or is built on AirDesign, and run an unchanged copy for your own organisation under that name. A changed copy, or a copy you host for other people, needs another name. <a href={sourceFile("TRADEMARK.md")}>TRADEMARK.md</a> has the details.</li>
+    <li>Other companies' names, logos and marks, such as the agent logos and the bundled logo set. They belong to their owners.</li>
+    <li>Icon packs, fonts and other third-party material. Each keeps its own licence, and <a href={sourceFile("NOTICE")}>NOTICE</a> lists them.</li>
   </ul>
 
-  <h2>What is under MIT</h2>
-  {
-    mitFolders.map((folder) => (
-      <p>
-        The agent skills in <a href={sourceFolder(folder)}>{folder}</a> are under the MIT License. Copy them into any agent or project, with no duty to share your source. Keep their copyright and licence notice with them.
-      </p>
-    ))
-  }
-
-  <h2>What is under neither</h2>
-  <p>Other companies' names, logos and marks in the repository, such as the agent logos and the bundled logo set, belong to their owners. These licences give no right to use them. <a href={sourceFile("NOTICE")}>NOTICE</a> lists them, and the third-party code, fonts, icons and pictures with the licence each keeps.</p>
-  <p>The licences give you the code, not the name AirDesign or its logo. You may say your work uses or is built on AirDesign, and run an unchanged copy for your own organisation under that name. A changed copy, or a copy you host for other people, needs another name. <a href={sourceFile("TRADEMARK.md")}>TRADEMARK.md</a> has the details.</p>
-
   <h2>Contributions</h2>
-  <p>A contribution comes in under the <a href={sourceFile("CLA.md")}>contributor agreement</a>. You keep the copyright to your work, and {holder} may license it under other terms too, such as a commercial licence.</p>
+  <p>A change you send comes in under the MIT License, like the rest of AirDesign. You keep the copyright to your work.</p>
 
-  <h2>When you would want a commercial licence</h2>
-  <p>Ask for one when your company wants to change AirDesign, or build it into its own product, and not offer that source code under AGPL-3.0. Ask too if you want to use the name or logo on a changed or hosted copy.</p>
-  <p>Write to {holder} at <a href={`mailto:${holderContact}`}>{holderContact}</a>.</p>
+  <h2>Write to us</h2>
+  <p>To ask about the name or logo, or about the licence, write to {holder} at <a href={`mailto:${holderContact}`}>{holderContact}</a>.</p>
 </PlainPage>

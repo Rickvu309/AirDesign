@@ -108,7 +108,7 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
     indexable: true,
     title: "AirDesign licence in plain words",
     description:
-      "What AGPL-3.0 asks of a company that runs AirDesign, what is under MIT, and when to ask for a commercial licence.",
+      "What the MIT License lets a company do with AirDesign, the two things it asks, and what it does not cover.",
   },
   "/security": {
     route: "/security",
