@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { resultChars, scriptLimits } from "./budget.js"
+import { handBack } from "./hand-back.js"
 import { scriptPool, type Operation } from "./script-pool.js"
 
 const echo: Operation = async (verb, fields) =>
@@ -93,6 +94,24 @@ describe("script pool", () => {
     const looping = await runScript("while (true) {}", "account-c", 300)
     expect(looping).toMatchObject({ ok: false, stop: "time" })
     expect(looping).not.toHaveProperty("working")
+  })
+
+  it("stops an operation at its next hand-back once its script ran past the time cap", async () => {
+    let answered = false
+    let turnsAfter = 0
+    const reading: Operation = async (verb) => {
+      const until = performance.now() + 3_000
+      while (performance.now() < until) {
+        await handBack()
+        if (answered) turnsAfter += 1
+      }
+      return { ok: true, value: verb }
+    }
+    const end = await scripts.run({ account: "account-d", script: "insert({})", operation: reading, ms: 300 })
+    answered = true
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(end).toMatchObject({ ok: false, stop: "time", working: "insert" })
+    expect(turnsAfter).toBe(0)
   })
 
   it("stops a script that grows past its memory or its stack", async () => {

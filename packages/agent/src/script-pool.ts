@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url"
 import { MessageChannel, Worker } from "node:worker_threads"
 
 import { resultChars, scriptLimits } from "./budget.js"
+import { untilAnswered } from "./hand-back.js"
 import type { FromScript, OpReply, ScriptJob, ScriptStart } from "./script-worker.js"
 
 export type ScriptEnd =
@@ -135,7 +136,10 @@ export function scriptPool(verbs: readonly string[]) {
           return
         }
         working = message.verb
-        void operation(message.verb, message.json === undefined ? undefined : JSON.parse(message.json))
+        void untilAnswered(
+          () => settled,
+          () => operation(message.verb, message.json === undefined ? undefined : JSON.parse(message.json)),
+        )
           .catch((error: unknown): OpAnswer => ({ ok: false, message: `${message.verb} failed: ${String(error)}` }))
           .then((answer) => {
             if (settled) return
