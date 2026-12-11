@@ -39,6 +39,7 @@
       "/mcp/server-card",
       "/aira/*",
       "/fonts/*",
+      "/waitlist/*",
       "/.well-known/*",
     ],
   },

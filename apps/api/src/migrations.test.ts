@@ -153,6 +153,8 @@ describe("database migrations", () => {
       ["oauth_grant", noDelete],
       ["oauth_token", noDelete],
       ["sent", full],
+      ["waitlist", "DELETE INSERT SELECT"],
+      ["waitlist_ask", "DELETE INSERT SELECT"],
     ]
     const deckRights = [
       ["account_format", noDelete],
