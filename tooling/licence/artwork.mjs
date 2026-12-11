@@ -61,3 +61,28 @@ export const artworkFaults = (root, config, configFile) => {
     ),
   ]
 }
+
+const raster = /\.(?:png|jpe?g|webp|gif|avif)$/i
+export const testLogo = /^tests\/browser\/fixtures\/logo-.+\.png$/
+
+export const pictureFaults = (root, config, configFile) => {
+  const pictures = config.pictures ?? []
+  const listed = new Set(pictures.map(({ file }) => file))
+  return [
+    ...worktreeFiles(root)
+      .filter((file) => raster.test(file) && !testLogo.test(file) && !listed.has(file))
+      .map(
+        (file) =>
+          `${file} is a picture that ${configFile} does not describe: add it under pictures with a line saying what it shows; a picture of another company's product, site or document also names that company under company`,
+      ),
+    ...pictures
+      .filter(({ file }) => !exists(root, file))
+      .map(({ file }) => `${configFile} describes the picture ${file}, which is missing`),
+    ...pictures
+      .filter(({ shows }) => typeof shows !== "string" || shows.trim() === "")
+      .map(({ file }) => `${configFile} lists the picture ${file} with no line saying what it shows`),
+    ...pictures
+      .filter(({ company }) => company !== undefined && (typeof company !== "string" || company.trim() === ""))
+      .map(({ file }) => `${configFile} marks the picture ${file} as another company's with no company named`),
+  ]
+}

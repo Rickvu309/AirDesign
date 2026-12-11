@@ -75,6 +75,176 @@
       "reason": "the UML actor stick figure, a notation symbol drawn by us for the UML actor part"
     }
   ],
+  "pictures": [
+    {
+      "file": "apps/site/public/apple-touch-icon.png",
+      "shows": "the AirDesign A mark on a plain ground, drawn by us"
+    },
+    {
+      "file": "apps/site/public/favicon-32.png",
+      "shows": "the AirDesign A mark, drawn by us"
+    },
+    {
+      "file": "apps/site/public/og-image.png",
+      "shows": "the site's social preview: a line chart, the AirDesign A mark and a tick, drawn by us"
+    },
+    {
+      "file": "apps/web/public/apple-touch-icon.png",
+      "shows": "the AirDesign A mark on a plain ground, drawn by us"
+    },
+    {
+      "file": "apps/web/public/favicon-32.png",
+      "shows": "the AirDesign A mark, drawn by us"
+    },
+    {
+      "file": "apps/web/src/credits/waitlist-clouds.jpg",
+      "shows": "white clouds on a pale sky, nothing made by anyone in frame"
+    },
+    {
+      "file": "docs/images/editor-and-aira.png",
+      "shows": "AirDesign's own editor with a fictional revenue chart and Aira's chat"
+    },
+    {
+      "file": "tests/browser/fixtures/airdesign-agent-at-work.png",
+      "shows": "AirDesign's own editor showing a fictional test deck"
+    },
+    {
+      "file": "tests/browser/fixtures/airdesign-editor.png",
+      "shows": "AirDesign's own editor"
+    },
+    {
+      "file": "tests/browser/fixtures/airdesign-home.png",
+      "shows": "AirDesign's own home page"
+    },
+    {
+      "file": "tests/browser/fixtures/airdesign-present.jpg",
+      "shows": "AirDesign's own present mode"
+    },
+    {
+      "file": "tests/browser/fixtures/artemis-ii-clip.jpg",
+      "shows": "four NASA astronauts in flight suits outside a NASA building, a US Government work"
+    },
+    {
+      "file": "tests/browser/fixtures/artemis-ii-glover.jpg",
+      "shows": "a NASA astronaut's portrait, a US Government work"
+    },
+    {
+      "file": "tests/browser/fixtures/artemis-ii-hansen.jpg",
+      "shows": "an astronaut's portrait taken by NASA, a US Government work"
+    },
+    {
+      "file": "tests/browser/fixtures/artemis-ii-koch.jpg",
+      "shows": "a NASA astronaut's portrait, a US Government work"
+    },
+    {
+      "file": "tests/browser/fixtures/artemis-ii-wiseman.jpg",
+      "shows": "a NASA astronaut's portrait, a US Government work"
+    },
+    {
+      "file": "tests/browser/fixtures/coastal-canopy.png",
+      "shows": "a map figure from a PLOS ONE research article, CC BY"
+    },
+    {
+      "file": "tests/browser/fixtures/coastal-temperature.png",
+      "shows": "a map figure from a PLOS ONE research article, CC BY"
+    },
+    {
+      "file": "tests/browser/fixtures/constitution-senate-manual-p569.png",
+      "shows": "a page of the US Senate Manual, a US Government document"
+    },
+    {
+      "file": "tests/browser/fixtures/orbital-axial.png",
+      "shows": "a medical scan figure from a PLOS ONE research article, CC BY"
+    },
+    {
+      "file": "tests/browser/fixtures/orbital-oblique.png",
+      "shows": "a medical scan figure from a PLOS ONE research article, CC BY"
+    },
+    {
+      "file": "tests/browser/fixtures/perseverance-three-forks.jpg",
+      "shows": "NASA's Perseverance rover on Mars, a US Government work"
+    },
+    {
+      "file": "tests/browser/fixtures/picture.png",
+      "shows": "two green mountains and a yellow sun on blue, drawn by us"
+    },
+    {
+      "file": "tests/browser/fixtures/warehouse-dispatcher.jpg",
+      "shows": "a generated portrait of a fictional warehouse dispatcher"
+    },
+    {
+      "file": "tests/browser/fixtures/hamburg-terminal-at-night.jpg",
+      "shows": "a container ship at a terminal at night",
+      "company": "Hapag-Lloyd: its name on the ship's hull"
+    },
+    {
+      "file": "tests/browser/fixtures/koper-container-ship.jpg",
+      "shows": "a container ship and a tug at sea",
+      "company": "Evergreen: its name on containers aboard"
+    },
+    {
+      "file": "tests/browser/fixtures/reach-stacker.jpg",
+      "shows": "a reach stacker lifting a container in a yard",
+      "company": "Konecranes, Hamburg Sud and Hapag-Lloyd: the machine's maker and container names"
+    },
+    {
+      "file": "tests/browser/fixtures/rotterdam-ship-at-night.jpg",
+      "shows": "a container ship under cranes at dusk",
+      "company": "CMA CGM: its name on the ship's hull"
+    },
+    {
+      "file": "tests/browser/fixtures/ship-to-shore-crane.jpg",
+      "shows": "ship-to-shore cranes over a container ship",
+      "company": "Eurogate, ZPMC and Maersk: names on the cranes, containers and ship"
+    },
+    {
+      "file": "tests/browser/fixtures/straddle-carrier.jpg",
+      "shows": "a straddle carrier holding a container",
+      "company": "SISU Valmet and PSA: the machine's maker and operator"
+    },
+    {
+      "file": "tests/browser/fixtures/yard-tractor.jpg",
+      "shows": "a yard tractor beside a lorry",
+      "company": "Terberg, Scania and a haulier: the makers' and owner's names"
+    },
+    {
+      "file": "tests/browser/fixtures/zeebrugge-container-tractor.jpg",
+      "shows": "a terminal tractor pulling a container",
+      "company": "Bemo Rail and PSA: names on the container and the cab"
+    },
+    {
+      "file": "tests/fixtures/logos/jpeg-white-box.jpg",
+      "shows": "a plain box drawn by us to test logo reading"
+    },
+    {
+      "file": "tests/fixtures/logos/png-dark-transparent.png",
+      "shows": "a plain shape drawn by us to test logo reading"
+    },
+    {
+      "file": "tests/fixtures/logos/png-margin-40.png",
+      "shows": "a plain shape drawn by us to test logo reading"
+    },
+    {
+      "file": "tests/fixtures/logos/png-mark-1x1.png",
+      "shows": "a plain square shape drawn by us to test logo reading"
+    },
+    {
+      "file": "tests/fixtures/logos/png-wordmark-6x1.png",
+      "shows": "a plain wide bar drawn by us to test logo reading"
+    },
+    {
+      "file": "tests/fixtures/logos/webp-vp8.webp",
+      "shows": "a plain shape drawn by us to test logo reading"
+    },
+    {
+      "file": "tests/fixtures/logos/webp-vp8l.webp",
+      "shows": "a plain shape drawn by us to test logo reading"
+    },
+    {
+      "file": "tests/fixtures/logos/webp-vp8x-alpha.webp",
+      "shows": "a plain shape drawn by us to test logo reading"
+    }
+  ],
   "thirdParty": [
     {
       "name": "Figure block geometry, ported from the anatomy agent skill",

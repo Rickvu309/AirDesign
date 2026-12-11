@@ -242,6 +242,49 @@ test("artwork we call ours needs a one-line reason", () => {
   assert.match(licenceFaults(root).join("\n"), /calls apps\/web\/public\/favicon-art\.svg ours with no reason/)
 })
 
+test("every picture in the tree needs a line saying what it shows, and one of another company's product names it", () => {
+  const settings = answered()
+  settings.pictures = [
+    { file: "tests/browser/fixtures/clouds.jpg", shows: "white clouds on a pale sky" },
+    { file: "tests/browser/fixtures/port.jpg", shows: "a ship", company: "Example Lines: its name on the hull" },
+  ]
+  const root = repo({ settings })
+  put(root, "tests/browser/fixtures/clouds.jpg", "jpeg")
+  put(root, "tests/browser/fixtures/port.jpg", "jpeg")
+  put(root, "tests/browser/fixtures/logo-example.png", "png")
+  writeLicence(root)
+  assert.deepEqual(licenceFaults(root), [])
+  assert.match(
+    fs.readFileSync(path.join(root, "NOTICE"), "utf8"),
+    /^- Photos used only by tests that show other companies' products or names, to be replaced with pictures that show none: tests\/browser\/fixtures\/port\.jpg \(Example Lines: its name on the hull\)\.$/m,
+  )
+  put(root, "docs/images/truck.png", "png")
+  assert.match(
+    licenceFaults(root).join("\n"),
+    /docs\/images\/truck\.png is a picture that tooling\/licence\/licence\.json does not describe/,
+  )
+})
+
+test("a picture's line must say what it shows and name the company it marks", () => {
+  const settings = answered()
+  settings.pictures = [
+    { file: "tests/browser/fixtures/clouds.jpg", shows: " " },
+    { file: "tests/browser/fixtures/port.jpg", shows: "a ship", company: "" },
+    { file: "tests/browser/fixtures/gone.jpg", shows: "a field" },
+  ]
+  const root = repo({ settings })
+  put(root, "tests/browser/fixtures/clouds.jpg", "jpeg")
+  put(root, "tests/browser/fixtures/port.jpg", "jpeg")
+  writeLicence(root)
+  const faults = licenceFaults(root).join("\n")
+  assert.match(faults, /lists the picture tests\/browser\/fixtures\/clouds\.jpg with no line saying what it shows/)
+  assert.match(
+    faults,
+    /marks the picture tests\/browser\/fixtures\/port\.jpg as another company's with no company named/,
+  )
+  assert.match(faults, /describes the picture tests\/browser\/fixtures\/gone\.jpg, which is missing/)
+})
+
 test("a file in apps, packages, plugins or tooling carrying a known icon's path must sit under that icon set", () => {
   const root = repo({ settings: answered() })
   writeLicence(root)
