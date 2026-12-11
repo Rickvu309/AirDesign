@@ -113,9 +113,12 @@ const gateStorm = ({ packages }, [name, command, args]) =>
 
 export const bundleBudgetsStep = ["bundle-budgets", "node", ["tooling/ci/bundle-budgets/bundle-budgets.mjs"]]
 
-const gateBuild = ({ packages }, step) => {
-  const build = buildStep({ packages }, step)
-  if (build === undefined || !reachesWebBuild(root, packages)) return build
+const rootManifests = new Set(["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"])
+
+const gateBuild = ({ packages = [], changed = [] }, step) => {
+  const built = changed.some((file) => rootManifests.has(file)) ? [...new Set([...packages, "apps/web"])] : packages
+  const build = buildStep({ packages: built }, step)
+  if (build === undefined || !reachesWebBuild(root, built)) return build
   return [build, bundleBudgetsStep]
 }
 

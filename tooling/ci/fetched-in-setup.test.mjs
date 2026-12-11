@@ -51,21 +51,22 @@ const job = (log) => [{ name: "check (source)", log }]
 
 same(
   "a tool that could not be fetched is named as such, with the script that fetches it",
-  unfetchedTools(fetchLog).map(({ file, name, step }) => ({ file, name, step })),
-  [{ file: "tooling/ci/actionlint.mjs", name: "fetch actionlint 1.7.12", step: "actionlint" }],
+  unfetchedTools(fetchLog).map(({ file, name }) => ({ file, name })),
+  [{ file: "tooling/ci/actionlint.mjs", name: "fetch actionlint 1.7.12" }],
 )
 same(
-  "land takes its one fresh run for a tool that could not be fetched, unless the pull request edits the script that fetches it",
+  "only the fetching script's own line at the start of a log line names a tool, never a line a test could print about another script",
   [
-    outsideTheDiff({ jobs: job(fetchLog), files: ["apps/web/src/main.tsx"] }).outside,
-    outsideTheDiff({ jobs: job(fetchLog), files: ["tooling/ci/actionlint.mjs"] }).owned,
-  ],
-  [true, true],
+    "unit-tests 1 could not be fetched (x) by README.md: this is not a verdict on the change.",
+    "actionlint 1.7.12 could not be fetched (x) by README.md: this is not a verdict on the change.",
+    `  ${line}`,
+  ].map((text) => unfetchedTools(text).length),
+  [0, 0, 0],
 )
 same(
-  "a real workflow lint failure stays the change's",
-  outsideTheDiff({ jobs: job(lintLog), files: ["apps/web/src/main.tsx"] }).outside,
-  false,
+  "a tool that could not be fetched is not a reason for a fresh run, and a real workflow lint failure stays the change's",
+  [fetchLog, lintLog].map((log) => outsideTheDiff({ jobs: job(log), files: ["apps/web/src/main.tsx"] }).outside),
+  [false, false],
 )
 same(
   "pnpm where names the unfetched tool and its script, not a lint verdict",

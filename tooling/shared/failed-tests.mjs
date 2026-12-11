@@ -108,23 +108,22 @@ export const failedTests = (text, { evidence = false } = {}) => {
 }
 
 export const notFetchedLine = ({ tool, version, why, script }) =>
-  `${tool} ${version} could not be fetched (${why}) by ${script}: this is not a verdict on the change. Push again, or run pnpm land, which takes one fresh run.`
+  `${tool} ${version} could not be fetched (${why}) by ${script}: this is not a verdict on the change. Push again to fetch it again.`
 const notFetched = /^(\S+) (\S+) could not be fetched \((.+)\) by (\S+): this is not a verdict on the change\./
+const fetchingScripts = { actionlint: "tooling/ci/actionlint.mjs" }
 
 export const unfetchedTools = (text) =>
   plainLog(text)
     .split("\n")
     .flatMap((line) => {
-      const found = notFetched.exec(line.trim())
-      return found === null
+      const found = notFetched.exec(line.trimEnd())
+      return found === null || fetchingScripts[found[1]] !== found[4]
         ? []
         : [
             {
               file: found[4],
               name: `fetch ${found[1]} ${found[2]}`,
               error: line.trim(),
-              step: found[1],
-              unfetched: true,
             },
           ]
     })
