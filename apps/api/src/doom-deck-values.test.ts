@@ -6,7 +6,8 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool } from "./index.js"
-import { createDoom, byPerson, editDoom, openDoom } from "./doom/doom-deck.js"
+import { createDoom, editDoom, openDoom } from "./doom/doom-deck.js"
+import { byPerson } from "./doom/edit-by.js"
 import { startIds } from "./doom/doom-start.js"
 
 let admin = new Client()

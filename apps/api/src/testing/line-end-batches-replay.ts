@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto"
 import * as doom from "@airdesign/doom"
 
-import { createDoom, byPerson, editDoom, openDoom } from "../doom/doom-deck.js"
+import { createDoom, editDoom, openDoom } from "../doom/doom-deck.js"
+import { byPerson } from "../doom/edit-by.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Pool, PoolClient } from "pg"
 import { type Graph, type SpecState } from "./spec-graph.js"

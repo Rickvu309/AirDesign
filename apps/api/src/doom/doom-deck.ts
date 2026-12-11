@@ -464,4 +464,3 @@ export async function removeDeletedLayers(db: Sql, batch = 1000): Promise<number
   ])
   return rows[0]?.removed ?? 0
 }
-export { byAgent, byPerson, type EditBy } from "./edit-by.js"

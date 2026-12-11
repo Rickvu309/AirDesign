@@ -7,7 +7,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { postgresInfo } from "./testing/harness.js"
 import { openPool, type Sql } from "./index.js"
-import { createDoom, byPerson, editDoom } from "./doom/doom-deck.js"
+import { createDoom, editDoom } from "./doom/doom-deck.js"
+import { byPerson } from "./doom/edit-by.js"
 import { startIds } from "./doom/doom-start.js"
 
 type Traffic = { statements: number; rows: number; bytes: number }
