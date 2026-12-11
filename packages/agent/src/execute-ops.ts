@@ -17,7 +17,7 @@ import { laidOnce } from "./read-nodes.js"
 import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
 import { handBack } from "./hand-back.js"
 import { onceIds } from "./once-ids.js"
-import { type Redrawn, redrawSample, sampledRedraw } from "./redraw-truth.js"
+import { type Redrawn, redrawnBy } from "./redraw-truth.js"
 import { stepped, type OperationContext } from "./operation.js"
 import { deckOperationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
@@ -238,11 +238,7 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
   plan.intentOps.push({ op, verb })
   for (const write of stepped.changedWrites) plan.changedWrites.add(write)
   noteDetached(plan.detached, stepped.changedWrites, op)
-  const every = plan.host.truth === undefined ? undefined : (plan.host.truth.every ?? redrawSample)
-  const redrawn =
-    every === undefined
-      ? undefined
-      : sampledRedraw(plan.once, plan.view, stepped.view, intent, stepped.changedWrites, every)
+  const redrawn = redrawnBy(plan.host, plan.once, plan.view, stepped.view, intent, stepped.changedWrites)
   if (redrawn !== undefined) plan.redraws.push(redrawn)
   plan.view = stepped.view
   return stepped.added

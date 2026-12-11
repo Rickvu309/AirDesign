@@ -12,7 +12,7 @@ import type {
 import * as doom from "@airdesign/doom"
 
 import type { NamedImages } from "./named-image.js"
-import type { Broken } from "./redraw-truth.js"
+import type { Truth } from "./redraw-truth.js"
 
 type DeckSummary = { readonly deck: DeckId; readonly name: string; readonly rev: number }
 
@@ -119,5 +119,5 @@ export type DeckHost = {
     fold: doom.Doom,
     slides: readonly doom.NodeId[],
   ) => Promise<ReadonlyMap<doom.NodeId, SlideShot> | "no painter">
-  readonly truth?: { readonly every?: number; readonly broken: (found: readonly Broken[]) => void }
+  readonly truth?: Truth
 }

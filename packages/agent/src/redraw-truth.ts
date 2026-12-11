@@ -7,14 +7,28 @@ export type Broken = {
   readonly block: string
 }
 
+export type Truth = { readonly every?: number; readonly broken: (found: readonly Broken[]) => void }
+
 export type Redrawn = {
   readonly before: doom.Doom
   readonly after: doom.Doom
   readonly roots: readonly doom.NodeId[]
   readonly own: ReadonlySet<string>
+  readonly fault?: true
 }
 
-export const redrawSample = 20
+const faulted: Broken = { invariant: "numbers-follow-data", kind: "fault", block: "none" }
+
+function quietly(run: () => unknown, fault: () => unknown = () => undefined): void {
+  const lost = () => quietly(fault)
+  try {
+    Promise.resolve(run()).catch(lost)
+  } catch {
+    lost()
+  }
+}
+
+const redrawSample = 20
 const layersChecked = 1_500
 
 const cell = (node: doom.NodeId, field: string) => `${node}/${field}`
@@ -45,6 +59,24 @@ export function sampledRedraw(
     ...new Set(writes.flatMap((write) => (write.prop === "origin" && write.value !== null ? [write.node] : []))),
   ].filter((root) => picked(`${once}/${root}`, every))
   return roots.length === 0 ? undefined : { before, after, roots, own: new Set(ownCells(intent)) }
+}
+
+export function redrawnBy(
+  host: { readonly truth?: Truth },
+  once: string,
+  before: doom.Doom,
+  after: doom.Doom,
+  intent: doom.Intent,
+  writes: readonly doom.Write[],
+): Redrawn | undefined {
+  try {
+    const truth = host.truth
+    return truth === undefined
+      ? undefined
+      : sampledRedraw(once, before, after, intent, writes, truth.every ?? redrawSample)
+  } catch {
+    return { before, after, roots: [], own: new Set(), fault: true }
+  }
 }
 
 const kitName = (origin: doom.Props["origin"] | undefined): string | undefined =>
@@ -95,7 +127,7 @@ function handBroken(redrawn: Redrawn, layers: readonly doom.Node[]): Broken["kin
 }
 
 export function redrawBroken(redraws: readonly Redrawn[], most = layersChecked): readonly Broken[] {
-  const broken: Broken[] = []
+  const broken: Broken[] = redraws.some((redrawn) => redrawn.fault === true) ? [faulted] : []
   let read = 0
   for (const redrawn of redraws)
     for (const id of redrawn.roots) {
@@ -120,4 +152,15 @@ export function redrawBroken(redraws: readonly Redrawn[], most = layersChecked):
       }
     }
   return broken
+}
+
+export function tellRedraws(host: { readonly truth?: Truth }, redraws: readonly Redrawn[]): void {
+  if (redraws.length === 0) return
+  quietly(
+    () => {
+      const found = redrawBroken(redraws)
+      return found.length === 0 ? undefined : host.truth?.broken(found)
+    },
+    () => host.truth?.broken([faulted]),
+  )
 }

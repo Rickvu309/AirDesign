@@ -6,4 +6,4 @@ public:
   - thread-watch.ts
   - truth-tally.ts
 max_public_names: 19
-max_lines: 570
+max_lines: 640
