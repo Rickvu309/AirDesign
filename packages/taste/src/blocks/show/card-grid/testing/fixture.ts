@@ -3,26 +3,27 @@ import { samplePictures } from "../../../../testing/sample-pictures.js"
 
 export const cardGrid = {
   sample: {
+    title: "Four defences hold the coast against the sea",
     cards: [
       {
-        picture: samplePictures["ship-to-shore-crane.jpg"],
-        title: "Ship-to-shore crane",
-        line: "Lifts each box between the ship and the quay.",
+        picture: samplePictures["concrete-armour.jpg"],
+        title: "Concrete armour",
+        line: "Breaks each wave before it reaches the shore.",
       },
       {
-        picture: samplePictures["straddle-carrier.jpg"],
-        title: "Straddle carrier",
-        line: "Carries the box from the quay to the stack.",
+        picture: samplePictures["salt-marsh.jpg"],
+        title: "Salt marsh",
+        line: "Slows the water and traps the silt.",
       },
       {
-        picture: samplePictures["reach-stacker.jpg"],
-        title: "Reach stacker",
-        line: "Stacks the box up to five high in the yard.",
+        picture: samplePictures["grass-dunes.jpg"],
+        title: "Dunes",
+        line: "Hold back the surge on open beaches.",
       },
       {
-        picture: samplePictures["yard-tractor.jpg"],
-        title: "Yard tractor",
-        line: "Pulls the box from the stack to the gate.",
+        picture: samplePictures["groynes-in-surf.jpg"],
+        title: "Timber groynes",
+        line: "Stop the current carrying sand away.",
       },
     ],
   },

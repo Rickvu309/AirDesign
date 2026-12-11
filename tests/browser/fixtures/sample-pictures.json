@@ -1,45 +1,52 @@
 [
   {
-    "file": "rotterdam-ship-at-night.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:CMA_CGM_Tosca_IMO_9299783_by_Night,_Port_of_Rotterdam,_Holland_29-Jan-2006.jpg",
-    "author": "Alf van Beem",
-    "licence": "Creative Commons Zero, Public Domain Dedication"
+    "file": "lighthouse-at-dusk.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Delaware_Breakwater_Lighthouse_(15189086153).jpg",
+    "author": "William Spinrad Jr.",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "cropped and resized"
   },
   {
-    "file": "hamburg-terminal-at-night.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Colombo_Express_in_Altenwerder_at_night-799096.jpeg",
-    "author": "Martin Damboldt",
-    "licence": "Creative Commons Zero, Public Domain Dedication"
+    "file": "groynes-at-dusk.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wooden_breakwater_piles_on_the_beach_of_Sangatte.jpg",
+    "author": "Trauenbaum",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "cropped and resized"
   },
   {
-    "file": "koper-container-ship.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Container_ship_in_Koper_2013.jpg",
-    "author": "Martin Dörsch",
-    "licence": "Creative Commons Zero, Public Domain Dedication"
+    "file": "rock-breakwater.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Breakwater_at_Chacachacare_Pier.jpg",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "cropped and resized"
   },
   {
-    "file": "ship-to-shore-crane.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Containerbr%C3%BCcke_im_JadeWeserPort.jpg",
-    "author": "Rhetos",
-    "licence": "Creative Commons Zero, Public Domain Dedication"
+    "file": "concrete-armour.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sea_defences_(21467789266).jpg",
+    "author": "Alex Liivet",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "cropped and resized"
   },
   {
-    "file": "straddle-carrier.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:SISU_Valmet_44011_Straddle_carrier_p5.JPG",
-    "author": "AlfvanBeem",
-    "licence": "Creative Commons Zero, Public Domain Dedication"
+    "file": "salt-marsh.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Salt_marsh_and_tidal_pond_beside_the_Gulf_Shore_Way_at_Brackley_Beach,_Prince_Edward_Island_National_Park.jpg",
+    "author": "Z3lvs",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "resized"
   },
   {
-    "file": "reach-stacker.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Aahus_port_container_terminal.JPG",
-    "author": "Jan Pešula",
-    "licence": "Creative Commons Zero, Public Domain Dedication"
+    "file": "grass-dunes.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sand_Dunes_on_the_Northern_Coast_of_Nunivak_Island.jpg",
+    "author": "Babelball",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "resized"
   },
   {
-    "file": "yard-tractor.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Terberg_YT182_4X2_Yard_Tractor.jpg",
-    "author": "dickinsonjohn02",
-    "licence": "Public domain"
+    "file": "groynes-in-surf.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Beach_near_Vitte_Hiddensee_2021-09-17_12.jpg",
+    "author": "Leonhard Lenz",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "cropped and resized"
   },
   {
     "file": "airdesign-agent-at-work.png",
@@ -192,10 +199,11 @@
     "licence": "NASA imagery, publicly available with credit"
   },
   {
-    "file": "zeebrugge-container-tractor.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:2016_in_Zeebrugge_terminal_tractor_with_semi-trailer.jpg",
-    "author": "Spielvogel / Wikimedia Commons (resized)",
-    "licence": "Creative Commons Attribution-ShareAlike 3.0 Unported, https://creativecommons.org/licenses/by-sa/3.0/"
+    "file": "cliff-beach.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Inner_coast_of_Hiddensee_in_NP_Vorpommersche_Boddenlandschaft_2021-09-17_15.jpg",
+    "author": "Leonhard Lenz",
+    "licence": "Creative Commons Zero, Public Domain Dedication",
+    "changes": "resized"
   },
   {
     "file": "coastal-temperature.png",

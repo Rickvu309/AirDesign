@@ -3,12 +3,12 @@ import { samplePictures } from "../../../../testing/sample-pictures.js"
 
 export const storyboard = {
   sample: {
-    title: "A port crew moves a container from ship to gate",
+    title: "A storm tide meets the coast's four defences",
     scenes: [
-      { picture: samplePictures["ship-to-shore-crane.jpg"], caption: "The quay crane lifts the container ashore" },
-      { picture: samplePictures["straddle-carrier.jpg"], caption: "A carrier moves it to the yard" },
-      { picture: samplePictures["reach-stacker.jpg"], caption: "A stacker lifts it into storage" },
-      { picture: samplePictures["zeebrugge-container-tractor.jpg"], caption: "A tractor takes it to the gate" },
+      { picture: samplePictures["concrete-armour.jpg"], caption: "Armour units break the first waves" },
+      { picture: samplePictures["salt-marsh.jpg"], caption: "The salt marsh soaks up the surge" },
+      { picture: samplePictures["grass-dunes.jpg"], caption: "The dunes stop what is left" },
+      { picture: samplePictures["cliff-beach.jpg"], caption: "The cliff gives sand back to the beach" },
     ],
   },
   parts: ["tile", "picture-mask", "caption", "marker-number"],

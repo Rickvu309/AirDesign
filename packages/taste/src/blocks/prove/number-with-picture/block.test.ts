@@ -5,7 +5,7 @@ import { block, formats, problemRules, styles } from "../../../index.js"
 import { samplePictures } from "../../../testing/sample-pictures.js"
 
 const estimate = doom.measureWith({})
-const photo = samplePictures["straddle-carrier.jpg"]
+const photo = samplePictures["salt-marsh.jpg"]
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
