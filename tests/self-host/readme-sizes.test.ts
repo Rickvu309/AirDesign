@@ -17,7 +17,14 @@ it("holds the README's image and memory figures to what the walk measured", () =
   expect(sizesVerdict(readme, { image: 575, memory: measuredOnTheSecondWalk })).toMatchObject({ ok: true })
 })
 
-it("fails a README figure off by more than a fifth", () => {
+it("passes the lowest memory of the last twenty walks on main, so a quiet runner does not fail it", () => {
+  const lowest = memoryMegabytes(
+    ["airdesign-app-1 267.2MiB / 15.61GiB", "airdesign-postgres-1 50.88MiB / 15.61GiB"].join("\n"),
+  )
+  expect(sizesVerdict(readme, { image: 575, memory: lowest })).toMatchObject({ ok: true })
+})
+
+it("fails a README figure more than a fifth under what the walk measured", () => {
   const verdict = sizesVerdict(readme, { image: 575, memory: 600 })
   expect(verdict.ok).toBe(false)
   expect(verdict.line).toContain("correct it in the README")

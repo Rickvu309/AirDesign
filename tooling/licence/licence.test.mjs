@@ -271,10 +271,14 @@ test("a picture's line must say what it shows and name the company it marks", ()
     { file: "tests/browser/fixtures/clouds.jpg", shows: " " },
     { file: "tests/browser/fixtures/port.jpg", shows: "a ship", company: "" },
     { file: "tests/browser/fixtures/gone.jpg", shows: "a field" },
+    { file: "tests/browser/fixtures/filler.jpg", shows: "A picture." },
+    { file: "tests/browser/fixtures/named.jpg", shows: "named.jpg" },
   ]
   const root = repo({ settings })
   put(root, "tests/browser/fixtures/clouds.jpg", "jpeg")
   put(root, "tests/browser/fixtures/port.jpg", "jpeg")
+  put(root, "tests/browser/fixtures/filler.jpg", "jpeg")
+  put(root, "tests/browser/fixtures/named.jpg", "jpeg")
   writeLicence(root)
   const faults = licenceFaults(root).join("\n")
   assert.match(faults, /lists the picture tests\/browser\/fixtures\/clouds\.jpg with no line saying what it shows/)
@@ -283,6 +287,8 @@ test("a picture's line must say what it shows and name the company it marks", ()
     /marks the picture tests\/browser\/fixtures\/port\.jpg as another company's with no company named/,
   )
   assert.match(faults, /describes the picture tests\/browser\/fixtures\/gone\.jpg, which is missing/)
+  assert.match(faults, /lists the picture tests\/browser\/fixtures\/filler\.jpg with no line saying what it shows/)
+  assert.match(faults, /lists the picture tests\/browser\/fixtures\/named\.jpg with no line saying what it shows/)
 })
 
 test("a file in apps, packages, plugins or tooling carrying a known icon's path must sit under that icon set", () => {

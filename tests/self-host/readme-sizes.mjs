@@ -17,7 +17,7 @@ export function readmeSizes(readme) {
   return { image: Number(image[1].replaceAll(",", "")), memory: Number(memory[1].replaceAll(",", "")) }
 }
 
-const within = (said, measured) => Math.abs(measured - said) <= said / 5
+const within = (said, measured) => measured <= said * 1.2 && measured * 1.5 >= said
 
 export function sizesVerdict(readme, measured) {
   const said = readmeSizes(readme)
@@ -25,7 +25,10 @@ export function sizesVerdict(readme, measured) {
     return { ok: false, line: "the README no longer says how large the image is and how much memory it uses" }
   const line = `The README says the image is about ${String(said.image)} MB and the app and its database use about ${String(said.memory)} MB of memory; the walk measured ${measured.image.toFixed(0)} MB and ${measured.memory.toFixed(0)} MB.`
   if (!within(said.image, measured.image) || !within(said.memory, measured.memory))
-    return { ok: false, line: `${line} A figure is off by more than a fifth: correct it in the README.` }
+    return {
+      ok: false,
+      line: `${line} A figure is more than a fifth under what the walk measured or more than half over it: correct it in the README.`,
+    }
   return { ok: true, line }
 }
 

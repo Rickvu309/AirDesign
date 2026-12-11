@@ -65,6 +65,28 @@ export const artworkFaults = (root, config, configFile) => {
 const raster = /\.(?:png|jpe?g|webp|gif|avif)$/i
 export const testLogo = /^tests\/browser\/fixtures\/logo-.+\.png$/
 
+const filler = new Set([
+  "a",
+  "an",
+  "the",
+  "of",
+  "picture",
+  "image",
+  "photo",
+  "screenshot",
+  "file",
+  "todo",
+  "tbd",
+  "none",
+  "n/a",
+])
+const namesNothing = (file, shows) =>
+  shows.trim() === path.basename(file) ||
+  shows
+    .toLowerCase()
+    .split(/[^a-z0-9/'-]+/)
+    .every((word) => word === "" || filler.has(word))
+
 export const pictureFaults = (root, config, configFile) => {
   const pictures = config.pictures ?? []
   const listed = new Set(pictures.map(({ file }) => file))
@@ -79,7 +101,7 @@ export const pictureFaults = (root, config, configFile) => {
       .filter(({ file }) => !exists(root, file))
       .map(({ file }) => `${configFile} describes the picture ${file}, which is missing`),
     ...pictures
-      .filter(({ shows }) => typeof shows !== "string" || shows.trim() === "")
+      .filter(({ file, shows }) => typeof shows !== "string" || namesNothing(file, shows))
       .map(({ file }) => `${configFile} lists the picture ${file} with no line saying what it shows`),
     ...pictures
       .filter(({ company }) => company !== undefined && (typeof company !== "string" || company.trim() === ""))
