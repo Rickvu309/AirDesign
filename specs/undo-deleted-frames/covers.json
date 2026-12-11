@@ -4,20 +4,20 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "e01fab3c0ba0",
-      "blob": "4eb1c6a335baee9f67b412ff6278632a144bfa1b"
+      "digest": "27df8e74cfa2",
+      "blob": "9d2636df057c4322d9de1aae79079f42023c1f40"
     },
     {
       "file": "packages/live/src/doom-steps.ts",
       "names": ["heldBySteps"],
       "digest": "efd2a145bff8",
-      "blob": "61673f353066428505afa272d8f1d7058d484dac"
+      "blob": "febe29006f9b423ad1b4c86aab6ef20108a1202d"
     },
     {
       "file": "packages/live/src/open-ask.ts",
       "names": ["openAsk", "heldOf"],
       "digest": "4df873d2f24a",
-      "blob": "d67befe2942a34e373d2029ab1a4860de7fb5bff"
+      "blob": "a59a78b13fe1fe0f30ea662a87dd9be306149a01"
     },
     {
       "file": "packages/doom/src/history/invert.ts",
@@ -29,13 +29,13 @@
       "file": "packages/doom/src/history/standing-layers.ts",
       "names": ["onStandingLayers", "landingMoves", "shows", "boxLeftInPlace", "lineLeftInPlace"],
       "digest": "627174a43fc2",
-      "blob": "caa6711cb834ec19a3e9c64343ea7539a5d34431"
+      "blob": "6c80e55c0cffaaa560624e54a7cf0c2490f66182"
     },
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["undo", "inverse"],
-      "digest": "c2af12dd871a",
-      "blob": "f58b94e03274b5f753741fd7ce60f531aa56d18a"
+      "digest": "30288a784d47",
+      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
     },
     {
       "file": "packages/doom/src/model/parent-landing.ts",
@@ -47,13 +47,13 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
       "digest": "d3ed7400ddbc",
-      "blob": "cbff2f9c2785d7bb494de29ca8d3a2e2fb2b5c1e"
+      "blob": "777e2c18b3ffca79f14ec108f764c5466610b314"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
       "names": ["followedEdit", "shownAfter", "appliedOn"],
       "digest": "1b8985cbf0c5",
-      "blob": "0ff6c6b56620f869b5bdfbf9a2dd200d16f9057d"
+      "blob": "e5d9fdf8e27a4ed46a33e60cc2d3ff2ef0bd25e3"
     }
   ]
 }

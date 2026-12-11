@@ -10,14 +10,14 @@
     {
       "file": "packages/doom/src/history/undo.ts",
       "names": ["marksWithFields", "redrawnOver", "undo"],
-      "digest": "823a5cd8de66",
-      "blob": "1dc7c1b33f3195db4b78ba89663cfc8b29815ea2"
+      "digest": "31f065a224cf",
+      "blob": "b336a4c8210162aeb1ed09ebc61b2ebb40243364"
     },
     {
       "file": "packages/doom/src/model/linked-block.ts",
       "names": ["handWrites"],
       "digest": "391c4e304188",
-      "blob": "3755ec44043c8d2ffec2e812ce43b0115a475764"
+      "blob": "4b40f4212b16c4e27314c50b39191bc3d1f12860"
     }
   ]
 }
