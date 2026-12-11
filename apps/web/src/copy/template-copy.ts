@@ -2,6 +2,12 @@ export type GeneralAccess = "restricted" | "everyone" | "community"
 
 const counted = (count: number) => new Intl.NumberFormat("en").format(count)
 
+export function emptyTrashBodyOf(count: number): string {
+  return new Intl.PluralRules("en").select(count) === "one"
+    ? "If this deck is a template, it's removed for everyone. Decks already made from it stay. This can't be undone."
+    : "Templates among these decks are removed for everyone. Decks already made from them stay. This can't be undone."
+}
+
 export const templateCopy = {
   makeTemplate: "Make template",
   makingTemplate: "Making template…",
