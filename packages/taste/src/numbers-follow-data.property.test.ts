@@ -1,16 +1,8 @@
 import fc from "fast-check"
 import { expect, it } from "vitest"
 
-import { dataOf } from "./testing/printed-numbers.js"
-import {
-  caseOf,
-  defaultPropSets,
-  drawingOf,
-  kitBlocks,
-  numbersApart,
-  totalsApart,
-  type Drawing,
-} from "./testing/truth.js"
+import { dataOf, numbersApart, totalsApart } from "./printed-numbers.js"
+import { caseOf, defaultPropSets, drawingOf, kitBlocks, type Drawing } from "./testing/truth.js"
 
 const names = kitBlocks()
 

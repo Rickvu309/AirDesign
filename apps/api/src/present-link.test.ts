@@ -163,11 +163,16 @@ describe("a present link", () => {
     ] as never)
     expect(placed.ok).toBe(true)
     const token = await tokenOf(deck)
+    const misnamed = vi.fn()
+    Object.assign(stack.store, { misnamed })
     expect((await picture(token, sha256)).status).toBe(404)
+    expect(misnamed).toHaveBeenCalledOnce()
     expect(await stack.upload(owner, deck, real)).toBe(sha256)
     const shown = await picture(token, sha256)
     expect(shown.status).toBe(200)
     expect(shown.text).toContain('width="7"')
+    expect(misnamed).toHaveBeenCalledOnce()
+    Object.assign(stack.store, { misnamed: undefined })
   })
 
   it("reads the shown deck once per rev for all its pictures, and still refuses hidden, deleted and trashed ones", async () => {

@@ -128,3 +128,38 @@ it("keeps a first word a person deleted from an old deck's title before hand mar
   if (typeof after === "string") throw new Error(after)
   expect(charsOf(after.nodes.get(title.node.id))).toBe("reached 45% of orders in 2025")
 })
+
+const savedPassengers = () => {
+  const { saved } = savedDecks().find(({ file }) => file.startsWith("2026-12-04"))!
+  for (const stored of saved.decks) {
+    const opened = doom.readFold(stored.fold)!
+    const found = [...opened.nodes.values()].find(
+      (node) =>
+        doom.propOf(node, "origin")?.block === "stacked-column" &&
+        JSON.stringify(doom.propOf(node, "origin")!.props).includes("airline passengers"),
+    )
+    if (found === undefined) continue
+    const slide = doom
+      .slidesOf(opened)
+      .find(({ id }) => doom.descendantsOf(opened, id).some((node) => node.id === found.id))!
+    const fold = slideOnly(stored.fold, slide.id)
+    return { fold, root: fold.nodes.get(found.id)! }
+  }
+  throw new Error("no saved stacked column of airline passengers")
+}
+
+it.fails("shows the new number in an old deck's stacked column after its data changes, though older code rounded the old one otherwise", () => {
+  const { fold, root } = savedPassengers()
+  const label = (at: doom.Doom) =>
+    charsOf(
+      layersOf({ fold: at, root: at.nodes.get(root.id)! }).find(
+        ({ node }) => doom.propOf(node, "name") === "Value: Apr–Jun in 1956",
+      )!.node,
+    )
+  expect(label(fold)).toBe("1.01")
+  const { parts } = doom.propOf(root, "origin")!.props as { readonly parts: readonly [string, (number | null)[]][] }
+  const changed = parts.map(([name, values]) => [name, name === "Apr–Jun" ? [1.38, ...values.slice(1)] : values])
+  const after = rebuilt(fold, root, { parts: changed })
+  if (typeof after === "string") throw new Error(after)
+  expect(label(after)).toBe("1.38")
+})

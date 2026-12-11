@@ -3,8 +3,6 @@ import fc from "fast-check"
 
 import { block, BlockPropertyError, blockOf, blocks, formats, styles } from "../index.js"
 
-export { numbersApart, printedNumber, totalsApart } from "./printed-numbers.js"
-
 export type Mark = {
   readonly frame: string
   readonly scale: string

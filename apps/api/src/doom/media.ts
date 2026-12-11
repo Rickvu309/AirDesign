@@ -43,8 +43,20 @@ async function unreadable(db: Sql, deck: DeckId, email: string) {
 
 const digestOf = (bytes: Uint8Array): StoredPicture => storedPicture(createHash("sha256").update(bytes).digest("hex"))
 
-export const namedBytes = (bytes: Uint8Array | undefined, sha256: StoredPicture): Uint8Array | undefined =>
-  bytes !== undefined && digestOf(bytes) === sha256 ? bytes : undefined
+export function namedBytes(
+  bytes: Uint8Array | undefined,
+  sha256: StoredPicture,
+  read?: OriginalStore,
+): Uint8Array | undefined {
+  if (bytes === undefined) return undefined
+  if (digestOf(bytes) === sha256) return bytes
+  try {
+    read?.misnamed?.()
+  } catch {
+    return undefined
+  }
+  return undefined
+}
 
 async function freed(store: OriginalStore, key: string, sha256: StoredPicture): Promise<boolean> {
   const stored = await store.read(key)
@@ -142,7 +154,7 @@ export async function storedMedia(
 ): Promise<Uint8Array | undefined> {
   const row = await held(db, deck, sha256)
   return shownMedia(
-    row === undefined || store === undefined ? undefined : namedBytes(await store.read(row.key), sha256),
+    row === undefined || store === undefined ? undefined : namedBytes(await store.read(row.key), sha256, store),
   )
 }
 
@@ -161,7 +173,7 @@ export async function storedPixelSize(
   if (row === undefined || store === undefined) return undefined
   const known = pixelSizes.get(row.key)
   if (known !== undefined) return known
-  const bytes = namedBytes(await store.read(row.key), sha256)
+  const bytes = namedBytes(await store.read(row.key), sha256, store)
   if (bytes === undefined) return undefined
   const found = mediaSize(bytes)
   const size =

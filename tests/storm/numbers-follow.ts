@@ -1,6 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, propsAt, staleNumbers } from "@airdesign/taste"
-import { numbersApart } from "@airdesign/taste/testing"
+import { blockOf, numbersApart, propsAt, staleNumbers } from "@airdesign/taste"
 import { blockRoots } from "./blocks.js"
 import type { Ledger } from "./ledger.js"
 
