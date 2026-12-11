@@ -111,6 +111,7 @@ jobs:
           AIRDESIGN_MODEL_SPECS: ${{ needs.changes.outputs.model-specs }}
           AIRDESIGN_BROWSER_SPECS: ${{ toJSON(matrix.browserSpecs) }}
           AIRDESIGN_STYLES: ${{ needs.changes.outputs.styles }}
+          NODE_OPTIONS: ${{ (matrix.part == 'browser' || matrix.part == 'design') && format('--import={0}/tooling/ci/offline.mjs', github.workspace) || '' }}
       - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'source'"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         continue-on-error: true
