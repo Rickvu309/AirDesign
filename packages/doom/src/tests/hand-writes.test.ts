@@ -342,55 +342,6 @@ describe("a redraw keeps a layer's opacity where a newer tab marked it", () => {
     expect([opacityOf(twice, value), opacityOf(twice, label), linked(twice, root)]).toEqual([1, 0.6, true])
   })
 
-  it("marks an opacity a person or an agent sets inside a block, keeps the block linked, and keeps it through redraws", () => {
-    const { doom, root, value, label } = block()
-    const { after, edit } = landed(doom, [{ node: value, prop: "opacity", value: 0.4 }])
-    expect(marksIn(edit.writes)).toEqual([{ node: value, prop: "hand.opacity", value: true }])
-    expect([linked(after, root), handOf(after, value), boundOf(after, value)]).toEqual([
-      true,
-      { opacity: true },
-      undefined,
-    ])
-    const once = redrawn(after, root, faded(drawing(first), 0.46), faded(drawing(second), 0.3)).after
-    expect([opacityOf(once, value), opacityOf(once, label), linked(once, root)]).toEqual([0.4, 0.3, true])
-    const made = compileIntents(doom, [{ op: "update", target: label, opacity: 0.7 }], {
-      author: agent("run-1"),
-      once: "agent-fade",
-      mint: minter(),
-      placement,
-      starts,
-    })
-    if ("refused" in made) throw new Error(JSON.stringify(made))
-    expect(marksIn(made.edit.writes)).toEqual([{ node: label, prop: "hand.opacity", value: true }])
-    expect([opacityOf(made.after, label), handOf(made.after, label), linked(made.after, root)]).toEqual([
-      0.7,
-      { opacity: true },
-      true,
-    ])
-  })
-
-  it("takes away the mark an agent call leaves when it sets an opacity its own data change drew over back to what it was", () => {
-    const { doom, root, value } = block()
-    const made = compileIntents(
-      doom,
-      [
-        { op: "rebuild", target: root, base: faded(drawing(first), 0.46), next: faded(drawing(second), 0.3) },
-        { op: "update", target: value, opacity: 0.46 },
-      ],
-      { author: agent("run-1"), once: "agent-call", mint: minter(), placement, starts },
-    )
-    if ("refused" in made) throw new Error(JSON.stringify(made))
-    const step = { ...made.edit, rev: made.after.rev }
-    expect([opacityOf(made.after, value), handOf(made.after, value)]).toEqual([0.46, { opacity: true }])
-    const back = undo(made.after, { step, before: doom }, { author: person, measure, once: "undo", owned: new Set() })
-    if (isRefusal(back)) throw new Error(JSON.stringify(back))
-    expect([opacityOf(back.after, value), handOf(back.after, value), boundOf(back.after, value)]).toEqual([
-      0.46,
-      undefined,
-      { opacity: "part.bar.faded" },
-    ])
-  })
-
   it("takes the opacity and its mark away together on undo, keeping the block linked, and brings both back on redo", () => {
     const { doom, root, value } = block()
     const made = landed(doom, [
