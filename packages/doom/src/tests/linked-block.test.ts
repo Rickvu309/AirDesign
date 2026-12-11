@@ -269,17 +269,16 @@ describe("an undo links a block again only when nobody has since changed it in a
     )
   })
 
-  it("links it again when the later edit only set a layer's opacity", () => {
+  it("leaves it unlinked when another person set an opacity inside it while it was unlinked, which no mark holds", () => {
     const { doom, root, value, delta } = placedBlock()
     const removed = by(doom, person, [{ node: delta, prop: "parent", value: null }])
     const faded = by(removed.after, other, [{ node: value, prop: "opacity", value: 0.5 }])
+    expect(propOf(faded.after.nodes.get(value), "hand")).toBeUndefined()
     const after = undoneBy(doom, faded.after, removed.edit)
-    expect([linked(after, root), propOf(after.nodes.get(value), "opacity")]).toEqual([true, 0.5])
+    expect([linked(after, root), propOf(after.nodes.get(value), "opacity")]).toEqual([false, 0.5])
     const run = by(doom, agent(runName), [{ node: delta, prop: "parent", value: null }])
     const later = by(run.after, person, [{ node: value, prop: "opacity", value: 0.5 }])
-    expect(runUndone(doom, later.after, run.edit)).toContainEqual(
-      expect.objectContaining({ node: root, prop: "origin" }),
-    )
+    expect(runUndone(doom, later.after, run.edit).filter((write) => write.prop === "origin")).toEqual([])
   })
 
   it("puts a redraw's origin back when another person since recoloured a layer in it or moved it, which marks those fields", () => {

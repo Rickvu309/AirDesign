@@ -262,6 +262,7 @@ export {
   isLive,
   isRefusal,
   keptByHand,
+  unmarkedHandEdit,
   kindOf as layerKind,
   limits,
   lineArrowheads,

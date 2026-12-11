@@ -1,5 +1,5 @@
 import type { Doom, Write } from "../model/index.js"
-import { descendantsOf, isHandWriteKey, keptByHand, parentOf, propOf, rev } from "../model/index.js"
+import { descendantsOf, isHandWriteKey, keptByHand, parentOf, propOf, rev, unmarkedHandEdit } from "../model/index.js"
 import type { NodeId, Rev, WriteKey } from "../model/index.js"
 
 type Parent = (node: NodeId) => NodeId | undefined
@@ -17,14 +17,15 @@ function detachedSince(now: Doom, root: NodeId, since: Rev, mine: (at: Rev) => b
     [...(now.revs.get(node) ?? [])].some(
       ([key, at]) => at > since && !mine(at) && !bindings.has(key) && !isHandWriteKey(key) && detaches(key),
     )
-  if (later(root, (key) => !keptByHand(key, true))) return true
+  const lost = (node: NodeId, key: WriteKey) => unmarkedHandEdit(now.nodes.get(node), key)
+  if (later(root, (key) => !keptByHand(key, true) || lost(root, key))) return true
   const parent: Parent = (node) => parentOf(now.nodes.get(node))?.id
   return [...now.nodes.keys()].some(
     (node) =>
       node !== root &&
       (within(parent, node, root, now.nodes.size) ||
         (then !== undefined && within(then, node, root, now.nodes.size))) &&
-      later(node, (key) => !keptByHand(key, false)),
+      later(node, (key) => !keptByHand(key, false) || lost(node, key)),
   )
 }
 
