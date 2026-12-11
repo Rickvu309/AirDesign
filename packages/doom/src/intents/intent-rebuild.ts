@@ -25,7 +25,10 @@ type Fields = Readonly<Record<string, unknown>>
 type Hand = Props["hand"]
 type KeyMatch = { readonly current: Node; readonly base: Node }
 type Box = Props["box"]
-type Merge = { readonly ids: ReadonlyMap<NodeId, NodeId>; readonly older: (saved: string, drawn: string) => boolean }
+type Merge = {
+  readonly ids: ReadonlyMap<NodeId, NodeId>
+  readonly older: (saved: string, drawn: string, layer?: string) => boolean
+}
 
 const unmerged: ReadonlySet<string> = new Set(["id", "rev", "type", "parent", "hand"])
 
@@ -167,12 +170,17 @@ const marked = (marks: Hand, field: string): boolean => {
   return marks[prop!] === true || marks[`${prop!}.${key ?? ""}`] === true
 }
 
+const inLayer =
+  (older: Merge["older"], node: Node | undefined): Merge["older"] =>
+  (saved, drawn) =>
+    older(saved, drawn, node === undefined ? undefined : nameOf(node))
+
 function guessed(prop: PropName, pair: Pair, wanted: unknown, older: Merge["older"]): unknown {
   const now = propOf(pair.current, prop)
   const was = propOf(pair.base, prop)
   if (now !== undefined && was !== undefined && wanted !== undefined) {
     if (prop === "box") return mergedFields(now as Box, was as Box, wanted as Box)
-    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, older)
+    if (prop === "text") return mergedText(now as Text, was as Text, wanted as Text, inLayer(older, pair.current))
   }
   const redrawn = prop === "text" && !sameValue(was, propOf(pair.next, prop))
   return sameValue(now, was) || redrawn ? wanted : now
@@ -321,7 +329,12 @@ export function compileRebuild(draft: Draft, intent: Extract<Intent, { op: "rebu
     const now = propOf(node, prop)
     const then = propOf(was, prop)
     if (sameValue(now, then)) return false
-    return prop !== "text" || now === undefined || then === undefined || retyped(now as Text, then as Text, merge.older)
+    return (
+      prop !== "text" ||
+      now === undefined ||
+      then === undefined ||
+      retyped(now as Text, then as Text, inLayer(merge.older, node))
+    )
   }
   const lostEdits = (node: Node): readonly NodeId[] => {
     if (kept.has(node.id)) return []

@@ -125,14 +125,16 @@ const reprinted = (was: string, now: string) => {
   return printed(shown, now) && roundsTo(shown.join(" "), now)
 }
 
-const seriesWord = /^\p{Lu}\p{Ll}+ /u
-const namedSince = (was: string, now: string) =>
-  /\d/u.test(was) && seriesWord.test(now) && now.replace(seriesWord, "") === was
+const gapValue = /^(Current|Target) value: /u
+const gapSeriesNamed = (saved: string, drawn: string, layer: string | undefined) => {
+  const series = gapValue.exec(layer ?? "")?.[1]
+  return series !== undefined && drawn === `${series} ${saved}`
+}
 
-export const olderDrawing = (saved: string, drawn: string) => {
+export const olderDrawing = (saved: string, drawn: string, layer?: string) => {
+  if (gapSeriesNamed(saved, drawn, layer)) return true
   const [was, now] = [flat(saved).trim(), flat(drawn).trim()]
   if (loneDash.test(was)) return now === "n/a" || now === ""
-  if (namedSince(was, now)) return true
   if (renamed.get(was) === now) return true
   if (loneStandIns.has(was)) return now === ""
   const bare = withoutStandIns(was)
