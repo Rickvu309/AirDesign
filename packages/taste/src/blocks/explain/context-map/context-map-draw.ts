@@ -160,20 +160,23 @@ function linkMarks(kit: Kit, map: ContextMap, link: Link, sizes: Sizes): readonl
   const top = near.y + near.h
   const bottom = far.y
   if (!link.symmetric) {
+    const right = mid + tag + Math.max(tagW(nearTag), tagW(farTag)) <= sizes.w
+    const x = (words: string) => (right ? mid + tag : mid - tag - tagW(words))
+    const align = right ? "left" : "right"
     marks.push(
       label(
         kit,
         `Near tag: ${name}`,
         nearTag,
-        { x: mid + tag, y: top + tag, w: tagW(nearTag), h: tagH(nearTag) },
-        "left",
+        { x: x(nearTag), y: top + tag, w: tagW(nearTag), h: tagH(nearTag) },
+        align,
       ),
       label(
         kit,
         `Far tag: ${name}`,
         farTag,
-        { x: mid + tag, y: bottom - tag - tagH(farTag), w: tagW(farTag), h: tagH(farTag) },
-        "left",
+        { x: x(farTag), y: bottom - tag - tagH(farTag), w: tagW(farTag), h: tagH(farTag) },
+        align,
       ),
     )
   }

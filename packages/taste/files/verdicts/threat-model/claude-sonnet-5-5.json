@@ -1,68 +1,68 @@
 {
   "block": "threat-model",
-  "definition": "sha256:92e95f4ead4edd4ec80e4e216702743ec39399910b68aa2abb01b23d3f13d074",
+  "definition": "sha256:94aea5cf3cbb4d0e67c231681c39ca130d6a8d08dc3b14b19d15d1b8285bc68f",
   "checklist": "sha256:65283be26533de8eac7879a61221ff54c019b0bca403ae13683cd64e3f429bf9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:16e187ed2edb3e27a01ebcf922776b7bf6ad96da6917a85391af94c35ab6c167"
+    "house": "sha256:255b6fcf730e6b4c873c72bc285634d3d5fcca63b164dc693d819634404dfcb8"
   },
   "answers": {
     "house": {
       "threat-model-diagram": {
         "answer": "yes",
-        "evidence": "Rectangles for Mobile app and Payment provider (external entities), ovals 1.0 Checkout, 2.0 Payments, 3.0 Fulfilment (processes), two parallel lines around Order records (data store), and labelled arrows (flows), all within the checkout-to-fulfilment scope."
+        "evidence": "Mobile app and Payment provider are drawn as rectangles (external entities), Checkout, Payments and Fulfilment as numbered ovals 1.0 to 3.0, Order records as two parallel lines (data store), and labelled arrows as data flows."
       },
       "threat-model-trust-change": {
         "answer": "yes",
-        "evidence": "One blue dashed vertical line separates the 'Public internet' zone from the 'Payments network' zone; the Checkout request, Charge request and Payment webhook arrows visibly cross it."
+        "evidence": "One blue dashed vertical line separates the 'Public internet' zone from the 'Payments network' zone; the Checkout request, Charge request and Payment webhook arrows visibly cross it, while Charge order, Paid order and Order row stay on one side."
       },
       "threat-model-threat-target": {
         "answer": "yes",
-        "evidence": "Pin 1 sits on the Checkout request flow at the boundary, pin 2 on the Payment webhook flow, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store, so each threat points to an identifiable element or crossing."
+        "evidence": "Each threat names something visible: card data on the Checkout request flow, forged webhook on the Payment webhook flow, bots flooding the Checkout process, edits to Order records, and those names are all drawn and labelled in the diagram."
       },
       "threat-model-pin-key": {
         "answer": "yes",
-        "evidence": "Numbered dark discs 1-4 in the diagram match discs 1-4 in the right-hand threat list (Information disclosure, Spoofing, Denial of service, Repudiation), and each pin touches its target."
+        "evidence": "Filled discs 1 to 4 sit on the Checkout request boundary crossing, the Payment webhook arrow, the Checkout oval corner and the Order records store line, and the right-hand key lists numbered entries 1 to 4 with the same discs."
       },
       "threat-model-stride": {
         "answer": "yes",
-        "evidence": "Each entry has a bold STRIDE name and a short description of what goes wrong: Card data exposed, Forged webhook marks order paid, Bots flood checkout, Edits leave no audit trail."
+        "evidence": "Key entries are headed Information disclosure, Spoofing, Denial of service and Repudiation, each with a one-line description such as 'Forged webhook marks order paid' or 'Edits leave no audit trail' that fits its pinned target."
       },
       "threat-model-response": {
         "answer": "yes",
-        "evidence": "Threats 1-3 give concrete 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title says 'Only the threat to Order records still lacks a mitigation'."
+        "evidence": "Threats 1 to 3 give concrete 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none, and the title says 'Only the threat to Order records still lacks a mitigation' rather than a placeholder."
       },
       "threat-model-notation-key": {
         "answer": "yes",
-        "evidence": "The grey key under the diagram explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, which covers every mark used, and it does not repeat the in-place labels of the flows or zones."
+        "evidence": "The grey key under the diagram explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, which are all the marks used; it does not repeat the in-place zone, flow or process labels."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels such as 'Checkout request', 'Charge order', 'Paid order', 'Order row' sit beside their arrows, and the entity, process and store names sit inside their shapes, so each names its target."
+        "evidence": "Each label sits next to the thing it names: 'Checkout request' above its arrow, 'Payment webhook' under the lower arrow, 'Order records' inside the store lines, and the zone names at the top of each side of the boundary."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The diagram's 'Checkout', 'Payment webhook' and 'Order records' are the same terms the threat text uses ('Bots flood checkout', 'Forged webhook', 'Order records' in the title)."
+        "evidence": "Threat text reuses diagram wording: 'webhook' for the Payment webhook flow, 'checkout' for the Checkout process and Order records for the store, with no differing synonyms."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels beside bars: the slide is a data flow diagram with ovals, rectangles and arrows."
+        "evidence": "No horizontal bars: the image is a data flow diagram of rectangles, ovals, a store and arrows, with labels placed beside shapes and arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The labels spell everything out in plain words (Mobile app, Payment provider, Fulfilment) and invent no abbreviations."
+        "evidence": "Labels are written out in full ('Payment provider', 'Order records', 'Fulfilment', 'Information disclosure') and the image has no abbreviations or invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Diagram labels are dark charcoal on white, and the grey zone and key text is still a dark mid-grey on white, comfortably above 4.5:1."
+        "evidence": "Diagram labels are dark charcoal on white and the key and zone text is mid-grey on white, which still looks well above 4.5:1; the threat text is near-black."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is near-black navy on a white background, high contrast."
+        "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is very dark navy on a plain white background, which gives high contrast."
       }
     }
   },
@@ -255,6 +255,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Bold near-black headline 'Only the threat to Order records still lacks a mitigation' on white, very high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:92e95f4ead4edd4ec80e4e216702743ec39399910b68aa2abb01b23d3f13d074",
+      "checklist": "sha256:65283be26533de8eac7879a61221ff54c019b0bca403ae13683cd64e3f429bf9",
+      "images": {
+        "house": "sha256:16e187ed2edb3e27a01ebcf922776b7bf6ad96da6917a85391af94c35ab6c167"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "threat-model-diagram": {
+            "answer": "yes",
+            "evidence": "Rectangles for Mobile app and Payment provider (external entities), ovals 1.0 Checkout, 2.0 Payments, 3.0 Fulfilment (processes), two parallel lines around Order records (data store), and labelled arrows (flows), all within the checkout-to-fulfilment scope."
+          },
+          "threat-model-trust-change": {
+            "answer": "yes",
+            "evidence": "One blue dashed vertical line separates the 'Public internet' zone from the 'Payments network' zone; the Checkout request, Charge request and Payment webhook arrows visibly cross it."
+          },
+          "threat-model-threat-target": {
+            "answer": "yes",
+            "evidence": "Pin 1 sits on the Checkout request flow at the boundary, pin 2 on the Payment webhook flow, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store, so each threat points to an identifiable element or crossing."
+          },
+          "threat-model-pin-key": {
+            "answer": "yes",
+            "evidence": "Numbered dark discs 1-4 in the diagram match discs 1-4 in the right-hand threat list (Information disclosure, Spoofing, Denial of service, Repudiation), and each pin touches its target."
+          },
+          "threat-model-stride": {
+            "answer": "yes",
+            "evidence": "Each entry has a bold STRIDE name and a short description of what goes wrong: Card data exposed, Forged webhook marks order paid, Bots flood checkout, Edits leave no audit trail."
+          },
+          "threat-model-response": {
+            "answer": "yes",
+            "evidence": "Threats 1-3 give concrete 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title says 'Only the threat to Order records still lacks a mitigation'."
+          },
+          "threat-model-notation-key": {
+            "answer": "yes",
+            "evidence": "The grey key under the diagram explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, which covers every mark used, and it does not repeat the in-place labels of the flows or zones."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels such as 'Checkout request', 'Charge order', 'Paid order', 'Order row' sit beside their arrows, and the entity, process and store names sit inside their shapes, so each names its target."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The diagram's 'Checkout', 'Payment webhook' and 'Order records' are the same terms the threat text uses ('Bots flood checkout', 'Forged webhook', 'Order records' in the title)."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels beside bars: the slide is a data flow diagram with ovals, rectangles and arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The labels spell everything out in plain words (Mobile app, Payment provider, Fulfilment) and invent no abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Diagram labels are dark charcoal on white, and the grey zone and key text is still a dark mid-grey on white, comfortably above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is near-black navy on a white background, high contrast."
           }
         }
       }

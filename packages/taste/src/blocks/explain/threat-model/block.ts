@@ -155,7 +155,8 @@ export const threatModel = defineBlock({
         return { x, y: middle.y + (above ? -offset : offset) }
       }
       const left = partner !== undefined && line.from.x < flows.get(dfdLinkName(partner))!.from.x
-      return { x: middle.x + (partner === undefined || left ? -offset : offset), y: middle.y }
+      const side = partner === undefined ? (line.labelLeft ? 1 : -1) : left ? -1 : 1
+      return { x: middle.x + side * offset, y: middle.y }
     }
     const centres = threats.map(({ target }) => pinAt(target))
     const pins = threats.map(({ pin: { number } }, index) => {

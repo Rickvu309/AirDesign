@@ -1,68 +1,68 @@
 {
   "block": "threat-model",
-  "definition": "sha256:92e95f4ead4edd4ec80e4e216702743ec39399910b68aa2abb01b23d3f13d074",
+  "definition": "sha256:94aea5cf3cbb4d0e67c231681c39ca130d6a8d08dc3b14b19d15d1b8285bc68f",
   "checklist": "sha256:65283be26533de8eac7879a61221ff54c019b0bca403ae13683cd64e3f429bf9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "images": {
-    "house": "sha256:16e187ed2edb3e27a01ebcf922776b7bf6ad96da6917a85391af94c35ab6c167"
+    "house": "sha256:255b6fcf730e6b4c873c72bc285634d3d5fcca63b164dc693d819634404dfcb8"
   },
   "answers": {
     "house": {
       "threat-model-diagram": {
         "answer": "yes",
-        "evidence": "Rectangles hold the external entities Mobile app and Payment provider, ovals hold numbered processes 1.0 Checkout, 2.0 Payments and 3.0 Fulfilment, parallel lines hold the Order records store, and labelled arrows carry flows, all inside the Public internet / Payments network scope."
+        "evidence": "Mobile app and Payment provider are rectangles (external entities), 1.0 Checkout, 2.0 Payments and 3.0 Fulfilment are numbered ovals (processes), Order records sits between two parallel lines (data store), and labelled arrows carry the flows, all inside the Public internet / Payments network scope."
       },
       "threat-model-trust-change": {
         "answer": "yes",
-        "evidence": "A single blue dashed vertical line splits Public internet from Payments network, and exactly three flows visibly cross it: Checkout request, Charge request and Payment webhook."
+        "evidence": "A single blue dashed vertical line separates the 'Public internet' zone from the 'Payments network' zone, and exactly three arrows cross it: Checkout request, Charge request and Payment webhook."
       },
       "threat-model-threat-target": {
         "answer": "yes",
-        "evidence": "Pin 1 sits where Checkout request crosses the boundary, pin 2 where Payment webhook crosses it, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store, so each threat has an identifiable target."
+        "evidence": "Pin 1 sits on the Checkout request where it crosses the boundary, pin 2 on the Payment webhook arrow, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store, so each threat has a visible target."
       },
       "threat-model-pin-key": {
         "answer": "yes",
-        "evidence": "The four navy discs numbered 1-4 in the drawing each match one key entry on the right (Information disclosure, Spoofing, Denial of service, Repudiation), and each disc sits on its flow crossing, oval or store line."
+        "evidence": "Four dark filled discs numbered 1-4 in the diagram match the four numbered entries in the right-hand key one-to-one, e.g. disc 2 beside 'Payment webhook' matches key 2 'Forged webhook marks order paid'."
       },
       "threat-model-stride": {
         "answer": "yes",
-        "evidence": "Every key entry leads with a bold STRIDE category and a target-specific failure: card data exposed on checkout request, forged webhook marks order paid, bots flood checkout, edits to order records leave no audit trail."
+        "evidence": "Each key entry leads with a bold STRIDE category (Information disclosure, Spoofing, Denial of service, Repudiation) followed by a line saying what goes wrong, such as 'Bots flood checkout' for the Checkout process."
       },
       "threat-model-response": {
         "answer": "yes",
-        "evidence": "Threats 1-3 carry concrete 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title says 'Only the threat to Order records still lacks a mitigation'."
+        "evidence": "Threats 1-3 each carry a 'Mitigate:' line (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title states 'Only the threat to Order records still lacks a mitigation'."
       },
       "threat-model-notation-key": {
         "answer": "yes",
-        "evidence": "The grey key under the drawing explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, covering every shape and mark used, and it repeats none of the in-place names like Checkout or Order records."
+        "evidence": "The grey legend under the diagram explains Rectangle, Oval, Parallel lines, Arrow, Dashed line and Filled disc, covering every mark drawn, and does not repeat any in-place name such as Checkout or Order records."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each flow label sits directly beside its arrow (Charge request above the upper return arrow, Payment webhook below the lower one, Order row beside the vertical arrow) and entity names sit inside their shapes."
+        "evidence": "Each flow label sits right beside its own arrow, e.g. 'Paid order' above the arrow from 2.0 Payments to 3.0 Fulfilment and 'Order row' next to the upward arrow into Order records."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'Order records' matches the store label, and key entries reuse diagram terms such as 'webhook' and 'checkout' for the Payment webhook flow and 1.0 Checkout process."
+        "evidence": "The title says 'Order records', matching the store label 'Order records', and key text 'Bots flood checkout' uses the same word as the '1.0 Checkout' process label."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a data flow diagram of rectangles, ovals and arrows with labels placed beside flows."
+        "evidence": "No horizontal bars: the exhibit is a data-flow diagram of rectangles, ovals and arrows with a numbered threat list to the right."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels are spelled out in full words such as Payment provider, Fulfilment, Order records and Payment webhook; no abbreviation appears, only process numbers like 1.0."
+        "evidence": "Labels are spelled out in full ('Payment provider', 'Payment webhook', 'Denial of service'); the only short tokens are process numbers 1.0, 2.0, 3.0, and no acronym such as DoS or PSP is introduced."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Diagram labels are near-black on white, and the lighter grey zone names and notation key are still a dark mid-grey on white that reads well above 4.5:1."
+        "evidence": "Diagram and key labels are near-black on white, and the lighter grey zone labels ('Public internet', 'Payments network') and legend text are a mid-dark grey that still reads clearly above 4.5:1 on the white background."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is dark navy on a plain white background, far above AA for large text."
+        "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is set in dark navy-black on a plain white background, far above the 3:1 large-text threshold."
       }
     }
   },
@@ -255,6 +255,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is near-black navy on white, far above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:92e95f4ead4edd4ec80e4e216702743ec39399910b68aa2abb01b23d3f13d074",
+      "checklist": "sha256:65283be26533de8eac7879a61221ff54c019b0bca403ae13683cd64e3f429bf9",
+      "images": {
+        "house": "sha256:16e187ed2edb3e27a01ebcf922776b7bf6ad96da6917a85391af94c35ab6c167"
+      },
+      "date": "2026-12-10",
+      "answers": {
+        "house": {
+          "threat-model-diagram": {
+            "answer": "yes",
+            "evidence": "Rectangles hold the external entities Mobile app and Payment provider, ovals hold numbered processes 1.0 Checkout, 2.0 Payments and 3.0 Fulfilment, parallel lines hold the Order records store, and labelled arrows carry flows, all inside the Public internet / Payments network scope."
+          },
+          "threat-model-trust-change": {
+            "answer": "yes",
+            "evidence": "A single blue dashed vertical line splits Public internet from Payments network, and exactly three flows visibly cross it: Checkout request, Charge request and Payment webhook."
+          },
+          "threat-model-threat-target": {
+            "answer": "yes",
+            "evidence": "Pin 1 sits where Checkout request crosses the boundary, pin 2 where Payment webhook crosses it, pin 3 on the 1.0 Checkout oval and pin 4 on the Order records store, so each threat has an identifiable target."
+          },
+          "threat-model-pin-key": {
+            "answer": "yes",
+            "evidence": "The four navy discs numbered 1-4 in the drawing each match one key entry on the right (Information disclosure, Spoofing, Denial of service, Repudiation), and each disc sits on its flow crossing, oval or store line."
+          },
+          "threat-model-stride": {
+            "answer": "yes",
+            "evidence": "Every key entry leads with a bold STRIDE category and a target-specific failure: card data exposed on checkout request, forged webhook marks order paid, bots flood checkout, edits to order records leave no audit trail."
+          },
+          "threat-model-response": {
+            "answer": "yes",
+            "evidence": "Threats 1-3 carry concrete 'Mitigate:' lines (encrypt in transit, verify its signature, rate limit per device); threat 4 has none and the title says 'Only the threat to Order records still lacks a mitigation'."
+          },
+          "threat-model-notation-key": {
+            "answer": "yes",
+            "evidence": "The grey key under the drawing explains rectangle, oval, parallel lines, arrow, dashed line and filled disc, covering every shape and mark used, and it repeats none of the in-place names like Checkout or Order records."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each flow label sits directly beside its arrow (Charge request above the upper return arrow, Payment webhook below the lower one, Order row beside the vertical arrow) and entity names sit inside their shapes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'Order records' matches the store label, and key entries reuse diagram terms such as 'webhook' and 'checkout' for the Payment webhook flow and 1.0 Checkout process."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a data flow diagram of rectangles, ovals and arrows with labels placed beside flows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are spelled out in full words such as Payment provider, Fulfilment, Order records and Payment webhook; no abbreviation appears, only process numbers like 1.0."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Diagram labels are near-black on white, and the lighter grey zone names and notation key are still a dark mid-grey on white that reads well above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title 'Only the threat to Order records still lacks a mitigation' is dark navy on a plain white background, far above AA for large text."
           }
         }
       }

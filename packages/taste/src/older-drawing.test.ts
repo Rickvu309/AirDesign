@@ -20,6 +20,8 @@ it.each([
   [dash, "n/a"],
   [`74% ${dot} First 3`, "74.4% from the first 3"],
   [`Northern Ireland ${dot} ${enDash}`, "Northern Ireland: n/a"],
+  ["39 min", "Current 39 min"],
+  ["45\u00a0min", "Target 45 min"],
 ])("takes %j for an older drawing of %j", (saved, drawn) => {
   expect(olderDrawing(saved, drawn)).toBe(true)
 })
@@ -72,6 +74,10 @@ it.each([
   ["West\nhub: 81", "West hub: 81"],
   [`74% ${dot} First 3`, "75.4% from the first 3"],
   [`West hub ${dot} 81 ${dot} 2025`, "West hub: 81"],
+  ["38 min", "Current 39 min"],
+  ["39 min", "Current Harbor 39 min"],
+  ["39 min", "current 39 min"],
+  ["Harbor", "Current Harbor"],
 ])("takes %j for a person's edit of %j", (saved, drawn) => {
   expect(olderDrawing(saved, drawn)).toBe(false)
 })
