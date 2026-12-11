@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs"
 import { act, Suspense } from "react"
 import { afterAll, expect, it, vi } from "vitest"
 
@@ -108,7 +107,9 @@ it("reports a failed load as its own kind with deck addresses and secrets scrubb
 })
 
 it("the page's own line for a first script that cannot load says the same sentence and button", () => {
-  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8")
+  const html = Object.values(
+    import.meta.glob<string>("../index.html", { query: "?raw", import: "default", eager: true }),
+  ).join("")
   expect(html).toContain(pageLoadCopy.failed)
   expect(html).toMatch(new RegExp(`>\\s*${productCopy.reload}\\s*</button>`))
 })
