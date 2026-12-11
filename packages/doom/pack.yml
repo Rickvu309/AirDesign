@@ -309,6 +309,7 @@ door:
         StartRules,
         compileIntents,
         contentAreaOf,
+        grownTree,
         intentSession,
         intentWrites,
         intentsSchema,

@@ -26,6 +26,6 @@ door:
     resolve-paint.ts: [resolvePaints]
     resolve-slide.ts: [resolveSlide, resolveSlideChecked, resolveSlideSteps, slideBackground]
     solve-layout.ts: [solveLayout]
-    solve-plot.ts: [PlotArea, PlotReach, plotFit]
+    solve-plot.ts: [PlotArea, PlotReach, plotFit, plotPairs]
     text-ellipsis.ts: [paragraphCuts]
     text-estimate.ts: [estimateAdvance, textHeight, wrappedLines]
