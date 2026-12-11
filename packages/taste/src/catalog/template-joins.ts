@@ -29,8 +29,7 @@ export function resolved(node: TemplateNode, bind: ReadBinding): TreeNode {
   const children = childrenOf(node)
   const names = children.map((child) => child.name)
   if (names.includes("")) throw new BlankPartError("props", `${node.name}: an item has no name; give it words`)
-  const twice = names.find((name, at) => names.indexOf(name) !== at)
-  if (twice !== undefined)
+  if (new Set(names).size !== names.length)
     throw new RepeatedPartError("props", `${node.name}: two of its items draw as one; make each item different`)
   return {
     type: node.type,
