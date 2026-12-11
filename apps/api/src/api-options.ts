@@ -30,6 +30,7 @@ export type ApiOptions = {
   readonly now?: () => number
   readonly mint?: () => string
   readonly draw?: Draw
+  readonly cpu?: () => number
   readonly hosts?: readonly string[]
   readonly resource: string
   readonly commit?: string

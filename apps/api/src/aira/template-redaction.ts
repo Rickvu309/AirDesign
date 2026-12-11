@@ -433,6 +433,7 @@ export function templateRedactor(served: {
   readonly aira: AiraSettings | undefined
   readonly mint: () => string
   readonly draw?: doom.Draw | undefined
+  readonly cpu?: (() => number) | undefined
 }): RedactTemplate {
   const { aira } = served
   const model =
@@ -449,6 +450,7 @@ export function templateRedactor(served: {
         now: served.now,
         model,
         ...(served.draw === undefined ? {} : { draw: served.draw }),
+        ...(served.cpu === undefined ? {} : { cpu: served.cpu }),
         ...(typeof measured === "string" ? {} : { measure: measured.measure }),
       },
       email,
