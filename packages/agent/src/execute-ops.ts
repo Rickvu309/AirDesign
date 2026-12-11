@@ -88,10 +88,11 @@ async function restyleAhead(ahead: Ahead, { fold, look }: RestyleAhead): Promise
   const rebuilds: Rebuild[] = []
   const { theme } = doom.deckOf(fold)
   for (const rebuild of restyleSteps(fold, look)) {
-    if (rebuild !== undefined) {
-      rebuilds.push(rebuild)
-      charged(() => grownAhead(theme, rebuild))
-    }
+    await handBackIfDrawn()
+    await handBack()
+    if (rebuild === undefined) continue
+    rebuilds.push(rebuild)
+    charged(() => grownAhead(theme, rebuild))
     await handBackIfDrawn()
     await handBack()
   }
