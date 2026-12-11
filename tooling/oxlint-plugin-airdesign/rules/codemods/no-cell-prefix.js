@@ -5,6 +5,21 @@ const lintedFile = /^(apps|packages|tests)\//
 const exempt = new Set(["packages/doom/src/model/cell-kinds.ts", "packages/doom/src/tests/cell-kinds.test.ts"])
 const kinds = { hand: "mark", values: "value", definitions: "definition", theme: "theme" }
 const families = Object.keys(kinds)
+const switchMessage =
+  "End a switch over cell kinds with `default: return unclassified(cell)`, so a kind it does not name fails to build instead of taking the default."
+const cellKindNames = new Set([
+  "field",
+  "type",
+  "parent",
+  "link",
+  "binding",
+  "mark",
+  "value",
+  "definition",
+  "theme",
+  "whole",
+])
+const onlyCellKinds = new Set(["binding", "mark", "definition", "whole"])
 const prefixRegex = new RegExp(`^\\^\\(?(?:\\?:)?(?:${families.join("|")})(?:\\\\\\.|\\b)`)
 
 const unwrap = (node) =>
@@ -33,6 +48,46 @@ const stringOf = (context, raw) => {
   return declarator?.parent?.kind === "const" && declarator.id.type === "Identifier"
     ? stringOf(context, declarator.init)
     : undefined
+}
+
+const callsUnclassified = (node) => {
+  const call = unwrap(
+    node?.type === "ReturnStatement"
+      ? node.argument
+      : node?.type === "ExpressionStatement"
+        ? node.expression
+        : undefined,
+  )
+  const callee = call?.type === "CallExpression" ? unwrap(call.callee) : undefined
+  return (
+    (callee?.type === "Identifier" && callee.name === "unclassified") ||
+    (callee?.type === "MemberExpression" && keyName(callee) === "unclassified")
+  )
+}
+
+const cutsKey = (raw) => {
+  const node = unwrap(raw)
+  if (
+    node?.type === "MemberExpression" &&
+    node.computed &&
+    node.property.type === "Literal" &&
+    node.property.value === 0
+  ) {
+    const call = unwrap(node.object)
+    return (
+      call?.type === "CallExpression" && call.callee.type === "MemberExpression" && keyName(call.callee) === "split"
+    )
+  }
+  if (node?.type !== "CallExpression" || unwrap(node.callee)?.type !== "MemberExpression") return false
+  const name = keyName(unwrap(node.callee))
+  if (["slice", "substring", "substr"].includes(name)) return true
+  const inner = unwrap(unwrap(node.callee).object)
+  return (
+    name === "at" &&
+    inner?.type === "CallExpression" &&
+    inner.callee.type === "MemberExpression" &&
+    keyName(inner.callee) === "split"
+  )
 }
 
 const familyOf = (text) => families.find((family) => text === family || text.startsWith(`${family}.`))
@@ -71,11 +126,13 @@ const rule = {
     return {
       CallExpression(node) {
         const callee = unwrap(node.callee)
-        if (callee?.type !== "MemberExpression" || keyName(callee) !== "startsWith" || node.arguments.length !== 1)
-          return
+        if (callee?.type !== "MemberExpression" || node.arguments.length === 0) return
+        const named = keyName(callee)
+        if (named !== "startsWith" && named !== "indexOf") return
         const text = stringOf(context, node.arguments[0])
         const family = text === undefined ? undefined : familyOf(text)
         if (family === undefined) return
+        if (named === "indexOf" || node.arguments.length !== 1) return context.report({ node, message })
         const helper = text === `${family}.` ? classifierFor(context, node) : undefined
         if (helper === undefined || callee.optional || node.optional) return context.report({ node, message })
         const subject = context.sourceCode.getText(callee.object)
@@ -89,6 +146,31 @@ const rule = {
             ...(helper.after === undefined ? [] : [fixer.insertTextAfter(helper.after, ", cellOf")]),
           ],
         })
+      },
+      BinaryExpression(node) {
+        if (!["===", "!==", "==", "!="].includes(node.operator)) return
+        for (const [side, other] of [
+          [node.left, node.right],
+          [node.right, node.left],
+        ]) {
+          const text = stringOf(context, side)
+          if (text === undefined || familyOf(text) === undefined) continue
+          if (text.endsWith(".") || (families.includes(text) && cutsKey(other)))
+            return context.report({ node, message })
+        }
+      },
+      SwitchStatement(node) {
+        const labels = node.cases.flatMap((each) =>
+          each.test?.type === "Literal" && typeof each.test.value === "string" ? [each.test.value] : [],
+        )
+        const cellSwitch =
+          labels.length >= 2 &&
+          labels.every((label) => cellKindNames.has(label)) &&
+          labels.some((label) => onlyCellKinds.has(label))
+        if (!cellSwitch) return
+        const fallback = node.cases.find((each) => each.test === null)
+        if (fallback === undefined || !fallback.consequent.some(callsUnclassified))
+          context.report({ node: fallback ?? node, message: switchMessage })
       },
       MemberExpression(node) {
         if (keyName(node) !== "length") return
