@@ -6,6 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { requirePinnedNode } from "./node-version.cjs"
 import { changeMap, readChangeGraph } from "../test-selection/change-map.mjs"
+import { blockProofLine } from "../test-selection/block-proof.mjs"
 import { run, runCheck, stopEveryGroup } from "../check/check.mjs"
 import { checkSteps } from "../check/check-steps.mjs"
 import { changedFiles, worktreeFiles } from "../shared/git-files.mjs"
@@ -88,7 +89,7 @@ const partNames = {
   "model-check": "the model check",
 }
 
-export const ciAlsoRuns = (map, ranUnit, reach, skipped = []) => [
+export const ciAlsoRuns = (map, ranUnit, reach, skipped = [], blockProof = undefined) => [
   ...(map.everything ? [`every part, because ${map.because}`] : []),
   ...(reach > ranUnit ? [`${String(reach - ranUnit)} more unit test files the change reaches`] : []),
   ...(map.everything
@@ -97,6 +98,7 @@ export const ciAlsoRuns = (map, ranUnit, reach, skipped = []) => [
         .filter(([part]) => map.parts[part])
         .map(([, name]) => name)),
   ...(skipped.length > 0 ? [`the checks the gate does not run: ${skipped.join(", ")}`] : []),
+  ...(blockProof === undefined ? [] : [blockProof]),
 ]
 
 export const recordedSeconds = (folder) => {
@@ -271,7 +273,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const graph = readChangeGraph(root)
         const changed = changedFiles(root, base, { untracked: true })
         const { map, files: tests, reach } = await selectLocalUnitTests({ folderRoot: root, base, changed, graph })
-        left = ciAlsoRuns(map, tests.length, reach, checkSteps.skippedByGate(changed))
+        left = ciAlsoRuns(map, tests.length, reach, checkSteps.skippedByGate(changed), blockProofLine(root, changed))
         const tracked = new Set(worktreeFiles(root))
         const scripts = Object.assign(
           {},

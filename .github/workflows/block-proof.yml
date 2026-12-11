@@ -1,0 +1,69 @@
+name: block-proof
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: block-proof-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  block-proof:
+    name: block-proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - id: reads
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: node tooling/test-selection/block-proof.mjs "$BEFORE" >> "$GITHUB_OUTPUT"
+      - if: steps.reads.outputs.reads == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - if: steps.reads.outputs.reads == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - if: steps.reads.outputs.reads == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.reads.outputs.reads == 'true'
+        uses: ./.github/actions/playwright
+        with:
+          chromium: false
+      - if: steps.reads.outputs.reads == 'true'
+        name: Shelve the fonts the Styles box paints with
+        run: node --import ./apps/api/src/source-hooks.ts --input-type=module -e 'const { setup } = await import("./apps/api/src/platform/testing/painted-font-setup.ts"); await setup()'
+      - if: steps.reads.outputs.reads == 'true'
+        id: proof
+        name: Prove every block in every box
+        env:
+          NODE_OPTIONS: --import=${{ github.workspace }}/tooling/ci/offline.mjs
+        run: node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs prove --block all --base HEAD --jobs 4
+      - if: failure() && steps.proof.outcome == 'failure'
+        name: Judge the red proof and tell the bot's issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          BEFORE: ${{ github.event.before }}
+          BEFORE_TREE: ${{ runner.temp }}/before
+        run: |
+          if git worktree add --detach "$BEFORE_TREE" "$BEFORE" && (cd "$BEFORE_TREE" && pnpm install --frozen-lockfile --prefer-offline); then :; else export BEFORE_TREE=""; fi
+          NODE_OPTIONS="--import=$GITHUB_WORKSPACE/tooling/ci/offline.mjs" node tooling/red-main/block-proof-red.mjs red
+      - if: success() && steps.proof.outcome == 'success'
+        name: Close the bot's issue when the proof passes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: node tooling/red-main/block-proof-red.mjs green
