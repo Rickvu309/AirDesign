@@ -1,4 +1,4 @@
 {
-  "stamp": 7,
-  "oldTabsSafe": "Moved to 7 when opacity became a field kept by hand: an older tab sets an opacity inside a block without its mark, the block now stays linked, and the next redraw draws over it."
+  "stamp": 8,
+  "oldTabsSafe": "Moved to 8 when an undo began to redraw a chart another writer changed: an older tab undoes a resize or a typed label as before, so after an agent's data change it can unlink the chart silently or leave a label printing a number its data no longer holds."
 }
