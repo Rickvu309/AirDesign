@@ -1,6 +1,7 @@
 .deck-reader {
   position: relative;
   flex: none;
+  order: -1;
   width: 60px;
   height: 36px;
   margin-block: 4px;
@@ -45,21 +46,25 @@
   border: 1.5px solid var(--background);
   border-radius: 3px;
   overflow: hidden;
-  background:
-    repeating-radial-gradient(ellipse at 85% 80%, var(--ink) 0 0.8px, transparent 1.4px 2.7px, var(--ink) 3px) right /
-      55% 100% no-repeat,
-    var(--notice-cover);
+  background: var(--background);
   box-shadow: var(--shadow-notice-chip);
   transform-origin: bottom center;
   transform: rotate(-7deg);
 }
 
 .deck-reader-slide [data-deck-initial] {
-  display: none;
+  width: 100%;
+  height: 100%;
+  color: transparent;
 }
 
-.deck-reader-slide:has([data-deck-thumbnail]) {
-  background: var(--background);
+.deck-reader-slide:empty,
+.deck-reader-slide [data-slide-thumb]:empty,
+.deck-reader-slide [data-deck-initial] {
+  background:
+    repeating-radial-gradient(ellipse at 85% 80%, var(--ink) 0 0.8px, transparent 1.4px 2.7px, var(--ink) 3px) right /
+      55% 100% no-repeat,
+    var(--notice-cover);
 }
 
 .deck-reader:is([data-state="moveFailed"], [data-state="restoreFailed"]) {
@@ -95,7 +100,7 @@
     }
   }
   @media (hover: hover) and (pointer: fine) {
-    .deck-reader:has(~ button:first-of-type:hover)[data-state="moved"] .deck-reader-slide {
+    button:hover + .deck-reader[data-state="moved"] .deck-reader-slide {
       transform: translateY(-5px) rotate(-3deg);
     }
   }
