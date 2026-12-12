@@ -1,6 +1,6 @@
 {
   "name": "airdesign",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The guides an agent reads to design slide decks with AirDesign, and the AirDesign MCP server.",
   "homepage": "https://airdesign.app",
   "repository": "https://github.com/Rickvu309/AirDesign",

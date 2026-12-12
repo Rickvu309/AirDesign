@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "AirDesign's agent plugin.",
-    "version": "0.0.1"
+    "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "airdesign",
       "source": "./plugins/airdesign",
       "description": "The guides an agent reads to design slide decks with AirDesign, and the AirDesign MCP server.",
-      "version": "0.0.1",
+      "version": "0.1.0",
       "license": "MIT"
     }
   ]
