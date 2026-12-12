@@ -74,6 +74,44 @@ describe("how deep a layer sits", () => {
     expect(moved).toMatchObject({ refused: "limit", expect: { code: "layer-depth", has: 40 } })
   })
 
+  const chainOf = (count: number) =>
+    Array.from({ length: count }, (_, at) => [
+      { node: `c:${String(at)}`, prop: "type", value: "frame" },
+      { node: `c:${String(at)}`, prop: "parent", value: { id: at === 0 ? slide : `c:${String(at - 1)}`, at: "a0" } },
+    ])
+
+  it("refuses an edit nesting thousands of new frames for its depth before it lands a single write", () => {
+    const made = chainOf(8_000)
+    const types = made.map(([type]) => type!)
+    const downward = made.map(([, parent]) => parent!)
+    const refused = { refused: "limit", prop: "parent", expect: { code: "layer-depth", max: limits.depth, has: 8_000 } }
+    expect(edited(grown.doom, made.flat())).toMatchObject({ ...refused, node: "c:0" })
+    expect(edited(grown.doom, [...types, ...downward.toReversed()])).toMatchObject({ ...refused, node: "c:7999" })
+    const stale = { node: leaf, prop: "box", value: { ...box, x: 9 }, base: rev(grown.doom.rev - 1) }
+    const dated = applyEdit(grown.doom, {
+      once: "dated",
+      author: person,
+      writes: [
+        ...chainOf(40)
+          .flat()
+          .map((write) => ({ ...write, base: grown.doom.rev })),
+        stale,
+      ] as never,
+      rev: rev(grown.doom.rev + 1),
+    })
+    expect(dated).toMatchObject({ ...refused, node: "c:0", expect: { ...refused.expect, has: 40 } })
+  })
+
+  it("judges depth on the tree an edit lands, so a frame nested deep and lifted out in the same edit lands", () => {
+    const lifted = [...chainOf(60).flat(), { node: "c:30", prop: "parent", value: { id: slide, at: "a1" } }]
+    expect(isRefusal(edited(grown.doom, lifted))).toBe(false)
+    const looped = edited(grown.doom, [
+      ...chainOf(60).flat(),
+      { node: "c:0", prop: "parent", value: { id: "c:59", at: "a0" } },
+    ])
+    expect(looped).toMatchObject({ refused: "cycle", node: "c:0" })
+  })
+
   it("keeps a deck already nested deeper open, and lets it be edited and flattened, never deepened", () => {
     const old = plantedDeep(4_800)
     expect(isRefusal(edited(old, [{ node: leaf, prop: "box", value: { ...box, x: 9 } }]))).toBe(false)
