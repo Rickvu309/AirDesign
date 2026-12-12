@@ -141,8 +141,7 @@ export function doomRefused(refusal: doom.IntentRefusal | doom.Refusal, more: Re
 }
 
 const deckFull = "This deck is full, so nothing landed. Only its owner can change it now. Tell the person."
-const sizeFull =
-  "This deck is full, so nothing landed. Remove layers or pictures it no longer needs, or start a new deck."
+const sizeFull = "This deck is full, so nothing landed. Continue in a new deck, and tell the person."
 
 export function hostRefused(refusal: DoomRefusal): Answer {
   if (refusal.refusal !== "edit") return refused(hostCodes[refusal.refusal])
