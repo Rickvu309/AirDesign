@@ -3,6 +3,7 @@ import path from "node:path"
 import { worktreeFiles } from "../shared/git-files.mjs"
 
 export const specFolder = "tests/browser"
+export const productionOnlySpec = `${specFolder}/hosted-front.spec.ts`
 export const specSecondsName = "spec-seconds.json"
 
 const narrowing =
@@ -15,7 +16,9 @@ const recordPath = (root) => path.join(root, specFolder, specSecondsName)
 export const readSpecSeconds = (root) => JSON.parse(fs.readFileSync(recordPath(root), "utf8"))
 
 export const specFiles = (root) =>
-  worktreeFiles(root, [`:(glob)${specFolder}/**/*.spec.ts`]).map((file) => file.slice(specFolder.length + 1))
+  worktreeFiles(root, [`:(glob)${specFolder}/**/*.spec.ts`])
+    .filter((file) => file !== productionOnlySpec)
+    .map((file) => file.slice(specFolder.length + 1))
 
 const middle = (values) => {
   const sorted = values.toSorted((a, b) => a - b)

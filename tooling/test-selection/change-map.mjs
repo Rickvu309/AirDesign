@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 import { journeyFolder, journeyNameOf } from "../../tests/journeys/journey-shards.mjs"
 import { browserReach, browserSpec, designScans, inBrowser } from "./browser-change-map.mjs"
 import { readersOf, testReads } from "../gate/test-reads.mjs"
-import { readSpecSeconds } from "../timings/spec-seconds.mjs"
+import { productionOnlySpec, readSpecSeconds } from "../timings/spec-seconds.mjs"
 import { replays } from "./spec-replays.mjs"
 import { checkJobsFor } from "./check-jobs.mjs"
 import { styleLine, stylesFor } from "./style-sweep.mjs"
@@ -207,7 +207,7 @@ const partsMap = (changed, graph, { full }) => {
       turnOn("scripts", file)
       if (!shipped(file, graph.packages)) continue
     }
-    if (sourceOnly.some((pattern) => pattern.test(file))) continue
+    if (file === productionOnlySpec || sourceOnly.some((pattern) => pattern.test(file))) continue
     if (file.startsWith("specs/")) {
       const topic = file.split("/")[1]
       if (file.split("/").length > 2 && topic in (graph.specCovers ?? {})) models.add(topic)
@@ -355,6 +355,7 @@ const resolver = (files, packages) => {
         const owner = ownerOf(local, packages)
         return [owner ? owner.name : goneNode(local)]
       }
+      if (folder === "." && ownerOf(from, packages)) return []
       const owner = ownerOf(`${folder}/`, packages)
       return owner
         ? [owner.name]
@@ -386,7 +387,7 @@ const readImports = (root, files, packages) => {
 export const readChangeGraph = (root) => {
   const files = worktreeFiles(root)
   const packages = readPackages(root, files)
-  const browserSpecs = files.filter(browserSpec)
+  const browserSpecs = files.filter((file) => browserSpec(file) && file !== productionOnlySpec)
   return {
     browserSpecs,
     journeyNames: files
