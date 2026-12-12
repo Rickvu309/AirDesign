@@ -5,7 +5,7 @@ import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
 
 const control =
-  "flex h-7 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-current motion-safe:transition-[background-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.96]"
+  "flex h-7 shrink-0 items-center justify-center rounded-lg motion-safe:transition-[background-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.96]"
 
 export function ActionPill({
   text,
