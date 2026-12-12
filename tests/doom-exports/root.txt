@@ -317,6 +317,7 @@ svgToInk
 textArea
 textFont
 textFromMarkdown
+textGrownPast
 textLimits
 textLooks
 textToMarkdown

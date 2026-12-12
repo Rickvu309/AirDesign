@@ -11,6 +11,7 @@ export {
 export { type Clipboard, type Copies, copiedMove, duplicateWrites, pasteWrites, remappedValue } from "./copy-writes.js"
 export { deckNameFollows, nameFromTitleWrites } from "./deck-name-from-title.js"
 export { type Grown, type Tree, type TreeNode, TreeRefused, type TreeSlide, doomFromTree } from "./doom-tree.js"
+export { textGrownPast } from "./edit-limits.js"
 export { freeLineEnds, freedEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
 export { type Replaced, type RunEdit, type Undone, invertRun, readRunEdit, replacedBy } from "./invert-run.js"
 export { invert } from "./invert.js"

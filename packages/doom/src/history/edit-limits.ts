@@ -1,7 +1,7 @@
 import { limits } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { type Refusal, refuse } from "../model/index.js"
-import type { Doom, Node, Write } from "../model/index.js"
+import type { Doom, Node, Text, Write } from "../model/index.js"
 import type { Counts } from "./edit-counts.js"
 import { parentOf, propOf } from "../model/index.js"
 
@@ -17,6 +17,13 @@ function grownPast(code: "text-paragraphs" | "text-spans", has: number, had: num
   return has > max && has > had ? { code, max, has } : undefined
 }
 
+export function textGrownPast(node: NodeId, was: Text | undefined, now: Text): Refusal | undefined {
+  const expect =
+    grownPast("text-paragraphs", now.paras.length, was?.paras.length ?? 0, limits.paragraphs) ??
+    grownPast("text-spans", now.spans.length, was?.spans.length ?? 0, limits.spans)
+  return expect === undefined ? undefined : { ...refuse("limit", node, "text"), expect }
+}
+
 export function textPastLimit(
   nodes: ReadonlyMap<NodeId, Node>,
   doom: Doom,
@@ -26,11 +33,8 @@ export function textPastLimit(
     if (prop !== "text") continue
     const now = propOf(nodes.get(node), "text")
     if (now === undefined) continue
-    const was = propOf(doom.nodes.get(node), "text")
-    const expect =
-      grownPast("text-paragraphs", now.paras.length, was?.paras.length ?? 0, limits.paragraphs) ??
-      grownPast("text-spans", now.spans.length, was?.spans.length ?? 0, limits.spans)
-    if (expect !== undefined) return { ...refuse("limit", node, "text"), expect }
+    const refused = textGrownPast(node, propOf(doom.nodes.get(node), "text"), now)
+    if (refused !== undefined) return refused
   }
   return undefined
 }

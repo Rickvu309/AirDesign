@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { applyEdit, doomFromTree } from "../history/index.js"
+import { applyEdit, doomFromTree, textGrownPast } from "../history/index.js"
 import {
   type Author,
   type Doom,
@@ -9,6 +9,7 @@ import {
   foldToJson,
   isRefusal,
   limits,
+  propOf,
   readFold,
   rev,
 } from "../model/index.js"
@@ -39,11 +40,17 @@ const grown = doomFromTree({
           name: "words",
           props: { box: { x: 0, y: 0, w: 400, h: 60, rotation: 0, flipH: false, flipV: false }, text: textOf(3) },
         },
+        {
+          type: "shape",
+          name: "caption",
+          props: { box: { x: 0, y: 80, w: 400, h: 60, rotation: 0, flipH: false, flipV: false }, text: textOf(1) },
+        },
       ],
     },
   ],
 })
 const words = grown.ids.words!
+const caption = grown.ids.caption!
 
 const written = (fold: Doom, value: unknown, node: NodeId = words) =>
   applyEdit(fold, {
@@ -68,6 +75,16 @@ describe("a text's paragraphs and changes of style", () => {
       prop: "text",
       expect: { code: "text-paragraphs", max: limits.paragraphs, has: limits.paragraphs + 1 },
     })
+    const both = applyEdit(grown.doom, {
+      once: "both",
+      author: person,
+      writes: [
+        { node: caption, prop: "text", value: textOf(2), base: grown.doom.rev },
+        { node: words, prop: "text", value: textOf(limits.paragraphs + 1), base: grown.doom.rev },
+      ] as never,
+      rev: rev(grown.doom.rev + 1),
+    })
+    expect(both).toMatchObject({ refused: "limit", node: words, expect: { code: "text-paragraphs" } })
     expect(isRefusal(written(grown.doom, textOf(limits.paragraphs, limits.spans)))).toBe(false)
     expect(written(grown.doom, textOf(limits.paragraphs, limits.spans + 1))).toMatchObject({
       refused: "limit",
@@ -96,5 +113,27 @@ describe("a text's paragraphs and changes of style", () => {
       rev: rev(old.rev + 1),
     })
     expect(isRefusal(moved)).toBe(false)
+  })
+
+  it("tells an open text's draft the same refusal its write would land with, before any write is sent", () => {
+    const old = planted(textOf(300, 500))
+    const drafts: readonly [Doom, Text][] = [
+      [grown.doom, textOf(limits.paragraphs)],
+      [grown.doom, textOf(limits.paragraphs + 1)],
+      [grown.doom, textOf(limits.paragraphs, limits.spans)],
+      [grown.doom, textOf(limits.paragraphs, limits.spans + 1)],
+      [old, textOf(300, 500)],
+      [old, textOf(250, 100)],
+      [old, textOf(301, 500)],
+      [old, textOf(300, 501)],
+    ]
+    for (const [fold, draft] of drafts) {
+      const landed = written(fold, draft)
+      const told = textGrownPast(words, propOf(fold.nodes.get(words), "text"), draft)
+      expect(told).toEqual(isRefusal(landed) ? landed : undefined)
+    }
+    expect(textGrownPast(words, undefined, textOf(limits.paragraphs + 1))).toMatchObject({
+      expect: { code: "text-paragraphs", has: limits.paragraphs + 1 },
+    })
   })
 })

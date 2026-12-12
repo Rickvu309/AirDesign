@@ -60,6 +60,7 @@ export {
   replacedBy,
   returningRoots,
   slideClone,
+  textGrownPast,
   undo,
   viewOf,
 } from "./history/index.js"
