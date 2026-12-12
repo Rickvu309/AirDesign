@@ -2,7 +2,9 @@ import { deckOf } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import type { Align9, Layout } from "../model/index.js"
 import { lineRoute, routeBox } from "./line-ends.js"
-import { apply, boxMatrix, fitShift, identity, unfittedBox } from "../model/index.js"
+import { type Reach, reachOf } from "./layout-units.js"
+import { groupSize } from "./group-size.js"
+import { fitShift } from "../model/index.js"
 import { type LayoutMeasure, type Size, keptLeafSize } from "./leaf-sizes.js"
 import type { Box, LayoutBox } from "../model/index.js"
 import { cellsOf, offsetOf, spanOf, tracksOf } from "./grid-cells.js"
@@ -34,7 +36,7 @@ type Context = {
   readonly sizes: Map<string, Size>
   readonly plans: Map<string, Plan>
   readonly showHidden?: NodeId
-  readonly within?: { readonly slide: NodeId; readonly tops: ReadonlySet<NodeId> }
+  readonly within?: Reach
 }
 type Placed = { readonly id: NodeId; readonly box: LayoutBox }
 type Plan = { readonly size: Size; readonly kids: readonly Placed[] }
@@ -44,7 +46,7 @@ type Plot = Extract<Layout, { mode: "plot" }>
 type Graph = Extract<Layout, { mode: "graph" }>
 
 function childrenOf(context: Context, id: NodeId): readonly Node[] {
-  const within = context.within?.slide === id ? context.within.tops : undefined
+  const within = context.within?.open.has(id) === true ? context.within.kept : undefined
   return (context.doom.children.get(id) ?? []).flatMap((child) => {
     const node = context.doom.nodes.get(child)
     if (node === undefined || (within !== undefined && !within.has(child))) return []
@@ -323,39 +325,6 @@ function graphPlan(
   }
 }
 
-function groupSize(kids: readonly Placed[], size: Size): Size {
-  if (!kids.some(({ box }) => box.rotation % 360 !== 0 || box.fit !== undefined)) return size
-  let left = Infinity
-  let top = Infinity
-  let right = -Infinity
-  let bottom = -Infinity
-  let restW = 0
-  let restH = 0
-  for (const { box } of kids) {
-    const rest = unfittedBox(box)
-    restW = Math.max(restW, rest.x + (box.fit === undefined ? box.w : box.fit.pivot.x * 2))
-    restH = Math.max(restH, rest.y + (box.fit === undefined ? box.h : box.fit.pivot.y * 2))
-    const matrix = boxMatrix(identity, box)
-    for (const corner of [
-      { x: 0, y: 0 },
-      { x: box.w, y: 0 },
-      { x: 0, y: box.h },
-      { x: box.w, y: box.h },
-    ]) {
-      const point = apply(matrix, corner)
-      left = Math.min(left, point.x)
-      top = Math.min(top, point.y)
-      right = Math.max(right, point.x)
-      bottom = Math.max(bottom, point.y)
-    }
-  }
-  return {
-    w: right - left,
-    h: bottom - top,
-    fit: { origin: { x: left, y: top }, pivot: { x: restW / 2, y: restH / 2 } },
-  }
-}
-
 function plan(context: Context, container: Node, w: number | null, h: number | null): Plan {
   const key = context.showHidden === undefined ? `${container.id}|${String(w)}|${String(h)}` : undefined
   if (key !== undefined) {
@@ -398,6 +367,8 @@ function plan(context: Context, container: Node, w: number | null, h: number | n
   return result
 }
 
+type Arranging = { readonly kids: readonly Placed[]; at: number; readonly path: readonly NodeId[] | undefined }
+
 function arrange(
   context: Context,
   boxes: Map<NodeId, LayoutBox>,
@@ -406,46 +377,81 @@ function arrange(
   h: number,
   path?: readonly NodeId[],
 ): void {
-  for (const kid of plan(context, node, w, h).kids) {
+  const waiting: Arranging[] = [{ kids: plan(context, node, w, h).kids, at: 0, path }]
+  for (let top = waiting.at(-1); top !== undefined; top = waiting.at(-1)) {
+    const kid = top.kids[top.at]
+    if (kid === undefined) {
+      waiting.pop()
+      continue
+    }
+    top.at += 1
     boxes.set(kid.id, kid.box)
     const child = context.doom.nodes.get(kid.id)
-    if (child?.type === "frame" && (path === undefined || path[0] === kid.id))
-      arrange(context, boxes, child, kid.box.w, kid.box.h, path?.slice(1))
+    if (child?.type === "frame" && (top.path === undefined || top.path[0] === kid.id))
+      waiting.push({ kids: plan(context, child, kid.box.w, kid.box.h).kids, at: 0, path: top.path?.slice(1) })
   }
 }
 
-function placeHidden(context: Context, boxes: Map<NodeId, LayoutBox>, node: Node): void {
+type Revealing = { readonly kids: readonly Placed[] | undefined; readonly frames: readonly Node[]; at: number }
+
+function revealing(context: Context, boxes: Map<NodeId, LayoutBox>, node: Node): Revealing {
   const inclusive: Context = { ...context, showHidden: node.id }
   const children = childrenOf(inclusive, node.id)
-  if (!children.some((child) => prop(child, "hidden") === true && !isLine(child))) {
-    for (const child of children) if (child.type === "frame" && boxes.has(child.id)) placeHidden(context, boxes, child)
-    return
-  }
+  if (!children.some((child) => prop(child, "hidden") === true && !isLine(child)))
+    return { kids: undefined, frames: children.filter((child) => child.type === "frame"), at: 0 }
   const mode = modes(node)
   const laid = boxes.get(node.id)
   const w = mode.w === "hug" ? null : (laid?.w ?? null)
   const h = mode.h === "hug" ? null : (laid?.h ?? null)
-  for (const kid of plan(inclusive, node, w, h).kids) {
+  return { kids: plan(inclusive, node, w, h).kids, frames: [], at: 0 }
+}
+
+function placeHidden(context: Context, boxes: Map<NodeId, LayoutBox>, node: Node): void {
+  const waiting = [revealing(context, boxes, node)]
+  for (let top = waiting.at(-1); top !== undefined; top = waiting.at(-1)) {
+    if (top.kids === undefined) {
+      const child = top.frames[top.at]
+      if (child === undefined) waiting.pop()
+      else {
+        top.at += 1
+        if (boxes.has(child.id)) waiting.push(revealing(context, boxes, child))
+      }
+      continue
+    }
+    const kid = top.kids[top.at]
+    if (kid === undefined) {
+      waiting.pop()
+      continue
+    }
+    top.at += 1
     const child = context.doom.nodes.get(kid.id)
     if (!boxes.has(kid.id)) {
       boxes.set(kid.id, kid.box)
       if (child?.type === "frame") arrange(context, boxes, child, kid.box.w, kid.box.h)
     }
-    if (child?.type === "frame") placeHidden(context, boxes, child)
+    if (child?.type === "frame") waiting.push(revealing(context, boxes, child))
   }
 }
 
-function lines(context: Context, boxes: Map<NodeId, Box>, id: NodeId): void {
-  for (const child of childrenOf(context, id)) {
-    if (isLine(child)) {
-      const geometry = prop(child, "geometry")
-      if (geometry?.kind === "line") {
-        boxes.set(
-          child.id,
-          routeBox(lineRoute(context.doom, boxes, id, geometry, child.id), geometry.route === "curve"),
-        )
-      }
-    } else lines(context, boxes, child.id)
+function lines(context: Context, boxes: Map<NodeId, Box>, root: NodeId): void {
+  const waiting = [{ id: root, kids: childrenOf(context, root), at: 0 }]
+  for (let top = waiting.at(-1); top !== undefined; top = waiting.at(-1)) {
+    const child = top.kids[top.at]
+    if (child === undefined) {
+      waiting.pop()
+      continue
+    }
+    top.at += 1
+    if (!isLine(child)) {
+      waiting.push({ id: child.id, kids: childrenOf(context, child.id), at: 0 })
+      continue
+    }
+    const geometry = prop(child, "geometry")
+    if (geometry?.kind === "line")
+      boxes.set(
+        child.id,
+        routeBox(lineRoute(context.doom, boxes, top.id, geometry, child.id), geometry.route === "curve"),
+      )
   }
 }
 
@@ -454,14 +460,13 @@ export function solveLayout(
   root: NodeId,
   measure: LayoutMeasure,
   path?: readonly NodeId[],
-  tops?: ReadonlySet<NodeId>,
+  units?: ReadonlySet<NodeId>,
 ): ReadonlyMap<NodeId, LayoutBox> {
   const node = doom.nodes.get(root)
   const boxes = new Map<NodeId, LayoutBox>()
   if (node === undefined) return boxes
   const { theme, size } = deckOf(doom)
-  const within =
-    tops !== undefined && node.type === "slide" && layoutOf(node).mode === "none" ? { slide: root, tops } : undefined
+  const within = units === undefined ? undefined : reachOf(doom, units)
   const context: Context = {
     doom,
     theme,

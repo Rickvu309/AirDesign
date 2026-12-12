@@ -153,3 +153,22 @@ describe("the pictures a slide waits for", () => {
     expect(unresolvedAssets(view, slides[0]!, () => "blob:1")).toEqual([])
   })
 })
+
+it("finds a missing picture under a slide an older build nested 4,800 frames deep", () => {
+  const box = { x: 0, y: 0, w: 10, h: 10, rotation: 0, flipH: false, flipV: false }
+  const grown = doom.doomFromTree({
+    theme: testTheme,
+    slides: [
+      { children: [{ type: "shape", name: "leaf", props: { box, fills: [{ kind: "image", asset, fit: "fill" }] } }] },
+    ],
+  })
+  const json = doom.foldToJson(grown.doom) as { nodes: Record<string, Record<string, unknown>> }
+  let holder: string = grown.slides[0]!
+  for (let at = 0; at < 4_800; at += 1) {
+    const id = `d:${String(at)}`
+    json.nodes[id] = { id, rev: 1, type: "frame", parent: { id: holder, at: "a0" }, box }
+    holder = id
+  }
+  json.nodes[grown.ids.leaf!]!.parent = { id: holder, at: "a0" }
+  expect(unresolvedAssets(doom.readFold(json)!, grown.slides[0]!, () => undefined)).toEqual([asset])
+})

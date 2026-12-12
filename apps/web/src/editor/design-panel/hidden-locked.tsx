@@ -6,9 +6,14 @@ import { propOf } from "@airdesign/doom"
 type Held = "hidden" | "locked"
 
 function layersUnder(view: doom.Doom, id: doom.NodeId): readonly doom.NodeId[] {
-  return (view.children.get(id) ?? []).flatMap((child) =>
-    propOf(view.nodes.get(child), "parent") == null ? [] : [child, ...layersUnder(view, child)],
-  )
+  const found: doom.NodeId[] = []
+  const waiting = [...(view.children.get(id) ?? [])].reverse()
+  for (let child = waiting.pop(); child !== undefined; child = waiting.pop()) {
+    if (propOf(view.nodes.get(child), "parent") == null) continue
+    found.push(child)
+    waiting.push(...[...(view.children.get(child) ?? [])].reverse())
+  }
+  return found
 }
 
 export function heldBack(view: doom.Doom, slide: doom.NodeId): Readonly<Record<Held, readonly doom.NodeId[]>> {

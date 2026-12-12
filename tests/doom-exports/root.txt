@@ -154,6 +154,7 @@ deckOf
 deckParts
 deckPictures
 deckTexts
+deepestLayer
 definitionKey
 definitionLimits
 definitionWriteKey
@@ -332,6 +333,7 @@ unmeasuredTexts
 valueFault
 valueLimits
 viewOf
+walkDown
 withDeckValue
 wrapDegrees
 wrapRotation

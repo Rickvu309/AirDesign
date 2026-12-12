@@ -1,7 +1,7 @@
 import type { Intent } from "./intent-read.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import { countsOf, duplicateWrites, pasteWrites } from "../history/index.js"
-import { childrenOf, deckNode, definitionWriteKey, limits, propOf } from "../model/index.js"
+import { childrenOf, deckNode, definitionWriteKey, limits, parentOf, propOf } from "../model/index.js"
 import { type Grown, type TreeNode, doomFromTree } from "../history/index.js"
 import type { Doom, Theme, Write } from "../model/index.js"
 import type { Bound } from "../model/index.js"
@@ -11,11 +11,24 @@ import { sameValue, valueWriteKey, withDeckValue } from "../model/index.js"
 import { compileRebuild } from "./intent-rebuild.js"
 import { refitBox } from "../layout/index.js"
 
+function copiedDepth(view: Doom, id: NodeId): number {
+  let depth = 0
+  for (let at = view.nodes.get(id); at !== undefined && at.type !== "slide" && depth <= view.nodes.size; depth += 1) {
+    const parent = parentOf(at)?.id
+    at = parent == null ? undefined : view.nodes.get(parent)
+  }
+  for (let level = childrenOf(view, id); level.length > 0; depth += 1)
+    level = level.flatMap((each) => childrenOf(view, each.id))
+  return depth
+}
+
 export function compileCopy(draft: Draft, intent: Extract<Intent, { op: "copy" }>): void {
   for (const id of intent.targets) {
     const node = living(draft, id, "targets")
     if (node.type !== "slide" && node.type !== "frame" && node.type !== "shape")
       stop("shape", id, "targets", "form", { code: "copyable-node" })
+    const has = copiedDepth(draft.doom, id)
+    if (has > limits.depth) stop("limit", id, "targets", undefined, { code: "layer-depth", max: limits.depth, has })
   }
   draft.writes.push(...duplicateWrites(draft.doom, intent.targets, draft.mint).writes)
 }

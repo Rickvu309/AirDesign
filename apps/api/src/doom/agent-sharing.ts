@@ -29,7 +29,7 @@ type SharingDeps = {
   readonly copies?: (bytes: number) => Promise<boolean>
 }
 
-const known = ["deck", "owner", "missing", "limit", "field", "allowance", "pictures"] as const
+const known = ["deck", "owner", "missing", "limit", "field", "allowance", "pictures", "nested"] as const
 
 function shared(result: { readonly ok: boolean; readonly refusal?: string }): Shared {
   if (result.ok) {

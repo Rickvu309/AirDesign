@@ -17,7 +17,7 @@ import { definitionWriteRefusal, definitionsRefusal, settledDefinitions } from "
 import { type DeckDefinitions, withDefinition } from "../model/index.js"
 import { cellOf, holderOf, marksAfter, unclassified } from "../model/index.js"
 import { valuesAfter } from "./value-rules.js"
-import { overLimit, textPastLimit } from "./edit-limits.js"
+import { nestedPastLimit, overLimit, textPastLimit } from "./edit-limits.js"
 import { guardRun } from "./run-guard.js"
 import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
@@ -417,7 +417,10 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   }
   dropUnshownCreated(work, landed.writes)
   const delta = countDelta(work, doom, landed)
-  const crowded = overLimit(delta, known.counts) ?? textPastLimit(work.nodes, doom, landed.writes)
+  const crowded =
+    overLimit(delta, known.counts) ??
+    textPastLimit(work.nodes, doom, landed.writes) ??
+    nestedPastLimit(work.nodes, work.children, doom, landed.writes)
   if (crowded !== undefined) return crowded
   if (known.partial !== true && delta.slides < 0 && known.counts().slides + delta.slides <= 0)
     return refuse("last-slide")

@@ -335,8 +335,12 @@ function walk(
   out: string[],
   detail: NodeId | undefined,
 ): void {
-  out.push(lineOf(doom, node, depth, boxes, detail))
-  for (const child of childrenOf(doom, node.id)) walk(doom, child, depth + 1, boxes, out, detail)
+  const waiting = [{ node, depth }]
+  for (let at = waiting.pop(); at !== undefined; at = waiting.pop()) {
+    out.push(lineOf(doom, at.node, at.depth, boxes, detail))
+    const kids = childrenOf(doom, at.node.id)
+    for (let kid = kids.length - 1; kid >= 0; kid -= 1) waiting.push({ node: kids[kid]!, depth: at.depth + 1 })
+  }
 }
 
 function slideLine(node: Node): string {

@@ -15,14 +15,14 @@ export function unresolvedAssets(
   assetUrl: (asset: string) => string | undefined,
 ): readonly string[] {
   const found = new Set<string>()
-  const walk = (id: doom.NodeId) => {
+  const waiting = [slide]
+  for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
     const fills = (view.nodes.get(id) as { readonly fills?: readonly doom.Paint[] } | undefined)?.fills ?? []
     for (const paint of fills)
       if (paint.kind === "image" && assetPattern.test(paint.asset) && assetUrl(paint.asset) === undefined)
         found.add(paint.asset)
-    for (const child of view.children.get(id) ?? []) walk(child)
+    waiting.push(...[...(view.children.get(id) ?? [])].reverse())
   }
-  walk(slide)
   return [...found]
 }
 

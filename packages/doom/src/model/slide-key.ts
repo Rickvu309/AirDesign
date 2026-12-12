@@ -20,11 +20,14 @@ function painted(node: Node): unknown {
 }
 
 function gather(doom: Doom, id: NodeId, into: unknown[]): void {
-  const node = doom.nodes.get(id)
-  if (node === undefined) return
-  const children = doom.children.get(id) ?? []
-  into.push(painted(node), children)
-  for (const child of children) gather(doom, child, into)
+  const waiting = [id]
+  for (let at = waiting.pop(); at !== undefined; at = waiting.pop()) {
+    const node = doom.nodes.get(at)
+    if (node === undefined) continue
+    const children = doom.children.get(at) ?? []
+    into.push(painted(node), children)
+    for (let child = children.length - 1; child >= 0; child -= 1) waiting.push(children[child]!)
+  }
 }
 
 export function slideKeyText(doom: Doom, slide: NodeId): string {

@@ -1,4 +1,4 @@
-import type { Doom } from "../model/index.js"
+import type { Doom, Node } from "../model/index.js"
 import { boxOf, childrenOf } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { type Matrix, apply, boxMatrix, contentMatrix, identity } from "../model/index.js"
@@ -58,15 +58,21 @@ export function placeBoxes(
   boxes: ReadonlyMap<NodeId, LayoutBox>,
 ): ReadonlyMap<NodeId, PlacedBox> {
   const placed = new Map<NodeId, PlacedBox>()
-  const walk = (id: NodeId, parent: PlacedBox | null) => {
-    for (const node of childrenOf(doom, id)) {
-      if (placed.has(node.id)) continue
-      const at = placeBox(node.id, boxOf(node, boxes), parent)
-      placed.set(node.id, at)
-      walk(node.id, at)
+  const waiting: { readonly kids: readonly Node[]; readonly parent: PlacedBox | null; at: number }[] = [
+    { kids: childrenOf(doom, slide), parent: null, at: 0 },
+  ]
+  for (let top = waiting.at(-1); top !== undefined; top = waiting.at(-1)) {
+    const node = top.kids[top.at]
+    if (node === undefined) {
+      waiting.pop()
+      continue
     }
+    top.at += 1
+    if (placed.has(node.id)) continue
+    const at = placeBox(node.id, boxOf(node, boxes), top.parent)
+    placed.set(node.id, at)
+    waiting.push({ kids: childrenOf(doom, node.id), parent: at, at: 0 })
   }
-  walk(slide, null)
   return placed
 }
 

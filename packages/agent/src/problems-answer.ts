@@ -122,12 +122,12 @@ let heldLayers = 0
 
 function heldOf(fold: doom.Doom, slide: doom.NodeId): SlideCheck["held"] {
   const held: [doom.Node | undefined, readonly doom.NodeId[] | undefined][] = []
-  const walk = (id: doom.NodeId) => {
+  const waiting = [slide]
+  for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
     const children = fold.children.get(id)
     held.push([fold.nodes.get(id), children])
-    for (const child of children ?? []) walk(child)
+    for (let at = (children?.length ?? 0) - 1; at >= 0; at -= 1) waiting.push(children![at]!)
   }
-  walk(slide)
   return held
 }
 

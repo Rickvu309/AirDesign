@@ -39,6 +39,7 @@
     "test:all-styles": "AIRDESIGN_STYLES=all vitest run",
     "test:tooling": "node tooling/vitest/tooling-tests.mjs",
     "timings": "node tooling/timings/timings.mjs",
+    "limits-grid": "node tooling/limits-grid/limits-grid.mjs",
     "prove": "node .agents/skills/verify-airdesign/bin/verify-airdesign.mjs prove",
     "test:browser": "if [ \"${AIRDESIGN_WEB_BUILT:-}\" != 1 ]; then pnpm build:browser; fi && playwright test",
     "test:production": "playwright test -c playwright.production.config.ts",

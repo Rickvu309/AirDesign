@@ -12,6 +12,8 @@ export const templateCopy = {
   makeTemplate: "Make template",
   makingTemplate: "Making template…",
   makeTemplateFailed: "Unable to make a template. Try again.",
+  nestedTooDeep: (most: number) =>
+    `Unable to make a template, because this deck holds layers more than ${counted(most)} frames deep. Ungroup some frames, then try again.`,
   exportedShort: "Exported",
   exportedNudgeHeadline: "Reuse this look next time",
   dismiss: "Dismiss",

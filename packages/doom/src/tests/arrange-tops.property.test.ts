@@ -162,20 +162,17 @@ function shownBoth(doom: Doom, ids: readonly NodeId[]) {
     const whole = solveLayout(doom, slide, estimate)
     const some = solveLayout(doom, slide, estimate, undefined, tops)
     for (const [id, box] of some) expect(box).toEqual(whole.get(id))
-    const read = ids.flatMap((id) => {
+    const moved = ids.flatMap((id) => {
       const node = doom.nodes.get(id)
       if (node === undefined || node.type === "slide" || slideOf(doom, id) !== slide) return []
-      return [
-        id,
-        ...[...upFrom(doom.nodes, id)].map((each) => each.id),
-        ...descendantsOf(doom, id).map((each) => each.id),
-      ]
+      return [id, ...descendantsOf(doom, id).map((each) => each.id)]
     })
+    const read = [...moved, ...moved.flatMap((id) => [...upFrom(doom.nodes, id)].map((each) => each.id))]
     const joined = [...doom.nodes.values()].flatMap((node) => {
       const line = propOf(node, "geometry")
       if (line?.kind !== "line" || slideOf(doom, node.id) !== slide) return []
       const ends = [line.start, line.end].flatMap((end) => ("node" in end ? [end.node] : []))
-      return ends.some((end) => read.includes(end)) ? [node.id, ...ends] : []
+      return ends.some((end) => moved.includes(end)) ? [node.id, ...ends] : []
     })
     for (const id of [...read, ...joined])
       if (whole.has(id) && doom.nodes.get(id)?.type !== "slide") expect(some.get(id)).toEqual(whole.get(id))

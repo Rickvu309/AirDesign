@@ -134,3 +134,63 @@ it(
     expect(read).toBeLessThanOrEqual(30)
   },
 )
+
+it(
+  "measures the texts of a group that hugs them a few at a time before laying the group out, to the same writes",
+  { timeout: 60_000 },
+  async () => {
+    const chars = "revenue grew in every region ".repeat(276).slice(0, 7_990)
+    const wordy = Array.from({ length: 40 }, (_, at): doom.TreeNode => ({
+      type: "shape",
+      name: `w${String(at)}`,
+      props: {
+        box: { x: at, y: 10, w: 400, h: 60, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "fixed", h: "hug" },
+        text: { chars, spans: [], paras: [{}], style: "body", resize: "height", alignV: "top" },
+      },
+    }))
+    const group: doom.TreeNode = {
+      type: "frame",
+      name: "group",
+      props: {
+        box: { x: 0, y: 0, w: 1800, h: 1000, rotation: 0, flipH: false, flipV: false },
+        sizing: { w: "hug", h: "hug" },
+      },
+      children: wordy,
+    }
+    const planted = doom.doomFromTree({ theme: testTheme, slides: [{ children: [group] }] })
+    const intent = { op: "move", targets: [planted.ids.w3!], box: { x: 20, y: 20 } } as doom.Intent
+    let turns = 0
+    let laying = true
+    const count = () => {
+      turns += 1
+      if (laying) setImmediate(count)
+    }
+    setImmediate(count)
+    let measured = 0
+    const estimate = doom.measureWith({})
+    const counted: doom.Measure = (...args) => {
+      measured += 1
+      return estimate(...args)
+    }
+    const ahead = await laidAhead(planted.doom, intent, counted)
+    laying = false
+    expect(turns).toBeGreaterThanOrEqual(wordy.length / 4 - 1)
+    const step = (measure?: doom.Measure) => {
+      let made = 0
+      const session = doom.intentSession(planted.doom, {
+        author,
+        once: "once",
+        mint: () => doom.nodeId(`m:${String((made += 1))}`),
+        placement: placementRules,
+        starts: startRules,
+      })
+      const said = session.step(intent, false, measure).next()
+      if (!said.done || "refused" in said.value) throw new Error("unexpected answer")
+      return said.value.changedWrites
+    }
+    const before = measured
+    expect(step(ahead)).toEqual(step())
+    expect(measured).toBe(before)
+  },
+)

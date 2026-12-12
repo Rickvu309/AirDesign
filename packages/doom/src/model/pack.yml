@@ -55,6 +55,7 @@ door:
         carryDeck,
         childrenOf,
         deckNode,
+        deepestLayer,
         descendantsOf,
         flows,
         holdsText,
@@ -70,6 +71,7 @@ door:
         slideRowAt,
         slidesOf,
         upFrom,
+        walkDown,
         zeroBox,
       ]
     doom.ts: [Author, Doom, Edit, Landed, Node, RevisionKey, Run, RunUndo, Write, emptyDoom]

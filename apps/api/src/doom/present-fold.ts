@@ -77,18 +77,25 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
   const placeholder = placeholders()
   const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(deck, (name) => name)]])
   const children = new Map<doom.NodeId, doom.NodeId[]>()
-  const walk = (parent: doom.NodeId, inFigure: boolean) => {
+  const enter = (parent: doom.NodeId, inFigure: boolean) => {
     const kept = doom.childrenOf(source, parent).filter(shown)
     if (kept.length > 0)
       children.set(
         parent,
         kept.map((child) => child.id),
       )
-    for (const child of kept) {
-      nodes.set(child.id, painted(child, inFigure ? (name) => name : placeholder))
-      walk(child.id, inFigure || doom.propOf(child, "origin")?.block === "figure")
-    }
+    return { kept, inFigure, at: 0 }
   }
-  walk(deck.id, false)
+  const waiting = [enter(deck.id, false)]
+  for (let top = waiting.at(-1); top !== undefined; top = waiting.at(-1)) {
+    const child = top.kept[top.at]
+    if (child === undefined) {
+      waiting.pop()
+      continue
+    }
+    top.at += 1
+    nodes.set(child.id, painted(child, top.inFigure ? (name) => name : placeholder))
+    waiting.push(enter(child.id, top.inFigure || doom.propOf(child, "origin")?.block === "figure"))
+  }
   return { rev: source.rev, nodes, children, revs: new Map(), onces: new Map(), runs: new Map() }
 }

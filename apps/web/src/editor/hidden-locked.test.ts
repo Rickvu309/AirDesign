@@ -58,4 +58,21 @@ describe("hidden and locked layers on a slide", () => {
     const after = landed(view, showWrites([id("elsewhere")], "hidden"))
     expect(heldBack(after, two)).toEqual({ hidden: [], locked: [] })
   })
+
+  it("finds the held layers of a slide an older build nested 4,800 frames deep", () => {
+    const grown = doom.doomFromTree({
+      theme: testTheme,
+      slides: [{ children: [{ type: "shape", name: "leaf", props: { box: spot(0, 0, 10, 10), hidden: true } }] }],
+    })
+    const json = doom.foldToJson(grown.doom) as { nodes: Record<string, Record<string, unknown>> }
+    let holder: string = grown.slides[0]!
+    for (let at = 0; at < 4_800; at += 1) {
+      const id = `d:${String(at)}`
+      json.nodes[id] = { id, rev: 1, type: "frame", parent: { id: holder, at: "a0" }, box: spot(0, 0, 10, 10) }
+      holder = id
+    }
+    json.nodes[grown.ids.leaf!]!.parent = { id: holder, at: "a0" }
+    const deep = doom.readFold(json)!
+    expect(heldBack(deep, grown.slides[0]!)).toEqual({ hidden: [grown.ids.leaf], locked: [] })
+  })
 })

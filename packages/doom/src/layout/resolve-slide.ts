@@ -1,5 +1,5 @@
 import { spend, type Tally, wasStopped } from "./layout-tally.js"
-import { deckOf } from "../model/index.js"
+import { deckOf, limits } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { childrenOf, parentOf } from "../model/index.js"
 import type { Rect } from "../model/index.js"
@@ -269,10 +269,10 @@ const sameList = (left: readonly Resolved[], right: readonly Resolved[]) =>
 
 const reads = (node: Node) => prop(node, "geometry")?.kind === "line"
 
-function resolveNode(context: Context, node: Node, box: LayoutBox, parent: Matrix): Resolved {
+function resolveNode(context: Context, node: Node, box: LayoutBox, parent: Matrix, depth: number): Resolved {
   const { theme } = context
   const children = context.doom.children.has(node.id)
-    ? nodesOf(context, node.id, contentMatrix(boxMatrix(parent, box), box))
+    ? nodesOf(context, node.id, contentMatrix(boxMatrix(parent, box), box), depth + 1)
     : []
   const before = kept.get(node)
   if (
@@ -318,15 +318,43 @@ function resolveFresh(
   }
 }
 
-function nodeAt(context: Context, id: NodeId, matrix: Matrix): readonly Resolved[] {
+function shown(context: Context, id: NodeId): { readonly node: Node; readonly box: LayoutBox } | undefined {
   const node = context.doom.nodes.get(id)
   const box = context.boxes.get(id)
-  if (node === undefined || box === undefined || prop(node, "hidden") === true) return []
-  return node.type === "frame" || node.type === "shape" ? [resolveNode(context, node, box, matrix)] : []
+  if (node === undefined || box === undefined || prop(node, "hidden") === true) return undefined
+  return node.type === "frame" || node.type === "shape" ? { node, box } : undefined
 }
 
-function nodesOf(context: Context, parent: NodeId, matrix: Matrix): readonly Resolved[] {
-  return (context.doom.children.get(parent) ?? []).flatMap((id) => nodeAt(context, id, matrix))
+function nodeAt(context: Context, id: NodeId, matrix: Matrix, depth: number): readonly Resolved[] {
+  const found = shown(context, id)
+  return found === undefined ? [] : [resolveNode(context, found.node, found.box, matrix, depth)]
+}
+
+function placedIn(matrix: Matrix, box: LayoutBox): LayoutBox {
+  const [cos, sin] = matrix
+  const x = matrix[4] + (cos * box.w) / 2 - (sin * box.h) / 2 - box.w / 2
+  const y = matrix[5] + (sin * box.w) / 2 + (cos * box.h) / 2 - box.h / 2
+  return { ...box, x, y, rotation: (Math.atan2(sin, cos) * 180) / Math.PI }
+}
+
+function flattened(context: Context, parent: NodeId, matrix: Matrix): readonly Resolved[] {
+  const flat: Resolved[] = []
+  const under = (id: NodeId, within: Matrix) =>
+    (context.doom.children.get(id) ?? []).map((child) => ({ child, within })).reverse()
+  const waiting = under(parent, identity)
+  for (let step = waiting.pop(); step !== undefined; step = waiting.pop()) {
+    const found = shown(context, step.child)
+    if (found === undefined) continue
+    const own = boxMatrix(step.within, found.box)
+    flat.push(resolveFresh(context, found.node, placedIn(own, found.box), [], matrix))
+    waiting.push(...under(step.child, contentMatrix(own, found.box)))
+  }
+  return flat
+}
+
+function nodesOf(context: Context, parent: NodeId, matrix: Matrix, depth: number): readonly Resolved[] {
+  if (depth > limits.depth) return flattened(context, parent, matrix)
+  return (context.doom.children.get(parent) ?? []).flatMap((id) => nodeAt(context, id, matrix, depth))
 }
 
 export function resolveSlide(
@@ -352,7 +380,7 @@ export function resolveSlideChecked(
 ): Checked {
   const context = contextOf(doom, slide, measure, boxes, limits)
   try {
-    return { layers: nodesOf(context, slide, identity), work: context.tally.work }
+    return { layers: nodesOf(context, slide, identity, 1), work: context.tally.work }
   } catch (error) {
     if (wasStopped(error)) return { layers: "stopped", work: context.tally.work }
     throw error
@@ -370,7 +398,7 @@ export function* resolveSlideSteps(
   const layers: Resolved[] = []
   try {
     for (const id of doom.children.get(slide) ?? []) {
-      layers.push(...nodeAt(context, id, identity))
+      layers.push(...nodeAt(context, id, identity, 1))
       yield context.tally.work
     }
   } catch (error) {

@@ -67,6 +67,15 @@ export async function laidAhead(
     }
     for (const top of doom.joinedTops(view, slide, ids)) {
       const more = workIn(view, top)
+      if (more > workPerTurn) {
+        await lay()
+        for (const held of doom.descendantsOf(view, top)) {
+          if (doom.propOf(held, "text") === undefined) continue
+          await turn.give()
+          doom.solveLayout(view, held.id, once)
+          turn.spend(workIn(view, held.id))
+        }
+      }
       if (work + more > workPerTurn) await lay()
       chunk.add(top)
       work += more

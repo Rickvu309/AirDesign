@@ -19,7 +19,7 @@ import { firstTooLarge, shownTooLarge } from "./template-pictures.js"
 
 type Refused = {
   readonly ok: false
-  readonly refusal: "missing" | "owner" | "field" | "limit" | "deck" | "payload" | "storage" | "pictures"
+  readonly refusal: "missing" | "owner" | "field" | "limit" | "deck" | "payload" | "storage" | "pictures" | "nested"
 }
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
@@ -199,6 +199,7 @@ export async function makeTemplate(
   if (opened.role !== "owner") return refused("owner")
   const source = doom.readFold(opened.fold)
   if (source === undefined) return refused("payload")
+  if (doom.deepestLayer(source) > doom.limits.depth) return refused("nested")
   const redaction = await made.redact(source, parsed.keepImages, email)
   if (redaction === "limit") return refused("limit")
   if ("refusal" in redaction) return { ok: false, refusal: "allowance", resets: redaction.resets } as const

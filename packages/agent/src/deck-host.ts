@@ -62,7 +62,16 @@ export type Shared =
   | { readonly ok: true; readonly value: Readonly<Record<string, unknown>> }
   | {
       readonly ok: false
-      readonly refusal: "deck" | "owner" | "missing" | "limit" | "field" | "allowance" | "pictures" | "server"
+      readonly refusal:
+        | "deck"
+        | "owner"
+        | "missing"
+        | "limit"
+        | "field"
+        | "allowance"
+        | "pictures"
+        | "nested"
+        | "server"
     }
 
 export type UploadLink =

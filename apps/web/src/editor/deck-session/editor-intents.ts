@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { placementRules, startRules } from "@airdesign/taste"
 import type { SlideGeometry } from "@/editing/slide-geometry"
+import { refusalText, tellRefusal } from "./refusal-told"
 
 type IntentReading = {
   readonly mint?: () => doom.NodeId
@@ -37,7 +38,9 @@ export function intentWrites(
   reading: IntentReading = {},
 ): doom.IntentWrites | null {
   const made = compiledIntents(view, intents, reading)
-  return doom.isRefusal(made) ? null : made
+  if (!doom.isRefusal(made)) return made
+  if (made.refused === "limit") tellRefusal(refusalText(view, made))
+  return null
 }
 
 export function madeOf(view: doom.Doom, writes: readonly doom.Write[], type: doom.NodeType): readonly doom.NodeId[] {

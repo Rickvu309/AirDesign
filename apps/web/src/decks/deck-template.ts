@@ -1,4 +1,5 @@
 import { shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { limits } from "@airdesign/doom"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { resetsWhen } from "@/aira/aira-usage"
@@ -10,6 +11,7 @@ async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<stri
   try {
     const made = templateRoutes.make.result(await post(templateRoutes.make.path, { deck, keepImages }))
     if (made.ok && made.template.deck !== undefined) return made.template.deck
+    if (!made.ok && made.refusal === "nested") return { words: templateCopy.nestedTooDeep(limits.depth) }
     if (!made.ok && "resets" in made && typeof made.resets === "string")
       return { words: `${productCopy.usageLimitTitle}. ${usageLimitBodyOn(resetsWhen(made.resets))}` }
   } catch {

@@ -27,7 +27,7 @@ import {
 import { wrapRotation } from "../model/index.js"
 import { boundsOf, cornersOf, placeBoxes } from "../layout/index.js"
 import type { Box, LayoutBox, Point } from "../model/index.js"
-import { solveLayout } from "../layout/index.js"
+import { endsReached, solveLayout, unitOn, unitsAround } from "../layout/index.js"
 
 type Op<K extends Intent["op"]> = Extract<Intent, { op: K }>
 type Boxes = ReadonlyMap<NodeId, LayoutBox> | undefined
@@ -85,42 +85,19 @@ function arrangeableNode(draft: Draft, id: NodeId, field: string): Node {
   return arrangeable(node) ? node : stop("shape", id, field, "form", { code: "layer" })
 }
 
-function topOf(doom: Doom, slide: NodeId, id: NodeId): NodeId | undefined {
-  let at = doom.nodes.get(id)
-  while (at !== undefined) {
-    const parent = parentOf(at)?.id
-    if (parent === slide) return at.id
-    at = parent == null ? undefined : doom.nodes.get(parent)
-  }
-  return undefined
-}
-
 export function joinedTops(doom: Doom, slide: NodeId, ids: readonly NodeId[]): ReadonlySet<NodeId> {
-  const links = new Map<NodeId, NodeId[]>()
-  const link = (from: NodeId, to: NodeId) => links.set(from, [...(links.get(from) ?? []), to])
-  const queue = ids.flatMap((id) => topOf(doom, slide, id) ?? [])
+  const asked = new Set(ids.flatMap((id) => unitOn(doom, slide, id) ?? []))
+  const reaching: NodeId[] = [...ids]
   for (const node of descendantsOf(doom, slide)) {
     const line = propOf(node, "geometry")
-    if (line?.kind !== "line") continue
-    const own = topOf(doom, slide, node.id)
-    if (own === undefined) continue
+    if (line?.kind !== "line" || unitOn(doom, slide, node.id) === undefined) continue
     for (const end of [line.start, line.end]) {
       if (!("node" in end)) continue
-      const top = topOf(doom, slide, end.node)
-      if (top === undefined) queue.push(own)
-      if (top === undefined || top === own) continue
-      link(own, top)
-      link(top, own)
+      const ends = unitsAround(doom, slide, end.node)
+      if (ends.length === 0 || ends.some((unit) => asked.has(unit))) reaching.push(node.id)
     }
   }
-  const tops = new Set<NodeId>()
-  for (let at = 0; at < queue.length; at += 1) {
-    const top = queue[at]!
-    if (tops.has(top)) continue
-    tops.add(top)
-    queue.push(...(links.get(top) ?? []))
-  }
-  return tops
+  return endsReached(doom, slide, reaching)
 }
 
 function sourceBoxes(draft: Draft, ids: readonly NodeId[]): ReadonlyMap<NodeId, Box> | undefined {
