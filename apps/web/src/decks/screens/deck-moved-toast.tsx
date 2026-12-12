@@ -3,32 +3,23 @@ import { toast } from "@/components/ui/toast"
 import { PageToaster } from "@/components/ui/page-notice"
 import { ActionPill } from "@/components/ui/action-pill"
 import { productCopy } from "@/copy/product-copy"
+import { deckNotice, type NoticeDeck } from "@/decks/deck-notice"
 import { DeckBrowser } from "@/decks/deck-browser"
 import { DeckCard, DeckGrid } from "@/decks/deck-card"
 import { movedDeckCards } from "@/decks/sample-decks"
 
 export function MovedToast({
-  name = "Pricing Strategy Review",
+  deck = { deck: "sample", name: "Pricing Strategy Review" },
   onUndo,
   onClose,
 }: {
   onClose?: () => void
-  name?: string
+  deck?: NoticeDeck
   onUndo?: (pointer: boolean) => void
 }) {
   return (
     <ActionPill
-      text={
-        <span className="flex flex-wrap items-baseline">
-          <bdi
-            title={name}
-            className="mr-1 line-clamp-2 max-w-full shrink-0 text-left font-medium [overflow-wrap:anywhere]"
-          >
-            {name}
-          </bdi>{" "}
-          <span className="text-white/80">moved to Trash</span>
-        </span>
-      }
+      text={deckNotice(deck, "moved")}
       action={productCopy.undo}
       onAct={(pointer) => onUndo?.(pointer)}
       onClose={onClose}

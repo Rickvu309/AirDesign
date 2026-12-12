@@ -35,7 +35,10 @@ export default async function drive({ page, signIn, post, capture, note, deckRou
   await capture("home-lists-deck")
   await page.getByRole("button", { name: `${named} actions` }).click()
   await page.getByRole("menuitem", { name: "Move to Trash" }).click()
-  await expect(page.getByText(`${named} moved to Trash`, { exact: true })).toBeVisible()
+  const moved = page.locator("[data-sonner-toast]")
+  await expect(moved.getByText(productCopy.moved, { exact: true })).toBeVisible()
+  await expect(moved.getByText(named, { exact: true })).toBeVisible()
+  await expect(moved.locator("[data-deck-thumbnail]")).toBeVisible()
   await capture("moved-to-trash")
   await expect
     .poll(async () => (await post(deckRoutes.list, {}, cookie)).json.trash?.map((entry) => entry.deck))

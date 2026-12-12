@@ -1,11 +1,13 @@
-import { X } from "lucide-react"
+import { RotateCcw, Undo2, X } from "lucide-react"
 import type { ReactNode } from "react"
 import { StatusPill } from "@/components/ui/status-pill"
 import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
 
+export type NoticeText = string | { title: string; detail: string; preview: ReactNode }
+
 const control =
-  "flex h-7 shrink-0 items-center justify-center rounded-lg motion-safe:transition-[background-color,color,scale] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.96]"
+  "flex h-8.5 shrink-0 items-center justify-center rounded-[var(--shape-card)] motion-safe:transition-[background-color,color,scale,translate,box-shadow] motion-safe:duration-150 motion-safe:ease-out motion-safe:enabled:active:scale-[0.96]"
 
 export function ActionPill({
   text,
@@ -14,38 +16,55 @@ export function ActionPill({
   onClose,
   error = false,
 }: {
-  text: ReactNode
+  text: NoticeText
   action?: string
   onAct?: (pointer: boolean) => void
   onClose?: (() => void) | undefined
   error?: boolean
 }) {
-  if (action === undefined) return <StatusPill layout="message">{text}</StatusPill>
+  if (action === undefined && typeof text === "string") return <StatusPill layout="message">{text}</StatusPill>
+  const Icon = error ? RotateCcw : Undo2
   return (
-    <StatusPill error={error} layout="action">
-      <span className="min-w-0 flex-1 py-1 text-pretty">{text}</span>
-      <button
-        type="button"
-        className={cn(
-          control,
-          "px-2.5 font-medium whitespace-nowrap",
-          error ? "bg-line/60 hover:bg-line active:bg-black/12" : "bg-white/12 hover:bg-white/20 active:bg-white/25",
-        )}
-        onClick={(event) => onAct?.(event.detail > 0)}
-      >
-        {action}
-      </button>
-      {onClose === undefined ? null : (
+    <StatusPill error={error && typeof text === "string"} layout="action">
+      {typeof text === "string" ? (
+        <span className="min-w-0 flex-1 text-pretty">{text}</span>
+      ) : (
+        <>
+          {text.preview}
+          <div className="min-w-0 flex-1">
+            <span className="block text-[length:var(--type-dense)] font-semibold tracking-dialog-title min-[420px]:text-[length:var(--type-body)]">
+              {text.title}
+            </span>
+            <bdi
+              title={text.detail}
+              className="mt-0.5 line-clamp-2 max-[420px]:line-clamp-1 text-left text-[length:var(--type-caption)] leading-4 text-muted-foreground"
+            >
+              {text.detail}
+            </bdi>
+          </div>
+        </>
+      )}
+      {action !== undefined && (
+        <button
+          type="button"
+          className={cn(
+            control,
+            "gap-1.5 border border-field-edge bg-background px-2 font-medium max-[420px]:text-[length:var(--type-caption)] whitespace-nowrap shadow-[var(--shadow-notice-key)] hover:bg-muted active:shadow-none motion-safe:active:translate-y-0.5 min-[420px]:px-3",
+          )}
+          onClick={(event) => onAct?.(event.detail > 0)}
+        >
+          {typeof text !== "string" && <Icon className="size-4 max-[420px]:hidden" aria-hidden="true" />}
+          {action}
+        </button>
+      )}
+      {onClose !== undefined && (
         <button
           type="button"
           aria-label={productCopy.close}
           onClick={onClose}
           className={cn(
             control,
-            "-ms-1.5 w-7",
-            error
-              ? "text-muted-foreground hover:bg-muted hover:text-foreground active:bg-line"
-              : "text-white/70 hover:bg-white/10 hover:text-white active:bg-white/15",
+            "-ms-1.5 w-7 text-muted-foreground hover:bg-black/5 hover:text-foreground active:bg-black/10",
           )}
         >
           <X className="size-3.5" aria-hidden="true" />

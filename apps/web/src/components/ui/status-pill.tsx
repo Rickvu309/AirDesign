@@ -15,8 +15,9 @@ export function StatusPill({
     <div
       className={cn(
         "pointer-events-auto flex h-auto min-h-10 w-max max-w-full items-center rounded-[var(--shape-dialog)] border border-transparent text-[length:var(--type-dense)] leading-ui-tight shadow-[var(--shadow-notice)] [overflow-wrap:anywhere]",
-        error ? "bg-background text-foreground" : "bg-foreground text-white",
-        layout === "action" ? "gap-2.5 py-1.5 ps-3 pe-1.5" : "px-3.5 py-2",
+        layout === "action"
+          ? "gap-2 bg-background bg-linear-to-b from-background to-muted/80 py-2 ps-2.5 pe-1.5 font-sans text-foreground min-[420px]:gap-3 min-[420px]:ps-3.5 min-[420px]:pe-2"
+          : "bg-foreground px-3.5 py-2 text-white",
       )}
     >
       {error ? <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-danger-text" /> : null}

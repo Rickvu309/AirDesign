@@ -1,6 +1,7 @@
 import { post, answered } from "@/decks/deck-request"
 import { PageToaster, settle, showFailed, showStatus, type ToastId } from "@/components/ui/page-notice"
 import { MobileHome } from "@/decks/mobile-home"
+import { deckNotice } from "@/decks/deck-notice"
 import { moveDeck } from "@/decks/move-deck"
 import { deckRoutes } from "@airdesign/catalog"
 import { dropDeck, sendQueued, starDeck } from "@airdesign/live"
@@ -9,16 +10,7 @@ import { toast } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import {
-  decksFoundOf,
-  noMatchTitleOf,
-  productCopy,
-  restoreFailedOf,
-  restoredOf,
-  restoringOf,
-  starredOf,
-  unstarredOf,
-} from "@/copy/product-copy"
+import { decksFoundOf, noMatchTitleOf, productCopy, starredOf, unstarredOf } from "@/copy/product-copy"
 import { DeckBrowser } from "@/decks/deck-browser"
 import { discardOpening } from "@/decks/discard-opening"
 import { openingDeck } from "@/lib/first-request"
@@ -216,13 +208,13 @@ export function Home({
     const held = onDeck() || document.activeElement?.closest("[data-sonner-toast]") != null
     const key = `restore-${deck.deck}`
     if (moved === undefined) settle(key)
-    const pending = showStatus(restoringOf(deck.name), moved)
+    const pending = showStatus(deckNotice(deck, "restoring"), moved)
     const ok = await answered(deckRoutes.restore.path, { deck: deck.deck })
     if (!ok) {
-      showFailed(key, restoreFailedOf(deck.name), () => void restore(deck), pending)
+      showFailed(key, deckNotice(deck, "restoreFailed"), () => void restore(deck), pending)
       return
     }
-    showStatus(restoredOf(deck.name), pending, 4000)
+    showStatus(deckNotice(deck, "restored"), pending, 4000)
     await refresh(shiftAt)
     if (held) keepFocus()
   }
@@ -233,9 +225,7 @@ export function Home({
       await refresh(shiftAt)
       if (held) keepFocus()
       toast.notice(
-        (id, close) => (
-          <MovedToast name={deck.name} onClose={close} onUndo={(pointer) => void restore(deck, pointer, id)} />
-        ),
+        (id, close) => <MovedToast deck={deck} onClose={close} onUndo={(pointer) => void restore(deck, pointer, id)} />,
         {
           id: pending,
         },

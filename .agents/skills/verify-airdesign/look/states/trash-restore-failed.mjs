@@ -1,3 +1,4 @@
+import { productCopy } from "../../bin/product-copy.mjs"
 import { expect } from "@playwright/test"
 
 async function drive(kit) {
@@ -22,10 +23,8 @@ async function drive(kit) {
   )
   await kit.page.goto("/trash")
   await kit.page.getByRole("button", { name: "Restore", exact: true }).click()
-  await kit.page
-    .getByText("Unable to restore Pricing Strategy Review", { exact: true })
-    .waitFor({ timeout: 3000 })
-    .catch(() => undefined)
+  await expect(kit.page.getByRole("button", { name: productCopy.payTryAgain, exact: true })).toBeVisible()
+  await expect(kit.page.locator("[data-sonner-toast]")).toContainText("Pricing Strategy Review")
   await expect(kit.page.getByRole("heading", { name: deck.name })).toBeVisible()
 }
 

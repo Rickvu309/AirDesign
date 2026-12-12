@@ -28,7 +28,7 @@ it("keeps custom action notices available with a named close control", () => {
   expect(entry?.duration).toBe(Infinity)
   const html = renderToStaticMarkup(createElement("div", null, entry?.jsx))
   expect(html).toContain('aria-label="Close"')
-  expect(html).toContain("bg-foreground")
+  expect(html).toContain(">Undo<")
 })
 
 it("keeps retry and close available on a light error notice", () => {

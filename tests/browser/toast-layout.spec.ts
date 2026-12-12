@@ -1,5 +1,5 @@
 import { creditsCopy } from "../../apps/web/src/copy/credits-copy"
-import { moveFailedOf, productCopy } from "../../apps/web/src/copy/product-copy"
+import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy"
 import { expect } from "@playwright/test"
 import { test } from "./deck-test"
@@ -9,7 +9,7 @@ test("a normal deck name stays whole on the trash notice", async ({ page }) => {
   await page.goto("/screens/s33-01-decks-trash-deck-moved-toast")
   const name = "Pricing Strategy Review"
   const notice = page.locator("[data-sonner-toast]")
-  await expect(notice).toContainText(`${name} moved to Trash`)
+  await expect(notice).toContainText(productCopy.moved)
   const deck = notice.locator("bdi")
   await expect(deck).toHaveText(name)
   const cut = await deck.evaluate((element) => {
@@ -20,13 +20,13 @@ test("a normal deck name stays whole on the trash notice", async ({ page }) => {
     return { clamp, tall, wide, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight }
   })
   expect(cut.clamp ? cut.tall : cut.wide).toBe(false)
-  const action = notice.locator("span").filter({ hasText: /^moved to Trash$/ })
-  await expect(action).toHaveText("moved to Trash")
+  const action = notice.getByText(productCopy.moved, { exact: true })
+  await expect(action).toBeVisible()
   const actionCut = await action.evaluate((element) => element.scrollWidth > element.clientWidth + 1)
   expect(actionCut).toBe(false)
 })
 
-test("a long deck name and the phrase after it share one left edge", async ({ page }) => {
+test("the outcome stays above a long deck name on the same left edge", async ({ page }) => {
   await page.setViewportSize({ width: 1470, height: 923 })
   await page.goto("/screens/s33-01-decks-trash-deck-moved-toast")
   const notice = page.locator("[data-sonner-toast]")
@@ -34,10 +34,10 @@ test("a long deck name and the phrase after it share one left edge", async ({ pa
   await deck.evaluate((element) => {
     element.textContent = "Quarterly pricing review for regional leads"
   })
-  const phrase = notice.locator("span").filter({ hasText: /^moved to Trash$/ })
+  const phrase = notice.getByText(productCopy.moved, { exact: true })
   const [deckBox, phraseBox] = await Promise.all([deck.boundingBox(), phrase.boundingBox()])
   if (deckBox === null || phraseBox === null) throw new Error("Missing notice parts")
-  expect(phraseBox.y).toBeGreaterThan(deckBox.y + deckBox.height - 1)
+  expect(deckBox.y).toBeGreaterThan(phraseBox.y + phraseBox.height - 1)
   expect(Math.abs(phraseBox.x - deckBox.x)).toBeLessThanOrEqual(0.5)
 })
 
@@ -109,46 +109,35 @@ test("multiline errors keep Try again and Close inside one white card", async ({
   await page.getByRole("button", { name: `${longName} actions` }).click()
   await page.getByRole("menuitem", { name: productCopy.moveToTrash }).click()
 
-  const failedMessage = moveFailedOf(longName)
-  const text = page.getByText(failedMessage, { exact: true })
+  const notice = page.locator("[data-sonner-toast]")
+  const text = notice.getByText(productCopy.moveFailed, { exact: true })
+  const name = notice.locator("bdi")
   await expect(text).toBeVisible()
-  const close = page.getByRole("button", { name: productCopy.close, exact: true })
-  await expect(close).toBeVisible()
-
-  const metrics = await page.evaluate((message) => {
-    const spans = [...document.querySelectorAll("[data-sonner-toast] span")]
-    const label = spans.find((node) => node.textContent === message)
-    const pill = label?.parentElement
-    const closeButton = document.querySelector(`[data-sonner-toast] button[aria-label="Close"]`)
-    if (!label || !pill || !closeButton) throw new Error("Missing error toast elements")
-    const range = document.createRange()
-    range.selectNodeContents(label)
-    const rects = [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0)
-    const textTop = Math.min(...rects.map((rect) => rect.top))
-    const textBottom = Math.max(...rects.map((rect) => rect.bottom))
-    const pillBox = pill.getBoundingClientRect()
-    const pillStyle = getComputedStyle(pill)
-    const closeBox = closeButton.getBoundingClientRect()
+  await expect(name).toHaveText(longName)
+  await expect(name).toHaveAttribute("title", longName)
+  const close = notice.getByRole("button", { name: productCopy.close, exact: true })
+  const retry = notice.getByRole("button", { name: productCopy.payTryAgain, exact: true })
+  const metrics = await close.evaluate((button) => {
+    const card = button.parentElement
+    if (!card) throw new Error("Missing notification")
+    const box = card.getBoundingClientRect()
     return {
-      lines: rects.length,
-      pillBg: pillStyle.backgroundColor,
-      closeInset: pillBox.right - closeBox.right,
-      topGap: textTop - pillBox.top,
-      bottomGap: pillBox.bottom - textBottom,
-      pillWidth: pillBox.width,
+      width: box.width,
+      inset: box.right - button.getBoundingClientRect().right,
+      background: getComputedStyle(card).backgroundColor,
     }
-  }, failedMessage)
-
-  expect(metrics.pillBg).toBe("rgb(255, 255, 255)")
-  expect(metrics.closeInset).toBeGreaterThan(0)
-  expect(metrics.pillWidth).toBeLessThanOrEqual(420)
-  expect(metrics.lines).toBeGreaterThanOrEqual(3)
-  expect(metrics.topGap).toBeGreaterThanOrEqual(9)
-  expect(metrics.bottomGap).toBeGreaterThanOrEqual(9)
+  })
+  expect(metrics.background).toBe("rgb(255, 255, 255)")
+  expect(metrics.inset).toBeGreaterThan(0)
+  expect(metrics.width).toBeLessThanOrEqual(420)
 
   await page.setViewportSize({ width: 320, height: 700 })
-  const retry = page.getByRole("button", { name: productCopy.payTryAgain, exact: true })
-  expect(await text.evaluate((label) => label.scrollWidth <= label.clientWidth)).toBe(true)
+  expect(
+    await text.evaluate((label) => label.scrollWidth <= label.clientWidth && label.scrollHeight <= label.clientHeight),
+  ).toBe(true)
+  expect(await name.evaluate((label) => label.clientHeight <= parseFloat(getComputedStyle(label).lineHeight) * 2)).toBe(
+    true,
+  )
   for (const control of [close, retry]) {
     await expect(control).toBeInViewport({ ratio: 1 })
     const box = await control.boundingBox()

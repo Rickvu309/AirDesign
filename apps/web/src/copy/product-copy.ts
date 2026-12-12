@@ -38,26 +38,6 @@ export function unstarredOf(name: string): string {
   return `Removed star from ${name}`
 }
 
-export function movingOf(name: string): string {
-  return `Moving ${name} to Trash`
-}
-
-export function restoringOf(name: string): string {
-  return `Restoring ${name}`
-}
-
-export function restoredOf(name: string): string {
-  return `Restored ${name}`
-}
-
-export function moveFailedOf(name: string): string {
-  return `Unable to move ${name} to Trash`
-}
-
-export function restoreFailedOf(name: string): string {
-  return `Unable to restore ${name}`
-}
-
 export function tabTitleOf(name: string): string {
   return `${name} - AirDesign`
 }
@@ -107,6 +87,12 @@ export const productCopy = {
   textRefused: "Unable to save this text. Copy it or try again.",
   editSetAsideTooLarge: "Edit undone. It was too large to save.",
   trashEmptyAction: "Delete for good",
+  moving: "Moving to Trash",
+  moved: "Moved to Trash",
+  moveFailed: "Couldn’t move to Trash",
+  restoring: "Restoring deck",
+  restored: "Deck restored",
+  restoreFailed: "Couldn’t restore deck",
   moveToTrash: "Move to Trash",
   starred: "Starred",
   starredEmpty: "Star a deck to keep it here.",
