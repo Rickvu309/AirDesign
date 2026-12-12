@@ -71,7 +71,7 @@ function same(left, right, message) {
 const release = (sha, fields = {}) => ({
   version: `airdesign@0.0.1+${sha}`,
   shortVersion: `airdesign@0.0.1+${sha.slice(0, 12)}`,
-  dateCreated: "2026-12-11T07:00:00.000000Z",
+  dateCreated: new Date().toISOString(),
   firstEvent: "2026-12-11T07:00:04.000000Z",
   lastEvent: "2026-12-11T09:41:55.000000Z",
   newGroups: 0,
