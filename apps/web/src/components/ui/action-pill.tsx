@@ -1,5 +1,6 @@
-import { RotateCcw, Undo2, X } from "lucide-react"
+import { X } from "lucide-react"
 import type { ReactNode } from "react"
+import { EditorIcon } from "@/components/ui/editor-icons"
 import { StatusPill } from "@/components/ui/status-pill"
 import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
@@ -23,26 +24,22 @@ export function ActionPill({
   error?: boolean
 }) {
   if (action === undefined && typeof text === "string") return <StatusPill layout="message">{text}</StatusPill>
-  const Icon = error ? RotateCcw : Undo2
   return (
     <StatusPill error={error && typeof text === "string"} layout="action">
       {typeof text === "string" ? (
         <span className="min-w-0 flex-1 text-pretty">{text}</span>
       ) : (
-        <>
-          {text.preview}
-          <div className="min-w-0 flex-1">
-            <span className="block text-[length:var(--type-dense)] font-semibold tracking-dialog-title min-[420px]:text-[length:var(--type-body)]">
-              {text.title}
-            </span>
-            <bdi
-              title={text.detail}
-              className="mt-0.5 line-clamp-2 max-[420px]:line-clamp-1 text-left text-[length:var(--type-caption)] leading-4 text-muted-foreground"
-            >
-              {text.detail}
-            </bdi>
-          </div>
-        </>
+        <div className="min-w-0 flex-1">
+          <span className="block text-[length:var(--type-dense)] font-semibold tracking-dialog-title min-[420px]:text-[length:var(--type-body)]">
+            {text.title}
+          </span>
+          <bdi
+            title={text.detail}
+            className="mt-0.5 line-clamp-2 max-[420px]:line-clamp-1 text-left text-[length:var(--type-caption)] leading-4 text-muted-foreground"
+          >
+            {text.detail}
+          </bdi>
+        </div>
       )}
       {action !== undefined && (
         <button
@@ -53,10 +50,13 @@ export function ActionPill({
           )}
           onClick={(event) => onAct?.(event.detail > 0)}
         >
-          {typeof text !== "string" && <Icon className="size-4 max-[420px]:hidden" aria-hidden="true" />}
+          {typeof text !== "string" && (
+            <EditorIcon name={error ? "restart" : "undo"} strokeWidth={2} className="max-[420px]:hidden" />
+          )}
           {action}
         </button>
       )}
+      {typeof text !== "string" && text.preview}
       {onClose !== undefined && (
         <button
           type="button"
