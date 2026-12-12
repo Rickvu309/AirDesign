@@ -27,6 +27,8 @@ export const presentCopy = {
   linkOff: "Turn off present link",
   linkRefused: "The present link didn't change. Try again.",
   missing: "This present link is off or doesn't exist.",
+  tooLarge: (megabytes: number) =>
+    `This deck holds more than ${String(megabytes)} MB of layers, too much to present from a link.`,
   empty: "This deck has no slides to show.",
   position: (at: number, count: number) => `Slide ${at} of ${count}`,
   goTo: (slide: string) => `Go to slide ${slide}`,

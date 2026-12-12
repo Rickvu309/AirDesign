@@ -173,3 +173,13 @@ it("reads an image the view asks for by its deck and hash, and decodes its bytes
   expect(viewMedia.result({ ok: false, refusal: "owner" })).toEqual({ ok: false, refusal: "owner" })
   expect(viewMedia.result({ ok: false, refusal: "missing" })).toMatchObject({ ok: false })
 })
+
+it("keeps which limit a refused edit met, so a tab tells a full account, deck or deck size apart", () => {
+  for (const field of ["account", "deck", "size"])
+    expect(doomRoutes.edit.result({ ok: false, refusal: "edit", refused: "limit", field })).toEqual({
+      ok: false,
+      refusal: "edit",
+      refused: "limit",
+      field,
+    })
+})

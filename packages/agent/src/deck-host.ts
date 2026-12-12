@@ -71,6 +71,7 @@ export type Shared =
         | "allowance"
         | "pictures"
         | "nested"
+        | "large"
         | "server"
     }
 

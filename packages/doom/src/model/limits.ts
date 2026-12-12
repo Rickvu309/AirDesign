@@ -4,6 +4,7 @@ export const limits = {
   decks: null,
   slides: 50,
   bytes: 70_000_000,
+  deckBytes: 10_000_000,
   media: 10_000_000,
   svgBytes: 1_000_000,
   svgElements: 10_000,

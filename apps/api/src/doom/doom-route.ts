@@ -17,7 +17,7 @@ import type { OriginalStore } from "../platform/original-store.js"
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import type { Sql } from "../platform/pool.js"
 import { roomForDeck } from "./account-room.js"
-import { createDoom, editDoom, openDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
+import { createDoom, editDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
 import { canEditDeck } from "./deck-access.js"
 import { byPerson } from "./edit-by.js"
 import { runReads } from "./agent-reach.js"
@@ -25,6 +25,8 @@ import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck
 import { downloadMedia, mediaBytes, uploadMedia } from "./media.js"
 import type { Track } from "../signals/signals.js"
 import type { CountClient } from "./older-clients.js"
+import { StreamedJson } from "./streamed-json.js"
+import { openedDoom, openedWhole } from "./streamed-open.js"
 
 type DoomVisit = {
   readonly options: {
@@ -153,7 +155,7 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
   return {
     open: (raw: unknown) =>
       answerRead(doomRoutes.open.read, fromChat(options, email, raw), (parsed) =>
-        openDoom(options.deck, parsed, email),
+        openedWhole(options.deck, parsed, email),
       ),
     since: (raw: unknown, signal: AbortSignal) =>
       answerRead(doomRoutes.since.read, fromChat(options, email, raw), async (read) => {
@@ -180,7 +182,8 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
   const deckRoute: typeof route = (served, answer) =>
     route(served, async (visit, parsed, email) => {
       visit.options.countClient(email, visit.req.headers[formatHeader], "app")
-      return stamped(await answer(visit, parsed, email))
+      const answered = await answer(visit, parsed, email)
+      return answered instanceof StreamedJson ? answered : stamped(answered)
     })
   return [
     route(deckRoutes.list, (visit, _parsed, email) => listDecks(visit.options.deck, email)),
@@ -204,7 +207,7 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
         () => roomForDeck(visit.options.deck, email, accountLimitsOf(visit.options)),
       ),
     ),
-    deckRoute(doomRoutes.open, (visit, parsed, email) => openDoom(visit.options.deck, parsed, email)),
+    deckRoute(doomRoutes.open, (visit, parsed, email) => openedDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.edit, (visit, parsed, email) =>
       editDoom(
         visit.options.deck,

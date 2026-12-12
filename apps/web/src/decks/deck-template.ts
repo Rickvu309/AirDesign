@@ -12,6 +12,8 @@ async function madeTemplateDeck(deck: string, keepImages: boolean): Promise<stri
     const made = templateRoutes.make.result(await post(templateRoutes.make.path, { deck, keepImages }))
     if (made.ok && made.template.deck !== undefined) return made.template.deck
     if (!made.ok && made.refusal === "nested") return { words: templateCopy.nestedTooDeep(limits.depth) }
+    if (!made.ok && made.refusal === "large")
+      return { words: templateCopy.tooLarge(Math.round(limits.deckBytes / 1_000_000)) }
     if (!made.ok && "resets" in made && typeof made.resets === "string")
       return { words: `${productCopy.usageLimitTitle}. ${usageLimitBodyOn(resetsWhen(made.resets))}` }
   } catch {

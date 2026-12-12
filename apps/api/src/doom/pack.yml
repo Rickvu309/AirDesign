@@ -34,6 +34,8 @@ public:
   - share-mail.ts
   - share-route.ts
   - spend-once.ts
+  - streamed-json.ts
+  - streamed-open.ts
   - templates.ts
 owns_tables:
   - deck.deck_share

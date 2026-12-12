@@ -9,11 +9,12 @@ import { DeckPresentLayer, useDeckPresent } from "./viewer/index"
 
 export type PresentedDeck = { readonly name: string; readonly view: doom.Doom }
 
-export async function readPresented(token: string): Promise<PresentedDeck | "newer" | undefined> {
+export async function readPresented(token: string): Promise<PresentedDeck | "newer" | "large" | undefined> {
   try {
     const response = await fetch(presentFoldPath(token), { headers: { accept: "application/json", ...formatHeaders } })
     const answer = presentRoutes.fold.result(await response.json())
     if (!answer.ok && answer.refusal === "newer") return "newer"
+    if (!answer.ok && answer.refusal === "large") return "large"
     return answer.ok ? { name: answer.name, view: answer.fold } : undefined
   } catch {
     return undefined
@@ -56,7 +57,7 @@ export function PresentShowing({ token, deck }: { readonly token: string; readon
 }
 
 export function PresentPage({ token }: { readonly token: string }) {
-  const [deck, setDeck] = useState<PresentedDeck | "loading" | "missing" | "newer">("loading")
+  const [deck, setDeck] = useState<PresentedDeck | "loading" | "missing" | "newer" | "large">("loading")
   useEffect(() => {
     let live = true
     void readPresented(token).then((found) => {
@@ -71,6 +72,8 @@ export function PresentPage({ token }: { readonly token: string }) {
   }, [deck])
   if (deck === "missing") return <PresentMissing text={presentCopy.missing} />
   if (deck === "newer") return <PresentMissing text={productCopy.newerVersionPage} />
+  if (deck === "large")
+    return <PresentMissing text={presentCopy.tooLarge(Math.round(doom.limits.deckBytes / 1_000_000))} />
   if (deck === "loading") return <main className="min-h-dvh bg-stage" data-present-page="loading" />
   return <PresentShowing token={token} deck={deck} />
 }

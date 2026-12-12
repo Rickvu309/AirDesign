@@ -29,6 +29,7 @@ export const doomRefusals = [
   "expired",
   "newer",
   "limit",
+  "large",
 ] as const
 
 export type DoomRefusal =
@@ -169,7 +170,7 @@ function refusalOf(body: Record<string, unknown>): DoomRefusal {
       refused: refused as doom.Refusal["refused"],
       ...(typeof node === "string" ? { node: node as doom.NodeId } : {}),
       ...(typeof prop === "string" ? { prop: prop as doom.WriteKey } : {}),
-      ...(field === "account" || field === "deck" ? { field } : {}),
+      ...(field === "account" || field === "deck" || field === "size" ? { field } : {}),
     }
   }
   return typeof refusal === "string" && (doomRefusals as readonly string[]).includes(refusal)

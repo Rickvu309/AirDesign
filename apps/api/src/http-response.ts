@@ -1,6 +1,8 @@
 import type { ServerResponse } from "node:http"
 import { bytesOf } from "@airdesign/doom"
 
+import { StreamedJson } from "./doom/streamed-json.js"
+
 type Cookie = string | readonly string[]
 
 export function sendJson(res: ServerResponse, status: number, body: unknown, cookie?: Cookie): void {
@@ -12,6 +14,39 @@ export function sendJson(res: ServerResponse, status: number, body: unknown, coo
     "content-length": bytesOf(payload),
   })
   res.end(payload)
+}
+
+export async function sendStreamed(res: ServerResponse, status: number, body: StreamedJson): Promise<void> {
+  if (res.writableEnded || res.destroyed) return
+  res.writeHead(status, { "content-type": "application/json; charset=utf-8" })
+  try {
+    for await (const piece of body.pieces()) {
+      if (res.destroyed) return
+      if (!res.write(piece)) await drained(res)
+      if (res.destroyed) return
+    }
+  } catch (error) {
+    res.destroy()
+    throw error
+  }
+  res.end()
+}
+
+function drained(res: ServerResponse): Promise<void> {
+  return new Promise((resolve) => {
+    const done = () => {
+      res.off("drain", done)
+      res.off("close", done)
+      resolve()
+    }
+    res.on("drain", done)
+    res.on("close", done)
+  })
+}
+
+export async function sendAnswer(res: ServerResponse, body: unknown): Promise<void> {
+  if (body instanceof StreamedJson) await sendStreamed(res, 200, body)
+  else sendJson(res, 200, body)
 }
 
 export function redirect(res: ServerResponse, location: string, cookie?: Cookie): void {

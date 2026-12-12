@@ -10,6 +10,7 @@ it("holds every cap on what one call answers in one place", () => {
     foundLines: 400,
     foundShown: 5,
     imagesPerCall: 10,
+    laidAheadChars: 2_000_000,
     layoutChecked: {
       texts: 1_000,
       chars: 20_000,
