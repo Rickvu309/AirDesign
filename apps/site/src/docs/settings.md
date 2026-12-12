@@ -224,7 +224,7 @@ Sends Aira's model calls to this address instead of Anthropic's. The Anthropic S
 
 ### AIRA_WEEKLY_ALLOWANCE
 
-Caps what each account spends on Aira's model each week, in US dollars, reset every Monday.
+Caps what each account spends on Aira's model each week, in US dollars. Aira's weekly usage resets each Monday at 00:00 UTC.
 
 - Value: an amount of US dollars, or off, such as `off`.
 - Default: `off` on your own server, `4` at the hosted service.

@@ -4,9 +4,11 @@ import PlainPage from "../site/plain-page.astro";
 ---
 
 <PlainPage route="/pricing" wide>
-  <h1 class="section-title text-center">Plans.</h1>
-  <p class="section-lead text-center">Your own agent is free on every plan, and never counted.</p>
-  <div class="mt-12 flex w-full justify-center">
+  <div class="max-[700px]:-mt-10 flex w-full flex-col items-center gap-3 min-[1200px]:flex-row min-[1200px]:items-baseline min-[1200px]:justify-between">
+    <h1 class="section-title">Plans.</h1>
+    <p class="section-lead pt-0 text-center min-[1200px]:text-2xl">For most people, <span class="max-[560px]:block">the right plan is the one <span class="inline-block">that costs nothing.</span></span></p>
+  </div>
+  <div class="mt-6 flex max-[700px]:mt-4 w-full justify-center">
     <PlanColumns />
   </div>
 </PlainPage>

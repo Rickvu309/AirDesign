@@ -1,148 +1,637 @@
 ---
 import CheckIcon from "../site/check-icon.astro";
-import { arrangedHeading, plannedMark, plans } from "./plans";
-import { leaveTokenKey, waitlistCopy } from "./waitlist";
+import PlanFigure from "./plan-figure.astro";
+import PlanWaitlist from "./plan-waitlist.astro";
+import { arrangedHeading, plannedHeading, plans } from "./plans";
+
+const slides = plans.map((plan, index) => ({
+  plan,
+  number: index + 1,
+  id: `plan-${plan.name.toLowerCase()}`,
+  today: plan.features.filter((feature) => !feature.planned && !feature.arranged),
+  later: plan.features.filter((feature) => feature.planned || feature.arranged),
+}));
 ---
 
-<div class="grid w-full max-w-[1120px] gap-5 text-left md:grid-cols-3">
-  {
-    plans.map((plan) => {
-      const today = plan.features.filter((feature) => !feature.arranged);
-      const arranged = plan.features.filter((feature) => feature.arranged);
-      return (
-        <section class="flex flex-col gap-6 rounded-3xl bg-background p-7 shadow-[inset_0_0_0_1px_var(--sheet),0px_12px_40px_var(--black-5)]" aria-label={plan.name}>
-          <div class="flex flex-col gap-3">
-            <h3 class="text-[length:var(--type-title)] font-semibold">{plan.name}</h3>
-            <div class="flex min-h-12 items-end gap-2">
-              <span class:list={["leading-none font-semibold", plan.price.startsWith("$") ? "text-[48px] tracking-[-1.5px]" : "text-[32px] tracking-[-0.8px]"]}>{plan.price}</span>
-            </div>
-            <p class="text-[length:var(--type-section)] text-quiet">{plan.note}</p>
+<div class="deck" data-deck>
+  <nav class="strip" aria-label="Plans">
+    {slides.map(({ plan, number, id }) => (
+      <a class="thumb pressable" href={`#${id}`} data-thumb={id} aria-current={number === 1 ? "true" : undefined}>
+        <span class="mini" aria-hidden="true">
+          <PlanFigure plan={plan} thumbnail />
+          <span class="proof">
+            <strong>{plan.name}</strong>
+            {plan.features.map(() => <span />)}
+          </span>
+        </span>
+        <span class="label">
+          <span>{number}</span>{plan.name}
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m6 3.5 4.5 4.5L6 12.5" />
+          </svg>
+        </span>
+      </a>
+    ))}
+  </nav>
+  <div class="stage" data-stage>
+    {slides.map(({ plan, id, today, later }) => (
+      <section id={id} aria-label={plan.name} tabindex="-1" data-slide>
+        <div class="slide">
+          <PlanFigure plan={plan} />
+          <header>
+            <h3>{plan.name}</h3>
+            <p class="font-serif">
+              {plan.note.split(/(?<=,) /).map((line) => (
+                <span class="block">{line.split(/ (?=from |on )/).map((phrase) => <><span class="inline-block text-balance">{phrase}</span>{" "}</>)}</span>
+              ))}
+            </p>
+          </header>
+          <div class:list={["details", { draft: plan.waitlist, conversation: plan.more }]}>
+            <ul>
+              {today.map(({ words }) => (
+                <li><CheckIcon size={16} weight={2.25} />{words}</li>
+              ))}
+            </ul>
+            {later.length > 0 && (
+              <>
+                <h4>{plan.waitlist ? plannedHeading : arrangedHeading}</h4>
+                <ul class:list={["later", { arranged: plan.more }]}>
+                  {later.map(({ words }) => <li>{words}</li>)}
+                </ul>
+              </>
+            )}
           </div>
-          <ul class="flex flex-col gap-3">
-            {today.map((feature) => (
-              <li class="flex items-start gap-2.5 text-[length:var(--type-section)] leading-snug">
-                <span class:list={["pt-0.5", feature.planned ? "text-quiet" : "text-primary"]}><CheckIcon size={15} /></span>
-                <span class:list={["flex-1", feature.planned && "text-muted-foreground"]}>{feature.words}</span>
-                {feature.planned && <span class="shrink-0 pt-0.5 text-[length:var(--type-caption)] text-quiet">{plannedMark}</span>}
-              </li>
-            ))}
-          </ul>
-          {arranged.length > 0 && (
-            <div class="flex flex-col gap-3">
-              <h4 class="text-[length:var(--type-caption)] font-semibold tracking-[0.6px] text-quiet uppercase">{arrangedHeading}</h4>
-              <ul class="flex flex-col gap-3">
-                {arranged.map((feature) => (
-                  <li class="text-[length:var(--type-section)] leading-snug text-muted-foreground">{feature.words}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div class="mt-auto flex flex-col gap-3 pt-2">
-            {plan.more && <a href={plan.more.href} class="text-link touch-target self-center text-[length:var(--type-dense)] text-muted-foreground underline underline-offset-2">{plan.more.label}</a>}
-            {plan.action ? (
-              <a href={plan.action.href} class:list={["h-11 rounded-[var(--shape-card)] px-4 text-[length:var(--type-section)]", plan.action.href.startsWith("mailto:") ? "touch-target pressable font-medium shadow-[inset_0_0_0_1px_var(--sheet)]" : "primary-button signature-button"]}>{plan.action.label}</a>
-            ) : plan.waitlist ? (
-              <div class="group flex flex-col gap-3" data-waitlist>
-                <form class="flex flex-col gap-3 group-data-[joined]:hidden" novalidate data-waitlist-form>
-                  <p id="waitlist-error" class="text-[length:var(--type-dense)] leading-[1.31] text-danger-text" role="alert" hidden data-waitlist-error></p>
-                  <label class="sr-only" for="waitlist-email">{waitlistCopy.label}</label>
-                  <input
-                    id="waitlist-email"
-                    class="sign-in-email h-11 w-full rounded-[var(--shape-card)] bg-background px-3.5 text-[length:var(--type-section)] placeholder:text-quiet"
-                    name="email"
-                    type="email"
-                    placeholder={waitlistCopy.placeholder}
-                    autocomplete="email"
-                    inputmode="email"
-                    autocapitalize="none"
-                    autocorrect="off"
-                    spellcheck="false"
-                    enterkeyhint="go"
-                    required
-                  />
-                  <button class="touch-target pressable h-11 cursor-pointer rounded-[var(--shape-card)] px-4 text-[length:var(--type-section)] font-medium shadow-[inset_0_0_0_1px_var(--sheet)] disabled:cursor-default" type="submit" data-waitlist-join>{waitlistCopy.join}</button>
-                </form>
-                <div class="hidden flex-col gap-3 group-data-[joined]:flex" data-waitlist-joined>
-                  <p tabindex="-1" data-focus-edge class="order-last flex h-11 items-center justify-center rounded-[var(--shape-card)] bg-[var(--navy-4)] text-[length:var(--type-section)] text-muted-foreground outline-none" data-waitlist-status>{waitlistCopy.joined}</p>
-                  <p class="text-center text-[length:var(--type-dense)] text-muted-foreground">{waitlistCopy.later}</p>
-                  <p class="text-center text-[length:var(--type-dense)] leading-[1.31] text-danger-text" role="alert" hidden data-waitlist-leave-error>{waitlistCopy.leaveFailed}</p>
-                  <button type="button" class="text-link touch-target cursor-pointer self-center text-[length:var(--type-dense)] text-muted-foreground underline underline-offset-2" data-waitlist-leave>{waitlistCopy.leave}</button>
-                </div>
-                <p class="sr-only" role="status" data-waitlist-said></p>
-              </div>
-              <script is:inline define:vars={{ leaveTokenKey }}>
-                try {
-                  if (localStorage.getItem(leaveTokenKey)) for (const box of document.querySelectorAll("[data-waitlist]")) box.dataset.joined = "";
-                } catch {}
-              </script>
-            ) : null}
+          <div class="actions">
+            {plan.waitlist && <PlanWaitlist />}
+            {plan.action && (
+              <a href={plan.action.href} data-plan-action class:list={["touch-target h-12 rounded-full px-6 text-[length:var(--type-section)] whitespace-nowrap",plan.more ? "write pressable" : "primary-button signature-button"]}>
+                {plan.action.label}
+                {plan.more && (
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 13 13 3M4 3h9v9" />
+                  </svg>
+                )}
+              </a>
+            )}
+            {plan.more && (
+              <a class="text-link touch-target text-[length:var(--type-body)] text-quiet underline decoration-[var(--field-edge)] underline-offset-4 hover:decoration-current" href={plan.more.href}>
+                {plan.more.label}
+              </a>
+            )}
           </div>
-        </section>
-      );
-    })
-  }
+        </div>
+      </section>
+    ))}
+  </div>
 </div>
 
+<style>
+  .deck {
+    display: grid;
+    grid-template-columns: 20% minmax(0, 1fr);
+    width: 100%;
+    max-width: 1248px;
+    background-color: var(--canvas);
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--black-10), 0 8px 32px var(--navy-6), 0 2px 4px var(--black-4);
+    overflow: clip;
+    text-align: start;
+    container-type: inline-size;
+  }
+
+  .strip {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2cqi;
+    padding: 3cqi 2cqi;
+    background-color: var(--background);
+    border-inline-end: 1px solid var(--line);
+  }
+
+  .thumb {
+    display: grid;
+    gap: 10px;
+    color: var(--quiet);
+    border-radius: 4px;
+    font-size: var(--type-body);
+    font-weight: 500;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .label svg {
+    margin-inline-start: auto;
+  }
+
+  .thumb[aria-current] .label svg {
+    visibility: hidden;
+  }
+
+  .label span {
+    font-size: var(--type-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mini {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+    padding: 6%;
+    align-items: center;
+    background: var(--background);
+    border-radius: 4px;
+    aspect-ratio: 1.6;
+    box-shadow: 0 0 0 1px var(--black-12), 0 2px 4px var(--black-4);
+  }
+
+  .thumb[aria-current] {
+    color: var(--index);
+  }
+
+  .thumb[aria-current] .mini {
+    outline: 2px solid var(--primary-strong);
+    outline-offset: 2px;
+  }
+
+  .proof {
+    display: grid;
+    gap: 2cqi;
+    font-size: 8cqi;
+    color: var(--foreground);
+  }
+
+  .proof span {
+    width: 90%;
+    height: 1.25cqi;
+    background-color: var(--field-edge);
+  }
+
+  .proof span:nth-child(odd) {
+    width: 72%;
+  }
+
+  .stage {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 1.6cqi;
+    padding: 3cqi;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  section {
+    position: relative;
+    display: grid;
+    scroll-snap-align: center;
+    container-type: inline-size;
+    background: var(--background);
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--black-6), 0 2px 4px var(--black-4), 0 10px 24px var(--black-5);
+  }
+
+  .slide {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    gap: 3cqi 10%;
+    padding: 5cqi 5%;
+    min-height: 56.25cqi;
+    font-size: clamp(0.9375rem, 1.8cqi, 1rem);
+    line-height: 1.45;
+  }
+
+  .slide > :global(.art) {
+    grid-row: span 3;
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: clamp(1.125rem, 2.35cqi, 1.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  header p {
+    margin-block-start: 0.55em;
+    font-size: 2.86cqi;
+    line-height: 1.15;
+    letter-spacing: -0.026em;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.54em;
+  }
+
+  li {
+    display: flex;
+    align-items: start;
+    gap: 0.65em;
+    text-wrap: balance;
+  }
+
+  li svg {
+    margin-block-start: calc((1lh - 16px) / 2);
+  }
+
+  h4 {
+    margin-block: 1.3em 0.65em;
+    font-size: var(--type-dense);
+    color: var(--quiet);
+    font-weight: 500;
+  }
+
+  .later li::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    margin: calc(0.5lh - 5px) 3px 0;
+    border: 1px dashed var(--neutral-edge);
+    border-radius: 2px;
+  }
+
+  .arranged li::before {
+    border: 1.5px dotted var(--quiet);
+    border-radius: 50%;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .actions > :global([data-waitlist]) {
+    flex: 1;
+    margin-block-end: -28px;
+  }
+
+  .write {
+    gap: 8px;
+    padding-inline: 18px 16px;
+    border: 1px solid var(--field-edge);
+    font-weight: 500;
+    box-shadow: 0 2px 4px var(--black-4);
+  }
+
+  @media (width >= 1200px) {
+    .strip {
+      padding: 2cqi 1cqi;
+      gap: 0.6cqi;
+    }
+
+    .thumb {
+      padding: 1cqi;
+      border-radius: 10px;
+      font-size: var(--type-section);
+    }
+
+    .thumb[aria-current] {
+      background: var(--blue-tint);
+    }
+  }
+
+  @media (width < 1200px) {
+    .label svg {
+      display: none;
+    }
+
+    .draft .later li {
+      display: block;
+      border: 1px dashed var(--field-edge);
+      border-radius: 4px;
+      padding: clamp(0.55em, 1.2cqi, 0.8em);
+      color: var(--quiet);
+    }
+
+    .draft .later li::before {
+      display: none;
+    }
+
+    .deck {
+      grid-template-columns: minmax(0, 1fr);
+      width: calc(100% + 5vw);
+      max-width: 960px;
+      flex-shrink: 0;
+    }
+
+    .strip {
+      flex-direction: row;
+      padding: 2cqi 3cqi;
+      gap: 4cqi;
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .thumb {
+      grid-template-columns: 46% 1fr;
+      align-items: center;
+      width: 33.33%;
+      gap: 2cqi;
+    }
+
+    .label {
+      gap: 6px;
+    }
+  }
+
+  @media (700px <= width < 1200px) {
+    .slide {
+      grid-template-columns: 35% minmax(0, 1fr);
+      padding: 6%;
+      gap: 4cqi 11%;
+      min-height: auto;
+    }
+
+    .slide > :global(.art) {
+      grid-row: span 2;
+      margin-block-end: 24px;
+    }
+
+    header {
+      align-self: end;
+    }
+
+    header p {
+      font-size: 3cqi;
+    }
+
+    .details {
+      display: grid;
+      grid-column: span 2;
+      grid-row: 3;
+      border-block-start: 1px solid var(--line);
+      padding-block-start: 4cqi;
+      margin-block-start: 2cqi;
+    }
+
+    .details > ul:only-child {
+      display: block;
+      columns: 2;
+      column-gap: 4cqi;
+    }
+
+    .details > ul:only-child li {
+      break-inside: avoid;
+      margin-block-end: 0.85em;
+    }
+
+    .conversation ul {
+      gap: 0.85em;
+    }
+
+    .conversation {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 3cqi;
+      align-items: start;
+    }
+
+    h4 {
+      margin-block-start: 0;
+    }
+
+    .conversation ul:first-child {
+      grid-row: span 2;
+    }
+
+    .draft {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      grid-template-rows: auto 1fr;
+      gap: 1rem 2rem;
+    }
+
+    .draft h4 {
+      margin: 0;
+      text-align: end;
+    }
+
+    .draft .later {
+      grid-column: span 2;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+    }
+
+    .draft .later li {
+      display: flex;
+      align-items: center;
+      padding-block: 1em;
+    }
+
+    .actions {
+      align-self: start;
+      flex-wrap: wrap;
+      gap: 0 12px;
+    }
+
+    .actions > :global([data-waitlist]) {
+      margin-block-end: -32px;
+    }
+  }
+
+  @media (width < 700px) {
+    .deck {
+      width: calc(100% + 13.334vw - 24px);
+      max-width: 500px;
+      border-radius: 14px;
+    }
+
+    .strip {
+      padding: 10px 14px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .thumb {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--type-dense);
+      min-height: 48px;
+      width: auto;
+      flex: 0 1 auto;
+    }
+
+    .mini {
+      width: clamp(26px, 9cqi, 40px);
+      grid-template-columns: 1fr;
+      aspect-ratio: 3 / 4;
+      padding: 2px;
+    }
+
+    .proof,
+    .label span {
+      display: none;
+    }
+
+    .stage {
+      padding: 14px 20px;
+      gap: 10px;
+    }
+
+    .slide {
+      padding: 7cqi 6cqi;
+      grid-template-columns: 38% minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr;
+      gap: 6cqi 7%;
+      font-size: clamp(0.875rem, 4.3cqi, 1rem);
+    }
+
+    .slide > :global(.art) {
+      grid-row: auto;
+      margin-block-end: 5px;
+    }
+
+    .slide > :global(.art:has(.selection)) {
+      margin-block-end: 32px;
+    }
+
+    header {
+      display: contents;
+    }
+
+    h3 {
+      align-self: center;
+      margin-block-end: 5px;
+      font-size: 9.5cqi;
+    }
+
+    header p {
+      grid-column: span 2;
+      margin: 0;
+      font-size: clamp(1.15rem, 6.4cqi, 1.625rem);
+      line-height: 1.2;
+    }
+
+    .details {
+      grid-row: 4;
+      grid-column: span 2;
+    }
+
+    .details > ul:only-child {
+      height: 100%;
+      align-content: space-between;
+      gap: 0.8em;
+    }
+
+    .draft {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .draft .later {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+    }
+
+    .draft .later li {
+      display: grid;
+      align-items: center;
+    }
+
+    .actions {
+      grid-column: span 2;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .actions > * {
+      width: 100%;
+    }
+
+    .actions > :global([data-waitlist]) {
+      margin-block-end: calc(6px - 6cqi);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .thumb:not([aria-current]):hover {
+      color: var(--index);
+    }
+
+    .thumb:not([aria-current]):hover .mini {
+      outline: 2px solid var(--field-edge);
+      outline-offset: 2px;
+    }
+
+    .write:hover {
+      background-color: var(--canvas);
+    }
+  }
+</style>
+
 <script>
-  import { joinWaitlist, leaveWaitlist, waitlistCopy } from "./waitlist";
+  const deck = document.querySelector<HTMLElement>("[data-deck]");
+  const stage = deck?.querySelector<HTMLElement>("[data-stage]");
+  if (deck && stage) {
+    const slides = [...stage.querySelectorAll<HTMLElement>("[data-slide]")];
+    const links = [...deck.querySelectorAll<HTMLAnchorElement>("[data-thumb]")];
+    const current = () => Math.round((stage.scrollLeft / (stage.scrollWidth - stage.clientWidth)) * (slides.length - 1));
+    const follow = () => {
+      const active = links[current()];
+      if (!active || active.hasAttribute("aria-current")) return;
+      for (const link of links) {
+        if (link === active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+      if (slides.some(({ id }) => `#${id}` === location.hash)) history.replaceState(null, "", active.hash);
+    };
+    stage.addEventListener("scroll", follow);
+    follow();
 
-  for (const box of document.querySelectorAll<HTMLElement>("[data-waitlist]")) {
-    const form = box.querySelector<HTMLFormElement>("[data-waitlist-form]");
-    const input = box.querySelector<HTMLInputElement>("input[name=email]");
-    const error = box.querySelector<HTMLElement>("[data-waitlist-error]");
-    const join = box.querySelector<HTMLButtonElement>("[data-waitlist-join]");
-    const leave = box.querySelector<HTMLButtonElement>("[data-waitlist-leave]");
-    const leaveError = box.querySelector<HTMLElement>("[data-waitlist-leave-error]");
-    const status = box.querySelector<HTMLElement>("[data-waitlist-status]");
-    const said = box.querySelector<HTMLElement>("[data-waitlist-said]");
-    if (!form || !input || !error || !join || !leave || !leaveError || !status || !said) continue;
+    const arrival = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.3) continue;
+        entry.target.setAttribute("data-current", "");
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.3 });
+    for (const slide of slides) arrival.observe(slide);
 
-    const clearError = () => {
-      error.hidden = true;
-      error.textContent = "";
-      input.removeAttribute("aria-invalid");
-      input.removeAttribute("aria-describedby");
+    const show = (slide: HTMLElement, smooth: boolean) => {
+      const motion = smooth && matchMedia("(width < 700px) and (prefers-reduced-motion: no-preference)").matches;
+      const left = (slides.indexOf(slide) / (slides.length - 1)) * (stage.scrollWidth - stage.clientWidth);
+      stage.scrollTo({ left, behavior: motion ? "smooth" : "instant" });
+      slide.focus({ preventScroll: true });
     };
 
-    input.addEventListener("input", clearError);
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (join.disabled) return;
-      clearError();
-      said.textContent = "";
-      join.disabled = true;
-      join.textContent = waitlistCopy.joining;
-      const answer = await joinWaitlist("", input.value);
-      join.disabled = false;
-      join.textContent = waitlistCopy.join;
-      if (answer.joined) {
-        input.value = "";
-        leaveError.hidden = true;
-        box.dataset.joined = "";
-        status.focus();
-        return;
-      }
-      error.textContent = answer.message;
-      error.hidden = false;
-      input.setAttribute("aria-describedby", error.id);
-      if (answer.badAddress) input.setAttribute("aria-invalid", "true");
-      input.focus();
+    links.forEach((link, index) => {
+      link.addEventListener("click", (event) => {
+        const slide = slides[index];
+        if (!slide || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(slide, event.detail > 0);
+      });
     });
 
-    leave.addEventListener("click", async () => {
-      if (leave.disabled) return;
-      leave.disabled = true;
-      leaveError.hidden = true;
-      const left = await leaveWaitlist("");
-      leave.disabled = false;
-      if (!left) {
-        leaveError.hidden = false;
-        return;
+    addEventListener("hashchange", () => {
+      const slide = slides.find(({ id }) => `#${id}` === location.hash);
+      if (slide) show(slide, false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!(event.target instanceof HTMLElement) || event.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (event.target !== document.body && !deck.contains(event.target)) return;
+      const by = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!by) return;
+      const rect = stage.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= innerHeight) return;
+      const slide = slides[current() + by];
+      if (slide) {
+        event.preventDefault();
+        show(slide, false);
       }
-      delete box.dataset.joined;
-      said.textContent = waitlistCopy.left;
-      input.focus();
     });
   }
 </script>
