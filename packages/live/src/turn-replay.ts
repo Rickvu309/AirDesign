@@ -5,7 +5,11 @@ import { relaySteps, type Step } from "./doom-steps.js"
 
 const setAside: ReadonlySet<doom.Refusal["refused"]> = new Set(["shape", "limit", "person", "run-fenced", "last-slide"])
 
-export const catchingUpResolves = (refused: doom.Refusal["refused"]): boolean => !setAside.has(refused)
+const nestedTooDeep = ({ refused, prop }: Pick<doom.Refusal, "refused" | "prop">): boolean =>
+  refused === "limit" && prop === "parent"
+
+export const catchingUpResolves = (answer: Pick<doom.Refusal, "refused" | "prop">): boolean =>
+  !setAside.has(answer.refused) || nestedTooDeep(answer)
 
 type Turn = Exclude<doom.Undoable, { readonly pressed: doom.Pressed }>
 export type Pressed = Omit<doom.Pressed, "writes"> & {

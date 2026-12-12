@@ -13,11 +13,13 @@
 \* the step off and answers nothing. Otherwise the turn paints at once and lands, or, offline, waits in the queue,
 \* and the step that puts it back goes on the other stack. A redo does the same from the redo stack.
 \* On reconnect the queue replays in order. The deck refuses a write to a deleted layer (`missing`) and a write
-\* whose base is older than what the other tab wrote (`stale`), the whole edit either way. Whatever content
-\* refusal catching up resolves, a refused turn drops each write on a layer that does not stand and each write on
-\* a property the other tab wrote since the press (`onStandingOnly`, the same judge as `invert` and
-\* `onStandingLayers`) and is sent again with the rest. A turn with nothing left is taken off quietly with the
-\* step that would put it back, as an undo online answers nothing.
+\* whose base is older than what the other tab wrote (`stale`), the whole edit either way. The deck judges a layer
+\* nested past the depth limit first, so it may name that limit for a stale turn; catching up resolves it too, and
+\* a turn rebuilt that still nests too deep is set aside. Whatever content refusal catching up resolves, a refused
+\* turn drops each write on a layer that does not stand and each write on a property the other tab wrote since the
+\* press (`onStandingOnly`, the same judge as `invert` and `onStandingLayers`) and is sent again with the rest. A
+\* turn with nothing left is taken off quietly with the step that would put it back, as an undo online answers
+\* nothing.
 \* Edits are numbered from 1 in the order they are made. xT, xC, xN and xP are what the server holds (xP is 1
 \* while the title stands, 0 once deleted), wT, wC and wN the edit that wrote each last. vT, vC, vN, vwT, vwC and
 \* vwN are what the tab shows. turned is the set of turns and others the other tab's edits, each as bits. qa and
