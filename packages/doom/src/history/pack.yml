@@ -10,6 +10,7 @@ door:
     copy-writes.ts: [Clipboard, Copies, copiedMove, duplicateWrites, pasteWrites, remappedValue]
     deck-name-from-title.ts: [deckNameFollows, nameFromTitleWrites]
     doom-tree.ts: [Grown, Tree, TreeNode, TreeRefused, TreeSlide, doomFromTree]
+    edit-limits.ts: [textGrownPast]
     freed-line-ends.ts: [freeLineEnds, freedEnds, lostBy, mayLeaveDeck]
     invert-run.ts: [Replaced, RunEdit, Undone, invertRun, readRunEdit, replacedBy]
     invert.ts: [invert]

@@ -19,7 +19,7 @@ import {
   type Mark,
   type TextSlice,
 } from "./text-edit"
-import type { EditorClient } from "../deck-session/index"
+import { refusalText, tellRefusal, type EditorClient } from "../deck-session/index"
 import { refusedText, type Sent } from "./text-refused"
 import { moved, noHistory, recorded, turned, type Changed, type Kept, type Run, type TextHistory } from "./text-history"
 
@@ -269,8 +269,15 @@ export function useTextSession(
   function change(next: Partial<Session> & { readonly draft: doom.Text }, changed: Changed | null = null) {
     const now = ref.current
     if (now === null) return
-    if (next.draft !== now.draft)
+    if (next.draft !== now.draft) {
+      const view = viewRef.current
+      const refused = doom.textGrownPast(now.node, propOf(view.nodes.get(now.node), "text"), next.draft)
+      if (refused !== undefined) {
+        tellRefusal(refusalText(view, refused))
+        return
+      }
       history.current = recorded(history.current, keptOf(now), changed, next.anchor ?? now.anchor)
+    }
     set({ ...now, ...next, sync: now.sync + 1 })
   }
 
