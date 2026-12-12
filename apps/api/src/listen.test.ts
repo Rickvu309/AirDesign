@@ -58,6 +58,18 @@ globalThis.fetch = async (address, init) => {
 }
 `
 
+function captureResend(capture: string): string {
+  return `
+import { writeFileSync } from "node:fs"
+globalThis.fetch = async (address, init) => {
+  if (String(address) === "https://api.resend.com/emails" && init?.method === "POST") {
+    writeFileSync(${JSON.stringify(capture)}, init.body)
+  }
+  return new Response("{}", { status: 200 })
+}
+`
+}
+
 function childEnv(values: Record<string, string | undefined>): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = {
     ...process.env,
@@ -425,17 +437,7 @@ describe("start entry", () => {
     const stem = path.join(os.tmpdir(), `airdesign-hosted-${randomBytes(4).toString("hex")}`)
     const preload = `${stem}.mjs`
     const capture = `${stem}.json`
-    await writeFile(
-      preload,
-      [
-        'import { writeFileSync } from "node:fs"',
-        "globalThis.fetch = async (_url, init) => {",
-        `  writeFileSync(${JSON.stringify(capture)}, String(init.body))`,
-        '  return new Response("{}", { status: 200 })',
-        "}",
-        "",
-      ].join("\n"),
-    )
+    await writeFile(preload, captureResend(capture))
     try {
       child = spawnEntry(
         childEnv({
@@ -491,17 +493,7 @@ describe("start entry", () => {
     const preload = `${stem}.mjs`
     const capture = `${stem}.json`
     await mkdir(path.dirname(preload), { recursive: true })
-    await writeFile(
-      preload,
-      [
-        'import { writeFileSync } from "node:fs"',
-        "globalThis.fetch = async (_url, init) => {",
-        `  writeFileSync(${JSON.stringify(capture)}, String(init.body))`,
-        '  return new Response("{}", { status: 200 })',
-        "}",
-        "",
-      ].join("\n"),
-    )
+    await writeFile(preload, captureResend(capture))
     const email = `person${randomBytes(4).toString("hex")}@example.com`
     try {
       child = spawnEntry(
