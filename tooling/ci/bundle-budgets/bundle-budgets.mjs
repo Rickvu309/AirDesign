@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { gzipSync } from "node:zlib"
 
-export const budgets = { deckViewGzip: 253210, sharedChunks: 2123 }
+export const budgets = { deckViewGzip: 253370, sharedChunks: 2123 }
 
 export const budgetsFile = "tooling/ci/bundle-budgets/bundle-budgets.mjs"
 export const command = "pnpm bundle-budgets"

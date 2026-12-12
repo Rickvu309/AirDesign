@@ -4,7 +4,7 @@ import { type NodeType, type PropName, holds, props } from "../model/index.js"
 import { readWriteIn } from "../model/index.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import type { Landed, Node, Run, Doom, Write } from "../model/index.js"
-import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf, upFrom } from "../model/index.js"
+import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf } from "../model/index.js"
 import { type Counts, carryCounts, countDelta, countsOf, hasDeck, noChange } from "./edit-counts.js"
 import { parentLanding } from "../model/index.js"
 import type { End } from "../model/index.js"
@@ -23,6 +23,7 @@ import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
 import { movedUnderRunUndo } from "./run-undo-fence.js"
 import { relinkedOver } from "./link-back.js"
+import { forgetKept, heldUnder, holdsAny, underDropped } from "./held-under.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
 type Working = {
@@ -35,6 +36,8 @@ type Working = {
   readonly copied: Set<NodeId>
   readonly ownRevs: Set<NodeId>
   readonly keptDeleted: Set<NodeId>
+  readonly dropped: Set<NodeId>
+  readonly kept: Set<NodeId>
   regrouped: boolean
 }
 
@@ -65,6 +68,8 @@ function open(doom: Doom): Working {
     copied: new Set(),
     ownRevs: new Set(),
     keptDeleted: new Set(),
+    dropped: new Set(),
+    kept: new Set(),
     regrouped: false,
   }
 }
@@ -141,21 +146,6 @@ function removeChild(work: Working, parent: NodeId, node: NodeId): void {
   if (list.length > 0) return
   work.children.delete(parent)
   work.copied.delete(parent)
-}
-
-function holdsAny(work: Working, frame: NodeId, layers: ReadonlySet<NodeId>): boolean {
-  for (const layer of layers) if (layer !== frame && reaches(work, layer, frame)) return true
-  return false
-}
-
-function reaches(work: Working, from: NodeId, target: NodeId): boolean {
-  for (const at of upFrom(work.nodes, from)) if (at.id === target) return true
-  return false
-}
-
-function underLayerDeletedHere(work: Working, doom: Doom, from: NodeId): boolean {
-  for (const at of upFrom(work.nodes, from)) if (parentOf(at) === null) return parentOf(doom.nodes.get(at.id)) !== null
-  return false
 }
 
 function place(work: Working, node: Node, value: Parent | null, at: Rev): void {
@@ -287,11 +277,18 @@ function landParent(work: Working, doom: Doom, read: Write, node: Node, parent: 
     if (
       target === undefined ||
       (parentOf(target) === null && !restoringBlock && !takesBackDelete(doom, read)) ||
-      underLayerDeletedHere(work, doom, parent.id)
+      (work.dropped.size > 0 && underDropped(work, parent.id))
     )
       return refuse("missing", id, key)
     if (!(holds[target.type] as readonly NodeType[]).includes(node.type)) return refuse("shape", id, key)
-    if (reaches(work, parent.id, id)) return refuse("cycle", id, key)
+    if (heldUnder(work, id, parent.id)) return refuse("cycle", id, key)
+  }
+  if (parent === null) {
+    forgetKept(work, id)
+    if (parentOf(doom.nodes.get(id)) !== null) work.dropped.add(id)
+  } else {
+    work.dropped.delete(id)
+    if (work.kept.has(id)) underDropped(work, parent.id)
   }
   place(work, node, parent, at)
   stampOne(work, id, "parent", at)
