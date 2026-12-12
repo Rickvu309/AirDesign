@@ -4,7 +4,7 @@ import os from "node:os"
 import path from "node:path"
 import { test } from "node:test"
 import { readsMarks, scanMarks } from "../source-checks/banned-marks.mjs"
-import { changelogFaults, cleanTitle, parseChangelog, renderChangelog, sortPull } from "./changelog.mjs"
+import { changelogFaults, cleanTitle, parseChangelog, readChangelog, renderChangelog, sortPull } from "./changelog.mjs"
 
 const pull = (title, files, body = "") => sortPull({ title, files, body })
 
@@ -131,7 +131,10 @@ test("the banned-marks check reads the changelog, and the committed changelog ha
   const root = path.resolve(import.meta.dirname, "../..")
   assert.equal(readsMarks("CHANGELOG.md"), true)
   assert.deepEqual(changelogFaults(root), [])
-  assert.ok(fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8").split("\n").length < 20)
+  const firstRelease = readChangelog(root).at(-1)
+  assert.equal(firstRelease.version, "0.0.1")
+  assert.ok(firstRelease.counts)
+  assert.ok(renderChangelog([firstRelease]).split("\n").length < 20)
   assert.deepEqual(
     scanMarks(root).filter((fault) => fault.startsWith("CHANGELOG.md")),
     [],
