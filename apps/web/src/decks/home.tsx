@@ -1,12 +1,5 @@
 import { post, answered } from "@/decks/deck-request"
-import {
-  pageToastOptions,
-  PageToaster,
-  settle,
-  showFailed,
-  showStatus,
-  type ToastId,
-} from "@/components/ui/page-notice"
+import { PageToaster, settle, showFailed, showStatus, type ToastId } from "@/components/ui/page-notice"
 import { MobileHome } from "@/decks/mobile-home"
 import { moveDeck } from "@/decks/move-deck"
 import { deckRoutes } from "@airdesign/catalog"
@@ -239,10 +232,14 @@ export function Home({
     await moveDeck(deck, async (pending) => {
       await refresh(shiftAt)
       if (held) keepFocus()
-      toast.notice((id) => <MovedToast name={deck.name} onUndo={(pointer) => void restore(deck, pointer, id)} />, {
-        ...pageToastOptions,
-        id: pending,
-      })
+      toast.notice(
+        (id, close) => (
+          <MovedToast name={deck.name} onClose={close} onUndo={(pointer) => void restore(deck, pointer, id)} />
+        ),
+        {
+          id: pending,
+        },
+      )
     })
   }
 
