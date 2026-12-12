@@ -1,6 +1,6 @@
 import { deckRoutes } from "@airdesign/catalog"
 import { afterEach, expect, it, vi } from "vitest"
-import { moveFailedOf } from "@/copy/product-copy"
+import { productCopy } from "@/copy/product-copy"
 import { showFailed } from "@/components/ui/page-notice"
 import { moveDeck } from "./move-deck"
 
@@ -38,6 +38,11 @@ for (const failure of ["refused", "network"]) {
     const navigate = vi.fn()
     await moveDeck({ deck: "deck", name: "Plan" }, navigate)
     expect(navigate).not.toHaveBeenCalled()
-    expect(showFailed).toHaveBeenCalledWith("move-deck", moveFailedOf("Plan"), expect.any(Function), "pending")
+    expect(showFailed).toHaveBeenCalledWith(
+      "move-deck",
+      expect.objectContaining({ title: productCopy.moveFailed, detail: "Plan" }),
+      expect.any(Function),
+      "pending",
+    )
   })
 }

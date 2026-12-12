@@ -14,10 +14,8 @@ async function drive(kit) {
   await kit.page.getByRole("menuitem", { name: productCopy.moveToTrash }).click()
   await failed
   await expect(kit.page.getByRole("menu")).toHaveCount(0)
-  await kit.page
-    .getByText("Unable to move Pricing Strategy Review to Trash", { exact: true })
-    .waitFor({ timeout: 3000 })
-    .catch(() => undefined)
+  await expect(kit.page.getByRole("button", { name: productCopy.payTryAgain, exact: true })).toBeVisible()
+  await expect(kit.page.locator("[data-sonner-toast]")).toContainText("Pricing Strategy Review")
 }
 
 export default { name: "trash-move-failed", design: "/screens/s33-01-decks-trash-deck-moved-toast", drive }

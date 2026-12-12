@@ -1,9 +1,8 @@
 import type { CSSProperties } from "react"
 import { toast } from "@/components/ui/toast"
-import { StatusPill } from "@/components/ui/status-pill"
 import { productCopy } from "@/copy/product-copy"
 import { Toaster } from "@/components/ui/sonner"
-import { ActionPill } from "@/components/ui/action-pill"
+import { ActionPill, type NoticeText } from "@/components/ui/action-pill"
 
 export type ToastId = string | number
 
@@ -33,7 +32,7 @@ export function settle(key: string) {
   toast.dismiss(shown)
 }
 
-export function showFailed(key: string, text: string, retry: () => void, over?: ToastId) {
+export function showFailed(key: string, text: NoticeText, retry: () => void, over?: ToastId) {
   settle(key)
   const shown = toast.notice(
     (_, close) => <ActionPill text={text} action={productCopy.payTryAgain} onAct={retry} onClose={close} error />,
@@ -44,11 +43,14 @@ export function showFailed(key: string, text: string, retry: () => void, over?: 
   failures.set(key, shown)
 }
 
-export function showStatus(text: string, id?: ToastId, duration = Number.POSITIVE_INFINITY) {
+export function showStatus(text: NoticeText, id?: ToastId, duration = Number.POSITIVE_INFINITY) {
   return toast.custom(
-    () => (
+    (shown) => (
       <div className="flex justify-center">
-        <StatusPill layout="message">{text}</StatusPill>
+        <ActionPill
+          text={text}
+          onClose={typeof text === "string" || !Number.isFinite(duration) ? undefined : () => toast.dismiss(shown)}
+        />
       </div>
     ),
     { ...fitToastOptions, ...(id === undefined ? {} : { id }), duration },
