@@ -1,0 +1,304 @@
+---
+import type { Plan } from "./plans";
+
+interface Props {
+  plan: Plan;
+  thumbnail?: boolean;
+}
+
+const { plan, thumbnail } = Astro.props;
+---
+
+<span class="art font-serif">
+  {plan.waitlist ? (
+    <span class="placeholder">
+      <span class:list={{ editing: !thumbnail }}>
+        <span>{plan.price}</span>
+        {!thumbnail && <span class="caret" aria-hidden="true"><span class="name font-sans">Aira</span></span>}
+      </span>
+    </span>
+  ) : plan.more ? (
+    <span class="exchange">
+      <span>{plan.price.split(" ")[0]}</span>
+      <span class="answer">{plan.price.slice(plan.price.indexOf(" "))}</span>
+      {!thumbnail && <span class="typing" aria-hidden="true"><i /><i /><i /></span>}
+    </span>
+  ) : (
+    <span class="selection">
+      <span class="currency">{plan.price[0]}</span>{plan.price.slice(1)}
+      {!thumbnail && (
+        <span aria-hidden="true" class="box">
+          <span class="handles" />
+          <span class="handles" />
+          <span class="pointer font-sans">
+            <svg viewBox="0 0 24 26" fill="currentColor" stroke="var(--background)" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M2 2 22 16 11.5 16.5 6 25Z" />
+            </svg>
+            <span class="name">Aira</span>
+          </span>
+        </span>
+      )}
+    </span>
+  )}
+</span>
+
+<style>
+  .art {
+    display: grid;
+    container-type: inline-size;
+    place-items: center;
+    width: 100%;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .selection {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    font-size: 93cqi;
+    font-weight: 380;
+    font-variant-numeric: tabular-nums;
+    transform: rotate(-8deg);
+    line-height: 0.64;
+    padding-block-start: 0.17em;
+    padding-inline: 0.05em;
+  }
+
+  .currency {
+    font-size: 0.38em;
+    margin-block-start: 0.05em;
+  }
+
+  .box,
+  .handles,
+  .pointer {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .box {
+    inset: 0;
+    border: 1.5px solid var(--layer-hover-edge);
+  }
+
+  .handles {
+    inset-inline: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 0;
+  }
+
+  .handles:first-child {
+    top: 0;
+  }
+
+  .handles:nth-child(2) {
+    bottom: 0;
+  }
+
+  .handles::before,
+  .handles::after {
+    content: "";
+    width: clamp(6px, 2.2cqi, 10px);
+    aspect-ratio: 1;
+    background: var(--background);
+    border: 1.5px solid var(--layer-hover-edge);
+    transform: translateX(-50%);
+  }
+
+  .handles::after {
+    transform: translateX(50%);
+  }
+
+  .pointer {
+    top: 100%;
+    left: 100%;
+    transform: rotate(8deg);
+    transform-origin: top left;
+    color: var(--primary-strong);
+    font-size: clamp(12px, 4cqi, 16px);
+    font-weight: 500;
+    filter: drop-shadow(0 2px 2px var(--navy-10));
+  }
+
+  .pointer svg {
+    width: 1.65em;
+  }
+
+  .pointer .name {
+    margin: -0.35em 0 0 1.25em;
+  }
+
+  .name {
+    display: block;
+    font-size: clamp(12px, 4cqi, 16px);
+    font-weight: 500;
+    letter-spacing: normal;
+    padding: 0.45em 0.7em;
+    background: var(--primary-strong);
+    color: var(--background);
+    border-radius: 0.2em 1em 1em 1em;
+  }
+
+  .placeholder {
+    width: 96%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1.45;
+    border: max(1px, 0.4cqi) dashed var(--placeholder-edge);
+    color: var(--placeholder-prompt);
+    font-size: 27cqi;
+    letter-spacing: -0.055em;
+  }
+
+  .placeholder > span {
+    position: relative;
+    padding: 0.14em 0.07em 0.08em;
+    line-height: 0.86;
+  }
+
+  .editing {
+    color: var(--foreground);
+    isolation: isolate;
+  }
+
+  .editing::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--primary-15);
+  }
+
+  .caret {
+    position: absolute;
+    inset: 0;
+    border-inline-end: max(1.5px, 0.55cqi) solid var(--primary-strong);
+  }
+
+  .caret .name {
+    position: absolute;
+    inset-block-end: 100%;
+    border-radius: 1em 1em 1em 0.15em;
+    inset-inline-start: 100%;
+  }
+
+  .exchange {
+    display: flex;
+    flex-direction: column;
+    width: 94%;
+    font-size: 27cqi;
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  .exchange span {
+    align-self: start;
+    border-radius: 0.54em 0.54em 0.54em 0.08em;
+    background-color: var(--canvas);
+    padding: 0.23em 0.3em 0.06em;
+    transform: rotate(-6deg);
+  }
+
+  .exchange .answer {
+    align-self: end;
+    margin-block-start: -0.06em;
+    border-radius: 0.54em 0.54em 0.08em 0.54em;
+    background-color: var(--blue-tint);
+    color: var(--tint-text);
+    transform: rotate(5deg);
+  }
+
+  .exchange .typing {
+    display: flex;
+    align-items: center;
+    gap: 0.06em;
+    padding: 0.15em 0.2em;
+    margin-block-start: -0.18em;
+  }
+
+  .typing i {
+    width: 0.1em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--neutral-edge);
+  }
+
+  @media (width < 1200px) {
+    .caret .name {
+      inset-inline: auto 0;
+      border-radius: 1em 1em 0.15em 1em;
+    }
+  }
+
+  @media (width < 700px) {
+    .pointer {
+      top: 99%;
+      left: -2%;
+    }
+
+    .pointer svg {
+      width: 1.4em;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-current]) .selection {
+      animation: place var(--ease-travel) both;
+    }
+
+    :global([data-current]) .editing::before {
+      animation: select-text var(--ease-travel) both;
+    }
+
+    :global([data-current]) .caret {
+      animation: move-caret var(--ease-travel) both;
+    }
+
+    :global([data-current]) .typing i {
+      animation: reply 600ms var(--curve-panel) 2;
+    }
+
+    .typing i:nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .typing i:nth-child(3) {
+      animation-delay: 140ms;
+    }
+  }
+
+  @keyframes place {
+    from {
+      transform: rotate(0) scale(0.84);
+    }
+  }
+
+  @keyframes select-text {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes move-caret {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    60% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes reply {
+    50% {
+      transform: translateY(-40%);
+    }
+  }
+</style>

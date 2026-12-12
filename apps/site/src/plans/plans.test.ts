@@ -12,7 +12,7 @@ it("shows three plans by the owner's names and no Team plan", () => {
 it("shows no price for Pro, sells nothing and offers the waitlist in its place", () => {
   const pro = plans[1]!
   expect(pro.price).toBe("Not yet")
-  expect(pro.note).toBe("No price or date set.")
+  expect(pro.note).toBe("We're still designing this one, and it will be worth the wait.")
   expect(pro.action).toBeUndefined()
   expect(pro.waitlist).toBe(true)
   expect(JSON.stringify(plans)).not.toMatch(/\$\d+ per|per editor|a month|\$12/)
@@ -30,10 +30,8 @@ it("states no Aira allowance in decks", () => {
   expect(JSON.stringify(plans)).not.toMatch(/decks? a (month|week)|\$4\b/)
 })
 
-it("shows your own agent as free and never counted", () => {
-  expect(plans[0]!.features.map((feature) => feature.words)).toContain(
-    "Your own agent over MCP, such as Claude or Codex: free and never counted",
-  )
+it("offers your own agent in Free", () => {
+  expect(plans[0]!.features.map((feature) => feature.words)).toContain("Bring your own agent, like Claude or Codex")
 })
 
 it("ends Enterprise in a mail link to the holder's contact from the licence config, with no address printed", () => {

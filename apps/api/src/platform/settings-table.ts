@@ -261,7 +261,7 @@ export const settings = [
   {
     name: "AIRA_WEEKLY_ALLOWANCE",
     group: "Aira",
-    what: "Caps what each account spends on Aira's model each week, in US dollars, reset every Monday.",
+    what: "Caps what each account spends on Aira's model each week, in US dollars. Aira's weekly usage resets each Monday at 00:00 UTC.",
     shape: "an amount of US dollars, or off",
     example: "off",
     fallback: "4",

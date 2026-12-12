@@ -16,52 +16,52 @@ export type Plan = {
   readonly waitlist?: boolean
 }
 
-export const plannedMark = "Planned"
+export const plannedHeading = "Planned"
 export const arrangedHeading = "By arrangement"
 
 export const plans: readonly Plan[] = [
   {
     name: "Free",
     price: "$0",
-    note: "Everything AirDesign does today.",
+    note: "It's all of AirDesign, and it's yours from the very first slide.",
     features: [
-      { words: "Make and edit decks in our app" },
-      { words: "Aira, the agent in the app, with weekly usage that resets each Monday at 00:00 UTC" },
-      { words: "Your own agent over MCP, such as Claude or Codex: free and never counted" },
+      { words: "Design every slide in the full editor" },
+      { words: "Create with Aira, with usage renewed weekly" },
+      { words: "Bring your own agent, like Claude or Codex" },
       { words: "Export to PDF, PNG and PowerPoint" },
-      { words: "Share a deck to view or edit, or with a present link" },
-      { words: "Undo an agent's whole run for 7 days" },
-      { words: "Or run all of it on your own machine, free and open source" },
+      { words: "Share a link to view, edit or present" },
+      { words: "Undo an agent's work for up to seven days" },
+      { words: "Host it yourself, because it's open source" },
     ],
     action: { label: "Start free", href: "/sign-in" },
   },
   {
     name: "Pro",
     price: "Not yet",
-    note: "No price or date set.",
+    note: "We're still designing this one, and it will be worth the wait.",
     features: [
       { words: "Everything in Free" },
       { words: "More Aira", planned: true },
-      { words: "Longer history", planned: true },
-      { words: "A workspace with editors, viewers and admins", planned: true },
-      { words: "A shared brand kit, so every new deck starts on brand", planned: true },
-      { words: "Locked templates", planned: true },
-      { words: "Private fonts", planned: true },
+      { words: "Longer undo history", planned: true },
+      { words: "A workspace for your team", planned: true },
+      { words: "A shared brand kit", planned: true },
+      { words: "Templates you can lock", planned: true },
+      { words: "Your own fonts", planned: true },
     ],
     waitlist: true,
   },
   {
     name: "Enterprise",
     price: "Talk to us",
-    note: "AirDesign on your company's terms.",
+    note: "Run AirDesign on your own server, with your own key, on your own terms.",
     features: [
       { words: "Run it on your own server with Docker Compose" },
-      { words: "Aira on your own Anthropic key, or any service that speaks Anthropic's API" },
-      { words: "Change it and keep your changes private, under the MIT License" },
+      { words: "Power Aira with your own Anthropic key" },
+      { words: "Change the code and keep your changes private" },
       { words: "A private server we run for you", arranged: true },
-      { words: "Embedding in your product", arranged: true },
+      { words: "AirDesign embedded in your product", arranged: true },
       { words: "Single sign-on and audit export", arranged: true },
-      { words: "Support terms", arranged: true },
+      { words: "Support on agreed terms", arranged: true },
     ],
     action: { label: "Write to us", href: `mailto:${holderContact}` },
     more: { label: "What Enterprise includes", href: "/enterprise" },

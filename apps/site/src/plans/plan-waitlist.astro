@@ -1,0 +1,131 @@
+---
+import CheckIcon from "../site/check-icon.astro";
+import { leaveTokenKey, waitlistCopy } from "./waitlist";
+---
+
+<div class="group grid" data-waitlist>
+  <form class="@container col-start-1 row-start-1 flex flex-col group-data-[joined]:invisible" novalidate data-waitlist-form>
+    <label class="sr-only" for="waitlist-email">{waitlistCopy.label}</label>
+    <div data-focus-ring data-plan-action class="field relative flex flex-col bg-background shadow-[0_0_0_1px_var(--neutral-edge),0_1px_2px_var(--black-4)] @[19.5rem]:flex-row">
+      <input
+        id="waitlist-email"
+        class="h-11 w-full min-w-0 bg-transparent px-4 text-base outline-none placeholder:text-quiet @[19.5rem]:flex-1 @[19.5rem]:pr-1.5"
+        name="email"
+        type="email"
+        placeholder={waitlistCopy.placeholder}
+        autocomplete="email"
+        inputmode="email"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        required
+      />
+      <button class="group/join pressable flex h-11 shrink-0 cursor-pointer rounded-full p-1 pt-0 disabled:cursor-default @[19.5rem]:pt-1" type="submit" data-waitlist-join>
+        <span class="flex flex-1 items-center justify-center rounded-full bg-[var(--ink)] px-4 text-[length:var(--type-body)] font-medium text-primary-foreground group-hover/join:bg-[var(--navy)]">
+          <span class="reserved-line justify-items-center" data-reserve={waitlistCopy.join}><span data-waitlist-label>{waitlistCopy.join}</span></span>
+        </span>
+      </button>
+      <span data-field-ring aria-hidden="true" />
+    </div>
+    <p class="mt-1.5 min-h-8 text-[length:var(--type-dense)] leading-4 text-pretty text-danger-text @[19.5rem]:mt-2 @[19.5rem]:min-h-10 @[19.5rem]:leading-5"><span id="waitlist-error" role="alert" hidden data-waitlist-error /></p>
+  </form>
+  <div class="invisible col-start-1 row-start-1 flex flex-col group-data-[joined]:visible" data-waitlist-joined>
+    <p tabindex="-1" data-focus-edge data-plan-action class="flex h-11 items-center gap-2.5 rounded-full bg-background px-4 text-[length:var(--type-section)] font-medium text-foreground shadow-[0_0_0_1px_var(--field-edge)] outline-none" data-waitlist-status><CheckIcon size={16} weight={2.5} />{waitlistCopy.joined}</p>
+    <p class="mt-2 min-h-10 text-[length:var(--type-dense)] leading-5 text-pretty text-muted-foreground">
+      <span data-waitlist-later>{waitlistCopy.later}</span>
+      <span class="text-danger-text" role="alert" hidden data-waitlist-leave-error>{waitlistCopy.leaveFailed}</span>{" "}
+      <button type="button" class="text-link -my-3 inline-flex min-h-11 cursor-pointer items-center text-foreground underline decoration-[var(--field-edge)] underline-offset-4 hover:decoration-current" data-waitlist-leave>{waitlistCopy.leave}</button>
+    </p>
+  </div>
+  <p class="sr-only" role="status" data-waitlist-said />
+</div>
+
+<style>
+  .field {
+    border-radius: 22px;
+  }
+</style>
+
+<script is:inline define:vars={{ leaveTokenKey }}>
+  try {
+    if (localStorage.getItem(leaveTokenKey)) for (const box of document.querySelectorAll("[data-waitlist]")) box.dataset.joined = "";
+  } catch {}
+</script>
+
+<script>
+  import { joinWaitlist, leaveWaitlist, waitlistCopy } from "./waitlist";
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-waitlist]")) {
+    const form = box.querySelector<HTMLFormElement>("[data-waitlist-form]");
+    const input = box.querySelector<HTMLInputElement>("input[name=email]");
+    const error = box.querySelector<HTMLElement>("[data-waitlist-error]");
+    const join = box.querySelector<HTMLButtonElement>("[data-waitlist-join]");
+    const joinLabel = box.querySelector<HTMLElement>("[data-waitlist-label]");
+    const later = box.querySelector<HTMLElement>("[data-waitlist-later]");
+    const leave = box.querySelector<HTMLButtonElement>("[data-waitlist-leave]");
+    const leaveError = box.querySelector<HTMLElement>("[data-waitlist-leave-error]");
+    const status = box.querySelector<HTMLElement>("[data-waitlist-status]");
+    const said = box.querySelector<HTMLElement>("[data-waitlist-said]");
+    if (!form || !input || !error || !join || !joinLabel || !later || !leave || !leaveError || !status || !said) continue;
+
+    const clearError = () => {
+      error.hidden = true;
+      error.textContent = "";
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    };
+
+    const showLeaveFailed = (failed: boolean) => {
+      leaveError.hidden = !failed;
+      later.hidden = failed;
+    };
+
+    const onStage = () => {
+      const view = box.closest("[data-stage]")?.getBoundingClientRect();
+      const { left, width } = box.getBoundingClientRect();
+      return !view || (left + width / 2 > view.left && left + width / 2 < view.right);
+    };
+
+    input.addEventListener("input", clearError);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (join.disabled) return;
+      clearError();
+      said.textContent = "";
+      join.disabled = true;
+      joinLabel.textContent = waitlistCopy.joining;
+      const answer = await joinWaitlist("", input.value);
+      join.disabled = false;
+      joinLabel.textContent = waitlistCopy.join;
+      if (answer.joined) {
+        input.value = "";
+        showLeaveFailed(false);
+        box.dataset.joined = "";
+        if (onStage()) status.focus();
+        return;
+      }
+      error.textContent = answer.message;
+      error.hidden = false;
+      input.setAttribute("aria-describedby", error.id);
+      if (answer.badAddress) input.setAttribute("aria-invalid", "true");
+      if (onStage()) input.focus();
+    });
+
+    leave.addEventListener("click", async () => {
+      if (leave.disabled) return;
+      leave.disabled = true;
+      showLeaveFailed(false);
+      const left = await leaveWaitlist("");
+      leave.disabled = false;
+      if (!left) {
+        showLeaveFailed(true);
+        return;
+      }
+      delete box.dataset.joined;
+      said.textContent = waitlistCopy.left;
+      if (onStage()) input.focus();
+    });
+  }
+</script>
