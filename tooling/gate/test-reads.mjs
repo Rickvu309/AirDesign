@@ -9,6 +9,7 @@ const templateFolder = /`((?:\.{1,2}\/)+[\w@.-]+(?:\/[\w@.-]+)*\/)\$\{/g
 const testFile = /\.test\.(mjs|mts|ts|tsx)$/
 const qualityCardReads = ["packages/doom/src/", "packages/taste/src/", "packages/taste/files/"]
 const readsTheScanMisses = {
+  "packages/pdf/src/": ["apps/api/fonts/", "tests/fixtures/fonts/"],
   "packages/taste/src/quality-cards/": qualityCardReads,
   "packages/taste/src/quality-cards-calendar-heat-map/": qualityCardReads,
 }

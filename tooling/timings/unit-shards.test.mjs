@@ -70,6 +70,37 @@ try {
     fs.writeFileSync(path.join(folder, file), "")
   const before = JSON.stringify({ "kept.test.ts": 10, "drifted.test.ts": 10, "gone.test.ts": 5, "failed.test.ts": 1 })
   fs.writeFileSync(path.join(folder, unitSecondsFile), before)
+  fs.writeFileSync(path.join(folder, "failed.test.ts"), "large but fast")
+  const sort = async (cached, projects = {}) => {
+    const sequencer = new LongestFirst({
+      config: { root: folder },
+      cache: { getTestSpecificationResult: (spec) => cached[path.basename(spec.moduleId)] },
+    })
+    const tests = ["failed.test.ts", "added.test.ts", "kept.test.ts"].map((file) => ({
+      moduleId: path.join(folder, file),
+      project: { name: projects[file] ?? "unit", config: { sequence: { groupOrder: 0 }, isolate: true } },
+    }))
+    return (await sequencer.sort(tests)).map((spec) => path.basename(spec.moduleId))
+  }
+  assert.deepEqual(
+    await sort({}),
+    ["kept.test.ts", "added.test.ts", "failed.test.ts"],
+    "a fresh runner starts the slow file first and estimates a new file from its folder",
+  )
+  assert.deepEqual(
+    await sort({}, { "failed.test.ts": "api" }),
+    ["kept.test.ts", "added.test.ts", "failed.test.ts"],
+    "a fresh runner starts the project with the slowest file first",
+  )
+  assert.deepEqual(
+    await sort({
+      "failed.test.ts": { failed: true, duration: 1 },
+      "added.test.ts": { duration: 40 },
+      "kept.test.ts": { duration: 10 },
+    }),
+    ["failed.test.ts", "added.test.ts", "kept.test.ts"],
+    "cached failures and durations keep their priority",
+  )
   const shardRun = (entries) => {
     const reporter = new VitestMetrics()
     reporter.onInit({ config: { root: folder, shard: { index: 1, count: 6 } } })

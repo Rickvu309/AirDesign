@@ -214,7 +214,6 @@ try {
         "packages/catalog/",
         "packages/live/",
         "packages/mcp/",
-        "packages/pdf/",
         "tests/",
       ],
     ],

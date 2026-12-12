@@ -43,6 +43,7 @@ placedOnce(many.shares, ["x.spec.ts", "y.spec.ts"])
 assert.deepEqual(many.shares[2], [], "more shares than keys leaves a share empty, which the browser part refuses")
 
 const browserFiles = specFiles(root).filter((name) => !designScans.includes(`tests/browser/${name}`))
+assert.ok(!browserFiles.includes("hosted-front.spec.ts"), "ordinary browser shards exclude the production-only spec")
 for (const total of [1, 2, 4, 6, 8]) {
   const { shares, loads } = browserShares(root, total)
   placedOnce(shares, browserFiles)
