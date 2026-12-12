@@ -42,6 +42,7 @@ export {
 export { refitBox } from "./refit-box.js"
 export { resolvePaints } from "./resolve-paint.js"
 export { resolveSlide, resolveSlideChecked, resolveSlideSteps, slideBackground } from "./resolve-slide.js"
+export { endsReached, unitOn, unitsAround } from "./layout-units.js"
 export { solveLayout } from "./solve-layout.js"
 export { type PlotArea, type PlotReach, plotFit, plotPairs } from "./solve-plot.js"
 export { paragraphCuts } from "./text-ellipsis.js"

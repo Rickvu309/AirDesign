@@ -11,6 +11,7 @@ export const limits = {
   valueBytes: 8_000,
   paragraphs: 200,
   spans: 400,
+  depth: 32,
   elements: 5_000,
   body: 1_000_000,
   form: 16_384,

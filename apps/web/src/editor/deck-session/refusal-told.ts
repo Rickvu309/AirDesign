@@ -17,6 +17,7 @@ export function refusalText(view: doom.Doom, refusal: doom.Refusal): string {
       if (refusal.field === "size") return refusalCopy.sizeFull
       if (refusal.expect?.code === "text-paragraphs") return refusalCopy.textTooLong(refusal.expect.max, "paragraphs")
       if (refusal.expect?.code === "text-spans") return refusalCopy.textTooLong(refusal.expect.max, "changes of style")
+      if (refusal.expect?.code === "layer-depth") return refusalCopy.nestedTooDeep(refusal.expect.max)
       if (refusal.node !== undefined) return refusalCopy.tooLarge
       return doom.slidesOf(view).length >= doom.limits.slides
         ? slideListCopy.slideLimit(doom.limits.slides)

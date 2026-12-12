@@ -96,6 +96,8 @@ function expectationWords(expect: Expectation): string {
       return `A text of at most ${counted(expect.max)} paragraphs; this one has ${counted(expect.has)}. Split it across text layers.`
     case "text-spans":
       return `A text of at most ${counted(expect.max)} changes of style; this one has ${counted(expect.has)}. Split it across text layers.`
+    case "layer-depth":
+      return `A layer at most ${counted(expect.max)} frames deep; this one would sit ${counted(expect.has)} deep. Ungroup or move it out of a frame first.`
     default:
       return fieldForms[expect.code]
   }

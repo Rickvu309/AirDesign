@@ -66,6 +66,8 @@ export const refusalCopy = {
   accountFull:
     "Unable to save this change because this account is full. Move decks you no longer need to Trash, delete them for good, then try again.",
   deckFull: "Unable to save this change because this deck is full. Ask its owner to make the change.",
+  nestedTooDeep: (most: number) =>
+    `Unable to make this change. Layers sit up to ${counted.format(most)} frames deep, so ungroup some frames first.`,
   sizeFull: "Unable to save this change because this deck is full. Continue in a new deck.",
   cycle: "Unable to put a layer inside itself.",
   stale: "Unable to make this change. The deck changed, so try again.",

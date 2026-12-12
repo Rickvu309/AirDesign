@@ -2,7 +2,7 @@ import type { Author, Doom, Node, Write } from "../model/index.js"
 import { boxOf, onDeck, parentOf, propOf, slideOf, upFrom } from "../model/index.js"
 import type { End } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
-import { lineRoute } from "../layout/index.js"
+import { endsReached, lineRoute } from "../layout/index.js"
 import { linesBack, lostEnds, type LostEnds, mayHoldLineEnds } from "./lost-ends.js"
 import { type Matrix, apply, boxMatrix, identity, invert } from "../model/index.js"
 import type { Measure } from "../layout/index.js"
@@ -79,7 +79,13 @@ function paintedEnds(into: Doom, writes: readonly Write[], measure: Measure): re
     if (now?.kind !== "line" || parent == null || slide === undefined || !onDeck(into.nodes, line)) continue
     const dead = (end: End) => "node" in end && !onDeck(into.nodes, end.node)
     if (!dead(now.start) && !dead(now.end)) continue
-    const route = lineRoute(into, solveLayout(into, slide, measure), parent.id, now, line)
+    const route = lineRoute(
+      into,
+      solveLayout(into, slide, measure, undefined, endsReached(into, slide, [line, ...nodeEnds(now)])),
+      parent.id,
+      now,
+      line,
+    )
     const base = writes.find((write) => write.node === line && write.prop === "geometry")?.base
     freed.push({
       node: line,
@@ -91,12 +97,32 @@ function paintedEnds(into: Doom, writes: readonly Write[], measure: Measure): re
   return freed
 }
 
+const nodeEnds = (line: { readonly start: End; readonly end: End }): readonly NodeId[] =>
+  [line.start, line.end].flatMap((end) => ("node" in end ? [end.node] : []))
+
 export function freedEnds(seen: Doom, into: Doom, lost: readonly LostEnds[], measure: Measure): readonly Write[] {
+  const wanted = new Map<Doom, Map<NodeId, NodeId[]>>()
+  const want = (doom: Doom, slide: NodeId, ids: readonly NodeId[]) => {
+    const slides = wanted.get(doom) ?? new Map<NodeId, NodeId[]>()
+    wanted.set(doom, slides)
+    slides.set(slide, [...(slides.get(slide) ?? []), ...ids])
+  }
+  for (const { line } of lost) {
+    const read = propOf(seen.nodes.get(line), "geometry")
+    const parent = parentOf(into.nodes.get(line))
+    const slide = slideOf(seen, line)
+    const slideNow = slideOf(into, line)
+    if (read?.kind === "line" && slide !== undefined) want(seen, slide, [line, ...nodeEnds(read)])
+    if (parent != null && slideNow !== undefined) want(into, slideNow, [parent.id])
+  }
   const laid = new Map<Doom, Map<NodeId, ReadonlyMap<NodeId, Box>>>()
   const layout = (doom: Doom, slide: NodeId) => {
     const slides = laid.get(doom) ?? new Map<NodeId, ReadonlyMap<NodeId, Box>>()
     laid.set(doom, slides)
-    const known = slides.get(slide) ?? solveLayout(doom, slide, measure)
+    const ids = wanted.get(doom)?.get(slide)
+    const known =
+      slides.get(slide) ??
+      solveLayout(doom, slide, measure, undefined, ids === undefined ? undefined : endsReached(doom, slide, ids))
     slides.set(slide, known)
     return known
   }

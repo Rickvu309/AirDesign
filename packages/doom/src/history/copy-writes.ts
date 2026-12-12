@@ -32,15 +32,19 @@ function remapped(end: End, map: ReadonlyMap<NodeId, NodeId>): End {
 }
 
 function copyTree(view: Doom, root: NodeId, slot: Slot, mint: Mint, map: Map<NodeId, NodeId>, writes: Write[]): void {
-  const node = view.nodes.get(root)
-  if (node === undefined) return
-  const id = mint(root)
-  map.set(root, id)
-  writes.push({ node: id, prop: "type", value: node.type }, { node: id, prop: "parent", value: slot })
-  writes.push(...propWrites(id, Object.fromEntries(Object.entries(node).filter(([key]) => !skipped.has(key)))))
-  for (const child of siblingsOf(view, root)) {
-    const at = slotOf(view, child)?.at
-    if (at !== undefined) copyTree(view, child, { id, at }, mint, map, writes)
+  const waiting = [{ from: root, slot }]
+  for (let step = waiting.pop(); step !== undefined; step = waiting.pop()) {
+    const node = view.nodes.get(step.from)
+    if (node === undefined) continue
+    const id = mint(step.from)
+    map.set(step.from, id)
+    writes.push({ node: id, prop: "type", value: node.type }, { node: id, prop: "parent", value: step.slot })
+    writes.push(...propWrites(id, Object.fromEntries(Object.entries(node).filter(([key]) => !skipped.has(key)))))
+    const kids = siblingsOf(view, step.from).flatMap((child) => {
+      const at = slotOf(view, child)?.at
+      return at === undefined ? [] : [{ from: child, slot: { id, at } }]
+    })
+    for (let kid = kids.length - 1; kid >= 0; kid -= 1) waiting.push(kids[kid]!)
   }
 }
 

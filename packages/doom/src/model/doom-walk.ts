@@ -104,8 +104,36 @@ export function onDeck(nodes: ReadonlyMap<NodeId, Node>, id: NodeId): boolean {
   return false
 }
 
+export function deepestLayer(doom: Doom): number {
+  let deepest = 0
+  for (const slide of slidesOf(doom)) {
+    let level = childrenOf(doom, slide.id)
+    for (let depth = 1; level.length > 0; depth += 1) {
+      deepest = Math.max(deepest, depth)
+      level = level.flatMap((node) => childrenOf(doom, node.id))
+    }
+  }
+  return deepest
+}
+
+export function walkDown(doom: Doom, id: NodeId, enter: (node: Node) => boolean): void {
+  const waiting = [...childrenOf(doom, id)].reverse()
+  for (let node = waiting.pop(); node !== undefined; node = waiting.pop()) {
+    if (!enter(node)) continue
+    const kids = childrenOf(doom, node.id)
+    for (let at = kids.length - 1; at >= 0; at -= 1) waiting.push(kids[at]!)
+  }
+}
+
 export function descendantsOf(doom: Doom, id: NodeId): readonly Node[] {
-  return childrenOf(doom, id).flatMap((child) => [child, ...descendantsOf(doom, child.id)])
+  const found: Node[] = []
+  const waiting = [...childrenOf(doom, id)].reverse()
+  for (let node = waiting.pop(); node !== undefined; node = waiting.pop()) {
+    found.push(node)
+    const kids = childrenOf(doom, node.id)
+    for (let at = kids.length - 1; at >= 0; at -= 1) waiting.push(kids[at]!)
+  }
+  return found
 }
 
 export function boxOf(node: Node, boxes?: ReadonlyMap<NodeId, LayoutBox>): LayoutBox {

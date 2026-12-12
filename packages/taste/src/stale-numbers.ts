@@ -4,12 +4,12 @@ import {
   type NodeId,
   type Props,
   type TreeNode,
-  childrenOf,
   deckOf,
   descendantsOf,
   handOf,
   parentOf,
   propOf,
+  walkDown,
 } from "@airdesign/doom"
 
 import { drawnAt, roomOfLayer } from "./catalog/index.js"
@@ -295,14 +295,13 @@ export type StaleNumbers = {
 export function staleNumbers(doom: Doom, slides: readonly NodeId[]): StaleNumbers {
   const check: Check = { draws: 0, unchecked: new Set(), undrawn: new Set() }
   const found: Found[] = []
-  const walk = (slide: NodeId, id: NodeId) => {
-    for (const child of childrenOf(doom, id)) {
+  for (const slide of slides)
+    walkDown(doom, slide, (child) => {
       const origin = propOf(child, "origin")
-      if (origin === undefined) walk(slide, child.id)
-      else if (!origin.block.startsWith("deck/")) found.push(...staleIn(check, slide, doom, child, origin))
-    }
-  }
-  for (const slide of slides) walk(slide, slide)
+      if (origin === undefined) return true
+      if (!origin.block.startsWith("deck/")) found.push(...staleIn(check, slide, doom, child, origin))
+      return false
+    })
   return {
     found: found.map(({ node, root, origin, drawn, names, kept, data }) => {
       const change = changeFor(check, doom, root, origin, drawn, names, kept, data)

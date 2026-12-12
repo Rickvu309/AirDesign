@@ -1,7 +1,7 @@
 dependencies: [packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 76
+max_public_names: 84
 max_lines: 7490
 door:
   index.ts:
@@ -14,6 +14,7 @@ door:
     line-baseline.ts: [lineBaseline]
     line-breaks.ts: [FontFace, FontWidths, fontFace, splitsWord]
     line-ends.ts: [lineRoute, routeDistance, routeSpots]
+    layout-units.ts: [endsReached, unitOn, unitsAround]
     line-label.ts: [labelStyle, spotAlong]
     measure.ts: [Measure, MeasureLayout, MeasureProbe, charsByFace, measureWith, measureWithLayout, textLooks]
     outline.ts: [Outline, ellipsePath, outlineOf, roundedRectPath]

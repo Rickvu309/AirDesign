@@ -61,6 +61,7 @@ export {
   carryDeck,
   childrenOf,
   deckNode,
+  deepestLayer,
   descendantsOf,
   flows,
   holdsText,
@@ -76,6 +77,7 @@ export {
   slideRowAt,
   slidesOf,
   upFrom,
+  walkDown,
   zeroBox,
 } from "./doom-walk.js"
 export {

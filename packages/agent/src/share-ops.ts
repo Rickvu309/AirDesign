@@ -1,5 +1,7 @@
 import { readShareAsk, templateLimits, type DeckId, type ShareAsk, type ShareVerb } from "@airdesign/catalog"
 
+import * as doom from "@airdesign/doom"
+
 import { refused } from "./answer.js"
 import type { Shared } from "./deck-host.js"
 import { templateMissing, type TemplateOpAnswer } from "./template-ops.js"
@@ -29,6 +31,7 @@ const weekUsed =
   "This account has hit this week's Aira limit, and making a template uses Aira. Its weekly usage resets on Monday at 00:00 UTC. Tell the person, and make the template then."
 const madeTooOften = "This account made ten templates in the last hour. Make the next one later."
 const full = `This has reached the most people it can be shared with: ${String(templateLimits.people)}.`
+const nestedTooDeep = `This deck holds layers more than ${String(doom.limits.depth)} frames deep, so no template was made. Move those layers out of their frames or ungroup some frames, then make the template again.`
 const firstSlidePictures =
   "The pictures on the template's first slide add up to more than one full-size picture, which the template gallery shows to everyone who browses it, so nothing was published. Use fewer or smaller pictures on the first slide, then publish again."
 
@@ -54,6 +57,7 @@ function refusedShare(failed: Extract<Shared, { ok: false }>, verb: ShareVerb) {
   if (failed.refusal === "limit") return refused("limit", { note: verb === "makeTemplate" ? madeTooOften : full })
   if (failed.refusal === "allowance") return refused("limit", { note: weekUsed })
   if (failed.refusal === "pictures") return refused("limit", { note: firstSlidePictures })
+  if (failed.refusal === "nested") return refused("limit", { note: nestedTooDeep })
   if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
   if (failed.refusal === "deck") return refused("deck")
   return refused("store")
