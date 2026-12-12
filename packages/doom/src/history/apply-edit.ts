@@ -393,6 +393,8 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   )
     return { doom, delta: noChange }
   for (const id of staysDeleted(doom, landed.writes)) work.keptDeleted.add(id)
+  const deep = nestedPastLimit(doom, landed.writes, work.keptDeleted)
+  if (deep !== undefined) return deep
   const lookup = { type: (node: NodeId) => work.nodes.get(node)?.type }
   for (const each of landed.writes) {
     const refusal = write(work, doom, landed, each, known, lookup)
@@ -417,10 +419,7 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
   }
   dropUnshownCreated(work, landed.writes)
   const delta = countDelta(work, doom, landed)
-  const crowded =
-    overLimit(delta, known.counts) ??
-    textPastLimit(work.nodes, doom, landed.writes) ??
-    nestedPastLimit(work.nodes, work.children, doom, landed.writes)
+  const crowded = overLimit(delta, known.counts) ?? textPastLimit(work.nodes, doom, landed.writes)
   if (crowded !== undefined) return crowded
   if (known.partial !== true && delta.slides < 0 && known.counts().slides + delta.slides <= 0)
     return refuse("last-slide")

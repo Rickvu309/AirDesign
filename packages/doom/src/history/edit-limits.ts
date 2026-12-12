@@ -39,29 +39,35 @@ export function textPastLimit(
   return undefined
 }
 
-function depthsIn(nodes: ReadonlyMap<NodeId, Node>): (id: NodeId) => number {
+type Lookup<V> = Pick<ReadonlyMap<NodeId, V>, "get">
+
+function depthsIn(nodes: Lookup<Node>): (id: NodeId) => number {
   const known = new Map<NodeId, number>()
   return (id) => {
-    const chain: NodeId[] = []
+    const chain = new Set<NodeId>()
     let base = 0
-    for (let at = nodes.get(id); at !== undefined && chain.length <= nodes.size;) {
+    for (let at = nodes.get(id); at !== undefined;) {
       const seen = known.get(at.id)
       if (seen !== undefined) {
         base = seen
         break
       }
       if (at.type === "slide") break
-      chain.push(at.id)
+      if (chain.has(at.id)) {
+        base = Number.NEGATIVE_INFINITY
+        break
+      }
+      chain.add(at.id)
       const parent = parentOf(at)?.id
       at = parent == null ? undefined : nodes.get(parent)
       if (at === undefined) base = Number.NEGATIVE_INFINITY
     }
-    for (let at = chain.length - 1; at >= 0; at -= 1) known.set(chain[at]!, (base += 1))
+    for (const each of [...chain].reverse()) known.set(each, (base += 1))
     return Math.max(0, known.get(id) ?? base)
   }
 }
 
-function heldBelow(children: ReadonlyMap<NodeId, readonly NodeId[]>, id: NodeId, most: number): number {
+function heldBelow(children: Lookup<readonly NodeId[]>, id: NodeId, most: number): number {
   let level = [id]
   let below = 0
   const seen = new Set<NodeId>(level)
@@ -75,12 +81,35 @@ function heldBelow(children: ReadonlyMap<NodeId, readonly NodeId[]>, id: NodeId,
   return below
 }
 
-export function nestedPastLimit(
-  nodes: ReadonlyMap<NodeId, Node>,
-  children: ReadonlyMap<NodeId, readonly NodeId[]>,
-  doom: Doom,
-  writes: readonly Write[],
-): Refusal | undefined {
+function landedTree(doom: Doom, writes: readonly Write[], kept: ReadonlySet<NodeId>) {
+  const moved = new Map<NodeId, Node>()
+  for (const { node, prop, value } of writes) {
+    const held = moved.get(node) ?? doom.nodes.get(node)
+    if (prop === "type" && held === undefined) moved.set(node, { id: node, type: value } as Node)
+    if (prop === "parent" && held !== undefined && !kept.has(node))
+      moved.set(node, { id: node, type: held.type, parent: value } as Node)
+  }
+  const into = new Map<NodeId, NodeId[]>()
+  for (const node of moved.values()) {
+    const parent = parentOf(node)?.id
+    if (parent == null) continue
+    const list = into.get(parent) ?? []
+    list.push(node.id)
+    into.set(parent, list)
+  }
+  return {
+    nodes: { get: (id: NodeId) => moved.get(id) ?? doom.nodes.get(id) },
+    children: {
+      get: (id: NodeId) => [
+        ...(doom.children.get(id) ?? []).filter((child) => !moved.has(child)),
+        ...(into.get(id) ?? []),
+      ],
+    },
+  }
+}
+
+export function nestedPastLimit(doom: Doom, writes: readonly Write[], kept: ReadonlySet<NodeId>): Refusal | undefined {
+  const { nodes, children } = landedTree(doom, writes, kept)
   const depthNow = depthsIn(nodes)
   const depthWas = depthsIn(doom.nodes)
   for (const { node, prop } of writes) {
