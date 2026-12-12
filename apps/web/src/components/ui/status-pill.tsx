@@ -1,32 +1,25 @@
 import { CircleAlert } from "lucide-react"
-import type { CSSProperties, ReactNode } from "react"
+import type { ReactNode } from "react"
 import { cn } from "@/lib/class-names"
 
 export function StatusPill({
-  className,
-  style,
   children,
   error = false,
   layout,
 }: {
-  className?: string
-  style?: CSSProperties | undefined
   error?: boolean
   children: ReactNode
-  layout?: "action" | "message"
+  layout: "action" | "message"
 }) {
   return (
     <div
       className={cn(
-        "flex h-10 items-center rounded-[var(--shape-card)] bg-foreground text-[length:var(--type-dense)] text-white shadow-dark-overlay",
-        error && "bg-background text-danger-text",
-        layout === "action" && "h-auto min-h-10 max-w-full gap-2.5 py-1.5 pr-1.5 pl-3.5",
-        layout === "message" && "h-auto min-h-10 w-max max-w-full px-3.5 py-2 [overflow-wrap:anywhere]",
-        className,
+        "pointer-events-auto flex h-auto min-h-10 w-max max-w-full items-center rounded-[var(--shape-dialog)] border border-transparent text-[length:var(--type-dense)] leading-ui-tight shadow-[var(--shadow-notice)] [overflow-wrap:anywhere]",
+        error ? "bg-background text-foreground" : "bg-foreground text-white",
+        layout === "action" ? "gap-2.5 py-1.5 ps-3 pe-1.5" : "px-3.5 py-2",
       )}
-      style={style}
     >
-      {error ? <CircleAlert aria-hidden="true" className="size-4 shrink-0" /> : null}
+      {error ? <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-danger-text" /> : null}
       {children}
     </div>
   )

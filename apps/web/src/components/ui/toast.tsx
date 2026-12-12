@@ -1,13 +1,6 @@
 import { toast as sonner, type ExternalToast, type ToastT } from "sonner"
-import { XIcon } from "lucide-react"
+import type { ReactNode } from "react"
 import { StatusPill } from "@/components/ui/status-pill"
-import { productCopy } from "@/copy/product-copy"
-import { cn } from "@/lib/class-names"
-
-type NoticeOptions = ExternalToast & {
-  tone?: "dark" | "light"
-  maxWidth?: string
-}
 
 const persistent = { duration: Infinity, closeButton: true, dismissible: true }
 
@@ -91,36 +84,12 @@ export const toast = {
       },
     )
   },
-  notice(content: Parameters<typeof sonner.custom>[0], options?: NoticeOptions) {
-    const { tone = "dark", maxWidth, ...toastOptions } = options ?? {}
-    return sonner.custom(
-      (id) => (
-        <div className="flex justify-center">
-          <div
-            className={cn(
-              "pointer-events-auto flex w-max items-center gap-1",
-              maxWidth === undefined ? "max-w-full" : "shrink-0",
-            )}
-            style={maxWidth === undefined ? undefined : { maxWidth }}
-          >
-            <div className="min-w-0 flex-1 [&>*]:max-w-full">{content(id)}</div>
-            <button
-              type="button"
-              aria-label={productCopy.close}
-              className={cn(
-                "pointer-events-auto flex size-7 shrink-0 items-center justify-center rounded-full transition-colors",
-                tone === "light"
-                  ? "border border-field-edge bg-background text-muted-foreground shadow-dark-overlay hover:bg-muted hover:text-foreground"
-                  : "bg-foreground text-white shadow-sm",
-              )}
-              onClick={() => dismiss(id)}
-            >
-              <XIcon size={14} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      ),
-      { ...identified(toastOptions), ...persistent, style: { ...toastOptions.style, maxWidth: "calc(100vw - 32px)" } },
-    )
+  notice(content: (id: ToastId, close: () => void) => ReactNode, options?: ExternalToast) {
+    return sonner.custom((id) => <div className="flex justify-center">{content(id, () => dismiss(id))}</div>, {
+      ...identified(options),
+      ...persistent,
+      unstyled: true,
+      style: { left: 0, right: 0, pointerEvents: "none", ...options?.style },
+    })
   },
 }

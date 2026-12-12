@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { toast as sonner, type ToastT } from "sonner"
 import { afterEach, expect, it, vi } from "vitest"
+import { ActionPill } from "./action-pill"
 import { toast } from "./toast"
 
 afterEach(() => sonner.dismiss())
@@ -19,7 +20,7 @@ it("closes a refusal after Figma's 3 seconds as one plain pill with no close con
 })
 
 it("keeps custom action notices available with a named close control", () => {
-  const id = toast.notice(() => createElement("button", null, "Undo"), { duration: 9000 })
+  const id = toast.notice((_, close) => <ActionPill text="Moved" action="Undo" onClose={close} />, { duration: 9000 })
   const entry = sonner
     .getHistory()
     .filter((entry): entry is ToastT => !("dismiss" in entry))
@@ -30,8 +31,8 @@ it("keeps custom action notices available with a named close control", () => {
   expect(html).toContain("bg-foreground")
 })
 
-it("gives a light notice a light close control instead of a solid dark button", () => {
-  const id = toast.notice(() => createElement("button", null, "Try again"), { tone: "light" })
+it("keeps retry and close available on a light error notice", () => {
+  const id = toast.notice((_, close) => <ActionPill text="Move failed" action="Try again" onClose={close} error />)
   const entry = sonner
     .getHistory()
     .filter((entry): entry is ToastT => !("dismiss" in entry))

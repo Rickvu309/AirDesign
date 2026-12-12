@@ -169,6 +169,7 @@ async function driveCheckpoint(kit, point) {
   ])
   await nextCheck.release()
   await expect(outline.locator('[data-plan-state="done"]')).toHaveCount(rows.length, { timeout: 20_000 })
+  await expect(dock).toHaveCount(0, { timeout: 20_000 })
   await expect(page).toHaveTitle(airaCopy.finishedTab(visibleTitle))
   if (point === "mid-slide") {
     await expect(page.locator("html")).toHaveAttribute("data-notification-received", airaCopy.finished)

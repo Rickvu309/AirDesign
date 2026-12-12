@@ -1,4 +1,5 @@
 import type { Run } from "@airdesign/catalog"
+import { Bell } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { airaCopy } from "@/copy/aira-copy"
 import { checkedCount } from "@/aira/aira-run"
@@ -26,20 +27,21 @@ export function AiraPlanDock({
         : airaCopy.slidesChecked(done)
   return (
     <div className="flex min-w-0 shrink-0 flex-col gap-1.5 border-b border-line px-3 pt-2.5 pb-2" data-aira-plan>
-      <span className="text-xs font-medium tabular-nums">{label}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs font-medium tabular-nums">{label}</span>
+        {onNotify === undefined ? null : (
+          <Button type="button" variant="panel-choice" size="xs" className="h-7 gap-1.5" onClick={onNotify}>
+            <Bell className="size-3.5" aria-hidden="true" />
+            {airaCopy.notifyWhenDone}
+          </Button>
+        )}
+      </div>
       <progress
         className="aira-run-progress h-1 w-full appearance-none overflow-hidden rounded-full bg-line"
         aria-label={airaCopy.checkedProgress}
         value={done}
         max={total}
       />
-      {onNotify === undefined ? null : (
-        <div className="border-t border-line px-2 py-1">
-          <Button type="button" variant="ghost" size="xs" onClick={onNotify}>
-            {airaCopy.notifyWhenDone}
-          </Button>
-        </div>
-      )}
     </div>
   )
 }

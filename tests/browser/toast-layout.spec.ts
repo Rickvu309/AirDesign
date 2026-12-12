@@ -49,8 +49,8 @@ for (const width of [320, 480, 735]) {
     await expect(close).toBeVisible()
     for (const control of [close, page.getByRole("button", { name: undoCopy.undo, exact: true })]) {
       const box = await control.boundingBox()
-      expect(box).not.toBeNull()
       if (box === null) throw new Error("Missing toast control")
+      expect(box.height).toBeGreaterThanOrEqual(28)
       expect(box.x).toBeGreaterThanOrEqual(0)
       expect(box.x + box.width).toBeLessThanOrEqual(width)
     }
@@ -79,10 +79,8 @@ test("Trash Undo and Close dismiss by touch on a phone", async ({ browser }) => 
   }
 })
 
-test("error notices match their white pill with a light close button and give three-line errors vertical room", async ({
-  page,
-}) => {
-  const longName = "Quarterly Pricing Strategy Review for Regional Enterprise Leads"
+test("multiline errors keep Try again and Close inside one white card", async ({ page }) => {
+  const longName = "Quarterly Pricing Strategy Review for RegionalEnterpriseLeads2026"
   await page.setViewportSize({ width: 1470, height: 923 })
   await page.route("**/account/profile", (route) =>
     route.fulfill({ json: { ok: true, account: { email: "person@example.com", name: "Person", format: "wide" } } }),
@@ -130,12 +128,11 @@ test("error notices match their white pill with a light close button and give th
     const textBottom = Math.max(...rects.map((rect) => rect.bottom))
     const pillBox = pill.getBoundingClientRect()
     const pillStyle = getComputedStyle(pill)
-    const closeStyle = getComputedStyle(closeButton)
+    const closeBox = closeButton.getBoundingClientRect()
     return {
       lines: rects.length,
       pillBg: pillStyle.backgroundColor,
-      closeBg: closeStyle.backgroundColor,
-      closeBorderWidth: closeStyle.borderTopWidth,
+      closeInset: pillBox.right - closeBox.right,
       topGap: textTop - pillBox.top,
       bottomGap: pillBox.bottom - textBottom,
       pillWidth: pillBox.width,
@@ -143,15 +140,16 @@ test("error notices match their white pill with a light close button and give th
   }, failedMessage)
 
   expect(metrics.pillBg).toBe("rgb(255, 255, 255)")
-  expect(metrics.closeBg).toBe("rgb(255, 255, 255)")
-  expect(metrics.closeBorderWidth).toBe("1px")
+  expect(metrics.closeInset).toBeGreaterThan(0)
   expect(metrics.pillWidth).toBeLessThanOrEqual(420)
   expect(metrics.lines).toBeGreaterThanOrEqual(3)
   expect(metrics.topGap).toBeGreaterThanOrEqual(9)
   expect(metrics.bottomGap).toBeGreaterThanOrEqual(9)
 
   await page.setViewportSize({ width: 320, height: 700 })
-  for (const control of [close, page.getByRole("button", { name: productCopy.payTryAgain, exact: true })]) {
+  const retry = page.getByRole("button", { name: productCopy.payTryAgain, exact: true })
+  expect(await text.evaluate((label) => label.scrollWidth <= label.clientWidth)).toBe(true)
+  for (const control of [close, retry]) {
     await expect(control).toBeInViewport({ ratio: 1 })
     const box = await control.boundingBox()
     if (box === null) throw new Error("Missing error toast control")
