@@ -323,12 +323,7 @@ export function connected(
         continue
       }
       const { refusal } = answer
-      if (
-        refusal === "edit" &&
-        head.edit.readBase === undefined &&
-        catchingUpResolves(answer.refused) &&
-        reworks(once)
-      ) {
+      if (refusal === "edit" && head.edit.readBase === undefined && catchingUpResolves(answer) && reworks(once)) {
         if (!(await catchUp().catch(() => ({ ok: false }))).ok) return offline
         if (queue[0] !== head || (await standOnly(once))) {
           if (gone) return { ok: false, reason: "blocked", refusal: "deck" }

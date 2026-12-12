@@ -4,8 +4,8 @@
     {
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["landEdit"],
-      "digest": "a8ff295d8b25",
-      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
+      "digest": "67bb7a664a4c",
+      "blob": "5d9033e1748b46e25c182273b9b89df50436f5c0"
     },
     {
       "file": "packages/doom/src/model/read-write.ts",
@@ -16,8 +16,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "a0815f500f02",
-      "blob": "cda7ae3ed9bcfeb79806f8f569e0c06d915a6584"
+      "digest": "2c81a827cfdf",
+      "blob": "02b5a0b9f57d314cb913b1dd432e3ee3b8ae6ec3"
     },
     {
       "file": "packages/live/src/doom-follow.ts",
@@ -34,8 +34,8 @@
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom", "updateSql"],
-      "digest": "89c10d433d07",
-      "blob": "d58a821e1231a4005d06c2fb09036ef654829f8c"
+      "digest": "023caf5a714b",
+      "blob": "78757105e6bf77cc37b1450efba8769b4b283b11"
     },
     {
       "file": "packages/doom/src/history/land.ts",

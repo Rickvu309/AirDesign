@@ -99,6 +99,12 @@ export function faultsOf(scenario, result, S, pairing) {
       (S.doom.propOf(layer, "hand")?.fills === true || S.doom.sameValue(S.doom.propOf(layer, "fills"), set?.fills))
     )
       faults.push(`the released recolour still holds (fills ${JSON.stringify(S.doom.propOf(layer, "fills"))})`)
+    const nested = result.nested === undefined ? undefined : result.end.fold.nodes.get(result.nested.node)
+    if (each.kept === "parent" && S.doom.parentOf(nested)?.id !== result.nested?.parent)
+      faults.push(`the other tab's move of the title was lost (parent ${String(S.doom.parentOf(nested)?.id)})`)
+    const lifted = result.lifted === undefined ? undefined : result.end.fold.nodes.get(result.lifted.node)
+    if (each.back === "box" && !S.doom.sameValue(S.doom.propOf(lifted, "box"), result.lifted?.box))
+      faults.push(`the undo left the card where it was nudged (box ${JSON.stringify(S.doom.propOf(lifted, "box"))})`)
     if (each.linked === true && S.blocks.blockRoots(result.end.fold).length === 0)
       faults.push("the block lost its link")
     const refused = (result.log ?? []).filter((line) => line.includes("(refused:"))
@@ -140,6 +146,8 @@ export async function play(trees, scenario, pairing, layers) {
     faded: world.faded,
     reshaped: world.reshaped,
     released: world.released,
+    nested: world.nested,
+    lifted: world.lifted,
   }
 }
 

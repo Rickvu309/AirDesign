@@ -57,6 +57,40 @@ const person = {
         ...moved(tab, [named(tab.code, "card")], 7),
       ]),
     ),
+  frameTitle: (tab) =>
+    pushed(
+      tab.deck.push([
+        { node: named(tab.code, "title"), prop: "parent", value: tab.code.deck.under(named(tab.code, "frame")) },
+      ]),
+    ),
+  liftTitle: (tab, world) => {
+    const card = named(tab.code, "card")
+    world.lifted = { node: card, box: boxOf(tab, card) }
+    return pushed(
+      tab.deck.push([
+        { node: named(tab.code, "title"), prop: "parent", value: tab.code.deck.under(named(tab.code, "slide")) },
+        ...moved(tab, [card], 20),
+      ]),
+    )
+  },
+  nestDeep: (tab, world) => {
+    const { under } = tab.code.deck
+    const held = tab.deck.mint()
+    const writes = [
+      { node: held, prop: "type", value: "frame" },
+      { node: held, prop: "parent", value: under(named(tab.code, "slide")) },
+      { node: named(tab.code, "title"), prop: "parent", value: under(held) },
+    ]
+    let holder = named(tab.code, "slide")
+    for (let level = 1; level < tab.code.doom.limits.depth; level += 1) {
+      const next = tab.deck.mint()
+      writes.push({ node: next, prop: "type", value: "frame" }, { node: next, prop: "parent", value: under(holder) })
+      holder = next
+    }
+    writes.push({ node: named(tab.code, "frame"), prop: "parent", value: under(holder) })
+    world.nested = { node: named(tab.code, "title"), parent: held }
+    return pushed(tab.deck.push(writes))
+  },
   bindRadius: (tab) => {
     const { theme, size, values } = tab.code.doom.deckOf(tab.deck.view())
     const value = tab.code.taste.variablesOf(theme, size, values)["radius.card"]

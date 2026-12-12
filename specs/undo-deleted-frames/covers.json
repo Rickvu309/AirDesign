@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "a0815f500f02",
-      "blob": "cda7ae3ed9bcfeb79806f8f569e0c06d915a6584"
+      "digest": "2c81a827cfdf",
+      "blob": "02b5a0b9f57d314cb913b1dd432e3ee3b8ae6ec3"
     },
     {
       "file": "packages/live/src/doom-steps.ts",
@@ -22,8 +22,8 @@
     {
       "file": "packages/doom/src/history/invert.ts",
       "names": ["invert"],
-      "digest": "f758c2ebb6f3",
-      "blob": "a354da4649da3ab86d161d2fc11c4b952427e68d"
+      "digest": "feaa1eadaad2",
+      "blob": "e2604877fe365947eafee23fa80401d81bd2150a"
     },
     {
       "file": "packages/doom/src/history/standing-layers.ts",
@@ -47,7 +47,7 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
       "digest": "9d597de4896a",
-      "blob": "264df18caaf460c638b4be6609be1cd890c5f6c7"
+      "blob": "5d9033e1748b46e25c182273b9b89df50436f5c0"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

@@ -94,6 +94,8 @@ it(`opens, reads, shows and flattens a deck an older build nested ${String(depth
   ).toMatchObject({
     ok: false,
     refused: "limit",
+    node: "x:9",
+    prop: "parent",
     expect: { code: "layer-depth", max: doom.limits.depth, has: depth + 1 },
   })
   expect(await run(`screenshot({ target: "${startIds.slide}" })`)).toMatchObject({ ok: true })

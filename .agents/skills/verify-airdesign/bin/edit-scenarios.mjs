@@ -420,4 +420,18 @@ export const scenarios = [
       ["b", "catchUp"],
     ],
   },
+  {
+    name: "an undo queued offline while another tab moves its layer and nests the old frame to the depth limit",
+    steps: [
+      ["a", "frameTitle"],
+      ["a", "liftTitle"],
+      ["b", "catchUp"],
+      ["a", "offline"],
+      ["a", "undo"],
+      ["b", "nestDeep"],
+      ["a", "online"],
+      ["b", "catchUp"],
+    ],
+    expect: [{ kept: "parent", back: "box", onHeadTab: true }],
+  },
 ]
