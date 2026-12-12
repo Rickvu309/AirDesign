@@ -32,6 +32,7 @@ const weekUsed =
 const madeTooOften = "This account made ten templates in the last hour. Make the next one later."
 const full = `This has reached the most people it can be shared with: ${String(templateLimits.people)}.`
 const nestedTooDeep = `This deck holds layers more than ${String(doom.limits.depth)} frames deep, so no template was made. Move those layers out of their frames or ungroup some frames, then make the template again.`
+const templateTooLarge = `This deck holds more than ${String(Math.round(doom.limits.deckBytes / 1_000_000))} MB of layers, so no template was made, published or used. Continue in a new deck, and tell the person.`
 const firstSlidePictures =
   "The pictures on the template's first slide add up to more than one full-size picture, which the template gallery shows to everyone who browses it, so nothing was published. Use fewer or smaller pictures on the first slide, then publish again."
 
@@ -58,6 +59,7 @@ function refusedShare(failed: Extract<Shared, { ok: false }>, verb: ShareVerb) {
   if (failed.refusal === "allowance") return refused("limit", { note: weekUsed })
   if (failed.refusal === "pictures") return refused("limit", { note: firstSlidePictures })
   if (failed.refusal === "nested") return refused("limit", { note: nestedTooDeep })
+  if (failed.refusal === "large") return refused("limit", { note: templateTooLarge })
   if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
   if (failed.refusal === "deck") return refused("deck")
   return refused("store")

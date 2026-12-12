@@ -1,18 +1,18 @@
 import * as doom from "@airdesign/doom"
 import { CallBudgetError, placementRules, refitBlocks, restyleSteps, startRules, variablesOf } from "@airdesign/taste"
 
-import { doomRefused, refused, type Answer } from "./answer.js"
+import { doomRefused, refused, sizeFull, type Answer } from "./answer.js"
 import { detachedNote, noteDetached } from "./detached-note.js"
 import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
-import { imagesPerCall } from "./budget.js"
+import { imagesPerCall, laidAheadChars } from "./budget.js"
 import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
-import { laidAhead } from "./lay-ahead.js"
+import { charsAhead, copiesPastRoom, laidAhead } from "./lay-ahead.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { laidOnce } from "./read-nodes.js"
 import { imageName, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
@@ -240,6 +240,17 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
     )
   unlessRefused()
   await handBackIfDrawn()
+  if (copiesPastRoom(plan.view, intent)) stop(plan, op, verb, refused("limit", { note: sizeFull }))
+  const ahead = charsAhead(plan.view, intent)
+  if (ahead > laidAheadChars)
+    stop(
+      plan,
+      op,
+      verb,
+      refused("limit", {
+        note: `This ${verb} would lay out ${ahead.toLocaleString("en-US")} characters of text, more than the ${laidAheadChars.toLocaleString("en-US")} one call lays out, so nothing landed. Name fewer targets or fewer layers that lines join to them, and send the rest in another call.`,
+      }),
+    )
   const measure = await laidAhead(plan.view, intent, await leavingMeasure(plan.host, [plan.view], [intent]))
   const stepOnce = () => measuredSteps(plan.session.step(intent, true, measure), plan.host, plan.pendingFonts)
   const stepped = await stepOnce().catch(async (error: unknown) => {

@@ -51,7 +51,11 @@ export function presentRouteList<Visit extends PresentVisit>(
         visit.res.setHeader("x-robots-tag", unlisted["x-robots-tag"])
         visit.res.setHeader("cache-control", "no-store")
         if (shown?.ok === true) http.sendJson(visit.res, 200, stampFormat(shown))
-        else http.sendJson(visit.res, 404, { ok: false, refusal: "missing" })
+        else
+          http.sendJson(visit.res, 404, {
+            ok: false,
+            refusal: shown?.ok === false && shown.refusal === "large" ? "large" : "missing",
+          })
       },
     },
     {

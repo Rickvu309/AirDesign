@@ -48,6 +48,7 @@ const wireRefusals = [
   "newer",
   "pictures",
   "nested",
+  "large",
   "busy",
 ] as const
 

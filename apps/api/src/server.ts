@@ -54,7 +54,7 @@ import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
 import { countedFinder } from "./logo-lookups.js"
-import { sendJson, answerSize, notFound, answerNoRoute } from "./http-response.js"
+import { sendJson, sendAnswer, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { answeredAtMcpDoor } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
 import { jsonTyped, keepSessionFor, ownPage, sentJson, type RouteCaller } from "./own-page.js"
@@ -207,7 +207,7 @@ function jsonRoute<Read extends Reader>(
       if (signed === undefined) return
       const parsed = served.read(signed.raw) as ReturnType<Read>
       const answered = accepted(parsed) ? await answer(visit, parsed, signed.email) : parsed
-      if (answered !== undefined) sendJson(visit.res, 200, answered)
+      if (answered !== undefined) await sendAnswer(visit.res, answered)
     },
   }
 }

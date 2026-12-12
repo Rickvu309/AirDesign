@@ -55,14 +55,14 @@ expectRejects(
   source,
   `export const big = "Pictures up to 10 MB."\n`,
   rule,
-  "10 MB is limits.media",
+  "10 MB is limits.deckBytes or limits.media",
 )
 expectRejects(
   "a compact megabyte limit fails",
   source,
   `export const big = "Pictures up to 10MB."\n`,
   rule,
-  "10MB is limits.media",
+  "10MB is limits.deckBytes or limits.media",
 )
 expectRejects(
   "a limit in kilobytes fails",

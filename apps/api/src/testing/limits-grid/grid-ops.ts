@@ -32,10 +32,23 @@ const agent = (name: string, script: (c: Ctx) => string): Op => ({
   send: async (c) => {
     const said = await run(c.mcp, c.planted.deck, script(c))
     const found = /"runId\\?":\\?"([^"\\]+)/u.exec(JSON.stringify(said))
-    if (found !== null && c.runId === undefined) c.runId = found[1]
+    if (found !== null && landed(said)) c.runId = found[1]
     return said
   },
 })
+
+export const outcome = (said: unknown): string => {
+  const text = JSON.stringify(said) ?? ""
+  const status = /^\{"status":(\d+)/u.exec(text)?.[1]
+  if (status !== undefined && status !== "200") return `status ${status}`
+  if (!/"ok\\*":false/u.test(text)) return "ok"
+  const why = [/"refused\\*":\\*"([a-z-]+)/u, /"(?:reason|refusal)\\*":\\*"([a-z-]+)/u]
+    .map((pattern) => pattern.exec(text)?.[1])
+    .find((found) => found !== undefined)
+  return `refused ${why ?? "?"}`
+}
+
+const landed = (said: unknown) => outcome(said) === "ok"
 
 const route = (name: string, send: (c: Ctx) => Promise<unknown>): Op => ({ name, send })
 
@@ -56,6 +69,11 @@ const undoRun = (redo: boolean) => (c: Ctx) =>
         { name: "airdesign_undo_run", arguments: { deck: c.planted.deck, runId: c.runId, ...(redo ? { redo } : {}) } },
         waited,
       )
+
+const made = (c: Ctx) => {
+  if (c.template === undefined) throw new Error("no template was made")
+  return c.template
+}
 
 export const ops: readonly Op[] = [
   route("open", (c) => c.stack.post(doomRoutes.open.path, { deck: c.planted.deck }, c.owner)),
@@ -100,11 +118,12 @@ export const ops: readonly Op[] = [
     c.template = made.template?.template
     return made
   }),
-  route("template-use", (c) =>
-    c.template === undefined
-      ? Promise.resolve("no template")
-      : c.stack.post(templateRoutes.use.path, { template: c.template }, c.owner),
-  ),
+  route("template-publish", (c) => c.stack.post(templateRoutes.publish.path, { template: made(c) }, c.owner)),
+  route("template-use", async (c) => {
+    const used = await c.stack.post(templateRoutes.use.path, { template: made(c) }, c.owner)
+    if (outcome(used) === "refused missing") throw new Error("the template was never published")
+    return used
+  }),
   route("list", (c) => c.stack.post(deckRoutes.list.path, {}, c.owner)),
   agent("ungroup", () => `const made = group({ targets: ${ids(2, 10)} }); ungroup({ target: made })`),
   agent("move-across", () => `move({ target: "x:20", parent: "z:999" })`),

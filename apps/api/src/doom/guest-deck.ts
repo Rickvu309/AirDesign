@@ -20,6 +20,7 @@ async function guestDeck(db: Sql, deck: DeckId) {
 export async function guestShow(db: Sql, parsed: { readonly deck: DeckId }, people: PeopleOf) {
   const head = await guestDeck(db, parsed.deck)
   const shown = await shownFold(db, head)
+  if (shown === "large") return { ok: false, refusal: "large" } as const
   if (head === undefined || shown === undefined) return guestRefused
   const owner = (await people([shown.owner])).get(shown.owner)?.name || null
   const fold = doom.foldToJson(shown.fold)

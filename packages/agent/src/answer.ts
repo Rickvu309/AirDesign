@@ -58,6 +58,7 @@ const hostCodes = {
   expired: "run-fenced",
   newer: "store",
   limit: "full",
+  large: "limit",
 } as const satisfies Record<Exclude<DoomRefusal["refusal"], "edit">, Refused>
 
 export function told(ok: boolean, fields: Readonly<Record<string, unknown>>): Answer {
@@ -141,9 +142,11 @@ export function doomRefused(refusal: doom.IntentRefusal | doom.Refusal, more: Re
 }
 
 const deckFull = "This deck is full, so nothing landed. Only its owner can change it now. Tell the person."
-const sizeFull = "This deck is full, so nothing landed. Continue in a new deck, and tell the person."
+const deckTooLarge = `This deck holds more than ${String(Math.round(doom.limits.deckBytes / 1_000_000))} MB of layers, more than an agent can read or change at once, so nothing was read or changed. Continue in a new deck, and tell the person.`
+export const sizeFull = "This deck is full, so nothing landed. Continue in a new deck, and tell the person."
 
 export function hostRefused(refusal: DoomRefusal): Answer {
+  if (refusal.refusal === "large") return refused("limit", { note: deckTooLarge })
   if (refusal.refusal !== "edit") return refused(hostCodes[refusal.refusal])
   if (refusal.field === "account") return refused("full")
   if (refusal.field === "deck") return refused("limit", { note: deckFull })

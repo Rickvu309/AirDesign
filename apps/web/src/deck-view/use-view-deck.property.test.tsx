@@ -41,6 +41,7 @@ const shownFor: Record<Refusal, ViewOpening["status"]> = {
   newer: "unavailable",
   expired: "unavailable",
   limit: "unavailable",
+  large: "unavailable",
 }
 
 type Answer =

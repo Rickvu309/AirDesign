@@ -1,5 +1,5 @@
 import type { Author, Doom, Node, Write } from "../model/index.js"
-import { boxOf, onDeck, parentOf, propOf, slideOf, upFrom } from "../model/index.js"
+import { boxOf, descendantsOf, onDeck, parentOf, propOf, slideOf, upFrom } from "../model/index.js"
 import type { End } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { endsReached, lineRoute } from "../layout/index.js"
@@ -99,6 +99,19 @@ function paintedEnds(into: Doom, writes: readonly Write[], measure: Measure): re
 
 const nodeEnds = (line: { readonly start: End; readonly end: End }): readonly NodeId[] =>
   [line.start, line.end].flatMap((end) => ("node" in end ? [end.node] : []))
+
+export function freedTops(doom: Doom, slide: NodeId, ids: readonly NodeId[]): ReadonlySet<NodeId> {
+  const leaving = new Set<NodeId>(ids)
+  for (const id of ids) for (const node of descendantsOf(doom, id)) leaving.add(node.id)
+  const reaching: NodeId[] = []
+  for (const node of descendantsOf(doom, slide)) {
+    const line = propOf(node, "geometry")
+    if (line?.kind !== "line" || leaving.has(node.id)) continue
+    const ends = nodeEnds(line)
+    if (ends.some((end) => leaving.has(end))) reaching.push(node.id, ...ends)
+  }
+  return endsReached(doom, slide, reaching)
+}
 
 export function freedEnds(seen: Doom, into: Doom, lost: readonly LostEnds[], measure: Measure): readonly Write[] {
   const wanted = new Map<Doom, Map<NodeId, NodeId[]>>()

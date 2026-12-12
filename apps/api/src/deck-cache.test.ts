@@ -137,18 +137,25 @@ it("refuses a deck the caller may not read, and a deck in the trash", async () =
   expect(await cache.open(db, deck, email)).toEqual({ ok: false, refusal: "deck" })
 })
 
-it("lets go of the least recently read decks past its node budget", async () => {
+it("keeps at most its budget of stored bytes and lets go of the least recently read decks first", async () => {
   const email = await account()
-  const [first, second] = [newDeck(), newDeck()]
-  await createDoom(db, { deck: first }, email)
-  await createDoom(db, { deck: second }, email)
-  const size = (await heldFold(first, email)).nodes.size
-  const cache = new DeckCache(size)
+  const [first, second, third] = [newDeck(), newDeck(), newDeck()]
+  for (const deck of [first, second, third]) await createDoom(db, { deck }, email)
+  const stored = async (deck: DeckId) =>
+    Number((await admin.query<{ size: string }>("select size from deck.doom where id = $1", [deck])).rows[0]!.size)
+  const sizes = [await stored(first), await stored(second), await stored(third)]
+  expect(Math.min(...sizes)).toBeGreaterThan(0)
+  const cache = new DeckCache(sizes[0]! + sizes[1]!)
   await cache.open(db, first, email)
   await cache.open(db, second, email)
+  expect(cache.bytes).toBe(sizes[0]! + sizes[1]!)
+  await cache.open(db, first, email)
+  await cache.open(db, third, email)
+  expect(cache.bytes).toBe(sizes[0]! + sizes[2]!)
   const counted = counting()
-  await cache.open(counted.sql, first, email)
+  await cache.open(counted.sql, second, email)
   expect(counted.count()).toBeGreaterThan(1)
+  expect(cache.bytes).toBeLessThanOrEqual(sizes[0]! + sizes[1]!)
 })
 
 it("never answers a deleted deck to the account that made a new deck under its id", async () => {
@@ -172,9 +179,3 @@ it("never answers a deleted deck to the account that made a new deck under its i
   ])
   expect(await cached(cache, deck, second)).toEqual(await fresh(deck, second))
 })
-
-async function heldFold(deck: DeckId, email: string) {
-  const answer = await new DeckCache().open(db, deck, email)
-  if (!answer.ok) throw new Error(answer.refusal)
-  return answer.fold
-}

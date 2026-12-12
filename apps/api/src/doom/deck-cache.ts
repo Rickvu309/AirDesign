@@ -3,14 +3,16 @@ import * as doom from "@airdesign/doom"
 
 import type { Sql } from "../platform/pool.js"
 import type { DeckRole } from "./deck-access.js"
+import { withRoom } from "./deck-room.js"
 import { openDoom } from "./doom-deck.js"
 
-const nodesHeld = 50_000
+const bytesHeld = 4 * doom.limits.deckBytes
 const replayedEdits = 50
 
 const headSql = `
 select s.rev, s.removals, (extract(epoch from s.created) * 1000000)::bigint::text as created, s.runs, s.trashed is not null as trashed, deck.deck_role(s.id, $2) as role,
   (select count(*) from deck.doom_node r where r.deck = s.id)::integer as nodes,
+  coalesce(s.size, (select sum(deck.row_bytes(r.node, r.revs)) from deck.doom_node r where r.deck = s.id), 0)::bigint::text as bytes,
   case when $3::integer is not null and s.rev > $3 and $3 >= s.trimmed and s.rev - $3 <= ${String(replayedEdits)} then
     (select jsonb_agg(e.edit || jsonb_build_object('rev', e.rev) order by e.rev)
      from deck.doom_edit e where e.deck = s.id and e.rev > $3)
@@ -25,14 +27,15 @@ type Head = {
   readonly trashed: boolean
   readonly role: DeckRole | null
   readonly nodes: number
+  readonly bytes: string
   readonly edits: readonly unknown[] | null
 }
 
-type Held = { readonly fold: doom.Doom; readonly removals: number; readonly created: string }
+type Held = { readonly fold: doom.Doom; readonly removals: number; readonly created: string; readonly bytes: number }
 
 export type CachedOpen =
   | { readonly ok: true; readonly deck: DeckId; readonly rev: number; readonly fold: doom.Doom }
-  | { readonly ok: false; readonly refusal: "deck" | "owner" | "payload" }
+  | { readonly ok: false; readonly refusal: "deck" | "owner" | "payload" | "large" }
 
 function caughtUp(fold: doom.Doom, edits: readonly unknown[]): doom.Doom | undefined {
   let next = fold
@@ -49,9 +52,9 @@ function caughtUp(fold: doom.Doom, edits: readonly unknown[]): doom.Doom | undef
 export class DeckCache {
   private readonly held = new Map<DeckId, Held>()
   private readonly budget: number
-  private nodes = 0
+  private kept = 0
 
-  constructor(budget = nodesHeld) {
+  constructor(budget = bytesHeld) {
     this.budget = budget
   }
 
@@ -61,14 +64,17 @@ export class DeckCache {
     if (head === undefined) return { ok: false, refusal: "deck" }
     if (head.role === null) return { ok: false, refusal: "owner" }
     if (head.trashed) return { ok: false, refusal: "deck" }
+    if (Number(head.bytes) > doom.limits.deckBytes) return { ok: false, refusal: "large" }
     const same = was !== undefined && was.removals === head.removals && was.created === head.created
     const kept = same ? this.current(was.fold, head) : undefined
     if (kept !== undefined) return this.keep(deck, kept, head)
-    const answer = await openDoom(db, { deck, onces: [] }, email)
-    if (!answer.ok) return { ok: false, refusal: answer.refusal === "owner" ? "owner" : "deck" }
-    const fold = doom.readFold(answer.fold)
-    if (fold === undefined) return { ok: false, refusal: "payload" }
-    return this.keep(deck, fold, head)
+    return withRoom(Number(head.bytes), async () => {
+      const answer = await openDoom(db, { deck, onces: [] }, email)
+      if (!answer.ok) return { ok: false, refusal: answer.refusal === "owner" ? "owner" : "deck" } as const
+      const fold = doom.readFold(answer.fold)
+      if (fold === undefined) return { ok: false, refusal: "payload" } as const
+      return this.keep(deck, fold, head)
+    })
   }
 
   private current(fold: doom.Doom, head: Head): doom.Doom | undefined {
@@ -80,10 +86,11 @@ export class DeckCache {
 
   private keep(deck: DeckId, fold: doom.Doom, head: Head): CachedOpen {
     this.forget(deck)
-    this.held.set(deck, { fold, removals: head.removals, created: head.created })
-    this.nodes += fold.nodes.size
+    const bytes = Number(head.bytes)
+    this.held.set(deck, { fold, removals: head.removals, created: head.created, bytes })
+    this.kept += bytes
     for (const each of this.held.keys()) {
-      if (this.nodes <= this.budget || each === deck) break
+      if (this.kept <= this.budget || each === deck) break
       this.forget(each)
     }
     return { ok: true, deck, rev: fold.rev, fold }
@@ -93,6 +100,10 @@ export class DeckCache {
     const was = this.held.get(deck)
     if (was === undefined) return
     this.held.delete(deck)
-    this.nodes -= was.fold.nodes.size
+    this.kept -= was.bytes
+  }
+
+  get bytes(): number {
+    return this.kept
   }
 }

@@ -55,6 +55,7 @@ const shownFor: Record<Refusal, Opening["status"]> = {
   server: "missing",
   expired: "missing",
   limit: "full",
+  large: "missing",
   newer: "newer",
   edit: "missing",
 }

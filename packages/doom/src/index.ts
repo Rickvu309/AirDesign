@@ -43,6 +43,7 @@ export {
   doomFromTree,
   duplicateWrites,
   freedEnds,
+  freedTops,
   hasDeck,
   imageAssets,
   land,

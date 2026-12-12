@@ -12,7 +12,7 @@ export { type Clipboard, type Copies, copiedMove, duplicateWrites, pasteWrites, 
 export { deckNameFollows, nameFromTitleWrites } from "./deck-name-from-title.js"
 export { type Grown, type Tree, type TreeNode, TreeRefused, type TreeSlide, doomFromTree } from "./doom-tree.js"
 export { textGrownPast } from "./edit-limits.js"
-export { freeLineEnds, freedEnds, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
+export { freeLineEnds, freedEnds, freedTops, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
 export { type Replaced, type RunEdit, type Undone, invertRun, readRunEdit, replacedBy } from "./invert-run.js"
 export { invert } from "./invert.js"
 export { type LandBy, type Landing, type Refit, land, landCompiled, landOn, refitOver, settledStep } from "./land.js"

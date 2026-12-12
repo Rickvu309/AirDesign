@@ -11,7 +11,7 @@ door:
     deck-name-from-title.ts: [deckNameFollows, nameFromTitleWrites]
     doom-tree.ts: [Grown, Tree, TreeNode, TreeRefused, TreeSlide, doomFromTree]
     edit-limits.ts: [textGrownPast]
-    freed-line-ends.ts: [freeLineEnds, freedEnds, lostBy, mayLeaveDeck]
+    freed-line-ends.ts: [freeLineEnds, freedEnds, freedTops, lostBy, mayLeaveDeck]
     invert-run.ts: [Replaced, RunEdit, Undone, invertRun, readRunEdit, replacedBy]
     invert.ts: [invert]
     land.ts: [LandBy, Landing, Refit, land, landCompiled, landOn, refitOver, settledStep]

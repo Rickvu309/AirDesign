@@ -12,6 +12,8 @@ export const templateCopy = {
   makeTemplate: "Make template",
   makingTemplate: "Making template…",
   makeTemplateFailed: "Unable to make a template. Try again.",
+  tooLarge: (megabytes: number) =>
+    `Unable to make a template, because this deck holds more than ${counted(megabytes)} MB of layers. Continue in a new deck.`,
   nestedTooDeep: (most: number) =>
     `Unable to make a template, because this deck holds layers more than ${counted(most)} frames deep. Ungroup some frames, then try again.`,
   exportedShort: "Exported",
@@ -137,6 +139,8 @@ export const templateCopy = {
   shareRefused: "Unable to change sharing. Try again.",
   shareFull: "This has reached the most people it can be shared with.",
   publishRefused: "Unable to publish the template. Try again.",
+  publishTooLarge: (megabytes: number) =>
+    `Unable to publish the template, because its deck holds more than ${counted(megabytes)} MB of layers. Continue in a new deck.`,
   publishPictures:
     "The first slide's pictures are too large for the template gallery. Use fewer or smaller pictures there, then publish again.",
 } as const

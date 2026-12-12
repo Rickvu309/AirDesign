@@ -14,13 +14,29 @@ import { type Sql, withLock } from "../platform/pool.js"
 import { type Held, cleanFold, cloneDeck, copiedBytes, copyObjects, dropCopies } from "./deck-clone.js"
 import { type PeopleOf, type Tell, inviteOnce } from "./deck-share.js"
 import { openDoom, openSql } from "./doom-deck.js"
+import { withRoom } from "./deck-room.js"
+import { storedBytes } from "./streamed-open.js"
 import type { RedactTemplate } from "./redact-template.js"
 import { firstTooLarge, shownTooLarge } from "./template-pictures.js"
 
+export { useTemplate } from "./template-use.js"
+
 type Refused = {
   readonly ok: false
-  readonly refusal: "missing" | "owner" | "field" | "limit" | "deck" | "payload" | "storage" | "pictures" | "nested"
+  readonly refusal:
+    | "missing"
+    | "owner"
+    | "field"
+    | "limit"
+    | "deck"
+    | "payload"
+    | "storage"
+    | "pictures"
+    | "nested"
+    | "large"
 }
+const turn = () => new Promise<void>((resolve) => setImmediate(resolve))
+
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
 type TemplateRow = {
@@ -132,9 +148,6 @@ select m.sha256, m.key, m.bytes from deck.media m
 where m.deck = $1 and m.sha256 = any($2::text[])
   and not exists (select 1 from deck.template_media kept where kept.template_id = $3 and kept.sha256 = m.sha256)`
 
-const templateMediaSql =
-  "select sha256, key, bytes from deck.template_media where template_id = $1 and sha256 = any($2::text[])"
-
 const templateKey = (template: string, sha256: StoredPicture) => `templates/${template}/${sha256}`
 
 export function templateSummary(row: TemplateRow, email: string) {
@@ -194,35 +207,42 @@ export async function makeTemplate(
     readonly room?: (bytes: number) => Promise<boolean>
   },
 ) {
-  const opened = await openDoom(db, { deck: parsed.deck, onces: [] }, email)
-  if (!opened.ok) return refused("missing")
-  if (opened.role !== "owner") return refused("owner")
-  const source = doom.readFold(opened.fold)
-  if (source === undefined) return refused("payload")
-  if (doom.deepestLayer(source) > doom.limits.depth) return refused("nested")
-  const redaction = await made.redact(source, parsed.keepImages, email)
-  if (redaction === "limit") return refused("limit")
-  if ("refusal" in redaction) return { ok: false, refusal: "allowance", resets: redaction.resets } as const
-  const author = (await made.people([email])).get(email)
-  const template = made.mint()
-  const cloned = await cloneDeck(
-    db,
-    made.store,
-    { fold: redaction.doom, media: async (assets) => (await db.query<Held>(deckMediaSql, [parsed.deck, assets])).rows },
-    { deck: made.mint() as DeckId, email, ...(made.room === undefined ? {} : { room: made.room }) },
-    {
-      made: {
-        id: template,
-        author_name: author?.name ?? "",
-        author_handle: author?.handle ?? "",
-        name: [...redaction.name].slice(0, templateLimits.name).join(""),
-        tags: redaction.tags.slice(0, templateLimits.tags),
-        slide_count: doom.slidesOf(redaction.doom).length,
-        slide_outline: redaction.slideOutline,
+  const size = await storedBytes(db, parsed.deck)
+  if (size > doom.limits.deckBytes) return refused("large")
+  return withRoom(3 * size, async () => {
+    const opened = await openDoom(db, { deck: parsed.deck, onces: [] }, email)
+    if (!opened.ok) return refused("missing")
+    if (opened.role !== "owner") return refused("owner")
+    const source = doom.readFold(opened.fold)
+    if (source === undefined) return refused("payload")
+    if (doom.deepestLayer(source) > doom.limits.depth) return refused("nested")
+    const redaction = await made.redact(source, parsed.keepImages, email)
+    if (redaction === "limit") return refused("limit")
+    if ("refusal" in redaction) return { ok: false, refusal: "allowance", resets: redaction.resets } as const
+    const author = (await made.people([email])).get(email)
+    const template = made.mint()
+    const cloned = await cloneDeck(
+      db,
+      made.store,
+      {
+        fold: redaction.doom,
+        media: async (assets) => (await db.query<Held>(deckMediaSql, [parsed.deck, assets])).rows,
       },
-    },
-  )
-  return cloned.ok ? getTemplate(db, { template }, email) : cloned
+      { deck: made.mint() as DeckId, email, ...(made.room === undefined ? {} : { room: made.room }) },
+      {
+        made: {
+          id: template,
+          author_name: author?.name ?? "",
+          author_handle: author?.handle ?? "",
+          name: [...redaction.name].slice(0, templateLimits.name).join(""),
+          tags: redaction.tags.slice(0, templateLimits.tags),
+          slide_count: doom.slidesOf(redaction.doom).length,
+          slide_outline: redaction.slideOutline,
+        },
+      },
+    )
+    return cloned.ok ? getTemplate(db, { template }, email) : cloned
+  })
 }
 
 export async function listTemplates(
@@ -380,81 +400,62 @@ export async function publishTemplate(
 ) {
   const row = await owned(db, parsed.template, email)
   if ("ok" in row) return row
-  const opened =
-    row.deck === null
-      ? undefined
-      : (await db.query<{ owner: string; rev: number; trashed: boolean; fold: unknown }>(openSql, [row.deck])).rows[0]
-  if (row.deck === null || opened === undefined || opened.trashed) return refused("deck")
-  if (opened.owner !== row.owner) return refused("owner")
-  const source = doom.readFold(opened.fold)
-  const clean = source === undefined ? undefined : cleanFold(source)
-  if (clean === undefined) return refused("payload")
-  const slides = doom.slidesOf(clean)
-  const first = slides[0]
-  const preview =
-    first === undefined
-      ? undefined
-      : doom.applyEdit(doom.emptyDoom, { ...doom.slideClone(clean, first.id), rev: doom.rev(1) })
-  if (preview === undefined || doom.isRefusal(preview)) return refused("payload")
-  if (await firstTooLarge(db, row.deck, preview, store)) return refused("pictures")
-  const author = (await people([email])).get(email)
-  const sources = (await db.query<Held>(sourcesSql, [row.deck, [...doom.imageAssets(clean)], parsed.template])).rows
-  const copied = await copyObjects(db, store, sources, (sha) => templateKey(parsed.template, sha), email)
-  if (!Array.isArray(copied)) return copied as Refused
-  if (room !== undefined && copied.length > 0 && !(await room(copiedBytes(copied)))) {
-    await dropCopies(db, copied, email)
-    return refused("limit")
-  }
-  const landed = await db.query(publishSql, [
-    parsed.template,
-    email,
-    parsed.name ?? null,
-    parsed.description ?? null,
-    parsed.tags ?? null,
-    author?.name ?? null,
-    author?.handle ?? null,
-    JSON.stringify(doom.foldToJson(clean)),
-    JSON.stringify(doom.foldToJson(preview)),
-    opened.rev,
-    slides.length,
-    JSON.stringify(slides.map((slide) => slideTitle(clean, slide))),
-    JSON.stringify(themeSummaryOf(clean)),
-    JSON.stringify(copied),
-    parsed.visibility ?? null,
-    [...doom.imageAssets(clean)],
-  ])
-  if (landed.rows.length === 0) {
-    await dropCopies(db, copied, email)
-    return refused("owner")
-  }
-  return getTemplate(db, parsed, email)
-}
-
-export async function useTemplate(
-  db: Sql,
-  parsed: { readonly template: string; readonly name?: string | undefined },
-  email: string,
-  store: OriginalStore | undefined,
-  mint: () => string,
-  room?: (bytes: number) => Promise<boolean>,
-) {
-  const { rows } = await db.query<{ fold: unknown }>(
-    `select t.published_fold as fold from deck.template t
-    where t.id = $1 and deck.can_read_template(t.id, $2) and t.published_fold is not null`,
-    [parsed.template, email],
-  )
-  const found = rows[0]
-  const fold = found === undefined ? undefined : doom.readFold(found.fold)
-  if (found === undefined || fold === undefined) return refused("missing")
-  const media = async (assets: readonly string[]) =>
-    (await db.query<Held>(templateMediaSql, [parsed.template, assets])).rows
-  return cloneDeck(
-    db,
-    store,
-    { fold, media },
-    { deck: mint() as DeckId, email, name: parsed.name, ...(room === undefined ? {} : { room }) },
-    { used: parsed.template },
-  )
+  const size = row.deck === null ? 0 : await storedBytes(db, row.deck)
+  if (size > doom.limits.deckBytes) return refused("large")
+  return withRoom(3 * size, async () => {
+    const opened =
+      row.deck === null
+        ? undefined
+        : (await db.query<{ owner: string; rev: number; trashed: boolean; fold: unknown }>(openSql, [row.deck])).rows[0]
+    if (row.deck === null || opened === undefined || opened.trashed) return refused("deck")
+    if (opened.owner !== row.owner) return refused("owner")
+    const source = doom.readFold(opened.fold)
+    await turn()
+    const clean = source === undefined ? undefined : cleanFold(source)
+    if (clean === undefined) return refused("payload")
+    await turn()
+    const slides = doom.slidesOf(clean)
+    const first = slides[0]
+    const preview =
+      first === undefined
+        ? undefined
+        : doom.applyEdit(doom.emptyDoom, { ...doom.slideClone(clean, first.id), rev: doom.rev(1) })
+    if (preview === undefined || doom.isRefusal(preview)) return refused("payload")
+    if (await firstTooLarge(db, row.deck, preview, store)) return refused("pictures")
+    const author = (await people([email])).get(email)
+    const sources = (await db.query<Held>(sourcesSql, [row.deck, [...doom.imageAssets(clean)], parsed.template])).rows
+    const copied = await copyObjects(db, store, sources, (sha) => templateKey(parsed.template, sha), email)
+    if (!Array.isArray(copied)) return copied as Refused
+    if (room !== undefined && copied.length > 0 && !(await room(copiedBytes(copied)))) {
+      await dropCopies(db, copied, email)
+      return refused("limit")
+    }
+    const folded = JSON.stringify(doom.foldToJson(clean))
+    await turn()
+    const landed = await db.query(publishSql, [
+      parsed.template,
+      email,
+      parsed.name ?? null,
+      parsed.description ?? null,
+      parsed.tags ?? null,
+      author?.name ?? null,
+      author?.handle ?? null,
+      folded,
+      JSON.stringify(doom.foldToJson(preview)),
+      opened.rev,
+      slides.length,
+      JSON.stringify(slides.map((slide) => slideTitle(clean, slide))),
+      JSON.stringify(themeSummaryOf(clean)),
+      JSON.stringify(copied),
+      parsed.visibility ?? null,
+      [...doom.imageAssets(clean)],
+    ])
+    if (landed.rows.length === 0) {
+      await dropCopies(db, copied, email)
+      return refused("owner")
+    }
+    return getTemplate(db, parsed, email)
+  })
 }
 
 const shown = { preview_fold: previewFold, published_fold: "t.published_fold" } as const

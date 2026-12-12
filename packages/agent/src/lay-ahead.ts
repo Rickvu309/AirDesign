@@ -5,6 +5,10 @@ import { turns } from "./hand-back.js"
 const workPerTurn = 2_000
 const charsPerLine = 16
 const arranging = new Set(["move", "group", "ungroup"])
+const freeing = new Set(["remove", "replace"])
+
+const topsOf = (view: doom.Doom, slide: doom.NodeId, intent: doom.Intent, ids: readonly doom.NodeId[]) =>
+  freeing.has(intent.op) ? doom.freedTops(view, slide, ids) : doom.joinedTops(view, slide, ids)
 
 function measuredOnce(measure: doom.Measure): doom.Measure {
   const held = new WeakMap<
@@ -45,12 +49,40 @@ function workIn(view: doom.Doom, top: doom.NodeId): number {
   return work
 }
 
+export function charsAhead(view: doom.Doom, intent: doom.Intent): number {
+  if (!arranging.has(intent.op) && !freeing.has(intent.op)) return 0
+  const ids = idsOf(intent)
+  let chars = 0
+  for (const slide of new Set(ids.flatMap((id) => doom.slideOf(view, id) ?? [])))
+    for (const top of topsOf(view, slide, intent, ids))
+      for (const node of [view.nodes.get(top), ...doom.descendantsOf(view, top)]) {
+        const text = node === undefined ? undefined : doom.propOf(node, "text")
+        if (text !== undefined) chars += text.chars.length
+      }
+  return chars
+}
+
+const storedAtLeast = (node: doom.Node | undefined): number => {
+  const text = node === undefined ? undefined : doom.propOf(node, "text")
+  return text === undefined ? 0 : text.chars.length + 9 * text.spans.length + 2 * text.paras.length
+}
+
+export function copiesPastRoom(view: doom.Doom, intent: doom.Intent): boolean {
+  if (intent.op !== "copy") return false
+  let held = 0
+  for (const top of intent.targets)
+    for (const node of [view.nodes.get(top), ...doom.descendantsOf(view, top)]) held += storedAtLeast(node)
+  if (held === 0) return false
+  for (const node of view.nodes.values()) held += storedAtLeast(node)
+  return held > doom.limits.deckBytes
+}
+
 export async function laidAhead(
   view: doom.Doom,
   intent: doom.Intent,
   measure: doom.Measure | undefined,
 ): Promise<doom.Measure | undefined> {
-  if (!arranging.has(intent.op)) return measure
+  if (!arranging.has(intent.op) && !freeing.has(intent.op)) return measure
   const once = measuredOnce(measure ?? doom.measureWith({}))
   const ids = idsOf(intent)
   const turn = turns(workPerTurn)
@@ -65,7 +97,7 @@ export async function laidAhead(
       chunk = new Set()
       work = 0
     }
-    for (const top of doom.joinedTops(view, slide, ids)) {
+    for (const top of topsOf(view, slide, intent, ids)) {
       const more = workIn(view, top)
       if (more > workPerTurn) {
         await lay()

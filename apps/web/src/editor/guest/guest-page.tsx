@@ -1,4 +1,5 @@
 import { guestMediaPath } from "@airdesign/catalog"
+import { limits } from "@airdesign/doom"
 import { useEffect, useState } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -15,7 +16,15 @@ function signIn() {
   window.location.assign(signInAddress(window.location))
 }
 
-function ClosedDeck({ signIn, newer }: { readonly signIn: string; readonly newer: boolean }) {
+function ClosedDeck({
+  signIn,
+  newer,
+  large,
+}: {
+  readonly signIn: string
+  readonly newer: boolean
+  readonly large: boolean
+}) {
   return (
     <main
       data-guest-page="closed"
@@ -23,9 +32,13 @@ function ClosedDeck({ signIn, newer }: { readonly signIn: string; readonly newer
     >
       <AirdesignMark size={40} />
       <h1 className="mt-5 text-2xl font-semibold tracking-page-title">
-        {newer ? productCopy.newerVersionPage : sharedDeckCopy.closedTitle}
+        {newer
+          ? productCopy.newerVersionPage
+          : large
+            ? sharedDeckCopy.tooLarge(Math.round(limits.deckBytes / 1_000_000))
+            : sharedDeckCopy.closedTitle}
       </h1>
-      {newer ? (
+      {large ? null : newer ? (
         <Button variant="signature" size="dialog" className="mt-6" onClick={() => window.location.reload()}>
           {productCopy.reload}
         </Button>
@@ -53,7 +66,7 @@ export function GuestView({
 }) {
   if (guest === "loading")
     return <main aria-busy="true" aria-label={sharedDeckCopy.opening} className="min-h-dvh w-full bg-canvas" />
-  if (!guest.ok) return <ClosedDeck signIn={signIn} newer={guest.newer === true} />
+  if (!guest.ok) return <ClosedDeck signIn={signIn} newer={guest.newer === true} large={guest.large === true} />
   const line =
     guest.role === "can-edit"
       ? sharedDeckCopy.sharedToEdit(guest.owner)

@@ -14,22 +14,39 @@ export type Corner = {
   readonly apart?: readonly string[]
 }
 
+const storedPerText = { lines: 9_200, styled: 17_900, wordy: 8_400, han: 7_000, line: 450 } as const
+const fit = (each: number) => Math.floor((0.95 * doom.limits.deckBytes) / each)
+
 export const corners: readonly Corner[] = [
-  { name: "lines", shape: "lines", texts: 4_980, perSlide: 5_000, per: 10 },
-  { name: "styled", shape: "styled", texts: 4_980, perSlide: 5_000, per: 10 },
-  { name: "hub-styled", shape: "styled", texts: 2_400, perSlide: 5_000, per: 20, hub: true },
-  { name: "hub-wordy", shape: "wordy", texts: 2_400, perSlide: 5_000, per: 20, hub: true },
-  { name: "group-wordy", shape: "wordy", texts: 2_400, perSlide: 5_000, per: 25, frames: 1 },
-  { name: "han", shape: "han", texts: 2_000, perSlide: 5_000, per: 20 },
-  { name: "wordy", shape: "wordy", texts: 4_980, perSlide: 5_000, per: 50 },
+  { name: "lines", shape: "lines", texts: fit(storedPerText.lines), perSlide: 5_000, per: 10 },
+  { name: "styled", shape: "styled", texts: fit(storedPerText.styled), perSlide: 5_000, per: 10 },
+  {
+    name: "hub-styled",
+    shape: "styled",
+    texts: fit(storedPerText.styled + storedPerText.line),
+    perSlide: 5_000,
+    per: 20,
+    hub: true,
+  },
+  {
+    name: "hub-wordy",
+    shape: "wordy",
+    texts: fit(storedPerText.wordy + storedPerText.line),
+    perSlide: 5_000,
+    per: 20,
+    hub: true,
+  },
+  { name: "group-wordy", shape: "wordy", texts: fit(storedPerText.wordy), perSlide: 5_000, per: 25, frames: 1 },
+  { name: "han", shape: "han", texts: fit(storedPerText.han), perSlide: 5_000, per: 20 },
+  { name: "wordy", shape: "wordy", texts: fit(storedPerText.wordy), perSlide: 5_000, per: 50 },
   { name: "deep-styled", shape: "styled", texts: 100, perSlide: 5_000, per: 10, frames: doom.limits.depth - 1 },
   {
     name: "slides",
     shape: "styled",
-    texts: 4_931,
-    perSlide: 100,
+    texts: fit(storedPerText.styled),
+    perSlide: Math.ceil(fit(storedPerText.styled) / doom.limits.slides),
     per: 10,
-    apart: ["template-make", "template-use"],
+    apart: ["template-make", "template-publish", "template-use"],
   },
 ]
 

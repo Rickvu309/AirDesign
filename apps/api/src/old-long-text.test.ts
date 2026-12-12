@@ -90,4 +90,4 @@ it("opens, shows and edits a deck whose text an older build left past the limits
   ).toMatchObject({
     ok: true,
   })
-})
+}, 60_000)

@@ -1,4 +1,5 @@
 import { shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { limits } from "@airdesign/doom"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { templateCopy } from "@/copy/template-copy"
@@ -131,7 +132,9 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
         toast.refusal(
           answer?.ok === false && answer.refusal === "pictures"
             ? templateCopy.publishPictures
-            : templateCopy.publishRefused,
+            : answer?.ok === false && answer.refusal === "large"
+              ? templateCopy.publishTooLarge(Math.round(limits.deckBytes / 1_000_000))
+              : templateCopy.publishRefused,
         )
         return false
       }

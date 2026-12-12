@@ -7,8 +7,10 @@ import type { Sql } from "../platform/pool.js"
 import { openSql } from "./doom-deck.js"
 import { storedMedia } from "./media.js"
 import { presentFold } from "./present-fold.js"
+import { withRoom } from "./deck-room.js"
+import { storedBytes } from "./streamed-open.js"
 
-type Refused = { readonly ok: false; readonly refusal: "deck" | "owner" | "missing" }
+type Refused = { readonly ok: false; readonly refusal: "deck" | "owner" | "missing" | "large" }
 
 const refused = (refusal: Refused["refusal"]): Refused => ({ ok: false, refusal })
 
@@ -62,20 +64,24 @@ function remember(head: ShownHead, fold: doom.Doom): ReadonlySet<string> {
   return assets
 }
 
-export async function shownFold(db: Sql, head: ShownHead | undefined): Promise<Shown | undefined> {
+export async function shownFold(db: Sql, head: ShownHead | undefined): Promise<Shown | "large" | undefined> {
   if (head === undefined) return undefined
-  const opened = (await db.query<Opened>(openSql, [head.id])).rows[0]
-  const source = opened === undefined || opened.trashed ? undefined : doom.readFold(opened.fold)
-  const fold = source === undefined ? undefined : presentFold(source)
-  if (opened === undefined || fold === undefined) return undefined
-  return { deck: head.id, name: opened.name, owner: opened.owner, fold, assets: remember(head, fold) }
+  const size = await storedBytes(db, head.id)
+  if (size > doom.limits.deckBytes) return "large"
+  return withRoom(size, async () => {
+    const opened = (await db.query<Opened>(openSql, [head.id])).rows[0]
+    const source = opened === undefined || opened.trashed ? undefined : doom.readFold(opened.fold)
+    const fold = source === undefined ? undefined : presentFold(source)
+    if (opened === undefined || fold === undefined) return undefined
+    return { deck: head.id, name: opened.name, owner: opened.owner, fold, assets: remember(head, fold) }
+  })
 }
 
 async function shownAssets(db: Sql, head: ShownHead): Promise<ReadonlySet<string> | undefined> {
   const held = painted.get(head.id)
   if (held !== undefined && held.rev === head.rev && held.created === head.created.getTime()) return held.assets
   const shown = await shownFold(db, head)
-  return shown?.assets
+  return shown === "large" ? undefined : shown?.assets
 }
 
 export async function paintedMedia(
@@ -91,6 +97,7 @@ export async function paintedMedia(
 
 export async function presentShow(db: Sql, parsed: { readonly token: string }) {
   const shown = await shownFold(db, await shownDeck(db, parsed.token))
+  if (shown === "large") return refused("large")
   if (shown === undefined) return refused("missing")
   return { ok: true, name: shown.name, rev: Number(shown.fold.rev), fold: doom.foldToJson(shown.fold) } as const
 }
