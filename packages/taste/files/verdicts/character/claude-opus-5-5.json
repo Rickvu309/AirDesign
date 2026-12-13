@@ -1,36 +1,36 @@
 {
   "block": "character",
-  "definition": "sha256:e1214fdcf5ed6ad79c78992145988e22e8041e9f702e4a19b6aa241c0af6b506",
-  "checklist": "sha256:4aaed9c3eb47fd427efb7b77c12e7e618c8220524454885035dc056ba957efd8",
+  "definition": "sha256:eed869bea63c78129c9abe18a6822ac03a0eda7445d5c07d0634f5c431621fe9",
+  "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:94ad196bfbd723b7a39b6bf46df42fac6e1f317feacd33e3d550f4e7fec6d10d"
+    "house": "sha256:b1503fdc2b6e050ef6b6080959baa676de9476c723d1b0ba95d34a54e77c2f76"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "Under the bob the skull runs from about y 302 to the pointed chin at y 402, roughly 100 px; the black shoes end near y 948, close to 6.5 heads."
+        "evidence": "Schoolgirl with a bow tie and skirt reads as a teen; the skull under the bob runs from about y 300 to the chin at y 400 (about 100 px), and the figure stands from about y 300 to the shoe soles at y 948, about 6.5 heads."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "The elbow seams cross both arms near y 545, a little above the skirt's gathered waist at about 570, and the mitten hands end near y 718, in the upper half of the skirt."
+        "evidence": "Arms hang straight; the elbow crease and the rounded end of the upper arm sit at y 515 to 560, level with the bodice hem and skirt waistband at y 525 to 565; the wrists, where the mitten hands begin near y 650, fall just past the figure's midpoint of about y 620."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "The forearms tilt a few degrees outward and forward from the elbows and the shins drop straight from under the hem; no elbow or knee reverses."
+        "evidence": "Both arms hang dead straight from shoulder to mitten with no reverse kink at the elbow, and both legs run as near-straight tapering lines from the skirt hem to the black shoes, with no knee pushed backwards."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "A heavy navy contour rings the hair, rounded shoulders, arms, skirt and shoes, while the bust line, elbow seams, collar V and lower eyelids are hairline strokes."
+        "evidence": "The outer contour of shoulders, arms, skirt and legs is a thick navy stroke of about 6 px, while the bodice hem curve, collar, bow tie, elbow crease and the U at each elbow are hairlines of about 2 px."
       },
       "character-limbs-joined": {
         "answer": "yes",
-        "evidence": "Each sleeve rises into a smooth rounded shoulder cap that meets the bodice in one closed curve, and the legs leave the skirt hem as closed tubes with no loose ends."
+        "evidence": "Zoomed in, the heavy arm outlines continue unbroken from the rounded shoulder caps past the elbows into the mitten hands, the thin elbow U meets both arm edges, and each leg line runs straight into the skirt hem's outline with no gap or loose end."
       }
     }
   },
@@ -95,6 +95,38 @@
           "character-limbs-joined": {
             "answer": "yes",
             "evidence": "Each upper arm grows out of the shoulder as one closed shape with a fine arc where it overlaps the chest, and each leg leaves the skirt hem with no gap."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e1214fdcf5ed6ad79c78992145988e22e8041e9f702e4a19b6aa241c0af6b506",
+      "checklist": "sha256:4aaed9c3eb47fd427efb7b77c12e7e618c8220524454885035dc056ba957efd8",
+      "images": {
+        "house": "sha256:94ad196bfbd723b7a39b6bf46df42fac6e1f317feacd33e3d550f4e7fec6d10d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Under the bob the skull runs from about y 302 to the pointed chin at y 402, roughly 100 px; the black shoes end near y 948, close to 6.5 heads."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "The elbow seams cross both arms near y 545, a little above the skirt's gathered waist at about 570, and the mitten hands end near y 718, in the upper half of the skirt."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "The forearms tilt a few degrees outward and forward from the elbows and the shins drop straight from under the hem; no elbow or knee reverses."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "A heavy navy contour rings the hair, rounded shoulders, arms, skirt and shoes, while the bust line, elbow seams, collar V and lower eyelids are hairline strokes."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Each sleeve rises into a smooth rounded shoulder cap that meets the bodice in one closed curve, and the legs leave the skirt hem as closed tubes with no loose ends."
           }
         }
       }

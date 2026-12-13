@@ -1,3 +1,4 @@
+import grid from "./grid.json" with { type: "json" }
 import type { ShapeDef } from "../shapes/index.js"
 
 const ink: Record<string, string> = {
@@ -26,7 +27,7 @@ const ink: Record<string, string> = {
 const moved = (d: string) =>
   d.replace(
     /(-?\d{1,3}) (-?\d{1,3})/g,
-    (_, a: string, b: string) => String(Number(a) - 50) + " " + String(Number(b) - 50),
+    (_, a: string, b: string) => String(Number(a) - grid.centre) + " " + String(Number(b) - grid.centre),
   )
 
 const about: Record<string, string> = {
@@ -50,10 +51,10 @@ const mark = (kind: string, art: string): ShapeDef => {
   return {
     about: about[kind]!,
     category: "marks",
-    box: [100, 100],
+    box: [grid.span, grid.span],
     params: {},
     draw: () => [
-      { name: kind + " edge", d: edge, fill: "paper", stroke: "paper", width: 10 },
+      { name: kind + " edge", d: edge, fill: "paper", stroke: "paper", width: grid.border },
       { name: kind, d, fill: "ink" },
     ],
   }

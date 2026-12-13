@@ -86,9 +86,15 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
     )
   })
   const outline = evened(hull(points))
-  const [, , depth] = project(plus(from.at, scaled(along, f.middle)), view)
+  const depthOf = (a: Joint, b: Joint) =>
+    project(scaled(plus(skeleton.joints[a].at, skeleton.joints[b].at), f.middle), view)[2]
+  let depth = depthOf(loft.from, loft.to) + loft.bias
+  for (const side of sides) {
+    if (loft.to === `${side}Elbow`) depth = Math.max(depth, depthOf(loft.to, `${side}Wrist`) + f.smallest)
+    if (loft.name === "Skirt") depth = Math.max(depth, depthOf(`${side}Knee`, `${side}Ankle`) + f.smallest)
+  }
   return {
-    depth: depth + loft.bias,
+    depth,
     stroke: { name: loft.name, d: loop(outline), fill: loft.paint, stroke: "ink" },
   }
 }

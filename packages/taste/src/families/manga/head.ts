@@ -1,18 +1,28 @@
-import art from "./art.json" with { type: "json" }
-import { mangaFacts as f } from "./facts.js"
-import { type Stroke, curve, hull, evened, inkLine, loop, taper } from "./ink.js"
-import { type Flat, type Vec3, type View, apply, flat, turnOf } from "./view.js"
+import { shapes as reactions } from "../effects/index.js"
+import art from "./face.json" with { type: "json" }
+import { eye, warp } from "./eyes.js"
+import { mangaFacts as facts } from "./facts.js"
+import { ear, extras, mouths, line, fill } from "./head-art.js"
+import { clamp, headFrame, mix } from "./head-view.js"
+import { type Stroke, placed } from "./ink.js"
+import type { Flat, View } from "./view.js"
 
-const head = art.head
-type Face = (typeof head.expressions)["neutral"]
-type Points = readonly (readonly number[])[]
+const {
+  acting,
+  styles,
+  pens,
+  landmarks,
+  silhouette: { front, quarter, edge, profile, rear, back },
+  turn: angles,
+} = art
+const marks = ["blush", "sweat", "anger", "vein", "tears", "gloom"] as const
 
-export type Expression = keyof typeof head.expressions
-export type EyeStyle = keyof typeof head.eyes
-export const markNames = ["blush", "sweat", "anger"] as const
-export type Mark = (typeof markNames)[number]
-export const expressionNames = Object.keys(head.expressions) as readonly Expression[]
-export const eyeStyles = Object.keys(head.eyes) as readonly EyeStyle[]
+export type Expression = keyof typeof acting
+export type EyeStyle = keyof typeof styles
+export type Mark = (typeof marks)[number]
+export const expressionNames = Object.keys(acting) as readonly Expression[]
+export const eyeStyles = Object.keys(styles) as readonly EyeStyle[]
+export const markNames: readonly Mark[] = marks
 
 type HeadSpec = {
   readonly eyes: EyeStyle
@@ -26,128 +36,164 @@ export type HeadArt = {
   readonly front: readonly Stroke[]
 }
 
-const ring = (count: number) => Array.from({ length: count }, (_, i) => (i / count) * Math.PI * 2)
-const vec = ([a = 0, b = 0, c = 0]: readonly number[]): Vec3 => [a, b, c]
-const pair = ([a = 0, b = 0]: readonly number[]): Flat => [a, b]
-const mirrored = ([a = 0, b = 0, c = 0]: readonly number[], side: number): Vec3 => [a * side, b, c]
-
-function skullPoints(): readonly Vec3[] {
-  const { rings, bands, bend, across, up, deep, lift, back } = head.cranium
-  const cranium = ring(rings).flatMap((a) =>
-    bands.map((b): Vec3 => {
-      const c = Math.cos(b * bend)
-      return [Math.cos(a) * across * c, lift + Math.sin(b * bend) * up, Math.sin(a) * deep * c + back]
-    }),
-  )
-  return [...cranium, ...head.jaw.map(vec)]
+function silhouette(turn: number) {
+  const keys: readonly [number, string][] = [
+    [0, front],
+    [art.quarter, quarter],
+    [art.edge, edge],
+    [facts.rightAngle, profile],
+    [angles.noseEnd, rear],
+    [angles.back, back],
+  ]
+  const index = keys.findIndex(([angle]) => angle >= turn)
+  if (index <= 0) return turn === 0 ? front : back
+  const [start, from] = keys[index - 1]!
+  const [end, to] = keys[index]!
+  const t = (turn - start) / (end - start)
+  const target = to.match(/-?[.0-9]+/g)!.map(Number)
+  let i = 0
+  return warp(from, (x, y) => [mix(x, target[i++]!, t), mix(y, target[i++]!, t)])
 }
 
-type Placer = (centre: Vec3, squeeze: number) => (p: Flat) => Flat
-
-function placerOf(view: View): Placer {
-  const across = flat([1, 0, 0], view)
-  const down = flat([0, -1, 0], view)
-  const lateral = Math.hypot(...across) || 1
-  const [ux, uy] = [across[0] / lateral, across[1] / lateral]
-  return (centre, squeeze) => {
-    const [cx, cy] = flat(centre, view)
-    return ([u, v]) => [cx + ux * u * squeeze + down[0] * v, cy + uy * u * squeeze + down[1] * v]
-  }
+function reaction(kind: "blush" | "tears" | "sweat" | "vein"): Stroke[] {
+  const { across, rise, span } = art.marks[kind]
+  const mark = reactions[kind]!
+  const scale = span / mark.box[0]
+  return mark.draw({}).map(({ name, d, stroke, width, fill }) => ({
+    name,
+    d: warp(d, (x, y) => [across + x * scale, rise + y * scale], facts.thousandths * facts.hundredths),
+    ...(fill && { fill }),
+    ...((stroke === "paper" || stroke === "ink") && { stroke }),
+    ...(width !== undefined && { width: width * scale }),
+  }))
 }
 
-function eyeStrokes(face: Face, style: EyeStyle, gaze: Flat, side: number, at: (p: Flat) => Flat): readonly Stroke[] {
-  const eye = head.eye
-  const { span, rise, iris } = head.eyes[style]
-  const tall = rise * face.open
-  const lid = face.lid * tall
-  const lean = side > 0 ? eye.nearLid : eye.farLid
-  const lidLine = eye.lid.map(([u = 0, v = 0, share = 0], i) =>
-    at([-side * u * span, v * tall + lid * (i === 2 ? lean : share)]),
-  )
-  const strokes: Stroke[] = [{ name: "Upper lid", d: taper(lidLine, eye.lidLines), fill: "ink" }]
-  if (face.open > eye.shut) {
-    const round = (span * iris) / 2
-    const [gx, gy] = [gaze[0] * span * eye.gaze[0]!, gaze[1] * tall * eye.gaze[1]!]
-    const reach = Math.min(round * eye.irisTall, tall * eye.irisCap)
-    const pupil = ring(eye.ring).map((a): Flat =>
-      at([gx + Math.cos(a) * round, gy + tall * eye.irisLift + Math.sin(a) * reach]),
-    )
-    const [sx = 0, sy = 0, sr = 0] = eye.shine
-    const shine = ring(eye.shineRing).map((a): Flat =>
-      at([gx + round * sx + Math.cos(a) * round * sr, gy + tall * sy + Math.sin(a) * round * sr]),
-    )
-    strokes.push({ name: "Iris", d: loop(pupil), fill: "ink" }, { name: "Shine", d: loop(shine), fill: "paper" })
-  } else {
-    const closed = eye.closed.map(([u = 0, v = 0]) => at([u * span, v * tall + (v > 0 ? eye.closedDrop : 0)]))
-    strokes.push({ name: "Shut eye", d: taper(closed, eye.closedLines), fill: "ink" })
-  }
-  const lower = eye.lower.map(([u = 0, v = 0]) => at([side * u * span, v * tall]))
-  strokes.push(inkLine("Lower lid", curve(lower), eye.lowerLine))
-  const slope = Math.tan((face.brow * Math.PI) / f.halfTurn)
-  const brow = eye.brow.map((u): Flat =>
-    at([side * u * span, -tall * eye.browRise - eye.browUp - face.lift + u * span * slope]),
-  )
-  strokes.push({ name: "Brow", d: taper(side > 0 ? brow : brow.toReversed(), eye.browLines), fill: "ink" })
-  return strokes
-}
-
-function mouthOf(kind: string, at: (p: Flat) => Flat): Stroke {
-  const shapes: Readonly<Record<string, Points>> = head.mouth.shapes
-  const points = (shapes[kind] ?? []).map((p) => at(pair(p)))
-  if (head.mouth.open.includes(kind)) return { name: "Mouth", d: loop(points), fill: "ink" }
-  return inkLine("Mouth", curve(points), head.mouth.line)
-}
-
-const lines = (name: string, strokes: readonly Points[], at: (p: Flat) => Flat, line: number): readonly Stroke[] =>
-  strokes.map((points): Stroke => ({ name, d: curve(points.map((p) => at(pair(p)))), stroke: "ink", width: line }))
-
-function markStrokes(shown: readonly Mark[], place: Placer, facing: (n: Vec3) => number): readonly Stroke[] {
-  return shown.flatMap((mark): readonly Stroke[] => {
-    if (mark === "blush") {
-      const blush = head.blush
-      return [1, -1].flatMap((side) =>
-        facing(mirrored(blush.facing, side)) < blush.least
-          ? []
-          : lines("Blush", blush.strokes, place(mirrored(blush.at, side), 1), blush.line),
-      )
-    }
-    if (mark === "sweat") {
-      const at = place(vec(head.sweat.at), 1)
-      const drop = loop(head.sweat.drop.map((p) => at(pair(p))))
-      return [{ ...inkLine("Sweat", drop, head.sweat.line), fill: "paper" }]
-    }
-    return lines("Anger", head.anger.strokes, place(vec(head.anger.at), 1), head.anger.line)
+export function drawHead({ eyes, expression, gaze, marks: shown }: HeadSpec, view: View): HeadArt {
+  const { jaw: bone, eye: lens, mouth: lips, nose: bridge } = art
+  const { turn, side, nod, pitch, landmark, ear: near, farEar } = headFrame(view)
+  const roll = placed({ at: [0, 0], scale: 1, angle: view.lean + side * nod, flip: side < 0 })
+  const squash = Math.sqrt(1 - pitch * pitch)
+  const behind: Stroke[] = []
+  const face: Stroke[] = []
+  const over: Stroke[] = []
+  const place = (s: Stroke, at: (x: number, y: number) => Flat, scale = 1): Stroke => ({
+    ...s,
+    d: warp(s.d, (x, y) => roll(at(x, y))),
+    ...(s.width === undefined ? {} : { width: Math.max(pens.minimum, s.width * scale) }),
   })
-}
-
-function earsOf(view: View, facing: (n: Vec3) => number): readonly Stroke[] {
-  return [1, -1].flatMap((side): readonly Stroke[] => {
-    if (facing([side, 0, 0]) < head.ear.least) return []
-    const points = head.ear.points.map((p) => flat(mirrored(p, side), view))
-    return [{ name: "Ear", d: loop(points), fill: "paper", stroke: "ink" }]
+  const chin = landmark(landmarks.chin)
+  const jaw = (x: number, y: number): Flat => {
+    const depth =
+      clamp((y + bone.temple) / bone.rise) *
+      (pitch > 0 ? bone.chinDown : bone.chinUp) *
+      Math.max(0, 1 - Math.abs(x - chin) * bone.taper)
+    return [x, y * (y < 0 ? 1 : squash) + depth * pitch - Math.max(0, pitch) * Math.max(0, y) * bone.tuck]
+  }
+  const outline = silhouette(turn)
+  const skull = fill(
+    "Head",
+    warp(outline, (x, y) => roll(jaw(x, y)), facts.thousandths * facts.hundredths),
+    "paper",
+  )
+  face.push(skull)
+  if (pitch < -bone.underside) {
+    const from = outline.indexOf("L")
+    const cheek = outline.slice(0, from).split(" ").slice(-2).join(" ")
+    const edge = outline.slice(from, outline.indexOf("L", from + 1))
+    const under = `M${cheek}${edge}Q${String(chin)} ${String(bone.under + pitch * bone.expose)} ${cheek}Z`
+    face.push(place(fill("Under chin", under, "tone"), jaw))
+  }
+  face.push(line("Jaw", skull.d, pens.jaw))
+  const atBack = turn > facts.halfTurn - angles.farEar
+  for (const far of [false, true]) {
+    if (far && turn >= angles.farEar && !atBack) continue
+    const [cx, cy] = far ? farEar : near
+    const width =
+      (far ? -1 : 1) * (atBack ? -1 : 1) * (far ? 1 - Math.min(turn, facts.halfTurn - turn) / angles.earTaper : 1)
+    const group = atBack || (far && turn >= angles.earBehind) ? behind : face
+    for (const s of atBack ? ear.slice(0, 1) : ear) group.push(place(s, (x, y) => [cx + width * x, cy + y]))
+  }
+  if (turn >= angles.nearEnd) return { behind, face, front: over }
+  const retreat = clamp((turn - facts.rightAngle) / (angles.nearEnd - facts.rightAngle))
+  const eyeDepth = pitch > 0 ? lens.down : lens.depth
+  const atEye = (far: boolean) => {
+    const cx = far ? landmark(landmarks.far) : landmark(landmarks.near) + lens.retreat * retreat
+    const w = far
+      ? -landmark(landmarks.farSpan) * (1 - clamp((turn - art.edge) / (angles.eyeEnd - art.edge)))
+      : landmark(landmarks.nearSpan) * (1 - retreat)
+    const cy = lens.rise * squash + pitch * (far ? eyeDepth - turn * lens.recede : eyeDepth)
+    return (x: number, y: number): Flat => [
+      cx + lens.unit * w * x,
+      cy +
+        lens.unit *
+          Math.max(lens.squash, squash) *
+          (y - Math.max(0, y - lens.cheek) * Math.max(0, pitch) * lens.compression),
+    ]
+  }
+  const eyesVisible = turn < angles.eyeEnd ? [false, true] : [false]
+  if (shown.includes("gloom")) {
+    for (const far of eyesVisible) face.push(place(fill("gloom", art.marks.gloom, "tone"), atEye(far)))
+  }
+  const sets = eyesVisible.map((far) => {
+    const direction = side * (far ? -1 : 1)
+    const look: Flat = [direction * gaze[0], gaze[1]]
+    return eye(eyes, expression, look, direction, expression === "smug" && far).map((s) =>
+      s.d ? place(s, atEye(far), lens.unit) : s,
+    )
   })
-}
-
-export function drawHead({ eyes: style, expression, gaze, marks: shown }: HeadSpec, view: View): HeadArt {
-  const face = head.expressions[expression]
-  const turn = turnOf(view)
-  const facing = (n: Vec3) => apply(turn, n)[2]
-  const outline = evened(hull(skullPoints().map((p) => flat(p, view))))
-  const place = placerOf(view)
-  const strokes: Stroke[] = [{ name: "Head", d: loop(outline), fill: "paper", stroke: "ink" }]
-  for (const side of [1, -1]) {
-    const show = facing(mirrored(head.eye.facing, side))
-    if (show < head.eye.least) continue
-    const squeeze = Math.min(1, Math.pow(show, head.eye.squeeze))
-    strokes.push(...eyeStrokes(face, style, gaze, side, place(mirrored(head.eye.at, side), squeeze)))
+  for (const i of sets[0]!.keys()) {
+    for (const set of sets) if (set[i]!.d) face.push(set[i]!)
   }
-  const front = facing([0, 0, 1])
-  if (front > head.nose.least) {
-    const squeeze = Math.max(head.nose.squeeze, front)
-    const nose = place(vec(head.nose.at), squeeze)
-    const tick = curve([nose(pair(head.nose.from)), nose(pair(head.nose.to))])
-    strokes.push(inkLine("Nose", tick, head.nose.line))
-    strokes.push(mouthOf(face.mouth, place(vec(head.mouth.at), squeeze)))
+  const cheeks = (strokes: readonly Stroke[], single: boolean) => {
+    for (const stroke of strokes) {
+      for (const far of eyesVisible) {
+        if (far && (single || turn > angles.farCheekEnd)) continue
+        face.push(place(stroke, atEye(far), lens.unit))
+      }
+    }
   }
-  return { behind: earsOf(view, facing), face: [...strokes, ...markStrokes(shown, place, facing)], front: [] }
+  if (Object.hasOwn(extras, expression)) cheeks(extras[expression as keyof typeof extras], expression === "scared")
+  for (const kind of ["blush", "tears", "sweat"] as const) {
+    if (!shown.includes(kind)) continue
+    if (
+      (kind === "tears" && expression === "cry") ||
+      (kind === "sweat" && expression === "scared") ||
+      (kind === "blush" && expression === "embarrassed")
+    )
+      continue
+    cheeks(reaction(kind), kind === "sweat")
+  }
+  if (shown.includes("vein") || shown.includes("anger")) {
+    for (const stroke of reaction("vein")) over.push(place(stroke, jaw))
+  }
+  const nx = landmark(landmarks.nose)
+  const nose = (x: number, y: number): Flat => [
+    nx + x,
+    (y + (bridge.lift - y) * Math.max(0, pitch) * bridge.shorten) * squash +
+      (pitch > 0 ? bridge.down : bridge.depth) * pitch,
+  ]
+  if (pitch < -bone.underside && turn < angles.shadowEnd) {
+    face.push(place(fill("Nose plane", bridge.underside, "tone"), nose), place(fill("Nostrils", bridge.holes), nose))
+  } else if (turn < angles.shadowEnd) {
+    face.push(place(fill("Nose shadow", turn < angles.bridge ? bridge.shadow : bridge.side, "tone"), nose))
+    face.push(
+      place(turn < angles.bridge ? fill("Nostril", bridge.tip) : line("Nose", bridge.bridge, pens.contour), nose),
+    )
+  } else if (turn < angles.nostrilEnd) face.push(place(fill("Nostril", bridge.nostril), nose))
+  if (turn < angles.mouthEnd) {
+    const mx = landmark(landmarks.mouth) + lips.retreat * retreat
+    const w =
+      (1 - Math.max(0, pitch) * lips.narrow) *
+      landmark(landmarks.mouthSpan) *
+      (1 - clamp((turn - facts.rightAngle) / (angles.mouthEnd - facts.rightAngle)))
+    const q = clamp(turn / art.quarter)
+    const mouth = (x: number, y: number): Flat => [
+      mx + lens.unit * w * (x + q * (lips.shift - lips.curve * x * x)),
+      (lips.rise + lens.unit * (y + q * lips.slant * x) * (1 - lips.compression * Math.max(0, pitch))) * squash +
+        (pitch > 0 ? lips.down : lips.depth) * pitch,
+    ]
+    for (const s of mouths[expression === "surprised" ? "shocked" : expression === "worried" ? "sad" : expression])
+      face.push(place(s, mouth, lens.unit))
+  }
+  return { behind, face, front: over }
 }
