@@ -1,64 +1,64 @@
 {
   "block": "state-machine",
-  "definition": "sha256:0f159165eb11719b9cfd81ca7ec5be8aa27e2c52f04ed21a1423c2b4f746e0c0",
-  "checklist": "sha256:f938d2a8a4160687045ece5b7d80459f7e161a609ae50e2adc3aeb3c1cd84402",
+  "definition": "sha256:6f9ed07135887bac674ec95cf35859c29ec10330123e90cb146946cef14ca92c",
+  "checklist": "sha256:d9a4523e3fda544e057e7128a37453e694e142adb766ea2dca5ba5e4b12fb8c3",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:6a076122748f8164d6b9812cbcfa76fb0778cd57b6f615d317d70856a43ffa2d"
+    "house": "sha256:bb4c6f4947b6aa774c2273c8078cee7c35924b8b66c31a75d9e88fec2a253a7a"
   },
   "answers": {
     "house": {
+      "state-machine-one-lifecycle": {
+        "answer": "yes",
+        "evidence": "The subtitle says 'One card payment', and the boxes Awaiting card, Authorized, Captured, Refund pending and Refunded read as that payment's states in sequence."
+      },
       "state-machine-state-ids": {
         "answer": "yes",
-        "evidence": "Each state box shows a grey ID above its bold name: requires_payment_method, requires_capture, succeeded, refund.pending, refund.succeeded."
+        "evidence": "Each state shows an ID under its bold name: awaiting_card, authorized, captured, refund_pending, refunded."
       },
       "state-machine-transition-syntax": {
         "answer": "yes",
-        "evidence": "Self-loop 'Decline [can retry] / Request card' shows event [guard] / effect; other edges read 'Authorize [issuer approves]', 'Capture [hold valid]', 'Request refund [balance too low]'."
+        "evidence": "'Decline [can retry] / Request card' shows event, bracketed guard and slash effect, and others like 'Capture [hold valid]' and 'Request refund [balance too low]' use event [guard]."
       },
       "state-machine-markers": {
         "answer": "yes",
-        "evidence": "Filled dot at left enters Awaiting card; bullseye at left of Refunded receives an arrow and has no outgoing line."
+        "evidence": "A filled dot with an arrow enters Awaiting card, and the Refunded state ends at a bullseye with no arrow leaving it."
       },
       "state-machine-self-transition": {
         "answer": "yes",
-        "evidence": "A loop leaves the top of Awaiting card and returns to the same box, labelled with Decline [can retry]."
+        "evidence": "A bracket loop above Awaiting card leaves its top edge and returns to the same box, labelled 'Decline [can retry] / Request card'."
       },
       "state-machine-notation-key": {
         "answer": "yes",
-        "evidence": "Key shows State box, Entry dot, Completion bullseye and Transition arrow, matching the drawing."
+        "evidence": "Rectangular state boxes, open-headed transition arrows, a filled initial dot and a bullseye final marker follow UML, and no legend is shown."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Transition labels sit on their arrows; state names are inside boxes."
+        "evidence": "Event labels sit directly above their arrows, such as 'Confirm refund' over the Refund pending to Refunded arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Refund pending', 'Captured', 'Authorized' match headline and subtitle language."
+        "evidence": "The title's 'refunds' and 'capture' match the state names Captured and Refund pending and the transition 'Request refund'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bars; a state diagram with boxes and arrows."
+        "evidence": "No horizontal bars: five grey state boxes in two rows joined by arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations; state IDs are Stripe's own status strings."
+        "evidence": "Labels use full words and snake_case state IDs like refund_pending; no abbreviations are coined."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white; grey IDs on light grey boxes are above 4.5:1."
+        "evidence": "Dark navy state names and edge labels on white or light grey, grey ID text on light grey, and bold blue refund label on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "'Stripe card refunds start after capture' is near-black bold on white and the card-payment subtitle is mid-grey, above 4.5:1."
-      },
-      "state-machine-one-lifecycle": {
-        "answer": "yes",
-        "evidence": "Subtitle names one Stripe card payment, and five boxes (Awaiting card, Authorized, Captured, Refund pending, Refunded) with status codes like requires_capture are read in order from the entry dot to the completion mark."
+        "evidence": "Bold dark navy title 'Card refunds start after capture' with a grey subtitle on white."
       }
     }
   },
@@ -271,6 +271,66 @@
           "state-machine-one-lifecycle": {
             "answer": "yes",
             "evidence": "One Stripe card payment moves Awaiting card, Authorized, Captured, Refund pending, Refunded."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:0f159165eb11719b9cfd81ca7ec5be8aa27e2c52f04ed21a1423c2b4f746e0c0",
+      "checklist": "sha256:f938d2a8a4160687045ece5b7d80459f7e161a609ae50e2adc3aeb3c1cd84402",
+      "images": {
+        "house": "sha256:6a076122748f8164d6b9812cbcfa76fb0778cd57b6f615d317d70856a43ffa2d"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "state-machine-state-ids": {
+            "answer": "yes",
+            "evidence": "Each state box shows a grey ID above its bold name: requires_payment_method, requires_capture, succeeded, refund.pending, refund.succeeded."
+          },
+          "state-machine-transition-syntax": {
+            "answer": "yes",
+            "evidence": "Self-loop 'Decline [can retry] / Request card' shows event [guard] / effect; other edges read 'Authorize [issuer approves]', 'Capture [hold valid]', 'Request refund [balance too low]'."
+          },
+          "state-machine-markers": {
+            "answer": "yes",
+            "evidence": "Filled dot at left enters Awaiting card; bullseye at left of Refunded receives an arrow and has no outgoing line."
+          },
+          "state-machine-self-transition": {
+            "answer": "yes",
+            "evidence": "A loop leaves the top of Awaiting card and returns to the same box, labelled with Decline [can retry]."
+          },
+          "state-machine-notation-key": {
+            "answer": "yes",
+            "evidence": "Key shows State box, Entry dot, Completion bullseye and Transition arrow, matching the drawing."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Transition labels sit on their arrows; state names are inside boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'Refund pending', 'Captured', 'Authorized' match headline and subtitle language."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bars; a state diagram with boxes and arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations; state IDs are Stripe's own status strings."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white; grey IDs on light grey boxes are above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "'Stripe card refunds start after capture' is near-black bold on white and the card-payment subtitle is mid-grey, above 4.5:1."
+          },
+          "state-machine-one-lifecycle": {
+            "answer": "yes",
+            "evidence": "Subtitle names one Stripe card payment, and five boxes (Awaiting card, Authorized, Captured, Refund pending, Refunded) with status codes like requires_capture are read in order from the entry dot to the completion mark."
           }
         }
       }
