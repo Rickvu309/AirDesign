@@ -271,7 +271,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
       const wide = Math.ceil(Math.max(...side.map((words) => kit.labelSize(words, "caption").w))) + sizes.slack
       const regionTab =
         sizes.statusInset + sizes.status + sizes.statusGap + kit.labelSize(regions[1], "label").w + sizes.clear
-      const left = x + sizes.clear + wide > room.w
+      const left = room.w - x - sizes.clear < Math.min(wide, sizes.textSteps.at(-1)!)
       return left && regionTab > x - fieldX - 2 * sizes.clear - wide
         ? [Math.ceil(kit.labelSize(side.join("\n"), "caption").h) + 2 * sizes.clear]
         : []
@@ -388,7 +388,9 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
           const wide =
             Math.ceil(Math.max(kit.labelSize(says.trim(), "caption").w, kit.labelSize(over.trim(), "caption").w)) +
             sizes.slack
-          return x + sizes.clear + wide <= width ? x - fieldX - sizes.end : x - fieldX - 2 * sizes.clear - wide
+          return width - x - sizes.clear >= Math.min(wide, sizes.textSteps.at(-1)!)
+            ? x - fieldX - sizes.end
+            : x - fieldX - 2 * sizes.clear - wide
         }),
     )
     const fieldW = width - fieldX
@@ -508,11 +510,13 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     const line = drawBlock({ type: "shape", name: `Link ${lineKeys[at]!}`, props })
     if (!across || chars === "") return [line]
     const side = [says, over].filter((words) => words !== "")
-    const wide = Math.ceil(Math.max(...side.map((words) => kit.labelSize(words, "caption").w))) + sizes.slack
-    const high = Math.ceil(kit.labelSize(side.join("\n"), "caption").h)
+    const natural = Math.ceil(Math.max(...side.map((words) => kit.labelSize(words, "caption").w))) + sizes.slack
+    const room = width - tileCentre(from).x - sizes.clear
+    const right = room >= Math.min(natural, sizes.textSteps.at(-1)!)
+    const wide = right ? Math.min(natural, Math.floor(room)) : natural
+    const high = Math.ceil(kit.labelSize(side.join("\n"), "caption", wide - sizes.slack).h)
     const upper = regionTop(0) + sizes.tab + fieldH
     const lower = regionTop(1) + sizes.tab
-    const right = tileCentre(from).x + sizes.clear + wide <= width
     return [
       line,
       kit.part(
