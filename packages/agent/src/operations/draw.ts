@@ -5,6 +5,7 @@ import { handBackIfDrawn } from "../call-budget.js"
 import { defineOperation, type OperationContext } from "../operation.js"
 import { brushLayers, markLayers, pieces, segmentsOf } from "../vector-path.js"
 import { shapeLayers } from "../vector-shape.js"
+import { penDrawing } from "../vector-pen.js"
 import { readTone, toneLayers } from "../vector-tone.js"
 import { traceLayers } from "../vector-trace.js"
 import { shapedLayers } from "../vector-ops.js"
@@ -47,7 +48,7 @@ function placement(at: OperationContext, viewBox: unknown, box: unknown) {
 
 async function inkLayers(at: OperationContext, field: string, item: unknown, scale: number) {
   if (!object(item)) return invalid(at, field, "Give a path with d, points, shape, marks or trace and its paint.")
-  const { d, points, shape, marks, between, tone, trace, target, ...look } = item
+  const { d, points, shape, marks, between, tone, trace, target, pen, seed, ...look } = item
   const extra = Object.keys(look).find((k) => !looks.has(k))
   if (extra)
     return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
@@ -80,7 +81,7 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
   const brushes = Array.isArray(marks) && Array.isArray(marks[0])
   if (between !== undefined && !brushes)
     return invalid(at, field + ".between", "Use between with two or more pressure strokes in marks.")
-  if (brushes && Object.keys(look).some((k) => !["fill", "name", "opacity"].includes(k)))
+  if (brushes && pen === undefined && Object.keys(look).some((k) => !["fill", "name", "opacity"].includes(k)))
     return invalid(at, field + ".marks", "Use fill to paint pressure strokes.")
   if (
     marks !== undefined &&
@@ -104,6 +105,11 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
     (Array.isArray(points) && points.length > doom.limits.svgElements)
   )
     return at.refuse(refused("limit", { field, note: "Split this path into smaller sections." }))
+  if (pen !== undefined || seed !== undefined) {
+    const drawing = await penDrawing(item, look)
+    if (typeof drawing === "string") return invalid(at, field + ".pen", drawing)
+    return drawing
+  }
   const curve = marks || trace !== undefined ? [] : segmentsOf(d, points)
   if (!marks && trace === undefined && !curve.length)
     return invalid(

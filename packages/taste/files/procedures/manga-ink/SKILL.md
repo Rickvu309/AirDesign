@@ -7,6 +7,10 @@ description: "Run when inking manga: screentones, curved hatching, engraving and
 
 These notes use the `shade`, `burst` and `panel` helpers from the panel script in `manga`. Read that first.
 
+## Pens
+
+On `d`, `points` or `marks`, set `pen` to `g-pen` for crisp tapers, `maru-pen` for fine lines, `brush` for bold sweeps, `dry-brush` for streaks, `marker` for even ink or `pencil` for grain. Set `strokeWidth` for weight and `seed` for texture. Point widths win.
+
 ## Screentones
 
 Use `shade` with a closed SVG outline. Its `tone` draws only the texture. For paper underneath, paint the same outline first. To cut out a highlight, wind the inner contour the other way. A hatch stops short of the edge to keep its full width inside. Draw the perimeter separately above the texture.
