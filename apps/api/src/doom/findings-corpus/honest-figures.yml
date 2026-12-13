@@ -57,3 +57,9 @@
     title(s, "Hot water in the tube heats the water around it")
     block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":40,"elevation":30},"parts":[{"name":"Saddle 1","kind":"box","tone":"structure","at":[-80,-20,0],"size":[20,40,20]},{"name":"Saddle 2","kind":"box","tone":"structure","at":[60,-20,0],"size":[20,40,20]},{"name":"Tube","kind":"rod","tone":"lit","axis":"x","at":[-100,0,30],"length":200,"radius":6},{"name":"Hot in","kind":"pipe","tone":"subject","radius":4,"points":[[-140,0,30],[-100,0,30]]},{"name":"Hot out","kind":"pipe","tone":"subject","radius":4,"points":[[100,0,30],[140,0,30]]},{"name":"Shell","kind":"box","tone":"structure","at":[-60,-20,20],"size":[120,40,4]},{"name":"Nozzle","kind":"cylinder","tone":"structure","at":[0,14,24],"radius":5,"height":20},{"name":"Nozzle cap","kind":"cylinder","tone":"structure","at":[0,14,44],"radius":5,"height":3},{"name":"Flow in","kind":"arrow","on":"Hot in","move":"forward"},{"name":"Flow out","kind":"arrow","on":"Hot out","move":"forward"},{"name":"Heat flow","kind":"arrow","tone":"lit","on":"Tube","through":"+x"}]})
     source(s)
+- name: a studio pin at a point on the part's top face
+  script: |
+    const s = slide()
+    title(s, "The housing carries the bearing seat")
+    insert({"kind":"block","block":"figure","parent":s,"title":"","subtitle":"","camera":{"azimuth":30,"elevation":35},"studio":{"materials":[{"name":"Body","finish":"plastic"}]},"parts":[{"name":"Housing","material":"Body","shape":{"kind":"box","size":[80,40,20]}}],"pins":[{"on":"Housing","label":"Bearing seat","at":[20,0,10]}]})
+    source(s)

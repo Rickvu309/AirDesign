@@ -74,7 +74,7 @@ export type Needle = On & {
 export type Detail = Ticks | Knurl | Ring | Dots | Needle
 export type Part = SolidPart | RoundPart | Detail
 export type Group = { readonly name: string; readonly apart: Triple }
-export type Pin = { readonly on: string; readonly label: string }
+export type Pin = { readonly on: string; readonly label: string; readonly at?: Triple }
 export type Scene = {
   readonly camera: Camera
   readonly pose: { readonly apart: number }

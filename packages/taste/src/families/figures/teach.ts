@@ -1,7 +1,7 @@
 import { spellingDistance, quote } from "../../tree/index.js"
 import { figureCaps, figureFacts as f } from "./facts.js"
 import { exact, fail, isRecord, listed } from "./scene-read.js"
-import type { Pin } from "./scene.js"
+import type { Pin, Triple } from "./scene.js"
 
 const nearest = (wanted: string, names: readonly string[]) => {
   const low = wanted.toLowerCase()
@@ -24,7 +24,12 @@ export function readHighlight(raw: unknown, names: readonly string[]): string | 
   )
 }
 
-export function readPins(raw: unknown, names: readonly string[]): readonly Pin[] {
+const isPoint = (value: unknown): value is Triple =>
+  Array.isArray(value) &&
+  value.length === f.triple &&
+  value.every((n) => typeof n === "number" && Number.isFinite(n) && Math.abs(n) <= f.reach)
+
+export function readPins(raw: unknown, names: readonly string[], studio = false): readonly Pin[] {
   if (raw === undefined) return []
   if (!Array.isArray(raw) || raw.length > figureCaps.pins)
     return fail(
@@ -34,7 +39,8 @@ export function readPins(raw: unknown, names: readonly string[]): readonly Pin[]
   return raw.map((pin: unknown, at) => {
     const label = `pin ${String(at + 1)}`
     if (!isRecord(pin)) return fail("pins", `${label} is { on: a part's name, label }`)
-    exact(pin, "pins", ["on", "label"], `${label} takes on and label`)
+    if (studio) exact(pin, "pins", ["on", "label", "at"], `${label} takes on, label and at`)
+    else exact(pin, "pins", ["on", "label"], `${label} takes on and label`)
     if (typeof pin.on !== "string" || !names.includes(pin.on))
       return fail(
         "pins",
@@ -47,6 +53,12 @@ export function readPins(raw: unknown, names: readonly string[]): readonly Pin[]
       )
     if (raw.slice(0, at).some((other: unknown) => isRecord(other) && other.on === pin.on))
       return fail("pins", `${label} names ${quote(pin.on)} again: give each part one label`)
-    return { on: pin.on, label: pin.label }
+    if (pin.at === undefined) return { on: pin.on, label: pin.label }
+    if (!isPoint(pin.at))
+      return fail(
+        "pins",
+        `${label} at is a point [x, y, z] on ${quote(pin.on)} in its own shape's units, each from -${String(f.reach)} to ${String(f.reach)}`,
+      )
+    return { on: pin.on, label: pin.label, at: pin.at }
   })
 }

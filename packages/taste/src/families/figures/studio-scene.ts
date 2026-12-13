@@ -12,6 +12,7 @@ import { grainOf, type Grain } from "./studio-grain.js"
 import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
 import { colorOf, readEnvironment } from "./studio-environment.js"
 import { faceId } from "./studio-anchors.js"
+import { type Placement, placement } from "./studio-pin-point.js"
 import { readShadows, type Shadows } from "./studio-shadows.js"
 import { partMovers, rotation } from "./studio-pose.js"
 import { inkOf, printCaps, printOf, readPrints } from "./studio-print.js"
@@ -145,6 +146,7 @@ export type Studio = {
   pins: readonly Pin[]
   measures: readonly Measure[]
   cut?: Cut
+  places: readonly Placement[]
   lit: (on: string) => boolean
   light: Point
   environment: ReturnType<typeof readEnvironment>
@@ -197,7 +199,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const all = [...names, ...groups.map((g) => g.name)]
   if (new Set(all).size !== all.length) return fail("parts", "give each part and group a distinct name")
   const highlight = readHighlight(raw.highlight, all)
-  const pins = readPins(raw.pins, names)
+  const pins = readPins(raw.pins, names, true)
   const moverOf = partMovers(pose.parts, parts, names, groups, apart)
   const dimensions = readDimensions(studio.dimensions, names)
   const section = readSection(studio.section, all)
@@ -213,7 +215,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const inks: Surface[] = []
   const view = viewOf(camera)
   const screen = (v: Point): Point => [...project(v, view), depthOf(v, view)]
-  const placed: { at: (v: Point) => Point }[] = []
+  const placed: Placement[] = []
   for (const [id, p] of parts.entries()) {
     const name = names[id]!
     const material = materials.get(nameOf(p.material, name + " material"))
@@ -293,14 +295,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         )
       return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
     })
-    const { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz } = copies[0]!
-    placed.push({
-      at: ([px, py, pz]) => [
-        a0 * px * sx + b0 * py * sy + c0 * pz * sz + mx,
-        a1 * px * sx + b1 * py * sy + c1 * pz * sz + my,
-        a2 * px * sx + b2 * py * sy + c2 * pz * sz + mz,
-      ],
-    })
+    placed.push(placement(copies[0]!, [sx, sy, sz]))
     try {
       const shape = p.shape
       let phase = 0
@@ -347,6 +342,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       }),
     })),
     ...(section ? { cut: planeOf(section, screen, uncut, names) } : {}),
+    places: placed,
     faces,
     surfaces: [...paints, ...inks],
     grains,
