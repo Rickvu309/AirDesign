@@ -17,7 +17,7 @@ import {
 } from "./mesh-math.js"
 import { type Shape, amount, circle, count, ring, wall, zip } from "./mesh-machine-kit.js"
 
-const gearFacts = counts({
+export const gearFacts = counts({
   fewestTeeth: 6,
   mostTeeth: 200,
   pressure: 20,
@@ -41,17 +41,24 @@ const gearFacts = counts({
 
 const involute = (angle: number) => Math.tan(angle) - angle
 
-function gearOutline(teeth: number, module: number, pressure: number): readonly Pair[] {
+export function toothLoop(
+  teeth: number,
+  module: number,
+  pressure: number,
+  inside = false,
+  count = teeth,
+): readonly (readonly [number, number])[] {
   const pitch = (module * teeth) / 2
   const base = pitch * Math.cos(pressure * radiansPer)
-  const root = pitch - gearFacts.dedendum * module
+  const root = inside ? Math.max(pitch - module, base) : pitch - gearFacts.dedendum * module
+  const play = inside ? gearFacts.backlash : -gearFacts.backlash
   const half = (r: number) =>
-    Math.PI / (2 * teeth) -
-    gearFacts.backlash / (2 * teeth) +
+    Math.PI / (2 * teeth) +
+    play / (2 * teeth) +
     involute(pressure * radiansPer) -
     involute(Math.acos(Math.min(1, base / Math.max(r, base))))
   const thinnest = (gearFacts.thinnestTip * Math.PI) / (2 * teeth)
-  let tip = pitch + module
+  let tip = inside ? pitch + gearFacts.dedendum * module : pitch + module
   if (half(tip) < thinnest) {
     let low = pitch
     for (let step = 0; step < gearFacts.halvings; step++) {
@@ -66,46 +73,39 @@ function gearOutline(teeth: number, module: number, pressure: number): readonly 
     { length: flank + 1 },
     (_, at) => start + (tip - start) * (at / flank) ** gearFacts.flankBias,
   )
-  const at = (r: number, angle: number): Pair => [r * Math.cos(angle), r * Math.sin(angle)]
-  const outline: Pair[] = []
-  for (let tooth = 0; tooth < teeth; tooth++) {
+  const loop: (readonly [number, number])[] = []
+  for (let tooth = 0; tooth < count; tooth++) {
     const centre = (2 * Math.PI * tooth) / teeth
     const next = (2 * Math.PI * (tooth + 1)) / teeth
-    if (root < base) outline.push(at(root, centre - half(base)))
-    for (const r of radii) outline.push(at(r, centre - half(r)))
-    outline.push(at(tip, centre))
-    for (const r of [...radii].reverse()) outline.push(at(r, centre + half(r)))
-    if (root < base) outline.push(at(root, centre + half(base)))
+    if (root < base) loop.push([root, centre - half(base)])
+    for (const r of radii) loop.push([r, centre - half(r)])
+    loop.push([tip, centre])
+    for (const r of [...radii].reverse()) loop.push([r, centre + half(r)])
+    if (root < base) loop.push([root, centre + half(base)])
     const from = centre + half(start)
     const to = next - half(start)
     for (let step = 1; step < gearFacts.rootSteps; step++)
-      outline.push(at(root, from + ((to - from) * step) / gearFacts.rootSteps))
+      loop.push([root, from + ((to - from) * step) / gearFacts.rootSteps])
   }
-  return outline
+  return loop
 }
+
+const gearOutline = (teeth: number, module: number, pressure: number): readonly Pair[] =>
+  toothLoop(teeth, module, pressure).map(([r, angle]): Pair => [r * Math.cos(angle), r * Math.sin(angle)])
 
 const turned = ([x, y]: Pair, angle: number): Pair => [
   x * Math.cos(angle) - y * Math.sin(angle),
   x * Math.sin(angle) + y * Math.cos(angle),
 ]
 
-export function gear(shape: Shape, emit: Emit) {
-  const module = amount(shape, "module", figureFacts.smallest, figureFacts.reach)
-  const teeth = count(shape, "teeth", gearFacts.fewestTeeth, gearFacts.mostTeeth)
-  const width = amount(shape, "width", figureFacts.smallest, figureFacts.reach)
-  const pressure = amount(shape, "pressure", gearFacts.leastPressure, gearFacts.mostPressure, gearFacts.pressure)
-  const helix = amount(shape, "helix", -gearFacts.mostHelix, gearFacts.mostHelix, 0)
-  const pitch = (module * teeth) / 2
-  const root = pitch - gearFacts.dedendum * module
-  if (module * teeth > figureFacts.reach)
-    refuse(`a gear's teeth times its module can be at most ${String(figureFacts.reach)}`)
-  const bore = amount(shape, "bore", 0, root, 0)
-  if (bore > root - module)
-    refuse(`a gear's bore can be at most ${String(Math.max(0, root - module))}, one module inside its root`)
-  const hub = shape.hub === undefined ? undefined : hubOf(shape.hub, bore, root)
-  const outline = gearOutline(teeth, module, pressure)
-  const normals = edgeNormals(outline)
-  const twistPer = Math.tan(helix * radiansPer) / pitch
+export function extrude(
+  outline: readonly Pair[],
+  normals: readonly Pair[],
+  twistPer: number,
+  width: number,
+  teeth: number,
+  emit: Emit,
+) {
   const twist = Math.abs(twistPer * width)
   const layers = Math.min(
     gearFacts.mostLayers,
@@ -139,6 +139,27 @@ export function gear(shape: Shape, emit: Emit) {
       )
     }
   }
+  return { vertex, heights }
+}
+
+export function gear(shape: Shape, emit: Emit) {
+  const module = amount(shape, "module", figureFacts.smallest, figureFacts.reach)
+  const teeth = count(shape, "teeth", gearFacts.fewestTeeth, gearFacts.mostTeeth)
+  const width = amount(shape, "width", figureFacts.smallest, figureFacts.reach)
+  const pressure = amount(shape, "pressure", gearFacts.leastPressure, gearFacts.mostPressure, gearFacts.pressure)
+  const helix = amount(shape, "helix", -gearFacts.mostHelix, gearFacts.mostHelix, 0)
+  const pitch = (module * teeth) / 2
+  const root = pitch - gearFacts.dedendum * module
+  if (module * teeth > figureFacts.reach)
+    refuse(`a gear's teeth times its module can be at most ${String(figureFacts.reach)}`)
+  const bore = amount(shape, "bore", 0, root, 0)
+  if (bore > root - module)
+    refuse(`a gear's bore can be at most ${String(Math.max(0, root - module))}, one module inside its root`)
+  const hub = shape.hub === undefined ? undefined : hubOf(shape.hub, bore, root)
+  const outline = gearOutline(teeth, module, pressure)
+  const twistPer = Math.tan(helix * radiansPer) / pitch
+  const { vertex } = extrude(outline, edgeNormals(outline), twistPer, width, teeth, emit)
+  const total = outline.length
   const rim = (z: number): readonly Point[] => outline.map((p) => vertex(p, [1, 0], z).p)
   const foot = outline.map(([x, y]) => Math.hypot(x, y) <= root + gearFacts.footSlack)
   const first = foot.indexOf(true)
