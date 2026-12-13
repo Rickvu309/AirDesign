@@ -1,5 +1,16 @@
+import { type CardText, protocolWord } from "../labels/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { Cable } from "./zone-links.js"
+
+export function linkLabel(says: string | undefined, over: string, cards: CardText) {
+  const action = says?.trim()
+  const protocol = over.trim()
+  if (!action) return protocol
+  if (!protocol) return action
+  if (cards === "symbol") return `${action}\n${protocol}`
+  if (cards === "service") return `${action} via ${protocol}`
+  return `${action} ${protocolWord(protocol, cards)}`
+}
 
 export function linkRoom(cables: readonly Cable[], step: number, kit: Kit, headRoom = 0) {
   let long = 0
