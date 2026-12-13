@@ -37,11 +37,17 @@ function chunks(rings: readonly Ring[]): readonly (readonly Ring[])[] {
   return groups
 }
 
-function shapeOf(layer: Inked, rings: readonly Ring[], name: string, height: number): TemplateNode {
+function shapeOf(layer: Inked, rings: readonly Ring[], name: string, width: number, height: number): TemplateNode {
   const all = rings.flatMap(({ points }) => points)
   const edge = (layer.weight ?? 0) / 2 + 1
-  const [x0, y0] = [Math.min(...all.map(([x]) => x)) - edge, Math.min(...all.map(([, y]) => y)) - edge]
-  const [w, h] = [Math.max(...all.map(([x]) => x)) + edge - x0, Math.max(...all.map(([, y]) => y)) + edge - y0]
+  const [x0, y0] = [
+    Math.max(0, Math.floor(Math.min(...all.map(([x]) => x)) - edge)),
+    Math.max(0, Math.floor(Math.min(...all.map(([, y]) => y)) - edge)),
+  ]
+  const [w, h] = [
+    Math.min(width, Math.ceil(Math.max(...all.map(([x]) => x)) + edge)) - x0,
+    Math.min(height, Math.ceil(Math.max(...all.map(([, y]) => y)) + edge)) - y0,
+  ]
   const at = ([x, y]: Flat) => `${figure((x - x0) / w)} ${figure((y - y0) / h)}`
   const d = rings.map(({ points, closed }) => `M${points.map(at).join("L")}${closed ? "Z" : ""}`).join("")
   return drawBlock({
@@ -60,12 +66,14 @@ function shapeOf(layer: Inked, rings: readonly Ring[], name: string, height: num
   })
 }
 
-export function nodesOf(layers: readonly Inked[], height: number): readonly TemplateNode[] {
+export function nodesOf(layers: readonly Inked[], width: number, height: number): readonly TemplateNode[] {
   const used = new Map<string, number>()
   const named = (name: string) => {
     const count = (used.get(name) ?? 0) + 1
     used.set(name, count)
     return count === 1 ? name : `${name} ${String(count)}`
   }
-  return layers.flatMap((layer) => chunks(layer.rings).map((rings) => shapeOf(layer, rings, named(layer.name), height)))
+  return layers.flatMap((layer) =>
+    chunks(layer.rings).map((rings) => shapeOf(layer, rings, named(layer.name), width, height)),
+  )
 }

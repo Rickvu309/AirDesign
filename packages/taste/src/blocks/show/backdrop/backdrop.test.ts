@@ -97,7 +97,7 @@ describe("backdrop layers", () => {
   it.each(["day", "night"] as const)(
     "pales a %s tone with the layer's opacity, which the panel shows, never the fill's",
     (time) => {
-      const nodes = nodesOf(inkBackdrop(props({ time }), 600, 400, lines), 400)
+      const nodes = nodesOf(inkBackdrop(props({ time }), 600, 400, lines), 600, 400)
       const fills = nodes.flatMap(({ props: drawn }) => (drawn?.fills ?? []) as readonly Record<string, unknown>[])
       expect(fills.filter((fill) => "opacity" in fill)).toEqual([])
       expect(nodes.some(({ props: drawn }) => drawn?.opacity !== undefined)).toBe(true)
@@ -106,10 +106,22 @@ describe("backdrop layers", () => {
 
   it.each(settingNames.filter((name) => name !== "none"))("gives every %s layer its own name", (setting) => {
     for (const time of ["day", "night"] as const) {
-      const names = nodesOf(inkBackdrop(props({ setting, time }), 600, 400, lines), 400).map(({ name }) => name)
+      const names = nodesOf(inkBackdrop(props({ setting, time }), 600, 400, lines), 600, 400).map(({ name }) => name)
       expect(new Set(names).size).toBe(names.length)
     }
   })
+
+  it.each(settingNames.filter((name) => name !== "none"))(
+    "places every %s layer on whole units inside the panel, so the browser and the PDF draw its lines alike",
+    (setting) => {
+      const [w, h] = [1680, 680]
+      for (const { props: drawn } of nodesOf(inkBackdrop(props({ setting }), w, h, lines), w, h)) {
+        const { x, y } = drawn?.plot as { readonly x: readonly [number, number]; readonly y: readonly [number, number] }
+        expect([...x, ...y].every(Number.isInteger)).toBe(true)
+        expect(x[0] >= 0 && x[1] <= w && y[0] >= 0 && y[1] <= h).toBe(true)
+      }
+    },
+  )
 })
 
 describe("backdrop crop and calm", () => {
