@@ -225,7 +225,7 @@ export const dataFlow = defineBlock({
   advice,
   minimum: ({ elements }, _, kit) => ({ w: "{sizing.dataFlow.minimum.w}", h: minimumHeight(elements, kit) }),
   props: {
-    heading: filled("Orders reserve stock and produce pick lists"),
+    heading: filled("Orders hold stock and produce pick lists"),
     elements: items(
       ["name", "type", "layer"],
       orderElements,
@@ -273,7 +273,7 @@ export const dataFlow = defineBlock({
         kit.number("{layout.region.body.h}") -
         kit.labelSize(`**${heading}**`, "body", width).h -
         kit.number("{sizing.dataFlow.panelChrome}") -
-        tabSize("Context", "", kit).h -
+        tabSize("Level 1", "", kit).h -
         2 * inset
       const lit = litFlows(path, allParentLinks, focus, parts)
       const drawn = ({ scale, names }: Tier) => {
@@ -323,7 +323,7 @@ export const dataFlow = defineBlock({
           return typeof box === "object" ? Number(box.h) : 0
         }
         const need = stack
-          ? tall(overview.drawing) + tall(detail.drawing) + gap + tabSize("Context", "", kit).h + 2 * inset
+          ? tall(overview.drawing) + tall(detail.drawing) + gap + tabSize("Level 1", "", kit).h + 2 * inset
           : Math.max(tall(overview.drawing), tall(detail.drawing))
         return { overview, detail, fits: need <= room }
       }
@@ -395,7 +395,7 @@ export const dataFlow = defineBlock({
                 layout: { mode: stack ? "column" : "row", padding: flat, gap, align: "top-left" },
               },
               children: [
-                panel("Parent panel", "Context", "", overview.drawing),
+                panel("Parent panel", "Level 1", "", overview.drawing),
                 panel("Child panel", `Process ${number}`, `${focus}, expanded`, detail.drawing),
               ],
             },
