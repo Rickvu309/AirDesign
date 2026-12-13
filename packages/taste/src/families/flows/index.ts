@@ -8,10 +8,11 @@ export {
   dfdRoles,
   drawDfd,
 } from "./dfd-drawing.js"
-export { onPath, resolvedPath } from "./lit-path.js"
 export { checkStepInput, checkSteps, refusal, stepRoute } from "./step-route.js"
 export {
   functionalSymbol,
+  onPath,
+  resolvedPath,
   type ServiceWords,
   serviceFootprint,
   serviceMark,
