@@ -2,7 +2,7 @@ import type { LayoutFrame } from "../../tree/index.js"
 import { counts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { type Channel, NoGutter } from "./rows-lanes.js"
-import type { RowsInput } from "./rows-layout.js"
+import type { RowsInput } from "./rows-input.js"
 import type { ZonePart } from "../zones/index.js"
 
 export type Laying = {
