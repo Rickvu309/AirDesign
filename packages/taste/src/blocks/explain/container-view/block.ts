@@ -97,7 +97,13 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
           ? tall - kit.labelSize(`**${finding.trim()}**`, "body", fill).h - kit.number("{gap.related}")
           : undefined,
       parts,
-      limits: { across, cardWidth: kit.number("{sizing.containerView.card.w}") },
+      limits: {
+        across,
+        cardWidth:
+          chain !== undefined && chain.length > 2
+            ? Math.min(kit.number("{sizing.containerView.card.w}"), kit.number("{sizing.rows.row.text.w}"))
+            : kit.number("{sizing.containerView.card.w}"),
+      },
       above: chain !== undefined,
       snake: chain !== undefined,
       upright: chain !== undefined,

@@ -22,7 +22,7 @@ function badges(name: string, theme: (typeof styles)[number]["theme"]) {
   const tree = block(name, sampleOf(name), { theme, size })
   const { doom: fold } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   return [...fold.nodes.values()]
-    .filter((node) => /^Route step \d+$/u.test(String(doom.propOf(node, "name"))))
+    .filter((node) => /^(?:Route step \d+|Step \d+ number)$/u.test(String(doom.propOf(node, "name"))))
     .map((node) => {
       const paint = doom.propOf(node, "fills")?.[0]
       const fill = doom.readColor(paint?.kind === "solid" ? paint.color : undefined)

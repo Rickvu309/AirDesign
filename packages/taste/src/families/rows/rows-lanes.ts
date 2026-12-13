@@ -56,18 +56,12 @@ function stripe({ from, to }: Segment): Rect {
   }
 }
 
-const ownClearance = 12
+const textSlack = 0.06
 
-function clearOfOwn(segments: readonly Segment[], plate: Rect) {
-  const middle = { x: plate.x + plate.w / 2, y: plate.y + plate.h / 2, w: 0, h: 0 }
-  const carrier = segments.find((segment) => touches(segment, middle))
-  const room = {
-    x: plate.x - ownClearance,
-    y: plate.y - ownClearance,
-    w: plate.w + 2 * ownClearance,
-    h: plate.h + 2 * ownClearance,
-  }
-  return segments.every((segment) => segment === carrier || !touches(segment, room))
+function clearOfOwn(segments: readonly Segment[], plate: Rect, carrier: number) {
+  const x = plate.w * textSlack
+  const room = { x: plate.x - x, y: plate.y, w: plate.w + 2 * x, h: plate.h }
+  return segments.every((segment, at) => at === carrier || !touches(segment, room))
 }
 
 function overlaps(a: Rect, b: Rect) {
@@ -218,11 +212,11 @@ function labelSpots(
         const x = from.x + (to.x - from.x) * share
         const y = from.y + (to.y - from.y) * share
         const labelAt = (offset + at) / total
-        if (axis === "x") return [{ labelAt, plate: { x: x - w / 2, y: y - h / 2, w, h } }]
+        if (axis === "x") return [{ labelAt, carrier: index, plate: { x: x - w / 2, y: y - h / 2, w, h } }]
         return [
-          { labelAt, beside: "left" as const, plate: { x: x - padding - w, y: y - h / 2, w, h } },
-          { labelAt, beside: "right" as const, plate: { x: x + padding, y: y - h / 2, w, h } },
-          { labelAt, plate: { x: x - w / 2, y: y - h / 2, w, h } },
+          { labelAt, carrier: index, beside: "left" as const, plate: { x: x - padding - w, y: y - h / 2, w, h } },
+          { labelAt, carrier: index, beside: "right" as const, plate: { x: x + padding, y: y - h / 2, w, h } },
+          { labelAt, carrier: index, plate: { x: x - w / 2, y: y - h / 2, w, h } },
         ]
       })
   })
@@ -331,14 +325,17 @@ function findLane({
         const spots = labelSpots(segments, words, padding, step, tail)
         spendBuild(spots.length * (boxes.length + used.length * 2))
         const spot = spots.find(
-          ({ plate }) =>
+          ({ plate, carrier }) =>
             plate.x >= 0 &&
             plate.x + plate.w <= reach &&
             boxes.every((box) => !overlaps(box, plate)) &&
-            clearOfOwn(segments, plate) &&
+            clearOfOwn(segments, plate, carrier) &&
             used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
         )
-        if (spot !== undefined) return { channel, direction, departure, landing, segments, label, ...spot }
+        if (spot !== undefined) {
+          const { carrier: _, ...placed } = spot
+          return { channel, direction, departure, landing, segments, label, ...placed }
+        }
       }
     }
   }
@@ -487,7 +484,7 @@ export function rowsLanes(
         from,
         to,
         labels: [
-          ...[labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width) =>
+          ...[labelWidth, ...(wideLabel === undefined ? [] : [wideLabel]), labelWidth / 2].map((width) =>
             labelOf(what, how, width - padding * 2, kit),
           ),
           ...(what === "" || how.trim() === "" ? [] : [`${what} ${how.trim()}`]),

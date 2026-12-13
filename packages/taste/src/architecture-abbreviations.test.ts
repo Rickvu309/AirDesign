@@ -23,11 +23,23 @@ const allowed = parseAllowlist(
   JSON.parse(readFileSync(new URL("../files/abbreviations.json", import.meta.url), "utf8")),
 )
 
-const drawnText = (node: doom.TreeNode): string[] => {
-  const own = (node.props as { text?: { chars?: string } | string }).text
-  const chars = typeof own === "string" ? own : own?.chars
-  return [...(chars ? [chars] : []), ...((node.children ?? []) as doom.TreeNode[]).flatMap(drawnText)]
-}
+const charsIn = (text: unknown): string[] =>
+  typeof text === "string"
+    ? [text]
+    : typeof text !== "object" || text === null
+      ? []
+      : "chars" in text && typeof text.chars === "string"
+        ? [text.chars]
+        : Object.values(text).flatMap(charsIn)
+
+const anyId = new Proxy({}, { get: () => "n:0" })
+
+const drawnText = (node: doom.TreeNode, lines: boolean): string[] => [
+  ...charsIn(
+    ((typeof node.props === "function" ? (lines ? node.props(anyId) : {}) : node.props) as { text?: unknown })?.text,
+  ).filter(Boolean),
+  ...((node.children ?? []) as doom.TreeNode[]).flatMap((child) => drawnText(child, lines)),
+]
 
 type Kind = Parameters<typeof inAuthorCasing>[1][number]
 
@@ -56,9 +68,9 @@ const partsOf = (name: string, props: object) => [
   ),
 ]
 
-const sampleText = (name: string, props: object = {}) =>
+const sampleText = (name: string, props: object = {}, lines = false) =>
   unshouted(
-    inAuthorCasing(drawnText(block(name, props, { theme, size })).join("\n"), partsOf(name, props)),
+    inAuthorCasing(drawnText(block(name, props, { theme, size }), lines).join("\n"), partsOf(name, props)),
     JSON.stringify([blockDefinitions.get(name), props]),
   )
 
@@ -77,12 +89,14 @@ describe("an architecture diagram sample", () => {
   })
 
   it("lists only terms that a sample still draws", () => {
-    const drawn = new Set(architecture.flatMap((name) => sampleText(name).match(/[A-Za-z][A-Za-z0-9]*/g) ?? []))
+    const drawn = new Set(
+      architecture.flatMap((name) => sampleText(name, {}, true).match(/[A-Za-z][A-Za-z0-9]*/g) ?? []),
+    )
     expect(Object.keys(allowed).filter((term) => !drawn.has(term))).toEqual([])
   })
 
   it("scopes a term only to blocks that still draw it", () => {
-    const words = (name: string) => new Set(sampleText(name).match(/[A-Za-z][A-Za-z0-9]*/g) ?? [])
+    const words = (name: string) => new Set(sampleText(name, {}, true).match(/[A-Za-z][A-Za-z0-9]*/g) ?? [])
     const stale = Object.entries(allowed).flatMap(([term, entry]) =>
       entry.scope === "blocks"
         ? entry.blocks
