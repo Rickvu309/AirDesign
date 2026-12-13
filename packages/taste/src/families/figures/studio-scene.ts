@@ -10,6 +10,7 @@ import { type Lens, lensOf, readFraming } from "./studio-lens.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import { grainOf, type Grain } from "./studio-grain.js"
+import { finishes, finishTune, markOf, type Mark } from "./studio-finish.js"
 import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
 import { colorOf, readEnvironment } from "./studio-environment.js"
 import { faceId } from "./studio-anchors.js"
@@ -57,24 +58,7 @@ export type Surface = {
   emission: number
   grain?: Grain
   pattern?: Pattern
-}
-
-type Finish = Pick<Surface, "metalness" | "roughness" | "coat"> & {
-  transmission?: number
-  red: number
-  green: number
-  blue: number
-}
-const finishes: Readonly<Record<string, Finish>> = {
-  glass: counts({ red: 0.84, green: 0.95, blue: 1, metalness: 0, roughness: 0.08, coat: 0, transmission: 0.9 }),
-  steel: counts({ red: 0.51, green: 0.55, blue: 0.61, metalness: 1, roughness: 0.29, coat: 0 }),
-  chrome: counts({ red: 0.78, green: 0.8, blue: 0.82, metalness: 1, roughness: 0.09, coat: 0 }),
-  aluminum: counts({ red: 0.86, green: 0.89, blue: 0.92, metalness: 1, roughness: 0.38, coat: 0 }),
-  copper: counts({ red: 0.95, green: 0.43, blue: 0.21, metalness: 1, roughness: 0.24, coat: 0 }),
-  brass: counts({ red: 0.91, green: 0.61, blue: 0.22, metalness: 1, roughness: 0.25, coat: 0 }),
-  rubber: counts({ red: 0.012, green: 0.014, blue: 0.018, metalness: 0, roughness: 0.8, coat: 0 }),
-  plastic: counts({ red: 0.58, green: 0.6, blue: 0.62, metalness: 0, roughness: 0.42, coat: 0 }),
-  enamel: counts({ red: 0.025, green: 0.12, blue: 0.21, metalness: 0, roughness: 0.34, coat: 1 }),
+  mark?: Mark
 }
 
 function grainSpec(raw: unknown, name: string): Grain {
@@ -113,18 +97,23 @@ function surfaces(raw: unknown) {
     if (mat.finish !== undefined && !finish)
       return fail("studio", name + " finish is one of " + Object.keys(finishes).join(", "))
     const base = finish ?? (pattern && patternFinish(pattern))
+    const tune =
+      mat.grain === undefined && mat.pattern === undefined && typeof mat.finish === "string"
+        ? finishTune(mat.finish)
+        : undefined
     byName.set(name, {
       ...(pattern && { pattern }),
       ...(mat.grain === undefined ? {} : { grain: grainSpec(mat.grain, name) }),
+      ...(tune && { mark: tune.mark }),
       color: mat.color === undefined && base ? [base.red, base.green, base.blue] : colorOf(mat.color, name),
       metalness: mat.metalness === undefined ? (base?.metalness ?? 0) : unit(mat.metalness, name + " metalness"),
       roughness:
         mat.roughness === undefined
-          ? (base?.roughness ?? lighting.roughness)
+          ? (tune?.roughness ?? base?.roughness ?? lighting.roughness)
           : unit(mat.roughness, name + " roughness"),
       transmission:
         mat.transmission === undefined ? (base?.transmission ?? 0) : unit(mat.transmission, name + " transmission"),
-      coat: mat.coat === undefined ? (base?.coat ?? 0) : unit(mat.coat, name + " coat"),
+      coat: mat.coat === undefined ? (tune?.coat ?? base?.coat ?? 0) : unit(mat.coat, name + " coat"),
       emission: number(0, lighting.maxEmission)(mat.emission === undefined ? 0 : mat.emission, name + " emission"),
     })
   }
@@ -269,8 +258,8 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         [b0, b1, b2] = screen(rot(0, 1, 0)),
         [c0, c1, c2] = screen(rot(0, 0, 1))
       const [mx, my, mz] = screen(moved.place([tx, ty, tz]))
-      const { grain, pattern } = paints[id]!
-      if (grain?.strength || pattern) {
+      const { grain, pattern, mark } = paints[id]!
+      if (grain?.strength || pattern || mark) {
         const center: Point = [mx, my, mz]
         const axes = [
           [a0, a1, a2],
@@ -280,6 +269,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         const size: Point = [sx, sy, sz]
         const pixel = faceId(id, i) + 1
         if (grain?.strength) grains.set(pixel, grainOf(grain, center, axes, size))
+        else if (mark) grains.set(pixel, markOf(mark, center, axes))
         if (pattern && (pattern.strength || pattern.bump)) patterns.set(pixel, patternOf(pattern, center, axes, size))
       }
       if (printed)

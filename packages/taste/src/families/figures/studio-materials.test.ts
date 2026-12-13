@@ -30,13 +30,13 @@ describe("product finishes", () => {
   })
   it("renders distinct grain directions and smooths out subpixel lines", () => {
     const pixels = (grain?: object) => rasterize(sample({ finish: "steel", grain }), "drag").bitmap.pixels
-    const plain = pixels()
-    expect(pixels({ kind: "turned", pitch: 0.12, strength: 0 }).every((v, i) => v === plain[i])).toBe(true)
+    const smooth = pixels({ kind: "turned", pitch: 0.12, strength: 0 })
+    expect(pixels({ kind: "turned", pitch: 0.01 }).every((v, i) => v === smooth[i])).toBe(true)
     const brushed = pixels({ kind: "brushed", pitch: 0.12 })
     const turned = pixels({ kind: "turned", pitch: 0.12 })
-    expect(brushed.some((v, i) => v !== plain[i])).toBe(true)
+    expect(brushed.some((v, i) => v !== smooth[i])).toBe(true)
     expect(turned.some((v, i) => v !== brushed[i])).toBe(true)
-    expect(pixels({ kind: "turned", pitch: 0.01 }).every((v, i) => v === plain[i])).toBe(true)
+    expect(pixels().some((v, i) => v !== smooth[i])).toBe(true)
   })
   it.each([
     { finish: "steel", grain: { kind: "brushed", pitch: 0 } },
