@@ -1,4 +1,4 @@
-import { type Child, counts, drawBlock, type LayoutFrame, quote } from "../../../tree/index.js"
+import { type Child, counts, drawBlock, keysOf, type LayoutFrame, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { functionalSymbol, serviceFootprint, serviceMark, serviceSizes } from "../../../families/flows/index.js"
 import { keysFor, type Zone, type ZoneLink, type ZonePart } from "../../../families/zones/index.js"
@@ -175,6 +175,8 @@ export function tokenRoute(
         },
       },
     })
+  const stepKeys = keysOf(steps.map(({ from, to, does, label }) => JSON.stringify([from, to, does, label])))
+  const keyed = (child: Child, at: number, role: string): Child => ({ ...child, key: `${stepKeys[at]!} ${role}` })
   for (const [at, { from, to, does, label: action }] of steps.entries()) {
     const number = at + 1
     const y = lane + pitch * (at + 1 / 2)
@@ -229,18 +231,26 @@ export function tokenRoute(
       )
     const align = leftward ? "right" : "left"
     routes.push(
-      said(
-        `${name} action`,
-        action.trim(),
-        { x: left, y: y - near - lineH, w: room, h: lineH },
-        evidence.has(at) ? "accent1" : "text",
-        "bottom",
-        align,
+      keyed(
+        said(
+          `${name} action`,
+          action.trim(),
+          { x: left, y: y - near - lineH, w: room, h: lineH },
+          evidence.has(at) ? "accent1" : "text",
+          "bottom",
+          align,
+        ),
+        at,
+        "action",
       ),
     )
     if (does.trim() !== "")
       routes.push(
-        said(`${name} detail`, together(does), { x: left, y: y + near, w: room, h: detailH }, "text2", "top", align),
+        keyed(
+          said(`${name} detail`, together(does), { x: left, y: y + near, w: room, h: detailH }, "text2", "top", align),
+          at,
+          "detail",
+        ),
       )
     routes.push(
       kit.part(

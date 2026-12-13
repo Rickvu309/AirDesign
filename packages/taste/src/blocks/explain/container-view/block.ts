@@ -331,6 +331,7 @@ export const containerView = defineBlock({
         regionWidth: region,
         height,
         gap,
+        hug: form !== "poster",
       },
       kit,
     )
