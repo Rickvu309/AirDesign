@@ -67,7 +67,7 @@ export const boundary = definePart({
           padding: framed
             ? { t: zone.inset, r: zone.inset, b: zone.inset, l: zone.inset }
             : outline === "band"
-              ? { ...noPadding, t: zone.gap, b: zone.gap }
+              ? { ...noPadding, t: zone.gap, b: "{space.100}" }
               : noPadding,
           align: framed ? "top-left" : "top-center",
         },

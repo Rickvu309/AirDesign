@@ -3,163 +3,163 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:dc686a8852a773a08359b26e66e83a3b5556f28b589f9e758d6353b0489b9533",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:b57937a35b5a108a0eac0ea01fbfd87bd63d4e11d1002d83457f6f1ef43a5e89",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:041c224824f532a39167a99c68b7bcf0f0a9b3215e1ad34a149cce58b1ec06bd",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:64ea92886df9d898b52dead70179210071c68bda9a106b1e5c77f7e52e665f9c",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:f3080206b2b02b40bbc5204ee76a7243eff2d92a0be0af81b6ad7f12c2bf4a2d",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:deffc8960e3e43a6c86ca58798be37f2e3d1a809e220bf3b3290661649a5c14a",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:66237b819aeed477c91e36315a096ab93ee2eedd9de0bb49a87536d5fdd09db7",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:13bb79a0527c1b34690715ce51f140ecc0a226b30e3769d3408e087a7e4331cd",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:f3080206b2b02b40bbc5204ee76a7243eff2d92a0be0af81b6ad7f12c2bf4a2d",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:deffc8960e3e43a6c86ca58798be37f2e3d1a809e220bf3b3290661649a5c14a",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:66237b819aeed477c91e36315a096ab93ee2eedd9de0bb49a87536d5fdd09db7",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:13bb79a0527c1b34690715ce51f140ecc0a226b30e3769d3408e087a7e4331cd",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:7b204b62180dac631ac168c90a12fc40c00d0c7109de5a464fa7411b18c511d5",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:3840311d3c321ce691a0975b07e68ee5a35ed0fa79e0467109f7efa62489b418",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:cc0544ff6aaf47d0a714ab872a5b2e2b1b4312b26a2f92a0bbf66a7c1615520e",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:d3062a5f3fccfa4c4947a1356d9b60ad5a82ebeab584451d469c23d0b9b640df",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:7b204b62180dac631ac168c90a12fc40c00d0c7109de5a464fa7411b18c511d5",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:3840311d3c321ce691a0975b07e68ee5a35ed0fa79e0467109f7efa62489b418",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:cc0544ff6aaf47d0a714ab872a5b2e2b1b4312b26a2f92a0bbf66a7c1615520e",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:d3062a5f3fccfa4c4947a1356d9b60ad5a82ebeab584451d469c23d0b9b640df",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:ffe260f1d22bb0ecef55ad1677876cb0e4d036a022b3587046c0c5ac08a53078",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:aa9dc610d662e183f6fb09a60f7875cd0071fb12915d6e93f934d948ce38b84e",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:23a68bb5efa89d8a5deb49debaddfd3eb885c00f8fec3d8913f1897a153b8e5d",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:856974eb5fceb0de6f57a7333cead4a2061795892db4006f5b2964e35a92d609",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:2ea6df1529b8c9bf704c29806f7d2d90f5b6078203e65739ddcf98fd28d7c18f",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:08013af5eaf72d5ece6adb8a11527dffafda0ea75288bcebaaefbcc3a162b4e5",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:2a310b6fb6ed9b6cf535adc02d44605d16e5dd101290c9806437964ac94e8b89",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:f0fa184b747357bb5302945c0f4f5ef964a3deacb41cfe117e3db94b7ffd438e",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:38fe34bf569ef0129c7d63cb6b2d97463f84169b524ec82279bddf750ccce976",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:c08485dc5db56e60b8f570dc77dc584ce5efed4e67ef19b013ce32fb9c1ca7a3",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:2f0fa1f34d0ae17f2d64f4a5fce23de4c69dffe7f83b53de01a9c2d432f089ea",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:1d62aea582f74c401baf83a75dfab530a020fe5eeaf158d800e36c1edac3aa9d",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:a671ede0eedf4862598f95e578dde617a3d320a182c359000f1b1245adae614a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:06cb03d1212b76ba49e62e860b86d04ba4c0f8444c9459a38acde56d9055465a",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:b071b08bce768122a442964a6cc50a74011f545c0b1959abf7ef0b7f8faf5545",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:11e3ca6dd49c98cdf3c9c8302bed5f8ead227718497872297c45aea2be08e368",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:3f58eeb0dae3006dc1fa2d3313232418050a1ec8ab2eb9065e11be5d7bc0973e",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:eac56574798ddfb54d623add8f707df8acd48c89bec05db55cda4d76c1ceef1e",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:06a091a21a3d5c8f2885d81a7c9061e36bbbf6deb1684978e95f42834a670220",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:f49c8be4db19464f64f2c5257aef814352b97b6eb1e1b2ef9b05ab2ef1a49c9c",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:a671ede0eedf4862598f95e578dde617a3d320a182c359000f1b1245adae614a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:06cb03d1212b76ba49e62e860b86d04ba4c0f8444c9459a38acde56d9055465a",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:b071b08bce768122a442964a6cc50a74011f545c0b1959abf7ef0b7f8faf5545",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:11e3ca6dd49c98cdf3c9c8302bed5f8ead227718497872297c45aea2be08e368",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:c03c90e32451ceba92361e2ec5ec6b06d0f4f1116bdb08aeeb1e66825a1075d2",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:d38d16c4e63b47a51c8ffe5fe9173ad99197c602bb5bcb7db5d85c97a54aa1f5",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:966ec9736a843abece405117ab471851a4dcea0452b606d2fee431c6caf8df70",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:a3f108a919fb7fd65eb2282c1a560f1be17453a42734cb46153e6da514403a6f",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:609c335e4476d8de74f3a3792632edf4f2c762ca5b773e16dba5133346edea0a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:0caabb7028937e41a8a79bf68141cfed99137b2b9e37641288e2d18eff981be2",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:fc8e04363608b80c61017ac5b7673963bb02070d0da506118bcb8c6c4661b14a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:47edf9670737d949a4f2e5a2a07739ce6c7507c63c402ace3e0ff3258c9d1c6f",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:609c335e4476d8de74f3a3792632edf4f2c762ca5b773e16dba5133346edea0a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:0caabb7028937e41a8a79bf68141cfed99137b2b9e37641288e2d18eff981be2",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:fc8e04363608b80c61017ac5b7673963bb02070d0da506118bcb8c6c4661b14a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:47edf9670737d949a4f2e5a2a07739ce6c7507c63c402ace3e0ff3258c9d1c6f",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:2673c347814b29c32c650015f65f9d9b268bbb9d834326af2a8b636c1137499a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:16665db5506bfd1c71d351879103c6664c1200f8d3c72edf5a0a1f0f1e49dd6e",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:619364b62f616247d54eb3e7b62d368ba0f2f1d956bd6210f1264f977957ddfc",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:a5d0982778fb66da1e217649102d1460dbf8e5c169a4fdd7e0dfad143ea2054e",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:2673c347814b29c32c650015f65f9d9b268bbb9d834326af2a8b636c1137499a",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:16665db5506bfd1c71d351879103c6664c1200f8d3c72edf5a0a1f0f1e49dd6e",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:619364b62f616247d54eb3e7b62d368ba0f2f1d956bd6210f1264f977957ddfc",
-      "by": "Attach request arrows to the service icons and quiet the branches",
+      "data": "sha256:a5d0982778fb66da1e217649102d1460dbf8e5c169a4fdd7e0dfad143ea2054e",
+      "by": "Keep the mobile route within the body when a saved label wraps",
       "at": "2026-12-13"
     }
   },
