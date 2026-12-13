@@ -426,7 +426,7 @@
     "sizing.hybridConnectivity.parts": 2,
     "sizing.hybridConnectivity.single.h": 432,
     "sizing.hybridConnectivity.single.w": 1104,
-    "sizing.kubernetesCluster.growth": 1.2,
+    "sizing.kubernetesCluster.growth": 1.4,
     "sizing.kubernetesCluster.minimum.h": 680,
     "sizing.kubernetesCluster.minimum.w": 1248,
     "sizing.kubernetesCluster.posterRow": 200,
