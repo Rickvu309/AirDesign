@@ -1,6 +1,6 @@
 {
   "block": "system-context",
-  "definition": "sha256:39a38519b168c678fe70ca5e01b92ae554bb0b9b9f36553ec1bdec7d31379259",
+  "definition": "sha256:b418a8f8a444c4f4df2d1bd56e142c3cad16aa6cdff5ea1211552b1b4095e2cc",
   "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
   "judge": {
     "vendor": "anthropic",
@@ -8,93 +8,93 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:14716d858584b299a329590534666e4e5749c54558ddf4df06640afa8fb6093b"
+    "house": "sha256:a658b5481af9e0942841187fca2fa5dc9642ebd6c100c5b563db5109edf6b641"
   },
   "answers": {
     "house": {
       "system-context-one-system": {
         "answer": "yes",
-        "evidence": "Filled blue Library Loans box sits centre as the single subject, with Library member and Librarian left and right and Library catalogue above and Email service below."
+        "evidence": "Library Loans is centred with a thick navy border; Library member, Librarian, Library catalogue and Email service are placed around it."
       },
       "system-context-direct-neighbours": {
         "answer": "yes",
-        "evidence": "All four outer boxes (Library member, Librarian, Library catalogue, Email service) each have one labelled arrow straight to or from the central Library Loans box; none connect only to each other."
+        "evidence": "All four outside elements have their own line to Library Loans: member left, librarian right, catalogue above, email below."
       },
       "system-context-level": {
         "answer": "yes",
-        "evidence": "Boxes show only names, plain-language roles and the types Person or Software system; no technologies, protocols, databases or internal parts of Library Loans appear."
+        "evidence": "Only two persons and three software systems are shown; no protocol, technology or internal parts appear."
       },
       "system-context-element-type": {
         "answer": "yes",
-        "evidence": "Each of the five boxes ends with a grey type line (Person or Software system) and has a one-phrase description such as Borrows books, Lists books, Sends notices, Tracks book loans."
+        "evidence": "Each box has name, short description and a grey type line, e.g. 'Email service / Sends notices / Software system' and 'Librarian / Helps borrowers / Person'."
       },
       "system-context-scope-title": {
         "answer": "yes",
-        "evidence": "Top-left title reads Library Loans system context, naming both the system in scope and the diagram type."
+        "evidence": "Title 'Library Loans system context' names the system and the diagram type, though not in the exact 'System Context diagram for X' phrasing."
       },
       "system-context-key": {
         "answer": "yes",
-        "evidence": "One key row under the diagram: blue swatch System in scope, white outlined swatch Outside the system, arrow sample Direction of interaction; the drawing uses no acronyms."
+        "evidence": "One key row explains the thick navy box 'System in scope', the grey box 'Outside the system' and the arrow 'Direction of interaction'; no unexplained acronyms."
       },
       "system-context-relationship": {
         "answer": "yes",
-        "evidence": "Four single-headed arrows with specific verb-phrase labels (Renews books in, Records returns in, Queries stock in, Sends due dates to), each reading in the arrow direction."
+        "evidence": "Four one-headed lines: 'Renews books in', 'Records returns in', 'Queries stock in', 'Sends due dates to', each specific and reading along the arrow."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every node has a bold name on its first line: Library member, Library Loans, Librarian, Library catalogue, Email service."
+        "evidence": "Every box starts with a bold name: Library member, Library Loans, Librarian, Library catalogue, Email service."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Each node's last line states Person (member, librarian) or Software system (Library Loans, catalogue, email service)."
+        "evidence": "Each node ends with an explicit type line, Person or Software system."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "The middle line of each node gives its job in a few words, such as Tracks book loans for the central system and Helps borrowers for the librarian."
+        "evidence": "Middle line states the job: 'Tracks book loans', 'Lists books', 'Sends notices', 'Borrows books', 'Helps borrowers'."
       },
       "node-technology": {
         "answer": "n/a",
-        "evidence": "No containers or components are drawn: the diagram has two people and three software systems at context level, and none lists a technology."
+        "evidence": "No containers or components: the nodes are two persons and three software systems, so no technology line is needed."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "Meaning sits in the fill: solid blue marks the system in scope and white outlined rounded boxes mark outside elements, both explained in the key; the person icon is also backed by the Person text."
+        "evidence": "The only meaningful difference is border weight and colour, thick navy for the system in scope vs thin grey for others, and the key explains it; person icons are backed by the Person type line."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Only the central Library Loans box is blue; all four outside nodes share the same white fill with grey outline, so colour is used consistently."
+        "evidence": "Library Loans alone has a navy outline; the other four nodes all share the same thin grey outline."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on white nodes is high contrast, grey type lines on white are about 5.5:1 and white text on the bright blue centre box is about 5.7:1."
+        "evidence": "Black-navy names and descriptions plus mid-grey type lines ('Software system') on white, all legible above 4.5:1."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Title Library Loans system context gives the scope (Library Loans) and the diagram type (system context)."
+        "evidence": "Left-aligned title 'Library Loans system context' gives the scope system and that it is a context diagram."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black navy title on a plain white background is well above 4.5:1 and also large text."
+        "evidence": "Bold near-black title on white background."
       },
       "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "There is no series key: every node and arrow is labelled directly, and the single notation row only explains fill and arrow meaning."
+        "evidence": "No series are keyed; the key only explains notation (thick border = in scope, arrow = direction) that labels in place do not state."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack and no segment categories: the diagram is boxes and labelled arrows, and the one key row lists three notation entries."
+        "evidence": "No stack: the diagram is boxes and arrows, and the key shows a navy box, a grey box and an arrow."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key row sits on the white slide as three swatch-and-text pairs with no frame, fill or border around it."
+        "evidence": "Key row under the diagram sits on bare white with no surrounding frame."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key entries differ by shape and treatment, not just colour: a filled swatch, an outlined empty swatch and an arrow line, matching the filled centre box, outlined outer boxes and arrows."
+        "evidence": "Key samples are a thick-bordered box, a thin-bordered box and an arrow, matching the shapes and border weight in the diagram, not only colour."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key labels are dark navy on white, well above 4.5:1; the blue swatch and the grey arrow sample are not essential text."
+        "evidence": "Key labels 'System in scope', 'Outside the system', 'Direction of interaction' are dark navy on white."
       }
     }
   },
@@ -383,6 +383,102 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key labels are dark navy on white and the swatches stand out against it."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:39a38519b168c678fe70ca5e01b92ae554bb0b9b9f36553ec1bdec7d31379259",
+      "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
+      "images": {
+        "house": "sha256:14716d858584b299a329590534666e4e5749c54558ddf4df06640afa8fb6093b"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "system-context-one-system": {
+            "answer": "yes",
+            "evidence": "Filled blue Library Loans box sits centre as the single subject, with Library member and Librarian left and right and Library catalogue above and Email service below."
+          },
+          "system-context-direct-neighbours": {
+            "answer": "yes",
+            "evidence": "All four outer boxes (Library member, Librarian, Library catalogue, Email service) each have one labelled arrow straight to or from the central Library Loans box; none connect only to each other."
+          },
+          "system-context-level": {
+            "answer": "yes",
+            "evidence": "Boxes show only names, plain-language roles and the types Person or Software system; no technologies, protocols, databases or internal parts of Library Loans appear."
+          },
+          "system-context-element-type": {
+            "answer": "yes",
+            "evidence": "Each of the five boxes ends with a grey type line (Person or Software system) and has a one-phrase description such as Borrows books, Lists books, Sends notices, Tracks book loans."
+          },
+          "system-context-scope-title": {
+            "answer": "yes",
+            "evidence": "Top-left title reads Library Loans system context, naming both the system in scope and the diagram type."
+          },
+          "system-context-key": {
+            "answer": "yes",
+            "evidence": "One key row under the diagram: blue swatch System in scope, white outlined swatch Outside the system, arrow sample Direction of interaction; the drawing uses no acronyms."
+          },
+          "system-context-relationship": {
+            "answer": "yes",
+            "evidence": "Four single-headed arrows with specific verb-phrase labels (Renews books in, Records returns in, Queries stock in, Sends due dates to), each reading in the arrow direction."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name on its first line: Library member, Library Loans, Librarian, Library catalogue, Email service."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Each node's last line states Person (member, librarian) or Software system (Library Loans, catalogue, email service)."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "The middle line of each node gives its job in a few words, such as Tracks book loans for the central system and Helps borrowers for the librarian."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No containers or components are drawn: the diagram has two people and three software systems at context level, and none lists a technology."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "Meaning sits in the fill: solid blue marks the system in scope and white outlined rounded boxes mark outside elements, both explained in the key; the person icon is also backed by the Person text."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Only the central Library Loans box is blue; all four outside nodes share the same white fill with grey outline, so colour is used consistently."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on white nodes is high contrast, grey type lines on white are about 5.5:1 and white text on the bright blue centre box is about 5.7:1."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Title Library Loans system context gives the scope (Library Loans) and the diagram type (system context)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black navy title on a plain white background is well above 4.5:1 and also large text."
+          },
+          "legend-only-if-needed": {
+            "answer": "yes",
+            "evidence": "There is no series key: every node and arrow is labelled directly, and the single notation row only explains fill and arrow meaning."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack and no segment categories: the diagram is boxes and labelled arrows, and the one key row lists three notation entries."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row sits on the white slide as three swatch-and-text pairs with no frame, fill or border around it."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries differ by shape and treatment, not just colour: a filled swatch, an outlined empty swatch and an arrow line, matching the filled centre box, outlined outer boxes and arrows."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels are dark navy on white, well above 4.5:1; the blue swatch and the grey arrow sample are not essential text."
           }
         }
       }
