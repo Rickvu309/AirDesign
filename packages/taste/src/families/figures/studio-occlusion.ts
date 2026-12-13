@@ -19,7 +19,7 @@ const sky = counts({
   blur: 3,
 })
 
-export type Occlusion = { strength: number; radius?: number }
+export type Occlusion = { strength: number; radius?: number | undefined }
 
 function directions(camera: Camera) {
   const view = viewOf(camera)
