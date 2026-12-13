@@ -151,6 +151,7 @@ function coil(shape: Shape, emit: Emit) {
   const turns = measure(shape, "turns")
   if (turns > meshFacts.mostTurns) refuse(`a helix takes up to ${String(meshFacts.mostTurns)} turns`)
   if (wire >= radius) refuse("a helix needs its tube thinner than its radius")
+  if (turns >= 1 && height < 2 * wire * turns) refuse("space helix turns at least one wire diameter apart")
   helix(radius, wire, height, turns, segmentsOf(shape, meshFacts.roundSegments), emit)
 }
 

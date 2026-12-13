@@ -111,6 +111,9 @@ describe("closed section views", () => {
 })
 
 describe("helix", () => {
+  it("refuses adjacent turns closer than the wire diameter", () => {
+    expect(() => run({ kind: "helix", radius: 5, tube: 1, height: 4, turns: 3 })).toThrow(/wire diameter/)
+  })
   const coilVolume = (radius: number, tube: number, height: number, turns: number) =>
     8 * tube ** 2 * Math.sin(Math.PI / 8) * Math.hypot(2 * Math.PI * radius * turns, height)
 

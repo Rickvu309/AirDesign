@@ -1,10 +1,11 @@
+import { figureCaps } from "./facts.js"
 import { counts } from "../../tree/index.js"
 
-const instance = counts({ span: 256 })
+const span = figureCaps.parts + 1
 const pick = counts({ settle: 0.35, inner: 0.8, sliver: 0.005, least: 2 })
 
-export const faceId = (part: number, copy: number) => copy * instance.span + part
-export const partAt = (pixel: number) => (pixel % instance.span) - 1
+export const faceId = (part: number, copy: number) => copy * span + part
+export const partAt = (pixel: number) => (pixel % span) - 1
 
 export type Mask = { ids: Uint32Array; width: number; height: number }
 
