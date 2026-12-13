@@ -218,3 +218,9 @@ describe("the architecture block", () => {
     expect(drawing).toMatch(/"name":"Step/)
   })
 })
+
+it("fits the icon sample in classic notation on a Technical slide", () => {
+  const chart = drawn("architecture", { notation: "classic" }, "technical")
+  expect(chart.has("Key: Highlighted path entry")).toBe(true)
+  expect(chart.problems()).toEqual([])
+})

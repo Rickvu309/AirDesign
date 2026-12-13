@@ -75,13 +75,13 @@ export function cardsFor(
       .map((part) => {
         const { name, type, technology, does, icon = "" } = part
         const shown = shownName(part)
-        const beside = labelled(cards)
+        const beside = labelled(cards) || (cardWidth === undefined && marked(icon))
         const node = kit.part(
           "node",
           {
             name: keyFor(name),
             text: shown,
-            ...(beside
+            ...(labelled(cards)
               ? labelledWords(
                   { name: shown, type, technology, does, icon },
                   cardWidth === undefined
