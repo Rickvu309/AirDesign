@@ -148,7 +148,7 @@ function drawing(
       fillHeight:
         tall > 0
           ? tall -
-            3 * kit.number("{gap.related}") -
+            5 * kit.number("{gap.related}") -
             kit.labelSize(`**${finding.trim()}**`, "body", fill).h -
             kit.number("{gap.related}")
           : undefined,
@@ -168,7 +168,8 @@ function drawing(
         people: kit.tight("{sizing.componentView.peopleGap}"),
         side: kit.number("{sizing.componentView.sideGap}"),
       },
-      sideTop: true,
+      above: true,
+      snake: true,
       refuse,
     },
     kit,
@@ -197,7 +198,7 @@ export const componentView = defineBlock({
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
-  spacing: { "sizing.componentView.peopleGap": "{space.600}", "sizing.componentView.rowGap": "{space.600}" },
+  spacing: { "sizing.componentView.peopleGap": "{space.1600}", "sizing.componentView.rowGap": "{space.1200}" },
   advice: split,
   bodyWidthAdvice: {
     field: "elements",
@@ -227,15 +228,6 @@ export const componentView = defineBlock({
       ["name", "layer", "type", "technology", "does"],
       [
         {
-          name: "Stock check",
-          layer: "Order service",
-          type: "Component",
-          technology: "Java",
-          icon: "tech/java",
-          does: "Checks stock",
-          provides: "Stock",
-        },
-        {
           name: "Order intake",
           layer: "Order service",
           type: "Component",
@@ -243,6 +235,15 @@ export const componentView = defineBlock({
           icon: "tech/java",
           does: "Accepts orders",
           provides: "Orders",
+        },
+        {
+          name: "Stock check",
+          layer: "Order service",
+          type: "Component",
+          technology: "Java",
+          icon: "tech/java",
+          does: "Checks stock",
+          provides: "Stock",
         },
         {
           name: "Price rules",
