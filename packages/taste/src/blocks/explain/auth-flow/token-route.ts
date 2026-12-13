@@ -189,7 +189,7 @@ export function tokenRoute(
       {
         name: key(part.name),
         words: said,
-        icon: functionalSymbol(part.icon ?? "", part.name, part.type, part.technology, part.does),
+        icon: functionalSymbol(part.icon ?? "", part.type, part.name, part.technology, part.does),
         look: lit.has(part.name.trim()) ? "path" : "plain",
         rect,
       },

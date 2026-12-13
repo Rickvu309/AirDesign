@@ -170,6 +170,15 @@ function unsupported(block: string) {
   }
 }
 
+const tiers = [
+  { scale: 1, names: "body" },
+  { scale: 0.85, names: "body2" },
+  { scale: 0.75, names: "caption" },
+  { scale: 0.65, names: "caption" },
+] as const
+const floor = 0.75
+const wide = 0.85
+
 const compact = (kit: Kit) => kit.number("{sizing.dataFlow.stacked}") > 0
 
 const minimumHeight = (elements: readonly Element[], kit: Kit) =>
@@ -218,23 +227,6 @@ export const dataFlow = defineBlock({
     const width = kit.number("{sizing.dataFlow.panelWidth}")
     const inset = kit.number("{sizing.dataFlow.panelInset}")
     const gap = kit.number("{sizing.dataFlow.panelGap}")
-    const shared = {
-      width: width - inset * 2,
-      refuse,
-      spacing: {
-        cellW: kit.number("{sizing.dataFlow.cell.w}"),
-        minimumCellH: kit.number("{sizing.dataFlow.cell.h}"),
-        top: kit.number("{sizing.dataFlow.diagramTop}"),
-        entityHeight: kit.number("{sizing.dataFlow.entityHeight}"),
-        gapX: kit.number("{sizing.dataFlow.gap.x}"),
-        gapY: kit.number("{sizing.dataFlow.gap.y}"),
-        labelHeight: kit.number("{sizing.dataFlow.labelHeight}"),
-        labelInset: kit.number("{sizing.dataFlow.labelInset}"),
-        labelWidth: kit.number("{sizing.dataFlow.labelWidth}"),
-        parallelGap: kit.number("{sizing.dataFlow.parallel}"),
-        stub: kit.number("{sizing.dataFlow.stub}"),
-      },
-    }
     const short = kit.number("{sizing.dataFlow.grid.compactSide}")
     const long = kit.number("{sizing.dataFlow.grid.expandedSide}")
     const grids = [
@@ -244,23 +236,72 @@ export const dataFlow = defineBlock({
     const parentViews = stack
       ? [{ columns: kit.number("{sizing.dataFlow.grid.parentStrip}"), rows: 1 }, ...grids]
       : grids
-    const overview = drawDfd(kit, {
-      ...shared,
-      name: "Parent flows",
-      parts: parent,
-      links: allParentLinks,
-      grids: parentViews,
-      minRows: stack ? 1 : 2,
-    })
-    const detail = drawDfd(kit, {
-      ...shared,
-      name: "Child flows",
-      parts: child,
-      links: allChildLinks,
-      grids,
-      reservePorts: true,
-      minRows: 2,
-    })
+    const room =
+      kit.number("{layout.region.body.h}") -
+      kit.labelSize(`**${heading}**`, "body", width).h -
+      3 * gap -
+      tabSize("Context", "", kit).h -
+      2 * inset
+    const drawn = ({ scale, names }: (typeof tiers)[number]) => {
+      const sized = (reference: `{${string}}`) => Math.round(kit.number(reference) * scale)
+      const shared = {
+        width: width - inset * 2,
+        refuse,
+        spacing: {
+          minimumCellH: sized("{sizing.dataFlow.cell.h}"),
+          top: kit.number("{sizing.dataFlow.diagramTop}"),
+          entityHeight: Math.round(kit.number("{sizing.dataFlow.entityHeight}") * Math.max(scale, floor)),
+          cellW: Math.round(kit.number("{sizing.dataFlow.cell.w}") * Math.max(scale, wide)),
+          gapX: sized("{sizing.dataFlow.gap.x}"),
+          gapY: sized("{sizing.dataFlow.gap.y}"),
+          labelHeight: kit.number("{sizing.dataFlow.labelHeight}"),
+          labelInset: kit.number("{sizing.dataFlow.labelInset}"),
+          labelWidth: sized("{sizing.dataFlow.labelWidth}"),
+          parallelGap: kit.number("{sizing.dataFlow.parallel}"),
+          stub: kit.number("{sizing.dataFlow.stub}"),
+          names,
+        },
+      }
+      const overview = drawDfd(kit, {
+        ...shared,
+        name: "Parent flows",
+        parts: parent,
+        links: allParentLinks,
+        grids: parentViews,
+        minRows: stack ? 1 : 2,
+      })
+      const detail = drawDfd(kit, {
+        ...shared,
+        name: "Child flows",
+        parts: child,
+        links: allChildLinks,
+        grids,
+        reservePorts: true,
+        minRows: 2,
+      })
+      const tall = (drawing: LayoutFrame) => {
+        const box = drawing.props?.box
+        return typeof box === "object" ? Number(box.h) : 0
+      }
+      const need = stack
+        ? tall(overview.drawing) + tall(detail.drawing) + gap + tabSize("Context", "", kit).h + 2 * inset
+        : Math.max(tall(overview.drawing), tall(detail.drawing))
+      return { overview, detail, fits: need <= room }
+    }
+    const attempts = tiers.map((tier) => () => drawn(tier))
+    let chosen: ReturnType<typeof drawn> | undefined
+    let failure: unknown
+    for (const attempt of attempts) {
+      try {
+        const made = attempt()
+        chosen = made
+        if (made.fits) break
+      } catch (error) {
+        failure = error
+      }
+    }
+    if (chosen === undefined) throw failure
+    const { overview, detail } = chosen
     const panel = (name: string, title: string, detailLine: string, drawing: LayoutFrame) => {
       const drawn = drawing.props?.box
       const h = typeof drawn === "object" ? Number(drawn.h) : 0

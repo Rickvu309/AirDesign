@@ -204,7 +204,7 @@ function rowsOnce(
         {
           name: key(name),
           words: wordsOf(part),
-          icon: functionalSymbol(icon, name, part.does, technology, type),
+          icon: functionalSymbol(icon, type, name, part.does, technology),
           look: lit.has(name.trim()) ? "path" : "plain",
           rect: local,
           ground,

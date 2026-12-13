@@ -153,7 +153,6 @@ export function serviceMark(
 }
 
 const symbols: readonly (readonly [RegExp, string])[] = [
-  [/\bperson\b|\buser\b|\bcustomer\b|\bstaff\b|\bactor\b/iu, "user"],
   [/\bbus\b|\bkafka\b|\bqueue\b|\btopic\b|\bstream\b|\bevents?\b|\bbroker\b/iu, "workflow"],
   [/\bstore\b|\bdatabase\b|\bdb\b|\bsql\b|\bledger\b|\bpostgres|\bmysql\b|\baurora\b|\bdynamo/iu, "database"],
   [/\bcache\b|\bredis\b|\bmemcache/iu, "zap"],
@@ -169,10 +168,11 @@ const symbols: readonly (readonly [RegExp, string])[] = [
   [/\bsystem\b|\bexternal\b/iu, "globe"],
 ]
 
-export function functionalSymbol(given: string, ...clues: readonly string[]) {
+export function functionalSymbol(given: string, type: string, ...clues: readonly string[]) {
   const icon = given.trim()
   if (icon !== "" && (!icon.includes("/") || icon.startsWith("lucide/"))) return icon
-  const words = clues.join(" ")
+  if (/^(person|actor|user)$/iu.test(type.trim())) return "user"
+  const words = [...clues, type].join(" ")
   return symbols.find(([pattern]) => pattern.test(words))?.[1] ?? "box"
 }
 
