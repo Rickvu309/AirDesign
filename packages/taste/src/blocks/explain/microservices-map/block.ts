@@ -1,10 +1,10 @@
-import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
 import type { Item } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout, type RowsLink } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { keySeparator, protocolKey, rowsView, wholeEntries } from "../../../families/rows/index.js"
+import { kindAndTechnology, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 
 type Lane = Item<"name" | "team", "icon">
@@ -17,6 +17,7 @@ type Input = {
   readonly zones: readonly Lane[]
   readonly elements: readonly Service[]
   readonly links: readonly Call[]
+  readonly path: readonly string[]
 }
 
 const slide = counts({ lanes: 2, links: 8 })
@@ -32,7 +33,6 @@ const sizes = {
   slide: {
     "card.w": "{sizing.microservicesMap.slide.card.w}",
     icons: "{sizing.microservicesMap.slide.icons}",
-    threeLineLabels: "{sizing.microservicesMap.slide.threeLineLabels}",
     labelRoom: "{sizing.microservicesMap.slide.labelRoom}",
     laneGap: "{sizing.microservicesMap.slide.laneGap}",
     pad: "{sizing.microservicesMap.slide.pad}",
@@ -43,7 +43,6 @@ const sizes = {
   poster: {
     "card.w": "{sizing.microservicesMap.poster.card.w}",
     icons: "{sizing.microservicesMap.poster.icons}",
-    threeLineLabels: "{sizing.microservicesMap.poster.threeLineLabels}",
     labelRoom: "{sizing.microservicesMap.poster.labelRoom}",
     laneGap: "{sizing.microservicesMap.poster.laneGap}",
     pad: "{sizing.microservicesMap.poster.pad}",
@@ -61,8 +60,6 @@ const fits = ({ zones, links }: Input, limits: typeof slide | typeof poster) =>
   zones.length <= limits.lanes && links.length <= limits.links
 
 const formOf = (input: Input) => rowsFormOf(input.size, fits(input, slide))
-
-const laneName = ({ name, team }: Lane) => `${name.trim()} (${team.trim()})`
 
 function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
   if (zones.length < 2) refuse("zones", `Give two or more domain lanes, each named with its owning team. ${neighbours}`)
@@ -131,26 +128,33 @@ function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
   return { pairs, spines: { ...(top === undefined ? {} : { top }), ...(bottom === undefined ? {} : { bottom }) } }
 }
 
-function drawing(input: Input, form: RowsForm, kit: Kit) {
+function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
   const { pairs, spines } = scope(input, form, kit)
-  const lanes = new Map(input.zones.map((zone) => [zone.name.trim(), laneName(zone)]))
+  const lanes = new Map(input.zones.map((zone) => [zone.name.trim(), zone.name.trim()]))
   const v = (name: keyof (typeof sizes)["slide"]) => kit.number(sizes[form][name])
   const icons = v("icons") > 0
   const inLane = (part: Service): ZonePart => ({
     ...part,
     layer: lanes.get(part.layer.trim()) ?? "",
+    technology: kindAndTechnology(part, new Set(["service", "store"])),
     icon: icons ? (part.icon ?? "") : "",
   })
   const facing = (index: number) => index === 0 || spines.top !== undefined
   const order = pairs.flatMap(({ service, store }, index) => (facing(index) ? [store, service] : [service, store]))
   const ordered = [...order, ...input.elements.filter((part) => !order.includes(part))].map(inLane)
-  const links: RowsLink[] = input.links.map((link) => ({ ...link, dashed: link.kind.trim() === "event" }))
+  const { lit, links } = litPath<RowsLink>(input.path, input.links)
   const cut = (_: string, note: string): never => refuse("elements", `${note}. ${split}`)
   const graph = rowsLayout(
     {
       parts: ordered,
-      zones: input.zones.map((zone) => ({ name: laneName(zone), icon: icons ? (zone.icon ?? "") : "" })),
+      zones: input.zones.map((zone) => ({
+        name: zone.name.trim(),
+        kind: zone.team.trim(),
+        icon: icons ? (zone.icon ?? "") : "",
+      })),
       links,
+      lit,
+      fill,
       limits: { across: 2, cardWidth: v("card.w") },
       spines,
       gap: {
@@ -162,28 +166,20 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
         spine: v("spineGap"),
         pad: v("pad"),
         labelRoom: v("labelRoom"),
-        threeLineLabels: v("threeLineLabels") > 0,
         wideLabel: v("wideLabel"),
       },
       refuse: form === "poster" ? cut : refuse,
     },
     kit,
   )
-  const calls = new Set(input.links.map(({ kind }) => kind.trim()))
-  const marks = wholeEntries([
-    "Dashed frame: domain lane and its owning team",
-    "Card beside a service: its own store",
-    "Plain card: shared by all lanes",
-    ...(calls.has("call") ? ["Solid arrow: synchronous call"] : []),
-    ...(calls.has("event") ? ["Dashed arrow: asynchronous event"] : []),
-  ])
-  const protocols = protocolKey(input.links, true)
-  const key = `**Key:** ${marks}${protocols === "" ? "" : `${keySeparator}${wholeEntries(protocols.split(keySeparator))}`}`
-  const heading = `${input.product.trim()} microservices map: ${input.finding.trim()}`
+  const key = protocolKey(input.links)
+  const heading = `${input.product.trim()}: ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.microservicesMap.minimum.w}"))
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
-    graph.height + 2 * gap + kit.labelSize(`**${heading}**`, "body", width).h + kit.labelSize(key, "caption", width).h,
+    graph.height +
+      kit.labelSize(`**${heading}**`, "body", width).h +
+      (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", width).h),
   )
   if (form === "poster") fitPoster({ w: width, h: height }, kit, (note) => refuse("elements", `${note}. ${split}`))
   const region =
@@ -198,7 +194,7 @@ export const microservicesMap = defineBlock({
   checkLines: true,
   layout: "graph",
   purpose: "Show one product's services in team lanes, their stores, calls and events.",
-  guidance: `Give each domain lane a name and its owning team in zones. Put one service and the store it owns in each lane with layer; the lane pairs them, so leave the store unlinked. Add one shared gateway (type Gateway) or event bus (type Message bus) with layer empty, linked to services in two or more lanes. Give every link kind call or event, the operation or event contract in says and the protocol in over. Use protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
+  guidance: `Give each domain lane a name and its owning team in zones. Put one service and the store it owns in each lane with layer; the lane pairs them, so leave the store unlinked. Add one shared gateway (type Gateway) or event bus (type Message bus) with layer empty, linked to services in two or more lanes. Give every link kind call or event, the operation or event contract in says and the protocol in over. Use protocolMeaning to explain a protocol under the map. Name a finding the map shows, and list the parts of the one route it is about in path, in calling order, to light that route. Size auto uses the slide limits first. ${neighbours}`,
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
@@ -279,7 +275,6 @@ export const microservicesMap = defineBlock({
           says: "POST /charges",
           over: "HTTPS",
           kind: "call",
-          protocolMeaning: "secure web",
         },
         {
           from: "Charges",
@@ -294,9 +289,12 @@ export const microservicesMap = defineBlock({
       ["protocolMeaning"],
       "Set kind to call or event. Name the operation or event in says and the protocol in over. Leave stores unlinked.",
     ),
+    path: names(["Charges", "Event bus", "Order service"], { min: 0, max: poster.links + 1 }),
   },
   build: (props, kit) => {
-    const { graph, heading, key, width, height, gap, region } = drawing(props, formOf(props) ?? "slide", kit)
+    const form = formOf(props) ?? "slide"
+    const room = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.microservicesMap.w}")
+    const { graph, heading, key, width, height, gap, region } = drawing(props, form, kit, room)
     return rowsView(
       {
         name: "Microservices map",

@@ -1,10 +1,17 @@
 import type { Box, Point } from "@airdesign/doom"
-import { type Child, type LayoutFrame, type Place, quote } from "../../tree/index.js"
+import { type Child, counts, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { markPlate } from "./dark-marks.js"
 import { type Channel, type Gutter, NoGutter, rowsLanes } from "./rows-lanes.js"
 import { gutterLead, reorderable } from "./rows-order.js"
-import { besideHeight, cardRoom, iconBeside, labelledCaption, labelledWords, marked } from "../labels/index.js"
+import {
+  functionalSymbol,
+  type ServiceWords,
+  serviceFootprint,
+  serviceMark,
+  serviceSizes,
+  tabSize,
+  tabbedField,
+} from "../flows/index.js"
 import { checkLinks, keysFor, type Zone, type ZonePart } from "../zones/index.js"
 import type { ZoneLink } from "../zones/index.js"
 
@@ -18,6 +25,8 @@ export type RowsLink = ZoneLink & { readonly dashed?: boolean; readonly emphasis
 
 export type RowsInput = {
   readonly parts: readonly ZonePart[]
+  readonly lit?: ReadonlySet<string>
+  readonly fill?: number
   readonly zones: readonly Zone[]
   readonly links: readonly RowsLink[]
   readonly limits: { readonly across: number; readonly cardWidth?: number }
@@ -31,7 +40,6 @@ export type RowsInput = {
     readonly pad?: number
     readonly between?: number
     readonly labelRoom?: number
-    readonly threeLineLabels?: boolean
     readonly wideLabel?: number
     readonly spine?: number
   }
@@ -66,39 +74,28 @@ function bands(parts: readonly ZonePart[], zones: readonly Zone[], refuse: RowsI
   return { enclosed, people: outside.filter(person), side: outside.filter((part) => !person(part)) }
 }
 
-function lowered(child: Child, down: number): Child {
-  if (!("props" in child) || typeof child.props?.box !== "object") return child
-  const box = child.props.box
-  return { ...child, props: { ...child.props, box: { ...box, y: Number(box.y) + down } } } as Child
+const wordsOf = ({ name, does, technology }: ZonePart): ServiceWords => ({
+  name,
+  role: does.split("\n")[0] ?? "",
+  technology: [...does.split("\n").slice(1), technology]
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join(", "),
+})
+
+const besideTile = (kit: Kit) => {
+  const { tile, gap } = serviceSizes(kit)
+  return tile > 0 ? tile + gap : 0
 }
 
 function cardHeight(part: ZonePart, width: number, kit: Kit) {
-  const { icon } = part
-  const inset = kit.number("{part.node.inset.compact}")
-  if (person(part)) {
-    const caption = labelledCaption(part, { kit, width: width - inset })
-    return Math.ceil(kit.labelSize(caption, "caption", width - 2 * inset).h + 2 * inset)
-  }
-  return Math.ceil(
-    besideHeight(
-      labelledCaption(
-        part,
-        cardRoom(
-          kit,
-          width,
-          marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
-          inset,
-        ),
-      ),
-      width,
-      {
-        inset: inset,
-        icon: marked(icon) ? kit.number("{part.node.icon}") : 0,
-        gap: marked(icon) ? kit.number("{part.node.icon.gap}") : 0,
-      },
-      kit,
-    ),
-  )
+  return serviceFootprint(wordsOf(part), kit, Math.max(1, width - besideTile(kit))).h
+}
+
+export function cardWidthOf(parts: readonly ZonePart[], kit: Kit) {
+  const most = besideTile(kit) + kit.number("{sizing.rows.text.w}")
+  const slack = kit.number("{space.100}")
+  return Math.min(most, slack + Math.max(...parts.map((part) => serviceFootprint(wordsOf(part), kit).w)))
 }
 
 type Rows = {
@@ -107,11 +104,38 @@ type Rows = {
   readonly width: number
   readonly height: number
   readonly icons: boolean
+  readonly spread: number
+}
+
+const spread = counts({ most: 3 })
+
+function filled(input: RowsInput, kit: Kit): Rows {
+  const natural = rowsOnce(input, kit)
+  const { fill, gap } = input
+  if (fill === undefined || natural.width >= fill) return natural
+  const grow = Math.min(spread.most, 1 + (fill - natural.width) / Math.max(1, natural.spread))
+  const wider = (at: number) => Math.floor(at * grow)
+  const stretched: RowsInput = {
+    ...input,
+    gap: {
+      ...gap,
+      column: wider(gap.column),
+      ...(gap.externalColumn === undefined ? {} : { externalColumn: wider(gap.externalColumn) }),
+      ...(gap.between === undefined ? {} : { between: wider(gap.between) }),
+      ...(gap.labelRoom === undefined ? {} : { labelRoom: wider(gap.labelRoom) }),
+    },
+  }
+  try {
+    const wide = rowsOnce(stretched, kit)
+    return wide.width <= fill ? wide : natural
+  } catch {
+    return natural
+  }
 }
 
 export function rowsLayout(input: RowsInput, kit: Kit): Rows {
   try {
-    return rowsOnce(input, kit)
+    return filled(input, kit)
   } catch (error) {
     if (!(error instanceof NoGutter)) throw error
     try {
@@ -124,7 +148,7 @@ export function rowsLayout(input: RowsInput, kit: Kit): Rows {
 }
 
 function rowsOnce(
-  { parts, zones, links, limits, gap, sideTop = false, spines = {}, refuse }: RowsInput,
+  { parts, zones, links, limits, gap, sideTop = false, spines = {}, lit = new Set(), refuse }: RowsInput,
   kit: Kit,
 ): Rows {
   const { enclosed, people, side: outside } = bands(parts, zones, refuse)
@@ -134,16 +158,19 @@ function rowsOnce(
   const side = outside.filter((part) => part !== topSpine && part !== bottomSpine)
   const pad = gap.pad ?? 0
   const between = gap.between ?? gap.column
-  const width = limits.cardWidth ?? kit.number("{sizing.serviceCard.w}")
-  const inset = kit.number("{part.boundary.zone.inset}")
+  const width = Math.max(
+    limits.cardWidth ?? kit.number("{sizing.serviceCard.w}"),
+    cardWidthOf(
+      side.concat(
+        people,
+        enclosed.flatMap(({ members }) => members),
+      ),
+      kit,
+    ),
+  )
+  const inset = kit.number("{space.300}")
   const boundaryStroke = kit.number("{part.boundary.weight}")
-  const zoneGap = kit.number("{part.boundary.zone.gap}")
-  const zoneIcon = kit.number("{part.boundary.zone.icon}")
-  const iconGap = kit.number("{part.boundary.zone.iconGap}")
-  const badge = kit.number("{part.avatar.size.badge}")
-  const cardInset = kit.number("{part.node.inset.compact}")
-  const nodeIcon = kit.number("{part.node.icon}")
-  const nodeIconGap = kit.number("{part.node.icon.gap}")
+  const zoneGap = kit.number("{space.200}")
   const ranks = new Map(parts.map(({ name }, index) => [name.trim(), index]))
   const keyedLinks = links.map((link) => ({ ...link, from: link.from.trim(), to: link.to.trim() }))
   checkLinks(keyedLinks, ranks, { zoned: false, neighboursOnly: false, refuse })
@@ -152,14 +179,14 @@ function rowsOnce(
   const obstacles: Rect[] = []
   const borders: Rect[] = []
   const gutters: Gutter[] = []
-  const personWords = width - badge - iconGap - cardInset
-  const peopleHeight = Math.max(badge + 2 * cardInset, ...people.map((part) => cardHeight(part, personWords, kit)))
+  const peopleHeight = Math.max(0, ...people.map((part) => cardHeight(part, width, kit)))
   const peopleBand = people.length === 0 ? 0 : peopleHeight + gap.people
   const space = (count: number) => count * width + Math.max(0, count - 1) * gap.column
   const columns = enclosed.map(({ members }) => Math.min(members.length, limits.across))
   const span = (count: number) => space(count) + 2 * (inset + pad)
   const boundariesWidth = columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1)
-  const spineHeight = (part?: ZonePart) => (part === undefined ? 0 : cardHeight(part, boundariesWidth, kit))
+  const spineHeight = (part?: ZonePart) =>
+    part === undefined ? 0 : cardHeight(part, boundariesWidth, kit) + 2 * kit.number("{space.300}")
   const spineGap = gap.spine ?? gap.row
   const top = peopleBand + (topSpine === undefined ? 0 : spineHeight(topSpine) + spineGap)
   const peopleWidth = space(people.length)
@@ -168,60 +195,21 @@ function rowsOnce(
   const graphWidth = Math.max(peopleWidth, zoneX + boundariesWidth + (side.length ? externalColumn + width : 0))
   const child: Child[] = []
 
-  const card = (part: ZonePart, local: Rect, origin: Point, inside: boolean): Child[] => {
-    const { name, icon = "" } = part
-    const layer = key(name)
+  const card = (part: ZonePart, local: Rect, origin: Point, ground = false): Child[] => {
+    const { name, icon = "", type, technology } = part
     const rect = { ...local, x: local.x + origin.x, y: local.y + origin.y }
     cardBoxes.set(name.trim(), rect)
-    const node = kit.part(
-      "node",
-      {
-        name: layer,
-        text: name.trim(),
-        ...labelledWords(
-          part,
-          cardRoom(
-            kit,
-            local.w,
-            marked(icon) ? kit.number("{part.node.icon}") + kit.number("{part.node.icon.gap}") : 0,
-            cardInset,
-          ),
-        ),
-        icon: icon.trim(),
-        tone: inside ? "soft" : "quiet",
-        size: "detail",
-        inset: "compact",
-        align: "left",
-      },
-      place(local),
-    )
-    const mark = { icon: nodeIcon, inset: cardInset, gap: nodeIconGap }
-    if (!marked(icon)) return [node]
-    const plates = markPlate(layer, icon.trim(), { ...local, w: 2 * cardInset + nodeIcon }, mark, kit)
-    return [iconBeside(node), ...plates.map((plate) => lowered(plate, (local.h - nodeIcon) / 2 - cardInset))]
-  }
-
-  const personCard = (part: ZonePart, rect: Rect): Child[] => {
-    const layer = key(part.name)
-    cardBoxes.set(part.name.trim(), rect)
-    const words = rect.w - badge - iconGap - cardInset
     return [
-      kit.part("card", { name: layer, emphasis: "default" }, place(rect)),
-      kit.part(
-        "avatar",
-        { name: `${layer} mark`, person: part.name, appearance: "person", size: "badge" },
-        place({ x: rect.x + cardInset, y: rect.y + (rect.h - badge) / 2, w: badge, h: badge }),
-      ),
-      kit.part(
-        "label",
+      serviceMark(
         {
-          name: `${layer} words`,
-          text: labelledCaption(part, { kit, width: words - cardInset }),
-          size: "caption",
-          align: "left",
-          alignV: "center",
+          name: key(name),
+          words: wordsOf(part),
+          icon: functionalSymbol(icon, name, part.does, technology, type),
+          look: lit.has(name.trim()) ? "path" : "plain",
+          rect: local,
+          ground,
         },
-        place({ x: rect.x + rect.w - words, y: rect.y, w: words - cardInset, h: rect.h }),
+        kit,
       ),
     ]
   }
@@ -233,21 +221,19 @@ function rowsOnce(
   let bottom = top
   for (const [index, { zone, members }] of enclosed.entries()) {
     const count = columns[index]!
-    const heading = kit.labelSize(key(zone.name), "label")
-    const headingWidth = heading.w + (zone.icon.trim() ? zoneIcon + iconGap : 0)
-    const headingHeight = Math.max(zoneIcon, heading.h)
+    const technology = zone.kind?.trim() ?? ""
+    const tab = tabSize(key(zone.name), technology, kit)
     const outerWidth = span(count)
-    if (headingWidth > outerWidth - 2 * inset)
-      refuse("zones", `give ${quote(zone.name)} a shorter display name for the boundary`)
-    const kind = zone.kind?.trim().toUpperCase() ?? ""
-    const job = [kind, zone.does?.trim() ?? ""].filter(Boolean).join("\n")
+    if (tab.w > outerWidth) refuse("zones", `give ${quote(zone.name)} a shorter display name for the boundary`)
+    const job = zone.does?.trim() ?? ""
     const jobSize = kit.labelSize(job, "caption", space(count))
     const jobHeight = job ? Math.ceil(jobSize.h) : 0
-    const lead = job ? jobHeight + Math.ceil(zoneGap / 2) : 0
-    const area = { x: left + inset + pad, y: top + inset + headingHeight + zoneGap + lead }
-    obstacles.push({ x: area.x, y: top + inset, w: headingWidth, h: headingHeight })
+    const lead = job ? jobHeight + zoneGap : 0
+    const local = { x: inset + pad, y: inset + lead }
+    const area = { x: left + local.x, y: top + tab.h + local.y }
+    obstacles.push({ x: left, y: top, w: tab.w, h: tab.h })
     const jobWidth = Math.min(space(count), Math.ceil(kit.labelSize(job, "caption").w))
-    if (job) obstacles.push({ x: area.x, y: area.y - lead, w: jobWidth, h: jobHeight })
+    if (job) obstacles.push({ x: left + inset + pad, y: area.y - lead, w: jobWidth, h: jobHeight })
     for (let column = 1; column < count; column += 1) {
       const next = area.x + column * (width + gap.column)
       gutters.push({ axis: "x", low: next - gap.column, high: next })
@@ -263,53 +249,39 @@ function rowsOnce(
         rowTops.push(area.y + y)
       }
       if (at > 0) gutters.push({ axis: "y", low: area.y + y - gap.row, high: area.y + y })
-      for (const [column, part] of row.entries())
-        cards.push(
-          ...card(part, { x: pad + column * (width + gap.column), y, w: width, h }, { ...area, x: area.x - pad }, true),
-        )
+      for (const [column, part] of row.entries()) {
+        const spot = { x: local.x + column * (width + gap.column), y: local.y + y, w: width, h }
+        cards.push(...card(part, spot, { x: left, y: top + tab.h }))
+      }
       y += h + gap.row
     }
     const contents = y - gap.row
-    const outerHeight = area.y - top + contents + inset
-    for (const y of [top, top + outerHeight - boundaryStroke])
+    const outerHeight = tab.h + local.y + contents + inset
+    for (const y of [top + tab.h, top + outerHeight - boundaryStroke])
       borders.push({ x: left, y, w: outerWidth, h: boundaryStroke })
     for (const x of [left, left + outerWidth - boundaryStroke])
-      borders.push({ x, y: top, w: boundaryStroke, h: outerHeight })
+      borders.push({ x, y: top + tab.h, w: boundaryStroke, h: outerHeight - tab.h })
     child.push(
-      kit.part(
-        "boundary",
-        { name: key(zone.name), outline: "zone", icon: zone.icon.trim() },
+      tabbedField(
         {
-          ...place({ x: left, y: top, w: outerWidth, h: outerHeight }),
+          name: key(zone.name),
+          label: key(zone.name),
+          detail: technology,
+          rect: { x: left, y: top, w: outerWidth, h: outerHeight },
           children: [
-            {
-              type: "frame",
-              name: `${key(zone.name)} rows`,
-              props: {
-                ...place({ x: 0, y: 0, w: space(count) + 2 * pad, h: lead + contents }),
-                layout: { mode: "none" },
-              },
-              children: job
-                ? [
-                    kit.part(
-                      "label",
-                      { name: `${key(zone.name)} job`, text: job, size: "caption", emphasis: "muted" },
-                      place({ x: pad, y: 0, w: space(count), h: jobHeight }),
-                    ),
-                    {
-                      type: "frame",
-                      name: `${key(zone.name)} cards`,
-                      props: {
-                        ...place({ x: 0, y: lead, w: space(count) + 2 * pad, h: contents }),
-                        layout: { mode: "none" },
-                      },
-                      children: cards,
-                    },
-                  ]
-                : cards,
-            },
+            ...(job
+              ? [
+                  kit.part(
+                    "label",
+                    { name: `${key(zone.name)} job`, text: job, size: "caption", emphasis: "muted" },
+                    place({ x: inset + pad, y: inset, w: space(count), h: jobHeight }),
+                  ),
+                ]
+              : []),
+            ...cards,
           ],
         },
+        kit,
       ),
     )
     left += outerWidth
@@ -339,7 +311,7 @@ function rowsOnce(
     .sort((one, two) => one.x - two.x)
   if (people.length > 0) gutters.push({ axis: "y", low: peopleHeight, high: peopleBand })
   for (const [index, { part, x }] of personSlots.entries()) {
-    child.push(...personCard(part, { x, y: 0, w: width, h: peopleHeight }))
+    child.push(...card(part, { x, y: 0, w: width, h: peopleHeight }, origin))
     const prior = personSlots[index - 1]
     if (prior !== undefined) gutters.push({ axis: "x", low: prior.x + width, high: x })
   }
@@ -355,7 +327,7 @@ function rowsOnce(
       sideY,
       sideTop && rowTop !== undefined ? rowTop : centre === undefined ? sideY : Math.min(centre - h / 2, bottom - h),
     )
-    child.push(...card(part, { x: left, y, w: width, h }, origin, false))
+    child.push(...card(part, { x: left, y, w: width, h }, origin))
     if (index > 0) gutters.push({ axis: "y", low: sideY - gap.side, high: y })
     bottom = Math.max(bottom, y + h)
     sideY = y + h + gap.side
@@ -363,13 +335,13 @@ function rowsOnce(
 
   if (topSpine !== undefined) {
     const h = spineHeight(topSpine)
-    child.push(...card(topSpine, { x: zoneX, y: peopleBand, w: boundariesWidth, h }, origin, false))
+    child.push(...card(topSpine, { x: zoneX, y: peopleBand, w: boundariesWidth, h }, origin, true))
     gutters.push({ axis: "y", low: peopleBand + h, high: top })
   }
   if (bottomSpine !== undefined) {
     const y = zonesBottom + spineGap
     const h = spineHeight(bottomSpine)
-    child.push(...card(bottomSpine, { x: zoneX, y, w: boundariesWidth, h }, origin, false))
+    child.push(...card(bottomSpine, { x: zoneX, y, w: boundariesWidth, h }, origin, true))
     gutters.push({ axis: "y", low: zonesBottom, high: y })
     bottom = Math.max(bottom, y + h)
   }
@@ -383,7 +355,6 @@ function rowsOnce(
       gutters,
       key,
       labelWidth: gap.labelRoom ?? gap.column,
-      threeLines: gap.threeLineLabels === true,
       wideLabel: gap.wideLabel,
       padding: gap.label ?? kit.number("{space.150}"),
       refuse,
@@ -398,5 +369,8 @@ function rowsOnce(
   }
   const icons =
     parts.some((part) => !person(part) && Boolean(part.icon?.trim())) || zones.some(({ icon }) => Boolean(icon.trim()))
-  return { child: frame, lanes, width: graphWidth, height: bottom, icons }
+  const columnGaps = columns.reduce((total, count) => total + Math.max(0, count - 1), 0)
+  const spread =
+    columnGaps * gap.column + between * Math.max(0, zones.length - 1) + (side.length > 0 ? externalColumn : 0)
+  return { child: frame, lanes, width: graphWidth, height: bottom, icons, spread }
 }

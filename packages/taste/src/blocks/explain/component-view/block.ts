@@ -1,16 +1,9 @@
-import { BlockPropertyError, counts, filled, type Item, items, quote } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, type Item, items, names, quote } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout } from "../../../families/rows/index.js"
-import {
-  fittingKey,
-  keyLines,
-  keySeparator,
-  protocolKey,
-  rowsView,
-  wholeEntries,
-} from "../../../families/rows/index.js"
+import { litPath, protocolKey, rowsView, sharedTechnology } from "../../../families/rows/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 type Component = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "provides" | "requires">
@@ -113,39 +106,46 @@ function slotOf(inside: readonly Component[], dense: boolean, kit: Kit) {
   return long
 }
 
-const responsibility = ({ does, provides, requires }: Component) =>
-  [
-    does.trim(),
-    provides?.trim() ? `Provides: ${provides.trim()}` : "",
-    requires?.trim() ? `Requires: ${requires.trim()}` : "",
-  ]
+const interfaces = ({ provides, requires }: Component) =>
+  [provides?.trim() ? `Provides ${provides.trim()}` : "", requires?.trim() ? `Requires ${requires.trim()}` : ""]
     .filter(Boolean)
-    .join("\n")
+    .join(", ")
 
-const keyTexts = [
-  ["Dashed frame: container", "Tinted card: component", "Plain card: outside the container", "Arrow: call"],
-  ["Dashed frame: container", "Tinted card: component", "Plain card: outside", "Arrow: call"],
-  ["Dashed frame: container", "Tinted: component", "Plain: outside", "Arrow: call"],
-].map((entries) => `**Key:** ${wholeEntries(entries)}`)
-
-function drawing(input: ComponentInput, finding: string, regionWidth: number, kit: Kit) {
+function drawing(input: ComponentInput, finding: string, path: readonly string[], regionWidth: number, kit: Kit) {
   const { container, inside, dense } = scope(input, kit)
   const slot = slotOf(inside, dense, kit)
   const across = dense ? kit.number("{sizing.componentView.across.many}") : kit.number("{sizing.componentView.across}")
   const opened = input.zones[0]!
   const icons = kit.number("{sizing.componentView.icons}") > 0
+  const shared = sharedTechnology(inside)
+  const kinds = new Set(inside.map(({ type }) => type.trim().toLowerCase()))
+  const technologyOf = (part: Component) => {
+    const own = part.layer.trim() === container
+    const kind = !own && !isPerson(part) && !kinds.has(part.type.trim().toLowerCase()) ? part.type.trim() : ""
+    const technology = own && shared !== "" ? "" : part.technology.trim()
+    const told = [kind, technology].filter(Boolean).join(", ")
+    return [told, own ? interfaces(part) : ""].filter(Boolean).join("\n")
+  }
+  const { lit, links } = litPath(path, input.links)
   const graph = rowsLayout(
     {
-      parts: input.parts.map((part) => ({ ...part, does: responsibility(part), icon: icons ? (part.icon ?? "") : "" })),
+      parts: input.parts.map((part) => ({
+        ...part,
+        does: part.does.trim(),
+        technology: technologyOf(part),
+        icon: icons ? (part.icon ?? "") : "",
+      })),
+      lit,
+      fill: regionWidth,
       zones: [
         {
           name: container,
           icon: icons ? opened.icon : "",
           does: opened.does?.trim() ?? "",
-          kind: `Container, ${opened.technology.trim()}`,
+          kind: [opened.technology.trim(), shared].filter(Boolean).join(", "),
         },
       ],
-      links: input.links,
+      links,
       limits: { across, cardWidth: slot },
       gap: {
         column: kit.number("{sizing.componentView.columnGap}"),
@@ -158,23 +158,16 @@ function drawing(input: ComponentInput, finding: string, regionWidth: number, ki
     },
     kit,
   )
-  const heading = `${container} component diagram: ${finding.trim()}`
-  const protocols = protocolKey(input.links, true)
+  const heading = finding.trim()
+  const key = protocolKey(input.links)
   const gap = kit.number("{gap.related}")
-  const laidOut = (width: number) => {
-    const room = Math.max(width, regionWidth)
-    const key = keyLines(fittingKey(keyTexts, room, kit), wholeEntries(protocols.split(keySeparator).filter(Boolean)))
-    const height = Math.ceil(
-      graph.height +
-        2 * gap +
-        kit.labelSize(`**${heading}**`, "body2", width).h +
-        kit.labelSize(key, "caption", room).h,
-    )
-    return { key, width, height }
-  }
-  const narrowest = laidOut(Math.max(graph.width, kit.number("{sizing.componentView.minimum.w}")))
-  const unwrapped = Math.ceil(kit.labelSize(keyTexts.at(-1)!, "caption").w)
-  const { key, width, height } = opened.does?.trim() && unwrapped > narrowest.width ? laidOut(unwrapped) : narrowest
+  const width = Math.max(graph.width, kit.number("{sizing.componentView.minimum.w}"))
+  const room = Math.max(width, regionWidth)
+  const height = Math.ceil(
+    graph.height +
+      kit.labelSize(`**${heading}**`, "body", width).h +
+      (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", room).h),
+  )
   return { graph, heading, key, width, height, gap }
 }
 
@@ -185,7 +178,7 @@ export const componentView = defineBlock({
   checkLines: true,
   layout: "graph",
   purpose: "Show one container's components, their interfaces and what calls them.",
-  guidance: `Give one container in zones, with its technology and its job in does. Match a component's layer to that name. Leave layer empty for a Person, a neighbouring container or an external software system. Write each component's type as "Component" and give it a technology or write "Technology undecided". For every call that crosses the container's edge, put the interface in provides on the component that receives the call and in requires on the component that makes it; the card keeps its does line and adds them. Use says for the action and over for the protocol. Name a finding the diagram shows. ${neighbours}`,
+  guidance: `Give one container in zones, with its technology and its job in does. Match a component's layer to that name. Leave layer empty for a Person, a neighbouring container or an external software system. Write each component's type as "Component" and give it a technology or write "Technology undecided". For every call that crosses the container's edge, put the interface in provides on the component that receives the call and in requires on the component that makes it; the card keeps its does line and adds them. Use says for the action and over for the protocol. Name a finding the diagram shows, and list the parts of the one route it is about in path, in calling order, to light that route. ${neighbours}`,
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
@@ -195,8 +188,8 @@ export const componentView = defineBlock({
     field: "elements",
     note: "Shorten component names and interface lines, or use up to four components on a 4:3 slide.",
   },
-  minimum: ({ zones, elements, links, finding }, _form, kit) => {
-    return { w: drawing({ parts: elements, zones, links }, finding, 0, kit).width }
+  minimum: ({ zones, elements, links, finding, path }, _form, kit) => {
+    return { w: drawing({ parts: elements, zones, links }, finding, path, 0, kit).width }
   },
   variants: [],
   props: {
@@ -278,7 +271,7 @@ export const componentView = defineBlock({
     links: items(
       ["from", "to", "says", "over"],
       [
-        { from: "Web shop", to: "Order intake", says: "Places orders", over: "HTTPS", protocolMeaning: "secure web" },
+        { from: "Web shop", to: "Order intake", says: "Places orders", over: "HTTPS" },
         { from: "Order intake", to: "Stock check", says: "Checks stock", over: "Method call" },
         { from: "Stock check", to: "Price rules", says: "Prices orders", over: "Method call" },
         { from: "Price rules", to: "Order store", says: "Saves orders", over: "Method call" },
@@ -287,22 +280,28 @@ export const componentView = defineBlock({
           to: "Order database",
           says: "Saves orders",
           over: "SQL",
-          protocolMeaning: "database queries",
         },
       ],
       { min: 1, max: limits.links },
       ["protocolMeaning"],
-      "Name the action in says and the protocol in over. Use protocolMeaning to explain a protocol in the key.",
+      "Name the action in says and the protocol in over. Use protocolMeaning to explain a protocol under the diagram.",
     ),
+    path: names(["Order intake", "Stock check", "Price rules", "Order store"], { min: 0, max: limits.links + 1 }),
   },
-  build: ({ zones, elements, links, finding }, kit): LayoutFrame => {
+  build: ({ zones, elements, links, finding, path }, kit): LayoutFrame => {
     const region = kit.number("{layout.region.componentView.w}")
-    const { graph, heading, key, width, height, gap } = drawing({ parts: elements, zones, links }, finding, region, kit)
+    const { graph, heading, key, width, height, gap } = drawing(
+      { parts: elements, zones, links },
+      finding,
+      path,
+      region,
+      kit,
+    )
     return rowsView(
       {
         name: "Component view",
         heading,
-        headingSize: "smaller",
+        headingSize: "small",
         key,
         graph: graph.child,
         width,

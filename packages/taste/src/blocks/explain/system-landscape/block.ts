@@ -1,10 +1,10 @@
-import { BlockPropertyError, counts, filled, items, quote } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, names, quote } from "../../../tree/index.js"
 import type { Item } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { keyLines, protocolKey, rowsView, wholeEntries } from "../../../families/rows/index.js"
+import { litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -17,6 +17,7 @@ type Input = {
   readonly zones: readonly Domain[]
   readonly elements: readonly System[]
   readonly links: readonly ZoneLink[]
+  readonly path: readonly string[]
 }
 
 const slide = counts({ domains: 3, perDomain: 2, outside: 2, links: 8 })
@@ -30,7 +31,6 @@ const sizes = {
     "card.w": "{sizing.systemLandscape.slide.card.w}",
     columnGap: "{sizing.systemLandscape.slide.columnGap}",
     icons: "{sizing.systemLandscape.slide.icons}",
-    threeLineLabels: "{sizing.systemLandscape.slide.threeLineLabels}",
     labelRoom: "{sizing.systemLandscape.slide.labelRoom}",
     pad: "{sizing.systemLandscape.slide.pad}",
     peopleGap: "{sizing.systemLandscape.slide.peopleGap}",
@@ -40,7 +40,6 @@ const sizes = {
     "card.w": "{sizing.systemLandscape.poster.card.w}",
     columnGap: "{sizing.systemLandscape.poster.columnGap}",
     icons: "{sizing.systemLandscape.poster.icons}",
-    threeLineLabels: "{sizing.systemLandscape.poster.threeLineLabels}",
     labelRoom: "{sizing.systemLandscape.poster.labelRoom}",
     pad: "{sizing.systemLandscape.poster.pad}",
     peopleGap: "{sizing.systemLandscape.poster.peopleGap}",
@@ -93,7 +92,7 @@ function scope({ zones, elements, links }: Input, form: RowsForm) {
     refuse("links", `${quote(hub)} joins every flow, so it is a focal system. ${neighbours}`)
   const limits = form === "poster" ? poster : slide
   const domains = limits.domains
-  if (!fits({ size: "auto", estate: "", finding: "", zones, elements, links }, limits)) {
+  if (!fits({ size: "auto", estate: "", finding: "", zones, elements, links, path: [] }, limits)) {
     const larger = form === "poster" ? split : `Use size poster for a larger estate. ${split}`
     refuse(
       "elements",
@@ -107,29 +106,31 @@ function partsOf(elements: readonly System[], domainOf: ReadonlyMap<string, stri
   return elements.map(({ name, layer, type = "", does, owner = "", icon = "" }) => {
     const inside = domainOf.has(name.trim())
     const person = !inside && isPerson(type)
-    const ownerLine = inside && owner.trim() !== "" ? `\nOwner: ${owner.trim()}` : ""
     return {
       name,
       layer: inside ? layer : "",
       type: person ? "Person" : "Software System",
-      technology: "",
-      does: `${does.trim()}${ownerLine}`,
+      technology: inside ? owner.trim() : person ? "" : "Outside system",
+      does: does.trim(),
       icon,
     }
   })
 }
 
-function drawing(input: Input, form: RowsForm, kit: Kit) {
+function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
   const domainOf = scope(input, form)
   const v = (name: keyof (typeof sizes)["slide"]) => kit.number(sizes[form][name])
   const icons = v("icons") > 0
   const parts = partsOf(input.elements, domainOf).map((part) => (icons ? part : { ...part, icon: "" }))
   const cut = (_: string, note: string): never => refuse("elements", `${note}. ${split}`)
+  const { lit, links } = litPath(input.path, input.links)
   const graph = rowsLayout(
     {
       parts,
       zones: input.zones.map(({ name, icon = "" }) => ({ name, icon: icons ? icon : "" })),
-      links: input.links,
+      links,
+      lit,
+      fill,
       limits: { across: 1, cardWidth: v("card.w") },
       gap: {
         column: v("columnGap"),
@@ -138,25 +139,19 @@ function drawing(input: Input, form: RowsForm, kit: Kit) {
         side: v("rowGap"),
         pad: v("pad"),
         labelRoom: v("labelRoom"),
-        threeLineLabels: v("threeLineLabels") > 0,
       },
       refuse: form === "poster" ? cut : refuse,
     },
     kit,
   )
-  const outside = parts.some(({ layer }) => layer === "")
-  const marks = wholeEntries([
-    "Dashed frame: business domain",
-    ...(outside ? ["Tinted card: system in the estate", "Plain card: outside the estate"] : []),
-    ...(graph.icons ? ["Icon: main technology"] : []),
-    "Arrow: flow",
-  ])
-  const key = keyLines(`**Key:** ${marks}`, protocolKey(input.links, true))
-  const heading = `${input.estate.trim()} system landscape: ${input.finding.trim()}`
+  const key = protocolKey(input.links)
+  const heading = `${input.estate.trim()}: ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.systemLandscape.minimum.w}"))
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
-    graph.height + 2 * gap + kit.labelSize(`**${heading}**`, "body", width).h + kit.labelSize(key, "caption", width).h,
+    graph.height +
+      kit.labelSize(`**${heading}**`, "body", width).h +
+      (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", width).h),
   )
   if (form === "poster") fitPoster({ w: width, h: height }, kit, (note) => refuse("elements", `${note}. ${split}`))
   const region = form === "poster" ? ("{sizing.zonePoster.w}" as const) : ("{layout.region.systemLandscape.w}" as const)
@@ -170,7 +165,7 @@ export const systemLandscape = defineBlock({
   checkLines: true,
   layout: "graph",
   purpose: "Show an estate's business domains, the systems each owns and the flows between them.",
-  guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; leave an owner empty while it is not known and the system shows none. Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol in the key. Name a finding the map shows. Size auto uses the slide limits first. ${neighbours}`,
+  guidance: `List two or more business domains in zones. Put each software system in its owning domain with layer and give it an owner; leave an owner empty while it is not known and the system shows none. Keep systems whole. Leave layer empty for a Person or an outside system. Link at least two systems in different domains. Use says for what crosses and over for the protocol, and protocolMeaning to explain a protocol under the map. Name a finding the map shows, and list the parts of the one route it is about in path, in calling order, to light that route. Size auto uses the slide limits first. ${neighbours}`,
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
@@ -255,7 +250,6 @@ export const systemLandscape = defineBlock({
           to: "Shipment tracker",
           says: "Sends bookings",
           over: "HTTPS",
-          protocolMeaning: "secure web",
         },
         { from: "Quote engine", to: "Warehouse system", says: "Sends quotes", over: "HTTPS" },
         {
@@ -263,23 +257,24 @@ export const systemLandscape = defineBlock({
           to: "Billing system",
           says: "Sends deliveries",
           over: "Kafka",
-          protocolMeaning: "event stream",
         },
         {
           from: "Warehouse system",
           to: "General ledger",
           says: "Sends stock values",
           over: "SFTP",
-          protocolMeaning: "secure file transfer",
         },
       ],
       { min: 1, max: poster.links, deferMax: true },
       ["protocolMeaning"],
-      "Say what crosses in says and the protocol in over. Use protocolMeaning to explain a protocol in the key.",
+      "Say what crosses in says and the protocol in over. Use protocolMeaning to explain a protocol under the map.",
     ),
+    path: names(["Customer portal", "Shipment tracker", "Billing system"], { min: 0, max: poster.links + 1 }),
   },
   build: (props, kit) => {
-    const { graph, heading, key, width, height, gap, region } = drawing(props, formOf(props) ?? "slide", kit)
+    const form = formOf(props) ?? "slide"
+    const room = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.systemLandscape.w}")
+    const { graph, heading, key, width, height, gap, region } = drawing(props, form, kit, room)
     return rowsView(
       {
         name: "System landscape",

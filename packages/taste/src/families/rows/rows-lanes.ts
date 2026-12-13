@@ -2,7 +2,6 @@ import type { Box, Geometry, Point } from "@airdesign/doom"
 import { type Child, drawBlock, spendBuild, quote } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { protocolWord } from "../labels/index.js"
 import type { RowsInput } from "./rows-layout.js"
 import { reorderable } from "./rows-order.js"
 import { twoWords } from "../pipelines/index.js"
@@ -79,34 +78,22 @@ function segmentsOf(points: readonly Point[]): Segment[] {
   return segments
 }
 
-function labelOf(words: string, over: string, width: number, kit: Kit, threeLines: boolean) {
-  const protocol = protocolWord(over)
+function labelOf(words: string, over: string, width: number, kit: Kit) {
+  const protocol = over.trim()
   if (words === "") return protocol
-  const label = `${words} ${protocol}`
-  if (kit.labelSize(`${words} [${over}]`).w <= width) return label
-  if (kit.labelSize(words).w <= width) return `${words}\n${protocol}`
+  const below = protocol === "" ? "" : `\n${protocol}`
+  if (kit.labelSize(words).w <= width) return `${words}${below}`
   const action = words.split(/\s+/u)
   const measured = (line: (at: number) => string) => {
     const known = new Map<number, number>()
     return (at: number) => known.get(at) ?? known.set(at, kit.labelSize(line(at)).w).get(at)!
   }
-  const head = measured((at) => action.slice(0, at + 1).join(" "))
   const two = narrowest(
-    action.length,
-    head,
-    measured((at) => [...action.slice(at + 1), protocol].join(" ")),
-  )
-  const twoLabel = `${action.slice(0, two.at + 1).join(" ")}\n${[...action.slice(two.at + 1), protocol].join(" ")}`
-  if (!threeLines || two.width <= width || protocol === "" || action.length < 2) return twoLabel
-  const three = narrowest(
     action.length - 1,
-    head,
+    measured((at) => action.slice(0, at + 1).join(" ")),
     measured((at) => action.slice(at + 1).join(" ")),
-    kit.labelSize(protocol).w,
   )
-  return three.width < two.width
-    ? [action.slice(0, three.at + 1).join(" "), action.slice(three.at + 1).join(" "), protocol].join("\n")
-    : twoLabel
+  return `${action.slice(0, two.at + 1).join(" ")}\n${action.slice(two.at + 1).join(" ")}${below}`
 }
 
 function narrowest(count: number, rising: (at: number) => number, falling: (at: number) => number, floor = 0) {
@@ -333,7 +320,7 @@ function laneArrow(
   from: string,
   to: string,
   route: Route,
-  { dashed, emphasised }: { readonly dashed: boolean; readonly emphasised: boolean },
+  { dashed, emphasised, over }: { readonly dashed: boolean; readonly emphasised: boolean; readonly over: string },
   kit: Kit,
 ) {
   const { direction, label, departure, landing, channel, labelAt, segments } = route
@@ -358,12 +345,21 @@ function laneArrow(
   )
     throw new Error("A row link needs line geometry with two attached ends")
   const stroke = arrow.props?.stroke
+  const text = arrow.props?.text
+  const said = typeof text === "object" ? text.chars : ""
+  const protocol = over.trim()
+  const verb = protocol !== "" && said.endsWith(protocol) ? said.length - protocol.length : said.length
+  const spans = [
+    ...(verb > 0 ? [{ end: verb, ...(emphasised ? { bold: true, color: { var: "accent1" as const } } : {}) }] : []),
+    ...(verb < said.length ? [{ end: said.length, color: { var: "text2" as const }, bold: false }] : []),
+  ]
   return drawBlock({
     type: arrow.type,
     name,
     props: {
       ...arrow.props,
       ...(dashed && typeof stroke === "object" ? { stroke: { ...stroke, dash: "dash" } } : {}),
+      ...(typeof text === "object" ? { text: { ...text, spans } } : {}),
       geometry: {
         ...geometry,
         start: { ...geometry.start, along: departure },
@@ -400,7 +396,6 @@ export function rowsLanes(
     gutters,
     key,
     labelWidth,
-    threeLines = false,
     wideLabel,
     padding,
     refuse,
@@ -411,7 +406,6 @@ export function rowsLanes(
     readonly gutters: readonly Gutter[]
     readonly key: (name: string) => string
     readonly labelWidth: number
-    readonly threeLines?: boolean
     readonly wideLabel?: number | undefined
     readonly padding: number
   },
@@ -428,8 +422,8 @@ export function rowsLanes(
       findLane({
         from,
         to,
-        labels: [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width, index) =>
-          labelOf(what, how, width - padding * 2, kit, index === 0 && threeLines),
+        labels: [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width) =>
+          labelOf(what, how, width - padding * 2, kit),
         ),
         gutters,
         boxes: [...boxes, ...borders],
@@ -446,7 +440,7 @@ export function rowsLanes(
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
     lanes.set(name, [route.channel])
-    return laneArrow(name, key(start), key(end), route, { dashed, emphasised }, kit)
+    return laneArrow(name, key(start), key(end), route, { dashed, emphasised, over }, kit)
   })
   return { arrows, lanes }
 }
