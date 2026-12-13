@@ -3,163 +3,163 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:c63236ff301d00f9f3412795d4fdf7b36ad469bdabd952b691486f57da213791",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:8133927e9040524ae2bd9f29b9ea2c73a5eee175f298a55ee3c4e69ac47ba6da",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:5b1da2cdeafa52b764371cff8ba48d440e4289d0ab298ef2c4e4677bc435bc5a",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:9549e2711684bc3ce3f024bba2cbc84d00ae3bf451d3fd1c30ab76e9939cd6fe",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:1c6f9c8733b6a62b85f0f309f9018e201fa54867074baaf8a90019a01e93185a",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4d48b8dba9247ff5b0f87b33ea0a951b8b0f7c9aed7ec189582ac890d61f8a43",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:b0abb24e51f48af89a6df3de0f9fdf672072729cc52212ef0dce8006b21ece8e",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:d659414adacad2c28e2a435b6931e4dc8dae558c52e60ea42fa839e663a6566a",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:1c6f9c8733b6a62b85f0f309f9018e201fa54867074baaf8a90019a01e93185a",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4d48b8dba9247ff5b0f87b33ea0a951b8b0f7c9aed7ec189582ac890d61f8a43",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:b0abb24e51f48af89a6df3de0f9fdf672072729cc52212ef0dce8006b21ece8e",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:d659414adacad2c28e2a435b6931e4dc8dae558c52e60ea42fa839e663a6566a",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:358df8b6091be4413f5089ccfb3f49b7936968c38bb1fdc04c0419484100251e",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4ee0c506a5f653cfdc8d40d0c049fe4ce1c5fc29b2ff825d4f33ec4de3a05f17",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:a651357520e7f0e0ac31d42849c51dbc06551e8b4fee01e332fb4536e55bf8d1",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:e1683f9ebfe315b1c4b01b1dc8191e7f765742f494e94cf0de50ffe4353f2753",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:358df8b6091be4413f5089ccfb3f49b7936968c38bb1fdc04c0419484100251e",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4ee0c506a5f653cfdc8d40d0c049fe4ce1c5fc29b2ff825d4f33ec4de3a05f17",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:a651357520e7f0e0ac31d42849c51dbc06551e8b4fee01e332fb4536e55bf8d1",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:e1683f9ebfe315b1c4b01b1dc8191e7f765742f494e94cf0de50ffe4353f2753",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:08d6dadb5cf0a68436a1f4c13ca412b684ded93eec29cd83feaa521ee8bdac07",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:2abbc9a350c4a6571a2156ce737dc28bbbc2c2b1dc46091455ffa4dbba5bd3e1",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:a3505a887776da2fbeb8fc7b10d19603d1a57dd96c56d270e80e05c7d5c596c5",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:3146dddd714ea0afc5888c673a93b24b73e2c74eaf736a5f24de605f52a39f93",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:08d6dadb5cf0a68436a1f4c13ca412b684ded93eec29cd83feaa521ee8bdac07",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:2abbc9a350c4a6571a2156ce737dc28bbbc2c2b1dc46091455ffa4dbba5bd3e1",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:a3505a887776da2fbeb8fc7b10d19603d1a57dd96c56d270e80e05c7d5c596c5",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:3146dddd714ea0afc5888c673a93b24b73e2c74eaf736a5f24de605f52a39f93",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:4f47018c2973d49d9906168e011d2db1351f2002178c7894a9587b4797b097b2",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:ea7731fc754f6d719fb7d7b8a43de2e9812758c6d8c886915e98ead772547434",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:8d534992e73e98f4450e0adb95b1c0c2d0658982c6a28f4360f99322f7c24986",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:1122cb03df8e01a7ef8035bf1b1129a837b4e415d844808e433ca0b919d5d14f",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:770b5573f970f1c9ef53c0471a834022977fb83986ddbeb8be813cbe9ae20564",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4df306357a78058f18dd83941cce053f98c791ad01e7c36dfd8130e417c4117b",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:17eb75919483c4a9ea7d79da70fe312d52a7d0ac3a84630e104df15f44bf3177",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:c033e989208fb256bee4d0a232ae4763b24be79468c8e761cca3f80407f7d0fb",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:1a66f3852e28e56dfd94e48acf624cec44b9f2dcb59ba099468a94e9429a700a",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:947f849b824aa99e176d23beda0a5ca06ede7f75ccc213751bbba8ff0ec67801",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:32289ac7ef2ad4cc048a4c9335e45677f1087d27a1b323af4939f2485429fd6f",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:d6ee353878e032c80a546eab8df7c2018a2bef83949cc5aede7f543f7a5c0deb",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:770b5573f970f1c9ef53c0471a834022977fb83986ddbeb8be813cbe9ae20564",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4df306357a78058f18dd83941cce053f98c791ad01e7c36dfd8130e417c4117b",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:17eb75919483c4a9ea7d79da70fe312d52a7d0ac3a84630e104df15f44bf3177",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:c033e989208fb256bee4d0a232ae4763b24be79468c8e761cca3f80407f7d0fb",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:88122f6a9e7d2766fc3bfaabf01f80df28be063ef3fd271733d8244b91a10daa",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:0e22fb0066d0eded6e669fda6b8fe4a7854d6867797a11b973c12c3fdf80591b",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:aef86d5fb2f3675c61d4ac9a24ea05baec1ab12d47bb10f81fe5203f55776b14",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:da3771c1a74cceb4abde13ff8b96171e81f4f43ca0b062bdb047f9bfb9879e88",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:afa90a55d12d547fdbd34fd74420d6790104cccccdfb49b32a59e842dbf7eb09",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:b042e35cd4f707cdb2aa4e3f142efd1213c526dac391a97899263a218a3211e3",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:b0441d3261f19d08176845331644a83c7bc76051edf53c8fe359ec4a063aac19",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:f39b6bbcd01d35ca3803da86439ee8b9025aabe5578ebf5e0caca02ecb81dde0",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:afa90a55d12d547fdbd34fd74420d6790104cccccdfb49b32a59e842dbf7eb09",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:b042e35cd4f707cdb2aa4e3f142efd1213c526dac391a97899263a218a3211e3",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:b0441d3261f19d08176845331644a83c7bc76051edf53c8fe359ec4a063aac19",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:f39b6bbcd01d35ca3803da86439ee8b9025aabe5578ebf5e0caca02ecb81dde0",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:491e4ef2bb68b07461e3c0ec90d1671db8b11d15d8e07f83546d3e524b41bb70",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4c8057e1a356f2ec57d7cf1913bcc970d833a531c01ebd78ea6e22db8c96cf48",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:acf1d64d37082be3f25c585f4f5f4bcd8db70090e22ee0359dc5dac0ee7abe3e",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:5f1d0d900992cb89ae6c4345084a7bad4cb1b60484d5d0d9ae774997a3123359",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:491e4ef2bb68b07461e3c0ec90d1671db8b11d15d8e07f83546d3e524b41bb70",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:4c8057e1a356f2ec57d7cf1913bcc970d833a531c01ebd78ea6e22db8c96cf48",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:acf1d64d37082be3f25c585f4f5f4bcd8db70090e22ee0359dc5dac0ee7abe3e",
-      "by": "Use each slide style's card corners, with square boxes in House",
+      "data": "sha256:5f1d0d900992cb89ae6c4345084a7bad4cb1b60484d5d0d9ae774997a3123359",
+      "by": "Show the path arrow and layer outline in the key",
       "at": "2026-12-13"
     }
   },

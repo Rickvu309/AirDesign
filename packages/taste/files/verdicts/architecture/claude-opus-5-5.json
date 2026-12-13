@@ -1,6 +1,6 @@
 {
   "block": "architecture",
-  "definition": "sha256:9ae6ff31f55a0ec7b4e5aa6b07bac4b72a352d739bf30aa363ee9c16c3ab909a",
+  "definition": "sha256:5c25436b895e544cd3f407dcdced896543a4d41dccb88bc27b204e3ab992e2bb",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "anthropic",
@@ -8,65 +8,65 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:c54a9195fbc9d10593d7f9f1fc1e428a9ea62bec64282635eaa34a3b6f49336e"
+    "house": "sha256:fcb66aa41680057fb43c20f449295009dcd29fa7d039b66af363998b3f91e608"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Key under the three columns explains the arrow as call or data flow, the thick navy node border as part on the path and the thin grey border as other part; the CLIENTS, SERVICES and DATA panels are named in place and not repeated in the key."
+        "evidence": "Key row under the three columns shows an arrow for 'Call or data flow', a thick navy box for 'Part on the path' and a thin grey box for 'Other part'; the CLIENTS, SERVICES and DATA bands are named in place, not repeated in the key."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Four lines each end in a single arrowhead at the callee: Mobile app and Web shop into Orders API, and Orders API into Ledger and into Orders DB; no line has two heads."
+        "evidence": "Four lines each end in a single arrowhead: Mobile app and Web shop point into Orders API, and Orders API points into Ledger and into Orders DB; no line is double-headed."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Lines read Places orders (twice, client to API), Records payments (API to Ledger) and Writes orders (API to Orders DB), each a verb plus object that reads along the arrow."
+        "evidence": "Labels 'Places orders' (twice), 'Records payments' and 'Writes orders' state intent and read from the caller toward the arrowhead, e.g. Orders API records payments in Ledger."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both client lines carry HTTPS under Places orders, and both database lines carry SQL under Records payments and Writes orders."
+        "evidence": "Each label carries a protocol line under it: HTTPS on both client-to-API lines and SQL on both API-to-database lines."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "All five nodes are containers with a type and tech line (Native app Kotlin, Web app React, API Node.js, two PostgreSQL databases); no components or tables are drawn inside them."
+        "evidence": "All five boxes are containers (Native app Kotlin, Web app React, API Node.js, two PostgreSQL databases); no components or classes are drawn inside any of them."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "The three rounded grey panels carry the uppercase captions CLIENTS, SERVICES and DATA at their top centre."
+        "evidence": "The three pale grey bands carry the caps headings CLIENTS, SERVICES and DATA at their top centre."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "All four calls are solid lines of one weight with the same filled triangle head; the two path calls are navy and the two other calls grey, matching the path and other-part distinction in the key."
+        "evidence": "Every call line is a thin solid orthogonal line with the same filled triangular head; the two on-path lines are navy and the two off-path lines slate, matching the navy/grey box distinction."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Mobile app and Web shop share the CLIENTS panel, Ledger and Orders DB share the DATA panel, and Orders API sits in the SERVICES panel, each a drawn rounded boundary."
+        "evidence": "Mobile app and Web shop sit inside one CLIENTS rectangle, Orders API inside SERVICES, and Ledger and Orders DB share one DATA rectangle."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each node has a bold name under its icon tile: Mobile app, Web shop, Orders API, Ledger and Orders DB."
+        "evidence": "Each icon box has a bold name beneath it: Mobile app, Web shop, Orders API, Ledger, Orders DB."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node names and descriptions are near-black navy on white, and the tech lines such as Database, PostgreSQL are a mid slate grey that still reads well above 4.5:1 on white."
+        "evidence": "Names are near-black bold on white and the mid-grey technology lines such as 'Database, PostgreSQL' read as roughly 5:1 or better on the pale band fill."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack with a separate key: the diagram shows three column panels of nodes and its key lists an arrow and two border swatches, not stacked segments."
+        "evidence": "No stack in this image: the key lists a flow arrow and two box borders for a left-to-right container diagram."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The three key entries sit in one free row on the white slide below the panels, with no frame around them."
+        "evidence": "The three key entries sit in one bare row on the white slide below the bands with no frame around them."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Key swatches match marks by shape and weight: an arrow glyph for the lines, a heavy-bordered square for path nodes like Ledger and a thin-bordered square for Web shop and Orders DB."
+        "evidence": "Entries match by shape and stroke: an arrow glyph for flows, a heavy-bordered square versus a thin-bordered square for path versus other parts, each with text."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words Call or data flow, Part on the path and Other part are dark navy on the white slide, clearly above 4.5:1."
+        "evidence": "Key text 'Call or data flow', 'Part on the path', 'Other part' is dark slate on plain white, comfortably above 4.5:1."
       }
     }
   },
@@ -567,6 +567,74 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text such as Link on the path is dark charcoal on the white slide, as legible as the node descriptions."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:9ae6ff31f55a0ec7b4e5aa6b07bac4b72a352d739bf30aa363ee9c16c3ab909a",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:c54a9195fbc9d10593d7f9f1fc1e428a9ea62bec64282635eaa34a3b6f49336e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Key under the three columns explains the arrow as call or data flow, the thick navy node border as part on the path and the thin grey border as other part; the CLIENTS, SERVICES and DATA panels are named in place and not repeated in the key."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Four lines each end in a single arrowhead at the callee: Mobile app and Web shop into Orders API, and Orders API into Ledger and into Orders DB; no line has two heads."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines read Places orders (twice, client to API), Records payments (API to Ledger) and Writes orders (API to Orders DB), each a verb plus object that reads along the arrow."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both client lines carry HTTPS under Places orders, and both database lines carry SQL under Records payments and Writes orders."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five nodes are containers with a type and tech line (Native app Kotlin, Web app React, API Node.js, two PostgreSQL databases); no components or tables are drawn inside them."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three rounded grey panels carry the uppercase captions CLIENTS, SERVICES and DATA at their top centre."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All four calls are solid lines of one weight with the same filled triangle head; the two path calls are navy and the two other calls grey, matching the path and other-part distinction in the key."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop share the CLIENTS panel, Ledger and Orders DB share the DATA panel, and Orders API sits in the SERVICES panel, each a drawn rounded boundary."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each node has a bold name under its icon tile: Mobile app, Web shop, Orders API, Ledger and Orders DB."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names and descriptions are near-black navy on white, and the tech lines such as Database, PostgreSQL are a mid slate grey that still reads well above 4.5:1 on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: the diagram shows three column panels of nodes and its key lists an arrow and two border swatches, not stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The three key entries sit in one free row on the white slide below the panels, with no frame around them."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key swatches match marks by shape and weight: an arrow glyph for the lines, a heavy-bordered square for path nodes like Ledger and a thin-bordered square for Web shop and Orders DB."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words Call or data flow, Part on the path and Other part are dark navy on the white slide, clearly above 4.5:1."
           }
         }
       }
