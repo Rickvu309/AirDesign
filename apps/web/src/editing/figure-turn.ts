@@ -77,12 +77,7 @@ const keptParts = ({ pose }: Saved) => {
 
 export const afterPaint = (done: () => void) => requestAnimationFrame(() => requestAnimationFrame(done))
 
-export function paintSketch(
-  context: CanvasRenderingContext2D,
-  sketch: Sketch,
-  size: { w: number; h: number },
-  rough = false,
-) {
+function paintSketch(context: CanvasRenderingContext2D, sketch: Sketch, size: { w: number; h: number }, rough = false) {
   const { width, height } = context.canvas
   context.setTransform(width / size.w, 0, 0, height / size.h, 0, 0)
   context.clearRect(0, 0, size.w, size.h)

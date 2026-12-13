@@ -3,7 +3,6 @@ import { expect, it } from "vitest"
 import { morphPairs } from "./morph-pairs"
 import { testTheme } from "@airdesign/doom/testing"
 import { block, formats, styles } from "@airdesign/taste"
-import { loadBlocks } from "@airdesign/taste/browser"
 
 const box = { box: { x: 0, y: 0, w: 10, h: 10, rotation: 0, flipH: false, flipV: false } }
 
@@ -107,20 +106,18 @@ function stepped(first: doom.Props["origin"]["props"], second: doom.Props["origi
   return { pairs: morphPairs(grown.doom, from, to), nameOf }
 }
 
-it("moves a 3D model through its in-between poses when the next slide shows the same model", async () => {
-  await loadBlocks(["figure"])
-  const pulled = { ...motor, pose: { apart: 0, parts: [{ on: "Spin", offset: [0, 30, 0] }] } }
-  const { pairs, nameOf } = stepped(motor, { ...pulled, camera: { azimuth: 40, elevation: 30 } })
-  const turning = pairs.filter((pair) => pair.length === 3)
-  expect(turning.map(([from, to]) => [nameOf(from), nameOf(to)])).toEqual([["Model", "Model"]])
-  const sketch = turning[0]![2]!.sketch(0.5, { w: 240, h: 160 })
-  expect(sketch?.camera.azimuth).toBeGreaterThan(-40)
-  expect(sketch?.camera.azimuth).toBeLessThan(40)
+it.each([
+  { pose: { apart: 0, parts: [{ on: "Spin", offset: [0, 30, 0] }] } },
+  { camera: { azimuth: 40, elevation: 30 } },
+  { pose: { apart: 1 } },
+  { highlight: "Rotor" },
+])("leaves both finished studio pictures on their slides for the crossfade with %j", (change) => {
+  const { pairs } = stepped(motor, { ...motor, ...change })
+  expect(pairs).toEqual([])
 })
 
-it("cuts between two different models instead of moving one into the other", async () => {
-  await loadBlocks(["figure"])
+it("keeps the cut to the next model when its parts differ", () => {
   const other = { ...motor, parts: [{ ...motor.parts[0]!, name: "Fan" }, motor.parts[1]!] }
-  const { pairs } = stepped(motor, other)
-  expect(pairs.some((pair) => pair.length === 3)).toBe(false)
+  const { pairs, nameOf } = stepped(motor, other)
+  expect(pairs.map(([from, to]) => [nameOf(from), nameOf(to)])).toEqual([["Model", "Model"]])
 })
