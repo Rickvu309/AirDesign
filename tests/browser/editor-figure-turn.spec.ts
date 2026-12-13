@@ -238,10 +238,17 @@ test("a guest watching a figure loads no 3D code until a drag, a failed load say
     await drag()
     await expect(watcher.getByRole("status").filter({ hasText: presentCopy.turnFailed })).toBeVisible()
     await expect(watcher.locator("[data-figure-live]")).toHaveCount(0)
+    await watcher.keyboard.press("ArrowLeft")
+    await expect(at).toHaveAttribute("data-present-slide", "1")
+    await watcher.keyboard.press("ArrowRight")
+    await expect(at).toHaveAttribute("data-present-slide", "2")
+    await expect(watcher.getByText(presentCopy.turnFailed)).toHaveCount(0)
+    await watcher.keyboard.press("Alt+ArrowLeft")
+    await expect(watcher.getByRole("status")).toHaveText(presentCopy.turnKeyFailed)
     await watcher.unroute(/\/assets\/block-figure-[\w-]{8}\.js$/)
     await drag()
     await expect(watcher.locator(`[data-present-show] [data-figure-live="${figure}"]`)).toHaveCount(1)
-    await expect(watcher.getByText(presentCopy.turnFailed)).toHaveCount(0)
+    await expect(watcher.getByRole("status")).toHaveCount(0)
   } finally {
     await guest.close()
   }

@@ -30,6 +30,8 @@ export const presentCopy = {
   tooLarge: (megabytes: number) =>
     `This deck holds more than ${String(megabytes)} MB of layers, too much to present from a link.`,
   empty: "This deck has no slides to show.",
+  turnLoading: "Loading 3D model…",
+  turnKeyFailed: "The 3D model didn't load. Press the same keys to try again.",
   turnFailed: "The 3D model didn't load. Drag it to try again.",
   position: (at: number, count: number) => `Slide ${at} of ${count}`,
   goTo: (slide: string) => `Go to slide ${slide}`,

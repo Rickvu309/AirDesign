@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { useLayoutEffect, useRef, useState, type RefObject } from "react"
+import { presentCopy } from "@/copy/present-copy"
 import {
   type FigurePose,
   type LiveFigure,
@@ -44,8 +45,8 @@ export function usePresentTurns(
   stage: RefObject<HTMLElement | null>,
   at: number,
   shown: ((index: number) => ShownSlide | undefined) | undefined,
-): boolean {
-  const [failedAt, setFailedAt] = useState<number | null>(null)
+): string | null {
+  const [notice, setNotice] = useState<string | null>(null)
   const latest = useRef(shown)
   useLayoutEffect(() => {
     latest.current = shown
@@ -56,10 +57,12 @@ export function usePresentTurns(
     if (root === null || slide === undefined || figuresOn(slide).length === 0) return
     let asked: Promise<boolean> | undefined
     let open = true
-    const loaded = () => {
-      asked ??= loadFigures().then((done) => {
+    const loaded = (failure: string) => {
+      if (asked !== undefined) return asked
+      setNotice(presentCopy.turnLoading)
+      asked = loadFigures().then((done) => {
         if (!done) asked = undefined
-        if (open) setFailedAt(done ? null : at)
+        if (open) setNotice(done ? null : failure)
         return done
       })
       return asked
@@ -100,7 +103,7 @@ export function usePresentTurns(
       press = drag
       root.setPointerCapture(event.pointerId)
       if (drag.from !== null) return
-      void loaded().then((done) => {
+      void loaded(presentCopy.turnFailed).then((done) => {
         if (!done || !open || !drag.turned || drag.from !== null) return
         const turning = posed(drag)
         turning?.live.draw(turning.pose, press === drag)
@@ -144,7 +147,7 @@ export function usePresentTurns(
       event.preventDefault()
       event.stopPropagation()
       if (block === undefined) return
-      void loaded().then((done) => {
+      void loaded(presentCopy.turnKeyFailed).then((done) => {
         const turning = done && open ? hold(block) : undefined
         if (turning === undefined) return
         turning.pose = stepped(turning.pose, event.key)
@@ -161,6 +164,7 @@ export function usePresentTurns(
     window.addEventListener("keydown", key, true)
     return () => {
       open = false
+      setNotice(null)
       root.style.touchAction = touch
       root.removeEventListener("pointerdown", down)
       root.removeEventListener("pointermove", move)
@@ -172,5 +176,5 @@ export function usePresentTurns(
       for (const { live } of held.values()) live.end()
     }
   }, [stage, at])
-  return failedAt === at
+  return notice
 }
