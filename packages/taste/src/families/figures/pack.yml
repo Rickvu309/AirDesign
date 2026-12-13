@@ -1,4 +1,4 @@
-dependencies: [packages/taste/src/tree, packages/doom#testing]
+dependencies: [packages/doom, packages/doom#testing, packages/taste/src/tree]
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
