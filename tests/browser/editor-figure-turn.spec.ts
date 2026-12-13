@@ -1,4 +1,3 @@
-import { testTheme } from "@airdesign/doom/testing"
 import { expect, type Page } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
@@ -154,6 +153,8 @@ test("studio draws the new angle on the live canvas and retains the model throug
 }) => {
   covers("turn", "undo")
   const opened = await openEditor(page, context, stack)
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
+  const { testTheme } = await packageBuild(process.cwd(), "@airdesign/doom", "testing/index.js")
   const props = {
     studio: { materials: [{ name: "Metal", color: testTheme.colors.accent1, metalness: 0.8 }] },
     parts: [
