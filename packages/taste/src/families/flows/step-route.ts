@@ -140,7 +140,6 @@ export function stepRoute(
     title,
     caption,
     boundary,
-    tokenKey = [],
     limits,
     gap,
     refuse,
@@ -149,7 +148,6 @@ export function stepRoute(
     readonly title: string
     readonly caption: string
     readonly boundary: string
-    readonly tokenKey?: readonly string[]
     readonly limits: { readonly most: number; readonly across: number }
     readonly gap: number
     readonly refuse: Refuse
@@ -258,7 +256,6 @@ export function stepRoute(
     return tall(told) <= tall(plain) ? told : plain
   })
   const stepWords = stepTexts.map((text, at) => ({ ...word(`Step ${String(at + 1)}`, text), key: stepKeys[at]! }))
-  const keyWords = tokenKey.map((text, at) => word(`Credential ${String(at + 1)}`, text))
   const across = steps.length
   const inOneRow =
     across <= kit.number("{sizing.stepRoute.compactColumns}") &&
@@ -277,9 +274,6 @@ export function stepRoute(
       word("Scope", caption),
       { ...child, children: [...child.children, ...marks] },
       grid("Steps in order", stepColumns, stepWords),
-      ...(keyWords.length === 0
-        ? []
-        : [grid("Token key", Math.min(keyWords.length, kit.number("{sizing.stepRoute.columns}")), keyWords)]),
       routeKey(kit, boundary, numbers.size < links.length, local.size > 0),
     ],
   )

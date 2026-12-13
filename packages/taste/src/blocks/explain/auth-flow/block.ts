@@ -1,6 +1,7 @@
 import { counts, filled, items, type Item } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { checkStepInput, checkSteps, refusal, stepRoute } from "../../../families/flows/index.js"
+import { checkStepInput, checkSteps, refusal } from "../../../families/flows/index.js"
+import { tokenRoute } from "./token-route.js"
 import type { ZoneStep } from "../../../families/zones/index.js"
 
 const refuse = refusal("auth-flow")
@@ -8,7 +9,7 @@ const alternatives =
   "For a plain message exchange, use sequence-diagram. For a scenario on a topology, use dynamic-view."
 const noToken =
   "no token kind on the steps; for a plain message exchange use sequence-diagram. For a numbered scenario on a topology use dynamic-view."
-const limits = counts({ most: 4, across: 2, parts: 4, links: 8, steps: 8, zones: 5, tokens: 5 })
+const limits = counts({ parts: 4, links: 8, steps: 8, zones: 5, tokens: 5 })
 const tokenNames = new Map([
   ["access-token", "JWT access token"],
   ["id-token", "OIDC ID token"],
@@ -84,7 +85,9 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
       }
     }
     const check = action === "validate" && ["access-token", "id-token", "saml-assertion"].includes(type)
-    const detail = check && !/issuer.*audience/i.test(does) ? `Check issuer and audience\n${does}` : does
+    const checked = check && !/issuer.*audience/i.test(does) ? `Check issuer and audience, ${does}` : does
+    const material = token.verification?.trim() ?? ""
+    const detail = check && material !== "" && !checked.includes(material) ? `${checked} with ${material}` : checked
     return {
       from,
       to,
@@ -99,15 +102,7 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
     if (["access-token", "id-token", "saml-assertion"].includes(type) && !validated.has(type))
       refuse("steps", `show a separate validation of ${tokenNames.get(type)} at its recipient`)
   }
-  return {
-    steps: labeled,
-    tokens: tokens
-      .filter(({ type }) => used.has(type))
-      .map(
-        ({ type, issuer, audience, verification }) =>
-          `**${tokenNames.get(type)}**: ${issuer} → ${audience}${verification === undefined ? "" : `, checked with ${verification}`}`,
-      ),
-  }
+  return { steps: labeled }
 }
 
 export const authFlow = defineBlock({
@@ -217,12 +212,6 @@ export const authFlow = defineBlock({
     ),
   },
   variants: [],
-  spacing: {
-    "space.150": "{space.050}",
-    "space.100": "{space.050}",
-    "space.050": "{space.025}",
-    "sizing.stepRoute.zoneInset": "{part.boundary.zone.inset}",
-  },
   advice: "Shorten the step labels or give issuance and refresh their own slides.",
   build: ({ title, scenario, parts, steps, links, zones, tokens }, kit) => {
     const route = lifecycle(steps, tokens, parts)
@@ -235,22 +224,22 @@ export const authFlow = defineBlock({
       refuse,
       alternatives,
     )
-    return stepRoute(
+    const protocols = new Set(links.map(({ over }) => over.trim()))
+    const [shared] = protocols
+    const over = (from: string, to: string) =>
+      links.find((link) => link.from === from && link.to === to)?.over.trim() ?? ""
+    return tokenRoute(
       {
         parts,
         zones,
         links,
-        limits,
         refuse,
-        steps: route.steps,
         title,
-        caption: `${scenario}. Token key reads issuer → audience`,
-        boundary: "Trust boundary",
-        tokenKey: route.tokens,
-        gap: kit.number(
-          new Set(parts.map(({ layer }) => layer.trim())).size === limits.most
-            ? "{sizing.authFlow.fourRankGap}"
-            : "{sizing.authFlow.linkGap}",
+        caption: protocols.size === 1 && shared ? `${scenario} over ${shared}` : scenario,
+        steps: route.steps.map((step) =>
+          protocols.size === 1 || step.from === step.to || over(step.from, step.to) === ""
+            ? step
+            : { ...step, does: `${step.does} (${over(step.from, step.to)})` },
         ),
       },
       kit,

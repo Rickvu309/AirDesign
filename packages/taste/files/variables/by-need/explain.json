@@ -38,8 +38,6 @@
     "sizing.agentArchitecture.partsPerStage": 4,
     "sizing.authFlow.minimum.w": 1216,
     "sizing.authFlow.minimum.h": 640,
-    "sizing.authFlow.linkGap": 176,
-    "sizing.authFlow.fourRankGap": 156,
     "sizing.dynamicView.minimum.w": 1224,
     "sizing.dynamicView.minimum.h": 680,
     "sizing.dynamicView.linkGap": 200,
