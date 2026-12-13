@@ -145,3 +145,25 @@ it("shows a secondary actor participating in the same goal and preserves an exte
   expect(doom.slideLayoutProblems(deck, slide, layers, estimate, problemRules)).toEqual([])
   expect(lineProblems(deck, layers)).toEqual([])
 })
+
+it.each(styles.map(({ id, theme }) => ({ id, theme })))(
+  "grows the system boundary to the bottom of a full slide body in $id",
+  ({ theme }) => {
+    const size = formats[0]!.size
+    const room = { w: 1680, h: 680 }
+    const { doom: fold, slides } = doom.doomFromTree({
+      theme,
+      size,
+      slides: [{ children: [block("use-case", {}, { theme, size, room })] }],
+    })
+    const layers = doom.resolveSlide(fold, slides[0]!, doom.measureWith({}))
+    const whole = layers[0]!.box
+    const diagram = layers[0]!.children[1]!.box
+    const subject = layers[0]!.children[1]!.children.find(
+      (node) => doom.propOf(fold.nodes.get(doom.readNodeId(node.id)!), "name") === "Subject: Returns portal",
+    )!.box
+    expect(whole.h).toBeLessThanOrEqual(room.h)
+    expect(whole.h - (diagram.y + subject.y + subject.h)).toBeLessThanOrEqual(8)
+    expect(whole.h).toBeGreaterThanOrEqual(room.h - 16)
+  },
+)

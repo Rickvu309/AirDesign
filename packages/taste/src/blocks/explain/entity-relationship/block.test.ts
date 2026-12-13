@@ -65,3 +65,19 @@ it("refuses a relationship routed through another entity", () => {
   ]
   expect(() => block("entity-relationship", { links }, deck)).toThrow(/links.*next to.*data table/)
 })
+
+it("runs each relationship through the entity headers, clear of every field row, with no key", () => {
+  const layers = layersOf("entity-relationship", theme, wide)
+  const fields = layers.filter(({ name }) => name.startsWith("Field: "))
+  const links = layers.filter(({ name }) => name.startsWith("Relationship: "))
+  expect(links).toHaveLength(3)
+  for (const { box } of links) {
+    const y = box.y + box.h / 2
+    expect(fields.filter((field) => field.box.y < y && field.box.y + field.box.h > y)).toEqual([])
+    const titles = layers.filter(
+      ({ name, box: title }) => name.endsWith(" title") && title.y <= y && title.y + title.h >= y,
+    )
+    expect(titles.length).toBeGreaterThanOrEqual(2)
+  }
+  expect(layers.some(({ name }) => name === "Note")).toBe(false)
+})

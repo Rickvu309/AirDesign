@@ -38,6 +38,11 @@ it("fits five participants and ten messages and accepts one exchange without a r
   }))
   expect(() => draw({ participants, messages })).not.toThrow()
   expect(() => draw({ participants: ["A", "B"], messages: [{ from: "A", to: "B", label: "Send" }] })).not.toThrow()
+  for (const count of [5, 6])
+    for (const style of styles)
+      expect(() =>
+        block("sequence-diagram", { participants, messages: messages.slice(0, count) }, { theme: style.theme, size }),
+      ).not.toThrow()
   expect(() => draw({ participants, messages: [...messages, messages[0]] })).toThrow(/messages.*smaller scenario/i)
   expect(() => draw({ participants: [...participants, "Bank"], messages })).toThrow(/participants.*smaller scenario/i)
 })
@@ -47,4 +52,23 @@ it("refuses missing actors and draws an explicitly external endpoint", () => {
   const message = { from: "Resident", to: "Portal", label: "Submit form" }
   expect(() => draw({ participants, messages: [message] })).toThrow(/messages.*Resident.*external/i)
   expect(() => draw({ participants, messages: [{ ...message, from: "external" }] })).not.toThrow()
+})
+
+it("spends the body: 72-high heads with 32 names, messages 120 apart and lifelines to the bottom", () => {
+  const house = styles.find(({ id }) => id === "house")!.theme
+  const layers = layersOf("sequence-diagram", house, formats[0]!)
+  const heads = layers.filter(({ name }) => /^Lifeline: .* head$/u.test(name))
+  expect(heads.map(({ box }) => box.h)).toEqual([72, 72, 72])
+  expect(layers.filter(({ name }) => /^Lifeline: .* head label$/u.test(name)).map(({ fontSize }) => fontSize)).toEqual([
+    32, 32, 32,
+  ])
+  const ys = layers
+    .filter(({ name }) => name.startsWith("Message: "))
+    .map(({ box }) => box.y + box.h / 2)
+    .toSorted((a, b) => a - b)
+  for (const [at, y] of ys.slice(1).entries()) expect(y - ys[at]!).toBeGreaterThanOrEqual(120)
+  const block = layers.find(({ name }) => name === "Sequence diagram")!.box
+  const stems = layers.filter(({ name }) => name.endsWith(" stem"))
+  for (const { box } of stems) expect(box.y + box.h).toBeGreaterThanOrEqual(block.y + block.h - 1)
+  expect(block.h).toBeGreaterThanOrEqual(660)
 })

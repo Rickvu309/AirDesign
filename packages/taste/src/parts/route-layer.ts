@@ -9,13 +9,14 @@ type RouteLook = {
   readonly failed: Ref
   readonly radius: Ref
   readonly gap: Ref
+  readonly landing?: Parameters<typeof lineLayer>[1]["landing"]
 }
 
 type Joins = Parameters<typeof lineLayer>[0]
 
 export function routeLayer(
   joins: Joins & { readonly route: "straight" | "elbow" | "curve" },
-  { colors, weights, failed, radius, gap }: RouteLook,
+  { colors, weights, failed, radius, gap, landing }: RouteLook,
 ): TemplateNode {
   const { route, emphasis } = joins
   const broken = emphasis === "muted"
@@ -25,6 +26,7 @@ export function routeLayer(
     head: "triangle",
     route,
     gap,
+    ...(landing === undefined ? {} : { landing }),
     ...(broken ? { dash: "dash" } : {}),
   })
   const text = line.props?.text
