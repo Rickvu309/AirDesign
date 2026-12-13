@@ -32,6 +32,7 @@ const formFacts = counts({
   rimModules: 2,
   backModules: 2,
   tenths: 10,
+  quarters: 4,
 })
 
 const forms = ["spur", "bevel", "internal", "rack"] as const
@@ -114,7 +115,7 @@ function rack(shape: Shape, emit: Emit) {
   if (length > figureFacts.reach)
     refuse(`a rack's teeth times π times its module can be at most ${String(figureFacts.reach)}`)
   const slope = Math.tan(pressure * radiansPer)
-  const half = (y: number) => (module * (Math.PI - gearFacts.backlash)) / 4 - y * slope
+  const half = (y: number) => (module * (Math.PI - gearFacts.backlash)) / formFacts.quarters - y * slope
   const foot = -gearFacts.dedendum * module
   const back = foot - formFacts.backModules * module
   const end = length / 2
