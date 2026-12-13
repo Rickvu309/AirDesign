@@ -268,6 +268,7 @@ export function CanvasStage({
                     />
                   </div>
                 )}
+                {session === null ? <div data-paint-cover="" className="absolute inset-0" /> : null}
                 <AgentArrival
                   view={view}
                   slide={slide}
