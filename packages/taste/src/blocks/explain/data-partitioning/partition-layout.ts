@@ -301,7 +301,7 @@ export function partitionLayout(
           : [kit.part("label", { name: "Scope", text: scope, size: "caption", emphasis: "muted" }, band(captionH))]),
         kit.part(
           "label",
-          { name: "Partition key and strategy", text: keyWords, size: "caption" },
+          { name: "Key and strategy", text: keyWords, size: "caption" },
           band(Math.max(captionH, kit.labelSize(keyWords, "caption", width).h)),
         ),
       ]),

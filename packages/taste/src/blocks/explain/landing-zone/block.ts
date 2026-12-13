@@ -150,25 +150,24 @@ const focusProp: Property<readonly string[] | null> = {
 }
 
 function sizesOf(kit: Kit): LandingSizes {
-  const size = (name: string) => kit.number(`{sizing.landingZone.${name}}`)
   return {
-    mark: size("mark"),
-    markGap: size("markGap"),
-    groupGap: size("groupGap"),
-    columnGap: size("columnGap"),
-    split: size("split"),
-    fork: size("fork"),
-    rank: size("rank"),
-    row: size("row"),
-    rule: size("rule"),
-    ruleShade: size("ruleShade"),
-    strip: size("strip"),
-    lit: size("lit"),
+    mark: kit.number("{sizing.landingZone.mark}"),
+    markGap: kit.number("{sizing.landingZone.markGap}"),
+    groupGap: kit.number("{sizing.landingZone.groupGap}"),
+    columnGap: kit.number("{sizing.landingZone.columnGap}"),
+    split: kit.number("{sizing.landingZone.split}"),
+    fork: kit.number("{sizing.landingZone.fork}"),
+    rank: kit.number("{sizing.landingZone.rank}"),
+    row: kit.number("{sizing.landingZone.row}"),
+    rule: kit.number("{sizing.landingZone.rule}"),
+    ruleShade: kit.number("{sizing.landingZone.ruleShade}"),
+    strip: kit.number("{sizing.landingZone.strip}"),
+    lit: kit.number("{sizing.landingZone.lit}"),
     line: kit.number("{stroke.regular}"),
     openLine: kit.number("{stroke.thin}"),
-    share: size("share"),
-    slack: size("slack"),
-    ruleAt: size("ruleAt"),
+    share: kit.number("{sizing.landingZone.share}"),
+    slack: kit.number("{sizing.landingZone.slack}"),
+    ruleAt: kit.number("{sizing.landingZone.ruleAt}"),
   }
 }
 
@@ -250,7 +249,7 @@ export const landingZone = defineBlock({
       type: "frame",
       name: "Landing zone",
       props: {
-        box: { ...origin, w: roomW ?? "{layout.region.body.w}" },
+        box: { ...origin, w: "{layout.region.body.w}" },
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },

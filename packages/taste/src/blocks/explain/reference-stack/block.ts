@@ -174,7 +174,6 @@ function stack(
   const { bands: list, rails } = input
   checked(input, limitsOf(form, rails.length), form)
   const room = roomOf(kit, form, input)
-  const size = (name: string) => kit.number(`{sizing.referenceStack.${name}}`)
   const bandKeys = keysOf(list.map(({ name }) => name))
   const chipKeys = keysOf(list.flatMap(({ chips }) => chips.map(nameOf)))
   const railKeys = keysOf(rails.map(({ name }) => name))
@@ -193,8 +192,8 @@ function stack(
   const headingH = Math.max(
     ...rails.map(({ name }) => Math.ceil(kit.labelSize(`**${name.trim()}**`, "body", room.rail).h)),
   )
-  const top = headingH + size("railGap")
-  const gutter = size("gutter")
+  const top = headingH + kit.number("{sizing.referenceStack.railGap}")
+  const gutter = kit.number("{sizing.referenceStack.gutter}")
   const pitch = (h - top + gutter) / list.length
   const bandH = pitch - gutter
   const inset = room.inset
@@ -203,10 +202,10 @@ function stack(
   const chipsX = inset + nameW + room.gap
   const chipsEnd = railsX - room.gap
   const chipW = Math.min(
-    size(form === "slide" ? "chip.most" : "poster.chip.most"),
+    kit.number(form === "slide" ? "{sizing.referenceStack.chip.most}" : "{sizing.referenceStack.poster.chip.most}"),
     (chipsEnd - chipsX - (count - 1) * room.chipGap) / count,
   )
-  const iconSide = size("chip.icon")
+  const iconSide = kit.number("{sizing.referenceStack.chip.icon}")
   const chipWords = list.flatMap(({ chips }) => chips.map((chip) => nameOf(chip).trim()))
   const fitOf = (iconRoom: number) => {
     const roomy = chipWords.every(
@@ -215,14 +214,23 @@ function stack(
     )
     const tallestIn = (style: "body2" | "caption") =>
       Math.max(...chipWords.map((words) => Math.ceil(kit.labelSize(words, style, chipW - 2 * inset - iconRoom).h)))
-    const style = roomy && tallestIn("body2") + size("chip.room") <= bandH ? ("body2" as const) : ("caption" as const)
+    const style =
+      roomy && tallestIn("body2") + kit.number("{sizing.referenceStack.chip.room}") <= bandH
+        ? ("body2" as const)
+        : ("caption" as const)
     return { iconRoom, style, tallest: tallestIn(style) }
   }
   const marked = icons && list.some(({ chips }) => chips.some((chip) => iconOf(chip) !== ""))
   const withIcons = fitOf(marked ? iconSide + kit.number("{space.100}") : 0)
   const fitted = withIcons.style === "body2" || !marked ? withIcons : fitOf(0)
   const { iconRoom, style: chipStyle, tallest } = fitted
-  const chipH = Math.min(Math.max(size("chip.h"), tallest + 2 * size("chip.inset")), bandH - 2 * size("chip.inset"))
+  const chipH = Math.min(
+    Math.max(
+      kit.number("{sizing.referenceStack.chip.h}"),
+      tallest + 2 * kit.number("{sizing.referenceStack.chip.inset}"),
+    ),
+    bandH - 2 * kit.number("{sizing.referenceStack.chip.inset}"),
+  )
   const railFits = (style: "body" | "body2" | "caption") =>
     rails.every(({ name }) =>
       name
@@ -232,8 +240,8 @@ function stack(
     )
   const railStyle = railFits("body") ? "heading-compact" : railFits("body2") ? "subheading" : "small"
   const weight = kit.number("{stroke.regular}")
-  const square = size("square")
-  const cap = size("cap")
+  const square = kit.number("{sizing.referenceStack.square}")
+  const cap = kit.number("{sizing.referenceStack.cap}")
   const railColor = (name: string) => (lit.has(name.trim()) ? "accent1" : "text2")
   let chipAt = 0
   const bandFrames = list.map(({ name, chips }, row) => {

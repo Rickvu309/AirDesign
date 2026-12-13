@@ -31,7 +31,9 @@ export const referenceStackScenario: Scenario = {
   script: (slide) => place(slide, stack),
   landed: (end) => {
     const names = texts(end)
-    return ["Rail: Security", "Rail: Compliance", "Rail: Operations"].every((rail) => names.includes(rail))
+    return ["Rail name: Security", "Rail name: Compliance", "Rail name: Operations"].every((rail) =>
+      names.includes(rail),
+    )
   },
   wrong: (slide) => place(slide, { ...stack, rails: [{ name: "Security" }] }),
   reason: "tool",

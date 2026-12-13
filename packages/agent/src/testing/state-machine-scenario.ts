@@ -35,8 +35,9 @@ const yInBlock = (node) => {
   }
   return y
 }
-const texts = read.nodes.filter((node) => node.kind === "text")
-const labels = texts.map((node) => ({ y: yInBlock(node), h: node.box?.h }))
+const inked = (node) => node.kind !== "frame" || node.fill !== undefined
+const drawn = read.nodes.filter((node) => node.id !== made && inked(node))
+const labels = drawn.map((node) => ({ y: yInBlock(node), h: node.box?.h }))
 const laid = labels.every((box) => box.y !== undefined && box.h !== undefined)
 const top = laid ? Math.min(...labels.map((box) => box.y)) : 0
 const bottom = laid ? Math.max(...labels.map((box) => box.y + box.h)) : read.box.h

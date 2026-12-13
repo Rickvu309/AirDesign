@@ -27,8 +27,7 @@ export const multiRegionFailoverScenario: Scenario = {
     const all = texts(end, "multi-region-failover")
     return (
       all.some((text) => /RTO\)\s+5\s+min/.test(text) && /RPO\)\s+5\s+s/.test(text)) &&
-      all.includes("East US 2") &&
-      all.some((text) => /^Active until \d+ failed/.test(text))
+      all.some((text) => /^East US 2 primary offline after \d+ failed/.test(text))
     )
   },
   wrong: (slide) => multiRegionFailover(slide, { rpo: "" }),

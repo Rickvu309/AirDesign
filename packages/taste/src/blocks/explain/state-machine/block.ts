@@ -218,8 +218,7 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
 export const stateMachine = defineBlock({
   name: "state-machine",
   evidence: ["One object's states and the events that change them"],
-  fill: (_props, kit) =>
-    grownKits(kit, ["{sizing.stateMachine.gap.y}", "{sizing.stateMachine.top}", "{sizing.stateMachine.top.single}"]),
+  fill: (_props, kit) => grownKits(kit, ["{sizing.stateMachine.gap.y}"]),
   family: "architecture-diagrams",
   purpose: "Trace one object's lifecycle through events, guards and terminal markers.",
   guidance:
