@@ -187,7 +187,7 @@ describe("the figure guide", () => {
       "frames the balls through the lens the guide names, in a later agent call",
       { timeout: scriptLimits.ms },
       async () => {
-        for (const field of ["lens", "target", "zoom", "aperture", "focus"]) expect(studio).toContain(`\`${field}\``)
+        for (const field of ["lens", "target", "zoom", "aperture", "focus"]) expect(markdown).toContain(`\`${field}\``)
         const answer = await inspect(
           `update({target,props:{camera:{...get({target}).origin.props.camera,lens:85,target:"Balls",aperture:4,focus:"Balls"}}});\nget({target}).origin.props.camera`,
         )
