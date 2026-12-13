@@ -1,6 +1,6 @@
 {
   "block": "backdrop",
-  "definition": "sha256:476ca85ba66d0087f9e6c1470fb652b806cf949ec790d18077ff2db94f0a224d",
+  "definition": "sha256:a75b4df73c7e7fe30d3fdf8dbbdb44e09d0b8db52ca00e789f62ff7dbe03f530",
   "checklist": "sha256:4306469f412c255680f78770122b1a95aba9351c1b3e1576b247ad18201c15d0",
   "judge": {
     "vendor": "anthropic",
@@ -8,33 +8,33 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:bed2bacdbdef3081930dfad6f51889e568719a35983f5a8ba7ce6c2fc78c3417"
+    "house": "sha256:5cf6d75a23e8a183a148f7b961069d3423a474dda4ac9c4904afa1ae54aac7fd"
   },
   "answers": {
     "house": {
       "backdrop-converge": {
         "answer": "yes",
-        "evidence": "One-point street: both curbs, both building base lines, window tops and bottoms on each facade all run to one point near x 960, y 630 at the far end of the road, and every facade corner, door jamb and utility pole stands plumb."
+        "evidence": "One-point street view: both curbs, the building base lines and the window sills and heads on both rows run to a single vanishing point near x=960, y=620 on an eye-level horizon, and every building divider, door jamb and utility pole stays vertical."
       },
       "backdrop-scale": {
         "answer": "yes",
-        "evidence": "Doors measure about 1.5 times the eye-level gap above their base (left door 160 px over a 105 px drop, right door 196 px over 132 px), so a 1.6 m figure's head would sit near the horizon beside about 2.2 m doors, and storeys, windows, poles and crosswalk stripes shrink steadily toward the far end."
+        "evidence": "The horizon sits about 1.5 m up the doors on both sides (left door at x~525 and right door at x~1480 put eye level about 70% of door height). Windows, doors, the three utility poles and the centre dashes all shrink steadily toward the vanishing point, so a 1.6 m figure on the crosswalk would match them."
       },
       "backdrop-near-heavy": {
         "answer": "yes",
-        "evidence": "Foreground curb lines and the nearest facade corners at x 257 and x 1545 are drawn about 4 px thick, then step thinner along their length; the far facades, distant poles and their wires are hairlines. The thin crosswalk stripe outlines at the bottom are the one near exception."
+        "evidence": "The nearest curb lines and building base lines at the bottom corners are the thickest strokes, about 4-5 px, and the near building dividers and the nearest pole at x~1250 are also heavy. Mid-street window frames are thinner, and the far towers by the vanishing point are hairlines or untinted light strips. The one exception is the crosswalk stripes in the foreground, which use a thin stroke."
       },
       "backdrop-solid": {
         "answer": "yes",
-        "evidence": "The right-side poles are white-filled and cover the facade lines behind them; the near facades cut off the receding blocks at their corners; the hanging sign box sits flush against the wall; and only the wires cross the window frames, which is correct because they hang in front."
+        "evidence": "The right-hand poles and their cross-arms sit opaquely in front of the facades, the lower near buildings hide the taller towers behind them up to their rooflines, and the projecting white sign at x~1300 covers the wall behind it. No outline continues through a nearer surface, and each facade meets its neighbour at a single divider line."
       },
       "backdrop-one-light": {
         "answer": "yes",
-        "evidence": "Daylight from the left: the left facades, which face away from the light, are a darker grey; the right facades are pale; the left blocks cast a stepped grey shadow over the left half of the road. The sky is white and no windows are lit. The thin poles and the sign box carry no shaded side."
+        "evidence": "The light comes from behind the left-hand row: those buildings cast a grey shadow across the left half of the road, and their street-facing facades, turned away from the light, are the darker grey. The right-hand facades face the light and are the paler grey. It is daytime, with a white sky and no lit windows."
       },
       "backdrop-quiet": {
         "answer": "yes",
-        "evidence": "Only pale and mid greys with thin navy line work, and no dark fills. The far blocks and poles are hairlines. The road, crosswalk and white sidewalks leave wide open ground in the lower half. No lettering appears on the blank sign or anywhere else, and everything stops inside the panel between x 122 and x 1798."
+        "evidence": "Only white and two pale greys with dark outlines, and no near-black fills. Far towers are hairline or untinted. The road and crosswalk in the foreground are open for figures to stand on, the projecting sign is blank, and everything is cropped cleanly inside the panel edges at x=120-1800 and y=280-960."
       }
     }
   },
@@ -71,6 +71,42 @@
           "backdrop-quiet": {
             "answer": "yes",
             "evidence": "Only white and two pale greys fill the panel with no dark masses, the far facades and poles use thin lines, the crosswalk and road foreground are open for figures, the right-hand sign is blank, and everything stops inside the panel edge (x 122 to 1797)."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:476ca85ba66d0087f9e6c1470fb652b806cf949ec790d18077ff2db94f0a224d",
+      "checklist": "sha256:4306469f412c255680f78770122b1a95aba9351c1b3e1576b247ad18201c15d0",
+      "images": {
+        "house": "sha256:bed2bacdbdef3081930dfad6f51889e568719a35983f5a8ba7ce6c2fc78c3417"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "backdrop-converge": {
+            "answer": "yes",
+            "evidence": "One-point street: both curbs, both building base lines, window tops and bottoms on each facade all run to one point near x 960, y 630 at the far end of the road, and every facade corner, door jamb and utility pole stands plumb."
+          },
+          "backdrop-scale": {
+            "answer": "yes",
+            "evidence": "Doors measure about 1.5 times the eye-level gap above their base (left door 160 px over a 105 px drop, right door 196 px over 132 px), so a 1.6 m figure's head would sit near the horizon beside about 2.2 m doors, and storeys, windows, poles and crosswalk stripes shrink steadily toward the far end."
+          },
+          "backdrop-near-heavy": {
+            "answer": "yes",
+            "evidence": "Foreground curb lines and the nearest facade corners at x 257 and x 1545 are drawn about 4 px thick, then step thinner along their length; the far facades, distant poles and their wires are hairlines. The thin crosswalk stripe outlines at the bottom are the one near exception."
+          },
+          "backdrop-solid": {
+            "answer": "yes",
+            "evidence": "The right-side poles are white-filled and cover the facade lines behind them; the near facades cut off the receding blocks at their corners; the hanging sign box sits flush against the wall; and only the wires cross the window frames, which is correct because they hang in front."
+          },
+          "backdrop-one-light": {
+            "answer": "yes",
+            "evidence": "Daylight from the left: the left facades, which face away from the light, are a darker grey; the right facades are pale; the left blocks cast a stepped grey shadow over the left half of the road. The sky is white and no windows are lit. The thin poles and the sign box carry no shaded side."
+          },
+          "backdrop-quiet": {
+            "answer": "yes",
+            "evidence": "Only pale and mid greys with thin navy line work, and no dark fills. The far blocks and poles are hairlines. The road, crosswalk and white sidewalks leave wide open ground in the lower half. No lettering appears on the blank sign or anywhere else, and everything stops inside the panel between x 122 and x 1798."
           }
         }
       }

@@ -77,7 +77,7 @@ export const backdrop = defineBlock({
       kit.number("{sizing.backdrop.line.2}"),
       kit.number("{sizing.backdrop.line.3}"),
     ]
-    const nodes = nodesOf(inkBackdrop(props, w, h, lines), h)
+    const nodes = nodesOf(inkBackdrop(props, w, h, lines), w, h)
     if (nodes.length > backdropCaps.layers)
       throw new BlockPropertyError(
         "objects",
