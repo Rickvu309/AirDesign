@@ -167,6 +167,8 @@ function sizesOf(kit: Kit): LandingSizes {
     line: kit.number("{stroke.regular}"),
     openLine: kit.number("{stroke.thin}"),
     share: size("share"),
+    slack: size("slack"),
+    ruleAt: size("ruleAt"),
   }
 }
 

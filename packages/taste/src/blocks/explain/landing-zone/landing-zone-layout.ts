@@ -31,6 +31,8 @@ export type LandingSizes = {
   readonly line: number
   readonly openLine: number
   readonly share: number
+  readonly slack: number
+  readonly ruleAt: number
 }
 
 export function focusedControl(tree: Tree, focus: readonly string[] | null): Control | undefined {
@@ -161,9 +163,12 @@ export function landingLayout(
   }
   const depths = Math.max(1, ...tree.groups.map(({ depth }) => depth))
   const rootRules = controlsAt(tree.root)
-  const rootNameW = Math.ceil(kit.labelSize(`**${tree.root.name}**`, "body").w) + 4
+  const rootNameW = Math.ceil(kit.labelSize(`**${tree.root.name}**`, "body").w) + sizes.slack
   const rootRuleW = (control: Control) =>
-    Math.min(width / 2, Math.ceil(kit.labelSize(ruleWords(control), "body2").w) + sizes.mark + sizes.markGap + 4)
+    Math.min(
+      width / 2,
+      Math.ceil(kit.labelSize(ruleWords(control), "body2").w) + sizes.mark + sizes.markGap + sizes.slack,
+    )
   const rootH = Math.max(
     Math.ceil(kit.labelSize(`**${tree.root.name}**`, "body").h),
     ...rootRules.map((control) => ruleHeight(control, rootRuleW(control))),
@@ -235,7 +240,7 @@ export function landingLayout(
       return row
     })
     const hairline: TemplateProps = {
-      ...place({ x: 0, y: nameH + sizes.rule / 3, w: span.w, h: sizes.openLine }),
+      ...place({ x: 0, y: nameH + sizes.ruleAt, w: span.w, h: sizes.openLine }),
       geometry: { kind: "rect" },
       fills: [{ kind: "solid", color: { var: "text2" }, opacity: sizes.ruleShade }],
     }
