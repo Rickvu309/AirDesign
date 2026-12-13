@@ -19,6 +19,8 @@ export const sampling = counts({
   slack: 1e-7,
   parallel: 0.95,
   preview: 800,
+  marked: 688,
+  markSide: 800,
   sameNormal: 0.01,
   drag: 320,
   dragFootprint: 128,
@@ -225,6 +227,7 @@ export function sweep(
   known?: Bounds,
   cut?: Cut,
   frame?: { window?: Bounds; eye?: Eye },
+  budget?: number,
 ) {
   const bounds = frame?.window ?? cover(known ?? extent(faces, basis, cut), around)
   const eye = frame?.eye
@@ -234,13 +237,11 @@ export function sweep(
     return cut
       ? fail("studio", "the section removes the whole figure: move at or point toward the other way")
       : fail("parts", "the studio model has no visible extent")
-  const scale =
-      (resolution === 0
-        ? Math.min(
-            sampling.maxSide,
-            Math.sqrt((sampling.pixels * span) / Math.max(Math.min(x1 - bounds.x0, y1 - bounds.y0), span / 2)),
-          )
-        : resolution) / span,
+  const fit = budget ?? sampling.pixels
+  const narrow = Math.max(Math.min(x1 - bounds.x0, y1 - bounds.y0), span / 2)
+  const open = resolution === 0 ? Math.min(sampling.maxSide, Math.sqrt((fit * span) / narrow)) : resolution
+  const longest = budget === undefined ? open : Math.min(open, sampling.markSide)
+  const scale = longest / span,
     width = Math.max(1, Math.ceil((x1 - bounds.x0) * scale)),
     height = Math.max(1, Math.ceil((y1 - bounds.y0) * scale))
   const { x0, y0 } = bounds
