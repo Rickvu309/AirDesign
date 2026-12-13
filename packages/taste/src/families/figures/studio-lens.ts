@@ -125,7 +125,8 @@ export function lensOf(framing: Framing | undefined, faces: Float64Array, names:
   const { boxes, all } = boxesOf(faces, names.length)
   const target = framing.target === undefined ? undefined : partOf(framing.target, "target")
   const framed = target === undefined ? all : boxes[target]
-  if (framed === undefined || all === undefined) return fail("camera", "camera target has no visible extent")
+  if (framed === undefined || all === undefined)
+    return fail("camera", "camera target has no visible extent: give that part a shape with faces, or leave target off")
   const center = middle(framed)
   const reach = Math.max(radius(framed), figureFacts.smallest) / framing.zoom
   const distance =
@@ -173,7 +174,12 @@ function projectedBounds(faces: Float64Array, lens: Pick<Lens, "distance" | "cen
       y1 = Math.max(y1, out[1]!)
     }
   }
-  return x0 <= x1 ? { x0, y0, x1, y1 } : fail("camera", "camera target is behind the camera")
+  return x0 <= x1
+    ? { x0, y0, x1, y1 }
+    : fail(
+        "camera",
+        "camera target is behind the camera: name a part in front of the lens, or use a longer lens or a lower zoom",
+      )
 }
 
 function screen(
