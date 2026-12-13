@@ -9,6 +9,7 @@ export const shadowDefaults = counts({ softness: 0.4, occlusion: 1 })
 
 const fields = ["softness", "occlusion", "radius"]
 const unit = number(0, 1)
+const reachOf = number(figureFacts.smallest, figureFacts.reach)
 
 export function readShadows(raw: unknown): Shadows {
   if (raw === undefined) return { ...shadowDefaults }
@@ -17,8 +18,6 @@ export function readShadows(raw: unknown): Shadows {
   return {
     softness: raw.softness === undefined ? shadowDefaults.softness : unit(raw.softness, "studio shadows softness"),
     occlusion: raw.occlusion === undefined ? shadowDefaults.occlusion : unit(raw.occlusion, "studio shadows occlusion"),
-    ...(raw.radius === undefined
-      ? {}
-      : { radius: number(figureFacts.smallest, figureFacts.reach)(raw.radius, "studio shadows radius") }),
+    ...(raw.radius === undefined ? {} : { radius: reachOf(raw.radius, "studio shadows radius") }),
   }
 }
