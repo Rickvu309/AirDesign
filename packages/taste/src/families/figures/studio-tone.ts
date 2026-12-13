@@ -11,14 +11,14 @@ const curve = Uint8ClampedArray.from({ length: encode.entries + 1 }, (_, i) => p
 
 export function display(rgb: Float64Array, output: Uint8ClampedArray, at: number) {
   const low = Math.min(rgb[0]!, rgb[1]!, rgb[2]!)
-  const offset = low < 2 * neutral.toe ? (low * low) / (4 * neutral.toe) : neutral.toe
+  const offset = low < 2 * neutral.toe ? (low / 2) ** 2 * neutral.toe ** -1 : neutral.toe
   const peak = Math.max(rgb[0]!, rgb[1]!, rgb[2]!) - offset
   let scale = 1,
     white = 0
   if (peak > neutral.shoulder) {
     const room = 1 - neutral.shoulder
-    const compressed = 1 - (room * room) / (peak - neutral.shoulder + room)
-    const chroma = 1 / (1 + (peak - compressed) * neutral.desaturate)
+    const compressed = 1 - room * room * (peak - neutral.shoulder + room) ** -1
+    const chroma = (1 + (peak - compressed) * neutral.desaturate) ** -1
     scale = (compressed * chroma) / peak
     white = compressed * (1 - chroma)
   }
