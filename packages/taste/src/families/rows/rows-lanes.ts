@@ -260,38 +260,33 @@ function sidesOf({ axis, at }: Channel, from: Rect, to: Rect) {
   return { forward, back, direction } as const
 }
 
-function findLane({
+type Skeleton = {
+  readonly channel: Channel
+  readonly direction: Direction
+  readonly departure: number
+  readonly landing: number
+  readonly segments: readonly Segment[]
+  readonly wholeFrom: boolean
+  readonly wholeTo: boolean
+}
+
+function skeletonsOf({
   from: fromTile,
   to: toTile,
   wholes,
-  labels,
   gutters,
   obstacles,
-  boxes,
   used,
   step,
-  padding,
-  tail,
-  reach,
-  top,
-  kit,
 }: {
   readonly from: Rect
   readonly to: Rect
   readonly wholes: { readonly from?: Whole | undefined; readonly to?: Whole | undefined }
-  readonly labels: readonly string[]
   readonly gutters: readonly Gutter[]
   readonly obstacles: readonly Rect[]
-  readonly boxes: readonly Rect[]
   readonly used: readonly Route[]
   readonly step: number
-  readonly tail: number
-  readonly reach: number
-  readonly top: number
-  readonly padding: number
-  readonly kit: Kit
-}): Route | undefined {
-  const sized = labels.map((label) => ({ label, words: kit.labelSize(label) }))
+}): Iterable<Skeleton> {
   const sides = (axis: Channel["axis"]) => ({
     from: axis === "y" && wholes.from !== undefined ? wholes.from.card : fromTile,
     to: axis === "y" && wholes.to !== undefined ? wholes.to.card : toTile,
@@ -304,53 +299,86 @@ function findLane({
       return ends === undefined ? [] : [{ channel, ...ends }]
     })
   choices.sort((one, two) => Number(one.forward === one.back) - Number(two.forward === two.back))
-  for (const { channel, forward, back, direction } of choices) {
-    const { axis } = channel
-    const { from, to } = sides(axis)
-    const own = new Set(
-      axis === "y" ? [wholes.from?.text, wholes.to?.text].filter((box): box is Rect => box !== undefined) : [],
-    )
-    const blocking = own.size === 0 ? obstacles : obstacles.filter((box) => !own.has(box))
-    for (const [departure, landing] of endpoints(from, to, axis, step)) {
-      const a = anchor(from, axis, forward, departure)
-      const b = anchor(to, axis, back, landing)
-      const cross = across(axis)
-      if (forward === back && Math.abs(a[cross] - b[cross]) < fixedFacts.connectorTolerance) continue
-      const segments = segmentsOf([a, { ...a, [axis]: channel.at }, { ...b, [axis]: channel.at }, b])
-      spendBuild(segments.length * (obstacles.length + used.length * 2))
-      if (segments.some((segment) => blocking.some((box) => touches(segment, box)))) continue
-      if (
-        used.some(({ segments: other, plate }) =>
-          segments.some((segment) => touches(segment, plate) || other.some((bar) => touches(segment, stripe(bar)))),
-        )
+  const found: Skeleton[] = []
+  const walk = (function* () {
+    for (const { channel, forward, back, direction } of choices) {
+      const { axis } = channel
+      const { from, to } = sides(axis)
+      const own = new Set(
+        axis === "y" ? [wholes.from?.text, wholes.to?.text].filter((box): box is Rect => box !== undefined) : [],
       )
-        continue
-      for (const { label, words } of sized) {
-        const spots = labelSpots(segments, words, padding, step, tail)
-        spendBuild(spots.length * (boxes.length + used.length * 2))
-        const spot = spots.find(
-          ({ plate, carrier }) =>
-            plate.x >= 0 &&
-            plate.y >= top &&
-            plate.x + plate.w <= reach &&
-            boxes.every((box) => !overlaps(box, plate)) &&
-            clearOfOwn(segments, plate, carrier, kit.number("{sizing.rows.textSlack}")) &&
-            used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
+      const blocking = own.size === 0 ? obstacles : obstacles.filter((box) => !own.has(box))
+      for (const [departure, landing] of endpoints(from, to, axis, step)) {
+        const a = anchor(from, axis, forward, departure)
+        const b = anchor(to, axis, back, landing)
+        const cross = across(axis)
+        if (forward === back && Math.abs(a[cross] - b[cross]) < fixedFacts.connectorTolerance) continue
+        const segments = segmentsOf([a, { ...a, [axis]: channel.at }, { ...b, [axis]: channel.at }, b])
+        spendBuild(segments.length * (obstacles.length + used.length * 2))
+        if (segments.some((segment) => blocking.some((box) => touches(segment, box)))) continue
+        if (
+          used.some(({ segments: other, plate }) =>
+            segments.some((segment) => touches(segment, plate) || other.some((bar) => touches(segment, stripe(bar)))),
+          )
         )
-        if (spot !== undefined) {
-          const { carrier: _, ...placed } = spot
-          return {
-            channel,
-            direction,
-            departure,
-            landing,
-            segments,
-            label,
-            ...placed,
-            wholeFrom: from !== fromTile,
-            wholeTo: to !== toTile,
-          }
-        }
+          continue
+        yield { channel, direction, departure, landing, segments, wholeFrom: from !== fromTile, wholeTo: to !== toTile }
+      }
+    }
+  })()
+  return {
+    *[Symbol.iterator]() {
+      yield* found
+      for (let next = walk.next(); next.done !== true; next = walk.next()) {
+        found.push(next.value)
+        yield next.value
+      }
+    },
+  }
+}
+
+function findLane({
+  skeletons,
+  labels,
+  boxes,
+  used,
+  step,
+  padding,
+  tail,
+  reach,
+  top,
+  kit,
+}: {
+  readonly skeletons: Iterable<Skeleton>
+  readonly labels: readonly string[]
+  readonly boxes: readonly Rect[]
+  readonly used: readonly Route[]
+  readonly step: number
+  readonly tail: number
+  readonly reach: number
+  readonly top: number
+  readonly padding: number
+  readonly kit: Kit
+}): Route | undefined {
+  const sized = labels.map((label) => ({ label, words: kit.labelSize(label) }))
+  const slack = kit.number("{sizing.rows.textSlack}")
+  for (const skeleton of skeletons) {
+    const { segments } = skeleton
+    for (const { label, words } of sized) {
+      const spots = labelSpots(segments, words, padding, step, tail)
+      spendBuild(spots.length * (boxes.length + used.length * 2))
+      const spot = spots.find(
+        ({ plate, carrier }) =>
+          plate.x >= 0 &&
+          plate.y >= top &&
+          plate.x + plate.w <= reach &&
+          boxes.every((box) => !overlaps(box, plate)) &&
+          clearOfOwn(segments, plate, carrier, slack) &&
+          used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
+      )
+      if (spot !== undefined) {
+        const { carrier: _, ...placed } = spot
+        return { ...skeleton, label, ...placed }
       }
     }
   }
@@ -488,18 +516,26 @@ export function rowsLanes(
   const arrows = links.flatMap(({ from: start, to: end, says = "", over, dashed = false, emphasised = false }) => {
     const from = cardBoxes.get(start)!
     const to = cardBoxes.get(end)!
+    const skeletons = skeletonsOf({
+      from,
+      to,
+      wholes: { from: wholes.get(start), to: wholes.get(end) },
+      gutters,
+      used,
+      step,
+      obstacles: boxes.filter((box) => box !== from && box !== to),
+    })
     const laneFor = (what: string, how: string) =>
       findLane({
-        from,
-        to,
-        wholes: { from: wholes.get(start), to: wholes.get(end) },
+        skeletons,
         labels: [
-          ...[labelWidth, ...(wideLabel === undefined ? [] : [wideLabel]), labelWidth / 2].map((width) =>
-            labelOf(what, how, width - padding * 2, kit),
-          ),
-          ...(what === "" || how.trim() === "" ? [] : [`${what} ${how.trim()}`]),
+          ...new Set([
+            ...[labelWidth, ...(wideLabel === undefined ? [] : [wideLabel]), labelWidth / 2].map((width) =>
+              labelOf(what, how, width - padding * 2, kit),
+            ),
+            ...(what === "" || how.trim() === "" ? [] : [`${what} ${how.trim()}`]),
+          ]),
         ],
-        gutters,
         boxes: [...boxes, ...borders],
         used,
         step,
@@ -508,7 +544,6 @@ export function rowsLanes(
         reach,
         top,
         kit,
-        obstacles: boxes.filter((box) => box !== from && box !== to),
       })
     const held = says.trim().length <= labelChars && over.trim().length <= labelChars
     const route =

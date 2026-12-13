@@ -1,5 +1,5 @@
 import type { Box, Point } from "@airdesign/doom"
-import { type Child, type LayoutFrame, type Place, quote } from "../../tree/index.js"
+import { type Child, drawBlock, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { type Gutter, rowsLanes, type Whole } from "./rows-lanes.js"
 import { bands, cardHeight, cardWidthOf, person, type Rows, type RowsInput, wordsOf } from "./rows-fit.js"
@@ -26,6 +26,7 @@ export function rowsOnce(
     spines = {},
     lit = new Set(),
     plainTab = false,
+    tethers = [],
     refuse,
   }: RowsInput,
   kit: Kit,
@@ -61,6 +62,7 @@ export function rowsOnce(
   checkLinks(keyedLinks, ranks, { zoned: false, neighboursOnly: false, refuse })
   const key = keysFor(parts, [], zones)
   const cardBoxes = new Map<string, Rect>()
+  const cardRects = new Map<string, Rect>()
   const wholes = new Map<string, Whole>()
   const obstacles: Rect[] = []
   const borders: Rect[] = []
@@ -118,6 +120,7 @@ export function rowsOnce(
   const card = (part: ZonePart, local: Rect, origin: Point, ground = false, upright = false, flip = false): Child[] => {
     const { name, icon = "", type, technology } = part
     const rect = { ...local, x: local.x + origin.x, y: local.y + origin.y }
+    cardRects.set(name.trim(), rect)
     if (ground || tileSide === 0) cardBoxes.set(name.trim(), rect)
     else if (upright) {
       borders.push(rect)
@@ -401,11 +404,36 @@ export function rowsOnce(
     },
     kit,
   )
+  const tied = tethers.flatMap(([owner, owned]) => {
+    const one = cardRects.get(owner.trim())
+    const two = cardRects.get(owned.trim())
+    if (one === undefined || two === undefined) return []
+    const [upper, lower] = one.y <= two.y ? [one, two] : [two, one]
+    const low = Math.max(upper.x, lower.x)
+    const high = Math.min(upper.x + upper.w, lower.x + lower.w)
+    if (high <= low || lower.y <= upper.y + upper.h) return []
+    const x = (low + high) / 2
+    const from = { x, y: upper.y + upper.h }
+    const to = { x, y: lower.y }
+    return [
+      drawBlock({
+        type: "shape",
+        name: `${key(owner)} owns ${key(owned)}`,
+        props: {
+          ...place({ x, y: from.y, w: 0, h: to.y - from.y }),
+          geometry: { kind: "line", start: from, end: to, route: "straight", arrows: ["none", "none"] },
+          fills: [],
+          strokes: [{ kind: "solid", color: { var: "text2" } }],
+          stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
+        },
+      }),
+    ]
+  })
   const frame: LayoutFrame = {
     type: "frame",
     name: "System",
     props: { ...place({ x: 0, y: 0, w: graphWidth, h: bottom }), layout: { mode: "none" } },
-    children: [...child, ...arrows],
+    children: [...child, ...tied, ...arrows],
   }
   const icons =
     parts.some((part) => !person(part) && Boolean(part.icon?.trim())) || zones.some(({ icon }) => Boolean(icon.trim()))

@@ -173,6 +173,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
           : undefined,
       limits: { across: stacked ? 1 : 2, cardWidth: v("card.w") },
       upright: !stacked,
+      tethers: pairs.map(({ service, store }) => [service.name, store.name] as const),
       spines,
       gap: {
         column: v("storeGap"),

@@ -33,6 +33,15 @@ function rule(name: string, from: { x: number; y: number }, to: { x: number; y: 
   })
 }
 
+function stem(name: string, x: number, top: number, bottom: number, half: number): readonly Child[] {
+  const [left, right] = [x - half, x + half]
+  return [
+    rule(`${name} left`, { x: left, y: top }, { x: left, y: bottom }, 1),
+    rule(`${name} right`, { x: right, y: top }, { x: right, y: bottom }, 1),
+    rule(`${name} foot`, { x: left, y: bottom }, { x: right, y: bottom }, 1),
+  ]
+}
+
 export function tokenRoute(
   {
     parts,
@@ -276,7 +285,7 @@ export function tokenRoute(
           layout: { mode: "none" },
           fills: [],
           strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid" },
+          stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
         },
         children: held.map(({ part, said, flip, rect }) =>
           serviceMark(
@@ -292,6 +301,15 @@ export function tokenRoute(
           ),
         ),
       }),
+      ...held.flatMap(({ part }) =>
+        stem(
+          `${key(part.name)} domain`,
+          centre.get(part.name.trim())!,
+          y + h,
+          bottom,
+          circle / 2 + kit.number("{space.100}"),
+        ),
+      ),
     ]
   })
   const lifelines = ranked.map(({ name }) =>
