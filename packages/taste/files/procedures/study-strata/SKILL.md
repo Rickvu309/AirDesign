@@ -9,7 +9,7 @@ Ask which events came first. Older beds tilted and eroded before younger sedimen
 
 ```
 const slide = insert({kind:"slide"});
-insert({kind:"text",parent:slide,textStyle:"title",text:"Tilted beds record a gap in time"});
+insert({kind:"text",parent:slide,textStyle:"title",text:"An angular unconformity marks missing time"});
 const materials = [
   {name:"sand",color:"#d89c60",roughness:0.68},
   {name:"clay",color:"#a95d42",roughness:0.68},
