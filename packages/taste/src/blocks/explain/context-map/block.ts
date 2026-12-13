@@ -1,4 +1,5 @@
-import { items, text } from "../../../tree/index.js"
+import { grownKits } from "../../../families/services/index.js"
+import { BlockPropertyError, items, text } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import { insurerContexts, insurerSubtitle, insurerTitle } from "./sample.js"
 import type { Kit } from "../../../parts/index.js"
@@ -14,7 +15,7 @@ const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const guidance = [
   `Use \`system-landscape\` or \`dependency-map\` for ${plainLinks.split(":")[0]!}.`,
   `Give up to ${String(most.contexts)} bounded contexts, each with its responsibility in does. Type every relationship with a domain-driven design (DDD) pattern. Asymmetric patterns, customer-supplier and upstream-downstream, name their upstream and downstream context, with upstreamPatterns open-host-service or published-language and a downstreamPattern anticorruption-layer or conformist. Symmetric patterns, partnership and shared-kernel, name the two contexts in between.`,
-  `A slide draws up to ${String(most.relationships)} relationships between side-by-side contexts in ${String(most.rows)} rows of ${String(most.columns)}; the block places the contexts. Spell out DDD in the subtitle; the key spells out the role codes.`,
+  `A slide draws up to ${String(most.relationships)} relationships between side-by-side contexts in ${String(most.rows)} rows of ${String(most.columns)}; the block places the contexts. The key spells out the role codes. The first relationship with an anticorruption layer is drawn as the one to follow, so list it first among them.`,
 ].join("\n\n")
 
 const givenOf = (kit: Kit): Given => ({
@@ -52,14 +53,21 @@ export const contextMap = defineBlock({
     subtitle: text(insurerSubtitle, subtitleMeaning),
     contexts: items(["name", "does"], insurerContexts, { min: 0, max: most.contexts }),
     relationships,
+    focus: text(
+      "",
+      'the relationship to light by its ends, such as "Policy to Claims"; empty lights the first anticorruption layer, none lights nothing',
+    ),
   },
   variants: [],
+  fill: (_props, kit) => grownKits(kit, ["{sizing.contextMap.pad}", "{sizing.contextMap.row}"]),
   advice: "Split the map around one integration question and repeat shared context names.",
   fitWidth: true,
   build: (input, kit, _form, width): LayoutFrame => {
     const map = mapOf(input.contexts, input.relationships)
     const room = roomOf(kit, width, "{sizing.contextMap.minimum.w}")
-    const { frame } = drawMap(kit, givenOf(kit), map, room)
+    const { frame } = drawMap(kit, givenOf(kit), map, room, input.focus, (note) => {
+      throw new BlockPropertyError("focus", `context-map: ${note}`)
+    })
     return {
       type: "frame",
       name: "Context map block",

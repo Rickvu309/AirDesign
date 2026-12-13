@@ -1,10 +1,9 @@
-import { drawBlock, type Child } from "../../../tree/index.js"
+import type { Child } from "../../../tree/index.js"
 import type { Context } from "./sample.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
-import { type Box, cellsFrame, placed } from "../../../families/services/index.js"
+import { type Box, cellsFrame, gridCell, placed } from "../../../families/services/index.js"
 import { type ContextMap, type Link, type Role, relations, roles } from "./context-map-model.js"
-import { rowPlace } from "../../../families/services/index.js"
 
 type Sizes = ReturnType<typeof sizesOf>
 
@@ -24,7 +23,7 @@ function sizesOf(kit: Kit, given: Given, room: number, map: ContextMap) {
     ...across.map((link) => {
       const [up, down] = tagsOf(link)
       const ends = link.symmetric ? 0 : wide(up) + wide(down) + 2 * (2 * tag + tag)
-      return Math.max(wide(relations[link.relation].words) + 2 * tag, ends)
+      return Math.max(wide(relations[link.relation].words) + 2 * tag + kit.number("{space.050}"), ends)
     }),
   )
   const least = given.gap
@@ -35,7 +34,8 @@ function sizesOf(kit: Kit, given: Given, room: number, map: ContextMap) {
   const cardW = Math.max(cardLeast, Math.min(cardMost, Math.floor((room - (columns - 1) * minGap) / columns)))
   const gap =
     columns === 1 ? 0 : Math.min(gapMost, Math.max(minGap, Math.floor((room - columns * cardW) / (columns - 1))))
-  const cardH = Math.max(...map.contexts.map((context) => heightOf(context, cardW, pad, kit)))
+  const style = "caption" as const
+  const cardH = Math.max(...map.contexts.map((context) => heightOf(context, cardW, pad, kit, style)))
   const rowGap = rows === 1 ? 0 : given.row
   return {
     pad,
@@ -45,6 +45,7 @@ function sizesOf(kit: Kit, given: Given, room: number, map: ContextMap) {
     cardH,
     gap,
     rowGap,
+    style,
     w: columns * cardW + (columns - 1) * gap,
     h: rows * cardH + (rows - 1) * rowGap,
   }
@@ -52,8 +53,12 @@ function sizesOf(kit: Kit, given: Given, room: number, map: ContextMap) {
 
 const cardWords = ({ name, does }: Context) => `**${name.trim()}**\n${does.trim()}`
 
-function heightOf(context: Context, width: number, pad: number, kit: Kit) {
-  return Math.ceil(kit.labelSize(cardWords(context), "caption", width - 2 * pad).h + 2 * pad)
+function heightOf(context: Context, width: number, pad: number, kit: Kit, style: "body2" | "caption") {
+  return Math.ceil(
+    kit.labelSize(`**${context.name.trim()}**`, "body", width - 2 * pad).h +
+      kit.labelSize(context.does.trim(), style, width - 2 * pad).h +
+      2 * pad,
+  )
 }
 
 const codes = (list: readonly Role[]) => list.map((role) => roles[role].code).join(", ")
@@ -79,34 +84,45 @@ function boxOf(map: ContextMap, name: string, sizes: Sizes): Box {
   }
 }
 
-function card(kit: Kit, context: Context, box: Box): Child {
-  const node = kit.part(
-    "node",
-    {
-      name: context.name.trim(),
-      text: context.name.trim(),
-      type: "",
-      technology: "",
-      does: context.does.trim(),
-      size: "detail",
-      inset: "compact",
-      align: "center",
-    },
-    rowPlace(box.w, box.h, box.x, box.y),
-  )
-  const words = node.props?.text
-  return typeof words !== "object"
-    ? node
-    : drawBlock({ type: node.type, name: node.name, props: { ...node.props, text: { ...words, resize: "fixed" } } })
+function card(context: Context, box: Box, style: "body2" | "caption"): Child {
+  return gridCell(context.name.trim(), cardWords(context), box, "plain", { style, lead: "{size.32}" })
 }
 
 const linkName = ({ ends: [a, b], symmetric }: Link) => (symmetric ? `${a} and ${b}` : `${a} to ${b}`)
 
-function label(kit: Kit, name: string, words: string, box: Box, align: "left" | "right" | "center"): Child {
-  return placed(kit, "label", { name, text: words, size: "caption", align, alignV: "center" }, box)
+function label(
+  kit: Kit,
+  name: string,
+  words: string,
+  box: Box,
+  align: "left" | "right" | "center",
+  lit = false,
+): Child {
+  return placed(
+    kit,
+    "label",
+    { name, text: words, size: "caption", align, alignV: "center", ...(lit ? { emphasis: "emphasised" } : {}) },
+    box,
+  )
 }
 
-function linkMarks(kit: Kit, map: ContextMap, link: Link, sizes: Sizes): readonly Child[] {
+type Lit = ContextMap & { readonly lit?: Link | undefined }
+
+const shields = (map: Lit, link: Link) => link === map.lit
+
+function litOf(map: ContextMap, focus: string, refuse: (note: string) => never): Link | undefined {
+  const named = focus.trim().toLowerCase()
+  if (named === "") return map.links.find((each) => each.down.includes("anticorruption-layer"))
+  if (named === "none") return undefined
+  return (
+    map.links.find((link) => linkName(link).toLowerCase() === named) ??
+    refuse(
+      `light one relationship by its ends, such as ${map.links.map((link) => `"${linkName(link)}"`).join(", ")}, or none`,
+    )
+  )
+}
+
+function linkMarks(kit: Kit, map: Lit, link: Link, sizes: Sizes): readonly Child[] {
   const [a, b] = link.ends
   const [first, second] = [boxOf(map, a, sizes), boxOf(map, b, sizes)]
   const sideways = first.y === second.y
@@ -121,6 +137,7 @@ function linkMarks(kit: Kit, map: ContextMap, link: Link, sizes: Sizes): readonl
     direction: sideways ? "right" : "down",
     heads: "none",
     route: "straight",
+    ...(shields(map, link) ? { emphasis: "emphasised" } : {}),
     ...(sideways ? {} : { label: pattern }),
   })
   const { tag, line: lineH } = sizes
@@ -144,6 +161,7 @@ function linkMarks(kit: Kit, map: ContextMap, link: Link, sizes: Sizes): readonl
           nearTag,
           { x: left + tag, y: mid + tag, w: tagW(nearTag), h: tagH(nearTag) },
           "left",
+          shields(map, link),
         ),
         label(
           kit,
@@ -151,6 +169,7 @@ function linkMarks(kit: Kit, map: ContextMap, link: Link, sizes: Sizes): readonl
           farTag,
           { x: right - tag - tagW(farTag), y: mid + tag, w: tagW(farTag), h: tagH(farTag) },
           "right",
+          shields(map, link),
         ),
       )
     }
@@ -170,6 +189,7 @@ function linkMarks(kit: Kit, map: ContextMap, link: Link, sizes: Sizes): readonl
         nearTag,
         { x: x(nearTag), y: top + tag, w: tagW(nearTag), h: tagH(nearTag) },
         align,
+        shields(map, link),
       ),
       label(
         kit,
@@ -177,16 +197,25 @@ function linkMarks(kit: Kit, map: ContextMap, link: Link, sizes: Sizes): readonl
         farTag,
         { x: x(farTag), y: bottom - tag - tagH(farTag), w: tagW(farTag), h: tagH(farTag) },
         align,
+        shields(map, link),
       ),
     )
   }
   return marks
 }
 
-export function drawMap(kit: Kit, given: Given, map: ContextMap, room: number) {
+export function drawMap(
+  kit: Kit,
+  given: Given,
+  plain: ContextMap,
+  room: number,
+  focus: string,
+  refuse: (note: string) => never,
+) {
+  const map: Lit = { ...plain, lit: litOf(plain, focus, refuse) }
   const sizes = sizesOf(kit, given, room, map)
   const children = [
-    ...map.contexts.map((context) => card(kit, context, boxOf(map, context.name.trim(), sizes))),
+    ...map.contexts.map((context) => card(context, boxOf(map, context.name.trim(), sizes), sizes.style)),
     ...map.links.flatMap((link) => linkMarks(kit, map, link, sizes)),
   ]
   return { frame: cellsFrame("Context map", sizes.w, sizes.h, children), w: sizes.w }
@@ -206,13 +235,7 @@ export function keyOf(kit: Kit, given: Given, map: ContextMap): Child {
       .map((role) => text(roles[role].code, roles[role].words)),
   )
   const columns: (readonly [string, readonly LegendEntry[]])[] = [
-    [
-      "Key",
-      [
-        { part: "arrow", props: { heads: "none" }, words: "Relationship between contexts" },
-        ...(asymmetric ? [text("U, D", "Upstream (U), downstream (D)")] : []),
-      ],
-    ],
+    ["Key", asymmetric ? [text("U", "Upstream (U)"), text("D", "Downstream (D)")] : []],
     ["Key: upstream roles", sides[0]!],
     ["Key: downstream roles", sides[1]!],
   ]

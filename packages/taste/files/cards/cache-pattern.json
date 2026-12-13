@@ -79,7 +79,7 @@
     },
     {
       "id": "cache-pattern-route-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Does every line style, border and fill the diagram uses explain itself, by a label in place, by the heading's claim for the one lit route or range, or by a key kept only for notation a label cannot settle, and does any key repeat nothing labelled in place?",
       "source": {
         "id": "G4-CARD-AZURE-REDIS-POSTGRES",
         "section": "Architecture / separate Read flow and Write flow keys with named hit, miss, fill and invalidate routes. AirDesign extends its key to the route classes shown by each policy."
@@ -128,6 +128,5 @@
       "unit": "px",
       "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

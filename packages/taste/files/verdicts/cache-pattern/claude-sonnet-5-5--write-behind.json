@@ -1,86 +1,312 @@
 {
   "block": "cache-pattern",
   "variant": "write-behind",
-  "definition": "sha256:625035dbb779d62d51600364d4dee07911635b6114fb77b923a2115cbb728935",
-  "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+  "definition": "sha256:10ab6adf937974fbc56af0bfd213e1c62202dce0d50335abe76d3cebe831c0fb",
+  "checklist": "sha256:9b20af87863c84e01136feb4ae1b91d77e2783de4ed39ea7c435cefb0a50eeb4",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:7c24624633179de41068e52c8c5ec747bb7e3cb749e9aefc6197616858fd9ad4"
+    "house": "sha256:13df00495ce090ea6b97821f4ba2de4e9238e96fe17cd021bbea5f1597423aa9"
   },
   "answers": {
     "house": {
       "cache-pattern-policy": {
         "answer": "yes",
-        "evidence": "The title's second line names 'Write-behind' and three role cards are drawn: Catalogue app, Redis cache and Product store."
+        "evidence": "Top right reads 'Write-behind'; Catalogue, Redis and Product store are three named dark tiles in a row."
       },
       "cache-pattern-read-branches": {
         "answer": "n/a",
-        "evidence": "No read path is shown; only 'Write: caches new price' and 'Persist: saves price later' arrows appear."
+        "evidence": "No read path is shown; the slide has only two write arrows labelled Now and Later."
       },
       "cache-pattern-cache-aside-owner": {
         "answer": "n/a",
-        "evidence": "The policy is write-behind, not cache-aside; the app writes only to Redis and never touches the store directly."
+        "evidence": "The policy is write-behind; Catalogue has no direct arrow to the Product store."
       },
       "cache-pattern-read-through-owner": {
         "answer": "n/a",
-        "evidence": "The policy is write-behind, not read-through; no miss or read arrow exists."
+        "evidence": "The policy is write-behind and no read or miss route is drawn."
       },
       "cache-pattern-write-behind-order": {
         "answer": "yes",
-        "evidence": "A solid 'Write: caches new price' arrow goes from Catalogue to Redis first, then a dashed 'Persist: saves price later' arrow goes from Redis to the Product store."
+        "evidence": "'Now: Caches new price' arrow goes Catalogue to Redis first, then 'Later: Saves to PostgreSQL' goes Redis to Product store."
       },
       "cache-pattern-route-key": {
         "answer": "yes",
-        "evidence": "The key explains the solid 'Write to cache' and dashed 'Saved later by the cache' line styles."
+        "evidence": "The two blue arrows are labelled in place as Now and Later and the heading 'Redis saves price changes to PostgreSQL later' explains them; no key needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each arrow carries a label naming its action: 'Write: caches new price' and 'Persist: saves price later'."
+        "evidence": "'Now' and 'Caches new price' sit over the left arrow, 'Later' and 'Saves to PostgreSQL' over the right arrow."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's 'price changes' and 'later' match the arrow labels 'new price' and 'saves price later'."
+        "evidence": "'Caches new price' and 'Saves to PostgreSQL' echo the heading's 'price changes' and 'PostgreSQL later'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels; it is a three-card flow."
+        "evidence": "No bars; two arrows between three square tiles."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No invented abbreviation; names are Redis, PostgreSQL and App Service."
+        "evidence": "No abbreviations beyond product names like PostgreSQL and Azure Cache for Redis."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "'Write: caches new price' and 'Persist: saves price later' are dark text on white above their arrows."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Cards carry bold names Catalogue, Redis and Product store."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "The Catalogue, Redis and Product store cards use dark bold names on light grey fill."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked chart; the key has two line samples."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key row sits free of any box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Solid versus dashed line shapes distinguish the two key entries."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "'Write to cache' and 'Saved later by the cache' are dark text on white below the diagram."
+        "evidence": "Blue bold Now and Later and black captions on white, plus grey caption lines, all read clearly."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:625035dbb779d62d51600364d4dee07911635b6114fb77b923a2115cbb728935",
+      "checklist": "sha256:1452dae052856d4edbca11d5f230cbfd952de62857c08ab9399d2473614d6136",
+      "images": {
+        "house": "sha256:7c24624633179de41068e52c8c5ec747bb7e3cb749e9aefc6197616858fd9ad4"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "The title's second line names 'Write-behind' and three role cards are drawn: Catalogue app, Redis cache and Product store."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "n/a",
+            "evidence": "No read path is shown; only 'Write: caches new price' and 'Persist: saves price later' arrows appear."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is write-behind, not cache-aside; the app writes only to Redis and never touches the store directly."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is write-behind, not read-through; no miss or read arrow exists."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "yes",
+            "evidence": "A solid 'Write: caches new price' arrow goes from Catalogue to Redis first, then a dashed 'Persist: saves price later' arrow goes from Redis to the Product store."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "The key explains the solid 'Write to cache' and dashed 'Saved later by the cache' line styles."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each arrow carries a label naming its action: 'Write: caches new price' and 'Persist: saves price later'."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's 'price changes' and 'later' match the arrow labels 'new price' and 'saves price later'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels; it is a three-card flow."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No invented abbreviation; names are Redis, PostgreSQL and App Service."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "'Write: caches new price' and 'Persist: saves price later' are dark text on white above their arrows."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cards carry bold names Catalogue, Redis and Product store."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The Catalogue, Redis and Product store cards use dark bold names on light grey fill."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked chart; the key has two line samples."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key row sits free of any box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Solid versus dashed line shapes distinguish the two key entries."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Write to cache' and 'Saved later by the cache' are dark text on white below the diagram."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:bf4200e199237df587de88e2292a9e0bc2db5134b4814ec0ba9c684ed4a31a9b",
+      "checklist": "sha256:9b20af87863c84e01136feb4ae1b91d77e2783de4ed39ea7c435cefb0a50eeb4",
+      "images": {
+        "house": "sha256:865a0a67bf93c8c167deddc5c8ba5b8da91ddc859ea898a98ac79ee74208dfa1"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "Top-right tag reads Write-behind; Catalogue, Redis and Product store appear as the application, cache and backing store."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "n/a",
+            "evidence": "No read path is shown; the image has only two blue write arrows, Now and Later, going left to right."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is not cache-aside; the tag says Write-behind and there is no miss or evict arrow."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is not read-through; the tag says Write-behind and no read or miss arrows appear."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "yes",
+            "evidence": "The Now arrow (Caches new price) goes from Catalogue to Redis first, then the Later arrow (Saves to PostgreSQL) goes from Redis to Product store."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "Both arrows carry in-place labels Now and Later with captions; both are blue as the heading's one route, and no key appears."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Now and Later sit directly above their arrows with a caption beneath each, and each tile has a bold name below it."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Caption Saves to PostgreSQL and Caches new price echo the heading Redis saves price changes to PostgreSQL later."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three dark icon tiles joined by two arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Text uses spelled-out words such as Catalogue, Redis and PostgreSQL; no new short form is invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold blue Now and Later and black captions are on white; grey service names stay readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:34db6daec7f065361a16f23d1cb5a99853a600eac8ded764323df076ffc6edad",
+      "checklist": "sha256:9b20af87863c84e01136feb4ae1b91d77e2783de4ed39ea7c435cefb0a50eeb4",
+      "images": {
+        "house": "sha256:5d8a4faeef47b728865608c539535f195beabfbee00cdff7b028e5f865b10d85"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "Top-right tag reads Write-behind; Catalogue, Redis and Product store boxes are all visible with role captions beneath."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "n/a",
+            "evidence": "No read path is shown: only two rightward write arrows, Catalogue to Redis ('Now') and Redis to Product store ('Later'), with no hit or miss."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is write-behind, not cache-aside: the Catalogue writes to Redis and no invalidation appears."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is write-behind, not read-through: no read or miss path appears, only Now and Later write arrows."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "yes",
+            "evidence": "First blue arrow 'Now: Caches new price' goes from Catalogue to Redis, then 'Later: Saves to PostgreSQL' goes from Redis to Product store."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "Both blue arrows carry in-place labels (Now, Later with captions) and the heading says Redis saves price changes later; no key is drawn."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "'Now' and 'Later' headings with 'Caches new price' and 'Saves to PostgreSQL' sit directly above/below their own arrows."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "'price' and 'PostgreSQL' match the heading 'Redis saves price changes to PostgreSQL later' and the Product store caption."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: three dark icon tiles joined by two horizontal arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No new abbreviations; words like Catalogue, Product store, Azure Cache for Redis are spelled out."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bright blue bold Now and Later on white and dark navy text on white; grey captions are still clearly readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1aae7bf62d2312d61c203a7a5d6d1f0d74ffad9fbee97b85b0fe005b6a60e61f",
+      "checklist": "sha256:9b20af87863c84e01136feb4ae1b91d77e2783de4ed39ea7c435cefb0a50eeb4",
+      "images": {
+        "house": "sha256:de82f42f60eacc7def121e859ccad66ad6901dfa57df31b4ea8ed9fd72400304"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cache-pattern-policy": {
+            "answer": "yes",
+            "evidence": "Corner tag reads Write-behind; Catalogue, Redis and Product store are three dark boxes with role captions and the heading names Redis saving to PostgreSQL later."
+          },
+          "cache-pattern-read-branches": {
+            "answer": "n/a",
+            "evidence": "No read path is shown: only two write arrows, Catalogue to Redis ('Now') and Redis to Product store ('Later')."
+          },
+          "cache-pattern-cache-aside-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is not cache-aside: the tag says Write-behind and the image shows two blue arrows, Now from Catalogue to Redis and Later from Redis to Product store."
+          },
+          "cache-pattern-read-through-owner": {
+            "answer": "n/a",
+            "evidence": "The policy is not read-through: the tag says Write-behind and the image shows a Now arrow 'Caches new price' and a Later arrow 'Saves to PostgreSQL' across three dark boxes."
+          },
+          "cache-pattern-write-behind-order": {
+            "answer": "yes",
+            "evidence": "First arrow 'Now: Caches new price' goes Catalogue to Redis, then second arrow 'Later: Saves to PostgreSQL' goes Redis to Product store, showing cache first and deferred persistence."
+          },
+          "cache-pattern-route-key": {
+            "answer": "yes",
+            "evidence": "Both blue arrows are labelled in place with Now and Later plus an action phrase, the heading claims the route, and all three boxes share one dark fill so no unexplained style or key exists."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Now and Later sit above their own arrows with the action phrase below ('Caches new price', 'Saves to PostgreSQL'), so each clearly names its hop."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Heading's 'price changes', 'Redis' and 'PostgreSQL' match the labels 'Caches new price' and 'Saves to PostgreSQL' and the box names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: three icon boxes linked by two blue arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels use full words and product names only; no invented abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold blue Now and Later on white and dark navy phrases on white are crisp; grey subtitles are readable; all appear above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

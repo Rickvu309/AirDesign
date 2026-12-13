@@ -12,7 +12,7 @@ import {
 import type { Kit } from "../../../parts/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { drawBand, drawWires, drawZone, keyOf, sizesOf } from "./data-mesh-draw.js"
+import { drawBand, drawWires, drawZone, sizesOf, type Wire } from "./data-mesh-draw.js"
 import { type Plan, posterPlan, slidePlan } from "./data-mesh-forms.js"
 import {
   fitsSlide,
@@ -56,22 +56,26 @@ type Input = {
   readonly consumers: NonNullable<Parameters<typeof meshOf>[4]>
 }
 
-const meshSizes = (kit: Kit) =>
-  sizesOf(kit, {
-    pad: kit.number("{sizing.dataMesh.pad}"),
-    gutter: kit.number("{sizing.dataMesh.gutter}"),
-    stack: kit.number("{sizing.dataMesh.stack}"),
-    port: kit.number("{sizing.dataMesh.port}"),
-    between: kit.number("{sizing.dataMesh.between}"),
-    band: kit.number("{sizing.dataMesh.band}"),
-    card: kit.number("{sizing.dataMesh.card}"),
-    posterCard: kit.number("{sizing.dataMesh.posterCard}"),
-    least: kit.number("{sizing.dataMesh.least}"),
-    room: kit.number("{sizing.dataMesh.room}"),
-    edge: kit.number("{sizing.dataMesh.edge}"),
-    slack: kit.number("{sizing.dataMesh.slack}"),
-    poster: kit.number("{sizing.zonePoster.w}"),
-  })
+const meshSizes = (kit: Kit, poster = false) =>
+  sizesOf(
+    kit,
+    {
+      pad: kit.number("{sizing.dataMesh.pad}"),
+      gutter: kit.number("{sizing.dataMesh.gutter}"),
+      stack: kit.number("{sizing.dataMesh.stack}"),
+      port: kit.number("{sizing.dataMesh.port}"),
+      between: kit.number("{sizing.dataMesh.between}"),
+      band: kit.number("{sizing.dataMesh.band}"),
+      card: kit.number("{sizing.dataMesh.card}"),
+      posterCard: kit.number("{sizing.dataMesh.posterCard}"),
+      least: kit.number("{sizing.dataMesh.least}"),
+      room: kit.number("{sizing.dataMesh.room}"),
+      edge: kit.number("{sizing.dataMesh.edge}"),
+      slack: kit.number("{sizing.dataMesh.slack}"),
+      poster: kit.number("{sizing.zonePoster.w}"),
+    },
+    poster ? "label" : "body2",
+  )
 
 const meshFor = (input: Input) => meshOf(input.elements, input.zones, input.links, input.products, input.consumers)
 
@@ -91,7 +95,7 @@ function planOf(input: Input, kit: Kit): { readonly mesh: Mesh; readonly plan: P
   if (form === "poster") {
     const problem = posterProblem(mesh)
     if (problem !== undefined) refuse("elements", `${problem}. To fit it, split it into two diagrams`)
-    return { mesh, plan: posterPlan(mesh, kit, meshSizes(kit)) }
+    return { mesh, plan: posterPlan(mesh, kit, meshSizes(kit, true)) }
   }
   if (!fitsSlide(mesh))
     refuse(
@@ -101,8 +105,15 @@ function planOf(input: Input, kit: Kit): { readonly mesh: Mesh; readonly plan: P
   return { mesh, plan: slidePlan(mesh, kit, meshSizes(kit)) }
 }
 
-function drawing(mesh: Mesh, plan: Plan, kit: Kit): LayoutFrame {
-  const sizes = meshSizes(kit)
+function drawing(mesh: Mesh, plan: Plan, kit: Kit, focus: string, poster: boolean): LayoutFrame {
+  const sizes = meshSizes(kit, poster)
+  const named = focus.trim().toLowerCase()
+  const products = mesh.domains.map(({ product }) => product.name.trim())
+  if (named !== "" && named !== "none" && !products.some((name) => name.toLowerCase() === named))
+    refuse("focus", `light one product's reads by its name: ${products.map((name) => `"${name}"`).join(", ")}, or none`)
+  const isLit = (wire: Wire) =>
+    wire.reads && named !== "none" && (named === "" || wire.from.name.toLowerCase() === `${named} port`)
+  const lit = new Set(plan.wires.filter(isLit).flatMap(({ from, to }) => [from.name, to.name]))
   const band = drawBand(kit, mesh.platform.name, mesh.platform.parts, plan.w, sizes, {
     y: plan.h + sizes.band,
     cardW: plan.cardW,
@@ -116,9 +127,9 @@ function drawing(mesh: Mesh, plan: Plan, kit: Kit): LayoutFrame {
       layout: { mode: "none" },
     },
     children: [
-      ...plan.zones.map((zone) => drawZone(kit, zone, sizes)),
+      ...plan.zones.map((zone) => drawZone(kit, zone, sizes, lit)),
       band.child,
-      ...drawWires(kit, plan.wires, plan.gutters, sizes),
+      ...drawWires(kit, plan.wires, plan.gutters, sizes, kit.number("{sizing.dataMesh.lit}"), isLit),
     ],
   }
 }
@@ -158,13 +169,17 @@ export const dataMesh = defineBlock({
     links: items(["from", "to", "over"], retailLinks, { min: 0, max: 2 * poster.parts }, ["says"]),
     products: items(["name", "owner", "port"], retailProducts, { min: 0, max: 2 * poster.domains }),
     consumers: items(["name", "owner"], retailConsumers, { min: 0, max: 2 * poster.consumers }),
+    focus: text(
+      "",
+      "the product whose reads to light, by name; empty lights every read through a port, none lights nothing",
+    ),
   },
   variants: [],
   advice: "Split the mesh by domain over two slides.",
   build: (input, kit): LayoutFrame => {
     const { mesh, plan } = planOf(input, kit)
     const header = chartHeader({ title: input.title.trim(), subtitle: input.subtitle.trim() }, kit)
-    const children = [header, drawing(mesh, plan, kit), keyOf(kit)]
+    const children = [header, drawing(mesh, plan, kit, input.focus, formOf(input) === "poster")]
     if (formOf(input) === "poster") {
       const w = kit.number("{sizing.zonePoster.w}")
       return {

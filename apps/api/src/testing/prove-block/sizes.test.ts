@@ -14,6 +14,27 @@ it.each(["context-map", "threat-model"])(
   },
 )
 
+const past = (tree: doom.TreeNode, name: string, by: number): doom.TreeNode => {
+  const box = (tree.props as { readonly box?: { readonly w: number } } | undefined)?.box
+  const spare = {
+    type: "frame",
+    name: "Past the frame",
+    props: {
+      box: { x: (box?.w ?? 0) - by, y: 0, w: 2 * by, h: by, rotation: 0, flipH: false, flipV: false },
+      sizing: { w: "fixed", h: "fixed" },
+      absolute: true,
+    },
+  } as doom.TreeNode
+  return {
+    ...tree,
+    ...(tree.children === undefined
+      ? {}
+      : {
+          children: [...tree.children.map((child) => past(child, name, by)), ...(tree.name === name ? [spare] : [])],
+        }),
+  }
+}
+
 const painted = (tree: doom.TreeNode, name: string): doom.TreeNode => ({
   ...tree,
   ...(tree.name === name ? { props: { ...tree.props, fills: [{ kind: "solid", color: { var: "accent1" } }] } } : {}),
@@ -24,8 +45,9 @@ it("counts a layer past the block's frame only where it paints", () => {
   const { deck } = decks[0]!
   const drawn = built("cache-pattern", {}, deck)
   if (drawn.kind !== "drawn") throw new Error(`cache-pattern did not draw: ${drawn.kind}`)
-  const quiet = onSlide(drawn.tree, deck)
+  const beyond = past(drawn.tree, "Cache routes", 16)
+  const quiet = onSlide(beyond, deck)
   expect(faultsOf(quiet.fold, quiet.slide)).toEqual([])
-  const filled = onSlide(painted(drawn.tree, "Route key"), deck)
-  expect(faultsOf(filled.fold, filled.slide)).toContain(`"Route key" lies 16 px outside the block's frame`)
+  const filled = onSlide(painted(beyond, "Past the frame"), deck)
+  expect(faultsOf(filled.fold, filled.slide)).toContain(`"Past the frame" lies 16 px outside the block's frame`)
 })

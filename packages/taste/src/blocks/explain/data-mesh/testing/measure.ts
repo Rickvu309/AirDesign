@@ -7,7 +7,9 @@ export const dataMesh = {
   "data-mesh-peer-gap": (layers: readonly Layer[], slide: { readonly w: number; readonly h: number }) => {
     const domain = boxOf(layers, "Orders domain")
     const middle = boxOf(layers, "Governance")
-    return domain === undefined || middle === undefined ? [] : [(middle.x - domain.x - domain.w) * scale(slide)]
+    if (domain === undefined || middle === undefined) return []
+    const clear = Math.max(middle.x - domain.x - domain.w, domain.x - middle.x - middle.w)
+    return [clear * scale(slide)]
   },
   "data-mesh-zone-padding": (layers: readonly Layer[], slide: { readonly w: number; readonly h: number }) => {
     const domain = boxOf(layers, "Orders domain")

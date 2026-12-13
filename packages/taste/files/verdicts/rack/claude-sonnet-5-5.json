@@ -1,80 +1,64 @@
 {
   "block": "rack",
-  "definition": "sha256:4a0f8a9b1b1f60373d8461f0355af1504bd0d90dcdd6ab0a4af38588acbcd042",
-  "checklist": "sha256:4b95b5f5bdffb5fcca843d87616170e8c005676334bf2b5c5e68aa9dd2a1c767",
+  "definition": "sha256:335114b4ae10293cb9c8834d331eda9b9710ee2b1295129b3b3b37cd083078c5",
+  "checklist": "sha256:66b5b5187c831dffa384f41a7efc2dce377e5cf00547cda73b4a09ad2de36823",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:3713e671f144a04a19add7b8c2b9ae4765d90fc52ed507fcda327bb1d6a735d4"
+    "house": "sha256:3f6ce877dda1e4b8f474b3b5d0673b60c953a535a83eb252faad9ea0d0ac9568"
   },
   "answers": {
     "house": {
       "rack-scale": {
         "answer": "yes",
-        "evidence": "Caption 'Front face, 42U' and a numbered scale 1, 5, 10 ... 40 with tick marks along the left of the rack."
+        "evidence": "Left text says 'Front face, 42U' and a tick scale numbered 1, 5, 10 up to 40 runs down the rack's left edge."
       },
       "rack-start-and-span": {
         "answer": "yes",
-        "evidence": "Callouts give units, e.g. 'Server 03, units 37 to 38' and 'UPS 01, units 1 to 2'."
+        "evidence": "Callouts state units such as 'Server 03, units 37 to 38', 'UPS 01, units 1 to 2', 'Storage shelf, units 27 to 31', 'Patch panel, unit 42'."
       },
       "rack-physical-order": {
         "answer": "yes",
-        "evidence": "Blue bars sit at the stated heights: patch panel and switches at top, servers below, storage at 27-31, UPS at bottom, each spanning its units."
+        "evidence": "Dark bars fill their units in order: UPS at the bottom, storage shelf at 27-31, three servers at 33-38 and switches and patch panel at 40-42, with thin fillers at 32 and 39."
       },
       "rack-vacant-units": {
         "answer": "yes",
-        "evidence": "Plain white 'Empty, units 17 to 26', dashed 'Reserved for expansion, units 5 to 16' and white outlined filler strips differ from solid blue devices."
+        "evidence": "Installed gear is solid navy, fillers are thin white outlined strips, '10U empty units 17 to 26' is blank white, and '12U reserved' has a blue outline."
       },
       "rack-device-identification": {
         "answer": "yes",
-        "evidence": "Leader lines run from each blue bar to a bold model name at right; the storage shelf is also labelled on the bar itself."
+        "evidence": "Right-hand callouts with bold model names and leader lines (Dell PowerEdge R760, Cisco Nexus 93180YC-FX, APC Smart-UPS SRT 3000) reach each bar; the storage shelf is labelled on its bar."
       },
       "rack-key": {
-        "answer": "yes",
-        "evidence": "The key explains the thin outlined strip as 'Filler panel', which has no in-place label; empty and reserved are labelled in place."
+        "answer": "n/a",
+        "evidence": "Devices are not colour coded: all equipment is the same navy fill, and the blue-outlined reserved block is labelled '12U reserved' in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Model names such as 'Dell PowerEdge R760 Server 01' tie by leader line to a specific bar."
+        "evidence": "Each callout has a model name plus role and unit, such as 'Top-of-rack switch 02, unit 41', which says which device it names."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Terms 'units', 'Empty' and 'Reserved' in labels match the subtitle wording."
+        "evidence": "Callout words 'Server', 'UPS', 'Top-of-rack switch' match the left text's 'power supplies' and 'Filler panels' wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "Devices are drawn as rack bars with callouts at right, not category labels aligned beside a bar chart."
+        "evidence": "The horizontal bars are rack devices with callouts at the right, not category labels beside bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle defines rack units (U) and uninterruptible power supply (UPS) before use; no other abbreviation is invented."
+        "evidence": "U and UPS are spelled out in the left text ('rack units (U); uninterruptible power supply (UPS)') before use."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "White text on saturated blue on the storage bar, black bold names on white elsewhere."
+        "evidence": "White text on navy for the storage shelf, blue on white for reserved, black callouts on white; grey filler note is still legible."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark headline 'Twelve units stay reserved above the power supplies' on white; grey subtitle is readable."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stacked series with a key; the rack is a unit elevation."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The 'Filler panel' key is a tiny outlined swatch and text with no frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The key swatch is a thin white outlined strip with the words 'Filler panel', matching the strips by shape and text."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Dark 'Filler panel' text on white."
+        "evidence": "Bold near-black heading 'Twelve units stay reserved above the power supplies' and grey subtext on white have high contrast."
       }
     }
   },
@@ -167,6 +151,142 @@
           "rack-key": {
             "answer": "yes",
             "evidence": "Devices are set apart by fill, and the key explains exactly the three treatments used: solid blue 'Installed device', outlined white 'Filler panel' and dashed 'Reserved units'; named devices are labelled by leader lines at right, so the key repeats no labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4a0f8a9b1b1f60373d8461f0355af1504bd0d90dcdd6ab0a4af38588acbcd042",
+      "checklist": "sha256:4b95b5f5bdffb5fcca843d87616170e8c005676334bf2b5c5e68aa9dd2a1c767",
+      "images": {
+        "house": "sha256:3713e671f144a04a19add7b8c2b9ae4765d90fc52ed507fcda327bb1d6a735d4"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "rack-scale": {
+            "answer": "yes",
+            "evidence": "Caption 'Front face, 42U' and a numbered scale 1, 5, 10 ... 40 with tick marks along the left of the rack."
+          },
+          "rack-start-and-span": {
+            "answer": "yes",
+            "evidence": "Callouts give units, e.g. 'Server 03, units 37 to 38' and 'UPS 01, units 1 to 2'."
+          },
+          "rack-physical-order": {
+            "answer": "yes",
+            "evidence": "Blue bars sit at the stated heights: patch panel and switches at top, servers below, storage at 27-31, UPS at bottom, each spanning its units."
+          },
+          "rack-vacant-units": {
+            "answer": "yes",
+            "evidence": "Plain white 'Empty, units 17 to 26', dashed 'Reserved for expansion, units 5 to 16' and white outlined filler strips differ from solid blue devices."
+          },
+          "rack-device-identification": {
+            "answer": "yes",
+            "evidence": "Leader lines run from each blue bar to a bold model name at right; the storage shelf is also labelled on the bar itself."
+          },
+          "rack-key": {
+            "answer": "yes",
+            "evidence": "The key explains the thin outlined strip as 'Filler panel', which has no in-place label; empty and reserved are labelled in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Model names such as 'Dell PowerEdge R760 Server 01' tie by leader line to a specific bar."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Terms 'units', 'Empty' and 'Reserved' in labels match the subtitle wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "Devices are drawn as rack bars with callouts at right, not category labels aligned beside a bar chart."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle defines rack units (U) and uninterruptible power supply (UPS) before use; no other abbreviation is invented."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on saturated blue on the storage bar, black bold names on white elsewhere."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark headline 'Twelve units stay reserved above the power supplies' on white; grey subtitle is readable."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stacked series with a key; the rack is a unit elevation."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The 'Filler panel' key is a tiny outlined swatch and text with no frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key swatch is a thin white outlined strip with the words 'Filler panel', matching the strips by shape and text."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Dark 'Filler panel' text on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:04e404c34dfb89994f49692e16dd73d271cffd2a264bf3129fa16e83183a95be",
+      "checklist": "sha256:66b5b5187c831dffa384f41a7efc2dce377e5cf00547cda73b4a09ad2de36823",
+      "images": {
+        "house": "sha256:ee01d5d562e05db9b1e1d701ac5154c3d9d4497474dace92cbdaf231ea204b8a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "rack-scale": {
+            "answer": "yes",
+            "evidence": "The text block says Front face, 42U and the rack has a numbered scale at 1, 5, 10 up to 40 with tick marks per unit."
+          },
+          "rack-start-and-span": {
+            "answer": "yes",
+            "evidence": "Callouts give start and span, for example Server 02 units 35 to 36 and UPS 02 units 3 to 4, and Storage shelf units 27 to 31."
+          },
+          "rack-physical-order": {
+            "answer": "yes",
+            "evidence": "From bottom to top: UPS at 1 to 4, reserved 5 to 16, empty 17 to 26, storage 27 to 31, then servers, switches and patch panel at 42, each drawn across its own units."
+          },
+          "rack-vacant-units": {
+            "answer": "yes",
+            "evidence": "A white area labelled 10U empty, a blue outlined box 12U reserved, and thin white outlined filler strips at 32 and 39 differ from the dark installed devices."
+          },
+          "rack-device-identification": {
+            "answer": "yes",
+            "evidence": "Each dark device bar has a leader line to a callout with its model and role, and the storage shelf is labelled on its own bar."
+          },
+          "rack-key": {
+            "answer": "n/a",
+            "evidence": "Devices are not set apart by colour or marks: all installed gear is the same dark navy, and the one blue outlined reserved box is labelled in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Callouts name model and unit such as Dell PowerEdge R760 Server 01 units 33 to 34, joined to the bar by a leader line."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The heading says reserved above the power supplies and the rack shows 12U reserved and UPS units, using matching words."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: the rack elevation has callouts on the right joined by leader lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle defines rack units (U) and uninterruptible power supply (UPS) before they are used in labels."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "White text on the dark storage shelf bar and dark callout text on white are high contrast, and blue reserved text is clear on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heading is bold near black on white and the grey description beneath it stays readable."
           }
         }
       }

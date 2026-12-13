@@ -74,7 +74,7 @@
     },
     {
       "id": "subnet-plan-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Does every line style, border and fill the diagram uses explain itself, by a label in place, by the heading's claim for the one lit route or range, or by a key kept only for notation a label cannot settle, and does any key repeat nothing labelled in place?",
       "source": {
         "id": "C4C",
         "section": "General: 'Does the diagram have a key/legend?'; Elements: meaning of colours and border styles."

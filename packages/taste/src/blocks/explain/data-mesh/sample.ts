@@ -37,7 +37,14 @@ const hub = "Governance"
 const platform = "Data platform"
 
 const shared: readonly MeshElement[] = [
-  { name: "Catalogue", layer: hub, type: "catalogue", technology: "Glue", does: "", icon: "aws/glue" },
+  {
+    name: "Catalogue",
+    layer: hub,
+    type: "catalogue",
+    technology: "Glue",
+    does: "Registers each product",
+    icon: "aws/glue",
+  },
   { name: "Access rules", layer: hub, type: "governance", technology: "IAM", does: "", icon: "aws/iam" },
   { name: "Storage", layer: platform, type: "platform", technology: "S3", does: "", icon: "aws/s3" },
   { name: "Pipelines", layer: platform, type: "platform", technology: "Glue", does: "", icon: "aws/glue" },

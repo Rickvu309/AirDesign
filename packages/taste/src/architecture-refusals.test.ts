@@ -355,7 +355,7 @@ const requestPath: Props = {
     {
       from: "CloudFront",
       to: "Load balancer",
-      says: "Forwards request",
+      says: "Forwards checkout requests",
       over: "HTTPS",
     },
     {
@@ -467,7 +467,7 @@ describe("architecture refusals name the exact change", () => {
   it("names the characters a request-path lane holds", () => {
     const note = said("request-path", requestPath)!
     expect(note).toMatch(
-      /^request-path: shorten "Forwards request" on CloudFront to Load balancer to \d+ characters or fewer in total, spaces included, such as "Sends data", so its label fits the lane between cards/u,
+      /^request-path: shorten "Forwards checkout requests" on CloudFront to Load balancer to \d+ characters or fewer in total, spaces included, such as "Sends data", so its label fits the lane between cards/u,
     )
     const short = {
       ...requestPath,

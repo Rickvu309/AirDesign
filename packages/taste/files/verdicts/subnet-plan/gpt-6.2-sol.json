@@ -1,0 +1,37 @@
+{
+  "block": "subnet-plan",
+  "definition": "sha256:fa4f275950bc283cb8215cd2043c8e46b04864a6fe070fbf68326dd4a5279504",
+  "checklist": "sha256:aa3beee6693b9d9357fd459584a938037cd5329ce287a91f2847d8367a0a3477",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:2329caa5761293eae039fffa917be72851cf75caeb2683d51cd70b66c9d79b87"
+  },
+  "answers": {
+    "house": {
+      "subnet-plan-key": {
+        "answer": "yes",
+        "evidence": "The outer gray frame is labeled prod-vpc. The heading and inline default route explain the blue public enclosure, and gray App and Data cells align with the named private tables under their zone columns."
+      },
+      "subnet-plan-route-attachment": {
+        "answer": "yes",
+        "evidence": "The blue public route-table enclosure spans all three public subnets. The App and Data entries in each zone align above that column's named private table, such as private-1b."
+      }
+    }
+  },
+  "decisions": {
+    "subnet-plan-key": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+      "reason": "Opus and Sonnet split on this rule; the third judge answered yes with its own evidence"
+    },
+    "subnet-plan-route-attachment": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+      "reason": "Opus and Sonnet split on this rule; the third judge answered yes with its own evidence"
+    }
+  }
+}

@@ -213,7 +213,11 @@ describe("a block dragged below the size its content fits", () => {
   }, 30_000)
 
   it("holds a block whose stored height has a fraction at its stop, and lands what it showed", async () => {
-    const path = placed("request-path")
+    const whole = placed("request-path")
+    const at = doom.propOf(whole.view.nodes.get(whole.root), "box")!
+    const fraction = landed(whole.view, [{ node: whole.root, prop: "box", value: { ...at, h: at.h + 0.4 } }])
+    if (doom.isRefusal(fraction)) throw new Error(JSON.stringify(fraction))
+    const path = { ...whole, view: fraction.after }
     const { last, pushed, box } = await dragged(path, {
       grip: "bottom",
       to: (at) => ({ x: at.x, y: at.y + Math.round(at.h * 0.6) }),

@@ -162,7 +162,7 @@ export function slidePlan(mesh: Mesh, kit: Kit, sizes: Sizes): Plan {
     gutters.set(wire, gutterAt(side === "left" ? zone.x + zone.w : zone.x - sizes.gutter))
   })
   for (const [side, group] of sideGroups) {
-    const at = side === "left" ? 0 : 1
+    const at = side === "right" ? 0 : 1
     const own = domains[at]!
     const placed = column(
       group,

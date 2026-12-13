@@ -27,11 +27,10 @@ describe("O2a blocks in the labelled card style", () => {
         expect(texts(name, id).filter((each) => /[[\]]/u.test(each))).toEqual([])
       })
 
-  it("puts a kind label above each service name", () => {
+  it("writes each service as its name, one role line and its kind with its technology, never in capitals", () => {
     const words = texts("request-path", "consulting")
-    expect(words).toContain("DATABASE\nAURORA\nOrders store\nReads order data")
-    const card = drawn("request-path", "consulting").find(({ chars }) => chars.startsWith("DATABASE"))!
-    expect(card.spans.map(({ bold }) => bold === true)).toEqual([false, true, false])
+    expect(words).toEqual(expect.arrayContaining(["Orders store", "Reads order data", "Database, Aurora"]))
+    expect(words.filter((each) => each.includes("DATABASE"))).toEqual([])
   })
 
   it("sets edge network link protocols in bold", () => {

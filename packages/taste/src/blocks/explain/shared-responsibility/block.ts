@@ -8,6 +8,7 @@ import {
   cellsFrame,
   distinct,
   end,
+  gridCell,
   isRecord,
   roomOf,
   isWords,
@@ -101,7 +102,7 @@ function checked(list: readonly Layer[], models: readonly string[], provider: st
 
 const ownerWords = (owner: Owner, provider: string) =>
   owner === "provider" ? provider : owner === "customer" ? "Customer" : "Shared"
-const ownerFill = { customer: "empty", shared: "sequential 2", provider: "sequential 4" } as const
+const ownerLook = { customer: "bare", shared: "plain", provider: "quiet" } as const
 
 type Plan = {
   readonly columns: ReturnType<typeof spans>
@@ -155,7 +156,7 @@ function boundary(list: readonly Layer[], plan: Plan, kit: Kit): readonly Child[
     const y = yOf(at)
     const x = column.at + column.size + gapX / 2
     const step = (props: { readonly name: string; readonly points: readonly Point[] }, box: Box) =>
-      placed(kit, "line", { ...props, emphasis: "emphasised" }, box)
+      placed(kit, "line", { ...props, emphasis: "muted", on: "comparison" }, box)
     const left = at === 0 ? column.at : column.at - gapX / 2
     const right = at === models.length - 1 ? column.at + column.size : x
     const flat = step(
@@ -174,12 +175,65 @@ function boundary(list: readonly Layer[], plan: Plan, kit: Kit): readonly Child[
   })
 }
 
+const inset = (box: Box, kit: Kit): Box => {
+  const pad = kit.number("{space.300}")
+  return { ...box, x: box.x + pad, w: box.w - pad }
+}
+
+function kept(list: readonly Layer[], plan: Plan, kit: Kit, focus: string, provider: string): readonly Child[] {
+  const named = focus.trim().toLowerCase()
+  if (named === "none") return []
+  const owner = (named === "" ? "customer" : named) as Owner
+  if (!owners.includes(owner))
+    refuse("focus", "light the rows one owner keeps in every model: customer, shared, provider or none")
+  const every = list.map(({ owners: given }) => given.every((each) => each === owner))
+  const from = every.indexOf(true)
+  if (from === -1) return []
+  const count = every.indexOf(false, from)
+  const rows = (count === -1 ? list.length : count) - from
+  const gapY = kit.number("{sizing.sharedResponsibility.gap.y}")
+  const first = plan.rows[from]!
+  const last = plan.rows[from + rows - 1]!
+  const weight = kit.number("{stroke.regular}")
+  const top = first.at - gapY / 2 - weight / 2
+  const bottom = last.at + last.size + gapY / 2 - weight / 2
+  const edge = (name: string, points: readonly Point[], box: Box) =>
+    placed(kit, "line", { name, points, emphasis: "emphasised" }, box)
+  const across: Point[] = [
+    [0, fixedFacts.half],
+    [1, fixedFacts.half],
+  ]
+  const down: Point[] = [
+    [fixedFacts.half, 0],
+    [fixedFacts.half, 1],
+  ]
+  return [
+    edge("Customer range top", across, { x: 0, y: top, w: plan.w, h: weight }),
+    edge("Customer range bottom", across, { x: 0, y: bottom, w: plan.w, h: weight }),
+    edge("Customer range left", down, { x: 0, y: top, w: weight, h: bottom - top + weight }),
+    edge("Customer range right", down, { x: plan.w - weight, y: top, w: weight, h: bottom - top + weight }),
+    placed(
+      kit,
+      "label",
+      {
+        name: "Customer range label",
+        text: `${ownerWords(owner, provider)} in every model`,
+        size: "small",
+        emphasis: "emphasised",
+        alignV: "center",
+      },
+      boxOf(plan.columns[0]!, { at: 0, size: plan.head }),
+    ),
+  ]
+}
+
 function drawing(
   list: readonly Layer[],
   models: readonly string[],
   provider: string,
   room: number,
   kit: Kit,
+  focus: string,
 ): LayoutFrame {
   checked(list, models, provider)
   const plan = planOf(list, models, room, kit)
@@ -198,47 +252,26 @@ function drawing(
     ...list.flatMap((layer, row) => [
       placed(
         kit,
-        "node",
-        { name: `Layer: ${layerKeys[row]!}`, text: layer.name.trim(), tone: "quiet", size: "small", inset: "compact" },
-        boxOf(plan.columns[0]!, plan.rows[row]!),
+        "label",
+        { name: `Layer: ${layerKeys[row]!}`, text: layer.name.trim(), size: "subheading", alignV: "center" },
+        inset(boxOf(plan.columns[0]!, plan.rows[row]!), kit),
       ),
       ...models.map((_, at) =>
-        placed(
-          kit,
-          "heat-cell",
-          {
-            name: `Owner: ${layerKeys[row]!} in ${modelKeys[at]!}`,
-            value: ownerWords(layer.owners[at]!, provider.trim()),
-            fill: ownerFill[layer.owners[at]!],
-          },
+        gridCell(
+          `Owner: ${layerKeys[row]!} in ${modelKeys[at]!}`,
+          layer.owners[at] === "customer"
+            ? ownerWords(layer.owners[at]!, provider.trim())
+            : `**${ownerWords(layer.owners[at]!, provider.trim())}**`,
           boxOf(plan.columns[at + 1]!, plan.rows[row]!),
+          ownerLook[layer.owners[at]!],
+          { style: "body2" },
         ),
       ),
     ]),
     ...boundary(list, plan, kit),
-    placed(kit, "legend", keyProps(provider), boxOf(plan.columns[0]!, top)),
+    ...kept(list, plan, kit, focus, provider.trim()),
   ]
   return cellsFrame("Responsibility stacks", plan.w, plan.h, children)
-}
-
-function keyProps(provider: string) {
-  return {
-    name: "Key",
-    entries: [
-      {
-        part: "line",
-        words: `Below the line: ${provider.trim()} only`,
-        props: {
-          emphasis: "emphasised",
-          points: [
-            [0, fixedFacts.half],
-            [1, fixedFacts.half],
-          ],
-        },
-      },
-    ],
-    sampleSize: "diagram",
-  }
 }
 
 const guidance = [
@@ -263,11 +296,15 @@ export const sharedResponsibility = defineBlock({
     provider: filled(azureProvider, "the provider's short name, written in its cells and the key"),
     models: names(azureModels, { min: 2, max: most.models }, "service models from left to right"),
     layers,
+    focus: text(
+      "",
+      "the owner whose rows to outline where it keeps them in every model: customer, shared or provider; empty outlines the customer's, none outlines nothing",
+    ),
   },
   variants: [],
   advice: "Split the stack at a layer boundary over two slides.",
   fitWidth: true,
-  build: ({ title, subtitle, provider, models, layers: list }, kit, _form, width): LayoutFrame => {
+  build: ({ title, subtitle, provider, models, layers: list, focus }, kit, _form, width): LayoutFrame => {
     const w = roomOf(kit, width, "{sizing.sharedResponsibility.minimum.w}")
     return {
       type: "frame",
@@ -279,7 +316,7 @@ export const sharedResponsibility = defineBlock({
       },
       children: [
         chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit),
-        drawing(list, models, provider, w, kit),
+        drawing(list, models, provider, w, kit, focus),
       ],
     }
   },

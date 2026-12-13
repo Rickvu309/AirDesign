@@ -178,7 +178,7 @@ function readsOf(
 }
 
 export type Side = "left" | "right"
-export const sideOf = (index: number): Side => (index % 2 === 0 ? "left" : "right")
+export const sideOf = (index: number): Side => (index % 2 === 0 ? "right" : "left")
 export const rowOf = (index: number) => Math.floor(index / 2)
 
 export function readersOf(mesh: Mesh, group: Group) {

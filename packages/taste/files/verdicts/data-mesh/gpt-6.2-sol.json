@@ -1,0 +1,81 @@
+{
+  "block": "data-mesh",
+  "definition": "sha256:e9a3294711cf56e4206fdb1abeb7c24551f9f2efb0b7436a0ae36cc481b064b3",
+  "checklist": "sha256:a5a9f6112f0eca88afe24b933c80505985cb1e9d1d386938f7776fa181b1d78e",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:08b2dc50d7e5d58fe67e0537fcfb0259d25e6bcd7c1916319f43a454487b9c65",
+      "checklist": "sha256:a5a9f6112f0eca88afe24b933c80505985cb1e9d1d386938f7776fa181b1d78e",
+      "images": {
+        "house": "sha256:a4c262b70a30aa0fee5d48be22694675688c0dbdea699b5b57dbd1457a0990a2"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "data-mesh-notation-key": {
+            "answer": "yes",
+            "evidence": "The heading explains the blue Athena-to-Marketing arrow and its blue endpoint outlines. The gray registration links lead to the captioned Catalogue, and shaded areas carry domain, governance or platform names."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f20df6fc18f6ee7587778fbab3ab9d3bd545e8c9b69cb29db295af3a11805b22",
+      "checklist": "sha256:a5a9f6112f0eca88afe24b933c80505985cb1e9d1d386938f7776fa181b1d78e",
+      "images": {
+        "house": "sha256:484ade96b3988923c4ae521069360dc1890a5be9272bb7a205574ce2295c64db"
+      },
+      "decisions": {
+        "data-mesh-notation-key": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+          "reason": "Opus and Sonnet split; the third judge reads the grey links as registrations into the captioned Catalogue"
+        },
+        "data-mesh-product-ports": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+          "reason": "Opus and Sonnet split on this rule; the third judge answered yes with its own evidence"
+        },
+        "data-mesh-platform-governance": {
+          "decidedBy": "majority",
+          "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+          "reason": "Opus and Sonnet split on this rule; the third judge answered yes with its own evidence"
+        }
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "data-mesh-product-ports": {
+            "answer": "yes",
+            "evidence": "The Orders domain groups the Aurora Order log source, the Orders product owned by the Order team, and the Athena table port."
+          },
+          "data-mesh-platform-governance": {
+            "answer": "yes",
+            "evidence": "A common Data platform band beneath the domains offers Storage and Pipelines. The separate Governance panel lists IAM access rules, while Profiles and Orders retain their team owner labels."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "data-mesh-product-ports",
+          "reasons": ["Its majority decisions were on the previous drawing; Opus and Sonnet now agree on every pair"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "data-mesh-platform-governance",
+          "reasons": ["Its majority decisions were on the previous drawing; Opus and Sonnet now agree on every pair"],
+          "settledBy": []
+        }
+      ]
+    }
+  ]
+}
