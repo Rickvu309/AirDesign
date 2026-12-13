@@ -87,6 +87,25 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Shell
   parts:[{name:"Shell",material:"Shell",shape:{kind:"mesh",vertices,faces,subdivide:3,creases:[[0,1],[1,2],[2,3],[3,0]]}}]});
 ```
 
+## Sculpt an organic form
+
+For fruit, animals, hands and anatomy, blend solids into one smooth skin. Give each colour its own sculpt part.
+
+```
+const slide = insert({kind:"slide"});
+const pear = {kind:"sculpt",blend:8,resolution:64,primitives:[
+  {kind:"sphere",at:[0,0,14],radius:14},
+  {kind:"capsule",points:[[0,0,14],[2,0,36]],radius:[11,6]},
+  {kind:"sphere",at:[0,0,-1],radius:3,subtract:true}]};
+const stem = {kind:"sculpt",primitives:[{kind:"capsule",points:[[2,0,38],[4,0,46]],radius:1}]};
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Skin",color:"#a8b832"},{name:"Wood",color:"#5a3d22"}],ground:0.5},
+  parts:[{name:"Pear",material:"Skin",shape:pear},{name:"Stem",material:"Wood",shape:stem}]});
+```
+
+- A `sculpt` joins up to 64 `primitives` in order: `sphere` (`at`, `radius`), `ellipsoid` (`at`, `radii`, `rotate`), `box` (`at`, `size`, `round`, `rotate`), `torus` (`at`, `radius`, `tube`, `rotate`) and `capsule`, a limb or vessel through 2 to 32 `points` with one `radius` or one per point.
+- `blend` rounds each joint by that distance; a primitive's own `blend` overrides it. `subtract:true` carves a primitive from what came before.
+- `resolution` 16 to 96 (default 48) sets cells along the longest side. A feature thinner than two cells is refused with the resolution that keeps it.
+
 ## Frame and check
 
 List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.
