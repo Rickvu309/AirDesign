@@ -145,6 +145,11 @@ function drawing(
     const told = [kind, technology].filter(Boolean).join(", ")
     return [told, own ? interfaces(part) : ""].filter(Boolean).join("\n")
   }
+  const rank = Math.round(
+    kit.labelSize("Ag", "body").h * kit.number("{sizing.componentView.rankLines}") -
+      kit.labelSize("Ag", "label").h -
+      kit.number("{sizing.rows.fieldInset}"),
+  )
   const { lit, links } = litPath(path, input.links)
   const graph = rowsLayout(
     {
@@ -159,9 +164,11 @@ function drawing(
       fillHeight:
         tall > 0
           ? tall -
-            kit.number("{sizing.rows.headRoom}") -
             kit.labelSize(`**${finding.trim()}**`, "body", fill).h -
-            kit.number("{gap.related}")
+            kit.number("{gap.related}") -
+            (protocolKey(input.links) === ""
+              ? 0
+              : kit.number("{gap.related}") + kit.labelSize(protocolKey(input.links), "caption", fill).h)
           : undefined,
       zones: [
         {
@@ -176,7 +183,8 @@ function drawing(
       gap: {
         column: kit.number("{sizing.componentView.columnGap}"),
         row: kit.tight("{sizing.componentView.rowGap}"),
-        people: kit.tight("{sizing.componentView.peopleGap}"),
+        people: rank,
+        most: rank,
         side: kit.number("{sizing.componentView.sideGap}"),
       },
       above: single,
@@ -211,7 +219,7 @@ export const componentView = defineBlock({
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
-  spacing: { "sizing.componentView.peopleGap": "{space.1600}", "sizing.componentView.rowGap": "{space.1200}" },
+  spacing: { "sizing.componentView.rowGap": "{space.1200}" },
   advice: split,
   bodyWidthAdvice: {
     field: "elements",

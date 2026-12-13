@@ -134,7 +134,7 @@ export function rowsView(
         flipV: false,
       },
       sizing: hug ? { w: "fixed", h: "hug", minH: height } : { w: "fixed", h: "fixed" },
-      layout: { mode: "column", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "top-left" },
+      layout: { mode: "column", gap, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-left" },
     },
     children: [
       kit.part(

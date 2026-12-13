@@ -72,8 +72,6 @@ export function tokenRoute(
     role: [part.does.trim(), part.technology.trim()].filter(Boolean).join(", "),
     technology: "",
   })
-  const column = (width - tile) / Math.max(1, ranked.length - 1)
-  const centre = new Map(ranked.map(({ name }, at) => [name.trim(), tile / 2 + column * at]))
   const gap = kit.number("{space.300}")
   const titleH = kit.labelSize(`**${title}**`, "body", width).h
   const captionH = kit.labelSize(caption, "caption", width).h
@@ -82,12 +80,49 @@ export function tokenRoute(
   const top = fenceTop + label
   const pad = kit.number("{space.300}")
   const natural = ranked.map((part) => serviceFootprint(shown(part), tiled).w + kit.number("{space.100}"))
-  const facing = column + tile - pad
+  const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0)
+  const even = (width - tile) / Math.max(1, ranked.length - 1)
+  const cardGap = Math.min(
+    kit.number("{sizing.authFlow.cardGap}"),
+    (width - sum(natural)) / Math.max(1, ranked.length - 1),
+  )
+  const circle = kit.number("{part.marker-number.size}")
+  const head = kit.number("{space.150}") + kit.number("{space.300}")
+  const rank = new Map(ranked.map(({ name }, at) => [name.trim(), at]))
+  const stepRoom = (text: string) => kit.labelSize(text, "caption").w + circle / 2 + pad + head
+  const needs = ranked.slice(1).map((_, at) =>
+    Math.max(
+      0,
+      ...steps
+        .filter(({ from, to }) => Math.min(rank.get(from.trim()) ?? -1, rank.get(to.trim()) ?? -1) === at)
+        .filter(({ from, to }) => Math.abs((rank.get(from.trim()) ?? 0) - (rank.get(to.trim()) ?? 0)) === 1)
+        .map(({ label, does }) => Math.max(stepRoom(`**${label.trim()}**`), stepRoom(together(does)))),
+    ),
+  )
+  const paired = ranked
+    .slice(1)
+    .map((_, at) =>
+      Math.max(
+        needs[at]!,
+        at === ranked.length - 2 ? natural[at]! + natural[at + 1]! - tile + cardGap : natural[at]! + cardGap,
+      ),
+    )
+  const spacing = cardGap >= pad && tile + sum(paired) <= width ? paired : paired.map(() => even)
+  const inset = (width - tile - sum(spacing)) / 2
+  const finish = width - inset
+  const indexOf = new Map(ranked.map(({ name }, at) => [name.trim(), at]))
+  const centre = new Map(ranked.map(({ name }, at) => [name.trim(), inset + tile / 2 + sum(spacing.slice(0, at))]))
+  const after = (name: string) => spacing[indexOf.get(name.trim())!]
+  const before = (name: string) => spacing[indexOf.get(name.trim())! - 1]
+  const roomOf = (at: number) => spacing[at] ?? spacing[at - 1] ?? width - tile
+  const facing = even + tile - pad
   const crowded =
-    ranked.length > kit.number("{sizing.authFlow.crowdedParts}") && natural.at(-1)! + natural.at(-2)! > facing
+    spacing !== paired &&
+    ranked.length > kit.number("{sizing.authFlow.crowdedParts}") &&
+    natural.at(-1)! + natural.at(-2)! > facing
   const marks = ranked.map((part, at) => {
     const said = crowded ? { ...shown(part), short: true } : shown(part)
-    const w = Math.min(natural[at]!, crowded && at >= ranked.length - 2 ? facing / 2 : column - pad)
+    const w = Math.min(natural[at]!, crowded && at >= ranked.length - 2 ? facing / 2 : roomOf(at) - pad)
     const size = serviceFootprint(said, tiled, w - tile - serviceSizes(tiled).gap)
     const flip = part === ranked.at(-1) && ranked.length > 1
     const x = centre.get(part.name.trim())! + (flip ? tile / 2 - w : -tile / 2)
@@ -97,7 +132,6 @@ export function tokenRoute(
   const lane = top + gap / 2 + headH + gap / 2
   const bottom = height
   const pitch = (bottom - lane) / Math.max(1, steps.length)
-  const circle = kit.number("{part.marker-number.size}")
   const lineH = kit.labelSize("Ag", "caption").h
   const near = kit.number("{space.050}")
   if (pitch < 2 * (lineH + near))
@@ -107,7 +141,7 @@ export function tokenRoute(
       if (!centre.has(end.trim())) refuse("steps", `step ${String(at + 1)} names ${quote(end)}, which is not in parts`)
   const reaches = steps.map(({ from, to }) => {
     const [one, two] = [centre.get(from.trim())!, centre.get(to.trim())!]
-    const wide = one === two ? column : circle / 2
+    const wide = one === two ? Math.max(after(from) ?? 0, before(from) ?? 0) : circle / 2
     return { low: Math.min(one, two) - wide, high: Math.max(one, two) + wide }
   })
   const freeRows = (at: number, left: number, right: number) => {
@@ -150,17 +184,16 @@ export function tokenRoute(
     const self = from.trim() === to.trim()
     const sign = Math.sign(end - start) || 1
     const ringX = start
-    const head = kit.number("{space.150}") + kit.number("{space.300}")
-    const leftward = self && start + column > width
+    const leftward = self && after(from) === undefined
     const left = self
       ? leftward
-        ? Math.max(0, start - column + pad)
+        ? Math.max(inset, start - (before(from) ?? width) + pad)
         : start + circle / 2 + pad
       : Math.min(start, end) + (sign > 0 ? circle / 2 + pad : head)
     const right = self
       ? leftward
         ? start - circle / 2 - pad
-        : Math.min(width, start + column) - pad
+        : Math.min(finish, start + (after(from) ?? width)) - pad
       : Math.max(start, end) - (sign < 0 ? circle / 2 + pad : head)
     const room = right - left
     const below = pitch * freeRows(at, left, right) - 2 * near - lineH
@@ -274,8 +307,9 @@ export function tokenRoute(
     if (members.length === 0) return []
     const last = members.includes(ranked.at(-1)!) && ranked.length > 1
     const first = Math.min(...members.map(({ name }) => centre.get(name.trim())!)) - tile / 2
-    const left = last && members.length === 1 ? width - column + pad : first
-    const right = last ? width : Math.max(...members.map(({ name }) => centre.get(name.trim())!)) + column - pad
+    const tail = members.at(-1)!.name
+    const left = last && members.length === 1 ? finish - (spacing.at(-1) ?? width) + pad : first
+    const right = last ? finish : centre.get(tail.trim())! + (after(tail) ?? width) - pad
     return [
       kit.part(
         "label",

@@ -26,9 +26,9 @@ function longerNames(name: string, suffix: string) {
 }
 
 it.each([
-  { name: "component-view", format: "wide", suffix: " Customer Identity Gateway" },
-  { name: "component-view", format: "standard", suffix: " Hub Gateway" },
-  { name: "system-landscape", format: "standard", suffix: " Hub" },
+  { name: "component-view", format: "wide", suffix: " Customer Identity Gateway Federation Service" },
+  { name: "component-view", format: "standard", suffix: " Hub Gateway Federation" },
+  { name: "system-landscape", format: "standard", suffix: " Hub Platform" },
 ])(
   "refuses an update to $name ($format) with the words insert refuses the same props with",
   async ({ name, format, suffix }) => {
@@ -46,7 +46,7 @@ it.each([
     const before = await by.execute(`get({ target: "${target}" }).box`, deck)
     const updated = await by.execute(`update(${JSON.stringify({ target, props })})`, deck)
     expect(updated.ok).toBe(false)
-    const note = (fields: unknown) => String((fields as { note: string }).note).replace(/^.*?field box\. /, "")
+    const note = (fields: unknown) => String((fields as { note: string }).note).replace(/^.*?at line \d+: /, "")
     expect(note(updated.fields)).toBe(note(inserted.fields))
     const after = await by.execute(`get({ target: "${target}" }).box`, deck)
     expect(after.fields).toEqual(before.fields)

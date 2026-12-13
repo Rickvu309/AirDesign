@@ -48,14 +48,30 @@ export const placedOf = (end: doom.Doom): readonly Placed[] =>
   [...end.nodes.values()].flatMap((node) => {
     if (!doom.onDeck(end.nodes, node.id) || node.type === "deck" || node.type === "slide") return []
     const kind = doom.propOf(node, "geometry")?.kind
-    return [{ node, text: doom.propOf(node, "text")?.chars ?? "", line: kind === "line", icon: kind === "icon" }]
+    return [{ node, text: wordsOn(end, node), line: kind === "line", icon: kind === "icon" }]
   })
+
+export function wordsOn(end: doom.Doom, node: doom.Node) {
+  const own = doom.propOf(node, "text")?.chars ?? ""
+  if (own !== "" || doom.propOf(node, "geometry")?.kind !== "line") return own
+  const label = `${doom.propOf(node, "name") ?? ""} label`
+  const parent = doom.parentOf(node)
+  const beside = parent === undefined ? [] : doom.childrenOf(end, parent.id)
+  const found = beside.find((each) => doom.propOf(each, "name") === label)
+  return found === undefined ? "" : (doom.propOf(found, "text")?.chars ?? "")
+}
+
+export const isZone = (end: doom.Doom, holder: doom.Node | undefined) =>
+  holder?.type === "frame" &&
+  (doom.propOf(holder, "stroke")?.dash === "dash" ||
+    doom
+      .childrenOf(end, holder.id)
+      .some((child) => doom.propOf(child, "name") === `${doom.propOf(holder, "name")} tab`))
 
 export function depthOf(end: doom.Doom, id: doom.NodeId): number {
   let depth = 0
   for (let at = doom.parentOf(end.nodes.get(id))?.id; at !== undefined; at = doom.parentOf(end.nodes.get(at))?.id) {
-    const holder = end.nodes.get(at)
-    if (holder?.type === "frame" && doom.propOf(holder, "stroke")?.dash === "dash") depth += 1
+    if (isZone(end, end.nodes.get(at))) depth += 1
   }
   return depth
 }
@@ -72,7 +88,7 @@ export const containerView: Scenario = {
     return (
       icons.length === 2 &&
       icons.every(({ node }) => depthOf(end, node.id) === 1) &&
-      placed.some(({ node, text }) => text.includes("PERSON") && depthOf(end, node.id) === 0) &&
+      placed.some(({ node, text }) => text === "Person" && depthOf(end, node.id) === 0) &&
       placed.some(({ node, text }) => text.includes("Mail relay") && depthOf(end, node.id) === 0) &&
       ["HTTPS", "SQL", "SMTP"].every((protocol) => labels.some(({ text }) => text.includes(protocol)))
     )

@@ -110,7 +110,7 @@ function partsOf(elements: readonly System[], domainOf: ReadonlyMap<string, stri
       name,
       layer: inside ? layer : "",
       type: person ? "Person" : "Software System",
-      technology: inside ? owner.trim() : person ? "" : "Outside system",
+      technology: inside ? (owner.trim() === "" ? "" : `Owner: ${owner.trim()}`) : person ? "" : "Outside system",
       does: does.trim(),
       icon,
     }
@@ -135,14 +135,17 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       fillHeight:
         tall > 0
           ? tall -
-            kit.number("{sizing.rows.headRoom}") -
             kit.labelSize(`**System landscape: ${input.estate.trim()}. ${input.finding.trim()}**`, "body", fill).h -
-            kit.number("{gap.related}")
+            kit.number("{gap.related}") -
+            (protocolKey(input.links) === ""
+              ? 0
+              : kit.number("{gap.related}") + kit.labelSize(protocolKey(input.links), "caption", fill).h)
           : undefined,
       limits: { across: 1, cardWidth: v("card.w") },
       gap: {
         column: v("columnGap"),
         row: v("rowGap"),
+        rowLeast: kit.number("{sizing.systemLandscape.rowLeast}"),
         people: v("peopleGap"),
         side: v("rowGap"),
         pad: v("pad"),

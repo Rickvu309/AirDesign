@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import type { Scenario } from "./suite-architecture.js"
+import { isZone, wordsOn } from "./suite-container-view.js"
 
 const centred = (slide: string, block: string, props: unknown) => `
 const v = variables({})
@@ -15,10 +16,10 @@ const texts = (end: doom.Doom) =>
     const geometry = doom.propOf(node, "geometry")
     return [
       {
-        text: doom.propOf(node, "text")?.chars ?? "",
+        text: wordsOn(end, node),
         line: geometry?.kind === "line",
         dashed: geometry?.kind === "line" && doom.propOf(node, "stroke")?.dash === "dash",
-        zone: node.type === "frame" && doom.propOf(node, "stroke")?.dash === "dash",
+        zone: isZone(end, node),
       },
     ]
   })

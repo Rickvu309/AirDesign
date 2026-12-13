@@ -22,6 +22,7 @@ export type RowsInput = {
     readonly column: number
     readonly externalColumn?: number
     readonly row: number
+    readonly rowLeast?: number
     readonly people: number
     readonly side: number
     readonly label?: number
@@ -30,6 +31,7 @@ export type RowsInput = {
     readonly labelRoom?: number
     readonly wideLabel?: number
     readonly spine?: number
+    readonly most?: number
   }
   readonly sideTop?: boolean
   readonly above?: boolean
@@ -139,8 +141,10 @@ function tiers(input: RowsInput, kit: Kit, { word: wordOf }: Laying): readonly K
   }
   const word = wordOf(input.parts, kit)
   const roomy = given - beside >= kit.number("{space.1600}") + kit.number("{space.1200}")
+  const upright = input.upright !== false && tile > 0 && Math.max(given, word) < kit.number("{sizing.rows.text.w}")
   return [
     kit,
+    ...(upright ? [narrowed({ "{sizing.rows.text.w}": Math.max(given, word) })] : []),
     ...(roomy ? [narrowed({ "{sizing.rows.text.w}": Math.max(given - beside, word) })] : []),
     narrowed({ "{sizing.rows.tile}": 0, "{sizing.rows.text.w}": Math.max(given, word) }),
   ]
@@ -217,6 +221,28 @@ function filled(input: RowsInput, kit: Kit, laying: Laying): Rows {
   const natural = laying.once(input, kit)
   const { fill, gap } = input
   const over = input.fillHeight !== undefined && input.fillHeight > 0 && natural.height > input.fillHeight
+  if (fill !== undefined && natural.width > fill && natural.spread > 0) {
+    const keep = 1 - (natural.width - fill) / natural.spread
+    if (keep >= kit.number("{sizing.rows.squeeze.2}")) {
+      const closer = (at: number) => Math.floor(at * keep)
+      const tightened = attempt(() =>
+        laying.once(
+          {
+            ...input,
+            gap: {
+              ...gap,
+              column: closer(gap.column),
+              labelRoom: gap.labelRoom ?? gap.column,
+              ...(gap.externalColumn === undefined ? {} : { externalColumn: closer(gap.externalColumn) }),
+              ...(gap.between === undefined ? {} : { between: closer(gap.between) }),
+            },
+          },
+          kit,
+        ),
+      )
+      if (tightened !== undefined && tightened.width <= fill) return taller(input, tightened, kit, laying)
+    }
+  }
   if (fill === undefined || natural.width >= fill || over) return taller(input, natural, kit, laying)
   const grow = Math.min(spread.most, 1 + (fill - natural.width) / Math.max(1, natural.spread))
   const wider = (at: number) => Math.floor(at * grow)
@@ -257,7 +283,7 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
             ...input,
             gap: {
               ...gap,
-              row: Math.floor(gap.row * keep),
+              row: Math.max(Math.min(gap.row, gap.rowLeast ?? 0), Math.floor(gap.row * keep)),
               people: Math.floor(gap.people * keep),
               ...(gap.spine === undefined ? {} : { spine: Math.floor(gap.spine * keep) }),
             },
@@ -284,7 +310,8 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
   }
   if (laid.rise <= 0) return laid
   const grow = Math.min(spread.most, 1 + (fillHeight - laid.height) / laid.rise)
-  const higher = (at: number) => Math.floor(at * grow)
+  const most = gap.most ?? kit.number("{sizing.rows.gapMost}")
+  const higher = (at: number) => Math.max(at, Math.min(most, Math.floor(at * grow)))
   try {
     const tall = once(
       {
