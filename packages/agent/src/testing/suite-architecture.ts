@@ -358,14 +358,14 @@ export const architectureScenarios: readonly Scenario[] = [
   {
     id: "architecture-aws-serverless",
     prompt:
-      "Draw our AWS serverless web architecture: shoppers reach a load balancer in a public subnet, which invokes a Lambda in a private subnet that writes to Aurora, all inside the AWS Cloud and a VPC. Keep the official icon colours. Label the shoppers’ link Sends orders [HTTPS] and label the other links with their protocols.",
+      "Draw our AWS serverless web architecture: shoppers reach a load balancer in a public subnet, which invokes a Lambda in a private subnet that writes to Aurora, all inside the AWS Cloud and a VPC. Keep the official icon colours. Label the shoppers’ link Sends orders via HTTPS and label the other links with their protocols.",
     theme: "technical",
     script: (slide) => blockScript(slide, "Orders run on Lambda behind one load balancer", serverless),
     landed: (end) =>
       iconsIn(end, "aws").length >= 3 &&
       original(iconsIn(end, "aws")) &&
       Math.max(...iconsIn(end, "aws").map(({ node }) => depthOf(end, node.id))) >= 3 &&
-      ["Sends orders [HTTPS]", "HTTP", "SQL"].every((label) => labels(end).includes(label)),
+      ["Sends orders via HTTPS", "HTTP", "SQL"].every((label) => labels(end).includes(label)),
     wrong: (slide) => blockScript(slide, "Orders run on Lambda behind one load balancer", { ...serverless, zones: [] }),
     reason: "tool",
   },

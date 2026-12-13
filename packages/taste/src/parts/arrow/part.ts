@@ -1,3 +1,4 @@
+import { architectureInk } from "../architecture-ink.js"
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
@@ -53,12 +54,13 @@ export const arrow = definePart({
     },
     head: "triangle",
     gap: "{part.arrow.gap}",
+    protocolFont: "{font.mono}",
     stemWeight: "{part.arrow.weight.stem}",
     landing: { "first-third": 1 / ports.thirds, "last-third": 2 / ports.thirds },
   },
   build: (
     { message, external, route, heads, treatment, ...props },
-    { axisHead, stemWeight, ...look },
+    { axisHead, stemWeight, protocolFont, ...look },
     _content,
     kit,
   ) => {
@@ -85,7 +87,12 @@ export const arrow = definePart({
       { ...props, heads: heads === "both" ? "both" : "one" },
       {
         ...look,
-        ...(treatment === "path" ? { weights: { ...look.weights, default: look.weights.muted } } : {}),
+        ...(treatment === "path"
+          ? {
+              colors: { ...look.colors, emphasised: architectureInk.color },
+              weights: { ...look.weights, default: look.weights.muted, emphasised: architectureInk.weight },
+            }
+          : {}),
         route,
         ...(heads === "none" ? { weights: { ...look.weights, default: stemWeight } } : {}),
         ...(message === "" ? {} : { route: "straight", dash: message === "reply" ? "dash" : "solid" }),
@@ -101,15 +108,20 @@ export const arrow = definePart({
       },
     )
     const text = line.props?.text
-    if (props.emphasis !== "emphasised" || typeof text !== "object") return line
+    if (typeof text !== "object") return line
+    const active = props.emphasis === "emphasised"
+    const path = treatment === "path"
+    if (!active && !path) return line
     const split = text.chars.indexOf("\n")
     const spans =
-      treatment === "path" && text.spans.length === 0
+      path && text.spans.length === 0
         ? [
-            { end: split > 0 ? split : text.chars.length, bold: true, color: { var: look.colors.emphasised } },
-            ...(split > 0 ? [{ end: text.chars.length, color: { var: look.colors.muted } }] : []),
+            { end: split > 0 ? split : text.chars.length, bold: active },
+            ...(split > 0 ? [{ end: text.chars.length, font: protocolFont, color: { var: look.colors.muted } }] : []),
           ]
-        : text.spans.map((span) => ({ ...span, color: { var: look.colors.emphasised } }))
+        : path
+          ? text.spans
+          : text.spans.map((span) => ({ ...span, color: { var: look.colors.emphasised } }))
     return {
       ...line,
       props: {

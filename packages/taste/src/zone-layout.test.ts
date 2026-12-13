@@ -197,7 +197,7 @@ describe("labelled architecture zones", () => {
       expect(left.box.w).toBe(right.box.w)
       expect(left.box.y).toBe(right.box.y)
       const props = grown.doom.nodes.get(grown.ids[label]!)
-      expect(doom.propOf(props, "text")?.chars).toBe("Forwards ID\n[HTTPS]")
+      expect(doom.propOf(props, "text")?.chars).toBe("Forwards ID\nHTTPS")
       const geometry = line.geometry
       if (geometry?.kind !== "line" || geometry.label === undefined) throw new Error("Expected a label plate")
       const start = left.box.x + left.box.w

@@ -3,163 +3,163 @@
   "unit": "block/system-context",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:e5113e1490307d97f4ea05449efd601b704899bec5a7e1c03835a094b11a5a76",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:e661b86fc47bf11f7be55b5b141afcacf041ab0220058d9e1d4e1fb7608da01d",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:cd8a2665ea0702a3bbd599ff56823936565f058af5b00c19d23bcac0afce8102",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:a9ce455df4984146e0473a0509ed7ab302c8cf227021aba0aae0bafd6e165d78",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:42f558896950025d2dcce0ba9085e32de8e5a099b1a3da9827594056f99e1c72",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:ea223a4357451eb7f0205add0a39f40657ddf62e37cf3c4c36f1bc152d217d03",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:b20b0624dbd04a233dac07d0dbbb3ebc95e10769a8d07ccd898b5bad1fa4248d",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:9a7d2458081274a8b3e621df5f37f9cef9a9baf44300afc861b9b1b53e4818af",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:34814a903523d5b35ccedd22754fc20d8ed92692bf4d84835472642a2ae63295",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:10badaaa9315fa6ed2ab4d2200171ce0fdb0c37016421d825ebdeb543cfb7af9",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:a06e63f8722239995aad03328c183d2b5495bbf2e056464f626c2816f4e3ccb7",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:bee0621f9c33070cb932d17233a2083f040c012621250683743371fc8c79e3ef",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:62382d4740e79b48b47945326ed773fb06c01dd2463a49d7a13ea702d0d3a224",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:8414e0d7cd598a9b9aad3be4e916bcaacb61026d9105da1b160464626ce961cd",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:3c5b70adc2311c561b4c2bea29f5f4083666de0a97efe656a433843834886979",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:46ed28c20c3eb8a91e7aa0b712a1aea317d10830174f79dac86699fc1e919929",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:45ab6390ac7ad77e9db02028775484304e54b5a494b7194d8784d60c08578ac4",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:eefc29dd7360a3e694dd76a948ff8d9b5ac0096fd0b63cc6ef17792d21367439",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:1306aebef22a32a202ca7abd14ec68332c08d60b7ed1ea09c6234c3e1d8c3432",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:bcca888c4c7ff26cb6a7084c56938be887da75f589a3328417d32dd12d5fc1af",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:c921d2636bc63092751a2bf1ce03404bf832850eea7c36c302f0340da4327e18",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:31d15a19110ab66a115c4f7a203e231ef12c03767a632d49b12c90d5527cf67a",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:0338a5bfda6b199ba773b5bb802440b221999402877c1ed95356fdd741b296b1",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:e9e1fb582faacbf83a362503dc7413af66a7e68ed0b38a8e9c8116305870ee47",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:19caabfdba58b510e55ba2a6c046240e0896b29095ce76af4f39f364f02c6cfa",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:31d15a19110ab66a115c4f7a203e231ef12c03767a632d49b12c90d5527cf67a",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:6b276af0688094a75fc8c483f4df2dd2478668df3668d52ea3ec1a814ef09cab",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:e9e1fb582faacbf83a362503dc7413af66a7e68ed0b38a8e9c8116305870ee47",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:16e5452c608a38fa02421a3931e994e5fe3d939f341facb05536fee3a6af0949",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:990303a3e526d4020d1217e7eb6b2481236adb76f522795a4de89abe7513ca03",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:a027225860059e0c17e296a763d46bdf35b7e8779a6e55c0907f067e727caf21",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:b4848d7d6865b6401ff7b67b9bf179477ae1b512865523688707c5d0d3e06c21",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:0c81250c506742904f0e2fd65d59bcf184ca283ff67bddd2a37914c69d68b74a",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:c7492f310ada96a96be5bf71b61b3bb5e4fe8a4cc54272c66afe55ebb7b0d2bb",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:656440aeaee3fea4d27a0fd921a7a073832b2d0af752d14e80a9fb81d3ad904d",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:6db03d9cc8533bf84e4ee910928fc8e9ce6350d1b958a8eea069547b34d217bb",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:6d37d1af20878a968cea133bba1fa69ef67bb128b51927fdc102b3b83ac8a979",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:8ecc1b5d223ae026f861b05bc83d3027a33a53aa31162c7045ffd478391c742e",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:8c212bc89f087bd1de60596612094bcd06004c3cb3c4fbbec747e84b684cbaa7",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:aa015ec4f99390b2a3586fd3d71ea034b8ec4ef22c0a3ea8484904b3f3cac626",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:882075ada5d89b29aac191120df75624937fb45eebcec13cb986d44e17dd2ef2",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:4d36195e5d15beac3f61f6d8b04858eb9e286f2378c72f1fb01f906533260a59",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:0261b57ef692a86db994af7c530bc6208acbc7860e51cea9dfa0bfae4770146e",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:8867e35d19608865c88e1d84c1f2e9eceaa68633b3e1981654b4fcce11c49e59",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:21abd53bc968992722104cb1effa66deb6bd688c903d6c20b516ecdaacb6451c",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:9fac090dad664cc9df7cf9f20361e7418bd2173a0849916dd706fa8ff5381ea5",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:9cc607f40edd93f4845bbec0ac895ea5b0fc7a141e5bfeeec6c2eaf8b1bfc163",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:e6c229b1f18bf0bc9df0a8eaeddeac71ad74ed27160555daae80156db132e057",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:75ade8562ed4cc7cb503d64644c7d13130b9caa7f51ec5229d1696c3407824c9",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:3f2b5741dc767d9f8a59bab1d8a84864bb94f4ae63be5d5d8014f1bf7f760d65",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:ea8c30870870c364fc12c2cacd0c5ee1160dd5399d1525f44f2f22fefc1769cc",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:bc1853b530718a992d470574798e1cfbe46e2c0428674ee8875e6f49a5c00868",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:1fe07e36cd0b71f7b44360aa812e19ad552618de73ea0afea7bcfbd1708a83a9",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:26c5dc308ff8db0885992804d01b033996911438ec159e33ae9b6c8257258d5b",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:7eed475514542b8518b84809e471c45b589dcb38773ccf1a4aebbfdc6737a0c2",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:a13c905a66b9e0070d8bb3f7b184d799d8fc48dac094113af492f5ca27852922",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:4db4751516612b202d2a0b59cfcecf21cac19903b11d313baa75a764690cf17c",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:165916b206f0530b6a3d1568e45df9175432a61bed642a4c612b04e9834e13f0",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:41f6916fe9f12527ca2c205e64103ec383a9540a9d7090408b8ac8d426f06d3a",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:8dfa1565c7c22c6eb1d6356a044e059b4ef0c26a7069ed96913e922a2b129890",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:b1351446f2ecfa098200759fd612fc04a516c9375da46242a802f620a41ca35d",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:45b64d979ddcee401448e6b8303a405d455c0281075fae367df123182aa486e9",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:279133ecef72e635c31e5f6ce13dd41e90b6fb287873647847f9b66024eb2d39",
-      "by": "Use a hollow outline for external people and systems in the diagram and its key",
+      "data": "sha256:0791efc414012e4da645bf5e8cf665dab71c882cc5c37b86f9508a2e1a7bf75e",
+      "by": "Use outline weight and contrast to identify the system in scope",
       "at": "2026-12-13"
     }
   }

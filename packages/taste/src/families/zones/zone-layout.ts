@@ -388,6 +388,7 @@ export function zoneLayout(
   const compact =
     cards === "symbol" && layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 2)
   const detail = compact ? "compact-symbol" : cards
+  const visual = cards === "symbol" || cards === "service"
   const cables = connect(links, rankOf, cards)
   const across = cables.filter(({ start, end }) => start !== end)
   const vertical = cables.filter(({ start, end }) => start === end)
@@ -473,6 +474,7 @@ export function zoneLayout(
         step,
         emphasised: emphasisePath ? path : [],
         spread: spreadPorts,
+        visual,
         tiled,
         stacked:
           stacks === undefined
@@ -507,7 +509,7 @@ export function zoneLayout(
     stacks === undefined
       ? []
       : dashedLines(
-          verticalLinks(stacks.links, columns, cardTop, keyFor, kit, plainLabels, emphasisePath ? path : []),
+          verticalLinks(stacks.links, columns, cardTop, keyFor, kit, plainLabels, emphasisePath ? path : [], visual),
           dashes,
         )
   const drawing: LayoutFrame =

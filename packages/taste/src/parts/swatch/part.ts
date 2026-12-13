@@ -1,3 +1,4 @@
+import { architectureInk } from "../architecture-ink.js"
 import { paletteColorVars } from "@airdesign/doom"
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
@@ -20,7 +21,7 @@ export const swatch = definePart({
   settings: {
     size: "{part.swatch.size}",
     path: "{part.swatch.path}",
-    edge: "{stroke.thin}",
+    edge: architectureInk.outline,
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
@@ -42,14 +43,14 @@ export const swatch = definePart({
           ],
         },
       }
-    if (mark === "hollow")
+    if (mark === "hollow" || mark === "selected")
       return {
         type: "shape",
         name,
         props: {
           fills: [],
-          strokes: [{ kind: "solid", color: { var: "text2" } }],
-          stroke: { weight: edge, align: "inside", dash: "solid" },
+          strokes: [{ kind: "solid", color: { var: mark === "selected" ? architectureInk.color : "text2" } }],
+          stroke: { weight: mark === "selected" ? architectureInk.weight : edge, align: "inside", dash: "solid" },
         },
       }
     if (mark === "group" || mark === "near-critical-node")
@@ -70,7 +71,7 @@ export const swatch = definePart({
         fills: [
           lit
             ? { kind: "solid", color: { var: "accent1" }, opacity: highlight.opacity }
-            : { kind: "solid", color: { var: mark === "selected" ? "accent1" : "background2" } },
+            : { kind: "solid", color: { var: "background2" } },
         ],
         ...(mark === "part"
           ? {}

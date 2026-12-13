@@ -20,7 +20,7 @@ it("introduces one library system with four directed and individually labelled r
   expect(layers.filter(({ name, hasArrowhead }) => name.startsWith("Key:") && hasArrowhead)).toHaveLength(1)
 })
 
-it("distinguishes external cards from the filled system by their outline in the drawing and key", () => {
+it("distinguishes external cards by outline weight in the drawing and key", () => {
   const layers = layersOf("system-context", theme, wide)
   const find = (name: string) => layers.find((layer) => layer.name === name)!
   const outside = find("Key: Outside the system swatch")
@@ -29,7 +29,9 @@ it("distinguishes external cards from the filled system by their outline in the 
     expect(find(name).stroke).toBe(outside.stroke)
     expect(find(name).filled).toBe(outside.filled)
   }
-  expect(find("System in scope").filled).toBe(true)
+  expect(find("System in scope").filled).toBeFalsy()
+  expect(find("System in scope").stroke).toBeGreaterThan(outside.stroke!)
+  expect(find("System in scope").stroke).toBe(find("Key: System in scope swatch").stroke)
   expect(outside.filled).toBeFalsy()
 })
 
