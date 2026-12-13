@@ -779,7 +779,9 @@
     "sizing.zoneService.hub": 168,
     "sizing.zoneService.compactHub": 148,
     "sizing.zoneService.channel": 108,
-    "sizing.zoneService.portSpread": 72
+    "sizing.zoneService.portSpread": 72,
+    "sizing.zoneService.narrowest": 0,
+    "sizing.kubernetesCluster.narrowest": 220
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,

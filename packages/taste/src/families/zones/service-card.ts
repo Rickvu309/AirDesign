@@ -37,7 +37,12 @@ export function serviceLook(kit: Kit, form: ServiceForm, width = Number.POSITIVE
   const room = form === "beside" ? width - tile - gap : width
   return {
     tile,
-    name: room < kit.number("{sizing.zoneService.narrow}") ? "body2" : "body",
+    name:
+      form === "beside" && room < kit.number("{sizing.zoneService.narrowest}")
+        ? "caption"
+        : room < kit.number("{sizing.zoneService.narrow}")
+          ? "body2"
+          : "body",
     bold: true,
     role: "caption",
     gap,

@@ -91,6 +91,12 @@ function formOf(input: Input) {
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
 
+const podNames = (kit: Kit): Kit => ({
+  ...kit,
+  number: (reference) =>
+    kit.number(reference === "{sizing.zoneService.narrowest}" ? "{sizing.kubernetesCluster.narrowest}" : reference),
+})
+
 export const kubernetesCluster = defineBlock({
   name: "kubernetes-cluster",
   evidence: ["Components and the calls between them"],
@@ -187,7 +193,7 @@ export const kubernetesCluster = defineBlock({
         routing: "lanes",
         refuse,
       },
-      narrowed(kit, 1),
+      podNames(narrowed(kit, 1)),
     )
     return bodyFrame("Kubernetes cluster", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
