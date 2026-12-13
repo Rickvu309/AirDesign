@@ -51,14 +51,14 @@ const part = (
 })
 const link = (from: string, to: string, says = "Sends requests", over = "HTTPS"): Link => ({ from, to, says, over })
 
-function systemDrawn(drawing: Drawing, system: System) {
+function systemDrawn(drawing: Drawing, system: System, columns = true) {
   const boxes = system.elements.map(({ name, icon }) => {
     if (!icon) return drawing.named(name)
     const frame = drawing.framed(name)
     const words = drawing.named(`${name} words`)
     const mark = drawing.named(`${name} icon`)
     expect(inside(mark.box, frame.box)).toBe(true)
-    expect(mark.box.x + mark.box.w).toBeLessThanOrEqual(words.box.x)
+    expect(mark.box.y + mark.box.h).toBeLessThanOrEqual(words.box.y)
     return { ...words, ...frame, name }
   })
   const named = new Map(boxes.map((box) => [box.name, box]))
@@ -69,13 +69,23 @@ function systemDrawn(drawing: Drawing, system: System) {
   )
   for (const { from, to, says, over } of system.links) {
     const line = links.find((each) => each.name === `${from} to ${to}`)!
-    expect(line.text, line.name).toBe(`${says} [${over}]`)
+    expect(line.text.replaceAll("\n", " "), line.name).toBe(`${says} [${over}]`)
     const onPath = system.path.some((step, at) => step === from && system.path[at + 1] === to)
     expect(line.stroke.includes("accent1"), line.name).toBe(onPath)
     const [start, end] = [line.points[0]!, line.points.at(-1)!]
     const [above, below] = [named.get(from)!.box, named.get(to)!.box]
-    expect(near(start.y, above.y < below.y ? above.y + above.h : above.y), line.name).toBe(true)
-    expect(near(end.y, above.y < below.y ? below.y : below.y + below.h), line.name).toBe(true)
+    if (columns) {
+      expect(near(start.x, above.x < below.x ? above.x + above.w : above.x), line.name).toBe(true)
+      expect(near(end.x, above.x < below.x ? below.x : below.x + below.w), line.name).toBe(true)
+      if (onPath)
+        expect(
+          line.points.every(({ y }) => near(y, start.y)),
+          line.name,
+        ).toBe(true)
+    } else {
+      expect(near(start.y, above.y < below.y ? above.y + above.h : above.y), line.name).toBe(true)
+      expect(near(end.y, above.y < below.y ? below.y : below.y + below.h), line.name).toBe(true)
+    }
   }
   for (const { name, type, technology, does } of system.elements) {
     const box = named.get(name)!
@@ -86,8 +96,8 @@ function systemDrawn(drawing: Drawing, system: System) {
   let reached = -Infinity
   for (const layer of layers) {
     const band = drawing.framed(layer).box
-    expect(band.y, layer).toBeGreaterThan(reached)
-    reached = band.y + band.h
+    expect(columns ? band.x : band.y, layer).toBeGreaterThan(reached)
+    reached = columns ? band.x + band.w : band.y + band.h
     for (const { name } of system.elements.filter((each) => each.layer === layer)) {
       const box = named.get(name)!.box
       expect(box.y >= band.y && box.y + box.h <= band.y + band.h, `${name} sits in ${layer}`).toBe(true)
@@ -95,12 +105,12 @@ function systemDrawn(drawing: Drawing, system: System) {
     expect(drawing.named(`${layer} name`).text).toBe(layer)
   }
   const key = drawing.framed("Key").box
-  expect(key.y).toBeGreaterThan(reached)
+  expect(key.y).toBeGreaterThan(Math.max(...boxes.map(({ box }) => box.y + box.h)))
   const entries = drawing.layers.filter((layer) => layer.name.startsWith("Key: ") && layer.text !== "")
   expect(entries.map((entry) => entry.text)).toEqual([
     "Action [protocol]",
     ...(system.path.length > 1 ? ["Part on the path", "Link on the path"] : []),
-    "Layer",
+    ...(columns ? [] : ["Layer"]),
   ])
 }
 
@@ -171,15 +181,15 @@ describe("the architecture block", () => {
 
   for (const style of ["consulting", "midnight"]) {
     it(`holds 3 layers of 3 parts in ${style}`, async () => {
-      systemDrawn(await clean(style, blockScript("architecture", wide)), wide)
+      systemDrawn(await clean(style, blockScript("architecture", wide)), wide, false)
     })
 
     it(`fans three calls into a gateway and three out of it in ${style}, every label clear`, async () => {
-      systemDrawn(await clean(style, blockScript("architecture", gateway)), gateway)
+      systemDrawn(await clean(style, blockScript("architecture", gateway)), gateway, false)
     })
   }
 
-  it("draws a call that runs up a layer from the part that makes it", async () => {
+  it("draws a call that runs back a layer from the part that makes it", async () => {
     systemDrawn(await clean("neutral", blockScript("architecture", upward)), upward)
   })
 
@@ -297,7 +307,7 @@ function zonesDrawn(drawing: Drawing, system: Zoned) {
   const ids = new Map([...cards].map(([name, { id }]) => [id, name]))
   for (const { from, to, over } of system.links) {
     const line = drawing.lines.find((each) => each.name === `${from} to ${to}`)!
-    expect(line.text, line.name).toBe(over)
+    expect(line.text.replaceAll("\n", " "), line.name).toBe(over)
     expect([ids.get(line.from), ids.get(line.to)]).toEqual([from, to])
     for (const [name, card] of cards)
       if (name !== from && name !== to)

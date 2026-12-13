@@ -32,6 +32,8 @@ export {
   type LaneAnchor,
   type LinkLook,
   type ZoneLink,
+  connect,
+  linkRoom,
   laneArrow,
   lineInLanes,
   zoneLinks,

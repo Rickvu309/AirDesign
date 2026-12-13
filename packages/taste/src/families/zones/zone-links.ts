@@ -51,7 +51,7 @@ export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, 
       ? over.trim()
       : over.trim() === ""
         ? says.trim()
-        : `${says.trim()} ${protocolWord(over, cards)}`,
+        : `${says.trim()}${cards === "symbol" ? "\n" : " "}${protocolWord(over, cards)}`,
     start: rankOf.get(from)!,
     end: rankOf.get(to)!,
   }))
@@ -204,6 +204,9 @@ export function zoneArrows(
       const toX = columns.get(end)![direction === "right" ? "left" : "right"]
       if (sameRow && departure === landing) {
         labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
+      } else if (spread && !stacked) {
+        channels = [{ axis: "x", at: (gutter.left + gutter.right) / 2 }]
+        labelAt = fixedFacts.half
       } else if (stacked !== undefined) {
         const words = kit.labelSize(label, "caption")
         const clear = 2 * step

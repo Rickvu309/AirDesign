@@ -3,326 +3,326 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:8d5cce9d77844d113298af9d3025c320262614be39a99dfd2215096fe2410b86",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:be9ad9ca06d27494cc56cadcd7fb9835ab0bf7a3c6b6b776f53990f44d665835",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:3eb7331083268d4e476728221ba81365367b9acc0e365b1f6beb5ae43cf31f63",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:1cc4440a65ba5da084bf12915ed094a82891f7bd8c62c823342949937a5dd5c1",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:8e5200598e88da768a97a1e5ccd1b81f8b9ddb55f88f19bd588077baccec77b8",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:1f0e279b25aa2f81f1cbaf1294fa56483a4bd72495edbad16f1646750d38e98f",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:d45e2b76f50c629d1c03374d6fe3251be67701f73aa7358f07695e092576f039",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:ced2e23bf02592054acbdd922aded2e4a0012c20edf2d9baa2e14430d592464a",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:8e5200598e88da768a97a1e5ccd1b81f8b9ddb55f88f19bd588077baccec77b8",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:1f0e279b25aa2f81f1cbaf1294fa56483a4bd72495edbad16f1646750d38e98f",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:d45e2b76f50c629d1c03374d6fe3251be67701f73aa7358f07695e092576f039",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:ced2e23bf02592054acbdd922aded2e4a0012c20edf2d9baa2e14430d592464a",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:b1b942cb8a7a8f4fb36a65709b6332697577627417672f21a1e6c26b0f2349fb",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:6648b640edb3201af47176c73812c30c79293a830930af3072f4651576db8e5d",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:90227a1c1d9e0722cca94f296908579116237a060887ba0fa37f1d3752f80629",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:0070edff19457a11a5ed2e2ebd93865996d98889796146543f44ef3d245d9efe",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:b1b942cb8a7a8f4fb36a65709b6332697577627417672f21a1e6c26b0f2349fb",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:6648b640edb3201af47176c73812c30c79293a830930af3072f4651576db8e5d",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:90227a1c1d9e0722cca94f296908579116237a060887ba0fa37f1d3752f80629",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:0070edff19457a11a5ed2e2ebd93865996d98889796146543f44ef3d245d9efe",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:380f9304744054b8f2ca9c97a1f52575d817f010a92efd31db574d6289d5316e",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:73ae6b51d19760c044a86ce437ed5c25d5d441045c40c0083c6ac350dc1a1959",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:c8406f706cd7befd2ca8ffb7733111e429a92bd2fa17aad768eb607596fb62a7",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:f2b733d1c8cbc63ea5f171b09ebe237e42945dad5a8da3e8ddd2253c0cf4e285",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:50f08e0b7338cbaa11631107d6466f8c1a91d3e9ee703f02a97fef8add0e79af",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:6ce3689ae4c4549d1d0008dcfd20be154b48ee2f8f84bf19bcb081390f43852f",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:0ce219f40e473ebdfdbb48b39c59acce0f4feb1583a740592843a9241a2e5a2f",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:af63ab63653a1070cd3cf9992769e9bf4ded708bb1d1c1ff851dfea2291e117c",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:6138b3f034141e94816fd1d665b86de3c273138534e276d056881c590e06d815",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:37f91826c6aaf2e08a9f3240693caa0588bb290bf3053c84685ae47dd8714d29",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:74aab593e1666ad812b5125cc5d3ce5dadc7616095cee1dc03c18be9191d4c2b",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:0d7011fda7275a60bc07367ee240ceabc159d1c8c3f1d48cd5a0fb81c725e62a",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:5e6988f80d35c9674a7608ecbab37a98ab31661bc6b21885e19d16bc775ea032",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:c133131f3f1bb0fe8e8a091ae5006651eb900d3414d8fb44d47b578d0c27f304",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:41717c5b0cd3bc75f4c9d72807255dcc6a4d2f8cb8549c3d6bc6db4dec19fc43",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:535dda6067d2792c52ea7af5f022ad2eae18cfbf552242d69775c9b2365d3000",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:23a493dc91cc394162157862280b4c4a288094cef770e336766fd35af729e92c",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:0155fbab71a992e9105874638aea24a5a62a5d6dd6656f4c59ea5767880b5e36",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:008509c95e0c42c41a9056ec79670b11a8881edb762dd32b758f84fea3c80b88",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:499ae861bb16ce33089201d83e7dcdd20334a6967ac50599a9a41f0b2b7cbc0b",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:5e6988f80d35c9674a7608ecbab37a98ab31661bc6b21885e19d16bc775ea032",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:c133131f3f1bb0fe8e8a091ae5006651eb900d3414d8fb44d47b578d0c27f304",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:41717c5b0cd3bc75f4c9d72807255dcc6a4d2f8cb8549c3d6bc6db4dec19fc43",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:535dda6067d2792c52ea7af5f022ad2eae18cfbf552242d69775c9b2365d3000",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:70f366032e2f37c22de9c78536b791798693f7e00eb78299d0e8bab69e9e004a",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:8e6e3548950da0cf3aaf52b49e98a207c6a7b65522a375142a0c612b4ff013e2",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:7e311835b42ec1d3dab1bbdbeca870d3479a33f54e44324d02e9f4d3619ed51e",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:f99562f6ece1ed0e678e80006d8eff82594ebcdb6109125bf7c26c465a78ed43",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:67eead56ba88574522e75ea6a4ad31e55b75fbbef11e190f1789211724812ff0",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:1e6cf08b1a255a7cac2a0fa870caca3ecd30847253ea99b911b87bb8643f6399",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:0c1bf7eea13a7d9004d6e8e8e59d49d7a5fc578b197a468bc76f872b21adfece",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:ad40ef98f70cee5b51d45c211d60efe25611fb37d815060855e0e795cdf93261",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:67eead56ba88574522e75ea6a4ad31e55b75fbbef11e190f1789211724812ff0",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:1e6cf08b1a255a7cac2a0fa870caca3ecd30847253ea99b911b87bb8643f6399",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:0c1bf7eea13a7d9004d6e8e8e59d49d7a5fc578b197a468bc76f872b21adfece",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:ad40ef98f70cee5b51d45c211d60efe25611fb37d815060855e0e795cdf93261",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:3726492ebb95a3558cb8dc9a239f4dd1326e6818230d747c43dc1a6685783213",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:476a243428fb5e910d9129970652c199e30944555a206d57e21f2c81ad63dd55",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:fea9961ea8478469ee4bd12bc44f96f3bf2bfe523c9e6910ec860e7517070e31",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:3c8accaeeecccb2a9752b374b403130c368defc6c5c8ceac110b8adff57f37a4",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:3726492ebb95a3558cb8dc9a239f4dd1326e6818230d747c43dc1a6685783213",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:476a243428fb5e910d9129970652c199e30944555a206d57e21f2c81ad63dd55",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:fea9961ea8478469ee4bd12bc44f96f3bf2bfe523c9e6910ec860e7517070e31",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:3c8accaeeecccb2a9752b374b403130c368defc6c5c8ceac110b8adff57f37a4",
+      "by": "Read calls across named columns and reserve boundaries for real network zones",
       "at": "2026-12-13"
     }
   },
   "cases": {
     "zoned": {
       "clinical.contrast.standard": {
-        "data": "sha256:54ad5ce513051e30f607bb7323b243c2082ceedb6a1430c9dd138b56049bcbc2",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:33659971a330e3953aef7d001c8be552b6d4d6180b21a20cc6306f8aa3e47e2f",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "clinical.contrast.wide": {
-        "data": "sha256:3f05c307c27dd3360157f7ec023d22b92c808767e508fa1476dc2b59c6499f65",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:0decf071b83e382271c7ecdb8c1c130ff31f1b45f1a3a1375bc75b17e56553d3",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:d81f0fb75c491665afe64b33f48c9c02707fa4ab1d4d80d4bddfaeac37523eeb",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:1f48572b1b908018c1a9f77cff29a0f6edde980cb58bb3ab52d6275c11d56823",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "clinical.dense.wide": {
-        "data": "sha256:474a043c66c215529565706be5498fcf52cd6d31ca8e5b371ad49dda1fdaafa3",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:4f8d0986b54b0aafbb2ee04c549cf903ac0f212d199c4e3f8b63f76e427f7e4f",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:d81f0fb75c491665afe64b33f48c9c02707fa4ab1d4d80d4bddfaeac37523eeb",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:1f48572b1b908018c1a9f77cff29a0f6edde980cb58bb3ab52d6275c11d56823",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "clinical.wide": {
-        "data": "sha256:474a043c66c215529565706be5498fcf52cd6d31ca8e5b371ad49dda1fdaafa3",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:4f8d0986b54b0aafbb2ee04c549cf903ac0f212d199c4e3f8b63f76e427f7e4f",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:c5080e14634471a2633e79bccf0a951f61a347972fdd580c010a776e0ee832c4",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:67c64158dec9a2e2095ba9b2165fd8e6990a4dced147a041fedbac91ef8b32dd",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "consulting.dense.wide": {
-        "data": "sha256:6efe398d367e99be680713ec51d57a57f67024cf8f19c246b738905caea6d776",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:887b42f7f097bf136dd037c9b1b97667124dc31ff09eacbe01117486af8f3585",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:c5080e14634471a2633e79bccf0a951f61a347972fdd580c010a776e0ee832c4",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:67c64158dec9a2e2095ba9b2165fd8e6990a4dced147a041fedbac91ef8b32dd",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "consulting.wide": {
-        "data": "sha256:6efe398d367e99be680713ec51d57a57f67024cf8f19c246b738905caea6d776",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:887b42f7f097bf136dd037c9b1b97667124dc31ff09eacbe01117486af8f3585",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:5effdcc2bed0665d90b333c7e74f941dfd45f6288686a53a9d01a0e6c5f97aff",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:4e9ded43c7ba78e9a1aa359ad690d5f0a1eb241bcca4bec78ea35a6bcd7c286f",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "editorial.research.wide": {
-        "data": "sha256:eb0b5cb98151f3536b9fdce8c658e4bc0f12da787a278923cf3eec9d410c4db3",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:8e75cf9debd4b11ef4456c5076bd4da0f80064b114eaa4b29ed8de63599ab9fc",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:43a1280fc9884330f05bc0f31ecf1b2ca8f4bdc1b691d6400da04957eb7d6e7f",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:a354f80c903b5fc37f11b7f80b8b90e4b587ab0e83fe09385bee761bf6711c92",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "editorial.wide": {
-        "data": "sha256:17543cb102b4ef3c8292d42cd6957aa3e7e25b4d309740e28a4abe6e5a197379",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:733f84e88b5815521f447c2898ffb98892d8236d8d3c0edc827c67f43f6d5106",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:9e6240e164be4f68af6fcd4f34a7d0c350dda08ae1972e3b8cd8f5e2e5dfaec4",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:d35695603a584df0a3b9f431d3b73a75ec05310b3a6f924f14d5c7342a0ec801",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "house.wide": {
-        "data": "sha256:226559967f86554fc2b706582ff67742a21dfa683d647a53b14d7d072df822f5",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:43bb280829db3dc2420f0c2c5bb2cb829d7eed4aacaa07adc9c2807dc5772454",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:36720c86403e9c66f1c53bee0ac8eed8e2271ad63caf707da476bb1f6d09cd81",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:991b8af7334fd94d803b449bdf91848afe38963a0a98feda5c37dc9ed308544e",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "midnight.briefing.wide": {
-        "data": "sha256:414b6c0e2543103f5cfd9e304838aabaf35d8e02199b1438cf6827563e0460cf",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:cc0d48a1849f7fe4c75bc0732f24968d017a27d92b1337874b63811e895c3ecf",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:c87700925886fa7c8ba5e964eb63051671aede3c54336bdfa5d56982181a221a",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:86a64e39dbc5155e95fc691b1e4efb4b6d09d4c6d537e8a8907adde9d5907955",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "midnight.growth.wide": {
-        "data": "sha256:e834a439436abbb2417620c5f2c6081a52df91f9be5dab129c673a1193b68a9c",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:39dd91fe7dc08418beb44b8e046e98ca01f7584ffb12dfa3ba4d3f29d65d957c",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:36720c86403e9c66f1c53bee0ac8eed8e2271ad63caf707da476bb1f6d09cd81",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:991b8af7334fd94d803b449bdf91848afe38963a0a98feda5c37dc9ed308544e",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "midnight.wide": {
-        "data": "sha256:414b6c0e2543103f5cfd9e304838aabaf35d8e02199b1438cf6827563e0460cf",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:cc0d48a1849f7fe4c75bc0732f24968d017a27d92b1337874b63811e895c3ecf",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "neutral.calm.standard": {
-        "data": "sha256:b574631a2dfbd6b20260f6a56df33ced4ec62edab8ee3655f08b7e16eab6baf3",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:d61aba8a4cf0d75c298c665dd50f7eec3a76ef4997c14e78b002c5f396406e58",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "neutral.calm.wide": {
-        "data": "sha256:438eeddf0e3b978696aaa8d20e3131e120545f1f9909dc1d1f88d8732e150236",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:a166e4ed7793dddab7d77375c8bb07e96ca2acd6df22ce89e4b0c12287c1a8c0",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "neutral.dense.standard": {
-        "data": "sha256:ab2f31ba0a5030b9eb6443b5dd21fffd8962f4f4bef146a60cc95bdf9d0f3c0d",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:b89842fbb9ff6f46b0dc1bc90c7f1c1b0f52d7b2033e13c197cc541daee2e621",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "neutral.dense.wide": {
-        "data": "sha256:de4b7575026e286e8586c99165df689a555d61145c557b7ea031078f4e526ef0",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:7224a424858f3d0489ff805c1758ea70d013475c77841ca8be14fecf7e61e44e",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "neutral.standard": {
-        "data": "sha256:ab2f31ba0a5030b9eb6443b5dd21fffd8962f4f4bef146a60cc95bdf9d0f3c0d",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:b89842fbb9ff6f46b0dc1bc90c7f1c1b0f52d7b2033e13c197cc541daee2e621",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "neutral.wide": {
-        "data": "sha256:de4b7575026e286e8586c99165df689a555d61145c557b7ea031078f4e526ef0",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:7224a424858f3d0489ff805c1758ea70d013475c77841ca8be14fecf7e61e44e",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:8ed5bd37ef068942899a7267831ddc5a7047f139cc169f4a03eedc6360ea03b4",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:54df5d432b17535c232c210577547ca4f7a4a755965f1cd00a6829a05bbf9534",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "technical.dense.wide": {
-        "data": "sha256:06838d811256c31766dab8e505751f94c122257a4a1a19313ab7ffeddd764be3",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:0f8f3e6655628d331a7088d597464f751f2b8325da0586dc1cce79c46a704177",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:8ed5bd37ef068942899a7267831ddc5a7047f139cc169f4a03eedc6360ea03b4",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:54df5d432b17535c232c210577547ca4f7a4a755965f1cd00a6829a05bbf9534",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       },
       "technical.wide": {
-        "data": "sha256:06838d811256c31766dab8e505751f94c122257a4a1a19313ab7ffeddd764be3",
-        "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+        "data": "sha256:0f8f3e6655628d331a7088d597464f751f2b8325da0586dc1cce79c46a704177",
+        "by": "Read calls across named columns and reserve boundaries for real network zones",
         "at": "2026-12-13"
       }
     }
