@@ -25,7 +25,7 @@ it("introduces one library system with four directed and individually labelled r
   expect(layers.some(({ name }) => name.startsWith("Key"))).toBe(false)
 })
 
-it("draws every party as a square tile, people as a person symbol, and ink only on the lit stops in House", () => {
+it("draws every party as a square tile, people as a person symbol, and ink only on the system in scope in House", () => {
   const house = styles.find(({ id }) => id === "house")!.theme
   const layers = layersOf("system-context", house, wide)
   const find = (name: string) => layers.find((layer) => layer.name === name)!
@@ -59,11 +59,14 @@ it("draws every party as a square tile, people as a person symbol, and ink only 
       `"name":"Neighbour: ${person} icon","props":{"geometry":{"kind":"icon","name":"lucide/user-round"}`,
     )
   }
-  for (const stop of ["Neighbour: Library member", "Neighbour: Librarian", "System in scope"]) {
-    expect(JSON.stringify(paint(stop).fills)).toContain('"var":"text"')
-    expect(paint(stop).strokes).toEqual([])
-  }
-  for (const outside of ["Neighbour: Library catalogue", "Neighbour: Email service"]) {
+  expect(JSON.stringify(paint("System in scope").fills)).toContain('"var":"text"')
+  expect(paint("System in scope").strokes).toEqual([])
+  for (const outside of [
+    "Neighbour: Library member",
+    "Neighbour: Librarian",
+    "Neighbour: Library catalogue",
+    "Neighbour: Email service",
+  ]) {
     expect(JSON.stringify(paint(outside).fills)).toContain('"var":"background"')
     expect(paint(outside).strokes).toHaveLength(1)
   }
