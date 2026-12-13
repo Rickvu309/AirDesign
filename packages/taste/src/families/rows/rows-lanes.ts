@@ -273,6 +273,7 @@ function findLane({
   padding,
   tail,
   reach,
+  top,
   kit,
 }: {
   readonly from: Rect
@@ -286,6 +287,7 @@ function findLane({
   readonly step: number
   readonly tail: number
   readonly reach: number
+  readonly top: number
   readonly padding: number
   readonly kit: Kit
 }): Route | undefined {
@@ -329,7 +331,7 @@ function findLane({
         const spot = spots.find(
           ({ plate, carrier }) =>
             plate.x >= 0 &&
-            plate.y >= 0 &&
+            plate.y >= top &&
             plate.x + plate.w <= reach &&
             boxes.every((box) => !overlaps(box, plate)) &&
             clearOfOwn(segments, plate, carrier, kit.number("{sizing.rows.textSlack}")) &&
@@ -460,6 +462,7 @@ export function rowsLanes(
     wideLabel,
     padding,
     reach = Number.POSITIVE_INFINITY,
+    top = Number.NEGATIVE_INFINITY,
     refuse,
     lazy = false,
   }: Pick<RowsInput, "links" | "refuse"> & {
@@ -474,6 +477,7 @@ export function rowsLanes(
     readonly wideLabel?: number | undefined
     readonly padding: number
     readonly reach?: number
+    readonly top?: number
   },
   kit: Kit,
 ): { readonly arrows: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
@@ -502,6 +506,7 @@ export function rowsLanes(
         padding,
         tail: kit.number("{sizing.rows.tail}"),
         reach,
+        top,
         kit,
         obstacles: boxes.filter((box) => box !== from && box !== to),
       })
