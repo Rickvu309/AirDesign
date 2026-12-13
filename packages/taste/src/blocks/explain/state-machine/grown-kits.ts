@@ -1,4 +1,4 @@
-import type { Kit } from "../../parts/index.js"
+import type { Kit } from "../../../parts/index.js"
 
 const steps = [
   "{sizing.standaloneFill.most}",
