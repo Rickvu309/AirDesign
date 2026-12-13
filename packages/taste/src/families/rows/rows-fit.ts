@@ -5,7 +5,7 @@ import { type Channel, NoGutter } from "./rows-lanes.js"
 import { rowsOnce } from "./rows-layout.js"
 import { longestWord } from "./rows-cards.js"
 import { gutterLead, reorderable } from "./rows-order.js"
-import type { RowsInput } from "./rows-input.js"
+import type { RowsInput } from "./rows-cards.js"
 import type { ZonePart } from "../zones/index.js"
 
 export type Laying = {

@@ -2,7 +2,7 @@ import type { Box, Geometry, Point } from "@airdesign/doom"
 import { type Child, drawBlock, spendBuild, quote } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import type { RowsInput } from "./rows-input.js"
+import type { RowsInput } from "./rows-cards.js"
 import { reorderable } from "./rows-order.js"
 import { twoWords } from "../pipelines/index.js"
 

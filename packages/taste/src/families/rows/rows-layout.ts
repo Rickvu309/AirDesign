@@ -4,7 +4,7 @@ import type { Kit } from "../../parts/index.js"
 import { type Gutter, rowsLanes } from "./rows-lanes.js"
 import type { Rows } from "./rows-fit.js"
 import { cardHeight, cardWidthOf, wordsOf } from "./rows-cards.js"
-import { bands, person, type RowsInput } from "./rows-input.js"
+import { bands, person, type RowsInput } from "./rows-cards.js"
 import { functionalSymbol, serviceFootprint, serviceMark, serviceSizes, tabSize, tabbedField } from "../flows/index.js"
 import { checkLinks, keysFor, type ZonePart } from "../zones/index.js"
 
