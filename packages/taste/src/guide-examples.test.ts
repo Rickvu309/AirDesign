@@ -47,6 +47,7 @@ describe("the scripts the guides show", () => {
       "product-watch",
       "studio",
       "studio",
+      "studio",
       "studio-explain",
       "studio-explain",
       "studio-forms",
