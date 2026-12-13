@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:d3f28ae8d3b7b44b4525bf805321af061c92a26b20fe22d2dd7a8b66254c7544",
+  "definition": "sha256:4fed8e7ee3d0508961339853a36c820c7cf66ce091c0129ad476d8af06241089",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "openai",
@@ -9,21 +9,84 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:3b41e038a303a2e2242ad057e9ef81a5a12341cf2c634b622fd468e158321036"
+    "house": "sha256:9ad10af7794eaf43cdf54fbac2fc0c5ba9275966a97f7bf1dff29e20c9cb3dee"
   },
   "answers": {
     "house": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The key depicts the solid line and triangular tip as Call or data flow, the thick solid outline as Part on the path, and the thin dashed outline as Network zone. The in-place labels name specific calls and zones."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "The Web shop line has one right-facing tip at Gateway, and the Gateway line has one right-facing tip at Orders API. Both point from the caller to its dependency."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Gets status reads from Web shop toward Gateway, and Forwards ID reads from Gateway toward Orders API. Each states an action and its object."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "HTTPS appears below Gets status and again below Forwards ID, covering both links between running parts."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "Web shop, Gateway, and Orders API are each shown as a single runtime element. The network and subnet outlines place those elements, and the cards show no internal components."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "Order network names the outer dashed boundary, and Public subnet and Private subnet name the two inner dashed boundaries."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "Gets status and Forwards ID share the same thin solid navy stroke and filled right-facing triangular tip."
+      },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Order network has a single dashed perimeter around both subnets. Each subnet has its own perimeter around its card, with the Internet shop outside."
+        "evidence": "One dashed Order network outline encloses both Gateway and Orders API, and each card also sits entirely within its own dashed subnet outline."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Web shop, Gateway, and Orders API are centered in bold beneath the icons in their respective cards."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The card titles and role descriptions are nearly black on near-white, and the smaller React, ALB, and Go technology lines are dark slate on the same background."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "The key describes connectors and outlines beneath three horizontally arranged runtime cards. There is no stack of category segments."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The three key entries sit directly on the near-white canvas below the diagram, with outlines only around the individual border samples."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The connector sample has a triangular tip, the part sample uses a thick solid rectangle, and the zone sample uses a dashed rectangle. Each matches a distinct mark in the drawing."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "Call or data flow, Part on the path, and Network zone all appear in near-black text directly on the near-white background."
       }
     }
   },
-  "decisions": {
-    "architecture-group-enclosure": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
-      "reason": "The named order network encloses both subnets. The Internet heading labels one external client outside that network."
+  "history": [
+    {
+      "definition": "sha256:d3f28ae8d3b7b44b4525bf805321af061c92a26b20fe22d2dd7a8b66254c7544",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:3b41e038a303a2e2242ad057e9ef81a5a12341cf2c634b622fd468e158321036"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Order network has a single dashed perimeter around both subnets. Each subnet has its own perimeter around its card, with the Internet shop outside."
+          }
+        }
+      }
     }
-  }
+  ]
 }
