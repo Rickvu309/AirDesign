@@ -16,7 +16,7 @@ it.each(formats)("centers the five-state payment lifecycle and its retry loop in
   expect(states).toHaveLength(5)
   expect(new Set(states.map(({ box }) => box.y)).size).toBe(format.name === "wide" ? 2 : 3)
   expect(chart.box.x + chart.box.w / 2).toBe(bodyW / 2)
-  const awaitingCard = "requires_payment_method"
+  const awaitingCard = "awaiting_card"
   const state = states.find(({ name }) => name === `State: ${awaitingCard}`)!
   const id = layers.find(({ name }) => name === `State ID: ${awaitingCard}`)!
   const stateName = layers.find(({ name }) => name === `State name: ${awaitingCard}`)!
@@ -42,8 +42,8 @@ it.each(formats)("centers the five-state payment lifecycle and its retry loop in
 
 it("places the refund trigger beside its vertical transition in the wide state-machine sample", () => {
   const layers = layersOf("state-machine", styles[0]!.theme, formats[0]!)
-  const route = layers.find(({ name }) => name === "Transition: succeeded → refund.pending")!
-  const label = layers.filter(isText).find(({ name }) => name === "Transition label: succeeded → refund.pending")!
+  const route = layers.find(({ name }) => name === "Transition: captured → refund_pending")!
+  const label = layers.filter(isText).find(({ name }) => name === "Transition label: captured → refund_pending")!
   expect(route.box.w).toBe(0)
   const { x, w } = label.ink
   const gap = Math.min(Math.abs(route.box.x - x), Math.abs(route.box.x - x - w))
@@ -104,14 +104,12 @@ const litTransitions = (props: object) => {
 }
 
 it("lights the last guarded transition by default, whatever the heading says", () => {
-  expect(litTransitions({})).toEqual(["Transition: succeeded → refund.pending"])
-  expect(litTransitions({ heading: "A refund can wait for funds" })).toEqual(["Transition: succeeded → refund.pending"])
+  expect(litTransitions({})).toEqual(["Transition: captured → refund_pending"])
+  expect(litTransitions({ heading: "A refund can wait for funds" })).toEqual(["Transition: captured → refund_pending"])
 })
 
 it("lights the transition named in focus and clears it with an empty list", () => {
-  expect(litTransitions({ focus: ["requires_capture -> succeeded"] })).toEqual([
-    "Transition: requires_capture → succeeded",
-  ])
+  expect(litTransitions({ focus: ["authorized -> captured"] })).toEqual(["Transition: authorized → captured"])
   expect(litTransitions({ focus: [] })).toEqual([])
-  expect(() => litTransitions({ focus: ["succeeded -> nowhere"] })).toThrow(/no transition runs/)
+  expect(() => litTransitions({ focus: ["captured -> nowhere"] })).toThrow(/no transition runs/)
 })

@@ -18,6 +18,7 @@ export type FailoverSizes = {
   readonly textMost: number
   readonly textSteps: readonly number[]
   readonly slack: number
+  readonly share: number
   readonly head: number
   readonly symbol: number
   readonly symbolWeight: number
@@ -85,7 +86,7 @@ const wordsOf = ({ name, does, type, technology }: ZonePart): Words => ({
 
 type Measured = { readonly w: number; readonly h: number; readonly lines: readonly (readonly [string, number])[] }
 
-function measured(words: Words, most: number, slack: number, kit: Kit): Measured {
+function measured(words: Words, most: number, slack: number, share: number, kit: Kit): Measured {
   const rows: (readonly [string, string, TextStyleName])[] = [
     ["name", `**${words.name}**`, "body"],
     ...(words.role === "" ? [] : [["role", words.role, "caption"] as const]),
@@ -96,7 +97,7 @@ function measured(words: Words, most: number, slack: number, kit: Kit): Measured
     return wide.w <= most ? wide : kit.labelSize(text, style, most)
   })
   return {
-    w: Math.ceil(Math.max(...sizes.map(({ w }) => w))) + slack,
+    w: Math.ceil(Math.max(...sizes.map(({ w }) => w)) * (1 + share)) + slack,
     h: Math.ceil(sizes.reduce((sum, { h }) => sum + h, 0)),
     lines: rows.map(([row], at) => [row, Math.ceil(sizes[at]!.h)] as const),
   }
@@ -194,7 +195,9 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   )
   const baseGap = Math.max(sizes.regionGap, crossH + sizes.clear - sizes.tab)
   const attempt = ([anatomy, tile, most, split]: readonly [Anatomy, number, number, boolean]) => {
-    const words = new Map(spots.map(({ part }) => [part.name, measured(wordsOf(part), most, sizes.slack, kit)]))
+    const words = new Map(
+      spots.map(({ part }) => [part.name, measured(wordsOf(part), most, sizes.slack, sizes.share, kit)]),
+    )
     const footprint = (name: string) => {
       const text = words.get(name)!
       return anatomy === "beside"
@@ -252,7 +255,29 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   }, 0)
   const fieldX = xs[1]! - sizes.pad
   const width = room.w
-  const regionGap = Math.max(baseGap, Math.min(2 * sizes.regionGap, baseGap + (room.h - height)))
+  const sideWords = (link: ZoneLink) =>
+    [saysLines(link.says ?? "", split).join("\n"), link.over.trim()].filter((words) => words !== "")
+  const tight = links
+    .filter(({ from, to }) => {
+      const a = spots.find((spot) => spot.part.name === from)
+      const b = spots.find((spot) => spot.part.name === to)
+      return a !== undefined && b !== undefined && a.column > 0 && a.column === b.column && a.region !== b.region
+    })
+    .flatMap((link) => {
+      const column = spots.find((spot) => spot.part.name === link.to)!.column
+      const x = xs[column]! + (anatomy === "beside" ? tile / 2 : widths[column]! / 2)
+      const side = sideWords(link)
+      const wide = Math.ceil(Math.max(...side.map((words) => kit.labelSize(words, "caption").w))) + sizes.slack
+      const regionTab =
+        sizes.statusInset + sizes.status + sizes.statusGap + kit.labelSize(regions[1], "label").w + sizes.clear
+      const left = x + sizes.clear + wide > room.w
+      return left && regionTab > x - fieldX - 2 * sizes.clear - wide
+        ? [Math.ceil(kit.labelSize(side.join("\n"), "caption").h) + 2 * sizes.clear]
+        : []
+    })
+  const roomy = Math.max(baseGap, Math.min(2 * sizes.regionGap, baseGap + (room.h - height)))
+  const regionGap = Math.max(roomy, ...tight)
+  const above = tight.length > 0
   const regionTop = (region: number) => region * (sizes.tab + fieldH + regionGap)
   const centreY = (region: number, row: number) =>
     regionTop(region) + sizes.tab + sizes.pad + row * (rowHeight + sizes.pad) + rowHeight / 2
@@ -356,13 +381,14 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
           const b = spots.find((spot) => spot.part.name === to)
           return a !== undefined && b !== undefined && a.column > 0 && a.column === b.column && a.region !== b.region
         })
-        .map(
-          ({ to }) =>
-            xs[spots.find((spot) => spot.part.name === to)!.column]! +
-            (anatomy === "beside" ? tile / 2 : widths[spots.find((spot) => spot.part.name === to)!.column]! / 2) -
-            fieldX -
-            sizes.end,
-        ),
+        .map(({ to, says = "", over }) => {
+          const column = spots.find((spot) => spot.part.name === to)!.column
+          const x = xs[column]! + (anatomy === "beside" ? tile / 2 : widths[column]! / 2)
+          const wide =
+            Math.ceil(Math.max(kit.labelSize(says.trim(), "caption").w, kit.labelSize(over.trim(), "caption").w)) +
+            sizes.slack
+          return x + sizes.clear + wide <= width ? x - fieldX - sizes.end : x - fieldX - 2 * sizes.clear - wide
+        }),
     )
     const fieldW = width - fieldX
     const limit = at === 1 ? Math.min(crossed, fieldW) : fieldW
@@ -485,12 +511,18 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     const high = Math.ceil(kit.labelSize(side.join("\n"), "caption").h)
     const upper = regionTop(0) + sizes.tab + fieldH
     const lower = regionTop(1) + sizes.tab
+    const right = tileCentre(from).x + sizes.clear + wide <= width
     return [
       line,
       kit.part(
         "label",
         { name: `Link words ${lineKeys[at]!}`, text: side.join("\n"), size: "caption", emphasis: "muted" },
-        place({ x: tileCentre(from).x + sizes.clear, y: (upper + lower - high) / 2, w: wide, h: high }),
+        place({
+          x: right ? tileCentre(from).x + sizes.clear : tileCentre(from).x - sizes.clear - wide,
+          y: above && !right ? upper + (regionGap - high) / 2 : (upper + lower - high) / 2,
+          w: wide,
+          h: high,
+        }),
       ),
     ]
   })

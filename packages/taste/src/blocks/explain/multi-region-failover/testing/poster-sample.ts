@@ -31,7 +31,7 @@ export const multiRegionFailoverPoster: Sample = {
     { from: "Front Door", to: "Shop East", says: "Shop traffic", over: "HTTPS" },
     { from: "Front Door", to: "Shop West", says: "Routes traffic west", over: "HTTPS" },
     { from: "Shop East", to: "Orders East", over: "SQL" },
-    { from: "Shop West", to: "Orders West", says: "Promotes the copy", over: "SQL" },
+    { from: "Shop West", to: "Orders West", says: "Writes orders", over: "SQL" },
     { from: "Orders East", to: "Backups East", over: "nightly" },
     { from: "Orders West", to: "Backups West", over: "nightly" },
     { from: "Orders East", to: "Orders West", says: "Copies writes with a delay", over: "Before failover" },
