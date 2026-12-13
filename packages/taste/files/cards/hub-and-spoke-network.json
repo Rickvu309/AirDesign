@@ -63,7 +63,7 @@
     },
     {
       "id": "hub-and-spoke-network-data-versus-attachment",
-      "rule": "Can the reader distinguish the selected packet route from the peering or attachment relationships and tell which hub component actually forwards the packets?",
+      "rule": "Can the reader tell the selected packet route from the other peering or attachment links and see which hub component forwards the packets?",
       "source": {
         "id": "G4-NET-GCP-HUB",
         "section": "Summary of options / Peering transitivity; Architecture using NCC / control-plane hub versus data-plane network; explicit visual differentiation is the A1 convention"
