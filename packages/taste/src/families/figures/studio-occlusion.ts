@@ -16,7 +16,7 @@ const sky = counts({
   samples: 80_000,
   near: 0.02,
   lobe: 3,
-  blur: 3,
+  blur: 9,
 })
 
 export type Occlusion = { strength: number; radius?: number | undefined }
