@@ -1,7 +1,7 @@
 {
   "block": "architecture",
   "variant": "zoned",
-  "definition": "sha256:90e1651cd684c6fa0841b097758d5ac2fd0880645cecdf5b1dd5f4033119dac2",
+  "definition": "sha256:4fed8e7ee3d0508961339853a36c820c7cf66ce091c0129ad476d8af06241089",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "anthropic",
@@ -9,65 +9,65 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:0a35c081c28f56a7dd12b1ed5b6d0e6413971e474f64b82d36c1560dfee7cb55"
+    "house": "sha256:9ad10af7794eaf43cdf54fbac2fc0c5ba9275966a97f7bf1dff29e20c9cb3dee"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "The key below the zones explains the navy arrow (Call or data flow), the heavy rounded box (Part on the path) and the grey dashed rectangle (Network zone), which covers every line and border style shown."
+        "evidence": "Key below the zones explains the navy arrow as call or data flow, the heavy navy rounded border as part on the path and the grey dashed rectangle as network zone, covering every line and border style; zone names stay only in place."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Two straight lines, each with one filled arrowhead: Web shop points to Gateway, and Gateway points to Orders API."
+        "evidence": "Two horizontal lines, Web shop to Gateway and Gateway to Orders API, each end in one arrowhead at the right-hand callee."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "The links read Gets status (Web shop to Gateway) and Forwards ID (Gateway to Orders API), both verb phrases in the arrow's direction."
+        "evidence": "The left line is labelled Gets status and the right line Forwards ID, both specific verb phrases that read left to right with the arrows."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both links show HTTPS in grey under their bold verb label."
+        "evidence": "Both calls cross between separately running parts (React web app, ALB load balancer, Go API) and each shows HTTPS under its label."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "The three boxes are all deployable containers with technology tags (Web app React, Load balancer ALB, API Go); the dashed zones are deployment boundaries, not inner parts."
+        "evidence": "Three peer containers, Web shop, Gateway and Orders API, each with a type and tech line; the zones are deployment boundaries, not finer internals of a node."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "Each dashed zone has a heading with a small coloured icon: Order network around both subnets, Public subnet around Gateway and Private subnet around Orders API."
+        "evidence": "The outer dashed zone is captioned Order network with a cloud icon, and the inner dashed zones are captioned Public subnet and Private subnet with lock icons."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Both relationships are the same heavy navy horizontal line ending in the same solid triangular head."
+        "evidence": "Both calls are the same solid navy line weight with an identical filled navy arrowhead and bold label over grey HTTPS."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Gateway sits inside the Public subnet dash box and Orders API inside the Private subnet dash box, both nested in the larger Order network dash box; Web shop stands alone under its Internet heading."
+        "evidence": "Gateway sits inside the Public subnet dashed box and Orders API inside the Private subnet dashed box, both nested in the Order network dashed box; Web shop stands alone under the Internet caption."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Each box has a large bold name under its icon: Web shop, Gateway, Orders API."
+        "evidence": "Bold names Web shop, Gateway and Orders API sit under the globe, purple router tile and orange hexagon tile."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Names and descriptions are dark on white inside the boxes; the grey tech line such as Load balancer, ALB is still clearly legible, and the coloured tiles carry only icons, not text."
+        "evidence": "Names and descriptions such as Routes requests are dark navy on white inside the boxes, and grey tech lines like Load balancer, ALB remain well above 4.5:1 on white."
       },
       "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No stack here: it is a left-to-right request path through nested dashed network zones, keyed by arrow, box and dash swatches."
+        "evidence": "No stack with a separate key: the slide is a left-to-right request path through dashed subnets, and the key lists an arrow, a solid border and a dashed border."
       },
       "legend-unboxed": {
         "answer": "yes",
-        "evidence": "The key is a loose line of three swatches with words sitting directly under the Order network zone, not framed."
+        "evidence": "The key row sits on the open white slide just below the Order network zone, with no enclosing frame around its three entries."
       },
       "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Entries differ by form: an arrow shape, a solid thick-bordered box and a dashed-outline box, which match the links, nodes and zones directly."
+        "evidence": "Entries match marks by form: the arrow glyph matches the call lines, the heavy solid square matches the three node boxes and the dashed square matches the subnet and network outlines."
       },
       "legend-contrast": {
         "answer": "yes",
-        "evidence": "Key words such as Network zone are dark grey on white and read easily at the same size as node descriptions."
+        "evidence": "Call or data flow, Part on the path and Network zone are set in dark navy on white, well above 4.5:1."
       }
     }
   },
@@ -500,6 +500,74 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key labels like Network zone are near-black (5,28,44) on white, 17.37:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:90e1651cd684c6fa0841b097758d5ac2fd0880645cecdf5b1dd5f4033119dac2",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:0a35c081c28f56a7dd12b1ed5b6d0e6413971e474f64b82d36c1560dfee7cb55"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key below the zones explains the navy arrow (Call or data flow), the heavy rounded box (Part on the path) and the grey dashed rectangle (Network zone), which covers every line and border style shown."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Two straight lines, each with one filled arrowhead: Web shop points to Gateway, and Gateway points to Orders API."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "The links read Gets status (Web shop to Gateway) and Forwards ID (Gateway to Orders API), both verb phrases in the arrow's direction."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both links show HTTPS in grey under their bold verb label."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "The three boxes are all deployable containers with technology tags (Web app React, Load balancer ALB, API Go); the dashed zones are deployment boundaries, not inner parts."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Each dashed zone has a heading with a small coloured icon: Order network around both subnets, Public subnet around Gateway and Private subnet around Orders API."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both relationships are the same heavy navy horizontal line ending in the same solid triangular head."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway sits inside the Public subnet dash box and Orders API inside the Private subnet dash box, both nested in the larger Order network dash box; Web shop stands alone under its Internet heading."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each box has a large bold name under its icon: Web shop, Gateway, Orders API."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Names and descriptions are dark on white inside the boxes; the grey tech line such as Load balancer, ALB is still clearly legible, and the coloured tiles carry only icons, not text."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack here: it is a left-to-right request path through nested dashed network zones, keyed by arrow, box and dash swatches."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is a loose line of three swatches with words sitting directly under the Order network zone, not framed."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Entries differ by form: an arrow shape, a solid thick-bordered box and a dashed-outline box, which match the links, nodes and zones directly."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key words such as Network zone are dark grey on white and read easily at the same size as node descriptions."
           }
         }
       }
