@@ -20,7 +20,7 @@ const sculptFacts = counts({
   hundredths: 100,
 })
 
-type Piece = { distance: Distance; bounds: Box; subtract: boolean; blend: number }
+type Piece = { distance: Distance; bounds: Box; shape: { subtract: boolean; blend: number } }
 const shared = ["kind", "subtract", "blend"]
 const fields = ["primitives", "blend", "resolution"]
 function blendOf(value: unknown, label: string): number {
@@ -82,9 +82,12 @@ function smoothMin(a: number, b: number, k: number) {
 function field(pieces: readonly Piece[]): Distance {
   return (x, y, z) => {
     let value = Infinity
-    for (const piece of pieces) {
-      const d = piece.distance(x, y, z)
-      value = piece.subtract ? -smoothMin(-value, d, piece.blend) : smoothMin(value, d, piece.blend)
+    for (let i = 0; i < pieces.length;) {
+      const piece = pieces[i++]!
+      const { subtract, blend } = piece.shape
+      let d = piece.distance(x, y, z)
+      while (i < pieces.length && pieces[i]!.shape === piece.shape) d = Math.min(d, pieces[i++]!.distance(x, y, z))
+      value = subtract ? -smoothMin(-value, d, blend) : smoothMin(value, d, blend)
     }
     return value
   }
@@ -93,21 +96,24 @@ function field(pieces: readonly Piece[]): Distance {
 export function sculpt(raw: unknown, emit: Emit): void {
   if (!isRaw(raw)) refuse("give each shape as an object with a kind")
   const { resolution, shapes } = read(raw)
-  const pieces: Piece[] = shapes.flatMap((s) =>
-    s.distances.map((d, at) => ({ ...d, subtract: s.subtract, blend: at === 0 ? s.blend : 0 })),
+  const pieces: Piece[] = shapes.flatMap((shape) => shape.distances.map((d) => ({ ...d, shape })))
+  const grow = shapes.reduce(
+    (extent, shape, index) => (index === 0 || shape.subtract ? extent : -smoothMin(-extent, 0, shape.blend)),
+    0,
   )
-  const grow = Math.max(...shapes.map((s) => s.blend)) * sculptFacts.quarter
   const lo = [Infinity, Infinity, Infinity],
     hi = [-Infinity, -Infinity, -Infinity]
   for (const piece of pieces)
-    if (!piece.subtract)
+    if (!piece.shape.subtract)
       for (let axis = 0; axis < figureFacts.triple; axis++) {
         lo[axis] = Math.min(lo[axis]!, piece.bounds[axis]! - grow)
         hi[axis] = Math.max(hi[axis]!, piece.bounds[axis + figureFacts.triple]! + grow)
       }
   const reach = Math.max(hi[0]! - lo[0]!, hi[1]! - lo[1]!, hi[2]! - lo[2]!)
   const cell = reach / resolution
-  for (const s of shapes)
+  for (const s of shapes) {
+    if (s.hole !== undefined && s.hole < sculptFacts.thinnest * cell)
+      refuse(`${s.label} has a hole narrower than two cells: reduce tube or increase radius`)
     if (s.thinnest < sculptFacts.thinnest * cell) {
       const needed = Math.ceil((reach * sculptFacts.thinnest) / s.thinnest)
       const round = (value: number) => String(Math.round(value * sculptFacts.hundredths) / sculptFacts.hundredths)
@@ -118,6 +124,7 @@ export function sculpt(raw: unknown, emit: Emit): void {
             : `thicken it to ${round(sculptFacts.thinnest * (reach / sculptFacts.mostCells))} at resolution ${String(sculptFacts.mostCells)}, or make it its own part`),
       )
     }
+  }
   const counts = lo.map((low, axis) => Math.ceil((hi[axis]! - low) / cell) + 2 * sculptFacts.pad)
   const [nx, ny, nz] = counts as [number, number, number]
   const origin = lo.map((low) => low - sculptFacts.pad * cell) as unknown as Point
@@ -221,6 +228,7 @@ export function sculpt(raw: unknown, emit: Emit): void {
         spots.push(x, y, z)
         normals.push(gx / size, gy / size, gz / size)
       }
+  if (!spots.length) refuse("this sculpt has no surface: reduce the subtract cut or raise resolution")
   const vertex = (at: number): Vertex => {
     const s = at * figureFacts.triple
     return {

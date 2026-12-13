@@ -89,7 +89,7 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Shell
 
 ## Sculpt an organic form
 
-For fruit, animals, hands and anatomy, blend solids into one smooth skin. Give each colour its own sculpt part.
+Split colours into parts. Keep `blend` below the gap between fingers.
 
 ```
 const slide = insert({kind:"slide"});
@@ -102,9 +102,9 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Skin"
   parts:[{name:"Pear",material:"Skin",shape:pear},{name:"Stem",material:"Wood",shape:stem}]});
 ```
 
-- A `sculpt` joins up to 64 `primitives` in order: `sphere` (`at`, `radius`), `ellipsoid` (`at`, `radii`, `rotate`), `box` (`at`, `size`, `round`, `rotate`), `torus` (`at`, `radius`, `tube`, `rotate`) and `capsule`, a limb or vessel through 2 to 32 `points` with one `radius` or one per point.
-- `blend` rounds each joint by that distance; a primitive's own `blend` overrides it. `subtract:true` carves a primitive from what came before.
-- `resolution` 16 to 96 (default 48) sets cells along the longest side. A feature thinner than two cells is refused with the resolution that keeps it.
+- Join up to 64 `primitives` in order. Give `at` for `sphere` (`radius`), `ellipsoid` (`radii`), `box` (`size`, `round`) and `torus` (`radius`, `tube`). The last three take `rotate`. A `capsule` takes 2 to 32 `points` and one `radius` or one per point.
+- `blend` softens joints over a distance (default 0). Override it per primitive. `subtract:true` carves prior solids.
+- `resolution` sets 16 to 96 cells along the longest side (default 48). Keep details at least two cells wide.
 
 ## Frame and check
 

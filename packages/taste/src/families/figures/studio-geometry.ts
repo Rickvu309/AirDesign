@@ -40,7 +40,7 @@ function keyOf(shape: unknown): string | undefined {
 }
 
 function full(): never {
-  return fail("parts", "a studio scene holds 120,000 triangles. Reduce segments or repeat count")
+  return fail("parts", "a studio scene holds 120,000 triangles. Reduce resolution, segments or repeat count")
 }
 
 export function trianglesOf(shape: unknown, room: number): Float64Array {
