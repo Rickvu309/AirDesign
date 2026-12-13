@@ -134,7 +134,7 @@ export function readPrints(raw: unknown, part: string, materials: ReadonlyMap<st
     if (stray !== undefined)
       return fail(
         "parts",
-        `${where} text holds letters, digits, punctuation and ° ± µ × ÷ © ® ™ € − – ½ ¼ ¾ ² ³; ${JSON.stringify(stray)} is not one`,
+        `${where} text holds letters, digits, punctuation and ° ± µ × ÷ © ® ™ € ½ ¼ ¾ ² ³ and minus signs; ${JSON.stringify(stray)} is not one`,
       )
     if (item.bold !== undefined && typeof item.bold !== "boolean")
       return fail("parts", `${where} bold is true or false`)
