@@ -1,7 +1,8 @@
 import { warp } from "./eyes.js"
 import { clamp, headFrame, mix } from "./head-view.js"
 import { mangaFacts as f } from "./facts.js"
-import { backPart, band, comb, crown, cuts, ridge, rig as art, stubble } from "../hair/art.js"
+import { backPart, band, comb, crown, cuts, ridge, stubble } from "./hair-art.js"
+import art from "./hair.json" with { type: "json" }
 import { type Paint, type Stroke, inkLine } from "./ink.js"
 import { type Flat, type View, about, apply } from "./view.js"
 

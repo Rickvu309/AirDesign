@@ -17,7 +17,6 @@
     "src/blocks/*/*/block.json",
     "src/families/sound/glyphs/*.json",
     "src/families/effects/grid.json",
-    "src/families/hair/*.json",
     "src/families/manga/*.json",
     "src/families/*/*.json",
     "src/catalog/find-words.json",

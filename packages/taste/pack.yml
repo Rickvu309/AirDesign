@@ -35,7 +35,6 @@ dependencies:
     packages/taste/src/families/elements,
     packages/taste/src/families/sound,
     packages/taste/src/families/manga,
-    packages/taste/src/families/hair,
     packages/taste/src/families/city,
     packages/taste/src/families/shapes,
     packages/taste/src/families/cloth,

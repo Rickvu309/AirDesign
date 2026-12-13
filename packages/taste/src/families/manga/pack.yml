@@ -1,10 +1,9 @@
-dependencies:
-  [packages/taste/src/families/hair, packages/doom, packages/taste/src/tree, packages/taste/src/families/effects]
+dependencies: [packages/doom, packages/taste/src/tree, packages/taste/src/families/effects]
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/face]
 public: [index.ts]
 max_public_names: 27
-max_lines: 1620
+max_lines: 1710
 layout: ["*.ts", "*.json", "testing/*.ts"]
 door:
   index.ts:

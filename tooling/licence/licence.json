@@ -55,27 +55,15 @@
       "reason": "drops, ripples, glints, foam and a wave crest drawn by us with curved ink paths"
     },
     {
-      "file": "packages/taste/src/families/hair/locks.ts",
-      "reason": "locks, curls and flyaways drawn by us for the Ferry shift manga study"
-    },
-    {
-      "file": "packages/taste/src/families/hair/motifs.ts",
-      "reason": "fringe contours, strand tapers and placement of our hand-drawn hair shapes"
-    },
-    {
-      "file": "packages/taste/src/families/hair/ties.ts",
-      "reason": "hair accessories and braided locks drawn by us for the Ferry shift manga study"
-    },
-    {
       "file": "packages/taste/src/families/manga/face.json",
       "reason": "head contours, facial landmarks and eye shapes drawn by us for the Ferry shift manga study"
     },
     {
-      "file": "packages/taste/src/families/hair/art.ts",
+      "file": "packages/taste/src/families/manga/hair-art.ts",
       "reason": "hair silhouettes, tapered fringes and highlights drawn by us for the Ferry shift manga study"
     },
     {
-      "file": "packages/taste/src/families/hair/hair.json",
+      "file": "packages/taste/src/families/manga/hair.json",
       "reason": "ponytails and a plait drawn by us for the Ferry shift manga study"
     },
     {

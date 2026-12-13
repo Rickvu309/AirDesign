@@ -3,7 +3,6 @@ import { shapes as cloth } from "./families/cloth/index.js"
 import { shapes as elements } from "./families/elements/index.js"
 import { shapes as marks } from "./families/effects/index.js"
 import { shapes as face } from "./families/face/index.js"
-import { shapes as hair } from "./families/hair/index.js"
 import { shapes as nature } from "./families/nature/index.js"
 import { shapes as construction } from "./families/shapes/index.js"
 import { found, placed, type ShapeDef } from "./families/shapes/index.js"
@@ -21,7 +20,7 @@ export function joinedShapes(...packs: readonly Registry[]): Registry {
   return all
 }
 
-const registry = joinedShapes(construction, marks, cloth, face, nature, elements, city, hair)
+const registry = joinedShapes(construction, marks, cloth, face, nature, elements, city)
 
 export const shape = (asked: unknown, from: Registry = registry) => placed(from, asked)
 
