@@ -702,7 +702,7 @@
     "sizing.systemLandscape.slide.card.w": 312,
     "sizing.systemLandscape.slide.columnGap": 200,
     "sizing.systemLandscape.slide.labelRoom": 196,
-    "sizing.systemLandscape.slide.rowGap": "{space.600}",
+    "sizing.systemLandscape.slide.rowGap": 24,
     "sizing.systemLandscape.slide.peopleGap": "{space.1200}",
     "sizing.systemLandscape.slide.pad": "{space.0}",
     "sizing.systemLandscape.poster.card.w": 306,
@@ -827,7 +827,10 @@
     "sizing.cellArchitecture.minimum.h": 680,
     "sizing.cellArchitecture.growth": 1.2,
     "sizing.cellArchitecture.posterKey": 80,
-    "sizing.hpcCluster.allocationInset": 120
+    "sizing.hpcCluster.allocationInset": 120,
+    "sizing.containerView.card.w": 248,
+    "sizing.rows.tail": 44,
+    "sizing.rows.labelPad": 12
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,
@@ -943,12 +946,12 @@
     "sizing.threatModel.calloutWidth": 440,
     "sizing.threatModel.minimum.w": 1248,
     "sizing.threatModel.rowGap": "{space.150}",
-    "sizing.rows.text.w": 176,
+    "sizing.rows.text.w": 140,
     "sizing.rows.tile": 0,
     "sizing.microservicesMap.slide.card.w": 200,
     "sizing.microservicesMap.slide.pad": 25,
-    "sizing.microservicesMap.slide.laneGap": 156,
-    "sizing.microservicesMap.slide.labelRoom": 152,
+    "sizing.microservicesMap.slide.laneGap": 240,
+    "sizing.microservicesMap.slide.labelRoom": 232,
     "sizing.microservicesMap.slide.icons": 0,
     "sizing.systemLandscape.slide.pad": "{space.100}",
     "sizing.systemLandscape.slide.columnGap": 196,
@@ -961,7 +964,17 @@
     "sizing.referenceStack.rail": 184,
     "sizing.referenceStack.icons": 0,
     "sizing.hpcCluster.role": 340,
-    "sizing.componentView.across": 2,
-    "sizing.containerView.across": 2
+    "sizing.componentView.across": 4,
+    "sizing.containerView.across": 4,
+    "sizing.componentView.columnGap": 216,
+    "sizing.containerView.columnGap": 218,
+    "sizing.componentView.slot.w": 140,
+    "sizing.componentView.slot.short": 140,
+    "sizing.rows.short": 1,
+    "sizing.componentView.peopleGap": 120,
+    "sizing.containerView.peopleGap": 112,
+    "sizing.containerView.card.w": 140,
+    "sizing.rows.tail": 24,
+    "sizing.rows.labelPad": 8
   }
 }

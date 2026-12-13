@@ -90,7 +90,7 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
           ? tall - kit.labelSize(`**${finding.trim()}**`, "body", fill).h - kit.number("{gap.related}")
           : undefined,
       parts,
-      limits: { across },
+      limits: { across, cardWidth: kit.number("{sizing.containerView.card.w}") },
       above: true,
       snake: true,
       gap: {

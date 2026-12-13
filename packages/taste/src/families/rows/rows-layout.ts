@@ -208,7 +208,32 @@ function filled(input: RowsInput, kit: Kit): Rows {
 
 function taller(input: RowsInput, laid: Rows, kit: Kit): Rows {
   const { fillHeight, gap } = input
-  if (fillHeight === undefined || laid.height >= fillHeight || laid.rise <= 0) return laid
+  if (fillHeight === undefined || laid.height === fillHeight || laid.rise <= 0) return laid
+  if (laid.height > fillHeight) {
+    let best = laid
+    for (const keep of [0.85, 0.7, 0.55, 0.45]) {
+      const lower = (at: number) => Math.floor(at * keep)
+      try {
+        const short = rowsOnce(
+          {
+            ...input,
+            gap: {
+              ...gap,
+              row: lower(gap.row),
+              people: lower(gap.people),
+              ...(gap.spine === undefined ? {} : { spine: lower(gap.spine) }),
+            },
+          },
+          kit,
+        )
+        if (short.height < best.height) best = short
+        if (short.height <= fillHeight) return short
+      } catch {
+        return best
+      }
+    }
+    return best
+  }
   const grow = Math.min(spread.most, 1 + (fillHeight - laid.height) / laid.rise)
   const higher = (at: number) => Math.floor(at * grow)
   try {
@@ -261,7 +286,7 @@ function rowsOnce(
   }: RowsInput,
   kit: Kit,
 ): Rows {
-  const { enclosed, people, side: outside } = bands(parts, zones, refuse, above)
+  const { enclosed, people: outsiders, side: outside } = bands(parts, zones, refuse, above)
   const spineOf = (name = "") => outside.find((part) => name.trim() !== "" && part.name.trim() === name.trim())
   const topSpine = spineOf(spines.top)
   const bottomSpine = spineOf(spines.bottom)
@@ -275,7 +300,7 @@ function rowsOnce(
   const width = Math.max(
     stacked ? 0 : inner,
     limits.cardWidth ?? kit.number("{sizing.serviceCard.w}"),
-    cardWidthOf(side.concat(people), kit),
+    cardWidthOf(side.concat(outsiders), kit),
   )
   const inset = kit.number("{part.boundary.zone.inset}")
   const boundaryStroke = kit.number("{part.boundary.weight}")
@@ -288,6 +313,19 @@ function rowsOnce(
   const obstacles: Rect[] = []
   const borders: Rect[] = []
   const gutters: Gutter[] = []
+  const inside = new Set(enclosed.flatMap(({ members: held }) => held.map(({ name }) => name.trim())))
+  const firstRow = new Set(
+    enclosed.flatMap(({ members: held }) => held.slice(0, limits.across).map(({ name }) => name.trim())),
+  )
+  const partnersOf = (part: ZonePart) =>
+    keyedLinks.flatMap(({ from, to }) => (from === part.name.trim() ? [to] : to === part.name.trim() ? [from] : []))
+  const sinks = above
+    ? outsiders.filter((part) => {
+        const partners = partnersOf(part)
+        return partners.length > 0 && partners.every((other) => !firstRow.has(other) && inside.has(other))
+      })
+    : []
+  const people = outsiders.filter((part) => !sinks.includes(part))
   const peopleHeight = Math.max(0, ...people.map((part) => cardHeight(part, width, kit)))
   const peopleBand = people.length === 0 ? 0 : peopleHeight + gap.people
   const space = (count: number) => count * inner + Math.max(0, count - 1) * gap.column
@@ -525,6 +563,26 @@ function rowsOnce(
   }
 
   const zonesBottom = bottom
+  if (sinks.length > 0) {
+    const y = zonesBottom + gap.people
+    const h = Math.max(...sinks.map((part) => cardHeight(part, width, kit)))
+    let next = 0
+    const placed = sinks
+      .map((part) => {
+        const target = cardBoxes.get(partnersOf(part)[0]!)!
+        const own = Math.min(width, cardWidthOf([part], kit) + kit.number("{space.100}"))
+        const flip = tileSide > 0 && target.x + own > reach
+        return { part, own, flip, x: flip ? target.x + tileSide - own : target.x }
+      })
+      .sort((one, two) => one.x - two.x)
+    gutters.push({ axis: "y", low: zonesBottom, high: y })
+    for (const { part, own, flip, x } of placed) {
+      const at = Math.max(x, next)
+      child.push(...card(part, { x: at, y, w: own, h }, origin, false, false, flip))
+      next = at + own + apart
+    }
+    bottom = Math.max(bottom, y + h)
+  }
   let sideY = top
   for (const [index, part] of side.entries()) {
     const h = cardHeight(part, width, kit)
@@ -564,7 +622,7 @@ function rowsOnce(
       key,
       labelWidth: gap.labelRoom ?? gap.column,
       wideLabel: gap.wideLabel,
-      padding: gap.label ?? kit.number("{space.150}"),
+      padding: gap.label ?? kit.number("{sizing.rows.labelPad}"),
       reach: graphWidth,
       refuse,
     },

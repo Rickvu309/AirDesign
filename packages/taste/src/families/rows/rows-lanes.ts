@@ -208,6 +208,7 @@ function labelSpots(
         return [
           { labelAt, beside: "left" as const, plate: { x: x - padding - w, y: y - h / 2, w, h } },
           { labelAt, beside: "right" as const, plate: { x: x + padding, y: y - h / 2, w, h } },
+          { labelAt, plate: { x: x - w / 2, y: y - h / 2, w, h } },
         ]
       })
   })
@@ -481,7 +482,7 @@ export function rowsLanes(
         used,
         step,
         padding,
-        tail: kit.number("{space.300}") + kit.number("{space.250}"),
+        tail: kit.number("{sizing.rows.tail}"),
         reach,
         kit,
         obstacles: boxes.filter((box) => box !== from && box !== to),
