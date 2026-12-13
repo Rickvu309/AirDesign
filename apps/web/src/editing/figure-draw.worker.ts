@@ -1,4 +1,4 @@
-import { drawingAt } from "@airdesign/taste"
+import { drawingAt, keepStoredMesh } from "@airdesign/taste"
 import { loadBlocks } from "@airdesign/taste/browser"
 import type { DrawAsk } from "./figure-draws"
 
@@ -19,4 +19,9 @@ async function answer({ id, origin, quality }: DrawAsk) {
 
 void loadBlocks(["figure"]).catch(() => undefined)
 
-globalThis.addEventListener("message", (event: MessageEvent<DrawAsk>) => void answer(event.data))
+type Meshes = { readonly meshes: readonly (readonly [string, Uint8Array])[] }
+
+globalThis.addEventListener("message", (event: MessageEvent<DrawAsk | Meshes>) => {
+  if ("meshes" in event.data) for (const [sha256, bytes] of event.data.meshes) keepStoredMesh(sha256, bytes)
+  else void answer(event.data)
+})

@@ -1,1 +1,1 @@
-export { pack, packedFacts, unpack } from "./packed.js"
+export { pack, packedFacts, unpack, unpackBytes } from "./packed.js"

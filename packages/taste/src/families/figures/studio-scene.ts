@@ -1,3 +1,4 @@
+import { storedMeshesIn, storedMeshOf } from "./stored-mesh.js"
 import { bytesOf } from "@airdesign/doom"
 import { BlockPropertyError, counts } from "../../tree/index.js"
 import { type Point, type Camera, dot, viewOf, project, depthOf } from "./camera.js"
@@ -134,6 +135,7 @@ export const stride = model.faceStride
 export type Faces = Float64Array
 export type Studio = {
   key: string
+  missing: readonly { readonly name: string; readonly sha256: string }[]
   camera: Camera
   lens?: Lens
   apart: number
@@ -156,8 +158,10 @@ export type Studio = {
 }
 
 export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
-  const key = JSON.stringify(raw)
-  const bytes = bytesOf(key)
+  const json = JSON.stringify(raw)
+  const bytes = bytesOf(json)
+  const missing = storedMeshesIn(raw.parts).filter(({ sha256 }) => storedMeshOf(sha256) === undefined)
+  const key = missing.length ? `${json}\u0000${missing.map(({ sha256 }) => sha256).join(" ")}` : json
   if (bytes > meshBudget.bytes)
     return fail(
       "parts",
@@ -329,6 +333,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const lens = lensOf(framing, faces, names)
   return {
     key,
+    missing,
     camera,
     ...(lens ? { lens } : {}),
     apart,

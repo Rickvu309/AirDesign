@@ -147,7 +147,11 @@ const flat = (a: readonly number[], b: readonly number[], c: readonly number[]) 
 
 export function unpack(data: unknown): Unpacked {
   if (typeof data !== "string") return refuse("is base64 text from importModel")
-  const read = new Reader(fromBase64(data))
+  return unpackBytes(fromBase64(data))
+}
+
+export function unpackBytes(bytes: Uint8Array): Unpacked {
+  const read = new Reader(bytes)
   if (read.byte() !== packedFacts.version) refuse("is from a newer AirDesign")
   const bits = read.byte()
   if (bits < packedFacts.leastBits || bits > packedFacts.mostBits) refuse("gives 8 to 16 bits")

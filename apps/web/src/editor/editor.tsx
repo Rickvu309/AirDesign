@@ -45,7 +45,7 @@ import { typingPreview } from "./deck-session/index"
 import { noSelection, type Selection } from "./deck-session/index"
 import { useCurrentSlide } from "./shell/index"
 import { useDoomSlice } from "@/lib/doom-slice"
-import { useDeckAssetUrls, useDeckMeasure } from "./shell/index"
+import { useDeckAssetUrls, useDeckMeasure, useDeckStoredMeshes } from "./shell/index"
 import { OpeningPage } from "./shell/index"
 import { useSlideStepKeys } from "./grid/index"
 import { useAgentSlide } from "./deck-session/index"
@@ -153,6 +153,7 @@ function Editing({
     showSlide(next)
   }
   const assets = useDeckAssetUrls(id, client)
+  useDeckStoredMeshes(id, client)
   const typing = useMemo(typingPreview, [])
   const [textingOn, setTextingOn] = useChangedState<doom.NodeId | undefined>(undefined)
   useAgentSlide(client, grid || textingOn === slide || cropping !== null, choose)

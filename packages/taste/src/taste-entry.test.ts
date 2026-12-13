@@ -34,6 +34,7 @@ describe("the taste entry", () => {
       "hitsOf",
       "iconProblems",
       "joined",
+      "keepStoredMesh",
       "keptDrawing",
       "leastFit",
       "lineProblems",
@@ -82,6 +83,7 @@ describe("the taste entry", () => {
       "valuesNote",
       "variablesOf",
       "verbatim",
+      "waitingMeshesOf",
       "weakOf",
     ])
     const named: readonly [

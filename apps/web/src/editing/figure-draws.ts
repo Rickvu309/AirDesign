@@ -13,7 +13,14 @@ type Lane = {
 export const liveLanes = Math.max(1, Math.min(2, Math.floor((globalThis.navigator?.hardwareConcurrency ?? 2) / 2)))
 
 const lanes = new Map<string, Lane>()
+const meshes = new Map<string, Uint8Array>()
 let asked = 0
+
+export function shareMesh(sha256: string, bytes: Uint8Array): void {
+  if (meshes.has(sha256)) return
+  meshes.set(sha256, bytes)
+  for (const lane of lanes.values()) lane.worker?.postMessage({ meshes: [[sha256, bytes]] })
+}
 
 const onMain = ({ origin, quality }: Pick<DrawAsk, "origin" | "quality">): Promise<unknown> =>
   loadBlocks([origin.block]).then(
@@ -35,6 +42,7 @@ function laneFor(name: string): Lane {
   if (held !== undefined) return held
   const lane: Lane = { worker: opened(), waiting: new Map() }
   lanes.set(name, lane)
+  if (meshes.size > 0) lane.worker?.postMessage({ meshes: [...meshes] })
   lane.worker?.addEventListener("message", ({ data }: MessageEvent<DrawAnswer>) => {
     lane.waiting.get(data.id)?.done(data.drawn)
     lane.waiting.delete(data.id)
