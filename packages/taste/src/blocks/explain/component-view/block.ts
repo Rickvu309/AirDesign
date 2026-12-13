@@ -180,6 +180,7 @@ function drawing(
       above: single,
       snake: chain !== undefined,
       upright: single,
+      roomy: single,
       refuse,
     },
     kit,

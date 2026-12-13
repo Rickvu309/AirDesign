@@ -126,6 +126,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const { lit, links } = litPath(input.path, input.links)
   const graph = rowsLayout(
     {
+      roomy: true,
       parts,
       zones: input.zones.map(({ name, icon = "" }) => ({ name, icon: icons ? icon : "" })),
       links,
