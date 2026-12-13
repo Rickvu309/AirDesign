@@ -197,16 +197,15 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
     return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }), laying)
   const tall = input.fillHeight
   if (tall === undefined || last.height <= tall) return last
-  const tile = { "{sizing.rows.stackedTile}": kit.number("{part.node.tile.compact}") }
+  const stackedTile = kit.number("{sizing.rows.stackedTile}")
+  const tiles = [kit.number("{part.node.tile.compact}"), kit.number("{size.96}")].filter((side) => side < stackedTile)
+  const sized = (side: number) => ({ "{sizing.rows.stackedTile}": side })
+  const least = sized(tiles.at(-1) ?? stackedTile)
   const smaller = [
-    ...(kit.number("{sizing.rows.stackedTile}") > tile["{sizing.rows.stackedTile}"] ? [leveled(kit, tile)] : []),
-    ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { ...tile, "{sizing.rows.level}": 0 })] : []),
-    leveled(kit, { ...tile, "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
-    leveled(kit, {
-      "{sizing.rows.stackedTile}": kit.number("{sizing.rows.tile}"),
-      "{sizing.rows.level}": 0,
-      "{sizing.rows.short}": 1,
-    }),
+    ...tiles.map((side) => leveled(kit, sized(side))),
+    ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { ...least, "{sizing.rows.level}": 0 })] : []),
+    leveled(kit, { ...least, "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
+    leveled(kit, { ...sized(kit.number("{sizing.rows.tile}")), "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
   ]
   const laidAt = (each: Kit) => {
     for (const tier of tiers(input, each, laying)) {
