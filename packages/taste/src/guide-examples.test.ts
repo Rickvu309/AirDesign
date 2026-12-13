@@ -47,6 +47,17 @@ describe("the scripts the guides show", () => {
       "studio",
       "studio",
       "studio-light",
+      "study-brain",
+      "study-cell",
+      "study-eye",
+      "study-flower",
+      "study-heart",
+      "study-hip",
+      "study-motor",
+      "study-optics",
+      "study-strata",
+      "study-transformer",
+      "study-volcano",
     ])
   })
 

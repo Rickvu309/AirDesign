@@ -41,12 +41,11 @@ Limits a slide can be measured against. Each one says whether `get()` checks it.
 
 ## Procedures
 
-Steps, with the reference they use.
-
 - `outline`: a brief becomes one row per slide.
 - `choose-style`: a deck starts in House and takes the sender's colours and fonts.
 - `kit`: a slide's job and evidence pick a block, then `kit/<block>` gives its properties.
 - `execute`: how to write an `airdesign_execute` script. `look`: every look field. Read `manga` for comics and speech balloons, `manga-ink` for tones, hatching and tracing.
+- For a labelled science model, read one `studio` recipe. Choose `study-heart`, `study-brain`, `study-eye`, `study-hip`, `study-cell`, `study-flower`, `study-volcano`, `study-strata`, `study-motor`, `study-transformer` or `study-optics`.
 - `test-the-numbers`: test the material's figures before a slide relies on them.
 - `check-slide`: read the slide's problems after each block, and its picture once it is built, then fix them.
 - `final-check`: read the whole deck's problems and fix them before finishing.

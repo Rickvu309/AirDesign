@@ -35,7 +35,7 @@ add("Scale","gold",{kind:"box",size:[0.38,3,0.2]},[-99,7,5.5],
 for (const x of [-86,0,focal]) {
   box("Slider "+x,"edge",[13,21,4],[x,0,7.5],1);
   add("Post "+x,"barrel",{kind:"cylinder",radius:2.4,height:15,bevel:0.3},[x,0,16]);
-}
+};
 box("Ray box","base",[29,23,36],[-86,0,axis],2);
 box("Aperture plate","gold",[2,22,35],[-71,0,axis],0.55);
 add("Vent","rail",{kind:"box",size:[0.7,0.4,14]},[-96,11.5,axis],
@@ -51,7 +51,7 @@ for (const h of [-12,0,12]) {
   const line = (name,a,b) => add(name,"ray",{kind:"tube",points:[a,b],radius:0.62,segments:12});
   line("Incident "+h,[-70,0,axis+h],[0,0,axis+h]);
   line("Refracted "+h,[0,0,axis+h],[focal,0,axis]);
-}
+};
 add("Focus","ray",{kind:"sphere",radius:1.6},[focal,0,axis]);
 const pins = [
   {on:"Ray box",label:"Ray box"},
