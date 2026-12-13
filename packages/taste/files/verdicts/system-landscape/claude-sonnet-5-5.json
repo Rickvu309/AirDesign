@@ -1,6 +1,6 @@
 {
   "block": "system-landscape",
-  "definition": "sha256:7182e169372c50d57cc409707dce4b654ca27848586b24c8fbc88a2412660ea7",
+  "definition": "sha256:7e567d1ba2170d83d5f52f7326c800913d31dbaf01d35615a5dcd4ab93e1b9c8",
   "checklist": "sha256:3267d49637aff927f45b7ca5bac3e8320f86273ff00df9e3a9f2cf2d3a997e23",
   "judge": {
     "vendor": "anthropic",
@@ -8,37 +8,37 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:1c6a0e6d8d27a031a1d45eeb29b4de8ab8e72ce0e3b3ccd0d0528f434f94f904"
+    "house": "sha256:d5872b9e69e942cd2b2192b8f0f629383612c496a7ebd259201d5e325a4b552d"
   },
   "answers": {
     "house": {
       "system-landscape-estate-scope": {
         "answer": "yes",
-        "evidence": "Title names 'System landscape: Northwind Freight'; six systems are laid out as equal-size tiles in a 3-column by 2-row grid across Sales, Operations and Finance."
+        "evidence": "Title 'System landscape: Northwind Freight' and six systems laid out as equal icon blocks across three equal columns."
       },
       "system-landscape-whole-systems": {
         "answer": "yes",
-        "evidence": "Each node is one icon tile for a whole system, such as Customer portal, Shipment tracker and Billing system, with no internal containers or services drawn."
+        "evidence": "Nodes are whole systems such as Customer portal, Billing system and General ledger, each a single icon with a name and no inner containers."
       },
       "system-landscape-domain-peers": {
         "answer": "yes",
-        "evidence": "Three equal gray columns labelled Sales, Operations and Finance each hold two systems, e.g. Billing system and General ledger under Finance."
+        "evidence": "Three equal-width grey groups tagged Sales, Operations and Finance, each holding two systems."
       },
       "system-landscape-ownership": {
         "answer": "yes",
-        "evidence": "Every system carries an 'Owner:' line, such as 'Owner: Digital team', 'Owner: Freight team' and 'Owner: Pricing team'."
+        "evidence": "Every system carries an 'Owner:' line, e.g. Digital team, Freight team, Finance team, Pricing team, Stock team."
       },
       "system-landscape-cross-domain-flow": {
         "answer": "yes",
-        "evidence": "Arrows cross lane borders with labels, e.g. the blue 'Sends deliveries Kafka' from Shipment tracker (Operations) to Billing system (Finance) and 'Sends bookings HTTPS' from Sales."
+        "evidence": "Blue arrow 'Sends deliveries Kafka' runs from Shipment tracker in Operations to Billing system in Finance; other arrows like 'Sends bookings' also cross groups."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The title opens with 'System landscape: Northwind Freight', giving diagram type and estate scope."
+        "evidence": "Header 'System landscape: Northwind Freight.' names diagram type and the organization."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold dark navy title on white, dark names on light gray lanes and gray 'Owner:' lines remain clearly legible, above 4.5:1."
+        "evidence": "Bold dark navy title on white background, clearly readable."
       }
     }
   },
@@ -263,6 +263,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Near-black bold title on a white slide background."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7182e169372c50d57cc409707dce4b654ca27848586b24c8fbc88a2412660ea7",
+      "checklist": "sha256:3267d49637aff927f45b7ca5bac3e8320f86273ff00df9e3a9f2cf2d3a997e23",
+      "images": {
+        "house": "sha256:1c6a0e6d8d27a031a1d45eeb29b4de8ab8e72ce0e3b3ccd0d0528f434f94f904"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "system-landscape-estate-scope": {
+            "answer": "yes",
+            "evidence": "Title names 'System landscape: Northwind Freight'; six systems are laid out as equal-size tiles in a 3-column by 2-row grid across Sales, Operations and Finance."
+          },
+          "system-landscape-whole-systems": {
+            "answer": "yes",
+            "evidence": "Each node is one icon tile for a whole system, such as Customer portal, Shipment tracker and Billing system, with no internal containers or services drawn."
+          },
+          "system-landscape-domain-peers": {
+            "answer": "yes",
+            "evidence": "Three equal gray columns labelled Sales, Operations and Finance each hold two systems, e.g. Billing system and General ledger under Finance."
+          },
+          "system-landscape-ownership": {
+            "answer": "yes",
+            "evidence": "Every system carries an 'Owner:' line, such as 'Owner: Digital team', 'Owner: Freight team' and 'Owner: Pricing team'."
+          },
+          "system-landscape-cross-domain-flow": {
+            "answer": "yes",
+            "evidence": "Arrows cross lane borders with labels, e.g. the blue 'Sends deliveries Kafka' from Shipment tracker (Operations) to Billing system (Finance) and 'Sends bookings HTTPS' from Sales."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title opens with 'System landscape: Northwind Freight', giving diagram type and estate scope."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark navy title on white, dark names on light gray lanes and gray 'Owner:' lines remain clearly legible, above 4.5:1."
           }
         }
       }
