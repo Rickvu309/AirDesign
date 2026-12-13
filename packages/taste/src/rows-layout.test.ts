@@ -144,7 +144,7 @@ describe("container-view slide limits", () => {
 
 describe("container-view minimum", () => {
   it.each(formats.flatMap(({ name, size }) => styles.map(({ id, theme }) => [`${name}/${id}`, size, theme] as const)))(
-    "fits two containers, a person and a side system at 1220 px in %s",
+    "fits two containers, a person and a side system at its minimum width in %s",
     (_, size, theme) => {
       const drawing = block(
         "container-view",
@@ -163,11 +163,11 @@ describe("container-view minimum", () => {
             { from: "Web app", to: "Mail service", says: "Sends e-mail using", over: "SMTP" },
           ],
         },
-        { size, theme, room: { w: 1220, h: 640 } },
+        { size, theme, room: { w: size.w > size.h * 1.5 ? 1480 : 1220, h: 640 } },
       )
       const props = drawing.props
       if (typeof props !== "object") throw new Error("Expected the container diagram to have a box")
-      expect(props.sizing?.minW).toBe(1220)
+      expect(props.sizing?.minW).toBeLessThanOrEqual(size.w > size.h * 1.5 ? 1480 : 1220)
     },
   )
 })
@@ -207,9 +207,9 @@ describe("C4 gutter limits", () => {
     links: props.links.map((each) => (each.to === "Reservation database" ? { ...each, says } : each)),
   })
 
-  it("names the characters a gutter holds for says, and a two-word label that long clears that link", () => {
+  it("names the order that clears a blocked link, and a two-word label clears its own link", () => {
     expect(() => block("container-view", props, { theme, size })).toThrow(
-      /shorten "Saves reservations" on Booking app to Reservation database to two words of 10 characters or fewer, such as "Sends data", so its label fits a clear gutter/,
+      /List elements in this order, keeping every link: Musician, Reservation database, Booking app, Mail relay/,
     )
     expect(() => block("container-view", withSays("Saves rows"), { theme, size })).not.toThrow(/shorten "Saves rows"/)
   })

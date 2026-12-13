@@ -111,7 +111,15 @@ const interfaces = ({ provides, requires }: Component) =>
     .filter(Boolean)
     .join(", ")
 
-function drawing(input: ComponentInput, finding: string, path: readonly string[], regionWidth: number, kit: Kit) {
+function drawing(
+  input: ComponentInput,
+  finding: string,
+  path: readonly string[],
+  regionWidth: number,
+  kit: Kit,
+  tall = 0,
+) {
+  const fill = regionWidth
   const { container, inside, dense } = scope(input, kit)
   const slot = slotOf(inside, dense, kit)
   const across = dense ? kit.number("{sizing.componentView.across.many}") : kit.number("{sizing.componentView.across}")
@@ -137,6 +145,10 @@ function drawing(input: ComponentInput, finding: string, path: readonly string[]
       })),
       lit,
       fill: regionWidth,
+      fillHeight:
+        tall > 0
+          ? tall - kit.labelSize(`**${finding.trim()}**`, "body", fill).h - kit.number("{gap.related}")
+          : undefined,
       zones: [
         {
           name: container,
@@ -288,14 +300,18 @@ export const componentView = defineBlock({
     ),
     path: names(["Stock check", "Price rules", "Order store"], { min: 0, max: limits.links + 1 }),
   },
-  build: ({ zones, elements, links, finding, path }, kit): LayoutFrame => {
-    const region = kit.number("{layout.region.componentView.w}")
+  fitWidth: true,
+  fitHeight: true,
+  build: ({ zones, elements, links, finding, path }, kit, _form, roomW, roomH): LayoutFrame => {
+    const most = kit.number("{layout.region.componentView.w}")
+    const region = Math.min(roomW ?? most, most)
     const { graph, heading, key, width, height, gap } = drawing(
       { parts: elements, zones, links },
       finding,
       path,
       region,
       kit,
+      roomH ?? kit.number("{layout.region.body.h}"),
     )
     return rowsView(
       {

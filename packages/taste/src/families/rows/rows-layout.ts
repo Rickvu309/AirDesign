@@ -27,6 +27,7 @@ export type RowsInput = {
   readonly parts: readonly ZonePart[]
   readonly lit?: ReadonlySet<string>
   readonly fill?: number
+  readonly fillHeight?: number | undefined
   readonly zones: readonly Zone[]
   readonly links: readonly RowsLink[]
   readonly limits: { readonly across: number; readonly cardWidth?: number }
@@ -92,9 +93,20 @@ function cardHeight(part: ZonePart, width: number, kit: Kit) {
   return serviceFootprint(wordsOf(part), kit, Math.max(1, width - besideTile(kit))).h
 }
 
+function longestWord(parts: readonly ZonePart[], kit: Kit) {
+  return Math.ceil(
+    Math.max(
+      ...parts.flatMap(({ name, does, technology }) => [
+        ...name.split(/\s+/u).map((each) => kit.labelSize(`**${each}**`, "body").w),
+        ...`${does} ${technology}`.split(/\s+/u).map((each) => kit.labelSize(each, "caption").w),
+      ]),
+    ),
+  )
+}
+
 export function cardWidthOf(parts: readonly ZonePart[], kit: Kit) {
-  const most = besideTile(kit) + kit.number("{sizing.rows.text.w}")
-  const slack = kit.number("{space.100}")
+  const most = besideTile(kit) + Math.max(kit.number("{sizing.rows.text.w}"), longestWord(parts, kit))
+  const slack = 0
   return Math.min(most, slack + Math.max(...parts.map((part) => serviceFootprint(wordsOf(part), kit).w)))
 }
 
@@ -105,14 +117,48 @@ type Rows = {
   readonly height: number
   readonly icons: boolean
   readonly spread: number
+  readonly rise: number
 }
 
 const spread = counts({ most: 3 })
 
+function tiers(input: RowsInput, kit: Kit): readonly Kit[] {
+  const given = input.limits.cardWidth ?? kit.number("{sizing.serviceCard.w}")
+  const tile = kit.number("{sizing.rows.tile}")
+  const beside = tile > 0 ? tile + kit.number("{space.200}") : 0
+  const narrowed = (values: Readonly<Record<string, number>>): Kit => {
+    const number: Kit["number"] = (reference) => values[reference] ?? kit.number(reference)
+    return Object.assign(Object.create(kit) as Kit, { number })
+  }
+  const word = longestWord(input.parts, kit)
+  const roomy = given - beside >= kit.number("{space.1600}") + kit.number("{space.1200}")
+  return [
+    kit,
+    ...(roomy ? [narrowed({ "{sizing.rows.text.w}": Math.max(given - beside, word) })] : []),
+    narrowed({ "{sizing.rows.tile}": 0, "{sizing.rows.text.w}": Math.max(given, word) }),
+  ]
+}
+
+function fitted(input: RowsInput, kit: Kit): Rows {
+  const limit = input.fill ?? kit.number("{layout.region.body.w}")
+  let last: Rows | undefined
+  let failure: unknown
+  for (const each of tiers(input, kit)) {
+    try {
+      last = filled(input, each)
+      if (last.width <= limit) return last
+    } catch (error) {
+      failure = error
+    }
+  }
+  if (last === undefined) throw failure
+  return last
+}
+
 function filled(input: RowsInput, kit: Kit): Rows {
   const natural = rowsOnce(input, kit)
   const { fill, gap } = input
-  if (fill === undefined || natural.width >= fill) return natural
+  if (fill === undefined || natural.width >= fill) return taller(input, natural, kit)
   const grow = Math.min(spread.most, 1 + (fill - natural.width) / Math.max(1, natural.spread))
   const wider = (at: number) => Math.floor(at * grow)
   const stretched: RowsInput = {
@@ -127,15 +173,39 @@ function filled(input: RowsInput, kit: Kit): Rows {
   }
   try {
     const wide = rowsOnce(stretched, kit)
-    return wide.width <= fill ? wide : natural
+    return wide.width <= fill ? taller(stretched, wide, kit) : taller(input, natural, kit)
   } catch {
-    return natural
+    return taller(input, natural, kit)
+  }
+}
+
+function taller(input: RowsInput, laid: Rows, kit: Kit): Rows {
+  const { fillHeight, gap } = input
+  if (fillHeight === undefined || laid.height >= fillHeight || laid.rise <= 0) return laid
+  const grow = Math.min(spread.most, 1 + (fillHeight - laid.height) / laid.rise)
+  const higher = (at: number) => Math.floor(at * grow)
+  try {
+    const tall = rowsOnce(
+      {
+        ...input,
+        gap: {
+          ...gap,
+          row: higher(gap.row),
+          people: higher(gap.people),
+          ...(gap.spine === undefined ? {} : { spine: higher(gap.spine) }),
+        },
+      },
+      kit,
+    )
+    return tall.height <= fillHeight && tall.width <= laid.width ? tall : laid
+  } catch {
+    return laid
   }
 }
 
 export function rowsLayout(input: RowsInput, kit: Kit): Rows {
   try {
-    return filled(input, kit)
+    return fitted(input, kit)
   } catch (error) {
     if (!(error instanceof NoGutter)) throw error
     try {
@@ -168,7 +238,7 @@ function rowsOnce(
       kit,
     ),
   )
-  const inset = kit.number("{space.300}")
+  const inset = kit.number("{part.boundary.zone.inset}")
   const boundaryStroke = kit.number("{part.boundary.weight}")
   const zoneGap = kit.number("{space.200}")
   const ranks = new Map(parts.map(({ name }, index) => [name.trim(), index]))
@@ -372,5 +442,11 @@ function rowsOnce(
   const columnGaps = columns.reduce((total, count) => total + Math.max(0, count - 1), 0)
   const spread =
     columnGaps * gap.column + between * Math.max(0, zones.length - 1) + (side.length > 0 ? externalColumn : 0)
-  return { child: frame, lanes, width: graphWidth, height: bottom, icons, spread }
+  const rows = Math.max(0, ...enclosed.map(({ members }, index) => Math.ceil(members.length / columns[index]!) - 1))
+  const rise =
+    rows * gap.row +
+    (people.length > 0 ? gap.people : 0) +
+    (topSpine === undefined ? 0 : spineGap) +
+    (bottomSpine === undefined ? 0 : spineGap)
+  return { child: frame, lanes, width: graphWidth, height: bottom, icons, spread, rise }
 }

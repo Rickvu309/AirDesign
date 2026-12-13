@@ -117,7 +117,7 @@ function partsOf(elements: readonly System[], domainOf: ReadonlyMap<string, stri
   })
 }
 
-function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
+function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const domainOf = scope(input, form)
   const v = (name: keyof (typeof sizes)["slide"]) => kit.number(sizes[form][name])
   const icons = v("icons") > 0
@@ -131,6 +131,12 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
       links,
       lit,
       fill,
+      fillHeight:
+        tall > 0
+          ? tall -
+            kit.labelSize(`**${input.estate.trim()}: ${input.finding.trim()}**`, "body", fill).h -
+            kit.number("{gap.related}")
+          : undefined,
       limits: { across: 1, cardWidth: v("card.w") },
       gap: {
         column: v("columnGap"),
@@ -154,8 +160,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
       (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", width).h),
   )
   if (form === "poster") fitPoster({ w: width, h: height }, kit, (note) => refuse("elements", `${note}. ${split}`))
-  const region = form === "poster" ? ("{sizing.zonePoster.w}" as const) : ("{layout.region.systemLandscape.w}" as const)
-  return { graph, heading, key, width, height, gap, region }
+  return { graph, heading, key, width, height, gap }
 }
 
 export const systemLandscape = defineBlock({
@@ -271,10 +276,19 @@ export const systemLandscape = defineBlock({
     ),
     path: names(["Shipment tracker", "Billing system"], { min: 0, max: poster.links + 1 }),
   },
-  build: (props, kit) => {
+  fitWidth: true,
+  fitHeight: true,
+  build: (props, kit, _form, roomW, roomH) => {
     const form = formOf(props) ?? "slide"
-    const room = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.systemLandscape.w}")
-    const { graph, heading, key, width, height, gap, region } = drawing(props, form, kit, room)
+    const most = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.systemLandscape.w}")
+    const room = Math.min(roomW ?? most, most)
+    const { graph, heading, key, width, height, gap } = drawing(
+      props,
+      form,
+      kit,
+      room,
+      form === "poster" ? 0 : (roomH ?? kit.number("{layout.region.body.h}")),
+    )
     return rowsView(
       {
         name: "System landscape",
@@ -283,7 +297,7 @@ export const systemLandscape = defineBlock({
         key,
         graph: graph.child,
         width,
-        regionWidth: kit.number(region),
+        regionWidth: room,
         height,
         gap,
         hug: formOf(props) !== "poster",

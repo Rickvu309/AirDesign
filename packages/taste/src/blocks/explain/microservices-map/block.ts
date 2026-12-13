@@ -128,7 +128,7 @@ function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
   return { pairs, spines: { ...(top === undefined ? {} : { top }), ...(bottom === undefined ? {} : { bottom }) } }
 }
 
-function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
+function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const { pairs, spines } = scope(input, form, kit)
   const lanes = new Map(input.zones.map((zone) => [zone.name.trim(), zone.name.trim()]))
   const v = (name: keyof (typeof sizes)["slide"]) => kit.number(sizes[form][name])
@@ -155,6 +155,12 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
       links,
       lit,
       fill,
+      fillHeight:
+        tall > 0
+          ? tall -
+            kit.labelSize(`**${input.product.trim()}: ${input.finding.trim()}**`, "body", fill).h -
+            kit.number("{gap.related}")
+          : undefined,
       limits: { across: 2, cardWidth: v("card.w") },
       spines,
       gap: {
@@ -182,9 +188,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0) {
       (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", width).h),
   )
   if (form === "poster") fitPoster({ w: width, h: height }, kit, (note) => refuse("elements", `${note}. ${split}`))
-  const region =
-    form === "poster" ? ("{sizing.zonePoster.w}" as const) : ("{layout.region.microservicesMap.w}" as const)
-  return { graph, heading, key, width, height, gap, region }
+  return { graph, heading, key, width, height, gap }
 }
 
 export const microservicesMap = defineBlock({
@@ -291,10 +295,19 @@ export const microservicesMap = defineBlock({
     ),
     path: names(["Charges", "Event bus", "Order service"], { min: 0, max: poster.links + 1 }),
   },
-  build: (props, kit) => {
+  fitWidth: true,
+  fitHeight: true,
+  build: (props, kit, _form, roomW, roomH) => {
     const form = formOf(props) ?? "slide"
-    const room = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.microservicesMap.w}")
-    const { graph, heading, key, width, height, gap, region } = drawing(props, form, kit, room)
+    const most = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.microservicesMap.w}")
+    const room = Math.min(roomW ?? most, most)
+    const { graph, heading, key, width, height, gap } = drawing(
+      props,
+      form,
+      kit,
+      room,
+      form === "poster" ? 0 : (roomH ?? kit.number("{layout.region.body.h}")),
+    )
     return rowsView(
       {
         name: "Microservices map",
@@ -303,7 +316,7 @@ export const microservicesMap = defineBlock({
         key,
         graph: graph.child,
         width,
-        regionWidth: kit.number(region),
+        regionWidth: room,
         height,
         gap,
         hug: formOf(props) !== "poster",
