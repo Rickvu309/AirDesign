@@ -9,7 +9,10 @@ type Beat = keyof typeof acting
 const coordinates = (point: Flat, scale: number) => point.map((value) => Math.round(value * scale) / scale).join(" ")
 const pair = (point: Flat) => coordinates(point, facts.thousandths)
 export const warp = (d: string, move: (x: number, y: number) => Flat, scale: number = facts.thousandths) =>
-  d.replace(/(-?[.0-9]+) (-?[.0-9]+)/g, (_, x: string, y: string) => coordinates(move(Number(x), Number(y)), scale))
+  d.replace(
+    /(^|[A-Z ])(-?[.0-9]+) (-?[.0-9]+)/g,
+    (_, lead: string, x: string, y: string) => lead + coordinates(move(Number(x), Number(y)), scale),
+  )
 
 const oval = (x: number, y: number, w: number, h: number, n = irisArt.steps) =>
   Array.from({ length: n }, (_, i): Flat => [
