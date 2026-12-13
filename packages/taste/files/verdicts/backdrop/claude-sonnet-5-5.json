@@ -1,0 +1,41 @@
+{
+  "block": "backdrop",
+  "definition": "sha256:476ca85ba66d0087f9e6c1470fb652b806cf949ec790d18077ff2db94f0a224d",
+  "checklist": "sha256:4306469f412c255680f78770122b1a95aba9351c1b3e1576b247ad18201c15d0",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:bed2bacdbdef3081930dfad6f51889e568719a35983f5a8ba7ce6c2fc78c3417"
+  },
+  "answers": {
+    "house": {
+      "backdrop-converge": {
+        "answer": "yes",
+        "evidence": "One-point street: both curb pairs, the left and right building base lines (left runs from about 123,843 up toward 960,621), the crosswalk edges and the pole tops all aim at one spot near x 960, y 630. Window tops above that height slope down toward it and sills below slope up, and every building edge, pole and door jamb is dead vertical."
+      },
+      "backdrop-scale": {
+        "answer": "yes",
+        "evidence": "A door about 162 px tall at x 527 against windows about 190 px tall at x 298 works out to a 2.1 m door and 1.5 to 1.6 m windows once the nearer ground line is accounted for. Sills sit about 0.8 m up, the right door at x 1480 is 195 px, and poles, window rows and dashes all shrink steadily toward the vanishing point, so a 1.6 m person would fit."
+      },
+      "backdrop-near-heavy": {
+        "answer": "yes",
+        "evidence": "The nearest curb lines at the bottom corners are about 5 px thick and thin to hairlines near the vanishing point. The near left building corner at x 256 and the near pole at x 1250 are heavy, while the distant window columns, far poles and far wall edges beside the horizon are thin. The crosswalk bars are a uniform thin line, which is a minor lapse."
+      },
+      "backdrop-solid": {
+        "answer": "yes",
+        "evidence": "Poles, the pale wall panels and the near sign are filled, so no wall edges or windows show through them. Each nearer building steps in front of the one behind it with a clean outline, and the wires cross the walls as separate lines. At 3x zoom the pole bases sit on the sidewalk with no doubled outlines or shimmer, and the curb double lines sit cleanly beside the road."
+      },
+      "backdrop-one-light": {
+        "answer": "yes",
+        "evidence": "Left facades are the darker grey, right facades the lighter one, and a grey cast-shadow polygon covers the left half of the road, which fits one light from behind the left buildings. The near pole is light on its left and darker on its right. Sky is plain white daytime with no lit windows. Minor lapses: the left sidewalk and the crosswalk bars inside the shadow stay white."
+      },
+      "backdrop-quiet": {
+        "answer": "yes",
+        "evidence": "Fills are only pale greys (wall, road and shadow), and the darkest things are thin navy lines, with no near-black mass. Far lines near the horizon are hairlines, the open road and sidewalks leave room for figures, and no sign or wall carries any words. Everything is clipped inside the panel, with walls and poles cut at its top edge, and the curb ends stay inside its lower corners."
+      }
+    }
+  }
+}

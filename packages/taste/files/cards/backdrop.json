@@ -1,0 +1,103 @@
+{
+  "name": "backdrop",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Use a backdrop to set where a comic or manga scene happens: a street, a room or a skyline drawn in true perspective as ink and tone, sized to the panel, with characters and balloons in front. Use a picture when a real photo of the place matters.",
+  "references": [
+    {
+      "title": "Wikipedia, Perspective (graphical)",
+      "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)",
+      "what was measured": "Read in summary, 2026-12-13: objects recede to vanishing points along the horizon line; an object N times farther looks N times smaller; three-point views add a vanishing point for vertical edges."
+    },
+    {
+      "title": "Wikipedia, Aerial perspective",
+      "url": "https://en.wikipedia.org/wiki/Aerial_perspective",
+      "what was measured": "Read in summary, 2026-12-13: contrast of an object and its markings falls with distance, so distant objects read paler and less detailed than near ones."
+    },
+    {
+      "title": "Wikipedia, Painter's algorithm",
+      "url": "https://en.wikipedia.org/wiki/Painter%27s_algorithm",
+      "what was measured": "Read in summary, 2026-12-13: polygons are painted farthest to closest; cyclic overlap and piercing polygons break a plain depth sort."
+    },
+    {
+      "title": "Wikipedia, Screentone",
+      "url": "https://en.wikipedia.org/wiki/Screentone",
+      "what was measured": "Read in summary, 2026-12-13: screentone applies shades and textures to drawings as an alternative to hatching."
+    }
+  ],
+  "rules": [
+    {
+      "id": "backdrop-converge",
+      "rule": "Do edges that run away from the camera meet at shared vanishing points on one horizon, with verticals upright when the camera is level?",
+      "source": {
+        "id": "WPERSPECTIVE",
+        "section": "Introduction: 'All objects will recede to points in the distance, usually along the horizon line'; Examples of three-point perspective."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "backdrop-scale",
+      "rule": "Do objects shrink with distance at one believable scale, so a 1.6 m person standing in the scene would match the doors, desks and windows around them?",
+      "source": {
+        "id": "WPERSPECTIVE",
+        "section": "Introduction: 'an object looks N times smaller if it has been moved N times further from the eye'."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "backdrop-near-heavy",
+      "rule": "Are near edges inked heavier and far edges lighter, so depth reads from line weight alone?",
+      "source": {
+        "id": "WAERIAL",
+        "section": "Lead: 'the contrast of any markings or details within the object also decreases' with distance; In art."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "backdrop-solid",
+      "rule": "Does every nearer object hide what stands behind it, with no face drawn through another and no shimmer where two surfaces meet?",
+      "source": {
+        "id": "WPAINTER",
+        "section": "Algorithm: 'Place each polygon from the farthest polygon to the closest polygon'; Limitations: cyclic overlap and piercing polygons."
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "backdrop-one-light",
+      "rule": "Does each object carry tone on the side turned away from one light, with lit windows and a dark sky only at night?",
+      "source": {
+        "id": "WSCREENTONE",
+        "section": "Lead: 'a technique for applying textures and shades to drawings, used as an alternative to hatching'."
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "backdrop-quiet",
+      "rule": "Does the background stay quiet enough to sit behind characters: light tones only with no near-black masses, far lines thin, open ground where figures would stand, no words drawn on it and nothing past its panel?",
+      "source": {
+        "id": "WAERIAL",
+        "section": "In art: distant objects drawn 'paler, less detailed' than near objects."
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 160 x 120 px",
+      "expected": "A setting still reads as a place at 160 px wide; windows and tiles merge into tone below that."
+    },
+    {
+      "case": "A camera inside a solid object",
+      "expected": "Refuse, naming the object, and ask to move camera.at or change its height."
+    },
+    {
+      "case": "Most on one slide",
+      "expected": "Up to 160 objects and 320 drawn layers; past that, use fewer desks, chairs or buildings."
+    },
+    {
+      "case": "Outside the range",
+      "expected": "Refuse curved buildings, trees and people; a backdrop draws boxes, stairs, fences, poles and flat surfaces."
+    }
+  ],
+  "measures": []
+}
