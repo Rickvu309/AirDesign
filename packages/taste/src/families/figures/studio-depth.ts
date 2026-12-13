@@ -59,9 +59,10 @@ export function sweep(
   around?: Bounds,
   shift: readonly [number, number] = [0, 0],
   seam?: Uint8Array,
+  known?: Bounds,
 ) {
   const { u, v, direction: w } = basis
-  const bounds = cover(extent(faces, basis), around)
+  const bounds = cover(known ?? extent(faces, basis), around)
   const { x1, y1 } = bounds
   const span = Math.max(x1 - bounds.x0, y1 - bounds.y0)
   if (!(span > 0)) return fail("parts", "the studio model has no visible extent")

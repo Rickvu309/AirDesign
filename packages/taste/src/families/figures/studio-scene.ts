@@ -10,6 +10,7 @@ import { readHighlight, readPins } from "./teach.js"
 import { grainOf, type Grain } from "./studio-grain.js"
 import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
 import { faceId } from "./studio-anchors.js"
+import { readShadows, type Shadows } from "./studio-shadows.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -146,6 +147,7 @@ export type Studio = {
   light: Point
   exposure: number
   ground: number
+  shadows: Shadows
 }
 
 function rotation([rx, ry, rz]: Point) {
@@ -174,9 +176,10 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const camera = readCamera(raw.camera),
     { apart } = readPose(raw.pose),
     groups = readGroups(raw.groups)
-  const studio = record(raw.studio, "studio", ["materials", "light", "exposure", "ground"])
+  const studio = record(raw.studio, "studio", ["materials", "light", "exposure", "ground", "shadows"])
   const materials = surfaces(studio.materials)
   const ground = studio.ground === undefined ? 0 : unit(studio.ground, "studio ground")
+  const shadows = readShadows(studio.shadows)
   const light =
     studio.light === undefined
       ? ([-lighting.lateral, -lighting.up, lighting.front] as const)
@@ -320,5 +323,6 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     light,
     exposure,
     ground,
+    shadows,
   }
 }
