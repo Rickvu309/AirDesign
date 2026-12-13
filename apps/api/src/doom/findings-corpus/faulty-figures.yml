@@ -108,5 +108,5 @@
   script: |
     const s = slide()
     title(s, "The dial reads in whole seconds")
-    insert({"kind":"block","block":"figure","parent":s,"title":"","subtitle":"","camera":{"azimuth":-90,"elevation":70},"studio":{"materials":[{"name":"Face","color":"#f2efe8","roughness":0.6},{"name":"Ink","color":"#151515","roughness":0.5}]},"parts":[{"name":"Dial","material":"Face","shape":{"kind":"cylinder","radius":20,"height":2,"segments":96},"print":[{"text":"12","font":"Lora","size":4,"at":[0,13,1],"facing":"+z","material":"Ink"}]}]})
+    insert({"kind":"block","block":"figure","parent":s,"title":"","subtitle":"","camera":{"azimuth":-90,"elevation":70},"studio":{"materials":[{"name":"Face","finish":"plastic"},{"name":"Ink","finish":"rubber"}]},"parts":[{"name":"Dial","material":"Face","shape":{"kind":"cylinder","radius":20,"height":2,"segments":96},"print":[{"text":"12","font":"Lora","size":4,"at":[0,13,1],"facing":"+z","material":"Ink"}]}]})
     source(s)
