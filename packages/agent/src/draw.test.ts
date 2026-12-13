@@ -236,8 +236,8 @@ it("packs a field of hatching and a dot screen without joining marks or losing h
   expect(layers.length).toBeLessThan(800)
 })
 
-it("runs the manga guide and lets a translator change a balloon independently", async () => {
-  const { run, node } = await canvas()
+it("runs the manga guide's page cleanly and lets a translator change a balloon", async () => {
+  const { run, node, view } = await canvas()
   const answer = await callTool(
     "airdesign_read_skill",
     { name: "manga" },
@@ -245,21 +245,41 @@ it("runs the manga guide and lets a translator change a balloon independently", 
     memoryDecks(started),
   )
   const script = String(answer.fields.text).split("```")[1]!
-  const result = await run(script + '\nupdate({target:scene.letters[0],text:"Ở ĐÂY!"});\nscene')
+  const result = await run(script)
   expect(result.ok, JSON.stringify(result.fields)).toBe(true)
-  const scene = result.fields.result as {
-    parent: string
-    letters: [string, string]
-    art: { id: string; paths: string[] }
+  const page = result.fields.result as { slide: string; panels: string[]; sorry: string }
+  const within = (id: string, top: string): boolean => {
+    const parent = doom.parentOf(node(id))?.id
+    return parent === top || (parent !== undefined && within(parent, top))
   }
-  expect(node(scene.parent)).toMatchObject({ type: "frame", clip: true })
-  expect(node(scene.letters[0])).toMatchObject({ parent: { id: scene.parent }, text: { chars: "Ở ĐÂY!" } })
-  for (const id of scene.letters) expect(node(id)).toMatchObject({ name: "Balloon", geometry: { kind: "path" } })
-  expect(node(scene.art.id)).toMatchObject({ type: "frame", parent: { id: scene.parent } })
-  expect(scene.art.paths.map((id) => node(id).name)).toEqual(
-    expect.arrayContaining(["Tone", "Focus lines", "Hatching", "Border"]),
+  const problems = (result.fields.problems ?? []) as { node: string; code: string }[]
+  expect(problems.filter((each) => within(each.node, page.slide))).toEqual([])
+  expect(page.panels).toHaveLength(5)
+  for (const panel of page.panels) {
+    const kids = [...view().nodes.values()].filter((each) => doom.parentOf(each)?.id === panel)
+    expect(node(panel)).toMatchObject({ type: "frame", clip: true, parent: { id: page.slide } })
+    expect(kids.map((each) => each.name)).toEqual(expect.arrayContaining(["Mask", "Border"]))
+    expect(
+      doom.propOf(
+        kids.find((each) => each.name === "Mask")!,
+        "mask",
+      ),
+    ).toBe(true)
+  }
+  const blocks = new Set(
+    [...view().nodes.values()].flatMap((each) => {
+      const origin = doom.propOf(each, "origin")
+      return origin !== undefined && within(each.id, page.slide) ? [origin.block] : []
+    }),
   )
-})
+  expect([...blocks].sort()).toEqual(["backdrop", "balloon", "character", "sound-effect"])
+  const translated = await run(`update({ target: "${page.sorry}", props: { text: "Sorry, ma'am." } })`)
+  expect(translated.ok, JSON.stringify(translated.fields)).toBe(true)
+  const words = [...view().nodes.values()].flatMap((each) =>
+    within(each.id, page.sorry) ? [doom.propOf(each, "text")?.chars ?? ""] : [],
+  )
+  expect(words.join(" ").replace(/\s+/g, " ")).toContain("Sorry, ma'am.")
+}, 30_000)
 
 it("screens a silhouette in source coordinates and leaves reverse-wound holes clear", async () => {
   const { draw } = await canvas()
