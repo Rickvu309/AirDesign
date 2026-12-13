@@ -20,6 +20,7 @@ import { madeInTab } from "./once-ids.js"
 import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, spoken, worded } from "./problem-words.js"
 import { type Heavy, words } from "./unchecked-words.js"
+import { printsAway } from "./studio-prints.js"
 
 const spareIn = (fold: doom.Doom) => (node: doom.NodeId, box: { x: number; y: number; w: number; h: number }) => {
   const origin = doom.propOf(fold.nodes.get(node), "origin")
@@ -355,7 +356,14 @@ export async function scoped(fold: doom.Doom, checked: Checked, holds: Holds = (
   }
 }
 
-export async function checkedOf(
+export const checkedOf = (
+  host: DeckHost,
+  deck: DeckId,
+  fold: doom.Doom,
+  touched: () => readonly doom.NodeId[],
+): Promise<Checked> => printsAway(() => checkedHere(host, deck, fold, touched), host.account)
+
+async function checkedHere(
   host: DeckHost,
   deck: DeckId,
   fold: doom.Doom,

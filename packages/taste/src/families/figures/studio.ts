@@ -1,9 +1,9 @@
 import { embeddedPngLimits } from "@airdesign/doom"
-import { BlockPropertyError, type TemplateNode, drawBlock, fixedFacts } from "../../tree/index.js"
+import { BlockPropertyError, type TemplateNode, DrawnAway, drawBlock, fixedFacts } from "../../tree/index.js"
 import { arrange, type Labels } from "./callouts.js"
 import { fitted } from "./studio-png.js"
 import { rasterize, reduce } from "./studio-raster.js"
-import type { Studio } from "./studio-scene.js"
+import { readStudio, type Studio } from "./studio-scene.js"
 import { shortDigest } from "./stored-mesh.js"
 import type { Flat } from "./camera.js"
 import { type Reach, extremes, inside, markOut } from "./studio-dimensions.js"
@@ -124,8 +124,14 @@ const isPrint = (drawn: unknown): drawn is ReturnType<typeof printed> =>
 
 type Printed = Omit<ReturnType<typeof printed>, "kind" | "key">
 
+type Away = {
+  readonly held: (key: string) => Printed | undefined
+  readonly hold: (key: string, view: Printed) => void
+  readonly away: (key: string) => boolean
+}
+
 const saved = new Map<string, Printed>()
-const used = new Set<string>()
+let awayNow: () => Away | undefined = () => undefined
 
 function keep(key: string, view: Printed) {
   saved.delete(key)
@@ -133,43 +139,37 @@ function keep(key: string, view: Printed) {
   saved.set(key, view)
 }
 
-function use(key: string) {
-  used.delete(key)
-  if (used.size >= fixedFacts.drawingsKeptPerBlock) used.delete(used.keys().next().value!)
-  used.add(key)
-}
+const unkeyed = ({ kind: _kind, key: _key, ...view }: ReturnType<typeof printed>): Printed => view
 
 export const studioPrints = {
-  taken: (): (readonly [string, Printed])[] => {
-    const all = [...used].flatMap((key) => {
-      const view = saved.get(key)
-      return view === undefined ? [] : [[key, view] as const]
-    })
-    used.clear()
-    return all
+  awayFrom: (read: () => Away | undefined): void => {
+    awayNow = read
   },
-  kept: (prints: readonly (readonly [string, Printed])[]) => {
-    for (const [key, view] of prints) keep(key, view)
-  },
+  printed: (key: string): Printed =>
+    unkeyed(printed(loaded(readStudio(JSON.parse(key) as Readonly<Record<string, unknown>>)))),
 }
 
 export function keepStudio(drawn: unknown) {
   if (!isPrint(drawn)) return
-  const { kind: _kind, key, ...kept } = drawn
-  if (!saved.has(key)) keep(key, kept)
+  if (!saved.has(drawn.key)) keep(drawn.key, unkeyed(drawn))
 }
 
 export function keptStudio(raw: Readonly<Record<string, unknown>>) {
   const key = JSON.stringify(raw)
-  const kept = saved.get(key)
+  const kept = awayNow()?.held(key) ?? saved.get(key)
   return kept && { key, pins: kept.labels, lit: (on: string) => kept.lit.includes(on), measures: kept.measures }
 }
 
 export function paintStudio(scene: Studio | NonNullable<ReturnType<typeof keptStudio>>, room: Room) {
   if ("missing" in scene) loaded(scene)
-  if (!saved.has(scene.key) && "faces" in scene) keepStudio(printed(scene))
-  use(scene.key)
-  const view = saved.get(scene.key)!
+  const away = awayNow()
+  const view =
+    away?.held(scene.key) ??
+    saved.get(scene.key) ??
+    ("faces" in scene && away?.away(scene.key) !== true ? unkeyed(printed(scene)) : undefined)
+  if (view === undefined) throw new DrawnAway()
+  keep(scene.key, view)
+  away?.hold(scene.key, view)
   const { asset } = view
   const { callouts, marks, x, y, right, bottom } = compose(view, room, view.measures)
   const layer: TemplateNode = drawBlock({

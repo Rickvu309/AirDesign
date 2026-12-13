@@ -1,4 +1,4 @@
-import { charged } from "@airdesign/agent"
+import { charged, printsAwayNow, type printsOf } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { blockOf, CallBudgetError, placementRules, rebuildOf, roomOfLayer, startRules } from "@airdesign/taste"
 
@@ -63,7 +63,11 @@ export const rebuildMs = 10_000
 
 export const rebuildLimits = { stretchMs: rebuildMs, callMs: rebuildMs } as const
 
-export function* rebuiltBlockSteps(source: doom.Doom, draw: doom.Draw): Generator<void, doom.Doom> {
+export function* rebuiltBlockSteps(
+  source: doom.Doom,
+  draw: doom.Draw,
+  prints?: ReturnType<typeof printsOf>,
+): Generator<Promise<void> | undefined, doom.Doom> {
   let spent = false
   const { theme, size, values } = doom.deckOf(source)
   let minted = 0
@@ -107,8 +111,8 @@ export function* rebuiltBlockSteps(source: doom.Doom, draw: doom.Draw): Generato
     for (const props of [jittered(sample, draw, undefined), sample]) {
       if (spent) break
       yield
-      try {
-        const after = charged(() => {
+      const attempt = () =>
+        charged(() => {
           const { base, next } = rebuildOf(origin, props, { theme, size, values, room })
           const landed = doom.intentWrites(view, [{ op: "rebuild", target: node.id, base, next }], {
             mint,
@@ -122,6 +126,14 @@ export function* rebuiltBlockSteps(source: doom.Doom, draw: doom.Draw): Generato
           })
           return doom.isRefusal(applied) ? undefined : applied
         })
+      let tried = prints === undefined ? undefined : printsAwayNow(attempt, prints)
+      while (tried !== undefined && "warm" in tried) {
+        yield tried.warm
+        tried = printsAwayNow(attempt, prints!)
+      }
+      try {
+        if (tried !== undefined && "error" in tried) throw tried.error
+        const after = tried === undefined ? attempt() : tried.value
         if (after === undefined) continue
         view = after
         break
