@@ -47,11 +47,11 @@ target
 - Give each part a unique `name`, a `material` name and a `shape`. Materials need a `name` and a six-digit hex `color` or a `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel or glass). Tune `color`, `metalness`, `roughness`, `coat` and `transmission` (0 to 1), or `emission` (0 to 8). Only the nearest glass surface shows. Put solid details behind it. Emission brightens the surface without lighting other parts.
 - `studio.light` points toward the source [right,down,toward viewer]. Try `exposure` 0.1 to 4 and `ground` 0 to 1 for a soft shadow under the lowest point.
 - Add `grain:{kind:"turned",pitch:0.24,strength:0.45}` to a material. `kind:"brushed"` draws along local x.
-- Work in local coordinates, z up. Center a `box` with `size:[w,d,h]` or a `cylinder` with `radius,height` and optional `bore`. Both take `bevel`. A `sphere` takes `radius`, a `torus` takes `radius,tube`. A `lathe` spins a closed `profile` of [z,radius]. A `tube` follows `points` with a `radius`. Use `smooth:false` for straight spans. Round shapes take 8 to 128 `segments`.
+- Work in local coordinates, z up. Center a `box` with `size:[w,d,h]` or a `cylinder` with `radius,height` and optional `bore`. Both take `bevel` to round edges. A box takes `chamfer` instead for a flat cut. A `sphere` takes `radius`, a `torus` takes `radius,tube`. A `lathe` spins a closed `profile` of [z,radius]. A `tube` follows `points` with a `radius`. Use `smooth:false` for straight spans. Round shapes take 8 to 128 `segments`.
 - A `loft` joins 2 to 64 oval `sections` at z values rising by at least 0.01. Give [z,rx,ry], [z,rx,ry,cx,cy] or [z,rx,ry,cx,cy,twistDegrees]. Change twist by at most 90° per step. Raise `power` from 2 to 8 for rounded boxes.
-- An `extrude` lifts an `outline` of [x,y] by `height`. Keep `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]` apart and inside. Allow 768 points over 64 holes.
+- An `extrude` lifts an `outline` of [x,y] by `height`. Keep `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]` apart and inside. Allow 768 points over 64 holes. Add `bevel` or `chamfer` to soften its top and bottom edges, under half its thinnest wall.
 - On a cylinder, sphere, torus or lathe, `sweep` keeps 1 to 360 degrees counterclockwise from local +x. For a spring use `{kind:"helix",radius:4,tube:0.35,height:12,turns:10,segments:24}`. Space turns a wire diameter apart.
-- Supply other shapes as `{kind:"mesh",vertices:[[x,y,z],...],faces:[[0,1,2],...]}` with optional unit `normals` per vertex.
+- Supply other shapes as `{kind:"mesh",vertices:[[x,y,z],...],faces:[[0,1,2],...]}` with 3 or 4 vertex numbers per face and optional unit `normals` per vertex. `subdivide` 1 to 4 rounds the cage (each level makes 4 times the faces), `creases:[[0,1],...]` keep edges sharp, and `smooth` (0 to 180 degrees, default 40) sets where shading turns sharp.
 - Apply `scale`, `rotate` (degrees about x, y, z) and `at` in order. `repeat:{count,turn,center,step}` turns copies about world z through `center` and adds `step`. Count includes the first.
 - `highlight` mutes all but one part or group. Stay under 65,536 bytes, with up to 200 parts, 64 materials and 120,000 triangles.
 
@@ -75,6 +75,16 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
     {name:"Bottle",material:"Ice",shape:body},
     {name:"Cap",material:"Gold",at:[0,0,47],shape:{kind:"cylinder",radius:6,height:12,bevel:0.6}}
   ]});
+```
+
+For a soft form such as a mouse or a controller, subdivide a coarse cage of quads. Creases keep the base flat.
+
+```
+const slide = insert({kind:"slide"});
+const vertices = [[-30,-18,0],[30,-14,0],[30,14,0],[-30,18,0],[-30,-18,30],[30,-14,16],[30,14,16],[-30,18,30]];
+const faces = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Shell",color:"#e9e7e2",coat:0.5}],ground:0.5},
+  parts:[{name:"Shell",material:"Shell",shape:{kind:"mesh",vertices,faces,subdivide:3,creases:[[0,1],[1,2],[2,3],[3,0]]}}]});
 ```
 
 ## Frame and check

@@ -373,7 +373,7 @@ describe("triangulate", () => {
     expect(refusal(null)).toBe("parts: figure: give each shape as an object with a kind")
     expect(refusal({ kind: "cone" })).toMatch(/kind is one of box, cylinder/)
     expect(refusal({ kind: "box", size: [1, 1, 1], at: [0, 0, 0] })).toBe(
-      "parts: figure: a box takes size, bevel, not at",
+      "parts: figure: a box takes size, bevel, chamfer, not at",
     )
     expect(refusal({ kind: "box", size: [1, 1] })).toMatch(/size as \[width, depth, height\]/)
     expect(refusal({ kind: "box", size: [1, 2, 3], bevel: 0.6 })).toMatch(/at most half its smallest side/)
