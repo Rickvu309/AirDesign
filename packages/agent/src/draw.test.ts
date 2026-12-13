@@ -304,7 +304,7 @@ it("fades the weight across hatch rows and tapers speed lines toward their ends"
   const layers = await draw(
     ["hatch", "speed", "crosshatch"].map((kind) => ({ d, tone: { kind, pitch: 10, width: 6, endWidth: 2 } })),
   )
-  const [hatch, speed, cross] = layers.map((layer) => {
+  const [hatch, speed, ...cross] = layers.map((layer) => {
     if (layer.type !== "shape" || layer.geometry?.kind !== "path") throw Error("expected path")
     return doom
       .pathSegments(layer.geometry.d)
@@ -323,7 +323,7 @@ it("fades the weight across hatch rows and tapers speed lines toward their ends"
     { to: { x: 0, y: 6 } },
     { kind: "close" },
   ])
-  expect(cross?.filter((s) => s.kind === "move")).toHaveLength(13)
+  expect(cross.flat().filter((s) => s.kind === "move")).toHaveLength(13)
 })
 
 it("keeps angled textures inside a curved boundary with repeatable grain", async () => {
@@ -374,4 +374,22 @@ it("refuses invalid or unbounded tone before saving any ink", async () => {
     expect(result.fields).toMatchObject({ ok: false, field: "paths[1].tone" })
     expect(view()).toBe(before)
   }
+})
+
+it("paints the two directions of a translucent crosshatch separately across the whole area", async () => {
+  const { draw } = await canvas()
+  const layers = await draw([{ d: "M0 0H400V400H0Z", tone: { kind: "crosshatch", pitch: 4, width: 1 }, opacity: 0.5 }])
+  let horizontal = 0,
+    vertical = 0
+  for (const layer of layers) {
+    if (layer.type !== "shape" || layer.geometry?.kind !== "path") throw Error("expected path")
+    const rows = doom.pathSegments(layer.geometry.d).filter((s) => s.kind === "move")
+    const across = rows.every((s) => s.kind === "move" && s.to.x === 0)
+    if (across) horizontal += rows.length
+    else {
+      expect(rows.every((s) => s.kind === "move" && s.to.y === 0)).toBe(true)
+      vertical += rows.length
+    }
+  }
+  expect([horizontal, vertical]).toEqual([100, 100])
 })

@@ -166,21 +166,22 @@ function screen(out: Segment[][], outline: Edge[], { kind, angle, pitch, width, 
 
 export async function toneLayers(curve: readonly Segment[], tone: Tone) {
   const marks: Segment[][] = []
-  const ok = charged(() => {
+  const first = charged(() => {
     const edges = outline(curve, Math.min(0.05, tone.pitch / 100))
-    return (
-      edges &&
-      screen(marks, edges, tone) &&
-      (tone.kind !== "crosshatch" || screen(marks, edges, { ...tone, angle: tone.angle + 90 }))
-    )
+    if (!edges || !screen(marks, edges, tone)) return
+    const count = marks.length
+    if (tone.kind === "crosshatch" && !screen(marks, edges, { ...tone, angle: tone.angle + 90 })) return
+    return count
   })
-  if (!ok) return
+  if (first === undefined) return
   const layers = []
-  for (let i = 0; i < marks.length; i += 128) {
-    await handBackIfDrawn()
-    const parts = charged(() => packMarks(marks.slice(i, i + 128)))
-    if (!parts.length) return
-    layers.push(...parts)
+  for (const pass of [marks.slice(0, first), marks.slice(first)]) {
+    for (let i = 0; i < pass.length; i += 128) {
+      await handBackIfDrawn()
+      const parts = charged(() => packMarks(pass.slice(i, i + 128)))
+      if (!parts.length) return
+      layers.push(...parts)
+    }
   }
   return layers
 }
