@@ -1,7 +1,7 @@
 {
   "block": "cell-architecture",
   "definition": "sha256:f6427fed6259b8746a69e35448b1edbf3871233d0b84c2198f2d254df7285ac7",
-  "checklist": "sha256:0b21bfbd8f46a26fde3d5e7c51c139623718c08d921b66c3566f6333544585c6",
+  "checklist": "sha256:22eb174209cf45058c3546358601a5932ecd6c52e32162dec64bdec0b6754200",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,35 +14,31 @@
     "house": {
       "cell-architecture-assignment": {
         "answer": "yes",
-        "evidence": "The Route 53 card reads 'Key: customer name', and the two route labels 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS (down)' to Cell 2 trace each name range to a cell."
+        "evidence": "The Route 53 box states 'Key: customer name' and its two outgoing routes read 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS (down)' to Cell 2."
       },
       "cell-architecture-replica": {
         "answer": "yes",
-        "evidence": "Cell 1 and Cell 2 are separate outlined boxes with the same Orders API (AWS Fargate) and Orders table (Amazon Aurora) pair, each carrying its own database."
+        "evidence": "Cell 1 and Cell 2 are separate bordered boxes, each holding an Orders API (AWS Fargate) joined by SQL to its own Orders table (Amazon Aurora)."
       },
       "cell-architecture-shared-routing": {
         "answer": "yes",
-        "evidence": "Route 53 sits to the left of both cell boxes in the Routing layer column, while each Orders table database sits inside its own cell box."
+        "evidence": "Route 53 sits at the left under the 'Routing layer' heading, outside both cell boxes, while each Orders table database sits inside its own cell box."
       },
       "cell-architecture-failure": {
         "answer": "yes",
-        "evidence": "The box title reads 'Cell 2, failed (database down: 50% of orders)', and its cards and icons are greyed with a dashed SQL (down) link, so grey fade plus text and dashes mark the failure."
+        "evidence": "The Cell 2 heading reads 'Cell 2, failed (database down: 50% of orders)', its icons are greyed and the route and SQL link are dashed and marked '(down)'."
       },
       "cell-architecture-unaffected": {
         "answer": "yes",
-        "evidence": "The solid 'Names A–M HTTPS' line runs from Route 53 into Cell 1's Orders API and on through a solid SQL arrow to its Orders table, which stays dark and unfaded."
+        "evidence": "The solid 'Names A–M HTTPS' route runs from Route 53 to the Cell 1 Orders API and on through SQL to its Orders table, with no failure marks."
       },
       "cell-architecture-key": {
         "answer": "yes",
-        "evidence": "Dashed lines carry '(down)' in their own labels ('Names N–Z HTTPS (down)', 'SQL (down)') and solid lines carry 'HTTPS' and 'SQL', so each line style is explained in place and nothing is duplicated."
-      },
-      "cell-architecture-slide-key": {
-        "answer": "yes",
-        "evidence": "The heavier solid route to Cell 1 is labelled 'Names A–M HTTPS' and the dashed route to Cell 2 is labelled '(down)', so every line reads from its in-place label without a key."
+        "evidence": "The solid and dashed lines are each labelled in place ('Names A–M HTTPS', 'Names N–Z HTTPS (down)', 'SQL', 'SQL (down)'), and the heavier solid route to Cell 1 is the A–M routing the slide is about."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title 'Cell 2's database failure stops half the orders' is near-black navy bold text on a white background, well above 4.5:1; grey column headings are also dark enough."
+        "evidence": "The title and bold names are near-black on white and the slate grey labels such as 'Routing layer' and 'Names A–M HTTPS' on white are well above 4.5:1."
       }
     }
   },
@@ -363,6 +359,50 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The title 'Cell 2's database failure stops half the orders' is bold near-black navy on a white background, well above 4.5:1, and the grey column headings are also readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f6427fed6259b8746a69e35448b1edbf3871233d0b84c2198f2d254df7285ac7",
+      "checklist": "sha256:0b21bfbd8f46a26fde3d5e7c51c139623718c08d921b66c3566f6333544585c6",
+      "images": {
+        "house": "sha256:bfb743dbcd76eb5fabb9f5ccf7d18c48ef325b4638407bd8fcdd4bf328407628"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "cell-architecture-assignment": {
+            "answer": "yes",
+            "evidence": "The Route 53 card reads 'Key: customer name', and the two route labels 'Names A–M HTTPS' to Cell 1 and 'Names N–Z HTTPS (down)' to Cell 2 trace each name range to a cell."
+          },
+          "cell-architecture-replica": {
+            "answer": "yes",
+            "evidence": "Cell 1 and Cell 2 are separate outlined boxes with the same Orders API (AWS Fargate) and Orders table (Amazon Aurora) pair, each carrying its own database."
+          },
+          "cell-architecture-shared-routing": {
+            "answer": "yes",
+            "evidence": "Route 53 sits to the left of both cell boxes in the Routing layer column, while each Orders table database sits inside its own cell box."
+          },
+          "cell-architecture-failure": {
+            "answer": "yes",
+            "evidence": "The box title reads 'Cell 2, failed (database down: 50% of orders)', and its cards and icons are greyed with a dashed SQL (down) link, so grey fade plus text and dashes mark the failure."
+          },
+          "cell-architecture-unaffected": {
+            "answer": "yes",
+            "evidence": "The solid 'Names A–M HTTPS' line runs from Route 53 into Cell 1's Orders API and on through a solid SQL arrow to its Orders table, which stays dark and unfaded."
+          },
+          "cell-architecture-key": {
+            "answer": "yes",
+            "evidence": "Dashed lines carry '(down)' in their own labels ('Names N–Z HTTPS (down)', 'SQL (down)') and solid lines carry 'HTTPS' and 'SQL', so each line style is explained in place and nothing is duplicated."
+          },
+          "cell-architecture-slide-key": {
+            "answer": "yes",
+            "evidence": "The heavier solid route to Cell 1 is labelled 'Names A–M HTTPS' and the dashed route to Cell 2 is labelled '(down)', so every line reads from its in-place label without a key."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title 'Cell 2's database failure stops half the orders' is near-black navy bold text on a white background, well above 4.5:1; grey column headings are also dark enough."
           }
         }
       }

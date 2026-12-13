@@ -2,12 +2,12 @@
   "block": "dynamic-view",
   "variant": "poster",
   "definition": "sha256:c16a87cec36994a08e6855f1e6d8af0e74a7af7387c0bcdd4cc0d4b71552eebf",
-  "checklist": "sha256:d100a3d8c8c5f9ddf5790858b2547124c7db23ec4bd3c4112513ab464f3df828",
+  "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-13",
+  "date": "2026-12-09",
   "images": {
     "house": "sha256:ed1713dd055eef9c594fab94b723ad87adc1c7f44c4a2df65d61068f51bb89d5"
   },
@@ -15,43 +15,43 @@
     "house": {
       "dynamic-view-scenario": {
         "answer": "yes",
-        "evidence": "Caption reads 'Open the web app: Serverless web application dynamic view (containers)'."
+        "evidence": "Scope caption reads 'Open the web app: Serverless web application dynamic view (containers)', naming the scenario and the system the view runs through."
       },
       "dynamic-view-static-topology": {
         "answer": "yes",
-        "evidence": "Six numbered badges sit on the links between Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB, each drawn once."
+        "evidence": "Badges 1-6 sit on the arrows between boxes (e.g. 5 on the API Gateway-to-Lambda link); Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB each appear once, with no inactive context drawn."
       },
       "dynamic-view-level": {
         "answer": "yes",
-        "evidence": "One PERSON plus AWS service cards acting as containers; nothing is drawn inside them."
+        "evidence": "Participants are a PERSON (Client) plus service-level containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); no component or code-level elements are drawn inside them."
       },
       "dynamic-view-story-order": {
         "answer": "yes",
-        "evidence": "1 Sign in, 2 Request the app, 3 Fetch static files, 4 Forward API calls, 5 Invoke, 6 Read and write data follow the request."
-      },
-      "dynamic-view-activity-key": {
-        "answer": "yes",
-        "evidence": "All links share one thin dark style with a numbered badge, and the caption says each numbered link is a step listed below; there are no boundaries."
+        "evidence": "Numbers run in execution order: 1 sign in to Cognito, 2 request app from CloudFront, 3 fetch files from S3, 4 forward to API Gateway, 5 invoke Lambda, 6 read/write DynamoDB; no link is reused."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each name sits right under its service icon, and each numbered badge is on one link."
+        "evidence": "Each name and role sits directly under its own icon inside its grey box, e.g. 'AWS Lambda / Runs app logic' under the orange lambda tile."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'CloudFront serves the app' matches the card 'Serves the app', and 'S3' matches 'Amazon S3'."
+        "evidence": "Box roles match the step list wording: Cognito 'Signs users in' with step 1 'Sign in', API Gateway 'Routes API calls' with step 4 'Forward API calls', DynamoDB 'Stores app data' with step 6 'Read and write data'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a left-to-right flow of seven service cards."
+        "evidence": "No horizontal bars: the exhibit is a node-and-arrow diagram of seven grey service boxes with centred labels under AWS icons."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "S3, API, SDK and HTTPS are standard AWS or web terms, none invented."
+        "evidence": "Only standard terms appear (HTTPS, SDK, API, S3 as the product name); no shortened coinage like 'CF' or 'APIGW' is invented to fit the boxes, names are spelled out in full across two lines."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Names are black on the pale grey cards and the step list is black on white."
+        "evidence": "Labels are near-black text on very light grey boxes and white ground, and the step numbers are white on dark navy circles, all well above 4.5:1."
+      },
+      "dynamic-view-activity-key": {
+        "answer": "yes",
+        "evidence": "The only link style is a solid dark grey arrow carrying a black numbered badge (1-6, e.g. Client to Cognito, Lambda to DynamoDB); the subtitle says each numbered link is a step, and the three-column list at the bottom names all six with protocols (HTTPS, Invoke, SDK). No dashed background links or zone boundary boxes are drawn, so the key leaves no style unexplained."
       }
     }
   },
@@ -256,58 +256,6 @@
           "dynamic-view-activity-key": {
             "answer": "yes",
             "evidence": "Only one link style is used, dark grey arrows with navy numbered badges, and the caption explains it ('each numbered link is a step, listed below') with the six-step list beneath; no background topology or zone boundaries are drawn."
-          }
-        }
-      }
-    },
-    {
-      "definition": "sha256:c16a87cec36994a08e6855f1e6d8af0e74a7af7387c0bcdd4cc0d4b71552eebf",
-      "checklist": "sha256:4cb3df3dd9d1921b7fa990e4e0876787bde5a1f0e94c316d9964149fd1aacf70",
-      "images": {
-        "house": "sha256:ed1713dd055eef9c594fab94b723ad87adc1c7f44c4a2df65d61068f51bb89d5"
-      },
-      "date": "2026-12-09",
-      "answers": {
-        "house": {
-          "dynamic-view-scenario": {
-            "answer": "yes",
-            "evidence": "Scope caption reads 'Open the web app: Serverless web application dynamic view (containers)', naming the scenario and the system the view runs through."
-          },
-          "dynamic-view-static-topology": {
-            "answer": "yes",
-            "evidence": "Badges 1-6 sit on the arrows between boxes (e.g. 5 on the API Gateway-to-Lambda link); Client, Cognito, CloudFront, S3, API Gateway, Lambda and DynamoDB each appear once, with no inactive context drawn."
-          },
-          "dynamic-view-level": {
-            "answer": "yes",
-            "evidence": "Participants are a PERSON (Client) plus service-level containers (Cognito, CloudFront, S3, API Gateway, Lambda, DynamoDB); no component or code-level elements are drawn inside them."
-          },
-          "dynamic-view-story-order": {
-            "answer": "yes",
-            "evidence": "Numbers run in execution order: 1 sign in to Cognito, 2 request app from CloudFront, 3 fetch files from S3, 4 forward to API Gateway, 5 invoke Lambda, 6 read/write DynamoDB; no link is reused."
-          },
-          "label-identifies-target": {
-            "answer": "yes",
-            "evidence": "Each name and role sits directly under its own icon inside its grey box, e.g. 'AWS Lambda / Runs app logic' under the orange lambda tile."
-          },
-          "label-plain-terms": {
-            "answer": "yes",
-            "evidence": "Box roles match the step list wording: Cognito 'Signs users in' with step 1 'Sign in', API Gateway 'Routes API calls' with step 4 'Forward API calls', DynamoDB 'Stores app data' with step 6 'Read and write data'."
-          },
-          "label-bar-category-alignment": {
-            "answer": "n/a",
-            "evidence": "No horizontal bars: the exhibit is a node-and-arrow diagram of seven grey service boxes with centred labels under AWS icons."
-          },
-          "label-new-abbreviations": {
-            "answer": "yes",
-            "evidence": "Only standard terms appear (HTTPS, SDK, API, S3 as the product name); no shortened coinage like 'CF' or 'APIGW' is invented to fit the boxes, names are spelled out in full across two lines."
-          },
-          "label-contrast": {
-            "answer": "yes",
-            "evidence": "Labels are near-black text on very light grey boxes and white ground, and the step numbers are white on dark navy circles, all well above 4.5:1."
-          },
-          "dynamic-view-activity-key": {
-            "answer": "yes",
-            "evidence": "The only link style is a solid dark grey arrow carrying a black numbered badge (1-6, e.g. Client to Cognito, Lambda to DynamoDB); the subtitle says each numbered link is a step, and the three-column list at the bottom names all six with protocols (HTTPS, Invoke, SDK). No dashed background links or zone boundary boxes are drawn, so the key leaves no style unexplained."
           }
         }
       }

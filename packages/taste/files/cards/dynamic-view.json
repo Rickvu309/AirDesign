@@ -67,7 +67,7 @@
     },
     {
       "id": "dynamic-view-activity-key",
-      "rule": "Can a reader tell every style used for scenario links, background topology and boundaries from labels in place, or from a key where one is drawn?",
+      "rule": "Does the key explain every style used for scenario links, background topology and zone boundaries?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships checklist questions about border and line styles, plus Diagrams / key."
