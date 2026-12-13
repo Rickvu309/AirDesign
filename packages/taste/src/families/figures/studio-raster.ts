@@ -1,14 +1,14 @@
 import { cross, unit as normalize } from "./mesh-math.js"
 import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
-import { type Studio, type Faces, type Surface } from "./studio-scene.js"
+import { type Studio, type Surface } from "./studio-scene.js"
 import type { Raster } from "./studio-png.js"
 import { type Pass, camera, pixel, pixelCenter, sampling, sweep } from "./studio-depth.js"
 import { anchors, partAt } from "./studio-anchors.js"
 import { contact, floorBasis } from "./studio-floor.js"
 import { antialias, edges } from "./studio-sharp.js"
-
-const shadowMap = counts({ bias: 1.2, slope: 1.5, minimumCos: 0.1, reach: 2 })
+import { occlusion as skyOf } from "./studio-occlusion.js"
+import { keyShadow } from "./studio-shadow.js"
 
 const ambientLight = counts({ taps: 10, reach: 0.045, angle: 2.4, range: 0.075, bias: 0.04, floor: 0.24, gain: 0.2 })
 
@@ -64,36 +64,7 @@ const split = counts({
   falloff: 16,
 })
 
-function shadows(faces: Faces, w: Point, clear?: Float32Array) {
-  const u = normalize(cross(w, Math.abs(w[1]) > sampling.parallel ? [1, 0, 0] : [0, 1, 0]))
-  const v = cross(u, w)
-  const { x0, y0, depth, width, height, scale } = sweep(faces, { u, v, direction: w }, sampling.preview, clear)
-  const reach = shadowMap.reach
-  return (x: number, y: number, z: number, cos: number) => {
-    const fx = (x * u[0] + y * u[1] + z * u[2] - x0) * scale - pixelCenter
-    const fy = (x * v[0] + y * v[1] + z * v[2] - y0) * scale - pixelCenter
-    const sx = Math.floor(fx),
-      sy = Math.floor(fy)
-    const d =
-      x * w[0] + y * w[1] + z * w[2] + (shadowMap.bias + shadowMap.slope / Math.max(shadowMap.minimumCos, cos)) / scale
-    let lit = 0,
-      total = 0
-    for (let j = sy - reach + 1; j <= sy + reach; j++) {
-      const wy = reach - Math.abs(j - fy)
-      if (wy <= 0) continue
-      for (let k = sx - reach + 1; k <= sx + reach; k++) {
-        const wx = reach - Math.abs(k - fx)
-        if (wx <= 0) continue
-        const weight = wx * wy
-        total += weight
-        if (j < 0 || k < 0 || j >= height || k >= width || depth[j * width + k]! <= d) lit += weight
-      }
-    }
-    return total > 0 ? lit / total : 1
-  }
-}
-
-function ambient({ depth, width, height, scale }: Pass) {
+function ambient({ depth, width, height, scale }: Pass, strength: number) {
   const extent = Math.max(width, height)
   const taps = Array.from({ length: ambientLight.taps }, (_, k) => {
     const radius = Math.max(2, extent * ambientLight.reach * ((k + 1) / ambientLight.taps) ** 2)
@@ -113,7 +84,7 @@ function ambient({ depth, width, height, scale }: Pass) {
       const r = Math.sqrt(dx * dx + dy * dy + dz * dz)
       sum += Math.max(0, dot / r - ambientLight.bias) * Math.max(0, 1 - r / range)
     }
-    return Math.max(ambientLight.floor, 1 - sum * ambientLight.gain)
+    return 1 - strength * Math.min(1 - ambientLight.floor, sum * ambientLight.gain)
   }
 }
 
@@ -160,7 +131,15 @@ function rigOf(key: Point) {
   })
 }
 
-function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear?: Float32Array, seam?: Uint8Array) {
+function shade(
+  scene: Studio,
+  pass: Pass,
+  quick: boolean,
+  sample: boolean,
+  clear?: Float32Array,
+  seam?: Uint8Array,
+  shadow?: ReturnType<typeof keyShadow>,
+) {
   const { width, height, ids, depth, normals, x0, y0, scale, front, glassDepth, glassNormals } = pass
   const reuse = sample && !quick
   const fine = reuse ? scale / 2 : scale
@@ -172,8 +151,9 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
   const gloss = scene.grains.size ? new Float32Array(rowChannels) : undefined
   const light = normalize(scene.light)
   const table = rigOf(light)
-  const shadow = quick ? undefined : shadows(scene.faces, light, clear)
-  const occlusion = quick ? undefined : ambient(pass)
+  const strength = scene.shadows.occlusion
+  const occlusion = quick || !strength ? undefined : ambient(pass, strength)
+  const sky = quick ? undefined : skyOf(scene, pass, { strength, radius: scene.shadows.radius }, clear)
   const finishes = scene.surfaces.map((paint: Surface) => {
     const { color, roughness, metalness, emission, transmission } = paint
     const alpha = roughness * roughness
@@ -227,7 +207,17 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
   let vx = 0,
     vy = 0,
     vz = 1
-  const lit = (id: number, nx: number, ny: number, nz: number, wx: number, wy: number, wz: number, ao: number) => {
+  const lit = (
+    id: number,
+    nx: number,
+    ny: number,
+    nz: number,
+    wx: number,
+    wy: number,
+    wz: number,
+    ao: number,
+    open = 1,
+  ) => {
     const part = partAt(id)
     const detail = patterns.size ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
     if (detail) {
@@ -242,14 +232,14 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
       ry = 2 * along * ny - vy,
       rz = 2 * along * nz - vz
     const cosine = nx * light[0] + ny * light[1] + nz * light[2]
-    const visible = cosine > -rig.wrap ? (shadow?.(wx, wy, wz, Math.max(0, cosine)) ?? 1) : 0
+    const visible = cosine > -rig.wrap ? (shadow?.(wx, wy, wz, Math.max(0, cosine), nx, ny, nz) ?? 1) : 0
     const reflected = radiance(rx, ry, rz, blur, visible)
     const diffuse = albedo[0] || albedo[1] || albedo[2] ? irradiance(nx, ny, nz, visible) * ao : 0
     const lean = 1 - roughness
     const bias = Math.min(lean * lean, 2 ** (-split.grazing * cosV)) * lean + split.bias - split.roughBias * roughness
     const scaleTerm = -split.scale * bias + split.scale - split.roughScale * roughness
     const biasTerm = split.scale * bias - split.floor + split.lift * roughness
-    const specularOcclusion = Math.min(1, Math.max(0, (cosV + ao) ** power - 1 + ao))
+    const specularOcclusion = Math.min(1, Math.max(0, (cosV + ao) ** power - 1 + ao)) * open
     const fresnelCoat = coat
       ? coat * (surface.dielectric + (1 - surface.dielectric) * (1 - cosV) ** surface.fresnelPower)
       : 0
@@ -306,7 +296,18 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
       vy = -py * toEye
       vz = toEye
       if (ids[i]) {
-        lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, occlusion?.(x, y, i, nx, ny, nz) ?? 1)
+        const seen = sky?.(x, y, i)
+        lit(
+          ids[i]!,
+          nx,
+          ny,
+          nz,
+          wx,
+          wy,
+          depth[i]!,
+          (occlusion?.(x, y, i, nx, ny, nz) ?? 1) * (seen ? seen[0]! : 1),
+          seen ? seen[1]! : 1,
+        )
         for (let j = 0; j < pixel.rgb; j++) {
           if (grain && base && gloss && !(x % 2 || y % 2)) {
             base[pair + j] = body[j]!
@@ -388,11 +389,14 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const clear = scene.surfaces.some((s) => s.transmission > 0)
     ? Float32Array.from(scene.surfaces, (s) => s.transmission)
     : undefined
+  const light = normalize(scene.light)
+  const shadow = quality === "drag" ? undefined : keyShadow(scene.faces, light, scene.shadows.softness, clear)
   const floor = scene.ground
     ? contact(
         sweep(scene.faces, floorBasis(scene.camera), quality === "drag" ? sampling.dragFootprint : sampling.drag),
         scene.camera,
         scene.ground,
+        shadow && { light, lit: shadow },
       )
     : undefined
   const pass = sweep(
@@ -428,7 +432,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     return [{ point, on, at }]
   })
   const seam = quality === "print" ? edges(pass) : undefined
-  const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam)
+  const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow)
   floor?.paint(pass, bitmap.pixels)
   return {
     bitmap: seam

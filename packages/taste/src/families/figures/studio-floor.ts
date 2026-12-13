@@ -13,7 +13,11 @@ const contactShadow = counts({
   max: 255,
   channels: 4,
   alpha: 3,
+  cast: 0.55,
+  fade: 0.25,
 })
+
+export type Lit = (x: number, y: number, z: number, cos: number, nx: number, ny: number, nz: number) => number
 
 export type Bounds = { x0: number; y0: number; x1: number; y1: number }
 
@@ -47,7 +51,7 @@ function blur(field: Float32Array, width: number, height: number, radius: number
   }
 }
 
-export function contact(map: Footprint, camera: Camera, strength: number) {
+export function contact(map: Footprint, camera: Camera, strength: number, key?: { light: Point; lit: Lit }) {
   const { sinE, cosE } = viewOf(camera)
   let top = -Infinity
   for (const d of map.depth) if (d > top) top = d
@@ -74,13 +78,23 @@ export function contact(map: Footprint, camera: Camera, strength: number) {
   blur(wide, width, height, soft)
   blur(near, width, height, tight)
   const shade = wide
+  const facing = key ? key.light[2] * sinE - key.light[1] * cosE : 0
+  const cast = (row: number, col: number, near: number) => {
+    const fade = Math.min(1, near / (strength * contactShadow.fade))
+    if (!key || facing <= 0 || !fade) return 0
+    const x = map.x0 + (col - pad + 1 / 2) / map.scale,
+      v = map.y0 + (row - pad + 1 / 2) / map.scale
+    const lit = key.lit(x, v * sinE + top * cosE, v * cosE - top * sinE, facing, 0, -cosE, sinE)
+    return fade * strength * contactShadow.cast * (1 - lit)
+  }
   let left = width,
     right = -1,
     upper = height,
     lower = -1
   for (let row = 0, i = 0; row < height; row++) {
     for (let col = 0; col < width; col++, i++) {
-      const value = strength * (1 - (1 - contactShadow.softDark * wide[i]!) * (1 - contactShadow.coreDark * near[i]!))
+      const touch = strength * (1 - (1 - contactShadow.softDark * wide[i]!) * (1 - contactShadow.coreDark * near[i]!))
+      const value = 1 - (1 - touch) * (1 - cast(row, col, touch))
       shade[i] = value
       if (value * contactShadow.max < contactShadow.faint) continue
       left = Math.min(left, col)
