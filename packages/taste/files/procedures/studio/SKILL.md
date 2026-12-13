@@ -146,24 +146,14 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Al",f
 
 ## Print on a part
 
-A part's `print` lists up to 48 lines of text on its surface, 160 across the scene. Each turns and hides with the part.
-
-- `text` is 1 to 64 characters. Use basic Latin letters, digits, punctuation and symbols such as ° or ±. `size` is the capital height and `at` the centre, both in the part's own units.
-- `facing` +x, -x, +y, -y, +z or -z names the printed side. Text reads upright from that side, top toward +z, or +y on a z face.
-- `wrap` x, y or z wraps a label round that axis, for a bottle or ring. Put `at` on the axis at the label's height.
-- `turn` rotates it in degrees. `font` is Geist (default), Source Serif 4 or Source Code Pro. `bold:true` works in Geist. Other catalog fonts fall back to one of these three. Check `findings` for the match.
-- Give a six-digit hex `color` for matte ink or `material` for a studio material such as foil.
-- Seen from above, clockwise runs from +y toward -x. Put hour h at [-r*sin(30h°), r*cos(30h°)].
+`print` takes up to 48 lines per part, 160 per scene. Give `text` (1 to 64 basic Latin characters), cap height `size`, local centre `at` and `facing` (±x, ±y or ±z). For `wrap` x, y or z put `at` on that axis. Optional `turn` in degrees, hex `color` or ink `material`. Use Geist (default, supports `bold:true`), Source Serif 4 or Source Code Pro. Check `findings` for substitutions. On +z place hour h at [-r*sin(30h°), r*cos(30h°), z].
 
 ```
-const slide = insert({kind:"slide"});
-const materials = [{name:"Amber",finish:"glass",color:"#d08a3c"},{name:"Paper",color:"#efe6d2",roughness:0.75}];
-insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
-  camera:{azimuth:-80,elevation:14},parts:[
-    {name:"Bottle",material:"Amber",shape:{kind:"lathe",segments:96,profile:[[0,0],[0,12],[26,12],[34,6],[40,5]]}},
-    {name:"Label",material:"Paper",at:[0,0,14],shape:{kind:"cylinder",radius:12.1,height:14,segments:96},
-      print:[{text:"Cold Brew",font:"Source Serif 4",size:3,at:[0,0,1],facing:"-y",wrap:"z",color:"#1f2a24"}]}
-  ]});
+const slide=insert({kind:"slide"});
+insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:-80,elevation:14},
+  studio:{materials:[{name:"Cream",color:"#efe6d2",roughness:0.7}]},
+  parts:[{name:"Bottle",material:"Cream",shape:{kind:"lathe",segments:96,profile:[[0,0],[0,12],[26,12],[34,6],[40,5]]},
+    print:[{text:"Cold Brew",font:"Source Serif 4",size:3,at:[0,0,14],facing:"-y",wrap:"z",color:"#1f2a24"}]}]});
 ```
 
 ## Frame and check
