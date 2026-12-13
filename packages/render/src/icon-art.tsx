@@ -63,11 +63,10 @@ function PackArt({ w, h, tint, artwork, style }: Pack) {
       height={h}
       viewBox={artwork.viewBox}
       preserveAspectRatio="xMidYMid meet"
-      fill={tint?.color}
       opacity={tint === undefined || tint.opacity === 1 ? undefined : tint.opacity}
       style={style}
     >
-      {artwork.paint(artwork.nodes, scope, tint?.color).map(element)}
+      {artwork.paint(artwork.nodes, scope, tint?.color, artwork.viewBox).map(element)}
     </svg>
   )
 }

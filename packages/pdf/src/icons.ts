@@ -17,7 +17,7 @@ export function paintIcon(content: Content, node: doom.Resolved, geometry: { rea
   const paint = node.strokes[0]
   const opacity = paint?.kind === "solid" ? paint.opacity : 1
   if (art.kind === "pack") {
-    paintSvg(content, art, w, h, tint === undefined ? {} : { fill: tint }, opacity)
+    paintSvg(content, art, w, h, {}, opacity)
     return
   }
   if (tint === undefined) return

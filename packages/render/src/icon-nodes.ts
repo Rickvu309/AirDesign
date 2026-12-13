@@ -107,7 +107,7 @@ export async function paintedIcon(name: string, tint: Hex | undefined): Promise<
   const artwork = iconNodes(name) ?? null
   if (artwork === null) return null
   if (artwork.kind === "line") return { kind: "line", viewBox: "0 0 24 24", nodes: artwork.nodes }
-  return { kind: "pack", viewBox: artwork.viewBox, nodes: artwork.paint(artwork.nodes, "", tint) }
+  return { kind: "pack", viewBox: artwork.viewBox, nodes: artwork.paint(artwork.nodes, "", tint, artwork.viewBox) }
 }
 
 export function useIcons(names: readonly string[]): boolean {
