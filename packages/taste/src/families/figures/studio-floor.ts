@@ -17,7 +17,7 @@ const contactShadow = counts({
   fade: 0.25,
 })
 
-export type Lit = (x: number, y: number, z: number, cos: number, nx: number, ny: number, nz: number) => number
+type Lit = (x: number, y: number, z: number, cos: number, nx: number, ny: number, nz: number) => number
 
 export type Bounds = { x0: number; y0: number; x1: number; y1: number }
 

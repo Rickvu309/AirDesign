@@ -24,7 +24,7 @@ const sky = counts({
   around: 4,
 })
 
-export type Occlusion = { strength: number; radius?: number | undefined }
+type Occlusion = { strength: number; radius?: number | undefined }
 
 function directions(camera: Camera) {
   const view = viewOf(camera)

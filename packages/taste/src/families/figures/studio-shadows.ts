@@ -5,7 +5,7 @@ import { exact, fail, isRecord } from "./scene-read.js"
 
 export type Shadows = { softness: number; occlusion: number; radius?: number }
 
-export const shadowDefaults = counts({ softness: 0.4, occlusion: 1 })
+const shadowDefaults = counts({ softness: 0.4, occlusion: 1 })
 
 const fields = ["softness", "occlusion", "radius"]
 const unit = number(0, 1)
