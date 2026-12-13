@@ -144,6 +144,7 @@ door:
         paragraphAligns,
         parentOf,
         parseTheme,
+        pathLimit,
         propOf,
         props,
         readColor,
@@ -326,6 +327,7 @@ door:
         reorderWrites,
         resolveRoleTarget,
         slideGroups,
+        surfaceOf,
         uniformAlign,
         uniformColor,
       ]

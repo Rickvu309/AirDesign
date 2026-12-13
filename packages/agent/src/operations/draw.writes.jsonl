@@ -1,0 +1,15 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"frame"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"name","value":"Drawing"}
+{"node":"m20nb81st4y2:1","prop":"sizing","value":{"w":"hug","h":"hug"}}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":100,"y":169,"w":200,"h":81,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:2","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"m20nb81st4y2:1","at":"a0"}}
+{"node":"m20nb81st4y2:2","prop":"fills","value":[{"kind":"solid","color":{"var":"accent1"}}]}
+{"node":"m20nb81st4y2:2","prop":"box","value":{"x":0,"y":6,"w":200,"h":75,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:2","prop":"geometry","value":{"kind":"path","d":"M0 1C.33333 -.33333 .66667 -.33333 1 1Z"}}
+{"node":"m20nb81st4y2:3","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:3","prop":"parent","value":{"id":"m20nb81st4y2:1","at":"a1"}}
+{"node":"m20nb81st4y2:3","prop":"fills","value":[{"kind":"solid","color":{"var":"text"}}]}
+{"node":"m20nb81st4y2:3","prop":"box","value":{"x":0,"y":0,"w":200,"h":81,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:3","prop":"geometry","value":{"kind":"path","d":"M0 1C.16667 .71605 .29751 .14815 .5 .14815C.70249 .14815 .83333 .71605 1 1L1 1C.83333 .66667 .71448 0 .5 0C.28552 0 .16667 .66667 0 1Z"}}

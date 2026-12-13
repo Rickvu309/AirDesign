@@ -1,7 +1,7 @@
 dependencies: [packages/doom/src/findings, packages/doom/src/history, packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
-max_public_names: 32
+max_public_names: 36
 max_lines: 3700
 door:
   index.ts:
@@ -11,7 +11,7 @@ door:
     intent-copy.ts: [grownTree]
     intent-draft.ts: [Reading]
     intent-edit.ts: [Bake, IntentEdit, IntentSession, IntentWrites, compileIntents, intentSession, intentWrites]
-    intent-look.ts: [uniformAlign, uniformColor]
+    intent-look.ts: [surfaceOf, uniformAlign, uniformColor]
     intent-place.ts: [contentAreaOf]
     intent-read.ts: [Direction, Intent, IntentRefusal, intentsSchema, lookNames, readIntent]
     intent-reorder.ts: [reorderWrites]

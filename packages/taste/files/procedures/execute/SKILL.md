@@ -67,27 +67,28 @@ get({ target: s }).problems
 
 ## Operations
 
-- `insert({ parent, kind, ...look })` adds a layer to a slide or a frame and returns its id. Leave `box` out and the layer takes the largest free area of the slide, or its place in a frame with a layout. `kind`:
-  - `text`: words in markdown. A slide's first layer with `textStyle: "title"` becomes its title. Its height follows its words from the top of its `box`; with `alignV: "center"` or `"bottom"` it keeps the box's height while the words fit, so a badge or cell centres on its row.
-  - `shape`: a preset `shape`, such as `rect` or `ellipse`, that can hold text.
-  - `line`: a line or connector with `from`, `to`, `route`, `arrow`. `path`: SVG commands in `d`, from 0 to 1 across the box.
-  - `frame`: holds layers (`layout`, `gap`, `padding`, `clip`). A table is the `table` block.
-  - `picture`: `fill: { image }` with an https address the person gave, of a PNG, JPEG, GIF, WebP or SVG, `brand:<name or domain>` for a company logo, such as `brand:stripe.com`, or an `image` hash from `get().pictures`. `uploadLink()` takes a file from your machine. It shows the whole picture, cut to its visible ink; give a photo that should cover its box `fit: "fill"`. `icon`: a Lucide or pack name in `icon`, such as `trending-up` or `aws/lambda`; `icons({ query, pack? })` finds them.
-- `insert({ kind: "slide", after?, group?, ...look })` adds a slide, last unless `after` names a slide, and returns its id. `group` is a slide group id, or `"new"` with `after` a group or `null`.
+- `insert({ parent, kind, ...look })` returns the layer id. Without `box`, use the slide's largest free area or the frame's layout.
+  - `text`: markdown. The first `textStyle: "title"` names the slide. Height follows text from the box top. With `alignV: "center"` or `"bottom"` it keeps box height while text fits.
+  - `shape`: preset `shape` such as `rect` or `ellipse`, with optional text.
+  - `line`: connector with `from`, `to`, `route`, `arrow`. `path`: SVG commands in `d`, 0 to 1 across the box.
+  - `frame`: holds layers with `layout`, `gap`, `padding`, `clip`. For tables use the `table` block.
+  - `picture`: `fill: { image }` takes a user-provided https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo or a hash from `get().pictures`. For local files use `uploadLink()`. Shows all visible ink. Use `fit: "fill"` to cover the box. `icon`: set `icon` to a Lucide or pack name like `trending-up` or `aws/lambda` from `icons({ query, pack? })`.
+- `insert({ kind: "slide", after?, group?, ...look })` returns the new slide id. Appends unless `after` names a slide. Use a slide group id for `group`, or `"new"` with `after` a group or `null`.
 - `update({ target, ...look })` changes a layer or a slide. A `box` with only some of `x`, `y`, `w` and `h` keeps the rest. `target` is an id, `<slide>.title`, `<slide>.subtitle`, `<slide>.body`, or `*.title` for every slide's title. Change a `block=` layer's figures with `update({ target, props })`.
 - `replace({ target, kind, ...look })` puts a new layer in the place of `target`, in the same parent and order and with its box unless you give one. Returns the new id.
 - `copy({ targets })` copies layers or slides, each right after its source, and returns the new ids.
-- `insert({ kind: "block", block, parent, box?, ...props })` places a linked block, in the free body area at its default size when `box` is left out. `copy({ from: "kit/<piece>", parent, box? })` copies a kit piece as plain layers you own and returns its id in a list. Read the `kit` skill for both.
+- `insert({ kind: "block", block, parent, box?, ...props })` links a block, by default at natural size in free body space. `copy({ from: "kit/<piece>", parent, box? })` adds plain layers and returns an id list. See `kit` for both.
 - `move({ target or targets, parent?, after?, box? })` moves layers. `parent` is a frame or a slide, `after` a sibling id or `null` for first, and `box` places them: `x` and `y` move the group; `w` and `h` do not resize. A slide moves with `after` and `group`; a slide group moves `before` or `after` another.
 - `remove({ target or targets })` deletes layers or slides. A deck keeps one slide.
 - `group({ targets, layout?, clip?, ...look })` wraps layers in a new frame and returns its id. `ungroup({ target })` dissolves one.
 - `variables({ style?, variant?, colors?, fonts?, values?, name?, nameFollows?, language?, size? })` applies edits and returns the deck's variables. Read values by name, such as `v["text.body"].fontSize`. `values: { "radius.card": 12 }` keeps a listed name's value across styles, `null` clears it, and `.values` reads the deck's own. The result also holds `colors`, `fonts` and `sizes`. Read a style and its variants with `airdesign_get_style {name: <style>}`. Set theme colours with `colors` (theme name to `#rrggbb`; `accent1` to `accent6` and `link` also take `brand:<name>` for its logo's colour, made readable) and typefaces with `fonts: { heading?, body? }`. Set `size: { w, h }` in pixels: 1440 by 1080 for 4:3, 1920 by 1080 for 16:9.
-- `get(...)` reads the deck as the script has left it so far:
-  - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or a layer. `box` is measured with the deck's own fonts: the size the words really take. `nodes` holds the layer and every layer inside it, or a slide's layers, in tree order as `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`: compute positions from it, not from `layers`.
-  - `get()` returns the deck as `{ name, slides, style, theme, pictures, layers, problems }`, with `next` when more slides are left. Continue with `get({ cursor: next })`. `style` is the name matching the theme values, or `null` for a custom theme, with `variant` when one is applied. `theme` holds `{ colors, fonts, sizes }`.
-  - `get({ find: "words" })` returns every layer whose line holds the words.
-  - `layers` has one line per layer: its id, kind, `@x,y` and size, then its look.
+- `get(...)` reads the script's current deck:
+  - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or layer. Compute positions from `nodes`, the subtree in tree order with `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`. Boxes use the deck's fonts.
+  - `get()` returns `{ name, slides, style, theme, pictures, layers, problems }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
+  - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line.
 - `screenshot({ target })` adds a screenshot of the slide holding `target`, taken once the edit lands, up to 4 slides a call.
+- `draw({ parent, paths, name?, viewBox?, box? })` returns `{id, paths, space}` (frame id, path ids, coordinates). Paths take name, fill, stroke and strokeWidth. Draw back to front in parent coordinates, or fit `viewBox: [x,y,w,h]` into `box` proportionally. Use SVG `d` for corners, smooth `points` of [x,y] for lines or [x,y,width] for tapered fills. Long lines can span layers. Redraw in original coordinates with `draw({...art.space, paths:[{target:art.paths[0], d}]})`.
+  - `draw({parent:slide, paths:[{d:"M0 50Q50 0 100 50Z",fill:"accent1"},{points:[[0,50,0],[50,25,8],[100,50,0]],fill:"text"}]})`
 
 ## Look fields
 

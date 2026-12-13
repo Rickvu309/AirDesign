@@ -1,0 +1,212 @@
+import type { DeckId } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { expect, it } from "vitest"
+import { callTool, type Session } from "./index.js"
+import { memoryDecks, started } from "./testing/memory-decks.js"
+
+async function canvas() {
+  const host = { ...memoryDecks(started), measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }) }
+  let id = 0
+  const mint = () => "art" + String(++id)
+  const session: Session = { agent: "aira", mint }
+  const call = (tool: string, args: object) => callTool("airdesign_" + tool, args, { ...session, once: mint() }, host)
+  const made = await call("execute", { script: "createDeck()" })
+  const deck = made.fields.deck as DeckId
+  const run = (script: string) => call("execute", { deck, script: "const parent = get().slides[0]\n" + script })
+  const view = () => host.decks.get(deck)!
+  const node = (key: string) => view().nodes.get(key as doom.NodeId)!
+  const draw = async (paths: unknown[], options = {}) => {
+    const a = await run("draw({parent, ..." + JSON.stringify({ paths, ...options }) + "})")
+    expect(a.ok, JSON.stringify(a.fields)).toBe(true)
+    const result = a.fields.result as { id: string; paths: string[] }
+    expect(node(result.id).type).toBe("frame")
+    return result.paths.map(node)
+  }
+  return { draw, run, node, view, undo: (runId: unknown) => call("undo_run", { deck, runId }) }
+}
+
+it("places stacked paths in a shared viewBox and measures curves at their extrema", async () => {
+  const { draw, node } = await canvas()
+  const layers = await draw(
+    [
+      { name: "Hair", d: "M10 80c0 -80 100 -80 100 0Z", fill: "accent1" },
+      { name: "Bangs", d: "M30 45h40v10h-40z M35 47v4h20v-4z", fill: "accent2" },
+      { d: "M40 60h10", stroke: "text", strokeWidth: 3 },
+    ],
+    { viewBox: [10, 10, 100, 100], box: { x: 200, y: 100, w: 300, h: 200 } },
+  )
+  expect(layers).toHaveLength(3)
+  expect(node(doom.parentOf(layers[0]!)!.id)).toMatchObject({ box: { x: 250, y: 120, w: 200, h: 120 } })
+  expect(layers[0]).toMatchObject({
+    name: "Hair",
+    box: { x: 0, y: 0, w: 200, h: 120 },
+    geometry: { kind: "path", d: expect.stringMatching(/C.*Z$/) },
+  })
+  expect(layers[1]).toMatchObject({
+    name: "Bangs",
+    box: { x: 40, y: 50, w: 80, h: 20 },
+    geometry: { d: expect.stringMatching(/Z.*M.*Z$/) },
+  })
+  expect(layers[2]).toMatchObject({ box: { x: 60, y: 80, w: 20, h: 0 }, stroke: { weight: 6 } })
+})
+
+it("turns sampled widths into tapered ink and keeps the outline editable", async () => {
+  const { draw, run, node } = await canvas()
+  const [line, lash] = await draw([
+    {
+      points: [
+        [80, 120],
+        [100, 110],
+        [120, 120],
+      ],
+    },
+    {
+      points: [
+        [80, 120, 0],
+        [100, 120, 12],
+        [120, 120, 0],
+      ],
+      fill: "text",
+    },
+  ])
+  expect(line).toMatchObject({ geometry: { d: expect.stringContaining("C") }, strokes: [{ kind: "solid" }] })
+  expect(lash).toMatchObject({
+    geometry: { d: expect.stringMatching(/C.*Z$/) },
+    box: { x: 0, y: 4, w: 40, h: 12 },
+    fills: [{ kind: "solid" }],
+  })
+  const frame = doom.parentOf(lash!)!.id
+  const moved = await run(`draw({parent:"${frame}",paths:[{target:"${lash!.id}",d:"M10 20q20 -30 40 0Z"}]})`)
+  expect(moved.fields.result).toEqual({ id: lash!.id, paths: [lash!.id] })
+  expect(node(lash!.id)).toMatchObject({ box: { x: 10, y: 5, w: 40, h: 15 }, fills: doom.propOf(lash!, "fills") })
+})
+
+it("undoes all layers together, even when a detailed line crosses the path limit", async () => {
+  const { run, undo, view } = await canvas()
+  const before = view().nodes.size
+  const result = await run(
+    'draw({parent,paths:[{d:"M150 200a50 50 0 1 0 100 0a50 50 0 1 0-100 0Z"}, {d:"M0 0"+Array.from({length:600},(_,i)=>"L"+(i+1)+" "+(i%2?0:100)).join(""),stroke:"text"}]})',
+  )
+  expect(result.ok, JSON.stringify(result.fields)).toBe(true)
+  const { id: frame, paths: ids } = result.fields.result as { id: doom.NodeId; paths: doom.NodeId[] }
+  expect(view().nodes.get(frame)).toMatchObject({ box: { x: 0, y: 0, w: 600, h: 250 } })
+  expect(ids.length).toBeGreaterThan(2)
+  const layers = ids.map((id) => view().nodes.get(id)!)
+  expect(layers[0]).toMatchObject({ box: { x: 150, y: 150, w: 100, h: 100 } })
+  let segments = 0
+  for (const n of layers.slice(1)) {
+    if (n.type !== "shape" || n.geometry?.kind !== "path") throw Error("expected a path")
+    expect(n.geometry.d.length).toBeLessThanOrEqual(doom.pathLimit)
+    segments += doom.pathSegments(n.geometry.d).length - 1
+  }
+  expect(segments).toBe(600)
+  expect((await undo(result.fields.runId)).ok).toBe(true)
+  expect([...view().nodes.values()].filter((n) => doom.onDeck(view().nodes, n.id)).length).toBeLessThanOrEqual(before)
+  for (const id of ids) expect(doom.onDeck(view().nodes, id)).toBe(false)
+})
+
+it.each([
+  { d: "M100 200L" },
+  { d: "M0 0L20 40X" },
+  { d: "M1 2 Q1e999 0 2 3" },
+  { d: "M0 0A10 10 0 3 0 50 50" },
+  {
+    points: [
+      [20, 20, 3],
+      [30, 40, -4],
+    ],
+  },
+  {
+    points: [
+      [1, 2],
+      [2, 4, 1],
+    ],
+  },
+  {
+    d: "M0 0H100",
+    points: [
+      [0, 0],
+      [100, 20],
+    ],
+  },
+  { d: "M0 0H100", fill: "bad-color" },
+  { d: "M0 0H100V20Z", fill: "none" },
+])("refuses a broken layer without saving any part of the drawing %j", async (bad) => {
+  const { run, view } = await canvas()
+  const before = view()
+  const a = await run('draw({parent,paths:[{d:"M20 20L40 40"},' + JSON.stringify(bad) + "]})")
+  expect(a.fields).toMatchObject({ ok: false, refusal: "field" })
+  expect(view()).toBe(before)
+})
+
+it("leaves no first path when a script catches a later refusal", async () => {
+  const { run, view } = await canvas()
+  const before = view().nodes.size
+  const result = await run(
+    'try { draw({parent,paths:[{d:"M120 200L160 300"},{d:"M200 200L"}]}) } catch {}\ninsert({parent,kind:"shape",name:"Kept"})',
+  )
+  expect(result.ok, JSON.stringify(result.fields)).toBe(true)
+  expect(view().nodes.size).toBe(before + 1)
+})
+
+it("keeps gradient stops and opacity on individual editable layers", async () => {
+  const { draw } = await canvas()
+  const [iris] = await draw([
+    { d: "M0 0H10V10H0Z", fill: { gradient: ["accent1", "accent2"], angle: 90 }, opacity: 0.6 },
+  ])
+  expect(iris).toMatchObject({
+    fills: [
+      {
+        stops: expect.arrayContaining([
+          expect.objectContaining({ color: { var: "accent1" } }),
+          expect.objectContaining({ color: { var: "accent2" } }),
+        ]),
+      },
+    ],
+    opacity: 0.6,
+  })
+})
+
+it("refuses an oversized filled outline instead of splitting it into different fills", async () => {
+  const { run, view } = await canvas()
+  const before = view()
+  const a = await run("draw({parent,paths:[{points:Array.from({length:500},(_,i)=>[i,i%2,4])}]})")
+  expect(a.fields).toMatchObject({ ok: false, refusal: "field", field: "paths[0]" })
+  expect(view()).toBe(before)
+})
+
+it("reuses the drawing coordinates for a fitted redraw and measures the expanded group", async () => {
+  const { run } = await canvas()
+  const result = await run(`
+    const placement = { parent, viewBox: [0,0,100,100], box: {x:200,y:300,w:200,h:200} }
+    const frame = draw({...placement, paths:[{d:"M10 20H30V40Z"}, {d:"M20 30H40V50Z"}]})
+    update({target:frame.id,box:{x:600,y:100}})
+    draw({...frame.space, paths:[{target:frame.paths[1],d:"M20 30H80V90Z"}]})
+    get({target:frame.id}).box
+  `)
+  expect(result.fields.result, JSON.stringify(result.fields)).toMatchObject({ x: 600, y: 100, w: 140, h: 140 })
+})
+
+it("keeps the original coordinates after moving a drawing without a viewBox", async () => {
+  const { run } = await canvas()
+  const result = await run(`
+    const path = {d:"M400 500H600"}
+    const art = draw({parent, paths:[path]})
+    update({target:art.id,box:{x:200,y:100}})
+    draw({...art.space,paths:[{...path,target:art.paths[0]}]})
+    get({target:art.paths[0]}).box
+  `)
+  expect(result.fields.result, JSON.stringify(result.fields)).toMatchObject({ x: 0, y: 0, w: 200, h: 0 })
+})
+
+it("leaves art intact when a redraw would escape above or left of the group", async () => {
+  const { run, view } = await canvas()
+  const made = await run('draw({parent,paths:[{d:"M400 400H600V600Z"}]})')
+  const art = made.fields.result as { space: object; paths: string[] }
+  const before = view()
+  const a = await run(
+    "draw(" + JSON.stringify({ ...art.space, paths: [{ target: art.paths[0], d: "M100 100H200V200Z" }] }) + ")",
+  )
+  expect(a.fields).toMatchObject({ ok: false, refusal: "field", field: "paths[0].target" })
+  expect(view()).toBe(before)
+})
