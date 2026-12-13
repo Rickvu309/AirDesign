@@ -11,12 +11,12 @@ The forehead is on the left. Colour separates regions of one hemisphere. The fol
 const slide = insert({kind:"slide"});
 insert({kind:"text",parent:slide,textStyle:"title",text:"Different brain regions work together"});
 const materials = [
-  {name:"frontal",color:"#d67960",roughness:0.68},
-  {name:"parietal",color:"#e7ae58",roughness:0.68},
-  {name:"occipital",color:"#7297c8",roughness:0.68},
-  {name:"temporal",color:"#46a397",roughness:0.68},
-  {name:"hindbrain",color:"#ab6863",roughness:0.68},
-  {name:"stem",color:"#eab789",roughness:0.68}
+  {name:"frontal",color:"#d67960",roughness:0.9,emission:0.5},
+  {name:"parietal",color:"#e7ae58",roughness:0.9,emission:0.5},
+  {name:"occipital",color:"#7297c8",roughness:0.9,emission:0.5},
+  {name:"temporal",color:"#46a397",roughness:0.9,emission:0.5},
+  {name:"hindbrain",color:"#ab6863",roughness:0.9,emission:0.5},
+  {name:"stem",color:"#eab789",roughness:0.9,emission:0.5}
 ];
 const parts = [];
 const add = (name,material,shape,at=[0,0,0],options={}) =>
@@ -24,7 +24,7 @@ const add = (name,material,shape,at=[0,0,0],options={}) =>
 const oval = (at,radii,angle=0) => ({kind:"ellipsoid",at,radii,rotate:[0,angle,0]});
 const fold = (radius,...points) => ({kind:"capsule",points,radius});
 const lobe = (name,material,primitives) =>
-  add(name,material,{kind:"sculpt",resolution:26,blend:2.4,primitives});
+  add(name,material,{kind:"sculpt",resolution:32,blend:3.8,primitives});
 lobe("Brainstem","stem",[
   fold([12,10,7,6],[1,0,1],[2,0,-20],[10,0,-39],[11,0,-53]),
   oval([-1,1,-22],[13,15,11],-20)
@@ -33,7 +33,7 @@ lobe("Cerebellum","hindbrain",[
   oval([33,1,-25],[26,24,17],-12),
   ...Array.from({length:8},(_,i)=>{
     const s = Math.sqrt(1-((i-3.5)/4.6)**2);
-    return {...oval([33,4,-38+3.65*i],[26*s,24*s,3.4],-10),blend:0.8};
+    return {...oval([33,4,-38+3.65*i],[26*s,24*s,3.4],-10),blend:1.5};
   })
 ]);
 lobe("Frontal lobe","frontal",[
@@ -73,5 +73,5 @@ const pins = [
   {on:"Brainstem",label:"Brainstem regulates breathing"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:84,elevation:12},studio:{materials,exposure:1.12,ground:0}});
+  camera:{azimuth:86,elevation:10},studio:{materials,exposure:1.05,ground:0}});
 ```
