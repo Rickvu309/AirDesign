@@ -7,6 +7,7 @@ const blur = counts({
   widest: 0.025,
   least: 0.5,
   half: 0.5,
+  shrink: 2,
   levels: 4,
   rounds: 2,
   spread: 0.6,
@@ -121,20 +122,50 @@ export function defocus(bitmap: Raster, pass: Pass, lens: Lens) {
   for (let i = 0; i < count; i++)
     position[i] = Math.sqrt((solid[i] ? Math.max(own[i]!, near[i]!) : any[i]!) / most) * blur.levels
   const total = new Float32Array(count * blur.channels)
-  const gather = (step: number) => {
-    for (let i = 0; i < count; i++) {
-      const share = Math.max(0, 1 - Math.abs(position[i]! - step))
-      if (!share) continue
+  for (let i = 0; i < count; i++) {
+    const share = Math.max(0, 1 - position[i]!)
+    if (!share) continue
+    for (let c = 0; c < blur.channels; c++) total[i * blur.channels + c] = share * level[i * blur.channels + c]!
+  }
+  const narrow = Math.ceil(wide / blur.shrink),
+    short = Math.ceil(tall / blur.shrink)
+  const small = new Float32Array(narrow * short * blur.channels)
+  for (let down = 0, i = 0; down < tall; down++)
+    for (let across = 0; across < wide; across++, i++) {
+      const at = (Math.floor(down / blur.shrink) * narrow + Math.floor(across / blur.shrink)) * blur.channels
       for (let c = 0; c < blur.channels; c++)
-        total[i * blur.channels + c] = total[i * blur.channels + c]! + share * level[i * blur.channels + c]!
+        small[at + c] = small[at + c]! + level[i * blur.channels + c]! / (blur.shrink * blur.shrink)
+    }
+  const gather = (step: number) => {
+    for (let down = 0, i = 0; down < tall; down++) {
+      const v = Math.min(short - 1, Math.max(0, (down + blur.half) / blur.shrink - blur.half))
+      const top = Math.floor(v),
+        bottom = Math.min(short - 1, top + 1),
+        fy = v - top
+      for (let across = 0; across < wide; across++, i++) {
+        const share = Math.max(0, 1 - Math.abs(position[i]! - step))
+        if (!share) continue
+        const u = Math.min(narrow - 1, Math.max(0, (across + blur.half) / blur.shrink - blur.half))
+        const left = Math.floor(u),
+          right = Math.min(narrow - 1, left + 1),
+          fx = u - left
+        const a = (top * narrow + left) * blur.channels,
+          b = (top * narrow + right) * blur.channels,
+          e = (bottom * narrow + left) * blur.channels,
+          f = (bottom * narrow + right) * blur.channels
+        for (let c = 0; c < blur.channels; c++) {
+          const upper = small[a + c]! + (small[b + c]! - small[a + c]!) * fx,
+            lower = small[e + c]! + (small[f + c]! - small[e + c]!) * fx
+          total[i * blur.channels + c] = total[i * blur.channels + c]! + share * (upper + (lower - upper) * fy)
+        }
+      }
     }
   }
-  gather(0)
   let reached = 0
   for (let step = 1; step <= blur.levels; step++) {
     const bloom = most * (step / blur.levels) ** 2
-    const added = Math.round(Math.sqrt(bloom * bloom - reached * reached) * blur.spread)
-    if (added) smooth(level, wide, tall, added)
+    const added = Math.round((Math.sqrt(bloom * bloom - reached * reached) * blur.spread) / blur.shrink)
+    if (added) smooth(small, narrow, short, added)
     reached = bloom
     gather(step)
   }
