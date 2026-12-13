@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout, type RowsLink } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { kindAndTechnology, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
+import { graphRoom, kindAndTechnology, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 
 type Lane = Item<"name" | "team", "icon">
@@ -166,10 +166,13 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       fill,
       fillHeight:
         tall > 0
-          ? tall -
-            kit.number("{sizing.rows.headRoom}") -
-            kit.labelSize(`**${input.product.trim()}: ${input.finding.trim()}**`, "body", fill).h -
-            kit.number("{gap.related}")
+          ? graphRoom(
+              tall - kit.number("{sizing.rows.headRoom}"),
+              `${input.product.trim()}: ${input.finding.trim()}`,
+              protocolKey(input.links),
+              fill,
+              kit,
+            )
           : undefined,
       limits: { across: stacked ? 1 : 2, cardWidth: v("card.w") },
       upright: !stacked,

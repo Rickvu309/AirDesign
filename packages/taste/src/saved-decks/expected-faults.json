@@ -4178,8 +4178,46 @@
   "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at links.4.protocolMeaning": [
     "other words changed: lost [\"Order service\"], gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
   ],
-  "data change: container-view, saved 2026-12-07-ce84cfeece, wide": [
-    "refused rebuild: container-view: at 1664 px wide this needs 690 px of height and a slide's body holds 680 px. Use shorter text or fewer items. Split a large system into named subsystem views."
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "old words kept: Container view/System/Trailwatch/Closure service card/Closure service text/Closure service words shows SERVICE · GO Closure service Accepts closures, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "old words kept: Container view/System/Trailwatch/Closure store card/Closure store text/Closure store words shows DATABASE · MYSQL Closure store Holds closures, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "old words kept: Container view/System/Ranger card/Ranger text/Ranger words shows PERSON Ranger Patrols park, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
+    "old words kept: Container view/System/Dispatcher card/Dispatcher text/Dispatcher words shows PERSON Dispatcher Routes crews, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at finding": [
+    "old words kept: Container view/Heading shows Trailwatch container diagram · One worker saves every closure, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at links.0.protocolMeaning": [
+    "other words changed: lost [], gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at links.3.protocolMeaning": [
+    "other words changed: lost [], gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "other words changed: lost [\"Key · Dashed frame: system · Tinted card: container · Plain card: outside · → Call · Bold word: protocol HTTPS: sec..., gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at links.4.protocolMeaning": [
+    "other words changed: lost [], gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide, at links.6.protocolMeaning": [
+    "other words changed: lost [], gained [\"Ranger app\",\"Closure service\",\"Alert worker\",\"Closure store\",\"Ranger\",\"Dispatcher\",\"Email relay\",\"Identity service\"..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at estate": [
     "old words kept: System landscape/Heading shows Northwind Freight system landscape · Billing waits on the shipment tracker, expected \"New words\"",
@@ -4299,8 +4337,44 @@
   "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at links.4.protocolMeaning": [
     "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
   ],
-  "data change: container-view, saved 2026-12-07-ce84cfeece, standard": [
-    "refused rebuild: container-view: at 1248 px wide this needs 702 px of height and a slide's body holds 680 px. Over by 22 px. Use shorter text or fewer items. Split a large system into named subsystem views."
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"DATABASE · MYSQL Closure store Holds closures\",\"WORKER · GO Alert worker..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Alert worker\",\"Saves closures, Worker, Go\",\"Closure ..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"WORKER · GO Alert worker..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "old words kept: Container view/System/Ranger card/Ranger/Ranger words shows PERSON Ranger Patrols park, expected \"New words\"",
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at elements.5.does": [
+    "old words kept: Container view/System/Dispatcher card/Dispatcher/Dispatcher words shows PERSON Dispatcher Routes crews, expected \"New words\"",
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at finding": [
+    "old words kept: Container view/Heading shows Trailwatch container diagram · One worker saves every closure, expected \"New words\"",
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at links.0.protocolMeaning": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at links.3.protocolMeaning": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at links.4.protocolMeaning": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard, at links.6.protocolMeaning": [
+    "other words changed: lost [\"WEB APP · REACT Ranger app Logs closures\",\"SERVICE · GO Closure service Accepts closures\",\"DATABASE · MYSQL Closure..., gained [\"Ranger app\",\"Logs closures, Web app, React\",\"Closure service\",\"Accepts closures, Service, Go\",\"Alert worker\",\"Saves..."
   ],
   "data change: data-flow, saved 2026-12-07-ce84cfeece, standard, at heading": [
     "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"

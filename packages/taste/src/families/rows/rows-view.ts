@@ -15,6 +15,12 @@ export function protocolKey(links: readonly ZoneLink[], bold = false) {
   return [...(bold ? ["Bold word: protocol"] : []), ...lines].join(keySeparator)
 }
 
+export function graphRoom(tall: number, heading: string, key: string, width: number, kit: Kit) {
+  const gap = kit.number("{gap.related}")
+  const keyed = key.trim() === "" ? 0 : gap + kit.labelSize(key, "caption", width).h
+  return tall - kit.labelSize(`**${heading.trim()}**`, "body", width).h - gap - keyed
+}
+
 export function litPath<L extends ZoneLink>(path: readonly string[], links: readonly L[]) {
   const ends = new Set(links.flatMap(({ from, to }) => [from.trim(), to.trim()]))
   const first = links[0]

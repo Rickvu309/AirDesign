@@ -8,6 +8,7 @@ export { type RowsForm, type RowsSize, fitPoster, rowsFormOf, rowsSize } from ".
 export {
   chainFirst,
   chainOf,
+  graphRoom,
   keySeparator,
   kindAndTechnology,
   litPath,
