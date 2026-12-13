@@ -16,8 +16,10 @@ import {
   sub,
   unit,
 } from "./mesh-math.js"
+import { chamferedBox, edgedExtrude } from "./mesh-edge.js"
 import { loft } from "./mesh-loft.js"
 import { cylinderBands, helix, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
+import { smoothFields, smoothMesh, wantsSmooth } from "./mesh-subdivide.js"
 import { extrude, tube } from "./mesh-sweep.js"
 
 export type { Vertex } from "./mesh-math.js"
@@ -25,16 +27,16 @@ export type { Vertex } from "./mesh-math.js"
 type Shape = Readonly<Record<string, unknown>>
 
 const fields: Readonly<Record<string, readonly string[]>> = {
-  box: ["size", "bevel"],
+  box: ["size", "bevel", "chamfer"],
   cylinder: ["radius", "height", "bore", "bevel", "segments", "sweep"],
   sphere: ["radius", "segments", "sweep"],
   torus: ["radius", "tube", "segments", "sweep"],
   lathe: ["profile", "segments", "sweep"],
   helix: ["radius", "tube", "height", "turns", "segments"],
   tube: ["points", "radius", "segments", "smooth"],
-  extrude: ["outline", "height", "holes"],
+  extrude: ["outline", "height", "holes", "bevel", "chamfer"],
   loft: ["sections", "power", "segments"],
-  mesh: ["vertices", "faces", "normals"],
+  mesh: ["vertices", "faces", "normals", ...smoothFields],
 }
 
 const isShape = (value: unknown): value is Shape => typeof value === "object" && value !== null && !Array.isArray(value)
@@ -97,7 +99,14 @@ function box(shape: Shape, emit: Emit) {
     )
   const halves = (size as readonly number[]).map((side) => side / 2)
   const bevel = optional(shape, "bevel")
+  const chamfer = optional(shape, "chamfer")
+  if (bevel > 0 && chamfer > 0) refuse("a box takes bevel or chamfer, not both")
   if (bevel > Math.min(...halves)) refuse("a box's bevel can be at most half its smallest side")
+  if (chamfer > Math.min(...halves)) refuse("a box's chamfer can be at most half its smallest side")
+  if (chamfer > 0) {
+    chamferedBox(halves, chamfer, emit)
+    return
+  }
   const inner = halves.map((half) => half - bevel)
   const steps = bevel > 0 ? meshFacts.bevelSteps / 2 : 0
   const slopes = Array.from({ length: steps }, (_, at) =>
@@ -190,15 +199,25 @@ function wired(shape: Shape, emit: Emit) {
   const corners = faces.map((entry: unknown) => {
     if (
       !Array.isArray(entry) ||
-      entry.length !== figureFacts.triple ||
+      entry.length < figureFacts.triple ||
+      entry.length > figureFacts.triple + 1 ||
       !entry.every((at: unknown) => Number.isInteger(at) && (at as number) >= 0 && (at as number) < vertices.length)
     )
-      refuse(`give each mesh face as 3 vertex numbers from 0 to ${String(vertices.length - 1)}`)
-    const [a, b, c] = entry as readonly number[]
-    return [a!, b!, c!] as const
+      refuse(`give each mesh face as 3 or 4 vertex numbers from 0 to ${String(vertices.length - 1)}`)
+    return entry as readonly number[]
   })
+  if (wantsSmooth(shape, corners)) {
+    for (const corner of corners) {
+      const [a, b, c, d] = corner.map((at) => vertices[at]!)
+      const n = d ? cross(sub(c!, a!), sub(d, b!)) : cross(sub(b!, a!), sub(c!, a!))
+      if (new Set(corner).size < corner.length || length(n) < figureFacts.smallest ** 2)
+        refuse("a mesh face has no area: give each face corners that are not in a line")
+    }
+    smoothMesh(shape, vertices, corners, emit)
+    return
+  }
   const facing = corners.map(([a, b, c]) => {
-    const n = cross(sub(vertices[b]!, vertices[a]!), sub(vertices[c]!, vertices[a]!))
+    const n = cross(sub(vertices[b!]!, vertices[a!]!), sub(vertices[c!]!, vertices[a!]!))
     if (length(n) < figureFacts.smallest ** 2)
       refuse("a mesh face has no area: give each face three points that are not in a line")
     return n
@@ -268,6 +287,16 @@ function holesOf(shape: Shape): readonly (readonly Pair[])[] {
   return loops
 }
 
+function edged(shape: Shape, emit: Emit) {
+  const outline = pairs(list(shape, "outline", figureFacts.triple, meshFacts.mostOutline, 2))
+  const height = measure(shape, "height")
+  const bevel = optional(shape, "bevel")
+  const chamfer = optional(shape, "chamfer")
+  if (bevel > 0 && chamfer > 0) refuse("an extrude takes bevel or chamfer, not both")
+  if (bevel > 0 || chamfer > 0) edgedExtrude(outline, holesOf(shape), height, bevel || chamfer, bevel > 0, emit)
+  else extrude(outline, holesOf(shape), height, emit)
+}
+
 const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
   box,
   cylinder,
@@ -292,13 +321,7 @@ const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
           ? shape.smooth
           : refuse("tube smooth is true or false"),
     ),
-  extrude: (shape, emit) =>
-    extrude(
-      pairs(list(shape, "outline", figureFacts.triple, meshFacts.mostOutline, 2)),
-      holesOf(shape),
-      measure(shape, "height"),
-      emit,
-    ),
+  extrude: (shape, emit) => edged(shape, emit),
 }
 
 export function triangulate(raw: unknown, emit: (a: Vertex, b: Vertex, c: Vertex) => void): void {
