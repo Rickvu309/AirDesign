@@ -151,7 +151,7 @@ export function readPrints(raw: unknown, part: string, materials: ReadonlyMap<st
     if (item.material !== undefined && item.color !== undefined)
       return fail("parts", `${where} takes material or color, not both`)
     if (item.color !== undefined && (typeof item.color !== "string" || !/^#[a-f\d]{6}$/i.test(item.color)))
-      return fail("parts", `${where} color is a six-digit hex color such as #1a1a1a`)
+      return fail("parts", `${where} color is a six-digit hex color`)
     if (item.material !== undefined && (typeof item.material !== "string" || !materials.has(item.material)))
       return fail("parts", `${where} material is a name from studio.materials`)
     return {
