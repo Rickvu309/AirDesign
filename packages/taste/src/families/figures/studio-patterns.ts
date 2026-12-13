@@ -170,14 +170,14 @@ function cells(x: number, y: number, leather: boolean) {
     for (let j = Math.floor(y) - 1; j <= Math.floor(y) + 1; j++) {
       const u = wrap(i, repeats),
         v = wrap(j, repeats)
-      const dx = x - i - hash(u, v, flakes.seedX),
-        dy = y - j - hash(u, v, flakes.seedY)
-      const d = dx * dx + dy * dy
+      const du = x - i - hash(u, v, flakes.seedX),
+        dv = y - j - hash(u, v, flakes.seedY)
+      const d = du * du + dv * dv
       if (d < first) {
         second = first
         first = d
         tone = hash(u, v, flakes.shade) - grid.bias
-        slope = dx * tone + dy * (hash(u, v, flakes.tilt) - grid.bias)
+        slope = du * tone + dv * (hash(u, v, flakes.tilt) - grid.bias)
       } else if (d < second) second = d
     }
   }
@@ -195,7 +195,7 @@ function relief(kind: Kind, col: number, row: number): readonly [number, number]
     case "wood": {
       const v =
         row + broadNoise(col, row, wood.bend, grid.bias) * wood.drift + broadNoise(col, row, wood.wave, 1) * wood.ripple
-      const ring = (grid.bias + grid.bias * Math.cos(tau * v)) ** wood.sharp
+      const ring = ((1 + Math.cos(tau * v)) / 2) ** wood.sharp
       const fibers = broadNoise(col, v, wood.fiber, wood.pores)
       const value = broadNoise(col, v, wood.bend, 1) * wood.shade + fibers * wood.fleck - ring * wood.ring
       return [value, fibers * wood.depth - ring * wood.groove]
@@ -207,7 +207,7 @@ function relief(kind: Kind, col: number, row: number): readonly [number, number]
         broadNoise(col, row, 2) * marble.third +
         broadNoise(col, row, marble.fine) * marble.edge +
         broadNoise(col, row, marble.fleck) * marble.dust
-      const vein = Math.sin(Math.PI * (row * grid.bias + col * marble.tilt + cloud * marble.warp))
+      const vein = Math.sin(Math.PI * (row / 2 + col * marble.tilt + cloud * marble.warp))
       const line = (1 + marble.thin * vein * vein) ** -1
       return [cloud * marble.shade - marble.vein * line, cloud * marble.depth - line * marble.relief]
     }
