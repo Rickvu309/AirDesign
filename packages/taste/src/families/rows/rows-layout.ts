@@ -1,10 +1,9 @@
 import type { Box, Point } from "@airdesign/doom"
 import { type Child, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { type Gutter, NoGutter, rowsLanes } from "./rows-lanes.js"
-import { fitted, leveled, remembered, type Rows } from "./rows-fit.js"
-import { cardHeight, cardWidthOf, longestWord, wordsOf } from "./rows-cards.js"
-import { gutterLead, reorderable } from "./rows-order.js"
+import { type Gutter, rowsLanes } from "./rows-lanes.js"
+import type { Rows } from "./rows-fit.js"
+import { cardHeight, cardWidthOf, wordsOf } from "./rows-cards.js"
 import { bands, person, type RowsInput } from "./rows-input.js"
 import { functionalSymbol, serviceFootprint, serviceMark, serviceSizes, tabSize, tabbedField } from "../flows/index.js"
 import { checkLinks, keysFor, type ZonePart } from "../zones/index.js"
@@ -15,35 +14,7 @@ const fixed = { w: "fixed", h: "fixed" } as const
 const origin = { x: 0, y: 0 }
 const place = (box: Rect): Place => ({ box: { ...box, rotation: 0, flipH: false, flipV: false }, sizing: fixed })
 
-export function rowsLayout(input: RowsInput, plain: Kit): Rows {
-  const row = input.above === true
-  const given = input.roomy === true ? remembered(plain) : leveled(remembered(plain), { "{sizing.rows.level}": 0 })
-  const kit: Kit = row
-    ? Object.assign(Object.create(given) as Kit, {
-        number: (reference: `{${string}}`) =>
-          given.number(
-            reference === "{sizing.rows.text.w}"
-              ? "{sizing.rows.row.text.w}"
-              : reference === "{sizing.rows.short}"
-                ? "{sizing.rows.row.short}"
-                : reference,
-          ),
-      })
-    : given
-  try {
-    return fitted(input, kit, { once: rowsOnce, word: longestWord })
-  } catch (error) {
-    if (!(error instanceof NoGutter)) throw error
-    try {
-      return input.refuse("links", gutterLead(error, input.links))
-    } catch (refusal) {
-      if (refusal instanceof Error) reorderable.set(refusal, "gutter")
-      throw refusal
-    }
-  }
-}
-
-function rowsOnce(
+export function rowsOnce(
   {
     parts,
     zones,

@@ -2,6 +2,9 @@ import type { LayoutFrame } from "../../tree/index.js"
 import { counts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { type Channel, NoGutter } from "./rows-lanes.js"
+import { rowsOnce } from "./rows-layout.js"
+import { longestWord } from "./rows-cards.js"
+import { gutterLead, reorderable } from "./rows-order.js"
 import type { RowsInput } from "./rows-input.js"
 import type { ZonePart } from "../zones/index.js"
 
@@ -187,4 +190,32 @@ export function remembered(kit: Kit): Kit {
       return size
     },
   })
+}
+
+export function rowsLayout(input: RowsInput, plain: Kit): Rows {
+  const row = input.above === true
+  const given = input.roomy === true ? remembered(plain) : leveled(remembered(plain), { "{sizing.rows.level}": 0 })
+  const kit: Kit = row
+    ? Object.assign(Object.create(given) as Kit, {
+        number: (reference: `{${string}}`) =>
+          given.number(
+            reference === "{sizing.rows.text.w}"
+              ? "{sizing.rows.row.text.w}"
+              : reference === "{sizing.rows.short}"
+                ? "{sizing.rows.row.short}"
+                : reference,
+          ),
+      })
+    : given
+  try {
+    return fitted(input, kit, { once: rowsOnce, word: longestWord })
+  } catch (error) {
+    if (!(error instanceof NoGutter)) throw error
+    try {
+      return input.refuse("links", gutterLead(error, input.links))
+    } catch (refusal) {
+      if (refusal instanceof Error) reorderable.set(refusal, "gutter")
+      throw refusal
+    }
+  }
 }
