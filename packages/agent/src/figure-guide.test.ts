@@ -364,6 +364,32 @@ describe("the figure guide", () => {
     expect(visible).toEqual(labels)
   })
 
+  const products = guide("products")?.markdown ?? ""
+  const recipes = ["camera", "watch", "phone", "earbuds", "sneaker", "chair", "espresso", "lamp"]
+  it.each(recipes)("draws every label in the %s product recipe", { timeout: scriptLimits.ms }, async (model) => {
+    const name = `product-${model}`
+    expect(studio).toContain("`products`")
+    expect(products).toContain(name)
+    const page = guide(name)
+    expect(page?.listed).toBe(false)
+    expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
+    const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]
+    expect(script).toBeDefined()
+    const send = await newDeck()
+    const made = await send(script!)
+    expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
+    expect(made.fields.problems).toEqual([])
+    const saved = await send(`
+      const figure = get({target:${JSON.stringify(made.fields.result)}});
+      const labels = figure.origin.props.pins.map(pin => pin.label);
+      [labels.sort(), figure.nodes.map(node => node.text).filter(Boolean).sort()]
+    `)
+    expect(saved.ok, JSON.stringify(saved.fields).slice(0, 900)).toBe(true)
+    const [labels, visible] = saved.fields.result as string[][]
+    expect(labels!.length).toBeGreaterThanOrEqual(3)
+    expect(visible).toEqual(labels)
+  })
+
   const section = markdown.split("## When it refuses")[1]?.split("\n## ")[0] ?? ""
   const phrases = [...section.matchAll(/\*\*([^*]+?):?\*\*/g)].map(([, phrase]) => phrase!.replace(/:$/, ""))
 

@@ -41,7 +41,7 @@ Limits a slide can be measured against. Each one says whether `get()` checks it.
 
 ## Procedures
 
-Steps, with the reference they use. For science, `study` covers `study-heart`, `study-brain`, `study-eye`, `study-hip`, `study-cell`, `study-flower`, `study-volcano`, `study-strata`, `study-motor`, `study-transformer` and `study-optics`.
+Steps, with the reference they use. For science, `study` covers `study-heart`, `study-brain`, `study-eye`, `study-hip`, `study-cell`, `study-flower`, `study-volcano`, `study-strata`, `study-motor`, `study-transformer` and `study-optics`. For a launch-deck product, `products` covers `product-camera`, `product-watch`, `product-phone`, `product-earbuds`, `product-sneaker`, `product-chair`, `product-espresso` and `product-lamp`.
 
 - `outline`: a brief becomes one row per slide.
 - `choose-style`: a deck starts in House and takes the sender's colours and fonts.
