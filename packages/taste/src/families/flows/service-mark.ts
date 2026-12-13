@@ -87,7 +87,9 @@ export function serviceTile(
           box: box({ x: 0, y: 0, w: symbol, h: symbol }),
           sizing: fixed,
           ...(packed
-            ? {}
+            ? lit
+              ? { strokes: [{ kind: "solid", color: { var: "background" } }] }
+              : {}
             : {
                 strokes: [{ kind: "solid", color: { var: lit ? "background" : "text" } }],
                 stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
