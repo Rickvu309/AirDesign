@@ -45,21 +45,21 @@ const about: Record<string, string> = {
   spiral: "A dizzy spiral, for confusion or a daze",
 }
 
-const mark = (kind: string, art: string): ShapeDef => {
+const mark = (kind: string, art: string, span: number): ShapeDef => {
   const d = moved(art)
   const edge = kind === "sweat" || kind === "heart" ? d.slice(0, d.indexOf("Z") + 1) : d
   return {
     about: about[kind]!,
     category: "marks",
-    box: [grid.span, grid.span],
+    box: [span, span],
     params: {},
     draw: () => [
-      { name: kind + " edge", d: edge, fill: "paper", stroke: "paper", width: grid.border },
+      { name: kind + " edge", d: edge, fill: "paper", stroke: "paper", width: span * grid.border },
       { name: kind, d, fill: "ink" },
     ],
   }
 }
 
 export const shapes: Readonly<Record<string, ShapeDef>> = Object.fromEntries(
-  Object.entries(ink).map(([kind, art]) => [kind, mark(kind, art)]),
+  Object.entries(ink).map(([kind, art]) => [kind, mark(kind, art, grid.span)]),
 )
