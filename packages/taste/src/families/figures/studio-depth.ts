@@ -58,6 +58,7 @@ export function sweep(
   clear?: Float32Array,
   around?: Bounds,
   shift: readonly [number, number] = [0, 0],
+  seam?: Uint8Array,
 ) {
   const { u, v, direction: w } = basis
   const bounds = cover(extent(faces, basis), around)
@@ -136,12 +137,13 @@ export function sweep(
       if (work > sampling.steps)
         return fail("parts", "too many overlapping surfaces in this view. Remove hidden geometry")
       for (let col = start; col <= end; col++) {
+        const i = row * width + col
+        if (seam && !seam[i]) continue
         const s = ((col - x) * ey - (row - y) * ex) / det,
           t = ((row - y) * dx - (col - x) * dy) / det,
           r = 1 - s - t
         if (s < -sampling.slack || t < -sampling.slack || r < -sampling.slack) continue
-        const d = z + s * bz + t * cz,
-          i = row * width + col
+        const d = z + s * bz + t * cz
         if (d <= near[i]!) continue
         near[i] = d
         if (!visible) continue

@@ -143,13 +143,15 @@ function busyness({ width, height, pixels }: Raster) {
 export function nearLossless(raster: Raster, floor = 0): Raster {
   const { width, height, pixels } = raster
   const out = new Uint8ClampedArray(pixels)
-  const busy = busyness(raster)
+  const busy = floor < near.tolerance ? busyness(raster) : undefined
   const stride = pixels.length / height
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * png.word
       if (pixels[i + png.alpha] !== png.mask) continue
-      const allowed = Math.max(floor, Math.min(near.tolerance, Math.floor(busy[y * width + x]! / near.busy)))
+      const allowed = busy
+        ? Math.max(floor, Math.min(near.tolerance, Math.floor(busy[y * width + x]! / near.busy)))
+        : floor
       if (allowed <= 0) continue
       const step = 2 * allowed + 1
       for (let c = 0; c < png.alpha; c++) {
