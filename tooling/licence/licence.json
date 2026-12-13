@@ -51,6 +51,22 @@
       "reason": "twelve manga reactions drawn by us with tapered ink shapes on a 100 unit grid"
     },
     {
+      "file": "packages/taste/src/families/cloth/edges.ts",
+      "reason": "a ribbon knot, collar, cuff and pleat drawn by us for manga panels"
+    },
+    {
+      "file": "packages/taste/src/families/cloth/fastenings.ts",
+      "reason": "a button, zipper teeth, buckle and lace bow drawn by us for manga panels"
+    },
+    {
+      "file": "packages/taste/src/families/cloth/folds.ts",
+      "reason": "twelve drapery and tension folds drawn by us for manga panels"
+    },
+    {
+      "file": "packages/taste/src/families/cloth/textures.ts",
+      "reason": "denim, knit, silk and leather textures drawn by us for manga panels"
+    },
+    {
       "file": "apps/site/public/favicon-art.svg",
       "reason": "the AirDesign A mark, two strokes on a 64 grid, drawn by us for the site's tab icon"
     },
