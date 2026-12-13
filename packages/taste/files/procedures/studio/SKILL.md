@@ -144,6 +144,28 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Al",f
   parts:[{name:"Plate",material:"Al",shape}]});
 ```
 
+## Print on a part
+
+A part's `print` lists up to 48 lines of text on its surface. Each turns and hides with the part.
+
+- `text` is 1 to 64 characters. `size` is the capital height and `at` the centre, both in the part's own units.
+- `facing` +x, -x, +y, -y, +z or -z names the printed side. Text reads upright from that side, top toward +z, or +y on a z face.
+- `wrap` x, y or z wraps a label round that axis, for a bottle or ring. Put `at` on the axis at the label's height.
+- `turn` rotates it in degrees. `font` is Geist (default), Source Serif 4 or Source Code Pro. `bold:true` works in Geist.
+- Give `color` for matte ink or `material` for a studio material such as foil.
+- Seen from above, clockwise runs from +y toward -x. Put hour h at [-r*sin(30h°), r*cos(30h°)].
+
+```
+const slide = insert({kind:"slide"});
+const materials = [{name:"Amber",finish:"glass",color:"#d08a3c"},{name:"Paper",color:"#efe6d2",roughness:0.75}];
+insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
+  camera:{azimuth:-80,elevation:14},parts:[
+    {name:"Bottle",material:"Amber",shape:{kind:"lathe",segments:96,profile:[[0,0],[0,12],[26,12],[34,6],[40,5]]}},
+    {name:"Label",material:"Paper",at:[0,0,14],shape:{kind:"cylinder",radius:12.1,height:14,segments:96},
+      print:[{text:"Cold Brew",font:"Source Serif 4",size:3,at:[0,0,1],facing:"-y",wrap:"z",color:"#1f2a24"}]}
+  ]});
+```
+
 ## Frame and check
 
 List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.

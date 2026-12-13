@@ -270,6 +270,23 @@ describe("the figure guide", () => {
     },
   )
 
+  it(
+    "prints the guide's label on its bottle and keeps the print when read back",
+    { timeout: scriptLimits.ms },
+    async () => {
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Print on a part")[1] ?? "")?.[1]
+      expect(script).toBeDefined()
+      const send = await newDeck()
+      const made = await send(script!)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+      expect(made.fields.problems).toEqual([])
+      const saved = await send(
+        `get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts[0].print.map(p=>[p.text,p.wrap,p.font])`,
+      )
+      expect(saved.fields.result).toEqual([["Cold Brew", "z", "Source Serif 4"]])
+    },
+  )
+
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
     expect(example, "the worked example holds a code block").toBeDefined()
