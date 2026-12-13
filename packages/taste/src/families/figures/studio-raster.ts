@@ -6,6 +6,7 @@ import type { Raster } from "./studio-png.js"
 import { type Pass, camera, pixel, pixelCenter, sampling, sweep } from "./studio-depth.js"
 import { anchors, partAt } from "./studio-anchors.js"
 import { contact, floorBasis } from "./studio-floor.js"
+import { antialias, edges, sparse } from "./studio-sharp.js"
 
 const shadowMap = counts({ bias: 1.2, slope: 1.5, minimumCos: 0.1, reach: 2 })
 
@@ -92,6 +93,8 @@ function shadows(faces: Faces, w: Point, clear?: Float32Array) {
   }
 }
 
+const lightMaps = new WeakMap<Studio, ReturnType<typeof shadows>>()
+
 function ambient({ depth, width, height, scale }: Pass) {
   const extent = Math.max(width, height)
   const taps = Array.from({ length: ambientLight.taps }, (_, k) => {
@@ -159,7 +162,7 @@ function rigOf(key: Point) {
   })
 }
 
-function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear?: Float32Array) {
+function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear?: Float32Array, only?: Uint8Array) {
   const { width, height, ids, depth, normals, x0, y0, scale, front, glassDepth, glassNormals } = pass
   const output = new Uint8ClampedArray(width * height * pixel.channels)
   const tolerance = quick ? sampling.dragNormal : sampling.sameNormal
@@ -168,7 +171,9 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
   const gloss = scene.grains.size ? new Float32Array(rowChannels) : undefined
   const light = normalize(scene.light)
   const table = rigOf(light)
-  const shadow = quick ? undefined : shadows(scene.faces, light, clear)
+  const shadow = quick
+    ? undefined
+    : (lightMaps.get(scene) ?? lightMaps.set(scene, shadows(scene.faces, light, clear)).get(scene))
   const occlusion = quick ? undefined : ambient(pass)
   const finishes = scene.surfaces.map((paint: Surface) => {
     const { color, roughness, metalness, emission, transmission } = paint
@@ -255,6 +260,7 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
   }
   for (let y = 0, i = 0; y < height; y++) {
     for (let x = 0; x < width; x++, i++) {
+      if (only && !only[i]) continue
       const glass = clear ? front[i] : 0
       if (!ids[i] && !glass) continue
       const wx = x0 + (x + pixelCenter) / scale,
@@ -415,10 +421,20 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     ] as const
     return [{ point, on, at }]
   })
-  const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear)
+  const seam = quality === "print" ? edges(pass) : undefined
+  const bitmap = seam
+    ? sparse(
+        pass,
+        seam,
+        (id) => scene.grains.has(id),
+        (only) => shade(scene, pass, false, false, clear, only),
+      )
+    : shade(scene, pass, quality === "drag", quality === "drag", clear)
   floor?.paint(pass, bitmap.pixels)
   return {
-    bitmap: quality === "print" ? reduce(bitmap, sampling.oversample) : bitmap,
+    bitmap: seam
+      ? antialias(pass, seam, bitmap, (shift) => sweep(scene.faces, camera, 0, clear, floor?.bounds, shift))
+      : bitmap,
     pins,
     low: [x0, y0] as const,
     high: [x1, y1] as const,
