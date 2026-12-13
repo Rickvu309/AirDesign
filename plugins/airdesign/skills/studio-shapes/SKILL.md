@@ -25,3 +25,13 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
     {name:"Cap",material:"Gold",at:[0,0,47],shape:{kind:"cylinder",radius:6,height:12,bevel:0.6}}
   ]});
 ```
+
+## Import a model
+
+`importModel({data,up,bytes})` reads a base64 .glb, .gltf, .stl or .obj (about 75 KB fits in a script) and answers `{studio,parts,notes}`. `notes` say what was scaled, merged or simplified. Set `up:"z"` for a Z-up file and `bytes` (4,000 to 60,000) to cap its share of the scene. Edit the parts like any other.
+
+```
+const slide=insert({kind:"slide"});
+const model=importModel({data:"byBXZWRnZQp2IDAgMCAwCnYgNCAwIDAKdiAwIDQgMAp2IDAgMCA0CmYgMSAzIDIKZiAxIDIgNApmIDEgNCAzCmYgMiAzIDQK"});
+insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:40,elevation:25},studio:model.studio,parts:model.parts});
+```
