@@ -29,9 +29,9 @@ const parts = [];
 const add = (name,material,shape,at=[0,0,0],options={}) =>
   parts.push({name,material,shape,at,...options});
 const oval = (name,material,at,scale,turn=0) =>
-  add(name,material,{kind:"sphere",radius:1,segments:16},at,{scale,rotate:[0,0,turn]});
+  add(name,material,{kind:"sphere",radius:1,segments:12},at,{scale,rotate:[0,0,turn]});
 const half = (name,material,radius,at,scale,sweep=180) =>
-  add(name,material,{kind:"sphere",radius,segments:72,sweep},at,{scale,rotate:[-90,0,0]});
+  add(name,material,{kind:"sphere",radius,segments:52,sweep},at,{scale,rotate:[-90,0,0]});
 half("Cell membrane","membrane",55,[0,0,0],[1.17,1,0.76]);
 half("Cytoplasm","matrix",52.8,[0,0,0.15],[1.17,1,0.76]);
 half("Nuclear envelope","nuclear",19,[-13,-6,3],[1.06,1,1],260);
@@ -82,5 +82,5 @@ const pins = [
   {on:"Mitochondrion 1",label:"Mitochondrion makes ATP"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:83,elevation:46},studio:{materials,exposure:1.08,ground:0}});
+  camera:{azimuth:83,elevation:46},studio:{materials,shadows:{occlusion:0},exposure:1.08,ground:0}});
 ```
