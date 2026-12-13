@@ -57,7 +57,7 @@ export const stateMachineScenario: Scenario = {
       names.includes("Initial dot") &&
       names.includes("Final ring") &&
       nodes.some((node) =>
-        /Badge scan\s+\[access granted\]\s+\/ Release latch/u.test(doom.propOf(node, "text")?.chars ?? ""),
+        /Badge scan\s+if access granted\s+\/ Release latch/u.test(doom.propOf(node, "text")?.chars ?? ""),
       )
     )
   },

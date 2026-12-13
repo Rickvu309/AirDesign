@@ -212,7 +212,7 @@ export const sequenceDiagram = defineBlock({
       labelSize === "body2" ? "{sizing.sequenceDiagram.labelBand}" : "{sizing.sequenceDiagram.compactLabelBand}",
     )
     const rows = [
-      "{part.node.participant.height}",
+      "{part.lifeline.alignedHead}",
       kit.number(roomy ? "{sizing.sequenceDiagram.headGap}" : "{sizing.sequenceDiagram.compactHeadGap}"),
       ...messages.flatMap(() => [labelBand, arrowBand] as const),
       "{sizing.sequenceDiagram.tail}",

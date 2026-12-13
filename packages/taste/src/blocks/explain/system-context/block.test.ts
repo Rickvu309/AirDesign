@@ -165,16 +165,15 @@ it.each(styles.flatMap((style) => formats.map((format) => [style.name, format.si
     )
     const cardIds = new Set(layers.filter(({ name }) => cards.has(name)).map(({ id }) => id))
     expect(layers.some(({ name, parent }) => name.startsWith("Neighbour: ") && cardIds.has(parent ?? ""))).toBe(true)
-    const target = layers.find(({ name }) => name === "System in scope")!.box.w
-    const widths = layers
+    const hub = layers.find(({ name }) => name === "System in scope")!
+    const side = hub.filled === true ? "w" : "h"
+    const sizes = layers
       .filter(({ name }) => cards.has(name))
-      .map(({ box }) => box.w)
+      .map(({ box }) => box[side])
       .toSorted((a, b) => a - b)
-    const expected = (target / ((widths[1]! + widths[2]!) / 2)) * 100
+    const expected = (hub.box[side] / ((sizes[1]! + sizes[2]!) / 2)) * 100
     const [measured] = systemContext["system-context-target-width"](layers)
     expect(measured).toBeCloseTo(expected, 6)
-    const hub = layers.find(({ name }) => name === "System in scope")!.box
-    if (hub.w !== hub.h) return
     expect(measured).toBeGreaterThanOrEqual(100)
     expect(measured).toBeLessThanOrEqual(113)
   },

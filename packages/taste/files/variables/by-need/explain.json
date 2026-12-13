@@ -364,7 +364,7 @@
     "sizing.driverEquation.minimum.stacked.w": 624,
     "sizing.driverEquation.resultCard": 248,
     "sizing.entityRelationship.channel": 160,
-    "sizing.entityRelationship.fieldPitch": 56,
+    "sizing.entityRelationship.fieldPitch": 48,
     "part.entity-relationship.titled-box.fields.gap": 5,
     "part.entity-relationship.titled-box.fields.inset": 14,
     "part.entity-relationship.titled-box.fields.strip": 6,

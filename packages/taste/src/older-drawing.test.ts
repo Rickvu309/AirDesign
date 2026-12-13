@@ -98,3 +98,18 @@ it.each([
 ])("takes %j for a person's edit of %j", (saved, drawn) => {
   expect(olderDrawing(saved, drawn)).toBe(false)
 })
+
+it.each([
+  ["Decline\n[can retry] / Request card", "Decline\nif can retry / Request card"],
+  ["Authorize [issuer approves]", "Authorize\nif issuer approves"],
+  ["Capture [hold valid]", "Capture if hold valid"],
+])("takes the bracketed guard %j for an older drawing of %j on a transition", (saved, drawn) => {
+  expect(olderDrawing(saved, drawn, "Transition label: a → b")).toBe(true)
+})
+
+it.each([
+  ["Capture [hold valid]", "Capture if hold void", "Transition label: a → b"],
+  ["Capture [hold valid]", "Capture if hold valid", "Card: a"],
+])("keeps %j as typed words beside %j in %j", (saved, drawn, layer) => {
+  expect(olderDrawing(saved, drawn, layer)).toBe(false)
+})
