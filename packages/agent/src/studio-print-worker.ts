@@ -4,8 +4,8 @@ import { extname } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { parentPort } from "node:worker_threads"
 
-export type PrintAsk = { readonly id: number; readonly props: unknown; readonly deck: unknown }
-export type PrintAnswer = { readonly id: number; readonly prints: readonly (readonly [string, unknown])[] }
+export type PrintAsk = { readonly key: string }
+export type PrintAnswer = { readonly key: string; readonly ms: number; readonly print?: unknown }
 
 if (extname(fileURLToPath(import.meta.url)) === ".ts") {
   const packages = fileURLToPath(new URL("../../", import.meta.url))
@@ -23,19 +23,21 @@ if (extname(fileURLToPath(import.meta.url)) === ".ts") {
   })
 }
 
-const { block, studioPrints } = await import("@airdesign/taste")
+const { studioPrints } = await import("@airdesign/taste")
 
-const drawn = (props: unknown, deck: unknown) => {
-  try {
-    block("figure", props, deck as Parameters<typeof block>[2])
-    return true
-  } catch {
-    return false
-  }
+const threadMs = () => {
+  const { user, system } = process.threadCpuUsage()
+  return (user + system) / 1000
 }
 
-parentPort!.on("message", ({ id, props, deck }: PrintAsk) => {
-  drawn(props, deck)
-  const answer: PrintAnswer = { id, prints: studioPrints.taken() }
+parentPort!.on("message", ({ key }: PrintAsk) => {
+  const since = threadMs()
+  let print: unknown
+  try {
+    print = studioPrints.printed(key)
+  } catch {
+    print = undefined
+  }
+  const answer: PrintAnswer = { key, ms: threadMs() - since, ...(print === undefined ? {} : { print }) }
   parentPort!.postMessage(answer)
 })

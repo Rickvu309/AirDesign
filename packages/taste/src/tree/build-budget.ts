@@ -35,6 +35,8 @@ export class CallBudgetError extends BuildBudgetError {
   }
 }
 
+export class DrawnAway extends Error {}
+
 export function givenProps(block: string, raw: unknown): void {
   const size = bytesOf(JSON.stringify(raw) ?? "")
   if (size >= limits.row)

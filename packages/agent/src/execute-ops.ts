@@ -20,6 +20,7 @@ import { handBack } from "./hand-back.js"
 import { onceIds } from "./once-ids.js"
 import { type Redrawn, redrawnBy } from "./redraw-truth.js"
 import { stepped, type OperationContext } from "./operation.js"
+import { printsAway, printsOf } from "./studio-prints.js"
 import { deckOperationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
 export type Plan = {
@@ -48,6 +49,7 @@ export type Plan = {
   retired?: string
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
   readonly ahead: Ahead
+  readonly prints: ReturnType<typeof printsOf>
 }
 
 type Look = Parameters<NonNullable<doom.PlacementRules["restyle"]>>[1]
@@ -164,6 +166,7 @@ export function newPlan(
     names: new Map(),
     shots: [],
     ahead,
+    prints: printsOf(host.account),
   }
 }
 
@@ -258,11 +261,15 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
     )
   const measure = await laidAhead(plan.view, intent, await leavingMeasure(plan.host, [plan.view], [intent]))
   const stepOnce = () => measuredSteps(plan.session.step(intent, true, measure), plan.host, plan.pendingFonts)
-  const stepped = await stepOnce().catch(async (error: unknown) => {
-    if (!(error instanceof RestyleAhead)) throw error
-    await restyleAhead(plan.ahead, error)
-    return stepOnce()
-  })
+  const stepped = await printsAway(
+    () =>
+      stepOnce().catch(async (error: unknown) => {
+        if (!(error instanceof RestyleAhead)) throw error
+        await restyleAhead(plan.ahead, error)
+        return stepOnce()
+      }),
+    plan.prints,
+  )
   if ("fields" in stepped) stop(plan, op, verb, stepped)
   if ("refused" in stepped) stopDoom(plan, op, verb, stepped, asked)
   plan.intents.push(intent)
@@ -285,7 +292,10 @@ async function compile(
   const { theme, size, values } = doom.deckOf(plan.view)
   const read = doom.readIntent({ ...raw, op: intent }, variablesOf(theme, size, values))
   if ("refused" in read) stopDoom(plan, op, verb, read, raw.kind)
-  const short = resizedBelowMinimum(plan.view, read) ?? resizedPastFit(plan.view, read)
+  const short = await printsAway(
+    () => resizedBelowMinimum(plan.view, read) ?? resizedPastFit(plan.view, read),
+    plan.prints,
+  )
   if (short !== undefined) stop(plan, op, verb, short)
   const named = withKnownIcons(withCatalogFonts(read))
   if ("fields" in named) stop(plan, op, verb, named)
@@ -414,9 +424,14 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)
   await owedRest()
+  const steps = plan.intents.length
   return budgeted(async () => {
     try {
-      return await operation.run(contextOf(plan, op, verb), fields)
+      return await printsAway(
+        () => operation.run(contextOf(plan, op, verb), fields),
+        plan.prints,
+        () => plan.intents.length === steps,
+      )
     } catch (error) {
       if (error instanceof CallRefused || error instanceof CallBudgetError)
         stop(plan, op, verb, refused("limit", { note: error.message }))

@@ -1,4 +1,4 @@
-import { budgeted } from "@airdesign/agent"
+import { budgeted, printsOf } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { block, newDeckTheme } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
@@ -50,6 +50,52 @@ function planted(frames: number): doom.Doom {
 const linkedIn = (fold: doom.Doom) => [...fold.nodes.values()].filter((node) => doom.propOf(node, "origin")).length
 
 const blockOn = (fold: doom.Doom) => doom.childrenOf(fold, doom.slidesOf(fold)[0]!.id)[0]
+
+const arc = (r: number, start: number, end: number) =>
+  Array.from({ length: 33 }, (_, at) => {
+    const angle = ((start + ((end - start) * at) / 32) * Math.PI) / 180
+    return [r * Math.cos(angle), r * Math.sin(angle)].map((n) => Math.round(n * 1000) / 1000)
+  })
+
+function eye(azimuth: number) {
+  const parts: Record<string, unknown>[] = []
+  const section = (name: string, material: string, profile: readonly (readonly number[])[]) =>
+    parts.push({
+      name,
+      material,
+      shape: { kind: "lathe", profile, sweep: 180, segments: 48 },
+      at: [0, parts.length * 0.06, 0],
+      rotate: [180, 90, 0],
+    })
+  const coat = (name: string, material: string, r: number, inner: number, start: number) =>
+    section(name, material, [...arc(r, start, 180), ...arc(inner, 180, start)])
+  coat("Sclera", "Plastic", 40, 37, 32)
+  coat("Choroid", "Copper", 37, 35, 38)
+  coat("Retina", "Brass", 35, 33, 58)
+  section("Iris", "Enamel", [
+    [30, 21],
+    [32, 5],
+    [30.3, 5],
+    [27, 20],
+  ])
+  parts.push({
+    name: "Lens",
+    material: "Glass",
+    shape: { kind: "sphere", radius: 16, segments: 64 },
+    at: [-22, 0, 0],
+    scale: [0.5, 1, 1],
+  })
+  const materials = ["Plastic", "Copper", "Brass", "Glass", "Enamel"].map((name) => ({
+    name,
+    finish: name.toLowerCase(),
+  }))
+  return { parts, camera: { azimuth, elevation: 14 }, studio: { materials, exposure: 1.1, ground: 0 } }
+}
+
+const threadMs = () => {
+  const { user, system } = process.threadCpuUsage()
+  return (user + system) / 1000
+}
 
 describe("rebuilding blocks for a template", () => {
   it("keeps a block whose name no definition holds, as plain layers the redaction covers", () => {
@@ -103,6 +149,28 @@ describe("rebuilding blocks for a template", () => {
     )
     expect(linkedIn(after)).toBe(8)
   })
+
+  it(
+    "rebuilds a studio figure whose print is no longer kept without a step holding the thread 2 s",
+    { timeout: 300_000 },
+    async () => {
+      const tree = block("figure", eye(155), { theme: newDeckTheme, size, room })
+      for (const turn of [1, 2, 3, 4]) block("figure", eye(155 + turn), { theme: newDeckTheme, size, room })
+      const saved = doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ children: [tree] }] }).doom
+      const steps = rebuiltBlockSteps(saved, half, printsOf("template"))
+      let longest = 0
+      let step = steps.next()
+      for (;;) {
+        if (step.value instanceof Promise) await step.value
+        if (step.done === true) break
+        const since = threadMs()
+        step = steps.next()
+        longest = Math.max(longest, threadMs() - since)
+      }
+      expect(longest).toBeLessThan(2_000)
+      expect(doom.propOf(blockOn(step.value), "origin")?.block).toBe("figure")
+    },
+  )
 
   it("hands the thread back before each block and each try", () => {
     const saved = deckHolding("bar")

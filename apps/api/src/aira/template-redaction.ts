@@ -1,4 +1,4 @@
-import { budgeted, threadMs } from "@airdesign/agent"
+import { budgeted, printsOf, threadMs } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { resolveFont } from "@airdesign/fonts"
 import { newDeckTheme, placeholderWords, problemRules, variablesOf } from "@airdesign/taste"
@@ -337,7 +337,7 @@ const longStretch = 100
 
 let thread: Promise<unknown> = Promise.resolve()
 
-function rested<T>(steps: Generator<void, T>, cpu: () => number): Promise<IteratorResult<void, T>> {
+function rested<T>(steps: Generator<unknown, T>, cpu: () => number): Promise<IteratorResult<unknown, T>> {
   const mine = thread.then(async () => {
     const since = cpu()
     const step = steps.next()
@@ -353,10 +353,11 @@ function rested<T>(steps: Generator<void, T>, cpu: () => number): Promise<Iterat
   return mine
 }
 
-async function stepped<T>(steps: Generator<void, T>, cpu: () => number): Promise<T> {
+async function stepped<T>(steps: Generator<unknown, T>, cpu: () => number): Promise<T> {
   for (;;) {
     const step = await rested(steps, cpu)
     if (step.done === true) return step.value
+    if (step.value instanceof Promise) await step.value
   }
 }
 
@@ -396,7 +397,11 @@ async function redacted(
 ): Promise<TemplateRedaction | RedactionRefusal> {
   const draw = host.draw ?? cryptoDraw
   const cpu = host.cpu ?? threadMs
-  const rebuilt = await budgeted(() => stepped(rebuiltBlockSteps(source, draw), cpu), rebuildLimits, cpu)
+  const rebuilt = await budgeted(
+    () => stepped(rebuiltBlockSteps(source, draw, printsOf(account)), cpu),
+    rebuildLimits,
+    cpu,
+  )
   const redactable = doom.redactable(rebuilt)
   const asked = host.model === undefined ? undefined : await askedWithin(host, host.model, account, redactable, options)
   if (asked !== undefined && "refusal" in asked) return asked

@@ -70,6 +70,11 @@ export function charged<T>(work: () => T): T {
   }
 }
 
+export function spentAway(ms: number): void {
+  const call = calls.getStore()
+  if (call !== undefined) call.used += ms
+}
+
 export class CallRefused extends Error {}
 
 export function unlessRefused(): void {

@@ -75,6 +75,7 @@ export { eventOf, processKinds } from "./bpmn-kinds.js"
 export {
   BuildBudgetError,
   CallBudgetError,
+  DrawnAway,
   buildSteps,
   callBudgetsFrom,
   drawingUpTo,

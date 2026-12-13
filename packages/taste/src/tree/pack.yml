@@ -90,6 +90,7 @@ door:
         buildSteps,
         callBudgetsFrom,
         CallBudgetError,
+        DrawnAway,
         drawingUpTo,
         drawnLayers,
         givenProps,
