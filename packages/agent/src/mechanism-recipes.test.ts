@@ -24,7 +24,7 @@ async function newDeck() {
     callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
 }
 
-const recipes = ["differential", "gearbox", "engine", "pump", "brake", "bearing"]
+const recipes = ["differential", "gearbox", "engine", "pump", "turbofan", "brake", "bearing"]
 
 it.each(recipes)("draws every label in the %s mechanism recipe", { timeout: scriptLimits.ms }, async (model) => {
   const name = `mechanism-${model}`
