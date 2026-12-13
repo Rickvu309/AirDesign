@@ -240,12 +240,13 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
       ),
     ),
   )
+  const narrowest = Math.ceil(Math.min(...tried.map(({ used }) => used)))
+  const lowest = Math.ceil(Math.min(...tried.filter(({ used }) => used <= room.w).map(({ height }) => height)))
   const chosen =
     tried.find(({ used, height }) => used <= room.w && height <= room.h) ??
-    refuse(
-      "elements",
-      "the regions do not fit. Shorten the says and names, use fewer parts, or split it into two diagrams and repeat the traffic switch in both",
-    )
+    (narrowest > room.w
+      ? refuse("box.w", `give the diagram a box at least ${String(narrowest)} px wide`)
+      : refuse("box.h", `give the diagram a box at least ${String(lowest)} px tall`))
   const { anatomy, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height } = chosen
   const spare = (room.w - used) / gaps.length
   const xs: number[] = []

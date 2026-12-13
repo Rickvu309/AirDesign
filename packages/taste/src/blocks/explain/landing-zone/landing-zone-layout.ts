@@ -30,6 +30,7 @@ export type LandingSizes = {
   readonly lit: number
   readonly line: number
   readonly openLine: number
+  readonly share: number
 }
 
 export function focusedControl(tree: Tree, focus: readonly string[] | null): Control | undefined {
@@ -136,7 +137,7 @@ export function landingLayout(
     ])
 
   const fitsLine = (words: string, style: "body" | "body2" | "label", w: number) =>
-    words.split(/\s+/u).every((word) => kit.labelSize(`**${word}**`, style).w <= w - sizes.markGap)
+    words.split(/\s+/u).every((word) => kit.labelSize(`**${word}**`, style).w * sizes.share <= w - sizes.markGap)
   const nameStyle = (scope: Scope, depth: number) =>
     depth === 1 && fitsLine(scope.name, "body", spans.get(scope)!.w)
       ? "body"
