@@ -33,6 +33,10 @@ export const gearFacts = counts({
   twistStep: 0.5,
   mostLayers: 16,
   boreSegments: 48,
+  halvings: 40,
+  flankBias: 1.5,
+  rootSteps: 3,
+  footSlack: 0.001,
 })
 
 const involute = (angle: number) => Math.tan(angle) - angle
@@ -50,7 +54,7 @@ export function gearOutline(teeth: number, module: number, pressure: number): re
   let tip = pitch + module
   if (half(tip) < thinnest) {
     let low = pitch
-    for (let step = 0; step < 40; step++) {
+    for (let step = 0; step < gearFacts.halvings; step++) {
       const middle = (low + tip) / 2
       if (half(middle) < thinnest) tip = middle
       else low = middle
@@ -58,7 +62,10 @@ export function gearOutline(teeth: number, module: number, pressure: number): re
   }
   const start = Math.max(root, base)
   const flank = teeth >= gearFacts.coarseFrom ? gearFacts.coarseFlank : gearFacts.fineFlank
-  const radii = Array.from({ length: flank + 1 }, (_, at) => start + (tip - start) * (at / flank) ** 1.5)
+  const radii = Array.from(
+    { length: flank + 1 },
+    (_, at) => start + (tip - start) * (at / flank) ** gearFacts.flankBias,
+  )
   const at = (r: number, angle: number): Pair => [r * Math.cos(angle), r * Math.sin(angle)]
   const outline: Pair[] = []
   for (let tooth = 0; tooth < teeth; tooth++) {
@@ -71,7 +78,8 @@ export function gearOutline(teeth: number, module: number, pressure: number): re
     if (root < base) outline.push(at(root, centre + half(base)))
     const from = centre + half(start)
     const to = next - half(start)
-    for (const step of [1, 2]) outline.push(at(root, from + ((to - from) * step) / 3))
+    for (let step = 1; step < gearFacts.rootSteps; step++)
+      outline.push(at(root, from + ((to - from) * step) / gearFacts.rootSteps))
   }
   return outline
 }
@@ -132,7 +140,7 @@ export function gear(shape: Shape, emit: Emit) {
     }
   }
   const rim = (z: number): readonly Point[] => outline.map((p) => vertex(p, [1, 0], z).p)
-  const foot = outline.map(([x, y]) => Math.hypot(x, y) <= root + figureFacts.smallest / 10)
+  const foot = outline.map(([x, y]) => Math.hypot(x, y) <= root + gearFacts.footSlack)
   const first = foot.indexOf(true)
   const teethAt = (z: number, up: boolean, inner: readonly Point[]) => {
     const points = rim(z)

@@ -33,17 +33,17 @@ type Sizes = {
 }
 
 const iso: Readonly<Record<string, Sizes>> = {
-  M3: { flats: 5.5, head: 2, nut: 2.4, cap: 5.5, socket: 2.5, hole: 3.2, washer: 7, thick: 0.5 },
-  M4: { flats: 7, head: 2.8, nut: 3.2, cap: 7, socket: 3, hole: 4.3, washer: 9, thick: 0.8 },
-  M5: { flats: 8, head: 3.5, nut: 4.7, cap: 8.5, socket: 4, hole: 5.3, washer: 10, thick: 1 },
-  M6: { flats: 10, head: 4, nut: 5.2, cap: 10, socket: 5, hole: 6.4, washer: 12, thick: 1.6 },
-  M8: { flats: 13, head: 5.3, nut: 6.8, cap: 13, socket: 6, hole: 8.4, washer: 16, thick: 1.6 },
-  M10: { flats: 16, head: 6.4, nut: 8.4, cap: 16, socket: 8, hole: 10.5, washer: 20, thick: 2 },
-  M12: { flats: 18, head: 7.5, nut: 10.8, cap: 18, socket: 10, hole: 13, washer: 24, thick: 2.5 },
-  M14: { flats: 21, head: 8.8, nut: 12.8, cap: 21, socket: 12, hole: 15, washer: 28, thick: 2.5 },
-  M16: { flats: 24, head: 10, nut: 14.8, cap: 24, socket: 14, hole: 17, washer: 30, thick: 3 },
-  M20: { flats: 30, head: 12.5, nut: 18, cap: 30, socket: 17, hole: 21, washer: 37, thick: 3 },
-  M24: { flats: 36, head: 15, nut: 21.5, cap: 36, socket: 19, hole: 25, washer: 44, thick: 4 },
+  M3: counts({ flats: 5.5, head: 2, nut: 2.4, cap: 5.5, socket: 2.5, hole: 3.2, washer: 7, thick: 0.5 }),
+  M4: counts({ flats: 7, head: 2.8, nut: 3.2, cap: 7, socket: 3, hole: 4.3, washer: 9, thick: 0.8 }),
+  M5: counts({ flats: 8, head: 3.5, nut: 4.7, cap: 8.5, socket: 4, hole: 5.3, washer: 10, thick: 1 }),
+  M6: counts({ flats: 10, head: 4, nut: 5.2, cap: 10, socket: 5, hole: 6.4, washer: 12, thick: 1.6 }),
+  M8: counts({ flats: 13, head: 5.3, nut: 6.8, cap: 13, socket: 6, hole: 8.4, washer: 16, thick: 1.6 }),
+  M10: counts({ flats: 16, head: 6.4, nut: 8.4, cap: 16, socket: 8, hole: 10.5, washer: 20, thick: 2 }),
+  M12: counts({ flats: 18, head: 7.5, nut: 10.8, cap: 18, socket: 10, hole: 13, washer: 24, thick: 2.5 }),
+  M14: counts({ flats: 21, head: 8.8, nut: 12.8, cap: 21, socket: 12, hole: 15, washer: 28, thick: 2.5 }),
+  M16: counts({ flats: 24, head: 10, nut: 14.8, cap: 24, socket: 14, hole: 17, washer: 30, thick: 3 }),
+  M20: counts({ flats: 30, head: 12.5, nut: 18, cap: 30, socket: 17, hole: 21, washer: 37, thick: 3 }),
+  M24: counts({ flats: 36, head: 15, nut: 21.5, cap: 36, socket: 19, hole: 25, washer: 44, thick: 4 }),
 }
 
 export const fastenerFacts = counts({
