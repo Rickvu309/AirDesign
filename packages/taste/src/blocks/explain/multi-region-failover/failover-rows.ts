@@ -54,9 +54,8 @@ const symbols: readonly (readonly [RegExp, string])[] = [
 
 export function symbolOf({ icon = "", type }: ZonePart): string {
   const given = icon.trim()
-  if (given !== "" && !given.includes("/")) return given
-  if (given.startsWith("lucide/")) return given.slice("lucide/".length)
-  return symbols.find(([pattern]) => pattern.test(`${given} ${type}`))?.[1] ?? "box"
+  if (given !== "") return given.includes("/") ? given : `lucide/${given}`
+  return `lucide/${symbols.find(([pattern]) => pattern.test(`${given} ${type}`))?.[1] ?? "box"}`
 }
 
 const paint = (color: ColorVar, opacity = 1) => ({ kind: "solid" as const, color: { var: color }, opacity })
@@ -69,9 +68,11 @@ function surface(name: string, box: Rect, look: TemplateProps, children: readonl
 function icon(name: string, symbol: string, box: Rect, color: ColorVar, weight: number): Child {
   const props: TemplateProps = {
     ...place(box),
-    geometry: { kind: "icon", name: `lucide/${symbol}` },
+    geometry: { kind: "icon", name: symbol.includes("/") ? symbol : `lucide/${symbol}` },
     strokes: [paint(color)],
-    stroke: { weight, align: "center", dash: "solid" },
+    ...(symbol.startsWith("lucide/") || !symbol.includes("/")
+      ? { stroke: { weight, align: "center", dash: "solid" } }
+      : {}),
   }
   return drawBlock({ type: "shape", name, props })
 }
