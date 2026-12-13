@@ -53,8 +53,8 @@ export function rowsOnce(
       ...side.map((part) => serviceFootprint(wordsOf(part, kit), kit).w + kit.number("{space.050}")),
     ),
   )
-  const inset = kit.number("{part.boundary.zone.inset}")
-  const boundaryStroke = kit.number("{part.boundary.weight}")
+  const inset = kit.number("{sizing.rows.fieldInset}")
+  const boundaryStroke = kit.number("{sizing.rows.fieldStroke}")
   const zoneGap = kit.number("{space.200}")
   const ranks = new Map(parts.map(({ name }, index) => [name.trim(), index]))
   const keyedLinks = links.map((link) => ({ ...link, from: link.from.trim(), to: link.to.trim() }))
@@ -381,6 +381,7 @@ export function rowsOnce(
 
   const { arrows, lanes } = rowsLanes(
     {
+      lazy: true,
       links: keyedLinks,
       cardBoxes,
       obstacles,

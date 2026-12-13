@@ -38,10 +38,12 @@ type Rect = Point & { readonly w: number; readonly h: number }
 const tierNames = ["body", "body2", "caption", "caption"] as const
 type Tier = { readonly scale: number; readonly names: (typeof tierNames)[number] }
 const tiersOf = (kit: Kit): readonly Tier[] =>
-  tierNames.map((names, at) => ({
-    names,
-    scale: at === 0 ? 1 : kit.number(`{sizing.threatModel.tier.${String(at + 1)}}`),
-  }))
+  [
+    1,
+    kit.number("{sizing.threatModel.tier.2}"),
+    kit.number("{sizing.threatModel.tier.3}"),
+    kit.number("{sizing.threatModel.tier.4}"),
+  ].map((scale, at) => ({ names: tierNames[at]!, scale }))
 
 const centerOf = ({ x, y, w, h }: Rect): Point => ({ x: x + w / 2, y: y + h / 2 })
 

@@ -109,7 +109,7 @@ const layouts = {
         zones: [{ name: "Trailwatch", icon: "" }],
         links: rowLinks,
         limits: { across: 2 },
-        gap: { column: 220, row: 96, people: 96, side: 80 },
+        gap: { column: 240, row: 96, people: 96, side: 80 },
         refuse,
       },
       kit,

@@ -1,7 +1,7 @@
 import type { LayoutFrame } from "../../tree/index.js"
-import { counts } from "../../tree/index.js"
+import { BuildBudgetError, counts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { type Channel, NoGutter } from "./rows-lanes.js"
+import { type Channel, LabelGutter, NoGutter, refusedLabel } from "./rows-lanes.js"
 import { rowsOnce } from "./rows-layout.js"
 import { gutterLead, reorderable } from "./rows-order.js"
 import { type ServiceWords, serviceFootprint, serviceSizes } from "../flows/index.js"
@@ -166,6 +166,7 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
       }
       last = last === undefined || laid.width < last.width ? laid : last
     } catch (error) {
+      spent(error)
       failure = error
     }
   }
@@ -185,22 +186,29 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
     ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { "{sizing.rows.level}": 0 })] : []),
     leveled(kit, { "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
   ]
-  let least = best
-  for (const each of smaller)
+  const laidAt = (each: Kit) => {
     for (const tier of tiers(input, each, laying)) {
       const laid = attempt(() => filled(input, tier, laying))
-      if (laid === undefined || laid.width > limit) continue
-      if (laid.height <= tall) return laid
-      if (laid.height < least.height) least = laid
-      break
+      if (laid !== undefined && laid.width <= limit) return laid
     }
-  return least
+    return undefined
+  }
+  const compact = laidAt(smaller.at(-1)!)
+  if (compact === undefined || compact.height > tall)
+    return compact !== undefined && compact.height < best.height ? compact : best
+  const roomier = smaller.length > 1 ? laidAt(smaller[0]!) : undefined
+  return roomier !== undefined && roomier.height <= tall ? roomier : compact
+}
+
+function spent(error: unknown) {
+  if (error instanceof BuildBudgetError) throw error
 }
 
 function attempt(lay: () => Rows): Rows | undefined {
   try {
     return lay()
-  } catch {
+  } catch (error) {
+    spent(error)
     return undefined
   }
 }
@@ -208,7 +216,8 @@ function attempt(lay: () => Rows): Rows | undefined {
 function filled(input: RowsInput, kit: Kit, laying: Laying): Rows {
   const natural = laying.once(input, kit)
   const { fill, gap } = input
-  if (fill === undefined || natural.width >= fill) return taller(input, natural, kit, laying)
+  const over = input.fillHeight !== undefined && input.fillHeight > 0 && natural.height > input.fillHeight
+  if (fill === undefined || natural.width >= fill || over) return taller(input, natural, kit, laying)
   const grow = Math.min(spread.most, 1 + (fill - natural.width) / Math.max(1, natural.spread))
   const wider = (at: number) => Math.floor(at * grow)
   const stretched: RowsInput = {
@@ -224,7 +233,8 @@ function filled(input: RowsInput, kit: Kit, laying: Laying): Rows {
   try {
     const wide = laying.once(stretched, kit)
     return wide.width <= fill ? taller(stretched, wide, kit, laying) : taller(input, natural, kit, laying)
-  } catch {
+  } catch (error) {
+    spent(error)
     return taller(input, natural, kit, laying)
   }
 }
@@ -240,27 +250,35 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
       kit.number("{sizing.rows.squeeze.3}"),
       kit.number("{sizing.rows.squeeze.4}"),
     ]
-    for (const keep of fillHeight === 0 ? keeps.toReversed() : keeps) {
-      const lower = (at: number) => Math.floor(at * keep)
-      try {
-        const short = once(
+    const squeezed = (keep: number) =>
+      attempt(() =>
+        once(
           {
             ...input,
             gap: {
               ...gap,
-              row: lower(gap.row),
-              people: lower(gap.people),
-              ...(gap.spine === undefined ? {} : { spine: lower(gap.spine) }),
+              row: Math.floor(gap.row * keep),
+              people: Math.floor(gap.people * keep),
+              ...(gap.spine === undefined ? {} : { spine: Math.floor(gap.spine * keep) }),
             },
           },
           kit,
-        )
-        if (short.height < best.height) best = short
-        if (short.height <= fillHeight) return short
-        if (fillHeight === 0) return best
-      } catch {
-        if (fillHeight !== 0) return best
+        ),
+      )
+    if (fillHeight === 0) {
+      for (const keep of keeps.toReversed()) {
+        const short = squeezed(keep)
+        if (short !== undefined) return short.height < laid.height ? short : laid
       }
+      return laid
+    }
+    const tightest = squeezed(keeps.at(-1)!)
+    if (tightest !== undefined && tightest.height > fillHeight) return tightest.height < laid.height ? tightest : laid
+    for (const keep of keeps) {
+      const short = keep === keeps.at(-1) ? tightest : squeezed(keep)
+      if (short === undefined) return best
+      if (short.height < best.height) best = short
+      if (short.height <= fillHeight) return short
     }
     return best
   }
@@ -281,7 +299,8 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
       kit,
     )
     return tall.height <= fillHeight && tall.width <= laid.width ? tall : laid
-  } catch {
+  } catch (error) {
+    spent(error)
     return laid
   }
 }
@@ -320,7 +339,14 @@ export function rowsLayout(input: RowsInput, plain: Kit): Rows {
     : given
   try {
     return fitted(input, kit, { once: rowsOnce, word: longestWord })
-  } catch (error) {
+  } catch (caught) {
+    let error = caught
+    if (error instanceof LabelGutter)
+      try {
+        refusedLabel(error, input.refuse)
+      } catch (refused) {
+        error = refused
+      }
     if (!(error instanceof NoGutter)) throw error
     try {
       return input.refuse("links", gutterLead(error, input.links))

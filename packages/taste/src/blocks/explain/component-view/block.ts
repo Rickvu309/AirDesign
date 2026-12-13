@@ -90,7 +90,7 @@ function words(part: Component) {
 }
 
 function slotOf(inside: readonly Component[], dense: boolean, kit: Kit) {
-  const inset = kit.number("{part.node.inset.compact}")
+  const inset = kit.number("{sizing.componentView.inset}")
   const widest = Math.max(
     ...inside.flatMap((part) =>
       words(part).map((word, at) =>

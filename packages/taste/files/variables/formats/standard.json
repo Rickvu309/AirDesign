@@ -12,5 +12,11 @@
   "layout.region.body.h": 680,
   "layout.region.source.y": 990,
   "layout.grid.columns": 8,
-  "layout.grid.gutter": "{space.300}"
+  "layout.grid.gutter": "{space.300}",
+  "sizing.rows.tile": 0,
+  "sizing.rows.tail": 24,
+  "sizing.rows.labelPad": 10,
+  "sizing.rows.row.text.w": 140,
+  "sizing.rows.row.short": 1,
+  "sizing.rows.text.w": 176
 }
