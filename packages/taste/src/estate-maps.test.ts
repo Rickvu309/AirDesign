@@ -141,7 +141,7 @@ describe("system-landscape", () => {
 })
 
 describe("microservices-map", () => {
-  it("draws events dashed and calls solid, each with its contract", () => {
+  it("draws events and calls solid, the lit event route at its heavier weight, each with its contract", () => {
     const { nodes } = drawn("microservices-map", {}, wide, deck.theme)
     const lines = [...nodes.values()].filter(
       (node) => doom.propOf(node, "geometry")?.kind === "line" && !doom.propOf(node, "name")?.includes(" owns "),
@@ -151,9 +151,11 @@ describe("microservices-map", () => {
       "Charges owns Ledger",
       "Order service owns Order store",
     ])
-    const dashed = lines.filter((node) => doom.propOf(node, "stroke")?.dash === "dash")
+    const heaviest = Math.max(...lines.map((node) => Number(doom.propOf(node, "stroke")?.weight ?? 0)))
+    const lit = lines.filter((node) => doom.propOf(node, "stroke")?.weight === heaviest)
     expect(lines).toHaveLength(3)
-    expect(dashed.map((node) => doom.propOf(node, "text")?.chars)).toEqual([
+    expect(lines.filter((node) => doom.propOf(node, "stroke")?.dash === "dash")).toEqual([])
+    expect(lit.map((node) => doom.propOf(node, "text")?.chars)).toEqual([
       expect.stringContaining("PaymentMade"),
       expect.stringContaining("PaymentMade"),
     ])

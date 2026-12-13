@@ -24,6 +24,7 @@ export type RowsInput = {
     readonly externalColumn?: number
     readonly row: number
     readonly rowLeast?: number
+    readonly peopleLeast?: number
     readonly people: number
     readonly side: number
     readonly label?: number
@@ -40,7 +41,6 @@ export type RowsInput = {
   readonly snake?: boolean
   readonly upright?: boolean
   readonly plainTab?: boolean
-  readonly tabRoom?: boolean
   readonly roomy?: boolean
   readonly spines?: { readonly top?: string; readonly bottom?: string; readonly middle?: string }
   readonly refuse: (field: string, note: string) => never
@@ -128,7 +128,6 @@ export type Rows = {
   readonly width: number
   readonly height: number
   readonly icons: boolean
-  readonly tiles: number
   readonly spread: number
   readonly rise: number
 }
@@ -304,7 +303,7 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
             gap: {
               ...gap,
               row: Math.max(Math.min(gap.row, gap.rowLeast ?? 0), Math.floor(gap.row * keep)),
-              people: Math.floor(gap.people * keep),
+              people: Math.max(Math.min(gap.people, gap.peopleLeast ?? 0), Math.floor(gap.people * keep)),
               ...(gap.spine === undefined ? {} : { spine: Math.floor(gap.spine * keep) }),
             },
           },
@@ -367,7 +366,6 @@ function cached(): Laying["once"] {
       input.gap,
       input.limits,
       input.plainTab === true,
-      input.tabRoom === true,
       kitKeys.map((reference) => kit.number(reference)),
     ])
     const known = seen.get(key)
@@ -404,8 +402,12 @@ function remembered(kit: Kit): Kit {
   })
 }
 
-export function rowsLayout(input: RowsInput, plain: Kit): Rows {
+export function rowsLayout(input: RowsInput, shown: Kit): Rows {
   const row = input.above === true
+  const plain =
+    input.fillHeight === undefined
+      ? leveled(shown, { "{sizing.rows.stackedTile}": shown.number("{sizing.rows.tile}") })
+      : shown
   const given = input.roomy === true ? remembered(plain) : leveled(remembered(plain), { "{sizing.rows.level}": 0 })
   const kit: Kit = row
     ? Object.assign(Object.create(given) as Kit, {
@@ -419,15 +421,8 @@ export function rowsLayout(input: RowsInput, plain: Kit): Rows {
           ),
       })
     : given
-  const laying = { once: cached(), word: longestWord }
   try {
-    const plain = fitted(input, kit, laying)
-    const fill = input.fill ?? 0
-    if (input.above !== true || fill <= 0) return plain
-    const flush = attempt(() => fitted({ ...input, tabRoom: true }, kit, laying))
-    return flush !== undefined && flush.width <= fill && flush.tiles === plain.tiles && flush.height <= plain.height
-      ? flush
-      : plain
+    return fitted(input, kit, { once: cached(), word: longestWord })
   } catch (caught) {
     let error = caught
     if (error instanceof LabelGutter)

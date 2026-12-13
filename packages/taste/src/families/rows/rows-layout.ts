@@ -3,7 +3,7 @@ import { type Child, type LayoutFrame, type Place, quote } from "../../tree/inde
 import type { Kit } from "../../parts/index.js"
 import { type Gutter, rowsLanes, type Whole } from "./rows-lanes.js"
 import { tethered } from "./rows-tethers.js"
-import { clearSlot, tabRooms } from "./rows-tab.js"
+import { clearSlot } from "./rows-tab.js"
 import { bands, cardHeight, cardWidthOf, person, type Rows, type RowsInput, wordsOf } from "./rows-fit.js"
 import { functionalSymbol, serviceFootprint, serviceMark, serviceSizes, tabSize, tabbedField } from "../flows/index.js"
 import { checkLinks, keysFor, type ZonePart } from "../zones/index.js"
@@ -29,7 +29,6 @@ export function rowsOnce(
     lit = new Set(),
     plainTab = false,
     tethers = [],
-    tabRoom = false,
     refuse,
   }: RowsInput,
   kit: Kit,
@@ -107,27 +106,8 @@ export function rowsOnce(
   const columns = enclosed.map(({ members }) => Math.min(members.length, limits.across))
   const span = (count: number) => space(count) + 2 * (inset + pad)
   const middleWidth = middleSpine === undefined ? 0 : cardWidthOf([middleSpine], kit, true) + between
-  const targeted = new Set(
-    people.flatMap(({ name }) =>
-      keyedLinks.flatMap(({ from, to }) => (from === name.trim() ? [to] : to === name.trim() ? [from] : [])),
-    ),
-  )
-  const firstLine = stacked || tileSide === 0 ? inner / 2 : tileSide / 2
-  const tight = columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1) + middleWidth
-  const grid = { inset, pad, inner, column: gap.column }
-  const plans = tabRooms(
-    enclosed,
-    {
-      entered: (part) => above && part !== undefined && targeted.has(part.name.trim()),
-      plain: plainTab,
-      wanted: tabRoom,
-      firstLine,
-      grid,
-      label: key,
-    },
-    kit,
-  )
-  const boundariesWidth = tight + plans.reduce((total, { room }) => total + room, 0)
+  const boundariesWidth =
+    columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1) + middleWidth
   const spineHeight = (part?: ZonePart) =>
     part === undefined ? 0 : cardHeight(part, boundariesWidth, kit) + 2 * kit.number("{space.300}")
   const spineGap = gap.spine ?? gap.row
@@ -198,8 +178,13 @@ export function rowsOnce(
   let bottom = top
   for (const [index, { zone, members }] of enclosed.entries()) {
     const count = columns[index]!
-    const { kind, room, entered } = plans[index]!
-    const outerWidth = span(count) + room
+    const kind = zone.kind?.trim() ?? ""
+    const outerWidth = span(count)
+    const targeted = new Set(
+      people.flatMap(({ name }) =>
+        keyedLinks.flatMap(({ from, to }) => (from === name.trim() ? [to] : to === name.trim() ? [from] : [])),
+      ),
+    )
     const busy = members
       .slice(0, count)
       .flatMap((part, column) => (targeted.has(part.name.trim()) ? [inset + pad + column * (inner + gap.column)] : []))
@@ -214,14 +199,13 @@ export function rowsOnce(
     const jobHeight = job ? Math.ceil(jobSize.h) : 0
     const lead = 0
     const trail = job ? jobHeight + zoneGap : 0
-    const local = { x: inset + pad + room, y: inset + lead }
+    const local = { x: inset + pad, y: inset + lead }
     const area = { x: left + local.x, y: top + tab.h + local.y }
-    const tabAt =
-      !above && middleSpine !== undefined && index > 0
+    const tabAt = !above
+      ? middleSpine !== undefined && index > 0
         ? outerWidth - tab.w
-        : above && entered && room === 0
-          ? (clearSlot({ count, outerWidth, busy, grid }, tab.w) ?? 0)
-          : 0
+        : 0
+      : (clearSlot({ count, outerWidth, busy, inset, pad, inner, column: gap.column }, tab.w) ?? 0)
     obstacles.push({ x: left + tabAt, y: top, w: tab.w, h: tab.h })
     const jobWidth = Math.min(space(count), Math.ceil(kit.labelSize(job, "caption").w))
     for (let column = 1; column < count; column += 1) {
@@ -440,6 +424,5 @@ export function rowsOnce(
     (people.length > 0 ? gap.people : 0) +
     (topSpine === undefined ? 0 : spineGap) +
     (bottomSpine === undefined ? 0 : spineGap)
-  const tiles = stacked ? stackedSide : tileSide
-  return { child: frame, lanes, width: graphWidth, height: bottom, icons, tiles, spread, rise }
+  return { child: frame, lanes, width: graphWidth, height: bottom, icons, spread, rise }
 }

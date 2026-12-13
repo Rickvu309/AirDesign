@@ -93,7 +93,7 @@ export const microservicesMapScenario: Scenario = {
       placed.filter(({ zone }) => zone).length === 2 &&
       placed.some(({ text }) => text.includes("Checkout team")) &&
       lines.length === 3 &&
-      lines.filter(({ dashed }) => dashed).length === 2 &&
+      lines.every(({ dashed }) => !dashed) &&
       lines.some(({ dashed, text }) => !dashed && text.includes("POST /charges"))
     )
   },

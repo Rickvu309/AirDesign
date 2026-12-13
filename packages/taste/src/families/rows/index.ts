@@ -9,6 +9,7 @@ export {
   chainFirst,
   chainOf,
   graphRoom,
+  roomedGraph,
   keySeparator,
   kindAndTechnology,
   litPath,

@@ -189,7 +189,9 @@ function drawing(
           column: kit.number("{sizing.componentView.columnGap}"),
           row: kit.tight("{sizing.componentView.rowGap}"),
           people,
-          ...(rank !== loose ? { most: rank } : {}),
+          ...(rank !== loose
+            ? { most: rank, peopleLeast: Math.round(rank * kit.number("{sizing.rows.squeeze.1}")) }
+            : {}),
           side: kit.number("{sizing.componentView.sideGap}"),
         },
         above: single,

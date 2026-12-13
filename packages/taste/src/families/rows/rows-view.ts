@@ -21,6 +21,18 @@ export function graphRoom(tall: number, heading: string, key: string, width: num
   return tall - kit.labelSize(`**${heading.trim()}**`, "body", width).h - gap - keyed
 }
 
+export function roomedGraph<G extends { readonly width: number }>(
+  lay: (room: number | undefined) => G,
+  { tall, heading, key, fill, least }: { tall: number; heading: string; key: string; fill: number; least: number },
+  kit: Kit,
+): G {
+  if (tall <= 0) return lay(undefined)
+  const wide = graphRoom(tall, heading, key, fill, kit)
+  const first = lay(wide)
+  const room = graphRoom(tall, heading, key, Math.max(first.width, least), kit)
+  return room < wide ? lay(room) : first
+}
+
 export function litPath<L extends ZoneLink>(path: readonly string[], links: readonly L[]) {
   const ends = new Set(links.flatMap(({ from, to }) => [from.trim(), to.trim()]))
   const first = links[0]
