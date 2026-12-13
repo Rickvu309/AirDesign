@@ -275,7 +275,10 @@ export const authFlow = defineBlock({
         title,
         caption: protocols.size === 1 && shared ? `${scenario} over ${shared}` : scenario,
         lit: litSteps(path, route.steps),
-        room: { w: roomW, h: roomH },
+        room: {
+          w: roomW === undefined ? undefined : Math.max(kit.number("{sizing.authFlow.minimum.w}"), roomW),
+          h: roomH === undefined ? undefined : Math.max(kit.number("{sizing.authFlow.minimum.h}"), roomH),
+        },
         steps: route.steps.map((step) =>
           protocols.size === 1 || step.from === step.to || over(step.from, step.to) === ""
             ? step
