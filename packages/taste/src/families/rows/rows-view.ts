@@ -34,13 +34,11 @@ export function sharedTechnology(parts: readonly { readonly technology: string }
 const sentence = (words: string) => words.charAt(0).toUpperCase() + words.slice(1).toLowerCase()
 
 export function kindAndTechnology(
-  { name, type, technology }: { readonly name: string; readonly type: string; readonly technology: string },
+  { type, technology }: { readonly type: string; readonly technology: string },
   hidden: ReadonlySet<string> = new Set(),
 ) {
   const kind = type.trim().toLowerCase()
-  const named = new Set(name.toLowerCase().split(/[^\p{L}\p{N}]+/u))
-  const shown =
-    kind !== "" && kind !== "person" && !hidden.has(kind) && !kind.split(/\s+/u).some((word) => named.has(word))
+  const shown = kind !== "" && !hidden.has(kind)
   return [shown ? sentence(type.trim()) : "", technology.trim()].filter(Boolean).join(", ")
 }
 

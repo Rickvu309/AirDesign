@@ -75,15 +75,6 @@
         "section": "Response and Mitigations: “Each threat identified earlier must have a response” (mitigate, eliminate, transfer, accept). Microsoft Threat Modeling Tool, Analyzing threats, shows justification notes per threat."
       },
       "basis": "standard"
-    },
-    {
-      "id": "threat-model-notation-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
-      "source": {
-        "id": "C4C",
-        "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
-      },
-      "basis": "standard"
     }
   ],
   "range": [

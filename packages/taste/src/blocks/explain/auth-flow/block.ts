@@ -85,10 +85,10 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
       }
     }
     const check = action === "validate" && ["access-token", "id-token", "saml-assertion"].includes(type)
-    const checked =
-      check && !/issuer.*audience/i.test(does)
-        ? `Check issuer and audience, ${does.charAt(0).toLowerCase()}${does.slice(1)}`
-        : does
+    const named = `Check issuer ${issuer} and audience ${audience}`
+    const own =
+      /issuer.*audience/i.test(does) || does.trim() === "" ? "" : `, ${does.charAt(0).toLowerCase()}${does.slice(1)}`
+    const checked = check ? `${named}${own}` : does
     const material = token.verification?.trim() ?? ""
     const detail = check && material !== "" && !checked.includes(material) ? `${checked} using ${material}` : checked
     return {
@@ -208,7 +208,7 @@ export const authFlow = defineBlock({
     tokens: items(
       ["type", "issuer", "audience"],
       [
-        { type: "access-token", issuer: "Cognito", audience: "Orders API", verification: "JWKS" },
+        { type: "access-token", issuer: "Cognito", audience: "Orders API", verification: "Cognito keys" },
         { type: "refresh-token", issuer: "Cognito", audience: "Cognito" },
       ],
       { min: 0, max: limits.tokens },

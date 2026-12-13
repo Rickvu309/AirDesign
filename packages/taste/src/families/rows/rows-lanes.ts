@@ -1,5 +1,5 @@
 import type { Box, Geometry, Point } from "@airdesign/doom"
-import { type Child, counts, drawBlock, spendBuild, quote } from "../../tree/index.js"
+import { type Child, drawBlock, spendBuild, quote } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { RowsInput } from "./rows-input.js"
@@ -56,9 +56,7 @@ function stripe({ from, to }: Segment): Rect {
   }
 }
 
-const textSlack = 0.06
-
-function clearOfOwn(segments: readonly Segment[], plate: Rect, carrier: number) {
+function clearOfOwn(segments: readonly Segment[], plate: Rect, carrier: number, textSlack: number) {
   const x = plate.w * textSlack
   const room = { x: plate.x - x, y: plate.y, w: plate.w + 2 * x, h: plate.h }
   return segments.every((segment, at) => at === carrier || !touches(segment, room))
@@ -127,7 +125,6 @@ function narrowest(count: number, rising: (at: number) => number, falling: (at: 
 }
 
 const labelChars = fixedFacts.linkLabelChars
-const { lit } = counts({ lit: 5 })
 
 function mostThatFits(least: number, most: number, fits: (count: number) => boolean) {
   if (most < least || !fits(least)) return least - 1
@@ -330,7 +327,7 @@ function findLane({
             plate.x >= 0 &&
             plate.x + plate.w <= reach &&
             boxes.every((box) => !overlaps(box, plate)) &&
-            clearOfOwn(segments, plate, carrier) &&
+            clearOfOwn(segments, plate, carrier, kit.number("{sizing.rows.textSlack}")) &&
             used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
         )
         if (spot !== undefined) {
@@ -387,7 +384,11 @@ function laneArrow(
       ...arrow.props,
       ...(typeof stroke === "object"
         ? {
-            stroke: { ...stroke, ...(dashed ? { dash: "dash" as const } : {}), ...(emphasised ? { weight: lit } : {}) },
+            stroke: {
+              ...stroke,
+              ...(dashed ? { dash: "dash" as const } : {}),
+              ...(emphasised ? { weight: kit.number("{sizing.rows.litWeight}") } : {}),
+            },
           }
         : {}),
       ...(typeof text === "object" ? { text: { ...text, spans } } : {}),

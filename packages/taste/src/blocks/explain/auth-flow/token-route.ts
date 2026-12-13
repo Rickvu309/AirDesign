@@ -8,9 +8,10 @@ type Step = { readonly from: string; readonly to: string; readonly does: string;
 type Refuse = (field: string, note: string) => never
 
 const ink = counts({ lifeline: 0.35 })
-const weights = counts({ lit: 5, context: 3 })
 const box = ({ x, y, w, h }: Rect) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
+
+const together = (text: string) => text.trim().replace(/ (\S+)$/u, "\u00a0$1")
 
 function rule(name: string, from: { x: number; y: number }, to: { x: number; y: number }, opacity: number) {
   return drawBlock({
@@ -82,7 +83,8 @@ export function tokenRoute(
   const pad = kit.number("{space.300}")
   const natural = ranked.map((part) => serviceFootprint(shown(part), tiled).w + kit.number("{space.100}"))
   const facing = column + tile - pad
-  const crowded = ranked.length > 3 && natural.at(-1)! + natural.at(-2)! > facing
+  const crowded =
+    ranked.length > kit.number("{sizing.authFlow.crowdedParts}") && natural.at(-1)! + natural.at(-2)! > facing
   const marks = ranked.map((part, at) => {
     const said = crowded ? { ...shown(part), short: true } : shown(part)
     const w = Math.min(natural[at]!, crowded && at >= ranked.length - 2 ? facing / 2 : column - pad)
@@ -162,9 +164,9 @@ export function tokenRoute(
       : Math.max(start, end) - (sign < 0 ? circle / 2 + pad : head)
     const room = right - left
     const below = pitch * freeRows(at, left, right) - 2 * near - lineH
-    const detailH = kit.labelSize(does.trim(), "caption", room).h
+    const detailH = kit.labelSize(together(does), "caption", room).h
     if (kit.labelSize(`**${action.trim()}**`, "caption").w > room || detailH > below)
-      refuse("steps", `shorten step ${String(number)} so ${quote(does.trim())} fits beside its arrow`)
+      refuse("steps", `shorten step ${String(number)} so ${quote(together(does))} fits beside its arrow`)
     if (!self)
       routes.push(
         drawBlock({
@@ -182,7 +184,13 @@ export function tokenRoute(
             },
             fills: [],
             strokes: [{ kind: "solid", color: { var: evidence.has(at) ? "accent1" : "text2" } }],
-            stroke: { weight: evidence.has(at) ? weights.lit : weights.context, align: "center", dash: "solid" },
+            stroke: {
+              weight: evidence.has(at)
+                ? kit.number("{sizing.rows.litWeight}")
+                : kit.number("{sizing.rows.contextWeight}"),
+              align: "center",
+              dash: "solid",
+            },
           },
         }),
       )
@@ -199,7 +207,7 @@ export function tokenRoute(
     )
     if (does.trim() !== "")
       routes.push(
-        said(`${name} detail`, does.trim(), { x: left, y: y + near, w: room, h: detailH }, "text2", "top", align),
+        said(`${name} detail`, together(does), { x: left, y: y + near, w: room, h: detailH }, "text2", "top", align),
       )
     routes.push(
       kit.part(
@@ -210,19 +218,42 @@ export function tokenRoute(
     )
   }
   const lit = new Set(steps.flatMap(({ from, to }) => [from.trim(), to.trim()]))
-  const heads = marks.map(({ part, said, flip, rect }) =>
-    serviceMark(
-      {
-        name: key(part.name),
-        words: said,
-        icon: functionalSymbol(part.icon ?? "", part.type, part.name, part.technology, part.does),
-        look: lit.has(part.name.trim()) ? "path" : "plain",
-        rect,
-        flip,
-      },
-      tiled,
-    ),
-  )
+  const reach = kit.number("{space.100}")
+  const heads = zones.flatMap((zone) => {
+    const held = marks.filter(({ part }) => part.layer.trim() === zone.name.trim())
+    if (held.length === 0) return []
+    const left = Math.max(0, Math.min(...held.map(({ rect }) => rect.x)) - reach)
+    const right = Math.min(width, Math.max(...held.map(({ rect }) => rect.x + rect.w)) + reach)
+    const y = top + kit.number("{space.075}")
+    const h = headH + gap / 2
+    return [
+      drawBlock({
+        type: "frame",
+        name: `${key(zone.name)} boundary`,
+        props: {
+          box: box({ x: left, y, w: right - left, h }),
+          sizing: fixed,
+          layout: { mode: "none" },
+          fills: [],
+          strokes: [{ kind: "solid", color: { var: "text2" } }],
+          stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid" },
+        },
+        children: held.map(({ part, said, flip, rect }) =>
+          serviceMark(
+            {
+              name: key(part.name),
+              words: said,
+              icon: functionalSymbol(part.icon ?? "", part.type, part.name, part.technology, part.does),
+              look: lit.has(part.name.trim()) ? "path" : "plain",
+              rect: { ...rect, x: rect.x - left, y: rect.y - y },
+              flip,
+            },
+            tiled,
+          ),
+        ),
+      }),
+    ]
+  })
   const lifelines = ranked.map(({ name }) =>
     rule(
       `${key(name)} lifeline`,

@@ -73,6 +73,14 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
   return { system, across: single ? inside.length : limit, single, chain }
 }
 
+const titled = ({
+  zones,
+  finding,
+}: {
+  readonly zones: readonly { readonly name: string }[]
+  readonly finding: string
+}) => `Container view: ${zones[0]?.name.trim() ?? ""}. ${finding.trim()}`
+
 const drawnParts = ({ parts }: ContainerInput, icons: boolean) =>
   parts.map((part) => ({ ...part, technology: kindAndTechnology(part), icon: icons ? (part.icon ?? "") : "" }))
 
@@ -202,10 +210,10 @@ export const containerView = defineBlock({
   bodyWidthAdvice: { field: "elements", note: "Use up to four containers, two per row, on a 4:3 slide." },
   minimum: (values, _form, kit) => {
     const form = formOf(values) ?? "slide"
-    const { width, height } = drawing(inputOf(values), values.finding, form, kit)
+    const { width, height } = drawing(inputOf(values), titled(values), form, kit)
     if (form === "poster") return { w: width, h: height }
     const named = widths.find((name) => kit.number(name) === width)
-    return { w: named ?? width, h: height }
+    return { w: named ?? width }
   },
   variants: [],
   props: {
@@ -306,7 +314,7 @@ export const containerView = defineBlock({
     const region = Math.min(roomW ?? most, most)
     const { graph, heading, key, width, height, gap, headingSize } = drawing(
       inputOf(values),
-      values.finding,
+      titled(values),
       form,
       kit,
       region,

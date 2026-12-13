@@ -92,7 +92,7 @@ export function rowsOnce(
   const people = outsiders.filter((part) => !sinks.includes(part))
   const natural = (part: ZonePart) => serviceFootprint(wordsOf(part, kit), kit).w + kit.number("{space.100}")
   const ownWidth = (part: ZonePart) =>
-    above ? Math.min(Math.max(width, cardWidthOf([part], kit)) + kit.number("{space.1200}"), natural(part)) : width
+    above ? Math.min(Math.max(width, cardWidthOf([part], kit)) + kit.number("{space.2000}"), natural(part)) : width
   const peopleHeight = Math.max(0, ...people.map((part) => cardHeight(part, ownWidth(part), kit)))
   const peopleBand = people.length === 0 ? 0 : peopleHeight + gap.people
   const space = (count: number) => count * inner + Math.max(0, count - 1) * gap.column

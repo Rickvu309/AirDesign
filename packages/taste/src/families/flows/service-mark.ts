@@ -14,7 +14,6 @@ export type ServiceWords = {
 }
 export type ServiceLook = "path" | "plain"
 
-const ink = counts({ ring: 0.46, field: 1 })
 const symbolShare = counts({ lucide: 0.78 })
 
 const box = ({ x, y, w, h }: Rect) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
@@ -41,7 +40,7 @@ export function serviceText(words: ServiceWords, kit: Kit, width?: number) {
   const { lines } = serviceSizes(kit)
   return {
     w: Math.ceil(Math.max(...parts.map(({ w }) => w))),
-    h: Math.ceil(parts.reduce((sum, { h }) => sum + h, 0) + lines * (parts.length - 1)),
+    h: Math.ceil(parts.slice(1).reduce((sum, { h }) => sum + lines + h, parts[0]?.h ?? 0)),
   }
 }
 
@@ -73,8 +72,16 @@ export function serviceTile(
       box: box({ x: 0, y: 0, w: tile, h: tile }),
       sizing: fixed,
       radius: "{radius.card}",
-      fills: [{ kind: "solid", color: { var: lit ? "text" : "background" }, opacity: ink.field }],
-      strokes: lit ? [] : [{ kind: "solid", color: { var: "text2" }, opacity: ink.ring }],
+      fills: [
+        {
+          kind: "solid",
+          color: { var: lit ? "text" : "background" },
+          opacity: kit.number("{sizing.rows.fieldOpacity}"),
+        },
+      ],
+      strokes: lit
+        ? []
+        : [{ kind: "solid", color: { var: "text2" }, opacity: kit.number("{sizing.rows.ringOpacity}") }],
       stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid" },
       layout: { mode: "column", gap: 0, padding: { t: 0, r: 0, b: 0, l: 0 }, align: "center-center" },
     },
@@ -225,13 +232,11 @@ export function functionalSymbol(given: string, type: string, ...clues: readonly
   return symbols.find(([pattern]) => pattern.test(words))?.[1] ?? "box"
 }
 
-const { tabSlack } = counts({ tabSlack: 1.1 })
-
 export function tabSize(label: string, detail: string, kit: Kit) {
   const inset = kit.number("{space.300}")
   const words = kit.labelSize(`**${label.trim()}**${detail.trim() === "" ? "" : `   ${detail.trim()}`}`, "label")
   return {
-    w: Math.ceil(words.w * tabSlack + 2 * inset + kit.number("{space.100}")),
+    w: Math.ceil(words.w * kit.number("{sizing.rows.tabSlack}") + 2 * inset + kit.number("{space.100}")),
     h: kit.number("{space.600}") + kit.number("{space.050}"),
   }
 }
