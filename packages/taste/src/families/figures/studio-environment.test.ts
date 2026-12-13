@@ -17,27 +17,34 @@ const center = ({ width, height, pixels }: ReturnType<typeof draw>) => {
 }
 
 describe("studio environment", () => {
-  it("lights older scenes with the softbox preset and turns its reflections", () => {
+  it("lights older scenes with the softbox preset", () => {
     const original = draw().pixels
     expect(
       draw({ preset: "softbox", rotation: 0, intensity: 1, lights: [] }).pixels.every((v, i) => v === original[i]),
     ).toBe(true)
-    for (const setting of [{ preset: "daylight" }, { preset: "technical" }, { preset: "dark" }, { rotation: 90 }]) {
-      expect(draw(setting).pixels.some((v, i) => Math.abs(v - original[i]!) > 40)).toBe(true)
-    }
   })
-  it("reflects an isolated coloured source in glass and metal and scatters it on paint", () => {
-    const environment = { intensity: 0, lights: [panel] }
-    for (const material of [{ finish: "chrome" }, { finish: "glass", color: white }, { color: white }]) {
-      const [r, g, b] = center(draw(environment, material))
+  it.each([{ preset: "daylight" }, { preset: "technical" }, { preset: "dark" }, { rotation: 90 }])(
+    "changes the reflected room with %j",
+    (setting) => {
+      const original = draw().pixels
+      expect(draw(setting).pixels.some((v, i) => Math.abs(v - original[i]!) > 40)).toBe(true)
+    },
+  )
+  it.each([{ finish: "chrome" }, { finish: "glass", color: white }, { color: white }])(
+    "shows an isolated coloured light on %j",
+    (material) => {
+      const [r, g, b] = center(draw({ intensity: 0, lights: [panel] }, material))
       expect(r).toBeGreaterThan(g)
       expect(g).toBeGreaterThan(b)
       expect(center(draw({ intensity: 0 }, material))).toEqual([0, 0, 0])
-    }
+    },
+  )
+  it("spreads small reflections across rough metal", () => {
     const red = (size: number, roughness: number) =>
       center(draw({ intensity: 0, lights: [{ ...panel, size }] }, { finish: "chrome", roughness }))[0]
-    expect(red(0.1, 0)).toBeGreaterThan(red(0.1, 0.7))
-    expect(red(0.7, 0.7)).toBeGreaterThan(red(0.1, 0.7))
+    const small = red(0.1, 0.7)
+    expect(red(0.1, 0)).toBeGreaterThan(small)
+    expect(red(0.7, 0.7)).toBeGreaterThan(small)
   })
   it("keeps neutral paint neutral, separates black from white and exposes even self-lit surfaces", () => {
     const bright = center(draw({}, { color: white }))
