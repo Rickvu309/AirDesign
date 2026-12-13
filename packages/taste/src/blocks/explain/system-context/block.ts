@@ -30,7 +30,7 @@ export const systemContext = defineBlock({
   family: "architecture-diagrams",
   purpose: "Show a software system, its users and the external systems it interacts with.",
   guidance:
-    'Give the system and each neighbour a short description. A neighbour has kind "person" or "system". Set direction to "in" for a link to the system in scope or "out" for a link from it. On a wide slide with three or four neighbours, set icon on the system and neighbours to their icon names. Write the interaction as a specific action that reads in that direction. Path names the neighbours whose interactions light; it defaults to the incoming ones, and an empty path lights nothing. People sit left of the system and other systems right. Spell out unfamiliar abbreviations or explain them in the key.',
+    'Give the system and each neighbour a short description. A neighbour has kind "person" or "system". Set direction to "in" for a link to the system in scope or "out" for a link from it. On a wide slide with three or four neighbours, set icon on the system and neighbours to their icon names. Write the interaction as a specific action that reads in that direction. Path names the neighbours whose interactions light; it defaults to every neighbour, and an empty path lights nothing. People sit left of the system and other systems right. Spell out unfamiliar abbreviations or explain them in the key.',
   advice,
   bodyWidthAdvice: { field: "neighbours", note: "Use up to four neighbours on a 4:3 slide. " + advice },
   layout: "graph",
@@ -90,7 +90,7 @@ export const systemContext = defineBlock({
     ),
     abbreviations: text(""),
     path: names(
-      ["Library member", "Librarian"],
+      ["Library member", "Library catalogue", "Email service", "Librarian"],
       { min: 0, max: limits.wide },
       "neighbours whose interactions light, or none",
     ),
@@ -116,7 +116,7 @@ export const systemContext = defineBlock({
         (name) => all.has(name),
         refuse,
         "neighbour",
-        () => [...all.values()].filter(({ direction }) => direction === "in").map(({ name }) => name),
+        () => [...all.values()].map(({ name }) => name),
       ),
     )
     const people = [...all.values()].filter(({ kind }) => kind === "person")

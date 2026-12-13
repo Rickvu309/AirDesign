@@ -104,6 +104,7 @@ it("refuses a generic relationship without inventing an interaction", () => {
 
 it("draws six neighbours on a wide slide and refuses the same scope in 4:3", () => {
   const props = {
+    path: ["Library member"],
     neighbours: [
       {
         name: "Library member",

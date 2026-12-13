@@ -31,7 +31,12 @@ const blocks = {
   "use-case": ["Association: Shopper → Start a return", "Include: Start a return → Check eligibility"],
   "sequence-diagram": ["Message: Payment cleared", "Message: Email receipt"],
   "git-graph": ["Parent ^2: e2b7a19 → c41e9b0", "Parent ^2: 9b3d6f2 → e2b7a19"],
-  "system-context": ["Interaction: Library member", "Interaction: Librarian"],
+  "system-context": [
+    "Interaction: Library member",
+    "Interaction: Librarian",
+    "Interaction: Library catalogue",
+    "Interaction: Email service",
+  ],
   "bpmn-process": ["Sequence: Order placed → Request payment", "Sequence: Ship order → Shipped"],
 } as const
 
