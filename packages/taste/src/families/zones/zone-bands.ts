@@ -111,12 +111,13 @@ type StackInput = {
   readonly ordered: readonly (readonly string[])[]
   readonly next: ReadonlyMap<string, string>
   readonly vertical: readonly Cable[]
+  readonly headRoom: number
   readonly card: number
   readonly height: number
 }
 
 export function stackRows(
-  { parts, bands, columnZones, ancestors, ordered, next, vertical, card, height }: StackInput,
+  { parts, bands, columnZones, ancestors, ordered, next, vertical, card, height, headRoom }: StackInput,
   kit: Kit,
 ): StackRows {
   const inset = kit.number("{part.boundary.zone.inset}")
@@ -125,7 +126,7 @@ export function stackRows(
   const groupGap = kit.number("{gap.group}")
   const bandGap = kit.number("{space.500}")
   const pad = kit.number("{space.100}")
-  const labelWidth = card / 2 - pad
+  const labelWidth = card / 2 - Math.max(pad, headRoom / 2)
   const zoneOf = new Map(parts.map((part) => [part.name, bandName(part)]))
   const inBand = (column: readonly string[], band: string) => column.filter((name) => zoneOf.get(name) === band)
   const links = new Map(
@@ -307,10 +308,9 @@ export function verticalLinks(
   plain = false,
   emphasised: readonly string[] = [],
 ): readonly Child[] {
-  const pad = kit.number("{space.100}")
   return links.flatMap(({ from, to, down, label, start, y, w, h }) => {
     const name = `${keyFor(from)} to ${keyFor(to)}`
-    const { left, right } = columns.get(start)!
+    const { right } = columns.get(start)!
     return [
       kit.part("arrow", {
         name,
@@ -325,7 +325,7 @@ export function verticalLinks(
       kit.part(
         "label",
         { name: `${name} label`, text: label, size: "caption", emphasis: plain ? "default" : "muted" },
-        at((left + right) / 2 + pad, top + y, w, h),
+        at(right - w, top + y, w, h),
       ),
     ]
   })

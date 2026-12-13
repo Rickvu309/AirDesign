@@ -8,10 +8,15 @@ const deck = { theme, size: wide.size }
 
 it("introduces one library system with four directed and individually labelled relationships", () => {
   const layers = layersOf("system-context", theme, wide)
-  expect(layers.find(({ name }) => name === "Heading")?.chars).toBe("System Context diagram for Library Loans")
+  expect(layers.find(({ name }) => name === "Heading")?.chars).toBe("Library Loans system context")
   expect(layers.filter(({ shape, hasArrowhead, chars }) => shape === "line" && hasArrowhead && chars)).toHaveLength(4)
-  expect(layers.filter(({ chars }) => chars?.includes("[Person]"))).toHaveLength(2)
-  expect(layers.filter(({ chars }) => chars?.includes("[Software System]"))).toHaveLength(3)
+  expect(layers.find(({ name }) => name === "System in scope")?.chars).toBe(
+    "Library Loans\nTracks book loans\nSoftware system",
+  )
+  expect(layers.filter(({ chars }) => chars?.endsWith("\nPerson"))).toHaveLength(2)
+  expect(layers.filter(({ chars }) => chars?.endsWith("\nSoftware system"))).toHaveLength(3)
+  expect(layers.find(({ name }) => name === "System in scope")?.stroke).toBeGreaterThan(0)
+  expect(layers.filter(({ name, hasArrowhead }) => name.startsWith("Key:") && hasArrowhead)).toHaveLength(1)
 })
 
 it("refuses a generic relationship without inventing an interaction", () => {

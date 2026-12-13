@@ -20,6 +20,7 @@ type Element = {
   readonly type: string
   readonly technology: string
   readonly does: string
+  readonly icon?: string
 }
 type Link = { readonly from: string; readonly to: string; readonly says: string; readonly over: string }
 type System = {
@@ -51,7 +52,15 @@ const part = (
 const link = (from: string, to: string, says = "Sends requests", over = "HTTPS"): Link => ({ from, to, says, over })
 
 function systemDrawn(drawing: Drawing, system: System) {
-  const boxes = system.elements.map(({ name }) => drawing.named(name))
+  const boxes = system.elements.map(({ name, icon }) => {
+    if (!icon) return drawing.named(name)
+    const frame = drawing.framed(name)
+    const words = drawing.named(`${name} words`)
+    const mark = drawing.named(`${name} icon`)
+    expect(inside(mark.box, frame.box)).toBe(true)
+    expect(mark.box.x + mark.box.w).toBeLessThanOrEqual(words.box.x)
+    return { ...words, ...frame, name }
+  })
   const named = new Map(boxes.map((box) => [box.name, box]))
   const links = drawing.lines.filter((line) => !line.name.startsWith("Key"))
   wellJoined(boxes, links)
@@ -61,7 +70,8 @@ function systemDrawn(drawing: Drawing, system: System) {
   for (const { from, to, says, over } of system.links) {
     const line = links.find((each) => each.name === `${from} to ${to}`)!
     expect(line.text, line.name).toBe(`${says} [${over}]`)
-    expect(line.stroke.includes("accent1"), line.name).toBe(false)
+    const onPath = system.path.some((step, at) => step === from && system.path[at + 1] === to)
+    expect(line.stroke.includes("accent1"), line.name).toBe(onPath)
     const [start, end] = [line.points[0]!, line.points.at(-1)!]
     const [above, below] = [named.get(from)!.box, named.get(to)!.box]
     expect(near(start.y, above.y < below.y ? above.y + above.h : above.y), line.name).toBe(true)
@@ -69,7 +79,7 @@ function systemDrawn(drawing: Drawing, system: System) {
   }
   for (const { name, type, technology, does } of system.elements) {
     const box = named.get(name)!
-    expect(box.text, name).toBe(`${name}\n[${type}: ${technology}]\n${does}`)
+    expect(box.text, name).toBe(`${name}\n${does}\n${type}, ${technology}`)
     expect(box.stroke.includes("accent1"), name).toBe(system.path.includes(name))
   }
   const layers = [...new Set(system.elements.map(({ layer }) => layer))]
@@ -88,8 +98,8 @@ function systemDrawn(drawing: Drawing, system: System) {
   expect(key.y).toBeGreaterThan(reached)
   const entries = drawing.layers.filter((layer) => layer.name.startsWith("Key: ") && layer.text !== "")
   expect(entries.map((entry) => entry.text)).toEqual([
-    "Call or data flow: what [how]",
-    ...(system.path.length > 1 ? ["Highlighted path"] : []),
+    "Action [protocol]",
+    ...(system.path.length > 1 ? ["Part on the path", "Link on the path"] : []),
     "Layer",
   ])
 }

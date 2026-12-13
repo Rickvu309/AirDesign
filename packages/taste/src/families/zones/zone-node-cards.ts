@@ -44,7 +44,7 @@ export function cardHeightOf(
           kit,
         )
       const words = kit.labelSize(
-        [`**${name.trim()}**`, `[${type}: ${technology}]`, does].join("\n"),
+        [`**${name.trim()}**`, does, [type, technology].filter(Boolean).join(", ")].filter(Boolean).join("\n"),
         "caption",
         cardWidth - 2 * inset,
       )
@@ -88,9 +88,9 @@ export function cardsFor(
                         kit.number("{part.node.inset.detail}"),
                       ),
                 )
-              : { type, technology, does }),
+              : { type, technology, does, detail: "service" }),
             size: "detail",
-            align: beside ? "left" : "center",
+            align: beside || cardWidth === undefined ? "left" : "center",
             emphasis: path.includes(name) || shaded.includes(name) ? "emphasised" : "default",
             ...(shaded.includes(name) ? { tone: "light" } : {}),
             icon: icon.trim(),

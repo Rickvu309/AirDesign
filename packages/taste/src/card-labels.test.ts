@@ -372,7 +372,7 @@ describe("a labelled kind line that cannot fit on one line", () => {
 })
 
 describe("every goal 4 architecture block", () => {
-  const keepsOwnBrackets = new Set(["architecture", "state-machine", "system-context"])
+  const keepsOwnBrackets = new Set(["architecture", "state-machine"])
   const names = blocks()
     .map(({ name }) => name)
     .filter((name) => blockDefinitions.get(name)!.family === "architecture-diagrams" && !keepsOwnBrackets.has(name))

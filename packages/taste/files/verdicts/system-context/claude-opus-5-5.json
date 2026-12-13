@@ -1,100 +1,100 @@
 {
   "block": "system-context",
-  "definition": "sha256:8e368b5280739087dde5789db56faff54da988131fc5b3a713e57de12b6eff03",
-  "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
+  "definition": "sha256:decb30335c995c1524449d971f18474b64cd48e0c4b7c8cb1f3ada72ade71c89",
+  "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:f17e88bfeb650ad90ddb76a04fd1ceeb146daf974ca0f758fdb15c7bdfe3ee9e"
+    "house": "sha256:4fc26ad6fb602a48c6703afc3448bffc07467bafac6ec8ddf89409e4098fa784"
   },
   "answers": {
     "house": {
       "system-context-one-system": {
         "answer": "yes",
-        "evidence": "Library Loans sits in the centre in a tinted box, with Library member and Librarian on either side and Library catalogue and Email service above and below."
+        "evidence": "Library Loans sits in the centre as the only blue-bordered box, with the two people (Library member, Librarian) left and right and the two external systems (Library catalogue, Email service) above and below."
       },
       "system-context-direct-neighbours": {
         "answer": "yes",
-        "evidence": "All four surrounding elements have a single arrow straight to or from the central Library Loans box."
+        "evidence": "Each of the four surrounding boxes has its own straight arrow touching the Library Loans box; none links only to another neighbour."
       },
       "system-context-level": {
         "answer": "yes",
-        "evidence": "Only two people and three software systems appear; no protocols, technologies or internal containers are drawn."
+        "evidence": "Every box is typed 'Person' or 'Software system' and no label names a technology, protocol or internal container of Library Loans."
       },
       "system-context-element-type": {
         "answer": "yes",
-        "evidence": "Each box carries a bracketed type and a one-line description, e.g. 'Librarian [Person] Helps borrowers', 'Email service [Software System] Sends notices'."
+        "evidence": "All five boxes stack name, a short duty and a grey type: e.g. 'Librarian / Helps borrowers / Person' and 'Email service / Sends notices / Software system'."
       },
       "system-context-scope-title": {
         "answer": "yes",
-        "evidence": "Title reads 'System Context diagram for Library Loans'."
+        "evidence": "The bold heading above the drawing reads 'Library Loans system context', naming both the system in scope and the diagram type."
       },
       "system-context-key": {
         "answer": "yes",
-        "evidence": "One key line explains 'Tinted box: system in scope; Plain box: external system; Person icon: person; Arrow: direction of interaction'; no acronyms are used."
+        "evidence": "One key row at bottom left explains the blue-bordered pale blue box (System in scope), the plain grey box (Outside the system) and the grey arrow (Direction of interaction); the drawing uses no acronyms."
       },
       "system-context-relationship": {
         "answer": "yes",
-        "evidence": "Each one-way arrow has a specific label reading in its direction: 'Renews books in', 'Records returns in', 'Queries stock in', 'Sends due dates to'."
+        "evidence": "All four lines have one head and verb labels read along them: 'Renews books in', 'Records returns in', 'Queries stock in' and 'Sends due dates to'."
       },
       "node-name": {
         "answer": "yes",
-        "evidence": "Every box has a bold name: Library catalogue, Library member, Library Loans, Librarian, Email service."
+        "evidence": "Each box opens with a bold name: Library member, Librarian, Library catalogue, Email service and Library Loans."
       },
       "node-type": {
         "answer": "yes",
-        "evidence": "Each node shows its type in brackets: [Person] for the member and librarian, [Software System] for the three systems."
+        "evidence": "The last line of each box states the type, 'Person' for the two figures with person icons and 'Software system' for the other three."
       },
       "node-responsibility": {
         "answer": "yes",
-        "evidence": "Each node has a short responsibility line: Tracks book loans, Lists books, Sends notices, Borrows books, Helps borrowers."
+        "evidence": "Each box has a one-line duty under its name, such as 'Tracks book loans', 'Lists books' and 'Borrows books'."
       },
       "node-technology": {
         "answer": "n/a",
-        "evidence": "No containers or components: the nodes are two [Person] and three [Software System] boxes at context level."
+        "evidence": "No containers or components: the five nodes are two people and three software systems, each typed and described without a technology line."
       },
       "node-shape": {
         "answer": "yes",
-        "evidence": "The tinted versus plain box and the person icon are the only shape cues, and the key names both."
+        "evidence": "All nodes share one rectangle; the only border difference, the blue outline on Library Loans, is recoverable from the 'System in scope' swatch in the key."
       },
       "node-colour": {
         "answer": "yes",
-        "evidence": "Pale blue tint is used only on Library Loans, the system in scope; all external systems and people share the same light grey."
+        "evidence": "Pale blue with a blue border appears only on Library Loans, and all four outside elements, people and systems alike, use the same light grey fill, matching the key."
       },
       "node-contrast": {
         "answer": "yes",
-        "evidence": "Node text is near-black on pale grey and on the pale blue scope box, comfortably above 4.5:1."
+        "evidence": "The lightest node text, grey 'Person' and 'Software system' on the grey fill, measures about 5.6:1; the in-scope box text on pale blue is about 13.6:1."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "Title names both the type 'System Context diagram' and the scope 'Library Loans'."
+        "evidence": "The title 'Library Loans system context' names the system and says it is a system context view."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The left-aligned heading 'System Context diagram for Library Loans' is set in bold dark navy type on the white page above the Library catalogue box."
+        "evidence": "The bold near-black title on the white slide measures about 17:1."
       },
-      "label-identifies-target": {
+      "legend-only-if-needed": {
         "answer": "yes",
-        "evidence": "Each relationship label sits inline on its arrow, e.g. 'Sends due dates to' on the line from Library Loans down to Email service."
+        "evidence": "Names and types are written on each box, and the key carries only what no direct label names: the scope highlight, the outside fill and the arrow's meaning."
       },
-      "label-plain-terms": {
-        "answer": "yes",
-        "evidence": "Relationship labels use the same 'books' wording as the node descriptions 'Borrows books', 'Lists books', 'Tracks book loans'."
-      },
-      "label-bar-category-alignment": {
+      "legend-stack-order": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: a hub-and-spoke context diagram of five boxes."
+        "evidence": "No stack in this image: it is a hub of five boxes joined by four labelled arrows, with a three-entry notation key beneath."
       },
-      "label-new-abbreviations": {
+      "legend-unboxed": {
         "answer": "yes",
-        "evidence": "No abbreviations appear anywhere; all labels are full words."
+        "evidence": "The key row sits directly on white under Library member and Email service, with no frame around it."
       },
-      "label-contrast": {
+      "legend-second-cue": {
         "answer": "yes",
-        "evidence": "Arrow labels and key text are near-black on white."
+        "evidence": "Beyond colour, the scope swatch carries the blue outline that the grey swatch lacks, and the third entry is drawn as an arrow like the lines it explains."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The key words 'System in scope', 'Outside the system' and 'Direction of interaction' are near-black on white, about 17:1."
       }
     }
   },
@@ -191,6 +191,102 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "The arrow labels and key text are dark grey on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:8e368b5280739087dde5789db56faff54da988131fc5b3a713e57de12b6eff03",
+      "checklist": "sha256:067c90ed1aad57165e61bf6aa8d665fb31ec4c4d3f3a33b0b4a617b02327f3f0",
+      "images": {
+        "house": "sha256:f17e88bfeb650ad90ddb76a04fd1ceeb146daf974ca0f758fdb15c7bdfe3ee9e"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "system-context-one-system": {
+            "answer": "yes",
+            "evidence": "Library Loans sits in the centre in a tinted box, with Library member and Librarian on either side and Library catalogue and Email service above and below."
+          },
+          "system-context-direct-neighbours": {
+            "answer": "yes",
+            "evidence": "All four surrounding elements have a single arrow straight to or from the central Library Loans box."
+          },
+          "system-context-level": {
+            "answer": "yes",
+            "evidence": "Only two people and three software systems appear; no protocols, technologies or internal containers are drawn."
+          },
+          "system-context-element-type": {
+            "answer": "yes",
+            "evidence": "Each box carries a bracketed type and a one-line description, e.g. 'Librarian [Person] Helps borrowers', 'Email service [Software System] Sends notices'."
+          },
+          "system-context-scope-title": {
+            "answer": "yes",
+            "evidence": "Title reads 'System Context diagram for Library Loans'."
+          },
+          "system-context-key": {
+            "answer": "yes",
+            "evidence": "One key line explains 'Tinted box: system in scope; Plain box: external system; Person icon: person; Arrow: direction of interaction'; no acronyms are used."
+          },
+          "system-context-relationship": {
+            "answer": "yes",
+            "evidence": "Each one-way arrow has a specific label reading in its direction: 'Renews books in', 'Records returns in', 'Queries stock in', 'Sends due dates to'."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every box has a bold name: Library catalogue, Library member, Library Loans, Librarian, Email service."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Each node shows its type in brackets: [Person] for the member and librarian, [Software System] for the three systems."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each node has a short responsibility line: Tracks book loans, Lists books, Sends notices, Borrows books, Helps borrowers."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No containers or components: the nodes are two [Person] and three [Software System] boxes at context level."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "The tinted versus plain box and the person icon are the only shape cues, and the key names both."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "Pale blue tint is used only on Library Loans, the system in scope; all external systems and people share the same light grey."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node text is near-black on pale grey and on the pale blue scope box, comfortably above 4.5:1."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "Title names both the type 'System Context diagram' and the scope 'Library Loans'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The left-aligned heading 'System Context diagram for Library Loans' is set in bold dark navy type on the white page above the Library catalogue box."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each relationship label sits inline on its arrow, e.g. 'Sends due dates to' on the line from Library Loans down to Email service."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Relationship labels use the same 'books' wording as the node descriptions 'Borrows books', 'Lists books', 'Tracks book loans'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a hub-and-spoke context diagram of five boxes."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear anywhere; all labels are full words."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Arrow labels and key text are near-black on white."
           }
         }
       }
