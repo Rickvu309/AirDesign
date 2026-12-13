@@ -7,7 +7,7 @@ const { hundredths, searchSteps } = counts({ hundredths: 100, searchSteps: 24 })
 export const thinnestWall = 2 * figureFacts.smallest
 
 const below = (value: number) => (Math.floor(value * hundredths) / hundredths).toFixed(2)
-const above = (value: number) => (Math.floor(value * hundredths + 1) / hundredths).toFixed(2)
+const thinner = (value: number) => (Math.ceil(value * hundredths) - 1) / hundredths
 
 function bendRoom({ points, tangents }: TubeFrames): number {
   let room = Number.POSITIVE_INFINITY
@@ -22,18 +22,21 @@ function bendRoom({ points, tangents }: TubeFrames): number {
 }
 
 export function hollowTube(frames: TubeFrames, radius: number, wall: number, emit: Emit) {
-  if (wall >= radius)
-    refuse(
-      `a tube's wall must be thinner than its radius: give a wall of at most ${below(radius - figureFacts.smallest)}`,
-    )
-  const inner = radius - wall
   const room = bendRoom(frames)
-  if (inner >= room)
+  if (radius >= room - figureFacts.level) {
+    const limit = thinner(room - figureFacts.level)
+    const fix = wall >= limit ? ` and a wall of ${String(figureFacts.smallest)}` : ""
     refuse(
-      room > figureFacts.smallest
-        ? `this tube bends too tightly for its opening: give a wall of at least ${above(radius - room)} or a wider bend`
-        : "this tube bends too tightly for its opening: give it a wider bend",
+      limit > figureFacts.smallest
+        ? `this tube bends too tightly for its outer radius: give a radius of at most ${limit.toFixed(2)}${fix} or widen the bend`
+        : "this tube bends too tightly for this radius: widen the bend",
     )
+  }
+  if (radius <= figureFacts.smallest)
+    refuse(`a walled tube needs a radius above ${String(figureFacts.smallest)} and a wall below the radius`)
+  if (wall >= radius)
+    refuse(`a tube's wall must be thinner than its radius: give a wall of at most ${thinner(radius).toFixed(2)}`)
+  const inner = radius - wall
   const { points, tangents, around } = frames
   const last = points.length - 1
   const segments = around[0]!.length - 1
@@ -105,7 +108,7 @@ function offset(line: readonly Pair[], wall: number, sign: number): readonly Pai
 
 function walled(line: readonly Pair[], wall: number, sign: number): readonly Pair[] | undefined {
   const inner = offset(line, wall, sign)
-  if (inner.some(([, r]) => r < -figureFacts.level)) return undefined
+  if (inner.some(([, r], at) => r < 0 || (r <= figureFacts.level && line[at]![1] > figureFacts.level))) return undefined
   const loop = [...line, ...[...inner].reverse()].filter(
     (point, at, all) =>
       at === 0 || Math.hypot(point[0] - all[at - 1]![0], point[1] - all[at - 1]![1]) > figureFacts.level,

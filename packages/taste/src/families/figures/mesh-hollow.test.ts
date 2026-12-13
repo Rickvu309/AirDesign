@@ -127,7 +127,7 @@ describe("a tube with a wall", () => {
     expect(refusal({ ...pipe, wall: 0.99 })).toBe("drawn")
   })
 
-  it("refuses a bend so tight the inner skin folds, naming the wall that fits", () => {
+  it("keeps both skins closed by naming a radius that clears the bend", () => {
     const tight = {
       kind: "tube",
       points: [
@@ -139,13 +139,19 @@ describe("a tube with a wall", () => {
       wall: 0.05,
       smooth: false,
     }
-    const note = refusal(tight)
-    expect(note).toMatch(
-      /^figure: this tube bends too tightly for its opening: give a wall of at least \d+\.\d\d or a wider bend$/,
+    expect(refusal({ ...tight, wall: 0.51 })).toMatch(/radius/)
+    expect(refusal(tight)).toBe(
+      "figure: this tube bends too tightly for its outer radius: give a radius of at most 0.99 or widen the bend",
     )
-    const least = Number(/at least (\d+\.\d\d)/.exec(note)![1])
-    expect(refusal({ ...tight, wall: least })).toBe("drawn")
-    expect(refusal({ ...tight, wall: least - 0.02 })).not.toBe("drawn")
+    const bent = run({ ...tight, radius: 0.99 })
+    expect(openEdges(bent)).toBe(0)
+    expect(volume(bent)).toBeGreaterThan(0)
+    expect(refusal({ ...tight, wall: 1.2 })).toMatch(/radius of at most 0.99 and a wall of 0.01/)
+  })
+
+  it("gives a usable wall even for small pipes", () => {
+    expect(refusal({ ...pipe, radius: 0.01, wall: 0.01 })).toMatch(/radius above 0.01/)
+    expect(refusal({ ...pipe, radius: 0.015, wall: 0.015 })).toMatch(/wall of at most 0.01/)
   })
 
   it("keeps the solid tube with end caps when no wall is given", () => {
@@ -227,6 +233,7 @@ describe("a lathe with a wall", () => {
       ],
       wall: 1.5,
     }
+    expect(refusal({ ...vase, wall: 1 })).toMatch(/wall of at most 0.99/)
     const note = refusal(vase)
     expect(note).toMatch(/^figure: this lathe has no room for a wall of 1\.5: give a wall of at most \d+\.\d\d$/)
     const most = Number(/at most (\d+\.\d\d)/.exec(note)![1])
