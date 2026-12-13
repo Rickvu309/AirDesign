@@ -101,3 +101,5 @@ export const backPart =
 
 export const stubble =
   "M-37 -19L-36 -12L-35 -17ZM-32 -19L-32 -11L-30 -17ZM-27 -19L-28 -13L-25 -18ZM-24 -19L-23 -11L-22 -17ZM-19 -18L-20 -9L-17 -16ZM-16 -18L-14 -13L-14 -18ZM-11 -18L-12 -10L-9 -16ZM-7 -18L-6 -12L-5 -17ZM-34 -11L-35 -7L-33 -10ZM-26 -10L-25 -6L-25 -11ZM-15 -9L-16 -5L-14 -8ZM-32 -6L-32 -3L-31 -5ZM-22 -5L-21 -2L-21 -6Z"
+
+export { default as rig } from "./hair.json" with { type: "json" }
