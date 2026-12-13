@@ -1,7 +1,7 @@
 {
   "block": "multi-region-failover",
   "variant": "poster",
-  "definition": "sha256:72816268c089e424771f2668f2a5e7dea0fcd16172d0529798530a92fae11241",
+  "definition": "sha256:7edb713ea2e307bfc8c445fa14b0585341c28a0ed6904e1e80f0d79f95ae8a6b",
   "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
   "judge": {
     "vendor": "anthropic",
@@ -9,61 +9,61 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:b1d4ec7d707017f7e8cd6ee3b10d88a3e88c43d04a83f7dc9dff476a122e18c7"
+    "house": "sha256:b7ca101a9618ad0c6f6e6cbe751d6466ef61e13464ee40391b130776dbb7b5db"
   },
   "answers": {
     "house": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "The top band, holding Shop East, Orders East and Backups East, is headed 'East US 2 primary offline after 3 failed probes'; the bottom band is headed 'West US 2 passive standby now serving'."
+        "evidence": "Top band header 'East US 2 primary offline after 3 failed probes' and bottom band header 'West US 2 passive standby now serving' label each region's role."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A vertical grey arrow drops from Orders East's database tile into Orders West, captioned 'Copies writes with a delay Before failover', separate from the blue Writes orders and HTTPS lines."
+        "evidence": "A solid grey vertical arrow drops from Orders East to Orders West labelled 'Copies writes with a delay Before failover', distinct from the blue and dashed traffic lines."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "A circled X sits by the top-band title naming East US 2 as primary offline 'after 3 failed probes', the condition that causes the switch."
+        "evidence": "East band carries an x-circle and 'primary offline after 3 failed probes', naming East US 2 and the failed-probe trigger."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Dashed grey 'Shop traffic HTTPS' climbs from Front Door to Shop East ('Normally serves shoppers'); solid blue 'Routes traffic west HTTPS' goes to Shop West, captioned 'Serves after failover'."
+        "evidence": "Dashed grey 'Shop traffic HTTPS' path rises from Front Door to Shop East ('Normally serves shoppers'); solid blue 'Routes traffic west HTTPS' arrow reaches Shop West ('Serves after failover')."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Line two of the header states RTO 5 min and RPO 5 s, both spelled out as recovery time objective and recovery point objective."
+        "evidence": "Subtitle gives 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s'."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Steering (Front Door), workloads (Shop East/West) and stores (Orders and Backups per region) share one tile-plus-three-line format; only the West path is blue, keeping failover central despite the extra Backups column."
+        "evidence": "Seven nodes (Front Door, Shop, Orders and Backups per region) share one icon-name-role-type format; blue arrows on the West route keep the failover path dominant over the grey nightly backup arrows."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "Lines carry their own words (SQL, nightly, Writes orders, Routes traffic west) and every tile has a role line such as 'Promoted replica' or 'Keeps copies', with band status headers, so no legend appears."
+        "evidence": "Each line is labelled in place (Shop traffic, Routes traffic west, Writes orders, nightly, Copies writes) and each node has a role line such as 'Promoted replica', so no legend is needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each three-line caption is centred directly beneath its own tile (e.g. 'Orders West / Promoted replica / Database'), and each 'nightly' tag sits on the arrow into its Backups tile."
+        "evidence": "Names and roles sit centred under their icons, e.g. 'Backups West / Keeps copies / Storage' under the storage icon, and 'nightly' sits on the arrow it describes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Captions use the headline's plain wording: 'Routes traffic west' echoes 'Shop traffic moves to West US 2', and the band headers repeat 'East US 2' and 'West US 2'."
+        "evidence": "Labels echo the title's wording: 'Shop traffic' and 'Routes traffic west' match 'Shop traffic moves to West US 2'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the exhibit is a two-row grid of seven service tiles with captions underneath and connecting arrows."
+        "evidence": "No horizontal bars: a poster diagram of six regional nodes plus Front Door connected by labelled arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The only acronyms are RTO and RPO, defined in full in the subtitle, plus common SQL and HTTPS; captions use full words like 'Balancer' and 'Storage' rather than new short forms."
+        "evidence": "RTO and RPO are expanded in the subtitle; other labels use full words (Balancer, Storage, Database) plus standard HTTPS and SQL."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black West captions and dark-grey East captions sit on the pale grey band fill, and the blue 'Writes orders' and 'Routes traffic west' labels are bold over white/pale grey."
+        "evidence": "Black West node text on pale grey, blue 'Writes orders' on pale grey and medium-grey East text on pale grey are all clearly legible."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Top-left title in large bold near-black and the regular-weight RTO/RPO line beneath it both sit on white with strong contrast."
+        "evidence": "Bold dark navy title and black RTO/RPO subtitle sit on plain white at top left."
       }
     }
   },
@@ -304,6 +304,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Bold near-black title 'Shop traffic moves to West US 2 when East US 2 fails' on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:72816268c089e424771f2668f2a5e7dea0fcd16172d0529798530a92fae11241",
+      "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
+      "images": {
+        "house": "sha256:b1d4ec7d707017f7e8cd6ee3b10d88a3e88c43d04a83f7dc9dff476a122e18c7"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "The top band, holding Shop East, Orders East and Backups East, is headed 'East US 2 primary offline after 3 failed probes'; the bottom band is headed 'West US 2 passive standby now serving'."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A vertical grey arrow drops from Orders East's database tile into Orders West, captioned 'Copies writes with a delay Before failover', separate from the blue Writes orders and HTTPS lines."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "A circled X sits by the top-band title naming East US 2 as primary offline 'after 3 failed probes', the condition that causes the switch."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Dashed grey 'Shop traffic HTTPS' climbs from Front Door to Shop East ('Normally serves shoppers'); solid blue 'Routes traffic west HTTPS' goes to Shop West, captioned 'Serves after failover'."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Line two of the header states RTO 5 min and RPO 5 s, both spelled out as recovery time objective and recovery point objective."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Steering (Front Door), workloads (Shop East/West) and stores (Orders and Backups per region) share one tile-plus-three-line format; only the West path is blue, keeping failover central despite the extra Backups column."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "Lines carry their own words (SQL, nightly, Writes orders, Routes traffic west) and every tile has a role line such as 'Promoted replica' or 'Keeps copies', with band status headers, so no legend appears."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each three-line caption is centred directly beneath its own tile (e.g. 'Orders West / Promoted replica / Database'), and each 'nightly' tag sits on the arrow into its Backups tile."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Captions use the headline's plain wording: 'Routes traffic west' echoes 'Shop traffic moves to West US 2', and the band headers repeat 'East US 2' and 'West US 2'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the exhibit is a two-row grid of seven service tiles with captions underneath and connecting arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only acronyms are RTO and RPO, defined in full in the subtitle, plus common SQL and HTTPS; captions use full words like 'Balancer' and 'Storage' rather than new short forms."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black West captions and dark-grey East captions sit on the pale grey band fill, and the blue 'Writes orders' and 'Routes traffic west' labels are bold over white/pale grey."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Top-left title in large bold near-black and the regular-weight RTO/RPO line beneath it both sit on white with strong contrast."
           }
         }
       }

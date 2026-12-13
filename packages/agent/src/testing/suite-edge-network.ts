@@ -36,6 +36,10 @@ const edgeScript = (slide: string, links: readonly (typeof edgeLinks)[number][])
     links,
   })} })`
 
+const weightOf = (legs: ReturnType<typeof looksOf>, name: string) =>
+  doom.propOf(legs.find(({ node }) => doom.propOf(node, "name") === `Leg: ${name}`)?.node ?? legs[0]!.node, "stroke")
+    ?.weight ?? 0
+
 const edgeNetwork: Scenario = {
   id: "edge-network-cloudfront-cache-miss",
   prompt:
@@ -52,7 +56,7 @@ const edgeNetwork: Scenario = {
       legs.length === 3 &&
       drawn.filter(({ node, text }) => doom.propOf(node, "name")?.startsWith("Protocol: ") && text === "HTTPS")
         .length === 3 &&
-      legs.filter(({ node }) => doom.propOf(node, "stroke")?.dash === "dash").length === 2
+      weightOf(legs, "San Francisco to Boardman") > weightOf(legs, "Seattle to Portland")
     )
   },
   wrong: (slide) => edgeScript(slide, []),

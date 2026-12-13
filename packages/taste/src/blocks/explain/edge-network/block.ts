@@ -262,7 +262,7 @@ export const edgeNetwork = defineBlock({
       type: "frame",
       name: "Geographic routes",
       props: { box: { ...box, ...room }, sizing: fixed },
-      children: markedSites(sites, legs, centres, room, litLegs(legs, focus), kit),
+      children: markedSites(sites, legs, centres, room, litLegs(legs, focus), `${title} ${subtitle}`, kit),
     }
     const basemap: LayoutFrame = { type: "frame", name: "Basemap", children: [background, clippedLand] }
     return mapFrame(
