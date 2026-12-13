@@ -1,0 +1,73 @@
+{
+  "block": "architecture",
+  "definition": "sha256:3f58f5af320789f5d91dd09a6807ff5938a109a3f22d34522ef849d5a1f3a878",
+  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:6f701e8cb79217a23c03912097422c4b77c788414610a96df3c7397bfacfc509"
+  },
+  "answers": {
+    "house": {
+      "architecture-key": {
+        "answer": "yes",
+        "evidence": "The footer shows gray and blue lines with triangular arrowheads, filled and outlined node circles, and a pale layer swatch. It explains those treatments without repeating the group names or relationship labels."
+      },
+      "architecture-one-way-lines": {
+        "answer": "yes",
+        "evidence": "Mobile app and Web shop each have their own arrowhead at Orders API. Orders API sends one arrow to Ledger and one to Orders DB, each with a single head at the destination."
+      },
+      "architecture-line-labels": {
+        "answer": "yes",
+        "evidence": "Both client arrows toward Orders API say Places orders. The API arrows toward Ledger and Orders DB say Records payments and Writes orders respectively."
+      },
+      "architecture-protocol": {
+        "answer": "yes",
+        "evidence": "HTTPS sits under Places orders on both client links. SQL sits under Records payments on the Ledger link and Writes orders on the Orders DB link."
+      },
+      "architecture-one-level": {
+        "answer": "yes",
+        "evidence": "The two client apps, Orders API, and the two databases appear as peer containers. Kotlin, React, Node.js and PostgreSQL appear as text within their containers, with no embedded components."
+      },
+      "architecture-group-named": {
+        "answer": "yes",
+        "evidence": "The three pale bands each have a heading, with CLIENTS above Mobile app, SERVICES above Orders API and DATA above Ledger."
+      },
+      "architecture-consistent-lines": {
+        "answer": "yes",
+        "evidence": "The Mobile app and Ledger path links share a thin solid blue stroke and filled triangular head. The Web shop and Orders DB links share a thin solid gray stroke and the same head shape."
+      },
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "One pale rectangle surrounds Mobile app and Web shop together, another surrounds Ledger and Orders DB together, and the middle rectangle surrounds Orders API."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "The five icons have bold names directly underneath: Mobile app, Web shop, Orders API, Ledger and Orders DB."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "The dark navy names such as Orders API measure 15.75:1 against the pale band, and the muted text used for lines like API, Node.js measures 5.59:1 against the band."
+      },
+      "legend-stack-order": {
+        "answer": "n/a",
+        "evidence": "There is no stack of data segments. The bottom key decodes relationship arrows, filled and outlined nodes, and the pale grouping band in a three-column diagram."
+      },
+      "legend-unboxed": {
+        "answer": "yes",
+        "evidence": "The five key entries form one open row on the white slide below the bands. The pale Layer swatch is the only rectangle in the row."
+      },
+      "legend-second-cue": {
+        "answer": "yes",
+        "evidence": "The key pairs solid disks with on-path nodes, hollow circles with other nodes, and a rectangle with group bands. The Path link entry is bold like the labels on the straight path arrows, while the gray links have regular-weight labels and right-angle bends."
+      },
+      "legend-contrast": {
+        "answer": "yes",
+        "evidence": "The bottom row uses dark navy lettering on white, including the regular Call or data flow label and bold Path link label. The solid text pixels measure 17.37:1 against white."
+      }
+    }
+  }
+}

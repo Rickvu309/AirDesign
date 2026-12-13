@@ -1,75 +1,14 @@
 {
   "block": "architecture",
-  "definition": "sha256:7b82cd8a4d8ca79b9b74c0a6a6fb54ff4cf7154ac58b92c8d03b19969c19e0db",
+  "definition": "sha256:3f58f5af320789f5d91dd09a6807ff5938a109a3f22d34522ef849d5a1f3a878",
   "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
-  "images": {
-    "house": "sha256:5ed431ae0749f8ec23db6c2584548a4fa62a68556d0b6486aa44b76ba5e1ca60"
-  },
-  "answers": {
-    "house": {
-      "architecture-key": {
-        "answer": "yes",
-        "evidence": "Key row under the diagram has five entries: grey arrow 'Call or data flow', thick navy box 'Part on the path', thin grey box 'Other part', navy arrow 'Path link', pale box 'Layer'. These cover both line colours, the arrowhead, both node border weights and the group border; the key does not repeat the CLIENTS, SERVICES or DATA names or the HTTPS and SQL labels already shown in place."
-      },
-      "architecture-one-way-lines": {
-        "answer": "yes",
-        "evidence": "Four lines, each with one filled arrowhead at the dependency end only: Mobile app to Orders API, Web shop to Orders API, Orders API to Ledger, Orders API to Orders DB. No line has a head at both ends, and no two-way exchange is drawn."
-      },
-      "architecture-line-labels": {
-        "answer": "yes",
-        "evidence": "Every line has an intent label in its gap: 'Places orders' (Mobile app to API), 'Places orders' (Web shop to API), 'Records payments' (API to Ledger), 'Writes orders' (API to Orders DB). Each is a verb phrase that reads in the arrow direction, and none is a bare 'Uses'."
-      },
-      "architecture-protocol": {
-        "answer": "yes",
-        "evidence": "Each line between separate containers has a protocol line under its intent label: HTTPS under both 'Places orders' labels, SQL under 'Records payments' and under 'Writes orders'."
-      },
-      "architecture-one-level": {
-        "answer": "yes",
-        "evidence": "All five nodes are containers at the same level, each tagged with a technology: Mobile app (native, Kotlin), Web shop (web app, React), Orders API (API, Node.js), Ledger and Orders DB (databases, PostgreSQL). No internal components or code detail are drawn inside any node."
-      },
-      "architecture-group-named": {
-        "answer": "yes",
-        "evidence": "The three enclosing boxes carry small-caps headings at their top edge: CLIENTS (left), SERVICES (middle), DATA (right). No unnamed boundary or band appears."
-      },
-      "architecture-consistent-lines": {
-        "answer": "yes",
-        "evidence": "Measured: both path links (Mobile app to API, API to Ledger) are navy rgb(6,31,121), about 2px with anti-aliasing, solid, with the same filled head. Both call or data flow lines (Web shop to API, API to Orders DB) are grey rgb(86,99,111), about 2px, solid, with the same head, and the key defines the two kinds. Within each kind the weight, type and head match, and every line is orthogonal."
-      },
-      "architecture-group-enclosure": {
-        "answer": "yes",
-        "evidence": "Mobile app and Web shop sit inside the CLIENTS box. Orders API sits inside the SERVICES box. Ledger and Orders DB both sit inside the DATA box, which spans the full height of both. The grouping is a drawn boundary, not just a shared colour."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every node has a bold name under its icon: 'Mobile app', 'Web shop', 'Orders API', 'Ledger' and 'Orders DB', each followed by a purpose line and a technology line."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Measured from the PNG on the white background: names and labels are near-black or navy at about 17:1. The grey technology lines ('Native app, Kotlin', 'API, Node.js') and the small-caps group headings are rgb(86,99,111), 6.16:1. All pass 4.5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack with a separate key: this is a node and line architecture diagram, and its key lists a grey call arrow, a thick navy box, a thin grey box, a navy link arrow and a pale layer box, not stacked segments."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key is one row of swatches and text centred below the diagram, with no outline, fill or card around it. The small rectangles are samples of the node and layer borders, not a frame around the key."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Key entries match marks by more than hue. The thick navy box has a border about 4px against about 2px for the thin grey 'Other part' box. 'Path link' is set in bold like the bold labels on the navy lines. Shape separates line entries from box entries, and the layer swatch matches the large enclosing frames. Concern: the navy and grey line weights are close at about 2px, so on the lines hue and bold text do most of the work."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Measured: key text 'Call or data flow', 'Part on the path', 'Other part' and 'Layer' is dark text at about 6.2:1 or higher on white, and the bold 'Path link' is navy at about 17:1 or higher. All pass 4.5:1. The pale Layer swatch border is only 1.36:1, but it is a graphic, not text."
-      }
-    }
-  },
+  "images": {},
+  "answers": {},
   "history": [
     {
       "definition": "sha256:825cf757effaab83fe6d9119f5a36b3f09576cef025156ffef8cdc333cef78e6",
@@ -706,6 +645,188 @@
           }
         }
       }
+    },
+    {
+      "definition": "sha256:7b82cd8a4d8ca79b9b74c0a6a6fb54ff4cf7154ac58b92c8d03b19969c19e0db",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:5ed431ae0749f8ec23db6c2584548a4fa62a68556d0b6486aa44b76ba5e1ca60"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Key row under the diagram has five entries: grey arrow 'Call or data flow', thick navy box 'Part on the path', thin grey box 'Other part', navy arrow 'Path link', pale box 'Layer'. These cover both line colours, the arrowhead, both node border weights and the group border; the key does not repeat the CLIENTS, SERVICES or DATA names or the HTTPS and SQL labels already shown in place."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Four lines, each with one filled arrowhead at the dependency end only: Mobile app to Orders API, Web shop to Orders API, Orders API to Ledger, Orders API to Orders DB. No line has a head at both ends, and no two-way exchange is drawn."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Every line has an intent label in its gap: 'Places orders' (Mobile app to API), 'Places orders' (Web shop to API), 'Records payments' (API to Ledger), 'Writes orders' (API to Orders DB). Each is a verb phrase that reads in the arrow direction, and none is a bare 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Each line between separate containers has a protocol line under its intent label: HTTPS under both 'Places orders' labels, SQL under 'Records payments' and under 'Writes orders'."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five nodes are containers at the same level, each tagged with a technology: Mobile app (native, Kotlin), Web shop (web app, React), Orders API (API, Node.js), Ledger and Orders DB (databases, PostgreSQL). No internal components or code detail are drawn inside any node."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The three enclosing boxes carry small-caps headings at their top edge: CLIENTS (left), SERVICES (middle), DATA (right). No unnamed boundary or band appears."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Measured: both path links (Mobile app to API, API to Ledger) are navy rgb(6,31,121), about 2px with anti-aliasing, solid, with the same filled head. Both call or data flow lines (Web shop to API, API to Orders DB) are grey rgb(86,99,111), about 2px, solid, with the same head, and the key defines the two kinds. Within each kind the weight, type and head match, and every line is orthogonal."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside the CLIENTS box. Orders API sits inside the SERVICES box. Ledger and Orders DB both sit inside the DATA box, which spans the full height of both. The grouping is a drawn boundary, not just a shared colour."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name under its icon: 'Mobile app', 'Web shop', 'Orders API', 'Ledger' and 'Orders DB', each followed by a purpose line and a technology line."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Measured from the PNG on the white background: names and labels are near-black or navy at about 17:1. The grey technology lines ('Native app, Kotlin', 'API, Node.js') and the small-caps group headings are rgb(86,99,111), 6.16:1. All pass 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate key: this is a node and line architecture diagram, and its key lists a grey call arrow, a thick navy box, a thin grey box, a navy link arrow and a pale layer box, not stacked segments."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key is one row of swatches and text centred below the diagram, with no outline, fill or card around it. The small rectangles are samples of the node and layer borders, not a frame around the key."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Key entries match marks by more than hue. The thick navy box has a border about 4px against about 2px for the thin grey 'Other part' box. 'Path link' is set in bold like the bold labels on the navy lines. Shape separates line entries from box entries, and the layer swatch matches the large enclosing frames. Concern: the navy and grey line weights are close at about 2px, so on the lines hue and bold text do most of the work."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Measured: key text 'Call or data flow', 'Part on the path', 'Other part' and 'Layer' is dark text at about 6.2:1 or higher on white, and the bold 'Path link' is navy at about 17:1 or higher. All pass 4.5:1. The pale Layer swatch border is only 1.36:1, but it is a graphic, not text."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "architecture-key",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-one-way-lines",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-line-labels",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-protocol",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-one-level",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-group-named",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-consistent-lines",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "architecture-group-enclosure",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-name",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "node-contrast",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-stack-order",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-unboxed",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-second-cue",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "legend-contrast",
+          "reasons": [
+            "This review covered square symbols and the old branch positions. Both vendors have now reviewed the revised drawing."
+          ],
+          "settledBy": []
+        }
+      ]
     }
   ]
 }
