@@ -43,6 +43,18 @@
   ],
   "ownArtwork": [
     {
+      "file": "packages/taste/src/families/elements/air.ts",
+      "reason": "rain, snow, smoke and dust drawn by us with tapered paths and branching arms"
+    },
+    {
+      "file": "packages/taste/src/families/elements/fire.ts",
+      "reason": "flames, sparks and embers drawn by us with cut paper cores and faceted edges"
+    },
+    {
+      "file": "packages/taste/src/families/elements/water.ts",
+      "reason": "drops, ripples, glints, foam and a wave crest drawn by us with curved ink paths"
+    },
+    {
       "file": "packages/taste/src/families/manga/face.json",
       "reason": "head contours, facial landmarks and eye shapes drawn by us for the Ferry shift manga study"
     },
