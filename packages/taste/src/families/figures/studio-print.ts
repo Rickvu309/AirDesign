@@ -24,7 +24,7 @@ type PrintGlyphs = {
   >
 }
 
-const ink = counts({ roughness: 0.55, color: 0.008, muted: 0.55 })
+const ink = counts({ roughness: 0.55, black: 0.008, muted: 0.55 })
 
 export function inkOf(
   { material, color }: Print,
@@ -36,7 +36,7 @@ export function inkOf(
     return { ...muted, color: [muted.color[0] * ink.muted, muted.color[1] * ink.muted, muted.color[2] * ink.muted] }
   if (material !== undefined) return { ...materials.get(material)!, transmission: 0 }
   return {
-    color: color === undefined ? [ink.color, ink.color, ink.color] : colorOf(color, "print color"),
+    color: color === undefined ? [ink.black, ink.black, ink.black] : colorOf(color, "print color"),
     metalness: 0,
     roughness: ink.roughness,
     coat: 0,
@@ -45,13 +45,15 @@ export function inkOf(
   }
 }
 
+const segment = counts({ quadratic: 2, cubic: 3, edge: 4, endX: 2, endY: 3, grid: 8 })
+
 export const printCaps = counts({
   text: 64,
   perPart: 48,
   perScene: 160,
   curve: 6,
   facing: 0.3,
-  near: 2,
+  depth: 2,
   wrapAcross: 0.8,
 })
 
@@ -73,7 +75,7 @@ export type Print = {
   readonly face: string
   readonly font: string
   readonly drawnIn: string
-  readonly size: number
+  readonly capital: number
   readonly at: Point
   readonly facing: Facing
   readonly wrap?: Axis
@@ -155,7 +157,7 @@ export function readPrints(raw: unknown, part: string, materials: ReadonlyMap<st
     return {
       text,
       ...faceFor(font, item.bold === true, where),
-      size: number(figureFacts.smallest, figureFacts.reach)(item.size, `${where} size`),
+      capital: number(figureFacts.smallest, figureFacts.reach)(item.size, `${where} size`),
       at: place(item.at, `${where} at`),
       facing,
       ...(wrap === undefined ? {} : { wrap }),
@@ -205,13 +207,16 @@ function outlineOf(face: string, at: number): Outline {
       sy = y
     } else if (command === "L") line(x + next(), y + next())
     else if (command === "Q" || command === "C") {
-      const count = command === "Q" ? 2 : 3
+      const count = command === "Q" ? segment.quadratic : segment.cubic
       const points: number[] = [x, y]
       for (let k = 0; k < count; k++) points.push(x + next(), y + next())
       for (let s = 1; s <= printCaps.curve; s++) {
         const u = s / printCaps.curve,
           v = 1 - u
-        const weights = count === 2 ? [v * v, 2 * v * u, u * u] : [v * v * v, 3 * v * v * u, 3 * v * u * u, u * u * u]
+        const weights =
+          count === segment.quadratic
+            ? [v * v, segment.quadratic * v * u, u * u]
+            : [v * v * v, segment.cubic * v * v * u, segment.cubic * v * u * u, u * u * u]
         let px = 0,
           py = 0
         for (let k = 0; k < weights.length; k++) {
@@ -267,17 +272,27 @@ function lineOf({ text, face }: Print) {
   return { placed, width: x }
 }
 
-const samples = [-1, -3, 3, -1, 1, 3, -3, 1].map((step) => step / 8)
+const offsets = counts({ near: 1, far: 3 })
+const samples = [
+  -offsets.near,
+  -offsets.far,
+  offsets.far,
+  -offsets.near,
+  offsets.near,
+  offsets.far,
+  -offsets.far,
+  offsets.near,
+].map((step) => step / segment.grid)
 
 let near = false
 
 function windingOf(edges: Float64Array, u: number, v: number, soft = 0) {
   let winding = 0
-  for (let k = 0; k < edges.length; k += 4) {
+  for (let k = 0; k < edges.length; k += segment.edge) {
     const x0 = edges[k]!,
       y0 = edges[k + 1]!,
-      x1 = edges[k + 2]!,
-      y1 = edges[k + 3]!
+      x1 = edges[k + segment.endX]!,
+      y1 = edges[k + segment.endY]!
     if (
       soft &&
       !near &&
@@ -331,7 +346,7 @@ export function printOf(
     const low = Math.min(0, ...placed.map((glyph) => glyph.low)),
       high = Math.max(0, ...placed.map((glyph) => glyph.high))
     const cap = capOf(print.face)
-    const em = print.size / cap
+    const em = print.capital / cap
     const along = Math.abs(dotOf(right, [sx, sy, sz])) || 1,
       upward = Math.abs(dotOf(up, [sx, sy, sz])) || 1
     const turn = print.turn * rate
@@ -375,7 +390,7 @@ export function printOf(
       const q: Point = [p[0] - print.at[0], p[1] - print.at[1], p[2] - print.at[2]]
       let u: number, v: number
       if (k === undefined) {
-        if (dotOf(normal, n) < printCaps.facing || Math.abs(dotOf(q, n)) > print.size * printCaps.near) continue
+        if (dotOf(normal, n) < printCaps.facing || Math.abs(dotOf(q, n)) > print.capital * printCaps.depth) continue
         u = dotOf(q, right)
         v = dotOf(q, up)
       } else {
