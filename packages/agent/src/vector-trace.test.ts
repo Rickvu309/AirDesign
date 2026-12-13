@@ -92,7 +92,7 @@ it("keeps all isolated ink dots across tile and layer boundaries", async () => {
   expect(dots).toBe(52 * 16)
 })
 
-it("limits reads across drawings in a script and refuses mixed input before decoding", async () => {
+it("limits passes even when drawings reuse the same pixels and refuses mixed input before decoding", async () => {
   let reads = 0
   const { run, view } = await canvas({
     traceImage: async () => {
@@ -117,7 +117,7 @@ it("limits reads across drawings in a script and refuses mixed input before deco
   const refused = await run(setup + "for(let i=0;i<5;i++)draw({parent,paths:[{trace}]})")
   expect(refused.ok).toBe(false)
   expect(view()).toBe(before)
-  expect(reads).toBe(4)
+  expect(reads).toBe(1)
 })
 
 it("gives a solid stamp one tight frame without seams even at a large trace size", async () => {
@@ -154,4 +154,67 @@ it("overlaps adjacent ink across tile seams but keeps the cutout clear", async (
   for (const s of doom.pathSegments(left.geometry.d)) {
     if (s.kind !== "close" && s.to.y > 0.55) expect(s.to.x * left.box.w).toBeLessThan(95.1)
   }
+})
+
+it("separates a cropped red accent from linework with one read and keeps the passes aligned", async () => {
+  const reads: unknown[] = []
+  const crop = { x: 300, y: 50, w: 120, h: 40 }
+  const { draw, node } = await canvas({
+    traceImage: async (_deck: string, hash: string, size: number, region: unknown) => {
+      reads.push({ hash, size, region })
+      return { width: 3, height: 1, rgba: Uint8Array.from([240, 20, 10, 255, 0, 0, 0, 255, 0, 0, 0, 0]) }
+    },
+  })
+  const trace = { image, box, crop, size: 120 }
+  const [accent, ink] = await draw([
+    { name: "Accent", fill: "accent1", trace: { ...trace, channel: "blue" } },
+    { name: "Line", trace: { ...trace, channel: "red" } },
+  ])
+  expect(reads).toEqual([{ hash: image, size: 120, region: crop }])
+  expect(node(doom.parentOf(accent!)!.id)).toMatchObject({ box: { x: 40, y: 90, w: 80, h: 40 } })
+  expect(accent).toMatchObject({ name: "Accent", box: { x: 0, w: 80 } })
+  expect(ink).toMatchObject({ name: "Line", box: { x: 40, w: 40 } })
+})
+
+it("never reuses another panel, source, resolution or execution", async () => {
+  let reads = 0
+  const { draw } = await canvas({
+    traceImage: async () => {
+      reads++
+      return sampleInk(["#"])
+    },
+  })
+  const crop = { x: 0, y: 0, w: 100, h: 100 }
+  const trace = { image, box, crop }
+  await draw([
+    { trace },
+    { trace: { ...trace, crop: { ...crop, y: 1 } } },
+    { trace: { ...trace, size: 120 } },
+    { trace: { ...trace, image: "b".repeat(64) } },
+  ])
+  await draw([{ trace: { ...trace, image: "b".repeat(64) } }])
+  expect(reads).toBe(5)
+})
+
+it("refuses invalid source rectangles and channels before reading", async () => {
+  let reads = 0
+  const { run, view } = await canvas({
+    traceImage: async () => {
+      reads++
+      return sampleInk(["#"])
+    },
+  })
+  const before = view()
+  for (const extra of [
+    { channel: "pink" },
+    { channel: 1 },
+    { crop: null },
+    { crop: [] },
+    ...[{ x: -1 }, { x: 0.1 }, { h: 0 }, { foo: 2 }, { w: 1e20 }].map((part) => ({ crop: { ...box, ...part } })),
+  ]) {
+    const result = await run("draw({parent,paths:[{trace:" + JSON.stringify({ image, box, ...extra }) + "}]})")
+    expect(result.ok).toBe(false)
+    expect(view()).toBe(before)
+  }
+  expect(reads).toBe(0)
 })

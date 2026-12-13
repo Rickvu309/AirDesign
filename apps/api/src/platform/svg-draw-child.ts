@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 import { acceptedMedia, cleanSvg, inkBox, inkDrawSize, mediaTypeOf, svgSignature, svgToInk } from "@airdesign/doom"
 import sharp from "sharp"
 
-import type { PictureAsked, PictureDone } from "./svg-draw.js"
+import type { Crop, PictureAsked, PictureDone } from "./svg-draw.js"
 
 const memoryBytes = Number(process.argv[2]) * 1_048_576
 
@@ -21,8 +21,24 @@ const bytesOf = (data: Buffer) => new Uint8Array(data.buffer, data.byteOffset, d
 
 type Asked<Op extends PictureAsked["op"]> = Extract<PictureAsked, { readonly op: Op }>
 
-async function rgbaOf(bytes: Uint8Array, density: number, width: number, height: number, fit: "fill" | "inside") {
-  const { data, info } = await sharp(bytes, { density, limitInputPixels: false })
+async function croppedOf(bytes: Uint8Array, density: number, crop: Crop | undefined) {
+  const read = sharp(bytes, { density, limitInputPixels: false }).autoOrient()
+  if (crop === undefined) return read
+  const { autoOrient } = await sharp(bytes, { density, limitInputPixels: false }).metadata()
+  if (crop.x + crop.w > autoOrient.width || crop.y + crop.h > autoOrient.height) throw new RangeError("crop")
+  return read.extract({ left: crop.x, top: crop.y, width: crop.w, height: crop.h })
+}
+
+async function rgbaOf(
+  bytes: Uint8Array,
+  density: number,
+  width: number,
+  height: number,
+  fit: "fill" | "inside",
+  crop?: Crop,
+) {
+  const read = await croppedOf(bytes, density, crop)
+  const { data, info } = await read
     .resize(width, height, { fit })
     .ensureAlpha()
     .raw()
@@ -31,7 +47,10 @@ async function rgbaOf(bytes: Uint8Array, density: number, width: number, height:
 }
 
 async function drawn(asked: Asked<"draw">): Promise<PictureDone> {
-  return { id: asked.id, ...(await rgbaOf(asked.bytes, asked.density, asked.width, asked.height, asked.fit)) }
+  return {
+    id: asked.id,
+    ...(await rgbaOf(asked.bytes, asked.density, asked.width, asked.height, asked.fit, asked.crop)),
+  }
 }
 
 async function cut(asked: Asked<"cut">): Promise<PictureDone> {

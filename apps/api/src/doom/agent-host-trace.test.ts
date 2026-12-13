@@ -14,22 +14,52 @@ const email = "maker@example.com"
 const png = await sharp({ create: { width: 200, height: 100, channels: 3, background: { r: 0, g: 0, b: 0 } } })
   .png()
   .toBuffer()
-const sha256 = storedPicture(createHash("sha256").update(png).digest("hex"))
+const halves = await sharp({ create: { width: 200, height: 100, channels: 3, background: { r: 0, g: 0, b: 0 } } })
+  .composite([
+    {
+      input: { create: { width: 100, height: 100, channels: 3, background: { r: 255, g: 255, b: 255 } } },
+      left: 100,
+      top: 0,
+    },
+  ])
+  .png()
+  .toBuffer()
+const turned = await sharp({ create: { width: 60, height: 20, channels: 3, background: { r: 0, g: 0, b: 0 } } })
+  .composite([
+    {
+      input: { create: { width: 30, height: 20, channels: 3, background: { r: 255, g: 255, b: 255 } } },
+      left: 0,
+      top: 0,
+    },
+  ])
+  .jpeg({ quality: 100 })
+  .withMetadata({ orientation: 6 })
+  .toBuffer()
+const named = (bytes: Buffer) => storedPicture(createHash("sha256").update(bytes).digest("hex"))
+const sha256 = named(png)
+const halved = named(halves)
+const rotated = named(turned)
 const unknown = storedPicture("c".repeat(64))
-const key = `media/maker/${mine}/${sha256}`
+const pictures = new Map<string, Uint8Array>([
+  [sha256, png],
+  [halved, halves],
+  [rotated, turned],
+])
+const keyOf = (hash: unknown) => `media/maker/${mine}/${String(hash)}`
 
 const db = {
   query: async (sql: string, values: readonly unknown[]) => {
     if (sql.includes("deck_role"))
       return { rows: [{ role: (values[0] === mine || values[0] === other) && values[1] === email ? "owner" : null }] }
-    const held = (values[0] === mine || values[0] === theirs) && values[1] === sha256
-    return { rows: held ? [{ key, bytes: png.byteLength, account: email, fits: true }] : [] }
+    const picture = pictures.get(String(values[1]))
+    const held = (values[0] === mine || values[0] === theirs) && picture !== undefined
+    return { rows: held ? [{ key: keyOf(values[1]), bytes: picture.byteLength, account: email, fits: true }] : [] }
   },
 } as unknown as Sql
 
 function host() {
   const originals = new LocalOriginalStore()
-  originals.objects.set(key, new Uint8Array(png))
+  for (const [hash, bytes] of pictures) originals.objects.set(keyOf(hash), new Uint8Array(bytes))
   return agentHost({ deck: db, email, originals } as unknown as Parameters<typeof agentHost>[0])
 }
 
@@ -48,4 +78,54 @@ it("traces nothing for a picture only another of the agent's decks holds, a deck
   expect(await traces.traceImage!(mine, unknown, 64)).toBeUndefined()
   expect(await traces.traceImage!(mine, sha256, 8)).toBeUndefined()
   expect(await traces.traceImage!(mine, sha256, 1_601)).toBeUndefined()
+}, 60_000)
+
+const shade = (rgba: Uint8Array) => {
+  let sum = 0
+  for (let at = 0; at < rgba.length; at += 4) sum += rgba[at]!
+  return sum / (rgba.length / 4)
+}
+
+it("traces only the asked panel of a picture, scaled after the cut to fit the asked square", async () => {
+  const traces = host()
+  const white = await traces.traceImage!(mine, halved, 64, { x: 100, y: 0, w: 100, h: 100 })
+  const black = await traces.traceImage!(mine, halved, 64, { x: 0, y: 0, w: 100, h: 100 })
+  const corner = await traces.traceImage!(mine, halved, 40, { x: 190, y: 90, w: 10, h: 10 })
+  if (!white || typeof white === "string" || !black || typeof black === "string") throw Error("expected pixels")
+  if (!corner || typeof corner === "string") throw Error("expected pixels")
+  expect([white.width, white.height, black.width, black.height]).toEqual([64, 64, 64, 64])
+  expect(shade(white.rgba)).toBe(255)
+  expect(shade(black.rgba)).toBe(0)
+  expect([corner.width, corner.height, shade(corner.rgba)]).toEqual([40, 40, 255])
+}, 60_000)
+
+it("cuts a panel from the picture as a person sees it, turned by its orientation", async () => {
+  const traces = host()
+  const top = await traces.traceImage!(mine, rotated, 30, { x: 0, y: 0, w: 20, h: 30 })
+  const bottom = await traces.traceImage!(mine, rotated, 30, { x: 0, y: 30, w: 20, h: 30 })
+  if (!top || typeof top === "string" || !bottom || typeof bottom === "string") throw Error("expected pixels")
+  expect([top.width, top.height]).toEqual([20, 30])
+  expect(shade(top.rgba)).toBeGreaterThan(240)
+  expect(shade(bottom.rgba)).toBeLessThan(15)
+  expect(await traces.traceImage!(mine, rotated, 30, { x: 0, y: 0, w: 60, h: 20 })).toBeUndefined()
+}, 60_000)
+
+it("traces nothing for a panel outside the picture or not whole pixels, the same answer as a picture it cannot read", async () => {
+  const traces = host()
+  const panels = [
+    { x: 101, y: 0, w: 100, h: 100 },
+    { x: 0, y: 1, w: 200, h: 100 },
+    { x: 200, y: 0, w: 1, h: 1 },
+    { x: -1, y: 0, w: 10, h: 10 },
+    { x: 0, y: 0, w: 0, h: 10 },
+    { x: 0, y: 0, w: 10.5, h: 10 },
+    { x: Number.NaN, y: 0, w: 10, h: 10 },
+    { x: 0, y: 0, w: Number.POSITIVE_INFINITY, h: 10 },
+    { x: 2 ** 53, y: 0, w: 10, h: 10 },
+  ]
+  for (const panel of panels) expect(await traces.traceImage!(mine, halved, 64, panel)).toBeUndefined()
+  expect(await traces.traceImage!(theirs, halved, 64, { x: 0, y: 0, w: 10, h: 10 })).toBeUndefined()
+  expect(await traces.traceImage!(mine, unknown, 64, { x: 0, y: 0, w: 10, h: 10 })).toBeUndefined()
+  const whole = await traces.traceImage!(mine, halved, 64, { x: 0, y: 0, w: 200, h: 100 })
+  expect(whole).toMatchObject({ width: 64, height: 32 })
 }, 60_000)

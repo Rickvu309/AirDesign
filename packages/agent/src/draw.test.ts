@@ -247,12 +247,17 @@ it("runs the manga guide and lets a translator change a balloon independently", 
   const script = String(answer.fields.text).split("```")[1]!
   const result = await run(script + '\nupdate({target:scene.letters[0],text:"Ở ĐÂY!"});\nscene')
   expect(result.ok, JSON.stringify(result.fields)).toBe(true)
-  const scene = result.fields.result as { parent: string; letters: [string]; art: { id: string; paths: string[] } }
+  const scene = result.fields.result as {
+    parent: string
+    letters: [string, string]
+    art: { id: string; paths: string[] }
+  }
   expect(node(scene.parent)).toMatchObject({ type: "frame", clip: true })
   expect(node(scene.letters[0])).toMatchObject({ parent: { id: scene.parent }, text: { chars: "Ở ĐÂY!" } })
+  for (const id of scene.letters) expect(node(id)).toMatchObject({ name: "Balloon", geometry: { kind: "path" } })
   expect(node(scene.art.id)).toMatchObject({ type: "frame", parent: { id: scene.parent } })
   expect(scene.art.paths.map((id) => node(id).name)).toEqual(
-    expect.arrayContaining(["Tone", "Focus lines", "Hatching", "Balloon", "Border"]),
+    expect.arrayContaining(["Tone", "Focus lines", "Hatching", "Border"]),
   )
 })
 

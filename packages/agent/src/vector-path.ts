@@ -180,6 +180,53 @@ function blend(a: Guide, b: Guide, t: number): Guide {
   })
 }
 
+function apart(a: readonly number[], b: readonly number[]) {
+  return Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!)
+}
+
+function facing(a: Guide, b: Guide): Guide {
+  const same = apart(a[0]!, b[0]!) + apart(a.at(-1)!, b.at(-1)!)
+  const crossed = apart(a[0]!, b.at(-1)!) + apart(a.at(-1)!, b[0]!)
+  return crossed < same ? b.toReversed() : b
+}
+
+function stations(guide: Guide) {
+  const run = [0]
+  for (let i = 1; i < guide.length; i++) run.push(run[i - 1]! + apart(guide[i - 1]!, guide[i]!))
+  const total = run.at(-1)!
+  return run.map((d, i) => (total > 0 ? d / total : i / (guide.length - 1)))
+}
+
+function resample(guide: Guide, at: readonly number[], to: readonly number[]): Guide {
+  let i = 0
+  return to.map((f) => {
+    while (i < at.length - 2 && at[i + 1]! < f) i++
+    const span = at[i + 1]! - at[i]!
+    const t = span > 0 ? Math.min(Math.max((f - at[i]!) / span, 0), 1) : 0
+    const [x, y, w] = guide[i]!
+    const [u, v, r] = guide[i + 1]!
+    return [x + (u - x) * t, y + (v - y) * t, w + (r - w) * t]
+  })
+}
+
+function matched(a: Guide, b: Guide): [Guide, Guide] {
+  const ta = stations(a)
+  const tb = stations(b)
+  const merged: number[] = []
+  let i = 0,
+    j = 0
+  while (i < ta.length || j < tb.length) {
+    const f = j >= tb.length || (i < ta.length && ta[i]! <= tb[j]!) ? ta[i++]! : tb[j++]!
+    if (!merged.length || f - merged.at(-1)! > 1e-9) merged.push(f)
+  }
+  return [resample(a, ta, merged), resample(b, tb, merged)]
+}
+
+function pair(a: Guide, b: Guide): [Guide, Guide] {
+  const c = facing(a, b)
+  return c === b && a.length === b.length ? [a, b] : matched(a, c)
+}
+
 function brushes(marks: unknown[], between: unknown) {
   if (typeof between !== "number" || !Number.isSafeInteger(between) || between < 0 || (between > 0 && marks.length < 2))
     return
@@ -188,11 +235,13 @@ function brushes(marks: unknown[], between: unknown) {
   let prev: Guide | undefined
   for (const mark of marks) {
     if (!Array.isArray(mark)) return
-    count += mark.length * (prev ? between + 1 : 1)
+    count += mark.length
     if (count > limits.svgElements || !pressure(mark)) return
     if (prev && between) {
-      if (prev.length !== mark.length) return
-      for (let j = 1; j <= between; j++) curves.push(ink(blend(prev, mark, j / (between + 1))))
+      const [a, b] = pair(prev, mark)
+      count += a.length * between
+      if (count > limits.svgElements) return
+      for (let j = 1; j <= between; j++) curves.push(ink(blend(a, b, j / (between + 1))))
     }
     curves.push(ink(mark))
     prev = mark

@@ -42,7 +42,7 @@ import { roomForCopies, roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
 import { dropMedia, keepMedia, mediaView, storedMedia, storedPixelSize } from "./media.js"
-import { busy, drawSvg } from "../platform/svg-draw.js"
+import { busy, type Crop, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
 import { findTemplates, getTemplate, useTemplate } from "./templates.js"
 import { agentSharing } from "./agent-sharing.js"
@@ -55,6 +55,9 @@ import { shownLogoAddress } from "../platform/logo-dev.js"
 const measureBudget = 2_500
 
 const traceSides = { least: 16, most: 1_600 } as const
+
+const cropShaped = (crop: Crop) =>
+  [crop.x, crop.y, crop.w, crop.h].every(Number.isSafeInteger) && crop.x >= 0 && crop.y >= 0 && crop.w > 0 && crop.h > 0
 
 const refusal = (kind: Exclude<DoomRefusal["refusal"], "edit">): DoomRefusal => ({ ok: false, refusal: kind })
 
@@ -415,12 +418,14 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         fetching.delete(found)
       }
     },
-    traceImage: async (deck, asset, size) => {
+    traceImage: async (deck, asset, size, crop) => {
       if (!Number.isInteger(size) || size < traceSides.least || size > traceSides.most) return undefined
+      if (crop !== undefined && !cropShaped(crop)) return undefined
       try {
         const bytes = await mediaView(db, { deck, sha256: asset }, email, deps.originals, limits.stored)
         if (bytes === undefined || bytes === busy) return bytes
-        return await drawSvg(email, { bytes, density: 72, width: size, height: size, fit: "inside" })
+        const ask = { bytes, density: 72, width: size, height: size, fit: "inside" } as const
+        return await drawSvg(email, crop === undefined ? ask : { ...ask, crop })
       } catch {
         return undefined
       }

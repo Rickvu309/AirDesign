@@ -24,60 +24,54 @@ const panel = (name, area, paths, words = []) => {
   const art = draw({ parent, name: name + " ink", paths: [...paths, border] });
   const letters = [];
   for (const line of words) {
-    letters.push(insert({ parent, kind: "text", textStyle: "caption", align: "center", alignV: "center", weight: "Bold", color: ink, lineHeight: 1.1, ...line }));
+    letters.push(insert({ parent, kind: "path", name: "Balloon", fill: paper, stroke: ink, strokeWidth: 2, textStyle: "caption", align: "center", alignV: "center", weight: "Bold", color: ink, lineHeight: 1.1, ...line }));
   }
   return { parent, art, letters };
 };
 const shade = (d, kind, pitch, width, endWidth = width, angle = 0) => ({
   name: "Tone", d, tone: { kind, pitch, width, endWidth, angle }, fill: ink
 });
-const burst = (x, y, inner, outer, count) => {
-  const marks = [];
-  for (let i = 0; i < count; i++) {
-    const angle = i*2*Math.PI/count;
-    const at = (r, a) => Math.round(x+r*Math.cos(a))+" "+Math.round(y+r*Math.sin(a));
-    marks.push("M"+at(inner*(1+i%5/15),angle)+"L"+at(outer,angle-0.009)+" "+at(outer,angle+0.009)+"Z");
-  }
-  return { name: "Focus lines", marks, fill: ink };
-};
-const balloon = (area, tail, text, size) => {
-  const { x, y, w, h } = area;
-  const cx = x+w/2, cy = y+h/2;
-  const a = Math.atan2((tail[1]-cy)/h,(tail[0]-cx)/w);
-  const rim = (b) => (cx+w*Math.cos(b)/2)+" "+(cy+h*Math.sin(b)/2);
-  const d = "M"+rim(a+0.12)+"A"+w/2+" "+h/2+" 0 1 1 "+rim(a-0.12)+"L"+tail.join(" ")+"Z";
-  return { outline: { name: "Balloon", d, fill: paper, stroke: ink, strokeWidth: 2 },
-    line: { text, size, box: box(x+w*0.1,y+h*0.15,w*0.8,h*0.7) } };
+const burst = (d, center, radius, count, width) => ({
+  name: "Focus lines", d, fill: ink, tone: { kind: "focus", center, radius, count, width }
+});
+const balloon = ({x,y,w,h}, [tx,ty], text, size) => {
+  const cx=x+w/2, cy=y+h/2, a=Math.atan2((ty-cy)/h,(tx-cx)/w);
+  const l=Math.min(x,tx), t=Math.min(y,ty), r=Math.max(x+w,tx), b=Math.max(y+h,ty);
+  const W=r-l, H=b-t;
+  const pt=(u,v)=>((u-l)/W)+" "+((v-t)/H);
+  const rim=k=>pt(cx+w/2*Math.cos(k),cy+h/2*Math.sin(k));
+  const d="M"+rim(a+.14)+"A"+w/2/W+" "+h/2/H+" 0 1 1 "+rim(a-.14)+"L"+pt(tx,ty)+"Z";
+  return { d, text, size, box: box(l,t,W,H), padding: {
+    l:x-l+w*.15, r:r-x-w+w*.15, t:y-t+h*.15, b:b-y-h+h*.15
+  }};
 };
 const voice = (area, text, size, style) => {
   const { x, y, w, h } = area;
   const n = style === "radio" ? 24 : 13;
   const at = (i, r) => {
     const a = i*2*Math.PI/n;
-    return (x+w*(0.5+0.5*r*Math.cos(a)))+" "+(y+h*(0.5+0.5*r*Math.sin(a)));
+    return (0.5+0.5*r*Math.cos(a))+" "+(0.5+0.5*r*Math.sin(a));
   };
   let d = "M"+at(0,0.88);
   for (let i = 0; i < n; i++) {
     if (style === "shout") d += "L"+at(i+0.5,1)+" "+at(i+1,0.88);
     else d += "Q"+at(i+0.5,style === "radio" ? 0.88+0.09*(i%2 ? 1 : -1) : 1.08)+" "+at(i+1,0.88);
   }
-  return { outline: { name: "Balloon", d: d+"Z", fill: paper, stroke: ink, strokeWidth: 2 },
-    line: { text, size, box: box(x+w*0.17,y+h*0.2,w*0.66,h*0.6) } };
+  return { d:d+"Z", text, size, box:area, padding:{l:w*.17,r:w*.17,t:h*.2,b:h*.2} };
 };
 const call = voice(box(324,16,212,166),"AI ĐÓ?",28,"radio");
 const scene = panel("Signal",box(42,48,560,350),[
   shade("M0 0H560V224Q430 89 262 85T0 112Z","dots",12,7,1,12),
-  burst(205,180,83,170,72),
+  burst("M4 4H556V346H4Z",[205,180],83,96,5),
   { name: "Lid", points: [[124,184,0],[190,145,11],[270,169,1]], fill: ink },
   { name: "Iris", d: "M175 151Q172 212 211 209Q238 204 231 151Q199 142 175 151Z", fill: ink },
   { name: "Light", d: "M187 163a8 8 0 1 0 16 0a8 8 0 1 0-16 0Z", fill: paper },
   { d: "M147 204Q194 229 246 203", stroke: ink },
   { name: "Hatching", marks: [
     [[140,216,0],[193,231,1.8],[238,218,0]],
-    [[160,238,0],[192,246,0.5],[225,238,0]]
+    [[160,238,0],[181,244,0.5],[205,244,0.5],[225,238,0]]
   ], between: 5, fill: ink },
-  call.outline
-], [call.line]);
+], [call,balloon(box(20,245,126,94),[159,246],"Ơ…",28)]);
 scene;
 ```
 
@@ -103,7 +97,7 @@ The pattern starts at each outline's bounds. Use one compound outline for matchi
 
 At thumbnail size, separate paper, midtones and black. Reserve the brightest edge for the story beat. Leave a sliver of paper between dark silhouettes. Step back after each pass. If the eye disappears, lift the surrounding detail before adding more ink.
 
-Bend hatching around the form. See Hatching above. Give `marks` a list of strokes, each with [x,y,width] points. Set `between` to the number of extra strokes between each pair. Match point counts, direction and landmarks. Both bend and pressure blend. Put guides closer together in shadow. At a crease, end one field and start another. Without blending, lengths can vary. Keep under 10,000 points after expansion and use a common fill.
+Bend hatching around the form. See Hatching above. Give `marks` a list of strokes, each with [x,y,width] points. Set `between` to the number of extra strokes between each pair. Equal counts pair by index. Unequal guides match by distance along each stroke. The nearer ends pair automatically. Put guides closer together in shadow. At a crease, end one field and start another. Keep under 10,000 points after expansion and use a common fill.
 
 Give dark materials different marks. Break a white reflection into short dashes on metal. Pull sweeping white tapers down a black fold. Split a feather into a shaft and two fans of fine barbs. Keep distant masonry pale and thin. Put the last sharp accents on the face.
 
@@ -113,19 +107,21 @@ For a requested conversion of approved art, use its stored image hash in this de
 
 Use `{trace:{image,box:area,size:960,threshold:128},fill:"text"}` in paths. The image fits centred inside area. Size sets the larger dimension in pixels (16–1600). Pixels darker than threshold (1–255) become ink on transparent paper. Start small. To keep shadow detail, use the same image, box and size in three paths, painting threshold 191 with "text+66", 118 with "text+32", then 56 with "text". Use at most four passes per execution. Adjust to your scan.
 
-A trace creates editable tiles of contours. For separate subjects, trace separate crops. Dense pages can use thousands of the deck's 5,000 layers. For a screenshot without an open AirDesign tab, keep the whole slide within 1,500 layers. Group same-paint strokes into marks, or reduce size or passes. Check fine gaps, gradients and tile edges at reading size and close up. For print, compare with the original at the intended size.
+To isolate a panel before resizing, add `crop:box(left,top,width,height)` to trace in upright source pixels. Keep the finest line at least one trace pixel wide. For red and black art on white, trace `channel:"blue"` in red, then `channel:"red"` in black. Black covers both passes. Try green for other palettes. Omit channel for brightness.
+
+Traces produce editable contour tiles. Dense pages can use thousands of the deck's 5,000 layers. For a screenshot without an open AirDesign tab, keep the whole slide within 1,500 layers. Group same-paint strokes into marks, or reduce size or passes. Check fine gaps, gradients and tile edges at reading size and close up. For print, compare with the original at the intended size.
 
 ## Draw a recurring character
 
 Choose one distinctive hairline, eye shape and prop. In the wide shot check that the silhouette and pose alone identify the character. In the medium shot turn the jaw and ear together and wrap locks around the skull. Use solid hair shadows with a broken band of tapered white reflections. Group folds toward a bent joint or tension point. Give a gripping hand a visible thumb on the opposite side of the object from the fingertips.
 
-For an eye close-up start with the lid arc, let the upper lid cover the iris, then add a darker pupil, a lower rim of short radial strokes, a cast shadow from the lashes and a sharp white reflection. Keep the gaze and light direction consistent across both eyes. Set `burst` behind the face, centred on the point the reader should notice. Leave quiet paper where the next balloon will go.
+For an eye close-up start with the lid arc, let the upper lid cover the iris, then add a darker pupil, a lower rim of short radial strokes, a cast shadow from the lashes and a sharp white reflection. Keep the gaze and light direction consistent across both eyes. Set `burst` behind the face. The closed outline clips the rays. Radius reserves clear space around the centre. Width sets the thick end. Leave quiet paper where the next balloon will go.
 
 ## Build the rest
 
 - Repeat `panel` with a fresh box for each beat. Draw far scenery first, then silhouettes, ink, highlights and balloon outlines. Keep art inside the border. PowerPoint keeps the editable paths but drops frame clipping. Use PDF for a fixed page.
 - Use `marks` for separate, nonoverlapping SVG shapes with one paint. Give each mark its own move command. Keep an outline and its holes in one string, with the holes wound in the opposite direction. Keep overlapping strokes that need separate opacity or gradients on separate paths. Dense fields can span several layers. Use smaller patches if it exceeds the input limit. For hatching use `{marks:["M12 30l8 -15","M18 30l8 -15"],stroke:ink,strokeWidth:1}`.
-- For hatching, vary the lengths of short parallel lines with the form. Alternate fine detail with flat, dark silhouettes so small panels stay legible.
+- Check again at phone width. Keep essential contours at least one displayed pixel thick.
 - Use `points` with widths for eyelashes, wind and folds. A zero width makes a fine tip. For a sharp corner switch to `d`. Keep faces and important props separate from dense backgrounds.
-- Use the `balloon` helper for speech. Place the tail tip halfway to the mouth. Use `voice` with "radio", "thought" or "shout" for ripples, scallops or spikes. Leave room for accents and use line breaks at phrases. Set sound effects on their own text layers, or draw expressive outlines by hand. Check that no letter touches a balloon edge.
+- Each balloon carries live text. Recompute its padding with `balloon` when resizing or moving the tail. Place the tail tip halfway to the mouth. Use `voice` with "radio", "thought" or "shout" for ripples, scallops or spikes. Leave room for accents and use line breaks at phrases. Set sound effects on their own text layers, or draw expressive outlines by hand. Check that no letter touches a balloon edge.
 - To change the words, use `update({target:scene.letters[0],text:"Ở ĐÂY!"})`. To revise one ink layer use its returned id and `scene.art.space` as in the `execute` guide. Keep the returned ids for each panel. A tone or field of marks can return several ids. Put any field you plan to revise in its own drawing so you can replace it together. Set the fill or stroke explicitly for the whole field. Inspect the page with `screenshot` before finishing.

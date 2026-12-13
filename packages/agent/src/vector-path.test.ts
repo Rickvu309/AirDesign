@@ -99,18 +99,8 @@ it("rejects malformed, collapsed or excessive strokes before pasting any of them
     { marks: [a, b], between: 10000 },
     { marks: [a, b], between: 1.5 },
     { marks: [a, b], between: -1 },
-    { marks: [a, b.slice(0, 2)], between: 1 },
-    {
-      marks: [
-        a,
-        [
-          [21, 0, 0],
-          [10, -5, 2],
-          [1, 0, 0],
-        ],
-      ],
-      between: 1,
-    },
+    { marks: [a, b.slice(0, 1)], between: 1 },
+    { marks: [a, [b[0], b[0]]], between: 1 },
     { marks: [a], between: 1 },
     { marks: [a, "M0 0H2"] },
     {

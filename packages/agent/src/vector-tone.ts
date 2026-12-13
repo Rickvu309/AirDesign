@@ -4,12 +4,40 @@ import { packPasses, type Segment } from "./vector-path.js"
 
 const kinds = ["dots", "diamonds", "stipple", "dashes", "hatch", "crosshatch", "speed"]
 const keys = ["kind", "pitch", "width", "endWidth", "angle"]
-type Tone = { kind: string; pitch: number; width: number; endWidth: number; angle: number }
+const focusKeys = ["kind", "center", "radius", "count", "width", "angle"]
+type Screen = { kind: string; pitch: number; width: number; endWidth: number; angle: number }
+type Focus = { kind: "focus"; center: Point; radius: number; count: number; width: number; angle: number }
+type Tone = Screen | Focus
 type Edge = { a: Point; b: Point; margin: number }
 
+function readFocus(raw: object): Focus | undefined {
+  if (Object.keys(raw).some((k) => !focusKeys.includes(k))) return
+  const { center, radius, count, width, angle = 0 } = raw as Omit<Focus, "center"> & { center: unknown }
+  if (
+    Array.isArray(center) &&
+    center.length === 2 &&
+    [...center, radius, width, angle].every(Number.isFinite) &&
+    radius > 0 &&
+    width > 0 &&
+    Number.isInteger(count) &&
+    count >= 1 &&
+    count <= limits.svgElements
+  )
+    return {
+      kind: "focus",
+      center: { x: center[0], y: center[1] },
+      radius,
+      count,
+      width,
+      angle,
+    }
+}
+
 export function readTone(raw: unknown): Tone | undefined {
-  if (typeof raw !== "object" || !raw || Object.keys(raw).some((k) => !keys.includes(k))) return
-  const { kind, pitch, width, endWidth = width, angle = 0 } = raw as Tone
+  if (typeof raw !== "object" || !raw) return
+  if ((raw as { kind?: unknown }).kind === "focus") return readFocus(raw)
+  if (Object.keys(raw).some((k) => !keys.includes(k))) return
+  const { kind, pitch, width, endWidth = width, angle = 0 } = raw as Screen
   if (
     kinds.includes(kind) &&
     [pitch, width, endWidth, angle].every(Number.isFinite) &&
@@ -111,7 +139,7 @@ function dot({ x, y }: Point, r: number): Segment[] {
   ]
 }
 
-function screen(out: Segment[][], outline: Edge[], { kind, angle, pitch, width, endWidth }: Tone) {
+function screen(out: Segment[][], outline: Edge[], { kind, angle, pitch, width, endWidth }: Screen) {
   const radians = ((angle % 360) * Math.PI) / 180
   const c = Math.cos(radians),
     s = Math.sin(radians)
@@ -164,8 +192,46 @@ function screen(out: Segment[][], outline: Edge[], { kind, angle, pitch, width, 
   return true
 }
 
+function focus(out: Segment[][], outline: Edge[], { center, radius, count, width, angle }: Focus) {
+  if (count * outline.length > 2_000_000) return false
+  const reach = Math.max(...outline.map(({ a }) => Math.hypot(a.x - center.x, a.y - center.y)))
+  for (let i = 0; i < count; i++) {
+    const radians = (((angle % 360) + (360 * i) / count) * Math.PI) / 180
+    const c = Math.cos(radians),
+      s = Math.sin(radians)
+    const turn = ({ x, y }: Point) => ({
+      x: c * (x - center.x) + s * (y - center.y),
+      y: c * (y - center.y) - s * (x - center.x),
+    })
+    const p = (x: number, y: number) => ({ x: center.x + c * x - s * y, y: center.y + c * y + s * x })
+    const tip = radius * (1 + 0.4 * ((i * 0.6180339887) % 1))
+    if (tip >= reach) continue
+    const half = (x: number) => ((x - tip) / (reach - tip)) * (width / 2)
+    const edges = outline.map(({ a, b, margin }) => ({ a: turn(a), b: turn(b), margin }))
+    for (const { left, right } of spans(edges, 0, width / 2)) {
+      const from = Math.max(left, tip)
+      if (right <= from) continue
+      if (out.length >= limits.svgElements) return false
+      const near = half(from)
+      out.push(
+        near
+          ? polygon(p(from, -near), p(right, -half(right)), p(right, half(right)), p(from, near))
+          : polygon(p(from, 0), p(right, -half(right)), p(right, half(right))),
+      )
+    }
+  }
+  return true
+}
+
 export async function toneLayers(curve: readonly Segment[], tone: Tone) {
   const marks: Segment[][] = []
+  if ("center" in tone) {
+    const drawn = charged(() => {
+      const edges = outline(curve, Math.min(0.05, tone.width / 10))
+      return edges && focus(marks, edges, tone)
+    })
+    return drawn ? packPasses([marks]) : undefined
+  }
   const first = charged(() => {
     const edges = outline(curve, Math.min(0.05, tone.pitch / 100))
     if (!edges || !screen(marks, edges, tone)) return
