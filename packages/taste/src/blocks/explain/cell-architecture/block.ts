@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
-import { type Cell, cellParts, type Role, type Router } from "./cell-parts.js"
+import { type Cell, cellKey, cellParts, type Role, type Router } from "./cell-parts.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { bodyFrame, posterPage, stacked, within } from "../../../families/services/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
@@ -126,7 +126,10 @@ export const cellArchitecture = defineBlock({
       ).child
     if (onPoster)
       return posterPage(kit, "Cell poster", [{ text: title, size: "heading" }], (page) =>
-        stacked(page, [lay(within(page, { w: 0, h: kit.number("{sizing.cellArchitecture.posterKey}") }), "poster")]),
+        stacked(page, [
+          lay(within(page, { w: 0, h: kit.number("{sizing.cellArchitecture.posterKey}") }), "poster"),
+          cellKey(page),
+        ]),
       )
     return bodyFrame("Cell architecture", [
       ...(title.trim() === "" ? [] : [kit.part("header", { name: "Title", text: title, size: "small" })]),
