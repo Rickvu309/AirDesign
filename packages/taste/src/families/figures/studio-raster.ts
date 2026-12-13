@@ -374,9 +374,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const seam = quality === "print" ? edges(pass) : undefined
   const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow)
   floor?.paint(pass, bitmap.pixels)
-  const shown = seam
-    ? antialias(pass, seam, bitmap, resampler(seen, pass, seam, clear, scene.cut, eye(lens)))
-    : bitmap
+  const shown = seam ? antialias(pass, seam, bitmap, resampler(seen, pass, seam, clear, scene.cut, eye(lens))) : bitmap
   if (lens) defocus(shown, pass, lens)
   return {
     bitmap: shown,
