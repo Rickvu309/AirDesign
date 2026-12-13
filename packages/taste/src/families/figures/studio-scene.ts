@@ -12,6 +12,7 @@ import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-pa
 import { faceId } from "./studio-anchors.js"
 import { readShadows, type Shadows } from "./studio-shadows.js"
 import { partMovers, rotation } from "./studio-pose.js"
+import { inkOf, printCaps, printOf, readPrints } from "./studio-print.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -142,6 +143,7 @@ export type Studio = {
   surfaces: Surface[]
   patterns: ReadonlyMap<number, ReturnType<typeof patternOf>>
   grains: ReadonlyMap<number, ReturnType<typeof grainOf>>
+  prints: ReadonlyMap<number, ReturnType<typeof printOf>>
   names: string[]
   pins: readonly Pin[]
   lit: (on: string) => boolean
@@ -179,7 +181,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   if (!Array.isArray(raw.parts) || !raw.parts.length || raw.parts.length > figureCaps.parts)
     return fail("parts", `give studio 1 to ${String(figureCaps.parts)} parts`)
   const parts = raw.parts.map((p: unknown) =>
-    record(p, "studio part", ["name", "material", "shape", "at", "rotate", "scale", "group", "repeat"]),
+    record(p, "studio part", ["name", "material", "shape", "at", "rotate", "scale", "group", "repeat", "print"]),
   )
   const names = parts.map((p) => nameOf(p.name, "part name"))
   const all = [...names, ...groups.map((g) => g.name)]
@@ -195,6 +197,8 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const paints: Surface[] = []
   const patterns = new Map<number, ReturnType<typeof patternOf>>()
   const grains = new Map<number, ReturnType<typeof grainOf>>()
+  const prints = new Map<number, ReturnType<typeof printOf>>()
+  const inks: Surface[] = []
   const view = viewOf(camera)
   for (const [id, p] of parts.entries()) {
     const name = names[id]!
@@ -215,6 +219,15 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
             transmission: material.transmission,
           },
     )
+    const printed = p.print === undefined ? undefined : readPrints(p.print, name, materials)
+    const inkAt = (printed ?? []).map(
+      (print) =>
+        inks.push(inkOf(print, materials, colorOf, paints[id] === material ? undefined : paints[id])) +
+        parts.length -
+        1,
+    )
+    if (inks.length > printCaps.perScene)
+      return fail("parts", `a studio scene holds ${String(printCaps.perScene)} prints`)
     const [x, y, z] = p.at === undefined ? origin : place(p.at, name + " at")
     const [sx, sy, sz] = p.scale === undefined ? ([1, 1, 1] as const) : scaleOf(p.scale, name + " scale")
     const [rx, ry, rz] = p.rotate === undefined ? origin : place(p.rotate, name + " rotate")
@@ -250,6 +263,21 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         if (grain?.strength) grains.set(pixel, grainOf(grain, center, axes, size))
         if (pattern && (pattern.strength || pattern.bump)) patterns.set(pixel, patternOf(pattern, center, axes, size))
       }
+      if (printed)
+        prints.set(
+          faceId(id, i) + 1,
+          printOf(
+            printed,
+            inkAt,
+            [mx, my, mz],
+            [
+              [a0, a1, a2],
+              [b0, b1, b2],
+              [c0, c1, c2],
+            ],
+            [sx, sy, sz],
+          ),
+        )
       return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
     })
     try {
@@ -306,9 +334,10 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     names,
     pins,
     faces: buffer.subarray(0, used),
-    surfaces: paints,
+    surfaces: [...paints, ...inks],
     grains,
     patterns,
+    prints,
     lit,
     light,
     exposure,

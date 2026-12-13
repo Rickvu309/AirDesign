@@ -190,6 +190,12 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
     for (const part of figure.parts) if (part.name === name) part.move = move!
     return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
   },
+  "figure-print-font": (said, script) => {
+    const [, name, font] = said.note.match(/"([^"]+)" prints .+Set its font to "([^"]+)"/)!
+    const figure = figureOf(script) as { parts: { name: string; print?: { font?: string }[] }[] }
+    for (const part of figure.parts) if (part.name === name) for (const print of part.print ?? []) print.font = font
+    return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
+  },
   "figure-arrow-unseen": ({ node, note }) => {
     const [, azimuth, elevation] = note.match(/camera to \{ azimuth: (-?[\d.]+), elevation: (-?[\d.]+) \}/)!
     return `update({ target: "${node!}", props: { camera: { azimuth: ${azimuth!}, elevation: ${elevation!} } } })`

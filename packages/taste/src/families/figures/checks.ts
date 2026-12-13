@@ -23,6 +23,7 @@ export type FigureProblem = Found & {
     | "figure-arrow-backward"
     | "figure-stand"
     | "figure-arrows-outside"
+    | "figure-print-font"
 }
 
 type Body = SolidPart | RoundPart
