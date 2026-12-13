@@ -88,6 +88,7 @@ function shade(
   const sky = quick ? undefined : skyOf(scene, pass, { strength, radius: scene.shadows.radius }, clear)
   const cutAt = scene.surfaces.length
   const lines = caps.length ? hatching(Math.max(x1 - x0, y1 - y0), scale) : undefined
+  const plain = caps.length && sample ? new Uint8ClampedArray(output.length) : undefined
   const finishes = [...scene.surfaces, ...(caps.length ? scene.surfaces.map(matte) : [])].map((paint: Surface) => {
     const { color, roughness, metalness, emission, transmission } = paint
     const alpha = roughness * roughness
@@ -141,7 +142,8 @@ function shade(
       ry = 2 * along * ny - vy,
       rz = 2 * along * nz - vz
     const cosine = nx * light[0] + ny * light[1] + nz * light[2]
-    const visible = cosine > -wrap ? (shadow?.(wx, wy, wz, Math.max(0, cosine), nx, ny, nz) ?? 1) : 0
+    const visible =
+      cosine <= -wrap ? 0 : !shadow ? 1 : cut && cosine <= 0 ? 0 : shadow(wx, wy, wz, Math.max(0, cosine), nx, ny, nz)
     illuminate(reflected, rx, ry, rz, roughness, visible)
     if (albedo[0] || albedo[1] || albedo[2]) illuminate(diffuse, nx, ny, nz, 1, visible)
     const lean = 1 - roughness
@@ -181,18 +183,13 @@ function shade(
       const { mark, sheen } = ink?.marks(i, ids[i]!, glass ?? 0, wx, wy, depth[i]!, [nx, ny, nz]) ?? {}
       const pair = (x - (x % 2)) * pixel.rgb
       const capped = caps.length > 0 && caps[i] === 1
-      if (
-        sample &&
-        (x % 2 || y % 2) &&
-        !capped &&
-        (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))
-      ) {
+      if (sample && (x % 2 || y % 2) && (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           !seam?.[i] &&
           (!ink || ink.free(i, ref)) &&
           ids[ref] === ids[i] &&
-          !caps[ref] &&
+          caps[ref] === caps[i] &&
           (!clear || front[ref] === glass) &&
           Math.abs(normals[ref * pixel.rgb]! - nx) < tolerance &&
           Math.abs(normals[ref * pixel.rgb + 1]! - ny) < tolerance &&
@@ -206,8 +203,10 @@ function shade(
             display(behind, output, i * pixel.channels)
             output[i * pixel.channels + pixel.alpha] = pixel.max
           } else {
-            for (let j = 0; j < pixel.channels; j++) output[i * pixel.channels + j] = output[ref * pixel.channels + j]!
+            const from = capped && !glass ? plain! : output
+            for (let j = 0; j < pixel.channels; j++) output[i * pixel.channels + j] = from[ref * pixel.channels + j]!
           }
+          if (capped && !glass) hatchInk(output, i * pixel.channels, lines!(wx, wy, partAt(ids[i]!)))
           continue
         }
       }
@@ -232,7 +231,10 @@ function shade(
         }
         if (!glass) display(behind, output, i * pixel.channels)
         output[i * pixel.channels + pixel.alpha] = pixel.max
-        if (capped && !glass) hatchInk(output, i * pixel.channels, lines!(wx, wy, partAt(ids[i]!)))
+        if (capped && !glass) {
+          plain?.set(output.subarray(i * pixel.channels, (i + 1) * pixel.channels), i * pixel.channels)
+          hatchInk(output, i * pixel.channels, lines!(wx, wy, partAt(ids[i]!)))
+        }
       } else behind.fill(0)
       if (!glass) continue
       const part = partAt(glass),
