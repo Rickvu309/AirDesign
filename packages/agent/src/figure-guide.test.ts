@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { guide } from "@airdesign/taste"
-import { describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
@@ -14,11 +14,17 @@ const host: DeckHost = {
 let calls = 0
 const next = () => `figure${String((calls += 1))}`
 
-async function run(script: string) {
+async function newDeck() {
   const session = { agent: "figure-guide", mint: next }
   const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
   expect(created.ok, JSON.stringify(created.fields)).toBe(true)
-  return callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
+  return (script: string) =>
+    callTool("airdesign_execute", { deck: created.fields.deck, script }, { ...session, once: next() }, host)
+}
+
+async function run(script: string) {
+  const send = await newDeck()
+  return send(script)
 }
 
 type Part = Readonly<Record<string, unknown>>
@@ -128,27 +134,39 @@ const refused: readonly (readonly [string, Readonly<Record<string, unknown>>])[]
 ]
 
 describe("the figure guide", () => {
-  it("inserts the studio bearing with both labels through the agent", async () => {
-    const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Draw a detailed component")[1] ?? "")?.[1]
-    expect(example).toBeDefined()
-    const answer = await run(example!)
-    expect(answer.ok, JSON.stringify(answer.fields).slice(0, 900)).toBe(true)
-    expect(answer.fields.problems).toEqual([])
-  })
-
-  it("cuts open one race from the guide without redrawing its neighbors by hand", async () => {
+  describe("the studio bearing", () => {
     const section = markdown.split("## Draw a detailed component")[1]?.split("## Draw a technical figure")[0] ?? ""
-    const [insert, change] = [...section.matchAll(/\n```\n([\s\S]*?)\n```\n/g)].map((match) => match[1]!)
-    const answer = await run(`${insert}
-${change}
+    const examples = [...section.matchAll(/\n```\n([\s\S]*?)\n```\n/g)].map((match) => match[1]!)
+    let inspect: Awaited<ReturnType<typeof newDeck>>
+
+    beforeAll(async () => {
+      expect(examples).toHaveLength(2)
+      const send = await newDeck()
+      const made = await send(examples[0]!)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
+      expect(made.fields.problems).toEqual([])
+      inspect = (script) => send(`const target = ${JSON.stringify(made.fields.result)};\n${script}`)
+    })
+
+    it("keeps both labels on the saved figure", async () => {
+      const answer = await inspect("get({target}).origin.props.pins")
+      expect(answer.fields.result).toEqual([
+        { on: "Outer race", label: "Outer race" },
+        { on: "Balls", label: "Rolling elements" },
+      ])
+    })
+
+    it("cuts open only the outer race in a later agent call", async () => {
+      const answer = await inspect(`${examples[1]}
 ;get({target}).origin.props.parts.map(p=>[p.name,p.shape.sweep??360])`)
-    expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
-    expect(answer.fields.problems).toEqual([])
-    expect(answer.fields.result).toEqual([
-      ["Outer race", 270],
-      ["Inner race", 360],
-      ["Balls", 360],
-    ])
+      expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
+      expect(answer.fields.problems).toEqual([])
+      expect(answer.fields.result).toEqual([
+        ["Outer race", 270],
+        ["Inner race", 360],
+        ["Balls", 360],
+      ])
+    })
   })
 
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
