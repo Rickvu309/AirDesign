@@ -1,0 +1,142 @@
+import { pathLimit, pathSegments, type Point } from "@airdesign/doom"
+
+type Segment = ReturnType<typeof pathSegments>[number]
+type Box = { x: number; y: number; w: number; h: number }
+type Path = { box: Box; d: string }
+type Sample = Point & { width: number }
+
+function tangent(points: readonly Point[], i: number) {
+  const a = points[Math.max(i - 1, 0)]!
+  const b = points[Math.min(i + 1, points.length - 1)]!
+  const length = Math.hypot(b.x - a.x, b.y - a.y) || 1
+  return { x: (b.x - a.x) / length, y: (b.y - a.y) / length }
+}
+
+function spline(points: readonly Point[]): Segment[] {
+  return points.slice(1).map((to, i) => {
+    const a = points[i]!
+    const span = Math.hypot(to.x - a.x, to.y - a.y) / 3
+    const from = tangent(points, i)
+    const end = tangent(points, i + 1)
+    return {
+      kind: "cubic",
+      c1: { x: a.x + span * from.x, y: a.y + span * from.y },
+      c2: { x: to.x - span * end.x, y: to.y - span * end.y },
+      to,
+    }
+  })
+}
+
+function ink(raw: unknown[]): Segment[] {
+  const samples: Sample[] = []
+  const size = Array.isArray(raw[0]) ? raw[0].length : 0
+  if (size !== 2 && size !== 3) return []
+  for (const row of raw) {
+    if (!Array.isArray(row) || row.length !== size || !row.every(Number.isFinite)) return []
+    const [x, y, width = 0] = row
+    if (width < 0) return []
+    const last = samples.at(-1)
+    if (last && last.x === x && last.y === y) samples.pop()
+    samples.push({ x, y, width })
+  }
+  if (samples.length < 2) return []
+  if (size === 2) return [{ kind: "move", to: samples[0]! }, ...spline(samples)]
+  if (samples.every((p) => p.width === 0)) return []
+  const edge = (side: number) =>
+    samples.map((p, i) => {
+      const t = tangent(samples, i)
+      return { x: p.x - (side * t.y * p.width) / 2, y: p.y + (side * t.x * p.width) / 2 }
+    })
+  const left = edge(1)
+  const right = edge(-1).reverse()
+  return [
+    { kind: "move", to: left[0]! },
+    ...spline(left),
+    { kind: "line", to: right[0]! },
+    ...spline(right),
+    { kind: "close" },
+  ]
+}
+
+export function segmentsOf(d: unknown, points: unknown): readonly Segment[] {
+  if (points === undefined && typeof d === "string") return pathSegments(d, true)
+  if (d === undefined && Array.isArray(points)) return ink(points)
+  return []
+}
+
+function extrema(p: number, q: number, r: number, s: number) {
+  const a = -p + 3 * q - 3 * r + s
+  const b = 2 * (p - 2 * q + r)
+  const c = q - p
+  const det = b * b - 4 * a * c
+  const roots =
+    Math.abs(a) < 1e-12
+      ? b === 0
+        ? []
+        : [-c / b]
+      : det < 0
+        ? []
+        : [(-b + Math.sqrt(det)) / (2 * a), (-b - Math.sqrt(det)) / (2 * a)]
+  return roots
+    .filter((t) => t > 0 && t < 1)
+    .map((t) => {
+      const u = 1 - t
+      return u * u * u * p + 3 * u * u * t * q + 3 * u * t * t * r + t * t * t * s
+    })
+}
+
+function bounds(segments: readonly Segment[]): Box | undefined {
+  let x = Infinity,
+    y = Infinity,
+    right = -Infinity,
+    bottom = -Infinity
+  let start = { x: 0, y: 0 }
+  let prev = start
+  for (const s of segments) {
+    if (s.kind === "close") {
+      prev = start
+      continue
+    }
+    if (s.kind === "move") start = s.to
+    else {
+      const xs = s.kind === "cubic" ? extrema(prev.x, s.c1.x, s.c2.x, s.to.x) : []
+      const ys = s.kind === "cubic" ? extrema(prev.y, s.c1.y, s.c2.y, s.to.y) : []
+      x = Math.min(x, prev.x, s.to.x, ...xs)
+      right = Math.max(right, prev.x, s.to.x, ...xs)
+      y = Math.min(y, prev.y, s.to.y, ...ys)
+      bottom = Math.max(bottom, prev.y, s.to.y, ...ys)
+    }
+    prev = s.to
+  }
+  const w = right - x,
+    h = bottom - y
+  return Number.isFinite(w + h) && (w > 0 || h > 0) ? { x, y, w, h } : undefined
+}
+
+function normalized(segments: readonly Segment[]): Path | undefined {
+  const box = bounds(segments)
+  if (!box) return
+  const number = (v: number) => String(Math.round(v * 100000) / 100000).replace(/^(-?)0\./, "$1.")
+  const p = (pt: Point) => number(box.w ? (pt.x - box.x) / box.w : 0) + " " + number(box.h ? (pt.y - box.y) / box.h : 0)
+  const d = segments
+    .map((s) => {
+      if (s.kind === "close") return "Z"
+      if (s.kind === "cubic") return "C" + p(s.c1) + " " + p(s.c2) + " " + p(s.to)
+      return (s.kind === "move" ? "M" : "L") + p(s.to)
+    })
+    .join("")
+  return { box, d }
+}
+
+export function pieces(segments: readonly Segment[], split: boolean): Path[] {
+  const path = normalized(segments)
+  if (!path) return []
+  if (path.d.length <= pathLimit) return [path]
+  if (!split || segments.length < 3 || segments.slice(1).some((s) => s.kind === "move" || s.kind === "close")) return []
+  const middle = Math.floor(segments.length / 2)
+  const end = segments[middle]!
+  if (end.kind === "close") return []
+  const a = pieces(segments.slice(0, middle + 1), true)
+  const b = pieces([{ kind: "move", to: end.to }, ...segments.slice(middle + 1)], true)
+  return a.length && b.length ? [...a, ...b] : []
+}

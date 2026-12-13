@@ -1,5 +1,4 @@
-- `get(...)` reads the deck as the script has left it so far:
-  - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or a layer. `box` is measured with the deck's own fonts: the size the words really take. `nodes` holds the layer and every layer inside it, or a slide's layers, in tree order as `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`: compute positions from it, not from `layers`.
-  - `get()` returns the deck as `{ name, slides, style, theme, pictures, layers, problems }`, with `next` when more slides are left. Continue with `get({ cursor: next })`. `style` is the name matching the theme values, or `null` for a custom theme, with `variant` when one is applied. `theme` holds `{ colors, fonts, sizes }`.
-  - `get({ find: "words" })` returns every layer whose line holds the words.
-  - `layers` has one line per layer: its id, kind, `@x,y` and size, then its look.
+- `get(...)` reads the script's current deck:
+  - `get({ target })` returns `{ id, kind, box, parent, children, nodes, layers, problems }` for a slide or layer. Compute positions from `nodes`, the subtree in tree order with `{ id, kind, role, parent, box, text, textStyle, fill, color, children }`. Boxes use the deck's fonts.
+  - `get()` returns `{ name, slides, style, theme, pictures, layers, problems }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
+  - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line.

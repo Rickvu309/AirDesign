@@ -246,6 +246,7 @@ parentOf
 parseTheme
 pasteWrites
 pathFadeSteps
+pathLimit
 pathSegments
 pictureFit
 pictureProblems
@@ -315,6 +316,7 @@ storedFace
 storedShape
 strokeDash
 styleWrite
+surfaceOf
 svgSignature
 svgToInk
 textArea

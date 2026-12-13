@@ -76,7 +76,7 @@ function arcCubics(from: Point, values: readonly number[]): readonly PathSegment
   })
 }
 
-export function pathSegments(d: string): readonly PathSegment[] {
+export function pathSegments(d: string, strict = false): readonly PathSegment[] {
   const out: PathSegment[] = []
   let command = ""
   let args: number[] = []
@@ -133,30 +133,41 @@ export function pathSegments(d: string): readonly PathSegment[] {
     quad = nextQuad
   }
   let at = 0
+  let incomplete = false
+  if (strict) {
+    d = d.trim()
+    if (!/^[Mm]/.test(d) || /,\s*(?:,|[a-z]|$)|[a-z]\s*,/i.test(d)) return []
+  }
   while (at < d.length) {
     const wantsFlag = command.toLowerCase() === "a" && (args.length === 3 || args.length === 4)
     const flagged = wantsFlag ? scan(flag, d, at) : null
+    if (strict && wantsFlag && !flagged) return []
     const found = flagged ?? scan(token, d, at)
     if (found === null) {
+      if (strict) return []
       at += 1
       continue
     }
     at = found.end
     const [letter, number] = flagged === null ? [found.match[1], found.match[2]] : [undefined, found.match[1]]
     if (letter !== undefined) {
-      if (letter === "z" || letter === "Z") run(letter, [])
+      if (strict && (incomplete || args.length > 0)) return []
+      incomplete = letter.toLowerCase() !== "z"
+      if (!incomplete) run(letter, [])
       command = letter
       args = []
       continue
     }
     const need = counts[command.toLowerCase()]
+    if (strict && (!need || !Number.isFinite(Number(number)))) return []
     if (need === undefined || need === 0) continue
     args.push(Number(number))
     if (args.length < need) continue
+    incomplete = false
     run(command, args)
     args = []
     if (command === "m") command = "l"
     if (command === "M") command = "L"
   }
-  return out
+  return strict && (incomplete || args.length > 0) ? [] : out
 }
