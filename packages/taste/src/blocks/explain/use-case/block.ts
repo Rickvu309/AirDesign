@@ -1,34 +1,13 @@
-import { counts, filled, items, type Item, quote } from "../../../tree/index.js"
+import { counts, filled, items, names, type Item, quote } from "../../../tree/index.js"
 import { type Child, type LayoutFrame, columnFrame, originBox } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { flat, networkRules } from "../../../families/graphs/index.js"
-import { type Association, type Relation, placeUseCases } from "./use-case-layout.js"
+import { flat, graphFills, networkRules, routeOf, typeStep } from "../../../families/graphs/index.js"
+
+const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
+import { type Association, type Relation, placeUseCases, sample } from "./use-case-layout.js"
 
 const slide = counts({ columns: 2, shortRows: 2, tallRows: 3, goalsMin: 3, goalsMax: 6, actorsMax: 3 })
-
-const sample = {
-  subject: "Returns portal",
-  actors: [{ name: "Shopper" }, { name: "Carrier" }, { name: "Support agent", side: "secondary" }],
-  cases: [
-    { name: "Start a return" },
-    { name: "Check eligibility" },
-    { name: "Ship a return" },
-    { name: "Book a pickup" },
-    { name: "Refund a return" },
-    { name: "Text a receipt" },
-  ],
-  associations: [
-    { actor: "Shopper", goal: "Start a return" },
-    { actor: "Carrier", goal: "Ship a return" },
-    { actor: "Support agent", goal: "Refund a return" },
-  ],
-  relations: [
-    { from: "Start a return", to: "Check eligibility", kind: "include" },
-    { from: "Book a pickup", to: "Ship a return", kind: "extend" },
-    { from: "Text a receipt", to: "Refund a return", kind: "extend" },
-  ],
-}
 
 const alternatives = "Use system-context for systems and neighbours, or sequence-diagram for messages in one scenario."
 const split = "Split larger diagrams by actor goal group and keep the subject name"
@@ -46,14 +25,21 @@ const at = (x: number, y: number, w: number, h: number) => ({
 
 const kinds = { include: "Include", extend: "Extend" }
 
-function splitLabel(kit: Kit, field: string, value: string, width: number) {
-  if (kit.labelSize(value, "caption").w <= width) return value
+function splitLabel(
+  kit: Kit,
+  field: string,
+  value: string,
+  width: number,
+  style: "caption" | "body2" | "body" = "caption",
+) {
+  const measured = (words: string) => kit.labelSize(style === "caption" ? words : `**${words}**`, style).w
+  if (measured(value) <= width) return value
   const words = value.split(/\s+/u)
   let best: { text: string; width: number } | undefined
   for (let at = 1; at < words.length; at++) {
     const left = words.slice(0, at).join(" ")
     const right = words.slice(at).join(" ")
-    const widest = Math.max(kit.labelSize(left, "caption").w, kit.labelSize(right, "caption").w)
+    const widest = Math.max(measured(left), measured(right))
     if (widest <= width && (best === undefined || widest < best.width))
       best = { text: `${left}\n${right}`, width: widest }
   }
@@ -194,9 +180,10 @@ export const useCase = defineBlock({
   evidence: ["A system and the people or systems outside it"],
   family: "architecture-diagrams",
   purpose: "Show actor goals inside a system, with UML include and extend relations.",
-  guidance: `Use one subject. Name the role in each actor and the outcome in each case. An association names an actor and a goal. Include points from the base to its required behaviour. Extend points from optional behaviour to its independently useful base. Supply both. Use side "secondary" for roles on the right of a wide slide. An extend condition is optional. ${split}`,
+  guidance: `Use one subject. Name the role in each actor and the outcome in each case. An association names an actor and a goal. Include points from the base to its required behaviour. Extend points from optional behaviour to its independently useful base. Supply both. Use side "secondary" for roles on the right of a wide slide. An extend condition is optional. Path names an actor and use cases along the relationship to light; it defaults to the first association, and an empty path lights nothing. ${split}`,
   checkLines: true,
   layout: "graph",
+  fitWidth: true,
   minimum: ({ actors, cases, associations, relations }, _form, kit) => {
     const wide = wideActors(kit)
     return {
@@ -226,12 +213,22 @@ export const useCase = defineBlock({
       ["condition"],
       `${relationAdvice} ${alternatives}`,
     ),
+    path: names(
+      ["Shopper", "Start a return", "Check eligibility"],
+      { min: 0, max: slide.goalsMax + 1 },
+      "an actor and use cases along the relationship to light, or none",
+    ),
   },
+  savedDefaults: { path: [] },
+  fill: (_, kit) =>
+    graphFills(kit, ["{part.uml-goal.h}", "{sizing.useCase.rowGap}", "{sizing.useCase.subject.top}"], growth),
   variants: [],
   advice: split,
   build: (
-    { heading, subject, actors: rawActors, cases, associations: rawAssociations, relations: rawRelations },
+    { heading, subject, actors: rawActors, cases, associations: rawAssociations, relations: rawRelations, path },
     kit,
+    _form,
+    room,
   ) => {
     if (
       subject.trim() !== sample.subject &&
@@ -244,6 +241,15 @@ export const useCase = defineBlock({
 
     const actorNames = named("actors", rawActors)
     const goalNames = named("cases", cases)
+    const route = routeOf(
+      path,
+      (name) => actorNames.has(name) || goalNames.has(name),
+      refuse,
+      "actor or use case",
+      () => (rawAssociations[0] === undefined ? [] : [rawAssociations[0].actor.trim(), rawAssociations[0].goal.trim()]),
+    )
+    const litPairs = new Set(route.slice(1).map((name, at) => [route[at]!, name].sort().join("\n")))
+    const lit = (a: string, b: string) => litPairs.has([a, b].sort().join("\n"))
     const relations = relationsOf(rawRelations, goalNames)
     const associations = associationsOf(rawAssociations, actorNames, goalNames)
     const related = new Set(associations.map(({ goal }) => goal))
@@ -267,12 +273,21 @@ export const useCase = defineBlock({
     const rows = rowsFor(cases, rawActors, associations, wide)
 
     const inset = kit.number("{sizing.useCase.inset}")
-    const bay = kit.number("{sizing.useCase.relationGap}")
-    const goalWidth = kit.number("{part.uml-goal.w}")
     const goalHeight = kit.number("{part.uml-goal.h}")
-    const goalText = kit.number("{sizing.useCase.goal.text}")
     const actorWidth = kit.number("{sizing.useCase.actor.w}")
     const actorBay = kit.number("{sizing.useCase.associationGap}")
+    const actorColumns = new Set(placementActors.map(({ column }) => column)).size
+    const inner =
+      Math.min(room ?? Infinity, kit.number("{layout.region.body.w}")) -
+      actorColumns * (actorWidth + actorBay) -
+      inset * 2
+    const narrowest = kit.number("{sizing.useCase.goal.least}")
+    const bay = Math.max(
+      kit.number("{sizing.useCase.relationGap.least}"),
+      Math.min(kit.number("{sizing.useCase.relationGap}"), inner - 2 * narrowest),
+    )
+    const goalWidth = Math.max(narrowest, Math.min(kit.number("{part.uml-goal.w}"), Math.floor((inner - bay) / 2)))
+    const goalText = goalWidth - kit.number("{sizing.useCase.goal.inset}")
     const figureWidth = kit.number("{part.uml-actor.w}")
     const figureHeight = kit.number("{part.uml-actor.h}")
     const rowGap = kit.number("{sizing.useCase.rowGap}")
@@ -303,6 +318,14 @@ export const useCase = defineBlock({
         noteTop: noteGap / pitch,
         noteBottom: (noteGap + noteHeight) / pitch,
       }) ?? refuse("relations", `the actor associations and UML arrows need clear paths. ${split}`)
+    const stepped = typeStep(kit, growth.step, "subheading")
+    const roomy = [...actorNames.keys()].every((name) =>
+      name
+        .split(/\s+/u)
+        .every((word) => kit.labelSize(`**${word}**`, stepped === "subheading" ? "body2" : "body").w <= actorWidth),
+    )
+    const actorStyle = roomy ? stepped : "caption"
+    const actorMeasure = !roomy ? "caption" : actorStyle === "subheading" ? "body2" : "body"
     const rowY = (row: number) => top + row * (goalHeight + rowGap)
     const subjectHeight = rowY(rows - 1) + goalHeight + bottom + noteExtra
     const goalLayer = (name: string) => `Goal: ${goalNames.get(name)!.key}`
@@ -311,7 +334,11 @@ export const useCase = defineBlock({
     const goals = [...layout.goals].map(([name, { row, column }]) =>
       kit.part(
         "uml-goal",
-        { name: goalLayer(name), text: splitLabel(kit, "cases", name, goalText) },
+        {
+          name: goalLayer(name),
+          text: splitLabel(kit, "cases", name, goalText, "body2"),
+          emphasis: route.includes(name) ? "emphasised" : "default",
+        },
         at(inset + column * (goalWidth + bay), rowY(row), goalWidth, goalHeight),
       ),
     )
@@ -319,9 +346,9 @@ export const useCase = defineBlock({
     const actors = [...layout.actors].flatMap(([name, { row, column }]) => {
       const x = column === 0 ? 0 : width - actorWidth
       const y = rowY(row) + (goalHeight - figureHeight) / 2
-      const label = splitLabel(kit, "actors", name, actorWidth)
+      const label = splitLabel(kit, "actors", name, actorWidth, actorMeasure)
       const labelY = y + figureHeight + actorLabelGap
-      const labelHeight = kit.labelSize(label, "caption", actorWidth).h
+      const labelHeight = kit.labelSize(`**${label}**`, actorMeasure, actorWidth).h
       height = Math.max(height, labelY + labelHeight)
       return [
         kit.part(
@@ -334,7 +361,7 @@ export const useCase = defineBlock({
           {
             name: `Role: ${actorNames.get(name)!.key}`,
             text: label,
-            size: "caption",
+            size: actorStyle,
             align: "center",
           },
           at(x, labelY, actorWidth, labelHeight),
@@ -348,11 +375,14 @@ export const useCase = defineBlock({
         to: goalLayer(goal),
         direction: layout.actors.get(actor)!.column === 0 ? "right" : "left",
         weight: "thin",
+        emphasis: lit(actor, goal) ? "emphasised" : "default",
       }),
     )
     const arrows = relations.flatMap(({ from, to, kind, condition }) => {
       const origin = layout.goals.get(from)!
       const name = `${kinds[kind]}: ${goalNames.get(from)!.key} → ${goalNames.get(to)!.key}`
+      const on = lit(from, to)
+      const words = `«${kind}»`
       return [
         kit.part("arrow", {
           name,
@@ -360,7 +390,8 @@ export const useCase = defineBlock({
           to: goalLayer(to),
           direction: origin.column === 0 ? "right" : "left",
           message: "reply",
-          label: `«${kind}»`,
+          emphasis: on ? "emphasised" : "default",
+          label: on ? `**${words}**` : words,
         }),
         ...(condition === ""
           ? []
@@ -385,7 +416,7 @@ export const useCase = defineBlock({
         children: [
           kit.part(
             "label",
-            { name: "Subject name", text: subject.trim(), weight: "bold", size: "small" },
+            { name: "Subject name", text: subject.trim(), size: "heading-compact" },
             at(inset, kit.number("{sizing.useCase.subject.labelTop}"), subjectWidth - 2 * inset, top),
           ),
           ...goals,
@@ -399,9 +430,6 @@ export const useCase = defineBlock({
       props: { box: box(0, 0, width, height), sizing: fixed, layout: { mode: "none" } },
       children: [...actors, subjectLayer, ...links],
     }
-    const guide = "**Key:** Subject rectangle; Actor figure; Goal ellipse; Solid association"
-    const dashed = "Open dashed arrow: «include» required, «extend» optional"
-    const conditions = hasCondition ? "\nFolded note with dashed stem marks an extension condition" : ""
     return columnFrame(
       "Use-case diagram",
       {
@@ -409,7 +437,7 @@ export const useCase = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         gap: kit.number(rows === slide.shortRows ? "{sizing.useCase.blockCompactGap}" : "{sizing.useCase.blockGap}"),
         padding: flat,
-        align: "top-center",
+        align: "top-left",
       },
       [
         kit.part(
@@ -418,11 +446,6 @@ export const useCase = defineBlock({
           { sizing: { w: "fixed", h: "hug" }, box: box(0, 0, width, 0) },
         ),
         diagram,
-        kit.part(
-          "label",
-          { name: "Notation key", text: `${guide}\n${dashed}${conditions}`, size: "caption", emphasis: "muted" },
-          { sizing: { w: "fixed", h: "hug" }, box: box(0, 0, width, 0) },
-        ),
       ],
     )
   },

@@ -17,23 +17,22 @@ it("introduces one library system with four directed and individually labelled r
   expect(layers.filter(({ shape }) => shape === "icon")).toHaveLength(5)
   expect(layers.filter(({ chars }) => chars?.endsWith("\nPerson"))).toHaveLength(2)
   expect(layers.filter(({ chars }) => chars?.endsWith("\nSoftware system"))).toHaveLength(3)
-  expect(layers.find(({ name }) => name === "System in scope")?.stroke).toBeGreaterThan(0)
-  expect(layers.filter(({ name, hasArrowhead }) => name.startsWith("Key:") && hasArrowhead)).toHaveLength(1)
+  expect(layers.find(({ name }) => name === "System in scope")?.filled).toBe(true)
+  expect(layers.some(({ name }) => name.startsWith("Key"))).toBe(false)
 })
 
-it("distinguishes external cards by outline weight in the drawing and key", () => {
+it("puts people left of an ink hub and outlines outside systems on the right, with no key", () => {
   const layers = layersOf("system-context", theme, wide)
   const find = (name: string) => layers.find((layer) => layer.name === name)!
-  const outside = find("Key: Outside the system swatch")
+  const outside = find("Neighbour: Email service")
   expect(outside.stroke).toBeGreaterThan(0)
-  for (const name of ["Neighbour: Librarian", "Neighbour: Email service"]) {
-    expect(find(name).stroke).toBe(outside.stroke)
-    expect(find(name).filled).toBe(outside.filled)
-  }
-  expect(find("System in scope").filled).toBeFalsy()
-  expect(find("System in scope").stroke).toBeGreaterThan(outside.stroke!)
-  expect(find("System in scope").stroke).toBe(find("Key: System in scope swatch").stroke)
   expect(outside.filled).toBeFalsy()
+  expect(find("Neighbour: Librarian").filled).toBeFalsy()
+  expect(find("System in scope").filled).toBe(true)
+  expect(find("Neighbour: Librarian").box.x).toBeLessThan(find("System in scope").box.x)
+  expect(outside.box.x).toBeGreaterThan(find("System in scope").box.x)
+  const classic = layersOf("system-context", theme, wide, undefined, { notation: "classic" })
+  expect(classic.find(({ name }) => name === "Key")?.chars).toContain("system in scope")
 })
 
 it("refuses a generic relationship without inventing an interaction", () => {

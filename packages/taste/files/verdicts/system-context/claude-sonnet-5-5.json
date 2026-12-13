@@ -1,20 +1,80 @@
 {
   "block": "system-context",
-  "definition": "sha256:c8f15858d242f6266b05bb4583d87ff5549ef85ca83136a8b43de13606380c30",
-  "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
+  "definition": "sha256:00140f60ba736375c944774140408e47e00d6b4c14fa196df599b5dab2166b8b",
+  "checklist": "sha256:856c9517daae5ad2eca5203697ebd23c851d00214aa4933b663e0faaa8a9b04a",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:1fae428f05ecb125bf638f9f71216b27f757f908c28406c083574d9435b3d552"
+    "house": "sha256:44f9f9a3100a2b74b0705358961bedc4b56f4d7bc7b9836457199b2a1884f566"
   },
   "answers": {
     "house": {
+      "system-context-one-system": {
+        "answer": "yes",
+        "evidence": "Library Loans sits in the centre as a dark circle, with Library member and Librarian on the left and Library catalogue and Email service on the right."
+      },
+      "system-context-direct-neighbours": {
+        "answer": "yes",
+        "evidence": "Each of the four outer elements has its own line to or from Library Loans; no outer element is linked only to another outer element."
+      },
+      "system-context-level": {
+        "answer": "yes",
+        "evidence": "Only two people and three software systems appear, with no technologies, protocols or internal parts named."
+      },
+      "system-context-element-type": {
+        "answer": "yes",
+        "evidence": "Each element has a bold name, a short description such as Tracks book loans, and a grey type line reading Person or Software system."
+      },
+      "system-context-scope-title": {
+        "answer": "yes",
+        "evidence": "The title reads Library Loans system context, naming both the diagram type and the system in scope, though not in the exact System Context diagram for form."
+      },
       "system-context-key": {
         "answer": "yes",
-        "evidence": "One legend row under the Library Loans diagram shows a thick navy box labelled 'System in scope', a thin grey box labelled 'Outside the system', and a grey arrow labelled 'Direction of interaction'. That covers the only encodings that carry meaning here (border weight and colour, arrowhead). All lines are solid and all shapes are rectangles. The icons are not in the key, but each box states its kind in text ('Person', 'Software system'). The drawing has no acronyms."
+        "evidence": "No key is needed: the types are written under each name, lines carry verb labels, and no acronyms are used."
+      },
+      "system-context-relationship": {
+        "answer": "yes",
+        "evidence": "Each line has one arrowhead and a specific label: Renews books and Records returns into Library Loans, Checks stock and Sends due dates out of it."
+      },
+      "header-scope": {
+        "answer": "yes",
+        "evidence": "The title Library Loans system context identifies the context diagram and the Library Loans system."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The title is bold near-black text on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node has a bold visible name: Library member, Librarian, Library Loans, Library catalogue and Email service."
+      },
+      "node-type": {
+        "answer": "yes",
+        "evidence": "The grey caption under each name reads Person for the two people and Software system for the other three."
+      },
+      "node-responsibility": {
+        "answer": "yes",
+        "evidence": "Short lines such as Borrows books, Helps borrowers, Lists books and Sends notices state each node's role."
+      },
+      "node-technology": {
+        "answer": "n/a",
+        "evidence": "No containers or components; all five nodes are people or whole software systems."
+      },
+      "node-shape": {
+        "answer": "yes",
+        "evidence": "Every node is a circle with an icon; the meaning of each is stated by its Person or Software system caption, so no separate key is needed."
+      },
+      "node-colour": {
+        "answer": "yes",
+        "evidence": "The system in scope is a solid dark circle while all four neighbours are outlined light circles with grey rings, applied consistently."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Names and descriptions are near-black on white and the grey type captions are mid-dark grey on white, above 4.5:1."
       }
     }
   },
@@ -764,13 +824,98 @@
           "settledBy": []
         }
       ]
+    },
+    {
+      "definition": "sha256:c8f15858d242f6266b05bb4583d87ff5549ef85ca83136a8b43de13606380c30",
+      "checklist": "sha256:a4ec1312ef2012a6a82fb6bb0c6f7396bb11a3f3c4123c0fa9579f85eeef05c6",
+      "images": {
+        "house": "sha256:1fae428f05ecb125bf638f9f71216b27f757f908c28406c083574d9435b3d552"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "system-context-key": {
+            "answer": "yes",
+            "evidence": "One legend row under the Library Loans diagram shows a thick navy box labelled 'System in scope', a thin grey box labelled 'Outside the system', and a grey arrow labelled 'Direction of interaction'. That covers the only encodings that carry meaning here (border weight and colour, arrowhead). All lines are solid and all shapes are rectangles. The icons are not in the key, but each box states its kind in text ('Person', 'Software system'). The drawing has no acronyms."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e1bd64b73f815b2b71e9ebcc5c12d05fb169df795e0a77bb374bc0da68a49581",
+      "checklist": "sha256:856c9517daae5ad2eca5203697ebd23c851d00214aa4933b663e0faaa8a9b04a",
+      "images": {
+        "house": "sha256:9341c751784153814a7ebee29b64ff8b5026e1e3bc0fc850332edcb7b71b9b28"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "system-context-one-system": {
+            "answer": "yes",
+            "evidence": "Library Loans sits at the centre as a dark filled circle, with Library member and Librarian on the left and Library catalogue and Email service on the right."
+          },
+          "system-context-direct-neighbours": {
+            "answer": "yes",
+            "evidence": "Each of the four outer elements has its own line to or from Library Loans; none connect only to each other."
+          },
+          "system-context-level": {
+            "answer": "yes",
+            "evidence": "Only two people and three software systems are drawn; no technologies, protocols or internal parts appear."
+          },
+          "system-context-element-type": {
+            "answer": "yes",
+            "evidence": "Each element has a bold name, a short description (Borrows books, Tracks book loans, Lists books) and a grey type line reading Person or Software system."
+          },
+          "system-context-scope-title": {
+            "answer": "yes",
+            "evidence": "The title reads Library Loans system context, naming both the diagram type and the system in scope."
+          },
+          "system-context-key": {
+            "answer": "yes",
+            "evidence": "No key is shown; the type lines say Person or Software system, every line is labelled, and no acronyms appear."
+          },
+          "system-context-relationship": {
+            "answer": "yes",
+            "evidence": "Each line has one arrowhead and a verb phrase: Renews books and Records returns into Library Loans, Checks stock and Sends due dates out, each reading along its arrow."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The title Library Loans system context states the C4 level (system context) and the scope (Library Loans)."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heading Library Loans system context is set in heavy dark navy type at the top left of a white background, easily above 4.5:1."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a bold visible name under its icon: Library member, Librarian, Library Loans, Library catalogue, Email service."
+          },
+          "node-type": {
+            "answer": "yes",
+            "evidence": "Each node ends with a grey line naming its type, Person for the two people and Software system for the other three."
+          },
+          "node-responsibility": {
+            "answer": "yes",
+            "evidence": "Each node has a short responsibility line, such as Helps borrowers, Tracks book loans, Lists books and Sends notices."
+          },
+          "node-technology": {
+            "answer": "n/a",
+            "evidence": "No containers or components are present; the image shows only two persons and three software systems at context level."
+          },
+          "node-shape": {
+            "answer": "yes",
+            "evidence": "All nodes are circular icons with a text block, differing only by glyph and a dark fill for the system in scope; the type line names each kind in text, so nothing depends on a key."
+          },
+          "node-colour": {
+            "answer": "yes",
+            "evidence": "The two people and two external systems use the same white circle with grey outline, and only the in-scope system is filled dark, so colour is used consistently."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Bold dark text and mid-grey type lines such as Software system sit on white with contrast above 4.5:1."
+          }
+        }
+      }
     }
-  ],
-  "decisions": {
-    "system-context-key": {
-      "decidedBy": "majority",
-      "judges": ["claude-opus-5-5", "gpt-6.2-sol", "claude-sonnet-5-5"],
-      "reason": "The scope borders and arrow are keyed. Each icon sits beside the name and type of the person or software system it represents."
-    }
-  }
+  ]
 }

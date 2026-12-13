@@ -1,22 +1,33 @@
-import { counts, filled, items, text, quote } from "../../../tree/index.js"
-import { type Child, type LayoutFrame, columnFrame, rowFrame } from "../../../tree/index.js"
+import { counts, filled, items, names, text, quote } from "../../../tree/index.js"
+import { type Child, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { ends, tips } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { flat, networkRules } from "../../../families/graphs/index.js"
+import { flat, graphFills, networkRules, routeOf } from "../../../families/graphs/index.js"
 
-const limits = counts({ classifiers: 6, links: 7, columns: 3, standard: 2, rows: 2, compactMembers: 4, members: 5 })
+const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
+
+const limits = counts({
+  classifiers: 6,
+  links: 7,
+  columns: 3,
+  standard: 2,
+  rows: 2,
+  compactMembers: 4,
+  members: 5,
+  pair: 2,
+})
 const advice = "Keep the classifiers that explain the behaviour, or split the diagram by code subject."
 const alternative = "Use entity-relationship for attributes-only records with plain associations."
 const { named, joined, refuse } = networkRules("class-diagram", advice)
 
 const relations = {
-  association: { mark: null, label: "Association" },
-  generalisation: { mark: "triangle", label: "Generalisation" },
-  realisation: { mark: "triangle", label: "Realisation" },
-  composition: { mark: "filled diamond", label: "Composition" },
-  aggregation: { mark: "hollow diamond", label: "Shared aggregation" },
-} satisfies Record<string, { mark: (typeof ends)[number] | null; label: string }>
+  association: { mark: null },
+  generalisation: { mark: "triangle" },
+  realisation: { mark: "triangle" },
+  composition: { mark: "filled diamond" },
+  aggregation: { mark: "hollow diamond" },
+} satisfies Record<string, { mark: (typeof ends)[number] | null }>
 
 type Relation = keyof typeof relations
 type Direction = (typeof tips)[number]
@@ -26,7 +37,6 @@ const across = (direction: Direction) => direction === "right" || direction === 
 const box = (x: number, y: number, w: number, h: number) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
 const fill = { w: "fill", h: "hug" } as const
-const hug = { w: "hug", h: "hug" } as const
 const signature = /^[+\-#~][\p{L}_][\p{L}\p{N}_]*\(([^()\r\n]*)\)\s*(?::\s*\S[^()\r\n]*)?$/u
 const typedParameter = /^(?:(?:in|out|inout)\s+)?[\p{L}_][\p{L}\p{N}_]*\s*:\s*[\p{L}_]/u
 
@@ -74,7 +84,16 @@ function relationKind(value: string | undefined): Relation {
   }
 }
 
-function marker(kit: Kit, name: string, kind: Relation, direction: Direction, { x, y }: Point): Child[] {
+type Emphasis = "default" | "emphasised"
+
+function marker(
+  kit: Kit,
+  name: string,
+  kind: Relation,
+  direction: Direction,
+  { x, y }: Point,
+  emphasis: Emphasis,
+): Child[] {
   const { mark } = relations[kind]
   if (mark === null) return []
   const length = kit.number("{part.uml-end.length}")
@@ -82,7 +101,7 @@ function marker(kit: Kit, name: string, kind: Relation, direction: Direction, { 
   return [
     kit.part(
       "uml-end",
-      { name, mark, tip: direction },
+      { name, mark, tip: direction, emphasis },
       {
         absolute: true,
         box: box(x, y, across(direction) ? length : breadth, across(direction) ? breadth : length),
@@ -91,12 +110,21 @@ function marker(kit: Kit, name: string, kind: Relation, direction: Direction, { 
   ]
 }
 
-function shaft(kit: Kit, name: string, from: string, to: string, kind: Relation, direction: Direction): Child {
+function shaft(
+  kit: Kit,
+  name: string,
+  from: string,
+  to: string,
+  kind: Relation,
+  direction: Direction,
+  emphasis: Emphasis,
+): Child {
   return kit.part("branch", {
     name,
     from,
     to,
     direction,
+    emphasis,
     route: "straight",
     weight: "cardinality",
     dash: kind === "realisation" ? "dash" : "solid",
@@ -119,12 +147,12 @@ function endPosition(kit: Kit, direction: Direction, width: number, height: numb
 }
 
 function operationLines(kit: Kit, operation: string, width: number): readonly string[] {
-  if (kit.labelSize(operation, "caption").w <= width) return [operation]
+  if (kit.labelSize(operation, "body2").w <= width) return [operation]
   const spaces = operation.split(/(?<=, )|(?<=\))(?=\s*:)/u)
   const rows: string[] = []
   let line = ""
   for (const space of spaces) {
-    if (line !== "" && kit.labelSize(line + space, "caption").w > width) {
+    if (line !== "" && kit.labelSize(line + space, "body2").w > width) {
       rows.push(line.trimEnd())
       line = "\u00a0\u00a0" + space.trimStart()
     } else line += space
@@ -140,9 +168,9 @@ function compartment(kit: Kit, name: string, lines: readonly string[]): Child {
       mode: "column",
       gap: 0,
       padding: {
-        t: "{space.075}",
+        t: "{space.150}",
         r: inset,
-        b: "{space.075}",
+        b: "{space.150}",
         l: inset,
       },
       align: "top-left",
@@ -151,73 +179,28 @@ function compartment(kit: Kit, name: string, lines: readonly string[]): Child {
       kit.part("label", {
         name: `${name} ${String(index + 1)}`,
         text: line,
-        size: "caption",
+        size: "body2",
       }),
     ),
   } satisfies Parameters<Kit["part"]>[2]
   return kit.part("rule", { name }, place)
 }
 
-function key(kit: Kit, kinds: readonly Relation[], aliases: string, visibility: readonly string[]): Child {
-  const entries = kinds.map((kind): LayoutFrame => {
-    const name = `Key ${relations[kind].label}`
-    const w = kit.number("{sizing.classDiagram.keyLine}")
-    const h = kit.number("{part.uml-end.breadth}")
-    const end = `${name} end`
-    const start = `${name} start`
-    const anchor = (anchorName: string, x: number): LayoutFrame => ({
-      type: "frame",
-      name: anchorName,
-      props: { box: box(x, 0, 0, h), sizing: fixed },
-      children: [],
-    })
-    const mark = marker(kit, end, kind, "right", { x: w - kit.number("{part.uml-end.length}"), y: 0 })
-    return rowFrame(name, { sizing: hug, gap: "{space.150}", padding: flat, align: "center-left" }, [
-      {
-        type: "frame",
-        name: `${name} sample`,
-        props: { box: box(0, 0, w, h), sizing: fixed },
-        children: [
-          anchor(start, 0),
-          ...(mark.length === 0 ? [anchor(end, w)] : mark),
-          shaft(kit, `${name} stroke`, start, end, kind, "right"),
-        ],
-      },
-      kit.part(
-        "label",
-        { name: `${name} label`, text: relations[kind].label, size: "caption", fit: "hug" },
-        { sizing: hug },
-      ),
-    ])
-  })
-  return columnFrame("Notation key", { sizing: fill, gap: "{space.075}", padding: flat }, [
-    rowFrame(
-      "Relationship key",
-      { sizing: fill, gap: "{space.250}", padding: flat, align: "center-left", wrap: true },
-      entries,
-    ),
-    kit.part("label", { name: "Classifier key", text: visibility.join("; "), size: "caption", emphasis: "muted" }),
-    ...(aliases.trim() === ""
-      ? []
-      : [kit.part("label", { name: "Type aliases", text: aliases.trim(), size: "caption" })]),
-  ])
-}
-
 const samples = [
   { name: "PaymentSession", attributes: "-total: Money", operations: "+start(): Attempt" },
-  { name: "PaymentMethod", kind: "interface", operations: "+charge(sum: Money): Receipt" },
   { name: "Attempt", attributes: "-state: Status", operations: "+finish(receipt: Receipt)" },
+  { name: "PaymentMethod", kind: "interface", operations: "+charge(sum: Money): Receipt" },
   { name: "CardPayment", attributes: "-token: CardToken", operations: "+charge(sum: Money): Receipt" },
 ]
 const sampleLinks = [
+  { from: "Attempt", to: "PaymentSession", kind: "composition", label: "owns" },
   { from: "PaymentMethod", to: "PaymentSession", kind: "aggregation" },
-  { from: "Attempt", to: "PaymentSession", kind: "composition" },
   { from: "CardPayment", to: "PaymentMethod", kind: "realisation" },
 ]
 
 function columnsOf(count: number, kit: Kit): number {
   const capacity = kit.number("{sizing.classDiagram.columns}")
-  return count === limits.columns || count > limits.standard * limits.rows ? capacity : limits.standard
+  return count > limits.standard * limits.rows ? capacity : limits.standard
 }
 
 const minimumHeight = (count: number, columns: number) =>
@@ -230,9 +213,10 @@ export const classDiagram = defineBlock({
   checkLines: true,
   purpose: "Show which code classes and interfaces own, inherit or implement behaviour.",
   guidance:
-    "Give each classifier a name, optional kind (class or interface), and newline-delimited attributes and operations. Write operations as +find(id: AccountId): Account, using + public, - private, # protected or ~ package. Give at least one operation and one typed link. Links run from specialist to general classifier, implementation to interface, or part to whole. Use generalisation, realisation, composition, aggregation or association. Order neighbouring classifiers left to right and then top to bottom. Connect adjacent boxes only. Put short type aliases and their meanings in aliases.",
+    "Give each classifier a name, optional kind (class or interface), and newline-delimited attributes and operations. Write operations as +find(id: AccountId): Account, using + public, - private, # protected or ~ package. Give at least one operation and one typed link. Links run from specialist to general classifier, implementation to interface, or part to whole. Use generalisation, realisation, composition, aggregation or association. Order neighbouring classifiers left to right and then top to bottom. Connect adjacent boxes only. A link may carry a short label, such as owns. Path names the two classifiers of the relationship to light; it defaults to the first link, and an empty path lights nothing. Put short type aliases and their meanings in aliases.",
   advice,
   layout: "graph",
+  fitWidth: true,
   minimum: ({ classifiers }, _, kit) => ({
     w:
       columnsOf(classifiers.length, kit) === limits.columns
@@ -243,19 +227,36 @@ export const classDiagram = defineBlock({
   props: {
     heading: filled("Payment sessions own each attempt"),
     classifiers: items(["name"], samples, { min: 2, max: limits.classifiers }, ["kind", "attributes", "operations"]),
-    links: items(["from", "to"], sampleLinks, { min: 0, max: limits.links }, ["kind"]),
+    links: items(["from", "to"], sampleLinks, { min: 0, max: limits.links }, ["kind", "label"]),
     aliases: text(""),
+    path: names(["Attempt", "PaymentSession"], { min: 0, max: limits.pair }, "the two classifiers to light, or none"),
   },
+  savedDefaults: { path: [] },
+  fill: (_, kit) =>
+    graphFills(kit, ["{sizing.classDiagram.rankGap}", "{sizing.classDiagram.minClassifierHeight}"], growth),
   variants: [],
-  build: ({ heading, classifiers, links, aliases }, kit) => {
+  build: ({ heading, classifiers, links, aliases, path }, kit, _form, room) => {
     const columns = columnsOf(classifiers.length, kit)
     const rows = Math.ceil(classifiers.length / columns)
     if (rows > limits.rows) refuse("classifiers", "use at most four classifiers on a 4:3 slide")
     const limit = rows > 1 ? limits.compactMembers : limits.members
-    const width = kit.number("{sizing.classDiagram.classifier}")
-    const bay = kit.number("{sizing.classDiagram.bay}")
+    const rankGap = kit.number("{sizing.classDiagram.rankGap}")
+    const least = kit.number(
+      columns === limits.columns ? "{sizing.classDiagram.wideMinimum}" : "{sizing.classDiagram.minimum.w}",
+    )
+    const body = Math.max(
+      least,
+      Math.min(room ?? kit.number("{layout.region.body.w}"), kit.number("{layout.region.body.w}")),
+    )
+    const widest = kit.number("{sizing.classDiagram.classifier}")
+    const bay = Math.max(
+      kit.number("{sizing.classDiagram.bay}"),
+      Math.min(kit.number("{sizing.classDiagram.wideBay}"), (body - columns * widest) / Math.max(1, columns - 1)),
+    )
+    const width = Math.floor((body - (columns - 1) * bay) / columns)
+    const nameSize = (row: number) => (row === 0 && rows > 1 ? "heading" : "heading-compact")
     const inset = kit.number("{space.250}")
-    const compartmentInset = kit.number("{space.075}")
+    const compartmentInset = kit.number("{space.150}")
     const inner = width - inset * 2
     const nodes = named(
       "classifiers",
@@ -275,10 +276,10 @@ export const classDiagram = defineBlock({
         const row = Math.floor(at / columns)
         const keyword = kind === "interface"
         const heights = (words: readonly string[]) =>
-          words.reduce((height, line) => height + kit.labelSize(line, "caption", inner).h, 0)
+          words.reduce((height, line) => height + kit.labelSize(line, "body2", inner).h, 0)
         const height =
-          kit.labelSize(name, "body2", inner).h +
-          heights(keyword ? ["«interface»"] : []) +
+          kit.labelSize(`**${name}**`, row === 0 && rows > 1 ? "heading" : "body", inner).h +
+          (keyword ? kit.labelSize("«interface»", "caption", inner).h : 0) +
           heights(fields) +
           heights(methods) +
           (1 + Number(fields.length > 0) + Number(methods.length > 0)) * compartmentInset * 2
@@ -294,6 +295,14 @@ export const classDiagram = defineBlock({
         "classifiers",
         `show an operation signature with visibility and at least one typed UML relationship. ${alternative}`,
       )
+    const route = routeOf(
+      path,
+      (name) => nodes.has(name),
+      refuse,
+      "classifier",
+      () => (links[0] === undefined ? [] : [links[0].from.trim(), links[0].to.trim()]),
+    )
+    const litPair = route.length === 2 ? [...route].sort().join("\n") : ""
     const edges = joined(typedLinks, nodes)
     const heights = Array.from({ length: rows }, (_, row) =>
       Math.max(
@@ -303,7 +312,7 @@ export const classDiagram = defineBlock({
     )
     const pairs = new Set<string>()
     const marks = new Map<string, Child[]>()
-    const connections = edges.map(({ from, to, kind, name }) => {
+    const connections = edges.flatMap(({ from, to, kind, name, label = "" }) => {
       const a = nodes.get(from)!
       const b = nodes.get(to)!
       const dx = b.col - a.col
@@ -316,23 +325,66 @@ export const classDiagram = defineBlock({
       const direction: Direction = dx > 0 ? "right" : dx < 0 ? "left" : dy > 0 ? "down" : "up"
       const end = `Classifier: ${b.key}`
       const marked = `End: ${name}`
-      const drawings = marker(kit, marked, kind, direction, endPosition(kit, direction, width, heights[b.row]!))
-      marks.set(to, [...(marks.get(to) ?? []), ...drawings])
-      return shaft(
+      const emphasis: Emphasis = pair === litPair ? "emphasised" : "default"
+      const drawings = marker(
         kit,
-        `Relation: ${name}`,
-        `Classifier: ${a.key}`,
-        drawings.length === 0 ? end : marked,
+        marked,
         kind,
         direction,
+        endPosition(kit, direction, width, heights[b.row]!),
+        emphasis,
       )
+      marks.set(to, [...(marks.get(to) ?? []), ...drawings])
+      const words = label.trim()
+      const top = (row: number) => (row === 0 ? 0 : heights[0]! + rankGap)
+      const level = dy === 0
+      const lift = kit.number("{space.400}")
+      const labelBox = level
+        ? box(
+            Math.min(a.col, b.col) * (width + bay) + width,
+            top(a.row) + heights[a.row]! / 2 - lift - kit.labelSize(words, "body2").h / 2,
+            bay,
+            kit.labelSize(words, "body2").h,
+          )
+        : box(
+            a.col * (width + bay) + width / 2 + kit.number("{space.300}"),
+            heights[0]! + rankGap / 2 - kit.labelSize(words, "body2").h / 2,
+            width / 2,
+            kit.labelSize(words, "body2").h,
+          )
+      return [
+        shaft(
+          kit,
+          `Relation: ${name}`,
+          `Classifier: ${a.key}`,
+          drawings.length === 0 ? end : marked,
+          kind,
+          direction,
+          emphasis,
+        ),
+        ...(words === ""
+          ? []
+          : [
+              kit.part(
+                "label",
+                {
+                  name: `Relation label: ${name}`,
+                  text: words,
+                  size: emphasis === "emphasised" ? "subheading" : "caption",
+                  emphasis: emphasis === "emphasised" ? "emphasised" : "muted",
+                  align: level ? "center" : "left",
+                },
+                { absolute: true, box: labelBox, sizing: fixed },
+              ),
+            ]),
+      ]
     })
     const cards = [...nodes.values()].map(({ name, key, row, col, keyword, fields, methods }) =>
       kit.part(
         "classifier",
         { name: `Classifier: ${key}` },
         {
-          box: box(col * (width + bay), row === 0 ? 0 : heights[0]! + bay, width, heights[row]!),
+          box: box(col * (width + bay), row === 0 ? 0 : heights[0]! + rankGap, width, heights[row]!),
           sizing: fixed,
           layout: { mode: "column", gap: 0, padding: flat, align: "top-left" },
           children: [
@@ -350,7 +402,7 @@ export const classDiagram = defineBlock({
                       }),
                     ]
                   : []),
-                kit.part("label", { name: "Classifier name", text: name, size: "subheading" }),
+                kit.part("label", { name: "Classifier name", text: name, size: nameSize(row) }),
               ],
             ),
             ...(fields.length === 0 ? [] : [compartment(kit, `Attributes: ${key}`, fields)]),
@@ -360,36 +412,24 @@ export const classDiagram = defineBlock({
         },
       ),
     )
-    const kinds = [...new Set(edges.map(({ kind }) => kind))]
-    const visible = [...nodes.values()].flatMap(({ fields, signatures }) => [...fields, ...signatures])
-    const visibility = [
-      "Box rows: name, attributes, operations",
-      ...([...nodes.values()].some(({ keyword }) => keyword) ? ["«interface» = contract"] : []),
-      ...[
-        ["+", "public"],
-        ["-", "private"],
-        ["#", "protected"],
-        ["~", "package"],
-      ].flatMap(([mark, meaning]) => (visible.some((line) => line.startsWith(mark!)) ? [`${mark} ${meaning}`] : [])),
-    ]
     const graphWidth = columns * width + (columns - 1) * bay
-    const graphHeight = heights.reduce((sum, h) => sum + h, (rows - 1) * bay)
+    const graphHeight = heights.reduce((sum, h) => sum + h, (rows - 1) * rankGap)
     return columnFrame(
       "Class diagram",
       {
         box: {
           ...box(0, 0, 0, 0),
-          w: "{layout.region.body.w}",
+          w: graphWidth,
           h: minimumHeight(classifiers.length, columns),
         },
         sizing: { w: "fixed", h: "hug" },
-        padding: { ...flat, l: "{space.700}", r: "{space.700}" },
-        align: "top-center",
+        padding: flat,
+        align: "top-left",
       },
       [
         columnFrame(
           "Class diagram content",
-          { box: box(0, 0, graphWidth, 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.200}", padding: flat },
+          { box: box(0, 0, graphWidth, 0), sizing: { w: "fixed", h: "hug" }, gap: "{space.300}", padding: flat },
           [
             kit.part("header", { name: "Heading", text: heading, size: "small" }),
             {
@@ -398,7 +438,11 @@ export const classDiagram = defineBlock({
               props: { box: box(0, 0, graphWidth, graphHeight), sizing: fixed },
               children: [...cards, ...connections],
             },
-            key(kit, kinds, aliases, visibility),
+            ...(aliases.trim() === ""
+              ? []
+              : [
+                  kit.part("label", { name: "Type aliases", text: aliases.trim(), size: "caption", emphasis: "muted" }),
+                ]),
           ],
         ),
       ],

@@ -8,7 +8,9 @@ export const entityRelationship = {
       .flatMap((header) => {
         const content = layers.find(({ parent, name }) => parent === header.parent && name.endsWith(" content"))
         if (content === undefined) return []
-        const fields = layers.filter((layer) => layer.parent === content.id && isText(layer))
+        const fields = layers
+          .filter((row) => row.parent === content.id && row.name.startsWith("Field: "))
+          .flatMap((row) => layers.filter((layer) => layer.parent === row.id && isText(layer)).slice(0, 1))
         const pitches = fields.slice(1).flatMap((field, at) => {
           const before = fields[at]
           return field.lines === 1 && before?.lines === 1 ? [field.box.y - before.box.y] : []

@@ -86,7 +86,7 @@
     },
     {
       "id": "use-case-notation-key",
-      "rule": "Does the key explain the meaning of each connector, marker, border and colour used by this view?",
+      "rule": "Does every connector, marker, border and colour read without a key, because the notation fixes its meaning or a label beside it names it, with a key only for a mark a reader could take two ways?",
       "source": {
         "id": "C4C",
         "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
@@ -131,9 +131,9 @@
       "what": "Gap between the two use-case ellipses joined by an «include» or «extend» arrow",
       "how": "Fit the original PDF page proportionally inside 1920 × 1080, then apply that scale. Take the clear horizontal distance between the two ellipse outlines joined by the include or extend arrow, ignoring the arrow stroke and its keyword.",
       "min": 117.3,
-      "max": 171.8,
+      "max": 256,
       "unit": "px",
-      "basis": "Measured, no published source. OMG Fig. 18.4 Withdraw to Card Identification 117.3 px (include) and Fig. 18.3 extend fragment 171.8 px, both at the 1.3636 px/pt page fit recorded in the references. Replaces the boundary-inset measure: the same OMG figure gives a 85.5 px left inset and a 16.3 px top inset, so a one-sided inset is not a stable measure."
+      "basis": "Measured, no published source. OMG Fig. 18.4 Withdraw to Card Identification 117.3 px (include) and Fig. 18.3 extend fragment 171.8 px, both at the 1.3636 px/pt page fit recorded in the references. Replaces the boundary-inset measure: the same OMG figure gives a 85.5 px left inset and a 16.3 px top inset, so a one-sided inset is not a stable measure. The upper bound is widened to 256 for the redraw, which gives the stereotypes and arrowheads room between the goals."
     }
   ]
 }

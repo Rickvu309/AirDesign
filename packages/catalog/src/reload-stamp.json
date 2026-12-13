@@ -1,4 +1,4 @@
 {
   "stamp": 9,
-  "oldTabsSafe": "Stays at 9 when the style files gain the architecture part variables (part.node.tile, part.boundary.tab and network, routes, steps, sizing.architecture.icons): only opt-in part treatments read them and no block asks for one yet, so an older tab draws every block exactly as a new one does."
+  "oldTabsSafe": "Stays at 9 when House drops part.git-commit.radius: no part reads it any more, and an older tab draws Git commits with its own code and its own copy of the variable, so its drawings and the values it writes match what it drew before."
 }

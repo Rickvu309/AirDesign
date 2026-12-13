@@ -3349,5 +3349,195 @@
   ],
   "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.8.name": [
     "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, standard, at heading": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, standard, at subtitle": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, standard, at messages.0.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, standard, at messages.1.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, wide, at nodes.3.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, wide, at nodes.8.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, wide, at nodes.10.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, wide, at flows.5.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, wide, at messages.0.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, wide, at messages.1.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, wide, at classifiers.0.attributes": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, wide, at classifiers.2.attributes": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, wide, at classifiers.3.attributes": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: git-graph, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"branch\",\"Branch tip: moves to each new commit\",\"tag\",\"Release tag: fixed on one commit\",\"Rounded box: commit, short..., gained [\"Branch tip\"]"
+  ],
+  "data change: git-graph, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"branch\",\"Branch tip: moves to each new commit\",\"tag\",\"Release tag: fixed on one commit\",\"Rounded box: commit, short..., gained [\"Branch tip\"]"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, standard, at messages.0.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, standard, at messages.1.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, wide, at heading": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, wide, at subtitle": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, wide, at messages.0.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-04-a47bd72236, wide, at messages.1.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, wide, at messages.0.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: sequence-diagram, saved 2026-12-07-ce84cfeece, wide, at messages.1.label": [
+    "other words changed: lost [\"Synchronous call\",\"Asynchronous message\",\"Reply\"], gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, standard, at nodes.3.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, standard, at nodes.8.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, standard, at nodes.10.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, standard, at flows.5.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, standard, at messages.0.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: bpmn-process, saved 2026-12-07-ce84cfeece, standard, at messages.1.label": [
+    "other words changed: lost [\"Key · Pool: outer box, shaded name band · Task: rounded box · Sequence flow: solid, filled tip · Message flow: dash..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, standard, at classifiers.0.attributes": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, standard, at classifiers.2.attributes": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: class-diagram, saved 2026-12-07-ce84cfeece, standard, at classifiers.3.attributes": [
+    "other words changed: lost [\"Shared aggregation\",\"Composition\",\"Realisation\",\"Box rows: name, attributes, operations · «interface» = contract · ..., gained []"
+  ],
+  "data change: use-case, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"Key · Subject rectangle · Actor figure · Goal ellipse · Solid association Open dashed arrow · «include» required · ..., gained []"
+  ],
+  "data change: use-case, saved 2026-12-07-ce84cfeece, standard, at subject": [
+    "other words changed: lost [\"Key · Subject rectangle · Actor figure · Goal ellipse · Solid association Open dashed arrow · «include» required · ..., gained []"
+  ],
+  "data change: use-case, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"Key · Subject rectangle · Actor figure · Goal ellipse · Solid association Open dashed arrow · «include» required · ..., gained []"
+  ],
+  "data change: use-case, saved 2026-12-07-ce84cfeece, wide, at subject": [
+    "other words changed: lost [\"Key · Subject rectangle · Actor figure · Goal ellipse · Solid association Open dashed arrow · «include» required · ..., gained []"
+  ],
+  "data change: entity-relationship, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "data change: entity-relationship, saved 2026-12-07-ce84cfeece, standard, at links.0.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"c..."
+  ],
+  "data change: entity-relationship, saved 2026-12-07-ce84cfeece, standard, at links.1.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "data change: entity-relationship, saved 2026-12-04-a47bd72236, wide, at heading": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "data change: entity-relationship, saved 2026-12-04-a47bd72236, wide, at links.0.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"c..."
+  ],
+  "data change: entity-relationship, saved 2026-12-04-a47bd72236, wide, at links.1.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "style switch: entity-relationship, saved 2026-12-04-a47bd72236, wide": [
+    "switch made worse: Entity relationship/Entities/Entity: Customer/Entity: Customer content/Field: customer_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Customer/Entity: Customer content/Field: email_address box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Customer/Entity: Customer content/Field: full_name box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order/Entity: Order content/Field: order_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order/Entity: Order content/Field: customer_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order/Entity: Order content/Field: placed_on box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order line/Entity: Order line content/Field: order_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order line/Entity: Order line content/Field: line_number box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order line/Entity: Order line content/Field: quantity box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\""
+  ],
+  "data change: entity-relationship, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "data change: entity-relationship, saved 2026-12-07-ce84cfeece, wide, at links.0.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"c..."
+  ],
+  "data change: entity-relationship, saved 2026-12-07-ce84cfeece, wide, at links.1.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "data change: entity-relationship, saved 2026-12-04-a47bd72236, standard, at heading": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "data change: entity-relationship, saved 2026-12-04-a47bd72236, standard, at links.0.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"c..."
+  ],
+  "data change: entity-relationship, saved 2026-12-04-a47bd72236, standard, at links.1.verb": [
+    "other words changed: lost [\"customer_id PK\",\"email_address UK\",\"order_id PK\",\"customer_id FK\",\"order_id PK, FK\",\"line_number PK\",\"Key · Inner m..., gained [\"customer_id\",\"PK\",\"email_address\",\"UK\",\"order_id\",\"PK\",\"customer_id\",\"FK\",\"order_id\",\"PK, FK\",\"line_number\",\"PK\",\"p..."
+  ],
+  "style switch: entity-relationship, saved 2026-12-04-a47bd72236, standard": [
+    "switch made worse: Entity relationship/Entities/Entity: Customer/Entity: Customer content/Field: customer_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Customer/Entity: Customer content/Field: email_address box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Customer/Entity: Customer content/Field: full_name box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order/Entity: Order content/Field: order_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order/Entity: Order content/Field: customer_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order/Entity: Order content/Field: placed_on box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order line/Entity: Order line content/Field: order_id box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order line/Entity: Order line content/Field: line_number box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\"",
+    "switch made worse: Entity relationship/Entities/Entity: Order line/Entity: Order line content/Field: quantity box.flipH is false, before unset, the new style draws unset; box.flipV is false, before unset, the new style draws unset; box.h is 48, before unset, the new style draws unset; box.rotation is 0, before unset, the new style draws unset; box.w is 0, before unset, the new style draws unset; box.x is 0, before unset, the new style draws unset; box.y is 0, before unset, the new style draws unset; sizing.h is \"fixed\", before unset, the new style draws \"hug\""
   ]
 }

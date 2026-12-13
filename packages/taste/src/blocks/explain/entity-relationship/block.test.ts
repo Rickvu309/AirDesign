@@ -10,8 +10,11 @@ const deck = { theme, size: wide.size }
 it("labels both relationship ends and distinguishes the two kinds of identity", () => {
   const layers = layersOf("entity-relationship", theme, wide)
   const links = layers.filter(({ name }) => name.startsWith("Relationship: "))
-  expect(links.map(({ dash }) => dash)).toEqual(["dash", "solid"])
-  expect(links.every(({ hasArrowhead, chars }) => hasArrowhead && chars)).toBe(true)
+  expect(links.map(({ dash }) => dash)).toEqual(["dash", "solid", "dash"])
+  const verbs = layers.filter(({ name }) => name.startsWith("Verb: ")).map(({ chars }) => chars)
+  expect([...links.flatMap(({ chars }) => (chars ? [chars] : [])), ...verbs]).toEqual(
+    expect.arrayContaining(["places", "contains", "names"]),
+  )
   const drawn = doom.doomFromTree({ ...deck, slides: [{ children: [block("entity-relationship", {}, deck)] }] })
   const ends = [...drawn.doom.nodes.values()].flatMap((node) => {
     const geometry = doom.propOf(node, "geometry")
@@ -20,9 +23,12 @@ it("labels both relationship ends and distinguishes the two kinds of identity", 
   expect(ends).toEqual([
     ["exactly-one", "zero-or-many"],
     ["exactly-one", "one-or-many"],
+    ["zero-or-many", "exactly-one"],
   ])
   expect(layers.some(({ name }) => name.startsWith("Multiplicity: "))).toBe(false)
-  expect(layers.some(({ chars }) => chars === "order_id  PK, FK")).toBe(true)
+  expect(layers.find(({ name }) => name === "Roles: order_id")?.chars).toBe("PK")
+  expect(layers.filter(({ name }) => name === "Roles: order_id").map(({ chars }) => chars)).toContain("PK, FK")
+  expect(layers.some(({ chars }) => chars === "email_address")).toBe(true)
 })
 
 it("requires known cardinalities for physical relationships", () => {

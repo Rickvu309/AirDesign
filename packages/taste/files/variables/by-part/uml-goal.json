@@ -1,5 +1,6 @@
 {
-  "part.uml-goal.h": 94,
-  "part.uml-goal.w": 280,
-  "part.uml-goal.weight": "{stroke.thin}"
+  "part.uml-goal.h": 110,
+  "part.uml-goal.w": 384,
+  "part.uml-goal.weight": "{stroke.thin}",
+  "part.uml-goal.weight.emphasised": "{stroke.regular}"
 }

@@ -54,12 +54,13 @@ it("draws the subject and goals and points dashed open arrows in UML direction",
       end: { node: to?.id },
       arrows: ["none", "arrow"],
     })
-    expect(doom.propOf(line, "text")?.chars).toBe(`«${keyword}»`)
+    const words = named(`${doom.propOf(line, "name")} label`) ?? line
+    expect(doom.propOf(words, "text")?.chars).toBe(`«${keyword}»`)
   }
   const association = named("Association: Account holder → Make a payment")
   expect(doom.propOf(association, "geometry")).toMatchObject({ kind: "line", arrows: ["none", "none"] })
   expect(doom.propOf(association, "text")).toBeUndefined()
-  expect(doom.propOf(named("Notation key"), "text")?.chars).toContain("Subject rectangle")
+  expect(named("Notation key")).toBeUndefined()
 })
 
 it("requires actor goals and both UML relationships with at least three use cases", () => {
@@ -110,7 +111,7 @@ it("fits a three-goal diagram in the card’s minimum box", () => {
   }
   for (const { theme } of styles) {
     for (const { size } of formats) {
-      const root = block("use-case", minimum, { size, theme, room })
+      const root = block("use-case", minimum, { size, theme, room, free: room.h })
       const { doom: deck, slides } = doom.doomFromTree({
         size,
         theme,

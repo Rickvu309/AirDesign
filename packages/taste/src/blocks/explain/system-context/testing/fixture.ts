@@ -1,5 +1,5 @@
 import type { Fixture } from "../../../../testing/fixture.js"
 
 export const systemContext = {
-  parts: ["node", "boundary", "arrow", "label", "legend", "swatch"],
+  parts: ["node", "arrow"],
 } satisfies Fixture

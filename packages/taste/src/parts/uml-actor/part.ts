@@ -12,7 +12,7 @@ export const umlActor = definePart({
     w: "{part.uml-actor.w}",
     h: "{part.uml-actor.h}",
     weight: "{part.uml-actor.weight}",
-    colors: { default: "text2", emphasised: "accent1", muted: "text2" },
+    colors: { default: "text", emphasised: "accent1", muted: "text2" },
   },
   build: ({ name, emphasis }, { w, h, weight, colors, path }) => ({
     type: "shape",

@@ -45,10 +45,11 @@ it("draws commits as monospace IDs on branch tracks with ordered merge parents, 
   expect(doom.propOf(named("Parent order ^1: 9b3d6f2"), "text")?.chars).toBe("^1")
   expect(doom.propOf(named("Parent order ^2: 9b3d6f2"), "text")?.chars).toBe("^2")
   expect(doom.propOf(named("Parent order ^1: 8d2e5a7"), "text")).toBeUndefined()
-  expect(doom.propOf(named("Branch tip: main"), "text")?.chars).toBe("main")
+  expect(doom.propOf(named("Branch tip: main"), "geometry")).toMatchObject({ kind: "path" })
+  expect(doom.propOf(merge, "geometry")).toEqual({ kind: "ellipse" })
   expect(doom.propOf(named("Release tag: v26.12.1"), "geometry")).toMatchObject({ kind: "preset", name: "homePlate" })
   expect(doom.propOf(named("Branch: hotfix/refunds"), "text")?.chars).toBe("hotfix/refunds")
-  expect(doom.propOf(named("Line key"), "text")?.chars).toContain("^1, ^2")
+  expect(named("Notation key")).toBeUndefined()
 })
 
 it("refuses a history without a fork and a merge and names timeline", () => {

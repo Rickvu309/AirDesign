@@ -3,10 +3,13 @@ import type { Kit } from "../../../parts/index.js"
 import { eventOf } from "../../../tree/index.js"
 import { processProps, readProcess, type Process, type ProcessStep } from "./bpmn-collaboration.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { flat } from "../../../families/graphs/index.js"
+import { flat, graphFills, networkRules, routeOf } from "../../../families/graphs/index.js"
+
+const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
 
 const split =
   "Split the diagram at a hand-off or use a black-box pool for a participant whose steps are outside the story."
+const { refuse } = networkRules("bpmn-process", split)
 const least = { w: "{sizing.bpmnProcess.minimum.w}", h: "{sizing.bpmnProcess.minimum.h}" } as const
 const widest = "{sizing.bpmnProcess.width}"
 
@@ -44,37 +47,13 @@ function widths(kit: Kit, process: Process, form: string) {
   return { spans, width, inset, gap, band }
 }
 
-function words(kit: Kit, value: string, width: number) {
-  if (kit.labelSize(value, "caption").w <= width || value.includes("\n")) return value
+function words(kit: Kit, value: string, width: number, style: "caption" | "body2" = "body2") {
+  if (kit.labelSize(value, style).w <= width || value.includes("\n")) return value
   const words = value.split(/\s+/u)
   const lines = words
     .slice(1)
     .map((_, index) => [words.slice(0, index + 1).join(" "), words.slice(index + 1).join(" ")])
-  return lines.find((line) => line.every((part) => kit.labelSize(part, "caption").w <= width))?.join("\n") ?? value
-}
-
-function notationKey(kit: Kit, process: Process, width: number): Child {
-  const kinds = [...process.nodes.values()].map(({ kind }) => kind)
-  const marks = kinds.map((kind) => eventOf(kind)?.mark)
-  const phrases = [
-    "Pool: outer box, shaded name band",
-    kit.number("{part.bpmn-symbol.radius}") > 0 ? "Task: rounded box" : "Task: box",
-    "Sequence flow: solid, filled tip",
-    "Message flow: dashed, hollow circle, open tip",
-    kinds.some((kind) => eventOf(kind)?.stage === "intermediate")
-      ? "Events: thin start, double intermediate, thick end"
-      : "Events: thin start, thick end",
-    ...(marks.includes("clock") ? ["Clock: timer"] : []),
-    ...(marks.includes("envelope") ? ["Outline envelope: catch"] : []),
-    ...(marks.includes("sent envelope") ? ["Filled envelope: throw"] : []),
-    ...(kinds.includes("parallel") ? ["+ diamond: parallel"] : []),
-    ...(kinds.includes("exclusive") ? ["X diamond: exclusive"] : []),
-  ]
-  return kit.part(
-    "label",
-    { name: "Notation key", text: `**Key:** ${phrases.join("; ")}`, size: "caption", emphasis: "muted" },
-    { box: box(0, 0, width, 0), sizing: hug },
-  )
+  return lines.find((line) => line.every((part) => kit.labelSize(part, style).w <= width))?.join("\n") ?? value
 }
 
 export const bpmnProcess = defineBlock({
@@ -85,18 +64,38 @@ export const bpmnProcess = defineBlock({
   layout: "graph",
   purpose: "Show BPMN gateways, events and messages between separate participant pools.",
   guidance:
-    "Order two or three pools top to bottom. List named nodes with a pool, a kind and a column (text from 1 to 7); row defaults to 1, or use 2 for a branch. Kinds: task, start, timer start, message start, timer (intermediate catch), message catch, message throw, end, message end, exclusive, parallel. Use a gateway and either an intermediate event or a parallel gateway. Optional node labels replace names in the drawing. Sequence flows go to the right within a pool. Label each message and connect adjacent pools in the same column. Use the pool name as a message endpoint for a participant shown as a black box.",
+    "Order two or three pools top to bottom. List named nodes with a pool, a kind and a column (text from 1 to 7); row defaults to 1, or use 2 for a branch. Kinds: task, start, timer start, message start, timer (intermediate catch), message catch, message throw, end, message end, exclusive, parallel. Use a gateway and either an intermediate event or a parallel gateway. Optional node labels replace names in the drawing. Sequence flows go to the right within a pool. Label each message and connect adjacent pools in the same column. Use the pool name as a message endpoint for a participant shown as a black box. Path names the nodes of the sequence to light, in order; it defaults to the first flow, and an empty path lights nothing.",
   minimum: (input, form, kit) => {
     const width = widths(kit, readProcess(input), form).width
     const floor = form === "full" ? widest : least.w
     return width <= kit.number(floor) ? { ...least, w: floor } : { ...least, w: width }
   },
   props: processProps,
+  savedDefaults: { path: [] },
+  fill: ({ nodes }, kit) =>
+    nodes.some(({ name, label = name }) =>
+      label.split(/\s/u).some((word) => word.length > kit.number("{sizing.bpmnProcess.fillWord}")),
+    )
+      ? []
+      : graphFills(
+          kit,
+          ["{sizing.bpmnProcess.rowHeight}", "{sizing.bpmnProcess.rowGap}", "{sizing.bpmnProcess.corridor}"],
+          growth,
+        ),
   forms: ["full", "compact"],
   variants: [],
   advice: split,
   build: (input, kit, form) => {
     const process = readProcess(input)
+    const route = routeOf(
+      input.path,
+      (name) => [...process.nodes.values()].some((node) => node.name.trim() === name),
+      refuse,
+      "node",
+      () => (input.flows[0] === undefined ? [] : [input.flows[0].from.trim(), input.flows[0].to.trim()]),
+    )
+    const litPairs = new Set(route.slice(1).map((name, at) => `${route[at]!}\n${name}`))
+    const on = (node: ProcessStep) => route.includes(node.name.trim())
     const { spans, width: contentWidth, inset, gap, band } = widths(kit, process, form)
     const fullWidth = form === "full" ? kit.number(widest) : undefined
     const width = Math.max(contentWidth, fullWidth ?? kit.number(least.w))
@@ -111,7 +110,7 @@ export const bpmnProcess = defineBlock({
     const messageWidth = kit.number("{sizing.bpmnProcess.messageWidth}")
     const messageGap = kit.number("{sizing.bpmnProcess.messageGap}")
     const transfers = process.messages.map((message) => {
-      const phrased = words(kit, message.label, messageWidth)
+      const phrased = words(kit, message.label, messageWidth, "caption")
       const corridorIndex = Math.min(message.from.index, message.to.index)
       const widest = Math.max(...phrased.split("\n").map((line) => kit.labelSize(line, "caption").w))
       const labelWidth = Math.min(messageWidth, Math.ceil(widest) + labelGutter)
@@ -223,11 +222,35 @@ export const bpmnProcess = defineBlock({
         const track = tracks[node.column]!
         const name = nodeLayer(node.key)
         const task = node.kind === "task"
-        const labelWidth = task ? placed.w - 2 * taskPadding : track.width + 2 * labelGutter
-        const phrased = words(kit, node.label, labelWidth)
+        const labelWidth = task
+          ? placed.w - 2 * taskPadding
+          : eventOf(node.kind) === undefined
+            ? track.width + 2 * gap - 2 * labelGap
+            : track.width + 2 * labelGutter
+        const roomy = (width: number) =>
+          node.label
+            .split(/\s+/u)
+            .every(
+              (word) =>
+                kit.labelSize(`**${word}**`, "body2").w <= width - kit.number("{sizing.bpmnProcess.labelGutter}"),
+            )
+        const style =
+          compact ||
+          kit.number("{sizing.bpmnProcess.bodyLabels}") === 0 ||
+          !roomy(task ? placed.w - 2 * taskPadding : track.width + 2 * labelGutter)
+            ? "caption"
+            : "body2"
+        const room = labelWidth
+        const phrased = words(kit, node.label, room, style)
         const symbol = kit.part(
           "bpmn-symbol",
-          { name, kind: node.kind, text: task ? phrased : "" },
+          {
+            name,
+            kind: node.kind,
+            text: task ? phrased : "",
+            density: style === "caption" ? "compact" : "regular",
+            emphasis: on(node) && (task || eventOf(node.kind)?.stage !== "start") ? "emphasised" : "default",
+          },
           { box: placed, sizing: fixed, absolute: true },
         )
         if (task || node.label === "") return [symbol]
@@ -236,20 +259,21 @@ export const bpmnProcess = defineBlock({
           process.flows.some(
             ({ from, to }) => (from === node && to.row > node.row) || (to === node && from.row > node.row),
           )
-        const h = kit.labelSize(phrased, "caption", labelWidth).h
+        const gateway = eventOf(node.kind) === undefined
+        const h = kit.labelSize(gateway ? `**${phrased}**` : phrased, style, room).h
         return [
           symbol,
           kit.part(
             "label",
-            { name: `${name} label`, text: phrased, size: "caption", align: "center" },
+            {
+              name: `${name} label`,
+              text: phrased,
+              size: style === "caption" ? "caption" : gateway ? "subheading" : "body2",
+              align: "center",
+            },
             {
               absolute: true,
-              ...at(
-                track.center - labelWidth / 2,
-                above ? placed.y - labelGap - h : placed.y + placed.h + labelGap,
-                labelWidth,
-                h,
-              ),
+              ...at(track.center - room / 2, above ? placed.y - labelGap - h : placed.y + placed.h + labelGap, room, h),
             },
           ),
         ]
@@ -259,12 +283,14 @@ export const bpmnProcess = defineBlock({
         .flatMap(({ from, to, name, label }) => {
           const words = label?.trim() ?? ""
           const turn = to.row !== from.row
+          const lit = litPairs.has(`${from.name.trim()}\n${to.name.trim()}`)
           const arrow = kit.part("arrow", {
             name: `Sequence: ${name}`,
             from: nodeLayer(from.key),
             to: nodeLayer(to.key),
             direction: to.row > from.row ? "down-right" : to.row < from.row ? "right-up" : "right",
-            label: turn ? "" : words,
+            emphasis: lit ? "emphasised" : "default",
+            label: turn ? "" : lit && words !== "" ? `**${words}**` : words,
           })
           if (!turn || words === "") return [arrow]
           const corner = to.row > from.row ? from : to
@@ -309,11 +335,10 @@ export const bpmnProcess = defineBlock({
       [
         kit.part(
           "header",
-          { name: "Heading", text: input.heading.trim(), size: "smaller" },
+          { name: "Heading", text: input.heading.trim(), size: "small" },
           { box: box(0, 0, width, 0), sizing: hug },
         ),
         diagram,
-        notationKey(kit, process, width),
       ],
     )
   },

@@ -1,9 +1,17 @@
-import { filled, items, text, counts, quote } from "../../../tree/index.js"
+import { filled, items, names, text, counts, quote } from "../../../tree/index.js"
 import { type LayoutFrame, columnFrame, gridFrame, originBox, rowFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
+import { flat, graphFills, gridTrack, networkRules, routeOf } from "../../../families/graphs/index.js"
 
-const limits = counts({ entities: 6, across: 3, fields: 5, links: 7, twoEntityTracks: 3, threeEntityTracks: 5 })
+const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
+
+const limits = counts({
+  entities: 6,
+  across: 3,
+  fields: 5,
+  links: 7,
+  oneAxis: 4,
+})
 const advice =
   "Show the relevant submodel and link the full schema, or split it by subject. Use a data table for the fields and values of one entity."
 const { refuse, named, joined } = networkRules("entity-relationship", advice)
@@ -16,17 +24,22 @@ const cardinalities = new Map([
   ["1..*", "one-or-many"],
 ])
 
+const fieldCount = ({ fields }: { readonly fields: string }) => fields.trim().split("\n").length
+
 export const entityRelationship = defineBlock({
   name: "entity-relationship",
   evidence: ["Data entities, how their records relate or how they are partitioned"],
   family: "architecture-diagrams",
   purpose: "Show the data entities relevant to one question and how their records relate.",
   guidance:
-    'Give each entity a name with fields on separate lines. Append PK (primary), FK (foreign) or UK (unique) to key fields, with comma-separated roles for a shared key. Keep identifiers whole, using display aliases in the box and explaining them in the note. Order up to six entities along two rows in a snake: left to right, then right to left. Link adjacent boxes only, with a verb and a known multiplicity at each end (0..1, 1..1, 0..*, or 1..*). Set identity to "identifying" if the parent key forms part of the child primary key, or "non-identifying" otherwise.',
+    'Give each entity a name with fields on separate lines. Append PK (primary), FK (foreign) or UK (unique) to key fields, with comma-separated roles for a shared key. Keep identifiers whole, using display aliases in the box and explaining them in the note. Up to four entities sit on one row when their fields fit; up to six follow two rows in a snake: left to right, then right to left. Link adjacent boxes only, with a verb and a known multiplicity at each end (0..1, 1..1, 0..*, or 1..*). Set identity to "identifying" if the parent key forms part of the child primary key, or "non-identifying" otherwise. Path names the entities of the relationship to light, in order; it defaults to the first link, and an empty path lights nothing.',
   advice,
   layout: "graph",
+  fitWidth: true,
   minimum: { w: "{sizing.entityRelationship.minimum.w}", h: "{sizing.entityRelationship.minimum.h}" },
   variants: [],
+  savedDefaults: { path: [] },
+  fill: (_, kit) => graphFills(kit, ["{sizing.entityRelationship.rankGap}"], growth),
   props: {
     heading: filled("Customers place orders made up of order lines"),
     entities: items(
@@ -34,7 +47,8 @@ export const entityRelationship = defineBlock({
       [
         { name: "Customer", fields: "customer_id  PK\nemail_address  UK\nfull_name" },
         { name: "Order", fields: "order_id  PK\ncustomer_id  FK\nplaced_on" },
-        { name: "Order line", fields: "order_id  PK, FK\nline_number  PK\nquantity" },
+        { name: "Order line", fields: "order_id  PK, FK\nline_number  PK\nproduct_id  FK\nquantity" },
+        { name: "Product", fields: "product_id  PK\nsku  UK\nname" },
       ],
       { min: 2, max: limits.entities },
       [],
@@ -59,45 +73,140 @@ export const entityRelationship = defineBlock({
           toCount: "1..*",
           identity: "identifying",
         },
+        {
+          from: "Order line",
+          to: "Product",
+          verb: "names",
+          fromCount: "0..*",
+          toCount: "1..1",
+          identity: "non-identifying",
+        },
       ],
       { min: 1, max: limits.links },
       [],
       advice,
     ),
-    note: text(""),
+    note: text("PK primary key, FK foreign key, UK unique key"),
+    path: names(
+      ["Customer", "Order", "Order line"],
+      { min: 0, max: limits.entities },
+      "entity names along the relationship to light, or none",
+    ),
   },
-  build: ({ heading, entities, links, note }, kit) => {
+  build: ({ heading, entities, links, note, path }, kit, _form, room) => {
+    const width = Math.min(room ?? Infinity, kit.number("{layout.region.entityRelationship.w}"))
+    const channel = kit.number("{sizing.entityRelationship.channel}")
+    const inset = kit.number("{part.titled-box.compact.inset}")
+    const keyGap = kit.number("{space.200}")
+    const fieldsOf = (fields: string) =>
+      fields
+        .trim()
+        .split("\n")
+        .map((line) => {
+          const [identifier = ""] = line.trim().split(/\s+/, 1)
+          return { line, identifier, keys: line.trim().slice(identifier.length).trim() }
+        })
+    const fieldWidth = ({ fields }: { readonly fields: string }, style: "body" | "body2") =>
+      Math.max(
+        ...fieldsOf(fields).map(
+          ({ identifier, keys }) =>
+            kit.labelSize(`**${identifier}**`, style).w + (keys ? keyGap + kit.labelSize(`**${keys}**`, "label").w : 0),
+        ),
+      )
+    const boxWidth = (width - (entities.length - 1) * channel) / entities.length
+    const fits = (style: "body" | "body2") =>
+      entities.length <= limits.oneAxis &&
+      entities.every(
+        (entity) =>
+          Math.max(fieldWidth(entity, style), kit.labelSize(`**${entity.name.trim()}**`, "body").w) +
+            2 * inset +
+            kit.number("{space.300}") <=
+          boxWidth,
+      )
+    const oneAxis = fits("body2")
+    const across = oneAxis ? entities.length : limits.across
     const located = named(
       "entities",
       entities.map((entity, at) => {
-        const row = Math.floor(at / limits.across)
-        const col = at % limits.across
-        return { ...entity, row: row * 2, col: (row === 0 ? col : limits.across - 1 - col) * 2 }
+        const row = Math.floor(at / across)
+        const col = at % across
+        return { ...entity, row: row * 2, col: (row === 0 ? col : across - 1 - col) * 2 }
       }),
     )
+    const route = routeOf(
+      path,
+      (name) => located.has(name),
+      refuse,
+      "entity",
+      () => (links[0] === undefined ? [] : [links[0].from.trim(), links[0].to.trim()]),
+    )
+    const lit = new Set(route.slice(1).map((name, at) => [route[at]!, name].sort().join("\n")))
+    const tallest = (row: number) =>
+      Math.max(0, ...[...located.values()].filter((entity) => entity.row === row).map(fieldCount))
+    const gap = kit.number("{part.titled-box.compact.gap}")
+    const title = kit.labelSize("**Entity**", "body").h + 2 * kit.number("{part.titled-box.compact.strip}")
+    const boxHeight = (fields: number) =>
+      fields === 0 ? 0 : title + 2 * inset + fields * kit.labelSize("field", "body2").h + (fields - 1) * gap
+    const needed =
+      kit.labelSize(`**${heading}**`, "body", width).h +
+      kit.number("{space.300}") +
+      boxHeight(tallest(0)) +
+      (tallest(2) === 0 ? 0 : kit.number("{sizing.entityRelationship.rankGap}") + boxHeight(tallest(2)))
+    const noted = note.trim() === "" ? 0 : kit.labelSize(note.trim(), "caption", width).h + kit.number("{space.300}")
+    const snakeWidth = (width - (limits.across - 1) * channel) / limits.across
+    const snakeFits = entities.every(
+      (entity) => fieldWidth(entity, "body2") + 2 * inset + kit.number("{space.200}") <= snakeWidth,
+    )
+    const fieldSize = oneAxis
+      ? "body2"
+      : needed + noted > kit.number("{layout.region.body.h}") - kit.number("{space.700}") || !snakeFits
+        ? "caption"
+        : "body2"
     const boxes = [...located.values()].map(({ name, key, fields, row, col }) => {
-      const rows = fields.trim().split("\n")
-      if (rows.length > limits.fields || rows.some((line) => !line.trim()))
+      const rows = fieldsOf(fields)
+      if (rows.length > limits.fields || rows.some(({ line }) => !line.trim()))
         refuse("entities", `give ${quote(name)} up to five nonempty field rows`)
       const fieldNames = new Set<string>()
-      const children = rows.map((line) => {
-        const [first, keys = ""] = line.trim().split(/\s+/, 2)
+      const children = rows.map(({ identifier: first, keys }) => {
         const identifier = first || refuse("entities", `give ${quote(name)} a field identifier`)
-        const roles = line.trim().slice(identifier.length).trim().split(/,\s*/u)
+        const roles = keys.split(/,\s*/u)
         if (keys && (roles.some((role) => !keyRoles.includes(role)) || new Set(roles).size !== roles.length))
           refuse("entities", `write one identifier per line in ${quote(name)} and use PK, FK or UK for its key roles`)
         if (fieldNames.has(identifier)) refuse("entities", `list ${quote(identifier)} once in ${quote(name)}`)
         fieldNames.add(identifier)
-        return kit.part("key-value", {
-          name: `Field: ${identifier}`,
-          key: identifier,
-          value: keys ? roles.join(", ") : "",
-          treatment: "identifier",
-        })
+        return rowFrame(
+          `Field: ${identifier}`,
+          oneAxis
+            ? {
+                box: originBox(0, kit.number("{sizing.entityRelationship.fieldPitch}")),
+                sizing: { w: "fill", h: "fixed" },
+                gap: keyGap,
+                padding: flat,
+                align: "center-left",
+              }
+            : { sizing: { w: "fill", h: "hug" }, gap: keyGap, padding: flat, align: "center-left" },
+          [
+            kit.part("label", { name: `Field name: ${identifier}`, text: identifier, size: fieldSize }),
+            ...(keys
+              ? [
+                  kit.part(
+                    "label",
+                    { name: `Roles: ${identifier}`, text: roles.join(", "), size: "small", emphasis: "muted" },
+                    { sizing: { w: "hug", h: "hug" } },
+                  ),
+                ]
+              : []),
+          ],
+        ) satisfies LayoutFrame
       })
       return kit.part(
         "titled-box",
-        { name: `Entity: ${key}`, title: name, size: "caption", spacing: "fields" },
+        {
+          name: `Entity: ${key}`,
+          title: name,
+          size: oneAxis ? "regular" : fieldSize === "caption" ? "caption" : "small",
+          spacing: oneAxis ? "regular" : "compact",
+        },
         {
           cell: { row, col },
           sizing: { w: "fill", h: "fill" },
@@ -126,18 +235,43 @@ export const entityRelationship = defineBlock({
       const reverse = horizontal ? start.col > end.col : start.row > end.row
       if (horizontal ? Math.abs(start.col - end.col) !== 2 : start.col !== end.col)
         refuse("links", `place ${quote(from)} next to ${quote(to)} so their relationship clears the other boxes`)
+      const emphasis = lit.has(pair) ? "emphasised" : "default"
       const line = kit.part("branch", {
         name: `Relationship: ${name}`,
         from: `Entity: ${start.key}`,
         to: `Entity: ${end.key}`,
         direction: horizontal ? (reverse ? "left" : "right") : reverse ? "up" : "down",
-        label: horizontal ? verb : "",
         dash: identity === "identifying" ? "solid" : "dash",
         weight: "cardinality",
+        emphasis,
         fromCardinality,
         toCardinality,
       })
-      if (horizontal) return [line]
+      const words = kit.part(
+        "label",
+        {
+          name: `Verb: ${name}`,
+          text: verb,
+          size: emphasis === "emphasised" ? "small" : "caption",
+          emphasis: emphasis === "emphasised" ? "emphasised" : "muted",
+          align: horizontal ? "center" : "right",
+        },
+        { sizing: { w: horizontal ? "hug" : "fill", h: "hug" } },
+      )
+      if (horizontal)
+        return [
+          line,
+          columnFrame(
+            `Verb placement: ${name}`,
+            {
+              cell: { row: start.row, col: (start.col + end.col) / 2 },
+              sizing: { w: "fill", h: "fill" },
+              padding: { ...flat, b: "{space.900}" },
+              align: "center-center",
+            },
+            [words],
+          ) satisfies LayoutFrame,
+        ]
       return [
         line,
         rowFrame(
@@ -150,7 +284,7 @@ export const entityRelationship = defineBlock({
             align: "center-left",
           },
           [
-            kit.part("label", { name: `Verb: ${name}`, text: verb, size: "caption", align: "right" }),
+            words,
             {
               type: "frame",
               name: `Line clearance: ${name}`,
@@ -161,7 +295,7 @@ export const entityRelationship = defineBlock({
         ) satisfies LayoutFrame,
       ]
     })
-    const cols = entities.length === 2 ? limits.twoEntityTracks : limits.threeEntityTracks
+    const cols = 2 * Math.min(across, entities.length) - 1
     return columnFrame(
       "Entity relationship",
       {
@@ -178,7 +312,7 @@ export const entityRelationship = defineBlock({
             sizing: { w: "fill", h: "hug" },
             padding: flat,
             columns: Array.from({ length: cols }, (_, col) => (col % 2 ? "hug" : { fr: 1 })),
-            rows: entities.length > limits.across ? ["hug", "hug", "hug"] : ["hug"],
+            rows: entities.length > across ? ["hug", "hug", "hug"] : ["hug"],
           },
           [
             ...Array.from({ length: (cols - 1) / 2 }, (_, at) =>
@@ -188,19 +322,22 @@ export const entityRelationship = defineBlock({
                 { w: "{sizing.entityRelationship.channel}", h: 0 },
               ),
             ),
-            ...(entities.length <= limits.across
+            ...(entities.length <= across
               ? []
-              : [gridTrack("Rank channel", { row: 1, col: 0 }, { w: 0, h: "{sizing.entityRelationship.rankGap}" })]),
+              : [
+                  gridTrack(
+                    "Rank channel",
+                    { row: 1, col: 0 },
+                    { w: 0, h: kit.number("{sizing.entityRelationship.rankGap}") as 0 },
+                  ),
+                ]),
             ...boxes,
             ...relationships,
           ],
         ),
-        kit.part("label", {
-          name: "Key",
-          size: "caption",
-          emphasis: "muted",
-          text: `**Key:** Inner mark (fewest) circle 0, bar 1; Outer mark (most) bar 1, fork many\nSolid identifying; Dashed non-identifying; PK primary key; FK foreign key; UK unique key${note.trim() ? `; ${note.trim()}` : ""}`,
-        }),
+        ...(note.trim()
+          ? [kit.part("label", { name: "Note", size: "caption", emphasis: "muted", text: note.trim() })]
+          : []),
       ],
     )
   },

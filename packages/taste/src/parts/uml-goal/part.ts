@@ -11,11 +11,20 @@ export const umlGoal = definePart({
   settings: {
     w: "{part.uml-goal.w}",
     h: "{part.uml-goal.h}",
-    weight: "{part.uml-goal.weight}",
+    weights: {
+      default: "{part.uml-goal.weight}",
+      emphasised: "{part.uml-goal.weight.emphasised}",
+      muted: "{part.uml-goal.weight}",
+    },
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
   },
-  build: ({ name, text, emphasis }, { w, h, weight, colors }) => {
-    const label = textLayer({ name, text, emphasis, align: "center" }, { style: "caption", alignV: "center" })
+  build: ({ name, text, emphasis }, { w, h, weights, colors }) => {
+    const label = textLayer(
+      { name, text, emphasis: emphasis === "muted" ? "muted" : "default", align: "center" },
+      emphasis === "emphasised"
+        ? { style: "body2", bold: true, alignV: "center" }
+        : { style: "body2", alignV: "center" },
+    )
     const words = label.props?.text
     if (typeof words !== "object") throw new Error("uml-goal: its name draws as text")
     return {
@@ -27,7 +36,7 @@ export const umlGoal = definePart({
         geometry: { kind: "ellipse" },
         fills: [{ kind: "solid", color: { var: "background" } }],
         strokes: [{ kind: "solid", color: { var: colors[emphasis] } }],
-        stroke: { weight, align: "inside", dash: "solid" },
+        stroke: { weight: weights[emphasis], align: "inside", dash: "solid" },
         text: { ...words, resize: "fixed" },
       },
     }

@@ -1,4 +1,4 @@
-dependencies: [packages/taste/src/tree]
+dependencies: [packages/taste/src/tree, packages/taste/src/parts]
 enforce_folder_privacy: true
 visible_to:
   [
@@ -9,9 +9,9 @@ visible_to:
     packages/taste/src/families/rows,
   ]
 public: [index.ts]
-max_public_names: 5
-max_lines: 80
+max_public_names: 8
+max_lines: 140
 layout: ["*.ts"]
 door:
   index.ts:
-    network.ts: [flat, gridTrack, networkRules, rankNames]
+    network.ts: [flat, gridTrack, networkRules, rankNames, routeOf, graphFills, typeStep]

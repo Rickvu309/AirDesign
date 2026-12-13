@@ -1,4 +1,4 @@
-import { counts, filled, items, type Values, quote } from "../../../tree/index.js"
+import { counts, filled, items, names, type Values, quote } from "../../../tree/index.js"
 import { eventOf, processKinds } from "../../../tree/index.js"
 import { networkRules } from "../../../families/graphs/index.js"
 
@@ -48,6 +48,11 @@ export const processProps = {
   nodes: items(["name", "pool", "kind", "column"], sampleNodes, { min: 0, max: limits.objects }, ["row", "label"]),
   flows: items(["from", "to"], sampleFlows, { min: 0, max: limits.flows }, ["label"]),
   messages: items(["from", "to", "label"], sampleMessages, { min: 0, max: limits.messages }),
+  path: names(
+    ["Order placed", "Request payment", "Receive decision", "Card approved?", "Ship order", "Shipped"],
+    { min: 0, max: limits.objects },
+    "node names along the sequence to light, or none",
+  ),
 }
 
 function slot(value: string, maximum: number, field: string) {

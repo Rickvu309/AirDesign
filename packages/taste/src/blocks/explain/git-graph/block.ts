@@ -1,9 +1,11 @@
-import { counts, filled, items, type Item, quote } from "../../../tree/index.js"
-import type { Child, LayoutFrame } from "../../../tree/index.js"
+import { counts, filled, items, names as nameList, type Item, quote } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { type Box, type Commit, type Placed, type Pointer, placeGraph } from "./git-graph-layout.js"
-import { flat, networkRules } from "../../../families/graphs/index.js"
+import { flat, graphFills, networkRules, routeOf, typeStep } from "../../../families/graphs/index.js"
+
+const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
 
 const slide = counts({ branches: 6, tracks: 4, commits: 12, parents: 3, tags: 3, shortId: 7 })
 const alternative = "Use timeline for dated events on one axis."
@@ -101,20 +103,25 @@ function historyOf({ branches, commits: rawCommits, tags }: Props) {
     const found = ids.get(ref.trim().toLowerCase())
     return found === undefined ? refuse(field, `point ${what} at a listed commit, not ${quote(ref)}`) : label(found)
   }
+  const tips = [...names.values()].flatMap(({ name, tip = "" }) => {
+    if (tip.trim() === "") {
+      if (!tracks.has(name)) refuse("branches", `give ${name} commits or a tip`)
+      return []
+    }
+    return [{ name, commit: commitOf("branches", tip, name) }]
+  })
+  const own = (name: string, commit: string) =>
+    byLabel(commits, commit).track === [...names.keys()].indexOf(name) &&
+    tips.filter((other) => other.commit === commit).length === 1 &&
+    commits.findLast((other) => other.track === byLabel(commits, commit).track)?.id === commit
   const pointers: Pointer[] = [
-    ...[...names.values()].flatMap(({ name, tip = "" }): Pointer[] => {
-      if (tip.trim() === "") {
-        if (!tracks.has(name)) refuse("branches", `give ${name} commits or a tip`)
-        return []
-      }
-      return [{ name, commit: commitOf("branches", tip, name), kind: "tip" }]
-    }),
     ...tags.map(({ name, commit }): Pointer => {
       if (!refName.test(name.trim())) refuse("tags", `write tag ${quote(name)} as a Git ref name without spaces`)
       return { name: name.trim(), commit: commitOf("tags", commit, name.trim()), kind: "tag" }
     }),
+    ...tips.map(({ name, commit }): Pointer => ({ name, commit, kind: own(name, commit) ? "flag" : "tip" })),
   ]
-  if (!pointers.some(({ kind }) => kind === "tip")) refuse("branches", "point at least one branch tip at its commit")
+  if (tips.length === 0) refuse("branches", "point at least one branch tip at its commit")
   if (new Set(tags.map(({ name }) => name.trim())).size !== tags.length) refuse("tags", "give each tag once")
   return { names: [...names.keys()], commits, pointers }
 }
@@ -127,6 +134,7 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
   const history = historyOf(props)
   const pointerSize = ({ name, kind }: Pointer) => {
     const { w, h } = kit.labelSize(name, "label")
+    if (kind === "flag") return { w: kit.number("{sizing.gitGraph.flag.w}"), h: kit.number("{sizing.gitGraph.flag.h}") }
     return kind === "tip"
       ? {
           w: Math.ceil(w) + 2 * kit.number("{part.tag.inset.x}"),
@@ -137,7 +145,7 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
           h: Math.ceil(h) + 2 * kit.number("{part.git-tag.inset.y}"),
         }
   }
-  const size = (words: string, style: "label" | "caption") => {
+  const size = (words: string, style: "body" | "body2" | "caption") => {
     const { w, h } = kit.labelSize(words, style)
     return { w: Math.ceil(w), h: Math.ceil(h) }
   }
@@ -147,7 +155,10 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
       history.pointers,
       {
         name: (track) => {
-          const { w, h } = size(history.names[track]!, "label")
+          const { w, h } = size(
+            `**${history.names[track]!}**`,
+            typeStep(kit, growth.step, "subheading") === "subheading" ? "body2" : "body",
+          )
           return { w: w + kit.number("{sizing.gitGraph.nameSlack}"), h }
         },
         pointer: pointerSize,
@@ -155,6 +166,10 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
           const { w, h } = size(`^${String(order)}`, "caption")
           return { w: w + kit.number("{sizing.gitGraph.markSlack}"), h }
         },
+        id: (id) => ({
+          w: Math.ceil(id.length * kit.number("{sizing.gitGraph.idAdvance}")),
+          h: size(id, "body2").h,
+        }),
       },
       {
         commit: { w: kit.number("{sizing.gitGraph.commit.w}"), h: kit.number("{sizing.gitGraph.commit.h}") },
@@ -165,6 +180,10 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
         pointerSpace: kit.number("{sizing.gitGraph.pointerSpace}"),
         rowGap: kit.number("{sizing.gitGraph.rowGap}"),
         markGap: kit.number("{sizing.gitGraph.markGap}"),
+        markBack: kit.number("{sizing.gitGraph.markBack}"),
+        markLift: kit.number("{sizing.gitGraph.markLift}"),
+        idGap: kit.number("{sizing.gitGraph.idGap}"),
+        legGap: kit.number("{sizing.gitGraph.legGap}"),
         clearance: kit.number("{sizing.gitGraph.clearance}"),
       },
     )
@@ -185,90 +204,13 @@ function layoutOf(props: Props, kit: Kit): Placed & { readonly branchNames: read
   return { ...placed, branchNames: history.names }
 }
 
-const keyWords = (kit: Kit) =>
-  [
-    `${kit.number("{part.git-commit.radius}") > 0 ? "Rounded box" : "Box"}: commit, short ID`,
-    "Row: one branch, named where it starts",
-    "Line: parent link, parent on the left",
-    "^1, ^2: a merge's first and second parent",
-  ].join("; ")
-
-function keyOf(kit: Kit, width: number, tags: boolean): LayoutFrame {
-  const entry = (name: string, sample: Child, words: string): LayoutFrame => ({
-    type: "frame",
-    name,
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: { mode: "row", gap: kit.number("{sizing.gitGraph.keySampleGap}"), padding: flat, align: "center-left" },
-    },
-    children: [
-      sample,
-      kit.part(
-        "label",
-        { name: `${name} meaning`, text: words, size: "caption", fit: "hug" },
-        { sizing: { w: "hug", h: "hug" } },
-      ),
-    ],
-  })
-  const tagSample = (): Child => {
-    const { w, h } = kit.labelSize("tag", "label")
-    return kit.part(
-      "git-tag",
-      { name: "Key release tag", text: "tag" },
-      {
-        box: box(
-          0,
-          0,
-          Math.ceil(w) + kit.number("{part.git-tag.point}") + kit.number("{part.git-tag.inset.x}"),
-          Math.ceil(h) + 2 * kit.number("{part.git-tag.inset.y}"),
-        ),
-        sizing: fixed,
-      },
-    )
-  }
-  return {
-    type: "frame",
-    name: "Notation key",
-    props: {
-      box: box(0, 0, width, 0),
-      sizing: { w: "fixed", h: "hug" },
-      layout: { mode: "column", gap: kit.number("{sizing.gitGraph.keyGap}"), padding: flat, align: "top-left" },
-    },
-    children: [
-      {
-        type: "frame",
-        name: "Pointer key",
-        props: {
-          sizing: { w: "fill", h: "hug" },
-          layout: {
-            mode: "row",
-            gap: kit.number("{sizing.gitGraph.keyEntryGap}"),
-            padding: flat,
-            align: "center-left",
-            wrap: true,
-          },
-        },
-        children: [
-          entry(
-            "Key branch tip",
-            kit.part("tag", { name: "Key branch tip sample", text: "branch", emphasis: "emphasised" }),
-            "Branch tip: moves to each new commit",
-          ),
-          ...(tags ? [entry("Key tag", tagSample(), "Release tag: fixed on one commit")] : []),
-        ],
-      },
-      kit.part("label", { name: "Line key", text: keyWords(kit), size: "caption", emphasis: "muted" }),
-    ],
-  }
-}
-
 export const gitGraph = defineBlock({
   name: "git-graph",
   evidence: ["Git branches, merges and release tags"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show how Git branches fork and merge, with commit IDs, ordered parents, tips and release tags.",
-  guidance: `List branches top to bottom, each with an optional tip commit. List commits oldest first, each with a short hex ID, its branch, and its parents in order, first parent first, separated by spaces. A branch's first commit forks from a commit on another branch, and each later commit's first parent is the commit before it on the same branch. A merge commit lists the merged branch's commit as its second parent. Tags mark release commits. Put linked branches next to each other. ${split}.`,
+  guidance: `List branches top to bottom, each with an optional tip commit. List commits oldest first, each with a short hex ID, its branch, and its parents in order, first parent first, separated by spaces. A branch's first commit forks from a commit on another branch, and each later commit's first parent is the commit before it on the same branch. A merge commit lists the merged branch's commit as its second parent. Tags mark release commits. Put linked branches next to each other. Path names the commit IDs of the route to light, in order; it defaults to the last merge, and an empty path lights nothing. ${split}.`,
   advice: split,
   layout: "graph",
   minimum: { w: "{sizing.gitGraph.room}", h: "{sizing.gitGraph.minimum.h}" },
@@ -277,26 +219,66 @@ export const gitGraph = defineBlock({
     branches: items(["name"], sample.branches, { min: 2, max: slide.branches }, ["tip"], split),
     commits: items(["id", "branch"], sample.commits, { min: 3, max: slide.commits }, ["parents"], alternative),
     tags: items(["name", "commit"], sample.tags, { min: 0, max: slide.tags }),
+    path: nameList(
+      ["c41e9b0", "e2b7a19", "9b3d6f2"],
+      { min: 0, max: slide.commits },
+      "commit IDs along the parent route to light, or none",
+    ),
   },
+  savedDefaults: { path: [] },
+  fill: (_, kit) => graphFills(kit, ["{sizing.gitGraph.pitch}", "{sizing.gitGraph.rowGap}"], growth),
   variants: [],
   build: (props, kit) => {
     const placed = layoutOf(props, kit)
-    const { heading, tags } = props
+    const { heading, path } = props
+    const short = (id: string) => id.toLowerCase().slice(0, slide.shortId)
+    const route = routeOf(
+      path,
+      (id) => placed.commits.has(short(id)),
+      refuse,
+      "commit",
+      () => {
+        const merge = placed.links.findLast(({ kind }) => kind === "merge")
+        return merge === undefined ? [] : [merge.from, merge.to]
+      },
+    ).map(short)
+    const litPairs = new Set(route.slice(1).map((id, at) => [route[at]!, id].sort().join(" ")))
     const commitName = (id: string) => `Commit: ${id}`
-    const commits = [...placed.commits].map(([id, at]) =>
-      kit.part(
-        "git-commit",
-        { name: commitName(id) },
+    const grow = (kit.number("{sizing.gitGraph.litCommit}") - kit.number("{sizing.gitGraph.commit.h}")) / 2
+    const commits = [...placed.commits].flatMap(([id, slot]) => {
+      const lit = route.includes(id)
+      const spot = placed.ids.get(id)!
+      return [
+        kit.part(
+          "git-commit",
+          { name: commitName(id), emphasis: lit ? "emphasised" : "default" },
+          {
+            box: lit
+              ? box(slot.x - grow, slot.y - grow, slot.w + 2 * grow, slot.h + 2 * grow)
+              : box(slot.x, slot.y, slot.w, slot.h),
+            sizing: fixed,
+          },
+        ),
         {
-          box: box(at.x, at.y, at.w, at.h),
-          sizing: fixed,
-          layout: { mode: "row", gap: 0, padding: flat, align: "center-center" },
+          type: "frame",
+          name: `Commit ID place: ${id}`,
+          props: {
+            ...at(spot),
+            layout: {
+              mode: "row",
+              gap: 0,
+              padding: flat,
+              align: spot.side === "beside" ? "center-right" : "center-center",
+            },
+          },
           children: [kit.part("code-mark", { name: `Commit ID: ${id}`, code: id })],
-        },
-      ),
-    )
+        } satisfies LayoutFrame,
+      ]
+    })
     const links = placed.links.map(({ from, to, order, kind, side }) =>
       kit.part("branch", {
+        emphasis: litPairs.has([from, to].sort().join(" ")) ? "emphasised" : "default",
+        weight: litPairs.has([from, to].sort().join(" ")) ? "default" : "cardinality",
         name: kind === "merge" ? `Parent ^${String(order)}: ${to} → ${from}` : `Parent: ${to} → ${from}`,
         from: commitName(from),
         to: commitName(to),
@@ -319,7 +301,7 @@ export const gitGraph = defineBlock({
         {
           name: `Branch: ${placed.branchNames[track]!}`,
           text: placed.branchNames[track]!,
-          size: "small",
+          size: typeStep(kit, growth.step, "subheading"),
           align: "right",
           alignV: "center",
         },
@@ -327,13 +309,19 @@ export const gitGraph = defineBlock({
       ),
     )
     const pointers = placed.pointers.map(({ pointer, ...where }) =>
-      pointer.kind === "tip"
+      pointer.kind === "flag"
         ? kit.part(
-            "tag",
-            { name: `Branch tip: ${pointer.name}`, text: pointer.name, emphasis: "emphasised" },
+            "git-commit",
+            {
+              name: `Branch tip: ${pointer.name}`,
+              mark: where.y < placed.commits.get(pointer.commit)!.y ? "flag up" : "flag down",
+              emphasis: route.includes(pointer.commit) ? "emphasised" : "default",
+            },
             at(where),
           )
-        : kit.part("git-tag", { name: `Release tag: ${pointer.name}`, text: pointer.name }, at(where)),
+        : pointer.kind === "tip"
+          ? kit.part("tag", { name: `Branch tip: ${pointer.name}`, text: pointer.name }, at(where))
+          : kit.part("git-tag", { name: `Release tag: ${pointer.name}`, text: pointer.name }, at(where)),
     )
     const marks = placed.marks.map(({ commit, order, align, ...where }) =>
       kit.part(
@@ -364,13 +352,61 @@ export const gitGraph = defineBlock({
         layout: { mode: "column", gap: kit.number("{sizing.gitGraph.blockGap}"), padding: flat, align: "top-center" },
       },
       children: [
-        kit.part(
-          "header",
-          { name: "Heading", text: heading.trim(), size: "smaller" },
-          { sizing: { w: "fixed", h: "hug" }, box: box(0, 0, width, 0) },
-        ),
+        {
+          type: "frame",
+          name: "Heading row",
+          props: {
+            box: box(0, 0, width, 0),
+            sizing: { w: "fixed", h: "hug" },
+            layout: { mode: "row", gap: kit.number("{space.300}"), padding: flat, align: "bottom-left" },
+          },
+          children: [
+            kit.part(
+              "header",
+              { name: "Heading", text: heading.trim(), size: "small" },
+              { sizing: { w: "fill", h: "hug" } },
+            ),
+            ...(placed.pointers.some(({ pointer }) => pointer.kind === "flag")
+              ? [
+                  {
+                    type: "frame",
+                    name: "Key: branch tip",
+                    props: {
+                      sizing: { w: "hug", h: "hug" },
+                      layout: { mode: "row", gap: kit.number("{space.150}"), padding: flat, align: "center-right" },
+                    },
+                    children: [
+                      kit.part(
+                        "git-commit",
+                        { name: "Key: branch tip flag", mark: "flag up" },
+                        {
+                          box: box(
+                            0,
+                            0,
+                            kit.number("{sizing.gitGraph.flag.w}"),
+                            kit.number("{sizing.gitGraph.flag.h}"),
+                          ),
+                          sizing: fixed,
+                        },
+                      ),
+                      kit.part(
+                        "label",
+                        {
+                          name: "Key: branch tip words",
+                          text: "Branch tip",
+                          size: "caption",
+                          emphasis: "muted",
+                          fit: "hug",
+                        },
+                        { sizing: { w: "hug", h: "hug" } },
+                      ),
+                    ],
+                  } satisfies LayoutFrame,
+                ]
+              : []),
+          ],
+        } satisfies LayoutFrame,
         graph,
-        keyOf(kit, width, tags.length > 0),
       ],
     }
   },
