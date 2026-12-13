@@ -3640,7 +3640,7 @@
     "other words changed: lost [\"Band: one level, top to bottom\",\"\",\"Rail: every level, left to right\"], gained []"
   ],
   "data change: edge-network, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
-    "other words changed: lost [\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Ama..., gained [\"Viewer requests\",\"Viewers in Lisbon and Warsaw\",\"Amazon CloudFront points of presence in Madrid and Berlin\",\"Cache ..."
+    "other words changed: lost [\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Amazon S3)\",\"Viewer request\",\"Cache-miss fe..., gained [\"Viewer requests\",\"Viewers in Lisbon and Warsaw\",\"Amazon CloudFront points of presence in Madrid and Berlin\",\"Cache ..."
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, standard, at scope": [
     "other words changed: lost [\"Partition key customerId · Strategy Hash\",\"000\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"Hash on customerId\",\"34% of writes\"]"
@@ -3664,7 +3664,7 @@
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
   ],
   "data change: edge-network, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
-    "other words changed: lost [\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"HTTPS\",\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Ama..., gained [\"Viewer requests\",\"Viewers in Lisbon and Warsaw\",\"Amazon CloudFront points of presence in Madrid and Berlin\",\"Cache ..."
+    "other words changed: lost [\"Viewer\",\"Point of presence (CloudFront)\",\"Regional edge cache\",\"Origin (Amazon S3)\",\"Viewer request\",\"Cache-miss fe..., gained [\"Viewer requests\",\"Viewers in Lisbon and Warsaw\",\"Amazon CloudFront points of presence in Madrid and Berlin\",\"Cache ..."
   ],
   "data change: state-machine, saved 2026-12-07-ce84cfeece, standard, at transitions.4.guard": [
     "other words changed: lost [\"State\",\"Entry\",\"Completion\",\"Transition\"], gained []"
