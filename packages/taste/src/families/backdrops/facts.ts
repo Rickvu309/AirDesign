@@ -98,4 +98,12 @@ export const backdropFacts = counts({
   midDepth: 15,
   farDepth: 40,
   reference: 700,
+  tileRow: 0.28,
+  facets: 12,
+  lanternSag: 0.35,
+  lanternEvery: 1.4,
+  trussEvery: 3,
+  doorCell: 0.5,
+  doorTall: 1.3,
+  lattice: 0.3,
 })
