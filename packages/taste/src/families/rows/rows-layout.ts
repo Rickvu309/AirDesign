@@ -3,6 +3,7 @@ import { type Child, type LayoutFrame, type Place, quote } from "../../tree/inde
 import type { Kit } from "../../parts/index.js"
 import { type Gutter, rowsLanes, type Whole } from "./rows-lanes.js"
 import { tethered } from "./rows-tethers.js"
+import { clearSlot, tabRooms } from "./rows-tab.js"
 import { bands, cardHeight, cardWidthOf, person, type Rows, type RowsInput, wordsOf } from "./rows-fit.js"
 import { functionalSymbol, serviceFootprint, serviceMark, serviceSizes, tabSize, tabbedField } from "../flows/index.js"
 import { checkLinks, keysFor, type ZonePart } from "../zones/index.js"
@@ -113,14 +114,19 @@ export function rowsOnce(
   )
   const firstLine = stacked || tileSide === 0 ? inner / 2 : tileSide / 2
   const tight = columns.reduce((total, count) => total + span(count), 0) + between * (zones.length - 1) + middleWidth
-  const asked = enclosed.map(({ zone, members }) => {
-    const kind = zone.kind?.trim() ?? ""
-    const entered = above && members[0] !== undefined && targeted.has(members[0].name.trim())
-    const w = tabSize(key(zone.name), plainTab ? "" : kind, kit).w
-    const room = entered ? Math.max(0, Math.ceil(w + kit.number("{space.300}") - inset - pad - firstLine)) : 0
-    return { kind, entered, room }
-  })
-  const plans = tabRoom ? asked : asked.map((plan) => ({ ...plan, room: 0 }))
+  const grid = { inset, pad, inner, column: gap.column }
+  const plans = tabRooms(
+    enclosed,
+    {
+      entered: (part) => above && part !== undefined && targeted.has(part.name.trim()),
+      plain: plainTab,
+      wanted: tabRoom,
+      firstLine,
+      grid,
+      label: key,
+    },
+    kit,
+  )
   const boundariesWidth = tight + plans.reduce((total, { room }) => total + room, 0)
   const spineHeight = (part?: ZonePart) =>
     part === undefined ? 0 : cardHeight(part, boundariesWidth, kit) + 2 * kit.number("{space.300}")
@@ -197,14 +203,6 @@ export function rowsOnce(
     const busy = members
       .slice(0, count)
       .flatMap((part, column) => (targeted.has(part.name.trim()) ? [inset + pad + column * (inner + gap.column)] : []))
-    const spotFor = (w: number) =>
-      [
-        0,
-        ...Array.from({ length: count - 1 }, (_, at) =>
-          Math.max(0, inset + pad + (at + 1) * inner + (at + 1 / 2) * gap.column - w / 2),
-        ),
-        outerWidth - w,
-      ].find((at) => at >= 0 && at + w <= outerWidth && busy.every((x) => at + w <= x || at >= x + inner))
     const fits =
       !plainTab &&
       tabSize(key(zone.name), kind, kit).w <= outerWidth - (middleSpine === undefined ? 0 : tileSide + 2 * inset)
@@ -222,7 +220,7 @@ export function rowsOnce(
       !above && middleSpine !== undefined && index > 0
         ? outerWidth - tab.w
         : above && entered && room === 0
-          ? (spotFor(tab.w) ?? 0)
+          ? (clearSlot({ count, outerWidth, busy, grid }, tab.w) ?? 0)
           : 0
     obstacles.push({ x: left + tabAt, y: top, w: tab.w, h: tab.h })
     const jobWidth = Math.min(space(count), Math.ceil(kit.labelSize(job, "caption").w))
