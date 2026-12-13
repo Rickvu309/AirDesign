@@ -336,6 +336,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const lens = scene.lens
   const seen = lens ? projected(scene.faces, lens) : scene.faces
   const frame = lens && { ...(lens.window ? { window: lens.window } : {}), ...(eye(lens) ? { eye: eye(lens)! } : {}) }
+  const marked = quality === "print" && scene.surfaces.some((surface) => surface.mark)
   const pass = sweep(
     seen,
     camera,
@@ -345,6 +346,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     undefined,
     scene.cut,
     frame,
+    marked ? sampling.marked * sampling.marked : undefined,
   )
   if (lens) viewDepths(lens, [pass.depth, pass.glassDepth])
   const { x0, y0, x1, y1, width, scale } = pass
