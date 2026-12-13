@@ -182,8 +182,7 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
   const stateId = wrapId(plain(id), w, kit)
   const stateName = plain(name)
   const { h: idHeight } = kit.labelSize(stateId)
-  const line = kit.labelSize("**Ag**", "body").h
-  const big = kit.labelSize(`**${stateName}**`, "body", w).h <= line
+  const big = kit.labelSize(`**${stateName}**`, "body").w <= w - 2 * inset
   const { h: nameHeight } = big ? kit.labelSize(`**${stateName}**`, "body", w) : kit.labelSize(stateName, "body2", w)
   const firstLineY = Math.max(0, (box.h - idHeight - nameHeight) / 2)
   const idY = firstLineY + nameHeight
@@ -223,17 +222,17 @@ export const stateMachine = defineBlock({
     return { w, h: minH }
   },
   props: {
-    heading: filled("Stripe card refunds start after capture"),
+    heading: filled("Card refunds start after capture"),
     focus: focusProp,
-    object: filled("Stripe card payment with manual capture and a pending refund"),
+    object: filled("One card payment with manual capture and a pending refund"),
     states: items(
       ["id", "name"],
       [
-        { id: "requires_payment_method", name: "Awaiting card" },
-        { id: "requires_capture", name: "Authorized" },
-        { id: "succeeded", name: "Captured" },
-        { id: "refund.pending", name: "Refund pending" },
-        { id: "refund.succeeded", name: "Refunded" },
+        { id: "awaiting_card", name: "Awaiting card" },
+        { id: "authorized", name: "Authorized" },
+        { id: "captured", name: "Captured" },
+        { id: "refund_pending", name: "Refund pending" },
+        { id: "refunded", name: "Refunded" },
       ],
       { min: 2, max: bounds.states },
       [],
@@ -242,19 +241,19 @@ export const stateMachine = defineBlock({
     transitions: items(
       ["from", "to"],
       [
-        { from: initial, to: "requires_payment_method" },
+        { from: initial, to: "awaiting_card" },
         {
-          from: "requires_payment_method",
-          to: "requires_payment_method",
+          from: "awaiting_card",
+          to: "awaiting_card",
           event: "Decline",
           guard: "can retry",
           effect: "Request card",
         },
-        { from: "requires_payment_method", to: "requires_capture", event: "Authorize", guard: "issuer approves" },
-        { from: "requires_capture", to: "succeeded", event: "Capture", guard: "hold valid" },
-        { from: "succeeded", to: "refund.pending", event: "Request refund", guard: "balance too low" },
-        { from: "refund.pending", to: "refund.succeeded", event: "Confirm refund" },
-        { from: "refund.succeeded", to: final },
+        { from: "awaiting_card", to: "authorized", event: "Authorize", guard: "issuer approves" },
+        { from: "authorized", to: "captured", event: "Capture", guard: "hold valid" },
+        { from: "captured", to: "refund_pending", event: "Request refund", guard: "balance too low" },
+        { from: "refund_pending", to: "refunded", event: "Confirm refund" },
+        { from: "refunded", to: final },
       ],
       { min: 0, max: bounds.transitions },
       ["event", "guard", "effect"],

@@ -150,6 +150,8 @@ export function partitionLayout(
   const inset = kit.number("{space.100}")
   const endpointRoom = cellW / 2 - 2 * inset
 
+  const bigLoad = kit.number("{sizing.dataPartitioning.range.big}")
+  const slack = kit.number("{sizing.dataPartitioning.slack}")
   const firstEnd = endOf(axis[0]!.label, "left", endpointRoom, kit)
   const lastEnd = endOf(axis.at(-1)!.label, "right", endpointRoom, kit)
   const printed = firstEnd !== "Start" && lastEnd !== "End"
@@ -183,7 +185,12 @@ export function partitionLayout(
             children: [
               kit.part(
                 "label",
-                { name: "Interval", text: label, size: "subheading", align: "center" },
+                {
+                  name: "Interval",
+                  text: label,
+                  size: kit.labelSize(`**${label}**`, "body2").w <= cellW - 2 * inset - slack ? "subheading" : "small",
+                  align: "center",
+                },
                 { sizing: { w: "fill", h: "hug" } },
               ),
               ...(load === ""
@@ -194,7 +201,12 @@ export function partitionLayout(
                       {
                         name: "Load",
                         text: load,
-                        size: kit.labelSize(`**${load}**`, "heading").w <= cellW - 2 * inset ? "heading" : "subheading",
+                        size:
+                          kit.labelSize(`**${load}**`, "heading").w <= cellW - 2 * inset - slack && cellH >= bigLoad
+                            ? "heading"
+                            : kit.labelSize(`**${load}**`, "body2").w <= cellW - 2 * inset - slack
+                              ? "subheading"
+                              : "small",
                         align: "center",
                         emphasis: "emphasised",
                       },

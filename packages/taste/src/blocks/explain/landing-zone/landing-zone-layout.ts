@@ -135,10 +135,14 @@ export function landingLayout(
       ),
     ])
 
-  const fitsLine = (words: string, style: "body" | "body2", w: number) =>
-    kit.labelSize(`**${words}**`, style, w).h <= kit.labelSize("**Ag**", style).h
+  const fitsLine = (words: string, style: "body" | "body2" | "label", w: number) =>
+    words.split(/\s+/u).every((word) => kit.labelSize(`**${word}**`, style).w <= w - sizes.markGap)
   const nameStyle = (scope: Scope, depth: number) =>
-    depth === 1 && fitsLine(scope.name, "body", spans.get(scope)!.w) ? "body" : "body2"
+    depth === 1 && fitsLine(scope.name, "body", spans.get(scope)!.w)
+      ? "body"
+      : fitsLine(scope.name, "body2", spans.get(scope)!.w)
+        ? "body2"
+        : "label"
   const appliedTo = (scope: Scope) =>
     tree.controls.filter((control) => control.scope === scope || (control.confirmed && within(scope, control.scope)))
   const appliesW = Math.ceil(kit.labelSize("Applies", "caption").w) + sizes.markGap
@@ -295,7 +299,7 @@ export function landingLayout(
             disc(
               `Control ${String(control.number)}: ${scope.key}`,
               control.number,
-              control.scope === scope ? (control === lit ? "lit" : "plain") : control === lit ? "open-lit" : "open",
+              control === lit ? "open-lit" : "open",
             ),
           ),
         ],

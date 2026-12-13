@@ -118,6 +118,7 @@ function sizesOf(kit: Kit): FailoverSizes {
     textMost: size("textMost"),
     textSteps: [size("textStep.1"), size("textStep.2"), size("textStep.3"), size("textStep.4")],
     slack: size("slack"),
+    share: size("share"),
     head: size("head"),
     symbol: size("symbol"),
     symbolWeight: kit.number("{stroke.icon}"),
