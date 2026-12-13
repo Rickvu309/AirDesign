@@ -204,6 +204,32 @@ function shade(
   const body = new Float64Array(pixel.rgb),
     shine = new Float64Array(pixel.rgb),
     behind = new Float64Array(pixel.rgb)
+  const inked = scene.prints.size ? new Uint8Array(width * height) : undefined
+  const under = new Float64Array(2 * pixel.rgb)
+  type Mark = ReturnType<ReturnType<typeof scene.prints.get> & {}>
+  const overprint = (
+    mark: Mark,
+    id: number,
+    nx: number,
+    ny: number,
+    nz: number,
+    wx: number,
+    wy: number,
+    wz: number,
+    ao: number,
+    open: number,
+  ) => {
+    if (!mark) return
+    for (let j = 0; j < pixel.rgb; j++) {
+      under[j] = body[j]!
+      under[j + pixel.rgb] = shine[j]!
+    }
+    lit(id, nx, ny, nz, wx, wy, wz, ao, open, mark.ink)
+    for (let j = 0; j < pixel.rgb; j++) {
+      body[j] = under[j]! + (body[j]! - under[j]!) * mark.coverage
+      shine[j] = under[j + pixel.rgb]! + (shine[j]! - under[j + pixel.rgb]!) * mark.coverage
+    }
+  }
   let vx = 0,
     vy = 0,
     vz = 1
@@ -217,8 +243,8 @@ function shade(
     wz: number,
     ao: number,
     open = 1,
+    part = partAt(id),
   ) => {
-    const part = partAt(id)
     const detail = patterns.size ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
     if (detail) {
       nx = detail.x
@@ -265,11 +291,27 @@ function shade(
         ny = normals[i * pixel.rgb + 1]!,
         nz = normals[i * pixel.rgb + 2]!
       const texture = grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1
+      const mark = inked && ids[i] ? scene.prints.get(ids[i]!)?.(wx, wy, depth[i]!, scale, nx, ny, nz) : undefined
+      const sheen =
+        inked && glass
+          ? scene.prints.get(glass)?.(
+              wx,
+              wy,
+              glassDepth[i]!,
+              scale,
+              glassNormals[i * pixel.rgb]!,
+              glassNormals[i * pixel.rgb + 1]!,
+              glassNormals[i * pixel.rgb + 2]!,
+            )
+          : undefined
+      if (mark || sheen) inked![i] = 1
       const pair = (x - (x % 2)) * pixel.rgb
       if (sample && (x % 2 || y % 2) && (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           !seam?.[i] &&
+          !inked?.[i] &&
+          !inked?.[ref] &&
           ids[ref] === ids[i] &&
           (!clear || front[ref] === glass) &&
           Math.abs(normals[ref * pixel.rgb]! - nx) < tolerance &&
@@ -297,17 +339,10 @@ function shade(
       vz = toEye
       if (ids[i]) {
         const seen = sky?.(x, y, i)
-        lit(
-          ids[i]!,
-          nx,
-          ny,
-          nz,
-          wx,
-          wy,
-          depth[i]!,
-          (occlusion?.(x, y, i, nx, ny, nz) ?? 1) * (seen ? seen[0]! : 1),
-          seen ? seen[1]! : 1,
-        )
+        const ao = (occlusion?.(x, y, i, nx, ny, nz) ?? 1) * (seen ? seen[0]! : 1)
+        const open = seen ? seen[1]! : 1
+        lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, ao, open)
+        overprint(mark, ids[i]!, nx, ny, nz, wx, wy, depth[i]!, ao, open)
         for (let j = 0; j < pixel.rgb; j++) {
           if (grain && base && gloss && !(x % 2 || y % 2)) {
             base[pair + j] = body[j]!
@@ -342,6 +377,26 @@ function shade(
           : (display(reflection) + passed * (tint[j]! - darkest) * pixel.max) / cover
       }
       output[i * pixel.channels + pixel.alpha] = Math.round(pixel.max * cover)
+      if (!sheen) continue
+      lit(
+        glass,
+        glassNormals[i * pixel.rgb]!,
+        glassNormals[i * pixel.rgb + 1]!,
+        glassNormals[i * pixel.rgb + 2]!,
+        wx,
+        wy,
+        glassDepth[i]!,
+        1,
+        1,
+        sheen.ink,
+      )
+      const seen = cover + sheen.coverage * (1 - cover)
+      for (let j = 0; j < pixel.rgb; j++)
+        output[i * pixel.channels + j] =
+          (display(body[j]! + shine[j]!) * sheen.coverage +
+            output[i * pixel.channels + j]! * cover * (1 - sheen.coverage)) /
+          seen
+      output[i * pixel.channels + pixel.alpha] = Math.round(pixel.max * seen)
     }
   }
   return { width, height, pixels: output }

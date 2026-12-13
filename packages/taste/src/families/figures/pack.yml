@@ -1,5 +1,10 @@
 dependencies:
-  [packages/doom, packages/doom#testing, packages/taste/src/families/figures/solids, packages/taste/src/tree]
+  - packages/doom
+  - packages/doom#testing
+  - packages/fonts
+  - packages/taste/files
+  - packages/taste/src/families/figures/solids
+  - packages/taste/src/tree
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
@@ -14,5 +19,6 @@ door:
     figure-sizes.ts: [markSizes]
     scene.ts: [Scene, readScene]
     studio-scene.ts: [readStudio, Studio]
+    studio-print.ts: [printFallbacks]
     studio.ts: [liveStudio, paintStudio]
     checks.ts: [FigureProblem, figureProblems]
