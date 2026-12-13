@@ -818,7 +818,6 @@
     "sizing.referenceStack.chip.h": 44,
     "sizing.referenceStack.chip.icon": 28,
     "sizing.referenceStack.chip.inset": 8,
-    "sizing.referenceStack.chip.room": 32,
     "sizing.referenceStack.square": 16,
     "sizing.referenceStack.cap": 32,
     "sizing.referenceStack.iconInset": "{space.100}",
