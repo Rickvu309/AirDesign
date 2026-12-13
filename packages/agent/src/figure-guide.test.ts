@@ -9,6 +9,7 @@ import { memoryDecks } from "./testing/memory-decks.js"
 
 const markdown = guide("figure")?.markdown ?? ""
 const studio = guide("studio")?.markdown ?? ""
+const light = guide("studio-light")?.markdown ?? ""
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
@@ -205,20 +206,30 @@ describe("the figure guide", () => {
       expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
       expect(made.fields.problems).toEqual([])
       const saved = await send(
-        `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground,p.studio.materials[1].pattern,p.studio.environment]`,
+        `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground,p.studio.materials[1].pattern]`,
       )
-      expect(saved.fields.result).toEqual([
-        "loft",
-        "glass",
-        0.5,
-        { kind: "knurl", pitch: 0.8, bump: 0.7 },
-        {
-          preset: "dark",
-          rotation: 25,
-          intensity: 1.25,
-          lights: [{ direction: [1, -0.4, 0.8], color: testTheme.colors.accent4, intensity: 4, size: 0.32 }],
-        },
-      ])
+      expect(saved.fields.result).toEqual(["loft", "glass", 0.5, { kind: "knurl", pitch: 0.8, bump: 0.7 }])
+    },
+  )
+
+  it(
+    "lights the bottle from the studio-light page and saves its environment",
+    { timeout: scriptLimits.ms },
+    async () => {
+      expect(studio).toContain("Read `studio-light`")
+      const script = /\n```\n([\s\S]*?)\n```/.exec(light)?.[1]
+      expect(script).toBeDefined()
+      const send = await newDeck()
+      const made = await send(script!)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+      expect(made.fields.problems).toEqual([])
+      const saved = await send(`get({target:${JSON.stringify(made.fields.result)}}).origin.props.studio.environment`)
+      expect(saved.fields.result).toEqual({
+        preset: "dark",
+        rotation: 25,
+        intensity: 1.25,
+        lights: [{ direction: [1, -0.4, 0.8], color: testTheme.colors.accent4, intensity: 4, size: 0.32 }],
+      })
     },
   )
 

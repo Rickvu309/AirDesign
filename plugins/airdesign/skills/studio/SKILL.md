@@ -27,7 +27,7 @@ insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:35,elevation:42
 ```
 
 - Give parts a unique `name`, `material` and `shape`. Materials need a `name` and `pattern`, hex `color` (6 digits) or `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel, glass). Tune `metalness`, `roughness`, `coat`, `transmission` (0 to 1). Only the nearest glass shows. Put solids behind it. `emission` (0 to 8) brightens the surface alone.
-- `studio.light` points to the source [right,down,toward viewer]. Set `exposure` 0.1 to 4 and `ground` 0 to 1 for a soft floor shadow.
+- `studio.light` points to the source [right,down,toward viewer]. Set `exposure` 0.1 to 4 and `ground` 0 to 1 for a soft floor shadow. Read `studio-light` for `studio.environment`.
 - In `studio.shadows`, `softness` blurs edges (0 to 1, default 0.4). `occlusion` darkens creases (0 to 1, default 1) within `radius` model units (about a third of the model by default). Glass casts faint shadows.
 - Try `grain:{kind:"turned",pitch:0.24,strength:0.45}` on materials. `kind:"brushed"` draws along local x.
 - Try `{name:"Walnut",pattern:{kind:"wood",pitch:1.5}}`. Choose wood, stone, marble, carbon (fiber weave), knurl, grille, fabric, leather, frosted, sandblasted or galvanized. Override a pattern’s finish with `finish` or material values.
