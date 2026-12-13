@@ -1,8 +1,13 @@
+import type { Props } from "@airdesign/doom"
 import { BlockPropertyError, spellingDistance } from "../tree/index.js"
 import type { definitions } from "./block-list.js"
 import { blockDefinitions, definitionNamed, isRetired } from "./block-names.js"
 
 type Definition = (typeof definitions)[number]
+
+export function savedProps({ savedDefaults }: Definition, origin: Props["origin"]): Readonly<Record<string, unknown>> {
+  return savedDefaults === undefined ? origin.props : { ...savedDefaults, ...origin.props }
+}
 
 function closestBlocks(name: string): readonly string[] {
   const ranked = [...blockDefinitions.values()]

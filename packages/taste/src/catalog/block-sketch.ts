@@ -2,10 +2,12 @@ import type { DeckValues, Props, Theme } from "@airdesign/doom"
 
 import { kitFor } from "../parts/index.js"
 import { variablesOf } from "../variables/index.js"
-import { definitionOf } from "./block-lookup.js"
+import { definitionOf, savedProps } from "./block-lookup.js"
 
-export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknown>> =>
-  definitionOf(origin.block).propsOf(origin.props)
+export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknown>> => {
+  const definition = definitionOf(origin.block)
+  return definition.propsOf(savedProps(definition, origin))
+}
 
 export function sketchAt(
   origin: Props["origin"],
@@ -14,5 +16,5 @@ export function sketchAt(
 ) {
   const definition = definitionOf(origin.block)
   const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
-  return definition.sketchOf?.(origin.props, kit, deck.theme, frame)
+  return definition.sketchOf?.(savedProps(definition, origin), kit, deck.theme, frame)
 }

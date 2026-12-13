@@ -368,3 +368,24 @@ it.each(cases)("names a value retyped on a $block an older drawing placed as a s
   ).found
   expect(found.map(({ node, kept }) => [node, kept])).toEqual([[value.id, "77"]])
 })
+
+it.each([
+  ["architecture", "Highlighted path", "Part on the path"],
+  ["system-context", "Tinted box", "Outside the system"],
+] as const)("keeps %s notation across edits and allows changing it in either direction", (name, classic, visual) => {
+  const { fold, root } = savedBlock(name)
+  const words = (deck: doom.Doom) =>
+    layersOf({ fold: deck, root: deck.nodes.get(root)! })
+      .map(({ node }) => charsOf(node))
+      .join("\n")
+  const edit = (deck: doom.Doom, change: object) => redrawn(deck, root, change).landing.after
+  const change = name === "architecture" ? { size: "slide" } : { description: "Manages loans" }
+  const first = edit(fold, change)
+  expect(words(first)).toContain(classic)
+  const switched = edit(first, { notation: "visual" })
+  expect(words(switched)).toContain(visual)
+  expect(words(switched)).not.toContain(classic)
+  const again = edit(switched, name === "architecture" ? { size: "auto" } : { description: "Tracks returns" })
+  expect(words(again)).toContain(visual)
+  expect(words(edit(again, { notation: "classic" }))).toContain(classic)
+})
