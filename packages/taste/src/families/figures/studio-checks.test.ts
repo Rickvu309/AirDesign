@@ -229,6 +229,140 @@ describe("studio checks", () => {
     ).toEqual([])
   })
 
+  it("stays quiet when a pinned socket is drawn a little way out of its ball", () => {
+    expect(
+      said(
+        scene(
+          [
+            { name: "Socket", material: "Steel", shape: { kind: "box", size: [40, 24, 24] } },
+            { name: "Ball", material: "Steel", shape: { kind: "box", size: [12, 100, 12] }, at: [36, 40, 0] },
+          ],
+          {
+            camera: { azimuth: 0, elevation: 10 },
+            studio: { materials, ground: 0 },
+            pins: [
+              { on: "Socket", label: "Socket" },
+              { on: "Ball", label: "Ball" },
+            ],
+          },
+        ),
+      ),
+    ).toEqual([])
+  })
+
+  it("still names a thin pinned axle that stands clear of its hub", () => {
+    expect(
+      said(
+        scene(
+          [
+            { name: "Hub", material: "Steel", shape: { kind: "box", size: [20, 40, 20] }, at: [0, 10, 0] },
+            {
+              name: "Axle",
+              material: "Steel",
+              shape: { kind: "cylinder", radius: 4, height: 20 },
+              at: [40, 10, 0],
+              rotate: [0, 90, 0],
+            },
+          ],
+          {
+            camera: { azimuth: 0, elevation: 10 },
+            studio: { materials, ground: 0 },
+            pins: [
+              { on: "Hub", label: "Hub" },
+              { on: "Axle", label: "Axle" },
+            ],
+          },
+        ),
+      ),
+    ).toEqual([expect.stringMatching(/^figure-floating: "Axle"/)])
+  })
+
+  it("stays quiet on a rotor seated in the gap between two poles", () => {
+    const pole = (name: string, x: number): Part => ({
+      name,
+      material: "Steel",
+      shape: { kind: "box", size: [20, 80, 30] },
+      at: [x, 20, 0],
+    })
+    expect(
+      said(
+        scene(
+          [
+            pole("North", -45),
+            pole("South", 45),
+            { name: "Axle", material: "Black", shape: { kind: "box", size: [24, 8, 8] } },
+            { name: "Post", material: "Black", shape: { kind: "box", size: [4, 44, 40] }, at: [0, 20, 10] },
+            { name: "Lead", material: "Black", shape: { kind: "box", size: [100, 6, 6] }, at: [0, 38, 30] },
+          ],
+          {
+            camera: { azimuth: 0, elevation: 10 },
+            studio: { materials, ground: 0.15 },
+          },
+        ),
+      ),
+    ).toEqual([])
+  })
+
+  it("still names a thick part whose gap is the one in front of it", () => {
+    const slab = (name: string, x: number): Part => ({
+      name,
+      material: "Steel",
+      shape: { kind: "box", size: [8, 40, 40] },
+      at: [x, 10, 0],
+    })
+    expect(
+      said(
+        scene(
+          [
+            slab("Upper", -20),
+            slab("Lower", 20),
+            { name: "Palisade", material: "Black", shape: { kind: "box", size: [24, 16, 16] } },
+          ],
+          { camera: { azimuth: 0, elevation: 10 }, studio: { materials, ground: 0 } },
+        ),
+      ),
+    ).toEqual([expect.stringMatching(/^figure-floating: "Palisade"/)])
+  })
+
+  it("still names a short mullion whose gap is wider than the mullion", () => {
+    const wall = (name: string, x: number): Part => ({
+      name,
+      material: "Steel",
+      shape: { kind: "box", size: [8, 40, 40] },
+      at: [x, 10, 0],
+    })
+    expect(
+      said(
+        scene(
+          [
+            wall("Left", -40),
+            wall("Right", 40),
+            { name: "Mullion", material: "Black", shape: { kind: "box", size: [6, 16, 16] } },
+          ],
+          { camera: { azimuth: 0, elevation: 10 }, studio: { materials, ground: 0 } },
+        ),
+      ),
+    ).toEqual([expect.stringMatching(/^figure-floating: "Mullion"/)])
+  })
+
+  it("still names a pinned lid that hovers above its canister", () => {
+    expect(
+      said(
+        scene([base, body, lid(80), knob(86)], {
+          studio: { materials, ground: 0 },
+          pins: [
+            { on: "Lid", label: "Lid" },
+            { on: "Knob", label: "Knob" },
+          ],
+        }),
+      ),
+    ).toEqual([
+      expect.stringMatching(
+        /^figure-floating: "Lid", "Knob" touch no other part and not the ground, so they float [\d.]+ from the nearest part\. Move them by \[0, 0, -[\d.]+\]/,
+      ),
+    ])
+  })
+
   it("sees what shows through glass where a pin's dot lands", () => {
     const jar = readStudio(
       scene(

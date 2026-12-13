@@ -3,6 +3,7 @@ import { viewOf } from "./camera.js"
 import type { FigureProblem } from "./checks.js"
 import { figureCaps } from "./facts.js"
 import { type Studio, stride } from "./studio-scene.js"
+import { seated } from "./studio-seat.js"
 import { studioView } from "./studio-view.js"
 
 const grid = counts({
@@ -394,6 +395,7 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       }
     }
   }
+  const pinned = new Set(scene.pins.map(({ on }) => on))
   const tubeOf = (list: readonly number[]) => {
     const parts = [...new Set(list.map((at) => bodies[at]!.part))]
     const tubes = parts.filter((part) => kinds[part] === "tube")
@@ -422,9 +424,10 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
           ],
     )
     .filter(
-      ({ which, near }) =>
-        (near === undefined ? scene.ground > 0 : across(boxes[which]!, near)) ||
-        bodies.some((body, at) => held.has(island[at]!) && across(boxes[which]!, body.box)),
+      ({ which, near, names, move, gap }) =>
+        !seated(which, names, move, gap, scene.ground, pinned, boxes, bodies, held, island) &&
+        ((near === undefined ? scene.ground > 0 : across(boxes[which]!, near)) ||
+          bodies.some((body, at) => held.has(island[at]!) && across(boxes[which]!, body.box))),
     )
     .toSorted((a, b) => b.volume - a.volume)
   const merged = new Map<string, (typeof floating)[number] & { count: number }>()
@@ -443,7 +446,6 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       says: `${named(names)}${copies} ${one ? "touches" : "touch"} no other part and not the ground, so ${one ? "it floats" : "they float"} ${String(round(gap))} from the nearest part. Move ${one ? "it" : "them"} by [${move.join(", ")}] to close the gap, or add the part that holds ${one ? "it" : "them"}.`,
     })
   }
-  const pinned = new Set(scene.pins.map(({ on }) => on))
   const buried = new Map<number, { host: number; inside: number }>()
   for (const [mine, body] of bodies.entries()) {
     if (!pinned.has(scene.names[body.part]!) && sizeOf(body.box) < extent * grid.large) continue
