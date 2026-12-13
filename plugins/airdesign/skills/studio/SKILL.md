@@ -13,6 +13,7 @@ See `figure` for technical drawings. Try `study` models. Read a topic with `aird
 - `studio-materials`: finishes, patterns, grain and printed text.
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
 - `studio-explain`: exploded groups and poses across slides.
+- `products`: a camera, a watch, a phone, earbuds, a shoe, a chair, an espresso machine and a desk lamp.
 
 ## Draw a detailed component
 
