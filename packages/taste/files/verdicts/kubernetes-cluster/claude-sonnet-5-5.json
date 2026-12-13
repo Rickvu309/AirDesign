@@ -1,57 +1,163 @@
 {
   "block": "kubernetes-cluster",
-  "definition": "sha256:639346164df573c2bf395a298f575a60ff72a9f8563ce9e702060e0427f53cb1",
-  "checklist": "sha256:0f9e19d063be88017b007d888022309a2c0f9f3829ad594b3a9d91c810653f2c",
+  "definition": "sha256:15a993a029162ea7059044b42693613bcd2153a18b24a39dee6645b3a233a306",
+  "checklist": "sha256:24574990bfcc3709def9865a314a3fcbc0411c762cbdbd740fa16d3f2ccca595",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:08fb3d0a75f79d9f5781d83156df3d1fd267901016d5b5cb0785debfb481dc2b"
+    "house": "sha256:fb9277800eaab6d1f41e5e4de2a0d912614e7696dc259f11979e130204a7b72b"
   },
   "answers": {
     "house": {
       "kubernetes-cluster-control-plane": {
         "answer": "yes",
-        "evidence": "Dashed Control plane frame lists API server, Scheduler, Controllers and etcd store, above the node-pool frames."
+        "evidence": "A dashed 'Control plane' frame sits at the top with four cards named API server, Scheduler, Controllers and etcd store, above the General nodes and Memory nodes boxes."
       },
       "kubernetes-cluster-namespace": {
         "answer": "yes",
-        "evidence": "'payments namespace' frame holds the payments Service and Pods, with General nodes and Memory nodes as separate placement frames, though the frames overlap messily."
+        "evidence": "A 'payments namespace' box holds the 'payments' Service and the 'payments Pods' and 'ledger Pods', while General nodes and Memory nodes are separate boxes marking placement."
       },
       "kubernetes-cluster-placement": {
         "answer": "yes",
-        "evidence": "payments Pods sit inside the General nodes frame and ledger Pods inside Memory nodes."
+        "evidence": "payments Pods are drawn inside the General nodes box and ledger Pods inside the Memory nodes box, so each replica group has a visible pool."
       },
       "kubernetes-cluster-replica-scope": {
         "answer": "yes",
-        "evidence": "Both Pod cards read '3 desired replicas', saying what is counted."
+        "evidence": "Both workloads state '3 desired replicas', naming what is counted (desired Pods)."
       },
       "kubernetes-cluster-selects": {
         "answer": "yes",
-        "evidence": "Service payments 'selector app=payments' has a 'selects' arrow to payments Pods labelled app=payments."
+        "evidence": "The 'payments' Service card states 'selector app=payments' and a 'selects' arrow reaches payments Pods, which show 'app=payments'; ledger Pods show 'app=ledger'."
       },
       "kubernetes-cluster-focus": {
         "answer": "yes",
-        "evidence": "One path: payments Service → payments Pods → SQL → ledger Pods, with the control plane above."
+        "evidence": "One path is followed: Service payments selects payments Pods, which call ledger Pods over SQL. The control plane roles and node pools are shown to place them."
       },
       "kubernetes-cluster-key": {
         "answer": "n/a",
-        "evidence": "No mark lacks an in-place label: dashed frames are named (Control plane, General nodes, Memory nodes, payments namespace) and both arrows read 'selects' and 'SQL'; the slide has no key."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Control-plane cards, the payments Service, payments Pods and ledger Pods each show a bold name."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "API server, Scheduler, Controllers, etcd store and the payments Service and Pod cards use dark text on light grey fill."
+        "evidence": "No unlabelled mark: dashed frames are named (cluster, Control plane), solid boxes are named (payments namespace, General nodes, Memory nodes), and arrows are labelled 'selects' and 'SQL'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title is near-black; frame headings like Control plane and General nodes are mid-grey on white at above 5:1."
+        "evidence": "The bold near-black title 'Only the ledger's Pods run on the memory nodes' is on white."
+      },
+      "node-name": {
+        "answer": "yes",
+        "evidence": "Every node card has a visible bold name: API server, Scheduler, Controllers, etcd store, payments, payments Pods and ledger Pods."
+      },
+      "node-contrast": {
+        "answer": "yes",
+        "evidence": "Bold black names on light grey control-plane cards and black text on white workload cards, with grey-on-white box headings above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:639346164df573c2bf395a298f575a60ff72a9f8563ce9e702060e0427f53cb1",
+      "checklist": "sha256:0f9e19d063be88017b007d888022309a2c0f9f3829ad594b3a9d91c810653f2c",
+      "images": {
+        "house": "sha256:08fb3d0a75f79d9f5781d83156df3d1fd267901016d5b5cb0785debfb481dc2b"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "Dashed Control plane frame lists API server, Scheduler, Controllers and etcd store, above the node-pool frames."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "'payments namespace' frame holds the payments Service and Pods, with General nodes and Memory nodes as separate placement frames, though the frames overlap messily."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "payments Pods sit inside the General nodes frame and ledger Pods inside Memory nodes."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Both Pod cards read '3 desired replicas', saying what is counted."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "Service payments 'selector app=payments' has a 'selects' arrow to payments Pods labelled app=payments."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "One path: payments Service → payments Pods → SQL → ledger Pods, with the control plane above."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No mark lacks an in-place label: dashed frames are named (Control plane, General nodes, Memory nodes, payments namespace) and both arrows read 'selects' and 'SQL'; the slide has no key."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Control-plane cards, the payments Service, payments Pods and ledger Pods each show a bold name."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "API server, Scheduler, Controllers, etcd store and the payments Service and Pod cards use dark text on light grey fill."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title is near-black; frame headings like Control plane and General nodes are mid-grey on white at above 5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2709c5ee97a0184df453d24abe55e338f01eeef6e213e289c7ce5404fec64d17",
+      "checklist": "sha256:24574990bfcc3709def9865a314a3fcbc0411c762cbdbd740fa16d3f2ccca595",
+      "images": {
+        "house": "sha256:fb9277800eaab6d1f41e5e4de2a0d912614e7696dc259f11979e130204a7b72b"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "kubernetes-cluster-control-plane": {
+            "answer": "yes",
+            "evidence": "A dashed 'Control plane' box holds four separate cards named API server, Scheduler, Controllers and etcd store, sitting above and beside the General nodes and Memory nodes pool boxes."
+          },
+          "kubernetes-cluster-namespace": {
+            "answer": "yes",
+            "evidence": "A solid 'payments namespace' box groups the payments Service, the payments Pods and the ledger Pods, while the separate General nodes and Memory nodes boxes straddle its border and mark placement."
+          },
+          "kubernetes-cluster-placement": {
+            "answer": "yes",
+            "evidence": "payments Pods sit inside the General nodes box and ledger Pods sit inside the Memory nodes box; each replica group is in exactly one pool and none spans pools."
+          },
+          "kubernetes-cluster-replica-scope": {
+            "answer": "yes",
+            "evidence": "Both workloads read '3 desired replicas' (payments Pods and ledger Pods), so the count is explicitly of desired Pods."
+          },
+          "kubernetes-cluster-selects": {
+            "answer": "yes",
+            "evidence": "The payments Service card shows 'selector app=payments' with a 'selects' arrow to payments Pods, which carry the matching label 'app=payments'; ledger Pods show app=ledger and are not selected."
+          },
+          "kubernetes-cluster-focus": {
+            "answer": "yes",
+            "evidence": "One path runs payments Service -selects-> payments Pods -SQL-> ledger Pods, under the title about ledger Pods on memory nodes, with control-plane roles and the two node pools shown as needed."
+          },
+          "kubernetes-cluster-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled mark exists: the dashed cluster and control-plane borders are named in place, the solid pool boxes carry their names, and arrows are labelled 'selects' and 'SQL'; the slide has no key at all."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title 'Only the ledger's Pods run on the memory nodes' is large bold dark navy on a white background, well above 3:1."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every node has a visible bold name: API server, Scheduler, Controllers, etcd store, payments, payments Pods and ledger Pods."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Node names and details are near-black text on white or light grey cards, and the grey zone titles such as General nodes and Memory nodes are dark slate on white, above 4.5:1."
+          }
+        }
+      }
+    }
+  ]
 }

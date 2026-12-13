@@ -1,4 +1,4 @@
-import type { Place } from "../../tree/index.js"
+import type { Child, Place, TemplateNode } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import {
   besideHeight,
@@ -11,6 +11,21 @@ import {
   marked,
 } from "../labels/index.js"
 import type { KeyFor, ZonePart } from "./zone-layout.js"
+import { serviceCard, serviceHeight, serviceLook } from "./service-card.js"
+
+const tiledForm = (cards: CardText) => (cards === "compact-symbol" ? "compact" : "spacious")
+const isSymbol = (cards: CardText) => cards === "symbol" || cards === "compact-symbol"
+
+function anatomyWords(part: ZonePart, shown: string) {
+  const technology = part.technology.trim()
+  const told = technology !== "" && shown.toLowerCase().includes(technology.toLowerCase())
+  return {
+    name: shown,
+    does: part.does.trim() === "" ? part.type.trim() : part.does.trim(),
+    technology: told ? "" : technology,
+    icon: part.icon?.trim() ?? "",
+  }
+}
 
 export const shownName = ({ name, text = "" }: ZonePart) => (text.trim() === "" ? name : text)
 
@@ -21,6 +36,7 @@ export function cardHeightOf(
   reserveIcon = true,
   cards: CardText = "labelled",
   tiled = false,
+  anatomy = false,
 ): number {
   const inset = kit.number("{part.node.inset.detail}")
   const iconSize = kit.number(cards === "symbol" ? "{part.node.symbol}" : "{part.node.icon}")
@@ -29,6 +45,13 @@ export function cardHeightOf(
     ...parts.map((part) => {
       const { type, technology, does, icon = "" } = part
       const name = shownName(part)
+      if (tiled && isSymbol(cards))
+        return serviceHeight(kit, { name, does, technology, icon }, tiledForm(cards), cardWidth)
+      if (anatomy)
+        return Math.max(
+          serviceHeight(kit, anatomyWords(part, name), "beside", cardWidth),
+          serviceLook(kit, "beside", cardWidth).tile + 2 * kit.number("{sizing.zoneService.pad}"),
+        )
       if (labelled(cards))
         return besideHeight(
           labelledCaption(
@@ -71,13 +94,33 @@ export function cardsFor(
   shaded: readonly string[] = [],
   cards: CardText = "labelled",
   tiled = false,
-) {
+  anatomy = false,
+  offline: readonly string[] = [],
+): (layer: string, offset?: number) => readonly (Child & TemplateNode)[] {
   return (layer: string, offset = 0) =>
     parts
       .filter((each) => each.layer.trim() === layer)
       .map((part) => {
         const { name, type, technology, does, icon = "" } = part
         const shown = shownName(part)
+        if (tiled && isSymbol(cards))
+          return serviceCard(kit, {
+            key: keyFor(name),
+            words: { name: shown, does, technology, icon },
+            state: path.includes(name) || shaded.includes(name) ? "path" : "plain",
+            form: tiledForm(cards),
+            place: typeof place === "function" ? place(name, offset) : place,
+            attach: "tile",
+          })
+        if (anatomy)
+          return serviceCard(kit, {
+            key: keyFor(name),
+            words: anatomyWords(part, shown),
+            state: offline.includes(name) ? "failed" : path.includes(name) || shaded.includes(name) ? "path" : "plain",
+            form: "beside",
+            place: typeof place === "function" ? place(name, offset) : place,
+            attach: "card",
+          })
         const beside = labelled(cards) || (cardWidth === undefined && marked(icon))
         const node = kit.part(
           "node",

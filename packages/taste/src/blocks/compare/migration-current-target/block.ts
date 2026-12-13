@@ -210,10 +210,7 @@ function formOf(input: Counts) {
 
 function keysOf(used: readonly Status[], kit: Kit): readonly Child[] {
   const hug = { sizing: { w: "hug", h: "hug" } } as const
-  const frames: LegendEntry[] = [
-    { part: "swatch", props: { mark: "group" }, words: "Dashed frame: state" },
-    { part: "text", key: "ID", words: "ID: one part in both states" },
-  ]
+  const frames: LegendEntry[] = [{ part: "text", key: "ID", words: "ID: one part in both states" }]
   return [
     kit.part("legend", { name: "Key", entries: frames, sampleSize: "diagram" }, hug),
     {
@@ -252,7 +249,7 @@ export const migrationCurrentTarget = defineBlock({
         : { w: "{sizing.migrationCurrentTarget.minimum.w}", h: "{sizing.migrationCurrentTarget.minimum.h}" },
   props: {
     size: choice(sizes, "auto"),
-    title: text("Azure keeps the order database and retires the nightly export", titleMeaning),
+    title: text("Azure keeps the order database and removes the nightly export", titleMeaning),
     zones: names(["Web", "Services", "Data"], { min: 1, max: poster.zones, deferMax: true }),
     current: items(
       ["id", "zone", "name", "type", "technology", "status"],
@@ -286,7 +283,6 @@ export const migrationCurrentTarget = defineBlock({
       if (current.length > poster.panel) cut("current", `the poster takes up to ${String(poster.panel)} parts a panel`)
       if (target.length > poster.panel) cut("target", `the poster takes up to ${String(poster.panel)} parts a panel`)
       const marks: readonly PosterMark[] = [
-        { mark: "frame", words: "Dashed frame: state" },
         { mark: "words", words: "ID: one part in both states" },
         ...used.map((status) => ({ mark: "words" as const, words: `${status}: ${meaning[status]}` })),
       ]
@@ -294,6 +290,7 @@ export const migrationCurrentTarget = defineBlock({
     }
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts,
         zones: panels.map((name) => ({ name, icon: "" })),
         links: [],

@@ -19,8 +19,6 @@ type FailoverPoster = {
   readonly links: readonly ZoneLink[]
   readonly path: readonly string[]
   readonly limits: { readonly layers: number; readonly across: number }
-  readonly frame: string
-  readonly route: string
   readonly job: string
   readonly split: string
   readonly snug?: boolean
@@ -42,23 +40,7 @@ export function failoverPoster(poster: FailoverPoster, refuse: Refuse, kit: Kit)
 }
 
 function failoverPage(
-  {
-    name,
-    title,
-    note,
-    parts,
-    bands,
-    links,
-    path,
-    limits,
-    frame,
-    route,
-    job,
-    split,
-    snug = false,
-    region,
-    group,
-  }: FailoverPoster,
+  { name, title, note, parts, bands, links, path, limits, job, split, snug = false, region, group }: FailoverPoster,
   traced: Traced | undefined,
   refuse: Refuse,
   kit: Kit,
@@ -75,16 +57,7 @@ function failoverPage(
       `use says to name what ${unsaid.from} to ${unsaid.to} does, as a verb phrase such as "Sends traffic to the healthy side"`,
     )
   const layers = [...new Set(parts.map(({ layer }) => layer.trim()))]
-  const marks: readonly PosterMark[] = [
-    { mark: "frame", words: frame },
-    ...(path.length < 2
-      ? []
-      : [
-          traced === undefined
-            ? { mark: "step" as const, words: route }
-            : { mark: "route" as const, words: traced.route },
-        ]),
-  ]
+  const marks: readonly PosterMark[] = []
   const drawn = links.map((link) =>
     onPath(link) && traced === undefined
       ? { ...link, over: joinLastWords(link.over.trim()) }

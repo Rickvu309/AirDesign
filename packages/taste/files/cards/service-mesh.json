@@ -66,7 +66,7 @@
     },
     {
       "id": "service-mesh-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "General: 'Does the diagram have a key/legend?'; Elements: meaning of colours and border styles."
@@ -122,6 +122,5 @@
   ],
   "evidenceNotes": [
     "Istio and Kuma depict the per-workload sharing boundary and separate configuration channel. Linkerd’s figure shows one endpoint only. The chosen sidecar grammar comes from the settled block scope."
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

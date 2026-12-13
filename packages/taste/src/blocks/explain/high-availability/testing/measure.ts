@@ -1,12 +1,14 @@
 import type { Layer } from "../../../../testing/layers.js"
-import { linkedCards, posterInsets } from "../../../../testing/measures/zone-cards.js"
+import { cardOf, linkedCards, posterInsets } from "../../../../testing/measures/zone-cards.js"
 
-const said = (layers: readonly Layer[]) =>
-  new Set(
+const said = (layers: readonly Layer[]) => {
+  const byId = new Map(layers.map((layer) => [layer.id, layer]))
+  return new Set(
     layers
       .filter(({ ends, chars }) => ends !== undefined && chars !== undefined && /\s/u.test(chars.trim()))
-      .map(({ ends }) => ends!.join()),
+      .map(({ ends }) => ends!.map((id) => (byId.has(id) ? cardOf(byId.get(id)!, byId).id : id)).join()),
   )
+}
 
 export const highAvailability = {
   "high-availability-link-gap": (layers: readonly Layer[]) => {

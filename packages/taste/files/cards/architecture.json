@@ -32,7 +32,7 @@
   "rules": [
     {
       "id": "architecture-key",
-      "rule": "Does the diagram carry a key that explains every line style, arrowhead and border style it uses, and repeat nothing already labelled in place?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4N",
         "section": "Diagrams / Diagram key/legend; C4C Relationships and Elements (arrow heads, line styles, border styles)"
@@ -86,7 +86,7 @@
     },
     {
       "id": "architecture-consistent-lines",
-      "rule": "Do relationships of the same kind use the same line weight, line type and arrowhead everywhere on the diagram?",
+      "rule": "Do relationships of the same kind share one line type and arrowhead everywhere, with only the highlighted route set apart in colour and weight?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Maintain consistency; Avoid ambiguous lines"
@@ -152,10 +152,9 @@
       "what": "Smallest gap between two linked elements, in units of the element name size",
       "how": "For each pair of elements joined by a line, take the clear distance between their boxes along the line's axis. For a horizontal link across separate zones, measure the gutter between zone boundaries. Divide the smallest such distance by the element name font size.",
       "min": 1.69,
-      "max": 7.73,
+      "max": 9.83,
       "unit": "em",
-      "basis": "Measured, no published source. Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants."
+      "basis": "Measured, no published source. Observed min–max from 4 measured PDF pages in 4 published decks. Each reference gives the page and sampled geometry. Sample bounds are for the depicted variants. The upper bound comes from the target design, the product mockup of the hub architecture slide (House, 1920 by 1080): the side fields end at x 448 and start at x 1472, the hub card spans about x 841 to 1079 around its 168 px tile, and names are 40 px, so the gutter is about 393 px or 9.83 em. A wider gap is a fault to fix in the drawing."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

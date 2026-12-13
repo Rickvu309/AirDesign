@@ -110,7 +110,6 @@ function keyOf(kit: Kit): Child {
     { part: "line", props: { dash: "dot", on: "columns", points: level }, words: "Dotted: telemetry, sent up" },
   ]
   const labels: LegendEntry[] = [
-    { part: "swatch", props: { mark: "group" }, words: "Dashed frame: plane" },
     {
       part: "text",
       key: "Labels",

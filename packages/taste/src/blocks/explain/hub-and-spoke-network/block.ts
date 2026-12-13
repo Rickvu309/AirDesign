@@ -1,7 +1,4 @@
 import { BlockPropertyError, choice, counts, items, names, quote, text } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { hubPoster, poster } from "./hub-and-spoke-network-poster.js"
@@ -137,16 +134,6 @@ function network(
   return { hub, spokes, source: spokeOf.get(source!)! }
 }
 
-function keyOf(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "arrow", words: "Hub link" },
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Thick line: the route" },
-    { part: "swatch", props: { mark: "path" }, words: "Part on the route" },
-    { part: "swatch", props: { mark: "group" }, words: "Virtual network (VNet)" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const hubAndSpokeNetwork = defineBlock({
   name: "hub-and-spoke-network",
   evidence: ["Components and the calls between them"],
@@ -194,6 +181,7 @@ export const hubAndSpokeNetwork = defineBlock({
       return hubPoster({ title, elements, links, path, route: route.trim(), hub, spokes, source }, refuse, kit)
     const { child } = zoneLayout(
       {
+        anatomy: true,
         parts: elements,
         zones: [{ name: hub, icon: "" }, ...spokes.map((name) => ({ name, icon: "" }))],
         links,
@@ -241,7 +229,6 @@ export const hubAndSpokeNetwork = defineBlock({
           ],
         },
         child,
-        keyOf(kit),
       ],
     }
   },

@@ -1,7 +1,4 @@
-import { BlockPropertyError, counts, items, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
+import { BlockPropertyError, counts, items, text, quote, names } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
@@ -40,7 +37,7 @@ const element = (name: string, zone: string, type: string, icon: string, does = 
 const zones: readonly Ranked[] = [
   { name: "Internet", rank: "untrusted" },
   { name: "Edge", rank: "low trust" },
-  { name: "Data", rank: "restricted" },
+  { name: "Data", rank: "high trust" },
 ]
 
 const elements: readonly Element[] = [
@@ -57,6 +54,8 @@ const links: readonly ZoneLink[] = [
   { from: "Azure Virtual Machines", to: "Azure Private Link", over: "SQL" },
   { from: "Azure Private Link", to: "Azure SQL", over: "SQL" },
 ]
+
+const sampleRoute = ["Customers", "Application Gateway", "Azure Virtual Machines", "Azure Private Link", "Azure SQL"]
 
 export const zoneName = ({ name, rank }: Ranked) => `${name.trim()} (${rank.trim()})`
 
@@ -114,14 +113,6 @@ function policy(
     )
 }
 
-function keyOf(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "arrow", words: "Allowed traffic, arrowhead toward its destination" },
-    { part: "swatch", props: { mark: "group" }, words: "Dashed frame: trust zone" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
 export const trustZones = defineBlock({
   name: "trust-zones",
   evidence: ["Zones ranked by trust and the control at each boundary"],
@@ -130,7 +121,7 @@ export const trustZones = defineBlock({
   purpose: "Show zones ranked by trust and the gate and policy at each crossing.",
   guidance: [
     "Use `threat-model` for STRIDE threats and mitigations and `architecture` for zones without a trust rank or controls.",
-    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and restricted for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that.`,
+    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and high trust for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
   ].join("\n\n"),
   layout: "graph",
   minimum: (props) =>
@@ -138,7 +129,8 @@ export const trustZones = defineBlock({
       ? { w: "{sizing.trustZones.four.w}", h: "{sizing.trustZones.minimum.h}" }
       : { w: "{sizing.trustZones.minimum.w}", h: "{sizing.trustZones.minimum.h}" },
   props: {
-    title: text("Only HTTPS and SQL cross into safer zones", titleMeaning),
+    path: names(sampleRoute, { min: 0, max: limits.parts }),
+    title: text("Only HTTPS and SQL cross into more trusted zones", titleMeaning),
     zones: items(
       ["name", "rank"],
       zones,
@@ -158,12 +150,13 @@ export const trustZones = defineBlock({
   },
   variants: [],
   advice: "Use shorter names, fewer zones, or split it across slides.",
-  build: ({ title, zones: ranked, elements, links, denied }, kit) => {
+  build: ({ title, zones: ranked, elements, links, denied, path }, kit) => {
     policy(ranked, elements, links, denied)
     const drawn = new Map(ranked.map((zone) => [zone.name.trim(), zoneName(zone)]))
+    const parts = elements.map(({ zone, ...part }) => ({ ...part, layer: drawn.get(zone.trim())! }))
     const { child } = zoneLayout(
       {
-        parts: elements.map(({ zone, ...part }) => ({ ...part, layer: drawn.get(zone.trim())! })),
+        parts,
         zones: ranked.map((zone) => ({ name: zoneName(zone), icon: "" })),
         links,
         limits: { most: limits.zones, across: limits.across },
@@ -171,6 +164,8 @@ export const trustZones = defineBlock({
         neighboursOnly: true,
         routing: "lanes",
         plainLabels: true,
+        route: { given: path, sample: sampleRoute },
+        anatomy: true,
         refuse,
       },
       kit,
@@ -213,7 +208,6 @@ export const trustZones = defineBlock({
           ],
         },
         child,
-        keyOf(kit),
       ],
     }
   },

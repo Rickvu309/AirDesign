@@ -88,11 +88,21 @@ const labels = (end: doom.Doom) =>
     doom.propOf(node, "geometry")?.kind === "line" && text !== "" ? [text] : [],
   )
 
-function depthOf(end: doom.Doom, id: doom.NodeId): number {
+function dashedDepth(end: doom.Doom, id: doom.NodeId): number {
   let depth = 0
   for (let at = doom.parentOf(end.nodes.get(id))?.id; at !== undefined; at = doom.parentOf(end.nodes.get(at))?.id) {
     const holder = end.nodes.get(at)
     if (holder?.type === "frame" && doom.propOf(holder, "stroke")?.dash === "dash") depth += 1
+  }
+  return depth
+}
+
+function depthOf(end: doom.Doom, id: doom.NodeId, zones: readonly { readonly name: string }[]): number {
+  const names = new Set(zones.map(({ name }) => name))
+  let depth = 0
+  for (let at = doom.parentOf(end.nodes.get(id))?.id; at !== undefined; at = doom.parentOf(end.nodes.get(at))?.id) {
+    const holder = end.nodes.get(at)
+    if (holder?.type === "frame" && names.has(doom.propOf(holder, "name") ?? "")) depth += 1
   }
   return depth
 }
@@ -364,7 +374,7 @@ export const architectureScenarios: readonly Scenario[] = [
     landed: (end) =>
       iconsIn(end, "aws").length >= 3 &&
       original(iconsIn(end, "aws")) &&
-      Math.max(...iconsIn(end, "aws").map(({ node }) => depthOf(end, node.id))) >= 3 &&
+      Math.max(...iconsIn(end, "aws").map(({ node }) => depthOf(end, node.id, serverless.zones))) >= 3 &&
       ["Sends orders via HTTPS", "HTTP", "SQL"].every((label) => labels(end).includes(label)),
     wrong: (slide) => blockScript(slide, "Orders run on Lambda behind one load balancer", { ...serverless, zones: [] }),
     reason: "tool",
@@ -382,7 +392,7 @@ export const architectureScenarios: readonly Scenario[] = [
         pack.length === 6 &&
         pack.every(({ stroke }) => stroke === color("accent5") || stroke === color("text2")) &&
         hot.filter(({ icon }) => icon !== undefined).length === 3 &&
-        depthOf(end, hot.find(({ icon }) => icon !== undefined)!.node.id) === 2 &&
+        dashedDepth(end, hot.find(({ icon }) => icon !== undefined)!.node.id) === 2 &&
         labels(end).filter((label, at, all) => all.indexOf(label) === at).length === 3 &&
         !looksOf(end).some(({ stroke }) => stroke.includes(color("accent1")))
       )
@@ -399,8 +409,10 @@ export const architectureScenarios: readonly Scenario[] = [
     landed: (end) =>
       iconsIn(end, "k8s").length >= 4 &&
       iconsIn(end, "tech").length === 2 &&
-      icons(end).some(({ icon, node }) => icon === "k8s/control-plane" && depthOf(end, node.id) === 1) &&
-      iconsIn(end, "tech").every(({ node }) => depthOf(end, node.id) === 2) &&
+      icons(end).some(
+        ({ icon, node }) => icon === "k8s/control-plane" && depthOf(end, node.id, kubernetes.zones) === 1,
+      ) &&
+      iconsIn(end, "tech").every(({ node }) => depthOf(end, node.id, kubernetes.zones) === 2) &&
       labels(end).length === 5,
     wrong: (_, script) => script.replace('"icon":"k8s/deployment"', '"icon":"k8s/deployments"'),
     reason: "tool",

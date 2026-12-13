@@ -4,7 +4,7 @@ import type { Kit } from "../../parts/index.js"
 import { lightNode } from "../../parts/index.js"
 import type { Rect } from "./poster-routes.js"
 
-type Ink = `{${string}}` | { readonly var: "text" | "background" }
+type Ink = `{${string}}` | { readonly var: "text" | "background" | "text2" | "accent1" }
 export type BadgeColors = { readonly disc: Ink; readonly ink: Ink }
 const zoneBadge: BadgeColors = { disc: "{color.zonePoster.badge}", ink: "{color.zonePoster.badgeText}" }
 

@@ -13,7 +13,7 @@ const partSamples = {
   cell: "table",
   header: "list",
   label: "bar",
-  legend: "architecture",
+  legend: "agent-architecture",
   "list-item": "list",
   node: "flowchart",
   "source-line": "bar",

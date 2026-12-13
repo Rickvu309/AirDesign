@@ -30,7 +30,7 @@
   "rules": [
     {
       "id": "migration-current-target-one-workload",
-      "rule": "Do both panels show the same named workload and keep corresponding parts at the same level of architectural detail?",
+      "rule": "Do both panels show the same workload, with corresponding parts at the same level of architectural detail?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Include metadata (purpose and scope) and Layer, don’t overload (progressive disclosure)."

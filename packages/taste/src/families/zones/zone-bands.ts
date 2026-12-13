@@ -1,3 +1,4 @@
+import { solidZone } from "./zone-dashes.js"
 import { type Child, drawBlock, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { Refuse, Zone, ZonePart } from "./zone-layout.js"
@@ -265,7 +266,7 @@ export function bandFrames(
   return bands.flatMap(({ name, icon, y, h }, index) => {
     const key = keyFor(name)
     const { x, w } = rects[index]!
-    const frame = kit.part("boundary", { name: key, outline: "zone", icon }, at(x, y + top, w, h))
+    const frame = solidZone(kit.part("boundary", { name: key, outline: "zone", icon }, at(x, y + top, w, h)))
     const { strokes, stroke, ...drawn } = frame.props ?? {}
     const heading =
       Math.ceil(kit.labelSize(key, "label").w) +
@@ -311,7 +312,9 @@ export function verticalLinks(
 ): readonly Child[] {
   return links.flatMap(({ from, to, down, label, start, y, w, h }) => {
     const name = `${keyFor(from)} to ${keyFor(to)}`
-    const { right } = columns.get(start)!
+    const { left, right } = columns.get(start)!
+    const beside = Math.round((left + right) / 2 + kit.number("{space.200}"))
+    const fits = beside + Math.ceil(kit.labelSize(label, "caption").w) + 1 <= right
     return [
       kit.part("arrow", {
         name,
@@ -327,7 +330,7 @@ export function verticalLinks(
       kit.part(
         "label",
         { name: `${name} label`, text: label, size: "caption", emphasis: plain ? "default" : "muted" },
-        at(right - w, top + y, w, h),
+        fits ? at(beside, top + y, right - beside, h) : at(right - w, top + y, w, h),
       ),
     ]
   })

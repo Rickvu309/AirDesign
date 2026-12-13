@@ -1,72 +1,48 @@
 {
   "block": "architecture",
-  "definition": "sha256:3f58f5af320789f5d91dd09a6807ff5938a109a3f22d34522ef849d5a1f3a878",
-  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+  "definition": "sha256:ec1b775c05b43f0d0bc7c90be4d381a23b714b152105373a6826ce75079c7098",
+  "checklist": "sha256:5cecc9b9cb4bf12034a8c62224017c8c93fdb5aa3a5d3e590897ade91b811aa9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:6f701e8cb79217a23c03912097422c4b77c788414610a96df3c7397bfacfc509"
+    "house": "sha256:43f5b8fbe0952dbc96087db3e2eea5072c90e4d0d57d80745472f82cb423bb14"
   },
   "answers": {
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "The key row under the bands explains each graphic convention once: the grey arrow as 'Call or data flow', the navy arrow as 'Path link', the filled navy disc as 'Part on the path', the hollow grey-ringed disc as 'Other part' and the pale grey swatch as 'Layer'. It repeats no node names, link labels or band titles."
+        "evidence": "The blue route Mobile app -> Orders API -> Ledger links the three dark tiles and stands apart from the thin grey Web shop and Orders DB lines; every line has an intent and protocol label, the grey bands are tabbed Clients and Data, and no key is drawn."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "All four lines have a single arrowhead at the dependency end. Mobile app and Web shop each point into Orders API, and Orders API points into Ledger and into Orders DB. No line has two heads and none is drawn both ways."
+        "evidence": "All four connectors end in a single arrowhead: both client lines point into Orders API, and both API lines point out to Ledger and Orders DB; none is double-headed."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Each line has a verb phrase that reads in the arrow's direction: 'Places orders' on both client-to-API links, 'Records payments' from Orders API to Ledger, and 'Writes orders' from Orders API to Orders DB. None is a bare 'Uses'."
+        "evidence": "Each connector reads in its arrow's direction with a verb phrase: 'Places orders' twice from the clients, 'Records payments' to Ledger and 'Writes orders' to Orders DB."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Every line joins two separate containers, and each label has a protocol line under the intent: HTTPS on the two 'Places orders' links from the Kotlin and React apps to the Node.js API, and SQL on the 'Records payments' and 'Writes orders' links into the two PostgreSQL databases."
+        "evidence": "Under each intent sits the protocol: HTTPS on the two Mobile app/Web shop lines into the Node.js API, SQL on the two lines out to the PostgreSQL stores."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "All five nodes are C4 containers, each typed as 'Native app, Kotlin', 'Web app, React', 'API, Node.js' or 'Database, PostgreSQL'. No classes, tables or endpoints are drawn inside them, and nothing sits at system-context level."
+        "evidence": "All five boxes are containers with one tech tag each (Kotlin, React, Node.js, PostgreSQL twice); no components or classes are drawn inside Orders API."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "Each of the three pale grey bands has a grey small-caps title at its top centre: CLIENTS over the two apps, SERVICES over Orders API and DATA over Ledger and Orders DB."
+        "evidence": "The left grey band has a 'Clients' tab and the right grey band a 'Data' tab; Orders API sits outside both with no unnamed frame."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Sampled strokes are all about 3 px solid with the same small filled triangle head. Both navy path links, Mobile to API and API to Ledger, match each other, and the three grey flow links (Web shop to API, its elbow into API, and API to Orders DB) also match each other. The one difference, navy against grey, is the path highlight that the key explains."
+        "evidence": "Web shop and Orders DB links are thin grey solid lines with small grey heads; only the Mobile app→API→Ledger route is thicker blue with larger blue heads."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Group membership is shown by containment. Mobile app and Web shop sit inside one tall grey CLIENTS rectangle, Ledger and Orders DB inside one DATA rectangle, and Orders API inside a shorter SERVICES rectangle. Colour alone never marks a group."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each of the five icon discs has a large bold name under it: Mobile app, Web shop, Orders API, Ledger and Orders DB. Below each name are a one-line role and a technology line."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Measured from pixels, the dark navy names and roles (#051C2C) on the #F2F4F6 band are about 15.7:1. The lightest essential text, the grey technology lines such as 'Native app, Kotlin' (#56636F), is 5.6:1 on the band and 6.2:1 for 'Database, PostgreSQL' and the HTTPS/SQL labels on white. Both clear 4.5:1."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "This is an architecture diagram with no stacked segments. Its key is a single row of line, disc and band-swatch entries for three layered bands of container nodes linked by arrows."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The key sits as one free row of glyphs and words on the white background below the bands, with no border, fill or frame around it. The small grey square there is the 'Layer' sample swatch, not a container."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Each entry is matched by more than hue. Filled and hollow discs differ by fill against an outline ring, the Layer entry is a rectangle swatch shaped like the bands, and 'Path link' is set in bold text in the key, matching the bold 'Places orders' and 'Records payments' labels on the navy links, unlike the regular-weight grey-link labels."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Key labels such as 'Call or data flow', 'Other part' and the bold 'Path link' are dark navy #051C2C on white, measured at about 17.4:1, well above 4.5:1."
+        "evidence": "Mobile app and Web shop sit inside the one 'Clients' grey band, and Ledger and Orders DB inside the one 'Data' band, rather than being grouped by colour alone."
       }
     }
   },
@@ -771,6 +747,250 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Measured: key labels such as 'Call or data flow' and 'Layer' are #051c2c on white at 17.4:1, well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3f58f5af320789f5d91dd09a6807ff5938a109a3f22d34522ef849d5a1f3a878",
+      "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+      "images": {
+        "house": "sha256:6f701e8cb79217a23c03912097422c4b77c788414610a96df3c7397bfacfc509"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The key row under the bands explains each graphic convention once: the grey arrow as 'Call or data flow', the navy arrow as 'Path link', the filled navy disc as 'Part on the path', the hollow grey-ringed disc as 'Other part' and the pale grey swatch as 'Layer'. It repeats no node names, link labels or band titles."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "All four lines have a single arrowhead at the dependency end. Mobile app and Web shop each point into Orders API, and Orders API points into Ledger and into Orders DB. No line has two heads and none is drawn both ways."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Each line has a verb phrase that reads in the arrow's direction: 'Places orders' on both client-to-API links, 'Records payments' from Orders API to Ledger, and 'Writes orders' from Orders API to Orders DB. None is a bare 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Every line joins two separate containers, and each label has a protocol line under the intent: HTTPS on the two 'Places orders' links from the Kotlin and React apps to the Node.js API, and SQL on the 'Records payments' and 'Writes orders' links into the two PostgreSQL databases."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five nodes are C4 containers, each typed as 'Native app, Kotlin', 'Web app, React', 'API, Node.js' or 'Database, PostgreSQL'. No classes, tables or endpoints are drawn inside them, and nothing sits at system-context level."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Each of the three pale grey bands has a grey small-caps title at its top centre: CLIENTS over the two apps, SERVICES over Orders API and DATA over Ledger and Orders DB."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Sampled strokes are all about 3 px solid with the same small filled triangle head. Both navy path links, Mobile to API and API to Ledger, match each other, and the three grey flow links (Web shop to API, its elbow into API, and API to Orders DB) also match each other. The one difference, navy against grey, is the path highlight that the key explains."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Group membership is shown by containment. Mobile app and Web shop sit inside one tall grey CLIENTS rectangle, Ledger and Orders DB inside one DATA rectangle, and Orders API inside a shorter SERVICES rectangle. Colour alone never marks a group."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each of the five icon discs has a large bold name under it: Mobile app, Web shop, Orders API, Ledger and Orders DB. Below each name are a one-line role and a technology line."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Measured from pixels, the dark navy names and roles (#051C2C) on the #F2F4F6 band are about 15.7:1. The lightest essential text, the grey technology lines such as 'Native app, Kotlin' (#56636F), is 5.6:1 on the band and 6.2:1 for 'Database, PostgreSQL' and the HTTPS/SQL labels on white. Both clear 4.5:1."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "This is an architecture diagram with no stacked segments. Its key is a single row of line, disc and band-swatch entries for three layered bands of container nodes linked by arrows."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The key sits as one free row of glyphs and words on the white background below the bands, with no border, fill or frame around it. The small grey square there is the 'Layer' sample swatch, not a container."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Each entry is matched by more than hue. Filled and hollow discs differ by fill against an outline ring, the Layer entry is a rectangle swatch shaped like the bands, and 'Path link' is set in bold text in the key, matching the bold 'Places orders' and 'Records payments' labels on the navy links, unlike the regular-weight grey-link labels."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Key labels such as 'Call or data flow', 'Other part' and the bold 'Path link' are dark navy #051C2C on white, measured at about 17.4:1, well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:021ed4505775428e73ae1f1ccd23ecd823ea2c86ca0cfc8e4dd5e31dc430d408",
+      "checklist": "sha256:4e7caea127d55fd8fad78acfac11a31375a9ad3204df259191ce5d80ccfbe821",
+      "images": {
+        "house": "sha256:de740543822b90784578fb231602465105edfa3f92c0f519088aae1562a4007a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "no",
+            "evidence": "Two lines are thick bright blue with bold blue labels (Mobile app to Orders API, Orders API to Ledger) and two are thin grey; Mobile app and Ledger have dark filled tiles while Web shop and Orders DB are outlined. Neither difference is labelled and there is no key."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four lines has a single arrowhead pointing from the caller to the callee: both clients point into Orders API, and Orders API points out to Ledger and Orders DB."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines read 'Places orders' (twice), 'Records payments' and 'Writes orders'. These verb phrases read in the arrow direction and say more than 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Every container-to-container line has a second label line naming the protocol: HTTPS on both client links and SQL on both database links."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five boxes are containers with a technology line (Kotlin, React, Node.js, PostgreSQL, PostgreSQL). No components or classes are drawn inside them."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Both light grey bands carry tab names: 'Clients' on the left and 'Data' on the right. Orders API sits outside any band."
+          },
+          "architecture-consistent-lines": {
+            "answer": "no",
+            "evidence": "The two 'Places orders / HTTPS' relationships are the same kind, yet the Mobile app one is a thick blue line with a large arrowhead and the Web shop one is a thin grey line with a small arrowhead. The two writes to PostgreSQL differ the same way."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside one tall grey Clients band, and Ledger and Orders DB sit inside one Data band, so grouping does not depend on colour alone."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:021ed4505775428e73ae1f1ccd23ecd823ea2c86ca0cfc8e4dd5e31dc430d408",
+      "checklist": "sha256:1a613a54b565ff00302f7c9bb7493c4ab63f30d1d453ad7b55d2738a7d2b8768",
+      "images": {
+        "house": "sha256:de740543822b90784578fb231602465105edfa3f92c0f519088aae1562a4007a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Every line carries its own verb and protocol (Places orders HTTPS, Records payments SQL); the single thick blue route runs Mobile app to Orders API to Ledger; the Clients and Data tabs name their bands, so no key is needed and none is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Each of the four lines has one arrowhead pointing from caller to dependency: Mobile app and Web shop point into Orders API, and Orders API points to Ledger and Orders DB."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Lines read 'Places orders', 'Records payments' and 'Writes orders', each a specific verb phrase reading in the arrow's direction, none a bare 'Uses'."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Client-to-API lines say HTTPS and API-to-database lines say SQL under the intent label."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five boxes are containers (Kotlin app, React shop, Node.js API, two PostgreSQL stores) with no components or code drawn inside them."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The left grey band has a 'Clients' tab and the right grey band a 'Data' tab."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "The two non-highlighted links are thin grey with small arrowheads; only the Mobile app to Ledger path is thick blue with large arrowheads."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside one shaded Clients band; Ledger and Orders DB sit inside one shaded Data band."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:021ed4505775428e73ae1f1ccd23ecd823ea2c86ca0cfc8e4dd5e31dc430d408",
+      "checklist": "sha256:53ef42f26279cb11d0391077fca237289b1ed08b79eb152259f5501332471301",
+      "images": {
+        "house": "sha256:de740543822b90784578fb231602465105edfa3f92c0f519088aae1562a4007a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "The blue Mobile app → Orders API → Ledger route carries bold blue labels 'Places orders' and 'Records payments'; grey lines carry 'Places orders'/'Writes orders'; Clients and Data bands are titled, so no key is needed and none is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "All four lines have a single arrowhead pointing from caller to dependency: both clients into Orders API, and Orders API out to Ledger and Orders DB."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Each line states intent in arrow direction: 'Places orders' (twice, client to API), 'Records payments' (API to Ledger), 'Writes orders' (API to Orders DB)."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Client-to-API lines are labelled HTTPS and API-to-database lines are labelled SQL beneath the intent text."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Every box is a container (Kotlin mobile app, React web shop, Node.js Orders API, two PostgreSQL stores); no components or infrastructure nodes are drawn inside them."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The two grey bands carry tab headings 'Clients' (left) and 'Data' (right)."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "All relationships use the same thin grey orthogonal line with a small arrowhead; only the payment route is redrawn thicker in blue with a larger arrowhead."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside the shaded Clients band; Ledger and Orders DB sit inside the shaded Data band."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ec1b775c05b43f0d0bc7c90be4d381a23b714b152105373a6826ce75079c7098",
+      "checklist": "sha256:53ef42f26279cb11d0391077fca237289b1ed08b79eb152259f5501332471301",
+      "images": {
+        "house": "sha256:43f5b8fbe0952dbc96087db3e2eea5072c90e4d0d57d80745472f82cb423bb14"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "no",
+            "evidence": "The blue Mobile app → Orders API → Ledger route has no headline saying why it matters, and the dark-filled tiles (Mobile app, Orders API, Ledger) versus white-outlined tiles (Web shop, Orders DB) carry no label or key."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "All four connectors end in a single arrowhead: both client lines point into Orders API, and both API lines point out to Ledger and Orders DB; none is double-headed."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Each connector reads in its arrow's direction with a verb phrase: 'Places orders' twice from the clients, 'Records payments' to Ledger and 'Writes orders' to Orders DB."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Under each intent sits the protocol: HTTPS on the two Mobile app/Web shop lines into the Node.js API, SQL on the two lines out to the PostgreSQL stores."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "All five boxes are containers with one tech tag each (Kotlin, React, Node.js, PostgreSQL twice); no components or classes are drawn inside Orders API."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "The left grey band has a 'Clients' tab and the right grey band a 'Data' tab; Orders API sits outside both with no unnamed frame."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Web shop and Orders DB links are thin grey solid lines with small grey heads; only the Mobile app→API→Ledger route is thicker blue with larger blue heads."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Mobile app and Web shop sit inside the one 'Clients' grey band, and Ledger and Orders DB inside the one 'Data' band, rather than being grouped by colour alone."
           }
         }
       }

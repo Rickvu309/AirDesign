@@ -6,7 +6,10 @@ const bandsOf = (layers: readonly Layer[]): readonly Box[] =>
   layers.filter(({ name, box }) => (name === "Current" || name === "Target") && box.h > 0).map(({ box }) => box)
 
 const cardsOf = (layers: readonly Layer[]) =>
-  layers.filter(({ name, filled }) => filled === true && /^(?:Current|Target) \S+$/.test(name))
+  layers.filter(
+    ({ name, filled }) =>
+      (filled === true && /^(?:Current|Target) \S+$/.test(name)) || /^(?:Current|Target) \S+ component$/.test(name),
+  )
 
 const holds = (outer: Box, inner: Box) =>
   outer.x <= inner.x &&

@@ -22,37 +22,33 @@ it.each(looks)("draws the default at its minimum box and in the full body on %s"
   for (const room of [smallest, {}]) expect(drawn(name, {}, theme, size, room).problems).toEqual([])
 })
 
-it("keeps a zone inset between each availability zone and its cards", () => {
+it("keeps each availability zone's cards inside its field with an inset", () => {
   const { named } = drawn(name, {}, deck.theme, deck.size)
   const inset = Number(variablesOf(deck.theme, deck.size)["part.boundary.zone.inset"])
   for (const [zone, card] of [
-    ["eu-west-1a (lost)", "EC2 1a"],
+    ["eu-west-1a", "EC2 1a"],
     ["eu-west-1b", "EC2 1b"],
-  ] as const)
-    expect(named(card).x - named(zone).x).toBeGreaterThanOrEqual(inset)
-})
-
-it("draws the serving group as a dashed frame that both availability zones cross", () => {
-  const { named } = drawn(name, {}, deck.theme, deck.size)
-  const group = named("Auto Scaling group")
-  const inset = Number(variablesOf(deck.theme, deck.size)["part.boundary.zone.inset"])
-  for (const zone of ["eu-west-1a (lost)", "eu-west-1b"]) {
-    const band = named(zone)
-    expect(band.x).toBeLessThan(group.x + group.w)
-    expect(band.x + band.w).toBeGreaterThan(group.x + group.w)
-    expect(group.y).toBeLessThan(band.y)
-    expect(group.y + group.h).toBeGreaterThan(band.y)
-    for (const [one, two] of [
-      [band.x, group.x],
-      [band.y + band.h, group.y + group.h],
-    ] as const)
-      expect(Math.abs(one - two)).toBeGreaterThanOrEqual(inset)
+  ] as const) {
+    const field = named(`${zone} zone field`)
+    const box = named(card)
+    expect(box.x - field.x).toBeGreaterThanOrEqual(inset)
+    expect(box.y).toBeGreaterThanOrEqual(field.y)
+    expect(box.y + box.h).toBeLessThanOrEqual(field.y + field.h)
   }
 })
 
-it("marks the failed zone in its name and refuses a route through it", () => {
-  const { named } = drawn(name, {}, deck.theme, deck.size)
-  expect(named("eu-west-1a (lost)")).toBeDefined()
+it("says once in the region heading which groups span the zones, with no frame crossing them", () => {
+  const drawing = JSON.stringify(block(name, {}, deck))
+  expect(drawing).toContain("Auto Scaling group and RDS Multi-AZ span both zones")
+  expect(drawing).not.toContain('"name":"Auto Scaling group"')
+  expect(drawing).not.toContain('"dash":"dash"},"strokes"')
+})
+
+it("marks the failed zone in its status tab and refuses a route through it", () => {
+  const drawing = JSON.stringify(block(name, {}, deck))
+  expect(drawing).toContain("eu-west-1a is offline")
+  expect(drawing).toContain("lucide/circle-x")
+  expect(drawing).toContain("eu-west-1b serves traffic")
   expect(() => block(name, { path: ["Checkout ALB", "EC2 1a"] }, deck)).toThrow(/surviving route.*eu-west-1a/)
   expect(() => block(name, { lost: "" }, deck)).toThrow(/name the failed zone/)
 })

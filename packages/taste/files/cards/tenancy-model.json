@@ -77,7 +77,7 @@
     },
     {
       "id": "tenancy-model-sharing-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend and Design for accessibility."
@@ -130,6 +130,5 @@
       "unit": "px",
       "basis": "Measured, no published source. Observed sampled extent in 4 published diagrams. Raster-derived ink is distinct from nominal type size. Insets and gaps are nearest-pixel readings at half scale before doubling. The smallest original is a 391 × 279 raster magnified to measure proportions. Its larger fitted ink is a source property, independent of a product minimum. The minimum is 16 px, the shared zone inset every zone block draws (goal 4 ZD10, as trust-zones)."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

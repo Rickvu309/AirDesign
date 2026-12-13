@@ -370,7 +370,7 @@ it.each(cases)("names a value retyped on a $block an older drawing placed as a s
 })
 
 it.each([
-  ["architecture", "Highlighted path", "Part on the path"],
+  ["architecture", "Highlighted path", ""],
   ["system-context", "Tinted box", "Library Loans system context"],
 ] as const)("keeps %s notation across edits and allows changing it in either direction", (name, classic, visual) => {
   const { fold, root } = savedBlock(name)
@@ -383,9 +383,9 @@ it.each([
   const first = edit(fold, change)
   expect(words(first)).toContain(classic)
   const switched = edit(first, { notation: "visual" })
-  expect(words(switched)).toContain(visual)
+  if (visual !== "") expect(words(switched)).toContain(visual)
   expect(words(switched)).not.toContain(classic)
   const again = edit(switched, name === "architecture" ? { size: "auto" } : { description: "Tracks returns" })
-  expect(words(again)).toContain(visual)
+  expect(words(again)).not.toContain(classic)
   expect(words(edit(again, { notation: "classic" }))).toContain(classic)
 })

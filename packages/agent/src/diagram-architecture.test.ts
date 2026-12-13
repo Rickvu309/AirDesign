@@ -1,6 +1,7 @@
 import { blocks, formats, newDeckTheme, variablesOf } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
+import { hubDrawn } from "./testing/architecture-hub-drawing.js"
 import {
   blockScript,
   clean,
@@ -51,7 +52,7 @@ const part = (
 })
 const link = (from: string, to: string, says = "Sends requests", over = "HTTPS"): Link => ({ from, to, says, over })
 
-function systemDrawn(drawing: Drawing, system: System, columns = true) {
+function classicDrawn(drawing: Drawing, system: System, columns = true) {
   const boxes = system.elements.map(({ name, icon }) => {
     if (!icon) return drawing.named(name)
     const frame = drawing.framed(name)
@@ -179,21 +180,21 @@ const bodyH = Number(variablesOf(newDeckTheme, formats[0]!.size)["layout.region.
 describe("the architecture block", () => {
   for (const style of styles)
     it(`draws its sample in ${style}: named layers, parts with type, technology and job, labelled arrows, a key`, async () => {
-      systemDrawn(await clean(style, blockScript("architecture")), sample)
+      hubDrawn(await clean(style, blockScript("architecture")), sample)
     })
 
   for (const style of ["consulting", "midnight"]) {
     it(`holds 3 layers of 3 parts in ${style}`, async () => {
-      systemDrawn(await clean(style, blockScript("architecture", wide)), wide, false)
+      hubDrawn(await clean(style, blockScript("architecture", wide)), wide)
     })
 
     it(`fans three calls into a gateway and three out of it in ${style}, every label clear`, async () => {
-      systemDrawn(await clean(style, blockScript("architecture", gateway)), gateway, false)
+      hubDrawn(await clean(style, blockScript("architecture", gateway)), gateway)
     })
   }
 
   it("draws a call that runs back a layer from the part that makes it", async () => {
-    systemDrawn(await clean("neutral", blockScript("architecture", upward)), upward)
+    classicDrawn(await clean("neutral", blockScript("architecture", upward)), upward, false)
   })
 
   it("holds the smallest system: 2 layers of 1 part, one link, no path", async () => {
@@ -202,7 +203,7 @@ describe("the architecture block", () => {
       links: [link("App", "Store", "Saves notes", "SQL")],
       path: [],
     }
-    systemDrawn(await clean("neutral", blockScript("architecture", smallest)), smallest)
+    hubDrawn(await clean("neutral", blockScript("architecture", smallest)), smallest)
   })
 
   it("stops with a sentence the agent can act on", async () => {
@@ -244,7 +245,7 @@ describe("the architecture block", () => {
       ],
       path: [],
     }
-    expect(await said(crowded)).toMatch(/overlaps|needs \d+ px/)
+    expect(await said(crowded)).toContain("would touch and read as one line")
   })
 })
 
@@ -357,7 +358,7 @@ describe("the architecture block with zones", () => {
     }
     const narrow = await clean("technical", blockScript("architecture", small))
     centred(narrow)
-    expect(narrow.framed("Orders").box.w, "a card grows past its least width").toBeGreaterThan(248)
+    expect(narrow.framed("Orders component").box.w, "a card grows past its least width").toBeGreaterThan(248)
     const lead = [
       `const slide = "<slide id>"`,
       `const v = variables({})`,
@@ -370,7 +371,7 @@ describe("the architecture block with zones", () => {
   })
 
   it("lays out without zones exactly as before when zones are empty", async () => {
-    systemDrawn(await clean("neutral", blockScript("architecture", { ...sample, zones: [] })), sample)
+    hubDrawn(await clean("neutral", blockScript("architecture", { ...sample, zones: [] })), sample)
   })
 
   it("stops with a sentence the agent can act on", async () => {

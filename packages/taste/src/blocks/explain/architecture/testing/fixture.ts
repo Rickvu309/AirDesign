@@ -45,5 +45,11 @@ export const architecture = {
   deviations: {
     connector: "The arrow on each labelled link gives the direction of the exchange and already joins the endpoints.",
     "icon-badge": "The boxes name their type, technology and role. The key explains the diagram marks.",
+    arrow:
+      "The hub drawing routes each link as its own line through the channel beside the hub, so it can converge on the hub's ports.",
+    boundary: "Each layer is a tabbed field the hub drawing places itself; classic notation still draws boundaries.",
+    label:
+      "Each card's name, role and technology are text layers of the service card; classic notation still draws labels.",
+    node: "Each part is a service card with a square tile; classic notation still draws nodes.",
   },
 } satisfies Fixture

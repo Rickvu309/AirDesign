@@ -63,7 +63,7 @@
     },
     {
       "id": "hub-and-spoke-network-data-versus-attachment",
-      "rule": "Can the reader distinguish the selected packet route from the peering or attachment relationships and tell which hub component actually forwards the packets?",
+      "rule": "Can the reader tell the selected packet route from the other peering or attachment links and see which hub component forwards the packets?",
       "source": {
         "id": "G4-NET-GCP-HUB",
         "section": "Summary of options / Peering transitivity; Architecture using NCC / control-plane hub versus data-plane network; explicit visual differentiation is the A1 convention"
@@ -82,7 +82,7 @@
     },
     {
       "id": "hub-and-spoke-network-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route, together with the dark tiles at its stops, as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
@@ -122,9 +122,9 @@
       "what": "Clear span sampled between linked elements",
       "how": "After the same fit, measure the facing bounds of the named linked shapes on the sampled axis. Use icon outlines when the reference has no element boxes. For a routed path, use the straight projection on the stated axis.",
       "min": 18,
-      "max": 358,
+      "max": 544,
       "unit": "px",
-      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans."
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. The upper bound for the poster comes from the spec sizes: a 1,760 px poster (sizing.zonePoster.w) holding three columns of cards at least 224 px wide (sizing.zonePoster.card.w) leaves at most (1760 - 3 x 224) / 2 = 544 px between columns when the poster fills its width."
     },
     {
       "id": "hub-and-spoke-network-zone-padding",
@@ -133,8 +133,8 @@
       "min": 12,
       "max": 44,
       "unit": "px",
-      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans."
+      "basis": "Observed min–max from 5 of 5 references, rounded outward. The bounds describe the sampled spans. The poster form is not measured: it centres each part in a network frame sized to its widest text, so the inset there measures the text, not the padding.",
+      "applicability": ["default"]
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

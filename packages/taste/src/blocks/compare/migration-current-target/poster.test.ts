@@ -106,9 +106,8 @@ describe("migration-current-target at poster size", () => {
     expect(lines.some((line) => line.endsWith("ID 6: Added"))).toBe(true)
   })
 
-  it("keys the frame, the ID and each change mark the diagram uses", () => {
+  it("keys the ID and each change mark, and no frame its title already names", () => {
     expect(textsNamed(laid(sample), /^Key words \d+$/)).toEqual([
-      "Dashed frame: state",
       "ID: one part in both states",
       "Kept: unchanged",
       "Replaced: new service",
