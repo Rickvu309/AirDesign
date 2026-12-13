@@ -14,6 +14,16 @@ layout: ["*.ts"]
 door:
   index.ts:
     dfd-drawing.ts: [DfdCell, DfdLink, DfdPart, DfdWire, dfdBox, dfdLinkName, dfdRoles, drawDfd]
-    lit-path.ts: [onPath, resolvedPath]
     step-route.ts: [checkStepInput, checkSteps, refusal, stepRoute]
-    service-mark.ts: [functionalSymbol, ServiceWords, serviceFootprint, serviceMark, serviceSizes, tabSize, tabbedField]
+    service-mark.ts:
+      [
+        functionalSymbol,
+        onPath,
+        resolvedPath,
+        ServiceWords,
+        serviceFootprint,
+        serviceMark,
+        serviceSizes,
+        tabSize,
+        tabbedField,
+      ]
