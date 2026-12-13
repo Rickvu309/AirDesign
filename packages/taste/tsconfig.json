@@ -20,6 +20,7 @@
     "src/families/manga/*.json",
     "src/families/*/*.json",
     "src/catalog/find-words.json",
+    "src/families/manga/*.json",
     "src/catalog/find-purposes.json",
     "src/catalog/find-examples.json",
     "src/catalog/find-asks/*.json",

@@ -118,18 +118,24 @@ export const inkLine = (name: string, d: string, line: number): Stroke => ({ nam
 
 export const isShape = (stroke: Stroke) => stroke.fill !== undefined && stroke.stroke === "ink"
 
-export type Piece = { readonly depth: number; readonly strokes: readonly Stroke[] }
+export type Piece = { readonly depth: number; readonly strokes: readonly Stroke[]; readonly group?: string }
 type Weights = { readonly contour: number; readonly interior: number }
 
 export function inked(pieces: readonly Piece[], { contour, interior }: Weights): readonly Stroke[] {
   const order = pieces.toSorted((a, b) => a.depth - b.depth)
-  const outline = order.flatMap(({ strokes }) =>
+  const contourOf = ({ strokes }: Piece) =>
     strokes
       .filter(isShape)
-      .map((s): Stroke => ({ name: "Contour", d: s.d, fill: "ink", stroke: "ink", width: contour * 2 })),
-  )
-  const inside = order.flatMap(({ strokes }) =>
-    strokes.map((s): Stroke => (s.stroke === undefined ? s : { ...s, width: s.width ?? interior })),
-  )
+      .map((s): Stroke => ({ name: "Contour", d: s.d, fill: "ink", stroke: "ink", width: contour * 2 }))
+  const outline = order.filter(({ group }) => group === undefined).flatMap(contourOf)
+  const inside = order.flatMap((piece, i) => {
+    const lead = piece.group !== undefined && order[i - 1]?.group !== piece.group
+    const end = order.findIndex((each, j) => j > i && each.group !== piece.group)
+    const run = lead ? order.slice(i, end < 0 ? undefined : end) : []
+    return [
+      ...run.flatMap(contourOf),
+      ...piece.strokes.map((s): Stroke => (s.stroke === undefined ? s : { ...s, width: s.width ?? interior })),
+    ]
+  })
   return [...outline, ...inside]
 }

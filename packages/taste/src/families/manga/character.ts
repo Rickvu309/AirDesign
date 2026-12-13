@@ -97,17 +97,22 @@ export function figureOf(spec: CharacterSpec): {
     { depth: cz + (backZ - cz) * f.backPart, strokes: local(hair.behind) },
     { depth: cz + f.headLead, strokes: local([...face.behind, ...face.face, ...hair.front, ...face.front]) },
   )
+  const named = (name: string) => pieces.findIndex(({ strokes }) => strokes[0]?.name === name)
+  const [skirt, waist] = [pieces[named("Skirt")], pieces[named("Waist")]]
   for (const side of sides) {
-    const [wx, wy, wz] = project(skeleton.joints[`${side}Wrist`].at, view)
-    const [tx, ty, tz] = project(skeleton.joints[`${side}Hand`].at, view)
-    const angle = (Math.atan2(ty - wy, tx - wx) * f.halfTurn) / Math.PI - f.rightAngle
-    const drawn = drawHand(hands[side], side)
-    pieces.push({
-      depth: (wz + tz) / 2 + f.handLead,
-      strokes: drawn.strokes.map((stroke) =>
-        moved(stroke, { scale: build.hand, angle, flip: drawn.flip, at: [wx, wy] }),
-      ),
-    })
+    const title = side === "left" ? "Left" : "Right"
+    const [upper, fore] = [named(`${title} upper arm`), named(`${title} forearm`)]
+    let arm = pieces[fore]!.depth
+    if (skirt !== undefined && waist !== undefined && arm >= waist.depth && arm <= skirt.depth) {
+      const lift = skirt.depth + f.smallest - arm
+      pieces[fore] = { ...pieces[fore]!, depth: arm + lift }
+      pieces[upper] = { ...pieces[upper]!, depth: pieces[upper]!.depth + lift }
+      arm += lift
+    }
+    const group = `${title} arm`
+    pieces[fore] = { ...pieces[fore]!, group }
+    const drawn = drawHand(hands[side], side, { wrist: skeleton.joints[`${side}Wrist`], size: build.hand, view })
+    pieces.push({ ...drawn, depth: arm + f.smallest * f.middle, group })
   }
   const marks: Record<string, Flat> = { head: at }
   for (const [name, joint] of Object.entries(skeleton.joints)) {
