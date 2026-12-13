@@ -96,20 +96,25 @@ export function placed({ scale, angle = 0, flip = false, at }: Place): (p: Flat)
   }
 }
 
-export function moved(stroke: Stroke, place: Place): Stroke {
-  const move = placed(place)
+export function mapped(d: string, at: (x: number, y: number) => Flat): string {
   const to = (p: { readonly x: number; readonly y: number }) => {
-    const [x, y] = move([p.x, p.y])
+    const [x, y] = at(p.x, p.y)
     return { x, y }
   }
-  const segments = pathSegments(stroke.d).map((s): PathSegment => {
-    if (s.kind === "close") return s
-    if (s.kind === "cubic") return { kind: "cubic", c1: to(s.c1), c2: to(s.c2), to: to(s.to) }
-    return { kind: s.kind, to: to(s.to) }
-  })
+  return pathOf(
+    pathSegments(d).map((s): PathSegment => {
+      if (s.kind === "close") return s
+      if (s.kind === "cubic") return { kind: "cubic", c1: to(s.c1), c2: to(s.c2), to: to(s.to) }
+      return { kind: s.kind, to: to(s.to) }
+    }),
+  )
+}
+
+export function moved(stroke: Stroke, place: Place): Stroke {
+  const move = placed(place)
   return {
     ...stroke,
-    d: pathOf(segments),
+    d: mapped(stroke.d, (x, y) => move([x, y])),
     ...(stroke.width === undefined ? {} : { width: rounded(stroke.width * place.scale) }),
   }
 }

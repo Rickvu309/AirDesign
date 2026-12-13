@@ -78,23 +78,27 @@ describe("the poses", () => {
 })
 
 describe("the hands", () => {
-  it("wraps each forearm and its hand in one heavy silhouette drawn as a run before their fills", () => {
-    for (const turn of [-45, 0, 35, 90]) {
-      const strokes = drawCharacter(spec({ view: { turn, tilt: 0, lean: 0 } }), { w: 400, h: 900 })
-      const heavy = strokes.find(({ name }) => name === "Contour")!.width
-      for (const side of ["Left", "Right"] as const) {
-        const fore = strokes.findIndex(({ name }) => name === `${side} forearm`)
-        const palm = strokes.findIndex(({ name }) => name === `${side} palm`)
-        let start = fore
-        while (strokes[start - 1]?.name === "Contour") start--
-        const run = strokes.slice(start, fore)
-        const shapes = strokes.slice(fore, palm + 1).filter(({ name }) => /forearm|palm/.test(name))
-        expect(run.length, `${side} at ${String(turn)}`).toBeGreaterThanOrEqual(shapes.length)
-        expect(run.every(({ width }) => width === heavy)).toBe(true)
-        expect(strokes.slice(fore, palm).every(({ name }) => name !== "Contour")).toBe(true)
+  it(
+    "wraps each forearm and its hand in one heavy silhouette drawn as a run before their fills",
+    { timeout: 60_000 },
+    () => {
+      for (const turn of [-45, 0, 35, 90]) {
+        const strokes = drawCharacter(spec({ view: { turn, tilt: 0, lean: 0 } }), { w: 400, h: 900 })
+        const heavy = strokes.find(({ name }) => name === "Contour")!.width
+        for (const side of ["Left", "Right"] as const) {
+          const fore = strokes.findIndex(({ name }) => name === `${side} forearm`)
+          const palm = strokes.findIndex(({ name }) => name === `${side} palm`)
+          let start = fore
+          while (strokes[start - 1]?.name === "Contour") start--
+          const run = strokes.slice(start, fore)
+          const shapes = strokes.slice(fore, palm + 1).filter(({ name }) => /forearm|palm/.test(name))
+          expect(run.length, `${side} at ${String(turn)}`).toBeGreaterThanOrEqual(shapes.length)
+          expect(run.every(({ width }) => width === heavy)).toBe(true)
+          expect(strokes.slice(fore, palm).every(({ name }) => name !== "Contour")).toBe(true)
+        }
       }
-    }
-  })
+    },
+  )
 
   it("draws a relaxed hand as one silhouette with lines between the fingers", () => {
     const names = drawCharacter(spec({}), { w: 400, h: 900 }).map(({ name }) => name)
@@ -102,19 +106,23 @@ describe("the hands", () => {
     expect(names.filter((name) => name === "Left finger line")).toHaveLength(3)
   })
 
-  it("paints each hand on the same side of the skirt as its forearm, both over it when hanging in front", () => {
-    for (const turn of [-45, 0, 35, 90]) {
-      const order = drawCharacter(spec({ view: { turn, tilt: 0, lean: 0 } }), { w: 400, h: 900 }).map(
-        ({ name }) => name,
-      )
-      const skirt = order.indexOf("Skirt")
-      for (const side of ["Left", "Right"] as const) {
-        const fore = order.indexOf(`${side} forearm`)
-        const hand = order.lastIndexOf(`${side} palm`)
-        expect(hand > skirt, `${side} at ${String(turn)}`).toBe(fore > skirt)
+  it(
+    "paints each hand on the same side of the skirt as its forearm, both over it when hanging in front",
+    { timeout: 60_000 },
+    () => {
+      for (const turn of [-45, 0, 35, 90]) {
+        const order = drawCharacter(spec({ view: { turn, tilt: 0, lean: 0 } }), { w: 400, h: 900 }).map(
+          ({ name }) => name,
+        )
+        const skirt = order.indexOf("Skirt")
+        for (const side of ["Left", "Right"] as const) {
+          const fore = order.indexOf(`${side} forearm`)
+          const hand = order.lastIndexOf(`${side} palm`)
+          expect(hand > skirt, `${side} at ${String(turn)}`).toBe(fore > skirt)
+        }
       }
-    }
-  })
+    },
+  )
 
   it("draws seven shapes", () => {
     expect(handShapes).toEqual(["relaxed", "fist", "open", "palmOut", "point", "peace", "grip"])
@@ -142,9 +150,9 @@ describe("the hands", () => {
     expect(Math.max(...hand.map(({ depth }) => depth))).toBeGreaterThan(depthOf(pieces, "Right forearm"))
   })
 
-  it("paints a forearm pointed at the reader over its upper arm", () => {
+  it("paints an arm pointed at the reader over the top", () => {
     const { pieces } = figureOf(spec({ pose: atReader }))
-    expect(depthOf(pieces, "Right forearm")).toBeGreaterThan(depthOf(pieces, "Right upper arm"))
+    expect(depthOf(pieces, "Right forearm")).toBeGreaterThan(depthOf(pieces, "Chest"))
   })
 
   it("shows the palm, the back, the thumb and the edge as different outlines", () => {

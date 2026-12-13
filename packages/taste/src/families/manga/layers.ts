@@ -27,15 +27,9 @@ function boundsOf(segments: readonly PathSegment[]): Bounds {
 
 const meets = ([a0, a1, a2, a3]: Bounds, [b0, b1, b2, b3]: Bounds) => a0 < b2 && b0 < a2 && a1 < b3 && b1 < a3
 const keyOf = (s: Stroke) => `${s.fill ?? ""}/${s.stroke ?? ""}/${String(s.width ?? 0)}`
-const figure = (value: number) => {
-  const text = String(Math.round(value * f.rounding) / f.rounding)
-  return text.startsWith("0.") ? text.slice(1) : text
-}
 const charsOf = (segments: readonly PathSegment[]) =>
   segments.reduce((sum, s) => sum + (s.kind === "cubic" ? f.cubicChars : s.kind === "close" ? 1 : f.pointChars), 0)
 const lineOf = (line: number | undefined) => Math.max(f.thinnest, Math.round((line ?? 1) * f.hundredths) / f.hundredths)
-const spanOf = (low: number, high: number) => Math.max(high - low, f.smallest)
-
 type Group = {
   readonly first: Stroke
   readonly shapes: Bounds[]
@@ -54,6 +48,7 @@ function grouped(strokes: readonly Stroke[]): readonly Group[] {
     const fits =
       last !== undefined &&
       keyOf(last.first) === keyOf(stroke) &&
+      last.first.name === stroke.name &&
       last.chars + chars < pathLimit - f.pathRoom &&
       !(isShape(stroke) && stroke.name !== "Contour" && last.shapes.some((each) => meets(each, bounds)))
     if (fits) {
@@ -65,23 +60,39 @@ function grouped(strokes: readonly Stroke[]): readonly Group[] {
   return groups
 }
 
-export function characterLayers(strokes: readonly Stroke[]): readonly TemplateNode[] {
+export function characterLayers(strokes: readonly Stroke[], width: number, height: number): readonly TemplateNode[] {
   const seen = new Map<string, number>()
   return grouped(strokes).map(({ first, paths }) => {
     const count = (seen.get(first.name) ?? 0) + 1
     seen.set(first.name, count)
     const [x0, y0, x1, y1] = boundsOf(paths.flat())
-    const [across, down] = [spanOf(x0, x1), spanOf(y0, y1)]
-    const at = (p: { readonly x: number; readonly y: number }) =>
-      `${figure((p.x - x0) / across)} ${figure((p.y - y0) / down)}`
-    const d = paths
-      .flat()
-      .map((s) => {
-        if (s.kind === "close") return "Z"
-        if (s.kind === "cubic") return `C${at(s.c1)} ${at(s.c2)} ${at(s.to)}`
-        return `${s.kind === "move" ? "M" : "L"}${at(s.to)}`
-      })
-      .join("")
+    const edge = (first.stroke === undefined ? 0 : lineOf(first.width)) / 2 + 1
+    const left = Math.max(0, Math.min(width - 1, Math.floor(x0 - edge)))
+    const top = Math.max(0, Math.min(height - 1, Math.floor(y0 - edge)))
+    const right = Math.max(left + 1, Math.min(width, Math.ceil(x1 + edge)))
+    const bottom = Math.max(top + 1, Math.min(height, Math.ceil(y1 + edge)))
+    const [across, down] = [right - left, bottom - top]
+    const written = (scale: number) => {
+      const num = (value: number) => {
+        const text = String(Math.round(value * scale) / scale)
+        return text.startsWith("0.") ? text.slice(1) : text
+      }
+      const at = (p: { readonly x: number; readonly y: number }) =>
+        `${num((p.x - left) / across)} ${num((p.y - top) / down)}`
+      return paths
+        .flat()
+        .map((s) => {
+          if (s.kind === "close") return "Z"
+          if (s.kind === "cubic") return `C${at(s.c1)} ${at(s.c2)} ${at(s.to)}`
+          return `${s.kind === "move" ? "M" : "L"}${at(s.to)}`
+        })
+        .join("")
+    }
+    let d = ""
+    for (const scale of [f.rounding, f.thousandths, f.hundredths, f.tenths]) {
+      d = written(scale)
+      if (d.length <= pathLimit) break
+    }
     const line =
       first.stroke === undefined
         ? {}
@@ -91,7 +102,7 @@ export function characterLayers(strokes: readonly Stroke[]): readonly TemplateNo
       name: count === 1 ? first.name : `${first.name} ${String(count)}`,
       props: {
         geometry: { kind: "path", d },
-        box: { ...originBox(across, down), x: x0, y: y0 },
+        box: { ...originBox(across, down), x: left, y: top },
         absolute: true,
         fills: first.fill === undefined ? [] : paints[first.fill],
         strokes: first.stroke === undefined ? [] : [solid(first.stroke === "ink" ? "text" : "background")],

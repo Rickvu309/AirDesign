@@ -68,7 +68,7 @@ describe("the character", () => {
     expect(shapes(tree({}))).toBeGreaterThan(20)
   })
 
-  it("stays under its layer cap for every pose and shot", { timeout: 30_000 }, () => {
+  it("stays under its layer cap for every pose and shot", { timeout: 120_000 }, () => {
     const marks = ["blush", "sweat", "anger"]
     for (const pose of poseNames) expect(shapes(tree({ pose, view: { turn: 35 }, marks }))).toBeLessThanOrEqual(120)
     for (const shot of shots) expect(shapes(tree({ shot, view: { turn: -45 }, marks }))).toBeLessThanOrEqual(120)

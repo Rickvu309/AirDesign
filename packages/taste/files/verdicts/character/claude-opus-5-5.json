@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:2e667eaeb5b744b0e725169393fee49e9fe81ae1315ca6e6bd6cc94c03d9d4ba",
+  "definition": "sha256:3a69b260b32ac8736abd2f810005a76dd37766b952324c9c573404d961bc918a",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,29 +8,29 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:cdb14217eff0286d30f913a9c10405a9403d925cf62a0777d466693b38cfb1f0"
+    "house": "sha256:b946e7f065959e00e6e3169b83a428a3e2f97b79c04f10bb8d84f7aa7f860f78"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "The skull runs from about y 305 to the chin at about y 403, roughly 95 px, and the figure stands from y 297 to the shoe soles at about y 948. That is near 6.8 heads, which fits this schoolgirl in a bow-tie blouse as a teen."
+        "evidence": "The schoolgirl's head runs from the crown at about y300 to the chin at about y402, roughly 100px. Her shoe soles end near y948, so she is about 650px tall, about 6.5 heads, which fits a teen."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "With both arms hanging, the rounded upper-arm ends sit at about y 550 to 556, just above the blouse hem and skirt waist at y 570 to 580. The wrists, where the hand capsules start, are at about y 645 to 660, close to the figure's midpoint near y 622."
+        "evidence": "Both arms hang straight. The sleeve crease marks at the elbows sit near y570, just above the sweater hem and waistband at about y630. The cuffs and wrists sit near y655, close to the figure's midpoint at about y623."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "Both arms hang almost straight, angled slightly outward at the elbow, and the two legs drop straight from the skirt hem to the shoes. No elbow or knee bends backward past straight."
+        "evidence": "She stands in a neutral front pose. The long-sleeved arms hang straight with no backward bend at the elbows, and the thin white legs drop straight from the pleated skirt to the dark shoes with no hyperextended knees."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "A thick navy stroke about 5 px wide runs around the shoulders, the outer arms, the grey skirt and the legs. Inner lines are thin hairlines: the bust seam, the sleeve hems, the collar, the bow tie and the face."
+        "evidence": "A thick dark contour traces the sweater's shoulders, sleeves and sides, and the legs. The bow tie, collar curve, sleeve fold ticks, facial features and skirt pleat lines are drawn in much thinner strokes."
       },
       "character-limbs-joined": {
-        "answer": "no",
-        "evidence": "Each arm is built from stacked capsules, like a mannequin. The upper-arm capsule's rounded lower end shows as a thin closed curve inside the forearm at the elbow, near y 550 on both sides. The shoulder caps bulge as separate rounded tops above the torso's shoulder line, so the arm and body never read as one outline."
+        "answer": "yes",
+        "evidence": "Each sleeve outline flows continuously out of the rounded shoulder line of the sweater with no break. Both legs come out from under the skirt hem as closed paired lines down to the socks and shoes, with no gaps at the hips or knees."
       }
     }
   },
@@ -191,6 +191,70 @@
           "character-limbs-joined": {
             "answer": "yes",
             "evidence": "Zoomed in, each rounded shoulder cap meets the torso's shoulder bump in one heavy line, the forearm edges run into the mitten outline at the wrist, and both legs close against the skirt hem above and the solid shoes below with no open stroke ends."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2e667eaeb5b744b0e725169393fee49e9fe81ae1315ca6e6bd6cc94c03d9d4ba",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:cdb14217eff0286d30f913a9c10405a9403d925cf62a0777d466693b38cfb1f0"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "The skull runs from about y 305 to the chin at about y 403, roughly 95 px, and the figure stands from y 297 to the shoe soles at about y 948. That is near 6.8 heads, which fits this schoolgirl in a bow-tie blouse as a teen."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "With both arms hanging, the rounded upper-arm ends sit at about y 550 to 556, just above the blouse hem and skirt waist at y 570 to 580. The wrists, where the hand capsules start, are at about y 645 to 660, close to the figure's midpoint near y 622."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Both arms hang almost straight, angled slightly outward at the elbow, and the two legs drop straight from the skirt hem to the shoes. No elbow or knee bends backward past straight."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "A thick navy stroke about 5 px wide runs around the shoulders, the outer arms, the grey skirt and the legs. Inner lines are thin hairlines: the bust seam, the sleeve hems, the collar, the bow tie and the face."
+          },
+          "character-limbs-joined": {
+            "answer": "no",
+            "evidence": "Each arm is built from stacked capsules, like a mannequin. The upper-arm capsule's rounded lower end shows as a thin closed curve inside the forearm at the elbow, near y 550 on both sides. The shoulder caps bulge as separate rounded tops above the torso's shoulder line, so the arm and body never read as one outline."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:af006d85ccc725f0207942950a24c25266368668c3557f5b4eaf4c4b26a9d100",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:7f343a578a7bb419ef1f0d240be4c6a4906483f66711132ac14c8e7dcd0ae544"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Teen schoolgirl in sweater and pleated skirt: skull top near y298 to chin near y400 is about 100px, and she stands from y298 to shoe soles near y948, roughly 6.5 heads, which fits the teen proportion."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Both arms hang straight at her sides; the elbow crease marks sit near y565 just above the sweater hem and waist, and the striped wrist cuffs sit near y645-655, close to the figure's midpoint around y623."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Standing front pose with both arms hanging straight and both legs straight and parallel below the skirt; no elbow or knee bends backward past straight."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "A thick dark outline runs around the sweater shoulders, sleeves, skirt edge and legs, while the interior collar, bow tie, three buttons, skirt pleat lines and sock tops use clearly thinner strokes."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Each sleeve outline runs unbroken from the rounded shoulder down past the elbow crease to the cuff and hand, and the two legs continue as closed outlines from under the skirt hem to the black shoes, with no gap at shoulder, elbow, hip or knee."
           }
         }
       }

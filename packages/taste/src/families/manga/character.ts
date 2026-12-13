@@ -1,11 +1,11 @@
 import art from "./art.json" with { type: "json" }
-import { type Loft, bodyLofts, shapedLoft, trimOf } from "./body.js"
+import { type Loft, bodyLofts, embody, shapedLoft, trimOf } from "./body.js"
 import { mangaFacts as f } from "./facts.js"
 import { type HairInk, type HairStyle, drawHair } from "./hair.js"
 import { type HandShape, drawHand } from "./hands.js"
 import { type EyeStyle, type Expression, type Mark, drawHead } from "./head.js"
 import { type Piece, type Stroke, inked, moved } from "./ink.js"
-import { type OutfitName, outfitOf } from "./outfits.js"
+import { type OutfitName, dress, outfitOf } from "./outfits.js"
 import { type PoseName, poses } from "./poses.js"
 import { type Angles, type PoseJoint, type Side, builds, sides, skeletonOf } from "./skeleton.js"
 import { type Flat, type Vec3, type View, apply, plus, project } from "./view.js"
@@ -36,7 +36,7 @@ export type CharacterSpec = {
   readonly gaze: Flat
   readonly marks: readonly Mark[]
   readonly flow?: number
-  readonly light: number
+  readonly light?: number
 }
 export type Box = { readonly w: number; readonly h: number }
 export type Fields = { readonly [key: string]: string | number | readonly number[] | Fields }
@@ -119,7 +119,7 @@ export function figureOf(spec: CharacterSpec): {
     const [jx, jy] = project(joint.at, view)
     marks[name] = [jx, jy]
   }
-  return { pieces, marks }
+  return { pieces: embody(dress(pieces, outfit, skeleton, view), skeleton, view, spec.light, outfit.clothes), marks }
 }
 
 const pointsOf = (d: string): readonly Flat[] => {

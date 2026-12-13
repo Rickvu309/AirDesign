@@ -145,6 +145,10 @@
     {
       "file": "packages/taste/src/parts/uml-actor/part.ts",
       "reason": "the UML actor stick figure, a notation symbol drawn by us for the UML actor part"
+    },
+    {
+      "file": "packages/doom/src/paths/path-ops.test.ts",
+      "reason": "a manga torso outline drawn by our character block, kept as the case that empties offsetPath at a coarse tolerance"
     }
   ],
   "pictures": [
