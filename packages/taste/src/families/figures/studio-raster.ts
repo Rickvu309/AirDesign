@@ -20,7 +20,8 @@ const sampling = counts({
   parallel: 0.95,
   preview: 800,
   sameNormal: 0.01,
-  drag: 380,
+  drag: 320,
+  dragNormal: 0.04,
 })
 
 const shadowMap = counts({ bias: 1.2, slope: 1.5, minimumCos: 0.1, reach: 2 })
@@ -276,6 +277,9 @@ function rigOf(key: Point) {
 function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
   const { width, height, ids, depth, normals, x0, y0, scale } = pass
   const output = new Uint8ClampedArray(width * height * pixel.channels)
+  const tolerance = quick ? sampling.dragNormal : sampling.sameNormal
+  const base = scene.grains.size ? new Float32Array(width * pixel.rgb) : undefined
+  const gloss = scene.grains.size ? new Float32Array(width * pixel.rgb) : undefined
   const light = normalize(scene.light)
   const table = rigOf(light)
   const shadow = quick ? undefined : shadows(scene.faces, light)
@@ -329,21 +333,31 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
     for (let x = 0; x < width; x++, i++) {
       if (!ids[i]) continue
       const grain = scene.grains.size ? scene.grains.get(ids[i]!) : undefined
-      if (sample && !grain && (x % 2 || y % 2)) {
+      const nx = normals[i * pixel.rgb]!,
+        ny = normals[i * pixel.rgb + 1]!,
+        nz = normals[i * pixel.rgb + 2]!
+      const wx = x0 + (x + pixelCenter) / scale,
+        wy = y0 + (y + pixelCenter) / scale
+      const texture = grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1
+      if (sample && (x % 2 || y % 2)) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           ids[ref] === ids[i] &&
-          Math.abs(normals[ref * pixel.rgb]! - normals[i * pixel.rgb]!) < sampling.sameNormal &&
-          Math.abs(normals[ref * pixel.rgb + 1]! - normals[i * pixel.rgb + 1]!) < sampling.sameNormal
+          Math.abs(normals[ref * pixel.rgb]! - nx) < tolerance &&
+          Math.abs(normals[ref * pixel.rgb + 1]! - ny) < tolerance
         ) {
-          for (let j = 0; j < pixel.channels; j++) output[i * pixel.channels + j] = output[ref * pixel.channels + j]!
+          if (grain && base && gloss) {
+            const offset = (x - (x % 2)) * pixel.rgb
+            for (let j = 0; j < pixel.rgb; j++)
+              output[i * pixel.channels + j] = display(base[offset + j]! * texture + gloss[offset + j]!)
+            output[i * pixel.channels + pixel.alpha] = pixel.max
+          } else {
+            for (let j = 0; j < pixel.channels; j++) output[i * pixel.channels + j] = output[ref * pixel.channels + j]!
+          }
           continue
         }
       }
       const { color, emission, roughness, f0, albedo, blur, power, coat } = finishes[partAt(ids[i]!)]!
-      const nx = normals[i * pixel.rgb]!,
-        ny = normals[i * pixel.rgb + 1]!,
-        nz = normals[i * pixel.rgb + 2]!
       const px = ((x - width / 2) / side) * lens.field,
         py = ((y - height / 2) / side) * lens.field
       const toEye = 1 / Math.sqrt(1 + px * px + py * py)
@@ -356,8 +370,6 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
         ry = 2 * along * ny - vy,
         rz = 2 * along * nz - vz
       const cosine = nx * light[0] + ny * light[1] + nz * light[2]
-      const wx = x0 + (x + pixelCenter) / scale,
-        wy = y0 + (y + pixelCenter) / scale
       const visible = cosine > -rig.wrap ? (shadow?.(wx, wy, depth[i]!, Math.max(0, cosine)) ?? 1) : 0
       const ao = occlusion?.(x, y, i, nx, ny, nz) ?? 1
       const reflected = radiance(rx, ry, rz, blur, visible)
@@ -369,14 +381,18 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
       const specularOcclusion = Math.min(1, Math.max(0, (cosV + ao) ** power - 1 + ao))
       const fresnelCoat = coat ? coat * (surface.dielectric + (1 - surface.dielectric) * (1 - cosV) ** 5) : 0
       const coatLight = coat ? radiance(rx, ry, rz, surface.coat, visible) * fresnelCoat * specularOcclusion : 0
-      const under = (1 - fresnelCoat) * (grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1)
+      const under = 1 - fresnelCoat
       for (let j = 0; j < pixel.rgb; j++) {
         const f = f0[j]!
         const spec =
           reflected * (f * scaleTerm + biasTerm) * (1 + f * (1 / (scaleTerm + biasTerm) - 1)) * specularOcclusion
-        output[i * pixel.channels + j] = display(
-          scene.exposure * ((albedo[j]! * diffuse + spec) * under + coatLight + color[j]! * emission),
-        )
+        const body = scene.exposure * (albedo[j]! * diffuse + spec) * under
+        const shine = scene.exposure * (coatLight + color[j]! * emission)
+        if (grain && base && gloss && !(x % 2 || y % 2)) {
+          base[x * pixel.rgb + j] = body
+          gloss[x * pixel.rgb + j] = shine
+        }
+        output[i * pixel.channels + j] = display(body * texture + shine)
       }
       output[i * pixel.channels + pixel.alpha] = pixel.max
     }
@@ -442,7 +458,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     ] as const
     return [{ point, on, at }]
   })
-  const bitmap = shade(scene, pass, quality === "drag", quality === "print")
+  const bitmap = shade(scene, pass, quality === "drag", quality !== "view")
   return {
     bitmap: quality === "print" ? reduce(bitmap, sampling.oversample) : bitmap,
     pins,

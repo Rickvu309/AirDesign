@@ -1,34 +1,33 @@
 ---
 name: figure
-description: "Run when a slide explains how something works: draw a real machine in 3D with the `figure` block, so the reader learns the idea by recognising the object."
+description: "Draw realistic 3D products, detailed components, machines, cutaways and exploded views with the figure block."
 ---
 
 # Figure
 
 ## Draw a detailed component
 
-Use `studio` for a product view with true colors, polished edges, recesses, intersecting surfaces and shadows. Keep dimensions in one unit. The block keeps the scene so you can edit parts, rotate it and pull groups apart. The slide holds a transparent image with separate text and leaders. The technical drawing rules below, including one lit part, apply when you omit `studio`.
+Choose `studio` for realistic 3D. Work from a drawing when dimensions matter. Say which details are illustrative. Model the silhouette first, then bores, seams, small bevels and fasteners. Use contrasting finishes for adjacent parts. Keep dimensions in one unit. You can rotate, edit and separate parts later. Only technical figures require a lit part.
 
-Here is an open radial bearing. Both races have through holes. Eight balls run between the races. The cage and seals are omitted to show the path.
+This radial bearing omits the cage and seals to show the balls.
 
 ```
 const slide = insert({ kind: "slide" });
-const steel = { name: "Steel", color: "#B4C1CD", metalness: 0.93, roughness: 0.28 };
-const chrome = { name: "Chrome", color: "#E6E9EF", metalness: 1, roughness: 0.12 };
+const materials = ["steel", "chrome"].map(finish => ({name: finish, finish}));
 const race = (name, radius, bore) => ({
   name,
-  material: "Steel",
+  material: "steel",
   shape: { kind: "cylinder", radius, bore, height: 8, bevel: 0.4, segments: 80 },
 });
 const bearing = {
   camera: { azimuth: 35, elevation: 42 },
-  studio: { materials: [steel, chrome], light: [-0.5, -0.8, 0.65], exposure: 1 },
+  studio: { materials },
   parts: [
     race("Outer race", 18, 14),
     race("Inner race", 8, 5),
     {
       name: "Balls",
-      material: "Chrome",
+      material: "chrome",
       shape: { kind: "sphere", radius: 3, segments: 32 },
       at: [11, 0, 0],
       repeat: { count: 8, turn: 45 },
@@ -39,23 +38,34 @@ const bearing = {
     { on: "Balls", label: "Rolling elements" },
   ],
 };
-insert({ kind: "block", block: "figure", parent: slide, ...bearing })
+const target = insert({ kind: "block", block: "figure", parent: slide, ...bearing });
+target
 ```
 
-- Give each part a distinct `name`, a `material` name and a `shape`. The material takes a six-digit hex `color`, optional `metalness` and `roughness` from 0 to 1 and `emission` from 0 to 8. Low roughness gives sharp reflections. Light points toward the source in screen coordinates [right, down, toward viewer]. Exposure ranges from 0.1 to 4.
+- Give each part a distinct `name`, a `material` name and a `shape`. Give each material a `name` and a `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic or enamel) or a six-digit hex `color`. Override any finish with `color`, `metalness`, `roughness`, `coat` (clearcoat) from 0 to 1, or `emission` from 0 to 8. Try {name:"Shell",finish:"enamel",color:"#154469",coat:0.7}. Light points toward the source in screen coordinates [right, down, toward viewer]. Exposure ranges from 0.1 to 4.
+- Add `grain:{kind:"turned",pitch:0.24,strength:0.45}` to a material for concentric tool marks, or `kind:"brushed"` for lines along local x. Pitch is in model units. Use a strength from 0 to 1.
 - Shapes use local coordinates with z up. A `box` takes `size:[width,depth,height]` and optional `bevel`. A `cylinder` takes `radius,height` and optional inner radius `bore` and `bevel`. Both start centered. A `sphere` takes `radius`. A `torus` takes centerline `radius` and cross-section radius `tube`.
 - Revolve a closed `lathe` profile of `[z,radius]` pairs around z for a stepped hollow flange. Use `extrude` with a simple `outline` of [x,y] pairs and `height` for a tooth or bracket. Route a `tube` through `points` of [x,y,z] with a `radius`. Set `smooth:false` for an exact polyline. On round shapes use `segments` from 8 to 128. Save high counts for visible curves.
+- Cut real holes in an extrude with `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]`. Keep them separate, fully inside and clear of the rim. Allow 768 points across up to 64 holes (16 circles at the default 48 segments).
+- For a closed cutaway, set `sweep:270` on a cylinder, sphere, torus or lathe. Keep 1 to 360 degrees counterclockwise from local +x. Rotate the part so the opening faces the camera. Wind a spring with `{kind:"helix",radius:4,tube:0.35,height:12,turns:10,segments:24}`. Height is the centerline rise along z. Space turns at least one wire diameter apart. Up to 64 turns and 8 to 128 segments per turn cost 32 triangles per segment plus 32 per helix.
 - Supply any other shape as `{kind:"mesh",vertices:[[x,y,z],...],faces:[[0,1,2],...]}` with zero-based triangle indices. Supply one unit vector per vertex in `normals` for smooth shading.
 - Each part can take `scale`, then `rotate` in degrees around x, y, z in order, then `at` for translation. All are triples. Use `repeat:{count,turn,center,step}` to rotate each successive copy by `turn` degrees around world z through `center`, then add `step` per copy. Count includes the first. Center and step default to [0,0,0].
-- Use the same camera, pins, groups, pose and highlight as a technical drawing. A highlight keeps the chosen material and mutes other parts. Check the resulting view for hidden labels and correct fit. Keep within 200 part entries, 64 materials, 65,535 bytes of block props and 120,000 triangles including copies.
+- Use `highlight` to mute all but one part or group. Keep within 200 part entries, 64 materials, 65,535 bytes of block props and 120,000 triangles including copies.
+
+Edit inside one call with the figure id as `target`.
+
+```
+const {parts} = get({target}).origin.props;
+update({target, props:{parts:parts.map(p => p.name === "Outer race" ? {...p, rotate:[0,0,80], shape:{...p.shape, sweep:270}} : p)}});
+```
 
 ## Draw a technical figure
 
-Choose one real mechanism that explains the claim. Aim for 30 to 80 parts. Work from actual dimensions, counts, ratios and readings. Draw and name every part mentioned in the title. Show what supports and drives each moving part. Use screws, collars, dial ticks and knurls where they belong.
+Draw one real mechanism with 30 to 80 parts. Include every part the title mentions. Show what supports and drives each moving part.
 
 Use tone `base` for a floor, `structure` for frames, `subject` for the mechanism and `lit` for exactly one working part. Reveal it through a `ghost` wall or lift the lid with a group. Details inherit their solid's tone, except on a lit part where they take `structure`.
 
-Work in millimetres with z up and the ground at z 0. Compute joints from the touching faces. Split a shaft into the lengths visible outside its housing. Build a hollow tray from a floor and four walls that meet flush. Gear centres sit the sum of their radii apart.
+Work in millimetres with z up. End shaft segments flush at housing faces. Space gear centres by the sum of their radii.
 
 - `box` starts at its lowest corner `at` with `size` [x,y,z]. Use `round` for plan corners and `bevel` for the top edge. Its top is at `at[2] + size[2]`.
 - `cylinder` rises from its base centre `at`. A `rod` starts at its end centre and runs along `axis` x or y. A `ball` uses its centre.
