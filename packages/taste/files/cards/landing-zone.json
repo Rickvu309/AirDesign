@@ -95,7 +95,7 @@
     },
     {
       "id": "landing-zone-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Does each guardrail number read in place, filled beside the rule where it is assigned and outlined in the strip of each account it applies to, so the tree needs no key?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend and Design for accessibility"
@@ -158,6 +158,5 @@
       "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 10.1, 20, 22. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
     }
   ],
-  "evidence limitations": "Azure combines hierarchy and account controls in a dense poster. AWS and Google validate account grouping and hierarchy respectively. Neither shows the full inheritance and strip treatment at slide size. The element-name ink measure (7-26 px) is kept: a 24-28 px Geist name inks at about 17-24.4 px, inside it. The gap (11.8-61 px) and inset (10-22 px) ranges hold our geometry: 24 px account gaps, 56 px channels and the 16 px zone inset.",
-  "instead": ["legend-only-if-needed"]
+  "evidence limitations": "Azure combines hierarchy and account controls in a dense poster. AWS and Google validate account grouping and hierarchy respectively. Neither shows the full inheritance and strip treatment at slide size. The element-name ink measure (7-26 px) is kept: a 24-28 px Geist name inks at about 17-24.4 px, inside it. The gap (11.8-61 px) and inset (10-22 px) ranges hold our geometry: 24 px account gaps, 56 px channels and the 16 px zone inset."
 }

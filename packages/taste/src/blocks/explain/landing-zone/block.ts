@@ -1,4 +1,4 @@
-import { choice, filled, text, type Property } from "../../../tree/index.js"
+import { choice, drawBlock, filled, text, type Property } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import {
   type Account,
@@ -186,9 +186,20 @@ function stripOf(kit: Kit, controls: readonly Control[], scope: Scope): Child {
       sizing: { w: "fill", h: "hug" },
       layout: { mode: "row", gap: "{space.075}", padding: flat, align: "center-left", wrap: true },
     },
-    children: applied.map((control) =>
-      mark(kit, `Control ${String(control.number)}: ${scope.key}`, control.number, control.scope === scope),
-    ),
+    children: [
+      ...(applied.length === 0
+        ? []
+        : [
+            kit.part(
+              "label",
+              { name: `Applies: ${scope.key}`, text: "Applies", size: "caption", emphasis: "muted", fit: "hug" },
+              { sizing: { w: "hug", h: "hug" } },
+            ),
+          ]),
+      ...applied.map((control) =>
+        mark(kit, `Control ${String(control.number)}: ${scope.key}`, control.number, control.scope === scope),
+      ),
+    ],
   }
 }
 
@@ -201,7 +212,6 @@ function accountCard(kit: Kit, tree: Tree, account: Account, scope: Scope): Chil
       title: account.name.trim(),
       size: "caption",
       spacing: "compact",
-      emphasis: shared ? "emphasised" : "default",
     },
     {
       sizing: { w: "fixed", h: "fill", minW: "{sizing.landingZone.card}", maxW: "{sizing.landingZone.card}" },
@@ -243,7 +253,7 @@ function scopeNode(kit: Kit, tree: Tree, scope: Scope, rank: number, width: numb
           children: [
             kit.part(
               "label",
-              { name: `Scope name: ${scope.key}`, text: scope.name, size: "caption", weight: "bold", fit: "hug" },
+              { name: `Scope name: ${scope.key}`, text: scope.name, size: "subheading", fit: "hug" },
               { sizing: { w: "hug", h: "hug" } },
             ),
             ...railRows(kit, tree.controls, scope),
@@ -272,7 +282,22 @@ function leafBox(kit: Kit, tree: Tree, scope: Scope, across: number, content: re
   )
 }
 
-function drawing(kit: Kit, tree: Tree, rows: number, width: number): readonly Child[] {
+function litScopes(tree: Tree, title: string): ReadonlySet<Scope> {
+  const stems = (words: string) =>
+    new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, 5)))
+  const heading = stems(title)
+  const scored = tree.controls.map((control) => ({
+    control,
+    score: [...stems(control.name)].filter((stem) => heading.has(stem)).length,
+  }))
+  const best = Math.max(0, ...scored.map(({ score }) => score))
+  const chosen = best < 2 ? undefined : scored.find(({ score }) => score === best)!.control.scope
+  const lit = new Set<Scope>()
+  for (let scope = chosen; scope !== undefined; scope = scope.up) lit.add(scope)
+  return lit
+}
+
+function drawing(kit: Kit, tree: Tree, rows: number, width: number, lit: ReadonlySet<Scope>): readonly Child[] {
   const leaves = tree.groups.filter(
     ({ scope }) =>
       !tree.groups.some((other) => other.scope.up === scope) && tree.accounts.some((each) => each.scope.up === scope),
@@ -306,15 +331,24 @@ function drawing(kit: Kit, tree: Tree, rows: number, width: number): readonly Ch
     }
     nodes.push(leafBox(kit, tree, scope, across, [cards]))
   }
-  const lines = tree.groups.map(({ scope }) =>
-    kit.part("arrow", {
+  const lines = tree.groups.map(({ scope }) => {
+    const line = kit.part("arrow", {
       name: `Hierarchy: ${scope.up!.key} to ${scope.key}`,
       from: scopeName(scope.up!),
       to: scopeName(scope),
       direction: "down",
       heads: "none",
-    }),
-  )
+      emphasis: lit.has(scope) ? "emphasised" : "default",
+    })
+    const stroke = line.props?.stroke
+    return lit.has(scope) && typeof stroke === "object"
+      ? drawBlock({
+          type: line.type,
+          name: line.name,
+          props: { ...line.props, stroke: { ...stroke, weight: kit.number("{sizing.landingZone.lit}") } },
+        })
+      : line
+  })
   const graph: LayoutFrame = {
     type: "frame",
     name: "Hierarchy",
@@ -331,53 +365,7 @@ function drawing(kit: Kit, tree: Tree, rows: number, width: number): readonly Ch
     },
     children: [...nodes, ...lines],
   }
-  return [graph, keyOf(kit, tree, width)]
-}
-
-function keyOf(kit: Kit, tree: Tree, width: number): Child {
-  const inherited = tree.accounts.some(({ scope }) =>
-    tree.controls.some((control) => control.scope !== scope && control.confirmed),
-  )
-  const marks = [
-    {
-      part: "status-mark",
-      props: { treatment: "step-number", step: 1, stepState: "current" },
-      words: "Assigned here",
-    },
-    ...(inherited
-      ? [
-          {
-            part: "status-mark",
-            props: { treatment: "step-number", step: 1, stepState: "later" },
-            words: "Inherited from above",
-          },
-        ]
-      : []),
-  ]
-  return {
-    type: "frame",
-    name: "Key",
-    props: {
-      sizing: { w: "hug", h: "hug", maxW: width },
-      layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "center-left", wrap: true },
-    },
-    children: [
-      kit.part(
-        "legend",
-        {
-          name: "Line key",
-          entries: [{ part: "arrow", props: { heads: "none" }, words: "Parent above child" }],
-          sampleSize: "diagram",
-        },
-        { sizing: { w: "hug", h: "hug" } },
-      ),
-      kit.part(
-        "legend",
-        { name: "Mark key", entries: marks, sampleSize: "native" },
-        { sizing: { w: "hug", h: "hug" } },
-      ),
-    ],
-  }
+  return [graph]
 }
 
 const guidance = [
@@ -436,7 +424,10 @@ export const landingZone = defineBlock({
           sizing: { w: "fixed", h: "fixed", minW: w, minH: "{sizing.zonePoster.h}" },
           layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
         },
-        children: [header, ...drawing(kit, tree, accountList.length > poster.across ? poster.rows : 1, w)],
+        children: [
+          header,
+          ...drawing(kit, tree, accountList.length > poster.across ? poster.rows : 1, w, litScopes(tree, title)),
+        ],
       }
     }
     if (!fitsSlide(input)) refuse("size", "use auto or poster for a larger landing zone")
@@ -448,7 +439,7 @@ export const landingZone = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-center" },
       },
-      children: [header, ...drawing(kit, tree, 1, narrowest(input, kit))],
+      children: [header, ...drawing(kit, tree, 1, narrowest(input, kit), litScopes(tree, title))],
     }
   },
 })

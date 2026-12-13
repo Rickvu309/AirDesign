@@ -199,9 +199,18 @@ function markedSites(
       start: { x: start.x + x, y: start.y + y },
       end: { x: end.x - x, y: end.y - y },
       direction: across ? (dx >= 0 ? "right" : "left") : dy >= 0 ? "down" : "up",
-      fetch: leg.start.type !== "viewer",
     }
   })
+  const lit = new Set<Leg>()
+  for (
+    let leg = legs.find(({ start }) => start.type === "viewer");
+    leg !== undefined && !lit.has(leg);
+    leg = legs.find(({ from }) => from === leg!.to)
+  )
+    lit.add(leg)
+  const overs = new Set(legs.map(({ over }) => over.trim()))
+  const plain = overs.size === 1 && legs.every(({ says = "" }) => says.trim() === "")
+  const labelled = (leg: Leg) => !plain || leg === [...lit][0]
   for (const [index, { site, rect }] of markers.entries()) {
     if (markers.slice(index + 1).some(({ rect: other }) => overlaps(rect, other)))
       refuse("coordinates", `separate the markers near ${quote(site.name)} or split the map into regional routes`)
@@ -288,7 +297,7 @@ function markedSites(
 
   const names = keysOf(legs.map(({ from, to }) => `${from} to ${to}`))
   const arrows = routes.map((route, index) => {
-    const { leg, start: a, end: b, direction, fetch } = route
+    const { leg, start: a, end: b, direction } = route
     const x = b.x - a.x
     const y = b.y - a.y
     const text = linkKey(leg.says?.trim() ?? "", leg.over).trim()
@@ -306,21 +315,30 @@ function markedSites(
         y: a.y + y * share + normal.y * clearance * sign,
       })),
     )
-    labelAt(candidates, { w, h }, "links", name, (place) =>
-      kit.part(
-        "label",
-        { name: `Protocol: ${name}`, text, size: "caption", align: "center", backdrop: "page", emphasis: "muted" },
-        place,
-      ),
-    )
-    return kit.part("arrow", {
+    if (labelled(leg))
+      labelAt(candidates, { w, h }, "links", name, (place) =>
+        kit.part(
+          "label",
+          { name: `Protocol: ${name}`, text, size: "caption", align: "center", backdrop: "page", emphasis: "muted" },
+          place,
+        ),
+      )
+    const arrow = kit.part("arrow", {
       name: `Leg: ${name}`,
       from: `Mark: ${leg.start.key}`,
       to: `Mark: ${leg.end.key}`,
       route: "straight",
       direction,
-      ...(fetch ? { message: "reply" } : { emphasis: "emphasised" }),
+      emphasis: lit.has(leg) ? "emphasised" : "default",
     })
+    const stroke = arrow.props?.stroke
+    return lit.has(leg) && typeof stroke === "object"
+      ? drawBlock({
+          type: arrow.type,
+          name: arrow.name,
+          props: { ...arrow.props, stroke: { ...stroke, weight: kit.number("{sizing.edgeNetwork.lit}") } },
+        })
+      : arrow
   })
 
   const locations = arrangeLabels(
@@ -443,7 +461,6 @@ export const edgeNetwork = defineBlock({
       },
       keyOf(
         new Set(sites.map(({ type }) => type)),
-        legs.some(({ start }) => start.type !== "viewer"),
         new Map(sites.flatMap(({ badge }) => (badge === undefined ? [] : [[badge.glyph, badge.name]]))),
         { side: "{sizing.edgeNetwork.mark}", width: "{sizing.edgeNetwork.key}" },
         kit,

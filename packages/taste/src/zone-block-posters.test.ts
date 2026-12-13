@@ -261,13 +261,15 @@ describe("multi-region-failover poster limits", () => {
     expect(() => laid("multi-region-failover", { ...props, links })).toThrow(/use says to name what Front Door/)
   })
 
-  it("states the recovery objectives under the finding and keys both routes", () => {
+  it("states the recovery objectives under the finding and labels both regions in place, with no key", () => {
     const drawn = laid("multi-region-failover", props)
     expect(textsNamed(drawn, /^Objectives$/)).toEqual([
-      "Recovery time objective (RTO) 5 min; recovery point objective (RPO) 5 s",
+      "Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s",
     ])
-    const key = textsNamed(drawn, /^Key/).join(" ")
-    expect(key).toContain("Normal route")
-    expect(key).toContain("Failover route")
+    expect(textsNamed(drawn, /^Key/)).toEqual([])
+    expect(textsNamed(drawn, / heading$/)).toEqual([
+      "East US 2 is offline after 3 failed probes",
+      "West US 2 serves traffic",
+    ])
   })
 })

@@ -83,3 +83,21 @@ it.each(formats)("fits six states and eight transitions in $name", ({ size }) =>
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   expect(lineProblems(grown.doom, doom.resolveSlide(grown.doom, grown.slides[0]!, measure))).toEqual([])
 })
+
+it("reads as UML notation with no key under it", () => {
+  const layers = layersOf("state-machine", styles[0]!.theme, formats[0]!)
+  expect(layers.filter(({ name }) => name.startsWith("Notation key"))).toEqual([])
+})
+
+it("lights the one transition the heading names", () => {
+  const theme = styles[0]!.theme
+  const size = formats[0]!.size
+  const tree = block("state-machine", {}, { theme, size })
+  const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+  const lit = [...drawn.nodes.values()].filter(
+    (node) =>
+      doom.propOf(node, "name")?.startsWith("Transition: ") === true &&
+      JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"),
+  )
+  expect(lit.map((node) => doom.propOf(node, "name"))).toEqual(["Transition: succeeded → refund.pending"])
+})

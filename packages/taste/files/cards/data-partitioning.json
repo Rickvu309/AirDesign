@@ -67,7 +67,7 @@
     },
     {
       "id": "data-partitioning-mapping-key",
-      "rule": "Can you tell the key-to-shard assignments from replica relationships and read all boundary and hotspot styles in the key?",
+      "rule": "Can you tell the key-to-shard assignments from replica relationships, and read the hotspot from its own label, with no key needed?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend and Design for accessibility. The semantic key entries are the AirDesign convention."

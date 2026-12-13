@@ -105,7 +105,7 @@
     },
     {
       "id": "capability-map-status-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Does every status read in place, by a word beside its capability and one outline for the highlighted category, so the map needs no key?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend and Design for accessibility"
@@ -160,6 +160,5 @@
       "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 14, 21, 0, 23, 34. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
     }
   ],
-  "evidence limitations": "SAP publishes the three levels and richer categorical examples, but the examples with three levels and those with status differ. AWS and Capstera measure two tiers. There is no measured poster that fully expands several peer domains with the same status overlay. The element-name ink measure was dropped: its maximum is under the 24-25 px ink of a 28 px Geist name with descenders, so our own drawing could never meet it. The ink figures stay in the references. Our geometry sits inside the part-gap (15-26 px: 16 px tile gaps, 24 px domain gutter) and zone-inset (0-34 px: 16 px) ranges.",
-  "instead": ["legend-only-if-needed"]
+  "evidence limitations": "SAP publishes the three levels and richer categorical examples, but the examples with three levels and those with status differ. AWS and Capstera measure two tiers. There is no measured poster that fully expands several peer domains with the same status overlay. The element-name ink measure was dropped: its maximum is under the 24-25 px ink of a 28 px Geist name with descenders, so our own drawing could never meet it. The ink figures stay in the references. Our geometry sits inside the part-gap (15-26 px: 16 px tile gaps, 24 px domain gutter) and zone-inset (0-34 px: 16 px) ranges."
 }

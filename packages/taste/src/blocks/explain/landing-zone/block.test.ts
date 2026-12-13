@@ -146,3 +146,26 @@ describe("landing-zone", () => {
     ).toThrow("split it into two diagrams")
   })
 })
+
+it("labels the inherited strip in place and draws no key", () => {
+  const theme = styles[0]!.theme
+  const size = formats[0]!.size
+  const tree = block("landing-zone", {}, { theme, size })
+  const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+  const names = [...drawn.nodes.values()].map((node) => doom.propOf(node, "name") ?? "")
+  expect(names.filter((name) => /^(Key|Line key|Mark key)$/u.test(name))).toEqual([])
+  expect(names.filter((name) => name.startsWith("Applies: "))).not.toHaveLength(0)
+})
+
+it("lights the branch down to the guardrail the heading names", () => {
+  const theme = styles[0]!.theme
+  const size = formats[0]!.size
+  const tree = block("landing-zone", {}, { theme, size })
+  const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+  const lit = [...drawn.nodes.values()].filter(
+    (node) =>
+      doom.propOf(node, "name")?.startsWith("Hierarchy: ") === true &&
+      JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"),
+  )
+  expect(lit.map((node) => doom.propOf(node, "name"))).toEqual([expect.stringMatching(/ to Workloads$/u)])
+})

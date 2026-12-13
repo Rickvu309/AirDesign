@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { BlockPropertyError, block, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
@@ -123,4 +124,19 @@ describe("geographic routes", () => {
     for (const { size } of formats)
       for (const { theme } of styles) expect(block("edge-network", props, { theme, size }).name).toBe("Edge network")
   })
+})
+
+it("lights one route from a viewer to the origin and draws no dashed leg", () => {
+  const theme = styles[0]!.theme
+  const size = formats[0]!.size
+  const tree = block("edge-network", {}, { theme, size })
+  const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+  const legs = [...drawn.nodes.values()].filter((node) => doom.propOf(node, "name")?.startsWith("Leg: ") === true)
+  expect(legs.filter((node) => doom.propOf(node, "stroke")?.dash === "dash")).toEqual([])
+  const lit = legs.filter((node) => JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"))
+  expect(lit.map((node) => doom.propOf(node, "name"))).toEqual([
+    "Leg: Lisbon to Madrid",
+    "Leg: Madrid to Frankfurt",
+    "Leg: Frankfurt to Dublin",
+  ])
 })
