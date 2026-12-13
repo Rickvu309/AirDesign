@@ -182,7 +182,11 @@ function keyOf(
     })
   if (group === "band") entries.push({ part: "swatch", props: { mark: "band" }, words: "Layer" })
   else if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
+  return kit.part(
+    "legend",
+    { name: "Key", entries, sampleSize: "diagram", spacing: group === "Layer" ? "chart" : "standard" },
+    { sizing: { w: group === "Layer" ? "fill" : "hug", h: "hug" } },
+  )
 }
 
 export const architecture = defineBlock({
