@@ -109,8 +109,7 @@ export const cellArchitecture = defineBlock({
     const lay = (page: Kit, form: "slide" | "poster") =>
       zoneLayout(
         {
-          anatomy: true,
-          ...(form === "poster" ? {} : { route: { given: input.path, sample: sampleRoute } }),
+          ...(form === "poster" ? {} : { anatomy: true, route: { given: input.path, sample: sampleRoute } }),
           parts: drawn.parts,
           zones: drawn.zones,
           links: drawn.links,
