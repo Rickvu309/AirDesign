@@ -1,10 +1,10 @@
-import { BlockPropertyError, counts, filled, items, type Item, quote } from "../../../tree/index.js"
+import { BlockPropertyError, counts, filled, items, type Item, type Property, quote } from "../../../tree/index.js"
 import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
+import { grownKits } from "../standalone-fill.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { routeEdges, type Edge, type Rect } from "./state-machine-routes.js"
 
-const reading = counts({ stem: 5, matches: 2 })
 const initial = "$initial"
 const final = "$final"
 const bounds = counts({ states: 6, transitions: 8 })
@@ -66,7 +66,14 @@ function checkedEdges(transitions: readonly Transition[], states: readonly State
     const pair = `${source} → ${target}`
     const occurrence = (found.get(pair) ?? 0) + 1
     found.set(pair, occurrence)
-    return { from: source, to: target, words, name: occurrence === 1 ? pair : `${pair} (${String(occurrence)})` }
+    return {
+      from: source,
+      to: target,
+      event: trigger,
+      guard: condition,
+      words,
+      name: occurrence === 1 ? pair : `${pair} (${String(occurrence)})`,
+    }
   })
 
   if (!hasSyntax || !edges.some(({ from }) => from === initial) || !edges.some(({ to }) => to === final))
@@ -118,6 +125,33 @@ function dimension(kit: Kit, count: number) {
   }
 }
 
+const focusProp: Property<readonly string[] | null> = {
+  type: 'null for the last guarded transition, [] for none, or one transition as "from -> to", with ": event" when two share both ends',
+  default: null,
+  accepts: (value): value is readonly string[] | null =>
+    value === null || (Array.isArray(value) && value.length <= 1 && value.every((each) => typeof each === "string")),
+}
+
+const transitionRef = /^\s*(.+?)\s*(?:->|→)\s*(.+?)\s*(?::\s*(.+?)\s*)?$/u
+
+function litEdge(edges: readonly Edge[], focus: readonly string[] | null): string | undefined {
+  if (focus === null)
+    return edges.findLast(({ from, to, guard }) => from !== to && from !== initial && to !== final && guard !== "")
+      ?.name
+  const [wanted] = focus
+  if (wanted === undefined) return undefined
+  const found = transitionRef.exec(wanted)
+  if (found === null)
+    return refuse("focus", `write ${quote(wanted)} as "from -> to", with ": event" when two share both ends`)
+  const [, from, to, event] = found
+  const matching = edges.filter(
+    (edge) => edge.from === from && edge.to === to && (event === undefined || edge.event === event),
+  )
+  if (matching.length === 0) return refuse("focus", `no transition runs ${quote(wanted)}: name one from transitions`)
+  if (matching.length > 1) return refuse("focus", `two transitions run ${from} -> ${to}: add ": event" to choose one`)
+  return matching[0]!.name
+}
+
 function heavier<T extends TemplateNode>(lit: boolean, weight: number, line: T): T | Child {
   const stroke = line.props?.stroke
   return lit && typeof stroke === "object"
@@ -147,6 +181,7 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
   const big = kit.labelSize(`**${stateName}**`, "body", w).h <= line
   const { h: nameHeight } = big ? kit.labelSize(`**${stateName}**`, "body", w) : kit.labelSize(stateName, "body2", w)
   const firstLineY = Math.max(0, (box.h - idHeight - nameHeight) / 2)
+  const idY = firstLineY + nameHeight
   const label = (row: string, text: string, y: number, size: string, emphasis = "default") =>
     kit.part(
       "label",
@@ -159,8 +194,8 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
     {
       ...place(box),
       children: [
-        label("ID", stateId, firstLineY, "caption", "muted"),
-        label("name", stateName, firstLineY + idHeight, big ? "heading-compact" : "subheading"),
+        label("name", stateName, firstLineY, big ? "heading-compact" : "subheading"),
+        label("ID", stateId, idY, "caption", "muted"),
       ],
     },
   )
@@ -169,6 +204,8 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
 export const stateMachine = defineBlock({
   name: "state-machine",
   evidence: ["One object's states and the events that change them"],
+  fill: (_props, kit) =>
+    grownKits(kit, ["{sizing.stateMachine.gap.y}", "{sizing.stateMachine.top}", "{sizing.stateMachine.top.single}"]),
   family: "architecture-diagrams",
   purpose: "Trace one object's lifecycle through events, guards and terminal markers.",
   guidance:
@@ -182,6 +219,7 @@ export const stateMachine = defineBlock({
   },
   props: {
     heading: filled("Stripe card refunds start after capture"),
+    focus: focusProp,
     object: filled("Stripe card payment with manual capture and a pending refund"),
     states: items(
       ["id", "name"],
@@ -248,26 +286,28 @@ export const stateMachine = defineBlock({
     const rightOpen = !finalRow.some((box) => box.x > last.x)
     const leftOpen = !finalRow.some((box) => box.x < last.x)
     const finalRight = first === last || (rightOpen === leftOpen ? last.x > edge : rightOpen)
-    const finalBox = dotAt(last, finalRight, markerLead)
+    const lastColumn = Math.round((last.x - edge) / stepX)
+    const lastRow = Math.round((last.y - top) / stepY)
+    const nextColumn = lastColumn + (lastRow % 2 === 0 ? 1 : -1)
+    const open =
+      first !== last &&
+      nextColumn >= 0 &&
+      nextColumn < columns &&
+      ![...boxes.values()].some((box) => box.y === last.y && Math.round((box.x - edge) / stepX) === nextColumn)
+    const finalBox = open
+      ? {
+          x: edge + nextColumn * stepX + (stateW - mark) / 2,
+          y: last.y + (stateH - mark) / 2,
+          w: mark,
+          h: mark,
+        }
+      : dotAt(last, finalRight, markerLead)
     if (initialBox.x === finalBox.x && initialBox.y === finalBox.y)
       refuse("transitions", "give the entry and completion markers separate state attachments.")
     boxes.set(initial, initialBox)
     boxes.set(final, finalBox)
 
-    const stems = (words: string) =>
-      new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, reading.stem)))
-    const heading = stems(props.heading)
-    const nameOf = new Map(states.map(({ id, name }) => [id, name]))
-    const scored = edges
-      .filter(({ from, to }) => from !== to && nameOf.has(from) && nameOf.has(to))
-      .map((edge) => ({
-        edge,
-        score: [...stems([nameOf.get(edge.from), ...edge.words, nameOf.get(edge.to)].join(" "))].filter((stem) =>
-          heading.has(stem),
-        ).length,
-      }))
-    const best = Math.max(0, ...scored.map(({ score }) => score))
-    const lit = best < reading.matches ? undefined : scored.find(({ score }) => score === best)!.edge.name
+    const lit = litEdge(edges, props.focus)
     const litWeight = kit.number("{sizing.stateMachine.lit}")
     const shown = edges.map((edge) =>
       edge.name === lit ? { ...edge, words: edge.words.map((word) => `**${word}**`) } : edge,

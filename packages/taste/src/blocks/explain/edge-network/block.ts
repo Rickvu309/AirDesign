@@ -1,13 +1,15 @@
 import { BlockPropertyError, counts, items, keysOf, text, type Property, quote } from "../../../tree/index.js"
-import { drawBlock, type Child, type LayoutFrame, type Place } from "../../../tree/index.js"
+import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateProps } from "../../../tree/index.js"
+import type { Geometry } from "@airdesign/doom"
 import { fixedFacts } from "../../../tree/index.js"
 import type { MapBounds, MapRegion } from "../../../tree/index.js"
 import { clipMapRegions, worldCountriesFor } from "../../../map-outlines.js"
 import type { Kit } from "../../../parts/index.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { linkKey } from "../../../families/labels/index.js"
+import { grownKits } from "../standalone-fill.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { keyOf, nextRoles, roles, roleMarks, serviceMark, type Role, type ServiceBadge } from "./edge-key.js"
+import { keyOf, markOf, nextRoles, roles, serviceMark, type Role, type ServiceBadge } from "./edge-key.js"
 import { sampleLinks, sampleParts } from "./sample.js"
 import { arrangeLabels, crosses, overlaps, type Point, type Rect, type Size } from "./edge-labels.js"
 import { flat, mapExtent, mapFrame, mapPlot, regionMark } from "../../../families/maps/index.js"
@@ -19,6 +21,13 @@ type Coordinates = readonly [longitude: number, latitude: number]
 type Positions = Readonly<Record<string, Coordinates>>
 type Site = ZonePart & Point & { readonly type: Role; readonly key: string; readonly badge?: ServiceBadge }
 type Leg = ZoneLink & { readonly start: Site; readonly end: Site }
+
+const focusProp: Property<readonly string[] | null> = {
+  type: "null to light the legs into the site most legs share, [] for none, or the names of the sites whose incoming legs to light",
+  default: null,
+  accepts: (value): value is readonly string[] | null =>
+    value === null || (Array.isArray(value) && value.every((name) => typeof name === "string" && name.trim() !== "")),
+}
 
 const box = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 const fixed = { w: "fixed", h: "fixed" } as const
@@ -90,8 +99,7 @@ function mapBounds(points: readonly Point[], room: Size, minSpan: number, paddin
   const scale = Math.min((room.w - 2 * padding) / w, (room.h - 2 * padding) / h)
   const across = room.w / scale / 2
   const up = room.h / scale / 2
-  const acrossSpare = room.w - w * scale - 2 * padding
-  const x = (west + east) / 2 + acrossSpare / (scale * fixedFacts.thirdsInWhole)
+  const x = (west + east) / 2
   const y = (south + north) / 2
   return { west: x - across, east: x + across, south: y - up, north: y + up }
 }
@@ -169,48 +177,91 @@ function centresOf(sites: readonly Site[], extent: ReturnType<typeof mapExtent>,
   )
 }
 
+export function litLegs(legs: readonly Leg[], focus: readonly string[] | null): ReadonlySet<Leg> {
+  if (focus !== null) {
+    const unknown = focus.find((name) => !legs.some(({ to }) => to === name))
+    if (unknown !== undefined) refuse("focus", `${quote(unknown)} receives no leg: name a site in links`)
+    return new Set(legs.filter(({ to }) => focus.includes(to)))
+  }
+  const into = (name: string) => legs.filter(({ to }) => to === name).length
+  const shared = [...new Set(legs.map(({ to }) => to))].sort((a, b) => into(b) - into(a) || a.localeCompare(b))[0]
+  const target = shared !== undefined && into(shared) > 1 ? shared : legs.find(({ end }) => end.type === "origin")?.to
+  return new Set(legs.filter(({ to }) => to === target))
+}
+
 function markedSites(
   sites: readonly Site[],
   legs: readonly Leg[],
   centres: ReadonlyMap<string, Point>,
   room: Size,
+  lit: ReadonlySet<Leg>,
   kit: Kit,
 ) {
   const markSize = kit.number("{sizing.edgeNetwork.mark}")
+  const sideOf = (type: Role) =>
+    type === "regional-cache"
+      ? kit.number("{sizing.edgeNetwork.cache}")
+      : type === "pop"
+        ? kit.number("{sizing.edgeNetwork.pop}")
+        : markSize
   const gap = kit.number("{space.100}")
   const textRoom = kit.number("{space.300}")
   const nameWidth = kit.number("{sizing.edgeNetwork.name}")
-  const radius = markSize / 2
+  const radiusOf = (site: Site) => sideOf(site.type) / 2
   const at = (name: string) => centres.get(name)!
   const markers = sites.map((site) => {
     const { x, y } = at(site.name)
-    return { site, rect: { x: x - radius, y: y - radius, w: markSize, h: markSize } }
+    const side = sideOf(site.type)
+    return { site, rect: { x: x - side / 2, y: y - side / 2, w: side, h: side } }
   })
-  const routes = legs.map((leg) => {
+  const routeOf = (leg: Leg, across: boolean) => {
     const start = at(leg.from)
     const end = at(leg.to)
     const dx = end.x - start.x
     const dy = end.y - start.y
-    const across = Math.abs(dx) >= Math.abs(dy)
-    const x = across ? Math.sign(dx) * radius : 0
-    const y = across ? 0 : Math.sign(dy) * radius
+    const out = radiusOf(leg.start)
+    const into = radiusOf(leg.end)
+    const sign = across ? Math.sign(dx) : Math.sign(dy)
     return {
       leg,
-      start: { x: start.x + x, y: start.y + y },
-      end: { x: end.x - x, y: end.y - y },
+      across,
+      start: across ? { x: start.x + sign * out, y: start.y } : { x: start.x, y: start.y + sign * out },
+      end: across ? { x: end.x - sign * into, y: end.y } : { x: end.x, y: end.y - sign * into },
       direction: across ? (dx >= 0 ? "right" : "left") : dy >= 0 ? "down" : "up",
+      outSide: (across ? (dx >= 0 ? "r" : "l") : dy >= 0 ? "b" : "t") as "t" | "r" | "b" | "l",
+      inSide: (across ? (dx >= 0 ? "l" : "r") : dy >= 0 ? "t" : "b") as "t" | "r" | "b" | "l",
     }
-  })
-  const lit = new Set<Leg>()
-  for (
-    let leg = legs.find(({ start }) => start.type === "viewer");
-    leg !== undefined && !lit.has(leg);
-    leg = legs.find(({ from }) => from === leg!.to)
-  )
-    lit.add(leg)
+  }
+  const leaning = (leg: Leg) => {
+    const { x: ax, y: ay } = at(leg.from)
+    const { x: bx, y: by } = at(leg.to)
+    return Math.abs(bx - ax) >= Math.abs(by - ay)
+  }
+  const ratio = (leg: Leg) => {
+    const { x: ax, y: ay } = at(leg.from)
+    const { x: bx, y: by } = at(leg.to)
+    const [major, minor] = [Math.abs(bx - ax), Math.abs(by - ay)].sort((a, b) => b - a)
+    return minor! / Math.max(major!, 1)
+  }
+  const routes = legs.map((leg) => routeOf(leg, leaning(leg)))
+  for (const site of sites) {
+    const ends = routes.flatMap((route, index) => [
+      ...(route.leg.from === site.name ? [{ index, side: route.outSide }] : []),
+      ...(route.leg.to === site.name ? [{ index, side: route.inSide }] : []),
+    ])
+    for (const side of new Set(ends.map(({ side }) => side))) {
+      const sharing = ends.filter((end) => end.side === side)
+      if (sharing.length < 2) continue
+      const turned = sharing.reduce((best, end) =>
+        ratio(routes[end.index]!.leg) > ratio(routes[best.index]!.leg) ? end : best,
+      )
+      const route = routes[turned.index]!
+      routes[turned.index] = routeOf(route.leg, !route.across)
+    }
+  }
   const overs = new Set(legs.map(({ over }) => over.trim()))
   const plain = overs.size === 1 && legs.every(({ says = "" }) => says.trim() === "")
-  const labelled = (leg: Leg) => !plain || leg === [...lit][0]
+  const labelled = () => !plain
   for (const [index, { site, rect }] of markers.entries()) {
     if (markers.slice(index + 1).some(({ rect: other }) => overlaps(rect, other)))
       refuse("coordinates", `separate the markers near ${quote(site.name)} or split the map into regional routes`)
@@ -248,12 +299,11 @@ function markedSites(
   }
 
   const marks = markers.map(({ site, rect }) => {
-    const { part, props } = roleMarks[site.type]
-    const mark = kit.part(
-      part,
-      { name: `Mark: ${site.key}`, ...props },
-      { absolute: true, box: { ...box, ...rect }, sizing: fixed },
-    )
+    const mark = markOf(kit, site.type, `Mark: ${site.key}`, {
+      absolute: true,
+      box: { ...box, ...rect },
+      sizing: fixed,
+    })
     const name = site.name.trim()
     const { badge } = site
     const iconSide = badge === undefined ? 0 : markSize
@@ -262,8 +312,8 @@ function markedSites(
     const { h } = kit.labelSize(name, "label", width - iconWidth)
     const height = Math.max(h, iconSide)
     const { x, y } = at(site.name)
-    const vertical = radius + gap + height / 2
-    const horizontal = radius + gap + width / 2
+    const vertical = radiusOf(site) + gap + height / 2
+    const horizontal = radiusOf(site) + gap + width / 2
     const words = { name: `Place: ${site.key}`, text: name, size: "small", align: "center", backdrop: "page" }
     labelAt(
       [0, textRoom].flatMap((extra) => [
@@ -297,7 +347,7 @@ function markedSites(
 
   const names = keysOf(legs.map(({ from, to }) => `${from} to ${to}`))
   const arrows = routes.map((route, index) => {
-    const { leg, start: a, end: b, direction } = route
+    const { leg, start: a, end: b, direction, outSide, inSide } = route
     const x = b.x - a.x
     const y = b.y - a.y
     const text = linkKey(leg.says?.trim() ?? "", leg.over).trim()
@@ -315,7 +365,7 @@ function markedSites(
         y: a.y + y * share + normal.y * clearance * sign,
       })),
     )
-    if (labelled(leg))
+    if (labelled())
       labelAt(candidates, { w, h }, "links", name, (place) =>
         kit.part(
           "label",
@@ -332,13 +382,17 @@ function markedSites(
       emphasis: lit.has(leg) ? "emphasised" : "default",
     })
     const stroke = arrow.props?.stroke
-    return lit.has(leg) && typeof stroke === "object"
-      ? drawBlock({
-          type: arrow.type,
-          name: arrow.name,
-          props: { ...arrow.props, stroke: { ...stroke, weight: kit.number("{sizing.edgeNetwork.lit}") } },
-        })
-      : arrow
+    const geometry = arrow.props?.geometry
+    if (typeof stroke !== "object" || typeof geometry !== "object" || geometry.kind !== "line") return arrow
+    const line = geometry as Extract<Geometry, { kind: "line" }>
+    const pinned = (point: Extract<Geometry, { kind: "line" }>["start"], site: "t" | "r" | "b" | "l") =>
+      "node" in point ? { ...point, site } : point
+    const props: TemplateProps = {
+      ...arrow.props,
+      geometry: { ...line, start: pinned(line.start, outSide), end: pinned(line.end, inSide) },
+      stroke: lit.has(leg) ? { ...stroke, weight: kit.number("{sizing.edgeNetwork.lit}") } : stroke,
+    }
+    return drawBlock({ type: arrow.type, name: arrow.name, props })
   })
 
   const locations = arrangeLabels(
@@ -366,6 +420,7 @@ const guidance =
 export const edgeNetwork = defineBlock({
   name: "edge-network",
   evidence: ["Components and the calls between them"],
+  fill: (_props, kit) => grownKits(kit, ["{sizing.edgeNetwork.map.h}", "{sizing.edgeNetwork.compactMap.h}"]),
   family: "architecture-diagrams",
   partBindings: { "part.map-pin.width": "sizing.edgeNetwork.pin.w", "part.map-pin.height": "sizing.edgeNetwork.pin.h" },
   layout: "graph",
@@ -381,6 +436,7 @@ export const edgeNetwork = defineBlock({
   props: {
     title: text("Madrid and Berlin share a Frankfurt cache", titleMeaning),
     subtitle: text("Illustrative CloudFront HTTPS routes to Amazon S3 in Dublin (eu-west-1)", subtitleMeaning),
+    focus: focusProp,
     parts: items(
       ["name", "layer", "type", "technology", "does"],
       sampleParts,
@@ -393,7 +449,7 @@ export const edgeNetwork = defineBlock({
     coordinates,
   },
   variants: [],
-  build: ({ title, subtitle, parts, links, coordinates }, kit, form): LayoutFrame => {
+  build: ({ title, subtitle, parts, links, coordinates, focus }, kit, form): LayoutFrame => {
     const sites = sitesOf(parts, coordinates, kit.icons !== "none")
     const legs = legsOf(links, sites)
     const compact = form === "compact"
@@ -427,7 +483,9 @@ export const edgeNetwork = defineBlock({
           name: mark.name,
           props: {
             ...mark.props,
-            fills: [{ kind: "solid", color: "{part.region.land}", opacity: "{opacity.650}" }],
+            fills: [{ kind: "solid", color: { var: "background2" } }],
+            strokes: [{ kind: "solid", color: { var: "text2" }, opacity: kit.number("{sizing.edgeNetwork.border}") }],
+            stroke: { weight: kit.number("{stroke.hairline}"), align: "center", dash: "solid" },
           },
         })
       }),
@@ -440,14 +498,14 @@ export const edgeNetwork = defineBlock({
         box: { ...box, ...room },
         sizing: fixed,
         geometry: { kind: "path", d: "M0 0L1 0 1 1 0 1Z" },
-        fills: [{ kind: "solid", color: { var: "background2" } }],
+        fills: [{ kind: "solid", color: { var: "background" } }],
       },
     })
     const routes: LayoutFrame = {
       type: "frame",
       name: "Geographic routes",
       props: { box: { ...box, ...room }, sizing: fixed },
-      children: markedSites(sites, legs, centres, room, kit),
+      children: markedSites(sites, legs, centres, room, litLegs(legs, focus), kit),
     }
     const basemap: LayoutFrame = { type: "frame", name: "Basemap", children: [background, clippedLand] }
     return mapFrame(
@@ -460,7 +518,7 @@ export const edgeNetwork = defineBlock({
         children: [basemap, routes],
       },
       keyOf(
-        new Set(sites.map(({ type }) => type)),
+        sites,
         new Map(sites.flatMap(({ badge }) => (badge === undefined ? [] : [[badge.glyph, badge.name]]))),
         { side: "{sizing.edgeNetwork.mark}", width: "{sizing.edgeNetwork.key}" },
         kit,

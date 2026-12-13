@@ -51,8 +51,8 @@ export const bankDomains: readonly Domain[] = [
   },
 ]
 
-export const bankTitle = "Lending, capital and fraud abilities need investment"
-export const bankSubtitle = "Retail bank capabilities in four domains, by investment priority (illustrative)"
+export const bankTitle = "Invest in lending, capital management and fraud prevention"
+export const bankSubtitle = "Illustrative investment priorities across four retail banking domains"
 
 export const bankPoster = {
   size: "poster",

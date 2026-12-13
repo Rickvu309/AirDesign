@@ -1,5 +1,5 @@
-import { choice, counts, drawBlock, filled, text, type Property } from "../../../tree/index.js"
-import type { Child, LayoutFrame } from "../../../tree/index.js"
+import { choice, filled, text, type Property } from "../../../tree/index.js"
+import type { LayoutFrame } from "../../../tree/index.js"
 import {
   type Account,
   type Group,
@@ -14,9 +14,9 @@ import {
 import type { Kit } from "../../../parts/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { type Control, poster, refuse, said, slide, type Scope, type Tree, treeOf } from "./landing-zone-tree.js"
+import { poster, refuse, said, slide, treeOf } from "./landing-zone-tree.js"
+import { focusedControl, type LandingSizes, landingLayout } from "./landing-zone-layout.js"
 
-const reading = counts({ stem: 5, matches: 2 })
 const sizes = ["auto", "slide", "poster"] as const
 const kinds = ["shared", "workload"] as const
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
@@ -134,239 +134,39 @@ function formOf(input: Input) {
 
 function narrowest(input: Pick<Input, "groups" | "accounts">, kit: Kit) {
   const columns = columnsOf(input, 1)
+  const total = columns.reduce((sum, across) => sum + across, 0)
   const span =
-    columns.reduce((sum, across) => sum + boxWidth(across, kit), 0) + (columns.length - 1) * kit.number("{space.150}")
+    total * kit.number("{sizing.landingZone.column}") +
+    (columns.length - 1) * kit.number("{sizing.landingZone.groupGap}") +
+    (total - columns.length) * kit.number("{sizing.landingZone.columnGap}")
   return Math.max(kit.number("{sizing.landingZone.minimum.w}"), Math.ceil(span))
 }
 
-function mark(kit: Kit, name: string, number: number, assigned: boolean): Child {
-  return kit.part("status-mark", {
-    name,
-    treatment: "step-number",
-    step: number,
-    stepState: assigned ? "current" : "later",
-    size: "regular",
-  })
+const focusProp: Property<readonly string[] | null> = {
+  type: "null to light the group guardrail that reaches the most workload accounts, [] for none, or the name of one guardrail or control to light from its assignment to every account it reaches",
+  default: null,
+  accepts: (value): value is readonly string[] | null =>
+    value === null || (Array.isArray(value) && value.length <= 1 && value.every((name) => typeof name === "string")),
 }
 
-function railRows(kit: Kit, controls: readonly Control[], scope: Scope): readonly Child[] {
-  return controls
-    .filter((control) => control.scope === scope)
-    .map((control) => ({
-      type: "frame",
-      name: `Guardrail: ${control.key}`,
-      props: {
-        sizing: { w: "fill", h: "hug" },
-        layout: { mode: "row", gap: "{space.100}", padding: flat, align: "top-left" },
-      },
-      children: [
-        mark(kit, `Guardrail mark: ${control.key}`, control.number, true),
-        kit.part(
-          "label",
-          {
-            name: `Guardrail name: ${control.key}`,
-            text: control.confirmed ? control.name : `${control.name} (scope unconfirmed)`,
-            size: "caption",
-          },
-          { sizing: { w: "fill", h: "hug" } },
-        ),
-      ],
-    }))
-}
-
-function stripOf(kit: Kit, controls: readonly Control[], scope: Scope): Child {
-  const ancestors: Scope[] = []
-  for (let up = scope.up; up !== undefined; up = up.up) ancestors.push(up)
-  const applied = controls.filter(
-    (control) => control.scope === scope || (control.confirmed && ancestors.includes(control.scope)),
-  )
+function sizesOf(kit: Kit): LandingSizes {
+  const size = (name: string) => kit.number(`{sizing.landingZone.${name}}`)
   return {
-    type: "frame",
-    name: `Control strip: ${scope.key}`,
-    props: {
-      sizing: { w: "fill", h: "hug" },
-      layout: { mode: "row", gap: "{space.075}", padding: flat, align: "center-left", wrap: true },
-    },
-    children: [
-      ...(applied.length === 0
-        ? []
-        : [
-            kit.part(
-              "label",
-              { name: `Applies: ${scope.key}`, text: "Applies", size: "caption", emphasis: "muted", fit: "hug" },
-              { sizing: { w: "hug", h: "hug" } },
-            ),
-          ]),
-      ...applied.map((control) =>
-        mark(kit, `Control ${String(control.number)}: ${scope.key}`, control.number, control.scope === scope),
-      ),
-    ],
+    mark: size("mark"),
+    markGap: size("markGap"),
+    groupGap: size("groupGap"),
+    columnGap: size("columnGap"),
+    split: size("split"),
+    fork: size("fork"),
+    rank: size("rank"),
+    row: size("row"),
+    rule: size("rule"),
+    ruleShade: size("ruleShade"),
+    strip: size("strip"),
+    lit: size("lit"),
+    line: kit.number("{stroke.regular}"),
+    openLine: kit.number("{stroke.thin}"),
   }
-}
-
-function accountCard(kit: Kit, tree: Tree, account: Account, scope: Scope): Child {
-  const shared = account.kind === "shared"
-  return kit.part(
-    "titled-box",
-    {
-      name: `Account: ${scope.key}`,
-      title: account.name.trim(),
-      size: "caption",
-      spacing: "compact",
-    },
-    {
-      sizing: { w: "fixed", h: "fill", minW: "{sizing.landingZone.card}", maxW: "{sizing.landingZone.card}" },
-      children: [
-        kit.part(
-          "label",
-          {
-            name: `Account type: ${scope.key}`,
-            text: shared ? "Shared service" : "Workload",
-            size: "caption",
-            emphasis: "muted",
-          },
-          { sizing: { w: "fill", h: "hug" } },
-        ),
-        ...railRows(kit, tree.controls, scope),
-        stripOf(kit, tree.controls, scope),
-      ],
-    },
-  )
-}
-
-const scopeName = (scope: Scope) => `${scope.kind === "root" ? "Root" : "Group"}: ${scope.key}`
-
-function scopeNode(kit: Kit, tree: Tree, scope: Scope, rank: number, width: number): Child {
-  return kit.part(
-    "panel",
-    { name: scopeName(scope), title: "", density: "compact" },
-    {
-      sizing: { w: "hug", h: "hug", maxW: width },
-      graph: { rank },
-      children: [
-        {
-          type: "frame",
-          name: `Scope row: ${scope.key}`,
-          props: {
-            sizing: { w: "hug", h: "hug" },
-            layout: { mode: "row", gap: "{gap.group}", padding: flat, align: "top-left" },
-          },
-          children: [
-            kit.part(
-              "label",
-              { name: `Scope name: ${scope.key}`, text: scope.name, size: "subheading", fit: "hug" },
-              { sizing: { w: "hug", h: "hug" } },
-            ),
-            ...railRows(kit, tree.controls, scope),
-          ],
-        },
-      ],
-    },
-  )
-}
-
-const boxWidth = (across: number, kit: Kit) =>
-  across * kit.number("{sizing.landingZone.card}") +
-  (across - 1) * kit.number("{space.200}") +
-  2 * kit.number("{part.titled-box.compact.inset}")
-
-function leafBox(kit: Kit, tree: Tree, scope: Scope, across: number, content: readonly Child[]): Child {
-  const width = boxWidth(across, kit)
-  return kit.part(
-    "titled-box",
-    { name: scopeName(scope), title: scope.name, size: "caption", spacing: "compact" },
-    {
-      sizing: { w: "hug", h: "hug", minW: width, maxW: width },
-      graph: { rank: tree.leafRank },
-      children: [...railRows(kit, tree.controls, scope), ...content],
-    },
-  )
-}
-
-function litScopes(tree: Tree, title: string): ReadonlySet<Scope> {
-  const stems = (words: string) =>
-    new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, reading.stem)))
-  const heading = stems(title)
-  const scored = tree.controls.map((control) => ({
-    control,
-    score: [...stems(control.name)].filter((stem) => heading.has(stem)).length,
-  }))
-  const best = Math.max(0, ...scored.map(({ score }) => score))
-  const chosen = best < reading.matches ? undefined : scored.find(({ score }) => score === best)!.control.scope
-  const lit = new Set<Scope>()
-  for (let scope = chosen; scope !== undefined; scope = scope.up) lit.add(scope)
-  return lit
-}
-
-function drawing(kit: Kit, tree: Tree, rows: number, width: number, lit: ReadonlySet<Scope>): readonly Child[] {
-  const leaves = tree.groups.filter(
-    ({ scope }) =>
-      !tree.groups.some((other) => other.scope.up === scope) && tree.accounts.some((each) => each.scope.up === scope),
-  )
-  const nodes: Child[] = [scopeNode(kit, tree, tree.root, 0, width)]
-  for (const { scope, depth } of tree.groups) {
-    const leaf = leaves.some((each) => each.scope === scope)
-    if (!leaf) {
-      nodes.push(scopeNode(kit, tree, scope, depth, width))
-      continue
-    }
-    const held = tree.accounts.filter((each) => each.scope.up === scope)
-    const across = Math.ceil(held.length / rows)
-    const cards: LayoutFrame = {
-      type: "frame",
-      name: `Accounts: ${scope.key}`,
-      props: {
-        sizing: { w: "hug", h: "hug" },
-        layout: {
-          mode: "grid",
-          columns: Array.from({ length: across }, () => "hug" as const),
-          rows: Array.from({ length: Math.ceil(held.length / across) }, () => "hug" as const),
-          gap: "{space.200}",
-          padding: flat,
-        },
-      },
-      children: held.map(({ account, scope: accountScope }, at) => {
-        const card = accountCard(kit, tree, account, accountScope) as LayoutFrame
-        return { ...card, props: { ...card.props, cell: { row: Math.floor(at / across), col: at % across } } }
-      }),
-    }
-    nodes.push(leafBox(kit, tree, scope, across, [cards]))
-  }
-  const lines = tree.groups.map(({ scope }) => {
-    const line = kit.part("arrow", {
-      name: `Hierarchy: ${scope.up!.key} to ${scope.key}`,
-      from: scopeName(scope.up!),
-      to: scopeName(scope),
-      direction: "down",
-      heads: "none",
-      emphasis: lit.has(scope) ? "emphasised" : "default",
-    })
-    const stroke = line.props?.stroke
-    return lit.has(scope) && typeof stroke === "object"
-      ? drawBlock({
-          type: line.type,
-          name: line.name,
-          props: { ...line.props, stroke: { ...stroke, weight: kit.number("{sizing.landingZone.lit}") } },
-        })
-      : line
-  })
-  const graph: LayoutFrame = {
-    type: "frame",
-    name: "Hierarchy",
-    props: {
-      sizing: { w: "hug", h: "hug" },
-      layout: {
-        mode: "graph",
-        direction: "down",
-        arrange: "tree",
-        rankGap: "{space.400}",
-        gap: "{space.150}",
-        padding: flat,
-      },
-    },
-    children: [...nodes, ...lines],
-  }
-  return [graph]
 }
 
 const guidance = [
@@ -385,6 +185,8 @@ export const landingZone = defineBlock({
   checkLines: true,
   checkInput,
   formOf,
+  fitWidth: true,
+  fitHeight: true,
   minimum: (input, _form, kit) =>
     formOf(input) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -397,11 +199,12 @@ export const landingZone = defineBlock({
     groups,
     accounts,
     guardrails,
+    focus: focusProp,
   },
   variants: [],
   advice: "Split the landing zone by management branch over two slides.",
-  build: (input, kit): LayoutFrame => {
-    const { title, subtitle, root, groups: groupList, accounts: accountList, guardrails: rails } = input
+  build: (input, kit, _form, roomW, roomH): LayoutFrame => {
+    const { title, subtitle, root, groups: groupList, accounts: accountList, guardrails: rails, focus } = input
     if (rails.length === 0) refuse("guardrails", "give at least one guardrail with the scope it is assigned at")
     const tree = treeOf(root, groupList, accountList, rails)
     if (tree.controls.length > slide.controls)
@@ -410,6 +213,14 @@ export const landingZone = defineBlock({
         `draw up to ${String(slide.controls)} guardrails and controls in all: split it into two diagrams`,
       )
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
+    const lit = focusedControl(tree, focus)
+    const drawing = (w: number, h: number, rows: number) => {
+      const headed =
+        (title.trim() === "" ? 0 : kit.labelSize(`**${title.trim()}**`, "body", w).h) +
+        (subtitle.trim() === "" ? 0 : kit.labelSize(subtitle.trim(), "body2", w).h) +
+        kit.number("{gap.group}")
+      return landingLayout(tree, { width: w, height: Math.floor(h - headed), rows, lit }, sizesOf(kit), kit)
+    }
     if (formOf(input) === "poster") {
       if (!fitsPoster(input))
         refuse(
@@ -427,7 +238,7 @@ export const landingZone = defineBlock({
         },
         children: [
           header,
-          ...drawing(kit, tree, accountList.length > poster.across ? poster.rows : 1, w, litScopes(tree, title)),
+          drawing(w, kit.number("{sizing.zonePoster.h}"), accountList.length > poster.across ? poster.rows : 1),
         ],
       }
     }
@@ -436,11 +247,18 @@ export const landingZone = defineBlock({
       type: "frame",
       name: "Landing zone",
       props: {
-        box: { ...origin, w: "{layout.region.body.w}" },
+        box: { ...origin, w: roomW ?? "{layout.region.body.w}" },
         sizing: { w: "fixed", h: "hug" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-center" },
+        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
-      children: [header, ...drawing(kit, tree, 1, narrowest(input, kit), litScopes(tree, title))],
+      children: [
+        header,
+        drawing(
+          Math.max(narrowest(input, kit), roomW ?? kit.number("{layout.region.body.w}")),
+          roomH ?? kit.number("{layout.region.body.h}"),
+          1,
+        ),
+      ],
     }
   },
 })

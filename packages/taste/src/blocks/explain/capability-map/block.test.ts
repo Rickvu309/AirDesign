@@ -54,23 +54,31 @@ describe("capability-map", () => {
         expect(new Set(tiles.map(({ box }) => Math.round(box.h))).size).toBe(1)
       })
 
-  it("names each status in place, outlines only the lit category and draws no key", () => {
-    const { grown, named, texts } = laid({})
+  const outlinedOf = (props: object) => {
+    const { grown, named } = laid(props)
+    return named("Capability group: ")
+      .filter(({ id }) => (doom.propOf(grown.doom.nodes.get(doom.readNodeId(id)!), "strokes") ?? []).length > 0)
+      .map(({ id }) => doom.propOf(grown.doom.nodes.get(doom.readNodeId(id)!), "name"))
+  }
+
+  it("names each status in place, outlines the positive category by default and draws no key or status list", () => {
+    const { named } = laid({})
     expect(named("Status: ")).toHaveLength(8)
     expect(named("Key")).toEqual([])
-    expect(
-      texts.some(
-        (runs) => runs.map(({ text }) => text).join("") === "Investment priority: Invest, Maintain, Retire, Unassessed",
-      ),
-    ).toBe(true)
-    const outlined = named("Capability group: ").filter(
-      ({ id }) => (doom.propOf(grown.doom.nodes.get(doom.readNodeId(id)!), "strokes") ?? []).length > 0,
-    )
-    expect(outlined.map(({ id }) => doom.propOf(grown.doom.nodes.get(doom.readNodeId(id)!), "name"))).toEqual([
+    expect(named("Status scale")).toEqual([])
+    expect(outlinedOf({})).toEqual([
       "Capability group: Lend money",
       "Capability group: Manage capital",
       "Capability group: Fight fraud",
     ])
+  })
+
+  it("outlines the capabilities named in focus, whatever the title, and none for an empty list", () => {
+    expect(outlinedOf({ title: "Operations needs attention", focus: ["Run branches"] })).toEqual([
+      "Capability group: Run branches",
+    ])
+    expect(outlinedOf({ focus: [] })).toEqual([])
+    expect(() => laid({ focus: ["Sell insurance"] })).toThrow(/no capability is named Sell insurance/)
   })
 
   it("draws the hierarchy alone without a status", () => {

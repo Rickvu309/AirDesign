@@ -256,7 +256,7 @@ describe("multi-region-failover poster limits", () => {
 
   it("asks for a verb phrase on each hop of the failover route", () => {
     const links = (props.links as readonly Record<string, string>[]).map((link) =>
-      link.says === "Sends shop traffic west" ? { ...link, says: "" } : link,
+      link.says === "Routes traffic west" ? { ...link, says: "" } : link,
     )
     expect(() => laid("multi-region-failover", { ...props, links })).toThrow(/use says to name what Front Door/)
   })
@@ -267,9 +267,8 @@ describe("multi-region-failover poster limits", () => {
       "Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s",
     ])
     expect(textsNamed(drawn, /^Key/)).toEqual([])
-    expect(textsNamed(drawn, / heading$/)).toEqual([
-      "East US 2 is offline after 3 failed probes",
-      "West US 2 serves traffic",
-    ])
+    const [lost, standby] = textsNamed(drawn, / heading$/)
+    expect(lost).toBe("East US 2 primary offline after 3 failed probes")
+    expect(standby).toMatch(/^West US 2 passive standby/u)
   })
 })

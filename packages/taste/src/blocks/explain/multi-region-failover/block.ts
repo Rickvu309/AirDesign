@@ -41,10 +41,10 @@ const elements: readonly Part[] = [
 
 const links: readonly ZoneLink[] = [
   { from: "Front Door", to: "Shop East", says: "Shop traffic", over: "HTTPS" },
-  { from: "Front Door", to: "Shop West", says: "On failover", over: "HTTPS" },
+  { from: "Front Door", to: "Shop West", says: "Routes to West", over: "HTTPS" },
   { from: "Shop East", to: "Azure SQL East", over: "SQL" },
   { from: "Shop West", to: "Azure SQL West", over: "SQL" },
-  { from: "Azure SQL East", to: "Azure SQL West", says: "Copies writes", over: "delayed" },
+  { from: "Azure SQL East", to: "Azure SQL West", says: "Copies writes with a delay", over: "Before failover" },
 ]
 
 const zoneOf = ({ zone }: Part) => zone?.trim() ?? ""
@@ -235,7 +235,14 @@ export const multiRegionFailover = defineBlock({
       {
         parts: elements,
         regions,
-        status: [`${regions[0]} is offline after ${trigger.trim()}`, `${regions[1]} serves traffic`],
+        status: [
+          [`${regions[0]} primary offline after ${trigger.trim()}`, `${regions[0]} primary offline`],
+          [
+            `${regions[1]} passive standby now serving traffic`,
+            `${regions[1]} passive standby now serving`,
+            `${regions[1]} passive standby`,
+          ],
+        ],
         links,
         path,
         room: { w, h: Math.floor(h - heading - kit.number("{gap.group}")) },

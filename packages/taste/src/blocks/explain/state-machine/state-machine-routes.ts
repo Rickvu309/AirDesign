@@ -9,6 +9,8 @@ type Port = { readonly point: Point; readonly side: StateSide; readonly along: n
 type Segment = { readonly from: Point; readonly to: Point }
 type Label = { readonly text: string; readonly box: Rect; readonly align: "left" | "center" | "right" }
 export type Edge = {
+  readonly event: string
+  readonly guard: string
   readonly from: string
   readonly to: string
   readonly name: string

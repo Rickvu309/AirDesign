@@ -76,7 +76,11 @@ function shard({ name, key, rows, load }: Shard, right: number, kit: Kit) {
     children: [
       kit.part("label", { name: `${key} name`, text: name, size: "heading-compact" }, { sizing: flow }),
       ...rows.map((text, index) =>
-        kit.part("label", { name: `${key} replica row ${String(index + 1)}`, text, size: "caption" }, { sizing: flow }),
+        kit.part(
+          "label",
+          { name: `${key} replica row ${String(index + 1)}`, text, size: "secondary" },
+          { sizing: flow },
+        ),
       ),
       ...(load === ""
         ? []
@@ -100,6 +104,7 @@ function assignment(
     port,
     lane,
     lit,
+    straight,
   }: {
     name: string
     from: string
@@ -107,6 +112,7 @@ function assignment(
     port: number
     lane: number
     lit: boolean
+    straight: boolean
   },
 ) {
   const mark = kit.part("arrow", { name, from, to, direction: "down", emphasis: lit ? "emphasised" : "default" })
@@ -124,7 +130,9 @@ function assignment(
     name,
     props: {
       ...mark.props,
-      geometry: { ...geometry, end: { ...geometry.end, along: port }, channels: [{ axis: "y", at: lane }] },
+      geometry: straight
+        ? { ...geometry, route: "straight", end: { ...geometry.end, along: port } }
+        : { ...geometry, end: { ...geometry.end, along: port }, channels: [{ axis: "y", at: lane }] },
       ...(lit && typeof mark.props?.stroke === "object"
         ? { stroke: { ...mark.props.stroke, weight: kit.number("{sizing.dataPartitioning.lit}") } }
         : {}),
@@ -142,6 +150,9 @@ export function partitionLayout(
   const inset = kit.number("{space.100}")
   const endpointRoom = cellW / 2 - 2 * inset
 
+  const firstEnd = endOf(axis[0]!.label, "left", endpointRoom, kit)
+  const lastEnd = endOf(axis.at(-1)!.label, "right", endpointRoom, kit)
+  const printed = firstEnd !== "Start" && lastEnd !== "End"
   const keySpace: LayoutFrame = gridFrame(
     "Key space",
     { sizing: flow, columns: [{ fr: 1 }], rows: [{ px: cellH }, { px: bandH }, "hug"] },
@@ -155,27 +166,37 @@ export function partitionLayout(
           layout: { mode: "row", gap: divider, padding: noPadding, align: "center-center" },
         },
         children: axis.map(({ label, key, load }) =>
-          kit.part(
-            "node",
-            { name: `Range: ${key}`, treatment: "card", emphasis: load === "" ? "default" : "emphasised" },
-            {
+          drawBlock({
+            type: "frame",
+            name: `Range: ${key}`,
+            props: {
               ...band(cellH),
+              fills: [{ kind: "solid", color: { var: load === "" ? "background2" : "background" } }],
+              ...(load === ""
+                ? {}
+                : {
+                    strokes: [{ kind: "solid", color: { var: "accent1" } }],
+                    stroke: { weight: kit.number("{stroke.regular}"), align: "inside", dash: "solid" },
+                  }),
               layout: { mode: "column", gap: 0, padding: { ...noPadding, l: inset, r: inset }, align: "center-center" },
-              children: [
-                kit.part(
-                  "label",
-                  {
-                    name: "Interval",
-                    text: load === "" ? `**${label}**` : `**${label}**\n${load}`,
-                    size: "caption",
-                    align: "center",
-                    alignV: "center",
-                  },
-                  band(cellH),
-                ),
-              ],
             },
-          ),
+            children: [
+              kit.part(
+                "label",
+                { name: "Interval", text: label, size: "subheading", align: "center" },
+                { sizing: { w: "fill", h: "hug" } },
+              ),
+              ...(load === ""
+                ? []
+                : [
+                    kit.part(
+                      "label",
+                      { name: "Load", text: load, size: "heading", align: "center", emphasis: "emphasised" },
+                      { sizing: { w: "fill", h: "hug" } },
+                    ),
+                  ]),
+            ],
+          }),
         ),
       },
       {
@@ -186,29 +207,31 @@ export function partitionLayout(
           cell: { row: 1, col: 0 },
           layout: { mode: "row", gap: 0, padding: noPadding, align: "top-left" },
         },
-        children: [
-          kit.part(
-            "label",
-            {
-              name: "First key",
-              text: endOf(axis[0]!.label, "left", endpointRoom, kit),
-              size: "caption",
-              emphasis: "muted",
-            },
-            band(captionH),
-          ),
-          kit.part(
-            "label",
-            {
-              name: "Last key",
-              text: endOf(axis.at(-1)!.label, "right", endpointRoom, kit),
-              size: "caption",
-              emphasis: "muted",
-              align: "right",
-            },
-            band(captionH),
-          ),
-        ],
+        children: printed
+          ? []
+          : [
+              kit.part(
+                "label",
+                {
+                  name: "First key",
+                  text: firstEnd,
+                  size: "caption",
+                  emphasis: "muted",
+                },
+                band(captionH),
+              ),
+              kit.part(
+                "label",
+                {
+                  name: "Last key",
+                  text: lastEnd,
+                  size: "caption",
+                  emphasis: "muted",
+                  align: "right",
+                },
+                band(captionH),
+              ),
+            ],
       },
       rowFrame(
         "Shards",
@@ -217,9 +240,11 @@ export function partitionLayout(
       ),
       ...axis.map((cell, index) => {
         const peers = axis.filter(({ group }) => group === cell.group)
-        const port = (peers.indexOf(cell) + 1) / (peers.length + 1)
         const source = index * (cellW + divider) + cellW / 2
-        const target = cell.group * (groupW + gap) + port * groupW
+        const shardX = cell.group * (groupW + gap)
+        const below = source >= shardX + inset && source <= shardX + groupW - inset
+        const port = below ? (source - shardX) / groupW : (peers.indexOf(cell) + 1) / (peers.length + 1)
+        const target = shardX + port * groupW
         const level = source < target ? axis.length - index - 1 : index
         return assignment(kit, {
           name: `Assign ${cell.key}`,
@@ -228,6 +253,7 @@ export function partitionLayout(
           port,
           lane: cellH + laneStart + level * laneStep,
           lit: cell.load !== "" || groups[cell.group]!.load !== "",
+          straight: below,
         })
       }),
     ],
@@ -243,7 +269,9 @@ export function partitionLayout(
     },
     [
       columnFrame("Heading", { sizing: flow, align: "top-left" }, [
-        ...(title === "" ? [] : [kit.part("label", { name: "Finding", text: title, size: "heading" }, band(titleH))]),
+        ...(title === ""
+          ? []
+          : [kit.part("label", { name: "Finding", text: title, size: "heading-compact" }, band(titleH))]),
         ...(scope === ""
           ? []
           : [kit.part("label", { name: "Scope", text: scope, size: "caption", emphasis: "muted" }, band(captionH))]),

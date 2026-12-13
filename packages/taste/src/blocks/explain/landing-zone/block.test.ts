@@ -157,15 +157,28 @@ it("labels the inherited strip in place and draws no key", () => {
   expect(names.filter((name) => name.startsWith("Applies: "))).not.toHaveLength(0)
 })
 
-it("lights the branch down to the guardrail the heading names", () => {
+const litReach = (props: object) => {
   const theme = styles[0]!.theme
   const size = formats[0]!.size
-  const tree = block("landing-zone", {}, { theme, size })
+  const tree = block("landing-zone", props, { theme, size })
   const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
-  const lit = [...drawn.nodes.values()].filter(
-    (node) =>
-      doom.propOf(node, "name")?.startsWith("Hierarchy: ") === true &&
-      JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"),
-  )
-  expect(lit.map((node) => doom.propOf(node, "name"))).toEqual([expect.stringMatching(/ to Workloads$/u)])
+  return [...drawn.nodes.values()]
+    .filter((node) => String(JSON.stringify(doom.propOf(node, "strokes"))).includes("accent1"))
+    .map((node) => doom.propOf(node, "name") ?? "")
+    .filter((name) => name.startsWith("Reach: ") || name.startsWith("Hierarchy: "))
+    .sort()
+}
+
+it("forks the lit guardrail from Workloads to both shops, whatever the heading says", () => {
+  const forked = [
+    "Reach: Region allow-list: eu-west-1, eu-central-1 to Live shop",
+    "Reach: Region allow-list: eu-west-1, eu-central-1 to Test shop",
+  ]
+  expect(litReach({})).toEqual(forked)
+  expect(litReach({ title: "Both shops can deploy in the same two locations" })).toEqual(forked)
+  expect(litReach({ focus: [] })).toEqual([])
+  expect(litReach({ focus: ["Keep AWS CloudTrail on"] })).toEqual([
+    "Reach: Keep AWS CloudTrail on to Audit",
+    "Reach: Keep AWS CloudTrail on to Log Archive",
+  ])
 })

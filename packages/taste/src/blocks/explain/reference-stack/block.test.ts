@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest"
 import { block, blockOf, formats, styles } from "../../../index.js"
 import { drawnBlock as drawn } from "../../../testing/drawn-block.js"
 import { referenceStackPoster } from "./testing/poster-sample.js"
-import { variablesOf } from "../../../variables/index.js"
 
 const name = "reference-stack"
 const wide = formats.find(({ name }) => name === "wide")!
@@ -69,36 +68,31 @@ describe(name, () => {
     },
   )
 
-  it("draws the rails as outlines with no key under the stack", () => {
-    const tree = block(name, {}, deck)
-    const { doom: drawn } = doom.doomFromTree({ ...deck, slides: [{ children: [tree] }] })
-    const nodes = [...drawn.nodes.values()]
-    expect(nodes.filter((node) => doom.propOf(node, "name")?.startsWith("Key") === true)).toEqual([])
-    const rail = nodes.find((node) => doom.propOf(node, "name") === "Rail: Security")!
-    expect(JSON.stringify(doom.propOf(rail, "fills"))).not.toContain("accent1")
-    expect(JSON.stringify(doom.propOf(rail, "strokes"))).toContain("accent1")
+  const nodesOf = (props: object) => {
+    const tree = block(name, props, deck)
+    return [...doom.doomFromTree({ ...deck, slides: [{ children: [tree] }] }).doom.nodes.values()]
+  }
+  const named = (nodes: readonly doom.Node[], prefix: string) =>
+    nodes.filter((node) => doom.propOf(node, "name")?.startsWith(prefix) === true)
+
+  it("draws each concern as a lit rail with a mark at every level and no key", () => {
+    const nodes = nodesOf({})
+    expect(named(nodes, "Key")).toEqual([])
+    for (const { name: rail } of rails) {
+      const marks = named(nodes, `Rail mark: ${rail} at `)
+      expect(marks).toHaveLength(bands.length)
+      for (const mark of marks) expect(JSON.stringify(doom.propOf(mark, "fills"))).toContain("accent1")
+    }
   })
 
-  it("draws every rail beside the bands from the top band to the bottom one", () => {
-    const { named } = drawn(name, {}, deck.theme, deck.size)
-    const top = named(`Band: ${bands[0]!.name}`)
-    const bottom = named(`Band: ${bands.at(-1)!.name}`)
-    const xs = rails.map(({ name }) => {
-      const rail = named(`Rail: ${name}`)
-      expect(rail.y).toBeCloseTo(top.y)
-      expect(rail.y + rail.h).toBeCloseTo(bottom.y + bottom.h)
-      expect(rail.x).toBeGreaterThan(top.x + top.w)
-      return rail.x
-    })
-    expect(xs).toEqual([...xs].sort((one, other) => one - other))
-  })
-
-  it("keeps the declared minimum equal to the drawn width", () => {
-    const variables = variablesOf(deck.theme, deck.size)
-    const tree = block(name, smallest, { ...deck, room: {} })
-    const { minW } = (tree.props as { sizing: { minW: number } }).sizing
-    expect(minW).toBeLessThan(Number(variables["layout.region.body.w"]))
-    expect(drawn(name, smallest, deck.theme, deck.size, { w: minW }).named("Reference stack").w).toBe(minW)
+  it("lights only the rails named in focus and none for an empty list", () => {
+    const lit = (props: object) =>
+      named(nodesOf(props), "Rail mark: ")
+        .filter((node) => JSON.stringify(doom.propOf(node, "fills")).includes("accent1"))
+        .map((node) => doom.propOf(node, "name")!.split(" at ")[0])
+    expect(new Set(lit({ focus: ["Security"] }))).toEqual(new Set(["Rail mark: Security"]))
+    expect(lit({ focus: [] })).toEqual([])
+    expect(() => nodesOf({ focus: ["Billing"] })).toThrow(/no rail is named Billing/)
   })
 
   it("refuses fewer than two rails and a rail over some bands, naming layers", () => {
