@@ -20,6 +20,7 @@ type Route = {
   readonly label: string
   readonly labelAt: number
   readonly plate: Rect
+  readonly beside?: "left" | "right"
 }
 
 export type Gutter = { readonly axis: Channel["axis"]; readonly low: number; readonly high: number }
@@ -176,33 +177,38 @@ export class NoGutter extends Error {
   }
 }
 
-function labelSpots(segments: readonly Segment[], words: Pick<Rect, "w" | "h">, padding: number, step: number) {
+function labelSpots(
+  segments: readonly Segment[],
+  words: Pick<Rect, "w" | "h">,
+  padding: number,
+  step: number,
+  tail: number,
+) {
   const total = segments.reduce((sum, segment) => sum + segment.length, 0)
   let walked = 0
-  return segments.flatMap(({ from, to, length, axis }) => {
+  return segments.flatMap(({ from, to, length, axis }, index) => {
     const offset = walked
     walked += length
     const w = words.w + padding * 2
     const h = words.h + padding * 2
     const half = (axis === "x" ? w : h) / 2
-    if (length < 2 * half) return []
+    const reserve = index === segments.length - 1 ? tail : 0
+    if (length - reserve < 2 * half) return []
     const edge = padding / 2
-    const positions = [
-      length / 2,
-      half + step,
-      length - half - step,
-      half,
-      length - half,
-      half + edge,
-      length - half - edge,
-    ]
+    const room = length - reserve
+    const positions = [room / 2, half + step, room - half - step, half, room - half, half + edge, room - half - edge]
     return positions
-      .filter((at) => at >= half && at <= length - half)
-      .map((at) => {
+      .filter((at) => at >= half && at <= room - half)
+      .flatMap((at) => {
         const share = at / length
         const x = from.x + (to.x - from.x) * share
         const y = from.y + (to.y - from.y) * share
-        return { labelAt: (offset + at) / total, plate: { x: x - w / 2, y: y - h / 2, w, h } }
+        const labelAt = (offset + at) / total
+        if (axis === "x") return [{ labelAt, plate: { x: x - w / 2, y: y - h / 2, w, h } }]
+        return [
+          { labelAt, beside: "left" as const, plate: { x: x - padding - w, y: y - h / 2, w, h } },
+          { labelAt, beside: "right" as const, plate: { x: x + padding, y: y - h / 2, w, h } },
+        ]
       })
   })
 }
@@ -265,6 +271,8 @@ function findLane({
   used,
   step,
   padding,
+  tail,
+  reach,
   kit,
 }: {
   readonly from: Rect
@@ -275,6 +283,8 @@ function findLane({
   readonly boxes: readonly Rect[]
   readonly used: readonly Route[]
   readonly step: number
+  readonly tail: number
+  readonly reach: number
   readonly padding: number
   readonly kit: Kit
 }): Route | undefined {
@@ -303,10 +313,12 @@ function findLane({
       )
         continue
       for (const { label, words } of sized) {
-        const spots = labelSpots(segments, words, padding, step)
+        const spots = labelSpots(segments, words, padding, step, tail)
         spendBuild(spots.length * (boxes.length + used.length * 2))
         const spot = spots.find(
           ({ plate }) =>
+            plate.x >= 0 &&
+            plate.x + plate.w <= reach &&
             boxes.every((box) => !overlaps(box, plate)) &&
             used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
         )
@@ -324,7 +336,7 @@ function laneArrow(
   { dashed, emphasised, over }: { readonly dashed: boolean; readonly emphasised: boolean; readonly over: string },
   kit: Kit,
 ) {
-  const { direction, label, departure, landing, channel, labelAt, segments } = route
+  const { direction, label, departure, landing, channel, labelAt, segments, beside, plate } = route
   const arrow = kit.part("arrow", {
     name,
     from,
@@ -354,7 +366,7 @@ function laneArrow(
     ...(verb > 0 ? [{ end: verb, ...(emphasised ? { bold: true, color: { var: "accent1" as const } } : {}) }] : []),
     ...(verb < said.length ? [{ end: said.length, color: { var: "text2" as const }, bold: false }] : []),
   ]
-  return drawBlock({
+  const line = drawBlock({
     type: arrow.type,
     name,
     props: {
@@ -374,6 +386,35 @@ function laneArrow(
       },
     },
   })
+  if (beside === undefined || typeof text !== "object") return [line]
+  const { text: _, ...bare } = line.props ?? {}
+  return [
+    drawBlock({ type: line.type, name, props: bare }),
+    drawBlock({
+      type: "shape",
+      name: `${name} label`,
+      props: {
+        geometry: { kind: "rect" },
+        box: {
+          x: plate.x,
+          y: plate.y,
+          w: plate.w,
+          h: plate.h,
+          rotation: 0,
+          flipH: false,
+          flipV: false,
+        },
+        sizing: { w: "fixed", h: "fixed" },
+        text: {
+          ...text,
+          spans,
+          paras: text.paras.map((para) => ({ ...para, align: beside === "right" ? "left" : "right" })),
+          alignV: "center",
+          resize: "fixed",
+        },
+      },
+    }),
+  ]
 }
 
 function noRoute(
@@ -403,6 +444,7 @@ export function rowsLanes(
     labelWidth,
     wideLabel,
     padding,
+    reach = Number.POSITIVE_INFINITY,
     refuse,
   }: Pick<RowsInput, "links" | "refuse"> & {
     readonly borders: readonly Rect[]
@@ -413,6 +455,7 @@ export function rowsLanes(
     readonly labelWidth: number
     readonly wideLabel?: number | undefined
     readonly padding: number
+    readonly reach?: number
   },
   kit: Kit,
 ): { readonly arrows: readonly Child[]; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
@@ -420,7 +463,7 @@ export function rowsLanes(
   const boxes = [...cardBoxes.values(), ...obstacles]
   const used: Route[] = []
   const lanes = new Map<string, readonly Channel[]>()
-  const arrows = links.map(({ from: start, to: end, says = "", over, dashed = false, emphasised = false }) => {
+  const arrows = links.flatMap(({ from: start, to: end, says = "", over, dashed = false, emphasised = false }) => {
     const from = cardBoxes.get(start)!
     const to = cardBoxes.get(end)!
     const laneFor = (what: string, how: string) =>
@@ -438,6 +481,8 @@ export function rowsLanes(
         used,
         step,
         padding,
+        tail: kit.number("{space.300}") + kit.number("{space.250}"),
+        reach,
         kit,
         obstacles: boxes.filter((box) => box !== from && box !== to),
       })

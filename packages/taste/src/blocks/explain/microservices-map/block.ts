@@ -125,7 +125,11 @@ function scope({ zones, elements, links }: Input, form: RowsForm, kit: Kit) {
   }
   const top = gateways[0]?.name
   const bottom = buses[0]?.name
-  return { pairs, spines: { ...(top === undefined ? {} : { top }), ...(bottom === undefined ? {} : { bottom }) } }
+  const middle = top === undefined && bottom !== undefined && zones.length === 2
+  const placed: { readonly top?: string; readonly bottom?: string; readonly middle?: string } = middle
+    ? { middle: bottom }
+    : { ...(top === undefined ? {} : { top }), ...(bottom === undefined ? {} : { bottom }) }
+  return { pairs, spines: placed }
 }
 
 function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
@@ -139,7 +143,8 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
     technology: kindAndTechnology(part, new Set(["service", "store"])),
     icon: icons ? (part.icon ?? "") : "",
   })
-  const facing = (index: number) => index === 0 || spines.top !== undefined
+  const stacked = spines.middle !== undefined
+  const facing = (index: number) => !stacked && (index === 0 || spines.top !== undefined)
   const order = pairs.flatMap(({ service, store }, index) => (facing(index) ? [store, service] : [service, store]))
   const ordered = [...order, ...input.elements.filter((part) => !order.includes(part))].map(inLane)
   const { lit, links } = litPath<RowsLink>(input.path, input.links)
@@ -158,11 +163,12 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       fillHeight:
         tall > 0
           ? tall -
-            3 * kit.number("{gap.related}") -
+            5 * kit.number("{gap.related}") -
             kit.labelSize(`**${input.product.trim()}: ${input.finding.trim()}**`, "body", fill).h -
             kit.number("{gap.related}")
           : undefined,
-      limits: { across: 2, cardWidth: v("card.w") },
+      limits: { across: stacked ? 1 : 2, cardWidth: v("card.w") },
+      upright: !stacked,
       spines,
       gap: {
         column: v("storeGap"),
@@ -216,8 +222,8 @@ export const microservicesMap = defineBlock({
     zones: items(
       ["name", "team"],
       [
-        { name: "Ordering", team: "Checkout team" },
         { name: "Payments", team: "Money team" },
+        { name: "Ordering", team: "Checkout team" },
       ],
       { min: 2, max: poster.lanes, deferMax: true },
       ["icon"],

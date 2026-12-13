@@ -14,7 +14,7 @@ const widths = [
   "{sizing.containerView.twoAcross.w}",
   "{sizing.containerView.threeAcross.w}",
 ] as const
-const limits = counts({ elements: 9, outside: 4, links: 12, denseContainers: 4, slideContainers: 6 })
+const limits = counts({ elements: 9, outside: 4, links: 12, slideContainers: 6 })
 const poster = counts({ across: 3, rows: 3, elements: 13, links: 14 })
 const split = "Split a large system into named subsystem views."
 const neighbours =
@@ -36,7 +36,7 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
   if (!system || zones.length !== 1) refuse("zones", `Name exactly one software system boundary. ${neighbours}`)
   const inside = parts.filter(({ layer }) => layer.trim() === system)
   const limit = form === "poster" ? poster.across : kit.number("{sizing.containerView.across}")
-  const most = form === "poster" ? poster.across * poster.rows : limit * 2
+  const most = form === "poster" ? poster.across * poster.rows : Math.min(limit * 2, limits.slideContainers)
   if (form === "slide" && parts.length > limits.elements)
     refuse("elements", `Use up to ${String(limits.elements)} elements on a slide. Use size poster for more. ${split}`)
   if (links.length > (form === "poster" ? poster.links : limits.links))
@@ -66,24 +66,18 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
     )
       refuse("links", `Link ${quote(name)} directly to a container. ${neighbours}`)
   }
-  const people = outside.filter(({ type }) => type.trim().toLowerCase() === "person").length
-  const compact = form === "slide" && inside.length === limits.denseContainers && people >= 2 && outside.length > people
-  return { system, across: compact ? 2 : limit, compact }
+  return { system, across: limit }
 }
 
 const drawnParts = ({ parts }: ContainerInput, icons: boolean) =>
   parts.map((part) => ({ ...part, technology: kindAndTechnology(part), icon: icons ? (part.icon ?? "") : "" }))
 
 function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
-  const { across, compact } = scope(input, form, kit)
+  const { across } = scope(input, form, kit)
   if (form === "poster") return posterDrawing(input, finding, kit, fill)
   const protocols = protocolKey(input.links)
   const icons = kit.number("{sizing.containerView.icons}") > 0
   const parts = drawnParts(input, icons)
-  const compactKey = compact && protocols !== ""
-  const rankGap = kit.tight(
-    compactKey ? "{sizing.containerView.glossaryRankGap}" : "{sizing.containerView.denseRankGap}",
-  )
   const { lit, links } = litPath(input.path, input.links)
   const graph = rowsLayout(
     {
@@ -96,15 +90,14 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
           ? tall - kit.labelSize(`**${finding.trim()}**`, "body", fill).h - kit.number("{gap.related}")
           : undefined,
       parts,
-      limits: { across, ...(compact ? { cardWidth: kit.number("{sizing.containerView.denseCard.w}") } : {}) },
+      limits: { across },
+      above: true,
+      snake: true,
       gap: {
-        column: kit.number(compact ? "{sizing.containerView.denseColumnGap}" : "{sizing.containerView.columnGap}"),
-        row: compact ? rankGap : kit.tight("{sizing.containerView.rowGap}"),
-        people: compact ? rankGap : kit.tight("{sizing.containerView.peopleGap}"),
-        side: kit.number(compact ? "{space.400}" : "{sizing.containerView.sideGap}"),
-        ...(compact
-          ? { externalColumn: kit.number("{sizing.containerView.denseExternalGap}"), label: kit.number("{space.075}") }
-          : {}),
+        column: kit.number("{sizing.containerView.columnGap}"),
+        row: kit.tight("{sizing.containerView.rowGap}"),
+        people: kit.tight("{sizing.containerView.peopleGap}"),
+        side: kit.number("{sizing.containerView.sideGap}"),
       },
       refuse,
     },
@@ -113,10 +106,10 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
   const heading = finding.trim()
   const width = Math.max(graph.width, kit.number("{sizing.containerView.minimum.w}"))
   const key = protocols
-  const gap = kit.number(compactKey ? "{space.0}" : compact ? "{space.100}" : "{gap.related}")
+  const gap = kit.number("{gap.related}")
   const height = Math.ceil(
     graph.height +
-      kit.labelSize(`**${heading}**`, compactKey ? "body2" : "body", width).h +
+      kit.labelSize(`**${heading}**`, "body", width).h +
       (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", width).h),
   )
   return {
@@ -126,7 +119,7 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
     width,
     height,
     gap,
-    headingSize: compactKey ? ("smaller" as const) : ("small" as const),
+    headingSize: "small" as const,
   }
 }
 
@@ -184,10 +177,8 @@ export const containerView = defineBlock({
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
   spacing: {
-    "sizing.containerView.peopleGap": "{space.1200}",
+    "sizing.containerView.peopleGap": "{space.2000}",
     "sizing.containerView.rowGap": "{space.1200}",
-    "sizing.containerView.denseRankGap": "{space.1200}",
-    "sizing.containerView.glossaryRankGap": "{space.1200}",
   },
   advice: split,
   formOf,
@@ -224,14 +215,6 @@ export const containerView = defineBlock({
           icon: "tech/go",
         },
         {
-          name: "Closure store",
-          layer: "Trailwatch",
-          type: "Database",
-          technology: "MySQL",
-          does: "Holds closures",
-          icon: "tech/mysql",
-        },
-        {
           name: "Alert worker",
           layer: "Trailwatch",
           type: "Worker",
@@ -239,8 +222,15 @@ export const containerView = defineBlock({
           does: "Saves closures",
           icon: "tech/go",
         },
+        {
+          name: "Closure store",
+          layer: "Trailwatch",
+          type: "Database",
+          technology: "MySQL",
+          does: "Holds closures",
+          icon: "tech/mysql",
+        },
         { name: "Ranger", layer: "", type: "Person", technology: "", does: "Patrols park" },
-        { name: "Dispatcher", layer: "", type: "Person", technology: "", does: "Routes crews" },
         {
           name: "Identity service",
           layer: "",
@@ -266,7 +256,6 @@ export const containerView = defineBlock({
       ["from", "to", "says", "over"],
       [
         { from: "Ranger", to: "Ranger app", says: "Logs closures", over: "HTTPS" },
-        { from: "Dispatcher", to: "Closure service", says: "Reads closures", over: "HTTPS" },
         { from: "Ranger app", to: "Closure service", says: "Posts closures", over: "HTTPS" },
         { from: "Closure service", to: "Alert worker", says: "Runs job", over: "HTTP" },
         {

@@ -10,50 +10,65 @@ export type ServiceWords = {
   readonly role: string
   readonly technology: string
   readonly short?: boolean
+  readonly level?: number
 }
 export type ServiceLook = "path" | "plain"
 
 const ink = counts({ ring: 0.46, field: 1 })
+const symbolShare = counts({ lucide: 0.65 })
 
 const box = ({ x, y, w, h }: Rect) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
-
-const detailOf = ({ role, technology }: ServiceWords) =>
-  [role.trim(), technology.trim()].filter((line) => line !== "").join("\n")
 
 export function serviceSizes(kit: Kit) {
   return {
     tile: kit.number("{sizing.rows.tile}"),
     gap: kit.number("{space.200}"),
     lines: kit.number("{space.050}"),
-    symbol: kit.number("{sizing.icon.medium}"),
   }
 }
 
+const nameStyle = ({ short, level = 0 }: ServiceWords) => (short === true ? "body2" : level > 0 ? "heading" : "body")
+const roleStyle = ({ level = 0 }: ServiceWords) => (level > 1 ? "body2" : "caption")
+
 export function serviceText(words: ServiceWords, kit: Kit, width?: number) {
-  const name = kit.labelSize(`**${words.name.trim()}**`, words.short === true ? "body2" : "body", width)
-  const detail = detailOf(words)
-  const rest = detail === "" ? { w: 0, h: 0 } : kit.labelSize(detail, "caption", width)
+  const name = kit.labelSize(`**${words.name.trim()}**`, nameStyle(words), width)
+  const role = words.role.trim()
+  const technology = words.technology.trim()
+  const roleSize = role === "" ? { w: 0, h: 0 } : kit.labelSize(role, roleStyle(words), width)
+  const techSize = technology === "" ? { w: 0, h: 0 } : kit.labelSize(technology, "caption", width)
+  const parts = [name, ...(role === "" ? [] : [roleSize]), ...(technology === "" ? [] : [techSize])]
   const { lines } = serviceSizes(kit)
-  return { w: Math.ceil(Math.max(name.w, rest.w)), h: Math.ceil(name.h + (detail === "" ? 0 : lines + rest.h)) }
+  return {
+    w: Math.ceil(Math.max(...parts.map(({ w }) => w))),
+    h: Math.ceil(parts.reduce((sum, { h }) => sum + h, 0) + lines * (parts.length - 1)),
+  }
 }
 
-export function serviceFootprint(words: ServiceWords, kit: Kit, textWidth?: number) {
+export function serviceFootprint(words: ServiceWords, kit: Kit, textWidth?: number, stacked = false) {
   const { tile, gap } = serviceSizes(kit)
   const text = serviceText(words, kit, textWidth)
+  if (stacked) return { w: Math.max(tile, text.w), h: (tile > 0 ? tile + gap : 0) + text.h }
   return { w: (tile > 0 ? tile + gap : 0) + text.w, h: Math.max(tile, text.h) }
 }
 
-export function serviceTile(name: string, icon: string, look: ServiceLook, kit: Kit, side?: number): Child {
+export function serviceTile(
+  name: string,
+  icon: string,
+  look: ServiceLook,
+  kit: Kit,
+  side?: number,
+  owns = false,
+): Child {
   const sizes = serviceSizes(kit)
   const tile = side ?? sizes.tile
-  const symbol = Math.round((tile * sizes.symbol) / sizes.tile)
+  const symbol = Math.round(tile * symbolShare.lucide)
   const lit = look === "path"
   const glyph = icon.includes("/") ? icon : `lucide/${icon}`
   const packed = !glyph.startsWith("lucide/")
   return drawBlock({
     type: "frame",
-    name: `${name} tile`,
+    name: owns ? name : `${name} tile`,
     props: {
       box: box({ x: 0, y: 0, w: tile, h: tile }),
       sizing: fixed,
@@ -84,24 +99,23 @@ export function serviceTile(name: string, icon: string, look: ServiceLook, kit: 
 }
 
 export function serviceWords(name: string, words: ServiceWords, align: "left" | "center" | "right" = "left"): Child[] {
-  const detail = detailOf(words)
   const technology = words.technology.trim()
+  const role = words.role.trim()
   const named = textLayer(
     { name: `${name} name`, text: `**${words.name.trim()}**`, emphasis: "default", align },
-    {
-      style: words.short === true ? "body2" : "body",
-    },
+    { style: nameStyle(words) },
   )
-  if (detail === "") return [drawBlock(named)]
-  const said = textLayer({ name: `${name} words`, text: detail, emphasis: "default", align }, { style: "caption" })
-  const written = said.props?.text
-  if (typeof written !== "object" || technology === "") return [drawBlock(named), drawBlock(said)]
-  const start = written.chars.length - technology.length
-  const spans = [
-    ...(start > 0 ? [{ end: start }] : []),
-    { end: written.chars.length, color: { var: "text2" as const } },
-  ]
-  return [drawBlock(named), drawBlock({ ...said, props: { ...said.props, text: { ...written, spans } } })]
+  const roled = textLayer(
+    { name: `${name} words`, text: role, emphasis: "default", align },
+    { style: roleStyle(words) },
+  )
+  const teched = textLayer(
+    { name: `${name} technology`, text: technology, emphasis: "muted", align },
+    { style: "caption" },
+  )
+  return [named, ...(role === "" ? [] : [roled]), ...(technology === "" ? [] : [teched])].map((layer) =>
+    drawBlock(layer),
+  )
 }
 
 export function serviceMark(
@@ -113,6 +127,7 @@ export function serviceMark(
     rect,
     ground = false,
     flip = false,
+    stacked = false,
   }: {
     readonly name: string
     readonly words: ServiceWords
@@ -121,21 +136,29 @@ export function serviceMark(
     readonly rect: Rect
     readonly ground?: boolean
     readonly flip?: boolean
+    readonly stacked?: boolean
   },
   kit: Kit,
 ): Child {
-  const { gap, lines } = serviceSizes(kit)
+  const { gap, lines, tile } = serviceSizes(kit)
   const inset = ground ? kit.number("{space.300}") : 0
+  const align = stacked ? "center" : flip ? "right" : "left"
+  const symbol = tile > 0 ? [serviceTile(name, icon, look, kit, tile, !ground)] : []
   const frame: LayoutFrame = {
     type: "frame",
-    name,
+    name: ground || tile === 0 ? name : `${name} card`,
     props: {
       box: box(rect),
       sizing: fixed,
-      layout: { mode: "row", gap, padding: { t: 0, r: inset, b: 0, l: inset }, align: "center-left" },
+      layout: {
+        mode: stacked ? "column" : "row",
+        gap,
+        padding: { t: 0, r: inset, b: 0, l: inset },
+        align: stacked ? "top-center" : "center-left",
+      },
     },
     children: [
-      ...(serviceSizes(kit).tile > 0 && !flip ? [serviceTile(name, icon, look, kit)] : []),
+      ...(flip ? [] : symbol),
       {
         type: "frame",
         name: `${name} text`,
@@ -145,12 +168,12 @@ export function serviceMark(
             mode: "column",
             gap: lines,
             padding: { t: 0, r: 0, b: 0, l: 0 },
-            align: flip ? "top-right" : "top-left",
+            align: stacked ? "top-center" : flip ? "top-right" : "top-left",
           },
         },
-        children: serviceWords(name, words, flip ? "right" : "left"),
+        children: serviceWords(name, words, align),
       },
-      ...(serviceSizes(kit).tile > 0 && flip ? [serviceTile(name, icon, look, kit)] : []),
+      ...(flip ? symbol : []),
     ],
   }
   return ground
@@ -183,7 +206,7 @@ const symbols: readonly (readonly [RegExp, string])[] = [
 
 export function functionalSymbol(given: string, type: string, ...clues: readonly string[]) {
   const icon = given.trim()
-  if (icon !== "" && (!icon.includes("/") || icon.startsWith("lucide/"))) return icon
+  if (icon !== "") return icon
   if (/^(person|actor|user)$/iu.test(type.trim())) return "user"
   const words = [...clues, type].join(" ")
   return symbols.find(([pattern]) => pattern.test(words))?.[1] ?? "box"
@@ -191,8 +214,11 @@ export function functionalSymbol(given: string, type: string, ...clues: readonly
 
 export function tabSize(label: string, detail: string, kit: Kit) {
   const inset = kit.number("{space.300}")
-  const words = kit.labelSize(tabText(label, detail), "label")
-  return { w: Math.ceil(words.w + 2 * inset), h: kit.number("{space.600}") + kit.number("{space.050}") }
+  const words = kit.labelSize(`**${label.trim()}**${detail.trim() === "" ? "" : `   ${detail.trim()}`}`, "label")
+  return {
+    w: Math.ceil(words.w + 2 * inset + kit.number("{space.100}")),
+    h: kit.number("{space.600}") + kit.number("{space.050}"),
+  }
 }
 
 const tabText = (label: string, detail: string) =>
@@ -205,12 +231,14 @@ export function tabbedField(
     detail = "",
     rect,
     children,
+    at = 0,
   }: {
     readonly name: string
     readonly label: string
     readonly detail?: string
     readonly rect: Rect
     readonly children: readonly Child[]
+    readonly at?: number
   },
   kit: Kit,
 ): Child {
@@ -245,7 +273,7 @@ export function tabbedField(
         ...heading,
         props: {
           ...heading.props,
-          box: box({ x: 0, y: -tab.h, w: tab.w, h: tab.h }),
+          box: box({ x: at, y: -tab.h, w: tab.w, h: tab.h }),
           sizing: fixed,
           radius: "{radius.card}",
           fills: paint,
