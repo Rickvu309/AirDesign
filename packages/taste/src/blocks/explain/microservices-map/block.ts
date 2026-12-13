@@ -283,7 +283,7 @@ export const microservicesMap = defineBlock({
         {
           from: "Order service",
           to: "Charges",
-          says: "POST /charges",
+          says: "Charges cards",
           over: "HTTPS",
           kind: "call",
         },

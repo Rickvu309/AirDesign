@@ -973,7 +973,7 @@
     "sizing.componentView.slot.short": 140,
     "sizing.componentView.peopleGap": 120,
     "sizing.containerView.peopleGap": 112,
-    "sizing.containerView.card.w": 140,
+    "sizing.containerView.card.w": 180,
     "sizing.rows.tail": 24,
     "sizing.rows.labelPad": 8,
     "sizing.rows.row.text.w": 140,

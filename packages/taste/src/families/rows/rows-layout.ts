@@ -152,8 +152,9 @@ function tiers(input: RowsInput, kit: Kit): readonly Kit[] {
   ]
 }
 
-function fitted(input: RowsInput, kit: Kit): Rows {
-  const limit = input.fill || 0
+function fitted(given: RowsInput, kit: Kit): Rows {
+  const limit = given.fill || 0
+  const input = limit === 0 && given.fillHeight === undefined ? { ...given, fillHeight: 0 } : given
   let last: Rows | undefined
   let failure: unknown
   for (const each of tiers(input, kit)) {
@@ -315,6 +316,13 @@ function rowsOnce(
     limits.cardWidth ?? kit.number("{sizing.serviceCard.w}"),
     cardWidthOf(side.concat(outsiders), kit),
   )
+  const sideWidth = Math.max(
+    width,
+    Math.min(
+      width + kit.number("{space.1200}"),
+      ...side.map((part) => serviceFootprint(wordsOf(part, kit), kit).w + kit.number("{space.050}")),
+    ),
+  )
   const inset = kit.number("{part.boundary.zone.inset}")
   const boundaryStroke = kit.number("{part.boundary.weight}")
   const zoneGap = kit.number("{space.200}")
@@ -332,15 +340,27 @@ function rowsOnce(
   )
   const partnersOf = (part: ZonePart) =>
     keyedLinks.flatMap(({ from, to }) => (from === part.name.trim() ? [to] : to === part.name.trim() ? [from] : []))
+  const called = (part: ZonePart) =>
+    keyedLinks.every(({ from }) => from !== part.name.trim()) && keyedLinks.some(({ to }) => to === part.name.trim())
+  const crowds = (part: ZonePart) =>
+    called(part) &&
+    outsiders.some(
+      (other) => other !== part && !called(other) && partnersOf(other).some((at) => partnersOf(part).includes(at)),
+    )
   const sinks = above
     ? outsiders.filter((part) => {
         const partners = partnersOf(part)
-        return partners.length > 0 && partners.every((other) => !firstRow.has(other) && inside.has(other))
+        return (
+          partners.length > 0 &&
+          partners.every((other) => inside.has(other)) &&
+          (partners.every((other) => !firstRow.has(other)) || crowds(part))
+        )
       })
     : []
   const people = outsiders.filter((part) => !sinks.includes(part))
+  const natural = (part: ZonePart) => serviceFootprint(wordsOf(part, kit), kit).w + kit.number("{space.100}")
   const ownWidth = (part: ZonePart) =>
-    above ? Math.min(width, cardWidthOf([part], kit) + kit.number("{space.100}")) : width
+    above ? Math.min(Math.max(width, cardWidthOf([part], kit)) + kit.number("{space.1200}"), natural(part)) : width
   const peopleHeight = Math.max(0, ...people.map((part) => cardHeight(part, ownWidth(part), kit)))
   const peopleBand = people.length === 0 ? 0 : peopleHeight + gap.people
   const space = (count: number) => count * inner + Math.max(0, count - 1) * gap.column
@@ -359,7 +379,7 @@ function rowsOnce(
   const peopleWidth = above ? 0 : outsideRow(people.length)
   const zoneX = Math.max(0, (peopleWidth - boundariesWidth) / 2)
   const externalColumn = gap.externalColumn ?? gap.column
-  const graphWidth = Math.max(peopleWidth, zoneX + boundariesWidth + (side.length ? externalColumn + width : 0))
+  const graphWidth = Math.max(peopleWidth, zoneX + boundariesWidth + (side.length ? externalColumn + sideWidth : 0))
   const child: Child[] = []
 
   const tileSide = serviceSizes(kit).tile
@@ -600,7 +620,7 @@ function rowsOnce(
   }
   let sideY = top
   for (const [index, part] of side.entries()) {
-    const h = cardHeight(part, width, kit)
+    const h = cardHeight(part, sideWidth, kit)
     const aligned = side.length <= rowCentres.length
     const centre = aligned ? rowCentres[index] : undefined
     const rowTop = aligned ? rowTops[index] : undefined
@@ -608,7 +628,7 @@ function rowsOnce(
       sideY,
       sideTop && rowTop !== undefined ? rowTop : centre === undefined ? sideY : Math.min(centre - h / 2, bottom - h),
     )
-    child.push(...card(part, { x: left, y, w: width, h }, origin))
+    child.push(...card(part, { x: left, y, w: sideWidth, h }, origin))
     if (index > 0) gutters.push({ axis: "y", low: sideY - gap.side, high: y })
     bottom = Math.max(bottom, y + h)
     sideY = y + h + gap.side
