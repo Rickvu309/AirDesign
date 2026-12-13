@@ -182,7 +182,10 @@ describe("connector geometry", () => {
     ])
   })
 
-  it("refuses an architecture block whose connectors cross", () => {
+  it.each([
+    ["classic", '"Alpha to Gamma" crosses "Beta to Delta"'],
+    ["visual", '"Alpha to Gamma" and "Beta to Delta" would touch and read as one line'],
+  ])("refuses conflicting architecture connectors in %s notation", (notation, reason) => {
     const elements = ["Alpha", "Beta", "Delta", "Gamma"].map((name, index) => ({
       name,
       layer: index < 2 ? "Clients" : "Data",
@@ -195,8 +198,6 @@ describe("connector geometry", () => {
       { from: "Beta", to: "Delta", says: "Reads orders", over: "SQL" },
     ]
     const deck = { theme: style("consulting")!.theme, size: { w: 1920, h: 1080 } }
-    expect(() => block("architecture", { elements, links, path: [] }, deck)).toThrow(
-      '"Alpha to Gamma" crosses "Beta to Delta"',
-    )
+    expect(() => block("architecture", { elements, links, path: [], notation }, deck)).toThrow(reason)
   })
 })
