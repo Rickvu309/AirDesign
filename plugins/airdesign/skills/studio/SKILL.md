@@ -9,47 +9,31 @@ The realistic mode of the `figure` block. Read `figure` for technical figures an
 
 ## Draw a detailed component
 
-Work from a drawing when dimensions matter and say which details are illustrative. Build the silhouette first, then bores, seams, small bevels and fasteners. Give touching parts different finishes. Keep one unit. Round trig results with `Math.abs(x) < 1e-12 ? 0 : x`. Only technical figures need a lit part.
+Use one unit and a drawing for exact dimensions. Flag illustrative details. Start with the silhouette, then add bores, seams, bevels and fasteners. Vary finishes where parts touch. Round trig with `Math.abs(x) < 1e-12 ? 0 : x`. Only technical figures need a lit part.
 
-This radial bearing omits the cage and seals to show the balls.
+Omit the cage and seals to show the balls.
 
 ```
-const slide = insert({ kind: "slide" });
-const materials = ["steel", "chrome"].map(finish => ({name: finish, finish}));
-const race = (name, radius, bore) => ({
-  name,
-  material: "steel",
-  shape: { kind: "cylinder", radius, bore, height: 8, bevel: 0.4, segments: 80 },
-});
-const bearing = {
-  camera: { azimuth: 35, elevation: 42 },
-  studio: { materials },
-  parts: [
-    race("Outer race", 18, 14),
-    race("Inner race", 8, 5),
-    {
-      name: "Balls",
-      material: "chrome",
-      shape: { kind: "sphere", radius: 3, segments: 32 },
-      at: [11, 0, 0],
-      repeat: { count: 8, turn: 45 },
-    },
-  ],
-  pins: [
-    { on: "Outer race", label: "Outer race" },
-    { on: "Balls", label: "Rolling elements" },
-  ],
-};
-const target = insert({ kind: "block", block: "figure", parent: slide, ...bearing });
-target
+const slide=insert({kind:"slide"});
+const materials=["steel","chrome"].map(finish=>({name:finish,finish}));
+const race=(name,radius,bore)=>({name,material:"steel",
+  shape:{kind:"cylinder",radius,bore,height:8,bevel:0.4,segments:80}});
+const parts=[
+  race("Outer race",18,14),race("Inner race",8,5),
+  {name:"Balls",material:"chrome",shape:{kind:"sphere",radius:3,segments:32},
+   at:[11,0,0],repeat:{count:8,turn:45}}
+];
+const pins=[{on:"Outer race",label:"Outer race"},{on:"Balls",label:"Rolling elements"}];
+insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:35,elevation:42},
+  studio:{materials},parts,pins});
 ```
 
-- Give each part a unique `name`, a `material` name and a `shape`. Materials need a `name` and a `pattern`, six-digit hex `color` or `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel or glass). Tune `color`, `metalness`, `roughness`, `coat` and `transmission` (0 to 1), or `emission` (0 to 8). Only the nearest glass surface shows. Put solid details behind it. Emission brightens the surface without lighting other parts.
+- Each part needs a unique `name`, a `material` name and a `shape`. Give materials a `name` and a `pattern`, six-digit hex `color` or `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel or glass). Tune `metalness`, `roughness`, `coat` and `transmission` (0 to 1). Only the nearest glass surface shows. Place solids behind it. `emission` (0 to 8) brightens only the surface.
 - `studio.light` points toward the source [right,down,toward viewer]. Try `exposure` 0.1 to 4 and `ground` 0 to 1 for a soft shadow under the lowest point.
-- Parts shadow each other and the ground from the light, and creases and gaps darken. Tune `studio.shadows` { `softness` 0 to 1, default 0.4, a sharp to soft shadow edge; `occlusion` 0 to 1, default 1, how much nooks and the undersides of raised parts darken; `radius` in model units, default about a third of the model, the reach of that darkening }. Glass casts a light shadow. Lower `occlusion` for an even, catalogue look, as in `studio:{materials,shadows:{softness:0.8,occlusion:0.5}}`.
+- Parts cast shadows on each other and the ground. Glass casts a faint shadow. Set `studio.shadows` with `softness` (0 sharp to 1 soft, default 0.4), `occlusion` (0 to 1, default 1) for darker creases and `radius` for its reach in model units (default about a third of the model). Try `shadows:{softness:0.8,occlusion:0.5}` for even light.
 - Add `grain:{kind:"turned",pitch:0.24,strength:0.45}` to a material. `kind:"brushed"` draws along local x.
-- Try `{name:"Walnut",pattern:{kind:"wood",pitch:1.5}}`. Choose wood, stone, marble, carbon (fiber weave), knurl, grille, fabric, leather, frosted, sandblasted or galvanized. Each supplies a finish. Set `finish` or individual material values to override it. Add `grain` for tool marks.
-- Patterns turn and scale with each part. Set `pitch` in local units (0.01 to 5,000). Try 12 to 20 repeats across a face, fewer for marble. Lower `strength` for less color variation or `bump` for shallower relief (both 0 to 1). All three default to 1. Grille holes are shaded. Use an extrude with holes for openings you can see through.
+- Try `{name:"Walnut",pattern:{kind:"wood",pitch:1.5}}`. Choose wood, stone, marble, carbon (fiber weave), knurl, grille, fabric, leather, frosted, sandblasted or galvanized. Override a pattern’s finish with `finish` or material values.
+- Patterns follow the part. Set local `pitch` (0.01 to 5,000), `strength` for color variation and `bump` for relief (both 0 to 1). All default to 1. Try 12 to 20 repeats per face, fewer for marble. Grille holes are shaded. For openings use an extrude with holes.
 - Work in local coordinates, z up. Center a `box` with `size:[w,d,h]` or a `cylinder` with `radius,height` and optional `bore`. Both take `bevel` to round edges. A box takes `chamfer` instead for a flat cut. A `sphere` takes `radius`, a `torus` takes `radius,tube`. A `lathe` spins a closed `profile` of [z,radius]. A `tube` follows `points` with a `radius`. Use `smooth:false` for straight spans. Round shapes take 8 to 128 `segments`.
 - A `loft` joins 2 to 64 oval `sections` at z values rising by at least 0.01. Give [z,rx,ry], [z,rx,ry,cx,cy] or [z,rx,ry,cx,cy,twistDegrees]. Change twist by at most 90° per step. Raise `power` from 2 to 8 for rounded boxes.
 - An `extrude` lifts an `outline` of [x,y] by `height`. Keep `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]` apart and inside. Allow 768 points over 64 holes. Add `bevel` or `chamfer` to soften its top and bottom edges, under half its thinnest wall.
@@ -80,7 +64,7 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
   ]});
 ```
 
-For a soft form such as a mouse or a controller, subdivide a coarse cage of quads. Creases keep the base flat.
+Subdivide a quad cage for a soft shell. Creases keep the base flat.
 
 ```
 const slide = insert({kind:"slide"});
@@ -127,19 +111,19 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 
 ## Explain across slides
 
-Keep `studio`, `parts` and `groups` the same. Change `camera`, `pose`, `highlight` or `pins`. Add one slide per call. With Smart Move, present mode and the guest link crossfade the finished poses. Exports show each slide's pose.
+Keep `studio`, `parts` and `groups`. Vary `camera`, `pose`, `highlight` or `pins`. Add one slide per call. Smart Move crossfades poses in present mode and guest links. Exports keep each pose.
 
-Set `pose.apart` from 0 to 1. In `pose.parts`, name a part or group with `on`. Give `offset` and `about` as [x, y, z] within ±5000. `turn` takes [x, y, z] degrees within ±360 around `about` or the mean of the part positions. This step pulls the rotor out.
+Set `pose.apart` from 0 to 1. In `pose.parts`, name a part or group with `on`. Give `offset` and `about` as [x,y,z] within ±5000. `turn` takes [x,y,z] degrees within ±360 around `about` or the mean part position.
 
 ```
-const materials = [{ name: "steel", finish: "steel" }, { name: "copper", finish: "copper" }];
-const parts = [
-  { name: "Stator", material: "steel", shape: { kind: "cylinder", radius: 20, bore: 12, height: 30, segments: 64 } },
-  { name: "Rotor", material: "copper", shape: { kind: "cylinder", radius: 11, height: 30, segments: 64 } },
+const materials=["steel","copper"].map(finish=>({name:finish,finish}));
+const parts=[
+  {name:"Stator",material:"steel",shape:{kind:"cylinder",radius:20,bore:12,height:30,segments:64}},
+  {name:"Rotor",material:"copper",shape:{kind:"cylinder",radius:11,height:30,segments:64}}
 ];
-const slide = insert({ kind: "slide", transition: { kind: "smartMove", ms: 400 } });
-const pose = { apart: 0, parts: [{ on: "Rotor", offset: [0, 0, 36] }] };
-insert({ kind: "block", block: "figure", parent: slide, studio: { materials }, parts, pose, highlight: "Rotor" });
+const slide=insert({kind:"slide",transition:{kind:"smartMove",ms:400}});
+const pose={apart:0,parts:[{on:"Rotor",offset:[0,0,36]}]};
+insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pose,highlight:"Rotor"});
 ```
 
 ## Cut holes and pockets
