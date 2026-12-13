@@ -1,6 +1,6 @@
 {
   "block": "data-partitioning",
-  "definition": "sha256:3e01385df00fbbb83212f0a2497738f5e8454d5d2a7b91234454aee1860eeff8",
+  "definition": "sha256:41898a48fea9c307cf97ffcc2a412c36ec3c799294f03f0decdfc64e47fb65e5",
   "checklist": "sha256:db1aafaf832107e894e965dac00977197bde4a063e8f2b91db13d5cd6fe874ce",
   "judge": {
     "vendor": "anthropic",
@@ -8,49 +8,49 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:8df6aa0ce91f7c07fe65a9fe765cd77e102ae5038b93a3dbc637d413e178ccaa"
+    "house": "sha256:d574c044a6457b734a2f0671fa5d623d0d878688f5cff22d72bbb9f1d3010cf3"
   },
   "answers": {
     "house": {
       "data-partitioning-key-axis": {
         "answer": "yes",
-        "evidence": "The line 'Hash on customerId' names key and strategy, and four contiguous bucket cells 000-019, 020-039, 040-059 and 060-079 run left to right as the key-space axis."
+        "evidence": "The line 'Hash on customerId' names key and strategy, and four ordered buckets 000–019, 020–039, 040–059, 060–079 run left to right in one strip."
       },
       "data-partitioning-assignment": {
         "answer": "yes",
-        "evidence": "Arrows drop from bucket 000-019 to Shard 1, from 020-039 and 040-059 to Shard 2, and from 060-079 to Shard 3; hosts A, B and C appear only as Leader/Follower lines inside shards."
+        "evidence": "Each bucket has an arrow down to a shard box: 000–019 to Shard 1, 020–039 and 040–059 both to Shard 2, 060–079 to Shard 3; hosts A, B, C appear only as text inside shard boxes, so they read as hosts rather than shards."
       },
       "data-partitioning-replica-roles": {
         "answer": "yes",
-        "evidence": "Each shard box lists one Leader and two Followers, e.g. Shard 1 Leader A with Followers B and C, Shard 3 Leader C with Followers A and B."
+        "evidence": "Each shard box lists Leader and two Followers, e.g. Shard 1 has Leader: A, Follower: B, Follower: C, with leaders in bold."
       },
       "data-partitioning-hotspot": {
         "answer": "yes",
-        "evidence": "The blue outlined Bucket 020-039 cell itself carries the large blue '34% of writes' text and a thicker blue arrow into Shard 2."
+        "evidence": "Bucket 020–039 has a blue outline and the large blue '34% of writes' inside the bucket itself, and its arrow to Shard 2 is thicker and blue."
       },
       "data-partitioning-mapping-key": {
         "answer": "yes",
-        "evidence": "Grey arrows show bucket-to-shard mapping, Leader/Follower text shows replication, and the hotspot is labelled in place as 34% of writes; no legend is present."
+        "evidence": "Thin grey arrows carry bucket-to-shard assignment, replica roles are text lines inside shard boxes, and the hotspot is labelled in place as '34% of writes'; no legend is present or needed."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Bucket names are inside their cells and Shard names head their own boxes, so each label sits on the thing it names."
+        "evidence": "Labels sit inside the bucket and shard boxes they name, e.g. 'Bucket 040–059' in its own tile and 'Shard 3' heading its box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title 'One hash bucket accounts for 34% of writes' uses the same words as the cell label 'Bucket 020-039 34% of writes'."
+        "evidence": "The title says 'hash bucket' and 'writes', and the tiles use 'Bucket' and '34% of writes'; shards are 'Shard' throughout with Leader/Follower."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: four bucket cells side by side above three shard boxes."
+        "evidence": "No horizontal bars with category labels: the exhibit has a strip of four bucket tiles and three shard boxes."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only plain words and names appear (Bucket, Shard, Leader, Follower, Cosmos DB); no coined abbreviations."
+        "evidence": "Labels spell out Bucket, Shard, Leader and Follower; only 'Cosmos DB' and host letters A–C appear, with zones A–C stated in the subtitle."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy bold text on light grey cells and bright blue 34% text on white inside the outlined cell; the grey subtitle on white is readable."
+        "evidence": "Dark navy bold text on light grey tiles, the grey subtitle on white, and the large blue '34% of writes' on white all read clearly."
       }
     }
   },
@@ -211,6 +211,58 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text is dark on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:3e01385df00fbbb83212f0a2497738f5e8454d5d2a7b91234454aee1860eeff8",
+      "checklist": "sha256:db1aafaf832107e894e965dac00977197bde4a063e8f2b91db13d5cd6fe874ce",
+      "images": {
+        "house": "sha256:8df6aa0ce91f7c07fe65a9fe765cd77e102ae5038b93a3dbc637d413e178ccaa"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "data-partitioning-key-axis": {
+            "answer": "yes",
+            "evidence": "The line 'Hash on customerId' names key and strategy, and four contiguous bucket cells 000-019, 020-039, 040-059 and 060-079 run left to right as the key-space axis."
+          },
+          "data-partitioning-assignment": {
+            "answer": "yes",
+            "evidence": "Arrows drop from bucket 000-019 to Shard 1, from 020-039 and 040-059 to Shard 2, and from 060-079 to Shard 3; hosts A, B and C appear only as Leader/Follower lines inside shards."
+          },
+          "data-partitioning-replica-roles": {
+            "answer": "yes",
+            "evidence": "Each shard box lists one Leader and two Followers, e.g. Shard 1 Leader A with Followers B and C, Shard 3 Leader C with Followers A and B."
+          },
+          "data-partitioning-hotspot": {
+            "answer": "yes",
+            "evidence": "The blue outlined Bucket 020-039 cell itself carries the large blue '34% of writes' text and a thicker blue arrow into Shard 2."
+          },
+          "data-partitioning-mapping-key": {
+            "answer": "yes",
+            "evidence": "Grey arrows show bucket-to-shard mapping, Leader/Follower text shows replication, and the hotspot is labelled in place as 34% of writes; no legend is present."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bucket names are inside their cells and Shard names head their own boxes, so each label sits on the thing it names."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title 'One hash bucket accounts for 34% of writes' uses the same words as the cell label 'Bucket 020-039 34% of writes'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: four bucket cells side by side above three shard boxes."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only plain words and names appear (Bucket, Shard, Leader, Follower, Cosmos DB); no coined abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy bold text on light grey cells and bright blue 34% text on white inside the outlined cell; the grey subtitle on white is readable."
           }
         }
       }
