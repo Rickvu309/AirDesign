@@ -1,6 +1,6 @@
 import { type ColorVar, type NodeId, type TextStyleName, textFromMarkdown } from "@airdesign/doom"
 import type { Child, LayoutFrame, Place, TemplateNode, TemplateProps } from "../../../tree/index.js"
-import { drawBlock, keysOf } from "../../../tree/index.js"
+import { counts, drawBlock, keysOf } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { ZoneLink, ZonePart } from "../../../families/zones/index.js"
 
@@ -11,10 +11,22 @@ type Anatomy = "beside" | "below"
 export type FailoverSizes = {
   readonly tile: number
   readonly tileMost: number
+  readonly tileMid: number
   readonly tileLeast: number
   readonly posterTile: number
   readonly textGap: number
   readonly textMost: number
+  readonly textSteps: readonly number[]
+  readonly slack: number
+  readonly head: number
+  readonly symbol: number
+  readonly symbolWeight: number
+  readonly outline: number
+  readonly lostOutline: number
+  readonly outlineWeight: number
+  readonly failed: number
+  readonly statusInset: number
+  readonly statusGap: number
   readonly clear: number
   readonly pad: number
   readonly tab: number
@@ -26,6 +38,7 @@ export type FailoverSizes = {
 }
 
 const fixed = { w: "fixed", h: "fixed" } as const
+const splitting = counts({ words: 3 })
 const place = (box: Rect): Place => ({ box: { ...box, rotation: 0, flipH: false, flipV: false }, sizing: fixed })
 const zoneOf = ({ zone }: ZonePart) => zone?.trim() ?? ""
 
@@ -72,7 +85,7 @@ const wordsOf = ({ name, does, type, technology }: ZonePart): Words => ({
 
 type Measured = { readonly w: number; readonly h: number; readonly lines: readonly (readonly [string, number])[] }
 
-function measured(words: Words, most: number, kit: Kit): Measured {
+function measured(words: Words, most: number, slack: number, kit: Kit): Measured {
   const rows: (readonly [string, string, TextStyleName])[] = [
     ["name", `**${words.name}**`, "body"],
     ...(words.role === "" ? [] : [["role", words.role, "caption"] as const]),
@@ -83,7 +96,7 @@ function measured(words: Words, most: number, kit: Kit): Measured {
     return wide.w <= most ? wide : kit.labelSize(text, style, most)
   })
   return {
-    w: Math.ceil(Math.max(...sizes.map(({ w }) => w))) + 4,
+    w: Math.ceil(Math.max(...sizes.map(({ w }) => w))) + slack,
     h: Math.ceil(sizes.reduce((sum, { h }) => sum + h, 0)),
     lines: rows.map(([row], at) => [row, Math.ceil(sizes[at]!.h)] as const),
   }
@@ -115,7 +128,7 @@ function saysLines(says: string, split: boolean): readonly string[] {
     .split(/\s+/u)
     .filter((word) => word !== "")
   if (words.length === 0) return []
-  if (!split || words.length < 3) return [words.join(" ")]
+  if (!split || words.length < splitting.words) return [words.join(" ")]
   const half = words.join(" ").length / 2
   const cut = words
     .map((_, at) => at)
@@ -165,7 +178,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     onPath(link) ? "path" : lost.has(link.from) || lost.has(link.to) ? "lost" : "plain"
 
   const attempt = ([anatomy, tile, most, split]: readonly [Anatomy, number, number, boolean]) => {
-    const words = new Map(spots.map(({ part }) => [part.name, measured(wordsOf(part), most, kit)]))
+    const words = new Map(spots.map(({ part }) => [part.name, measured(wordsOf(part), most, sizes.slack, kit)]))
     const footprint = (name: string) => {
       const text = words.get(name)!
       return anatomy === "beside"
@@ -192,7 +205,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
         return a !== undefined && b !== undefined && Math.min(a, b) === at && Math.max(a, b) === at + 1
       })
       const widest = Math.max(0, ...crossing.map(labelWidth))
-      return widest + 2 * sizes.clear + sizes.end + 4 * sizes.lit + (at === 0 ? sizes.pad : 0)
+      return widest + 2 * sizes.clear + sizes.end + sizes.head + (at === 0 ? sizes.pad : 0)
     })
     const used = widths.reduce((sum, w) => sum + w, 0) + gaps.reduce((sum, w) => sum + w, 0) + sizes.pad
     const fieldH = 2 * sizes.pad + depth * rowHeight + (depth - 1) * sizes.pad
@@ -200,19 +213,11 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     return { anatomy, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height }
   }
   const tiles = (anatomy: Anatomy) =>
-    anatomy === "beside"
-      ? [sizes.tileMost, (sizes.tileMost + sizes.tile) / 2, sizes.tile, sizes.tileLeast]
-      : [sizes.posterTile]
+    anatomy === "beside" ? [sizes.tileMost, sizes.tileMid, sizes.tile, sizes.tileLeast] : [sizes.posterTile]
   const tried = prefer.flatMap((anatomy) =>
     tiles(anatomy).flatMap((tile) =>
-      [
-        [1, false],
-        [1, true],
-        [0.75, true],
-        [0.6, true],
-        [0.5, true],
-      ].map(([share, split]) =>
-        attempt([anatomy, tile, Math.round(sizes.textMost * Number(share)), Boolean(split)] as const),
+      [false, ...sizes.textSteps.map(() => true)].map((split, at) =>
+        attempt([anatomy, tile, at === 0 ? sizes.textMost : sizes.textSteps[at - 1]!, split] as const),
       ),
     ),
   )
@@ -253,7 +258,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
       anatomy === "beside"
         ? { x: 0, y: (size.h - tile) / 2, w: tile, h: tile }
         : { x: (size.w - tile) / 2, y: 0, w: tile, h: tile }
-    const glyph = Math.round(tile * 0.65)
+    const glyph = Math.round(tile * sizes.symbol)
     const ink: ColorVar = state === "path" ? "background" : state === "lost" ? "text2" : "text"
     const textX = anatomy === "beside" ? tile + sizes.textGap : 0
     const textY = anatomy === "beside" ? (size.h - text.h) / 2 : tile + sizes.textGap
@@ -286,8 +291,8 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
             ...(state === "path"
               ? {}
               : {
-                  strokes: [paint("text2", state === "lost" ? 0.28 : 0.46)],
-                  stroke: { weight: 2, align: "inside", dash: "solid" },
+                  strokes: [paint("text2", state === "lost" ? sizes.lostOutline : sizes.outline)],
+                  stroke: { weight: sizes.outlineWeight, align: "inside", dash: "solid" },
                 }),
           },
           [
@@ -296,7 +301,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
               symbolOf(part),
               { x: (tile - glyph) / 2, y: (tile - glyph) / 2, w: glyph, h: glyph },
               ink,
-              Math.max(2, Math.round((glyph / 24) * 1.55 * 10) / 10),
+              sizes.symbolWeight,
             ),
           ],
         ),
@@ -322,9 +327,10 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   const fields = regions.map((region, at) => {
     const top = regionTop(at)
     const alive = at === 1
+    const statusX = sizes.statusInset
     const tabOf = (said: string) => {
       const words = kit.labelSize(said, "label")
-      return { said, words, tabW: Math.ceil((sizes.status + 32 + words.w + sizes.clear) / 4) * 4 }
+      return { said, words, tabW: Math.ceil(statusX + sizes.status + sizes.statusGap + words.w + sizes.clear) }
     }
     const crossed = Math.min(
       Infinity,
@@ -341,7 +347,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     const fieldW = width - fieldX
     if (tabW > fieldW) refuse("primary", `give ${region} a shorter region name`)
     const origin = { x: fieldX, y: top + sizes.tab }
-    const headingX = sizes.clear - 4 + sizes.status + 8
+    const headingX = statusX + sizes.status + sizes.statusGap
     return [
       surface(
         `${region} tab`,
@@ -351,7 +357,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
           icon(
             `${region} status`,
             alive ? "circle-check" : "circle-x",
-            { x: sizes.clear - 4, y: (sizes.tab - sizes.status) / 2, w: sizes.status, h: sizes.status },
+            { x: statusX, y: (sizes.tab - sizes.status) / 2, w: sizes.status, h: sizes.status },
             alive ? "accent1" : "text2",
             2,
           ),
@@ -392,7 +398,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     const b = tileCentre(to)
     const rise = Math.abs(a.y - b.y) - tile / 2
     const run = Math.max(0, b.x - tile / 2 - sizes.end - a.x)
-    return Math.round(((rise + run / 2) / (rise + run)) * 1000) / 1000
+    return (rise + run / 2) / (rise + run)
   }
   const lineKeys = keysOf(links.map(({ from, to }) => `${from} to ${to}`))
   const arrows = links.map((link, at): Child => {
@@ -431,7 +437,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
               resize: "widthAndHeight" as const,
             },
           }),
-      strokes: [paint(color, state === "lost" ? 0.72 : 1)],
+      strokes: [paint(color, state === "lost" ? sizes.failed : 1)],
       stroke: { weight: lit ? sizes.lit : sizes.ordinary, align: "center", dash: state === "lost" ? "dash" : "solid" },
       geometry: {
         kind: "line",

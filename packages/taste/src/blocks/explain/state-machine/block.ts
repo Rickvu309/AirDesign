@@ -4,6 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { routeEdges, type Edge, type Rect } from "./state-machine-routes.js"
 
+const reading = counts({ stem: 5, matches: 2 })
 const initial = "$initial"
 const final = "$final"
 const bounds = counts({ states: 6, transitions: 8 })
@@ -254,7 +255,7 @@ export const stateMachine = defineBlock({
     boxes.set(final, finalBox)
 
     const stems = (words: string) =>
-      new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, 5)))
+      new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, reading.stem)))
     const heading = stems(props.heading)
     const nameOf = new Map(states.map(({ id, name }) => [id, name]))
     const scored = edges
@@ -266,7 +267,7 @@ export const stateMachine = defineBlock({
         ).length,
       }))
     const best = Math.max(0, ...scored.map(({ score }) => score))
-    const lit = best < 2 ? undefined : scored.find(({ score }) => score === best)!.edge.name
+    const lit = best < reading.matches ? undefined : scored.find(({ score }) => score === best)!.edge.name
     const litWeight = kit.number("{sizing.stateMachine.lit}")
     const shown = edges.map((edge) =>
       edge.name === lit ? { ...edge, words: edge.words.map((word) => `**${word}**`) } : edge,
