@@ -1,0 +1,29 @@
+{
+  "block": "architecture",
+  "variant": "zoned",
+  "definition": "sha256:d3f28ae8d3b7b44b4525bf805321af061c92a26b20fe22d2dd7a8b66254c7544",
+  "checklist": "sha256:76c47d7c6cd79b0beff69a9b91e52bfd05107ec95790c901948b8979f8479f63",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:3b41e038a303a2e2242ad057e9ef81a5a12341cf2c634b622fd468e158321036"
+  },
+  "answers": {
+    "house": {
+      "architecture-group-enclosure": {
+        "answer": "yes",
+        "evidence": "Order network has a single dashed perimeter around both subnets. Each subnet has its own perimeter around its card, with the Internet shop outside."
+      }
+    }
+  },
+  "decisions": {
+    "architecture-group-enclosure": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+      "reason": "The named order network encloses both subnets. The Internet heading labels one external client outside that network."
+    }
+  }
+}
