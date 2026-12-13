@@ -364,3 +364,4 @@ export {
   redactDeckSteps,
   redactable,
 } from "./redact/index.js"
+export { type PathOperation, clipPath, combinePaths, offsetPath, pathIslands, simplifyPath } from "./paths/index.js"

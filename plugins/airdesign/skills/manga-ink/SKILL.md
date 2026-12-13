@@ -37,6 +37,7 @@ Give dark materials different marks. Break a white reflection into short dashes 
 
 - Use `points` with widths for eyelashes, wind and folds. A zero width makes a fine tip. For a sharp corner switch to `d`.
 - Use `marks` for separate, nonoverlapping SVG shapes with one paint, for example `{marks:["M12 30l8 -15","M18 30l8 -15"],stroke:ink,strokeWidth:1}`. Give each mark its own move command. Keep an outline and its holes in one string, holes wound the other way. Strokes that overlap and need their own opacity or gradient go on separate paths. Dense fields can span several layers; split a field that exceeds the input limit.
+- Combine outlines with `{op:"union",of:[a,b]}`, or subtract, intersect or exclude. `{offset:4,join:"miter",of:a}` grows a shape or outlines a line; `{simplify:0.5,of:a}` drops points. `clip:{d,keep:"inside"}` on any path or tone keeps hatching inside hair.
 - A tone or field of marks can return several ids. Put a field you plan to revise in its own drawing so you replace it whole, and set its fill or stroke explicitly.
 
 ## Trace existing ink

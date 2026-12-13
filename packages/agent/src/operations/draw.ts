@@ -6,6 +6,7 @@ import { defineOperation, type OperationContext } from "../operation.js"
 import { brushLayers, markLayers, pieces, segmentsOf } from "../vector-path.js"
 import { readTone, toneLayers } from "../vector-tone.js"
 import { traceLayers } from "../vector-trace.js"
+import { shapedLayers } from "../vector-ops.js"
 
 type Fields = Record<string, unknown>
 const object = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v)
@@ -43,7 +44,7 @@ function placement(at: OperationContext, viewBox: unknown, box: unknown) {
   return { x: x + (w - width * scale) / 2 - left * scale, y: y + (h - height * scale) / 2 - top * scale, scale }
 }
 
-async function pathLayers(at: OperationContext, field: string, item: unknown, scale: number) {
+async function inkLayers(at: OperationContext, field: string, item: unknown, scale: number) {
   if (!object(item)) return invalid(at, field, "Give a path with d, points, mark, marks or trace and its paint.")
   const { d, points, mark, marks, between, tone, trace, target, ...look } = item
   const extra = Object.keys(look).find((k) => !looks.has(k))
@@ -223,7 +224,7 @@ export const draw = defineOperation({
     for (const [i, item] of paths.entries()) {
       await handBackIfDrawn()
       const field = "paths[" + String(i) + "]"
-      const { layers, look, target } = await pathLayers(at, field, item, scale)
+      const { layers, look, target } = await shapedLayers(at, field, item, scale, inkLayers)
       if (children.length + layers.length >= doom.limits.elements)
         return at.refuse(refused("limit", { field, note: "Split this drawing into fewer layers." }))
       const existing = target === undefined ? undefined : at.node(target, "target")
