@@ -276,3 +276,102 @@ it("runs the manga guide and lets a translator change a balloon independently", 
     expect.arrayContaining(["Tone", "Focus lines", "Balloon", "Border"]),
   )
 })
+
+it("screens a silhouette in source coordinates and leaves reverse-wound holes clear", async () => {
+  const { draw } = await canvas()
+  const d = "M0 0H80V80H0Z M20 20V60H60V20Z"
+  const layers = await draw([{ d, tone: { kind: "dots", pitch: 10, width: 6 }, name: "Sky" }], {
+    viewBox: [0, 0, 80, 80],
+    box: { x: 0, y: 0, w: 160, h: 160 },
+  })
+  let count = 0
+  for (const layer of layers) {
+    if (layer.type !== "shape" || layer.geometry?.kind !== "path") throw Error("expected editable tone")
+    expect(layer.name).toBe("Sky")
+    const { x, y, w, h } = layer.box!
+    for (const s of doom.pathSegments(layer.geometry.d)) {
+      if (s.kind === "move") count++
+      if (s.kind !== "close")
+        expect(Math.max(Math.abs(s.to.x * w + x - 76), Math.abs(s.to.y * h + y - 76))).toBeGreaterThan(40)
+    }
+  }
+  expect(count).toBe(48)
+})
+
+it("fades the weight across hatch rows and tapers speed lines toward their ends", async () => {
+  const { draw } = await canvas()
+  const d = "M0 0h100v30H0Z"
+  const layers = await draw(
+    ["hatch", "speed", "crosshatch"].map((kind) => ({ d, tone: { kind, pitch: 10, width: 6, endWidth: 2 } })),
+  )
+  const [hatch, speed, cross] = layers.map((layer) => {
+    if (layer.type !== "shape" || layer.geometry?.kind !== "path") throw Error("expected path")
+    return doom
+      .pathSegments(layer.geometry.d)
+      .map((s) =>
+        s.kind === "close"
+          ? s
+          : { kind: s.kind, to: { x: Math.round(s.to.x * layer.box!.w), y: Math.round(s.to.y * layer.box!.h) } },
+      )
+  })
+  expect(hatch?.filter((s) => s.kind === "move")).toHaveLength(3)
+  expect(hatch?.slice(0, 3)).toMatchObject([{ to: { x: 0, y: 0 } }, { to: { x: 100, y: 0 } }, { to: { x: 100, y: 6 } }])
+  expect(hatch?.at(-2)).toMatchObject({ to: { x: 0, y: 24 } })
+  expect(speed?.slice(0, 4)).toMatchObject([
+    { to: { x: 0, y: 0 } },
+    { to: { x: 100, y: 3 } },
+    { to: { x: 0, y: 6 } },
+    { kind: "close" },
+  ])
+  expect(cross?.filter((s) => s.kind === "move")).toHaveLength(13)
+})
+
+it("keeps angled textures inside a curved boundary with repeatable grain", async () => {
+  const { draw } = await canvas()
+  const paths = [
+    { d: "M0 0h100v100H0Z", fill: "background" },
+    ...["stipple", "diamonds", "dashes", "hatch"].map((kind) => ({
+      d: "M5 50a45 45 0 1 1 90 0a45 45 0 1 1-90 0Z",
+      tone: { kind, angle: 37, pitch: 8, width: 2 },
+      name: kind,
+    })),
+  ]
+  const once = await draw(paths)
+  expect(once.map((n) => n.type === "shape" && n.geometry)).toEqual(
+    (await draw(paths)).map((n) => n.type === "shape" && n.geometry),
+  )
+  for (const layer of once.slice(1)) {
+    if (layer.type !== "shape" || layer.geometry?.kind !== "path") throw Error("expected path")
+    const { x, y, w, h } = layer.box!
+    for (const s of doom.pathSegments(layer.geometry.d)) {
+      if (s.kind !== "close") expect(Math.hypot(x + s.to.x * w - 50, y + s.to.y * h - 50)).toBeLessThanOrEqual(45.01)
+    }
+  }
+})
+
+it("refuses invalid or unbounded tone before saving any ink", async () => {
+  const { run, view } = await canvas()
+  const tone = { kind: "dots", pitch: 8, width: 3 }
+  const d = "M0 0h80v80H0Z"
+  for (const patch of [
+    { d: "M0 0L80 80" },
+    { d: "M0 0H80M20 20h10v10Z" },
+    { target: "old" },
+    { stroke: "text" },
+    { tone: null },
+    ...[
+      { kind: "typo" },
+      { pitch: 0 },
+      { width: 9 },
+      { endWidth: -1 },
+      { angle: "45" },
+      { density: 1 },
+      { pitch: 0.001, width: 0.0005 },
+    ].map((extra) => ({ tone: { ...tone, ...extra } })),
+  ]) {
+    const before = view()
+    const result = await run("draw({parent,paths:[{d:'M0 0H1'}," + JSON.stringify({ d, tone, ...patch }) + "]})")
+    expect(result.fields).toMatchObject({ ok: false, field: "paths[1].tone" })
+    expect(view()).toBe(before)
+  }
+})

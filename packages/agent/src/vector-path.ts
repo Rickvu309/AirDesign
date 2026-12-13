@@ -1,6 +1,6 @@
 import { pathLimit, pathSegments, type Point } from "@airdesign/doom"
 
-type Segment = ReturnType<typeof pathSegments>[number]
+export type Segment = ReturnType<typeof pathSegments>[number]
 type Box = { x: number; y: number; w: number; h: number }
 type Path = { box: Box; d: string }
 type Sample = Point & { width: number }
@@ -144,6 +144,10 @@ export function pieces(segments: readonly Segment[], split: boolean): Path[] {
 export function markLayers(marks: readonly string[]): Path[] {
   const curves = marks.map((mark) => pathSegments(mark, true))
   if (!curves.length || curves.some((curve) => !bounds(curve))) return []
+  return packMarks(curves)
+}
+
+export function packMarks(curves: readonly (readonly Segment[])[]): Path[] {
   function pack(start: number, end: number): Path[] {
     const part = normalized(curves.slice(start, end).flat())
     if (!part) return []
