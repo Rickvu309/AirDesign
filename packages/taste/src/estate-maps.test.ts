@@ -143,7 +143,14 @@ describe("system-landscape", () => {
 describe("microservices-map", () => {
   it("draws events dashed and calls solid, each with its contract", () => {
     const { nodes } = drawn("microservices-map", {}, wide, deck.theme)
-    const lines = [...nodes.values()].filter((node) => doom.propOf(node, "geometry")?.kind === "line")
+    const lines = [...nodes.values()].filter(
+      (node) => doom.propOf(node, "geometry")?.kind === "line" && !doom.propOf(node, "name")?.includes(" owns "),
+    )
+    const tethers = [...nodes.values()].filter((node) => doom.propOf(node, "name")?.includes(" owns "))
+    expect(tethers.map((node) => doom.propOf(node, "name"))).toEqual([
+      "Charges owns Ledger",
+      "Order service owns Order store",
+    ])
     const dashed = lines.filter((node) => doom.propOf(node, "stroke")?.dash === "dash")
     expect(lines).toHaveLength(3)
     expect(dashed.map((node) => doom.propOf(node, "text")?.chars)).toEqual([

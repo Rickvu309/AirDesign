@@ -10,7 +10,7 @@ type Entry = Readonly<Record<string, unknown>>
 
 const reserved: ReadonlySet<string> = new Set(["title", "finding"])
 const { headlineWords, steps, kept } = counts({ headlineWords: 4, steps: 4, kept: 2 })
-export const { cutCalls, orderCalls, nearMiss } = counts({ cutCalls: 36, orderCalls: 4, nearMiss: 15 })
+export const { cutCalls, orderCalls, nearMiss } = counts({ cutCalls: 24, orderCalls: 4, nearMiss: 15 })
 
 const isEntry = (value: unknown): value is Entry => typeof value === "object" && value !== null && !Array.isArray(value)
 const words = (text: string) => text.trim().split(/\s+/u).filter(Boolean)

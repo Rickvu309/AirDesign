@@ -34,6 +34,7 @@ export type RowsInput = {
     readonly spine?: number
     readonly most?: number
   }
+  readonly tethers?: readonly (readonly [string, string])[]
   readonly sideTop?: boolean
   readonly above?: boolean
   readonly snake?: boolean

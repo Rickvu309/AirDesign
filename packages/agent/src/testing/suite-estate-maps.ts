@@ -17,7 +17,7 @@ const texts = (end: doom.Doom) =>
     return [
       {
         text: wordsOn(end, node),
-        line: geometry?.kind === "line",
+        line: geometry?.kind === "line" && !(doom.propOf(node, "name") ?? "").includes(" owns "),
         dashed: geometry?.kind === "line" && doom.propOf(node, "stroke")?.dash === "dash",
         zone: isZone(end, node),
       },
