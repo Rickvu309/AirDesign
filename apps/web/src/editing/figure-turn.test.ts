@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { dragged, stepped, turnStops, wrapped } from "./figure-turn"
+import { dragged, poseProps, stepped, turnStops, wrapped } from "./figure-turn"
 
 const start = { azimuth: -40, elevation: 28, apart: 0.5 }
 
@@ -24,5 +24,10 @@ describe("turning a figure by hand", () => {
     expect(stepped(start, "ArrowRight").azimuth).toBe(-40 - turnStops.step)
     expect(stepped(start, "ArrowDown").elevation).toBe(28 + turnStops.tilt)
     expect(stepped({ ...start, elevation: turnStops.low }, "ArrowUp").elevation).toBe(turnStops.low)
+  })
+
+  it("keeps each posed part where the agent put it when a person turns the figure", () => {
+    const parts = [{ on: "Rotor", offset: [0, 0, 40] }]
+    expect(poseProps(dragged({ ...start, parts }, 30, 0)).pose).toEqual({ apart: 0.5, parts })
   })
 })

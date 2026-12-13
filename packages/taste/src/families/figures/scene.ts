@@ -285,12 +285,18 @@ export function readCamera(raw: unknown): Camera {
   }
 }
 
-export function readPose(raw: unknown) {
+export function readPose(raw: unknown): { readonly apart: number; readonly parts?: unknown } {
   if (raw === undefined) return { apart: 0 }
-  if (isRecord(raw)) exact(raw, "pose", ["apart"], "pose takes apart, a number from 0 to 1")
+  if (isRecord(raw)) exact(raw, "pose", ["apart", "parts"], "pose takes apart, a number from 0 to 1, and parts")
   const apart = isRecord(raw) ? raw.apart : undefined
   if (typeof apart !== "number" || !(apart >= 0 && apart <= 1))
     return fail("pose", "pose apart is a number from 0 to 1: 0 assembled, 1 taken apart by each group's apart")
+  return isRecord(raw) && raw.parts !== undefined ? { apart, parts: raw.parts } : { apart }
+}
+
+function technicalPose(raw: unknown) {
+  const { apart, parts } = readPose(raw)
+  if (parts !== undefined) fail("pose", "pose parts moves parts of a studio figure; add studio to pose each part")
   return { apart }
 }
 
@@ -411,7 +417,7 @@ export function readScene(raw: unknown): Scene {
   const lit = readHighlight(highlight, [...bodyNames, ...read.map(({ name }) => name)])
   return {
     camera: readCamera(camera),
-    pose: readPose(pose),
+    pose: technicalPose(pose),
     groups: read,
     parts: all,
     ...(lit === undefined ? {} : { highlight: lit }),

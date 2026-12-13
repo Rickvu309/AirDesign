@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
+import { figureTween, type FigureTween } from "@/present/figure-morph"
 
-export type LayerPairs = readonly (readonly [string, string])[]
+export type LayerPairs = readonly (readonly [string, string] | readonly [string, string, FigureTween])[]
 
 type Named = readonly (readonly [string, doom.NodeId])[]
 
@@ -35,8 +36,14 @@ function paired(from: Named, to: Named): [doom.NodeId, doom.NodeId][] {
 export function morphPairs(view: doom.Doom, from: doom.NodeId | undefined, to: doom.NodeId | undefined): LayerPairs {
   if (from === undefined || to === undefined) return []
   return paired(named(doom.childrenOf(view, from)), named(doom.childrenOf(view, to))).flatMap(([left, right]) =>
-    isFigure(view, left) && isFigure(view, right)
-      ? paired(leavesOf(view, left), leavesOf(view, right))
-      : [[left, right]],
+    isFigure(view, left) && isFigure(view, right) ? figurePairs(view, left, right) : [[left, right]],
   )
+}
+
+function figurePairs(view: doom.Doom, left: doom.NodeId, right: doom.NodeId): LayerPairs {
+  const leaves = paired(leavesOf(view, left), leavesOf(view, right))
+  const moving = figureTween(view, left, right)
+  if (moving === undefined) return leaves
+  const [leaving, arriving] = moving.pair
+  return [...leaves.filter(([from]) => from !== leaving), [leaving, arriving, moving.tween]]
 }

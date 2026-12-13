@@ -20,6 +20,7 @@ import {
   type Studio,
   readStudio,
   liveStudio,
+  studioBetween,
   paintStudio,
   figureCaps,
   liveFigure,
@@ -160,7 +161,10 @@ export const figure = defineBlock({
       {},
     ),
     camera: field<Angles>("{ azimuth: -360 to 360, elevation: 10 to 80 } in degrees", counts(viseCamera)),
-    pose: field<{ readonly apart: number }>("{ apart: 0 to 1 }", { apart: 0 }),
+    pose: field<{ readonly apart: number }>(
+      "{ apart: 0 to 1, parts?: [{ on: a studio part or group, offset: [x, y, z], turn: [x, y, z] degrees, about?: [x, y, z] }] }",
+      { apart: 0 },
+    ),
     groups: listed(list(item("{ name, apart: [x, y, z] }"), viseGroups, figureCaps.groups)),
     parts: listed(
       list(
@@ -246,9 +250,13 @@ export const figure = defineBlock({
       title.trim() === "" && subtitle.trim() === "" ? [drawing] : [header, drawing],
     )
   },
-  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough }) => {
+  sketch: ({ title: _title, subtitle: _subtitle, ...scene }, kit, theme, { w, h, rough, between }) => {
     const { studio, ...technical } = scene
-    const read = Object.keys(studio).length ? readStudio(scene) : readScene(technical)
+    const read = !Object.keys(studio).length
+      ? readScene(technical)
+      : between === undefined
+        ? readStudio(scene)
+        : studioBetween(between.from as Readonly<Record<string, unknown>>, scene, between.t)
     if ("lit" in read) return liveStudio(read, { w, h, ...looks(kit, read) }, rough === true)
     return liveFigure(
       read,

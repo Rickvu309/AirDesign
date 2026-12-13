@@ -3,7 +3,12 @@ import { type Sketch, propsAt, sketchAt } from "@airdesign/taste"
 import { loadBlocks, unloadedBlocks } from "@airdesign/taste/browser"
 import { arrowOf } from "@/lib/gestures"
 
-export type FigurePose = { readonly azimuth: number; readonly elevation: number; readonly apart: number }
+export type FigurePose = {
+  readonly azimuth: number
+  readonly elevation: number
+  readonly apart: number
+  readonly parts?: unknown
+}
 
 export type LiveFigure = {
   readonly start: FigurePose
@@ -24,14 +29,14 @@ export function poseOf(view: doom.Doom, block: doom.NodeId): FigurePose | undefi
   const origin = doom.propOf(view.nodes.get(block), "origin")
   if (origin === undefined || unloadedBlocks([origin.block]).length > 0) return undefined
   const { camera, pose } = propsAt(origin) as { camera: Omit<FigurePose, "apart">; pose: { apart: number } }
-  return { azimuth: camera.azimuth, elevation: camera.elevation, apart: pose.apart }
+  return { azimuth: camera.azimuth, elevation: camera.elevation, ...pose }
 }
 
 export const loadFigures = (): Promise<void> => loadBlocks([figureBlock]).catch(() => undefined)
 
-export const poseProps = ({ azimuth, elevation, apart }: FigurePose) => ({
+export const poseProps = ({ azimuth, elevation, apart, parts }: FigurePose) => ({
   camera: { azimuth, elevation },
-  pose: { apart },
+  pose: parts === undefined ? { apart } : { apart, parts },
 })
 
 export const wrapped = (degrees: number) => {
@@ -59,9 +64,19 @@ export function stepped(pose: FigurePose, key: string): FigurePose {
   }
 }
 
+const keptParts = (props: Readonly<Record<string, unknown>>) => {
+  const { pose } = props
+  return typeof pose === "object" && pose !== null && "parts" in pose ? { parts: pose.parts } : {}
+}
+
 export const afterPaint = (done: () => void) => requestAnimationFrame(() => requestAnimationFrame(done))
 
-function paintSketch(context: CanvasRenderingContext2D, sketch: Sketch, size: { w: number; h: number }, rough = false) {
+export function paintSketch(
+  context: CanvasRenderingContext2D,
+  sketch: Sketch,
+  size: { w: number; h: number },
+  rough = false,
+) {
   const { width, height } = context.canvas
   context.setTransform(width / size.w, 0, 0, height / size.h, 0, 0)
   context.clearRect(0, 0, size.w, size.h)
@@ -155,7 +170,7 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
   }
   draw(first)
   return {
-    start: { ...first.camera, apart: first.apart },
+    start: { ...first.camera, apart: first.apart, ...keptParts(origin.props) },
     draw: (pose, rough = false) => {
       const sketch = sketchOf(pose, rough)
       if (sketch !== undefined) draw(sketch, rough)
