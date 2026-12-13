@@ -5,6 +5,7 @@ dependencies:
   - packages/taste/files
   - packages/taste/src/families/figures/solids
   - packages/taste/src/tree
+  - packages/taste/src/families/packed
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]

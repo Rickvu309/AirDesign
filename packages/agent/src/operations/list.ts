@@ -8,6 +8,7 @@ import { findings } from "./findings.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
 import { icons } from "./icons.js"
+import { importModel } from "./import-model.js"
 import { insert } from "./insert.js"
 import { makeTemplate } from "./make-template.js"
 import { move } from "./move.js"
@@ -40,6 +41,7 @@ export const operations = {
   get,
   group,
   icons,
+  importModel,
   insert,
   makeTemplate,
   move,

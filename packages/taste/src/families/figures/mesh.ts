@@ -23,6 +23,7 @@ import { cylinderBands, helix, latheBands, revolve, sphereBands, torusBands } fr
 import { smoothFields, smoothMesh, wantsSmooth } from "./mesh-subdivide.js"
 import { hollowTube, thinnestWall, walledProfile } from "./mesh-hollow.js"
 import { extrude, tube, tubeFrames } from "./mesh-sweep.js"
+import { angled, unpacked } from "./mesh-data.js"
 
 export type { Vertex } from "./mesh-math.js"
 
@@ -38,7 +39,7 @@ const fields: Readonly<Record<string, readonly string[]>> = {
   tube: ["points", "radius", "segments", "smooth", "wall"],
   extrude: ["outline", "height", "holes", "bevel", "chamfer"],
   loft: ["sections", "power", "segments"],
-  mesh: ["vertices", "faces", "normals", ...smoothFields],
+  mesh: ["vertices", "faces", "normals", "data", ...smoothFields],
 }
 
 const isShape = (value: unknown): value is Shape => typeof value === "object" && value !== null && !Array.isArray(value)
@@ -195,7 +196,8 @@ function torus(shape: Shape, emit: Emit) {
   revolve(torusBands(radius, thickness, segments), segments, emit, sweepOf(shape))
 }
 
-function wired(shape: Shape, emit: Emit) {
+function wired(raw: Shape, emit: Emit) {
+  const shape = unpacked(raw)
   const vertices = points(list(shape, "vertices", figureFacts.triple, meshFacts.mostVertices, figureFacts.triple))
   const faces = shape.faces
   if (!Array.isArray(faces) || faces.length < 1 || faces.length > meshFacts.mostFaces)
@@ -231,24 +233,31 @@ function wired(shape: Shape, emit: Emit) {
       ? undefined
       : points(list(shape, "normals", vertices.length, vertices.length, figureFacts.triple))
   if (given?.some((n) => length(n) < figureFacts.smallest)) refuse("give each mesh normal a direction, not [0, 0, 0]")
-  const normalOf = given ? (at: number) => unit(given[at]!) : creased(vertices.length, corners, facing)
+  const normalOf = given
+    ? (at: number) => unit(given[at]!)
+    : creased(vertices.length, corners, facing, raw.data === undefined ? undefined : angled(vertices, corners, facing))
   corners.forEach((corner, index) => {
     const [a, b, c] = corner.map((at, slot): Vertex => ({ p: vertices[at]!, n: normalOf(at, index, slot) }))
     emit(a!, b!, c!)
   })
 }
 
-function creased(count: number, corners: readonly (readonly number[])[], facing: readonly Point[]) {
+function creased(
+  count: number,
+  corners: readonly (readonly number[])[],
+  facing: readonly Point[],
+  weigh = (index: number, _slot: number) => facing[index]!,
+) {
   const groups: { seed: Point; sum: Point }[][] = Array.from({ length: count }, () => [])
   const chosen = corners.map((corner, index) =>
-    corner.map((at) => {
+    corner.map((at, slot) => {
       const seed = unit(facing[index]!)
       const group = groups[at]!.find((each) => dot3(each.seed, seed) >= creaseCos)
       if (group) {
-        group.sum = add(group.sum, facing[index]!)
+        group.sum = add(group.sum, weigh(index, slot))
         return group
       }
-      const made = { seed, sum: facing[index]! }
+      const made = { seed, sum: weigh(index, slot) }
       groups[at]!.push(made)
       return made
     }),
