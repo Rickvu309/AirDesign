@@ -329,6 +329,7 @@ function findLane({
         const spot = spots.find(
           ({ plate, carrier }) =>
             plate.x >= 0 &&
+            plate.y >= 0 &&
             plate.x + plate.w <= reach &&
             boxes.every((box) => !overlaps(box, plate)) &&
             clearOfOwn(segments, plate, carrier, kit.number("{sizing.rows.textSlack}")) &&
