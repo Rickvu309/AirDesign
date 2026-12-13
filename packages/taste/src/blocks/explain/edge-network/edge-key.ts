@@ -1,4 +1,4 @@
-import { drawBlock, type LayoutFrame } from "../../../tree/index.js"
+import { drawBlock, type Child, type LayoutFrame, type Place } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import type { LegendEntry } from "../../../parts/index.js"
 import { flat, hug } from "../../../families/maps/index.js"
@@ -8,12 +8,6 @@ export type Role = (typeof roles)[number]
 
 const box = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false } as const
 
-const roleNames: Readonly<Record<Role, string>> = {
-  viewer: "Viewer",
-  pop: "Point of presence (CloudFront)",
-  "regional-cache": "Regional edge cache",
-  origin: "Origin (Amazon S3)",
-}
 export const nextRoles = {
   viewer: ["pop"],
   pop: ["regional-cache", "origin"],
@@ -49,15 +43,66 @@ export function serviceMark(name: string, glyph: string, side: SizeName): Return
   })
 }
 
+export function markOf(kit: Kit, role: Role, name: string, place: Place): Child {
+  const { part, props } = roleMarks[role]
+  const mark = kit.part(part, { name, ...props }, place)
+  return role === "origin"
+    ? drawBlock({
+        type: mark.type,
+        name: mark.name,
+        props: { ...mark.props, fills: [{ kind: "solid", color: { var: "text" } }] },
+      })
+    : mark
+}
+
+const listed = (names: readonly string[]) =>
+  names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)!}`
+
 export function keyOf(
-  present: ReadonlySet<Role>,
+  sites: readonly { readonly name: string; readonly type: Role; readonly technology: string }[],
   services: ReadonlyMap<string, string>,
   { side, width }: { readonly side: SizeName; readonly width: SizeName },
   kit: Kit,
 ): LayoutFrame {
   const gap = "{space.100}"
-  const entryOf = (role: Role): LegendEntry => ({ ...roleMarks[role], words: roleNames[role], key: `Key: ${role}` })
-  const endpoints = roles.filter((role) => role !== "viewer" && present.has(role)).map(entryOf)
+  const of = (role: Role) => sites.filter(({ type }) => type === role)
+  const where = (role: Role) => listed(of(role).map(({ name }) => name.trim()))
+  const tech = (role: Role) => {
+    const named = [...new Set(of(role).map(({ technology }) => technology.trim()))]
+    return named.length === 1 && named[0] !== "" ? `${named[0]!} ` : ""
+  }
+  const words: Readonly<Record<Role, string>> = {
+    viewer: `Viewers in ${where("viewer")}`,
+    pop: `${tech("pop")}points of presence in ${where("pop")}`,
+    "regional-cache": `Regional cache in ${where("regional-cache")}`,
+    origin: `${tech("origin")}origin in ${where("origin")}`,
+  }
+  const row = (role: Role): LayoutFrame => ({
+    type: "frame",
+    name: `Key: ${role}`,
+    props: { sizing: { w: "fill", h: "hug" }, layout: { mode: "row", align: "center-left", gap, padding: flat } },
+    children: [
+      markOf(kit, role, `Key mark: ${role}`, { box: { ...box, w: side, h: side }, sizing: { w: "fixed", h: "fixed" } }),
+      kit.part(
+        "label",
+        {
+          name: `Key words: ${role}`,
+          text: words[role].replace(/^./u, (first) => first.toUpperCase()),
+          size: "caption",
+        },
+        { sizing: { w: "fill", h: "hug" } },
+      ),
+    ],
+  })
+  const group = (heading: string, members: readonly Role[]): readonly Child[] => {
+    const present = members.filter((role) => of(role).length > 0)
+    return present.length === 0
+      ? []
+      : [
+          kit.part("label", { name: `Key heading: ${heading}`, text: heading, size: "subheading" }, { sizing: hug }),
+          ...present.map(row),
+        ]
+  }
   const badges = [...services].map(([glyph, name]): LayoutFrame => ({
     type: "frame",
     name: `Key service: ${glyph}`,
@@ -80,16 +125,8 @@ export function keyOf(
       layout: { mode: "column", align: "top-left", gap, padding: flat },
     },
     children: [
-      kit.part(
-        "legend",
-        { name: "Viewer key", entries: [entryOf("viewer")], flow: "column", sampleSize: "native", spacing: "chart" },
-        { sizing: hug },
-      ),
-      kit.part(
-        "legend",
-        { name: "Endpoint key", entries: endpoints, flow: "column", sampleSize: "cell", spacing: "chart" },
-        { sizing: hug },
-      ),
+      ...group("Viewer requests", ["viewer", "pop"]),
+      ...group("Cache misses", ["regional-cache", "origin"]),
       ...(badges.length === 0
         ? []
         : [

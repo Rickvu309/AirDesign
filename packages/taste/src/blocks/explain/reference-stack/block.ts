@@ -9,9 +9,8 @@ import {
   type Property,
   quote,
 } from "../../../tree/index.js"
-import { columnFrame, drawBlock, gridFrame, noPadding, type Child, type LayoutFrame } from "../../../tree/index.js"
+import { drawBlock, noPadding, type LayoutFrame, type Place } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { besideHeight, iconBeside } from "../../../families/labels/index.js"
 import { chartHeader, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
@@ -255,155 +254,212 @@ function narrowest(list: readonly Band[], rails: number, room: Room) {
   return stack + rails * (room.gap + room.rail)
 }
 
-function bandHeight(list: readonly Band[], room: Room, chipWidth: number, kit: Kit, icons: boolean) {
-  const chipInset = kit.number(icons ? "{part.node.inset.compact}" : "{part.node.inset.detail}")
-  const beside = { inset: chipInset, icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") }
-  const tallest = Math.max(
-    ...list.flatMap(({ name, chips }) => [
-      kit.labelSize(`**${name.trim()}**`, room.big ? "body" : "body2", room.name).h,
-      ...chips.map((chip) =>
-        icons && iconOf(chip) !== ""
-          ? besideHeight(`**${nameOf(chip).trim()}**`, chipWidth, beside, kit)
-          : kit.labelSize(`**${nameOf(chip).trim()}**`, "caption", chipWidth - 2 * chipInset).h + 2 * chipInset,
-      ),
-    ]),
-  )
-  return Math.ceil(tallest + 2 * (icons ? room.iconInset : room.inset))
+type StackRoom = { readonly w: number; readonly h: number }
+
+const at = (x: number, y: number, w: number, h: number): Place => ({
+  box: { x, y, w, h, rotation: 0, flipH: false, flipV: false },
+  sizing: { w: "fixed", h: "fixed" },
+})
+
+function paint(color: "accent1" | "text2" | "background" | "background2") {
+  return [{ kind: "solid" as const, color: { var: color } }]
 }
 
-type Placed = { readonly key: string; readonly chipKeys: readonly string[]; readonly at: number }
-
-function band(
+function stack(
+  input: Input,
   kit: Kit,
-  { name, chips }: Band,
-  { key, chipKeys, at }: Placed,
-  count: number,
-  room: Room,
-  height: number,
-  icons: boolean,
-): Child {
-  const edge = icons ? room.iconInset : room.inset
-  const inset = { t: edge, r: room.inset, b: edge, l: room.inset }
-  return kit.part(
-    "card",
-    { name: `Band: ${key}` },
-    {
-      sizing: { w: "fill", h: "fill", minH: height },
-      cell: { row: at, col: 0 },
-      layout: {
-        mode: "grid",
-        columns: [{ px: room.name }, { fr: 1 }],
-        rows: [{ fr: 1 }],
-        gap: room.gap,
-        padding: inset,
-      },
-      children: [
-        columnFrame(
-          `Name: ${key}`,
-          { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: 0 }, align: "center-left" },
-          [
-            kit.part("label", {
-              name: `Band name: ${key}`,
-              text: name.trim(),
-              size: room.big ? "heading-compact" : "subheading",
-            }),
-          ],
-        ),
-        columnFrame(
-          `Held: ${key}`,
-          { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: 1 }, align: "center-left" },
-          [
-            gridFrame(
-              `Chips: ${key}`,
-              {
-                sizing: { w: "fill", h: "hug" },
-                columns: Array.from({ length: count }, () => ({ fr: 1 })),
-                rows: ["hug"],
-                gap: room.chipGap,
-              },
-              chips.map((chip, each) => {
-                const icon = icons ? iconOf(chip) : ""
-                return iconBeside(
-                  kit.part(
-                    "node",
-                    {
-                      name: `Chip: ${chipKeys[each]!}`,
-                      text: nameOf(chip).trim(),
-                      icon,
-                      ...(icons ? { inset: "compact" } : {}),
-                      tone: "plain",
-                      size: "detail",
-                      align: icon === "" ? "center" : "left",
-                    },
-                    { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: each } },
-                  ),
-                )
-              }),
-            ),
-          ],
-        ),
-      ],
-    },
-  )
-}
-
-function stack(input: Input, kit: Kit, form: "slide" | "poster"): LayoutFrame {
+  form: "slide" | "poster",
+  { w, h }: StackRoom,
+  focus: readonly string[] | null,
+): LayoutFrame {
   const { bands: list, rails } = input
   checked(input, limitsOf(form, rails.length), form)
   const room = roomOf(kit, form, input)
-  const count = across(list)
+  const size = (name: string) => kit.number(`{sizing.referenceStack.${name}}`)
   const bandKeys = keysOf(list.map(({ name }) => name))
   const chipKeys = keysOf(list.flatMap(({ chips }) => chips.map(nameOf)))
-  const icons = iconsOn(kit)
   const railKeys = keysOf(rails.map(({ name }) => name))
-  const page = kit.number("{sizing.zonePoster.w}")
-  const chipWidth =
-    form === "slide" ? room.chip : Math.floor((page - narrowest(list, rails.length, { ...room, chip: 0 })) / count)
-  const height = bandHeight(list, room, chipWidth, kit, icons)
-  let chipAt = 0
-  return gridFrame(
-    "Stack",
-    {
-      sizing: { w: "fill", h: "fill" },
-      columns: [{ fr: 1 }, ...rails.map(() => ({ px: room.rail }))],
-      rows: list.map(() => ({ fr: 1 })),
-      gap: room.gap,
-    },
-    [
-      ...list.map((each, at) => {
-        const keys = chipKeys.slice(chipAt, (chipAt += each.chips.length))
-        return band(kit, each, { key: bandKeys[at]!, chipKeys: keys, at }, count, room, height, icons)
-      }),
-      ...rails.map(({ name, icon = "" }, at) => {
-        const mark = iconsOn(kit) ? icon.trim() : ""
-        const rail = kit.part(
-          "node",
-          {
-            name: `Rail: ${railKeys[at]!}`,
-            text: name.trim(),
-            icon: mark,
-            tone: "plain",
-            emphasis: "emphasised",
-            size: "detail",
-            inset: "compact",
-            align: mark === "" ? "center" : "left",
-          },
-          { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: at + 1, rowSpan: list.length } },
-        )
-        const stroke = rail.props?.stroke
-        return iconBeside(
-          typeof stroke === "object"
-            ? drawBlock({
-                type: rail.type,
-                name: rail.name,
-                props: { ...rail.props, stroke: { ...stroke, weight: kit.number("{sizing.referenceStack.lit}") } },
-                ...(rail.children === undefined ? {} : { children: rail.children }),
-              })
-            : rail,
-        )
-      }),
-    ],
+  const icons = iconsOn(kit)
+  const lit = new Set(
+    focus === null
+      ? rails.map(({ name }) => name.trim())
+      : focus.map((name) =>
+          rails.some((rail) => rail.name.trim() === name.trim())
+            ? name.trim()
+            : refuse("focus", `no rail is named ${name.trim()}: name one from rails`),
+        ),
   )
+  const railW = room.rail + room.gap
+  const railsX = w - rails.length * railW
+  const headingH = Math.max(
+    ...rails.map(({ name }) => Math.ceil(kit.labelSize(`**${name.trim()}**`, "body", room.rail).h)),
+  )
+  const top = headingH + size("railGap")
+  const gutter = size("gutter")
+  const pitch = (h - top + gutter) / list.length
+  const bandH = pitch - gutter
+  const inset = room.inset
+  const nameW = room.name
+  const count = across(list)
+  const chipsX = inset + nameW + room.gap
+  const chipsEnd = railsX - room.gap
+  const chipW = Math.min(
+    size(form === "slide" ? "chip.most" : "poster.chip.most"),
+    (chipsEnd - chipsX - (count - 1) * room.chipGap) / count,
+  )
+  const iconSide = size("chip.icon")
+  const chipWords = list.flatMap(({ chips }) => chips.map((chip) => nameOf(chip).trim()))
+  const fitOf = (iconRoom: number) => {
+    const roomy = chipWords.every(
+      (words) =>
+        Math.max(...words.split(/\s+/u).map((word) => kit.labelSize(word, "body2").w)) <= chipW - 2 * inset - iconRoom,
+    )
+    const tallestIn = (style: "body2" | "caption") =>
+      Math.max(...chipWords.map((words) => Math.ceil(kit.labelSize(words, style, chipW - 2 * inset - iconRoom).h)))
+    const style =
+      roomy && tallestIn("body2") + 4 * size("chip.inset") <= bandH ? ("body2" as const) : ("caption" as const)
+    return { iconRoom, style, tallest: tallestIn(style) }
+  }
+  const marked = icons && list.some(({ chips }) => chips.some((chip) => iconOf(chip) !== ""))
+  const withIcons = fitOf(marked ? iconSide + kit.number("{space.100}") : 0)
+  const fitted = withIcons.style === "body2" || !marked ? withIcons : fitOf(0)
+  const { iconRoom, style: chipStyle, tallest } = fitted
+  const chipH = Math.min(Math.max(size("chip.h"), tallest + 2 * size("chip.inset")), bandH - 2 * size("chip.inset"))
+  const railFits = (style: "body" | "body2" | "caption") =>
+    rails.every(({ name }) =>
+      name
+        .trim()
+        .split(/\s+/u)
+        .every((word) => kit.labelSize(`**${word}**`, style).w <= room.rail - room.inset),
+    )
+  const railStyle = railFits("body") ? "heading-compact" : railFits("body2") ? "subheading" : "small"
+  const weight = kit.number("{stroke.regular}")
+  const square = size("square")
+  const cap = size("cap")
+  const railColor = (name: string) => (lit.has(name.trim()) ? "accent1" : "text2")
+  let chipAt = 0
+  const bandFrames = list.map(({ name, chips }, row) => {
+    const key = bandKeys[row]!
+    const keys = chipKeys.slice(chipAt, (chipAt += chips.length))
+    const last = row === list.length - 1
+    const segmentH = last ? bandH : bandH + gutter
+    const nameH = Math.ceil(kit.labelSize(`**${name.trim()}**`, room.big ? "body" : "body2", nameW).h)
+    return drawBlock({
+      type: "frame",
+      name: `Band: ${key}`,
+      props: { ...at(0, top + row * pitch, w, bandH), layout: { mode: "none" }, fills: paint("background2") },
+      children: [
+        kit.part(
+          "label",
+          { name: `Band name: ${key}`, text: name.trim(), size: room.big ? "heading-compact" : "subheading" },
+          { ...at(inset, (bandH - nameH) / 2, nameW, nameH), sizing: { w: "fixed", h: "hug" } },
+        ),
+        ...chips.map((chip, each) => {
+          const icon = iconRoom > 0 ? iconOf(chip) : ""
+          const words = nameOf(chip).trim()
+          const wordsH = Math.ceil(kit.labelSize(words, chipStyle, chipW - 2 * inset - iconRoom).h)
+          return drawBlock({
+            type: "frame",
+            name: `Chip: ${keys[each]!}`,
+            props: {
+              ...at(chipsX + each * (chipW + room.chipGap), (bandH - chipH) / 2, chipW, chipH),
+              layout: {
+                mode: "row",
+                gap: kit.number("{space.100}"),
+                padding: { t: 0, r: inset, b: 0, l: inset },
+                align: "center-center",
+              },
+              fills: paint("background"),
+            },
+            children: [
+              ...(icon === ""
+                ? []
+                : [
+                    drawBlock({
+                      type: "shape",
+                      name: `Chip icon: ${keys[each]!}`,
+                      props: {
+                        ...at(0, 0, iconSide, iconSide),
+                        geometry: { kind: "icon", name: icon.includes("/") ? icon : `lucide/${icon}` },
+                      },
+                    }),
+                  ]),
+              kit.part(
+                "label",
+                {
+                  name: `Chip name: ${keys[each]!}`,
+                  text: words,
+                  size: chipStyle === "body2" ? "secondary" : "caption",
+                  align: "center",
+                },
+                {
+                  sizing: { w: "fill", h: "hug" },
+                  box: { x: 0, y: 0, w: 0, h: wordsH, rotation: 0, flipH: false, flipV: false },
+                },
+              ),
+            ],
+          })
+        }),
+        ...rails.flatMap(({ name: railName }, index) => {
+          const x = railsX + index * railW + railW / 2
+          const color = railColor(railName)
+          const railKey = railKeys[index]!
+          return [
+            drawBlock({
+              type: "shape",
+              name: `Rail: ${railKey} at ${key}`,
+              props: { ...at(x - weight / 2, 0, weight, segmentH), geometry: { kind: "rect" }, fills: paint(color) },
+            }),
+            drawBlock({
+              type: "shape",
+              name: `Rail mark: ${railKey} at ${key}`,
+              props: {
+                ...at(x - square / 2, (bandH - square) / 2, square, square),
+                geometry: { kind: "rect" },
+                fills: paint(color),
+              },
+            }),
+            ...(row === 0 || last
+              ? [
+                  drawBlock({
+                    type: "shape",
+                    name: `Rail cap: ${railKey} ${row === 0 ? "top" : "bottom"}`,
+                    props: {
+                      ...at(x - cap / 2, row === 0 ? 0 : bandH - weight, cap, weight),
+                      geometry: { kind: "rect" },
+                      fills: paint(color),
+                    },
+                  }),
+                ]
+              : []),
+          ]
+        }),
+      ],
+    })
+  })
+  const headings = rails.map(({ name }, index) =>
+    kit.part(
+      "label",
+      { name: `Rail name: ${railKeys[index]!}`, text: name.trim(), size: railStyle, align: "center" },
+      {
+        ...at(railsX + index * railW + (railW - room.rail) / 2, 0, room.rail, headingH),
+        sizing: { w: "fixed", h: "hug" },
+      },
+    ),
+  )
+  return {
+    type: "frame",
+    name: "Stack",
+    props: { ...at(0, 0, w, h), layout: { mode: "none" } },
+    children: [...headings, ...bandFrames],
+  }
+}
+
+const focusProp: Property<readonly string[] | null> = {
+  type: "null to light every rail, [] for none, or the names of the rails to light",
+  default: null,
+  accepts: (value): value is readonly string[] | null =>
+    value === null || (Array.isArray(value) && value.every((name) => typeof name === "string" && name.trim() !== "")),
 }
 
 const guidance = [
@@ -421,6 +477,8 @@ export const referenceStack = defineBlock({
   checkLines: true,
   checkInput,
   formOf,
+  fitWidth: true,
+  fitHeight: true,
   minimum: (input, _form, kit) =>
     formOf(input) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -434,11 +492,15 @@ export const referenceStack = defineBlock({
     title: text("Security, governance and operations span every level of the data platform", titleMeaning),
     bands,
     rails: items(["name"], concerns, { min: least.rails, max: poster.rails, deferMax: true }, ["icon"]),
+    focus: focusProp,
   },
   variants: [],
   advice: "Shorten the chip names, or move finer capabilities to a slide for that band.",
-  build: (input, kit): LayoutFrame => {
+  build: (input, kit, _form, roomW, roomH): LayoutFrame => {
     const header = chartHeader({ title: input.title.trim(), subtitle: "" }, kit)
+    const headed = (w: number) =>
+      (input.title.trim() === "" ? 0 : Math.ceil(kit.labelSize(`**${input.title.trim()}**`, "body", w).h)) +
+      kit.number("{gap.group}")
     if (formOf(input) === "poster") {
       const w = kit.number("{sizing.zonePoster.w}")
       const h = kit.number("{sizing.zonePoster.h}")
@@ -450,20 +512,25 @@ export const referenceStack = defineBlock({
           sizing: { w: "fixed", h: "fixed", minW: w, minH: h },
           layout: { mode: "column", gap: "{gap.group}", padding: noPadding, align: "top-center" },
         },
-        children: [header, stack(input, kit, "poster")],
+        children: [header, stack(input, kit, "poster", { w, h: h - headed(w) }, input.focus)],
       }
     }
     if (!fits(input, limitsOf("slide", input.rails.length)))
       checked(input, limitsOf("slide", input.rails.length), "slide")
+    const w = Math.max(
+      roomW ?? kit.number("{layout.region.body.w}"),
+      narrowest(input.bands, input.rails.length, roomOf(kit, "slide", input)),
+    )
+    const h = roomH ?? kit.number("{layout.region.body.h}")
     return {
       type: "frame",
       name: "Reference stack",
       props: {
-        box: { ...origin, w: "{layout.region.body.w}", h: "{layout.region.body.h}" },
+        box: { ...origin, w, h },
         sizing: { w: "fixed", h: "fixed" },
         layout: { mode: "column", gap: "{gap.group}", padding: noPadding, align: "top-center" },
       },
-      children: [header, stack(input, kit, "slide")],
+      children: [header, stack(input, kit, "slide", { w, h: h - headed(w) }, input.focus)],
     }
   },
 })

@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import { block, blockOf, formats, styles } from "../../../index.js"
@@ -55,4 +56,19 @@ it("keeps the failover route out of the primary region", () => {
 
 it("sends zones in one region to high-availability", () => {
   expect(() => block(name, { primary: "eu-west-1a", standby: "eu-west-1b" }, deck)).toThrow(/high-availability/)
+})
+
+it("keeps the steady-state copy solid and names both regions' roles in their tabs", () => {
+  const { named } = drawn(name, {}, deck.theme, deck.size)
+  expect(named("East US 2 tab")).toBeDefined()
+  const tree = block(name, {}, deck)
+  const nodes = [...doom.doomFromTree({ ...deck, slides: [{ children: [tree] }] }).doom.nodes.values()]
+  const byName = (wanted: string) => nodes.find((node) => doom.propOf(node, "name") === wanted)
+  const copy = nodes.find((node) => doom.propOf(node, "name")?.startsWith("Link Azure SQL East to Azure SQL West"))!
+  expect(doom.propOf(copy, "stroke")?.dash).toBe("solid")
+  const failed = nodes.find((node) => doom.propOf(node, "name")?.startsWith("Link Front Door to Shop East"))!
+  expect(doom.propOf(failed, "stroke")?.dash).toBe("dash")
+  expect(doom.propOf(byName("East US 2 heading")!, "text")?.chars).toBe(
+    "East US 2 primary offline after 3 failed probes",
+  )
 })

@@ -1,5 +1,6 @@
 import { BlockPropertyError, choice, counts, type Item, items, keysOf, text, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
+import { grownKits } from "../standalone-fill.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { partitionExample } from "./partition-example.js"
 import { partitionLayout } from "./partition-layout.js"
@@ -122,11 +123,13 @@ function replicaWords(replicas: readonly Part[], hosts: ReadonlyMap<string, stri
     const first = copies[0]!
     const places = [...new Set(copies.map(({ layer }) => hosts.get(layer)!))]
     const role = `${roleOf(first)}${copies.length === 1 ? "" : ` ×${String(copies.length)}`}`
-    const inline = `**${role}:** ${places.join(", ")}`
-    if (kit.labelSize(inline, "caption").w <= width) return inline
-    const stacked = `**${role}**\n${places.join(", ")}`
+    const lead = roleOf(first).toLowerCase() === "leader"
+    const said = lead ? `**${role}:**` : `${role}:`
+    const inline = `${said} ${places.join(", ")}`
+    if (kit.labelSize(inline, "body2").w <= width) return inline
+    const stacked = `${said}\n${places.join(", ")}`
     const tall = kit.number("{sizing.dataPartitioning.replica.tall}")
-    if (kit.labelSize(stacked, "caption", width).h <= tall) return stacked
+    if (kit.labelSize(stacked, "body2", width).h <= tall) return stacked
     return refuse("parts", `shorten the role or host list for ${quote(first.name)} so both fit in two lines`)
   })
 }
@@ -134,6 +137,7 @@ function replicaWords(replicas: readonly Part[], hosts: ReadonlyMap<string, stri
 const block = defineBlock({
   name: "data-partitioning",
   evidence: ["Data entities, how their records relate or how they are partitioned"],
+  fill: (_props, kit) => grownKits(kit, ["{sizing.dataPartitioning.range.h}", "{sizing.dataPartitioning.mapping.h}"]),
   family: "architecture-diagrams",
   purpose: "Map a partition key's ranges or hash buckets to shards and their replicas.",
   layout: "graph",
@@ -238,7 +242,7 @@ const block = defineBlock({
       load: hotspot?.target === "range" && hotspot.name === label ? hotspot.load : "",
     }))
     const kind = strategy === "range" ? "Range" : "Hash"
-    const keyWords = `**Partition key:** ${key}. **Strategy:** ${kind}${strategy === "range" ? `\n${bounds}` : ""}`
+    const keyWords = `**${kind} on ${key}**${strategy === "range" ? `\n${bounds}` : ""}`
     return partitionLayout(
       { title, scope, keyWords, width, axis, groups },
       {

@@ -12,6 +12,7 @@ import {
 } from "./sample.js"
 import type { Kit } from "../../../parts/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
+import { grownKits } from "../standalone-fill.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
 const slide = counts({ domains: 4, capabilities: 8, subcapabilities: 16, rows: 6 })
@@ -186,7 +187,7 @@ function checked(list: readonly Domain[], given: Status | null): Checked {
 }
 
 function tileHeight(list: readonly Domain[], width: number, kit: Kit) {
-  const inset = kit.number("{part.node.inset.compact}")
+  const inset = kit.number("{sizing.capabilityMap.inset}")
   const line = kit.labelSize("Ag", "caption").h
   const room = width - 2 * inset
   const tallest = Math.max(
@@ -201,7 +202,14 @@ function tileHeight(list: readonly Domain[], width: number, kit: Kit) {
       ),
     ),
   )
-  return Math.ceil(tallest + 2 * inset)
+  const larger = list.every(({ capabilities }) =>
+    capabilities.every(({ subcapabilities }) =>
+      subcapabilities.every((name) => kit.labelSize(name.trim(), "body2").w <= room),
+    ),
+  )
+  return larger
+    ? { height: Math.ceil(kit.labelSize("Ag", "body2").h), size: "secondary" }
+    : { height: Math.ceil(tallest), size: "caption" }
 }
 
 const padding = (each: number) => ({ t: each, r: each, b: each, l: each })
@@ -210,12 +218,12 @@ function capabilityOf(
   capability: Capability,
   key: string,
   tileKeys: readonly string[],
-  status: { readonly name: string; readonly lit: boolean } | undefined,
-  height: number,
+  status: { readonly name: string } | undefined,
+  lit: boolean,
+  { height, size, big }: { readonly height: number; readonly size: string; readonly big: boolean },
   kit: Kit,
 ): Child {
-  const lit = status?.lit === true
-  const inset = kit.number("{part.panel.inset.compact}")
+  const inset = kit.number("{sizing.capabilityMap.inset}")
   const heading: LayoutFrame = {
     type: "frame",
     name: `Capability heading: ${key}`,
@@ -226,7 +234,7 @@ function capabilityOf(
     children: [
       kit.part(
         "label",
-        { name: `Capability: ${key}`, text: capability.name.trim(), size: "subheading" },
+        { name: `Capability: ${key}`, text: capability.name.trim(), size: big ? "heading-compact" : "subheading" },
         { sizing: { w: "fill", h: "hug" } },
       ),
       ...(status === undefined
@@ -250,7 +258,7 @@ function capabilityOf(
     name: `Capability group: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: kit.number("{space.100}"), padding: padding(inset), align: "top-left" },
+      layout: { mode: "column", gap: kit.number("{space.050}"), padding: padding(inset), align: "top-left" },
       radius: "{radius.card}",
       fills: [{ kind: "solid", color: { var: "background2" } }],
       ...(lit
@@ -262,34 +270,27 @@ function capabilityOf(
     },
     children: [
       heading as TemplateNode,
+      drawBlock({
+        type: "shape",
+        name: `Capability rule: ${key}`,
+        props: {
+          box: { x: 0, y: 0, w: 0, h: kit.number("{stroke.thin}"), rotation: 0, flipH: false, flipV: false },
+          sizing: { w: "fill", h: "fixed" },
+          geometry: { kind: "rect" },
+          fills: [{ kind: "solid", color: { var: "text2" }, opacity: kit.number("{sizing.capabilityMap.rule}") }],
+        },
+      }) as TemplateNode,
       ...capability.subcapabilities.map(
         (name, at) =>
           kit.part(
-            "node",
-            {
-              name: `Subcapability: ${tileKeys[at]!}`,
-              text: name.trim(),
-              tone: "plain",
-              size: "detail",
-              inset: "compact",
-              weight: "regular",
-            },
+            "label",
+            { name: `Subcapability: ${tileKeys[at]!}`, text: name.trim(), size },
             { sizing: { w: "fill", h: "hug", minH: height } },
           ) as TemplateNode,
       ),
     ],
   }
   return drawBlock(group)
-}
-
-function scaleOf(given: Status, marks: ReadonlyMap<string, Tone>, kit: Kit): Child {
-  const used = given.categories.filter(({ name }) => marks.has(name.trim()))
-  const words = used.map(({ name, tone }) => (tone === "positive" ? `**${name.trim()}**` : name.trim())).join(", ")
-  return kit.part(
-    "label",
-    { name: "Status scale", text: `${given.dimension.trim()}: ${words}`, size: "caption", emphasis: "muted" },
-    { sizing: { w: "fill", h: "hug" } },
-  )
 }
 
 function narrowest(list: readonly Domain[], kit: Kit) {
@@ -299,17 +300,35 @@ function narrowest(list: readonly Domain[], kit: Kit) {
   return Math.max(kit.number("{sizing.capabilityMap.minimum.w}"), span)
 }
 
-function drawing(list: readonly Domain[], given: Status | null, width: number, kit: Kit): readonly Child[] {
+function drawing(
+  list: readonly Domain[],
+  given: Status | null,
+  focus: readonly string[] | null,
+  width: number,
+  kit: Kit,
+): readonly Child[] {
   const { marks } = checked(list, given)
   const gutter = kit.number("{sizing.capabilityMap.gutter}")
   const domainWidth = (width - (list.length - 1) * gutter) / list.length
-  const tileWidth = domainWidth - 2 * kit.number("{part.panel.inset.compact}")
-  const height = tileHeight(list, tileWidth, kit)
+  const tileWidth = domainWidth
+  const big = width >= kit.number("{sizing.capabilityMap.bigNames}")
+  const height = { ...tileHeight(list, tileWidth, kit), big }
   const domainKeys = keysOf(list.map(({ name }) => name))
   const capabilities = list.flatMap(({ capabilities }) => capabilities)
   const capabilityKeys = keysOf(capabilities.map(({ name }) => name))
   const tileKeys = keysOf(capabilities.flatMap(({ subcapabilities }) => subcapabilities))
-  const lit = marks === undefined ? 0 : [...marks.values()].filter((tone) => tone === "positive").length
+  const litNames = new Set(
+    focus === null
+      ? capabilities
+          .filter(({ status }) => marks?.get(status?.trim() ?? "") === "positive")
+          .map(({ name }) => name.trim())
+      : focus.map((name) => {
+          const found = capabilities.find((capability) => capability.name.trim() === name.trim())
+          return found === undefined
+            ? refuse("focus", `no capability is named ${name.trim()}: name one from domains`)
+            : found.name.trim()
+        }),
+  )
   let capabilityAt = 0
   let tileAt = 0
   const columns = list.map((domain, at): LayoutFrame => ({
@@ -322,7 +341,11 @@ function drawing(list: readonly Domain[], given: Status | null, width: number, k
     children: [
       kit.part(
         "label",
-        { name: `Domain name: ${domainKeys[at]!}`, text: domain.name.trim(), size: "heading-compact" },
+        {
+          name: `Domain name: ${domainKeys[at]!}`,
+          text: domain.name.trim(),
+          size: big ? "heading" : "heading-compact",
+        },
         { sizing: { w: "fill", h: "hug" } },
       ),
       ...domain.capabilities.map((capability) => {
@@ -334,7 +357,8 @@ function drawing(list: readonly Domain[], given: Status | null, width: number, k
           capability,
           key,
           keys,
-          tone === undefined ? undefined : { name, lit: lit > 0 && tone === "positive" },
+          tone === undefined ? undefined : { name },
+          litNames.has(capability.name.trim()),
           height,
           kit,
         )
@@ -350,7 +374,14 @@ function drawing(list: readonly Domain[], given: Status | null, width: number, k
     },
     children: columns,
   }
-  return [map, ...(marks === undefined || given === null ? [] : [scaleOf(given, marks, kit)])]
+  return [map]
+}
+
+const focusProp: Property<readonly string[] | null> = {
+  type: "null to outline the capabilities in the positive status, [] for none, or the names of the capabilities to outline",
+  default: null,
+  accepts: (value): value is readonly string[] | null =>
+    value === null || (Array.isArray(value) && value.every((name) => typeof name === "string" && name.trim() !== "")),
 }
 
 const guidance = [
@@ -362,6 +393,7 @@ const guidance = [
 export const capabilityMap = defineBlock({
   name: "capability-map",
   evidence: ["Nested, stacked or ranked levels"],
+  fill: (_props, kit) => grownKits(kit, ["{sizing.capabilityMap.inset}"]),
   family: "architecture-diagrams",
   layout: "grid",
   purpose: "Map what an enterprise can do as domains, capabilities and subcapabilities.",
@@ -380,11 +412,12 @@ export const capabilityMap = defineBlock({
     subtitle: text(bankSubtitle, subtitleMeaning),
     domains,
     status,
+    focus: focusProp,
   },
   variants: [],
   advice: "Split the map by domain over two slides.",
   build: (input, kit, _form, roomW): LayoutFrame => {
-    const { title, subtitle, domains: list, status: given } = input
+    const { title, subtitle, domains: list, status: given, focus } = input
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
     if (formOf(input) === "poster") {
       if (!fits(list, poster))
@@ -401,7 +434,7 @@ export const capabilityMap = defineBlock({
           sizing: { w: "fixed", h: "fixed", minW: w, minH: "{sizing.zonePoster.h}" },
           layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
         },
-        children: [header, ...drawing(list, given, w, kit)],
+        children: [header, ...drawing(list, given, focus, w, kit)],
       }
     }
     if (!fits(list, slide)) refuse("size", "use auto or poster for a larger map")
@@ -413,7 +446,7 @@ export const capabilityMap = defineBlock({
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
-      children: [header, ...drawing(list, given, Math.max(narrowest(list, kit), roomW ?? 0), kit)],
+      children: [header, ...drawing(list, given, focus, Math.max(narrowest(list, kit), roomW ?? 0), kit)],
     }
   },
 })

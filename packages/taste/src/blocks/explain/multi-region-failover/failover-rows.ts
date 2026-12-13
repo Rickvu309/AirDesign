@@ -113,7 +113,7 @@ type Spot = {
 export type FailoverInput = {
   readonly parts: readonly ZonePart[]
   readonly regions: readonly [string, string]
-  readonly status: readonly [string, string]
+  readonly status: readonly [readonly string[], readonly string[]]
   readonly links: readonly ZoneLink[]
   readonly path: readonly string[]
   readonly room: { readonly w: number; readonly h: number }
@@ -171,12 +171,28 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
       lanes[at] ?? refuse("elements", `put at most ${String(2 * depth)} traffic switches outside the regions`)
     spots.push({ part, key: keys.get(part.name)!, column: 0, region, row })
   }
+  const spotPart = (name: string) => parts.find((part) => part.name === name)!
   const lost = new Set(regional.filter((part) => zoneOf(part) === regions[0]).map(({ name }) => name))
   const onPath = ({ from, to }: ZoneLink) => path.some((name, at) => name === to && path[at - 1] === from)
   const stateOf = (name: string): State => (path.includes(name) ? "path" : lost.has(name) ? "lost" : "plain")
+  const copies = (link: ZoneLink) => lost.has(link.from) && !lost.has(link.to) && zoneOf(spotPart(link.to)) !== ""
   const lineState = (link: ZoneLink): State =>
-    onPath(link) ? "path" : lost.has(link.from) || lost.has(link.to) ? "lost" : "plain"
+    onPath(link) ? "path" : copies(link) ? "plain" : lost.has(link.from) || lost.has(link.to) ? "lost" : "plain"
 
+  const crossH = Math.max(
+    0,
+    ...links
+      .filter(
+        ({ from, to }) =>
+          zoneOf(spotPart(from)) !== "" &&
+          zoneOf(spotPart(to)) !== "" &&
+          zoneOf(spotPart(from)) !== zoneOf(spotPart(to)),
+      )
+      .map(({ says = "", over }) =>
+        Math.ceil(kit.labelSize([says.trim(), over.trim()].filter((line) => line !== "").join("\n"), "caption").h),
+      ),
+  )
+  const baseGap = Math.max(sizes.regionGap, crossH + sizes.clear - sizes.tab)
   const attempt = ([anatomy, tile, most, split]: readonly [Anatomy, number, number, boolean]) => {
     const words = new Map(spots.map(({ part }) => [part.name, measured(wordsOf(part), most, sizes.slack, kit)]))
     const footprint = (name: string) => {
@@ -209,7 +225,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     })
     const used = widths.reduce((sum, w) => sum + w, 0) + gaps.reduce((sum, w) => sum + w, 0) + sizes.pad
     const fieldH = 2 * sizes.pad + depth * rowHeight + (depth - 1) * sizes.pad
-    const height = 2 * (sizes.tab + fieldH) + sizes.regionGap
+    const height = 2 * (sizes.tab + fieldH) + baseGap
     return { anatomy, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height }
   }
   const tiles = (anatomy: Anatomy) =>
@@ -236,7 +252,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   }, 0)
   const fieldX = xs[1]! - sizes.pad
   const width = room.w
-  const regionGap = Math.min(2 * sizes.regionGap, sizes.regionGap + (room.h - height))
+  const regionGap = Math.max(baseGap, Math.min(2 * sizes.regionGap, baseGap + (room.h - height)))
   const regionTop = (region: number) => region * (sizes.tab + fieldH + regionGap)
   const centreY = (region: number, row: number) =>
     regionTop(region) + sizes.tab + sizes.pad + row * (rowHeight + sizes.pad) + rowHeight / 2
@@ -340,11 +356,18 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
           const b = spots.find((spot) => spot.part.name === to)
           return a !== undefined && b !== undefined && a.column > 0 && a.column === b.column && a.region !== b.region
         })
-        .map(({ to }) => xs[spots.find((spot) => spot.part.name === to)!.column]! - fieldX - sizes.clear),
+        .map(
+          ({ to }) =>
+            xs[spots.find((spot) => spot.part.name === to)!.column]! +
+            (anatomy === "beside" ? tile / 2 : widths[spots.find((spot) => spot.part.name === to)!.column]! / 2) -
+            fieldX -
+            sizes.end,
+        ),
     )
-    const full = tabOf(input.status[at]!)
-    const { said, words, tabW } = at === 1 && full.tabW > crossed ? tabOf(region) : full
     const fieldW = width - fieldX
+    const limit = at === 1 ? Math.min(crossed, fieldW) : fieldW
+    const { said, words, tabW } =
+      [...input.status[at]!, region].map(tabOf).find((tab) => tab.tabW <= limit) ?? tabOf(region)
     if (tabW > fieldW) refuse("primary", `give ${region} a shorter region name`)
     const origin = { x: fieldX, y: top + sizes.tab }
     const headingX = statusX + sizes.status + sizes.statusGap
@@ -401,7 +424,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     return (rise + run / 2) / (rise + run)
   }
   const lineKeys = keysOf(links.map(({ from, to }) => `${from} to ${to}`))
-  const arrows = links.map((link, at): Child => {
+  const arrows = links.flatMap((link, at): Child[] => {
     const from = spotOf.get(link.from)!
     const to = spotOf.get(link.to)!
     const state = lineState(link)
@@ -424,14 +447,20 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
     const color: ColorVar = lit ? "accent1" : "text2"
     const words = textFromMarkdown(chars, "caption")
     const props: TemplateProps = {
-      ...(chars === ""
+      ...(chars === "" || across
         ? {}
         : {
             text: {
               ...words,
               spans: [
                 ...(says === "" ? [] : [{ end: says.length, bold: lit, color: { var: color } }]),
-                ...(over === "" ? [] : [{ end: chars.length, color: { var: "text2" as const } }]),
+                ...(over === ""
+                  ? []
+                  : [
+                      says === ""
+                        ? { end: chars.length, bold: lit, color: { var: color } }
+                        : { end: chars.length, color: { var: "text2" as const } },
+                    ]),
               ],
               paras: words.paras.map(() => ({ align: "center" as const })),
               resize: "widthAndHeight" as const,
@@ -446,10 +475,24 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
         route: "elbow",
         arrows: ["none", "triangle"],
         gap: sizes.end,
-        ...(across || level ? {} : { labelAt: alongBend(from, to) }),
+        ...(level || across ? {} : { labelAt: alongBend(from, to) }),
       },
     }
-    return drawBlock({ type: "shape", name: `Link ${lineKeys[at]!}`, props })
+    const line = drawBlock({ type: "shape", name: `Link ${lineKeys[at]!}`, props })
+    if (!across || chars === "") return [line]
+    const side = [says, over].filter((words) => words !== "")
+    const wide = Math.ceil(Math.max(...side.map((words) => kit.labelSize(words, "caption").w))) + sizes.slack
+    const high = Math.ceil(kit.labelSize(side.join("\n"), "caption").h)
+    const upper = regionTop(0) + sizes.tab + fieldH
+    const lower = regionTop(1) + sizes.tab
+    return [
+      line,
+      kit.part(
+        "label",
+        { name: `Link words ${lineKeys[at]!}`, text: side.join("\n"), size: "caption", emphasis: "muted" },
+        place({ x: tileCentre(from).x + sizes.clear, y: (upper + lower - high) / 2, w: wide, h: high }),
+      ),
+    ]
   })
 
   const drawn: Child[] = [
@@ -460,7 +503,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   return {
     type: "frame",
     name: "System",
-    props: { ...place({ x: 0, y: 0, w: width, h: height - sizes.regionGap + regionGap }), layout: { mode: "none" } },
+    props: { ...place({ x: 0, y: 0, w: width, h: height - baseGap + regionGap }), layout: { mode: "none" } },
     children: drawn,
   }
 }

@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { BlockPropertyError, block, formats, styles } from "../../../index.js"
+import { BlockPropertyError, block, blockOf, formats, styles } from "../../../index.js"
 import { layersOf } from "../../../testing/layers.js"
+import { sampleLinks } from "./sample.js"
 
 const deck = { theme: styles[0]!.theme, size: formats[0]!.size }
 
@@ -66,25 +67,10 @@ describe("geographic routes", () => {
     }
   })
 
-  it("keeps the Lisbon request label beside its own stroke in both formats", () => {
+  it("states a protocol every leg shares once, in the subtitle, not on each leg", () => {
     for (const format of formats) {
-      for (const { theme } of styles) {
-        const layers = layersOf("edge-network", theme, format)
-        const { x, y, w, h } = layers.find(({ name }) => name === "Leg: Lisbon to Madrid")!.box
-        const label = layers.find(({ name }) => name === "Protocol: Lisbon to Madrid")!
-        const { box } = label
-        const length = Math.hypot(w, h)
-        const edge = (px: number, py: number) => (h * (px - x) + w * (py - y - h)) / length
-        const first = edge(box.x, box.y)
-        const last = edge(box.x + box.w, box.y + box.h)
-        const clearance = Math.max(first, -last)
-        const along = (w * (box.x + box.w / 2 - x) - h * (box.y + box.h / 2 - y - h)) / length
-        expect(label.chars).toBe("HTTPS")
-        expect(clearance).toBeGreaterThan(0)
-        expect(clearance).toBeLessThanOrEqual(16)
-        expect(along).toBeGreaterThan(0)
-        expect(along).toBeLessThan(length)
-      }
+      const layers = layersOf("edge-network", styles[0]!.theme, format)
+      expect(layers.filter(({ name }) => name.startsWith("Protocol: "))).toEqual([])
     }
   })
 
@@ -126,17 +112,26 @@ describe("geographic routes", () => {
   })
 })
 
-it("lights one route from a viewer to the origin and draws no dashed leg", () => {
+const litLegNames = (props: object) => {
   const theme = styles[0]!.theme
   const size = formats[0]!.size
-  const tree = block("edge-network", {}, { theme, size })
+  const tree = block("edge-network", props, { theme, size })
   const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   const legs = [...drawn.nodes.values()].filter((node) => doom.propOf(node, "name")?.startsWith("Leg: ") === true)
   expect(legs.filter((node) => doom.propOf(node, "stroke")?.dash === "dash")).toEqual([])
-  const lit = legs.filter((node) => JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"))
-  expect(lit.map((node) => doom.propOf(node, "name"))).toEqual([
-    "Leg: Lisbon to Madrid",
-    "Leg: Madrid to Frankfurt",
-    "Leg: Frankfurt to Dublin",
-  ])
+  return legs
+    .filter((node) => String(JSON.stringify(doom.propOf(node, "strokes"))).includes("accent1"))
+    .map((node) => doom.propOf(node, "name"))
+    .sort()
+}
+
+it("lights the two legs into the shared cache, in any link order, and clears them on request", () => {
+  const both = ["Leg: Berlin to Frankfurt", "Leg: Madrid to Frankfurt"]
+  expect(litLegNames({})).toEqual(both)
+  const defaults = Object.fromEntries(
+    Object.entries(blockOf("edge-network")!.props).map(([key, { default: value }]) => [key, value]),
+  )
+  expect(litLegNames({ ...defaults, links: [...sampleLinks].reverse() })).toEqual(both)
+  expect(litLegNames({ focus: [] })).toEqual([])
+  expect(litLegNames({ focus: ["Dublin"] })).toEqual(["Leg: Frankfurt to Dublin"])
 })

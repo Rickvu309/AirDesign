@@ -22,8 +22,8 @@ it.each(formats)("centers the five-state payment lifecycle and its retry loop in
   const stateName = layers.find(({ name }) => name === `State name: ${awaitingCard}`)!
   expect(id.chars?.replaceAll("\n", "")).toBe(awaitingCard)
   expect(stateName.chars).toBe("Awaiting card")
-  expect(stateName.box.y - id.box.y - id.box.h).toBeGreaterThanOrEqual(-0.01)
-  expect(stateName.box.y + stateName.box.h).toBeLessThanOrEqual(state.box.y + state.box.h)
+  expect(id.box.y - stateName.box.y - stateName.box.h).toBeGreaterThanOrEqual(-0.01)
+  expect(id.box.y + id.box.h).toBeLessThanOrEqual(state.box.y + state.box.h)
   const loop = layers.find(({ name }) => name === `Transition: ${awaitingCard} → ${awaitingCard}`)!
   expect(loop.ends).toEqual([state.id, state.id])
   expect(loop.hasArrowhead).toBe(true)
@@ -89,15 +89,29 @@ it("reads as UML notation with no key under it", () => {
   expect(layers.filter(({ name }) => name.startsWith("Notation key"))).toEqual([])
 })
 
-it("lights the one transition the heading names", () => {
+const litTransitions = (props: object) => {
   const theme = styles[0]!.theme
   const size = formats[0]!.size
-  const tree = block("state-machine", {}, { theme, size })
+  const tree = block("state-machine", props, { theme, size })
   const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
-  const lit = [...drawn.nodes.values()].filter(
-    (node) =>
-      doom.propOf(node, "name")?.startsWith("Transition: ") === true &&
-      JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"),
-  )
-  expect(lit.map((node) => doom.propOf(node, "name"))).toEqual(["Transition: succeeded → refund.pending"])
+  return [...drawn.nodes.values()]
+    .filter(
+      (node) =>
+        doom.propOf(node, "name")?.startsWith("Transition: ") === true &&
+        JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"),
+    )
+    .map((node) => doom.propOf(node, "name"))
+}
+
+it("lights the last guarded transition by default, whatever the heading says", () => {
+  expect(litTransitions({})).toEqual(["Transition: succeeded → refund.pending"])
+  expect(litTransitions({ heading: "A refund can wait for funds" })).toEqual(["Transition: succeeded → refund.pending"])
+})
+
+it("lights the transition named in focus and clears it with an empty list", () => {
+  expect(litTransitions({ focus: ["requires_capture -> succeeded"] })).toEqual([
+    "Transition: requires_capture → succeeded",
+  ])
+  expect(litTransitions({ focus: [] })).toEqual([])
+  expect(() => litTransitions({ focus: ["succeeded -> nowhere"] })).toThrow(/no transition runs/)
 })
