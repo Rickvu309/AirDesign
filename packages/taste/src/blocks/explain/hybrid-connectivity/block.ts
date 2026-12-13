@@ -1,11 +1,10 @@
-import { slideFills } from "../../../families/zones/index.js"
 import { choice, counts, items, names, text, type Item, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { hybridPoster, poster } from "./hybrid-connectivity-poster.js"
 import { alternative, bandwidth, cloud, gateway, onPremises, refuse } from "./hybrid-rules.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { chosenRoute, zoneLayout, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ estates: 2, parts: 8, links: 2, path: 2, zones: 4 })
@@ -174,15 +173,16 @@ function isSingle({
   return elements.length === limits.estates && zones.length === limits.estates && links.length === 1
 }
 
+const sampleFocus = ["VPN device", "VPN gateway"]
+
 export const hybridConnectivity = defineBlock({
   name: "hybrid-connectivity",
   evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
   purpose: "Show the circuits and gateways between on-premises and cloud estates.",
-  guidance: `Name two top-level zones, one On-premises and one Cloud. Give each estate one layer with up to two parts. Give up to two transport links. Set each endpoint’s type to Gateway, Router or VPN device. Put the circuit or tunnel, provider location if known, and bandwidth in Mbps or Gbps in over. With several links, give the two normal-route gateways in path and use says to name the traffic on the normal link and the condition on the backup. Size auto turns a larger estate into a wide-slide poster of up to ${String(poster.parts)} parts, ${String(poster.frames)} frames and ${String(poster.links)} links, with one provider-location frame between the estates. Give each part a does line, give the normal route as up to ${String(poster.path)} hops in path, and write each hop's says as a verb phrase.`,
+  guidance: `Name two top-level zones, one On-premises and one Cloud. Give each estate one layer with up to two parts. Give up to two transport links. Set each endpoint’s type to Gateway, Router or VPN device. Put the circuit or tunnel, provider location if known, and bandwidth in Mbps or Gbps in over. With several links, give the two normal-route gateways in path and use says to name the traffic on the normal link and the condition on the backup. To light one link for the slide's story, such as the backup that takes over, give its two gateways in focus; focus: [] lights none and leaves path as the normal route. Size auto turns a larger estate into a wide-slide poster of up to ${String(poster.parts)} parts, ${String(poster.frames)} frames and ${String(poster.links)} links, with one provider-location frame between the estates. Give each part a does line, give the normal route as up to ${String(poster.path)} hops in path, and write each hop's says as a verb phrase.`,
   layout: "graph",
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: (props) =>
     formOf(props) === "poster"
@@ -215,21 +215,28 @@ export const hybridConnectivity = defineBlock({
       "Split it across slides if there are more transport paths.",
     ),
     path: names(["Core router", "Transit gateway"], { min: 0, max: poster.path, deferMax: true }),
+    focus: names(sampleFocus, { min: 0, max: limits.path }),
   },
   variants: [],
   advice: "Use a shorter transport label or split it across slides.",
   build: (input, kit) => {
-    const { title, elements, zones, links, path } = input
+    const { title, elements, zones, links, path, focus } = input
     if (formOf(input) === "poster") return hybridPoster({ title, elements, zones, links, path }, kit)
     if (!fitsSlide(input)) refuse("size", "use auto or poster for a larger estate")
     const parts = connections(elements, zones, links, path, kit)
-    const showIcons = kit.number("{sizing.hybridConnectivity.icons}") > 0
     const { child } = zoneLayout(
       {
-        parts: showIcons ? parts : parts.map((part) => ({ ...part, icon: "" })),
-        zones: showIcons ? zones : zones.map((zone) => ({ ...zone, icon: "" })),
+        anatomy: true,
+        parts,
+        zones: zones.map((zone) => ({ ...zone, icon: "" })),
         links,
-        path,
+        path: chosenRoute(
+          focus.map((name) => name.trim()),
+          sampleFocus,
+          parts.map(({ name }) => name.trim()),
+          () => [],
+        ),
+        emphasisePath: true,
         limits: { most: limits.estates, across: kit.number("{sizing.hybridConnectivity.parts}") },
         growth: isSingle({ elements, zones, links }) ? 1 : kit.number("{sizing.hybridConnectivity.growth}"),
         neighboursOnly: true,

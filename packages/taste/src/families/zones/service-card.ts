@@ -85,12 +85,8 @@ function tileOf(kit: Kit, name: string, icon: string, state: ServiceState, side:
               geometry: { kind: "icon", name: trimmed.includes("/") ? trimmed : `lucide/${trimmed}` },
               box: originBox(symbol, symbol),
               sizing: { w: "fixed", h: "fixed" },
-              ...(packed(trimmed)
-                ? {}
-                : {
-                    strokes: [{ kind: "solid", color: { var: ink } }],
-                    stroke: { weight: "{stroke.icon}", align: "center", dash: "solid" },
-                  }),
+              strokes: [{ kind: "solid", color: { var: ink } }],
+              ...(packed(trimmed) ? {} : { stroke: { weight: "{stroke.icon}", align: "center", dash: "solid" } }),
             },
           },
         ]
@@ -119,6 +115,7 @@ export function serviceCard(
     form,
     place,
     attach,
+    tile: side,
   }: {
     readonly key: string
     readonly words: ServiceWords
@@ -126,6 +123,7 @@ export function serviceCard(
     readonly form: ServiceForm
     readonly place: Place
     readonly attach: "tile" | "card"
+    readonly tile?: number
   },
 ): Child & TemplateNode {
   const { box } = place
@@ -146,7 +144,7 @@ export function serviceCard(
       ? []
       : [textLayer({ name: `${key} technology`, text: technology, emphasis: "muted", align }, { style: "caption" })]),
   ]
-  const tile = tileOf(kit, attach === "tile" ? key : `${key} tile`, words.icon, state, look.tile)
+  const tile = tileOf(kit, attach === "tile" ? key : `${key} tile`, words.icon, state, side ?? look.tile)
   const outer = attach === "tile" ? `${key} component` : key
   if (beside)
     return drawBlock({

@@ -1,8 +1,7 @@
-import { slideFills } from "../../../families/zones/index.js"
-import { BlockPropertyError, counts, type Item, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, counts, type Item, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { zoneLayout, type ZonePart } from "../../../families/zones/index.js"
+import { chosenRoute, ownedRoute, zoneLayout, type ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 const limits = counts({ layers: 3, parts: 9, across: 3, links: 8 })
@@ -50,6 +49,8 @@ const links: readonly ZoneLink[] = [
   { from: "Shop app", to: "Shared orders", over: "PostgreSQL" },
   { from: "Shop app", to: "Cobalt orders", over: "PostgreSQL" },
 ]
+
+const sampleRoute = ["Cobalt", "Shop app", "Cobalt orders"]
 
 const listed = (tenants = "") =>
   tenants
@@ -136,10 +137,9 @@ export const tenancyModel = defineBlock({
   purpose: "Compare which tenants share or own each tier's resources: pooled, siloed or bridged.",
   guidance: [
     "Use `cell-architecture` for failures routed into cells and `shared-responsibility` for provider versus customer duties.",
-    `Put the tenants in the first layer, then one layer per tier, such as App tier and Storage tier. Give each resource its \`tenants\`, separated by commas: one tenant for a siloed resource, two or more for a pooled one. Each tenant uses one resource per tier. The block marks each tier pooled, siloed or bridged, frames pooled resources with the tenants that share them, and marks siloed ones with their owner. Link the tenants to their first tier and each tier to the next, with the protocol in \`over\`. Up to ${String(limits.parts)} parts; split it beyond that.`,
+    `Put the tenants in the first layer, then one layer per tier, such as App tier and Storage tier. Give each resource its \`tenants\`, separated by commas: one tenant for a siloed resource, two or more for a pooled one. Each tenant uses one resource per tier. The block marks each tier pooled, siloed or bridged, frames pooled resources with the tenants that share them, and marks siloed ones with their owner. Link the tenants to their first tier and each tier to the next, with the protocol in \`over\`. Give the tenant whose parts prove the title in \`path\`, in calling order, such as the tenant, its app and its own store. Without it the block lights the tenant that owns a store alone; set \`path: []\` to light none. Up to ${String(limits.parts)} parts; split it beyond that.`,
   ].join("\n\n"),
   layout: "graph",
-  fill: (_props, kit) => slideFills(kit),
   minimum: { w: "{sizing.tenancyModel.minimum.w}", h: "{sizing.tenancyModel.minimum.h}" },
   props: {
     title: text("Only the premium tenant gets its own database", titleMeaning),
@@ -151,17 +151,41 @@ export const tenancyModel = defineBlock({
       "Split it across slides if there are more parts.",
     ),
     links: items(["from", "to", "over"], links, { min: 2, max: limits.links }, ["says"]),
+    path: names(sampleRoute, { min: 0, max: limits.layers }),
   },
   variants: [],
   advice: "Use shorter names, fewer tenants, or split it across slides.",
-  build: ({ title, elements, links }, kit) => {
+  build: ({ title, elements, links, path: given }, kit) => {
     const { parts, pools } = tenancyOf(elements)
+    const tiers = [...new Set(elements.map(({ layer }) => layer.trim()))].map((layer) =>
+      elements
+        .filter((each) => each.layer.trim() === layer)
+        .map(({ name, tenants }) => ({ name: name.trim(), owners: listed(tenants) })),
+    )
+    const path = chosenRoute(
+      given.map((name) => name.trim()),
+      sampleRoute,
+      elements.map(({ name }) => name.trim()),
+      () => ownedRoute(tiers, links),
+    )
+    const tenant = path[0]
+    const switched = path.slice(1).find(
+      (name) =>
+        !tiers
+          .flat()
+          .find((each) => each.name === name)
+          ?.owners.includes(tenant ?? ""),
+    )
+    if (switched !== undefined)
+      refuse("path", `${switched} does not serve ${tenant ?? "the first part"}: keep the path on one tenant's parts`)
     const { child } = zoneLayout(
       {
         anatomy: true,
         parts,
         zones: pools.map((name) => ({ name, icon: "" })),
         links,
+        path,
+        emphasisePath: true,
         limits: { most: limits.layers, across: limits.across },
         growth: kit.number("{sizing.tenancyModel.growth}"),
         neighboursOnly: true,

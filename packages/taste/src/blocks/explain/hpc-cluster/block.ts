@@ -1,5 +1,4 @@
-import { slideFills } from "../../../families/zones/index.js"
-import { BlockPropertyError, choice, counts, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
 import { type Child, columnFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
@@ -73,6 +72,8 @@ function formOf(input: Input) {
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
 
+const sampleRoute = ["Login node", "Slurm controller"]
+
 export const hpcCluster = defineBlock({
   name: "hpc-cluster",
   evidence: ["Components and the calls between them"],
@@ -81,13 +82,13 @@ export const hpcCluster = defineBlock({
   purpose: "Show a parallel compute cluster: scheduler, partitions, fabric and storage.",
   guidance: [
     "Use `kubernetes-cluster` for orchestrated Pods and a control plane, and `rack` for equipment in slots.",
-    `List the login node and the scheduler in \`access\`, each with its type, such as Login node and Scheduler. Give each scheduler partition its name, its node count in \`nodes\` (a number, or a range such as 0–64), its technology and what its nodes hold in \`does\`. Name the interconnect in \`fabric\` with its speed, and the shared parallel file system in \`storage\`; every partition reads and writes it. Spell out a short form once, such as Elastic Fabric Adapter (EFA). A slide takes ${String(slide.access)} access parts, ${String(slide.partitions)} partitions and ${String(slide.storage)} file system. Size auto moves a larger cluster to the poster: up to ${String(poster.access)} access parts, ${String(poster.partitions)} partitions and ${String(poster.storage)} storage parts.`,
+    `List the login node and the scheduler in \`access\`, each with its type, such as Login node and Scheduler. Give each scheduler partition its name, its node count in \`nodes\` (a number, or a range such as 0–64), its technology and what its nodes hold in \`does\`. Name the interconnect in \`fabric\` with its speed, and the shared parallel file system in \`storage\`; every partition reads and writes it. Spell out a short form once, such as Elastic Fabric Adapter (EFA). A slide takes ${String(slide.access)} access parts, ${String(slide.partitions)} partitions and ${String(slide.storage)} file system. Size auto moves a larger cluster to the poster: up to ${String(poster.access)} access parts, ${String(poster.partitions)} partitions and ${String(poster.storage)} storage parts. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
   ].join("\n\n"),
   layout: "graph",
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: { w: "{sizing.hpcCluster.minimum.w}", h: "{sizing.hpcCluster.minimum.h}" },
   props: {
+    path: names(sampleRoute, { min: 0, max: 8 }),
     size: choice(sizes, "auto"),
     title: text("Only the 16 gpu nodes carry graphics cards", titleMeaning),
     access: items(["name", "type", "technology", "does"], access, { min: 2, max: poster.access, deferMax: true }, [
@@ -126,6 +127,7 @@ export const hpcCluster = defineBlock({
       zoneLayout(
         {
           anatomy: true,
+          ...(form === "poster" ? {} : { route: { given: input.path, sample: sampleRoute } }),
           parts: drawn.parts,
           zones: drawn.zones,
           links: drawn.links,

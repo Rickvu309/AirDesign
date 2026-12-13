@@ -1,14 +1,13 @@
-import { slideFills } from "../../../families/zones/index.js"
 import { type NodeId, propOf } from "@airdesign/doom"
 import { BlockPropertyError, choice, items, names, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, noPadding, originBox, rowFrame } from "../../../tree/index.js"
 import type { Kit, LegendEntry } from "../../../parts/index.js"
 import { architectureIcons, architectureZones } from "./architecture-icons.js"
 import { defineBlock } from "../../../families/kit/index.js"
+import { hubSlide } from "./hub-slide.js"
 import {
   checkLinks,
   connect,
-  linkRoom,
   keysFor,
   layersOf,
   ranksOf,
@@ -66,28 +65,6 @@ function neighboursOnly(
   const layers = [...new Set(elements.map(({ layer }) => layer.trim()))]
   const rank = new Map(elements.map(({ name, layer }) => [name.trim(), layers.indexOf(layer.trim())]))
   return links.every(({ from, to }) => Math.abs((rank.get(from.trim()) ?? 0) - (rank.get(to.trim()) ?? 0)) === 1)
-}
-
-function columnRoom(
-  kit: Kit,
-  layers: readonly string[],
-  rankOf: ReadonlyMap<string, number>,
-  links: readonly ZoneLink[],
-) {
-  const captions = connect(links, rankOf, "symbol")
-  if (layers.some((_, rank) => captions.filter(({ start, end }) => Math.min(start, end) === rank).length > 2))
-    return undefined
-  const step = kit.number("{space.100}")
-  const card = kit.number("{sizing.serviceCard.w}")
-  for (const headRoom of [kit.number("{space.800}"), kit.number("{space.500}")]) {
-    const { labels } = linkRoom(captions, step, kit, headRoom)
-    const width = layers.reduce((sum, layer, rank) => {
-      const gap = rank === 0 ? 0 : Math.max(kit.number("{space.1600}"), labels.get(rank - 1) ?? 0)
-      return sum + gap + Math.max(card, Math.ceil(kit.labelSize(layer, "label").w))
-    }, 0)
-    if (width <= kit.number("{layout.region.body.w}")) return headRoom
-  }
-  return undefined
 }
 
 function chained<Part extends ZonePart>(
@@ -213,13 +190,6 @@ export const architecture = defineBlock({
     architectureIcons,
   ].join("\n\n"),
   layout: "graph",
-  fill: (props, kit) =>
-    formOf(props) !== "poster" &&
-    props.notation === "visual" &&
-    props.zones.length === 0 &&
-    neighboursOnly(props.elements, props.links)
-      ? slideFills(kit)
-      : [],
   formOf,
   fitWidth: true,
   minimum: ({ elements, links, zones }) => ({
@@ -384,13 +354,37 @@ export const architecture = defineBlock({
     const adjacent = neighboursOnly(elements, links)
     if (adjacent) checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
     const columns = layers.map((layer) => elements.filter((element) => element.layer.trim() === layer))
-    const room =
-      visual && width >= kit.number("{layout.region.body.w}") && adjacent
-        ? columnRoom(kit, layers, rankOf, links)
-        : undefined
-    const symbols = room !== undefined
-    if (symbols || !adjacent) {
-      const tiled = symbols && useDiscs(elements)
+    const symbols = visual && width >= kit.number("{layout.region.body.w}") && adjacent
+    const room = undefined
+    if (symbols) {
+      checkPath(path, links, refuse)
+      return columnFrame(
+        "Architecture",
+        {
+          box: originBox("{layout.region.body.w}", "{layout.region.body.h}"),
+          sizing: { w: "fixed", h: "fixed" },
+          align: "top-left",
+        },
+        [
+          hubSlide(
+            {
+              columns: columns.map((column) =>
+                column.toSorted((a, b) => Number(path.includes(b.name)) - Number(path.includes(a.name))),
+              ),
+              layers,
+              links,
+              path,
+              keyFor: keysFor(elements, layers),
+              width,
+              height: kit.number("{layout.region.body.h}"),
+            },
+            kit,
+          ),
+        ],
+      )
+    }
+    if (!adjacent) {
+      const tiled = false
       const { child } = zoneLayout(
         {
           parts: symbols

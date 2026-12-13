@@ -1,0 +1,246 @@
+import { type Child, drawBlock, fixedFacts, noPadding, originBox, type TemplateNode } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import { textLayer } from "../../../parts/index.js"
+import {
+  laneArrow,
+  routeLook,
+  serviceCard,
+  serviceHeight,
+  type ServiceForm,
+  type ZoneLink,
+  type ZonePart,
+} from "../../../families/zones/index.js"
+
+type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+const at = (x: number, y: number, w: number, h: number) => ({
+  box: { ...originBox(w, h), x, y },
+  sizing: { w: "fixed", h: "fixed" } as const,
+  absolute: true,
+})
+
+const wordsOf = (part: ZonePart) => {
+  const technology = part.technology.trim()
+  const name = part.name.trim()
+  return {
+    name,
+    does: part.does.trim() === "" ? part.type.trim() : part.does.trim(),
+    technology: technology !== "" && name.toLowerCase().includes(technology.toLowerCase()) ? "" : technology,
+    icon: part.icon?.trim() ?? "",
+  }
+}
+
+export function hubSlide(
+  {
+    columns,
+    layers,
+    links,
+    path,
+    keyFor,
+    width,
+    height,
+  }: {
+    readonly columns: readonly (readonly ZonePart[])[]
+    readonly layers: readonly string[]
+    readonly links: readonly ZoneLink[]
+    readonly path: readonly string[]
+    readonly keyFor: (name: string) => string
+    readonly width: number
+    readonly height: number
+  },
+  kit: Kit,
+): TemplateNode & Child {
+  const most = Math.max(...columns.map((column) => column.length))
+  const tab = kit.number("{sizing.zoneService.tab}")
+  const pad = kit.number("{space.300}")
+  const clear = kit.number("{sizing.zoneService.channel}")
+  const spread = kit.number("{sizing.zoneService.portSpread}")
+  const parts = columns.flat()
+  const lone = (part: ZonePart) => columns.find((column) => column.includes(part))!.length === 1 && most > 1
+  const top = tab + pad
+  const room = height - top - pad
+  const said = Math.max(
+    0,
+    ...links
+      .flatMap((link) => [link.says?.trim() ?? "", link.over.trim()])
+      .map((words) => kit.labelSize(`**${words}**`, "label").w),
+  )
+  const need = Math.ceil(said) + pad + pad + pad
+  const count = new Set(layers).size
+  const sized = (crowded: boolean) => {
+    const form: ServiceForm = crowded ? "compact" : "spacious"
+    const member = kit.number(crowded ? "{sizing.zoneService.compactTile}" : "{sizing.zoneService.tile}")
+    const hub = kit.number(crowded ? "{sizing.zoneService.compactHub}" : "{sizing.zoneService.hub}")
+    const textWide = Math.max(
+      ...parts.map((part) => {
+        const words = wordsOf(part)
+        return Math.ceil(
+          Math.max(
+            kit.labelSize(words.name, crowded ? "body" : "heading").w,
+            kit.labelSize(words.does, crowded ? "caption" : "body2").w,
+            kit.labelSize(words.technology, "caption").w,
+          ),
+        )
+      }),
+    )
+    const fieldW = Math.min(Math.max(member, textWide) + pad + pad, Math.floor((width - need * (count - 1)) / count))
+    const cardW = fieldW - pad - pad
+    const sideOf = (part: ZonePart) => (lone(part) ? hub : member)
+    const cardOf = (part: ZonePart) => serviceHeight(kit, wordsOf(part), form, cardW) - member + sideOf(part)
+    const cardH = Math.max(...parts.filter((part) => !lone(part)).map(cardOf), 0)
+    return { crowded, form, member, hub, fieldW, cardW, sideOf, cardOf, cardH }
+  }
+  const roomy = sized(most > 2)
+  const { crowded, form, hub, fieldW, cardW, sideOf, cardOf, cardH } =
+    !roomy.crowded && roomy.cardH * most > room ? sized(true) : roomy
+  const pitch = count > 1 ? (width - fieldW) / (count - 1) : 0
+  const centerOf = (rank: number) => Math.round(fieldW / 2 + rank * pitch)
+  const tiles = new Map<string, Box>()
+  const cards = new Map<string, Box>()
+  columns.forEach((column, rank) => {
+    const slot = room / column.length
+    column.forEach((part, row) => {
+      const side = sideOf(part)
+      const h = lone(part) ? cardOf(part) : cardH
+      const y = Math.round(top + row * slot + (slot - h) / 2)
+      const x = centerOf(rank) - Math.round(cardW / 2)
+      cards.set(part.name.trim(), { x, y, w: cardW, h })
+      tiles.set(part.name.trim(), { x: centerOf(rank) - side / 2, y, w: side, h: side })
+    })
+  })
+  const widest = columns.find((column) => column.length === most)!
+  const mid =
+    (tiles.get(widest[0]!.name.trim())!.y +
+      tiles.get(widest.at(-1)!.name.trim())!.y +
+      tiles.get(widest.at(-1)!.name.trim())!.h) /
+    2
+  for (const part of parts.filter(lone)) {
+    const tile = tiles.get(part.name.trim())!
+    const card = cards.get(part.name.trim())!
+    const shift = Math.round(mid - tile.h / 2) - tile.y
+    tiles.set(part.name.trim(), { ...tile, y: tile.y + shift })
+    cards.set(part.name.trim(), { ...card, y: card.y + shift })
+  }
+  const byName = new Map(parts.map((part) => [part.name.trim(), part]))
+  const rankOf = (name: string) => columns.findIndex((column) => column.some((part) => part.name.trim() === name))
+  const lit = (link: ZoneLink) => path.slice(1).some((to, index) => path[index] === link.from && to === link.to)
+  const portsOf = (name: string, outward: boolean) =>
+    links
+      .filter((link) => (outward ? link.from.trim() === name : link.to.trim() === name))
+      .toSorted(
+        (one, two) =>
+          tiles.get((outward ? one.to : one.from).trim())!.y - tiles.get((outward ? two.to : two.from).trim())!.y,
+      )
+  const along = (name: string, link: ZoneLink, outward: boolean) => {
+    const used = portsOf(name, outward)
+    const tile = tiles.get(name)!
+    if (used.length < 2) return fixedFacts.half
+    const index = used.indexOf(link)
+    const offset = (index - (used.length - 1) / 2) * spread
+    return fixedFacts.half + offset / tile.h
+  }
+  const fieldOf = (rank: number) => ({ left: centerOf(rank) - fieldW / 2, right: centerOf(rank) + fieldW / 2 })
+  const lines = links.map((link) => {
+    const [from, to] = [link.from.trim(), link.to.trim()]
+    const [a, b] = [tiles.get(from)!, tiles.get(to)!]
+    const startAlong = along(from, link, true)
+    const endAlong = along(to, link, false)
+    const startX = a.x + a.w
+    const startY = a.y + a.h * startAlong
+    const endX = b.x
+    const endY = b.y + b.h * endAlong
+    const [fromRank, toRank] = [rankOf(from), rankOf(to)]
+    const label = [link.says?.trim() ?? "", link.over.trim()].filter(Boolean).join("\n")
+    const arrow = kit.part("arrow", {
+      name: `${keyFor(from)} to ${keyFor(to)}`,
+      from: keyFor(from),
+      to: keyFor(to),
+      label,
+      direction: "right",
+      treatment: "path",
+      ...(lit(link) ? { emphasis: "emphasised" } : {}),
+    })
+    const sourceAlone = lone(byName.get(from)!)
+    const [sent, met] = [cards.get(from)!, cards.get(to)!]
+    const channel = sourceAlone
+      ? Math.max(startX + clear, sent.x + sent.w + pad)
+      : lone(byName.get(to)!)
+        ? Math.min(endX - clear, met.x - pad)
+        : (fieldOf(fromRank).right + fieldOf(toRank).left) / 2
+    const level = Math.abs(startY - endY) < 1
+    const first = level ? endX - startX : channel - startX
+    const rise = level ? 0 : Math.abs(endY - startY)
+    const last = level ? 0 : endX - channel
+    const total = first + rise + last
+    const labelX = level
+      ? (fieldOf(fromRank).right + fieldOf(toRank).left) / 2
+      : sourceAlone
+        ? (channel + fieldOf(toRank).left) / 2
+        : (fieldOf(fromRank).right + channel) / 2
+    const labelAt = Math.min(
+      1,
+      Math.max(0, sourceAlone && !level ? (first + rise + (labelX - channel)) / total : (labelX - startX) / total),
+    )
+    return routeLook(
+      laneArrow(arrow, level ? [] : [{ axis: "x", at: channel }], { from: startAlong, to: endAlong, labelAt }),
+      lit(link),
+    )
+  })
+  const children: Child[] = []
+  columns.forEach((column, rank) => {
+    const placed = column.map((part) => {
+      const card = cards.get(part.name.trim())!
+      const dx = fieldOf(rank).left
+      const dy = tab
+      return serviceCard(kit, {
+        key: keyFor(part.name),
+        words: wordsOf(part),
+        state: path.includes(part.name.trim()) ? "path" : "plain",
+        form: lone(part) ? (crowded ? "compact" : "spacious") : form,
+        place: at(card.x - dx, card.y - dy, card.w, card.h),
+        attach: "tile",
+        ...(lone(part) ? { tile: hub } : {}),
+      })
+    })
+    const bare = column.length === 1 && most > 1
+    const name = keyFor(layers[rank]!)
+    const label = textLayer(
+      { name: `${name} name`, text: name, emphasis: "muted" },
+      { style: "label", alignV: "center", hug: true },
+    )
+    children.push(
+      ...(bare
+        ? []
+        : [
+            drawBlock({
+              type: "frame",
+              name: `${name} tab`,
+              props: {
+                ...at(fieldOf(rank).left, 0, Math.ceil(kit.labelSize(name, "label").w) + pad + pad + 2, tab),
+                sizing: { w: "hug", h: "fixed" },
+                radius: ["{radius.card}", "{radius.card}", 0, 0],
+                fills: [{ kind: "solid", color: { var: "background2" } }],
+                layout: { mode: "row", gap: 0, padding: { ...noPadding, l: pad, r: pad }, align: "center-left" },
+              },
+              children: [label],
+            }),
+          ]),
+      drawBlock({
+        type: "frame",
+        name,
+        props: {
+          ...at(fieldOf(rank).left, tab, fieldW, height - tab),
+          radius: bare ? 0 : [0, "{radius.card}", "{radius.card}", "{radius.card}"],
+          fills: bare ? [] : [{ kind: "solid", color: { var: "background2" } }],
+        },
+        children: placed as TemplateNode[],
+      }),
+    )
+  })
+  return drawBlock({
+    type: "frame",
+    name: "System",
+    props: { box: originBox(width, height), sizing: { w: "fixed", h: "fixed" } },
+    children: [...children, ...lines] as TemplateNode[],
+  }) as TemplateNode & Child
+}

@@ -56,13 +56,13 @@ describe("a near-miss fit", () => {
   })
 
   it("tightens zone gaps under a title: 4% over draws, 13% over refuses with the same cut as before", () => {
-    expect(said("service-mesh", grown("service-mesh", 3))).toBeUndefined()
-    const far = grown("service-mesh", 4)
+    expect(said("service-mesh", grown("service-mesh", 2))).toBeUndefined()
+    const far = grown("service-mesh", 3)
     expect(said("service-mesh", far)).toBe(
-      'service-mesh: at 1680 px wide the words in "Service mesh" need 770 px of height and it holds 680 px. Over by 90 px. Cheapest cut that fits: set title to "" when the slide\'s own title states the finding, and leave icon empty on elements. Use shorter text or fewer items. Use shorter link labels or split it by call.',
+      'service-mesh: at 1680 px wide the words in "Service mesh" need 756 px of height and it holds 680 px. Over by 76 px. Cheapest cut that fits: leave icon empty on elements. Use shorter text or fewer items. Use shorter link labels or split it by call.',
     )
     const elements = (far.elements as Entry[]).map((entry) => ({ ...entry, icon: "" }))
-    expect(said("service-mesh", { ...far, title: "", elements })).toBeUndefined()
+    expect(said("service-mesh", { ...far, elements })).toBeUndefined()
   })
 
   it("tightens step route gaps: 4% over draws, 8.5% over refuses with the same cut as before", () => {

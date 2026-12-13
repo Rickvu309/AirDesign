@@ -12,7 +12,7 @@ export {
   zoneLook,
 } from "./poster-marks.js"
 export { type Boxed, type Rect, routeLinks } from "./poster-routes.js"
-export { serviceCard, serviceHeight, serviceLook } from "./service-card.js"
+export { type ServiceForm, serviceCard, serviceHeight, serviceLook } from "./service-card.js"
 export {
   type KeyFor,
   type LayerLimits,
@@ -44,4 +44,4 @@ export { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 export { checkPath } from "./zone-path.js"
 export { type PosterMark, sharedTransport, zonePosterPage } from "./zone-poster-page.js"
 export { routeLook } from "./zone-route-look.js"
-export { longestRoute } from "./zone-route.js"
+export { chosenRoute, longestRoute, ownedRoute } from "./zone-route.js"

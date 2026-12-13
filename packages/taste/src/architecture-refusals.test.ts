@@ -188,7 +188,8 @@ const sends: Props = {
   ),
 }
 const hpcCluster: Props = {
-  title: "Only the 16 gpu nodes carry graphics cards",
+  title:
+    "Only the 16 gpu nodes carry graphics cards, while the cpu and highmem partitions run every other job that the scheduler places across the shared cluster, so a team that needs graphics cards waits for a gpu node",
   access: [
     {
       name: "Login node",

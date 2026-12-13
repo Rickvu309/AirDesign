@@ -1,5 +1,4 @@
-import { slideFills } from "../../../families/zones/index.js"
-import { BlockPropertyError, choice, counts, items, text } from "../../../tree/index.js"
+import { BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { deploymentKey, deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
@@ -76,6 +75,8 @@ function formOf(input: Input) {
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
 
+const sampleRoute = ["Web application (Java)", "API application (Java)", "PostgreSQL database"]
+
 export const deploymentView = defineBlock({
   name: "deployment-view",
   evidence: ["Components and the calls between them"],
@@ -84,13 +85,13 @@ export const deploymentView = defineBlock({
   purpose: "Show where containers run in one environment: nested hosts with instance counts.",
   guidance: [
     "Use `kubernetes-cluster` for control planes, Pods and Service selection, and `architecture` for cloud-service cards in layers.",
-    `Name the system in \`system\` and the one environment in \`environment\`. List the deployment nodes in \`hosts\`, outermost first, each inside its parent through \`within\`, such as a region, then a network, then servers. Name each node by its type, such as AWS region eu-west-1 or Linux servers, and give every node that runs instances its count of hosts in \`count\`; leave count empty on grouping nodes. Name each instance after the container it runs, with type Container and its technology, what it does in \`does\`, its node in \`host\` and how many run on each host in \`each\`. Keep node names short: the count is added as ×2. Link instances on neighbouring nodes with what the link does in \`says\` and the protocol in \`over\`. A slide takes up to ${String(slide.columns)} nodes that run instances and ${String(slide.instances)} instances. Size auto moves a larger deployment to the poster: up to ${String(poster.instances)} instances and ${String(poster.hosts)} nodes.`,
+    `Name the system in \`system\` and the one environment in \`environment\`. List the deployment nodes in \`hosts\`, outermost first, each inside its parent through \`within\`, such as a region, then a network, then servers. Name each node by its type, such as AWS region eu-west-1 or Linux servers, and give every node that runs instances its count of hosts in \`count\`; leave count empty on grouping nodes. Name each instance after the container it runs, with type Container and its technology, what it does in \`does\`, its node in \`host\` and how many run on each host in \`each\`. Keep node names short: the count is added as ×2. Link instances on neighbouring nodes with what the link does in \`says\` and the protocol in \`over\`. A slide takes up to ${String(slide.columns)} nodes that run instances and ${String(slide.instances)} instances. Size auto moves a larger deployment to the poster: up to ${String(poster.instances)} instances and ${String(poster.hosts)} nodes. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
   ].join("\n\n"),
   layout: "graph",
-  fill: (props, kit) => (formOf(props) === "poster" ? [] : slideFills(kit)),
   formOf,
   minimum: { w: "{sizing.deploymentView.minimum.w}", h: "{sizing.deploymentView.minimum.h}" },
   props: {
+    path: names(sampleRoute, { min: 0, max: slide.instances }),
     size: choice(sizes, "auto"),
     title: text(
       "Two Linux servers call three AWS Fargate tasks, which share two Amazon Aurora instances",
@@ -150,6 +151,7 @@ export const deploymentView = defineBlock({
     const { child } = zoneLayout(
       {
         anatomy: true,
+        route: { given: input.path, sample: sampleRoute },
         parts: drawn.parts,
         zones: drawn.zones,
         links: drawn.links,

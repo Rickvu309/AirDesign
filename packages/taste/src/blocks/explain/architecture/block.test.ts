@@ -163,7 +163,7 @@ describe("the architecture block", () => {
 
   for (const look of styles)
     for (const format of formats)
-      it(`keeps either order route straight in ${look.id} on ${String(format.size.w)}`, () => {
+      it(`converges either order route through the centred hub in ${look.id} on ${String(format.size.w)}`, () => {
         for (const path of [
           ["Mobile app", "Orders API", "Ledger"],
           ["Web shop", "Orders API", "Orders DB"],
@@ -175,9 +175,12 @@ describe("the architecture block", () => {
           expect(service!.x + service!.w).toBeLessThan(store!.x)
           const first = at(`${path[0]} to Orders API`)
           const last = at(`Orders API to ${path[2]}`)
-          expect(first.h).toBeCloseTo(0)
-          expect(last.h).toBeCloseTo(0)
           expect(first.y).toBeCloseTo(last.y)
+          expect(first.h).toBeCloseTo(last.h)
+          expect(first.h).toBeGreaterThan(0)
+          const middle = service!.y + service!.h / 2
+          expect(Math.abs(start!.y + start!.h / 2 - middle)).toBeGreaterThan(service!.h / 4)
+          expect(start!.y + start!.h / 2).toBeCloseTo(store!.y + store!.h / 2)
         }
       })
 
@@ -186,12 +189,11 @@ describe("the architecture block", () => {
     const layer = (name: string) => drawing.find((layer) => layer.name === name)!
     const route = layer("Mobile app to Orders API")
     expect(route.ends).toEqual([layer("Mobile app").id, layer("Orders API").id])
+    expect(route.box.y).toBeCloseTo(layer("Mobile app").box.y + layer("Mobile app").box.h / 2)
+    expect(layer("Orders API").box.w).toBeGreaterThan(layer("Mobile app").box.w)
     for (const name of ["Mobile app", "Orders API", "Ledger"]) {
       const tile = layer(name).box
       expect(tile.w).toEqual(tile.h)
-      expect(route.box.y).toBeCloseTo(tile.y + tile.h / 2)
-      expect(tile.y).toBeLessThan(route.box.y)
-      expect(tile.y + tile.h).toBeGreaterThan(route.box.y)
       expect(layer(`${name} words`).box.y).toBeGreaterThanOrEqual(tile.y + tile.h)
       expect(layer(`${name} name`).box.y).toBeGreaterThan(tile.y + tile.h)
     }
@@ -212,13 +214,13 @@ describe("the architecture block", () => {
   it("groups clients and stores in tabbed fields, leaves a lone part unframed and draws no dashed border", () => {
     const drawing = layers({})
     for (const name of ["Clients", "Data"]) {
-      for (const piece of [`${name} tab`, `${name} field`]) {
+      for (const piece of [`${name} tab`, name]) {
         expect(drawing.look(piece).fills).toEqual([{ kind: "solid", color: { var: "background2" } }])
         expect(drawing.look(piece).strokes ?? []).toEqual([])
       }
       expect(drawing.has(`${name} name`)).toBe(true)
     }
-    expect(drawing.look("Services field").fills).toEqual([])
+    expect(drawing.look("Services").fills ?? []).toEqual([])
     expect(drawing.has("Services tab")).toBe(false)
     expect(drawing.look("Web shop").fills).toEqual([{ kind: "solid", color: { var: "background" } }])
     expect(drawing.look("Orders DB").fills).toEqual(drawing.look("Web shop").fills)

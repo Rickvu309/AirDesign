@@ -43,17 +43,6 @@ function wordsOf(part: ZonePart) {
   }
 }
 
-function besideWidth(kit: Kit, part: ZonePart) {
-  const look = serviceLook(kit, "beside")
-  const { name, does, technology } = wordsOf(part)
-  const text = Math.max(
-    kit.labelSize(`**${name}**`, look.name).w,
-    does === "" ? 0 : kit.labelSize(does, look.role).w,
-    technology === "" ? 0 : kit.labelSize(technology, "caption").w,
-  )
-  return Math.ceil(look.tile + look.gap + text * kit.number("{sizing.zoneService.slack}") + kit.number("{space.100}"))
-}
-
 const tabHeight = (kit: Kit) =>
   Math.max(
     kit.number("{sizing.zoneService.tab}"),
@@ -127,8 +116,9 @@ export function failoverSlide(
   const top = ruleY + kit.number("{space.500}")
   const zoneGap = kit.number("{space.600}")
   const zoneH = Math.floor((height - top - zoneGap * (zones.length - 1)) / zones.length)
+  const entryTile = kit.number("{sizing.zoneService.compactHub}")
   const entryW = Math.max(
-    serviceLook(kit, "spacious").tile,
+    entryTile,
     ...entries.map((part) =>
       Math.ceil(
         kit.number("{sizing.zoneService.slack}") *
@@ -140,7 +130,6 @@ export function failoverSlide(
       ),
     ),
   )
-  const tile = serviceLook(kit, "spacious").tile
   const fronts = links.filter(({ from }) => entries.some((part) => part.name.trim() === from.trim()))
   const clear = kit.number("{space.600}")
   const lane = Math.round(entryW + kit.number("{space.300}"))
@@ -158,46 +147,61 @@ export function failoverSlide(
   const zoneTop = (zone: string) => top + zones.indexOf(zone) * (zoneH + zoneGap)
   const lostZone = (part: ZonePart | undefined) => part !== undefined && zoneOf(part) === lost
   const byName = new Map(parts.map((part) => [part.name.trim(), part]))
-  const inner = width - fieldX - pad - pad
-  const edge = kit.number("{space.600}")
   const roleCount = new Set(roles).size
-  const share = Math.floor(inner / roleCount) - pad
-  const widest = roles.map((role) =>
-    Math.max(
-      ...parts
-        .filter((part) => zoneOf(part) !== "" && part.layer.trim() === role)
-        .map((part) => Math.min(besideWidth(kit, part), share)),
-    ),
-  )
   const zoned = parts.filter((part) => zoneOf(part) !== "")
-  const cardH = Math.max(
-    ...zoned.map((part) => serviceHeight(kit, wordsOf(part), "beside", Math.min(besideWidth(kit, part), share))),
+  const slack = kit.number("{sizing.zoneService.slack}")
+  const look = serviceLook(kit, "compact")
+  const textOf = (part: ZonePart) => serviceHeight(kit, wordsOf(part), "compact", width) - look.tile
+  const textH = Math.max(...zoned.map(textOf))
+  const inset = kit.number("{space.150}")
+  const memberTile = Math.max(
+    kit.number("{sizing.zoneService.besideTile}"),
+    Math.min(look.tile, zoneH - tab - inset - inset - textH),
   )
+  const cardH = memberTile + textH
+  const wideOf = (part: ZonePart) => {
+    const words = wordsOf(part)
+    return Math.ceil(
+      slack *
+        Math.max(
+          memberTile,
+          kit.labelSize(`**${words.name}**`, "body").w,
+          kit.labelSize(words.does, "caption").w,
+          kit.labelSize(words.technology, "caption").w,
+        ),
+    )
+  }
+  const column = (width - fieldX) / roleCount
   const cards: Child[] = []
   const held = new Map<string, Child[]>()
   const boxes = new Map<string, { x: number; y: number; w: number; h: number }>()
-  for (const part of parts.filter((each) => zoneOf(each) !== "")) {
-    const w = Math.min(besideWidth(kit, part), share)
-    const h = cardH
-    const y = zoneTop(zoneOf(part)) + tab + Math.round((zoneH - tab - h) / 2)
-    const rank = roles.indexOf(part.layer.trim())
-    const left =
-      fieldX + edge + (roleCount === 1 ? 0 : Math.round(((inner - edge - widest[rank]!) * rank) / (roleCount - 1)))
-    boxes.set(part.name.trim(), { x: left, y, w, h })
+  const tiles = new Map<string, { x: number; y: number; w: number; h: number }>()
+  for (const part of zoned) {
+    const w = Math.min(wideOf(part), Math.floor(column) - pad)
+    const y = zoneTop(zoneOf(part)) + tab + Math.round((zoneH - tab - cardH) / 2)
+    const center = fieldX + Math.round(column * (roles.indexOf(part.layer.trim()) + fixedFacts.half))
+    const left = center - Math.round(w / 2)
+    boxes.set(part.name.trim(), { x: left, y, w, h: cardH })
+    tiles.set(part.name.trim(), { x: center - memberTile / 2, y, w: memberTile, h: memberTile })
     const inZone = held.get(zoneOf(part)) ?? []
     inZone.push(
       serviceCard(kit, {
         key: keyFor(part.name),
         words: wordsOf(part),
         state: lostZone(part) ? "offline" : path.includes(part.name.trim()) ? "path" : "plain",
-        form: "beside",
-        place: at(left - fieldX, y - zoneTop(zoneOf(part)) - tab, w, h),
-        attach: "card",
+        form: "compact",
+        place: at(left - fieldX, y - zoneTop(zoneOf(part)) - tab, w, cardH),
+        attach: "tile",
+        tile: memberTile,
       }),
     )
     held.set(zoneOf(part), inZone)
   }
-  const entryHeights = entries.map((part) => serviceHeight(kit, wordsOf(part), "spacious", entryW))
+  const entryHeights = entries.map(
+    (part) => serviceHeight(kit, wordsOf(part), "spacious", entryW) - serviceLook(kit, "spacious").tile + entryTile,
+  )
+  const normal = `Normally ${zones.length === 2 ? "both" : "all"} zones serve traffic`
+  const noteH = Math.ceil(kit.labelSize(normal, "caption", entryW).h)
   const entryTotal = entryHeights.reduce((sum, h) => sum + h, 0) + zoneGap * (entries.length - 1)
   let entryY = top + Math.round((height - top - entryTotal) / 2)
   entries.forEach((part, index) => {
@@ -211,10 +215,17 @@ export function failoverSlide(
         form: "spacious",
         place: at(0, entryY, entryW, h),
         attach: "tile",
+        tile: entryTile,
       }),
     )
     entryY += h + zoneGap
   })
+  const note = textLayer(
+    { name: "Normal state", text: normal, emphasis: "muted", align: "center" },
+    { style: "caption" },
+  )
+  const noteY = entryY - zoneGap + kit.number("{space.300}")
+  cards.push(drawBlock({ ...note, props: { ...note.props, ...at(0, noteY, entryW, noteH) } }))
   const lines = links.map((link) => {
     const from = byName.get(link.from.trim())
     const to = byName.get(link.to.trim())
@@ -238,11 +249,11 @@ export function failoverSlide(
     const quarter = kit.number("{layout.zonePoster.badge.quarter}")
     const along = siblings.length === 1 ? fixedFacts.half : quarter + (fixedFacts.half * slot) / (siblings.length - 1)
     const start = boxes.get(link.from.trim())!
-    const end = boxes.get(link.to.trim())!
-    const startY = start.y + along * tile
-    const endY = end.y + end.h * fixedFacts.half
-    const first = lane - (start.x + (entryW + tile) * fixedFacts.half)
-    const last = end.x - lane
+    const target = tiles.get(link.to.trim())!
+    const startY = start.y + along * entryTile
+    const endY = target.y + target.h * fixedFacts.half
+    const first = lane - (start.x + (entryW + entryTile) * fixedFacts.half)
+    const last = target.x - lane
     const total = first + Math.abs(endY - startY) + last
     const labelAt = (first + Math.abs(endY - startY) + last * fixedFacts.half) / total
     return routeLook(

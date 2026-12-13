@@ -1,4 +1,3 @@
-import { slideFills } from "../../../families/zones/index.js"
 import { quote } from "../../../tree/index.js"
 import { BlockPropertyError, counts, items, names, text } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
@@ -130,7 +129,6 @@ export const serviceMesh = defineBlock({
     `Give three layers in order: Workloads, Sidecar proxies, Control plane. Put each workload and its own sidecar proxy in one pod, named in \`zone\`; up to ${String(limits.pods)} pods. Put one control plane, such as Istiod, in the last layer with its zone empty. Link each workload to its own proxy, over localhost. Run calls between pods proxy to proxy, with the protocol in \`over\`, mTLS where used. Link the control plane to every proxy, with its protocol in \`over\`, such as xDS; those links are drawn dotted. Give the traced call in \`path\`: workload, its proxy, the other proxy, that workload. State the mesh security mode in \`security\`, such as "Mesh security: strict mutual Transport Layer Security (mTLS) between proxies"; leave it empty when unknown.`,
   ].join("\n\n"),
   layout: "graph",
-  fill: (_props, kit) => slideFills(kit),
   minimum: { w: "{sizing.serviceMesh.minimum.w}", h: "{sizing.serviceMesh.minimum.h}" },
   props: {
     title: text("Checkout reaches Payments only through the two sidecar proxies", titleMeaning),

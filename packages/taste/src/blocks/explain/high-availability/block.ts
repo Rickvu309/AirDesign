@@ -1,4 +1,3 @@
-import { slideFills } from "../../../families/zones/index.js"
 import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
@@ -35,13 +34,13 @@ const elements: readonly Part[] = [
   part("Checkout ALB", "Load balancing", "", "Load balancer", "aws/elb"),
   part("EC2 1a", "Auto Scaling group", "eu-west-1a", "Web server", "aws/ec2"),
   part("EC2 1b", "Auto Scaling group", "eu-west-1b", "Web server", "aws/ec2"),
-  part("Old primary", "RDS Multi-AZ", "eu-west-1a", "Database", "aws/rds", "RDS"),
-  part("New primary", "RDS Multi-AZ", "eu-west-1b", "Database", "aws/rds", "RDS"),
+  { ...part("Old primary", "RDS Multi-AZ", "eu-west-1a", "Database", "aws/rds"), does: "RDS database" },
+  { ...part("New primary", "RDS Multi-AZ", "eu-west-1b", "Database", "aws/rds"), does: "Promoted RDS standby" },
 ]
 
 const links: readonly ZoneLink[] = [
-  { from: "Checkout ALB", to: "EC2 1a", says: "If alive", over: "HTTP" },
-  { from: "Checkout ALB", to: "EC2 1b", says: "If alive", over: "HTTP" },
+  { from: "Checkout ALB", to: "EC2 1a", says: "Check failed", over: "HTTP" },
+  { from: "Checkout ALB", to: "EC2 1b", says: "Check passed", over: "HTTP" },
   { from: "EC2 1a", to: "Old primary", over: "SQL" },
   { from: "EC2 1b", to: "New primary", over: "SQL" },
 ]
@@ -127,7 +126,7 @@ export const highAvailability = defineBlock({
   layout: "graph",
   fitWidth: true,
   formOf,
-  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : slideFills(kit)),
+  fill: (props, kit) => (formOf(props) === "poster" ? posterFills(kit) : []),
   minimum: (props) =>
     formOf(props) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -158,6 +157,11 @@ export const highAvailability = defineBlock({
     const onPoster = formOf(input) === "poster"
     if (!onPoster && !fitsSlide({ ...input, zones })) refuse("size", "use auto or poster for a larger system")
     availability(elements, zones, links, path, failed)
+    if (!onPoster && elements.filter((part) => zoneOf(part) === "").length > 1)
+      refuse(
+        "elements",
+        "a slide takes one load balancer outside the zones: put the other parts in a zone, or use size poster",
+      )
     const drawn = (zone: string) => (zone === failed ? lostName(zone) : zone)
     if (onPoster) {
       const layers = new Set(elements.map(({ layer }) => layer.trim())).size

@@ -20,3 +20,29 @@ export function longestRoute(links: readonly ZoneLink[], rankOf: ReadonlyMap<str
   for (const start of starts.length > 0 ? starts : [...out.keys()]) walk([start])
   return best.length > 1 ? best : []
 }
+
+export function chosenRoute(
+  given: readonly string[],
+  fallback: readonly string[],
+  names: readonly string[],
+  rule: () => readonly string[],
+): readonly string[] {
+  const sample = given.length === fallback.length && given.every((name, at) => name === fallback[at])
+  return sample && given.some((name) => !names.includes(name)) ? rule() : given
+}
+
+export function ownedRoute(
+  layers: readonly (readonly { readonly name: string; readonly owners: readonly string[] }[])[],
+  links: readonly ZoneLink[],
+): readonly string[] {
+  const [tenants = [], ...tiers] = layers
+  const last = tiers.at(-1) ?? []
+  const own = last.find(({ owners }) => owners.length === 1) ?? last[0]
+  const tenant = own?.owners[0]
+  if (tenant === undefined || !tenants.some(({ name }) => name === tenant)) return []
+  const route = [tenant, ...tiers.map((tier) => tier.find(({ owners }) => owners.includes(tenant))?.name ?? "")]
+  const linked = route
+    .slice(1)
+    .every((name, at) => links.some(({ from, to }) => from.trim() === route[at] && to.trim() === name))
+  return route.every((name) => name !== "") && linked ? route : []
+}

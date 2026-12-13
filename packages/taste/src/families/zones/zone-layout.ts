@@ -27,7 +27,7 @@ import { zoneLook } from "./poster-marks.js"
 import { checkPath } from "./zone-path.js"
 import { type Channel, connect, type Gutter, linkRoom, zoneArrows, type ZoneLink } from "./zone-links.js"
 import { checkLinks } from "./zone-check-links.js"
-import { longestRoute } from "./zone-route.js"
+import { chosenRoute, longestRoute } from "./zone-route.js"
 export { checkLinks } from "./zone-check-links.js"
 
 export type { ZoneLink } from "./zone-links.js"
@@ -283,6 +283,7 @@ export function zoneLayout(
     tiled = false,
     anatomy = false,
     offline = [],
+    route,
     refuse,
   }: {
     readonly needsOver?: boolean
@@ -291,6 +292,7 @@ export function zoneLayout(
     readonly tiled?: boolean
     readonly anatomy?: boolean
     readonly offline?: readonly string[]
+    readonly route?: { readonly given: readonly string[]; readonly sample: readonly string[] }
     readonly poster?: PosterOptions
     readonly parts: readonly ZonePart[]
     readonly zones: readonly Zone[]
@@ -314,9 +316,20 @@ export function zoneLayout(
 ): { readonly child: LayoutFrame; readonly lanes: ReadonlyMap<string, readonly Channel[]> } {
   const layers = layersOf(parts, limits, refuse)
   const rankOf = ranksOf(parts, layers)
-  const lit = anatomy && form === "slide" && given.length < 2 && !emphasis
-  const path = lit ? longestRoute(links, rankOf) : given
-  const emphasisePath = emphasis || lit
+  const path =
+    route === undefined
+      ? given
+      : chosenRoute(
+          route.given.map((name) => name.trim()),
+          route.sample,
+          parts.map(({ name }) => name.trim()),
+          () =>
+            longestRoute(
+              links.filter(({ from, to }) => !offline.includes(from.trim()) && !offline.includes(to.trim())),
+              rankOf,
+            ),
+        )
+  const emphasisePath = emphasis || route !== undefined
   const bands = bandsOf(parts, zones, layers, rankOf, refuse)
   const columnZones = zones.filter(({ name }) => !bands.some((band) => band.name === name.trim()))
   const stacked =

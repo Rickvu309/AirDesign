@@ -18,7 +18,7 @@ door:
     poster-marks.ts:
       [BadgeColors, CardLook, PosterSizes, badge, place, posterIcon, posterSizes, posterText, stepsPanel, zoneLook]
     poster-routes.ts: [Boxed, Rect, routeLinks]
-    service-card.ts: [serviceCard, serviceHeight, serviceLook]
+    service-card.ts: [ServiceForm, serviceCard, serviceHeight, serviceLook]
     zone-layout.ts:
       [
         KeyFor,
@@ -41,4 +41,4 @@ door:
     zone-path.ts: [checkPath]
     zone-poster-page.ts: [PosterMark, sharedTransport, zonePosterPage]
     zone-route-look.ts: [routeLook]
-    zone-route.ts: [longestRoute]
+    zone-route.ts: [chosenRoute, longestRoute, ownedRoute]
