@@ -17,7 +17,7 @@ import {
 } from "./mesh-math.js"
 import { type Shape, amount, circle, count, ring, wall, zip } from "./mesh-machine-kit.js"
 
-export const gearFacts = counts({
+const gearFacts = counts({
   fewestTeeth: 6,
   mostTeeth: 200,
   pressure: 20,
@@ -41,7 +41,7 @@ export const gearFacts = counts({
 
 const involute = (angle: number) => Math.tan(angle) - angle
 
-export function gearOutline(teeth: number, module: number, pressure: number): readonly Pair[] {
+function gearOutline(teeth: number, module: number, pressure: number): readonly Pair[] {
   const pitch = (module * teeth) / 2
   const base = pitch * Math.cos(pressure * radiansPer)
   const root = pitch - gearFacts.dedendum * module

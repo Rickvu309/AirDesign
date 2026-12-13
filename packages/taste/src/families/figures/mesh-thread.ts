@@ -57,7 +57,7 @@ export function threadRadius(along: number, pitch: number, major: number, intern
   return inner + ((u - threadFacts.root) / (1 - threadFacts.root)) * (outer - inner)
 }
 
-export type Helical = {
+type Helical = {
   readonly pitch: number
   readonly major: number
   readonly internal: boolean
@@ -114,7 +114,7 @@ export function helical({ pitch, major, internal, from, to, ends, segments }: He
   }
 }
 
-export function threadOf(shape: Shape): { readonly pitch: number; readonly major: number } {
+function threadOf(shape: Shape): { readonly pitch: number; readonly major: number } {
   if (shape.size !== undefined) {
     if (shape.pitch !== undefined || shape.diameter !== undefined)
       refuse(`a ${String(shape.kind)} takes size or diameter and pitch, not both`)

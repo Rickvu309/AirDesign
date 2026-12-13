@@ -46,7 +46,7 @@ const iso: Readonly<Record<string, Sizes>> = {
   M24: counts({ flats: 36, head: 15, nut: 21.5, cap: 36, socket: 19, hole: 25, washer: 44, thick: 4 }),
 }
 
-export const fastenerFacts = counts({
+const fastenerFacts = counts({
   threaded: 2,
   extra: 6,
   socketDepth: 0.55,
@@ -54,7 +54,7 @@ export const fastenerFacts = counts({
   mostLength: 400,
 })
 
-export const forms = ["hex bolt", "socket screw", "hex nut", "washer"] as const
+const forms = ["hex bolt", "socket screw", "hex nut", "washer"] as const
 
 export function fastener(shape: Shape, emit: Emit) {
   const form = choice(shape, "form", forms)
