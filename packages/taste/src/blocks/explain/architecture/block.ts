@@ -74,6 +74,8 @@ function columnRoom(
   links: readonly ZoneLink[],
 ) {
   const captions = connect(links, rankOf, "symbol")
+  if (layers.some((_, rank) => captions.filter(({ start, end }) => Math.min(start, end) === rank).length > 2))
+    return undefined
   const step = kit.number("{space.100}")
   const card = kit.number("{sizing.serviceCard.w}")
   for (const headRoom of [kit.number("{space.800}"), kit.number("{space.500}")]) {
@@ -178,7 +180,7 @@ export const architecture = defineBlock({
   guidance: [
     "Use `system-context` to show the system boundary and its external actors. Use `sequence-diagram` to show messages in order, with separate calls and replies.",
     `List two to ${String(rules.layers)} layers in request order, or up to ${String(rules.zoned)} with zones. Give each layer up to ${String(rules.across)} cards and the whole diagram up to ${String(rules.elements)}. Give each part a short name, a type, a technology and its job. Keep neighbouring layers together inside each zone. Split the system at a boundary if links or captions crowd the slide. Size auto uses the slide limits first. Poster uses the wide page and numbers the path links; give those links \`says\` for the Steps panel.`,
-    'Name the system in the slide title. For a left-to-right diagram, keep layer names and actions short and give each layer up to two parts. Larger groups or long actions use stacked layers. Link parts in neighbouring layers. Without zones a link may also join two parts in one layer or skip a layer: the diagram then sets each layer as a column, so list two parts linked inside a layer next to each other. Keep one link per pair, from caller to receiver. Give the protocol in `over` when the brief names one, and leave it out when it does not. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in calling order.',
+    'Name the system in the slide title. For a left-to-right diagram, keep layer names and actions short and use up to two links between neighbouring layers. More links or long actions use stacked layers. Link parts in neighbouring layers. Without zones a link may also join two parts in one layer or skip a layer: the diagram then sets each layer as a column, so list two parts linked inside a layer next to each other. Keep one link per pair, from caller to receiver. Give the protocol in `over` when the brief names one, and leave it out when it does not. Without zones, say what the link does in two words or more in `says` and include any reply in that label, such as "Charges cards, gets receipts". Supply both `elements` and `links` for a new system. Set `path: []` or list the parts of one linked route in calling order.',
     architectureZones,
     architectureIcons,
   ].join("\n\n"),
@@ -348,10 +350,7 @@ export const architecture = defineBlock({
     if (adjacent) checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
     const columns = layers.map((layer) => elements.filter((element) => element.layer.trim() === layer))
     const room =
-      visual &&
-      width >= kit.number("{layout.region.body.w}") &&
-      adjacent &&
-      columns.every((column) => column.length <= 2)
+      visual && width >= kit.number("{layout.region.body.w}") && adjacent
         ? columnRoom(kit, layers, rankOf, links)
         : undefined
     const symbols = room !== undefined

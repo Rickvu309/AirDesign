@@ -36,7 +36,7 @@ export const node = definePart({
     type: text(""),
     technology: text(""),
     does: text(""),
-    detail: choice(["description", "duration", "service", "symbol"], "description"),
+    detail: choice(["description", "duration", "service", "symbol", "compact-symbol"], "description"),
     textPart: choice(["node", "label"], "node"),
     detailPart: choice(["text", "tag", "value-label"], "text"),
     treatment: choice(["shape", "card", "panel"], "shape"),
@@ -168,7 +168,8 @@ export const node = definePart({
         ],
       }
     }
-    const symbol = detailKind === "symbol"
+    const symbol = detailKind === "symbol" || detailKind === "compact-symbol"
+    const large = detailKind === "symbol"
     const serviceDetail = detailKind === "service" || symbol
     const kindOf = [type, technology].filter(Boolean).join(serviceDetail ? ", " : ": ")
     const separate = !serviceDetail && detailPart !== "text" && does.trim() !== ""
@@ -201,7 +202,7 @@ export const node = definePart({
     const titleText = layer.props?.text
     const detailText = detailLayer?.props?.text
     if (typeof titleText !== "object") throw new Error("node: its name draws as text")
-    const title = symbol
+    const title = large
       ? {
           ...titleText,
           spans: titleText.spans.map((span, at) => (at === 0 ? { ...span, size: service.title } : span)),
@@ -244,7 +245,7 @@ export const node = definePart({
           shaped,
           icon,
           padding,
-          symbol ? { ...service, icon: service.symbol } : service,
+          large ? { ...service, icon: service.symbol } : service,
           serviceDetail && words.align === "left",
           symbol && emphasis === "emphasised",
         )

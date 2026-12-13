@@ -155,7 +155,7 @@ function zonedSystem(
   top: number,
   side: Sides,
   kit: Kit,
-  banded: boolean,
+  grouping: "titled" | "band" | "compact",
   stacks?: StackRows,
 ) {
   const inset = kit.number("{part.boundary.zone.inset}")
@@ -203,7 +203,7 @@ function zonedSystem(
               ...fixedWidth(inner.width),
               layout: {
                 mode: "column",
-                gap: kit.space("{gap.group}"),
+                gap: kit.space(grouping === "compact" ? "{gap.related}" : "{gap.group}"),
                 padding: { ...flat, t: depth === 0 ? 0 : lower },
                 align: "top-left",
               },
@@ -233,7 +233,7 @@ function zonedSystem(
         children: [
           kit.part(
             "boundary",
-            { name: key, outline: banded ? "band" : "titled" },
+            { name: key, outline: grouping === "titled" ? "titled" : "band" },
             { ...fixedWidth(width), children: [column] },
           ),
         ],
@@ -383,6 +383,9 @@ export function zoneLayout(
   }
   const fixed = routing === "lanes"
   const step = kit.number("{space.100}")
+  const compact =
+    cards === "symbol" && layers.some((layer) => parts.filter((part) => part.layer.trim() === layer).length > 2)
+  const detail = compact ? "compact-symbol" : cards
   const cables = connect(links, rankOf, cards)
   const across = cables.filter(({ start, end }) => start !== end)
   const vertical = cables.filter(({ start, end }) => start === end)
@@ -410,7 +413,7 @@ export function zoneLayout(
       inset,
       icon: kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"),
     })
-    const height = cardHeightOf(parts, card, kit, !stacked, cards)
+    const height = cardHeightOf(parts, card, kit, !stacked, detail)
     const stacks = stacked
       ? stackRows(
           {
@@ -442,7 +445,7 @@ export function zoneLayout(
       kit,
       card,
       shaded,
-      cards,
+      detail,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,
@@ -451,7 +454,7 @@ export function zoneLayout(
       fixed ? top : 0,
       side,
       kit,
-      cards === "symbol" && zones.length === 0,
+      compact ? "compact" : cards === "symbol" && zones.length === 0 ? "band" : "titled",
       stacks,
     )
     const clear = bands.length === 0 ? gutters : bandGutters(gutters, inset)
