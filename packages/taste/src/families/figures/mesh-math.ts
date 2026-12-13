@@ -56,7 +56,7 @@ export function quad(emit: Emit, a: Vertex, b: Vertex, c: Vertex, d: Vertex) {
   face(emit, a, c, d)
 }
 
-export const turnOf = (a: Pair, b: Pair) => a[0] * b[0] + a[1] * b[1]
+const turnOf = (a: Pair, b: Pair) => a[0] * b[0] + a[1] * b[1]
 
 export function edgeNormals(loop: readonly Pair[]): readonly Pair[] {
   return loop.map((from, at) => {

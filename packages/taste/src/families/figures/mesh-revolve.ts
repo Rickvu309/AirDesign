@@ -14,8 +14,8 @@ import {
   smoothed,
 } from "./mesh-math.js"
 
-export type Ring = { readonly r: number; readonly z: number; readonly nr: number; readonly nz: number }
-export type Band = readonly [Ring, Ring]
+type Ring = { readonly r: number; readonly z: number; readonly nr: number; readonly nz: number }
+type Band = readonly [Ring, Ring]
 
 const ring = (r: number, z: number, nr: number, nz: number): Ring => ({ r, z, nr, nz })
 
