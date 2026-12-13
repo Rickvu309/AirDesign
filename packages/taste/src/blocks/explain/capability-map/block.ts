@@ -12,7 +12,6 @@ import {
 } from "./sample.js"
 import type { Kit } from "../../../parts/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
-import { grownKits } from "../standalone-fill.js"
 import { defineBlock } from "../../../families/kit/index.js"
 
 const slide = counts({ domains: 4, capabilities: 8, subcapabilities: 16, rows: 6 })
@@ -393,7 +392,6 @@ const guidance = [
 export const capabilityMap = defineBlock({
   name: "capability-map",
   evidence: ["Nested, stacked or ranked levels"],
-  fill: (_props, kit) => grownKits(kit, ["{sizing.capabilityMap.inset}"]),
   family: "architecture-diagrams",
   layout: "grid",
   purpose: "Map what an enterprise can do as domains, capabilities and subcapabilities.",
