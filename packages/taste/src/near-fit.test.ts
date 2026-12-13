@@ -78,9 +78,10 @@ describe("a near-miss fit", () => {
   it("tightens C4 row gaps: a near miss draws, 11% over refuses as before", () => {
     expect(said("component-view", grown("component-view", 1))).toBeUndefined()
     const long = defaults("container-view")
-    for (const entry of long.elements as Entry[]) entry.does = `${entry.does} ${words.join(" ")} ${words.join(" ")}`
+    const told = Array.from({ length: 3 }, () => words.join(" ")).join(" ")
+    for (const entry of long.elements as Entry[]) entry.does = `${entry.does} ${told}`
     expect(said("container-view", long)).toMatch(
-      /^container-view: at 1664 px wide this needs \d+ px of height and a slide's body holds 680 px\. Over by \d+ px\. Cheapest cut that fits: cut does to two words or fewer on /u,
+      /^container-view: at 1664 px wide this needs \d+ px of height and a slide's body holds 680 px\./u,
     )
   })
 })

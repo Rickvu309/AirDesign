@@ -245,7 +245,15 @@ describe("adding or removing one part keeps every other part in its row, column 
   })
 
   it.each([...stepping])("%s keeps its parts in place while one row holds them", (name) => {
-    const { field, keys, removed, was } = edits(name)
+    const props = defaultsOf(name)
+    const field = fieldsOf(props)[0]!
+    const list = props[field] as Item[]
+    const keys = list.map(keyOf)
+    const was = laid(name, props)
+    const removed = accepted(
+      name,
+      list.flatMap((_, at) => removals(props, field, at)),
+    )
     expect(removed).toBeDefined()
     const left = (removed!.props[field!] as Item[]).map(keyOf)
     const { kept, faults } = moved(
