@@ -363,6 +363,71 @@ describe("studio checks", () => {
     ])
   })
 
+  const rounded = (w: number, h: number, c: number) =>
+    [0, 90, 180, 270].flatMap((start, corner) =>
+      Array.from({ length: 6 }, (_, i) => {
+        const a = ((start + 15 * i) * Math.PI) / 180
+        const sx = corner === 0 || corner === 3 ? 1 : -1,
+          sy = corner < 2 ? 1 : -1
+        return [sx * (w / 2 - c) + c * Math.cos(a), sy * (h / 2 - c) + c * Math.sin(a)]
+      }),
+    )
+  const phone = (plate: number, yaw: number): Part[] => {
+    const turn = (yaw * Math.PI) / 180
+    const at = (depth: number) => [depth * Math.sin(turn), -depth * Math.cos(turn), 75]
+    const sheet = (name: string, depth: number): Part => ({
+      name,
+      material: "Black",
+      shape: { kind: "extrude", outline: rounded(70.2, 146.2, 10.4), height: 0.6, bevel: 0.3 },
+      rotate: [90, 0, yaw],
+      at: at(depth),
+    })
+    return [
+      {
+        name: "Frame",
+        material: "Steel",
+        shape: { kind: "extrude", outline: rounded(71.5, 147.6, 11), height: 7.4, bevel: 1.6 },
+        rotate: [90, 0, yaw],
+        at: at(0),
+      },
+      sheet("Back", -plate),
+      sheet("Screen", plate),
+    ]
+  }
+
+  it.each([0, 30, 210, 315])("stays quiet on plates seated in a phone standing at %i degrees", (yaw) => {
+    expect(said(scene(phone(3.5, yaw)))).toEqual([])
+    expect(said(scene(phone(3.4, yaw)))).toEqual([])
+  })
+
+  it("still names plates sunk inside a standing phone", () => {
+    expect(said(scene(phone(2.9, 210)))).toEqual([
+      expect.stringMatching(/^figure-buried: "Back" sits 100% inside "Frame".* Move "Back" along [+-]z by 73 so half/),
+      expect.stringMatching(
+        /^figure-buried: "Screen" sits 100% inside "Frame".* Move "Screen" along [+-]z by 73 so half/,
+      ),
+    ])
+  })
+
+  it("names a finite move for the copy of a repeated part that is buried", () => {
+    expect(
+      said(
+        scene([
+          { name: "Block", material: "Steel", shape: { kind: "box", size: [60, 60, 60] }, at: [0, 0, 30] },
+          {
+            name: "Bolt",
+            material: "Black",
+            shape: { kind: "cylinder", radius: 3, height: 20 },
+            at: [0, -80, 10],
+            repeat: { count: 2, step: [0, 80, 10] },
+          },
+        ]),
+      ),
+    ).toEqual([
+      expect.stringMatching(/^figure-buried: "Bolt" sits 100% inside "Block".* Move "Bolt" along [+-]z by 20 so half/),
+    ])
+  })
+
   it("sees what shows through glass where a pin's dot lands", () => {
     const jar = readStudio(
       scene(

@@ -3,6 +3,7 @@ import { viewOf } from "./camera.js"
 import type { FigureProblem } from "./checks.js"
 import { figureCaps } from "./facts.js"
 import { type Studio, stride } from "./studio-scene.js"
+import { type Body, type Box, insideOf } from "./studio-inside.js"
 import { seated } from "./studio-seat.js"
 import { studioView } from "./studio-view.js"
 
@@ -11,7 +12,6 @@ const grid = counts({
   rim: 2,
   spacing: 1,
   opaque: 0.1,
-  samples: 64,
   held: 0.5,
   buried: 0.98,
   large: 0.15,
@@ -19,14 +19,11 @@ const grid = counts({
   listed: 3,
   named: 8,
   percent: 100,
-  buckets: 48,
-  share: 4,
-  nudge: 1.3e-4,
-  lean: 0.7e-4,
   ground: 1,
   head: 0.5,
   marker: 0.03,
   face: 0.5,
+  skin: 0.02,
 })
 const span = figureCaps.parts + 1
 const slot = counts({
@@ -46,10 +43,6 @@ const slot = counts({
 const corners = [0, slot.second, slot.third] as const
 const idAt = slot.id
 const nine = slot.nine
-
-type Box = [number, number, number, number, number, number]
-type Body = { part: number; box: Box; triangles: number[] }
-type Bucket = { n: number; across: number; deep: number; x0: number; y0: number; cells: number[][] }
 
 type StudioProblem = {
   readonly code: Extract<FigureProblem["code"], "figure-floating" | "figure-buried">
@@ -165,70 +158,6 @@ function voxels(world: Float64Array, owner: Int32Array, all: Box, cell: number, 
     }
   }
   return { cells, filled, dims: [sx, sy, sz] as const }
-}
-
-function bucketOf(world: Float64Array, body: Body): Bucket {
-  const [x0, y0, , x1, y1] = body.box
-  const n = Math.max(1, Math.min(grid.buckets, Math.round(Math.sqrt(body.triangles.length / grid.share))))
-  const across = (x1 - x0) / n || 1,
-    deep = (y1 - y0) / n || 1
-  const cells: number[][] = Array.from({ length: n * n }, () => [])
-  for (const t of body.triangles) {
-    const o = t * nine
-    const lx = Math.min(world[o]!, world[o + slot.bx]!, world[o + slot.cx]!),
-      hx = Math.max(world[o]!, world[o + slot.bx]!, world[o + slot.cx]!)
-    const ly = Math.min(world[o + 1]!, world[o + slot.by]!, world[o + slot.cy]!),
-      hy = Math.max(world[o + 1]!, world[o + slot.by]!, world[o + slot.cy]!)
-    const last = Math.min(n - 1, Math.floor((hy - y0) / deep)),
-      right = Math.min(n - 1, Math.floor((hx - x0) / across))
-    for (let gy = Math.max(0, Math.floor((ly - y0) / deep)); gy <= last; gy++)
-      for (let gx = Math.max(0, Math.floor((lx - x0) / across)); gx <= right; gx++) cells[gy * n + gx]!.push(t)
-  }
-  return { n, across, deep, x0, y0, cells }
-}
-
-function insideShare(world: Float64Array, body: Body, host: Bucket) {
-  const { n, across, deep, x0, y0, cells } = host
-  const step = Math.max(1, Math.floor(body.triangles.length / grid.samples))
-  let inside = 0,
-    total = 0
-  for (let k = 0; k < body.triangles.length; k += step) {
-    const o = body.triangles[k]! * nine
-    const ax = world[o + slot.bx]! - world[o]!,
-      ay = world[o + slot.by]! - world[o + 1]!,
-      az = world[o + slot.bz]! - world[o + 2]!
-    const bx = world[o + slot.cx]! - world[o]!,
-      by = world[o + slot.cy]! - world[o + 1]!,
-      bz = world[o + slot.cz]! - world[o + 2]!
-    const area = Math.hypot(ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx)
-    if (!area) continue
-    total += area
-    const px = (world[o]! + world[o + slot.bx]! + world[o + slot.cx]!) / slot.corners + across * grid.nudge,
-      py = (world[o + 1]! + world[o + slot.by]! + world[o + slot.cy]!) / slot.corners + deep * grid.lean,
-      pz = (world[o + 2]! + world[o + slot.bz]! + world[o + slot.cz]!) / slot.corners
-    const gx = Math.floor((px - x0) / across),
-      gy = Math.floor((py - y0) / deep)
-    if (gx < 0 || gy < 0 || gx >= n || gy >= n) continue
-    let above = 0,
-      below = 0
-    for (const t of cells[gy * n + gx]!) {
-      const q = t * nine
-      const ux = world[q + slot.bx]! - world[q]!,
-        uy = world[q + slot.by]! - world[q + 1]!,
-        vx = world[q + slot.cx]! - world[q]!,
-        vy = world[q + slot.cy]! - world[q + 1]!
-      const det = ux * vy - uy * vx
-      if (!det) continue
-      const s = ((px - world[q]!) * vy - (py - world[q + 1]!) * vx) / det,
-        r = ((py - world[q + 1]!) * ux - (px - world[q]!) * uy) / det
-      if (s < 0 || r < 0 || s + r > 1) continue
-      if (world[q + 2]! + s * (world[q + slot.bz]! - world[q + 2]!) + r * (world[q + slot.cz]! - world[q + 2]!) > pz)
-        above++
-      else below++
-    }
-    if (above % 2 && below % 2) inside += area
-  }
-  return total ? inside / total : 0
 }
 
 const within = (outer: Box, inner: Box, slack: number) =>
@@ -363,15 +292,7 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
   const members = Array.from({ length: made }, (): number[] => [])
   for (let at = 0; at < bodies.length; at++) members[island[at]!]!.push(at)
   const boxes = members.map((list) => list.reduce((box, at) => merge(box, bodies[at]!.box), empty()))
-  const buckets = new Map<number, Bucket>()
-  const share = (mine: number, host: number) => {
-    let bucket = buckets.get(host)
-    if (!bucket) {
-      bucket = bucketOf(world, bodies[host]!)
-      buckets.set(host, bucket)
-    }
-    return insideShare(world, bodies[mine]!, bucket)
-  }
+  const share = insideOf(world, bodies, cell * grid.skin)
   const held = new Set<number>()
   for (let which = 0; which < made; which++) if (boxes[which]![2] <= all[2] + grid.ground * cell) held.add(which)
   for (let changed = true; changed;) {
@@ -446,7 +367,7 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       says: `${named(names)}${copies} ${one ? "touches" : "touch"} no other part and not the ground, so ${one ? "it floats" : "they float"} ${String(round(gap))} from the nearest part. Move ${one ? "it" : "them"} by [${move.join(", ")}] to close the gap, or add the part that holds ${one ? "it" : "them"}.`,
     })
   }
-  const buried = new Map<number, { host: number; inside: number }>()
+  const buried = new Map<number, { mine: number; host: number; inside: number }>()
   for (const [mine, body] of bodies.entries()) {
     if (!pinned.has(scene.names[body.part]!) && sizeOf(body.box) < extent * grid.large) continue
     for (const [host, other] of bodies.entries()) {
@@ -454,23 +375,27 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
       if (!within(other.box, body.box, cell)) continue
       const inside = share(mine, host)
       if (inside >= grid.buried && (buried.get(body.part)?.inside ?? 0) < inside)
-        buried.set(body.part, { host, inside })
+        buried.set(body.part, { mine, host, inside })
     }
   }
-  for (const [part, { host, inside }] of [...buried.entries()].slice(0, grid.listed)) {
+  for (const [part, { mine, host, inside }] of [...buried.entries()].slice(0, grid.listed)) {
     const name = scene.names[part]!,
       around = scene.names[bodies[host]!.part]!
-    const own = bodies.find((body) => body.part === part)!.box
-    const axis = [0, 1, 2].reduce((best, each) =>
-      own[each + slot.upper]! - own[each]! > own[best + slot.upper]! - own[best]! ? each : best,
-    )
-    const centre = [0, 1, 2].map((each) => (own[each]! + own[each + slot.upper]!) / 2) as [number, number, number]
-    const out = (["+", "-"] as const)
-      .map((sign) => ({ sign, by: wall(world, bodies[host]!, centre, axis, sign === "+" ? 1 : -1) }))
-      .toSorted((a, b) => a.by - b.by)[0]!
+    const own = bodies[mine]!.box
+    const centre = [0, 1, 2].map((each) => (own[each]! + own[each + slot.upper]!) / 2)
+    const out = [0, 1, 2]
+      .toSorted((a, b) => own[b + slot.upper]! - own[b]! - (own[a + slot.upper]! - own[a]!))
+      .flatMap((axis) =>
+        (["+", "-"] as const)
+          .map((sign) => ({ axis, sign, by: wall(world, bodies[host]!, centre, axis, sign === "+" ? 1 : -1) }))
+          .filter(({ by }) => Number.isFinite(by))
+          .toSorted((a, b) => a.by - b.by)
+          .slice(0, 1),
+      )[0]
+    if (!out) continue
     found.push({
       code: "figure-buried",
-      says: `${quote(name)} sits ${String(Math.round(inside * grid.percent))}% inside ${quote(around)}, an opaque part, so the reader cannot see it. Move ${quote(name)} along ${out.sign}${"xyz"[axis]!} by ${String(round(out.by))} so half of it stands out, or give ${quote(around)} a glass material.`,
+      says: `${quote(name)} sits ${String(Math.round(inside * grid.percent))}% inside ${quote(around)}, an opaque part, so the reader cannot see it. Move ${quote(name)} along ${out.sign}${"xyz"[out.axis]!} by ${String(round(out.by))} so half of it stands out, or give ${quote(around)} a glass material.`,
     })
   }
   return found
