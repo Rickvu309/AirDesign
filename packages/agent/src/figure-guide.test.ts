@@ -302,6 +302,29 @@ describe("the figure guide", () => {
   })
 
   it(
+    "draws the planetary set from the guide with a sun, three planets and a ring",
+    { timeout: scriptLimits.ms },
+    async () => {
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(
+        page("machined").split("## Planetary and bevel sets")[1] ?? "",
+      )?.[1]
+      expect(script).toBeDefined()
+      const send = await newDeck()
+      const made = await send(script!)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+      expect(made.fields.problems).toEqual([])
+      const saved = await send(
+        `get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts.map(p => [p.shape.form ?? "spur", p.shape.teeth, p.repeat?.count ?? 1])`,
+      )
+      expect(saved.fields.result).toEqual([
+        ["spur", 12, 1],
+        ["spur", 18, 3],
+        ["internal", 48, 1],
+      ])
+    },
+  )
+
+  it(
     "cuts the machined plate from the guide with a pocket, four holes and a cross bore",
     { timeout: scriptLimits.ms },
     async () => {
