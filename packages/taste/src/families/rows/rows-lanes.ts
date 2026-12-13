@@ -3,7 +3,7 @@ import { type Child, drawBlock, spendBuild, quote } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { RowsInput } from "./rows-fit.js"
-import { reorderable } from "./rows-order.js"
+import { LabelGutter, refusedLabel } from "./rows-gutter.js"
 import { twoWords } from "../pipelines/index.js"
 
 type Line = Extract<Geometry, { kind: "line" }>
@@ -173,18 +173,6 @@ function gutterLimit(name: string, says: string, over: string, laneFor: (what: s
   return overRoom > 0
     ? `shorten over ${quote(over)} on ${name} to ${String(overRoom)} characters or fewer so its label fits a clear gutter and says keeps two words`
     : undefined
-}
-
-export class NoGutter extends Error {
-  readonly from: string
-  readonly to: string
-  readonly cards: ReadonlyMap<string, Rect>
-  constructor(from: string, to: string, cards: ReadonlyMap<string, Rect>) {
-    super(`there is no clear gutter for ${quote(`${from} to ${to}`)}`)
-    this.from = from
-    this.to = to
-    this.cards = cards
-  }
 }
 
 function labelSpots(
@@ -456,39 +444,6 @@ function laneArrow(
       },
     }),
   ]
-}
-
-export class LabelGutter extends Error {
-  readonly from: string
-  readonly to: string
-  readonly cards: ReadonlyMap<string, Rect>
-  readonly advise: () => string | undefined
-  readonly searched: boolean
-  constructor(
-    from: string,
-    to: string,
-    cards: ReadonlyMap<string, Rect>,
-    advise: () => string | undefined,
-    searched: boolean,
-  ) {
-    super(`the label on ${quote(`${from} to ${to}`)} fits no clear gutter`)
-    this.from = from
-    this.to = to
-    this.cards = cards
-    this.advise = advise
-    this.searched = searched
-  }
-}
-
-export function refusedLabel(error: LabelGutter, refuse: RowsInput["refuse"]): never {
-  const note = error.advise()
-  if (note === undefined) throw new NoGutter(error.from, error.to, error.cards)
-  try {
-    return refuse("links", note)
-  } catch (refusal) {
-    if (refusal instanceof Error) reorderable.set(refusal, "label")
-    throw refusal
-  }
 }
 
 export function rowsLanes(

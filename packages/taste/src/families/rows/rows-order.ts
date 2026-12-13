@@ -1,7 +1,7 @@
 import type { Box } from "@airdesign/doom"
 import { counts, quote } from "../../tree/index.js"
 import { cutAdvice, type Raw, type Verdict } from "./block-cuts.js"
-import type { NoGutter } from "./rows-lanes.js"
+import type { NoGutter } from "./rows-gutter.js"
 import { twoWords } from "../pipelines/index.js"
 
 type Rect = Pick<Box, "x" | "y" | "w" | "h">

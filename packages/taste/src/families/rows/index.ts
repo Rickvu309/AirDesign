@@ -1,5 +1,6 @@
 export { type Raw, type Verdict, budgeted, cutAdvice, cutCalls, nearMiss, orderCalls } from "./block-cuts.js"
-export { type Gutter, NoGutter, rowsLanes } from "./rows-lanes.js"
+export { type Gutter, rowsLanes } from "./rows-lanes.js"
+export { NoGutter } from "./rows-gutter.js"
 export { type RowsInput, type RowsLink } from "./rows-fit.js"
 export { rowsLayout } from "./rows-fit.js"
 export { dropAdvice, orderAdvice, reorderable, shortLabels } from "./rows-order.js"
