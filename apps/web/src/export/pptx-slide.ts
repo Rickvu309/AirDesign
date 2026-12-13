@@ -207,7 +207,7 @@ function pictureXml(
   alpha: number,
   kit: SlideKit,
 ): string {
-  const line = strokeXml(node.strokes[0], node.stroke, alpha, kit.emu)
+  const line = strokeXml(node.strokes[0], node.stroke, alpha, kit.emu, {}, node.geometry?.kind === "path")
   const effects = effectsXml(node.effects, alpha, kit.emu, node.box.w, node.box.h)
   return (
     `<p:pic><p:nvPicPr>${cNvPr(kit, node.id, "Picture")}<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>` +
@@ -266,7 +266,7 @@ function shapeXml(node: Resolved, alpha: number, kit: SlideKit): string {
       ),
     )
     .join("")
-  const line = strokeXml(node.strokes[0], node.stroke, alpha, kit.emu)
+  const line = strokeXml(node.strokes[0], node.stroke, alpha, kit.emu, {}, node.geometry?.kind === "path")
   const top = plainShape(
     kit,
     node.id,

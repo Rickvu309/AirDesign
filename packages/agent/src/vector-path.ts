@@ -95,16 +95,52 @@ function normalized(segments: readonly Segment[]): Path | undefined {
   return { box, d }
 }
 
-export function pieces(segments: readonly Segment[], split: boolean): Path[] {
+function outlines(segments: readonly Segment[]): Segment[][] {
+  const parts: Segment[][] = []
+  for (const s of segments) {
+    if (s.kind === "move" || !parts.length) parts.push([])
+    parts.at(-1)!.push(s)
+  }
+  return parts
+}
+
+function shapes(segments: readonly Segment[]): Segment[][] {
+  const parts = outlines(segments)
+  const boxes = parts.map(bounds)
+  const root = parts.map((_, i) => i)
+  const find = (i: number): number => (root[i] === i ? i : (root[i] = find(root[i]!)))
+  const order = parts.map((_, i) => i).sort((a, b) => (boxes[a]?.x ?? 0) - (boxes[b]?.x ?? 0))
+  let open: number[] = []
+  for (const i of order) {
+    const a = boxes[i]
+    if (!a) continue
+    open = open.filter((j) => boxes[j]!.x + boxes[j]!.w >= a.x)
+    for (const j of open) {
+      const b = boxes[j]!
+      if (b.y <= a.y + a.h && a.y <= b.y + b.h) root[find(i)] = find(j)
+    }
+    open.push(i)
+  }
+  const groups = new Map<number, Segment[]>()
+  parts.forEach((part, i) => {
+    const key = find(i)
+    groups.set(key, [...(groups.get(key) ?? []), ...part])
+  })
+  return [...groups.values()]
+}
+
+export function pieces(segments: readonly Segment[], split: boolean, apart: boolean): Path[] {
   const path = normalized(segments)
   if (!path) return []
   if (path.d.length <= pathLimit) return [path]
+  const separate = apart && segments.slice(1).some((s) => s.kind === "move") ? shapes(segments) : []
+  if (separate.length > 1) return separate.some((shape) => !bounds(shape)) ? [] : packMarks(separate)
   if (!split || segments.length < 3 || segments.slice(1).some((s) => s.kind === "move" || s.kind === "close")) return []
   const middle = Math.floor(segments.length / 2)
   const end = segments[middle]!
   if (end.kind === "close") return []
-  const a = pieces(segments.slice(0, middle + 1), true)
-  const b = pieces([{ kind: "move", to: end.to }, ...segments.slice(middle + 1)], true)
+  const a = pieces(segments.slice(0, middle + 1), true, apart)
+  const b = pieces([{ kind: "move", to: end.to }, ...segments.slice(middle + 1)], true, apart)
   return a.length && b.length ? [...a, ...b] : []
 }
 

@@ -48,4 +48,4 @@ Use `{trace:{image,box:area,size:960,threshold:128},fill:"text"}` in paths. The 
 
 To isolate a panel before resizing, add `crop:box(left,top,width,height)` in upright source pixels. Keep the finest line at least one trace pixel wide. For red and black art on white, trace `channel:"blue"` in red, then `channel:"red"` in black, which covers both. Try green for other palettes. Omit channel for brightness.
 
-A trace makes editable contour tiles, and a dense page can use thousands of the deck's 5,000 layers. For a screenshot without an open AirDesign tab, keep the slide within 1,500 layers: pack same-paint strokes into marks, or lower size or passes. Check fine gaps, gradients and tile edges at reading size and close up. For print, compare with the original at its intended size.
+A trace makes editable contour tiles, and a dense page can use thousands of the deck's 5,000 layers. To keep editing fast, pack same-paint strokes into marks, or lower size or passes. Check fine gaps, gradients and tile edges at reading size and close up. For print, compare with the original at its intended size.

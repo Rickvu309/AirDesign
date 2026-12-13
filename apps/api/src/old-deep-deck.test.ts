@@ -32,7 +32,9 @@ const mcpOf = async (who: Person) => {
 }
 
 const answered = (said: unknown) =>
-  JSON.parse((said as { content: { text: string }[] }).content[0]!.text) as Record<string, unknown>
+  JSON.parse(
+    (said as { content: { type: string; text: string }[] }).content.find((each) => each.type === "text")!.text,
+  ) as Record<string, unknown>
 
 async function plantedDeep(owner: Person): Promise<string> {
   const deck = await stack.deckOf(owner)
