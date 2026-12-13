@@ -36,10 +36,10 @@ describe("the scripts the guides show", () => {
     expect(scripts.map(({ guide }) => guide).sort()).toEqual([
       "execute",
       "figure",
-      "figure",
-      "figure",
-      "figure",
       "manga",
+      "studio",
+      "studio",
+      "studio",
     ])
   })
 

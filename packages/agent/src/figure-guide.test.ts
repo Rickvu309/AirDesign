@@ -8,6 +8,7 @@ import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const markdown = guide("figure")?.markdown ?? ""
+const studio = guide("studio")?.markdown ?? ""
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
@@ -135,8 +136,16 @@ const refused: readonly (readonly [string, Readonly<Record<string, unknown>>])[]
 ]
 
 describe("the figure guide", () => {
+  it("names the studio page in its first lines, and the studio page holds the studio reference with room to grow", () => {
+    expect(markdown.split("\n").slice(0, 4).join("\n")).toContain('airdesign_read_skill({ name: "studio" })')
+    expect(markdown).not.toContain("## Render a product")
+    expect(guide("studio")?.files[0]?.size).toBeLessThanOrEqual(12_000)
+    expect(studio).toContain("## Draw a detailed component")
+    expect(studio).toContain("## Frame and check")
+  })
+
   describe("the studio bearing", () => {
-    const section = markdown.split("## Draw a detailed component")[1]?.split("## Render a product")[0] ?? ""
+    const section = studio.split("## Draw a detailed component")[1]?.split("## Render a product")[0] ?? ""
     const examples = [...section.matchAll(/\n```\n([\s\S]*?)\n```\n/g)].map((match) => match[1]!)
     let inspect: Awaited<ReturnType<typeof newDeck>>
 
@@ -174,7 +183,7 @@ describe("the figure guide", () => {
     "draws the glass bottle from the guide with a shaped body and ground shadow",
     { timeout: scriptLimits.ms },
     async () => {
-      const script = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Render a product")[1] ?? "")?.[1]
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Render a product")[1] ?? "")?.[1]
       expect(script).toBeDefined()
       const send = await newDeck()
       const made = await send(script!)
