@@ -475,7 +475,16 @@ export function zoneLayout(
         emphasised: emphasisePath ? path : [],
         spread: spreadPorts,
         visual,
-        tiled,
+        ...(tiled
+          ? {
+              tile: {
+                side:
+                  kit.number(compact ? "{part.node.icon}" : "{part.node.symbol}") +
+                  2 * kit.number(compact ? "{part.node.inset.detail}" : "{part.node.service.tileInset}"),
+                pitch: height + kit.number(compact ? "{gap.related}" : "{gap.group}"),
+              },
+            }
+          : {}),
         stacked:
           stacks === undefined
             ? undefined

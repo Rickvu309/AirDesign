@@ -1,5 +1,6 @@
 {
   "part.boundary.band.inset": "{space.100}",
+  "part.boundary.band.opacity": "{opacity.300}",
   "part.boundary.band.radius": "{radius.card}",
   "part.boundary.band.rule": "{color.rule}",
   "part.boundary.gap": "{gap.group}",

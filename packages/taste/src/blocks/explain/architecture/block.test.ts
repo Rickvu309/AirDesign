@@ -21,13 +21,22 @@ const layers = (props: object) => {
   return {
     has: chart.has,
     lit: (name: string) =>
-      look(name).strokes?.some(
+      look(name).fills?.some(
+        (paint) =>
+          paint.kind === "solid" &&
+          typeof paint.color === "object" &&
+          "var" in paint.color &&
+          paint.color.var === "text" &&
+          !paint.opacity,
+      ) ||
+      (look(name).strokes?.some(
         (paint) =>
           paint.kind === "solid" &&
           typeof paint.color === "object" &&
           "var" in paint.color &&
           paint.color.var === "accent2",
-      ) ?? false,
+      ) ??
+        false),
     look,
     names: (pattern: RegExp) => pattern.test(tree(props)),
   }
@@ -181,6 +190,7 @@ describe("the architecture block", () => {
     for (const name of ["Mobile app", "Orders API", "Ledger"]) {
       const tile = layer(name).box
       expect(tile.w).toEqual(tile.h)
+      expect(route.box.y).toBeCloseTo(tile.y + tile.h / 2)
       expect(tile.y).toBeLessThan(route.box.y)
       expect(tile.y + tile.h).toBeGreaterThan(route.box.y)
       expect(layer(`${name} words`).box.y).toBeGreaterThan(tile.y + tile.h)
@@ -189,28 +199,28 @@ describe("the architecture block", () => {
     expect(route.stroke).toEqual(layer("Web shop to Orders API").stroke)
     expect(route.stroke).toEqual(layer("Orders API to Orders DB").stroke)
     const active = layers({})
-    expect(active.look("Mobile app").fills).toEqual([])
+    expect(active.look("Mobile app").fills).toEqual([{ kind: "solid", color: { var: "text" } }])
     expect(route.chars).toBe("Places orders\nHTTPS")
     expect(layer("Orders API to Ledger").chars).toBe("Records payments\nSQL")
     expect(layer("Orders API to Orders DB").chars).toBe("Writes orders\nSQL")
     const protocol = drawn("architecture", {}).text("Orders API to Ledger").spans.at(-1)
     expect(protocol?.color).toEqual({ var: "text2" })
     expect(protocol?.font).toBeTruthy()
-    expect(active.look("Mobile app icon").strokes).toEqual([{ kind: "solid", color: { var: "accent2" } }])
+    expect(active.look("Mobile app icon").strokes).toEqual([{ kind: "solid", color: { var: "background" } }])
   })
 
   it("groups clients and stores in quiet bands and saves dashed borders for zones", () => {
     const drawing = layers({})
     for (const name of ["Clients", "Services", "Data"]) {
-      expect(drawing.look(name).fills ?? []).toEqual([])
-      expect(drawing.look(name).strokes?.length).toBe(1)
+      expect(drawing.look(name).fills).toHaveLength(1)
+      expect(drawing.look(name).strokes ?? []).toEqual([])
       expect(drawing.look(name).stroke?.dash).not.toBe("dash")
     }
     expect(drawing.look("Web shop").fills).toEqual([])
     expect(drawing.look("Orders DB").fills).toEqual(drawing.look("Web shop").fills)
   })
 
-  it("outlines the parts on a column slide's path and draws only its links, caller to receiver, emphasised", () => {
+  it("marks the parts on a column slide's path and draws only its links, caller to receiver, emphasised", () => {
     const drawing = layers({})
     for (const name of ["Mobile app", "Orders API", "Ledger"]) expect(drawing.lit(name)).toBe(true)
     for (const name of ["Web shop", "Orders DB"]) expect(drawing.lit(name)).toBe(false)
@@ -254,13 +264,13 @@ describe("the architecture block", () => {
     expect(drawing.has("Key: Layer entry")).toBe(false)
   })
 
-  it("keys the two part outlines and the shared arrow style", () => {
+  it("keys the filled and hollow symbols and the shared arrow style", () => {
     const drawing = layers({})
     expect(drawing.lit("Key: Part on the path swatch")).toBe(true)
     expect(drawing.look("Key: Part on the path swatch")).toEqual(drawing.look("Mobile app"))
     expect(drawing.look("Key: Other part swatch")).toEqual(drawing.look("Web shop"))
     expect(drawing.look("Key: Path link swatch line")).toEqual(drawing.look("Mobile app to Orders API"))
-    expect(drawing.look("Key: Layer swatch").strokes).toEqual(drawing.look("Clients").strokes)
+    expect(drawing.look("Key: Layer swatch").fills).toEqual(drawing.look("Clients").fills)
     expect(drawing.look("Key: Layer swatch").stroke).toEqual(drawing.look("Clients").stroke)
     expect(drawing.look("Key: Call or data flow swatch line")).toEqual(drawing.look("Web shop to Orders API"))
     expect(drawing.has("Key: Call or data flow entry")).toBe(true)

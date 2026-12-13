@@ -10,7 +10,7 @@ export function iconLayer(
   }: {
     readonly side: `{${string}}`
     readonly weight: `{${string}}`
-    readonly color: "text" | "text2" | "accent1" | "accent2"
+    readonly color: "text" | "text2" | "accent1" | "accent2" | "background"
   },
 ): TemplateNode {
   const packed = icon.includes("/") && !icon.startsWith("lucide/")

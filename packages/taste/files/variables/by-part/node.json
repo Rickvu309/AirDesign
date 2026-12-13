@@ -21,6 +21,7 @@
   "part.node.service.outline": "{stroke.thin}",
   "part.node.service.radius": "{radius.card}",
   "part.node.service.selected": "{stroke.heavy}",
+  "part.node.service.disc": "{radius.full}",
   "part.node.service.tileInset": "{space.250}",
   "part.node.soft": "{opacity.200}",
   "part.node.symbol": "{sizing.icon.medium}",

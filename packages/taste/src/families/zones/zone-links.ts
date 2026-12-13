@@ -4,7 +4,7 @@ import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { CardText } from "../labels/index.js"
-import { linkLabel } from "./zone-link-room.js"
+import { linkLabel, clearOfBands, bandShortfall } from "./zone-link-room.js"
 import { spreadEnds } from "./zone-spread.js"
 export { linkRoom } from "./zone-link-room.js"
 
@@ -119,11 +119,11 @@ export function zoneArrows(
     stacked,
     emphasised = [],
     spread = false,
-    tiled = false,
+    tile,
     visual = false,
   }: {
     readonly spread?: boolean
-    readonly tiled?: boolean
+    readonly tile?: { readonly side: number; readonly pitch: number }
     readonly visual?: boolean
     readonly cables: readonly Cable[]
     readonly parts: readonly { readonly name: string; readonly layer: string }[]
@@ -168,7 +168,7 @@ export function zoneArrows(
     ] as const) {
       const key = portKey(card, rank, opposite)
       const used = ports.get(key) ?? []
-      used.push({ index, other: order.get(target)! })
+      used.push({ index, other: tile ? rows.get(target)! : order.get(target)! })
       ports.set(key, used)
     }
   }
@@ -177,8 +177,13 @@ export function zoneArrows(
     const used = ports.get(portKey(card, own, other))!
     if (used.length === 1) return undefined
     const slot = used.findIndex((port) => port.index === index)
-    const inset = tiled ? 1 / fixedFacts.thirdsInWhole : 1
-    return (slot + inset) / (used.length - 1 + 2 * inset)
+    if (tile) {
+      const middle = used.findIndex((port) => port.other === rows.get(card))
+      if (middle < 0) return (slot + fixedFacts.half) / used.length
+      const count = slot < middle ? middle + 1 : used.length - middle
+      return fixedFacts.half + (slot - middle) / (2 * count)
+    }
+    return (slot + 1) / (used.length + 1)
   }
   const padding = stacked === undefined ? 0 : kit.number("{space.300}")
   const routed = fixed ? gutterLanes(ranks, gutters, step, padding) : undefined
@@ -209,6 +214,13 @@ export function zoneArrows(
       const toX = columns.get(end)![direction === "right" ? "left" : "right"]
       if (sameRow && departure === landing) {
         labelAt = ((gutter.left + gutter.right) / 2 - fromX) / (toX - fromX)
+      } else if (tile && (fromAlong === undefined) !== (toAlong === undefined)) {
+        const dx = Math.abs(toX - fromX) + columns.get(start)!.right - columns.get(start)!.left - tile.side
+        const dy = (rows.get(to)! - rows.get(from)!) * tile.pitch + (landing - departure) * tile.side
+        const toLabel = dx / 2 / (dx + Math.abs(dy))
+        const inset = Math.sign(toX - fromX) * step
+        channels = [{ axis: "x", at: fromAlong === undefined ? toX - inset : fromX + inset }]
+        labelAt = fromAlong === undefined ? toLabel : 1 - toLabel
       } else if (spread && !stacked) {
         channels = [{ axis: "x", at: (gutter.left + gutter.right) / 2 }]
         labelAt = fixedFacts.half
@@ -444,63 +456,4 @@ export function lineInLanes(
       ...(dashed ? { stroke: { ...stroke, dash: "dash" } } : {}),
     },
   })
-}
-
-type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
-
-function clearOfBands({
-  lane,
-  from,
-  to,
-  plate,
-  bands,
-  inset,
-  step,
-}: {
-  readonly lane: number
-  readonly from: number
-  readonly to: number
-  readonly plate: { readonly w: number; readonly h: number }
-  readonly bands: readonly Rect[]
-  readonly inset: number
-  readonly step: number
-}): number | undefined {
-  if (bands.length === 0) return undefined
-  const low = Math.min(from, to) + plate.h / 2 + step
-  const high = Math.max(from, to) - plate.h / 2 - step
-  if (low > high) return undefined
-  const blocked = bands
-    .filter(({ x, w }) => x - inset < lane + plate.w / 2 && lane - plate.w / 2 < x + w + inset)
-    .map(
-      ({ y, h }) => [y - inset - plate.h / 2 - fixedFacts.half, y + h + inset + plate.h / 2 + fixedFacts.half] as const,
-    )
-  const free = (y: number) => blocked.every(([top, bottom]) => y <= top || y >= bottom)
-  const middle = (low + high) / 2
-  const spots = [middle, ...blocked.flat()].filter((y) => y >= low && y <= high && free(y))
-  if (spots.length === 0) return undefined
-  const best = spots.reduce((a, b) => (Math.abs(b - middle) < Math.abs(a - middle) ? b : a))
-  return Math.abs(best - from)
-}
-
-function bandShortfall({
-  lane,
-  at,
-  plate,
-  bands,
-  inset,
-}: {
-  readonly lane: number
-  readonly at: number
-  readonly plate: { readonly w: number; readonly h: number }
-  readonly bands: readonly Rect[]
-  readonly inset: number
-}): number {
-  const top = at - plate.h / 2
-  const bottom = at + plate.h / 2
-  return Math.max(
-    0,
-    ...bands
-      .filter(({ y, h }) => y - inset < bottom && top < y + h + inset)
-      .map(({ x, w }) => inset - Math.max(x - (lane + plate.w / 2), lane - plate.w / 2 - (x + w))),
-  )
 }

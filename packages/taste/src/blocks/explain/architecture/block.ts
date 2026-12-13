@@ -131,6 +131,9 @@ const refuse = (field: string, note: string): never => {
 const onPath = (path: readonly string[], from: string, to: string) =>
   path.some((name, at) => name === to && path[at - 1] === from)
 
+const useDiscs = (parts: readonly ZonePart[]) =>
+  parts.every(({ icon }) => icon?.trim() && (!icon.includes("/") || icon.trim().startsWith("lucide/")))
+
 function keyOf(
   kit: Kit,
   {
@@ -161,6 +164,7 @@ function keyOf(
       })
     return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
   }
+  const round = group === "band" && useDiscs(elements)
   const treatment = "path"
   const all = links.every(({ from, to }) => onPath(path, from, to))
   const entries: LegendEntry[] = [
@@ -170,9 +174,14 @@ function keyOf(
       words: "Call or data flow",
     },
   ]
-  if (path.length > 0) entries.push({ part: "swatch", props: { mark: "selected" }, words: "Part on the path" })
+  if (path.length > 0)
+    entries.push({ part: "swatch", props: { mark: round ? "disc" : "selected" }, words: "Part on the path" })
   if (elements.some(({ name }) => !path.includes(name)))
-    entries.push({ part: "swatch", props: { mark: "hollow" }, words: path.length ? "Other part" : "Part" })
+    entries.push({
+      part: "swatch",
+      props: { mark: round ? "ring" : "hollow" },
+      words: path.length ? "Other part" : "Part",
+    })
   if (!all && path.length > 1)
     entries.push({
       part: "arrow",
@@ -373,7 +382,7 @@ export const architecture = defineBlock({
         : undefined
     const symbols = room !== undefined
     if (symbols || !adjacent) {
-      const tiled = symbols && elements.every(({ icon }) => icon?.trim())
+      const tiled = symbols && useDiscs(elements)
       const { child } = zoneLayout(
         {
           parts: symbols

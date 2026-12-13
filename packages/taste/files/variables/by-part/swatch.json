@@ -1,5 +1,7 @@
 {
   "part.swatch.band": "{part.boundary.band.rule}",
+  "part.swatch.bandOpacity": "{part.boundary.band.opacity}",
+  "part.swatch.disc": "{part.node.service.disc}",
   "part.swatch.group": "{stroke.thin}",
   "part.swatch.highlight.opacity": "{part.node.done}",
   "part.swatch.highlight.weight": "{part.node.weight}",

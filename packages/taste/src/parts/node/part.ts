@@ -87,6 +87,7 @@ export const node = definePart({
       radius: "{part.node.service.radius}",
       outline: "{part.node.service.outline}",
       selected: "{part.node.service.selected}",
+      disc: "{part.node.service.disc}",
       tileInset: "{part.node.service.tileInset}",
       gap: "{part.node.icon.gap}",
       stroke: "{part.node.icon.weight}",
@@ -208,12 +209,13 @@ export const node = definePart({
     const titleText = layer.props?.text
     const detailText = detailLayer?.props?.text
     if (typeof titleText !== "object") throw new Error("node: its name draws as text")
-    const title = large
-      ? {
-          ...titleText,
-          spans: titleText.spans.map((span, at) => (at === 0 ? { ...span, size: service.title } : span)),
-        }
-      : titleText
+    const title =
+      large || (symbol && !tiled && emphasis === "emphasised")
+        ? {
+            ...titleText,
+            spans: titleText.spans.map((span, at) => (at === 0 ? { ...span, size: service.title } : span)),
+          }
+        : titleText
     const written = typeof detailText === "object" ? textAfter(title, detailText) : title
     const dashed = line === "dashed"
     const ringed =
@@ -275,7 +277,8 @@ function serviceCard(
     gap,
     stroke,
     selected,
-  }: { selected: `{${string}}`; icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
+    disc,
+  }: { disc: `{${string}}`; selected: `{${string}}`; icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
   beside: boolean,
   accent: boolean,
   tileInset: typeof padding | undefined,
@@ -283,10 +286,11 @@ function serviceCard(
   const { text: words, fills, strokes, stroke: edge, radius } = shaped.props ?? {}
   if (typeof words !== "object") throw new Error("node: its name draws as text")
   const name = shaped.name ?? "Node"
+  const reverse = accent && tileInset !== undefined
   const mark = iconLayer(`${name} icon`, icon, {
     side,
     weight: accent ? selected : stroke,
-    color: accent ? pathColor : "text",
+    color: reverse ? "background" : accent ? pathColor : "text",
   })
   const paint = {
     ...(radius === undefined ? {} : { radius }),
@@ -302,6 +306,8 @@ function serviceCard(
           name,
           props: {
             ...paint,
+            radius: disc,
+            ...(reverse ? { fills: [{ kind: "solid", color: { var: "text" } }], strokes: [] } : {}),
             sizing: { w: "hug", h: "hug" },
             layout: {
               mode: "column",

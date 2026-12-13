@@ -27,7 +27,7 @@ export const systemContext = defineBlock({
   family: "architecture-diagrams",
   purpose: "Show a software system, its users and the external systems it interacts with.",
   guidance:
-    'Give the system and each neighbour a short description. A neighbour has kind "person" or "system". Set direction to "in" for a link to the system in scope or "out" for a link from it. Write the interaction as a specific action that reads in that direction. Spell out unfamiliar abbreviations or explain them in the key.',
+    'Give the system and each neighbour a short description. A neighbour has kind "person" or "system". Set direction to "in" for a link to the system in scope or "out" for a link from it. On a wide slide with three or four neighbours, set icon on the system and neighbours to their icon names. Write the interaction as a specific action that reads in that direction. Spell out unfamiliar abbreviations or explain them in the key.',
   advice,
   bodyWidthAdvice: { field: "neighbours", note: "Use up to four neighbours on a 4:3 slide. " + advice },
   layout: "graph",
@@ -45,6 +45,7 @@ export const systemContext = defineBlock({
     notation: choice(["visual", "classic"], "visual"),
     system: filled("Library Loans"),
     description: filled("Tracks book loans"),
+    icon: text(""),
     neighbours: items(
       ["name", "kind", "description", "direction", "interaction"],
       [
@@ -57,6 +58,7 @@ export const systemContext = defineBlock({
         },
         {
           name: "Library catalogue",
+          icon: "library",
           kind: "system",
           description: "Lists books",
           direction: "out",
@@ -64,6 +66,7 @@ export const systemContext = defineBlock({
         },
         {
           name: "Email service",
+          icon: "mail",
           kind: "system",
           description: "Sends notices",
           direction: "out",
@@ -78,12 +81,12 @@ export const systemContext = defineBlock({
         },
       ],
       { min: 2, max: limits.wide },
-      [],
+      ["icon"],
       advice,
     ),
     abbreviations: text(""),
   },
-  build: ({ notation, system, description, neighbours, abbreviations }, kit, _form, width) => {
+  build: ({ notation, system, icon, description, neighbours, abbreviations }, kit, _form, width) => {
     const visual = notation === "visual"
     const systemType = visual ? "Software system" : "Software System"
     const all = named("neighbours", neighbours)
@@ -101,6 +104,7 @@ export const systemContext = defineBlock({
       : 0
     const channel =
       kit.number(pair ? "{sizing.systemContext.pairChannel}" : "{sizing.systemContext.channel}") + extraWidth / 2
+    const symbols = visual && extraWidth > 0
     const labelRoom = channel - kit.number("{gap.group}")
     const positions = big
       ? [slots.left, slots.topLeft, slots.bottomLeft, slots.right, slots.topRight, slots.bottomRight]
@@ -138,13 +142,16 @@ export const systemContext = defineBlock({
           text: name,
           type: kind === "person" ? "Person" : systemType,
           detail: visual ? "service" : "description",
-          icon: visual && kind === "person" ? "user-round" : "",
+          icon:
+            symbols || (visual && kind === "person")
+              ? neighbour.icon?.trim() || (kind === "person" ? "user-round" : "app-window")
+              : "",
           does: description,
           size: "detail",
           inset: "compact",
-          align: visual && kind === "person" ? "left" : "center",
+          align: symbols || (visual && kind === "person") ? "left" : "center",
         },
-        { sizing: { w: "fill", h: row === slots.left.row ? "fill" : "hug" } },
+        { sizing: { w: "fill", h: !visual && row === slots.left.row ? "fill" : "hug" } },
       )
       cards.push(
         columnFrame(
@@ -253,12 +260,13 @@ export const systemContext = defineBlock({
                       name: "System in scope",
                       text: system,
                       type: systemType,
-                      detail: visual ? "service" : "description",
+                      detail: symbols ? "compact-symbol" : visual ? "service" : "description",
+                      icon: symbols ? icon.trim() || "layers" : "",
                       does: description,
                       tone: visual ? "quiet" : "soft",
                       emphasis: visual ? "emphasised" : "default",
                       size: "detail",
-                      inset: "compact",
+                      inset: symbols ? "default" : "compact",
                       align: "center",
                     },
                     { sizing: { w: "fill", h: "fill" } },
