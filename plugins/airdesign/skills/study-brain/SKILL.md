@@ -24,7 +24,7 @@ const add = (name,material,shape,at=[0,0,0],options={}) =>
 const oval = (at,radii,angle=0) => ({kind:"ellipsoid",at,radii,rotate:[0,angle,0]});
 const fold = (radius,...points) => ({kind:"capsule",points,radius});
 const lobe = (name,material,primitives) =>
-  add(name,material,{kind:"sculpt",resolution:35,blend:1.8,primitives});
+  add(name,material,{kind:"sculpt",resolution:26,blend:2.4,primitives});
 lobe("Brainstem","stem",[
   fold([12,10,7,6],[1,0,1],[2,0,-20],[10,0,-39],[11,0,-53]),
   oval([-1,1,-22],[13,15,11],-20)
