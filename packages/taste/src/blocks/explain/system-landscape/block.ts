@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { graphRoom, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
+import { litPath, protocolKey, roomedGraph, rowsView } from "../../../families/rows/index.js"
 import type { ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
@@ -124,41 +124,35 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const parts = partsOf(input.elements, domainOf).map((part) => (icons ? part : { ...part, icon: "" }))
   const cut = (_: string, note: string): never => refuse("elements", `${note}. ${split}`)
   const { lit, links } = litPath(input.path, input.links)
-  const graph = rowsLayout(
-    {
-      roomy: true,
-      parts,
-      zones: input.zones.map(({ name, icon = "" }) => ({ name, icon: icons ? icon : "" })),
-      links,
-      lit,
-      fill,
-      fillHeight:
-        tall > 0
-          ? graphRoom(
-              tall,
-              `System landscape: ${input.estate.trim()}. ${input.finding.trim()}`,
-              protocolKey(input.links),
-              fill,
-              kit,
-            )
-          : undefined,
-      limits: { across: 1, cardWidth: v("card.w") },
-      gap: {
-        column: v("columnGap"),
-        row: v("rowGap"),
-        rowLeast: form === "poster" ? 0 : kit.number("{sizing.systemLandscape.rowLeast}"),
-        people: v("peopleGap"),
-        side: v("rowGap"),
-        pad: v("pad"),
-        labelRoom: v("labelRoom"),
-      },
-      refuse: form === "poster" ? cut : refuse,
-    },
-    kit,
-  )
   const key = protocolKey(input.links)
   const heading = `System landscape: ${input.estate.trim()}. ${input.finding.trim()}`
-  const width = Math.max(graph.width, kit.number("{sizing.systemLandscape.minimum.w}"))
+  const least = kit.number("{sizing.systemLandscape.minimum.w}")
+  const lay = (room: number | undefined) =>
+    rowsLayout(
+      {
+        roomy: true,
+        parts,
+        zones: input.zones.map(({ name, icon = "" }) => ({ name, icon: icons ? icon : "" })),
+        links,
+        lit,
+        fill,
+        fillHeight: room,
+        limits: { across: 1, cardWidth: v("card.w") },
+        gap: {
+          column: v("columnGap"),
+          row: v("rowGap"),
+          rowLeast: form === "poster" ? 0 : kit.number("{sizing.systemLandscape.rowLeast}"),
+          people: v("peopleGap"),
+          side: v("rowGap"),
+          pad: v("pad"),
+          labelRoom: v("labelRoom"),
+        },
+        refuse: form === "poster" ? cut : refuse,
+      },
+      kit,
+    )
+  const graph = roomedGraph(lay, { tall, heading, key, fill, least }, kit)
+  const width = Math.max(graph.width, least)
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
     graph.height +
