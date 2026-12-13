@@ -1,6 +1,6 @@
 import { type Child, drawBlock, noPadding, originBox, type TemplateNode } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { textLayer } from "../../parts/text-layer.js"
+import { textLayer } from "../../parts/index.js"
 
 export const fieldTop = (kit: Kit) => kit.number("{sizing.zoneService.tab}") + kit.number("{space.300}")
 

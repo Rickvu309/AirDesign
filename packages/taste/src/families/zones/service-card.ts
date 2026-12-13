@@ -1,7 +1,7 @@
 import type { TextStyleName } from "@airdesign/doom"
 import { type Child, type Place, type TemplateNode, drawBlock, noPadding, originBox } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { textLayer } from "../../parts/text-layer.js"
+import { textLayer } from "../../parts/index.js"
 
 export type ServiceForm = "spacious" | "compact" | "beside"
 export type ServiceState = "path" | "plain" | "offline"
