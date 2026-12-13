@@ -111,18 +111,18 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Skin"
 ## Gears and fasteners
 
 ```
-const slide = insert({kind:"slide"});
-const gear = (teeth, hub) => ({kind:"gear",module:2,teeth,width:10,bore:5,hub});
-const nut = {kind:"fastener",form:"hex nut",size:"M8"};
-const part = (name, shape, at) => ({name,material:"Steel",shape,at});
+const slide=insert({kind:"slide"});
+const gear=(teeth,hub)=>({kind:"gear",module:2,teeth,width:10,bore:5,hub});
+const nut={kind:"fastener",form:"hex nut",size:"M8"};
+const part=(name,shape,at)=>({name,material:"Steel",shape,at});
 insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel",finish:"steel"}]},
-  parts:[part("Pinion",gear(12),[0,0,0]),part("Wheel",gear(29,[24,6]),[41,0,0]),
-    part("Bolt",{...nut,form:"hex bolt",length:30},[0,40,5]),part("Nut",nut,[0,40,-20])]});
+ parts:[part("Pinion",gear(12),[0,0,0]),part("Wheel",gear(29,[24,6]),[41,0,0]),
+ part("Bolt",{...nut,form:"hex bolt",length:30},[0,40,5]),part("Nut",nut,[0,40,-19])]});
 ```
 
-- A `gear` centred on z takes `module`, `teeth` 6 to 200, `width`, `bore`, `hub:[diameter,length]`, `pressure` 14.5 to 30 and `helix` -45 to 45 degrees. Put its mate at x = module * (sum of teeth) / 2, turned 180 / its teeth degrees when they are even. Helical mates take opposite `helix`.
-- A `thread` rises `length` from z 0 with `size` M3 to M24, or `diameter` and `pitch`. Add `internal:true` and `outside` for a sleeve, `hand:"left"` to reverse.
-- A `fastener` takes `form` (hex bolt, socket screw, hex nut, washer) and `size`. A bolt's head sits on z 0, its shank runs `length` down. `thread:false` saves triangles. A nut fits whole pitches from its bolt.
+- Centre a `gear` on z 0. Give `width`, `module`, `teeth` 6 to 200, `bore` radius, `hub:[diameter,length]`, `pressure` 14.5 to 30°. Put its mate at x = module * (sum of teeth) / 2. If its tooth count is even, turn it (180 / teeth)°. Use opposite `helix` up to 45°.
+- A `thread` rises `length` from z 0. Give `size` (M3, M4, M5, M6, M8, M10, M12, M14, M16, M20, M24) or `diameter` and `pitch`. Try `internal:true` with `outside` radius or `hand:"left"`.
+- A `fastener` takes `size` and `form`. `hex nut` and `washer` rise from z 0. `hex bolt` and `socket screw` extend `length` below the head at z 0. Threads auto-align. `thread:false` saves triangles.
 
 ## Frame and check
 

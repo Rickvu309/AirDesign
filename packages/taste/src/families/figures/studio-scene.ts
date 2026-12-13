@@ -1,7 +1,8 @@
 import { bytesOf } from "@airdesign/doom"
 import { BlockPropertyError, counts } from "../../tree/index.js"
-import { type Point, type Camera, viewOf, project, depthOf } from "./camera.js"
+import { type Point, type Camera, dot, viewOf, project, depthOf } from "./camera.js"
 import { figureCaps, figureFacts } from "./facts.js"
+import { metric } from "./mesh-thread.js"
 import { meshBudget, trianglesOf } from "./studio-geometry.js"
 import { number, triple, place, nameOf, readCamera, readPose, readGroups, type Pin } from "./scene.js"
 import { exact, fail, isRecord } from "./scene-read.js"
@@ -259,7 +260,20 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
     })
     try {
-      const local = trianglesOf(p.shape, Math.floor((meshBudget.triangles - used / stride) / count))
+      const shape = p.shape
+      let phase = 0
+      if (
+        isRecord(shape) &&
+        shape.kind === "fastener" &&
+        typeof shape.size === "string" &&
+        Object.hasOwn(metric, shape.size)
+      ) {
+        const axis = rotation([rx, ry, rz])(0, 0, 1)
+        const pitch = metric[shape.size]!
+        const turns = (rz * angle) / (2 * Math.PI)
+        phase = (dot([x, y, z], axis) / (sz * pitch) - turns) % 1
+      }
+      const local = trianglesOf(shape, Math.floor((meshBudget.triangles - used / stride) / count), phase)
       const end = used + (local.length / meshBudget.triangle) * count * stride
       if (end > buffer.length) {
         const grown = new Float64Array(Math.min(Math.max(end, buffer.length * 2), meshBudget.triangles * stride))

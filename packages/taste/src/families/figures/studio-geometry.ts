@@ -44,8 +44,9 @@ function full(): never {
   return fail("parts", "a studio scene holds 120,000 triangles. Reduce resolution, segments or repeat count")
 }
 
-export function trianglesOf(shape: unknown, room: number): Float64Array {
-  const key = keyOf(shape)
+export function trianglesOf(shape: unknown, room: number, phase = 0): Float64Array {
+  const json = keyOf(shape)
+  const key = json === undefined || !phase ? json : `${String(phase)}:${json}`
   const found = key === undefined ? undefined : entries.get(key)
   const limit = room * meshBudget.triangle
   if (found) return found.length <= limit ? found : full()
@@ -59,7 +60,7 @@ export function trianglesOf(shape: unknown, room: number): Float64Array {
     record[used++] = n[1]
     record[used++] = n[2]
   }
-  const build = isSculpt(shape) ? sculpt : (machined(shape) ?? triangulate)
+  const build = isSculpt(shape) ? sculpt : (machined(shape, phase) ?? triangulate)
   build(shape, (a, b, c) => {
     if (used === limit) full()
     if (used === record.length) {

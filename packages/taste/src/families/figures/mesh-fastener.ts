@@ -56,7 +56,7 @@ const fastenerFacts = counts({
 
 const forms = ["hex bolt", "socket screw", "hex nut", "washer"] as const
 
-export function fastener(shape: Shape, emit: Emit) {
+export function fastener(shape: Shape, emit: Emit, phase: number) {
   const form = choice(shape, "form", forms)
   const size = shape.size
   const sizes = typeof size === "string" && Object.hasOwn(iso, size) ? iso[size] : undefined
@@ -79,7 +79,7 @@ export function fastener(shape: Shape, emit: Emit) {
     zip(bottom, circle(outer, 0, segments), false, emit)
     zip(top, circle(outer, sizes.nut, segments), true, emit)
     if (threaded)
-      helical({ pitch, major, internal: true, from: 0, to: sizes.nut, ends: [outer, outer], segments }, emit)
+      helical({ pitch, major, phase, internal: true, from: 0, to: sizes.nut, ends: [outer, outer], segments }, emit)
     else wall(ring(outer, 0, segments, true), ring(outer, sizes.nut, segments, true), emit)
     return
   }
@@ -88,7 +88,7 @@ export function fastener(shape: Shape, emit: Emit) {
   const plain = threaded ? length - thread : length
   if (plain > 0) wall(ring(outer, -plain, segments, false), ring(outer, 0, segments, false), emit)
   if (threaded)
-    helical({ pitch, major, internal: false, from: -length, to: -plain, ends: [inner, outer], segments }, emit)
+    helical({ pitch, major, phase, internal: false, from: -length, to: -plain, ends: [inner, outer], segments }, emit)
   const tip = threaded ? inner : outer
   zip(circle(tip, -length, segments), [[0, 0, -length]], false, emit)
   if (form === "hex bolt") {
