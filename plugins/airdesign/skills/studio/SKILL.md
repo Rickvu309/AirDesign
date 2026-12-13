@@ -5,7 +5,7 @@ description: "Run this to render realistic 3D products and detailed components w
 
 # Studio
 
-See `figure` for technical drawings. Try `study` models. Read a topic with `airdesign_read_skill({ name })` before you use its fields:
+See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ name })` before you use its fields:
 
 - `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls, with a glass bottle.
 - `studio-forms`: subdivided meshes and sculpted organic forms.
@@ -14,6 +14,26 @@ See `figure` for technical drawings. Try `study` models. Read a topic with `aird
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
 - `studio-explain`: exploded groups and poses across slides.
 - `products`: a camera, a watch, a phone, earbuds, a shoe, a chair, an espresso machine and a desk lamp.
+
+## Reach a figure worth shipping
+
+Do these steps in order. Rename Shell to the shell that hides the action, and Tooth to the part a reader must recognise with no label. The bearing below is a field sample: do not start a slide from it.
+
+1. Start from the closest recipe on `study` (a lesson) or `products` (a launch slide). Run its script and keep its shapes. If that read is missing, or no recipe is close, read `studio-machined` for a machine or `studio-shapes` for a product.
+2. Choose the view around what the reader must see. Cut through every shell: `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`. Omit figure `title` and `box`.
+3. Give each part its distinguishing detail before its finish: gear `teeth`, a spout or vessel `{kind:"tube",points:[[0,0,0],[0,0,16],[14,0,24]],radius:3.5,wall:0.5}`, folds, or chloroplast spheres. Then set `finish`, `grain` or `pattern`. A word on a product is `print:[{text:"1.7 L",size:3.5,at:[0,0,12],facing:"+y"}]`.
+4. After every insert, read `problems` and apply each `note` before the next insert.
+5. Check labels at slide size. Pin three to seven visible parts, `screenshot` the slide, and move a leader that misses its part or crosses another.
+
+```
+const slide=get().slides[0];
+const {parts}=get({target}).origin.props;
+const opened=parts.map(p=>p.name==="Shell"?{...p,shape:{...p.shape,sweep:220}}:p);
+const detailed=opened.map(p=>p.name==="Tooth"?{...p,shape:{kind:"gear",module:1.5,teeth:16,width:6,bore:3}}:p);
+update({target,props:{camera:{azimuth:24,elevation:16},parts:detailed,pins:[{on:"Tooth",label:"Meshing teeth"}]}});
+screenshot({target:slide});
+[...get().problems,...findings({target:slide}).findings].map(p=>p.note)
+```
 
 ## Draw a detailed component
 
