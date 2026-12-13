@@ -8,6 +8,7 @@ import type { ThinNotice } from "./thin-notice"
 import { intentWrites } from "./editor-intents"
 import { flushPictures } from "./use-media-flush"
 import { pastedPicture } from "./pasted-picture"
+import { isModelFile, modelBytes, modelWrites } from "./model-drop"
 import { logoNatural, pictureBox } from "./picture-box"
 import type { Point } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
@@ -103,6 +104,18 @@ export function useDoomPictures(args: {
     [keepUrl, insert],
   )
 
+  const placeModel = useCallback(async (file: File, at: Point | null) => {
+    const now = latest.current
+    const made = await modelWrites(await modelBytes(file), () => now.client.view(), now.slide, at, now.client.mint)
+    if (!made.ok) {
+      setNotice(made.notice)
+      return
+    }
+    if (!now.client.push(made.writes).ok) return
+    now.onPlaced(made.placed)
+    setNotice(made.simplified ? "model-simplified" : null)
+  }, [])
+
   const reuse = useCallback(
     async (asset: string, name: string) => {
       const bytes = (await readViews(latest.current.deck, [asset])).get(asset)
@@ -141,9 +154,10 @@ export function useDoomPictures(args: {
       const scale = latest.current.scale
       const at =
         box === undefined ? null : { x: (event.clientX - box.left) / scale, y: (event.clientY - box.top) / scale }
-      void place(file, at)
+      if (isModelFile(file)) void placeModel(file, at)
+      else void place(file, at)
     },
-    [place],
+    [place, placeModel],
   )
 
   const add = useCallback(
