@@ -69,6 +69,33 @@ export function chainOf<P extends { readonly name: string }>(
   return order.map((name) => named.get(name)!)
 }
 
+export function chainFirst<P extends { readonly name: string }>(
+  parts: readonly P[],
+  links: readonly { readonly from: string; readonly to: string }[],
+): readonly P[] | undefined {
+  const linked = parts.filter(({ name }) =>
+    links.some(({ from, to }) => from.trim() === name.trim() || to.trim() === name.trim()),
+  )
+  const chain = chainOf(linked, links)
+  return chain === undefined ? undefined : [...chain, ...parts.filter((part) => !linked.includes(part))]
+}
+
+export function oneRow<P extends { readonly name: string }>(
+  parts: readonly P[],
+  links: readonly { readonly from: string; readonly to: string }[],
+  room: number,
+): readonly P[] | undefined {
+  if (parts.length > room) return undefined
+  const chain = chainFirst(parts, links)
+  if (chain !== undefined || parts.length === room) return chain
+  const at = new Map(parts.map(({ name }, index) => [name.trim(), index]))
+  const skips = links.some(({ from, to }) => {
+    const [one, two] = [at.get(from.trim()), at.get(to.trim())]
+    return one !== undefined && two !== undefined && Math.abs(one - two) !== 1
+  })
+  return skips ? undefined : parts
+}
+
 export const keyLines = (marks: string, protocols: string) => [marks, protocols].filter(Boolean).join("\n")
 
 export const wholeEntries = (entries: readonly string[]) =>

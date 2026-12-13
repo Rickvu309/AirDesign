@@ -3,7 +3,7 @@ import type { LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout } from "../../../families/rows/index.js"
-import { chainOf, litPath, protocolKey, rowsView, sharedTechnology } from "../../../families/rows/index.js"
+import { chainFirst, litPath, oneRow, protocolKey, rowsView, sharedTechnology } from "../../../families/rows/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 
 type Component = Item<"name" | "layer" | "type" | "technology" | "does", "icon" | "provides" | "requires">
@@ -123,13 +123,14 @@ function drawing(
   const { container, inside, dense } = scope(input, kit)
   const slot = slotOf(inside, dense, kit)
   const row = kit.number("{sizing.rows.row}")
-  const chain = inside.length <= row ? chainOf(inside, input.links) : undefined
-  const across =
-    chain !== undefined
-      ? inside.length
-      : dense
-        ? kit.number("{sizing.componentView.across.many}")
-        : kit.number("{sizing.componentView.across}")
+  const lined = oneRow(inside, input.links, row)
+  const chain = lined ?? chainFirst(inside, input.links)
+  const single = lined !== undefined
+  const across = single
+    ? inside.length
+    : dense
+      ? kit.number("{sizing.componentView.across.many}")
+      : kit.number("{sizing.componentView.across}")
   const ordered = chain === undefined ? input.parts : [...chain, ...input.parts.filter((part) => !chain.includes(part))]
   const opened = input.zones[0]!
   const icons = kit.number("{sizing.componentView.icons}") > 0
@@ -176,9 +177,9 @@ function drawing(
         people: kit.tight("{sizing.componentView.peopleGap}"),
         side: kit.number("{sizing.componentView.sideGap}"),
       },
-      above: chain !== undefined,
+      above: single,
       snake: chain !== undefined,
-      upright: chain !== undefined,
+      upright: single,
       refuse,
     },
     kit,
@@ -237,15 +238,6 @@ export const componentView = defineBlock({
       ["name", "layer", "type", "technology", "does"],
       [
         {
-          name: "Stock check",
-          layer: "Order service",
-          type: "Component",
-          technology: "Java",
-          icon: "tech/java",
-          does: "Checks stock",
-          provides: "Stock",
-        },
-        {
           name: "Order intake",
           layer: "Order service",
           type: "Component",
@@ -253,6 +245,15 @@ export const componentView = defineBlock({
           icon: "tech/java",
           does: "Accepts orders",
           provides: "Orders",
+        },
+        {
+          name: "Stock check",
+          layer: "Order service",
+          type: "Component",
+          technology: "Java",
+          icon: "tech/java",
+          does: "Checks stock",
+          provides: "Stock",
         },
         {
           name: "Price rules",

@@ -201,7 +201,6 @@ const refusing = new Set([
   "migration-flow",
   "mlops-lifecycle",
   "multi-agent-system",
-  "multi-region-failover",
   "observability-pipeline",
   "request-path",
   "service-mesh",
@@ -209,6 +208,7 @@ const refusing = new Set([
   "tenancy-model",
 ])
 const moving = new Set(["context-map", "data-flow", "event-driven"])
+const stepping = new Set(["container-view"])
 
 const stability = (name: string) => {
   const { field, keys, added, removed, was } = edits(name)
@@ -234,12 +234,25 @@ const names = family.map(({ name }) => name)
 describe("adding or removing one part keeps every other part in its row, column and zone", () => {
   it("covers the whole architecture family", () => {
     expect(family.length).toBeGreaterThanOrEqual(46)
-    expect([...refusing, ...moving].filter((name) => !names.includes(name))).toEqual([])
+    expect([...refusing, ...moving, ...stepping].filter((name) => !names.includes(name))).toEqual([])
   })
 
-  it.each(names.filter((name) => !refusing.has(name) && !moving.has(name)))("%s", (name) => {
+  it.each(names.filter((name) => !refusing.has(name) && !moving.has(name) && !stepping.has(name)))("%s", (name) => {
     const { edited, kept, faults } = stability(name)
     expect(edited, `${name} refuses adding or removing any one part`).toBe(true)
+    expect(faults).toEqual([])
+    expect(kept).toBeGreaterThan(0)
+  })
+
+  it.each([...stepping])("%s keeps its parts in place while one row holds them", (name) => {
+    const { field, keys, removed, was } = edits(name)
+    expect(removed).toBeDefined()
+    const left = (removed!.props[field!] as Item[]).map(keyOf)
+    const { kept, faults } = moved(
+      keys.filter((key) => left.includes(key)),
+      was,
+      removed!.placed,
+    )
     expect(faults).toEqual([])
     expect(kept).toBeGreaterThan(0)
   })

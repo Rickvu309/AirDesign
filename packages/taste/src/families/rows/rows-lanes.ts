@@ -154,6 +154,7 @@ function longestHeld(says: string, fits: (words: string) => boolean) {
 }
 
 function gutterLimit(name: string, says: string, over: string, laneFor: (what: string, how: string) => unknown) {
+  if (laneFor("", "") === undefined) return undefined
   const fits = (what: string, how: string) => over.length <= labelChars && laneFor(what, how) !== undefined
   const saysRoom = longestHeld(says, (words) => fits(words, over))
   if (saysRoom > 0)

@@ -48,6 +48,7 @@ export type RowsInput = {
   readonly above?: boolean
   readonly snake?: boolean
   readonly upright?: boolean
+  readonly plainTab?: boolean
   readonly spines?: { readonly top?: string; readonly bottom?: string; readonly middle?: string }
   readonly refuse: (field: string, note: string) => never
 }
@@ -166,7 +167,11 @@ function fitted(given: RowsInput, kit: Kit): Rows {
       failure = error
     }
   }
-  if (last === undefined) throw failure
+  if (last === undefined) {
+    if (failure instanceof NoGutter && given.above === true && !given.plainTab)
+      return fitted({ ...given, plainTab: true }, kit)
+    throw failure
+  }
   const tall = input.fillHeight
   if (tall === undefined || last.height <= tall) return last
   try {
@@ -212,7 +217,7 @@ function taller(input: RowsInput, laid: Rows, kit: Kit): Rows {
   if (fillHeight === undefined || laid.height === fillHeight || laid.rise <= 0) return laid
   if (laid.height > fillHeight) {
     let best = laid
-    for (const keep of [0.85, 0.7, 0.55, 0.45]) {
+    for (const keep of fillHeight === 0 ? [0.45, 0.55, 0.7, 0.85] : [0.85, 0.7, 0.55, 0.45]) {
       const lower = (at: number) => Math.floor(at * keep)
       try {
         const short = rowsOnce(
@@ -229,8 +234,9 @@ function taller(input: RowsInput, laid: Rows, kit: Kit): Rows {
         )
         if (short.height < best.height) best = short
         if (short.height <= fillHeight) return short
+        if (fillHeight === 0) return best
       } catch {
-        return best
+        if (fillHeight !== 0) return best
       }
     }
     return best
@@ -256,8 +262,26 @@ function taller(input: RowsInput, laid: Rows, kit: Kit): Rows {
   }
 }
 
-export function rowsLayout(input: RowsInput, given: Kit): Rows {
+const measured = new WeakMap<Kit, Map<string, ReturnType<Kit["labelSize"]>>>()
+
+function remembered(kit: Kit): Kit {
+  const known = measured.get(kit) ?? new Map<string, ReturnType<Kit["labelSize"]>>()
+  measured.set(kit, known)
+  return Object.assign(Object.create(kit) as Kit, {
+    labelSize: (text: string, style?: Parameters<Kit["labelSize"]>[1], width?: number) => {
+      const key = `${style ?? ""}\u0000${String(width ?? "")}\u0000${text}`
+      const seen = known.get(key)
+      if (seen !== undefined) return seen
+      const size = kit.labelSize(text, style, width)
+      known.set(key, size)
+      return size
+    },
+  })
+}
+
+export function rowsLayout(input: RowsInput, plain: Kit): Rows {
   const row = input.above === true
+  const given = remembered(plain)
   const kit: Kit = row
     ? Object.assign(Object.create(given) as Kit, {
         number: (reference: `{${string}}`) =>
@@ -296,6 +320,7 @@ function rowsOnce(
     upright = true,
     spines = {},
     lit = new Set(),
+    plainTab = false,
     refuse,
   }: RowsInput,
   kit: Kit,
@@ -436,7 +461,28 @@ function rowsOnce(
     const count = columns[index]!
     const kind = zone.kind?.trim() ?? ""
     const outerWidth = span(count)
+    const targeted = new Set(
+      people.flatMap(({ name }) =>
+        keyedLinks.flatMap(({ from, to }) => (from === name.trim() ? [to] : to === name.trim() ? [from] : [])),
+      ),
+    )
+    const busy = members
+      .slice(0, count)
+      .flatMap((part, column) => (targeted.has(part.name.trim()) ? [inset + pad + column * (inner + gap.column)] : []))
+    const spotFor = (w: number) =>
+      !above
+        ? middleSpine !== undefined && index > 0
+          ? outerWidth - w
+          : 0
+        : [
+            0,
+            ...Array.from({ length: count - 1 }, (_, at) =>
+              Math.max(0, inset + pad + (at + 1) * inner + (at + 1 / 2) * gap.column - w / 2),
+            ),
+            outerWidth - w,
+          ].find((at) => at >= 0 && at + w <= outerWidth && busy.every((x) => at + w <= x || at >= x + inner))
     const fits =
+      !plainTab &&
       tabSize(key(zone.name), kind, kit).w <= outerWidth - (middleSpine === undefined ? 0 : tileSide + 2 * inset)
     const technology = fits ? kind : ""
     const tab = tabSize(key(zone.name), technology, kit)
@@ -448,26 +494,7 @@ function rowsOnce(
     const trail = job ? jobHeight + zoneGap : 0
     const local = { x: inset + pad, y: inset + lead }
     const area = { x: left + local.x, y: top + tab.h + local.y }
-    const targeted = new Set(
-      people.flatMap(({ name }) =>
-        keyedLinks.flatMap(({ from, to }) => (from === name.trim() ? [to] : to === name.trim() ? [from] : [])),
-      ),
-    )
-    const busy = members
-      .slice(0, count)
-      .flatMap((part, column) => (targeted.has(part.name.trim()) ? [inset + pad + column * (inner + gap.column)] : []))
-    const clear = (at: number) => busy.every((x) => at + tab.w <= x || at >= x + inner)
-    const tabAt = !above
-      ? middleSpine !== undefined && index > 0
-        ? outerWidth - tab.w
-        : 0
-      : ([
-          0,
-          ...Array.from({ length: count - 1 }, (_, at) =>
-            Math.max(0, inset + pad + (at + 1) * inner + (at + 1 / 2) * gap.column - tab.w / 2),
-          ),
-          outerWidth - tab.w,
-        ].find((at) => at >= 0 && at + tab.w <= outerWidth && clear(at)) ?? 0)
+    const tabAt = spotFor(tab.w) ?? 0
     obstacles.push({ x: left + tabAt, y: top, w: tab.w, h: tab.h })
     const jobWidth = Math.min(space(count), Math.ceil(kit.labelSize(job, "caption").w))
     for (let column = 1; column < count; column += 1) {
