@@ -99,7 +99,7 @@
     },
     {
       "id": "bpmn-process-notation-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place?",
+      "rule": "Does every connector, marker, border and colour read without a key, because the notation fixes its meaning or a label beside it names it, with a key only for a mark a reader could take two ways?",
       "source": {
         "id": "C4C",
         "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."

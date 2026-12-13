@@ -130,7 +130,6 @@
     "part.tick-box.radius": "{radius.none}",
     "part.keycap.radius": "{radius.none}",
     "part.map-pin.radius": "{radius.none}",
-    "part.git-commit.radius": "{radius.none}",
     "part.state-outline.radius": "{radius.none}",
     "part.bpmn-symbol.radius": "{radius.none}",
     "part.device-frame.pill": "{radius.none}",

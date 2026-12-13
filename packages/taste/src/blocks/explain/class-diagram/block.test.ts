@@ -8,13 +8,18 @@ const measure = doom.measureWith({})
 const start = { name: "CardPayment", operations: "+charge(sum: Money): Receipt" }
 const end = { name: "PaymentMethod", kind: "interface", operations: "+charge(sum: Money): Receipt" }
 
-it("explains the classifier rows before the visibility marks", () => {
+it("draws UML marks and visibility in place with no key", () => {
   for (const { id, theme } of styles)
     for (const format of formats) {
-      const key = layersOf("class-diagram", theme, format).find(({ name }) => name === "Classifier key")
-      expect(key?.chars, `${id} / ${format.name}`).toMatch(
-        /Box rows: name, attributes, operations.*\+ public.*- private/,
-      )
+      const layers = layersOf("class-diagram", theme, format)
+      expect(
+        layers.some(({ name }) => /^(Notation|Classifier|Relationship) key$/.test(name)),
+        `${id} / ${format.name}`,
+      ).toBe(false)
+      expect(
+        layers.some(({ chars }) => chars?.startsWith("+charge(")),
+        `${id} / ${format.name}`,
+      ).toBe(true)
     }
 })
 
@@ -86,10 +91,10 @@ it.each([
       expect(marker?.fills).toHaveLength(filled ? 1 : 0)
       expect(marker?.box.x).toBe(-24)
       expect(link?.stroke?.dash).toBe(dash)
-      expect(link?.box.w).toBe(72)
+      expect(link?.box.w).toBe(136)
       expect(link?.box.x).toBe(a!.box.x + a!.box.w)
       expect(link!.box.x + link!.box.w).toBe(b!.box.x + marker!.box.x)
-      expect(link?.box.y).toBe(b!.box.y + marker!.box.y + marker!.box.h / 2)
+      expect(link?.box.y).toBeCloseTo(b!.box.y + marker!.box.y + marker!.box.h / 2)
       expect(lineProblems(fold, layers, "all")).toEqual([])
       expect(doom.layoutProblems(fold, slides, measure, problemRules)).toEqual([])
     }

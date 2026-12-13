@@ -11,6 +11,7 @@ export const bpmnSymbol = definePart({
     name: text("BPMN symbol"),
     kind: choice([...processKinds, "message source"], "task"),
     text: text(""),
+    density: choice(["regular", "compact"], "regular"),
     emphasis,
   },
   variants: emphases,
@@ -39,7 +40,7 @@ export const bpmnSymbol = definePart({
     colors: { default: "text2", emphasised: "accent1", muted: "text2" },
   },
   build: (
-    { name, kind, text, emphasis },
+    { name, kind, text, density, emphasis },
     { event, gateway, ring, outer, end, marker, radius, padding, insetY, colors, marks, outlines },
   ) => {
     const ink = { kind: "solid", color: { var: colors[emphasis] } } as const
@@ -48,7 +49,11 @@ export const bpmnSymbol = definePart({
     if (kind === "task") {
       const label = textLayer(
         { name, text, emphasis: "default", align: "center" },
-        { style: "caption", alignV: "center" },
+        {
+          style: density === "compact" ? "caption" : "body2",
+          alignV: "center",
+          ...(emphasis === "emphasised" ? { bold: true } : {}),
+        },
       )
       const words = label.props?.text
       if (typeof words !== "object") throw new Error("bpmn-symbol: a task draws as text")

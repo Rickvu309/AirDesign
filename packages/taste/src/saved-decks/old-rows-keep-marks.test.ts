@@ -371,7 +371,7 @@ it.each(cases)("names a value retyped on a $block an older drawing placed as a s
 
 it.each([
   ["architecture", "Highlighted path", "Part on the path"],
-  ["system-context", "Tinted box", "Outside the system"],
+  ["system-context", "Tinted box", "Library Loans system context"],
 ] as const)("keeps %s notation across edits and allows changing it in either direction", (name, classic, visual) => {
   const { fold, root } = savedBlock(name)
   const words = (deck: doom.Doom) =>

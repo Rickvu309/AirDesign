@@ -1,9 +1,12 @@
-import { choice, filled, items, text, counts, quote } from "../../../tree/index.js"
+import { choice, filled, items, names, text, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
+import { flat, graphFills, gridTrack, networkRules, routeOf } from "../../../families/graphs/index.js"
 
-const limits = counts({ wide: 6, standard: 4, words: 2 })
+const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
+
+const limits = counts({ wide: 6, standard: 4, words: 2, side: 3 })
 const advice =
   "Split the system context by audience. Use hub and spoke for unlabelled links or architecture to show internal parts."
 const { refuse, named } = networkRules("system-context", advice)
@@ -27,7 +30,7 @@ export const systemContext = defineBlock({
   family: "architecture-diagrams",
   purpose: "Show a software system, its users and the external systems it interacts with.",
   guidance:
-    'Give the system and each neighbour a short description. A neighbour has kind "person" or "system". Set direction to "in" for a link to the system in scope or "out" for a link from it. On a wide slide with three or four neighbours, set icon on the system and neighbours to their icon names. Write the interaction as a specific action that reads in that direction. Spell out unfamiliar abbreviations or explain them in the key.',
+    'Give the system and each neighbour a short description. A neighbour has kind "person" or "system". Set direction to "in" for a link to the system in scope or "out" for a link from it. On a wide slide with three or four neighbours, set icon on the system and neighbours to their icon names. Write the interaction as a specific action that reads in that direction. Path names the neighbours whose interactions light; it defaults to the incoming ones, and an empty path lights nothing. People sit left of the system and other systems right. Spell out unfamiliar abbreviations or explain them in the key.',
   advice,
   bodyWidthAdvice: { field: "neighbours", note: "Use up to four neighbours on a 4:3 slide. " + advice },
   layout: "graph",
@@ -40,7 +43,8 @@ export const systemContext = defineBlock({
     h: "{sizing.systemContext.minimum.h}",
   }),
   variants: [],
-  savedDefaults: { notation: "classic" },
+  savedDefaults: { notation: "classic", path: [] },
+  fill: (_, kit) => graphFills(kit, ["{sizing.systemContext.sideGap}"], growth),
   props: {
     notation: choice(["visual", "classic"], "visual"),
     system: filled("Library Loans"),
@@ -54,7 +58,7 @@ export const systemContext = defineBlock({
           kind: "person",
           description: "Borrows books",
           direction: "in",
-          interaction: "Renews\nbooks in",
+          interaction: "Renews\nbooks",
         },
         {
           name: "Library catalogue",
@@ -62,7 +66,7 @@ export const systemContext = defineBlock({
           kind: "system",
           description: "Lists books",
           direction: "out",
-          interaction: "Queries stock in",
+          interaction: "Checks stock",
         },
         {
           name: "Email service",
@@ -70,14 +74,14 @@ export const systemContext = defineBlock({
           kind: "system",
           description: "Sends notices",
           direction: "out",
-          interaction: "Sends due dates to",
+          interaction: "Sends due dates",
         },
         {
           name: "Librarian",
           kind: "person",
           description: "Helps borrowers",
           direction: "in",
-          interaction: "Records\nreturns in",
+          interaction: "Records\nreturns",
         },
       ],
       { min: 2, max: limits.wide },
@@ -85,11 +89,55 @@ export const systemContext = defineBlock({
       advice,
     ),
     abbreviations: text(""),
+    path: names(
+      ["Library member", "Librarian"],
+      { min: 0, max: limits.wide },
+      "neighbours whose interactions light, or none",
+    ),
   },
-  build: ({ notation, system, icon, description, neighbours, abbreviations }, kit, _form, width) => {
+  build: ({ notation, system, icon, description, neighbours, abbreviations, path }, kit, _form, width) => {
     const visual = notation === "visual"
     const systemType = visual ? "Software system" : "Software System"
     const all = named("neighbours", neighbours)
+    for (const { name, kind, description: does, direction, interaction } of all.values()) {
+      if (name === system.trim()) refuse("neighbours", "give every neighbour a name distinct from the system")
+      if (kind !== "person" && kind !== "system")
+        refuse("neighbours", `set the kind of ${quote(name)} to person or system`)
+      if (direction !== "in" && direction !== "out")
+        refuse("neighbours", `set the direction for ${quote(name)} to in or out`)
+      if (!filled("").accepts(does)) refuse("neighbours", `give ${quote(name)} a short description`)
+      const label = interaction.trim()
+      if (label.split(/\s+/).length < limits.words || /^uses[.!]?$/iu.test(label))
+        refuse("neighbours", `state the intent of the relationship with ${quote(name)} in a specific action`)
+    }
+    const lit = new Set(
+      routeOf(
+        path,
+        (name) => all.has(name),
+        refuse,
+        "neighbour",
+        () => [...all.values()].filter(({ direction }) => direction === "in").map(({ name }) => name),
+      ),
+    )
+    const people = [...all.values()].filter(({ kind }) => kind === "person")
+    const others = [...all.values()].filter(({ kind }) => kind === "system")
+    if (
+      visual &&
+      (width ?? kit.number("{layout.region.body.w}")) >= kit.number("{sizing.systemContext.sides}") &&
+      people.length > 0 &&
+      others.length > 0 &&
+      people.length <= limits.side &&
+      others.length <= limits.side
+    )
+      return sides(kit, {
+        system,
+        icon,
+        description,
+        people,
+        others,
+        lit,
+        abbreviations,
+      })
     const big = neighbours.length > limits.standard
     const pair = neighbours.length === 2
     const spread = !big && !pair
@@ -105,6 +153,7 @@ export const systemContext = defineBlock({
     const channel =
       kit.number(pair ? "{sizing.systemContext.pairChannel}" : "{sizing.systemContext.channel}") + extraWidth / 2
     const symbols = visual && extraWidth > 0
+    const roomy = symbols || (visual && pair)
     const labelRoom = channel - kit.number("{gap.group}")
     const positions = big
       ? [slots.left, slots.topLeft, slots.bottomLeft, slots.right, slots.topRight, slots.bottomRight]
@@ -124,15 +173,7 @@ export const systemContext = defineBlock({
     const arrows: Child[] = []
     for (const [at, neighbour] of [...all.values()].entries()) {
       const { name, kind, description, direction, interaction, key } = neighbour
-      if (name === system.trim()) refuse("neighbours", "give every neighbour a name distinct from the system")
-      if (kind !== "person" && kind !== "system")
-        refuse("neighbours", `set the kind of ${quote(name)} to person or system`)
-      if (direction !== "in" && direction !== "out")
-        refuse("neighbours", `set the direction for ${quote(name)} to in or out`)
-      if (!filled("").accepts(description)) refuse("neighbours", `give ${quote(name)} a short description`)
       const label = interaction.trim()
-      if (label.split(/\s+/).length < limits.words || /^uses[.!]?$/iu.test(label))
-        refuse("neighbours", `state the intent of the relationship with ${quote(name)} in a specific action`)
       const { row, col, direction: inward, reverse, port } = positions[at]!
       const place = `Place: ${key}`
       const body = kit.part(
@@ -147,7 +188,7 @@ export const systemContext = defineBlock({
               ? neighbour.icon?.trim() || (kind === "person" ? "user-round" : "app-window")
               : "",
           does: description,
-          size: "detail",
+          size: roomy ? "small" : "detail",
           inset: "compact",
           align: symbols || (visual && kind === "person") ? "left" : "center",
         },
@@ -194,6 +235,7 @@ export const systemContext = defineBlock({
           departure: direction === "out" ? port : "middle",
           landing: direction === "in" ? port : "middle",
           ends: "touch",
+          emphasis: lit.has(name) ? "emphasised" : "default",
           label: fitsOnOneLine ? singleLine : label,
         }),
       )
@@ -265,7 +307,7 @@ export const systemContext = defineBlock({
                       does: description,
                       tone: visual ? "quiet" : "soft",
                       emphasis: visual ? "emphasised" : "default",
-                      size: "detail",
+                      size: roomy ? "regular" : "detail",
                       inset: symbols ? "default" : "compact",
                       align: "center",
                     },
@@ -278,25 +320,15 @@ export const systemContext = defineBlock({
             ...arrows,
           ],
         ),
-        !visual
-          ? kit.part("label", {
-              name: "Key",
-              text: "**Key:** Tinted box: system in scope; Plain box: external system\nPerson icon: person; Arrow: direction of interaction",
-              size: "caption",
-            })
-          : kit.part(
-              "legend",
-              {
+        ...(visual
+          ? []
+          : [
+              kit.part("label", {
                 name: "Key",
-                sampleSize: "diagram",
-                entries: [
-                  { part: "swatch", props: { mark: "selected" }, words: "System in scope" },
-                  { part: "swatch", props: { mark: "hollow" }, words: "Outside the system" },
-                  { part: "arrow", words: "Direction of interaction" },
-                ],
-              },
-              { sizing: { w: "fill", h: "hug" } },
-            ),
+                text: "**Key:** Tinted box: system in scope; Plain box: external system\nPerson icon: person; Arrow: direction of interaction",
+                size: "caption",
+              }),
+            ]),
         ...(abbreviations.trim()
           ? [kit.part("label", { name: "Abbreviations", text: abbreviations, size: "caption" })]
           : []),
@@ -304,3 +336,150 @@ export const systemContext = defineBlock({
     )
   },
 })
+
+type Neighbour = {
+  readonly name: string
+  readonly key: string
+  readonly kind: string
+  readonly description: string
+  readonly direction: string
+  readonly interaction: string
+  readonly icon?: string
+}
+
+function sides(
+  kit: Kit,
+  {
+    system,
+    icon,
+    description,
+    people,
+    others,
+    lit,
+    abbreviations,
+  }: {
+    readonly system: string
+    readonly icon: string
+    readonly description: string
+    readonly people: readonly Neighbour[]
+    readonly others: readonly Neighbour[]
+    readonly lit: ReadonlySet<string>
+    readonly abbreviations: string
+  },
+) {
+  const focus = "System in scope"
+  const rows = 2 * Math.max(people.length, others.length) - 1
+  const ports = (count: number) =>
+    count === 1
+      ? (["middle"] as const)
+      : count === 2
+        ? (["first-third", "last-third"] as const)
+        : (["first-third", "middle", "last-third"] as const)
+  const drawn = (side: readonly Neighbour[], col: number) =>
+    side.flatMap((neighbour, at) => {
+      const { name, key, kind, description: does, direction, interaction } = neighbour
+      const left = col === 0
+      const inward = direction === "in"
+      const on = lit.has(name)
+      const body = kit.part(
+        "node",
+        {
+          name: `Neighbour: ${key}`,
+          text: name,
+          type: kind === "person" ? "Person" : "Software system",
+          treatment: "tile",
+          detail: "symbol",
+          icon: neighbour.icon?.trim() || (kind === "person" ? "user-round" : "app-window"),
+          does,
+          emphasis: "default",
+          align: "center",
+        },
+        { sizing: { w: "fill", h: "hug" } },
+      )
+      const port = ports(side.length)[at]!
+      const words = interaction
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .join(" ")
+      return [
+        columnFrame(
+          `Place: ${key}`,
+          { cell: { row: at * 2, col }, sizing: { w: "fill", h: "hug" }, padding: flat, align: "top-center" },
+          [body],
+        ),
+        kit.part("arrow", {
+          name: `Interaction: ${key}`,
+          from: inward ? body.name : focus,
+          to: inward ? focus : body.name,
+          direction: inward === left ? "right" : "left",
+          departure: inward ? "middle" : port,
+          landing: inward ? port : "middle",
+          ends: "touch",
+          emphasis: on ? "emphasised" : "default",
+          label: on ? `**${words}**` : words,
+        }),
+      ]
+    })
+  return columnFrame(
+    "System context",
+    {
+      box: originBox("{layout.region.body.w}", "{layout.region.systemContext.h}"),
+      sizing: { w: "fixed", h: "hug" },
+      gap: "{space.300}",
+      padding: flat,
+    },
+    [
+      kit.part("header", { name: "Heading", text: `${system.trim()} system context`, size: "small" }),
+      gridFrame(
+        "Context",
+        {
+          sizing: { w: "fill", h: "hug" },
+          padding: flat,
+          columns: Array.from({ length: tracks.edge + 1 }, () => ({ fr: 1 })),
+          rows: Array.from({ length: rows }, () => "hug" as const),
+        },
+        [
+          ...Array.from({ length: (rows - 1) / 2 }, (_, at) =>
+            gridTrack(
+              `Rank channel ${String(at + 1)}`,
+              { row: at * 2 + 1, col: 0 },
+              { w: 0, h: kit.number("{sizing.systemContext.sideGap}") as 0 },
+            ),
+          ),
+          columnFrame(
+            "Focus card",
+            {
+              cell: { row: 0, col: 2, rowSpan: rows },
+              sizing: { w: "fill", h: "fill" },
+              padding: flat,
+              align: "center-center",
+            },
+            [
+              kit.part(
+                "node",
+                {
+                  name: focus,
+                  text: system,
+                  type: "Software system",
+                  treatment: "tile",
+                  detail: "symbol",
+                  icon: icon.trim() || "layers",
+                  does: description,
+                  emphasis: "emphasised",
+                  align: "center",
+                },
+                { sizing: { w: "fill", h: "hug" } },
+              ),
+            ],
+          ),
+          ...drawn(people, 0),
+          ...drawn(others, tracks.edge),
+        ],
+      ),
+      ...(abbreviations.trim()
+        ? [kit.part("label", { name: "Abbreviations", text: abbreviations, size: "caption" })]
+        : []),
+    ],
+  )
+}

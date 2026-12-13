@@ -71,7 +71,7 @@
     },
     {
       "id": "system-context-key",
-      "rule": "Does one key explain the notation used on the drawing (shapes, colours, border styles, line types, arrowheads), and any acronym a general reader would not know?",
+      "rule": "Does every mark read without a key, because the notation fixes its meaning or a label beside it names it, with a key only for a mark a reader could take two ways, and is any acronym a general reader would not know spelled out?",
       "source": {
         "id": "C4N",
         "section": "Diagrams (\"Every diagram should have a key/legend explaining the notation being used\"; acronyms \"explained in the diagram key/legend\") and Diagram key/legend"

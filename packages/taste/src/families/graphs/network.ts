@@ -1,4 +1,5 @@
 import { BlockPropertyError, filled, keysOf, quote } from "../../tree/index.js"
+import type { Kit } from "../../parts/index.js"
 import type { LayoutFrame } from "../../tree/index.js"
 
 export const rankNames = ["1", "2", "3", "4"] as const
@@ -66,4 +67,47 @@ export function gridTrack(
     },
     children: [],
   }
+}
+
+export function routeOf(
+  path: readonly string[],
+  known: (name: string) => boolean,
+  refuse: (field: string, reason: string) => never,
+  what: string,
+  fallback: () => readonly string[],
+): readonly string[] {
+  const route = path.map((name) => name.trim())
+  if (route.length === 0) return []
+  if (!route.some(known)) return fallback()
+  const missing = route.find((name) => !known(name))
+  if (missing !== undefined) refuse("path", `name a listed ${what} for ${quote(missing)}, or leave path empty`)
+  return route
+}
+
+type Reference = `{${string}}`
+type Growth = { readonly level: Reference; readonly step: Reference }
+
+const steps = {
+  caption: "body2",
+  body2: "regular",
+  small: "subheading",
+  subheading: "heading-compact",
+} as const
+
+type Stepped = keyof typeof steps
+
+function grownKit(kit: Kit, scale: number, grown: ReadonlySet<string>, step: Reference): Kit {
+  return {
+    ...kit,
+    number: (reference) =>
+      reference === step ? 1 : grown.has(reference) ? Math.round(kit.number(reference) * scale) : kit.number(reference),
+  }
+}
+
+export function graphFills(kit: Kit, grown: readonly Reference[], { level, step }: Growth): readonly Kit[] {
+  return [grownKit(kit, kit.number(level), new Set<string>(grown), step)]
+}
+
+export function typeStep<S extends string>(kit: Kit, step: Reference, style: S): S | (typeof steps)[Stepped] {
+  return kit.number(step) > 0 && style in steps ? steps[style as Stepped] : style
 }

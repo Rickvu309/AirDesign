@@ -1,4 +1,3 @@
 {
-  "part.git-commit.radius": "{radius.full}",
-  "part.git-commit.weight": "{stroke.thin}"
+  "part.git-commit.weight": "{stroke.regular}"
 }

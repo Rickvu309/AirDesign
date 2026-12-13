@@ -4,10 +4,11 @@ export type Commit = {
   readonly track: number
   readonly parents: readonly string[]
 }
-export type Pointer = { readonly name: string; readonly commit: string; readonly kind: "tip" | "tag" }
+export type Pointer = { readonly name: string; readonly commit: string; readonly kind: "tip" | "tag" | "flag" }
 export type Size = { readonly w: number; readonly h: number }
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type Side = "t" | "b"
+type IdSide = "below" | "above" | "beside"
 type Link = {
   readonly from: string
   readonly to: string
@@ -24,18 +25,24 @@ type Spacing = {
   readonly pointerSpace: number
   readonly rowGap: number
   readonly markGap: number
+  readonly markBack: number
+  readonly markLift: number
+  readonly idGap: number
+  readonly legGap: number
   readonly clearance: number
 }
 type Measures = {
   readonly name: (track: number) => Size
   readonly pointer: (pointer: Pointer) => Size
   readonly mark: (order: number) => Size
+  readonly id: (id: string) => Size
 }
 export type Placed = {
   readonly columns: number
   readonly w: number
   readonly h: number
   readonly commits: ReadonlyMap<string, Box>
+  readonly ids: ReadonlyMap<string, Box & { readonly side: IdSide }>
   readonly links: readonly Link[]
   readonly names: readonly (Box & { readonly track: number })[]
   readonly pointers: readonly (Box & { readonly pointer: Pointer })[]
@@ -116,7 +123,8 @@ export function placeGraph(
 ): Placed | string {
   const column = columnsOf(commits)
   if (typeof column === "string") return column
-  const { commit: pill, gap, pitch, nameGap, pointerGap, pointerSpace, rowGap, markGap, clearance } = spacing
+  const { commit: pill, gap, pitch, nameGap, pointerGap, pointerSpace, rowGap, clearance } = spacing
+  const { markBack, markLift, idGap, legGap } = spacing
   const byId = new Map(commits.map((commit) => [commit.id, commit]))
   const tracks = [...new Set(commits.map(({ track }) => track))].sort((a, b) => a - b)
   const row = new Map(tracks.map((track, at) => [track, at]))
@@ -152,12 +160,47 @@ export function placeGraph(
     stacks.set(id, { side, group, h })
   }
   const colX = (id: string) => column.get(id)! * (pill.w + gap)
+  const idSide = (id: string): IdSide => {
+    const sides = used.get(id) ?? new Set<Side>()
+    const stack = stacks.get(id)?.side
+    const lower = tracks[row.get(byId.get(id)!.track)! + 1]
+    const upper = tracks[row.get(byId.get(id)!.track)! - 1]
+    const crowded =
+      commits.some(
+        (other) =>
+          other.track === lower && column.get(other.id) === column.get(id) && stacks.get(other.id)?.side === "t",
+      ) && !commits.some((other) => other.track === upper && column.get(other.id) === column.get(id))
+    const below = !sides.has("b") && stack !== "b"
+    const above = !sides.has("t") && stack !== "t"
+    return below && !(crowded && above) ? "below" : above ? "above" : "beside"
+  }
+  const back = (id: string, w: number) => {
+    const stack = stacks.get(id)
+    const half = stack?.side === "t" ? Math.max(...stack.group.map((each) => each.w)) / 2 + spacing.markGap : 0
+    return Math.max(markBack, half + w / 2)
+  }
+  const idReach = (id: string) => pill.h / 2 + idGap + measures.id(id).h
+  const idSpan = (id: string, x: number) => {
+    const { w } = measures.id(id)
+    return idSide(id) === "beside"
+      ? { x0: x + pill.w / 2 - legGap - w, x1: x + pill.w / 2 - legGap }
+      : { x0: x + (pill.w - w) / 2, x1: x + (pill.w + w) / 2 }
+  }
   const hangs = (track: number) =>
     commits
       .filter((commit) => commit.track === track)
       .flatMap(({ id, parents }) => {
         const x = colX(id)
-        const own = [{ x0: x, x1: x + pill.w, up: pill.h / 2, down: pill.h / 2, pointers: false }]
+        const side = idSide(id)
+        const own = [
+          { x0: x, x1: x + pill.w, up: pill.h / 2, down: pill.h / 2, pointers: false },
+          {
+            ...idSpan(id, x),
+            up: side === "above" ? idReach(id) : 0,
+            down: side === "above" ? 0 : idReach(id),
+            pointers: false,
+          },
+        ]
         const stack = stacks.get(id)
         if (stack !== undefined) {
           const w = Math.max(...stack.group.map((each) => each.w))
@@ -178,8 +221,8 @@ export function placeGraph(
           const side = links.find((link) => link.to === id && link.order === order)!.side
           const [x0, reach, down] =
             order === 1
-              ? [x - markGap - w, markGap + h, second.side === "b"]
-              : [x + pill.w / 2 + markGap, pill.h / 2 + markGap + h, side === "b"]
+              ? [x + pill.w / 2 - back(id, w) - w / 2, markLift + h / 2, second.side !== "b"]
+              : [x + pill.w / 2 + legGap, markBack + h / 2, side === "b"]
           own.push({ x0, x1: x0 + w, up: down ? 0 : reach, down: down ? reach : 0, pointers: false })
         }
         return own
@@ -225,12 +268,18 @@ export function placeGraph(
   })
 
   const names = tracks.map((track) => {
-    const first = commits.find((commit) => commit.track === track)!
-    const fork = links.find(({ to, kind }) => to === first.id && kind === "fork")
-    const start = fork === undefined ? boxes.get(first.id)!.x : mid(fork.from)
     const { w, h } = measures.name(track)
-    return { track, x: start - nameGap - w, y: rowY[row.get(track)!]! - h / 2, w, h }
+    return { track, x: -nameGap - w, y: rowY[row.get(track)!]! - h / 2, w, h }
   })
+  const ids = new Map(
+    commits.map(({ id }): [string, Box & { readonly side: IdSide }] => {
+      const side = idSide(id)
+      const { w, h } = measures.id(id)
+      const { x0 } = idSpan(id, boxes.get(id)!.x)
+      const y = side === "above" ? lineY(id) - idReach(id) : lineY(id) + pill.h / 2 + idGap
+      return [id, { side, x: x0, y, w, h }]
+    }),
+  )
 
   const pointerBoxes: (Box & { readonly pointer: Pointer })[] = []
   for (const [id, { side, group }] of stacks) {
@@ -245,7 +294,6 @@ export function placeGraph(
   const marks = commits
     .filter(({ parents }) => parents.length > 1)
     .flatMap(({ id, parents }) => {
-      const commit = boxes.get(id)!
       const second = links.find(({ to, order }) => to === id && order === 2)!
       return parents.map((_, at) => {
         const order = at + 1
@@ -256,8 +304,8 @@ export function placeGraph(
             commit: id,
             order,
             align: "right" as const,
-            x: commit.x - markGap - w,
-            y: second.side === "b" ? lineY(id) + markGap : lineY(id) - markGap - h,
+            x: mid(id) - back(id, w) - w / 2,
+            y: second.side === "b" ? lineY(id) - markLift - h / 2 : lineY(id) + markLift - h / 2,
             w,
             h,
           }
@@ -265,8 +313,8 @@ export function placeGraph(
           commit: id,
           order,
           align: "left" as const,
-          x: mid(id) + markGap,
-          y: link.side === "b" ? commit.y + commit.h + markGap : commit.y - markGap - h,
+          x: mid(id) + legGap,
+          y: link.side === "b" ? lineY(id) + markBack - h / 2 : lineY(id) - markBack - h / 2,
           w,
           h,
         }
@@ -281,6 +329,7 @@ export function placeGraph(
   const items: Item[] = [
     ...[...boxes].map(([id, at]) => ({ ...at, what: `commit ${id}`, own: id })),
     ...names.map((name) => ({ ...name, what: `the name of track ${String(name.track + 1)}` })),
+    ...[...ids].map(([id, { side: _side, ...at }]) => ({ ...at, what: `the ID of ${id}` })),
     ...pointerBoxes.map(({ pointer, ...at }) => ({ ...at, what: `${pointer.name} on ${pointer.commit}` })),
     ...marks.map(({ commit, order, ...at }) => ({ ...at, what: `parent mark ^${String(order)} on ${commit}` })),
   ]
@@ -302,6 +351,7 @@ export function placeGraph(
     w: Math.max(...items.map(({ x, w }) => x + w)) - left,
     h: Math.max(...items.map(({ y, h }) => y + h)) - top,
     commits: new Map([...boxes].map(([id, at]) => [id, shift(at)])),
+    ids: new Map([...ids].map(([id, at]) => [id, shift(at)])),
     links,
     names: names.map(shift),
     pointers: pointerBoxes.map(shift),

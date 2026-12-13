@@ -1,8 +1,10 @@
 import type { Layer } from "../../../../testing/layers.js"
 import { itemsOf, median } from "../../../../testing/measures/marks.js"
 
+const parts = / (component|words|icon)$/u
+
 const neighbourBodies = (layers: readonly Layer[]) => {
-  const named = itemsOf(layers, "Neighbour")
+  const named = itemsOf(layers, "Neighbour").filter(({ name }) => !parts.test(name))
   const ids = new Set(named.map(({ id }) => id))
   return named.filter(({ parent }) => parent === undefined || !ids.has(parent))
 }

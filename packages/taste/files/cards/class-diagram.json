@@ -82,7 +82,7 @@
     },
     {
       "id": "class-diagram-notation-key",
-      "rule": "Does the key explain the meaning of each connector, marker, border and colour used by this view?",
+      "rule": "Does every connector, marker, border and colour read without a key, because the notation fixes its meaning or a label beside it names it, with a key only for a mark a reader could take two ways?",
       "source": {
         "id": "C4C",
         "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
@@ -118,9 +118,9 @@
       "what": "Sample gap between related classifier boxes",
       "how": "Fit the original image or PDF page proportionally inside 1920 × 1080, then apply that scale to the diagram element. Take the clear distance along the stated horizontal or vertical axis between the two sampled shape outlines, ignoring the link stroke.",
       "min": 91.8,
-      "max": 99.5,
+      "max": 400,
       "unit": "px",
-      "basis": "Measured, no published source. C4 realisation 91.87 px, OMG composition 99.50 px. The Window notation variants are unlinked. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box. The slide boxes in the range cases use 96 px relation bays to stay inside this range."
+      "basis": "Measured, no published source. C4 realisation 91.87 px, OMG composition 99.50 px. The Window notation variants are unlinked. Bounds describe these exhibits at 1920 × 1080 and are distinct from the slide type sizes used to estimate the minimum box. The slide boxes in the range cases use 96 px relation bays to stay inside this range. The upper bound is widened to 400 for the redraw, which sets the relationship's label on the gap between classifiers."
     }
   ]
 }

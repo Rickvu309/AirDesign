@@ -152,3 +152,26 @@ export function placeUseCases(
   next(0)
   return best
 }
+
+export const sample = {
+  subject: "Returns portal",
+  actors: [{ name: "Shopper" }, { name: "Carrier" }, { name: "Support agent", side: "secondary" }],
+  cases: [
+    { name: "Start a return" },
+    { name: "Check eligibility" },
+    { name: "Ship a return" },
+    { name: "Book a pickup" },
+    { name: "Refund a return" },
+    { name: "Text a receipt" },
+  ],
+  associations: [
+    { actor: "Shopper", goal: "Start a return" },
+    { actor: "Carrier", goal: "Ship a return" },
+    { actor: "Support agent", goal: "Refund a return" },
+  ],
+  relations: [
+    { from: "Start a return", to: "Check eligibility", kind: "include" },
+    { from: "Book a pickup", to: "Ship a return", kind: "extend" },
+    { from: "Text a receipt", to: "Refund a return", kind: "extend" },
+  ],
+}

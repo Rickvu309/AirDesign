@@ -1,1 +1,1 @@
-export { flat, gridTrack, networkRules, rankNames } from "./network.js"
+export { flat, graphFills, gridTrack, networkRules, rankNames, routeOf, typeStep } from "./network.js"

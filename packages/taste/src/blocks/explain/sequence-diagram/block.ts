@@ -3,16 +3,23 @@ import { propOf, readNodeId } from "@airdesign/doom"
 import { filled, items, keysOf, names, text, counts } from "../../../tree/index.js"
 import type { LayoutFrame, LayoutProps } from "../../../tree/index.js"
 import { messageKinds } from "../../../parts/index.js"
-import type { Kit } from "../../../parts/index.js"
 import { defineBlock, type Laid } from "../../../families/kit/index.js"
-import { flat, networkRules } from "../../../families/graphs/index.js"
+import { flat, graphFills, networkRules, routeOf } from "../../../families/graphs/index.js"
 
-const limit = counts({ participants: 5, messages: 10, headLines: 2, roomyMessages: 6, tracksPerActor: 2 })
+const growth = { level: "{sizing.graphs.fill.level}", step: "{sizing.graphs.typeStep}" } as const
+
+const limit = counts({
+  participants: 5,
+  messages: 10,
+  headLines: 2,
+  roomyMessages: 6,
+  tracksPerActor: 2,
+  bodyLabels: 4,
+})
 const advice =
   "Show a smaller scenario or split into a second sequence with the same actor names. For static relations use architecture or dependency-map."
 const { refuse, named } = networkRules("sequence-diagram", advice)
 const external = "external"
-const namesOfKinds = { call: "Synchronous call", signal: "Asynchronous message", reply: "Reply" }
 const fill = { w: "fill", h: "fill" } as const
 
 function point(name: string, cell: NonNullable<LayoutProps["cell"]>, at: "left" | "right"): LayoutFrame {
@@ -27,24 +34,6 @@ function point(name: string, cell: NonNullable<LayoutProps["cell"]>, at: "left" 
       children: [],
     },
   ])
-}
-
-function keyOf(kit: Kit, kinds: ReadonlySet<(typeof messageKinds)[number]>) {
-  return kit.part(
-    "legend",
-    {
-      name: "Message key",
-      sampleSize: "message",
-      entries: messageKinds
-        .filter((kind) => kinds.has(kind))
-        .map((kind) => ({
-          part: "arrow",
-          words: namesOfKinds[kind],
-          props: { message: kind },
-        })),
-    },
-    { sizing: { w: "fill", h: "hug" } },
-  )
 }
 
 function fit({ drawn, doom }: Laid) {
@@ -68,7 +57,7 @@ function lifeline(name: string) {
       geometry: { kind: "path", d: "M0.5 0L0.5 1" },
       box: originBox(weight, "{part.lifeline.length}"),
       sizing: { w: "fixed", h: "fill", minH: 0 },
-      strokes: [{ kind: "solid", color: { var: "text2" } }],
+      strokes: [{ kind: "solid", color: { var: "text2" }, opacity: "{opacity.650}" }],
       stroke: { weight, align: "center", dash: "dash" },
     },
   })
@@ -80,7 +69,7 @@ export const sequenceDiagram = defineBlock({
   family: "architecture-diagrams",
   purpose: "Explain the messages exchanged in one scenario, in time order.",
   guidance:
-    'List two to five participant names in left-to-right order. List up to ten messages in top-to-bottom order, each with from, to and a short label. Use kind "call" for a synchronous call (the default), "signal" for an asynchronous message, or "reply" for a return. For a lost or found message, use "external" as one endpoint and a participant as the other. Put known durations in the label. Show one path through the interaction and include replies only when supplied.',
+    'List two to five participant names in left-to-right order. List up to ten messages in top-to-bottom order, each with from, to and a short label. Use kind "call" for a synchronous call (the default), "signal" for an asynchronous message, or "reply" for a return. For a lost or found message, use "external" as one endpoint and a participant as the other. Put known durations in the label. Show one path through the interaction and include replies only when supplied. Path names the messages to light; it defaults to the last two, and an empty path lights nothing.',
   advice,
   layout: "graph",
   minimum: { w: "{sizing.sequenceDiagram.minimum.w}", h: "{sizing.sequenceDiagram.minimum.h}" },
@@ -104,10 +93,31 @@ export const sequenceDiagram = defineBlock({
       ["kind"],
       advice,
     ),
+    path: names(
+      ["Payment cleared", "Email receipt"],
+      { min: 0, max: limit.messages },
+      "message labels to light, or none",
+    ),
   },
+  savedDefaults: { path: [] },
+  fill: (_, kit) =>
+    graphFills(
+      kit,
+      ["{sizing.sequenceDiagram.arrowBand}", "{sizing.sequenceDiagram.labelBand}", "{sizing.sequenceDiagram.headGap}"],
+      growth,
+    ),
   variants: [],
   fit,
-  build: ({ heading, subtitle, participants, messages }, kit) => {
+  build: ({ heading, subtitle, participants, messages, path }, kit) => {
+    const lit = new Set(
+      routeOf(
+        path,
+        (label) => messages.some((message) => message.label.trim() === label),
+        refuse,
+        "message label",
+        () => messages.slice(-2).map(({ label }) => label.trim()),
+      ),
+    )
     const actors = named(
       "participants",
       participants.map((name, at) => ({ name, col: at * limit.tracksPerActor })),
@@ -116,7 +126,7 @@ export const sequenceDiagram = defineBlock({
       refuse("participants", 'use a local role name instead of the reserved endpoint "external"')
     const columns = participants.length * limit.tracksPerActor
     const labels = keysOf(messages.map(({ label }) => label))
-    const kinds = new Set<(typeof messageKinds)[number]>()
+    const labelSize = participants.length <= limit.bodyLabels ? "body2" : "caption"
     const laid = messages.flatMap(({ from, to, label, kind = "call" }, at) => {
       const start = actors.get(from.trim())
       const end = actors.get(to.trim())
@@ -128,7 +138,6 @@ export const sequenceDiagram = defineBlock({
       if (start === end) refuse("messages", "give each message two different endpoints")
       if (!filled("").accepts(label)) refuse("messages", "give each message a short label on one line")
       const mode = messageKinds.find((name) => name === kind) ?? refuse("messages", "use kind call, signal or reply")
-      kinds.add(mode)
       const local = start ?? end!
       const edge = local.col < columns / 2 ? 0 : columns
       const startX = start === undefined ? edge : start.col + 1
@@ -153,7 +162,15 @@ export const sequenceDiagram = defineBlock({
             padding: { ...flat, b: "{space.075}" },
             align: "bottom-left",
           },
-          [kit.part("label", { name: `Message label: ${key}`, text: label, size: "caption", align: "center" })],
+          [
+            kit.part("label", {
+              name: `Message label: ${key}`,
+              text: label,
+              size: labelSize,
+              align: "center",
+              emphasis: lit.has(label.trim()) ? "emphasised" : "default",
+            }),
+          ],
         ) satisfies LayoutFrame,
         endpoint(send, startX),
         endpoint(receive, endX),
@@ -162,19 +179,23 @@ export const sequenceDiagram = defineBlock({
           from: send,
           to: receive,
           direction: startX < endX ? "right" : "left",
+          emphasis: lit.has(label.trim()) ? "emphasised" : "default",
           message: mode,
           external: outside,
         }),
       ]
     })
-    const arrowBand =
-      messages.length <= limit.roomyMessages
-        ? "{sizing.sequenceDiagram.arrowBand}"
-        : "{sizing.sequenceDiagram.compactArrowBand}"
+    const roomy = messages.length <= limit.roomyMessages
+    const arrowBand = kit.number(
+      roomy ? "{sizing.sequenceDiagram.arrowBand}" : "{sizing.sequenceDiagram.compactArrowBand}",
+    )
+    const labelBand = kit.number(
+      labelSize === "body2" ? "{sizing.sequenceDiagram.labelBand}" : "{sizing.sequenceDiagram.compactLabelBand}",
+    )
     const rows = [
       "{part.node.participant.height}",
-      "{sizing.sequenceDiagram.headGap}",
-      ...messages.flatMap(() => ["{sizing.sequenceDiagram.labelBand}", arrowBand] as const),
+      kit.number(roomy ? "{sizing.sequenceDiagram.headGap}" : "{sizing.sequenceDiagram.compactHeadGap}"),
+      ...messages.flatMap(() => [labelBand, arrowBand] as const),
       "{sizing.sequenceDiagram.tail}",
     ] as const
     return columnFrame(
@@ -186,17 +207,29 @@ export const sequenceDiagram = defineBlock({
         padding: flat,
       },
       [
-        columnFrame("Sequence heading", { sizing: { w: "fill", h: "hug" }, gap: "{space.050}", padding: flat }, [
-          kit.part("header", { name: "Heading", text: heading, size: "small" }),
-          ...(subtitle.trim() === ""
-            ? []
-            : [kit.part("label", { name: "Subtitle", text: subtitle, size: "caption", emphasis: "muted" })]),
-        ]),
+        rowFrame(
+          "Sequence heading",
+          { sizing: { w: "fill", h: "hug" }, gap: "{space.300}", padding: flat, align: "bottom-left" },
+          [
+            kit.part("header", { name: "Heading", text: heading, size: "small" }),
+            ...(subtitle.trim() === ""
+              ? []
+              : [
+                  kit.part("label", {
+                    name: "Subtitle",
+                    text: subtitle,
+                    size: "caption",
+                    emphasis: "muted",
+                    align: "right",
+                  }),
+                ]),
+          ],
+        ),
         gridFrame(
           "Interaction",
           {
             sizing: { w: "fill", h: "hug", maxW: "{layout.region.sequenceDiagram.w}" },
-            padding: { ...flat, l: "{space.150}", r: "{space.150}" },
+            padding: flat,
             columns: Array.from({ length: columns }, () => ({ fr: 1 })),
             rows: rows.map(() => "hug"),
           },
@@ -244,7 +277,6 @@ export const sequenceDiagram = defineBlock({
             ...laid,
           ],
         ),
-        ...(kinds.size > 1 ? [keyOf(kit, kinds)] : []),
       ],
     )
   },
