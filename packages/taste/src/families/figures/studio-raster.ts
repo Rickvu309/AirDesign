@@ -2,7 +2,7 @@ import { unit as normalize } from "./mesh-math.js"
 import { counts } from "../../tree/index.js"
 import { type Studio, type Surface } from "./studio-scene.js"
 import type { Raster } from "./studio-png.js"
-import { type Pass, camera, pixel, pixelCenter, sampling, sweep } from "./studio-depth.js"
+import { type Pass, camera, pixel, pixelCenter, resampler, sampling, sweep } from "./studio-depth.js"
 import { anchors, partAt } from "./studio-anchors.js"
 import { inkLayer } from "./studio-ink.js"
 import { contact, floorBasis } from "./studio-floor.js"
@@ -32,18 +32,24 @@ const split = counts({
 
 function ambient({ depth, width, height, scale }: Pass, strength: number) {
   const extent = Math.max(width, height)
-  const taps = Array.from({ length: ambientLight.taps }, (_, k) => {
+  const across = new Int32Array(ambientLight.taps),
+    down = new Int32Array(ambientLight.taps),
+    offsets = new Int32Array(ambientLight.taps)
+  for (let k = 0; k < ambientLight.taps; k++) {
     const radius = Math.max(2, extent * ambientLight.reach * ((k + 1) / ambientLight.taps) ** 2)
-    const dx = Math.round(Math.cos(k * ambientLight.angle) * radius),
-      dy = Math.round(Math.sin(k * ambientLight.angle) * radius)
-    return { dx, dy, offset: dy * width + dx }
-  })
+    across[k] = Math.round(Math.cos(k * ambientLight.angle) * radius)
+    down[k] = Math.round(Math.sin(k * ambientLight.angle) * radius)
+    offsets[k] = down[k]! * width + across[k]!
+  }
   const range = extent * ambientLight.range
   return (x: number, y: number, i: number, nx: number, ny: number, nz: number) => {
     let sum = 0
-    for (const { dx, dy, offset } of taps) {
+    const here = depth[i]!
+    for (let k = 0; k < ambientLight.taps; k++) {
+      const dx = across[k]!,
+        dy = down[k]!
       if (x + dx < 0 || x + dx >= width || y + dy < 0 || y + dy >= height) continue
-      const dz = (depth[i + offset]! - depth[i]!) * scale
+      const dz = (depth[i + offsets[k]!]! - here) * scale
       if (dz <= -range || dz >= range) continue
       const dot = nx * dx + ny * dy + nz * dz
       if (dot <= 0) continue
@@ -144,18 +150,18 @@ function shade(
       : 0
     if (coat) illuminate(coatLight, rx, ry, rz, surface.coat, visible)
     const under = 1 - fresnelCoat
+    const flat = (scaleTerm + biasTerm) ** -1 - 1
     for (let j = 0; j < pixel.rgb; j++) {
       const f = f0[j]!
-      const spec =
-        reflected[j]! * (f * scaleTerm + biasTerm) * (1 + f * ((scaleTerm + biasTerm) ** -1 - 1)) * specularOcclusion
+      const spec = reflected[j]! * (f * scaleTerm + biasTerm) * (1 + f * flat) * specularOcclusion
       body[j] = scene.exposure * (albedo[j]! * diffuse[j]! * ao + spec) * under * (detail?.tone ?? 1)
       shine[j] = scene.exposure * (coatLight[j]! * fresnelCoat * specularOcclusion + color[j]! * emission)
     }
     return cosV
   }
   const ink = inkLayer(scene, pass, lit, body, shine, display)
-  for (let y = 0, i = 0; y < height; y++) {
-    for (let x = 0; x < width; x++, i++) {
+  const row = (y: number) => {
+    for (let x = 0, i = y * width; x < width; x++, i++) {
       const glass = clear ? front[i] : 0
       if (!ids[i] && !glass) continue
       const wx = x0 + (x + pixelCenter) / scale,
@@ -254,6 +260,7 @@ function shade(
       ink?.onGlass(sheen, i, glass, wx, wy, output, cover)
     }
   }
+  for (let y = 0; y < height; y++) row(y)
   return { width, height, pixels: output }
 }
 
@@ -311,8 +318,6 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
           undefined,
           undefined,
           undefined,
-          undefined,
-          undefined,
           scene.cut,
         ),
         scene.camera,
@@ -326,8 +331,6 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     quality === "drag" ? sampling.drag : quality === "view" ? sampling.preview : 0,
     clear,
     floor?.bounds,
-    undefined,
-    undefined,
     undefined,
     scene.cut,
   )
@@ -360,11 +363,7 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow)
   floor?.paint(pass, bitmap.pixels)
   return {
-    bitmap: seam
-      ? antialias(pass, seam, bitmap, (shift) =>
-          sweep(scene.faces, camera, 0, clear, floor?.bounds, shift, seam, undefined, scene.cut),
-        )
-      : bitmap,
+    bitmap: seam ? antialias(pass, seam, bitmap, resampler(scene.faces, pass, seam, clear, scene.cut)) : bitmap,
     pins,
     low: [x0, y0] as const,
     high: [x1, y1] as const,

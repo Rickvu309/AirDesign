@@ -16,6 +16,7 @@ import { partMovers, rotation } from "./studio-pose.js"
 import { inkOf, printCaps, printOf, readPrints } from "./studio-print.js"
 import { type Measure, readDimensions } from "./studio-measure.js"
 import { type Cut, planeOf, readSection } from "./studio-section.js"
+import { transformed } from "./studio-place.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -319,27 +320,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         grown.set(buffer)
         buffer = grown
       }
-      for (let start = 0; start < local.length; start += meshBudget.triangle) {
-        for (let copy = 0; copy < count; copy++) {
-          const { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel } = copies[copy]!
-          for (let j = start; j < start + meshBudget.triangle; j += meshBudget.vertex) {
-            const x = local[j]! * sx,
-              y = local[j + 1]! * sy,
-              z = local[j + 2]! * sz
-            const u = local[j + meshBudget.nx]! / sx,
-              v = local[j + meshBudget.ny]! / sy,
-              w = local[j + meshBudget.nz]! / sz
-            const inv = 1 / (Math.sqrt(u * u + v * v + w * w) || 1)
-            buffer[used++] = a0 * x + b0 * y + c0 * z + mx
-            buffer[used++] = a1 * x + b1 * y + c1 * z + my
-            buffer[used++] = a2 * x + b2 * y + c2 * z + mz
-            buffer[used++] = (a0 * u + b0 * v + c0 * w) * inv
-            buffer[used++] = (a1 * u + b1 * v + c1 * w) * inv
-            buffer[used++] = (a2 * u + b2 * v + c2 * w) * inv
-          }
-          buffer[used++] = pixel
-        }
-      }
+      used = transformed(buffer, used, local, copies, sx, sy, sz)
     } catch (error) {
       if (!(error instanceof BlockPropertyError)) throw error
       return fail(error.field, name + ": " + error.message.replace(/^figure: /, ""))

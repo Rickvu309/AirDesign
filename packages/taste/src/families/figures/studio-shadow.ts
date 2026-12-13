@@ -26,16 +26,18 @@ function blocks(depth: Float32Array, width: number, height: number, side: number
     rows = Math.ceil(height / side)
   const high = new Float32Array(cols * rows).fill(-Infinity),
     low = new Float32Array(cols * rows).fill(Infinity)
-  for (let y = 0; y < height; y++)
+  const row = (y: number) => {
     for (let x = 0; x < width; x++) {
       const cell = Math.floor(y / side) * cols + Math.floor(x / side),
         d = depth[y * width + x]!
       if (d > high[cell]!) high[cell] = d
       if (d < low[cell]!) low[cell] = d
     }
+  }
+  for (let y = 0; y < height; y++) row(y)
   const top = new Float32Array(cols * rows),
     bottom = new Float32Array(cols * rows)
-  for (let r = 0; r < rows; r++)
+  const spread = (r: number) => {
     for (let c = 0; c < cols; c++) {
       let most = -Infinity,
         least = r && c && r < rows - 1 && c < cols - 1 ? Infinity : -Infinity
@@ -47,6 +49,8 @@ function blocks(depth: Float32Array, width: number, height: number, side: number
       top[r * cols + c] = most
       bottom[r * cols + c] = least
     }
+  }
+  for (let r = 0; r < rows; r++) spread(r)
   const cell = (fx: number, fy: number) => {
     const c = Math.floor(fx / side),
       r = Math.floor(fy / side)
@@ -70,8 +74,6 @@ function lookup(
     { u, v, direction: w },
     sampling.preview,
     clear,
-    undefined,
-    undefined,
     undefined,
     undefined,
     cut,
@@ -98,6 +100,30 @@ function lookup(
       (shut(sx, sy + 1) * (1 - tx) + shut(sx + 1, sy + 1) * tx) * ty
     )
   }
+  const penumbra = (fx: number, fy: number, reach: number, grid: number, step: number, level: number) => {
+    let lit = 0
+    for (let j = 0; j < grid; j++) {
+      const py = fy - reach + (j + pixelCenter) * step
+      const sy = Math.floor(py),
+        ty = py - sy
+      const inside = sy >= 0 && sy + 1 < height
+      const upper = sy * width,
+        lower = upper + width
+      for (let k = 0; k < grid; k++) {
+        const px = fx - reach + (k + pixelCenter) * step
+        const sx = Math.floor(px),
+          tx = px - sx
+        if (inside && sx >= 0 && sx + 1 < width) {
+          const a = depth[upper + sx]! > level ? 0 : 1,
+            b = depth[upper + sx + 1]! > level ? 0 : 1,
+            c = depth[lower + sx]! > level ? 0 : 1,
+            d = depth[lower + sx + 1]! > level ? 0 : 1
+          lit += (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty
+        } else lit += compare(px, py, level)
+      }
+    }
+    return lit
+  }
   const tent = (fx: number, fy: number, level: number) => {
     const sx = Math.floor(fx),
       sy = Math.floor(fy)
@@ -122,7 +148,7 @@ function lookup(
     if (coarse >= 0 && large.bottom[coarse]! > deepest) return 0
     return undefined
   }
-  return { place, deeper, compare, tent, settled, scale }
+  return { place, deeper, penumbra, tent, settled, scale }
 }
 
 function glassOnly(faces: Faces, clear: Float32Array) {
@@ -165,11 +191,7 @@ export function keyShadow(faces: Faces, light: Point, softness: number, clear?: 
     const grid = Math.min(key.grid, Math.ceil((2 * reach) / key.spacing))
     const step = (2 * reach) / grid
     const lifted = level + slope * reach
-    let lit = 0
-    for (let j = 0; j < grid; j++)
-      for (let k = 0; k < grid; k++)
-        lit += map.compare(fx - reach + (k + pixelCenter) * step, fy - reach + (j + pixelCenter) * step, lifted)
-    return lit / (grid * grid)
+    return map.penumbra(fx, fy, reach, grid, step, lifted) / (grid * grid)
   }
   let nx = 0,
     ny = 0,

@@ -24,6 +24,7 @@
   "packages/taste/src/blocks/explain/landing-zone/sample.ts#haldenPoster": "A poster the block's own tests read for a check; no product code reads it.",
   "packages/taste/src/blocks/explain/landing-zone/sample.ts#haldenPosterTitle": "A poster the block's own tests read for a check; no product code reads it.",
   "packages/taste/src/catalog/parts-of.ts": "Pull request #3216 holds this file. Drop it once that pull request lands. Only tests read it.",
+  "packages/taste/src/families/figures/studio-png.ts#encoded": "Tests encode a picture at a chosen deflate level with it; the product's fitted decides on the packed length first and writes only the PNG it keeps.",
   "packages/taste/src/saved-decks/judge.ts": "Test support for the saved-deck corpus: the taste pack lays src/saved-decks out as test files, and only those tests and the testing helpers read it.",
   "packages/taste/src/saved-decks/saved-decks.ts": "Test support for the saved-deck corpus: the taste pack lays src/saved-decks out as test files, and only those tests and the testing helpers read it.",
   "packages/usage/src/index.ts#openLedger": "The empty ledger tests start from; product code reads its ledger from storage.",
