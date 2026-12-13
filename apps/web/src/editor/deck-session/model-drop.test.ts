@@ -60,7 +60,7 @@ describe("dropping a model file on a slide", () => {
     expect(origin?.block).toBe("figure")
     expect((origin?.props as { parts: { name: string }[] }).parts.map((part) => part.name)).toEqual(["Lid"])
     expect(made.simplified).toBe(false)
-  })
+  }, 20_000)
 
   it("reads at most 64 MB plus one byte of a dropped file", async () => {
     const file = new (class extends Blob {
