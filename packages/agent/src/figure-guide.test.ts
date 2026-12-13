@@ -140,6 +140,7 @@ const refused: readonly (readonly [string, Readonly<Record<string, unknown>>])[]
 describe("the figure guide", () => {
   it("names the studio page in its first lines, and the studio page holds the studio reference with room to grow", () => {
     expect(markdown.split("\n").slice(0, 4).join("\n")).toContain('airdesign_read_skill({ name: "studio" })')
+    expect(markdown).toContain("about 75 KB")
     expect(markdown).not.toContain("## Render a product")
     expect(studio).toContain("## Draw a detailed component")
     expect(studio).toContain("## Frame and check")

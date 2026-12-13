@@ -9,8 +9,12 @@ const refused = (field: string, note: string) => told(false, { ok: false, refusa
 
 function bytesOf(data: string): Uint8Array | undefined {
   if (!/^[A-Za-z0-9+/]*={0,2}$/.test(data) || data.length % 4 === 1) return undefined
-  const text = atob(data)
-  return Uint8Array.from(text, (char) => char.charCodeAt(0))
+  try {
+    const text = atob(data)
+    return Uint8Array.from(text, (char) => char.charCodeAt(0))
+  } catch {
+    return undefined
+  }
 }
 
 export const importModel = defineOperation({
