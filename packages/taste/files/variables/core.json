@@ -261,5 +261,6 @@
   "chart.stackMax": 200,
   "chart.rankBar": 32,
   "chart.divergingShare": 0.75,
-  "chart.binShare": 0.75
+  "chart.binShare": 0.75,
+  "sizing.architecture.icons": 1
 }

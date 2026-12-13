@@ -2,5 +2,9 @@
   "part.connector.weight.default": "{stroke.regular}",
   "part.connector.weight.emphasised": "{stroke.heavy}",
   "part.connector.weight.muted": "{stroke.thin}",
-  "part.connector.gap": "{part.arrow.gap}"
+  "part.connector.gap": "{part.arrow.gap}",
+  "part.connector.radius": "{radius.none}",
+  "part.connector.route.weight": "{part.arrow.route.weight}",
+  "part.connector.route.lit": "{part.arrow.route.lit}",
+  "part.connector.route.failed": "{part.arrow.route.failed}"
 }

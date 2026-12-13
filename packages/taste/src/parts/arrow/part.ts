@@ -3,6 +3,7 @@ import { fixedFacts } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { directions, pathColor, landings, lineEnds, lineLayer } from "../line-layer.js"
 import { originBox } from "../../tree/index.js"
+import { routeLayer } from "../route-layer.js"
 
 const ports = { thirds: fixedFacts.thirdsInWhole }
 
@@ -24,7 +25,7 @@ export const arrow = definePart({
     to: text(""),
     direction: choice(directions, "right"),
     emphasis,
-    treatment: choice(["connector", "path", "axis-head", "axis-corner"], "connector"),
+    treatment: choice(["connector", "path", "axis-head", "axis-corner", "route"], "connector"),
     heads: choice(["none", "one", "both"], "one"),
     label: text(""),
     ends: choice(lineEnds, "touch"),
@@ -56,13 +57,26 @@ export const arrow = definePart({
     protocolFont: "{font.mono}",
     stemWeight: "{part.arrow.weight.stem}",
     landing: { "first-third": 1 / ports.thirds, "last-third": 2 / ports.thirds },
+    route: {
+      colors: { default: "text2", emphasised: "accent1", muted: "text2" },
+      weights: {
+        default: "{part.arrow.route.weight}",
+        emphasised: "{part.arrow.route.lit}",
+        muted: "{part.arrow.route.weight}",
+      },
+      failed: "{part.arrow.route.failed}",
+      radius: "{part.arrow.route.radius}",
+      gap: "{part.arrow.gap}",
+    },
   },
   build: (
     { message, external, route, heads, treatment, ...props },
-    { axisHead, stemWeight, protocolFont, ...look },
+    { axisHead, stemWeight, protocolFont, route: routeLook, ...look },
     _content,
     kit,
   ) => {
+    if (treatment === "route")
+      return routeLayer({ ...props, heads: heads === "both" ? "both" : "one", route }, routeLook)
     if (treatment === "axis-corner" || treatment === "axis-head") {
       const { size, path, color, stem } = axisHead
       const d =

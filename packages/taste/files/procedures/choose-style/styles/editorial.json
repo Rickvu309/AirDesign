@@ -144,7 +144,9 @@
     "color.ramp.diverging.lower": "accent1+12",
     "color.ramp.diverging.3": "text+75",
     "color.ramp.diverging.4": "accent5+45",
-    "color.ramp.diverging.5": "accent5-25"
+    "color.ramp.diverging.5": "accent5-25",
+    "part.node.tile.bare": 1,
+    "sizing.architecture.icons": 0
   },
   "variants": {
     "research": {
