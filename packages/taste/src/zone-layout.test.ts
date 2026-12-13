@@ -72,17 +72,8 @@ function drawing(
   const tree = resolvedTree("zone-fixture", child, { theme, size })
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   const layers = doom.resolveSlide(grown.doom, grown.slides[0]!, measureText)
-  const visit = (nodes: readonly doom.Resolved[], origin: doom.Point): readonly Layer[] =>
-    nodes.flatMap((node) => {
-      const id = doom.readNodeId(node.id)
-      const name = doom.propOf(id === undefined ? undefined : grown.doom.nodes.get(id), "name")
-      const { box } = node
-      const at = { x: box.x + origin.x, y: box.y + origin.y }
-      const content = { x: at.x - (box.fit?.origin.x ?? 0), y: at.y - (box.fit?.origin.y ?? 0) }
-      return [{ name, box: { ...box, ...at }, content, geometry: node.geometry }, ...visit(node.children, content)]
-    })
   return {
-    layers: visit(layers, { x: 0, y: 0 }),
+    layers: located(grown.doom, layers),
     lanes,
     problems: lineProblems(grown.doom, layers),
     layoutProblems: doom.slideLayoutProblems(grown.doom, grown.slides[0]!, layers, measureText, problemRules),
@@ -94,6 +85,19 @@ type Layer = {
   readonly box: doom.Box
   readonly content: doom.Point
   readonly geometry: doom.Resolved["geometry"]
+}
+
+function located(deck: doom.Doom, layers: readonly doom.Resolved[]) {
+  const visit = (nodes: readonly doom.Resolved[], origin: doom.Point): readonly Layer[] =>
+    nodes.flatMap((node) => {
+      const id = doom.readNodeId(node.id)
+      const name = doom.propOf(id === undefined ? undefined : deck.nodes.get(id), "name")
+      const { box } = node
+      const at = { x: box.x + origin.x, y: box.y + origin.y }
+      const content = { x: at.x - (box.fit?.origin.x ?? 0), y: at.y - (box.fit?.origin.y ?? 0) }
+      return [{ name, box: { ...box, ...at }, content, geometry: node.geometry }, ...visit(node.children, content)]
+    })
+  return visit(layers, { x: 0, y: 0 })
 }
 
 function crosses(from: doom.Point, to: doom.Point, box: doom.Box) {
@@ -185,20 +189,19 @@ describe("labelled architecture zones", () => {
       const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
       const layers = doom.resolveSlide(grown.doom, grown.slides[0]!, measure)
       expect(lineProblems(grown.doom, layers)).toEqual([])
-      const system = layers[0]!.children[0]!
-      const region = system.children[0]!
-      const contents = region.children[1]!
-      const [left, right] = contents.children[0]!.children
-      if (left === undefined || right === undefined) throw new Error("Expected two sibling zones")
-      const line = system.children[1]!
+      const placed = located(grown.doom, layers)
+      const left = placed.find((layer) => layer.name === "Public subnet")!
+      const right = placed.find((layer) => layer.name === "Private subnet")!
+      const label = "Gateway to Orders API"
+      const line = placed.find((layer) => layer.name === label)!
       expect(left.box.w).toBe(right.box.w)
       expect(left.box.y).toBe(right.box.y)
-      const props = grown.doom.nodes.get(doom.readNodeId(line.id)!)
-      expect(doom.propOf(props, "text")?.chars).toBe("Gets ID [TLS]")
+      const props = grown.doom.nodes.get(grown.ids[label]!)
+      expect(doom.propOf(props, "text")?.chars).toBe("Forwards ID\n[HTTPS]")
       const geometry = line.geometry
       if (geometry?.kind !== "line" || geometry.label === undefined) throw new Error("Expected a label plate")
-      const start = left.box.x + left.box.w + contents.box.x + region.box.x
-      const end = right.box.x + contents.box.x + region.box.x
+      const start = left.box.x + left.box.w
+      const end = right.box.x
       expect(line.box.x + geometry.label.x).toBeGreaterThan(start)
       expect(line.box.x + geometry.label.x + geometry.label.w).toBeLessThan(end)
     },

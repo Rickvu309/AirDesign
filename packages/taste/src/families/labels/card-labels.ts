@@ -1,7 +1,7 @@
 import type { Child } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 
-export type CardText = "symbol" | "service" | "bracketed" | "labelled"
+export type CardText = "symbol" | "compact-symbol" | "service" | "bracketed" | "labelled"
 
 type Kind = {
   readonly name: string
