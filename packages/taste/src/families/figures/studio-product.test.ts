@@ -30,12 +30,27 @@ describe("product shots", () => {
     expect(a.pins.map((p) => p.on).sort()).toEqual(["Cover", "Dial"])
     expect(b.pins.map((p) => p.on).sort()).toEqual(["Cover", "Dial"])
     expect(center(a)).toEqual(center(b))
+    const [solid, shell] = a.pins.map((pin) => pin.point)
+    expect(Math.hypot(solid![0] - shell![0], solid![1] - shell![1])).toBeGreaterThan(shape.radius)
     const [r, , blue, alpha] = center(a)
     expect(blue).toBeGreaterThan(r!)
     expect(alpha).toBe(255)
     const only = center(render([cover]))[3]!
     expect(only).toBeGreaterThan(0)
     expect(only).toBeLessThan(255)
+  })
+  it("separates the pins when every pixel of glass has a solid behind it", () => {
+    const covered = render(
+      [
+        { ...cover, shape },
+        { ...dial, shape: cover.shape },
+      ],
+      {},
+      { pins },
+    )
+    expect(covered.pins).toHaveLength(2)
+    const [a, b] = covered.pins.map((pin) => pin.point)
+    expect(Math.hypot(a![0] - b![0], a![1] - b![1])).toBeGreaterThan(shape.radius / 4)
   })
   it("keeps the glass clear when highlighting the dial and hides the dial behind opaque glass", () => {
     expect(render([dial, cover], {}, { pins, highlight: "Dial" }).pins).toHaveLength(2)

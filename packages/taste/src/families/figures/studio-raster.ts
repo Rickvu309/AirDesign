@@ -540,12 +540,19 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const { x0, y0, x1, y1, width, scale } = pass
   const wanted = scene.pins.map(({ on }) => scene.names.indexOf(on))
   const found = anchors(pass, clear ? wanted.filter((p) => !clear[p]) : wanted)
-  if (clear)
-    for (const [part, i] of anchors(
-      { ids: pass.front, width, height: pass.height },
-      wanted.filter((p) => clear[p]! > 0),
-    ))
-      found.set(part, i)
+  const covers = clear ? wanted.filter((p) => clear[p]! > 0) : []
+  if (covers.length) {
+    const ids = pass.front.map((id, i) => (pass.ids[i] ? 0 : id))
+    const mask = { ids, width, height: pass.height }
+    const exposed = anchors(mask, covers)
+    const backed = covers.filter((part) => !exposed.has(part))
+    if (backed.length) {
+      ids.set(pass.front)
+      for (const i of found.values()) ids[i] = 0
+      for (const [part, i] of anchors(mask, backed)) found.set(part, i)
+    }
+    for (const [part, i] of exposed) found.set(part, i)
+  }
   const pins = scene.pins.flatMap(({ on }, at) => {
     const i = found.get(scene.names.indexOf(on))
     if (i === undefined) return []
