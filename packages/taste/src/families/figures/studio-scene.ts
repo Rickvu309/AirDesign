@@ -4,7 +4,8 @@ import { type Point, type Camera, dot, viewOf, project, depthOf } from "./camera
 import { figureCaps, figureFacts } from "./facts.js"
 import { metric } from "./mesh-thread.js"
 import { meshBudget, trianglesOf } from "./studio-geometry.js"
-import { number, triple, place, nameOf, readCamera, readPose, readGroups, type Pin } from "./scene.js"
+import { number, triple, place, nameOf, readPose, readGroups, type Pin } from "./scene.js"
+import { type Lens, lensOf, readFraming } from "./studio-lens.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import { grainOf, type Grain } from "./studio-grain.js"
@@ -133,6 +134,7 @@ export type Faces = Float64Array
 export type Studio = {
   key: string
   camera: Camera
+  lens?: Lens
   apart: number
   faces: Faces
   surfaces: Surface[]
@@ -159,7 +161,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       "parts",
       `this studio scene takes ${String(bytes)} bytes and holds up to 65,536. Use repeat for matching parts`,
     )
-  const camera = readCamera(raw.camera),
+  const { camera, framing } = readFraming(raw.camera),
     pose = readPose(raw.pose),
     { apart } = pose,
     groups = readGroups(raw.groups)
@@ -328,9 +330,12 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   }
   const uncut = (name: string) =>
     section?.whole.some((each) => each === name || parts[names.indexOf(name)]?.group === each) === true
+  const faces = buffer.subarray(0, used)
+  const lens = lensOf(framing, faces, names)
   return {
     key,
     camera,
+    ...(lens ? { lens } : {}),
     apart,
     names,
     pins,
@@ -342,7 +347,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       }),
     })),
     ...(section ? { cut: planeOf(section, screen, uncut, names) } : {}),
-    faces: buffer.subarray(0, used),
+    faces,
     surfaces: [...paints, ...inks],
     grains,
     patterns,

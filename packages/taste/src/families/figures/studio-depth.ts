@@ -56,6 +56,8 @@ function extent(faces: Faces, { u, v }: Basis, cut?: Cut) {
   return { x0, y0, x1, y1 }
 }
 
+type Eye = { x: number; y: number; distance: number }
+
 function skipping(seam: Uint8Array, width: number, height: number) {
   const line = width + 1
   const next = new Int32Array(height * line)
@@ -112,6 +114,7 @@ function triangle(
   work: number,
   see = false,
   section?: Section,
+  eye?: Eye,
 ) {
   const b = a + layout.vertex,
     c = b + layout.vertex,
@@ -200,7 +203,11 @@ function triangle(
       const nx = r * faces[a + layout.nx]! + s * faces[b + layout.nx]! + t * faces[c + layout.nx]!,
         ny = r * faces[a + layout.ny]! + s * faces[b + layout.ny]! + t * faces[c + layout.ny]!,
         nz = r * faces[a + layout.nz]! + s * faces[b + layout.nz]! + t * faces[c + layout.nz]!
-      const inv = (nz < 0 ? -1 : 1) / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1)
+      const away = eye
+        ? nz * eye.distance <
+          nx * (x0 + (col + pixelCenter) / scale - eye.x) + ny * (y0 + (row + pixelCenter) / scale - eye.y)
+        : nz < 0
+      const inv = (away ? -1 : 1) / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1)
       facing[pixel.rgb * i] = nx * inv
       facing[pixel.rgb * i + 1] = ny * inv
       facing[pixel.rgb * i + 2] = nz * inv
@@ -217,8 +224,10 @@ export function sweep(
   around?: Bounds,
   known?: Bounds,
   cut?: Cut,
+  frame?: { window?: Bounds; eye?: Eye },
 ) {
-  const bounds = cover(known ?? extent(faces, basis, cut), around)
+  const bounds = frame?.window ?? cover(known ?? extent(faces, basis, cut), around)
+  const eye = frame?.eye
   const { x1, y1 } = bounds
   const span = Math.max(x1 - bounds.x0, y1 - bounds.y0)
   if (!(span > 0))
@@ -256,7 +265,7 @@ export function sweep(
   for (let a = 0; a < faces.length; a += stride) {
     const see = clear !== undefined && clear[partAt(faces[a + layout.id]! + 1)]! > 0
     if (see && !visible) continue
-    work = triangle(faces, a, basis, grid, see ? glass : solid, undefined, work, see, section)
+    work = triangle(faces, a, basis, grid, see ? glass : solid, undefined, work, see, section, eye)
   }
   const { near: depth, owner: ids, facing: normals } = solid
   if (plane) capped({ caps, depth, normals, width }, plane, cut.normal)
@@ -281,7 +290,7 @@ export function sweep(
 
 export type Pass = ReturnType<typeof sweep>
 
-export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Float32Array, cut?: Cut) {
+export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Float32Array, cut?: Cut, eye?: Eye) {
   const { width, height, scale } = pass
   const count = width * height
   const seen = clear ? count : 0
@@ -321,7 +330,7 @@ export function resampler(faces: Faces, pass: Pass, seam: Uint8Array, clear?: Fl
     let work = 0
     for (let a = 0; a < faces.length; a += stride) {
       const see = clear !== undefined && clear[partAt(faces[a + layout.id]! + 1)]! > 0
-      work = triangle(faces, a, camera, grid, see ? glass : solid, skip, work, see, section)
+      work = triangle(faces, a, camera, grid, see ? glass : solid, skip, work, see, section, eye)
     }
     if (plane) capped({ caps, depth: solid.near, normals: solid.facing, width }, plane, cut.normal)
     if (seen) for (const i of spots) if (glass.near[i]! <= solid.near[i]!) glass.owner[i] = 0

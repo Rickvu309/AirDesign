@@ -12,12 +12,14 @@ import { keyShadow } from "./studio-shadow.js"
 import { lighting, wrap } from "./studio-light.js"
 import { srgb, display } from "./studio-tone.js"
 import { hatching, ink as hatchInk, matte } from "./studio-section.js"
+import { eye, projected, stretchAt, viewDepths } from "./studio-lens.js"
+import { defocus } from "./studio-focus.js"
 
 const ambientLight = counts({ taps: 10, reach: 0.045, angle: 2.4, range: 0.075, bias: 0.04, floor: 0.24, gain: 0.2 })
 
 const surface = counts({ dielectric: 0.04, minimumCos: 1e-4, coat: 0.14, fresnelPower: 5 })
 
-const lens = counts({ field: 0.45 })
+const field = counts({ wide: 0.45 })
 
 const split = counts({
   roughBias: 0.0275,
@@ -105,6 +107,7 @@ function shade(
   const reflected = new Float64Array(pixel.rgb),
     diffuse = new Float64Array(pixel.rgb),
     coatLight = new Float64Array(pixel.rgb)
+  const lens = scene.lens && scene.lens.distance !== Infinity ? scene.lens : undefined
   const body = new Float64Array(pixel.rgb),
     shine = new Float64Array(pixel.rgb),
     behind = new Float64Array(pixel.rgb)
@@ -164,8 +167,11 @@ function shade(
     for (let x = 0, i = y * width; x < width; x++, i++) {
       const glass = clear ? front[i] : 0
       if (!ids[i] && !glass) continue
-      const wx = x0 + (x + pixelCenter) / scale,
-        wy = y0 + (y + pixelCenter) / scale
+      const sx = x0 + (x + pixelCenter) / scale,
+        sy = y0 + (y + pixelCenter) / scale
+      const stretch = lens ? stretchAt(lens, ids[i] ? depth[i]! : glassDepth[i]!) : 1
+      const wx = lens ? lens.center[0] + (sx - lens.center[0]) * stretch : sx,
+        wy = lens ? lens.center[1] + (sy - lens.center[1]) * stretch : sy
       const grain = scene.grains.size ? scene.grains.get(ids[i]!) : undefined
       const nx = normals[i * pixel.rgb]!,
         ny = normals[i * pixel.rgb + 1]!,
@@ -204,8 +210,8 @@ function shade(
           continue
         }
       }
-      const px = ((x - width / 2) / side) * lens.field,
-        py = ((y - height / 2) / side) * lens.field
+      const px = lens ? (sx - lens.center[0]) / lens.distance : ((x - width / 2) / side) * field.wide,
+        py = lens ? (sy - lens.center[1]) / lens.distance : ((y - height / 2) / side) * field.wide
       const toEye = 1 / Math.sqrt(1 + px * px + py * py)
       vx = -px * toEye
       vy = -py * toEye
@@ -323,17 +329,23 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
         scene.camera,
         scene.ground,
         shadow && { light, lit: shadow },
+        scene.lens,
       )
     : undefined
+  const lens = scene.lens
+  const seen = lens ? projected(scene.faces, lens) : scene.faces
+  const frame = lens && { ...(lens.window ? { window: lens.window } : {}), ...(eye(lens) ? { eye: eye(lens)! } : {}) }
   const pass = sweep(
-    scene.faces,
+    seen,
     camera,
     quality === "drag" ? sampling.drag : quality === "view" ? sampling.preview : 0,
     clear,
     floor?.bounds,
     undefined,
     scene.cut,
+    frame,
   )
+  if (lens) viewDepths(lens, [pass.depth, pass.glassDepth])
   const { x0, y0, x1, y1, width, scale } = pass
   const wanted = scene.pins.map(({ on }) => scene.names.indexOf(on))
   const found = anchors(pass, clear ? wanted.filter((p) => !clear[p]) : wanted)
@@ -362,8 +374,12 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
   const seam = quality === "print" ? edges(pass) : undefined
   const bitmap = shade(scene, pass, quality === "drag", quality !== "view", clear, seam, shadow)
   floor?.paint(pass, bitmap.pixels)
+  const shown = seam
+    ? antialias(pass, seam, bitmap, resampler(seen, pass, seam, clear, scene.cut, eye(lens)))
+    : bitmap
+  if (lens) defocus(shown, pass, lens)
   return {
-    bitmap: seam ? antialias(pass, seam, bitmap, resampler(scene.faces, pass, seam, clear, scene.cut)) : bitmap,
+    bitmap: shown,
     pins,
     low: [x0, y0] as const,
     high: [x1, y1] as const,

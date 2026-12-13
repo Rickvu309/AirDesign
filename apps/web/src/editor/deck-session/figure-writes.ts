@@ -12,7 +12,10 @@ export function figureWrites(view: doom.Doom, mint: () => doom.NodeId, block: do
   const box = doom.propOf(node, "box")
   if (origin === undefined || box === undefined) return null
   try {
-    const { base, next } = rebuildOf(origin, poseProps(pose), { ...doom.deckOf(view), room: { w: box.w, h: box.h } })
+    const { base, next } = rebuildOf(origin, poseProps(pose, origin.props), {
+      ...doom.deckOf(view),
+      room: { w: box.w, h: box.h },
+    })
     return intentWrites(view, [{ op: "rebuild", target: block, base, next }], { mint })
   } catch (error) {
     if (!(error instanceof BlockPropertyError)) throw error

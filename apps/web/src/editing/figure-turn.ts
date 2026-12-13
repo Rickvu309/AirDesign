@@ -44,8 +44,11 @@ export const loadFigures = (): Promise<boolean> =>
     () => false,
   )
 
-export const poseProps = ({ azimuth, elevation, apart, parts }: FigurePose) => ({
-  camera: { azimuth, elevation },
+export const poseProps = (
+  { azimuth, elevation, apart, parts }: FigurePose,
+  props: Readonly<Record<string, unknown>> = {},
+) => ({
+  camera: { ...(typeof props.camera === "object" ? props.camera : {}), azimuth, elevation },
   pose: parts === undefined ? { apart } : { apart, parts },
 })
 
@@ -147,10 +150,14 @@ export function liveFigure(root: ParentNode, view: doom.Doom, block: doom.NodeId
   const size = { w: exact("width"), h: exact("height") }
   const deck = doom.deckOf(view)
   const sketchOf = (pose?: FigurePose, rough = false) =>
-    sketchAt(pose === undefined ? origin : { ...origin, props: { ...origin.props, ...poseProps(pose) } }, deck, {
-      ...size,
-      rough,
-    })
+    sketchAt(
+      pose === undefined ? origin : { ...origin, props: { ...origin.props, ...poseProps(pose, origin.props) } },
+      deck,
+      {
+        ...size,
+        rough,
+      },
+    )
   const first = sketchOf()
   const context = document.createElement("canvas").getContext("2d")
   if (first === undefined || context === null || size.w === 0) return undefined

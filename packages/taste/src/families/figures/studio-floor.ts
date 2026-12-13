@@ -1,5 +1,6 @@
 import { counts } from "../../tree/index.js"
 import { type Camera, type Point, viewOf } from "./camera.js"
+import { type Lens, groundBounds, groundThrough } from "./studio-lens.js"
 
 const contactShadow = counts({
   reach: 0.3,
@@ -51,7 +52,13 @@ function blur(field: Float32Array, width: number, height: number, radius: number
   }
 }
 
-export function contact(map: Footprint, camera: Camera, strength: number, key?: { light: Point; lit: Lit }) {
+export function contact(
+  map: Footprint,
+  camera: Camera,
+  strength: number,
+  key?: { light: Point; lit: Lit },
+  lens?: Lens,
+) {
   const { sinE, cosE } = viewOf(camera)
   let top = -Infinity
   for (const d of map.depth) if (d > top) top = d
@@ -106,12 +113,17 @@ export function contact(map: Footprint, camera: Camera, strength: number, key?: 
   if (right < 0) return undefined
   const across = (col: number) => map.x0 + (col - pad) / map.scale,
     along = (row: number) => map.y0 + (row - pad) / map.scale
-  const bounds: Bounds = {
-    x0: across(left),
-    x1: across(right + 1),
-    y0: along(upper) * sinE - ground * cosE,
-    y1: along(lower + 1) * sinE - ground * cosE,
-  }
+  const through = lens && lens.distance !== Infinity ? groundThrough(lens, camera, ground) : undefined
+  const plan = { x0: across(left), x1: across(right + 1), y0: along(upper), y1: along(lower + 1) }
+  const bounds: Bounds | undefined = through
+    ? groundBounds(lens!, camera, ground, plan)
+    : {
+        x0: plan.x0,
+        x1: plan.x1,
+        y0: plan.y0 * sinE - ground * cosE,
+        y1: plan.y1 * sinE - ground * cosE,
+      }
+  if (!bounds) return undefined
   const paint = (pass: Pass, pixels: Uint8ClampedArray) => {
     for (let y = 0; y < pass.height; y++) paintRow(pass, pixels, y)
   }
@@ -119,12 +131,16 @@ export function contact(map: Footprint, camera: Camera, strength: number, key?: 
     let i = y * pass.width
     const screenY = pass.y0 + (y + 1 / 2) / pass.scale
     const depth = (ground + screenY * cosE) / sinE
-    const row = (screenY * sinE + depth * cosE - map.y0) * map.scale - 1 / 2 + pad
-    const r = Math.floor(row),
-      fy = row - r
+    const straight = (screenY * sinE + depth * cosE - map.y0) * map.scale - 1 / 2 + pad
     for (let x = 0; x < pass.width; x++, i++) {
-      if (pass.ids[i] || r < 0 || r + 1 >= height) continue
-      const col = (pass.x0 + (x + 1 / 2) / pass.scale - map.x0) * map.scale - 1 / 2 + pad
+      if (pass.ids[i]) continue
+      const spot = through?.(pass.x0 + (x + 1 / 2) / pass.scale, screenY)
+      if (through && !spot) continue
+      const row = spot ? (spot[1] - map.y0) * map.scale - 1 / 2 + pad : straight
+      const r = Math.floor(row),
+        fy = row - r
+      if (r < 0 || r + 1 >= height) continue
+      const col = ((spot ? spot[0] : pass.x0 + (x + 1 / 2) / pass.scale) - map.x0) * map.scale - 1 / 2 + pad
       const c = Math.floor(col),
         fx = col - c
       if (c < 0 || c + 1 >= width) continue
