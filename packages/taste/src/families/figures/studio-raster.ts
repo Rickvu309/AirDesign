@@ -333,7 +333,7 @@ function shade(
       const tintDepth = 1 - through * Math.min(1, cosV)
       const cover = ids[i] ? 1 : 1 - passed * darkest
       for (let j = 0; j < pixel.rgb; j++) {
-        const reflection = body[j]! + shine[j]!
+        const reflection = (body[j]! + shine[j]!) * (mark ? 1 - passed * mark.coverage : 1)
         output[i * pixel.channels + j] = ids[i]
           ? display(reflection + passed * (1 - tintDepth * (1 - color[j]!)) * behind[j]!)
           : (display(reflection) + passed * (tint[j]! - darkest) * pixel.max) / cover

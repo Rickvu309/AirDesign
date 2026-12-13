@@ -21,10 +21,10 @@ export type PrintGlyphs = {
 }
 
 const printFaces = [
-  { key: "Geist", family: "Geist", weight: 400 },
-  { key: "Geist|bold", family: "Geist", weight: 700 },
-  { key: "Source Serif 4", family: "Source Serif 4", weight: 400 },
-  { key: "Source Code Pro", family: "Source Code Pro", weight: 400 },
+  { key: "sans", family: "Geist", weight: 400 },
+  { key: "sansBold", family: "Geist", weight: 700 },
+  { key: "serif", family: "Source Serif 4", weight: 400 },
+  { key: "mono", family: "Source Code Pro", weight: 400 },
 ] as const
 
 const scale = 1000

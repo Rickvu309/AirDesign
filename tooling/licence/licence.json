@@ -340,6 +340,7 @@
     {
       "name": "Glyph outlines of Geist, Source Serif 4 and Source Code Pro, read from the served fonts so studio figures print text",
       "licence": "OFL-1.1",
+      "notice": "packages/taste/files/fonts/print-glyphs-OFL.txt",
       "files": ["packages/taste/files/fonts/print-glyphs.json", "packages/taste/files/fonts/print-glyphs-OFL.txt"]
     },
     {

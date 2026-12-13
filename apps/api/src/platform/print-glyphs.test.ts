@@ -12,6 +12,7 @@ const fonts = new FontSource(fontShelf(shelfFolder), async (url) => {
 
 it("keeps the outlines studio prints draw equal to the served fonts", { timeout: 600_000 }, async () => {
   const made = await printGlyphs(fonts)
+  expect(JSON.stringify(made)).not.toMatch(/source|geist/i)
   if (process.env.PRINT_GLYPHS_WRITE === "1")
     writeFileSync(
       file,

@@ -74,6 +74,15 @@ test("a licence field is put after the private, version or name line and replace
   assert.equal(withLicence(added, "ISC"), added.replace('"MIT"', '"ISC"'))
 })
 
+test("NOTICE includes the full text of a third-party notice when requested", () => {
+  const settings = config()
+  settings.thirdParty[0].notice = "apps/web/src/icons/LICENSE"
+  const root = repo({ settings })
+  put(root, settings.thirdParty[0].notice, "Copyright Example Company\nLicence conditions\n")
+  writeLicence(root)
+  assert.match(fs.readFileSync(path.join(root, "NOTICE"), "utf8"), /Copyright Example Company\nLicence conditions/)
+})
+
 test("a licence notice in the tree that NOTICE does not list is refused, and so is a listed file that is gone", () => {
   const root = repo({ settings: config({ holder: "Example Studio Ltd", trademark: "yes" }) })
   writeLicence(root)

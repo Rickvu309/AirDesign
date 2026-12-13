@@ -62,6 +62,14 @@ describe("print on a studio part", () => {
     expect(printed.tall).toBeGreaterThan(0.3)
   })
 
+  it("keeps dark ink legible under a glass crystal", () => {
+    const print = [{ text: "8", size: 8, at: [0, 0, 1], facing: "+z", material: "Ink", bold: true }]
+    const dial = { name: "Dial", material: "Paper", shape: disc, print }
+    const crystal = { name: "Crystal", material: "Clear", shape: disc, at: [0, 0, 2] }
+    const camera = { azimuth: -70, elevation: 62 }
+    expect(ink(draw([dial, crystal], camera)).count).toBeGreaterThan(ink(draw([dial], camera)).count * 0.7)
+  })
+
   it("turns the print with its part", () => {
     const print = [{ text: "12", size: 3, at: [0, 6, 1], facing: "+z", material: "Ink" }]
     const still = ink(draw([{ name: "Dial", material: "Paper", shape: disc, print }]))
