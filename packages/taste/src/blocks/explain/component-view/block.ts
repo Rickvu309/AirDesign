@@ -109,6 +109,15 @@ function slotOf(inside: readonly Component[], dense: boolean, kit: Kit) {
   return long
 }
 
+function ranked<T>(lay: () => T): T | undefined {
+  try {
+    return lay()
+  } catch (error) {
+    if (!(error instanceof BlockPropertyError)) throw error
+    return undefined
+  }
+}
+
 const interfaces = ({ provides, requires }: Component) =>
   [provides?.trim() ? `Provides ${provides.trim()}` : "", requires?.trim() ? `Requires ${requires.trim()}` : ""]
     .filter(Boolean)
@@ -145,56 +154,62 @@ function drawing(
     const told = [kind, technology].filter(Boolean).join(", ")
     return [told, own ? interfaces(part) : ""].filter(Boolean).join("\n")
   }
-  const rank = Math.round(
-    kit.labelSize("Ag", "body").h * kit.number("{sizing.componentView.rankLines}") -
-      kit.labelSize("Ag", "label").h -
-      kit.number("{sizing.rows.fieldInset}"),
-  )
+  const loose = kit.tight("{sizing.componentView.peopleGap}")
+  const rank =
+    single && fill > 0
+      ? Math.round(
+          kit.labelSize("Ag", "body").h * kit.number("{sizing.componentView.rankLines}") -
+            kit.labelSize("Ag", "label").h -
+            kit.number("{sizing.rows.fieldInset}"),
+        )
+      : loose
   const { lit, links } = litPath(path, input.links)
-  const graph = rowsLayout(
-    {
-      parts: ordered.map((part) => ({
-        ...part,
-        does: part.does.trim(),
-        technology: technologyOf(part),
-        icon: icons ? (part.icon ?? "") : "",
-      })),
-      lit,
-      fill: regionWidth,
-      fillHeight:
-        tall > 0
-          ? tall -
-            kit.labelSize(`**${finding.trim()}**`, "body", fill).h -
-            kit.number("{gap.related}") -
-            (protocolKey(input.links) === ""
-              ? 0
-              : kit.number("{gap.related}") + kit.labelSize(protocolKey(input.links), "caption", fill).h)
-          : undefined,
-      zones: [
-        {
-          name: container,
-          icon: icons ? opened.icon : "",
-          does: opened.does?.trim() ?? "",
-          kind: [opened.technology.trim(), shared].filter(Boolean).join(", "),
+  const laid = (people: number) =>
+    rowsLayout(
+      {
+        parts: ordered.map((part) => ({
+          ...part,
+          does: part.does.trim(),
+          technology: technologyOf(part),
+          icon: icons ? (part.icon ?? "") : "",
+        })),
+        lit,
+        fill: regionWidth,
+        fillHeight:
+          tall > 0
+            ? tall -
+              kit.labelSize(`**${finding.trim()}**`, "body", fill).h -
+              kit.number("{gap.related}") -
+              (protocolKey(input.links) === ""
+                ? 0
+                : kit.number("{gap.related}") + kit.labelSize(protocolKey(input.links), "caption", fill).h)
+            : undefined,
+        zones: [
+          {
+            name: container,
+            icon: icons ? opened.icon : "",
+            does: opened.does?.trim() ?? "",
+            kind: [opened.technology.trim(), shared].filter(Boolean).join(", "),
+          },
+        ],
+        links,
+        limits: { across, cardWidth: slot },
+        gap: {
+          column: kit.number("{sizing.componentView.columnGap}"),
+          row: kit.tight("{sizing.componentView.rowGap}"),
+          people,
+          ...(people === rank && rank !== loose ? { most: rank } : {}),
+          side: kit.number("{sizing.componentView.sideGap}"),
         },
-      ],
-      links,
-      limits: { across, cardWidth: slot },
-      gap: {
-        column: kit.number("{sizing.componentView.columnGap}"),
-        row: kit.tight("{sizing.componentView.rowGap}"),
-        people: rank,
-        most: rank,
-        side: kit.number("{sizing.componentView.sideGap}"),
+        above: single,
+        snake: chain !== undefined,
+        upright: single,
+        roomy: single,
+        refuse,
       },
-      above: single,
-      snake: chain !== undefined,
-      upright: single,
-      roomy: single,
-      refuse,
-    },
-    kit,
-  )
+      kit,
+    )
+  const graph = rank === loose ? laid(loose) : (ranked(() => laid(rank)) ?? laid(loose))
   const heading = finding.trim()
   const key = protocolKey(input.links)
   const gap = kit.number("{gap.related}")
@@ -202,7 +217,7 @@ function drawing(
   const room = Math.max(width, regionWidth)
   const height = Math.ceil(
     graph.height +
-      kit.labelSize(`**${heading}**`, "body", width).h +
+      kit.labelSize(`**${heading}**`, "body", room).h +
       (key === "" ? gap : 2 * gap + kit.labelSize(key, "caption", room).h),
   )
   return { graph, heading, key, width, height, gap }
@@ -219,7 +234,7 @@ export const componentView = defineBlock({
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
-  spacing: { "sizing.componentView.rowGap": "{space.1200}" },
+  spacing: { "sizing.componentView.peopleGap": "{space.1600}", "sizing.componentView.rowGap": "{space.1200}" },
   advice: split,
   bodyWidthAdvice: {
     field: "elements",
