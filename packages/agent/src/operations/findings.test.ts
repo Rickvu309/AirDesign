@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { styles } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
+import { scriptLimits } from "../budget.js"
 import { callTool, type DeckHost, type Session } from "../index.js"
 import { memoryDecks } from "../testing/memory-decks.js"
 
@@ -111,7 +112,7 @@ describe("findings on a figure", () => {
     expect(figureFindings(found).map(({ code }) => code)).toEqual(["figure-hairline-gap"])
   })
 
-  it("checks a studio dial and places it in the same call", async () => {
+  it("checks a studio dial and places it in the same call", { timeout: scriptLimits.ms }, async () => {
     const run = agent()
     const { deck } = await run("createDeck()")
     const dial = {
