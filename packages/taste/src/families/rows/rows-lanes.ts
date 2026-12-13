@@ -82,7 +82,7 @@ function labelOf(words: string, over: string, width: number, kit: Kit) {
   const protocol = over.trim()
   if (words === "") return protocol
   const below = protocol === "" ? "" : `\n${protocol}`
-  if (kit.labelSize(words).w <= width) return `${words}${below}`
+  if (kit.labelSize(`**${words}**`).w <= width) return `${words}${below}`
   const action = words.split(/\s+/u)
   const measured = (line: (at: number) => string) => {
     const known = new Map<number, number>()

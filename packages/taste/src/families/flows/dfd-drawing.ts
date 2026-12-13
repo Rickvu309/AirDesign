@@ -35,6 +35,7 @@ type Spacing = {
   readonly labelWidth: number
   readonly parallelGap: number
   readonly stub: number
+  readonly names?: "body" | "body2" | "caption"
 }
 type Ports = { readonly link: DfdLink; readonly inside: string; readonly incoming: boolean }
 
@@ -140,13 +141,19 @@ function label(
     : words
 }
 
-function drawNode(kit: Kit, part: DfdPart, rect: Rect, refuse: (field: string, note: string) => never): LayoutFrame {
+function drawNode(
+  kit: Kit,
+  part: DfdPart,
+  rect: Rect,
+  style: NonNullable<Spacing["names"]>,
+  refuse: (field: string, note: string) => never,
+): LayoutFrame {
   const { name, type, number = "" } = part
   const local = { ...rect, x: 0, y: 0 }
   const inset = kit.number("{space.150}")
   const process = type === "process"
   const labelW = process ? rect.w * Math.SQRT1_2 : rect.w - inset * 2
-  const title = kit.labelSize(`**${name}**`, "body", labelW)
+  const title = kit.labelSize(`**${name}**`, style, labelW)
   const numberH = number === "" ? 0 : kit.labelSize(number, "caption", labelW).h
   if (numberH + title.h > (process ? rect.h * Math.SQRT1_2 + inset : rect.h))
     return refuse("elements", `shorten the name ${quote(name)} to fit its DFD symbol`)
@@ -157,7 +164,7 @@ function drawNode(kit: Kit, part: DfdPart, rect: Rect, refuse: (field: string, n
       emphasis: "default",
       align: "center",
     },
-    { style: "body", alignV: "center" },
+    { style, alignV: "center" },
   )
   const written = said.props?.text
   const spans =
@@ -257,7 +264,7 @@ export function drawDfd(
     if (incoming && outgoing) return refuse("links", `${quote(link.says)} must meet a process in ${name}`)
     return [{ link, incoming, inside: incoming ? link.to : link.from }]
   })
-  const { parallelGap, cellW, gapX, gapY, labelInset: inset, stub } = spacing
+  const { parallelGap, cellW, gapX, gapY, labelInset: inset, stub, names = "body" } = spacing
   const pairs = new Map<string, DfdLink[]>()
   for (const link of local) {
     const key = JSON.stringify([link.from, link.to].sort())
@@ -278,7 +285,7 @@ export function drawDfd(
     spacing.minimumCellH,
     ...parts.flatMap(({ name, type, number = "" }) =>
       type === "process"
-        ? [Math.ceil(kit.labelSize(`${number}\n**${name}**`, "body", cellW * Math.SQRT1_2).h / Math.SQRT1_2)]
+        ? [Math.ceil(kit.labelSize(`${number}\n**${name}**`, names, cellW * Math.SQRT1_2).h / Math.SQRT1_2)]
         : [],
     ),
   )
@@ -387,7 +394,7 @@ export function drawDfd(
       props: { ...placed({ x: 0, y: 0, w: width, h: height }) },
       children: [
         ...parts.map((part) => {
-          const node = drawNode(kit, part, rects.get(part.name)!, refuse)
+          const node = drawNode(kit, part, rects.get(part.name)!, names, refuse)
           return { ...node, children: [...node.children, ...(anchors.get(part.name) ?? [])] }
         }),
         ...connections,

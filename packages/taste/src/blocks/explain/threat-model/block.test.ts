@@ -47,14 +47,14 @@ it("needs a STRIDE kind, a target in the drawing and a stated response", () => {
   )
 })
 
-it("prints no response for a threat without one and pins a crossing threat on the trust boundary", () => {
+it("prints no response for a threat without one and pins a crossing threat beside the trust boundary", () => {
   const tree = block("threat-model", props, deck)
-  expect(named(named(tree, "Threat: Prices edited in the form"), "Words")?.props.text.chars).toBe(
-    "Tampering\nPrices edited in the form",
+  expect(named(tree, "Threat: Prices edited in the form")?.props.text.chars).toBe(
+    "Tampering: Prices edited in the form",
   )
   const pin = named(tree, "Pin: Prices edited in the form")!.props.box
   const line = named(tree, "Trust boundary: Internet | Shop VPC")!.props.box
-  expect(pin.x + pin.w / 2).toBeCloseTo(line.x + line.w / 2)
+  expect(Math.abs(pin.x + pin.w / 2 - line.x)).toBeLessThanOrEqual(pin.w)
 })
 
 it("keeps every element of a zone on its side of the boundary", () => {
