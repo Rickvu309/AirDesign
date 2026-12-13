@@ -25,11 +25,13 @@ const near = counts({
   green: 0.587,
   blue: 0.114,
   level: 6,
-  skipFullAbove: 1.6,
+  skipFullAbove: 1.85,
+  resample: 1.2,
   gain: 0.75,
   step: 1.02,
   slack: 1.01,
   gentle: 1.35,
+  quickGentle: 1.15,
   smooth: 1,
   firm: 2,
 })
@@ -98,14 +100,18 @@ export function fitted(raster: Raster, limit: number, shrink: (raster: Raster, f
   if (exact.length <= limit) return exact
   const over = exact.length / limit
   if (over <= near.gentle) {
-    const gentle = encoded(nearLossless(raster, near.smooth), near.level)
+    const smooth = nearLossless(raster, near.smooth)
+    const quick = over <= near.quickGentle ? encoded(smooth) : undefined
+    if (quick && quick.length <= limit) return quick
+    const gentle = encoded(smooth, near.level)
     if (gentle.length <= limit) return gentle
   }
   let factor = over > near.skipFullAbove ? Math.sqrt(over * near.gain) : 1
   for (;;) {
     const asset = encoded(nearLossless(factor > 1 ? shrink(raster, factor) : raster, near.firm), near.level)
     if (asset.length <= limit) return asset
-    factor *= Math.max(near.step, Math.sqrt(asset.length / limit) * near.slack)
+    const penalty = factor > 1 ? 1 : near.resample
+    factor *= Math.max(near.step, Math.sqrt((asset.length / limit) * penalty) * near.slack)
   }
 }
 

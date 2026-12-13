@@ -56,6 +56,16 @@ describe("studio pictures", () => {
     expect(embeddedPng(asset)).toBeTruthy()
   })
 
+  it("keeps full size when the near-lossless encoding fits a picture well over the limit", () => {
+    const exact = encoded(picture())
+    const limit = Math.round(exact.length / 1.65)
+    expect(encoded(nearLossless(picture(), 2), 6).length).toBeLessThanOrEqual(limit)
+    const shrinks: number[] = []
+    const asset = fitted(picture(), limit, (raster, factor) => (shrinks.push(factor), reduce(raster, factor)))
+    expect(shrinks).toEqual([])
+    expect(widthOf(asset)).toBe(size)
+  })
+
   it("shrinks a far oversized picture once instead of retrying at full size", () => {
     const exact = encoded(picture())
     const shrinks: number[] = []
