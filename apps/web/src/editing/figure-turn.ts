@@ -38,7 +38,11 @@ export function poseOf(view: doom.Doom, block: doom.NodeId): FigurePose | undefi
   return { azimuth: camera.azimuth, elevation: camera.elevation, ...pose }
 }
 
-export const loadFigures = (): Promise<void> => loadBlocks([figureBlock]).catch(() => undefined)
+export const loadFigures = (): Promise<boolean> =>
+  loadBlocks([figureBlock]).then(
+    () => true,
+    () => false,
+  )
 
 export const poseProps = ({ azimuth, elevation, apart, parts }: FigurePose) => ({
   camera: { azimuth, elevation },

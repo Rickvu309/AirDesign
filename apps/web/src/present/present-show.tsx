@@ -116,6 +116,18 @@ function GoTo({ typed }: { typed: string }) {
   )
 }
 
+function TurnFailed() {
+  return (
+    <p
+      role="status"
+      data-present-turn-failed
+      className="absolute top-4 left-1/2 flex h-9 -translate-x-1/2 items-center rounded-lg bg-ink px-3 text-[length:var(--type-dense)] text-[var(--white-80)] shadow-[0_0_0_1px_var(--stage-hover)]"
+    >
+      {presentCopy.turnFailed}
+    </p>
+  )
+}
+
 function none() {
   return null
 }
@@ -130,7 +142,7 @@ export function PresentShow(props: PresentShowProps) {
     stage.current = node
     focusOnOpen(node)
   }, [])
-  usePresentTurns(stage, props.ended ? -1 : props.at, props.shownOf)
+  const turnFailed = usePresentTurns(stage, props.ended ? -1 : props.at, props.shownOf)
   const step = props.ended ? props.onStop : props.onNext
   const onStage =
     step === undefined
@@ -169,6 +181,7 @@ export function PresentShow(props: PresentShowProps) {
         )}
       >
         {props.ended || props.typed === "" ? null : <GoTo typed={props.typed} />}
+        {props.ended || !turnFailed ? null : <TurnFailed />}
         {props.ended ? null : <ShowControls {...props} />}
       </FittedSlide>
       {props.ended ? (
