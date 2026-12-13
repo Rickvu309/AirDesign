@@ -19,7 +19,7 @@ Read a guide with `airdesign_read_skill({ name })` when its trigger below fires,
 - A figure → `compare-to-something`, `source-line`, `one-figure-one-value`. A total, percentage or difference → `recompute-totals`. Material that carries its own model or plan → `test-the-numbers`.
 - Print only the sources and figures the material gives. With no source given, leave the source line out; never write a stand-in such as "[to be confirmed]".
 - A chart → `zero-baseline`, `one-accent`. A claim that one thing caused another → `control-comparison`.
-- Realistic 3D products, detailed components, cutaways and mechanisms → `figure`, and `studio` for realistic materials.
+- Realistic 3D products, detailed components, cutaways and mechanisms → `figure`, `studio` for realistic materials and `studio-light` for lighting.
 - A slide to build → `block-first`, `kit`. A logo, photo, screen or service the material names → `show-the-real-thing`.
 - A deck the person already made → `keep-the-persons-work`.
 - Words and marks on a slide → never an em dash or a middle dot (use a comma, a colon, parentheses, a new sentence or a line break, and n/a for a missing value); no coloured bar on the top or left edge of a card, callout, quote, title or slide, no rule down the left of a quote, no short rule above a title: give emphasis by weight, space, a light accent tint on the card, or the signal colour on the one figure that matters.
