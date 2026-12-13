@@ -70,7 +70,7 @@ const rate = Math.PI / figureFacts.halfTurn
 type Facing = (typeof facings)[number]
 type Axis = (typeof axes)[number]
 
-export type Print = {
+type Print = {
   readonly text: string
   readonly face: string
   readonly font: string
