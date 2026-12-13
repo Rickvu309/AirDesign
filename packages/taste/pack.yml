@@ -14,6 +14,7 @@ dependencies:
     packages/taste/src/tree,
     packages/taste/src/parts,
     packages/taste/src/families/kit,
+    packages/taste/src/families/models,
     packages/taste/src/families/charts,
     packages/taste/src/families/labels,
     packages/taste/src/families/pictures,

@@ -1,0 +1,10 @@
+dependencies: [packages/taste/src/tree]
+enforce_folder_privacy: true
+visible_to: [packages/taste/src/families/figures, packages/taste/src/families/models]
+public: [index.ts]
+max_public_names: 4
+max_lines: 300
+layout: ["*.ts"]
+door:
+  index.ts:
+    packed.ts: [pack, packedFacts, unpack]
