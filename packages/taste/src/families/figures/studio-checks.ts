@@ -425,7 +425,7 @@ function studioChecks(scene: Studio, kinds: readonly string[]): readonly StudioP
     )
     .filter(
       ({ which, near, names, move, gap }) =>
-        !seated(which, names, move, gap, scene.ground, pinned, boxes, bodies, held, island) &&
+        !seated(which, names, move, gap, scene.ground, pinned, boxes, bodies, held, island, slot.upper) &&
         ((near === undefined ? scene.ground > 0 : across(boxes[which]!, near)) ||
           bodies.some((body, at) => held.has(island[at]!) && across(boxes[which]!, body.box))),
     )
