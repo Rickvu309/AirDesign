@@ -153,6 +153,8 @@ const own = "example"
 const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   insert: () =>
     `insert({ kind: "block", block: "waterfall", parent: slide, box: { x: 100, y: 200, w: 1720, h: 600 }, steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
+  draw: () =>
+    `draw({ parent: slide, paths: [{ points: Array.from({ length: ${String(doom.limits.svgElements)} }, (_, i) => [i, 300 + i % 2]) }] })`,
   replace: () =>
     `replace({ target: "p:0", kind: "block", block: "waterfall", steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
   balance: (at) => `balance({ targets: ${targets(at)} })`,
