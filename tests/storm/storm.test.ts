@@ -3,7 +3,7 @@ import { expect, it } from "vitest"
 import { skippedBlock } from "./blocks.js"
 import { deckNode } from "./deck.js"
 import { faultName, fixedTraces, sameFinding, trackedFaults, type FixedTrace, type TrackedFault } from "./faults.js"
-import { operations } from "./operations.js"
+import { mixes, operations, plainActs } from "./operations.js"
 import {
   callDropsFill,
   duplicateTakesChild,
@@ -71,20 +71,18 @@ it("lands every block operation within the first 40 seeds", async () => {
   expect([...missing].map(String)).toEqual([])
 }, 30_000)
 
-it(
-  "counts every operation it names, in some mix, within the first 40 seeds, or 20 of the values mix",
-  { timeout: 30_000 },
-  async () => {
-    const seen = new Set<string>()
-    for (let seed = 1; seed <= 40; seed += 1)
-      for (const mix of seed <= 20 ? (["blocks", "plain", "values"] as const) : (["blocks", "plain"] as const)) {
-        const { counts } = await storm({ source: { seed }, mix })
-        for (const name of Object.keys(counts)) if (name.startsWith("op-")) seen.add(name.slice(3))
-      }
-    expect(operations.filter((operation) => !seen.has(operation))).toEqual([])
-    expect([...seen].filter((operation) => !(operations as readonly string[]).includes(operation))).toEqual([])
-  },
-)
+it.each(mixes)("counts the operations in the %s mix", { timeout: 30_000 }, async (mix) => {
+  const seen = new Set<string>()
+  const seeds = mix === "values" ? 20 : 40
+  for (let seed = 1; seed <= seeds; seed += 1) {
+    const { counts } = await storm({ source: { seed }, mix })
+    for (const name of Object.keys(counts)) if (name.startsWith("op-")) seen.add(name.slice(3))
+  }
+  const values = new Set(["agent sets values", "agent clears values"])
+  const expected = mix === "plain" ? plainActs : operations.filter((name) => values.has(name) === (mix === "values"))
+  expect(expected.filter((operation) => !seen.has(operation))).toEqual([])
+  expect([...seen].filter((operation) => !(operations as readonly string[]).includes(operation))).toEqual([])
+})
 
 const replayed = (trace: FixedTrace["trace"], plant?: Plant) =>
   storm({
