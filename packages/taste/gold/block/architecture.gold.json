@@ -3,163 +3,163 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:be9ad9ca06d27494cc56cadcd7fb9835ab0bf7a3c6b6b776f53990f44d665835",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:5a16a81517150fa3fecd7a720420201175012f0d1b3f483d1f646394cc080b9c",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:1cc4440a65ba5da084bf12915ed094a82891f7bd8c62c823342949937a5dd5c1",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:d511ee4df6dfc840cfb5e796ae32c281a01bb745480db9df5db1c54ab3bc3061",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:1f0e279b25aa2f81f1cbaf1294fa56483a4bd72495edbad16f1646750d38e98f",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:ac4ec7b27fefb5fad06f0444810c3c7a78a24a6361aa312d91568b544acabad4",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:ced2e23bf02592054acbdd922aded2e4a0012c20edf2d9baa2e14430d592464a",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:654a3808f09322aca8f2e78a9ef1c63e738e7aa3541799f5cae03803ed01811b",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:1f0e279b25aa2f81f1cbaf1294fa56483a4bd72495edbad16f1646750d38e98f",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:ac4ec7b27fefb5fad06f0444810c3c7a78a24a6361aa312d91568b544acabad4",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:ced2e23bf02592054acbdd922aded2e4a0012c20edf2d9baa2e14430d592464a",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:654a3808f09322aca8f2e78a9ef1c63e738e7aa3541799f5cae03803ed01811b",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:6648b640edb3201af47176c73812c30c79293a830930af3072f4651576db8e5d",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:54bca042485990711ab8cac5a200f7b0013afbdbd14597359b986bfaa1fdd23d",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:0070edff19457a11a5ed2e2ebd93865996d98889796146543f44ef3d245d9efe",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:e8c87973276b366cd9bfcd7ca3d445dc9c43507936183724bfc967820abbb28a",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:6648b640edb3201af47176c73812c30c79293a830930af3072f4651576db8e5d",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:54bca042485990711ab8cac5a200f7b0013afbdbd14597359b986bfaa1fdd23d",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:0070edff19457a11a5ed2e2ebd93865996d98889796146543f44ef3d245d9efe",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:e8c87973276b366cd9bfcd7ca3d445dc9c43507936183724bfc967820abbb28a",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:73ae6b51d19760c044a86ce437ed5c25d5d441045c40c0083c6ac350dc1a1959",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:95074e783324aae069e1c7a757338836e17de96829648c37b098e8ff6f277937",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:f2b733d1c8cbc63ea5f171b09ebe237e42945dad5a8da3e8ddd2253c0cf4e285",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:f1d4e7e537270743a56845cf3a893cdb21a010e88fd901ad08c22a37248d1127",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:6ce3689ae4c4549d1d0008dcfd20be154b48ee2f8f84bf19bcb081390f43852f",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:b9e688b03d98394f7a50449af872dc30e73858f77f8a76ffa1ef988563d8995f",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:af63ab63653a1070cd3cf9992769e9bf4ded708bb1d1c1ff851dfea2291e117c",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:c0465e4396a92ee74fd90812124f352abcb927faa903bb35f1291107b40f0f1c",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:37f91826c6aaf2e08a9f3240693caa0588bb290bf3053c84685ae47dd8714d29",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:890be18463a7a04dc1e4d1d4b1a8bee394bfaa99c414037dd54ff4a0bc87170f",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:0d7011fda7275a60bc07367ee240ceabc159d1c8c3f1d48cd5a0fb81c725e62a",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:4d1c4874fbe8c43c48104508fc3d3cdb542a66fe697b280d1df8adb64f225cf9",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:c133131f3f1bb0fe8e8a091ae5006651eb900d3414d8fb44d47b578d0c27f304",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:dfcd85e51b9a689ef5777f9630300e6cd652871d1ec7f5ee6e5ec4acea4ac868",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:535dda6067d2792c52ea7af5f022ad2eae18cfbf552242d69775c9b2365d3000",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:d47961c9db0b7d28e752b8d0f2b33b102ddd13ea66127603c3957e045e9d7d38",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:0155fbab71a992e9105874638aea24a5a62a5d6dd6656f4c59ea5767880b5e36",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:6828101d567bf1020163e2ff02fe708125c7140c80d0991dbae3e7314bcb7da8",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:499ae861bb16ce33089201d83e7dcdd20334a6967ac50599a9a41f0b2b7cbc0b",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:71c979f24f0e4b711018a490ae5f36410b3718fe32059b355a4e5c299a8cf39f",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:c133131f3f1bb0fe8e8a091ae5006651eb900d3414d8fb44d47b578d0c27f304",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:dfcd85e51b9a689ef5777f9630300e6cd652871d1ec7f5ee6e5ec4acea4ac868",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:535dda6067d2792c52ea7af5f022ad2eae18cfbf552242d69775c9b2365d3000",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:d47961c9db0b7d28e752b8d0f2b33b102ddd13ea66127603c3957e045e9d7d38",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:8e6e3548950da0cf3aaf52b49e98a207c6a7b65522a375142a0c612b4ff013e2",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:34881be8d362a5ef4dd5d7a842f75fe399cbaa6cbe815d15f4c9b1391a354694",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:f99562f6ece1ed0e678e80006d8eff82594ebcdb6109125bf7c26c465a78ed43",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:e02e83dafe2ceeb3837daddc8f8551ca5d50034e869606f026b05b74f48121d1",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:1e6cf08b1a255a7cac2a0fa870caca3ecd30847253ea99b911b87bb8643f6399",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:49b4403a7d2dc4898d2249ea78b50ff529ee676641b20568ada6f0fd63b3890a",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:ad40ef98f70cee5b51d45c211d60efe25611fb37d815060855e0e795cdf93261",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:06142fdd52ab09fd655c8dddcfc15c3405ac9b1e2b06a06b31dcd1704ed52e69",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:1e6cf08b1a255a7cac2a0fa870caca3ecd30847253ea99b911b87bb8643f6399",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:49b4403a7d2dc4898d2249ea78b50ff529ee676641b20568ada6f0fd63b3890a",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:ad40ef98f70cee5b51d45c211d60efe25611fb37d815060855e0e795cdf93261",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:06142fdd52ab09fd655c8dddcfc15c3405ac9b1e2b06a06b31dcd1704ed52e69",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:476a243428fb5e910d9129970652c199e30944555a206d57e21f2c81ad63dd55",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:301cef8d899aafa3b6069dd425720723ca8617ac0614cbcf09b61611ef9a02a5",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:3c8accaeeecccb2a9752b374b403130c368defc6c5c8ceac110b8adff57f37a4",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:cdc0ff53f63666ebe26c40c3e3d1155f41f91dea1a11ef6bafc637de881a4da9",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:476a243428fb5e910d9129970652c199e30944555a206d57e21f2c81ad63dd55",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:301cef8d899aafa3b6069dd425720723ca8617ac0614cbcf09b61611ef9a02a5",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:3c8accaeeecccb2a9752b374b403130c368defc6c5c8ceac110b8adff57f37a4",
-      "by": "Read calls across named columns and reserve boundaries for real network zones",
+      "data": "sha256:cdc0ff53f63666ebe26c40c3e3d1155f41f91dea1a11ef6bafc637de881a4da9",
+      "by": "Tie the layer heading to both symbols with a continuous neutral band",
       "at": "2026-12-13"
     }
   },

@@ -173,6 +173,16 @@ describe("the architecture block", () => {
         }
       })
 
+  it("groups clients and stores in quiet bands and saves dashed borders for zones", () => {
+    const drawing = layers({})
+    for (const name of ["Clients", "Services", "Data"]) {
+      expect(drawing.look(name).fills).toEqual([{ kind: "solid", color: { var: "background2" } }])
+      expect(drawing.look(name).stroke?.dash).not.toBe("dash")
+    }
+    expect(drawing.look("Web shop").fills).toEqual(drawing.look("Clients").fills)
+    expect(drawing.look("Orders DB").fills).toEqual(drawing.look("Data").fills)
+  })
+
   it("shades the parts on a column slide's path and draws only its links, caller to receiver, emphasised", () => {
     const drawing = layers({})
     for (const name of ["Mobile app", "Orders API", "Ledger"]) expect(drawing.lit(name)).toBe(true)
