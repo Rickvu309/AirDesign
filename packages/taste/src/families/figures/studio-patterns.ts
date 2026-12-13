@@ -98,14 +98,14 @@ const marble = counts({
   second: 0.47,
   third: 0.25,
   fine: 5,
-  edge: 0.14,
+  edge: 0.05,
   fleck: 12,
   dust: 0.067,
   shade: 0.34,
-  vein: 0.58,
-  thin: 85,
+  vein: 0.42,
+  thin: 26,
   depth: 0.012,
-  relief: 0.006,
+  relief: 0.0015,
 })
 const stone = counts({
   warmth: 0.58,

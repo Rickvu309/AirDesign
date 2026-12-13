@@ -161,7 +161,9 @@ function rigOf(key: Point) {
 
 function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear?: Float32Array) {
   const { width, height, ids, depth, normals, x0, y0, scale, front, glassDepth, glassNormals } = pass
-  const patterns = new Map([...scene.patterns].filter(([, pattern]) => pattern.visible(scale)))
+  const reuse = sample && !quick
+  const fine = reuse ? scale / 2 : scale
+  const patterns = new Map([...scene.patterns].filter(([, pattern]) => pattern.visible(fine)))
   const output = new Uint8ClampedArray(width * height * pixel.channels)
   const tolerance = quick ? sampling.dragNormal : sampling.sameNormal
   const rowChannels = normals.length / height
@@ -226,7 +228,7 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
     vz = 1
   const lit = (id: number, nx: number, ny: number, nz: number, wx: number, wy: number, wz: number, ao: number) => {
     const part = partAt(id)
-    const detail = patterns.size ? patterns.get(id)?.sample(wx, wy, wz, scale, nx, ny, nz) : undefined
+    const detail = patterns.size ? patterns.get(id)?.sample(wx, wy, wz, fine, nx, ny, nz) : undefined
     if (detail) {
       nx = detail.x
       ny = detail.y
@@ -273,7 +275,7 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
         nz = normals[i * pixel.rgb + 2]!
       const texture = grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1
       const pair = (x - (x % 2)) * pixel.rgb
-      if (sample && (x % 2 || y % 2) && !(patterns.size && (patterns.has(ids[i]!) || (glass && patterns.has(glass))))) {
+      if (sample && (x % 2 || y % 2) && (reuse || !(patterns.has(ids[i]!) || (glass && patterns.has(glass))))) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           ids[ref] === ids[i] &&
