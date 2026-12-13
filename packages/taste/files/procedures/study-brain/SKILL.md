@@ -11,12 +11,12 @@ The forehead is on the left. Colour separates regions of one hemisphere. The fol
 const slide = insert({kind:"slide"});
 insert({kind:"text",parent:slide,textStyle:"title",text:"Different brain regions work together"});
 const materials = [
-  {name:"frontal",color:"#d67960",roughness:0.9,emission:0.5},
-  {name:"parietal",color:"#e7ae58",roughness:0.9,emission:0.5},
-  {name:"occipital",color:"#7297c8",roughness:0.9,emission:0.5},
-  {name:"temporal",color:"#46a397",roughness:0.9,emission:0.5},
-  {name:"hindbrain",color:"#ab6863",roughness:0.9,emission:0.5},
-  {name:"stem",color:"#eab789",roughness:0.9,emission:0.5}
+  {name:"frontal",color:"#d67960",roughness:0.9,emission:0.08},
+  {name:"parietal",color:"#e7ae58",roughness:0.9,emission:0.08},
+  {name:"occipital",color:"#7297c8",roughness:0.9,emission:0.08},
+  {name:"temporal",color:"#46a397",roughness:0.9,emission:0.08},
+  {name:"hindbrain",color:"#ab6863",roughness:0.9,emission:0.08},
+  {name:"stem",color:"#eab789",roughness:0.9,emission:0.08}
 ];
 const parts = [];
 const add = (name,material,shape,at=[0,0,0],options={}) =>
@@ -73,5 +73,5 @@ const pins = [
   {on:"Brainstem",label:"Brainstem regulates breathing"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:86,elevation:10},studio:{materials,exposure:1.05,ground:0}});
+  camera:{azimuth:86,elevation:10},studio:{materials,shadows:{occlusion:0,softness:0.55},exposure:1.11,light:[-0.65,-0.8,0.6],ground:0}});
 ```

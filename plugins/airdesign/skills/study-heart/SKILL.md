@@ -24,7 +24,7 @@ const add = (name,material,shape,at=[0,0,0],options={}) =>
   parts.push({name,material,shape,at,...options});
 const oval = (at,radii,angle=0) => ({kind:"ellipsoid",at,radii,rotate:[0,angle,0]});
 const sculpt = (name,material,primitives,blend) =>
-  add(name,material,{kind:"sculpt",resolution:54,blend,primitives});
+  add(name,material,{kind:"sculpt",resolution:36,blend,primitives});
 const sections = [
   [-55,2,2,27,7],[-53,8,7,26,7],[-46,18,14,22,6],[-35,28,22,14,4],
   [-19,39,28,6,2],[-4,45,32,0,0],[10,44,31,-2,0],[21,37,26,-2,-1],
@@ -101,5 +101,5 @@ const pins = [
   {on:"Anterior interventricular artery",label:"Coronary artery feeds heart muscle"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:93,elevation:16},studio:{materials,exposure:1.07,ground:0}});
+  camera:{azimuth:93,elevation:16},studio:{materials,shadows:{occlusion:0},exposure:1.1,light:[-0.6,-0.9,0.7],ground:0}});
 ```
