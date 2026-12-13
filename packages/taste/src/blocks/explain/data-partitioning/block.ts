@@ -1,6 +1,6 @@
 import { BlockPropertyError, choice, counts, type Item, items, keysOf, text, quote } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import { grownKits } from "../state-machine/grown-kits.js"
+import { grownKits } from "./grown-kits.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { partitionExample } from "./partition-example.js"
 import { partitionLayout } from "./partition-layout.js"
