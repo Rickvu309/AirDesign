@@ -27,6 +27,7 @@ export {
 export { type Outline, ellipsePath, outlineOf, roundedRectPath, segmentsPath } from "./outline.js"
 export { routeSegments } from "./route-segments.js"
 export { type FadeStep, pathFadeSteps } from "./path-fades.js"
+export { pathRibbon } from "./path-ribbon.js"
 export { type PathSegment, pathSegments } from "./path-segments.js"
 export { splinePath, taperedPath } from "./path-taper.js"
 export { type Bounds, type PlacedBox, boundsOf, cornersOf, placeBox, placeBoxes, placeSlide } from "./place-slide.js"
