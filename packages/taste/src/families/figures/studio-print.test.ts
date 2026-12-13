@@ -1,3 +1,4 @@
+import { testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
 import { BlockPropertyError } from "../../tree/index.js"
 import { readStudio } from "./studio-scene.js"
@@ -6,8 +7,8 @@ import { rasterize } from "./studio-raster.js"
 const top = { azimuth: -90, elevation: 80 }
 const front = { azimuth: -90, elevation: 10 }
 const materials = [
-  { name: "Paper", color: "#f4f1ea", roughness: 0.7 },
-  { name: "Ink", color: "#101010", roughness: 0.5 },
+  { name: "Paper", color: testTheme.colors.background2, roughness: 0.7 },
+  { name: "Ink", color: testTheme.colors.text, roughness: 0.5 },
   { name: "Clear", finish: "glass" },
 ]
 const disc = { kind: "cylinder", radius: 10, height: 1, segments: 96 }
@@ -82,7 +83,7 @@ describe("print on a studio part", () => {
   })
 
   it("prints an opaque label over glass", () => {
-    const label = { text: "WATER", size: 5, at: [0, 0, 0], facing: "-y", wrap: "z", color: "#101010" }
+    const label = { text: "WATER", size: 5, at: [0, 0, 0], facing: "-y", wrap: "z", color: testTheme.colors.text }
     const plain = draw([{ name: "Bottle", material: "Clear", shape: tube }], front)
     const glass = ink(draw([{ name: "Bottle", material: "Clear", shape: tube, print: [label] }], front), plain)
     expect(glass.count).toBeGreaterThan(200)
