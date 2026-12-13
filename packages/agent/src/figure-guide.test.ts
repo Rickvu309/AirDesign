@@ -205,9 +205,20 @@ describe("the figure guide", () => {
       expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
       expect(made.fields.problems).toEqual([])
       const saved = await send(
-        `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground,p.studio.materials[1].pattern]`,
+        `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground,p.studio.materials[1].pattern,p.studio.environment]`,
       )
-      expect(saved.fields.result).toEqual(["loft", "glass", 0.5, { kind: "knurl", pitch: 0.8, bump: 0.7 }])
+      expect(saved.fields.result).toEqual([
+        "loft",
+        "glass",
+        0.5,
+        { kind: "knurl", pitch: 0.8, bump: 0.7 },
+        {
+          preset: "dark",
+          rotation: 25,
+          intensity: 1.25,
+          lights: [{ direction: [1, -0.4, 0.8], color: testTheme.colors.accent4, intensity: 4, size: 0.32 }],
+        },
+      ])
     },
   )
 
