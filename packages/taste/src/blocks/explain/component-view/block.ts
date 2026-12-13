@@ -286,7 +286,7 @@ export const componentView = defineBlock({
       ["protocolMeaning"],
       "Name the action in says and the protocol in over. Use protocolMeaning to explain a protocol under the diagram.",
     ),
-    path: names(["Order intake", "Stock check", "Price rules", "Order store"], { min: 0, max: limits.links + 1 }),
+    path: names(["Stock check", "Price rules", "Order store"], { min: 0, max: limits.links + 1 }),
   },
   build: ({ zones, elements, links, finding, path }, kit): LayoutFrame => {
     const region = kit.number("{layout.region.componentView.w}")

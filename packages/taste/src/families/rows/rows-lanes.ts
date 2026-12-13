@@ -1,5 +1,5 @@
 import type { Box, Geometry, Point } from "@airdesign/doom"
-import { type Child, drawBlock, spendBuild, quote } from "../../tree/index.js"
+import { type Child, counts, drawBlock, spendBuild, quote } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { RowsInput } from "./rows-layout.js"
@@ -118,6 +118,7 @@ function narrowest(count: number, rising: (at: number) => number, falling: (at: 
 }
 
 const labelChars = fixedFacts.linkLabelChars
+const { lit } = counts({ lit: 5 })
 
 function mostThatFits(least: number, most: number, fits: (count: number) => boolean) {
   if (most < least || !fits(least)) return least - 1
@@ -358,7 +359,11 @@ function laneArrow(
     name,
     props: {
       ...arrow.props,
-      ...(dashed && typeof stroke === "object" ? { stroke: { ...stroke, dash: "dash" } } : {}),
+      ...(typeof stroke === "object"
+        ? {
+            stroke: { ...stroke, ...(dashed ? { dash: "dash" as const } : {}), ...(emphasised ? { weight: lit } : {}) },
+          }
+        : {}),
       ...(typeof text === "object" ? { text: { ...text, spans } } : {}),
       geometry: {
         ...geometry,

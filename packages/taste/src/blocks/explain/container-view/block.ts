@@ -283,7 +283,7 @@ export const containerView = defineBlock({
       ["protocolMeaning"],
       "Name the action in says and the protocol in over. Use protocolMeaning to explain a protocol under the diagram.",
     ),
-    path: names(["Ranger", "Ranger app", "Closure service", "Alert worker", "Closure store"], {
+    path: names(["Closure service", "Alert worker", "Closure store"], {
       min: 0,
       max: poster.links + 1,
     }),

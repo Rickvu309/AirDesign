@@ -8,6 +8,7 @@ type Step = { readonly from: string; readonly to: string; readonly does: string;
 type Refuse = (field: string, note: string) => never
 
 const ink = counts({ lifeline: 0.35 })
+const weights = counts({ lit: 5, context: 3 })
 const box = ({ x, y, w, h }: Rect) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
 
@@ -37,6 +38,7 @@ export function tokenRoute(
     zones,
     links,
     steps,
+    lit: evidence,
     title,
     caption,
     refuse,
@@ -45,6 +47,7 @@ export function tokenRoute(
     readonly zones: readonly Zone[]
     readonly links: readonly ZoneLink[]
     readonly steps: readonly Step[]
+    readonly lit: ReadonlySet<number>
     readonly title: string
     readonly caption: string
     readonly refuse: Refuse
@@ -92,7 +95,7 @@ export function tokenRoute(
     name: string,
     text: string,
     rect: Rect,
-    color: "accent1" | "text2",
+    color: "accent1" | "text" | "text2",
     alignV: "top" | "bottom",
     align: "left" | "right",
   ) =>
@@ -105,7 +108,7 @@ export function tokenRoute(
         sizing: fixed,
         text: {
           chars: text,
-          spans: [{ end: text.length, color: { var: color }, ...(color === "accent1" ? { bold: true } : {}) }],
+          spans: [{ end: text.length, color: { var: color }, ...(color === "text2" ? {} : { bold: true }) }],
           paras: [align === "left" ? {} : { align }],
           style: "caption",
           resize: "fixed",
@@ -136,9 +139,10 @@ export function tokenRoute(
         : Math.min(width, start + column) - pad
       : Math.max(start, end) - pad - (sign < 0 ? circle + pad : head)
     const room = right - left
-    for (const line of [`**${action.trim()}**`, does.trim()])
-      if (kit.labelSize(line, "caption").w > room)
-        refuse("steps", `shorten step ${String(number)} so ${quote(line.replaceAll("**", ""))} fits beside its arrow`)
+    const below = pitch - 2 * near - lineH
+    const detailH = kit.labelSize(does.trim(), "caption", room).h
+    if (kit.labelSize(`**${action.trim()}**`, "caption").w > room || detailH > below)
+      refuse("steps", `shorten step ${String(number)} so ${quote(does.trim())} fits beside its arrow`)
     if (!self)
       routes.push(
         drawBlock({
@@ -155,8 +159,8 @@ export function tokenRoute(
               arrows: ["none", "triangle"],
             },
             fills: [],
-            strokes: [{ kind: "solid", color: { var: "accent1" } }],
-            stroke: { weight: "{stroke.heavy}", align: "center", dash: "solid" },
+            strokes: [{ kind: "solid", color: { var: evidence.has(at) ? "accent1" : "text2" } }],
+            stroke: { weight: evidence.has(at) ? weights.lit : weights.context, align: "center", dash: "solid" },
           },
         }),
       )
@@ -166,19 +170,19 @@ export function tokenRoute(
         `${name} action`,
         action.trim(),
         { x: left, y: y - near - lineH, w: room, h: lineH },
-        "accent1",
+        evidence.has(at) ? "accent1" : "text",
         "bottom",
         align,
       ),
     )
     if (does.trim() !== "")
       routes.push(
-        said(`${name} detail`, does.trim(), { x: left, y: y + near, w: room, h: lineH }, "text2", "top", align),
+        said(`${name} detail`, does.trim(), { x: left, y: y + near, w: room, h: detailH }, "text2", "top", align),
       )
     routes.push(
       kit.part(
         "marker-number",
-        { name: `${name} number`, number, emphasis: "emphasised" },
+        { name: `${name} number`, number, emphasis: evidence.has(at) ? "emphasised" : "default" },
         { box: box({ x: ringX - circle / 2, y: y - circle / 2, w: circle, h: circle }), sizing: fixed },
       ),
     )

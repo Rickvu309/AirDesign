@@ -242,10 +242,14 @@ export const dataFlow = defineBlock({
       3 * gap -
       tabSize("Context", "", kit).h -
       2 * inset
+    const entering = new Set(allParentLinks.filter(({ to }) => to === focus).map(({ says }) => says))
+    const lit = (link: DfdLink) =>
+      entering.has(link.says) && (link.to === focus || !parts.has(link.to) || parts.get(link.to)!.layer === "child")
     const drawn = ({ scale, names }: (typeof tiers)[number]) => {
       const sized = (reference: `{${string}}`) => Math.round(kit.number(reference) * scale)
       const shared = {
         width: width - inset * 2,
+        lit,
         refuse,
         spacing: {
           minimumCellH: sized("{sizing.dataFlow.cell.h}"),
