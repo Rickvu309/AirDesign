@@ -13,7 +13,6 @@ export {
 export { spareHeld } from "./catalog/spare-held.js"
 export type { Sketch } from "./families/kit/index.js"
 export { shape, shapes } from "./shapes.js"
-export { pens } from "./families/ink/index.js"
 export { slideLineProblems as lineProblems } from "./catalog/slide-line-problems.js"
 export { type Need, needs } from "./variables/index.js"
 export { findKinds, type FindKind, findScored as hitsOf, shownOf, weakOf } from "./catalog/find.js"

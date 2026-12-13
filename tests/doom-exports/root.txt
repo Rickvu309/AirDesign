@@ -253,7 +253,6 @@ pasteWrites
 pathFadeSteps
 pathIslands
 pathLimit
-pathRibbon
 pathSegments
 pictureFit
 pictureProblems
