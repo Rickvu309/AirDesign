@@ -179,7 +179,7 @@ export const containerView = defineBlock({
   checkLines: true,
   layout: "graph",
   purpose: "Show a C4 system's deployable applications, stores and external collaborators.",
-  guidance: `Give one system boundary in zones. Match a container's layer to that name. Leave layer empty for a Person or an external software system. Give each container a technology or write "Technology undecided". Link each outsider directly to a container. Use says for the action and over for the protocol. Name a finding the diagram shows, and list the parts of the one route it is about in path, in calling order, to light that route. Size auto moves past six containers to the poster, up to nine. ${neighbours}`,
+  guidance: `Give one system boundary in zones. Match a container's layer to that name. Leave layer empty for a Person or an external software system. Give each container a technology or write "Technology undecided". Link each outsider directly to a container. Use says for the action and over for the protocol. Name a finding the diagram shows, and list the parts of the one route it is about in path, in calling order, to light that route. Without a matching path the first link is lit; an empty path lights nothing. Size auto moves past six containers to the poster, up to nine. ${neighbours}`,
   fitNotes: [
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
