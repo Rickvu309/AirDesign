@@ -2274,10 +2274,11 @@
     "old words kept: Maturity assessment/Assessment/Assessment period shows Q3 2026 assessment · Q1 2027 targets · Both = current and target, expected \"New words\""
   ],
   "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at scenario": [
-    "old words kept: Numbered topology/Scenario/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\""
+    "old words kept: Numbered topology/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
   ],
   "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at tokens.0.verification": [
-    "old words kept: Numbered topology/Scenario/Token key/Credential 1 shows JWT access token · Cognito → Orders API · JWKS, expected \"New words\""
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
   ],
   "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at consumers.0.owner": [
     "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Storage S3\",\"Pipelines Glue\"]"
@@ -2361,10 +2362,11 @@
     "old words kept: Test result/Header/Subtitle shows Checkout completion rate · US mobile store · 4–17 May 2026, expected \"New words\""
   ],
   "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at scenario": [
-    "old words kept: Numbered topology/Scenario/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\""
+    "old words kept: Numbered topology/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
   ],
   "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at tokens.0.verification": [
-    "old words kept: Numbered topology/Scenario/Token key/Credential 1 shows JWT access token · Cognito → Orders API · JWKS, expected \"New words\""
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, standard, at key": [
     "other words changed: lost [\"000\",\"079\",\"Key-to-shard assignment\",\"Shard and its replicas\",\"Hot spot\"], gained [\"34% of writes\"]"
@@ -2883,64 +2885,64 @@
     "other words changed: lost [\"Not yet researched\"], gained []"
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at heading": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at elements.3.number": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at elements.4.number": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.4.says": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at links.5.says": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.0.says": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"2. Spoofing: Forged webhook marks order paid Mitigate: verify its signature\",\"3. Denial of service: Bots flood chec..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.1.says": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"3. Denial of service: Bots flood checko..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.2.says": [
-    "other words changed: lost [\"Repudiation Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at heading": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at elements.3.number": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at elements.4.number": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.4.says": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at links.5.says": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.0.says": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"2. Spoofing: Forged webhook marks order paid Mitigate: verify its signature\",\"3. Denial of service: Bots flood chec..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.1.says": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"3. Denial of service: Bots flood checko..."
   ],
   "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.2.says": [
-    "other words changed: lost [\"Repudiation · Edits leave no audit trail Mitigation to be defined\"], gained [\"Repudiation: Edits leave no audit trail\"]"
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
   ],
   "data change: journey-map, saved 2026-12-07-ce84cfeece, standard, at title": [
     "other words changed: lost [\"Not yet researched\"], gained []"
@@ -4031,5 +4033,412 @@
   ],
   "data change: capability-map, saved 2026-12-07-ce84cfeece, standard, at domains.0.capabilities.1.name": [
     "other words changed: lost [\"Investment priority\"], gained [\"Maintain\",\"Maintain\",\"Invest\",\"Invest\",\"Investment priority beside each capability\"]"
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at product": [
+    "old words kept: Microservices map/Heading shows Basketful microservices map · Orders hear of payments only through the bus, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at finding": [
+    "old words kept: Microservices map/Heading shows Basketful microservices map · Orders hear of payments only through the bus, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at zones.0.team": [
+    "other words changed: lost [\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card beside a service: its own store ..., gained [\"Ordering\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"Money team\",\"Cha..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at zones.1.team": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"Key · Dashed frame: domain lane and its owning team · Card beside a service: its own sto..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "old words kept: Microservices map/System/Ordering/Order service card/Order service/Order service words shows SERVICE · GO Order service Takes orders, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at parts.0.technology": [
+    "old words kept: Numbered topology/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at parts.0.does": [
+    "old words kept: Numbered topology/Cognito card/Cognito text/Cognito words shows ISSUER OAUTH Cognito Signs tokens, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at elements.1.name": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"Money team\",\"C..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at parts.1.does": [
+    "old words kept: Numbered topology/Web shop card/Web shop text/Web shop words shows CLIENT NODE Web shop Keeps tokens, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at parts.2.technology": [
+    "old words kept: Numbered topology/Orders API card/Orders API text/Orders API words shows RECIPIENT AWS Orders API Gates access, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "old words kept: Microservices map/System/Ordering/Order store card/Order store/Order store words shows STORE · AURORA Order store Holds orders, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at parts.2.does": [
+    "old words kept: Numbered topology/Orders API card/Orders API text/Orders API words shows RECIPIENT AWS Orders API Gates access, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "old words kept: Microservices map/System/Payments/Charges card/Charges/Charges words shows SERVICE · JAVA Charges Charges cards, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at steps.0.does": [
+    "other words changed: lost [\"2. Issue refresh token In the same response · HTTPS\",\"3. Present access token Request order history · HTTPS\",\"4. Va..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Issue refresh token\",\"In the same response\",\"Present access ..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at steps.1.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"3. Present access token Request order history · HTTPS\",\"4. Va..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"Presen..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at elements.3.name": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at steps.2.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"4. Vali..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at steps.4.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "old words kept: Microservices map/System/Payments/Ledger card/Ledger/Ledger words shows STORE · MYSQL Ledger Holds charges, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, wide, at steps.5.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "old words kept: Microservices map/System/Event bus card/Event bus/Event bus words shows MESSAGE BUS · KAFKA Event bus Carries payment events, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at links.0.protocolMeaning": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\"], gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"Payments · Money team\",\"Key · Dashed frame: domain lane and its owning team · Card besid..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Message bus, Kafka\",\"Payments\",\"..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at parts.0.technology": [
+    "old words kept: Numbered topology/Scope shows OAuth 2.0 token use and refresh · Token key reads issuer → audience, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at parts.0.does": [
+    "old words kept: Numbered topology/Cognito card/Cognito text/Cognito words shows ISSUER OAUTH Cognito Signs tokens, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at parts.1.does": [
+    "old words kept: Numbered topology/Web shop card/Web shop text/Web shop words shows CLIENT NODE Web shop Keeps tokens, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at finding": [
+    "old words kept: Component view/Heading shows Order service component diagram · Every order is checked before it is saved, expected \"New words\"",
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at parts.2.does": [
+    "old words kept: Numbered topology/Orders API card/Orders API text/Orders API words shows RECIPIENT AWS Orders API Gates access, expected \"New words\"",
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at zones.0.does": [
+    "old words kept: Component view/System/Order service/Order service job shows CONTAINER · SPRING BOOT Accepts, checks, prices and saves orders, expected \"New words\"",
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at steps.0.does": [
+    "other words changed: lost [\"2. Issue refresh token In the same response · HTTPS\",\"3. Present access token Request order history · HTTPS\",\"4. Va..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Issue refresh token\",\"In the same response\",\"Present access ..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at elements.0.provides": [
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Price rules\",\"Component ..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at steps.1.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"3. Present access token Request order history · HTTPS\",\"4. Va..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"Presen..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at steps.2.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"4. Vali..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "old words kept: Component view/System/Order service/Order intake card/Order intake text/Order intake words shows COMPONENT · JAVA Order intake Accepts orders Provides: Orders, expected \"New words\"",
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at steps.4.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at elements.1.provides": [
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Stock check\",\"Component Provides Stock\",\"Price rules\",\"Component P..."
+  ],
+  "data change: auth-flow, saved 2026-12-07-ce84cfeece, standard, at steps.5.does": [
+    "other words changed: lost [\"1. Issue access token Return it after code exchange\",\"2. Issue refresh token In the same response · HTTPS\",\"3. Pres..., gained [\"Cognito\",\"Web shop\",\"Orders API\",\"Issue access token\",\"Return it after code exchange\",\"Issue refresh token\",\"In the..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at elements.3.requires": [
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "old words kept: Component view/System/Web shop card/Web shop text/Web shop words shows CONTAINER · REACT Web shop Sells online, expected \"New words\"",
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
+    "old words kept: Component view/System/Order database card/Order database text/Order database words shows CONTAINER · POSTGRES Order database Holds orders, expected \"New words\"",
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"Order service\",\"Key · Dashed frame: container · Tinted card: component · Plain card: outside the container · Arrow:..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at links.0.protocolMeaning": [
+    "other words changed: lost [\"Order service\"], gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, wide, at links.4.protocolMeaning": [
+    "other words changed: lost [\"Order service\"], gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Component Provides Orders\",\"Stock check\",\"Component Provides Stock..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, wide": [
+    "refused rebuild: container-view: at 1664 px wide this needs 690 px of height and a slide's body holds 680 px. Use shorter text or fewer items. Split a large system into named subsystem views."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at estate": [
+    "old words kept: System landscape/Heading shows Northwind Freight system landscape · Billing waits on the shipment tracker, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at finding": [
+    "old words kept: System landscape/Heading shows Northwind Freight system landscape · Billing waits on the shipment tracker, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "old words kept: System landscape/System/Sales/Customer portal card/Customer portal text/Customer portal words shows SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.0.owner": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team\",\"Warehouse system\",\"..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "old words kept: System landscape/System/Sales/Quote engine card/Quote engine text/Quote engine words shows SOFTWARE SYSTEM Quote engine Prices quotes Owner: Pricing team, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.1.owner": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Shipment tracker\",\"Owner: Freight team\",\"Warehouse system\",\"..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "old words kept: System landscape/System/Operations/Shipment tracker card/Shipment tracker text/Shipment tracker words shows SOFTWARE SYSTEM Shipment tracker Tracks shipments Owner: Freight team, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.2.owner": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Warehouse system\",\"..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
+    "old words kept: System landscape/System/Operations/Warehouse system card/Warehouse system text/Warehouse system words shows SOFTWARE SYSTEM Warehouse system Plans picking Owner: Stock team, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.3.owner": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
+    "old words kept: System landscape/System/Finance/Billing system card/Billing system text/Billing system words shows SOFTWARE SYSTEM Billing system Issues invoices Owner: Finance team, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
+    "old words kept: System landscape/System/Finance/General ledger card/General ledger text/General ledger words shows SOFTWARE SYSTEM General ledger Books revenue Owner: Finance team, expected \"New words\"",
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.0.protocolMeaning": [
+    "other words changed: lost [], gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.2.protocolMeaning": [
+    "other words changed: lost [], gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.3.protocolMeaning": [
+    "other words changed: lost [], gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, wide, at heading": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at elements.2.number": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, wide, at childLinks.1.says": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, wide, at childLinks.2.says": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at finding": [
+    "old words kept: Component view/Heading shows Order service component diagram · Every order is checked before it is saved, expected \"New words\"",
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at zones.0.does": [
+    "old words kept: Component view/System/Order service/Order service job shows CONTAINER · SPRING BOOT Accepts, checks, prices and saves orders, expected \"New words\"",
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at elements.0.provides": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Order intake Accepts orders Provides: Orders\",\"COMPONENT · JAVA Price rules Prices..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Price ru..."
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, wide, at threats.3.says": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Price rules Prices ord..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Stock check\",\"Checks stock, Component Provides Stock\",\"Price rules..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at elements.1.provides": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Price rules Prices ord..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Stock check\",\"Checks stock, Component Provides Stock\",\"Price rules..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at elements.3.requires": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at elements.5.does": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at links.0.protocolMeaning": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: component-view, saved 2026-12-07-ce84cfeece, standard, at links.4.protocolMeaning": [
+    "other words changed: lost [\"Order service\",\"COMPONENT · JAVA Stock check Checks stock Provides: Stock\",\"COMPONENT · JAVA Order intake Accepts o..., gained [\"Order service Spring Boot, Java\",\"Order intake\",\"Accepts orders, Component Provides Orders\",\"Stock check\",\"Checks s..."
+  ],
+  "data change: container-view, saved 2026-12-07-ce84cfeece, standard": [
+    "refused rebuild: container-view: at 1248 px wide this needs 702 px of height and a slide's body holds 680 px. Over by 22 px. Use shorter text or fewer items. Split a large system into named subsystem views."
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, standard, at heading": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, standard, at childLinks.1.says": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: data-flow, saved 2026-12-07-ce84cfeece, standard, at childLinks.2.says": [
+    "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at estate": [
+    "old words kept: System landscape/Heading shows Northwind Freight system landscape · Billing waits on the shipment tracker, expected \"New words\"",
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at finding": [
+    "old words kept: System landscape/Heading shows Northwind Freight system landscape · Billing waits on the shipment tracker, expected \"New words\"",
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Quote engine Prices quotes Owner: Pricing team\",\"SOFTWARE SYSTEM Shipment tracker Tracks shipments ..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipment tracker\",\"Tra..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.0.owner": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Quote engine Prices quotes Owner: Pricing team\",\"SOFTWARE SYSTEM Shipment tracker Tracks shipments ..., gained [\"Customer portal\",\"Takes bookings\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipment tracker\",\"Tracks s..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Shipment tracker Tracks shipme..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Tr..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.1.owner": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Shipment tracker Tracks shipme..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Shipment tracker\",\"Tracks s..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.2.owner": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.3.owner": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at elements.5.does": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at links.0.protocolMeaning": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at links.2.protocolMeaning": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at links.3.says": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: system-landscape, saved 2026-12-07-ce84cfeece, standard, at links.3.protocolMeaning": [
+    "other words changed: lost [\"SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team\",\"SOFTWARE SYSTEM Quote engine Prices quotes Own..., gained [\"Customer portal\",\"Takes bookings\",\"Owner: Digital team\",\"Quote engine\",\"Prices quotes\",\"Owner: Pricing team\",\"Shipm..."
+  ],
+  "data change: threat-model, saved 2026-12-07-ce84cfeece, standard, at threats.3.says": [
+    "other words changed: lost [\"Rectangle · external entity Oval · numbered process Parallel lines · data store Arrow · data flow Dashed line · tru..., gained [\"1. Information disclosure: Card data exposed Mitigate: encrypt in transit\",\"2. Spoofing: Forged webhook marks order..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at product": [
+    "old words kept: Microservices map/Heading shows Basketful microservices map · Orders hear of payments only through the bus, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at finding": [
+    "old words kept: Microservices map/Heading shows Basketful microservices map · Orders hear of payments only through the bus, expected \"New words\"",
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at zones.0.team": [
+    "other words changed: lost [\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Payments · Money team\",\"SERVICE J..., gained [\"Ordering\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Carries payment ev..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at zones.1.team": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"SERVIC..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"Payments · Money team\",\"SERVICE JAVA Charges Cha..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Carries payment e..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at elements.1.name": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"SERVICE · GO Order service Takes orders\",\"Payments · Money team\",\"SERVICE JAVA Charges C..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Carries payment ..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"SERVICE · GO Order service Takes orders\",\"Payments · Money team\",\"SERVICE JAVA Charges C..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Aurora\",\"Event bus\",\"Carries payment e..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at elements.3.name": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at elements.3.does": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at elements.4.does": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Me..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at links.0.says": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at links.0.protocolMeaning": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at links.1.says": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
+  ],
+  "data change: microservices-map, saved 2026-12-07-ce84cfeece, standard, at links.2.says": [
+    "other words changed: lost [\"Ordering · Checkout team\",\"STORE AURORA Order store Holds orders\",\"SERVICE · GO Order service Takes orders\",\"Paymen..., gained [\"Ordering\",\"Checkout team\",\"Order service\",\"Takes orders\",\"Go\",\"Order store\",\"Holds orders\",\"Aurora\",\"Event bus\",\"Ca..."
   ]
 }
