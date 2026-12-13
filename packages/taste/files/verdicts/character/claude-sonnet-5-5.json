@@ -1,0 +1,37 @@
+{
+  "block": "character",
+  "definition": "sha256:f8502789c9e4199c3b3c587a1c27de16de26a2519c4e47e24d0d9af947f99328",
+  "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:a818ec621384fcce4b3bffa1c52607101e6949ed7ef0007d9606cb312fe36720"
+  },
+  "answers": {
+    "house": {
+      "character-head-count": {
+        "answer": "yes",
+        "evidence": "Skull top (about y=307, hair excluded) to chin (y=405) is roughly 98px and the figure runs from the hair crown at y=297 to the shoe soles at y=948, about 650px, so about 6.6 heads, matching a teen in a bow-tie school uniform."
+      },
+      "character-head-unit": {
+        "answer": "yes",
+        "evidence": "Elbow cuff marks sit at y=517 to 565, level with the blouse hem and skirt waistline at y=570, and the wrists meet the mitten hands at about y=645, close to the half-height line at y=622 of the 297 to 948 figure."
+      },
+      "character-joints-bend": {
+        "answer": "yes",
+        "evidence": "Single standing pose with both arms hanging nearly straight and both legs straight down to the black shoes; no elbow or knee bends backwards or past straight."
+      },
+      "character-line-weight": {
+        "answer": "yes",
+        "evidence": "The outer contour of the arms, shoulders and skirt is a thick dark navy stroke (about 5px), while the neckline, sleeve cuff lines, bow tie, hair strands and face lines inside are visibly hairline thin."
+      },
+      "character-limbs-joined": {
+        "answer": "yes",
+        "evidence": "Each arm is one closed shape from the rounded shoulder cap, over the mitten hand and back up the inner edge, overlapping the torso with no gap at the shoulder; the legs run up under the skirt hem and meet its thick outline, ending in filled shoes."
+      }
+    }
+  }
+}

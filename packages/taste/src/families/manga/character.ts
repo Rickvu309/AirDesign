@@ -35,6 +35,7 @@ export type CharacterSpec = {
   readonly expression: Expression
   readonly gaze: Flat
   readonly marks: readonly Mark[]
+  readonly flow?: number
   readonly light: number
 }
 export type Box = { readonly w: number; readonly h: number }
@@ -44,6 +45,7 @@ export const characterCaps = {
   layers: f.layers,
   joints: f.joints,
   angle: f.angle,
+  flow: f.rightAngle,
   gaze: f.gaze,
   turn: f.turn,
   tilt: f.tilt,
@@ -90,7 +92,7 @@ export function figureOf(spec: CharacterSpec): {
   const at: Flat = [cx, cy]
   const local = (strokes: readonly Stroke[]) => strokes.map((stroke) => moved(stroke, { scale: 1, at }))
   const face = drawHead({ eyes: look.eyes, expression: spec.expression, gaze: spec.gaze, marks: spec.marks }, headView)
-  const hair = drawHair(look.hair, look.hairInk, headView)
+  const hair = drawHair(look.hair, look.hairInk, headView, spec.flow)
   pieces.push(
     { depth: cz + (backZ - cz) * f.backPart, strokes: local(hair.behind) },
     { depth: cz + f.headLead, strokes: local([...face.behind, ...face.face, ...hair.front, ...face.front]) },

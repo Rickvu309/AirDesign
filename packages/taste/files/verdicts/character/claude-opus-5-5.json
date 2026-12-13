@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:eed869bea63c78129c9abe18a6822ac03a0eda7445d5c07d0634f5c431621fe9",
+  "definition": "sha256:f8502789c9e4199c3b3c587a1c27de16de26a2519c4e47e24d0d9af947f99328",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,29 +8,29 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:b1503fdc2b6e050ef6b6080959baa676de9476c723d1b0ba95d34a54e77c2f76"
+    "house": "sha256:a818ec621384fcce4b3bffa1c52607101e6949ed7ef0007d9606cb312fe36720"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "Schoolgirl with a bow tie and skirt reads as a teen; the skull under the bob runs from about y 300 to the chin at y 400 (about 100 px), and the figure stands from about y 300 to the shoe soles at y 948, about 6.5 heads."
+        "evidence": "Schoolgirl in a bow-tie blouse reads as a teen; skull top near y 302 to chin near y 405 is about 103 px, and skull to shoe soles near y 948 is about 646 px, so roughly 6.3 heads, close to the 6.5 teen count."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "Arms hang straight; the elbow crease and the rounded end of the upper arm sit at y 515 to 560, level with the bodice hem and skirt waistband at y 525 to 565; the wrists, where the mitten hands begin near y 650, fall just past the figure's midpoint of about y 620."
+        "evidence": "Arms hang straight at her sides; the elbow break on each arm sits near y 520 to 565, level with the skirt waistband near y 570, and the wrists meet the mitten hands near y 650, just below the figure's midpoint near y 622."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "Both arms hang dead straight from shoulder to mitten with no reverse kink at the elbow, and both legs run as near-straight tapering lines from the skirt hem to the black shoes, with no knee pushed backwards."
+        "evidence": "A neutral standing pose: both arms hang straight with no backward kink at the elbows, and both shins run straight from the skirt hem to the black shoes with no knee bent past straight."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "The outer contour of shoulders, arms, skirt and legs is a thick navy stroke of about 6 px, while the bodice hem curve, collar, bow tie, elbow crease and the U at each elbow are hairlines of about 2 px."
+        "evidence": "The silhouette around the shoulders, arms, mitten hands, skirt and legs is a thick dark navy stroke, while the inner bust seam, collar, arm segment lines and the thumb tick on each hand are drawn thin."
       },
       "character-limbs-joined": {
         "answer": "yes",
-        "evidence": "Zoomed in, the heavy arm outlines continue unbroken from the rounded shoulder caps past the elbows into the mitten hands, the thin elbow U meets both arm edges, and each leg line runs straight into the skirt hem's outline with no gap or loose end."
+        "evidence": "Zoomed in, each rounded shoulder cap meets the torso's shoulder bump in one heavy line, the forearm edges run into the mitten outline at the wrist, and both legs close against the skirt hem above and the solid shoes below with no open stroke ends."
       }
     }
   },
@@ -127,6 +127,38 @@
           "character-limbs-joined": {
             "answer": "yes",
             "evidence": "Each sleeve rises into a smooth rounded shoulder cap that meets the bodice in one closed curve, and the legs leave the skirt hem as closed tubes with no loose ends."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:eed869bea63c78129c9abe18a6822ac03a0eda7445d5c07d0634f5c431621fe9",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:b1503fdc2b6e050ef6b6080959baa676de9476c723d1b0ba95d34a54e77c2f76"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Schoolgirl with a bow tie and skirt reads as a teen; the skull under the bob runs from about y 300 to the chin at y 400 (about 100 px), and the figure stands from about y 300 to the shoe soles at y 948, about 6.5 heads."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Arms hang straight; the elbow crease and the rounded end of the upper arm sit at y 515 to 560, level with the bodice hem and skirt waistband at y 525 to 565; the wrists, where the mitten hands begin near y 650, fall just past the figure's midpoint of about y 620."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Both arms hang dead straight from shoulder to mitten with no reverse kink at the elbow, and both legs run as near-straight tapering lines from the skirt hem to the black shoes, with no knee pushed backwards."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The outer contour of shoulders, arms, skirt and legs is a thick navy stroke of about 6 px, while the bodice hem curve, collar, bow tie, elbow crease and the U at each elbow are hairlines of about 2 px."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Zoomed in, the heavy arm outlines continue unbroken from the rounded shoulder caps past the elbows into the mitten hands, the thin elbow U meets both arm edges, and each leg line runs straight into the skirt hem's outline with no gap or loose end."
           }
         }
       }

@@ -47,6 +47,14 @@
       "reason": "head contours, facial landmarks and eye shapes drawn by us for the Ferry shift manga study"
     },
     {
+      "file": "packages/taste/src/families/manga/hair-art.ts",
+      "reason": "hair silhouettes, tapered fringes and highlights drawn by us for the Ferry shift manga study"
+    },
+    {
+      "file": "packages/taste/src/families/manga/hair.json",
+      "reason": "ponytails and a plait drawn by us for the Ferry shift manga study"
+    },
+    {
       "file": "packages/taste/src/families/effects/marks.ts",
       "reason": "twelve manga reactions drawn by us with tapered ink shapes on a 100 unit grid"
     },
