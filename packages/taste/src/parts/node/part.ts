@@ -39,7 +39,7 @@ export const node = definePart({
     detail: choice(["description", "duration", "service", "symbol", "compact-symbol"], "description"),
     textPart: choice(["node", "label"], "node"),
     detailPart: choice(["text", "tag", "value-label"], "text"),
-    treatment: choice(["shape", "card", "panel"], "shape"),
+    treatment: choice(["shape", "card", "panel", "tile", "focus"], "shape"),
     icon: text(""),
   },
   variants: [...emphases, ...kinds],
@@ -83,6 +83,8 @@ export const node = definePart({
       icon: "{part.node.icon}",
       symbol: "{part.node.symbol}",
       title: "{part.node.title}",
+      radius: "{radius.large}",
+      tileInset: "{space.250}",
       gap: "{part.node.icon.gap}",
       stroke: "{stroke.icon}",
     },
@@ -171,6 +173,9 @@ export const node = definePart({
     const symbol = detailKind === "symbol" || detailKind === "compact-symbol"
     const large = detailKind === "symbol"
     const serviceDetail = detailKind === "service" || symbol
+    const tiled = treatment === "tile"
+    const selected = (tiled || treatment === "focus") && emphasis === "emphasised"
+    const reverse = selected && !tiled
     const kindOf = [type, technology].filter(Boolean).join(serviceDetail ? ", " : ": ")
     const separate = !serviceDetail && detailPart !== "text" && does.trim() !== ""
     const detail = [serviceDetail || kindOf === "" ? "" : `[${kindOf}]`, separate ? "" : does].filter(
@@ -222,8 +227,12 @@ export const node = definePart({
       ...layer,
       props: {
         ...layer.props,
+        ...(serviceDetail ? { radius: service.radius } : {}),
         text: {
           ...written,
+          ...(reverse
+            ? { spans: written.spans.map((span) => ({ ...span, color: { var: "background" as const } })) }
+            : {}),
           alignV: "center",
           ...(step && detailKind !== "duration" ? { padding: { t: padding, r: padding, b: padding, l: padding } } : {}),
         },
@@ -231,7 +240,7 @@ export const node = definePart({
         fills: [
           {
             kind: "solid",
-            color: { var: fills[tone] },
+            color: { var: selected ? "accent1" : fills[tone] },
             ...(tone === "light" ? { opacity: light } : tone === "soft" ? { opacity: soft } : {}),
           },
         ],
@@ -248,6 +257,7 @@ export const node = definePart({
           large ? { ...service, icon: service.symbol } : service,
           serviceDetail && words.align === "left",
           symbol && emphasis === "emphasised",
+          tiled ? (large ? service.tileInset : padding) : undefined,
         )
   },
 })
@@ -259,26 +269,55 @@ function serviceCard(
   { icon: side, gap, stroke }: { icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
   beside: boolean,
   accent: boolean,
+  tileInset: typeof padding | undefined,
 ): TemplateNode {
-  const { text: words, fills, strokes, stroke: edge } = shaped.props ?? {}
+  const { text: words, fills, strokes, stroke: edge, radius } = shaped.props ?? {}
   if (typeof words !== "object") throw new Error("node: its name draws as text")
   const name = shaped.name ?? "Node"
+  const mark = iconLayer(`${name} icon`, icon, {
+    side,
+    weight: stroke,
+    color: accent ? (tileInset ? "background" : "accent1") : "text",
+  })
+  const paint = {
+    ...(radius === undefined ? {} : { radius }),
+    ...(fills === undefined ? {} : { fills }),
+    ...(strokes === undefined ? {} : { strokes }),
+    ...(edge === undefined ? {} : { stroke: edge }),
+  }
+  const tile: TemplateNode =
+    tileInset === undefined
+      ? mark
+      : {
+          type: "frame",
+          name,
+          props: {
+            ...paint,
+            ...(!accent ? { fills: [{ kind: "solid", color: { var: "background" } }] } : {}),
+            sizing: { w: "hug", h: "hug" },
+            layout: {
+              mode: "column",
+              align: "center-center",
+              gap: 0,
+              padding: { l: tileInset, t: tileInset, b: tileInset, r: tileInset },
+            },
+          },
+          children: [mark],
+        }
   return {
     type: "frame",
-    name,
+    name: tileInset ? `${name} component` : name,
     props: {
-      ...(fills === undefined ? {} : { fills }),
-      ...(strokes === undefined ? {} : { strokes }),
-      ...(edge === undefined ? {} : { stroke: edge }),
+      ...(tileInset ? {} : paint),
       layout: {
         mode: beside ? "row" : "column",
         gap,
-        padding: { t: padding, r: padding, b: padding, l: padding },
+        padding: { t: tileInset ? 0 : padding, r: padding, b: tileInset ? 0 : padding, l: padding },
         align: beside ? "center-left" : "top-center",
       },
     },
     children: [
-      iconLayer(`${name} icon`, icon, { side, weight: stroke, color: accent ? "accent1" : "text" }),
+      tile,
       {
         type: "shape",
         name: `${name} words`,

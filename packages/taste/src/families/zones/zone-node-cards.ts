@@ -20,6 +20,7 @@ export function cardHeightOf(
   kit: Kit,
   reserveIcon = true,
   cards: CardText = "labelled",
+  tiled = false,
 ): number {
   const inset = kit.number("{part.node.inset.detail}")
   const iconSize = kit.number(cards === "symbol" ? "{part.node.symbol}" : "{part.node.icon}")
@@ -54,7 +55,8 @@ export function cardHeightOf(
         cardWidth - 2 * inset,
       )
       const padded = words.h + 2 * inset + (cards === "symbol" ? kit.number("{space.200}") : 0)
-      return reserveIcon || icon.trim() !== "" ? padded + iconSize + iconGap : padded
+      const badge = tiled && cards === "symbol" ? 2 * (kit.number("{space.250}") - inset) : 0
+      return reserveIcon || icon.trim() !== "" ? padded + iconSize + iconGap + badge : padded
     }),
   )
 }
@@ -68,6 +70,7 @@ export function cardsFor(
   cardWidth?: number,
   shaded: readonly string[] = [],
   cards: CardText = "labelled",
+  tiled = false,
 ) {
   return (layer: string, offset = 0) =>
     parts
@@ -95,6 +98,7 @@ export function cardsFor(
                 )
               : { type, technology, does, detail: cards === "bracketed" ? "description" : cards }),
             size: "detail",
+            ...(tiled ? { treatment: "tile" } : {}),
             align: beside || (cards === "service" && cardWidth === undefined) ? "left" : "center",
             emphasis: path.includes(name) || shaded.includes(name) ? "emphasised" : "default",
             ...(cards === "symbol" || cards === "compact-symbol" || cards === "service"

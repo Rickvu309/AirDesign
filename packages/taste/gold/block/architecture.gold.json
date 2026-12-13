@@ -3,326 +3,326 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:5a16a81517150fa3fecd7a720420201175012f0d1b3f483d1f646394cc080b9c",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:dc686a8852a773a08359b26e66e83a3b5556f28b589f9e758d6353b0489b9533",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:d511ee4df6dfc840cfb5e796ae32c281a01bb745480db9df5db1c54ab3bc3061",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:041c224824f532a39167a99c68b7bcf0f0a9b3215e1ad34a149cce58b1ec06bd",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:ac4ec7b27fefb5fad06f0444810c3c7a78a24a6361aa312d91568b544acabad4",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:f3080206b2b02b40bbc5204ee76a7243eff2d92a0be0af81b6ad7f12c2bf4a2d",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:654a3808f09322aca8f2e78a9ef1c63e738e7aa3541799f5cae03803ed01811b",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:66237b819aeed477c91e36315a096ab93ee2eedd9de0bb49a87536d5fdd09db7",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:ac4ec7b27fefb5fad06f0444810c3c7a78a24a6361aa312d91568b544acabad4",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:f3080206b2b02b40bbc5204ee76a7243eff2d92a0be0af81b6ad7f12c2bf4a2d",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:654a3808f09322aca8f2e78a9ef1c63e738e7aa3541799f5cae03803ed01811b",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:66237b819aeed477c91e36315a096ab93ee2eedd9de0bb49a87536d5fdd09db7",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:54bca042485990711ab8cac5a200f7b0013afbdbd14597359b986bfaa1fdd23d",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:7b204b62180dac631ac168c90a12fc40c00d0c7109de5a464fa7411b18c511d5",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:e8c87973276b366cd9bfcd7ca3d445dc9c43507936183724bfc967820abbb28a",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:cc0544ff6aaf47d0a714ab872a5b2e2b1b4312b26a2f92a0bbf66a7c1615520e",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:54bca042485990711ab8cac5a200f7b0013afbdbd14597359b986bfaa1fdd23d",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:7b204b62180dac631ac168c90a12fc40c00d0c7109de5a464fa7411b18c511d5",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:e8c87973276b366cd9bfcd7ca3d445dc9c43507936183724bfc967820abbb28a",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:cc0544ff6aaf47d0a714ab872a5b2e2b1b4312b26a2f92a0bbf66a7c1615520e",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:95074e783324aae069e1c7a757338836e17de96829648c37b098e8ff6f277937",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:ffe260f1d22bb0ecef55ad1677876cb0e4d036a022b3587046c0c5ac08a53078",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:f1d4e7e537270743a56845cf3a893cdb21a010e88fd901ad08c22a37248d1127",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:23a68bb5efa89d8a5deb49debaddfd3eb885c00f8fec3d8913f1897a153b8e5d",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:b9e688b03d98394f7a50449af872dc30e73858f77f8a76ffa1ef988563d8995f",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:2ea6df1529b8c9bf704c29806f7d2d90f5b6078203e65739ddcf98fd28d7c18f",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:c0465e4396a92ee74fd90812124f352abcb927faa903bb35f1291107b40f0f1c",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:2a310b6fb6ed9b6cf535adc02d44605d16e5dd101290c9806437964ac94e8b89",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:890be18463a7a04dc1e4d1d4b1a8bee394bfaa99c414037dd54ff4a0bc87170f",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:38fe34bf569ef0129c7d63cb6b2d97463f84169b524ec82279bddf750ccce976",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:4d1c4874fbe8c43c48104508fc3d3cdb542a66fe697b280d1df8adb64f225cf9",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:2f0fa1f34d0ae17f2d64f4a5fce23de4c69dffe7f83b53de01a9c2d432f089ea",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:dfcd85e51b9a689ef5777f9630300e6cd652871d1ec7f5ee6e5ec4acea4ac868",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:a671ede0eedf4862598f95e578dde617a3d320a182c359000f1b1245adae614a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:d47961c9db0b7d28e752b8d0f2b33b102ddd13ea66127603c3957e045e9d7d38",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:b071b08bce768122a442964a6cc50a74011f545c0b1959abf7ef0b7f8faf5545",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:6828101d567bf1020163e2ff02fe708125c7140c80d0991dbae3e7314bcb7da8",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:3f58eeb0dae3006dc1fa2d3313232418050a1ec8ab2eb9065e11be5d7bc0973e",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:71c979f24f0e4b711018a490ae5f36410b3718fe32059b355a4e5c299a8cf39f",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:06a091a21a3d5c8f2885d81a7c9061e36bbbf6deb1684978e95f42834a670220",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:dfcd85e51b9a689ef5777f9630300e6cd652871d1ec7f5ee6e5ec4acea4ac868",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:a671ede0eedf4862598f95e578dde617a3d320a182c359000f1b1245adae614a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:d47961c9db0b7d28e752b8d0f2b33b102ddd13ea66127603c3957e045e9d7d38",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:b071b08bce768122a442964a6cc50a74011f545c0b1959abf7ef0b7f8faf5545",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:34881be8d362a5ef4dd5d7a842f75fe399cbaa6cbe815d15f4c9b1391a354694",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:c03c90e32451ceba92361e2ec5ec6b06d0f4f1116bdb08aeeb1e66825a1075d2",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:e02e83dafe2ceeb3837daddc8f8551ca5d50034e869606f026b05b74f48121d1",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:966ec9736a843abece405117ab471851a4dcea0452b606d2fee431c6caf8df70",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:49b4403a7d2dc4898d2249ea78b50ff529ee676641b20568ada6f0fd63b3890a",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:609c335e4476d8de74f3a3792632edf4f2c762ca5b773e16dba5133346edea0a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:06142fdd52ab09fd655c8dddcfc15c3405ac9b1e2b06a06b31dcd1704ed52e69",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:fc8e04363608b80c61017ac5b7673963bb02070d0da506118bcb8c6c4661b14a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:49b4403a7d2dc4898d2249ea78b50ff529ee676641b20568ada6f0fd63b3890a",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:609c335e4476d8de74f3a3792632edf4f2c762ca5b773e16dba5133346edea0a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:06142fdd52ab09fd655c8dddcfc15c3405ac9b1e2b06a06b31dcd1704ed52e69",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:fc8e04363608b80c61017ac5b7673963bb02070d0da506118bcb8c6c4661b14a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:301cef8d899aafa3b6069dd425720723ca8617ac0614cbcf09b61611ef9a02a5",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:2673c347814b29c32c650015f65f9d9b268bbb9d834326af2a8b636c1137499a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:cdc0ff53f63666ebe26c40c3e3d1155f41f91dea1a11ef6bafc637de881a4da9",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:619364b62f616247d54eb3e7b62d368ba0f2f1d956bd6210f1264f977957ddfc",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:301cef8d899aafa3b6069dd425720723ca8617ac0614cbcf09b61611ef9a02a5",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:2673c347814b29c32c650015f65f9d9b268bbb9d834326af2a8b636c1137499a",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:cdc0ff53f63666ebe26c40c3e3d1155f41f91dea1a11ef6bafc637de881a4da9",
-      "by": "Tie the layer heading to both symbols with a continuous neutral band",
+      "data": "sha256:619364b62f616247d54eb3e7b62d368ba0f2f1d956bd6210f1264f977957ddfc",
+      "by": "Attach request arrows to the service icons and quiet the branches",
       "at": "2026-12-13"
     }
   },
   "cases": {
     "zoned": {
       "clinical.contrast.standard": {
-        "data": "sha256:33659971a330e3953aef7d001c8be552b6d4d6180b21a20cc6306f8aa3e47e2f",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:ae7f85e5731237a2400c3c48a3b6acba239a8a8d18beb545d645dda34cb629e2",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "clinical.contrast.wide": {
-        "data": "sha256:0decf071b83e382271c7ecdb8c1c130ff31f1b45f1a3a1375bc75b17e56553d3",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:5e3f6bfbfbfecce6eedc5f5f766eb1e8e36ca84a451aee32bcb20be2327bae1d",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:1f48572b1b908018c1a9f77cff29a0f6edde980cb58bb3ab52d6275c11d56823",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:1a0b97887cfa4be1aa7a0e389531f683160183dfacf81c715568ffe7d4caa9a2",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "clinical.dense.wide": {
-        "data": "sha256:4f8d0986b54b0aafbb2ee04c549cf903ac0f212d199c4e3f8b63f76e427f7e4f",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:4646e9fa64ae7f21f4cecc4773de4e21d6f5c85c940f57347494957372c984f0",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:1f48572b1b908018c1a9f77cff29a0f6edde980cb58bb3ab52d6275c11d56823",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:1a0b97887cfa4be1aa7a0e389531f683160183dfacf81c715568ffe7d4caa9a2",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "clinical.wide": {
-        "data": "sha256:4f8d0986b54b0aafbb2ee04c549cf903ac0f212d199c4e3f8b63f76e427f7e4f",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:4646e9fa64ae7f21f4cecc4773de4e21d6f5c85c940f57347494957372c984f0",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:67c64158dec9a2e2095ba9b2165fd8e6990a4dced147a041fedbac91ef8b32dd",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:b4f540db6e0fc67505210d7a834006b4a7b22eb4a47ca9cd98094bdd88706e6d",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "consulting.dense.wide": {
-        "data": "sha256:887b42f7f097bf136dd037c9b1b97667124dc31ff09eacbe01117486af8f3585",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:3ad2ad5e7ea26017b73874e91b8b3f3a9dd4d7c74d03f9bfa7baaa27761a1bbf",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:67c64158dec9a2e2095ba9b2165fd8e6990a4dced147a041fedbac91ef8b32dd",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:b4f540db6e0fc67505210d7a834006b4a7b22eb4a47ca9cd98094bdd88706e6d",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "consulting.wide": {
-        "data": "sha256:887b42f7f097bf136dd037c9b1b97667124dc31ff09eacbe01117486af8f3585",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:3ad2ad5e7ea26017b73874e91b8b3f3a9dd4d7c74d03f9bfa7baaa27761a1bbf",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:4e9ded43c7ba78e9a1aa359ad690d5f0a1eb241bcca4bec78ea35a6bcd7c286f",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:1e7896bcfd3e611ef436b15b631cb4d80180b111bbbddbb9d984c5ac7a814464",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "editorial.research.wide": {
-        "data": "sha256:8e75cf9debd4b11ef4456c5076bd4da0f80064b114eaa4b29ed8de63599ab9fc",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:224f552798bb886e6361b0fa541cb0d19cfc28c7f7b204573d591ca6c32a38e8",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:a354f80c903b5fc37f11b7f80b8b90e4b587ab0e83fe09385bee761bf6711c92",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:0776f11499252c266ad22ccea9c0dfc795d78cad6758f88d17308ebc648ca60c",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "editorial.wide": {
-        "data": "sha256:733f84e88b5815521f447c2898ffb98892d8236d8d3c0edc827c67f43f6d5106",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:60ae4bd0a815b9fffea7c03c4c4da0a2b216626ff19bd0a10307e41bb636dbdd",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:d35695603a584df0a3b9f431d3b73a75ec05310b3a6f924f14d5c7342a0ec801",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:29afb7991e11fe23cd8c8a6350d93f048b3fda90e5abd265f2cb5a715e0003b4",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "house.wide": {
-        "data": "sha256:43bb280829db3dc2420f0c2c5bb2cb829d7eed4aacaa07adc9c2807dc5772454",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:58d685856649f5a1471aa6b4efab1653f63f36e0fd3d1f534a22ebe9bf726186",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:991b8af7334fd94d803b449bdf91848afe38963a0a98feda5c37dc9ed308544e",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:0e4361360cb6ead3dd4fdf8f99a09747839a3332769b018744549acb24d03e3f",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "midnight.briefing.wide": {
-        "data": "sha256:cc0d48a1849f7fe4c75bc0732f24968d017a27d92b1337874b63811e895c3ecf",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:28deab6edef92e428b19d39485792c7061341c422433f5b582b43e4e52b56eef",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:86a64e39dbc5155e95fc691b1e4efb4b6d09d4c6d537e8a8907adde9d5907955",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:469ea590f7e9961e447a475f62f5dd3e1f0358c3935588d146d566585d25d22a",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "midnight.growth.wide": {
-        "data": "sha256:39dd91fe7dc08418beb44b8e046e98ca01f7584ffb12dfa3ba4d3f29d65d957c",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:ce249e62f92682c2e8daf9c9ee382a05aa177686e10c2756a91622411f776ee9",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:991b8af7334fd94d803b449bdf91848afe38963a0a98feda5c37dc9ed308544e",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:0e4361360cb6ead3dd4fdf8f99a09747839a3332769b018744549acb24d03e3f",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "midnight.wide": {
-        "data": "sha256:cc0d48a1849f7fe4c75bc0732f24968d017a27d92b1337874b63811e895c3ecf",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:28deab6edef92e428b19d39485792c7061341c422433f5b582b43e4e52b56eef",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "neutral.calm.standard": {
-        "data": "sha256:d61aba8a4cf0d75c298c665dd50f7eec3a76ef4997c14e78b002c5f396406e58",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:fe4dc505f417671aad2a8291135a48509979ab458a574a68786150dabbd7c46f",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "neutral.calm.wide": {
-        "data": "sha256:a166e4ed7793dddab7d77375c8bb07e96ca2acd6df22ce89e4b0c12287c1a8c0",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:c46987f54e59916fc4cc91e338530626926b85b6f9b7bf2401b91fc12f46be25",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "neutral.dense.standard": {
-        "data": "sha256:b89842fbb9ff6f46b0dc1bc90c7f1c1b0f52d7b2033e13c197cc541daee2e621",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:40cd20cf21e8f76f51f9e4fe20ee8b190f3a53b52ce751d0033502c206418b9c",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "neutral.dense.wide": {
-        "data": "sha256:7224a424858f3d0489ff805c1758ea70d013475c77841ca8be14fecf7e61e44e",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:e5accb033b3e3dfaf162b915b58f132c6cfd121f3708161020741d6e1d9029c6",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "neutral.standard": {
-        "data": "sha256:b89842fbb9ff6f46b0dc1bc90c7f1c1b0f52d7b2033e13c197cc541daee2e621",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:40cd20cf21e8f76f51f9e4fe20ee8b190f3a53b52ce751d0033502c206418b9c",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "neutral.wide": {
-        "data": "sha256:7224a424858f3d0489ff805c1758ea70d013475c77841ca8be14fecf7e61e44e",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:e5accb033b3e3dfaf162b915b58f132c6cfd121f3708161020741d6e1d9029c6",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:54df5d432b17535c232c210577547ca4f7a4a755965f1cd00a6829a05bbf9534",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:cfe7f188f8a8292ff1fac210be0defa1efe8de17f89bbe55b9353eadf88cd208",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "technical.dense.wide": {
-        "data": "sha256:0f8f3e6655628d331a7088d597464f751f2b8325da0586dc1cce79c46a704177",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:94c171feff2467072f900699ea76fd76f7c96957ed8896e72f8a37cb6fa97ee0",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:54df5d432b17535c232c210577547ca4f7a4a755965f1cd00a6829a05bbf9534",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:cfe7f188f8a8292ff1fac210be0defa1efe8de17f89bbe55b9353eadf88cd208",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       },
       "technical.wide": {
-        "data": "sha256:0f8f3e6655628d331a7088d597464f751f2b8325da0586dc1cce79c46a704177",
-        "by": "Read calls across named columns and reserve boundaries for real network zones",
+        "data": "sha256:94c171feff2467072f900699ea76fd76f7c96957ed8896e72f8a37cb6fa97ee0",
+        "by": "Attach request arrows to the service icons and quiet the branches",
         "at": "2026-12-13"
       }
     }

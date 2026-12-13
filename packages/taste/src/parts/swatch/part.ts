@@ -9,7 +9,10 @@ export const swatch = definePart({
   tier: "simple",
   props: {
     name: text("Swatch"),
-    mark: choice(["square", "part", "anchor", "path", "group", "highlighted-node", "near-critical-node"], "square"),
+    mark: choice(
+      ["square", "part", "selected", "anchor", "path", "group", "highlighted-node", "near-critical-node"],
+      "square",
+    ),
     color: choice(paletteColorVars, "accent1"),
     emphasis,
   },
@@ -56,7 +59,7 @@ export const swatch = definePart({
         fills: [
           lit
             ? { kind: "solid", color: { var: "accent1" }, opacity: highlight.opacity }
-            : { kind: "solid", color: { var: "background2" } },
+            : { kind: "solid", color: { var: mark === "selected" ? "accent1" : "background2" } },
         ],
         ...(mark === "part"
           ? {}

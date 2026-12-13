@@ -3,163 +3,163 @@
   "unit": "block/system-context",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:c65eda8a0b8d49ddf5f191661fb6e6fe34c6e62fa7379542e1e4783e2d5dd307",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:31c44b6fd35046dede2a303e2824086c5617e5582725d26e4d42fab57ee2c05b",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:8ba8b025a54740b44bc57b082ceb8994b25cfc0498449551cd4007f057a8f319",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:df5b181e67f923be028f3fe1591bf6dd86659f2fa3849afbc628248e4c6336d8",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:6f4ec8c58f60d21de2c956e83805ecebe3556eb0aa7364bb23c6b95522e1e469",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:f22cab5a44eaa436fa8f1587a0fae15d81dd85f20d3eda58513d40d927ea27e2",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:ac27ab9e260c6da1cf090096b019945f3ab58772a45fa44aae71bfb289565b4d",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:a47cd93fbabf9d79cb90cb8dd6a734e22feb27cace38493ceebb7612820371fa",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:0770ef48fe7b9c96b7e9f92ca28344a5f900194a581717b2eecacb1b539b8b91",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:885ebe7b91ed0ee208706e3a89b789d5570d5f61f6cde8c0ec5d49efaa3c15b3",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:1b747491e8fa13c35b2ea37c4ae841a9b05ab41762500a5b68a640bb56a717a1",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:b01cac3bb0058d1baeac8375b41ab83a462fba695bd64726ef2de48613ea8618",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:8cedb040d713460755a6430a0a5da93bc5f306860e20359bdcc7313f8b9d82d1",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:26e512efca3dc5804fd162ba7d6c8343030d44b5aa7b397b1af7629e6907c631",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:8fddd20e4acce3bd02c56d869245c20d594eb0d21ec2787def92f813abdc1b32",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:c6f35d57287c26e9636fee5cbe33cb3a9d199bf0424fd74cf9f1d42a921858ea",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:4c265c24ab20da8ac8a70c33dbd62dc85d67b55910c692cd9486194b05b5ee1b",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:0a1344fdab6f65ee05ea0f79ac644095cee8f981fa2c538e14e7afc0dbc0e249",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:380b71acbe0a7497f1627a9db46ad07652545ae0a91944f7949b1e05d1650650",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:94c53ef91ec7b214027593e60460ec0c795ab8ec1bf9b4905152c89a21b97724",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:07c9c490e931de5e88d692d8f762333b6744b0ef08e5a180aeca9af1367d2dd1",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:605b37ee0c8ca69a7b2cfe6081c313175230fa644c9ec12280f54a9134132c89",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:50d7be0df4503fca62a4bfbba7c71f4c9e16d7a8408a9147df1f2df7d07a5c6e",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:d9b60d9334969a228483b81718b36bbb9930f5be2f8adffc5b7a67787d706cd8",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:7d79367d0a72b6991a5b281de9556f962e9672053238acb9f5d1beb7c85bd12a",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:46cf6eec669a911b9e0bfa0a4ad4b7ffa1a84a61c752209aae8065829bec1f2e",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:3d4f72be48e5ee34bb777d22e6bd8d0dc1f921ef37abea7183560a2193a815b4",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:0e037348f1e0a3b41828798ffc7ed643b5a5ccd0f79b5803d7827bbe55f446aa",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:46499492fdd98dfb3d1cee28d609171b0b8ae62ef74928c90e4ff23a3c390b65",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:96173362ee58fad05c411dc73bac0ef70e464270995e74a234e6e13fe6f3218c",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:7eafcc650be494b55e5c282a6b3cd479f2514ea019720bd324debb9fde2242a4",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:b32b9ba1b724ca350ebc23b74f583091e552727bae0dbe9003b2eff5129a94fc",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:3852147c8e81316d7fc5a10f88ec9e15f9e438ba71d22684e1873789c0461ea6",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:5c3c8096de888cb6b682b6d7228eb080371c642c01c89f9d859b9c8af065bc66",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:e6d2a32372320368d9d3a17634466f2bdb7dedc18e4e5f1ad14f405279715c15",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:0a9da493ffcf4715d54a3e2b8022cbdb0a758115a44cad747b94ad5900f2db0d",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:f2b2114803c52e2adcf271071061d3589522cf0838edcf79982f8c17830d6bee",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:b03c52676e332122efffae716386acfe66db26608fc33b326aacb75c2039717a",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:e8c5e3b58b4c7ae4e4e5ed1cfb5746ac66329681c337ee42cd0b80c4dba70dec",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:4b9b10e8d65fab38b082df9f6d1adc4a91c6a39123eee20f763ccddc83804a15",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:df352cbd9fe0a52825c16f0e8208d39f3e0a8a4644eee7a623802e09001e7822",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:2fec12211a64ef4052d039c83c1f5b86888e84f6b0040785dfafc1cd5ae3fd55",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:5b66d4770af65f28c997e1ea8ebbb4f4fdcf77fce5e0e17ee5390fa9dc00150c",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:272322e8a411254a3604dea93fc0f2981d76ac0485636eb5bad079e85d2f3e6f",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:0e11398dca21dbae06dc8589efe4cc17e10dfbb4bb784126b49197d5e79fa81f",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:a2c55cba6466c5b09b1eef0df6d0309b80e32c8e66b9ee82b2529a17dc7992b3",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:3874985a8db6b1b0bf9f96399b0db3b0fdd64f8108f9a0f8ad9ef593dfb30f96",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:2f61bea91a211c4e93a31c721afdca330a9ba49271cd52ab1c87010cd7909ac2",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:fb3eb95e2a5e2016f7ad1c07007c46af2a855df9a1a719c41fa53a7ac94f070d",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:2218f4fe038e1100a4497909019c8c0a2dce5814f11bdd242c75a561bbfddc2b",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:f469a56137033b226643c9876dadacbbb120d13adb4ec92c00f6421808491d96",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:2d2d029ff8f2fc8f344cfc1a78af6f840e662d8339cfb4f68e878a4be56df057",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:6bdb4be6a6cde0246caca2f8fd125c943a4a4a3140dd9c391dea81cc3cf2b597",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:a43d1e9eaaf51a78514b2a122e4382e8c3c2f0cead549ca08609191237e951da",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:db3337fa66b8558444cadb654abbe730c3a07eda8dfcee8cf2587953056d97e0",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:b901eeef378a0bf6a003fac909255d9d147dac24b7d4c7141082a77fc6463089",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:35e4954c35f8506c1fb2457064b1befa129aa3d6356c42de417872d997612c3e",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:b1ea313b33694d35d70ffb85d7a0a1cce6d33a4e9c81e9ad857a6adee5157e08",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:1c2d1e628f68ebfb4184e5a4401479c7715b5d41f11eb7ad1b4c213ca6474edf",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:635fbf6f26add5a854382cbfea22c60ea588ecc48c2821d5fd84591ce1b62026",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:e0af9011dab44056bc8a8c54f8d4d85246a9a77d3949553aeabce04dde339093",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:989290183e8cdac6a5e9f66feebb3985143c47fc8a0a1479a2c4323f07e1fc9a",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:059e91af8404e834757de6b7fafabd1aa57b12919ae53344be817fb045503129",
-      "by": "Trace the selected calls, separate service details and distinguish the system in scope",
+      "data": "sha256:19f25c82d6f1af9b6e08bcaf6a1a520eaf1be81e9e46ecca7f83dbf462f13aa5",
+      "by": "Give the system in focus a solid fill and reverse the text",
       "at": "2026-12-13"
     }
   }

@@ -139,6 +139,7 @@ function keyOf(
     notation,
   }: { readonly notation: string; readonly path: readonly string[]; readonly links: readonly ZoneLink[] },
   group?: string,
+  tiled = false,
 ): Child {
   if (notation === "classic") {
     const zoned = group === "Network zone"
@@ -155,18 +156,20 @@ function keyOf(
       })
     return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
   }
+  const treatment = tiled ? "path" : "connector"
   const protocol = links.some(({ says = "", over }) => says.trim() !== "" && over.trim() !== "")
   const all = links.every(({ from, to }) => onPath(path, from, to))
   const entries: LegendEntry[] = [
     {
       part: "arrow",
-      props: { emphasis: all ? "emphasised" : "default" },
+      props: { treatment, emphasis: all ? "emphasised" : "default" },
       words: protocol ? "Action [protocol]" : "Call or data flow",
     },
   ]
-  if (path.length > 0) entries.push({ part: "swatch", props: { mark: "path" }, words: "Part on the path" })
+  if (path.length > 0)
+    entries.push({ part: "swatch", props: { mark: tiled ? "selected" : "path" }, words: "Part on the path" })
   if (!all && path.length > 1)
-    entries.push({ part: "arrow", props: { emphasis: "emphasised" }, words: "Link on the path" })
+    entries.push({ part: "arrow", props: { treatment, emphasis: "emphasised" }, words: "Link on the path" })
   if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
   return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }
@@ -355,6 +358,7 @@ export const architecture = defineBlock({
         : undefined
     const symbols = room !== undefined
     if (symbols || !adjacent) {
+      const tiled = symbols && elements.every(({ icon }) => icon?.trim())
       const { child } = zoneLayout(
         {
           parts: symbols
@@ -374,6 +378,7 @@ export const architecture = defineBlock({
           needsOver: false,
           headRoom: room ?? kit.number(shaded.length > 1 ? "{space.500}" : "{space.200}"),
           spreadPorts: true,
+          tiled,
           refuse,
         },
         kit,
@@ -386,7 +391,7 @@ export const architecture = defineBlock({
           gap: symbols ? "{gap.group}" : "{gap.related}",
           ...(symbols ? { align: "center-center" as const } : {}),
         },
-        [child, keyOf(kit, input)],
+        [child, keyOf(kit, input, undefined, tiled)],
       )
     }
     checkPath(path, links, refuse)

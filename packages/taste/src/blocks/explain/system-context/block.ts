@@ -255,7 +255,8 @@ export const systemContext = defineBlock({
                       type: systemType,
                       detail: visual ? "service" : "description",
                       does: description,
-                      tone: visual ? "light" : "soft",
+                      tone: visual ? "quiet" : "soft",
+                      treatment: visual ? "focus" : "shape",
                       emphasis: visual ? "emphasised" : "default",
                       size: "detail",
                       inset: "compact",
@@ -282,7 +283,7 @@ export const systemContext = defineBlock({
                 name: "Key",
                 sampleSize: "diagram",
                 entries: [
-                  { part: "swatch", props: { mark: "highlighted-node" }, words: "System in scope" },
+                  { part: "swatch", props: { mark: "selected" }, words: "System in scope" },
                   { part: "swatch", props: { mark: "part" }, words: "Outside the system" },
                   { part: "arrow", words: "Direction of interaction" },
                 ],

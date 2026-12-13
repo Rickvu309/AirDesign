@@ -289,11 +289,13 @@ export function zoneLayout(
     needsOver = true,
     headRoom = 0,
     spreadPorts = false,
+    tiled = false,
     refuse,
   }: {
     readonly needsOver?: boolean
     readonly headRoom?: number
     readonly spreadPorts?: boolean
+    readonly tiled?: boolean
     readonly poster?: PosterOptions
     readonly parts: readonly ZonePart[]
     readonly zones: readonly Zone[]
@@ -413,7 +415,7 @@ export function zoneLayout(
       inset,
       icon: kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}"),
     })
-    const height = cardHeightOf(parts, card, kit, !stacked, detail)
+    const height = cardHeightOf(parts, card, kit, !stacked, detail, tiled)
     const stacks = stacked
       ? stackRows(
           {
@@ -446,6 +448,7 @@ export function zoneLayout(
       card,
       shaded,
       detail,
+      tiled,
     )
     const { child, gutters, columns, zoneSides, cardTop } = zonedSystem(
       row,
@@ -470,6 +473,7 @@ export function zoneLayout(
         step,
         emphasised: emphasisePath ? path : [],
         spread: spreadPorts,
+        tiled,
         stacked:
           stacks === undefined
             ? undefined
