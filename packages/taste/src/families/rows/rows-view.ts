@@ -94,15 +94,6 @@ export function oneRow<P extends { readonly name: string }>(
   return skips ? undefined : parts
 }
 
-export const keyLines = (marks: string, protocols: string) => [marks, protocols].filter(Boolean).join("\n")
-
-export const wholeEntries = (entries: readonly string[]) =>
-  entries.map((entry) => entry.replaceAll(" ", "\u00a0")).join(keySeparator)
-
-export function fittingKey(options: readonly string[], width: number, kit: Kit) {
-  return options.find((option) => kit.labelSize(option, "caption").w <= width) ?? options.at(-1)!
-}
-
 export function rowsView(
   {
     name,

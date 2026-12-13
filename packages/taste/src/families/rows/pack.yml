@@ -22,17 +22,4 @@ door:
     rows-order.ts: [dropAdvice, orderAdvice, reorderable, shortLabels]
     rows-poster.ts: [RowsForm, RowsSize, fitPoster, rowsFormOf, rowsSize]
     rows-view.ts:
-      [
-        chainFirst,
-        chainOf,
-        fittingKey,
-        keyLines,
-        keySeparator,
-        kindAndTechnology,
-        litPath,
-        oneRow,
-        protocolKey,
-        rowsView,
-        sharedTechnology,
-        wholeEntries,
-      ]
+      [chainFirst, chainOf, keySeparator, kindAndTechnology, litPath, oneRow, protocolKey, rowsView, sharedTechnology]
