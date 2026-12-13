@@ -7,11 +7,29 @@ import { number, triple, place, nameOf, readCamera, readPose, readGroups, type P
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 
+const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
+
+const rgb = counts({ radix: 16, max: 255, gamma: 2.2, green: 3, blue: 5 })
+
+const lighting = counts({
+  roughness: 0.38,
+  maxEmission: 8,
+  lateral: 0.5,
+  up: 0.8,
+  front: 0.65,
+  minExposure: 0.1,
+  maxExposure: 4,
+  mutedRed: 0.34,
+  mutedGreen: 0.37,
+  mutedBlue: 0.4,
+  mutedRoughness: 0.7,
+})
+
 const caps = counts({ bytes: 65_536, triangles: 120000, copies: 512, materials: 64 })
 const origin: Point = [0, 0, 0]
 const angle = Math.PI / figureFacts.halfTurn
 const unit = number(0, 1)
-const scaleOf = triple(number(0.0001, 1000))
+const scaleOf = triple(number(model.minScale, model.maxScale))
 const record = (raw: unknown, label: string, fields: string[]) => {
   if (!isRecord(raw)) return fail("parts", label + " is an object")
   exact(raw, "parts", fields, label + " takes " + fields.join(", "))
@@ -29,19 +47,19 @@ function surfaces(raw: unknown) {
     const hex = mat.color
     if (typeof hex !== "string" || !/^#[a-f\d]{6}$/i.test(hex))
       return fail("studio", name + " needs a six-digit hex color")
-    const linear = (start: number) => (parseInt(hex.slice(start, start + 2), 16) / 255) ** 2.2
+    const linear = (start: number) => (parseInt(hex.slice(start, start + 2), rgb.radix) / rgb.max) ** rgb.gamma
     byName.set(name, {
-      color: [linear(1), linear(3), linear(5)],
+      color: [linear(1), linear(rgb.green), linear(rgb.blue)],
       metalness: unit(mat.metalness === undefined ? 0 : mat.metalness, name + " metalness"),
-      roughness: unit(mat.roughness === undefined ? 0.38 : mat.roughness, name + " roughness"),
-      emission: number(0, 8)(mat.emission === undefined ? 0 : mat.emission, name + " emission"),
+      roughness: unit(mat.roughness === undefined ? lighting.roughness : mat.roughness, name + " roughness"),
+      emission: number(0, lighting.maxEmission)(mat.emission === undefined ? 0 : mat.emission, name + " emission"),
     })
   }
   return byName
 }
 
 export type Surface = { color: Point; metalness: number; roughness: number; emission: number }
-export const stride = 19
+export const stride = model.faceStride
 export type Faces = Float64Array
 export type Studio = {
   key: string
@@ -80,9 +98,15 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     groups = readGroups(raw.groups)
   const studio = record(raw.studio, "studio", ["materials", "light", "exposure"])
   const materials = surfaces(studio.materials)
-  const light = studio.light === undefined ? ([-0.5, -0.8, 0.65] as const) : place(studio.light, "studio light")
+  const light =
+    studio.light === undefined
+      ? ([-lighting.lateral, -lighting.up, lighting.front] as const)
+      : place(studio.light, "studio light")
   if (!Math.hypot(...light)) return fail("studio", "light must point toward the source")
-  const exposure = number(0.1, 4)(studio.exposure === undefined ? 1 : studio.exposure, "studio exposure")
+  const exposure = number(lighting.minExposure, lighting.maxExposure)(
+    studio.exposure === undefined ? 1 : studio.exposure,
+    "studio exposure",
+  )
   if (!Array.isArray(raw.parts) || !raw.parts.length || raw.parts.length > figureCaps.parts)
     return fail("parts", `give studio 1 to ${String(figureCaps.parts)} parts`)
   const parts = raw.parts.map((p: unknown) =>
@@ -95,7 +119,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const pins = readPins(raw.pins, names)
   const lit = (on: string) =>
     highlight !== undefined && (on === highlight || parts[names.indexOf(on)]?.group === highlight)
-  let buffer = new Float64Array(stride * 1024),
+  let buffer = new Float64Array(stride * model.initialFaces),
     used = 0
   const paints: Surface[] = []
   const view = viewOf(camera)
@@ -109,14 +133,19 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     paints.push(
       highlight === undefined || lit(name)
         ? material
-        : { color: [0.34, 0.37, 0.4], metalness: 0, roughness: 0.7, emission: 0 },
+        : {
+            color: [lighting.mutedRed, lighting.mutedGreen, lighting.mutedBlue],
+            metalness: 0,
+            roughness: lighting.mutedRoughness,
+            emission: 0,
+          },
     )
     const [x, y, z] = p.at === undefined ? origin : place(p.at, name + " at")
     const [sx, sy, sz] = p.scale === undefined ? ([1, 1, 1] as const) : scaleOf(p.scale, name + " scale")
     const [rx, ry, rz] = p.rotate === undefined ? origin : place(p.rotate, name + " rotate")
     const repeat = p.repeat === undefined ? undefined : record(p.repeat, "repeat", ["count", "turn", "step", "center"])
     const count = repeat ? number(1, caps.copies, true)(repeat.count, "repeat count") : 1
-    const turn = repeat?.turn === undefined ? 0 : number(-360, 360)(repeat.turn, "repeat turn")
+    const turn = repeat?.turn === undefined ? 0 : number(-model.turn, model.turn)(repeat.turn, "repeat turn")
     const [ox, oy] = repeat?.center === undefined ? origin : place(repeat.center, "repeat center")
     const [dx, dy, dz] = repeat?.step === undefined ? origin : place(repeat.step, "repeat step")
     if (count > 1 && !turn && !dx && !dy && !dz)

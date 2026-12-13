@@ -1,5 +1,5 @@
 import { embeddedPngLimits } from "@airdesign/doom"
-import { type TemplateNode, drawBlock } from "../../tree/index.js"
+import { type TemplateNode, drawBlock, fixedFacts } from "../../tree/index.js"
 import { arrange, type Labels } from "./callouts.js"
 import { encoded } from "./studio-png.js"
 import { rasterize, reduce } from "./studio-raster.js"
@@ -51,7 +51,7 @@ export function paintStudio(scene: Studio, room: Room) {
   let view = saved.get(scene.key)
   if (!view) {
     view = print(scene)
-    if (saved.size >= 4) saved.delete(saved.keys().next().value!)
+    if (saved.size >= fixedFacts.drawingsKeptPerBlock) saved.delete(saved.keys().next().value!)
     saved.set(scene.key, view)
   }
   const { asset } = view

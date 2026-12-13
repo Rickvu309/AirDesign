@@ -7,6 +7,7 @@ export type Emit = (a: Vertex, b: Vertex, c: Vertex) => void
 export type Pair = readonly [number, number]
 
 export const meshFacts = counts({
+  quadrants: 4,
   fewestSegments: 8,
   mostSegments: 128,
   roundSegments: 48,
@@ -124,7 +125,7 @@ export function earClip(loop: readonly Pair[], take: (a: number, b: number, c: n
   const left = loop.map((_, at) => at)
   const inside = (p: Pair, a: Pair, b: Pair, c: Pair) => side(a, b, p) >= 0 && side(b, c, p) >= 0 && side(c, a, p) >= 0
   let guard = left.length * left.length
-  while (left.length > 3 && guard-- > 0) {
+  while (left.length > figureFacts.triple && guard-- > 0) {
     let clipped = false
     for (let at = 0; at < left.length; at++) {
       const ia = left[(at + left.length - 1) % left.length]!
@@ -143,6 +144,6 @@ export function earClip(loop: readonly Pair[], take: (a: number, b: number, c: n
     }
     if (!clipped) break
   }
-  if (left.length === 3 && side(loop[left[0]!]!, loop[left[1]!]!, loop[left[2]!]!) > 0)
+  if (left.length === figureFacts.triple && side(loop[left[0]!]!, loop[left[1]!]!, loop[left[2]!]!) > 0)
     take(left[0]!, left[1]!, left[2]!)
 }
