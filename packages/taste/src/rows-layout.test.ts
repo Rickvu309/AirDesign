@@ -97,11 +97,14 @@ describe("C4 rows", () => {
           const routes = layers[0]!.children.flatMap(({ geometry }) => (geometry?.kind === "line" ? [geometry] : []))
           expect(routes).toHaveLength(links.length)
           expect(lanes.size).toBe(links.length)
+          const beside = layers[0]!.children.filter(({ id }) =>
+            /label$/u.test(doom.propOf(grown.doom.nodes.get(id as doom.NodeId), "name") ?? ""),
+          ).length
           for (const route of routes) {
             expect(route.arrows).toEqual(["none", "triangle"])
             expect(route.points.length).toBeLessThanOrEqual(4)
-            expect(route.label).toBeDefined()
           }
+          expect(routes.filter(({ label }) => label !== undefined).length + beside).toBe(links.length)
         }
       }
     },

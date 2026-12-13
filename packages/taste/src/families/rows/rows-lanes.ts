@@ -56,6 +56,20 @@ function stripe({ from, to }: Segment): Rect {
   }
 }
 
+const ownClearance = 12
+
+function clearOfOwn(segments: readonly Segment[], plate: Rect) {
+  const middle = { x: plate.x + plate.w / 2, y: plate.y + plate.h / 2, w: 0, h: 0 }
+  const carrier = segments.find((segment) => touches(segment, middle))
+  const room = {
+    x: plate.x - ownClearance,
+    y: plate.y - ownClearance,
+    w: plate.w + 2 * ownClearance,
+    h: plate.h + 2 * ownClearance,
+  }
+  return segments.every((segment) => segment === carrier || !touches(segment, room))
+}
+
 function overlaps(a: Rect, b: Rect) {
   return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 }
@@ -321,6 +335,7 @@ function findLane({
             plate.x >= 0 &&
             plate.x + plate.w <= reach &&
             boxes.every((box) => !overlaps(box, plate)) &&
+            clearOfOwn(segments, plate) &&
             used.every((route) => !overlaps(route.plate, plate) && route.segments.every((bar) => !touches(bar, plate))),
         )
         if (spot !== undefined) return { channel, direction, departure, landing, segments, label, ...spot }
