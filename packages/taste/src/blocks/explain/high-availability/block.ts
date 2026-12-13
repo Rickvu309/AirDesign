@@ -47,7 +47,7 @@ const links: readonly ZoneLink[] = [
 
 const zoneOf = ({ zone }: Part) => zone?.trim() ?? ""
 
-export const lostName = (zone: string) => `${zone} (lost)`
+export const lostName = (zone: string) => `${zone} (failed)`
 
 function availability(
   elements: readonly Part[],

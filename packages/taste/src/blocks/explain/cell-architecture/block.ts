@@ -64,7 +64,7 @@ function formOf(input: Input) {
   return input.size === "auto" && !fits(input, slide) ? "poster" : undefined
 }
 
-const sampleRoute = ["Route 53", "Orders API in Cell 1", "Orders table in Cell 1"]
+const sampleRoute: readonly string[] = []
 
 export const cellArchitecture = defineBlock({
   name: "cell-architecture",
@@ -74,7 +74,7 @@ export const cellArchitecture = defineBlock({
   purpose: "Show a router sending keys to identical cells, and one failed cell.",
   guidance: [
     "Use `high-availability` for mirrored zones with no router or blast radius.",
-    `List the shared routing parts in \`router\`; the last one sends each key to a cell, so say the partition key in its \`does\`, such as Key: customer name. List the roles every cell runs in \`roles\`, in calling order, with how traffic reaches each in \`over\`. Give each cell its keys, such as Names A–M. Name the failed cell in \`failed\` and say in \`failure\` what failed and whom it reaches, such as database down: 50% of orders. That cell's parts are shaded. A slide takes ${String(slide.cells)} cells of ${String(slide.roles)} roles, ${String(slide.parts)} parts in all. Size auto moves more to the poster: up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
+    `List the shared routing parts in \`router\`; the last one sends each key to a cell, so say the partition key in its \`does\`, such as Key: customer name. List the roles every cell runs in \`roles\`, in calling order, with how traffic reaches each in \`over\`. Give each cell its keys, such as Names A–M. Name the failed cell in \`failed\` and say in \`failure\` what failed and whom it reaches, such as database down: 50% of orders. That cell's parts are shaded. A slide takes ${String(slide.cells)} cells of ${String(slide.roles)} roles, ${String(slide.parts)} parts in all. Size auto moves more to the poster: up to ${String(poster.cells)} cells of ${String(poster.roles)} roles and ${String(poster.router)} routing parts. Name the parts of a route to light in \`path\`, in calling order, such as the routing part, a cell's API and its store; by default none is lit, since the failed cell carries the story.`,
   ].join("\n\n"),
   layout: "graph",
   formOf,

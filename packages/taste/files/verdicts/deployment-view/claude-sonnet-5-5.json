@@ -1,7 +1,7 @@
 {
   "block": "deployment-view",
   "definition": "sha256:ca3bc63ea3e09efaa4778a33d51fe0cce02233b46cf68b2caddfa6263af987d4",
-  "checklist": "sha256:afaa470cf5f310401bf70c9541daebbcd60d25969b313e7cf6e709cf0ba3ce2f",
+  "checklist": "sha256:f7868d753d16b71976f444ffb3a47e09b09d0ed384043df5901aa69830c231b6",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,55 +14,55 @@
     "house": {
       "deployment-view-environment": {
         "answer": "yes",
-        "evidence": "Title describes servers, tasks and instances, and the caption reads Internet banking system: deployment in the Production environment, one environment."
+        "evidence": "Subtitle reads Internet banking system: deployment in the Production environment, giving scope and a single environment."
       },
       "deployment-view-host-tree": {
         "answer": "yes",
-        "evidence": "AWS region eu-west-1 contains Virtual private cloud, which contains Linux servers ×2, AWS Fargate ×3 and Amazon Aurora ×2 frames enclosing their applications."
+        "evidence": "Region eu-west-1 contains VPC, which contains Linux servers, AWS Fargate and Amazon Aurora node boxes holding the apps."
       },
       "deployment-view-container-instance": {
         "answer": "no",
-        "evidence": "Each node frame holds one app item such as Web application (Java) with 1 per host, but nothing separates the logical container from its runtime instance or labels either."
+        "evidence": "Each node holds one card such as Web application (Java) 1 per host; nothing separates the logical container from its runtime instance."
       },
       "deployment-view-instance-count": {
         "answer": "yes",
-        "evidence": "Node titles carry ×2, ×3, ×2 for hosts and each app says 1 per host for instances."
+        "evidence": "Node headers show ×2, ×3, ×2 hosts while the cards say 1 per host, so both counts are readable."
       },
       "deployment-view-runtime-level": {
         "answer": "yes",
-        "evidence": "Region, VPC, Linux servers, Fargate and Aurora are drawn as typed nodes with AWS icons that locate the three applications."
+        "evidence": "Typed nodes with service icons (Linux servers, AWS Fargate, Amazon Aurora) inside VPC and region locate each instance."
       },
       "deployment-view-key": {
         "answer": "n/a",
-        "evidence": "No unlabelled line style, border or mark: nested frames are titled, the HTTPS and SQL arrows carry labels in place, and no key is drawn."
+        "evidence": "Every line is labelled in place (HTTPS, SQL) and boxes are titled; no unlabelled mark, only dark boxes with blue arrows."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The caption Internet banking system: deployment in the Production environment gives diagram type and scope."
+        "evidence": "Subtitle names the Internet banking system and its deployment view for Production, below the headline."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold navy title and navy caption on white."
+        "evidence": "The long near-black headline about two Linux servers and the Production subtitle both read crisply against the plain white slide background."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Node titles with icons and bold application names (Web application (Java), PostgreSQL database) name each target."
+        "evidence": "HTTPS and SQL sit on the lines between the three node boxes they describe."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title says Linux servers, AWS Fargate tasks and Amazon Aurora instances, matching the node titles."
+        "evidence": "Headline Linux servers, AWS Fargate tasks and Aurora instances match the node headers."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: nested frames with three cards and two arrows."
+        "evidence": "No bars; the slide shows nested boxes with two arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VPC is expanded in the frame title Virtual private cloud (VPC); nothing else is shortened."
+        "evidence": "VPC is spelled out as Virtual private cloud (VPC) in the node header."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy app text on white; the grey node titles are mid-dark grey on white."
+        "evidence": "Grey node headers and dark card text on white are well above 4.5:1."
       }
     }
   },
@@ -235,6 +235,70 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Blue HTTPS and SQL labels and slate frame titles on white are above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ca3bc63ea3e09efaa4778a33d51fe0cce02233b46cf68b2caddfa6263af987d4",
+      "checklist": "sha256:afaa470cf5f310401bf70c9541daebbcd60d25969b313e7cf6e709cf0ba3ce2f",
+      "images": {
+        "house": "sha256:34221a8a8a3b9c24390c5708f6880dcc8a42d8584c58e398ee3b2309c7aa7938"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "deployment-view-environment": {
+            "answer": "yes",
+            "evidence": "Title describes servers, tasks and instances, and the caption reads Internet banking system: deployment in the Production environment, one environment."
+          },
+          "deployment-view-host-tree": {
+            "answer": "yes",
+            "evidence": "AWS region eu-west-1 contains Virtual private cloud, which contains Linux servers ×2, AWS Fargate ×3 and Amazon Aurora ×2 frames enclosing their applications."
+          },
+          "deployment-view-container-instance": {
+            "answer": "no",
+            "evidence": "Each node frame holds one app item such as Web application (Java) with 1 per host, but nothing separates the logical container from its runtime instance or labels either."
+          },
+          "deployment-view-instance-count": {
+            "answer": "yes",
+            "evidence": "Node titles carry ×2, ×3, ×2 for hosts and each app says 1 per host for instances."
+          },
+          "deployment-view-runtime-level": {
+            "answer": "yes",
+            "evidence": "Region, VPC, Linux servers, Fargate and Aurora are drawn as typed nodes with AWS icons that locate the three applications."
+          },
+          "deployment-view-key": {
+            "answer": "n/a",
+            "evidence": "No unlabelled line style, border or mark: nested frames are titled, the HTTPS and SQL arrows carry labels in place, and no key is drawn."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The caption Internet banking system: deployment in the Production environment gives diagram type and scope."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy title and navy caption on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Node titles with icons and bold application names (Web application (Java), PostgreSQL database) name each target."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title says Linux servers, AWS Fargate tasks and Amazon Aurora instances, matching the node titles."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: nested frames with three cards and two arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VPC is expanded in the frame title Virtual private cloud (VPC); nothing else is shortened."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy app text on white; the grey node titles are mid-dark grey on white."
           }
         }
       }

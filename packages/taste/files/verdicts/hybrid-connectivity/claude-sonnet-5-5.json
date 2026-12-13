@@ -1,7 +1,7 @@
 {
   "block": "hybrid-connectivity",
   "definition": "sha256:f23b30e50f02e161368f11f6a41440f0e996cc0680f48d29ad4312d9c2594da1",
-  "checklist": "sha256:fd1fe19480d9b6408d941c50f1308088cbd7c770ec390fefccd8607602fc4d43",
+  "checklist": "sha256:29c9f9f5bfcbda13e7e0913c964ff69ec546128fedab55befca44961ef807403",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,31 +14,31 @@
     "house": {
       "hybrid-connectivity-demarcation": {
         "answer": "yes",
-        "evidence": "Two separate boxes, On-premises and AWS Cloud, with the connection lines crossing the gap between them."
+        "evidence": "Separate boxes titled On-premises and AWS Cloud, with the gap between them crossed by the two links, Equinix DC2 named."
       },
       "hybrid-connectivity-termination": {
         "answer": "yes",
-        "evidence": "Core router (Cisco ASR) connects to Transit gateway (AWS) and VPN device (FortiGate) connects to VPN gateway (AWS)."
+        "evidence": "Core router connects to Transit gateway, and VPN device (FortiGate) to VPN gateway, each end named."
       },
       "hybrid-connectivity-capacity": {
         "answer": "yes",
-        "evidence": "The grey link reads Direct Connect, Equinix DC2, 10 Gbps and the blue link reads IPsec VPN, 1.25 Gbps/tunnel."
+        "evidence": "Labels give Direct Connect 10 Gbps and IPsec VPN 1.25 Gbps/tunnel."
       },
       "hybrid-connectivity-path-role": {
         "answer": "yes",
-        "evidence": "The grey line is labelled Normal traffic and the heavier blue line says Takes over on failure, matching the title."
+        "evidence": "Grey line says Normal traffic; blue line says Takes over on failure."
       },
       "hybrid-connectivity-scope": {
         "answer": "yes",
-        "evidence": "Only the two on-prem devices, the two cloud gateways and the two circuits are drawn; no routing protocol detail."
+        "evidence": "Only four devices and two links, no routing protocols or subnets."
       },
       "hybrid-connectivity-key": {
         "answer": "yes",
-        "evidence": "Both lines state their role and technology in place; the single heavier blue route is the backup VPN the title is about; no key drawn."
+        "evidence": "Both lines carry their own label, blue marks the failover route as the headline says; no key drawn."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold navy title on white; box titles On-premises and AWS Cloud are mid-grey on white and legible."
+        "evidence": "Dark navy headline on white."
       }
     }
   },
@@ -207,6 +207,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Near-black headline on white; slate zone titles On-premises and AWS Cloud on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:f23b30e50f02e161368f11f6a41440f0e996cc0680f48d29ad4312d9c2594da1",
+      "checklist": "sha256:fd1fe19480d9b6408d941c50f1308088cbd7c770ec390fefccd8607602fc4d43",
+      "images": {
+        "house": "sha256:b39a1b40e355efba18351590635ba9ae4a63fd7fd49c11868ea6d0ef3699f803"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hybrid-connectivity-demarcation": {
+            "answer": "yes",
+            "evidence": "Two separate boxes, On-premises and AWS Cloud, with the connection lines crossing the gap between them."
+          },
+          "hybrid-connectivity-termination": {
+            "answer": "yes",
+            "evidence": "Core router (Cisco ASR) connects to Transit gateway (AWS) and VPN device (FortiGate) connects to VPN gateway (AWS)."
+          },
+          "hybrid-connectivity-capacity": {
+            "answer": "yes",
+            "evidence": "The grey link reads Direct Connect, Equinix DC2, 10 Gbps and the blue link reads IPsec VPN, 1.25 Gbps/tunnel."
+          },
+          "hybrid-connectivity-path-role": {
+            "answer": "yes",
+            "evidence": "The grey line is labelled Normal traffic and the heavier blue line says Takes over on failure, matching the title."
+          },
+          "hybrid-connectivity-scope": {
+            "answer": "yes",
+            "evidence": "Only the two on-prem devices, the two cloud gateways and the two circuits are drawn; no routing protocol detail."
+          },
+          "hybrid-connectivity-key": {
+            "answer": "yes",
+            "evidence": "Both lines state their role and technology in place; the single heavier blue route is the backup VPN the title is about; no key drawn."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold navy title on white; box titles On-premises and AWS Cloud are mid-grey on white and legible."
           }
         }
       }

@@ -82,7 +82,7 @@ export function deploymentParts(
       layer: heading(host),
       type,
       technology,
-      does: [does.trim(), `${each.trim()} per host`].filter(Boolean).join("\n"),
+      does: [does.trim(), `${each.trim()} instance per host`].filter(Boolean).join("\n"),
       icon,
     })),
     zones: hosts.map(({ name, icon, within = "" }) => ({

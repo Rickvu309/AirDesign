@@ -37,7 +37,7 @@ const element = (name: string, zone: string, type: string, icon: string, does = 
 const zones: readonly Ranked[] = [
   { name: "Internet", rank: "untrusted" },
   { name: "Edge", rank: "low trust" },
-  { name: "Data", rank: "restricted" },
+  { name: "Data", rank: "high trust" },
 ]
 
 const elements: readonly Element[] = [
@@ -121,7 +121,7 @@ export const trustZones = defineBlock({
   purpose: "Show zones ranked by trust and the gate and policy at each crossing.",
   guidance: [
     "Use `threat-model` for STRIDE threats and mitigations and `architecture` for zones without a trust rank or controls.",
-    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and restricted for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
+    `List the zones in \`zones\` from least to most trusted, each with its \`rank\`, such as untrusted for Internet, low trust for Edge and high trust for Data. Put each part in its zone, the gate first. Set each gate's type to its control, such as Web application firewall, Firewall or Private endpoint, and say in its \`does\` what it allows, such as "Allows HTTPS from the internet". Link each crossing to the gate, with the protocol in \`over\`. Say once in \`denied\` what happens to all other traffic. Up to ${String(limits.zones)} zones on a wide slide and ${String(limits.standardZones)} on a 4:3 slide, with up to ${String(limits.across)} parts each; split it beyond that. Name the parts of the route to light in \`path\`, in calling order; without it the block lights the longest route from an entry part, and \`path: []\` lights none.`,
   ].join("\n\n"),
   layout: "graph",
   minimum: (props) =>

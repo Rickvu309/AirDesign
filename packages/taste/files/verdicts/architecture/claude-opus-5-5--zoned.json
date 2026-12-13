@@ -2,7 +2,7 @@
   "block": "architecture",
   "variant": "zoned",
   "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
-  "checklist": "sha256:1a613a54b565ff00302f7c9bb7493c4ab63f30d1d453ad7b55d2738a7d2b8768",
+  "checklist": "sha256:53ef42f26279cb11d0391077fca237289b1ed08b79eb152259f5501332471301",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -15,35 +15,35 @@
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Both blue arrows carry 'Gets status HTTPS' and 'Forwards ID HTTPS'; the outer frame reads Order network and the inner frames Public subnet and Private subnet with their lock icons, so every border is named in place and no key is drawn."
+        "evidence": "Both blue arrows carry labels ('Gets status HTTPS', 'Forwards ID HTTPS'); the nested grey boxes are titled Order network, Public subnet and Private subnet with their icons, so nothing needs a key and none is shown."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Web shop arrows to Gateway and Gateway arrows to Orders API, each with one arrowhead at the dependency end."
+        "evidence": "Two lines, each with one arrowhead: Web shop → Gateway and Gateway → Orders API, both pointing toward the dependency."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "'Gets status' and 'Forwards ID' state the purpose of each hop and read left to right with the arrows."
+        "evidence": "Labels 'Gets status' and 'Forwards ID' state what each call does and read left to right along the arrows."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both hops between the React shop, the ALB gateway and the Go API name HTTPS beneath the intent."
+        "evidence": "Both cross-container hops name HTTPS under the intent label."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Three peer containers (Web shop React, Gateway ALB, Orders API Go) with only network frames around them, no internal components."
+        "evidence": "The three runtime elements (React Web shop, ALB Gateway, Go Orders API) are peers at container level; the subnets act only as enclosing network boundaries."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "Every frame has a title: Order network, Public subnet, Private subnet; the Web shop outside carries an 'Internet' heading."
+        "evidence": "The outer boundary is titled 'Order network' with a purple icon; the inner ones are 'Public subnet' (green lock) and 'Private subnet' (teal lock)."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Both relationships are drawn in the same thick blue with a solid triangle head; there are no other line types."
+        "evidence": "Both relationships are the same request type and use the identical thick blue line with a filled arrowhead."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Gateway is boxed in the Public subnet frame and Orders API in the Private subnet frame, both inside the Order network frame."
+        "evidence": "Gateway is drawn inside the Public subnet box and Orders API inside the Private subnet box, both nested in the Order network rectangle."
       }
     }
   },
@@ -724,6 +724,50 @@
           "architecture-group-enclosure": {
             "answer": "yes",
             "evidence": "Gateway is enclosed by the Public subnet frame and Orders API by the Private subnet frame, and both sit inside the Order network frame."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
+      "checklist": "sha256:1a613a54b565ff00302f7c9bb7493c4ab63f30d1d453ad7b55d2738a7d2b8768",
+      "images": {
+        "house": "sha256:cbeb53b4d3841a2645936f30e840c188f0cc5639d10e6e759ddece2a5e080ca6"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Both blue arrows carry 'Gets status HTTPS' and 'Forwards ID HTTPS'; the outer frame reads Order network and the inner frames Public subnet and Private subnet with their lock icons, so every border is named in place and no key is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Web shop arrows to Gateway and Gateway arrows to Orders API, each with one arrowhead at the dependency end."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "'Gets status' and 'Forwards ID' state the purpose of each hop and read left to right with the arrows."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both hops between the React shop, the ALB gateway and the Go API name HTTPS beneath the intent."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Three peer containers (Web shop React, Gateway ALB, Orders API Go) with only network frames around them, no internal components."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Every frame has a title: Order network, Public subnet, Private subnet; the Web shop outside carries an 'Internet' heading."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both relationships are drawn in the same thick blue with a solid triangle head; there are no other line types."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway is boxed in the Public subnet frame and Orders API in the Private subnet frame, both inside the Order network frame."
           }
         }
       }

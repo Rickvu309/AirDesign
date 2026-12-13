@@ -151,13 +151,12 @@ export function serviceCard(
   ]
   const tile = tileOf(kit, attach === "tile" ? key : `${key} tile`, words.icon, state, side ?? look.tile)
   const outer = attach === "tile" ? `${key} component` : key
-  if (beside)
-    return drawBlock({
+  if (beside) {
+    const row = {
       type: "frame",
-      name: outer,
+      name: attach === "tile" ? outer : key,
       props: {
-        ...place,
-        ...grown(place),
+        ...(attach === "tile" ? { ...place, ...grown(place) } : { sizing: { w: "fill", h: "fill" } }),
         strokes: [{ kind: "solid", color: { var: "background" }, opacity: 0 }],
         stroke: { weight: 0, align: "inside", dash: "solid" },
         layout: { mode: "row", gap: look.gap, padding: noPadding, align: "center-left" },
@@ -174,7 +173,15 @@ export function serviceCard(
           children: text,
         },
       ],
+    } satisfies TemplateNode
+    if (attach === "tile") return drawBlock(row)
+    return drawBlock({
+      type: "frame",
+      name: `${key} component`,
+      props: { ...place, ...grown(place), layout: { mode: "column", gap: 0, padding: noPadding, align: "top-left" } },
+      children: [row],
     })
+  }
   return drawBlock({
     type: "frame",
     name: outer,

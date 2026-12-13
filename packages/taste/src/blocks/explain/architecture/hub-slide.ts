@@ -67,10 +67,19 @@ export function hubSlide(
   )
   const need = Math.ceil(said) + pad + pad + pad
   const count = new Set(layers).size
-  const sized = (crowded: boolean) => {
-    const form: ServiceForm = crowded ? "compact" : "spacious"
-    const member = kit.number(crowded ? "{sizing.zoneService.compactTile}" : "{sizing.zoneService.tile}")
+  const sized = (level: number) => {
+    const crowded = level > 0
+    const rows = level > 1
+    const form: ServiceForm = rows ? "beside" : crowded ? "compact" : "spacious"
+    const member = kit.number(
+      rows
+        ? "{sizing.zoneService.besideTile}"
+        : crowded
+          ? "{sizing.zoneService.compactTile}"
+          : "{sizing.zoneService.tile}",
+    )
     const hub = kit.number(crowded ? "{sizing.zoneService.compactHub}" : "{sizing.zoneService.hub}")
+    const beside = rows ? member + kit.number("{space.200}") : 0
     const textWide = Math.max(
       ...parts.map((part) => {
         const words = wordsOf(part)
@@ -83,16 +92,28 @@ export function hubSlide(
         )
       }),
     )
-    const fieldW = Math.min(Math.max(member, textWide) + pad + pad, Math.floor((width - need * (count - 1)) / count))
+    const fieldW = Math.min(
+      Math.max(member, textWide + beside) + pad + pad,
+      Math.floor((width - need * (count - 1)) / count),
+    )
     const cardW = fieldW - pad - pad
     const sideOf = (part: ZonePart) => (lone(part) ? hub : member)
-    const cardOf = (part: ZonePart) => serviceHeight(kit, wordsOf(part), form, cardW) - member + sideOf(part)
+    const cardOf = (part: ZonePart) =>
+      lone(part)
+        ? serviceHeight(kit, wordsOf(part), crowded ? "compact" : "spacious", cardW) -
+          kit.number(crowded ? "{sizing.zoneService.compactTile}" : "{sizing.zoneService.tile}") +
+          hub
+        : serviceHeight(kit, wordsOf(part), form, cardW)
     const cardH = Math.max(...parts.filter((part) => !lone(part)).map(cardOf), 0)
-    return { crowded, form, member, hub, fieldW, cardW, sideOf, cardOf, cardH }
+    return { crowded, rows, form, member, hub, fieldW, cardW, sideOf, cardOf, cardH }
   }
-  const roomy = sized(most > 2)
-  const { crowded, form, hub, fieldW, cardW, sideOf, cardOf, cardH } =
-    !roomy.crowded && roomy.cardH * most > room ? sized(true) : roomy
+  const fits = (sizes: ReturnType<typeof sized>) => sizes.cardH * most <= room
+  const [roomy, crowded1] = [sized(most > 2 ? 1 : 0), sized(1)]
+  const { crowded, rows, form, hub, fieldW, cardW, sideOf, cardOf, cardH } = fits(roomy)
+    ? roomy
+    : fits(crowded1)
+      ? crowded1
+      : sized(2)
   const pitch = count > 1 ? (width - fieldW) / (count - 1) : 0
   const centerOf = (rank: number) => Math.round(fieldW / 2 + rank * pitch)
   const tiles = new Map<string, Box>()
@@ -105,7 +126,10 @@ export function hubSlide(
       const y = Math.round(top + row * slot + (slot - h) / 2)
       const x = centerOf(rank) - Math.round(cardW / 2)
       cards.set(part.name.trim(), { x, y, w: cardW, h })
-      tiles.set(part.name.trim(), { x: centerOf(rank) - side / 2, y, w: side, h: side })
+      tiles.set(
+        part.name.trim(),
+        rows && !lone(part) ? { x, y, w: cardW, h } : { x: centerOf(rank) - side / 2, y, w: side, h: side },
+      )
     })
   })
   const widest = columns.find((column) => column.length === most)!
@@ -167,7 +191,7 @@ export function hubSlide(
       ? Math.max(startX + pad, Math.min(Math.max(startX + clear, sent.x + sent.w + pad), fieldOf(toRank).left - room))
       : lone(byName.get(to)!)
         ? Math.min(endX - pad, Math.max(Math.min(endX - clear, met.x - pad), fieldOf(fromRank).right + room))
-        : (fieldOf(fromRank).right + fieldOf(toRank).left) / 2
+        : fieldOf(toRank).left - pad
     const level = Math.abs(startY - endY) < 1
     const first = level ? endX - startX : channel - startX
     const rise = level ? 0 : Math.abs(endY - startY)
@@ -199,7 +223,7 @@ export function hubSlide(
         state: path.includes(part.name.trim()) ? "path" : "plain",
         form: lone(part) ? (crowded ? "compact" : "spacious") : form,
         place: at(card.x - dx, card.y - dy, card.w, card.h),
-        attach: "tile",
+        attach: rows && !lone(part) ? "card" : "tile",
         ...(lone(part) ? { tile: hub } : {}),
       })
     })

@@ -1,7 +1,7 @@
 {
   "block": "high-availability",
   "definition": "sha256:308a6eb301df3664abb28c178217542fb5f0eb2f57e635004d7db45a50e87340",
-  "checklist": "sha256:3b3ed21dd020219cb5bcb54b6c8808b48b9285d220b5563bed31ff26a8f1b275",
+  "checklist": "sha256:762c837f213e8eb067629645988208baf4488be79852608661a77d7b6acaca93",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,31 +14,31 @@
     "house": {
       "high-availability-one-region": {
         "answer": "yes",
-        "evidence": "Heading AWS Region eu-west-1 (Ireland) holds zones eu-west-1a and eu-west-1b, and the note under Checkout ALB says Normally both zones serve traffic."
+        "evidence": "AWS Region eu-west-1 (Ireland) heads two zone bands, 1a and 1b, with the note Normally both zones serve traffic."
       },
       "high-availability-mirrored-roles": {
         "answer": "yes",
-        "evidence": "EC2 1a pairs with EC2 1b (both Web server) and Old primary pairs with New primary (RDS), stacked in matching positions in each zone."
+        "evidence": "EC2 1a pairs with EC2 1b as web servers, and Old primary pairs with New primary as RDS."
       },
       "high-availability-shared-group": {
         "answer": "yes",
-        "evidence": "The region heading right side says Auto Scaling group and RDS Multi-AZ span both zones, and the Checkout ALB sits outside both zones with lines reaching each."
+        "evidence": "Region header states Auto Scaling group and RDS Multi-AZ span both zones; Checkout ALB feeds both."
       },
       "high-availability-health-and-route": {
         "answer": "yes",
-        "evidence": "eu-west-1a is offline with an X icon and a dashed Check failed line; the blue Check passed line goes through eu-west-1b to EC2 1b and New primary."
+        "evidence": "eu-west-1a is offline, dashed Check failed HTTP to it, blue Check passed HTTP to EC2 1b and SQL to New primary."
       },
       "high-availability-scoped-path": {
         "answer": "yes",
-        "evidence": "Only the web server and database replicas per zone are drawn; the data role is called out as Old primary versus Promoted RDS standby because it affects the surviving route."
+        "evidence": "Only ALB, EC2 and database per zone; the promoted standby is called out because it carries the surviving SQL route."
       },
       "high-availability-key": {
         "answer": "yes",
-        "evidence": "Dashed grey lines are labelled Check failed and the zone header says offline; the heavy blue route is labelled Check passed and serves traffic; no key drawn."
+        "evidence": "Dashed grey and solid blue lines are labelled in place by Check failed and Check passed, plus offline and serves traffic icons."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The dark navy title and region heading are on white, and the grey subtitle text on the right is a mid-dark grey on white well above 4.5:1."
+        "evidence": "Dark headline and region heading on white; grey 1a text is still dark enough."
       }
     }
   },
@@ -207,6 +207,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Dark navy headline and region title on white, and the grey zone tab text on light grey exceeds 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:308a6eb301df3664abb28c178217542fb5f0eb2f57e635004d7db45a50e87340",
+      "checklist": "sha256:3b3ed21dd020219cb5bcb54b6c8808b48b9285d220b5563bed31ff26a8f1b275",
+      "images": {
+        "house": "sha256:dab8db96de447293973f18160b632b170b5144faf1551d550c765838cd1d1d0e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "high-availability-one-region": {
+            "answer": "yes",
+            "evidence": "Heading AWS Region eu-west-1 (Ireland) holds zones eu-west-1a and eu-west-1b, and the note under Checkout ALB says Normally both zones serve traffic."
+          },
+          "high-availability-mirrored-roles": {
+            "answer": "yes",
+            "evidence": "EC2 1a pairs with EC2 1b (both Web server) and Old primary pairs with New primary (RDS), stacked in matching positions in each zone."
+          },
+          "high-availability-shared-group": {
+            "answer": "yes",
+            "evidence": "The region heading right side says Auto Scaling group and RDS Multi-AZ span both zones, and the Checkout ALB sits outside both zones with lines reaching each."
+          },
+          "high-availability-health-and-route": {
+            "answer": "yes",
+            "evidence": "eu-west-1a is offline with an X icon and a dashed Check failed line; the blue Check passed line goes through eu-west-1b to EC2 1b and New primary."
+          },
+          "high-availability-scoped-path": {
+            "answer": "yes",
+            "evidence": "Only the web server and database replicas per zone are drawn; the data role is called out as Old primary versus Promoted RDS standby because it affects the surviving route."
+          },
+          "high-availability-key": {
+            "answer": "yes",
+            "evidence": "Dashed grey lines are labelled Check failed and the zone header says offline; the heavy blue route is labelled Check passed and serves traffic; no key drawn."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The dark navy title and region heading are on white, and the grey subtitle text on the right is a mid-dark grey on white well above 4.5:1."
           }
         }
       }

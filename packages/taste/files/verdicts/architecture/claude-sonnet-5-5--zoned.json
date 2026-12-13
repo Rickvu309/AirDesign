@@ -2,7 +2,7 @@
   "block": "architecture",
   "variant": "zoned",
   "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
-  "checklist": "sha256:1a613a54b565ff00302f7c9bb7493c4ab63f30d1d453ad7b55d2738a7d2b8768",
+  "checklist": "sha256:53ef42f26279cb11d0391077fca237289b1ed08b79eb152259f5501332471301",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -15,35 +15,35 @@
     "house": {
       "architecture-key": {
         "answer": "yes",
-        "evidence": "Both arrows are labelled in place (Gets status HTTPS, Forwards ID HTTPS), the subnet frames are named, and the single blue route is the point of the slide; no key is drawn."
+        "evidence": "Blue lines are labelled Gets status and Forwards ID in place, zones carry their own titles; no key needed or drawn."
       },
       "architecture-one-way-lines": {
         "answer": "yes",
-        "evidence": "Two lines, each with one arrowhead: Web shop into Gateway, and Gateway into Orders API."
+        "evidence": "Two lines, Web shop to Gateway and Gateway to Orders API, each with one arrowhead at the target."
       },
       "architecture-line-labels": {
         "answer": "yes",
-        "evidence": "Gets status and Forwards ID state intent, read in the arrow direction, and are more specific than Uses."
+        "evidence": "Labels Gets status and Forwards ID state intent, are not just Uses, and read with the arrow."
       },
       "architecture-protocol": {
         "answer": "yes",
-        "evidence": "Both lines carry HTTPS under the verb, joining Web shop to Gateway and Gateway to Orders API."
+        "evidence": "Both labels carry HTTPS beneath the intent text."
       },
       "architecture-one-level": {
         "answer": "yes",
-        "evidence": "Three containers (Web shop, Gateway on ALB, Orders API in Go) plus network frames; no components or instances are drawn inside them."
+        "evidence": "Three elements only (Web shop, Gateway, Orders API) at container level; subnets are the only extra context."
       },
       "architecture-group-named": {
         "answer": "yes",
-        "evidence": "Order network, Public subnet and Private subnet each have a title with an icon; Internet is only a caption above Web shop, with no boundary."
+        "evidence": "Boundaries are titled Order network, Public subnet and Private subnet, each with an icon."
       },
       "architecture-consistent-lines": {
         "answer": "yes",
-        "evidence": "Both relationships are the same request-forwarding kind, drawn identically as thick blue lines with one filled arrowhead."
+        "evidence": "Both relationships use the same thick blue line with one arrowhead; they are the highlighted route."
       },
       "architecture-group-enclosure": {
         "answer": "yes",
-        "evidence": "Gateway is inside the Public subnet frame and Orders API inside the Private subnet frame, both enclosed by the larger Order network box."
+        "evidence": "Gateway sits inside the Public subnet box and Orders API inside the Private subnet box, both inside the Order network box."
       }
     }
   },
@@ -724,6 +724,50 @@
           "architecture-group-enclosure": {
             "answer": "yes",
             "evidence": "Gateway is inside the Public subnet frame, Orders API inside the Private subnet frame, and both are inside the Order network outline."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4e7eb68122a57c07c84c56cc54d7eab35e04a566a8ae2d75cbcd41fc4c4efe7b",
+      "checklist": "sha256:1a613a54b565ff00302f7c9bb7493c4ab63f30d1d453ad7b55d2738a7d2b8768",
+      "images": {
+        "house": "sha256:cbeb53b4d3841a2645936f30e840c188f0cc5639d10e6e759ddece2a5e080ca6"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "architecture-key": {
+            "answer": "yes",
+            "evidence": "Both arrows are labelled in place (Gets status HTTPS, Forwards ID HTTPS), the subnet frames are named, and the single blue route is the point of the slide; no key is drawn."
+          },
+          "architecture-one-way-lines": {
+            "answer": "yes",
+            "evidence": "Two lines, each with one arrowhead: Web shop into Gateway, and Gateway into Orders API."
+          },
+          "architecture-line-labels": {
+            "answer": "yes",
+            "evidence": "Gets status and Forwards ID state intent, read in the arrow direction, and are more specific than Uses."
+          },
+          "architecture-protocol": {
+            "answer": "yes",
+            "evidence": "Both lines carry HTTPS under the verb, joining Web shop to Gateway and Gateway to Orders API."
+          },
+          "architecture-one-level": {
+            "answer": "yes",
+            "evidence": "Three containers (Web shop, Gateway on ALB, Orders API in Go) plus network frames; no components or instances are drawn inside them."
+          },
+          "architecture-group-named": {
+            "answer": "yes",
+            "evidence": "Order network, Public subnet and Private subnet each have a title with an icon; Internet is only a caption above Web shop, with no boundary."
+          },
+          "architecture-consistent-lines": {
+            "answer": "yes",
+            "evidence": "Both relationships are the same request-forwarding kind, drawn identically as thick blue lines with one filled arrowhead."
+          },
+          "architecture-group-enclosure": {
+            "answer": "yes",
+            "evidence": "Gateway is inside the Public subnet frame and Orders API inside the Private subnet frame, both enclosed by the larger Order network box."
           }
         }
       }

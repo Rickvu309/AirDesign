@@ -2,7 +2,7 @@
   "block": "hub-and-spoke-network",
   "variant": "poster",
   "definition": "sha256:2b0986ddb14c1f6b49a9297b84252791dd36edb3030cc1e3582a55e26b8f708b",
-  "checklist": "sha256:89db410f53fa4777fe141f2d0f585e78a3c6867ae306a6d45351d8606a986798",
+  "checklist": "sha256:55035be065fcfc72fe9fefc99a60e886caf2ca78d3dbc3cd7603abace01ff79b",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -15,47 +15,47 @@
     "house": {
       "hub-and-spoke-network-peer-networks": {
         "answer": "yes",
-        "evidence": "Six dashed spoke frames (Web, Ops, Dev, Shop, Data, Find) connect to the Hub 10.0.0.0/16 frame, and the key says unlabelled line means VNet peering."
+        "evidence": "Six spoke frames (Web, Ops, Dev, Shop, Data, Find) connect to Hub 10.0.0.0/16, key says unlabelled line is VNet peering."
       },
       "hub-and-spoke-network-transit-policy": {
         "answer": "yes",
-        "evidence": "The subtitle line reads Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall."
+        "evidence": "Subtitle gives Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall."
       },
       "hub-and-spoke-network-traced-path": {
         "answer": "yes",
-        "evidence": "A thick blue line goes from Web app into Azure Firewall (Checks traffic), and a second blue line from the firewall to Shop API."
+        "evidence": "Thick blue line goes Web app into Azure Firewall and out to Shop API."
       },
       "hub-and-spoke-network-data-versus-attachment": {
         "answer": "yes",
-        "evidence": "Thick blue for the route versus thin grey for the other four spoke peering lines, with Azure Firewall in the hub as the forwarding card."
+        "evidence": "Thick blue lines are the route; thin grey lines from Ops, Dev, Data and Find are peering, all meeting the firewall card."
       },
       "hub-and-spoke-network-steps": {
         "answer": "n/a",
-        "evidence": "No numbered hops: the blue route is two plain arrows, Web app to Azure Firewall to Shop API."
+        "evidence": "No numbered hops: the highlighted route is two thick blue arrows, Web app into Azure Firewall and out to Shop API, with no numerals anywhere on the slide."
       },
       "hub-and-spoke-network-key": {
         "answer": "yes",
-        "evidence": "The key explains the unlabelled grey line (VNet peering), the dashed frame (virtual network) and the thick line (the route); Flow logs is labelled in place."
+        "evidence": "Bottom legend names dashed frame as VNet, unlabelled line as VNet peering and thick line as the route; Flow logs arrow is labelled in place."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each card has a type word, bold name and role, such as FIREWALL / Azure Firewall / Checks traffic."
+        "evidence": "Flow logs sits beside the arrow from the firewall card to Azure Monitor."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title, subtitle and cards all use Azure Firewall and Web and Shop spoke names consistently."
+        "evidence": "Azure Firewall is used the same in headline, subtitle and card."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars with category labels: dashed network frames with cards and routed lines."
+        "evidence": "No bars; dashed VNet frames with cards."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "VNet is expanded in the key (virtual network (VNet)) before use; nothing else is abbreviated."
+        "evidence": "VNet is expanded in the legend as virtual network (VNet)."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy text on light grey cards and white, and the key text is dark on white."
+        "evidence": "Bold black card names such as Azure Firewall and Shop API, uppercase type tags and the dark footer legend are crisp against pale grey and white."
       }
     }
   },
@@ -112,6 +112,62 @@
           "label-contrast": {
             "answer": "yes",
             "evidence": "Black 'Flow logs' text on white; key labels are dark on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2b0986ddb14c1f6b49a9297b84252791dd36edb3030cc1e3582a55e26b8f708b",
+      "checklist": "sha256:89db410f53fa4777fe141f2d0f585e78a3c6867ae306a6d45351d8606a986798",
+      "images": {
+        "house": "sha256:543fd5579d5206fd7327e3256e1a249f7df1201f5ba2d9bc4b5f42cc2e11a2e5"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hub-and-spoke-network-peer-networks": {
+            "answer": "yes",
+            "evidence": "Six dashed spoke frames (Web, Ops, Dev, Shop, Data, Find) connect to the Hub 10.0.0.0/16 frame, and the key says unlabelled line means VNet peering."
+          },
+          "hub-and-spoke-network-transit-policy": {
+            "answer": "yes",
+            "evidence": "The subtitle line reads Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall."
+          },
+          "hub-and-spoke-network-traced-path": {
+            "answer": "yes",
+            "evidence": "A thick blue line goes from Web app into Azure Firewall (Checks traffic), and a second blue line from the firewall to Shop API."
+          },
+          "hub-and-spoke-network-data-versus-attachment": {
+            "answer": "yes",
+            "evidence": "Thick blue for the route versus thin grey for the other four spoke peering lines, with Azure Firewall in the hub as the forwarding card."
+          },
+          "hub-and-spoke-network-steps": {
+            "answer": "n/a",
+            "evidence": "No numbered hops: the blue route is two plain arrows, Web app to Azure Firewall to Shop API."
+          },
+          "hub-and-spoke-network-key": {
+            "answer": "yes",
+            "evidence": "The key explains the unlabelled grey line (VNet peering), the dashed frame (virtual network) and the thick line (the route); Flow logs is labelled in place."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each card has a type word, bold name and role, such as FIREWALL / Azure Firewall / Checks traffic."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title, subtitle and cards all use Azure Firewall and Web and Shop spoke names consistently."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars with category labels: dashed network frames with cards and routed lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "VNet is expanded in the key (virtual network (VNet)) before use; nothing else is abbreviated."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy text on light grey cards and white, and the key text is dark on white."
           }
         }
       }

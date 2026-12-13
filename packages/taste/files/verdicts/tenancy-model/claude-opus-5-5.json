@@ -1,7 +1,7 @@
 {
   "block": "tenancy-model",
   "definition": "sha256:696b1ddf7d40d4c978134582b32cf6d6c8702ea06e7dff169d6b58ccc9e165e5",
-  "checklist": "sha256:cb44088e396dbadcb5be1bfdb3f2c8a3f4bebf90b11be7b79445820a0d5d0c48",
+  "checklist": "sha256:52932303e865ec5022514a602c1a55bbbffd5d124a87cd8be4a10f20dec0e627",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -14,31 +14,31 @@
     "house": {
       "tenancy-model-assignment": {
         "answer": "yes",
-        "evidence": "Acme, Birch and Cobalt each send HTTPS into Shop app; Shop app's grey PostgreSQL line goes to the 'Acme, Birch' frame and its blue one to the 'Cobalt only' frame."
+        "evidence": "Acme, Birch and Cobalt each send HTTPS into Shop app; the storage boxes are headed 'Acme, Birch' (Shared orders) and 'Cobalt only' (Cobalt orders)."
       },
       "tenancy-model-tier-model": {
         "answer": "yes",
-        "evidence": "Headings read 'App tier (pooled)' and 'Storage tier (bridged)', the latter holding both a shared and a single-tenant database."
+        "evidence": "Headings read 'App tier (pooled)' and 'Storage tier (bridged)'."
       },
       "tenancy-model-silo-owner": {
         "answer": "yes",
-        "evidence": "Cobalt orders sits in a frame titled 'Cobalt only', with the same Database / Aurora role as the shared store."
+        "evidence": "Cobalt orders sits in a box headed 'Cobalt only', with the same 'Database / Aurora' role as Shared orders."
       },
       "tenancy-model-shared-zone": {
         "answer": "yes",
-        "evidence": "Shop app sits in the App tier (pooled) frame fed by all three tenants, and Shared orders sits in a frame titled 'Acme, Birch'."
+        "evidence": "Shop app sits in the App tier (pooled) box fed by all three tenants; Shared orders is boxed under 'Acme, Birch'."
       },
       "tenancy-model-bridge-mapping": {
         "answer": "yes",
-        "evidence": "Under 'Storage tier (bridged)' both the Shared orders frame and the Cobalt orders frame are drawn side by side."
+        "evidence": "The bridged storage tier shows both the shared 'Shared orders' database and the dedicated 'Cobalt orders' database."
       },
       "tenancy-model-sharing-key": {
         "answer": "yes",
-        "evidence": "The thick blue HTTPS and PostgreSQL lines trace Cobalt's path to its own database, matching the title; grey lines and frames are all labelled in place."
+        "evidence": "The thick blue HTTPS/PostgreSQL route traces Cobalt to its own database, which is the title's point; grey lines are labelled too."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Title 'Only the premium tenant gets its own database' is dark navy on white."
+        "evidence": "Headline 'Only the premium tenant gets its own database' is bold navy on white."
       }
     }
   },
@@ -223,6 +223,46 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold title is near-black on white, and the grey tier headers are dark enough on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:696b1ddf7d40d4c978134582b32cf6d6c8702ea06e7dff169d6b58ccc9e165e5",
+      "checklist": "sha256:cb44088e396dbadcb5be1bfdb3f2c8a3f4bebf90b11be7b79445820a0d5d0c48",
+      "images": {
+        "house": "sha256:c53155e15b24be622d99a705a5de56c5239e516cbe0113af11f011ab11dbe86c"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "tenancy-model-assignment": {
+            "answer": "yes",
+            "evidence": "Acme, Birch and Cobalt each send HTTPS into Shop app; Shop app's grey PostgreSQL line goes to the 'Acme, Birch' frame and its blue one to the 'Cobalt only' frame."
+          },
+          "tenancy-model-tier-model": {
+            "answer": "yes",
+            "evidence": "Headings read 'App tier (pooled)' and 'Storage tier (bridged)', the latter holding both a shared and a single-tenant database."
+          },
+          "tenancy-model-silo-owner": {
+            "answer": "yes",
+            "evidence": "Cobalt orders sits in a frame titled 'Cobalt only', with the same Database / Aurora role as the shared store."
+          },
+          "tenancy-model-shared-zone": {
+            "answer": "yes",
+            "evidence": "Shop app sits in the App tier (pooled) frame fed by all three tenants, and Shared orders sits in a frame titled 'Acme, Birch'."
+          },
+          "tenancy-model-bridge-mapping": {
+            "answer": "yes",
+            "evidence": "Under 'Storage tier (bridged)' both the Shared orders frame and the Cobalt orders frame are drawn side by side."
+          },
+          "tenancy-model-sharing-key": {
+            "answer": "yes",
+            "evidence": "The thick blue HTTPS and PostgreSQL lines trace Cobalt's path to its own database, matching the title; grey lines and frames are all labelled in place."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Title 'Only the premium tenant gets its own database' is dark navy on white."
           }
         }
       }
