@@ -843,7 +843,6 @@
     "sizing.rows.row": 4,
     "sizing.rows.contextWeight": "{stroke.regular}",
     "sizing.rows.headRoom": 60,
-    "sizing.rows.stackedTile": "{part.node.tile.spacious}",
     "sizing.zoneService.badge": 44,
     "sizing.zoneService.slack": 1.1,
     "sizing.zoneService.hub": 168,
