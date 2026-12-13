@@ -96,7 +96,7 @@ function lifecycle(steps: readonly AuthStep[], tokens: readonly Token[], parts: 
       to,
       does: detail,
       action,
-      label: `${phase} ${type === "access-token" ? "access token" : tokenNames.get(type)!.replace(/^(Refresh|Authorization)/, (word) => word.toLowerCase())}`,
+      label: `${phase} ${type === "access-token" ? (check ? "JWT access token" : "access token") : tokenNames.get(type)!.replace(/^(Refresh|Authorization)/, (word) => word.toLowerCase())}`,
     }
   })
   for (const issuer of awaitingRefresh)
