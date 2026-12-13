@@ -202,6 +202,11 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
     ...(kit.number("{sizing.rows.stackedTile}") > tile["{sizing.rows.stackedTile}"] ? [leveled(kit, tile)] : []),
     ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { ...tile, "{sizing.rows.level}": 0 })] : []),
     leveled(kit, { ...tile, "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
+    leveled(kit, {
+      "{sizing.rows.stackedTile}": kit.number("{sizing.rows.tile}"),
+      "{sizing.rows.level}": 0,
+      "{sizing.rows.short}": 1,
+    }),
   ]
   const laidAt = (each: Kit) => {
     for (const tier of tiers(input, each, laying)) {
