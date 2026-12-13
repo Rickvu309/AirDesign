@@ -1,7 +1,7 @@
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { type TemplateNode, noPadding, originBox } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
-import { architectureInk } from "../line-layer.js"
+import { pathColor } from "../line-layer.js"
 import { aligns, textAfter, textLayer } from "../text-layer.js"
 import { cardLayer } from "../card-layer.js"
 import { iconLayer } from "../icon-layer.js"
@@ -84,11 +84,12 @@ export const node = definePart({
       icon: "{part.node.icon}",
       symbol: "{part.node.symbol}",
       title: "{part.node.title}",
-      radius: "{radius.large}",
-      outline: architectureInk.outline,
-      tileInset: "{space.250}",
+      radius: "{part.node.service.radius}",
+      outline: "{part.node.service.outline}",
+      selected: "{part.node.service.selected}",
+      tileInset: "{part.node.service.tileInset}",
       gap: "{part.node.icon.gap}",
-      stroke: "{stroke.icon}",
+      stroke: "{part.node.icon.weight}",
     },
     panel: {
       inset: "{part.node.panel.inset}",
@@ -218,7 +219,7 @@ export const node = definePart({
     const ringed =
       emphasis === "emphasised"
         ? serviceDetail
-          ? { color: architectureInk.color, weight: architectureInk.weight }
+          ? { color: pathColor, weight: service.selected }
           : { color: outline, weight }
         : serviceDetail
           ? { color: border, weight: service.outline }
@@ -269,7 +270,12 @@ function serviceCard(
   shaped: TemplateNode,
   icon: string,
   padding: number | `{${string}}`,
-  { icon: side, gap, stroke }: { icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
+  {
+    icon: side,
+    gap,
+    stroke,
+    selected,
+  }: { selected: `{${string}}`; icon: `{${string}}`; gap: `{${string}}`; stroke: `{${string}}` },
   beside: boolean,
   accent: boolean,
   tileInset: typeof padding | undefined,
@@ -279,8 +285,8 @@ function serviceCard(
   const name = shaped.name ?? "Node"
   const mark = iconLayer(`${name} icon`, icon, {
     side,
-    weight: accent ? architectureInk.weight : stroke,
-    color: accent ? architectureInk.color : "text",
+    weight: accent ? selected : stroke,
+    color: accent ? pathColor : "text",
   })
   const paint = {
     ...(radius === undefined ? {} : { radius }),

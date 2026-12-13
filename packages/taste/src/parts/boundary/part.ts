@@ -29,12 +29,15 @@ export const boundary = definePart({
       gap: "{part.boundary.zone.gap}",
       icon: "{part.boundary.zone.icon}",
       iconGap: "{part.boundary.zone.iconGap}",
-      iconWeight: "{stroke.icon}",
-      rule: "{color.rule}",
-      thin: "{stroke.thin}",
+      iconWeight: "{part.boundary.zone.iconWeight}",
+    },
+    band: {
+      radius: "{part.boundary.band.radius}",
+      rule: "{part.boundary.band.rule}",
+      inset: "{part.boundary.band.inset}",
     },
   },
-  build: ({ name, emphasis, outline, icon }, { weight, inset, gap, title, zone }, content, _kit, owner) => {
+  build: ({ name, emphasis, outline, icon }, { weight, inset, gap, title, zone, band }, content, _kit, owner) => {
     if (outline === "contents") return { type: "frame", name, children: content }
     const strokes: TemplateProps["strokes"] = [{ kind: "solid", color: { var: outlines[emphasis] } }]
     const stroke = { weight, align: "inside", dash: "dash" } as const
@@ -69,7 +72,7 @@ export const boundary = definePart({
           padding: framed
             ? { t: zone.inset, r: zone.inset, b: zone.inset, l: zone.inset }
             : outline === "band"
-              ? { ...noPadding, t: zone.gap, b: "{space.100}" }
+              ? { ...noPadding, t: zone.gap, b: band.inset }
               : noPadding,
           align: framed ? "top-left" : "top-center",
         },
@@ -80,9 +83,9 @@ export const boundary = definePart({
           ...frame,
           props: {
             ...frame.props,
-            radius: "{radius.xlarge}",
-            strokes: [{ kind: "solid", color: zone.rule }],
-            stroke: { weight: zone.thin, align: "inside", dash: "solid" },
+            radius: band.radius,
+            strokes: [{ kind: "solid", color: band.rule }],
+            stroke: { weight, align: "inside", dash: "solid" },
           },
         }
       return framed ? { ...frame, props: { ...frame.props, strokes, stroke } } : frame
