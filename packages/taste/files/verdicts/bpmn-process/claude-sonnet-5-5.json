@@ -1,6 +1,6 @@
 {
   "block": "bpmn-process",
-  "definition": "sha256:7bc41ca1aa3787a4dcb2704212c8cd4c6d0b512f84bd3dd8e2e707fb92d0e62d",
+  "definition": "sha256:897bd4a6c0de454e42bc56db7bc8e30827b61f9e00ab155724394a0f17a5ea09",
   "checklist": "sha256:77eef12227d8daa3d58846dad3a8167cb6b3f39cc14a9d8895d7632761b87daa",
   "judge": {
     "vendor": "anthropic",
@@ -8,69 +8,69 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:6c15753eecbd6dfc7441a03c7b186e7b55c828dfa0726204d486b638a11c22a8"
+    "house": "sha256:9e0983f8b6bc9d5dd51b92534b5dffa1943e1ddcdab76a9b89cf9544efc0eb9e"
   },
   "answers": {
     "house": {
       "bpmn-process-participants": {
         "answer": "yes",
-        "evidence": "Two separate named pools, Store on top and Bank below, each with a grey name header at left, joined by two dashed message flows (Payment request, Card decision); no lanes are used."
+        "evidence": "Two named pools, Store on top and Bank below, each with a grey name band, joined by the dashed message flows Payment request and Card decision."
       },
       "bpmn-process-flow-types": {
         "answer": "yes",
-        "evidence": "Solid arrows link tasks inside each pool, while the two vertical dashed grey lines between Store and Bank start with a small open circle and end in an open arrowhead."
+        "evidence": "Solid arrows order tasks inside each pool, while the two dashed vertical flows between Store and Bank start with a small open circle and end in an open arrowhead."
       },
       "bpmn-process-tasks": {
         "answer": "yes",
-        "evidence": "Request payment, Receive decision, Ship order, Cancel order, Authorise card and Settle funds are plain rectangles with one thin outline each; some are blue and bold-labelled but the border stays single and thin."
+        "evidence": "Request payment, Receive decision, Ship order, Cancel order, Authorise card and Settle funds are plain rectangles with one thin outline, blue or grey."
       },
       "bpmn-process-event-stage": {
         "answer": "yes",
-        "evidence": "Store starts with a thin single-ring circle (Order placed), Day end is a double-ring intermediate event with a clock, and Shipped, Cancelled and Settled are thick single-ring end circles; Bank begins with the single-ring Received message start."
+        "evidence": "Order placed is a thin single ring, Day end is a double ring in the middle of Bank's flow, and Shipped, Cancelled and Settled are thick single rings at the ends."
       },
       "bpmn-process-event-trigger": {
         "answer": "yes",
-        "evidence": "Day end is a double-ring intermediate event holding a clock face (catching timer), and Received holds an outline, unfilled envelope for catching the Payment request message."
+        "evidence": "Day end shows a clock in a double ring (catching timer), and Received shows an outline, unfilled envelope for a message catch."
       },
       "bpmn-process-gateway": {
         "answer": "yes",
-        "evidence": "One diamond with an X, labelled Approved?, sends the token down either the Yes branch to Ship order or the No branch to Cancel order; no parallel gateway appears, and none is needed."
+        "evidence": "The Approved? diamond has an X marker and sends the token along one branch only, Yes to Ship order or No to Cancel order."
       },
       "bpmn-process-distinct": {
         "answer": "yes",
-        "evidence": "The exclusive X gateway Approved? is easy to find, and the Day end intermediate event carries a clock marker so it is visibly typed."
+        "evidence": "An exclusive X gateway (Approved?) is present, plus a typed intermediate timer event (Day end) in the Bank pool."
       },
       "bpmn-process-order": {
         "answer": "yes",
-        "evidence": "Both pools read left to right with arrowheads, and the dashed vertical message flows, labelled Payment request and Card decision, show the hand-offs between Store and Bank."
+        "evidence": "Flow runs left to right in both pools from Order placed to Shipped or Cancelled and from Received to Settled, with dashed vertical hand-offs between pools labelled Payment request and Card decision."
       },
       "bpmn-process-notation-key": {
         "answer": "yes",
-        "evidence": "No key is shown; the dashed message flows carry text labels, events are named (Order placed, Shipped, Day end), and the gateway branches are labelled Yes and No, so nothing needs decoding."
+        "evidence": "No key is drawn: the X gateway, envelope, clock, ring weights and dashed message flows are standard BPMN, and flows carry labels (Yes, No, Payment request, Card decision); blue is only emphasis on the main path."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits beside or inside its shape: task names inside boxes, event names directly beneath the circles, Yes and No on the gateway branches, and message names next to the dashed lines."
+        "evidence": "Event labels (Order placed, Shipped, Day end) sit directly under their circles, and the flow labels Payment request and Card decision sit beside their dashed lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title says orders ship on approval and the bank settles at day end, and the diagram uses the same terms: Ship order, Approved?, Settle funds and Day end."
+        "evidence": "Title terms 'ship', 'approval' and 'settles' match Ship order, Approved? and Settle funds in the boxes."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: this is a two-pool process diagram of task boxes, event circles and a gateway."
+        "evidence": "No horizontal bars or category labels beside bars; the slide shows two pools of tasks, events and a gateway."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Every label is a full plain word or phrase such as Request payment, Authorise card and Settled; no abbreviations appear."
+        "evidence": "Every label is written out in plain words such as Authorise card and Settle funds; no abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy and black text, plus bold blue Yes on white, sits on white or very light grey backgrounds, giving strong contrast on all labels."
+        "evidence": "Dark text on white inside tasks, blue bold 'Yes' on white and dark 'Payment request' on white all read clearly."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold dark navy title and the dark Store and Bank headers on light grey cells have high contrast against their backgrounds."
+        "evidence": "Bold black 'Store' and 'Bank' on pale grey pool bands and the dark bold title on white are high contrast."
       }
     }
   },
@@ -519,6 +519,78 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The title and the Store and Bank pool headers are near-black bold text, the pool headers on light grey, high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7bc41ca1aa3787a4dcb2704212c8cd4c6d0b512f84bd3dd8e2e707fb92d0e62d",
+      "checklist": "sha256:77eef12227d8daa3d58846dad3a8167cb6b3f39cc14a9d8895d7632761b87daa",
+      "images": {
+        "house": "sha256:6c15753eecbd6dfc7441a03c7b186e7b55c828dfa0726204d486b638a11c22a8"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "bpmn-process-participants": {
+            "answer": "yes",
+            "evidence": "Two separate named pools, Store on top and Bank below, each with a grey name header at left, joined by two dashed message flows (Payment request, Card decision); no lanes are used."
+          },
+          "bpmn-process-flow-types": {
+            "answer": "yes",
+            "evidence": "Solid arrows link tasks inside each pool, while the two vertical dashed grey lines between Store and Bank start with a small open circle and end in an open arrowhead."
+          },
+          "bpmn-process-tasks": {
+            "answer": "yes",
+            "evidence": "Request payment, Receive decision, Ship order, Cancel order, Authorise card and Settle funds are plain rectangles with one thin outline each; some are blue and bold-labelled but the border stays single and thin."
+          },
+          "bpmn-process-event-stage": {
+            "answer": "yes",
+            "evidence": "Store starts with a thin single-ring circle (Order placed), Day end is a double-ring intermediate event with a clock, and Shipped, Cancelled and Settled are thick single-ring end circles; Bank begins with the single-ring Received message start."
+          },
+          "bpmn-process-event-trigger": {
+            "answer": "yes",
+            "evidence": "Day end is a double-ring intermediate event holding a clock face (catching timer), and Received holds an outline, unfilled envelope for catching the Payment request message."
+          },
+          "bpmn-process-gateway": {
+            "answer": "yes",
+            "evidence": "One diamond with an X, labelled Approved?, sends the token down either the Yes branch to Ship order or the No branch to Cancel order; no parallel gateway appears, and none is needed."
+          },
+          "bpmn-process-distinct": {
+            "answer": "yes",
+            "evidence": "The exclusive X gateway Approved? is easy to find, and the Day end intermediate event carries a clock marker so it is visibly typed."
+          },
+          "bpmn-process-order": {
+            "answer": "yes",
+            "evidence": "Both pools read left to right with arrowheads, and the dashed vertical message flows, labelled Payment request and Card decision, show the hand-offs between Store and Bank."
+          },
+          "bpmn-process-notation-key": {
+            "answer": "yes",
+            "evidence": "No key is shown; the dashed message flows carry text labels, events are named (Order placed, Shipped, Day end), and the gateway branches are labelled Yes and No, so nothing needs decoding."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits beside or inside its shape: task names inside boxes, event names directly beneath the circles, Yes and No on the gateway branches, and message names next to the dashed lines."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title says orders ship on approval and the bank settles at day end, and the diagram uses the same terms: Ship order, Approved?, Settle funds and Day end."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: this is a two-pool process diagram of task boxes, event circles and a gateway."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every label is a full plain word or phrase such as Request payment, Authorise card and Settled; no abbreviations appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy and black text, plus bold blue Yes on white, sits on white or very light grey backgrounds, giving strong contrast on all labels."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold dark navy title and the dark Store and Bank headers on light grey cells have high contrast against their backgrounds."
           }
         }
       }

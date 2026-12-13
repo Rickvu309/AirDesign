@@ -1,6 +1,6 @@
 {
   "block": "entity-relationship",
-  "definition": "sha256:aac1147094b386b0c950424d3e93c4bac1533e93da21202c623ce312d1b4da69",
+  "definition": "sha256:6d72c6073922bb0f5d50b0b0bc93507f9c3a9cf277b3f6edb489e93e62010ce2",
   "checklist": "sha256:5bfb5f623bbfad969a5738692144ef30f70245f1ea15ecc605a7b367562be40b",
   "judge": {
     "vendor": "anthropic",
@@ -8,61 +8,61 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:15c8b0f03d30c391dea613cd7869795fa2f52a9fee6b082986e39292e045c7ac"
+    "house": "sha256:44610ac11e8e4b3b95c7bbed090cb680d5c716c86067340bc5607b9963223c19"
   },
   "answers": {
     "house": {
       "entity-relationship-entity-scope": {
         "answer": "yes",
-        "evidence": "Customer, Order, Order line and Product each sit in one outlined box with the name in a pale grey header band and the fields (e.g. customer_id, email_address, full_name) listed inside below it."
+        "evidence": "Four boxes Customer, Order, Order line and Product each carry the entity name in a grey header band with their fields (e.g. customer_id, email_address, full_name) listed inside the same box."
       },
       "entity-relationship-cardinality": {
         "answer": "yes",
-        "evidence": "Every end carries two marks: places runs || at Customer to o< at Order, contains runs || at Order to |< at Order line, names runs >o at Order line to || at Product."
+        "evidence": "Every line end shows a min and max pair: places runs from || at Customer to o< at Order, contains from || at Order to |< at Order line, and names from >o at Order line to || at Product."
       },
       "entity-relationship-identity": {
         "answer": "yes",
-        "evidence": "Only Order line borrows its parent key (order_id marked PK, FK), and that contains line is solid blue; places and names, whose FKs are not part of the child key, are dashed."
+        "evidence": "The identifying contains link (Order line uses order_id as PK, FK) is a solid blue line, while the non-identifying places and names links are dashed."
       },
       "entity-relationship-label": {
         "answer": "yes",
-        "evidence": "Each line carries a verb above it reading left to right: Customer places Order, Order contains Order line, Order line names Product."
+        "evidence": "Each line carries a verb under it, reading Customer places Order, Order contains Order line, and Order line names Product."
       },
       "entity-relationship-key-roles": {
         "answer": "yes",
-        "evidence": "Key fields carry grey bold tags at the right of their rows (PK, FK, UK), and Order line's order_id, which is both primary and foreign, shows \"PK, FK\"."
+        "evidence": "Key fields carry right-aligned grey marks PK, FK or UK (email_address UK, sku UK), and Order line's order_id, which holds two roles, shows both as 'PK, FK'."
       },
       "entity-relationship-subset": {
         "answer": "n/a",
-        "evidence": "No foreign keys are left out: Order lists customer_id FK and Order line lists both order_id and product_id FK, matching the three drawn lines."
+        "evidence": "No field omitted: the lists include every foreign key the lines imply, customer_id FK in Order and order_id and product_id FK in Order line."
       },
       "entity-relationship-trace": {
         "answer": "yes",
-        "evidence": "The four boxes sit in one row and each short horizontal line spans only the gap between neighbouring boxes, so none crosses an unrelated entity."
+        "evidence": "The four boxes sit in one row and each short horizontal line joins only adjacent boxes at header height, so no line crosses another entity box."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "The verbs places, contains and names sit centred just above their own connector in each gap, and each key tag sits on the same row as its field."
+        "evidence": "Verb labels places, contains and names sit directly under the line they name in the gap between the two boxes, and key marks sit on the same row as their field."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title \"Customers place orders made up of order lines\" uses the same words as the Customer, Order and Order line boxes and the places verb."
+        "evidence": "The title 'Customers place orders made up of order lines' uses the same terms as the Customer, Order and Order line boxes and the places verb."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: the figure is four entity boxes in a row joined by crow's-foot connector lines."
+        "evidence": "No horizontal bars: the exhibit is four entity boxes joined by crow's-foot lines, with no bar chart category labels."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The only abbreviations, PK, FK and UK, are spelled out in the legend under the diagram: \"PK primary key, FK foreign key, UK unique key\"."
+        "evidence": "The short forms are the standard key marks PK, FK and UK beside fields and the common field name sku in Product; entity names such as Order line and verbs such as contains are written out in full."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Field names are near-black on white, places/contains are saturated blue on white, and the grey names verb, key tags and legend are a mid-dark grey that reads clearly on white."
+        "evidence": "Field names are dark navy on white, bold blue places/contains labels sit on white, and the mid-grey 'names' and key marks are dark enough grey on white to read clearly."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title and the Customer, Order, Order line and Product headers are near-black, set on white and on a very pale grey header fill respectively."
+        "evidence": "The bold dark navy title and the near-black entity names sit on white and on a very light grey header band, giving strong contrast."
       }
     }
   },
@@ -447,6 +447,70 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The bold title in dark navy on white, and the bold entity names (Customer, Order, Order line, Product) in dark navy on very light grey header bands, are clearly high contrast, well above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:aac1147094b386b0c950424d3e93c4bac1533e93da21202c623ce312d1b4da69",
+      "checklist": "sha256:5bfb5f623bbfad969a5738692144ef30f70245f1ea15ecc605a7b367562be40b",
+      "images": {
+        "house": "sha256:15c8b0f03d30c391dea613cd7869795fa2f52a9fee6b082986e39292e045c7ac"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "entity-relationship-entity-scope": {
+            "answer": "yes",
+            "evidence": "Customer, Order, Order line and Product each sit in one outlined box with the name in a pale grey header band and the fields (e.g. customer_id, email_address, full_name) listed inside below it."
+          },
+          "entity-relationship-cardinality": {
+            "answer": "yes",
+            "evidence": "Every end carries two marks: places runs || at Customer to o< at Order, contains runs || at Order to |< at Order line, names runs >o at Order line to || at Product."
+          },
+          "entity-relationship-identity": {
+            "answer": "yes",
+            "evidence": "Only Order line borrows its parent key (order_id marked PK, FK), and that contains line is solid blue; places and names, whose FKs are not part of the child key, are dashed."
+          },
+          "entity-relationship-label": {
+            "answer": "yes",
+            "evidence": "Each line carries a verb above it reading left to right: Customer places Order, Order contains Order line, Order line names Product."
+          },
+          "entity-relationship-key-roles": {
+            "answer": "yes",
+            "evidence": "Key fields carry grey bold tags at the right of their rows (PK, FK, UK), and Order line's order_id, which is both primary and foreign, shows \"PK, FK\"."
+          },
+          "entity-relationship-subset": {
+            "answer": "n/a",
+            "evidence": "No foreign keys are left out: Order lists customer_id FK and Order line lists both order_id and product_id FK, matching the three drawn lines."
+          },
+          "entity-relationship-trace": {
+            "answer": "yes",
+            "evidence": "The four boxes sit in one row and each short horizontal line spans only the gap between neighbouring boxes, so none crosses an unrelated entity."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "The verbs places, contains and names sit centred just above their own connector in each gap, and each key tag sits on the same row as its field."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title \"Customers place orders made up of order lines\" uses the same words as the Customer, Order and Order line boxes and the places verb."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the figure is four entity boxes in a row joined by crow's-foot connector lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The only abbreviations, PK, FK and UK, are spelled out in the legend under the diagram: \"PK primary key, FK foreign key, UK unique key\"."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Field names are near-black on white, places/contains are saturated blue on white, and the grey names verb, key tags and legend are a mid-dark grey that reads clearly on white."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title and the Customer, Order, Order line and Product headers are near-black, set on white and on a very pale grey header fill respectively."
           }
         }
       }

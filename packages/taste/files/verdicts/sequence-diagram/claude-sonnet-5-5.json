@@ -1,68 +1,64 @@
 {
   "block": "sequence-diagram",
-  "definition": "sha256:b78feb83925392e2f64cbf3e1132227c0a0d3b1f6dc8996ccacd3c67d3cec1d2",
-  "checklist": "sha256:6aa6ba787eab05c3231d1a76a72bb1d1115dd9f8d12fc9a654fd99a84cdc913a",
+  "definition": "sha256:abcf974c7d160a984ad9642017684011e0509ca7b4433f03d6fafd8b2279dbe0",
+  "checklist": "sha256:ba1abd485e2d43d53f6740367888e081cc90c9fe4eae1af5304dd4e0958567c9",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:1f65e207488c82d82a9849dea07dea38e12f7f8da574755a24da8082b066af72"
+    "house": "sha256:aed9804382eb2698985bef8fd3a47d8ca89c0a49156f4737d0659ada2a34abea"
   },
   "answers": {
     "house": {
       "sequence-diagram-lifelines": {
         "answer": "yes",
-        "evidence": "Resident, Portal and Card service each have a grey head box at the top and one dashed lifeline running down below all messages."
+        "evidence": "Resident, Portal and Card service each have a grey head box at the top with one dashed vertical lifeline running below it, all above the first message."
       },
       "sequence-diagram-time-order": {
         "answer": "yes",
-        "evidence": "Pay permit fee, Charge card, Payment cleared and Email receipt are stacked top to bottom; no durations are shown."
+        "evidence": "Pay permit fee, Charge card, Payment cleared, then Email receipt descend in that order down the lifelines; no durations are drawn or implied by labels."
       },
       "sequence-diagram-message-ends": {
         "answer": "yes",
-        "evidence": "All four messages are horizontal lines from one lifeline to another, e.g. Charge card from Portal to Card service; none is lost or found."
+        "evidence": "All four messages are horizontal and start and end exactly on lifelines: Resident to Portal, Portal to Card service, Card service to Portal, Portal to Resident."
       },
       "sequence-diagram-message-types": {
         "answer": "yes",
-        "evidence": "Pay permit fee and Charge card have filled arrowheads, Payment cleared is a dashed reply with an open head, and Email receipt has an open arrowhead."
+        "evidence": "Pay permit fee and Charge card are solid with filled grey arrowheads (synchronous), the Payment cleared reply is a dashed blue line, and Email receipt has an open arrowhead (asynchronous)."
       },
       "sequence-diagram-fragments": {
         "answer": "n/a",
-        "evidence": "No alt, opt or loop frames; the image shows only four plain messages between three lifelines."
+        "evidence": "No alt, opt or loop frame is drawn; the slide is a plain straight run of four messages between three lifelines."
       },
       "sequence-diagram-scope": {
         "answer": "yes",
-        "evidence": "The title says the portal emails the receipt once payment clears, with three participants and four messages, and an Online permit payment subtitle."
+        "evidence": "The title 'The portal emails the receipt once payment clears' with subtitle 'Online permit payment' names one interaction, drawn with 3 participants and 4 messages."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each message label sits just above its arrow, and participant names sit inside their head boxes."
+        "evidence": "Each message label sits just above its own arrow (Charge card over the Portal-to-Card service arrow) and participant names are in the head boxes."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The title's payment clears and receipt match the Payment cleared and Email receipt message labels."
+        "evidence": "The title's 'portal', 'receipt' and 'payment' match the Portal head, Email receipt and Payment cleared labels."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No category labels beside horizontal bars: this slide shows three grey participant head boxes with dashed lifelines and four message arrows."
+        "evidence": "No horizontal bars; the slide shows message arrows between three vertical lifelines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Labels are full plain words such as Charge card and Card service; no abbreviations."
+        "evidence": "All labels are full words (Pay permit fee, Charge card, Card service); no abbreviations appear."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark message text on white and bright blue bold labels on white, above 4.5:1."
+        "evidence": "Dark message labels and bold blue 'Payment cleared' and 'Email receipt' on white are legible, and the grey 'Online permit payment' note is still dark enough on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title is bold near-black on white; the grey Online permit payment subtitle is mid-dark grey on white."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Participant names Resident, Portal and Card service are bold near-black on light grey head boxes, high contrast."
+        "evidence": "Bold near-black Resident, Portal and Card service sit on pale grey head boxes, and the bold dark title is on white."
       }
     }
   },
@@ -227,6 +223,70 @@
           "node-contrast": {
             "answer": "yes",
             "evidence": "The bold near-black participant names sit on light grey head boxes, with very high contrast."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:b78feb83925392e2f64cbf3e1132227c0a0d3b1f6dc8996ccacd3c67d3cec1d2",
+      "checklist": "sha256:6aa6ba787eab05c3231d1a76a72bb1d1115dd9f8d12fc9a654fd99a84cdc913a",
+      "images": {
+        "house": "sha256:1f65e207488c82d82a9849dea07dea38e12f7f8da574755a24da8082b066af72"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "sequence-diagram-lifelines": {
+            "answer": "yes",
+            "evidence": "Resident, Portal and Card service each have a grey head box at the top and one dashed lifeline running down below all messages."
+          },
+          "sequence-diagram-time-order": {
+            "answer": "yes",
+            "evidence": "Pay permit fee, Charge card, Payment cleared and Email receipt are stacked top to bottom; no durations are shown."
+          },
+          "sequence-diagram-message-ends": {
+            "answer": "yes",
+            "evidence": "All four messages are horizontal lines from one lifeline to another, e.g. Charge card from Portal to Card service; none is lost or found."
+          },
+          "sequence-diagram-message-types": {
+            "answer": "yes",
+            "evidence": "Pay permit fee and Charge card have filled arrowheads, Payment cleared is a dashed reply with an open head, and Email receipt has an open arrowhead."
+          },
+          "sequence-diagram-fragments": {
+            "answer": "n/a",
+            "evidence": "No alt, opt or loop frames; the image shows only four plain messages between three lifelines."
+          },
+          "sequence-diagram-scope": {
+            "answer": "yes",
+            "evidence": "The title says the portal emails the receipt once payment clears, with three participants and four messages, and an Online permit payment subtitle."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each message label sits just above its arrow, and participant names sit inside their head boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The title's payment clears and receipt match the Payment cleared and Email receipt message labels."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No category labels beside horizontal bars: this slide shows three grey participant head boxes with dashed lifelines and four message arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Labels are full plain words such as Charge card and Card service; no abbreviations."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark message text on white and bright blue bold labels on white, above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title is bold near-black on white; the grey Online permit payment subtitle is mid-dark grey on white."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Participant names Resident, Portal and Card service are bold near-black on light grey head boxes, high contrast."
           }
         }
       }
