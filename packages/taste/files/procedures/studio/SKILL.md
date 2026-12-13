@@ -12,7 +12,7 @@ See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ n
 - `studio-machined`: spur, bevel, ring and rack gears, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
-- `studio-explain`: exploded groups and poses across slides.
+- `studio-explain`: exploded groups, poses across slides, dimensions and section cuts.
 - `products`: a camera, a watch, a phone, earbuds, a shoe, a chair, an espresso machine and a desk lamp.
 
 ## Reach a figure worth shipping
@@ -69,7 +69,15 @@ update({target, props:{parts:parts.map(p => p.name === "Outer race" ? {...p, rot
 
 Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial.
 
+For a close-up add `lens` (12 to 400 mm, short ones deepen perspective), `target` (a part to fill the frame) and `zoom` (0.1 to 10). `aperture` (f-number 1 to 32, needs `lens`) blurs what lies away from `focus` (a part, or a depth from the framed centre).
+
+```
+update({target, props:{camera:{azimuth:35,elevation:42,lens:85,target:"Balls",aperture:4,focus:"Balls"}}});
+```
+
 1. Check `findings({kind:"block",block:"figure",...figure})`.
 2. After the cover, add a slide with the claim in a `textStyle:"title"` text. Omit figure `title` and `box` to fill the free body.
 3. Add `pins:[{on:partName,label}]` for three to seven visible parts.
 4. Check `findings({target:slide})` and `screenshot({target:slide})` for joints, labels and focus.
+
+Read `problems` after each insert and apply the fix each one names. `figure-floating`: a part touches nothing, so move it by the vector given. `figure-buried`: a part hides inside an opaque one. `figure-small`: the model covers under 3% of the slide. `figure-pin-off`: a pin's dot hides its part, or a part behind glass shows through it.
