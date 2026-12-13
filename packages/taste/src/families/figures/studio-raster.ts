@@ -4,12 +4,14 @@ import type { Point } from "./camera.js"
 import { type Studio, type Faces, type Surface, stride } from "./studio-scene.js"
 import type { Raster } from "./studio-png.js"
 import { fail } from "./scene-read.js"
+import { anchors, partAt } from "./studio-anchors.js"
 
 const layout = counts({ id: 18, vertex: 6, nx: 3, ny: 4, nz: 5 })
 
 const pixelCenter = 1 / 2
 const sampling = counts({
   maxSide: 2100,
+  oversample: 1.6,
   pixels: 2400000,
   minArea: 1e-10,
   clipAfter: 12,
@@ -21,34 +23,43 @@ const sampling = counts({
   drag: 380,
 })
 
-const shadowMap = counts({ bias: 1.2, slope: 1.5, minimumCos: 0.1, taps: 9 })
+const shadowMap = counts({ bias: 1.2, slope: 1.5, minimumCos: 0.1, reach: 2 })
 
 const ambientLight = counts({ taps: 10, reach: 0.045, angle: 2.4, range: 0.075, bias: 0.04, floor: 0.24, gain: 0.2 })
 
-const transfer = counts({ entries: 8193, levels: 8192, gamma: 2.2, knee: 0.72, headroom: 0.28 })
+const transfer = counts({ entries: 8192, top: 24, white: 0.75, a: 2.51, b: 0.03, c: 2.43, d: 0.59, e: 0.14 })
 
-const finish = counts({ mirror: 0.018, blur: 0.42, specular: 0.16 })
+const encode = counts({ knee: 0.0031308, linear: 12.92, scale: 1.055, offset: 0.055, power: 2.4 })
 
-const diffuser = counts({ ambient: 0.28, up: 0.14, key: 0.86, rim: 0.18 })
+const surface = counts({ dielectric: 0.04, minimumCos: 1e-4, spread: 1.45, sharp: 0.01, coat: 0.035 })
 
-const stripLight = counts({ position: 0.85, tilt: 0.18, depth: 0.32, drift: 0.24, spread: 0.09, blur: 0.45 })
-
-const panelLight = counts({ position: 0.26, across: 1.5, down: 0.54, spread: 0.22 })
-
-const skyLight = counts({ ambient: 0.45, falloff: 0.27, contrast: 0.22, horizon: 0.18, softness: 0.045 })
-
-const reflector = counts({ gain: 0.42, position: 0.68, spread: 0.12 })
-
-const reflection = counts({
-  sky: 0.7,
-  panel: 0.8,
-  strip: 1.7,
-  matte: 0.48,
-  ambient: 0.68,
-  key: 0.32,
-  fresnelPower: 5,
-  dielectric: 0.04,
+const studio = counts({
+  floor: 0.16,
+  horizon: 0.085,
+  top: 0.5,
+  band: 0.35,
+  height: -0.08,
+  softness: 0.06,
+  diffuseFloor: 0.1,
+  diffuseTop: 0.5,
 })
+
+const rig = counts({ wrap: 0.25, key: 0, fade: 0.25, area: 4 })
+
+const lights = [
+  { at: [0, 0, 0] as Point, across: 0.36, up: 0.26, edge: 0.09, power: 6 },
+  { at: [0.15, -1, 0.15] as Point, across: 0.8, up: 0.3, edge: 0.2, power: 1.5 },
+  { at: [0.92, -0.1, -0.38] as Point, across: 0.06, up: 0.77, edge: 0.08, power: 4 },
+  { at: [-0.95, -0.15, -0.28] as Point, across: 0.07, up: 0.56, edge: 0.075, power: 2.2 },
+  { at: [0.4, -0.2, 0.9] as Point, across: 0.7, up: 0.45, edge: 0.3, power: 0.55 },
+  { at: [0.05, 0.95, 0.3] as Point, across: 0.9, up: 0.35, edge: 0.25, power: 0.3 },
+]
+
+const softness = counts({ corner: 0.7 })
+
+const lens = counts({ field: 0.45 })
+
+const split = counts({ a: 0.0275, b: 0.0425, c: 1.04, d: 0.572, e: 0.04, f: 0.022, g: 9.28, h: 16 })
 
 const pixel = counts({ channels: 4, alpha: 3, rgb: 3, max: 255 })
 
@@ -94,7 +105,7 @@ function sweep(faces: Faces, basis: Basis, resolution: number) {
   const sampleCount = width * height
   const depth = new Float32Array(sampleCount).fill(-Infinity)
   const visible = basis === camera
-  const ids = new Uint8Array(visible ? sampleCount : 0)
+  const ids = new Uint32Array(visible ? sampleCount : 0)
   const normals = new Float32Array(visible ? pixel.rgb * sampleCount : 0)
   let work = 0
   for (let a = 0; a < faces.length; a += stride) {
@@ -172,15 +183,28 @@ function shadows(faces: Faces, w: Point) {
   const u = normalize(cross(w, Math.abs(w[1]) > sampling.parallel ? [1, 0, 0] : [0, 1, 0]))
   const v = cross(u, w)
   const { x0, y0, depth, width, height, scale } = sweep(faces, { u, v, direction: w }, sampling.preview)
+  const reach = shadowMap.reach
   return (x: number, y: number, z: number, cos: number) => {
-    const sx = Math.floor((x * u[0] + y * u[1] + z * u[2] - x0) * scale)
-    const sy = Math.floor((x * v[0] + y * v[1] + z * v[2] - y0) * scale)
+    const fx = (x * u[0] + y * u[1] + z * u[2] - x0) * scale - pixelCenter
+    const fy = (x * v[0] + y * v[1] + z * v[2] - y0) * scale - pixelCenter
+    const sx = Math.floor(fx),
+      sy = Math.floor(fy)
     const d =
       x * w[0] + y * w[1] + z * w[2] + (shadowMap.bias + shadowMap.slope / Math.max(shadowMap.minimumCos, cos)) / scale
-    let n = 0
-    for (let j = Math.max(0, sy - 1); j <= Math.min(sy + 1, height - 1); j++)
-      for (let k = Math.max(0, sx - 1); k <= Math.min(sx + 1, width - 1); k++) if (depth[j * width + k]! > d) n++
-    return 1 - n / shadowMap.taps
+    let lit = 0,
+      total = 0
+    for (let j = sy - reach + 1; j <= sy + reach; j++) {
+      const wy = reach - Math.abs(j - fy)
+      if (wy <= 0) continue
+      for (let k = sx - reach + 1; k <= sx + reach; k++) {
+        const wx = reach - Math.abs(k - fx)
+        if (wx <= 0) continue
+        const weight = wx * wy
+        total += weight
+        if (j < 0 || k < 0 || j >= height || k >= width || depth[j * width + k]! <= d) lit += weight
+      }
+    }
+    return total > 0 ? lit / total : 1
   }
 }
 
@@ -208,35 +232,104 @@ function ambient({ depth, width, height, scale }: Pass) {
   }
 }
 
-const reciprocal = (denominator: number) => 1 / denominator
-const lobe = (distance: number) => reciprocal(1 + distance * distance)
+const filmic = (x: number) => (x * (transfer.a * x + transfer.b)) / (x * (transfer.c * x + transfer.d) + transfer.e)
+const srgb = (x: number) =>
+  x <= encode.knee ? x * encode.linear : encode.scale * x ** (1 / encode.power) - encode.offset
+const curve = Uint8ClampedArray.from({ length: transfer.entries + 1 }, (_, i) => {
+  const value = transfer.top * (i / transfer.entries) ** 2
+  return Math.round(pixel.max * srgb(Math.min(1, filmic(value * transfer.white))))
+})
+const display = (value: number) =>
+  curve[Math.round(Math.sqrt(Math.min(1, Math.max(0, value) / transfer.top)) * transfer.entries)]!
 
-const gamma = Uint8ClampedArray.from(
-  { length: transfer.entries },
-  (_, i) => pixel.max * (i / transfer.levels) ** reciprocal(transfer.gamma),
-)
-const display = (value: number) => {
-  const shoulder =
-    value > transfer.knee ? 1 - transfer.headroom * reciprocal(1 + (value - transfer.knee) / transfer.headroom) : value
-  return gamma[Math.round(shoulder * transfer.levels)]!
+function softbox(x: number, y: number, wide: number, tall: number, soft: number) {
+  const round = Math.min(wide, tall) * softness.corner
+  const ox = Math.max(0, Math.abs(x) - wide + round),
+    oy = Math.max(0, Math.abs(y) - tall + round)
+  const outside = Math.sqrt(ox * ox + oy * oy) - round
+  const t = (soft - outside) / (2 * soft)
+  if (t <= 0) return 0
+  const k = t >= 1 ? 1 : t * t * (3 - 2 * t)
+  return (k * wide * tall) / (Math.max(wide, soft) * Math.max(tall, soft))
+}
+
+function rigOf(key: Point) {
+  return lights.map(({ at, across, up, edge, power }, index) => {
+    const direction = index === rig.key ? key : normalize(at)
+    const horizontal = normalize(
+      Math.abs(direction[1]) > sampling.parallel ? cross(direction, [1, 0, 0]) : cross([0, -1, 0], direction),
+    )
+    const vertical = cross(direction, horizontal)
+    return {
+      direction,
+      horizontal,
+      vertical,
+      across,
+      up,
+      edge,
+      power,
+      area: (rig.area * across * up * power) / Math.PI,
+    }
+  })
 }
 
 function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
   const { width, height, ids, depth, normals, x0, y0, scale } = pass
   const output = new Uint8ClampedArray(width * height * pixel.channels)
   const light = normalize(scene.light)
-  const [lx, ly, lz] = light
+  const table = rigOf(light)
   const shadow = quick ? undefined : shadows(scene.faces, light)
   const occlusion = quick ? undefined : ambient(pass)
-  const finishes = scene.surfaces.map(({ color, roughness, metalness, emission }: Surface) => {
-    const rough = roughness * roughness
-    const spread = finish.mirror + finish.blur * rough
-    return { color, metalness, emission, rough, spread, gloss: reciprocal(finish.specular + rough) }
+  const finishes = scene.surfaces.map((paint: Surface) => {
+    const { color, roughness, metalness, emission } = paint
+    const alpha = roughness * roughness
+    const f0 = color.map((c) => surface.dielectric + (c - surface.dielectric) * metalness)
+    return {
+      color,
+      emission,
+      roughness,
+      f0,
+      albedo: color.map((c) => c * (1 - metalness)),
+      blur: surface.sharp + surface.spread * alpha,
+      power: 2 ** (-split.h * alpha - 1),
+      coat: paint.coat,
+    }
   })
+  const side = Math.max(width, height)
+  const radiance = (rx: number, ry: number, rz: number, blur: number, visible: number) => {
+    const up = -ry
+    const t = (up - studio.height + studio.softness + blur) / (2 * (studio.softness + blur))
+    const k = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)
+    const below = Math.min(1, Math.max(0, (studio.height - up) / (studio.band + blur)))
+    let sum =
+      studio.horizon +
+      (studio.floor - studio.horizon) * (1 - k) * below +
+      (studio.top - studio.horizon) * k * Math.max(0, up)
+    for (let n = 0; n < table.length; n++) {
+      const { direction, horizontal, vertical, across, up, edge, power } = table[n]!
+      const facing = rx * direction[0] + ry * direction[1] + rz * direction[2]
+      if (facing <= 0) continue
+      const x = rx * horizontal[0] + ry * horizontal[1] + rz * horizontal[2]
+      const y = rx * vertical[0] + ry * vertical[1] + rz * vertical[2]
+      const energy = power * Math.min(1, facing / rig.fade) * (n === rig.key ? visible : 1)
+      sum += softbox(x, y, across, up, edge + blur) * energy
+    }
+    return sum
+  }
+  const irradiance = (nx: number, ny: number, nz: number, visible: number) => {
+    let sum = studio.diffuseFloor + ((studio.diffuseTop - studio.diffuseFloor) * (1 - ny)) / 2
+    for (let n = 0; n < table.length; n++) {
+      const { direction, area } = table[n]!
+      const cos = (nx * direction[0] + ny * direction[1] + nz * direction[2] + rig.wrap) / (1 + rig.wrap)
+      if (cos > 0) sum += cos * area * (n === rig.key ? visible : 1)
+    }
+    return sum
+  }
   for (let y = 0, i = 0; y < height; y++) {
     for (let x = 0; x < width; x++, i++) {
       if (!ids[i]) continue
-      if (sample && (x % 2 || y % 2)) {
+      const grain = scene.grains.size ? scene.grains.get(ids[i]!) : undefined
+      if (sample && !grain && (x % 2 || y % 2)) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           ids[ref] === ids[i] &&
@@ -247,48 +340,43 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
           continue
         }
       }
-      const { color, metalness, emission, rough, spread, gloss } = finishes[ids[i]! - 1]!
+      const { color, emission, roughness, f0, albedo, blur, power, coat } = finishes[partAt(ids[i]!)]!
       const nx = normals[i * pixel.rgb]!,
         ny = normals[i * pixel.rgb + 1]!,
         nz = normals[i * pixel.rgb + 2]!
-      const rx = 2 * nx * nz,
-        ry = 2 * ny * nz,
-        rz = 2 * nz * nz - 1
-      const cosine = Math.max(0, nx * lx + ny * ly + nz * lz)
-      const key =
-        cosine > 0
-          ? (shadow?.(x0 + (x + pixelCenter) / scale, y0 + (y + pixelCenter) / scale, depth[i]!, cosine) ?? 1)
-          : 0
+      const px = ((x - width / 2) / side) * lens.field,
+        py = ((y - height / 2) / side) * lens.field
+      const toEye = 1 / Math.sqrt(1 + px * px + py * py)
+      const vx = -px * toEye,
+        vy = -py * toEye,
+        vz = toEye
+      const along = nx * vx + ny * vy + nz * vz
+      const cosV = Math.max(surface.minimumCos, along)
+      const rx = 2 * along * nx - vx,
+        ry = 2 * along * ny - vy,
+        rz = 2 * along * nz - vz
+      const cosine = nx * light[0] + ny * light[1] + nz * light[2]
+      const wx = x0 + (x + pixelCenter) / scale,
+        wy = y0 + (y + pixelCenter) / scale
+      const visible = cosine > -rig.wrap ? (shadow?.(wx, wy, depth[i]!, Math.max(0, cosine)) ?? 1) : 0
       const ao = occlusion?.(x, y, i, nx, ny, nz) ?? 1
-      const diffuse =
-        (diffuser.ambient - ny * diffuser.up + diffuser.key * key * cosine + diffuser.rim * Math.max(0, nx)) *
-        (1 - metalness)
-      const alignment = 1 - rx * lx - ry * ly - rz * lz
-      const spec = (key * gloss) / (1 + (alignment / spread) ** 2)
-      const across = (x - width / 2) / Math.max(width, height),
-        down = (y - height / 2) / Math.max(width, height)
-      const stripDistance =
-        (rx - stripLight.position + ry * stripLight.tilt - rz * stripLight.depth + across * stripLight.drift) /
-        (stripLight.spread + stripLight.blur * rough)
-      const strip = lobe(stripDistance * stripDistance)
-      const panel = lobe(
-        (rx + panelLight.position + across * panelLight.across + down * panelLight.down) / (panelLight.spread + rough),
-      )
-      const sky =
-        skyLight.ambient -
-        skyLight.falloff * ry +
-        skyLight.contrast * Math.tanh((-ry - skyLight.horizon) / (skyLight.softness + rough))
-      const bounce = reflector.gain * lobe((ry - reflector.position) / (reflector.spread + rough))
-      const reflected =
-        (sky * (reflection.sky + reflection.panel * panel) + bounce + strip * (reflection.strip - rough) + spec) *
-        (1 - reflection.matte * rough) *
-        (reflection.ambient + reflection.key * key)
-      const fresnel = (1 - nz) ** reflection.fresnelPower * (1 - rough)
-      const base = diffuse + reflected * metalness * (1 - fresnel)
-      const white = reflected * (reflection.dielectric * (1 - metalness) * (1 - fresnel) + fresnel)
+      const reflected = radiance(rx, ry, rz, blur, visible)
+      const diffuse = albedo[0] || albedo[1] || albedo[2] ? irradiance(nx, ny, nz, visible) * ao : 0
+      const lean = 1 - roughness
+      const bias = Math.min(lean * lean, 2 ** (-split.g * cosV)) * lean + split.b - split.a * roughness
+      const scaleTerm = -split.c * bias + split.c - split.d * roughness
+      const biasTerm = split.c * bias - split.e + split.f * roughness
+      const specularOcclusion = Math.min(1, Math.max(0, (cosV + ao) ** power - 1 + ao))
+      const fresnelCoat = coat ? coat * (surface.dielectric + (1 - surface.dielectric) * (1 - cosV) ** 5) : 0
+      const coatLight = coat ? radiance(rx, ry, rz, surface.coat, visible) * fresnelCoat * specularOcclusion : 0
+      const under = (1 - fresnelCoat) * (grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1)
       for (let j = 0; j < pixel.rgb; j++) {
-        const c = color[j]!
-        output[i * pixel.channels + j] = display(scene.exposure * ((c * base + white) * ao + c * emission))
+        const f = f0[j]!
+        const spec =
+          reflected * (f * scaleTerm + biasTerm) * (1 + f * (1 / (scaleTerm + biasTerm) - 1)) * specularOcclusion
+        output[i * pixel.channels + j] = display(
+          scene.exposure * ((albedo[j]! * diffuse + spec) * under + coatLight + color[j]! * emission),
+        )
       }
       output[i * pixel.channels + pixel.alpha] = pixel.max
     }
@@ -296,64 +384,42 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean) {
   return { width, height, pixels: output }
 }
 
-export function reduce({ width, height, pixels }: Raster): Raster {
-  const w = Math.ceil(width / 2),
-    h = Math.ceil(height / 2),
-    out = new Uint8ClampedArray(w * h * pixel.channels)
-  for (let y = 0; y < h; y++)
+export function reduce({ width, height, pixels }: Raster, factor: number): Raster {
+  const w = Math.ceil(width / factor),
+    h = Math.ceil(height / factor)
+  const sx = width / w,
+    sy = height / h
+  const out = new Uint8ClampedArray(w * h * pixel.channels)
+  for (let y = 0; y < h; y++) {
+    const top = y * sy,
+      bottom = Math.min(height, (y + 1) * sy)
     for (let x = 0; x < w; x++) {
+      const left = x * sx,
+        right = Math.min(width, (x + 1) * sx)
       let r = 0,
         g = 0,
         b = 0,
         a = 0
-      for (let dy = 0; dy < 2; dy++)
-        for (let dx = 0; dx < 2; dx++) {
-          const i = (Math.min(2 * y + dy, height - 1) * width + Math.min(2 * x + dx, width - 1)) * pixel.channels
-          const alpha = pixels[i + pixel.alpha]!
-          r += pixels[i]! * alpha
-          g += pixels[i + 1]! * alpha
-          b += pixels[i + 2]! * alpha
-          a += alpha
+      for (let row = Math.floor(top); row < bottom; row++) {
+        const dy = Math.min(row + 1, bottom) - Math.max(row, top)
+        for (let col = Math.floor(left); col < right; col++) {
+          const dx = Math.min(col + 1, right) - Math.max(col, left)
+          const i = (row * width + col) * pixel.channels
+          const weight = dx * dy * pixels[i + pixel.alpha]!
+          r += weight * pixels[i]!
+          g += weight * pixels[i + 1]!
+          b += weight * pixels[i + 2]!
+          a += weight
         }
+      }
       const i = (y * w + x) * pixel.channels
       out[i] = r / (a || 1)
       out[i + 1] = g / (a || 1)
       out[i + 2] = b / (a || 1)
-      out[i + pixel.alpha] = a / pixel.channels
+      out[i + pixel.alpha] = a / (sx * sy)
     }
+  }
   return { width: w, height: h, pixels: out }
-}
-
-function anchor(pass: Pass, id: number) {
-  const { ids, width, x0, y0, scale } = pass
-  let x = 0,
-    y = 0,
-    count = 0
-  for (let i = 0; i < ids.length; i++)
-    if (ids[i] === id) {
-      x += i % width
-      y += Math.floor(i / width)
-      count++
-    }
-  if (!count) return undefined
-  x /= count
-  y /= count
-  let best = Infinity,
-    chosen = 0
-  for (let i = 0; i < ids.length; i++)
-    if (ids[i] === id) {
-      const dist = (x - (i % width)) ** 2 + (y - Math.floor(i / width)) ** 2
-      const edge = ids[i + 2] !== id || ids[i - 2] !== id || ids[i + 2 * width] !== id || ids[i - 2 * width] !== id
-      const score = dist + (edge ? width * width : 0)
-      if (score < best) {
-        best = score
-        chosen = i
-      }
-    }
-  return [
-    x0 + ((chosen % width) + pixelCenter) / scale,
-    y0 + (Math.floor(chosen / width) + pixelCenter) / scale,
-  ] as const
 }
 
 export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
@@ -362,14 +428,23 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     camera,
     quality === "drag" ? sampling.drag : quality === "view" ? sampling.preview : 0,
   )
-  const { x0, y0, x1, y1 } = pass
+  const { x0, y0, x1, y1, width, scale } = pass
+  const found = anchors(
+    pass,
+    scene.pins.map(({ on }) => scene.names.indexOf(on)),
+  )
   const pins = scene.pins.flatMap(({ on }, at) => {
-    const point = anchor(pass, scene.names.indexOf(on) + 1)
-    return point ? [{ point, on, at }] : []
+    const i = found.get(scene.names.indexOf(on))
+    if (i === undefined) return []
+    const point = [
+      x0 + ((i % width) + pixelCenter) / scale,
+      y0 + (Math.floor(i / width) + pixelCenter) / scale,
+    ] as const
+    return [{ point, on, at }]
   })
   const bitmap = shade(scene, pass, quality === "drag", quality === "print")
   return {
-    bitmap: quality === "print" ? reduce(bitmap) : bitmap,
+    bitmap: quality === "print" ? reduce(bitmap, sampling.oversample) : bitmap,
     pins,
     low: [x0, y0] as const,
     high: [x1, y1] as const,

@@ -1,5 +1,5 @@
 import { embeddedPngLimits } from "@airdesign/doom"
-import { type TemplateNode, drawBlock, fixedFacts } from "../../tree/index.js"
+import { type TemplateNode, counts, drawBlock, fixedFacts } from "../../tree/index.js"
 import { arrange, type Labels } from "./callouts.js"
 import { encoded } from "./studio-png.js"
 import { rasterize, reduce } from "./studio-raster.js"
@@ -34,12 +34,14 @@ export function liveStudio(scene: Studio, room: Room, rough: boolean) {
   }
 }
 
+const fitting = counts({ minimumShrink: 1.15 })
+
 function print(scene: Studio) {
   const { bitmap, ...layout } = rasterize(scene, "print")
   let picture = bitmap
   let asset = encoded(picture)
   while (asset.length > embeddedPngLimits.chars) {
-    picture = reduce(picture)
+    picture = reduce(picture, Math.max(fitting.minimumShrink, Math.sqrt(asset.length / embeddedPngLimits.chars)))
     asset = encoded(picture)
   }
   return { asset, ...layout }

@@ -136,6 +136,21 @@ describe("the figure guide", () => {
     expect(answer.fields.problems).toEqual([])
   })
 
+  it("cuts open one race from the guide without redrawing its neighbors by hand", async () => {
+    const section = markdown.split("## Draw a detailed component")[1]?.split("## Draw a technical figure")[0] ?? ""
+    const [insert, change] = [...section.matchAll(/\n```\n([\s\S]*?)\n```\n/g)].map((match) => match[1]!)
+    const answer = await run(`${insert}
+${change}
+;get({target}).origin.props.parts.map(p=>[p.name,p.shape.sweep??360])`)
+    expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
+    expect(answer.fields.problems).toEqual([])
+    expect(answer.fields.result).toEqual([
+      ["Outer race", 270],
+      ["Inner race", 360],
+      ["Balls", 360],
+    ])
+  })
+
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
     expect(example, "the worked example holds a code block").toBeDefined()
