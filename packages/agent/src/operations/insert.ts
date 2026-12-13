@@ -63,7 +63,7 @@ async function insertBlock(at: OperationContext, fields: Readonly<Record<string,
   const own = () => (natural ??= drawn())
   const free = async () => {
     const piece = own()
-    await handBackIfDrawn()
+    if (name === "figure" && asked.studio !== undefined) await handBackIfDrawn()
     return blockFreeBox(at.view, into.id, String(name), piece)
   }
   const spot = given.box === undefined ? undefined : spotOf(given.box, () => tried())

@@ -33,7 +33,7 @@ function openLines(code: string): readonly string[] {
 
 describe("the scripts the guides show", () => {
   it("are found", () => {
-    expect(scripts.map(({ guide }) => guide).sort()).toEqual(["execute", "figure"])
+    expect(scripts.map(({ guide }) => guide).sort()).toEqual(["execute", "figure", "figure"])
   })
 
   it.each(scripts)("end every statement of the $guide guide's example with a semicolon", ({ code }) => {
