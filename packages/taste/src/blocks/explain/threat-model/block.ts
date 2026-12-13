@@ -1,4 +1,4 @@
-import { drawBlock, filled, items, keysOf } from "../../../tree/index.js"
+import { drawBlock, filled, items, keysOf, names } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
@@ -9,6 +9,8 @@ import {
   type DfdLink,
   type DfdPart,
   type DfdWire,
+  onPath,
+  resolvedPath,
 } from "../../../families/flows/index.js"
 import {
   advice,
@@ -65,7 +67,7 @@ export const threatModel = defineBlock({
   layout: "graph",
   purpose: "Pin numbered STRIDE threats and responses to a data-flow diagram with trust boundaries.",
   guidance:
-    "List two or three trust zones in order, outermost first. Give elements a name, a type (entity, process or store) and a zone; number each process, such as 1.0. Give links from, to and says (the data); a link joins elements in the same or a neighbouring zone, and a store links only to a process. Give up to four threats, each pinned with on to an element name or a flow's says, a STRIDE kind, says (what goes wrong) and a response that starts with Mitigate:, Eliminate:, Transfer: or Accept:. Leave the response empty when none is known: the threat then shows no response. Show up to six elements.",
+    "List two or three trust zones in order, outermost first. Give elements a name, a type (entity, process or store) and a zone; number each process, such as 1.0. Give links from, to and says (the data); a link joins elements in the same or a neighbouring zone, and a store links only to a process. Give up to four threats, each pinned with on to an element name or a flow's says, a STRIDE kind, says (what goes wrong) and a response that starts with Mitigate:, Eliminate:, Transfer: or Accept:. Leave the response empty when none is known: the threat then shows no response. Show up to six elements. List the parts of the one flow the heading is about in path, in flow order, to light it and the threats pinned to it or to those parts. Without a matching path the threats with no response are lit; an empty path lights nothing.",
   advice,
   minimum: { w: "{sizing.threatModel.minimum.w}", h: "{sizing.threatModel.minimum.h}" },
   props: {
@@ -74,9 +76,10 @@ export const threatModel = defineBlock({
     elements: items(["name", "type", "zone"], paymentElements, { min: 0, max: limits.parts }, ["number"], advice),
     links: items(["from", "to", "says"], paymentLinks, { min: 0, max: limits.links }, [], advice),
     threats: items(["on", "kind", "says"], paymentThreats, { min: 0, max: limits.threats }, ["response"], advice),
+    path: names(["Fulfilment", "Order records"], { min: 0, max: limits.parts }),
   },
   variants: [],
-  build: ({ heading, zones: rawZones, elements, links: rawLinks, threats: rawThreats }, kit) => {
+  build: ({ heading, zones: rawZones, elements, links: rawLinks, threats: rawThreats, path }, kit) => {
     const zones = zonesOf(rawZones)
     const parts = partsOf(elements, zones)
     const links = linksOf(rawLinks, parts)
@@ -109,11 +112,31 @@ export const threatModel = defineBlock({
       return { x: (start + near) / 2, y: (line.from.y + line.to.y) / 2, w: Math.abs(near - start) }
     }
     const drawingWidth = bodyW
+    const named = resolvedPath(path, links)
+    const matched = named.some((name) => parts.has(name))
+    const open = threats.flatMap(({ pin: { response } }, index) => (response?.trim() ? [] : [index]))
+    const traced = path.length === 0 ? [] : matched ? links.filter(onPath(named)) : []
     const lit = new Set(
-      threats.some(({ pin: { response } }) => !response?.trim())
-        ? threats.flatMap(({ pin: { response } }, index) => (response?.trim() ? [] : [index]))
-        : [0],
+      path.length === 0
+        ? []
+        : matched
+          ? threats.flatMap(({ target }, index) =>
+              (target.kind === "flow" && traced.includes(target.link)) ||
+              (target.kind === "element" && named.includes(target.name))
+                ? [index]
+                : [],
+            )
+          : open.length > 0
+            ? open
+            : [0],
     )
+    const litLinks = new Set([
+      ...traced,
+      ...[...lit].flatMap((index) => {
+        const { target } = threats[index]!
+        return target.kind === "flow" ? [target.link] : []
+      }),
+    ])
     const room =
       kit.number("{layout.region.body.h}") -
       kit.labelSize(`**${heading}**`, "body", drawingWidth).h -
@@ -126,6 +149,7 @@ export const threatModel = defineBlock({
         name: "Data flows",
         parts: all,
         links,
+        lit: (link: DfdLink) => litLinks.has(link),
         width: drawingWidth,
         grids: [
           { columns: 2, rows: 1 },
