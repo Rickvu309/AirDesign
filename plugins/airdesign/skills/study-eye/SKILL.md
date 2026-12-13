@@ -26,9 +26,9 @@ const add = (name,material,shape,at=[0,0,0],options={}) =>
   parts.push({name,material,shape,at,...options});
 const pupil = 5;
 const section = (name,material,profile) =>
-  add(name,material,{kind:"lathe",profile,sweep:180,segments:80},[0,parts.length*0.06,0],{rotate:[180,90,0]});
-const arc = (r,start,end) => Array.from({length:45},(_,i)=>{
-  const a = (start+(end-start)*i/44)*Math.PI/180;
+  add(name,material,{kind:"lathe",profile,sweep:180,segments:48},[0,parts.length*0.06,0],{rotate:[180,90,0]});
+const arc = (r,start,end) => Array.from({length:33},(_,i)=>{
+  const a = (start+(end-start)*i/32)*Math.PI/180;
   return [r*Math.cos(a),r*Math.sin(a)].map(n=>Math.round(n*1000)/1000);
 });
 const coat = (name,material,r,inner,start) =>
@@ -64,5 +64,5 @@ const pins = [
   {on:"Sclera",label:"Sclera protects the eye"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:112,elevation:14},studio:{materials,exposure:1.1,ground:0}});
+  camera:{azimuth:112,elevation:14},studio:{materials,shadows:{occlusion:0},exposure:1.1,ground:0}});
 ```
