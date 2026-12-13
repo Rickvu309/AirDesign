@@ -27,7 +27,6 @@ import { cycleArc } from "./cycle-arc/part.js"
 import { definition } from "./definition/part.js"
 import { delta } from "./delta/part.js"
 import { deviceFrame } from "./device-frame/part.js"
-import { dfdSymbol } from "./dfd-symbol/part.js"
 import { equation } from "./equation/part.js"
 import { flowArrow } from "./flow-arrow/part.js"
 import { gitCommit } from "./git-commit/part.js"
@@ -124,7 +123,6 @@ export const parts: readonly Part[] = [
   definition,
   delta,
   deviceFrame,
-  dfdSymbol,
   equation,
   flowArrow,
   gitCommit,
