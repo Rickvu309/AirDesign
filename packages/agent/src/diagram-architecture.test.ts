@@ -90,7 +90,8 @@ function systemDrawn(drawing: Drawing, system: System, columns = true) {
   for (const { name, type, technology, does } of system.elements) {
     const box = named.get(name)!
     expect(box.text, name).toBe(`${name}\n${does}\n${type}, ${technology}`)
-    expect(box.stroke.includes("accent2"), name).toBe(system.path.includes(name))
+    const onPath = box.fill.includes("text") || box.stroke.includes("accent2")
+    expect(onPath, name).toBe(system.path.includes(name))
   }
   const layers = [...new Set(system.elements.map(({ layer }) => layer))]
   let reached = -Infinity

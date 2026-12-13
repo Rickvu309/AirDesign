@@ -68,6 +68,7 @@ export function picture(fold: doom.Doom, frame: doom.NodeId) {
               {
                 id: node.id,
                 stroke: paintOf(doom.propOf(stored, "strokes")),
+                fill: paintOf(doom.propOf(stored, "fills")),
                 box: { x: x + node.box.x, y: y + node.box.y, w: node.box.w, h: node.box.h },
               },
             ] as const,

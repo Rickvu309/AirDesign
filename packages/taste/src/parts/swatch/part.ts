@@ -15,6 +15,8 @@ export const swatch = definePart({
         "square",
         "part",
         "selected",
+        "disc",
+        "ring",
         "hollow",
         "band",
         "anchor",
@@ -33,12 +35,17 @@ export const swatch = definePart({
     size: "{part.swatch.size}",
     path: "{part.swatch.path}",
     band: "{part.swatch.band}",
+    bandOpacity: "{part.swatch.bandOpacity}",
+    disc: "{part.swatch.disc}",
     edge: "{part.swatch.outline}",
     selected: "{part.swatch.selected}",
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
-  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight, edge, selected, band }) => {
+  build: (
+    { name, mark, color, emphasis },
+    { size, path: outlineWeight, group, highlight, edge, selected, band, bandOpacity, disc },
+  ) => {
     if (mark === "anchor") return { type: "frame", name }
     if (mark === "square")
       return {
@@ -56,17 +63,28 @@ export const swatch = definePart({
           ],
         },
       }
-    if (mark === "hollow" || mark === "selected" || mark === "band")
+    if (mark === "disc" || mark === "ring")
+      return {
+        type: "shape",
+        name,
+        props: {
+          radius: disc,
+          fills: mark === "disc" ? [{ kind: "solid", color: { var: "text" } }] : [],
+          strokes: mark === "ring" ? [{ kind: "solid", color: { var: "text2" } }] : [],
+          stroke: { weight: mark === "ring" ? edge : selected, align: "inside", dash: "solid" },
+        },
+      }
+    if (mark === "band")
+      return { type: "shape", name, props: { fills: [{ kind: "solid", color: band, opacity: bandOpacity }] } }
+    if (mark === "hollow" || mark === "selected")
       return {
         type: "shape",
         name,
         props: {
           fills: [],
-          strokes: [
-            { kind: "solid", color: mark === "band" ? band : { var: mark === "selected" ? pathColor : "text2" } },
-          ],
+          strokes: [{ kind: "solid", color: { var: mark === "selected" ? pathColor : "text2" } }],
           stroke: {
-            weight: mark === "selected" ? selected : mark === "band" ? group : edge,
+            weight: mark === "selected" ? selected : edge,
             align: "inside",
             dash: "solid",
           },

@@ -309,7 +309,10 @@ export const legend = definePart({
         box: box(messages ? message.width : diagram ? swatch : sample, diagram ? 0 : sample),
         sizing: { w: "fixed", h: diagram ? "fill" : "fixed" },
       }
-      if (sampleSize === "proportional" && entry.part === "swatch")
+      if (
+        entry.part === "swatch" &&
+        (sampleSize === "proportional" || entry.props?.mark === "disc" || entry.props?.mark === "ring")
+      )
         return sampleOf(entry, name, { box: box(sample, sample), sizing: fixed }, kit, messages, emphasis)
       if (sampleSize === "native") return sampleOf(entry, name, {}, kit, false, emphasis)
       if (sampleSize === "cell")
