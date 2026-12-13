@@ -166,6 +166,7 @@ function sizesOf(kit: Kit): LandingSizes {
     lit: size("lit"),
     line: kit.number("{stroke.regular}"),
     openLine: kit.number("{stroke.thin}"),
+    share: size("share"),
   }
 }
 

@@ -182,7 +182,7 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
   const stateId = wrapId(plain(id), w, kit)
   const stateName = plain(name)
   const { h: idHeight } = kit.labelSize(stateId)
-  const big = kit.labelSize(`**${stateName}**`, "body").w <= w - 2 * inset
+  const big = kit.labelSize(`**${stateName}**`, "body").w * kit.number("{sizing.stateMachine.share}") <= w - inset
   const { h: nameHeight } = big ? kit.labelSize(`**${stateName}**`, "body", w) : kit.labelSize(stateName, "body2", w)
   const firstLineY = Math.max(0, (box.h - idHeight - nameHeight) / 2)
   const idY = firstLineY + nameHeight
