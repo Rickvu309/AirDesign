@@ -1,0 +1,7 @@
+dependencies: [packages/taste/src/families/manga, packages/taste/src/families/shapes]
+enforce_folder_privacy: true
+visible_to: []
+public: [index.ts]
+max_public_names: 2
+max_lines: 680
+layout: ["*.ts"]

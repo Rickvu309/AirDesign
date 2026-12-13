@@ -12,7 +12,7 @@ export {
 export type { Stroke } from "./ink.js"
 export { type View, project } from "./view.js"
 export { characterLayers } from "./layers.js"
-export { expressionNames, eyeStyles, markNames } from "./head.js"
+export { expressionNames, eyeStyles, faceArt, markNames } from "./head.js"
 export { hairInks, hairStyles } from "./hair.js"
 export { handShapes } from "./hands.js"
 export { poseNames } from "./poses.js"

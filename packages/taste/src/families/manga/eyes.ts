@@ -53,21 +53,38 @@ function arc(a: Flat, b: Flat, c: Flat, d: Flat) {
   }
 }
 
-export function eye(style: keyof typeof styles, beat: Beat, [gx, gy]: Flat, light: number, raised: boolean): Stroke[] {
-  const { angle, brow: height } = acting[raised ? "smile" : beat]
-  const { opening, iris: size } = acting[beat]
-  const { open, iris, tall, slant } = styles[style]
-  const mad = ["angry", "furious", "determined"].includes(beat)
-  const wide = ["shocked", "scared", "furious", "surprised"].includes(beat)
-  const anxious = ["sad", "scared", "embarrassed", "worried"].includes(beat)
+const scowl = (beat: Beat) => ["angry", "furious", "determined"].includes(beat)
+
+export function eyebrow(
+  beat: Beat,
+  outline = "M-.58 .08Q-.33 -.13 -.06 -.06L.39 -.02Q.51 .03 .38 .07Q.04 .03 -.19 0Q-.36 -.01 -.58 .08Z",
+) {
+  const { angle, brow: height } = acting[beat]
+  const mad = scowl(beat)
   const a = (angle * Math.PI) / facts.halfTurn
-  const brow = fill(
+  return fill(
     "Brow",
-    warp("M-.58 .08Q-.33 -.13 -.06 -.06L.39 -.02Q.51 .03 .38 .07Q.04 .03 -.19 0Q-.36 -.01 -.58 .08Z", (x, y) => [
+    warp(outline, (x, y) => [
       x * Math.cos(a) - y * Math.sin(a),
       x * Math.sin(a) + y * Math.cos(a) * (mad ? lidShape.heavy : lidShape.fine) - height,
     ]),
   )
+}
+
+export function eye(
+  style: keyof typeof styles,
+  beat: Beat,
+  [gx, gy]: Flat,
+  light: number,
+  raised: boolean,
+  standalone = false,
+): Stroke[] {
+  const { opening, iris: size } = acting[beat]
+  const { open, iris, tall, slant } = styles[style]
+  const mad = scowl(beat)
+  const wide = ["shocked", "scared", "furious", "surprised"].includes(beat)
+  const anxious = ["sad", "scared", "embarrassed", "worried"].includes(beat)
+  const brow = eyebrow(raised ? "smile" : beat)
   if (!opening) {
     const laugh = beat === "laugh"
     return [
@@ -118,10 +135,10 @@ export function eye(style: keyof typeof styles, beat: Beat, [gx, gy]: Flat, ligh
   )
   const thick = style === "round" ? lidShape.thick : lidShape.thin
   const lid = `M${pair(end)}C${at(x2 - lidShape.innerPull, y2 - thick * lidShape.innerInk)} ${at(x1 - lidShape.outerPull, y1 - thick * lidShape.outerInk)} ${stroke(lidShape.wing)}L${pair(start)}C${at(x1, y1)} ${at(x2, y2)} ${pair(end)}Z`
-  const lash =
-    style === "round" || style === "sharp"
-      ? `${stroke(lidShape.fan, -high * lidShape.lashRise)}M${pair(lower(lidShape.lashStart))}L${at(lidShape.lashTip, low + lidShape.lashDrop)}L${pair(lower(lidShape.lashEnd))}Z`
-      : ""
+  const fan = style === "round" || style === "sharp" ? stroke(lidShape.fan, -high * lidShape.lashRise) : ""
+  const lash = fan
+    ? `M${pair(lower(lidShape.lashStart))}L${at(lidShape.lashTip, low + lidShape.lashDrop)}L${pair(lower(lidShape.lashEnd))}Z`
+    : ""
   const fold = stroke(mad || beat === "smug" ? lidShape.crease : lidShape.fold, -high)
   const stress = wide || beat === "sleepy" ? stroke(lidShape.stress, low) : ""
   const bottom = `M${pair(lower(lidShape.lowerCut))}Q${at(0, low * lidShape.lowerPull)} ${pair(lower(lidShape.lowerRun))}M${pair(lower(lidShape.lowerTail))}L${pair(lower(lidShape.lowerTip))}`
@@ -129,21 +146,25 @@ export function eye(style: keyof typeof styles, beat: Beat, [gx, gy]: Flat, ligh
   const resting = wide ? irisArt.wide : ["sad", "embarrassed", "sleepy"].includes(beat) ? irisArt.low : irisArt.rest
   const y = resting + gy * Math.min(irisArt.vertical, aperture * irisArt.range) + x * slope
   return [
+    ...(standalone ? [fill("Sclera", "M" + rim.map(pair).join("L") + "Z", "paper")] : []),
     ...openEye(rim, [x, y], [(iris * size) / 2, (tall * size) / 2], light),
-    fill("Upper lid", lid + lash),
+    fill("Upper lid", standalone ? lid : lid + fan + lash),
+    ...(standalone && fan ? [fill("Lash tips", fan), fill("Lower lash", lash)] : []),
     brow,
     line("Lower lid", bottom + fold + stress + (mad ? "M.5 -.35Q.53 -.24 .62 -.21" : "")),
   ]
 }
 
-function openEye(rim: readonly Flat[], [x, y]: Flat, [rx, ry]: Flat, light: number) {
+export function openEye(rim: readonly Flat[], [x, y]: Flat, [rx, ry]: Flat, light: number) {
+  const resolution = rim.length ? 1 : 2
   const cut = (shape: Flat[]) => insideLids(shape, rim)
-  const ellipse = ([v, a, b]: readonly number[]) => cut(oval(x, y + v! * ry, a! * rx, b! * ry))
+  const ellipse = ([v, a, b]: readonly number[]) =>
+    cut(oval(x, y + v! * ry, a! * rx, b! * ry, irisArt.steps * resolution))
   const reflection = ([u, v, a, b, steps]: readonly number[]) =>
-    cut(oval(x + light * u! * rx, y + v! * ry, a! * rx, b! * rx, steps))
+    cut(oval(x + light * u! * rx, y + v! * ry, a! * rx, b! * rx, steps! * resolution))
   const crescent = irisArt.crescent.map(([u, v]): Flat => [x + light * rx * u!, y + ry * v!])
   return [
-    fill("Iris", cut(oval(x, y, rx, ry))),
+    fill("Iris", cut(oval(x, y, rx, ry, irisArt.steps * resolution))),
     fill("Iris light", ellipse(irisArt.light), "shade"),
     fill("Pupil", ellipse(irisArt.pupil)),
     fill("Catchlight", reflection(irisArt.glint) + reflection(irisArt.spark) + cut(crescent), "paper"),

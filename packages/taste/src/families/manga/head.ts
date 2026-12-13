@@ -1,9 +1,9 @@
 import { shapes as reactions } from "../effects/index.js"
 import art from "./face.json" with { type: "json" }
-import { eye, warp } from "./eyes.js"
+import { eye, openEye, eyebrow, warp } from "./eyes.js"
 import { mangaFacts as facts } from "./facts.js"
 import { ear, extras, mouths, line, fill } from "./head-art.js"
-import { clamp, headFrame, mix } from "./head-view.js"
+import { clamp, headFrame, landmarkAt, mix } from "./head-view.js"
 import { type Stroke, placed } from "./ink.js"
 import type { Flat, View } from "./view.js"
 
@@ -67,6 +67,11 @@ function reaction(kind: "blush" | "tears" | "sweat" | "vein"): Stroke[] {
     ...(width !== undefined && { width: width * scale }),
   }))
 }
+
+const mouthOf = (expression: Expression) =>
+  mouths[expression === "surprised" ? "shocked" : expression === "worried" ? "sad" : expression]
+
+export const faceArt = { art, ear, extras, mouthOf, silhouette, landmarkAt, eye, eyebrow, openEye, warp }
 
 export function drawHead({ eyes, expression, gaze, marks: shown }: HeadSpec, view: View): HeadArt {
   const { jaw: bone, eye: lens, mouth: lips, nose: bridge } = art
@@ -192,8 +197,7 @@ export function drawHead({ eyes, expression, gaze, marks: shown }: HeadSpec, vie
       (lips.rise + lens.unit * (y + q * lips.slant * x) * (1 - lips.compression * Math.max(0, pitch))) * squash +
         (pitch > 0 ? lips.down : lips.depth) * pitch,
     ]
-    for (const s of mouths[expression === "surprised" ? "shocked" : expression === "worried" ? "sad" : expression])
-      face.push(place(s, mouth, lens.unit))
+    for (const s of mouthOf(expression)) face.push(place(s, mouth, lens.unit))
   }
   return { behind, face, front: over }
 }
