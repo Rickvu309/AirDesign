@@ -141,6 +141,7 @@ function stoppingDeck(): OperationContext {
     laid: stop,
     fetches: true,
     images: stop,
+    traceImage: stop,
     pictures: stop,
     named: stop,
     read: stop,

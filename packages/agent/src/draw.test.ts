@@ -1,29 +1,8 @@
-import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { callTool, type Session } from "./index.js"
+import { canvas } from "./testing/draw-canvas.js"
+import { callTool } from "./index.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
-
-async function canvas() {
-  const host = { ...memoryDecks(started), measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }) }
-  let id = 0
-  const mint = () => "art" + String(++id)
-  const session: Session = { agent: "aira", mint }
-  const call = (tool: string, args: object) => callTool("airdesign_" + tool, args, { ...session, once: mint() }, host)
-  const made = await call("execute", { script: "createDeck()" })
-  const deck = made.fields.deck as DeckId
-  const run = (script: string) => call("execute", { deck, script: "const parent = get().slides[0]\n" + script })
-  const view = () => host.decks.get(deck)!
-  const node = (key: string) => view().nodes.get(key as doom.NodeId)!
-  const draw = async (paths: unknown[], options = {}) => {
-    const a = await run("draw({parent, ..." + JSON.stringify({ paths, ...options }) + "})")
-    expect(a.ok, JSON.stringify(a.fields)).toBe(true)
-    const result = a.fields.result as { id: string; paths: string[] }
-    expect(node(result.id).type).toBe("frame")
-    return result.paths.map(node)
-  }
-  return { draw, run, node, view, undo: (runId: unknown) => call("undo_run", { deck, runId }) }
-}
 
 it("places stacked paths in a shared viewBox and measures curves at their extrema", async () => {
   const { draw, node } = await canvas()
@@ -273,7 +252,7 @@ it("runs the manga guide and lets a translator change a balloon independently", 
   expect(node(scene.letters[0])).toMatchObject({ parent: { id: scene.parent }, text: { chars: "Ở ĐÂY!" } })
   expect(node(scene.art.id)).toMatchObject({ type: "frame", parent: { id: scene.parent } })
   expect(scene.art.paths.map((id) => node(id).name)).toEqual(
-    expect.arrayContaining(["Tone", "Focus lines", "Balloon", "Border"]),
+    expect.arrayContaining(["Tone", "Focus lines", "Hatching", "Balloon", "Border"]),
   )
 })
 

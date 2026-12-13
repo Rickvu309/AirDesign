@@ -1,4 +1,6 @@
-import { pathLimit, pathSegments, type Point } from "@airdesign/doom"
+import { limits, pathLimit, pathSegments, type Point } from "@airdesign/doom"
+
+import { charged, handBackIfDrawn } from "./call-budget.js"
 
 export type Segment = ReturnType<typeof pathSegments>[number]
 type Box = { x: number; y: number; w: number; h: number }
@@ -147,7 +149,7 @@ export function markLayers(marks: readonly string[]): Path[] {
   return packMarks(curves)
 }
 
-export function packMarks(curves: readonly (readonly Segment[])[]): Path[] {
+function packMarks(curves: readonly (readonly Segment[])[]): Path[] {
   function pack(start: number, end: number): Path[] {
     const part = normalized(curves.slice(start, end).flat())
     if (!part) return []
@@ -159,4 +161,60 @@ export function packMarks(curves: readonly (readonly Segment[])[]): Path[] {
     return left.length && right.length ? [...left, ...right] : []
   }
   return pack(0, curves.length)
+}
+
+type Guide = [number, number, number][]
+
+function pressure(mark: unknown): mark is Guide {
+  return (
+    Array.isArray(mark) &&
+    mark.length >= 2 &&
+    mark.every((p) => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) && p[2] >= 0)
+  )
+}
+
+function blend(a: Guide, b: Guide, t: number): Guide {
+  return a.map(([x, y, w], i) => {
+    const [u, v, r] = b[i]!
+    return [x * (1 - t) + u * t, y * (1 - t) + v * t, w * (1 - t) + r * t]
+  })
+}
+
+function brushes(marks: unknown[], between: unknown) {
+  if (typeof between !== "number" || !Number.isSafeInteger(between) || between < 0 || (between > 0 && marks.length < 2))
+    return
+  let count = 0
+  const curves: Segment[][] = []
+  let prev: Guide | undefined
+  for (const mark of marks) {
+    if (!Array.isArray(mark)) return
+    count += mark.length * (prev ? between + 1 : 1)
+    if (count > limits.svgElements || !pressure(mark)) return
+    if (prev && between) {
+      if (prev.length !== mark.length) return
+      for (let j = 1; j <= between; j++) curves.push(ink(blend(prev, mark, j / (between + 1))))
+    }
+    curves.push(ink(mark))
+    prev = mark
+  }
+  if (curves.some((c) => !c.length || !bounds(c))) return
+  return curves
+}
+
+export async function brushLayers(marks: unknown[], between: unknown = 0) {
+  const curves = charged(() => brushes(marks, between))
+  return curves && packPasses([curves])
+}
+
+export async function packPasses(passes: Segment[][][]) {
+  const layers: Path[] = []
+  for (const pass of passes) {
+    for (let i = 0; i < pass.length; i += 128) {
+      await handBackIfDrawn()
+      const parts = charged(() => packMarks(pass.slice(i, i + 128)))
+      if (!parts.length) return
+      layers.push(...parts)
+    }
+  }
+  return layers
 }
