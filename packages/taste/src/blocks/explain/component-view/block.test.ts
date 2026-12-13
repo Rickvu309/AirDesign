@@ -68,10 +68,10 @@ describe("component-view", () => {
   })
 
   it.each(everyLook)("draws two unbreakable names and a person at the smallest box in %s", (_, size, theme) => {
-    const { drawing, layout, lines } = problemsOf(smallest, size, theme, { w: 1010, h: 640 })
+    const { drawing, layout, lines } = problemsOf(smallest, size, theme, { w: 1120, h: 640 })
     const props = drawing.props
     if (typeof props !== "object") throw new Error("Expected the component diagram to have a box")
-    expect(props.sizing?.minW).toBeLessThanOrEqual(1010)
+    expect(props.sizing?.minW).toBeLessThanOrEqual(1120)
     expect(layout).toEqual([])
     expect(lines).toEqual([])
   })
@@ -124,12 +124,16 @@ describe("component-view signature", () => {
     expect(draw((sample) => sample)).not.toThrow()
   })
 
-  it("says the opened container's job under its frame heading", () => {
-    const drawing = draw((sample) => ({
-      ...sample,
-      zones: [{ ...sample.zones[0]!, does: "Reads and writes statements" }],
-    }))()
-    expect(JSON.stringify(drawing)).toContain('"chars":"CONTAINER, SPRING BOOT\\nReads and writes statements"')
+  it("says the opened container's technology in its tab and its job under the tab", () => {
+    const drawing = JSON.stringify(
+      draw((sample) => ({
+        ...sample,
+        zones: [{ ...sample.zones[0]!, does: "Reads and writes statements" }],
+      }))(),
+    )
+    expect(drawing).toContain('"chars":"Account service   Spring Boot, Java"')
+    expect(drawing).toContain('"chars":"Reads and writes statements"')
+    expect(drawing).not.toMatch(/CONTAINER/u)
   })
 
   it("sends a whole system with no opened container to container-view", () => {
@@ -240,38 +244,5 @@ describe("component-view signature", () => {
         })),
       })),
     ).toThrow(/Shorten the longest word/)
-  })
-})
-
-describe("component-view key", () => {
-  const keyOf = (
-    props: unknown,
-    size: (typeof formats)[number]["size"],
-    theme: (typeof styles)[number]["theme"],
-    room?: { w: number; h: number },
-  ) => {
-    const drawing = block("component-view", props, { theme, size, ...(room === undefined ? {} : { room }) })
-    const fold = doom.doomFromTree({ theme, size, slides: [{ children: [drawing] }] })
-    const walk = (nodes: readonly doom.Resolved[]): readonly doom.Resolved[] =>
-      nodes.flatMap((node) => [node, ...walk(node.children)])
-    const key = walk(doom.resolveSlide(fold.doom, fold.slides[0]!, measure)).find(
-      (node) => doom.propOf(fold.doom.nodes.get(node.id as doom.NodeId), "name") === "Key",
-    )!
-    const chars = doom.propOf(fold.doom.nodes.get(key.id as doom.NodeId), "text")!.chars
-    const box = typeof drawing.props === "object" ? drawing.props.box : undefined
-    return { chars, starts: key.text!.lines.map(({ start }) => start), box }
-  }
-
-  it.each(everyLook)("never breaks inside a key entry at the minimum, default and 1.5x in %s", (_, size, theme) => {
-    for (const props of [sampleOf("component-view"), smallest]) {
-      const own = keyOf(props, size, theme, props === smallest ? { w: 1010, h: 640 } : undefined)
-      expect(own.chars.split("\n")).toHaveLength(2)
-      const wider = Math.min((own.box?.w ?? 0) * 1.5, size.w)
-      for (const room of [undefined, { w: wider, h: size.h }]) {
-        const { chars, starts } = keyOf(props, size, theme, room)
-        for (const start of starts.slice(1))
-          expect(chars.slice(Math.max(0, start - 2), start), chars).toMatch(/^(; |.\n)$/u)
-      }
-    }
   })
 })

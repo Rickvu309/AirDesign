@@ -1,5 +1,4 @@
 import type { Layer } from "../../../../testing/layers.js"
-import { zoneInset } from "../../../../testing/measures/zone-inset.js"
 
 function facingGap(one: Layer["box"], two: Layer["box"]): readonly number[] {
   const across = Math.max(one.x, two.x) - Math.min(one.x + one.w, two.x + two.w)
@@ -17,5 +16,12 @@ export const containerView = {
       return one === undefined || two === undefined ? [] : facingGap(one, two)
     })
   },
-  "container-view-zone-inset": zoneInset,
+  "container-view-zone-inset": (layers: readonly Layer[]) =>
+    layers.flatMap(({ id, name, box }) => {
+      if (!layers.some((each) => each.parent === id && each.name === `${name} tab`)) return []
+      const inside = layers.filter(
+        (each) => each.parent === id && each.name !== `${name} tab` && each.name !== `${name} job`,
+      )
+      return inside.length === 0 ? [] : [Math.min(...inside.map((each) => each.box.x)) - box.x]
+    }),
 }

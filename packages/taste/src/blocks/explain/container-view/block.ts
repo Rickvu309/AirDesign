@@ -74,7 +74,7 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
 const drawnParts = ({ parts }: ContainerInput, icons: boolean) =>
   parts.map((part) => ({ ...part, technology: kindAndTechnology(part), icon: icons ? (part.icon ?? "") : "" }))
 
-function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Kit, fill = 0) {
+function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const { across, compact } = scope(input, form, kit)
   if (form === "poster") return posterDrawing(input, finding, kit, fill)
   const protocols = protocolKey(input.links)
@@ -91,6 +91,10 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
       links,
       lit,
       fill,
+      fillHeight:
+        tall > 0
+          ? tall - kit.labelSize(`**${finding.trim()}**`, "body", fill).h - kit.number("{gap.related}")
+          : undefined,
       parts,
       limits: { across, ...(compact ? { cardWidth: kit.number("{sizing.containerView.denseCard.w}") } : {}) },
       gap: {
@@ -180,10 +184,10 @@ export const containerView = defineBlock({
     "List parts in the order the main flow runs. Cards fill each boundary left to right, then wrap; outside parts sit to the right and people above. A link must join cards that sit side by side or one above the other. A link that skips a card, or crosses a wrapped row, is refused with the order to use. Keep `says` to 10 characters or fewer here.",
   ],
   spacing: {
-    "sizing.containerView.peopleGap": "{space.600}",
-    "sizing.containerView.rowGap": "{space.600}",
-    "sizing.containerView.denseRankGap": "{space.600}",
-    "sizing.containerView.glossaryRankGap": "{space.600}",
+    "sizing.containerView.peopleGap": "{space.1200}",
+    "sizing.containerView.rowGap": "{space.1200}",
+    "sizing.containerView.denseRankGap": "{space.1200}",
+    "sizing.containerView.glossaryRankGap": "{space.1200}",
   },
   advice: split,
   formOf,
@@ -288,15 +292,19 @@ export const containerView = defineBlock({
       max: poster.links + 1,
     }),
   },
-  build: (values, kit): LayoutFrame => {
+  fitWidth: true,
+  fitHeight: true,
+  build: (values, kit, _form, roomW, roomH): LayoutFrame => {
     const form = formOf(values) ?? "slide"
-    const region = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.containerView.w}")
+    const most = kit.number(form === "poster" ? "{sizing.zonePoster.w}" : "{layout.region.containerView.w}")
+    const region = Math.min(roomW ?? most, most)
     const { graph, heading, key, width, height, gap, headingSize } = drawing(
       inputOf(values),
       values.finding,
       form,
       kit,
       region,
+      form === "poster" ? 0 : (roomH ?? kit.number("{layout.region.body.h}")),
     )
     return rowsView(
       {
