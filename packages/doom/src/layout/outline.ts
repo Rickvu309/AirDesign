@@ -1,4 +1,6 @@
 import { presetOutline } from "./preset-geometry.js"
+import type { PathSegment } from "./path-segments.js"
+import { routeSegments } from "./route-segments.js"
 import { inKindTable } from "../model/index.js"
 import type { Resolved } from "../model/index.js"
 
@@ -27,13 +29,21 @@ export function ellipsePath(w: number, h: number): string {
   return `M0 ${num(ry)}A${num(rx)} ${num(ry)} 0 1 0 ${num(w)} ${num(ry)}A${num(rx)} ${num(ry)} 0 1 0 0 ${num(ry)}Z`
 }
 
-export function routePath({ route, points }: Pick<Line, "route" | "points">): string {
-  const [first, ...rest] = points
-  if (first === undefined) return ""
-  const start = `M${num(first.x)} ${num(first.y)}`
+export function segmentsPath(segments: readonly PathSegment[]): string {
   const spot = (point: { readonly x: number; readonly y: number }) => `${num(point.x)} ${num(point.y)}`
-  if (route === "curve" && rest.length === 3) return `${start}C${rest.map(spot).join(" ")}`
-  return `${start}${rest.map((point) => `L${spot(point)}`).join("")}`
+  return segments
+    .map((segment) =>
+      segment.kind === "close"
+        ? "Z"
+        : segment.kind === "cubic"
+          ? `C${spot(segment.c1)} ${spot(segment.c2)} ${spot(segment.to)}`
+          : `${segment.kind === "move" ? "M" : "L"}${spot(segment.to)}`,
+    )
+    .join("")
+}
+
+export function routePath({ route, points }: Pick<Line, "route" | "points">, radius = 0): string {
+  return segmentsPath(routeSegments(points, route === "curve", radius))
 }
 
 export function outlineOf(node: Resolved): Outline {
@@ -48,7 +58,7 @@ export function outlineOf(node: Resolved): Outline {
     return { fill: d, stroke: [d] }
   }
   if (geometry.kind === "path") return { fill: geometry.d, stroke: [geometry.d] }
-  if (geometry.kind === "line") return { fill: null, stroke: [routePath(geometry)] }
+  if (geometry.kind === "line") return { fill: null, stroke: [routePath(geometry, node.radius[0])] }
   if (inKindTable(geometry)) return nothing
   const paths = presetOutline(geometry.name, w, h, geometry.adjust)
   if (paths === null) {

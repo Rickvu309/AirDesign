@@ -5,6 +5,7 @@ import { parentOf, propOf } from "../model/index.js"
 import { curvePoints, elbowPoints, type RouteEnd, type Side } from "./line-route.js"
 import { type GraphRoute, graphRoute } from "./graph-routes.js"
 import { spotAlong, spotCrossing } from "./line-label.js"
+import { bendRadius, routeSegments, segmentSpots } from "./route-segments.js"
 import { distanceToSegment, outlineRings, type Shaped, type Site, siteSpot } from "./preset-geometry.js"
 import type { Props } from "../model/index.js"
 
@@ -161,7 +162,8 @@ export function lineRoute(
         ? curvePoints(start, end)
         : [start.at, end.at],
   )
-  const spots = routeSpots(points, line.route === "curve")
+  const radius = id === undefined ? 0 : bendRadius(propOf(doom.nodes.get(id), "radius"))
+  const spots = routeSpots(points, line.route === "curve", radius)
   const guided =
     line.labelAt === undefined && routed?.label !== undefined ? spotCrossing(spots, routed.label) : undefined
   return { from: points[0]!, to: points.at(-1)!, points, label: guided ?? spotAlong(spots, line.labelAt ?? 0.5) }
@@ -185,15 +187,12 @@ function gapped(line: Line, points: readonly Point[]): readonly Point[] {
   })
 }
 
-export function routeSpots(points: readonly Point[], curved: boolean): readonly Point[] {
-  const [from, pullFrom, pullTo, to] = points
-  return curved && from !== undefined && pullFrom !== undefined && pullTo !== undefined && to !== undefined
-    ? Array.from({ length: 17 }, (_, step) => cubicAt(from, pullFrom, pullTo, to, step / 16))
-    : points
+export function routeSpots(points: readonly Point[], curved: boolean, radius = 0): readonly Point[] {
+  return segmentSpots(routeSegments(points, curved, radius))
 }
 
-export function routeDistance(points: readonly Point[], curved: boolean, at: Point): number {
-  const spots = routeSpots(points, curved)
+export function routeDistance(points: readonly Point[], curved: boolean, at: Point, radius = 0): number {
+  const spots = routeSpots(points, curved, radius)
   if (spots.length === 1) return Math.hypot(at.x - spots[0]!.x, at.y - spots[0]!.y)
   return Math.min(
     Number.POSITIVE_INFINITY,
@@ -208,16 +207,4 @@ export function routeBox(route: LineRoute, curved: boolean): Box {
   const x = Math.min(...xs)
   const y = Math.min(...ys)
   return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, rotation: 0, flipH: false, flipV: false }
-}
-
-function cubicAt(from: Point, pullFrom: Point, pullTo: Point, to: Point, share: number): Point {
-  const rest = 1 - share
-  const a = rest * rest * rest
-  const b = 3 * rest * rest * share
-  const c = 3 * rest * share * share
-  const d = share * share * share
-  return {
-    x: a * from.x + b * pullFrom.x + c * pullTo.x + d * to.x,
-    y: a * from.y + b * pullFrom.y + c * pullTo.y + d * to.y,
-  }
 }

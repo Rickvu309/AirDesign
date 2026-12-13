@@ -6,6 +6,7 @@ import type { Doom, Node, Write } from "../model/index.js"
 import { childrenOf, descendantsOf, isLaidOut, parentOf, propOf, slideOf } from "../model/index.js"
 import { graphLine, lineRoute, routeSpots } from "./line-ends.js"
 import { shareAlong } from "./line-label.js"
+import { bendRadius } from "./route-segments.js"
 import type { Box, LayoutBox } from "../model/index.js"
 import { solveLayout } from "./solve-layout.js"
 
@@ -49,7 +50,13 @@ function routedLines(doom: Doom, frame: Node, slide: NodeId, measure: Measure): 
     const labelled =
       text === undefined || text.chars === "" || geometry.labelAt !== undefined
         ? routed
-        : { ...routed, labelAt: shareAlong(routeSpots(route.points, geometry.route === "curve"), route.label) }
+        : {
+            ...routed,
+            labelAt: shareAlong(
+              routeSpots(route.points, geometry.route === "curve", bendRadius(propOf(child, "radius"))),
+              route.label,
+            ),
+          }
     return labelled === geometry ? [] : [{ node: child.id, prop: "geometry", value: labelled } satisfies Write]
   })
 }

@@ -65,14 +65,17 @@ function shift(by: Point, scale: number): string {
 function routeOf(placed: Placed, scale: number): string | null {
   const geometry = placed.node.geometry
   if (geometry?.kind !== "line") return null
-  const [first, ...rest] = geometry.points.map((point) => apply(placed.matrix, point))
-  if (first === undefined) return null
+  const points = geometry.points.map((point) => apply(placed.matrix, point))
+  const segments = doom.routeSegments(points, geometry.route === "curve", placed.node.radius[0])
+  if (segments.length === 0) return null
   const spot = (point: Point) => `${String(point.x * scale)} ${String(point.y * scale)}`
-  const tail =
-    geometry.route === "curve" && rest.length === 3
-      ? `C${rest.map(spot).join(" ")}`
-      : rest.map((point) => `L${spot(point)}`).join("")
-  return `M${spot(first)}${tail}`
+  return segments
+    .map((segment) =>
+      segment.kind === "cubic"
+        ? `C${spot(segment.c1)} ${spot(segment.c2)} ${spot(segment.to)}`
+        : `${segment.kind === "move" ? "M" : "L"}${spot(segment.to)}`,
+    )
+    .join("")
 }
 
 function Outline({
