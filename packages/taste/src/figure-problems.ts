@@ -10,6 +10,7 @@ import {
   readScene,
 } from "./families/figures/index.js"
 import { studioProblems } from "./studio-problems.js"
+import { pinPointProblems } from "./studio-pin-problems.js"
 import { variablesOf } from "./variables/index.js"
 
 export type FigureProblem = { readonly node: NodeId; readonly code: Found["code"]; readonly says: string }
@@ -67,6 +68,7 @@ export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly 
           Number(sizes["layout.region.body.w"]),
         ).map(({ code, says }) => ({ node: node.id, code, says })),
         ...hiddenLabels(doom, node.id, given.pins),
+        ...pinPointProblems(node.id, given, props),
         ...printFallbacks(given.parts).map(({ part, text, font, drawnIn }) => ({
           node: node.id,
           code: "figure-print-font" as const,

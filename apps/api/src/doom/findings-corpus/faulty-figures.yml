@@ -110,3 +110,11 @@
     title(s, "The strip carries its batch number at one end")
     insert({"kind":"block","block":"figure","parent":s,"title":"","subtitle":"","camera":{"azimuth":-90,"elevation":70},"studio":{"materials":[{"name":"Face","finish":"plastic"},{"name":"Ink","finish":"rubber"}]},"parts":[{"name":"Strip","material":"Face","shape":{"kind":"box","size":[100,4,1]},"print":[{"text":"12","font":"Lora","size":2,"at":[44,0,0.5],"facing":"+z","material":"Ink"}]}]})
     source(s)
+- name: a studio pin at a point under the part
+  finds:
+    - figure-label-hidden
+  script: |
+    const s = slide()
+    title(s, "The housing carries the bearing seat")
+    insert({"kind":"block","block":"figure","parent":s,"title":"","subtitle":"","camera":{"azimuth":30,"elevation":35},"studio":{"materials":[{"name":"Body","finish":"plastic"}]},"parts":[{"name":"Housing","material":"Body","shape":{"kind":"box","size":[80,40,20]}}],"pins":[{"on":"Housing","label":"Bearing seat","at":[0,0,-10]}]})
+    source(s)

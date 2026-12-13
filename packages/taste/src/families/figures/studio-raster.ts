@@ -4,6 +4,7 @@ import { type Studio, type Surface } from "./studio-scene.js"
 import type { Raster } from "./studio-png.js"
 import { type Pass, camera, pixel, pixelCenter, resampler, sampling, sweep } from "./studio-depth.js"
 import { anchors, partAt } from "./studio-anchors.js"
+import { pinPoints } from "./studio-pin-point.js"
 import { inkLayer } from "./studio-ink.js"
 import { contact, floorBasis } from "./studio-floor.js"
 import { antialias, edges } from "./studio-sharp.js"
@@ -362,7 +363,10 @@ export function rasterize(scene: Studio, quality: "drag" | "view" | "print") {
     }
     for (const [part, i] of exposed) found.set(part, i)
   }
+  const exact = pinPoints(scene)
   const pins = scene.pins.flatMap(({ on }, at) => {
+    const spot = exact[at]
+    if (spot) return [{ point: spot, on, at }]
     const i = found.get(scene.names.indexOf(on))
     if (i === undefined) return []
     const point = [

@@ -25,3 +25,14 @@ const slide=insert({kind:"slide",transition:{kind:"smartMove",ms:400}});
 const pose={apart:0,parts:[{on:"Rotor",offset:[0,0,36]}]};
 insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pose,highlight:"Rotor"});
 ```
+
+## Pin a point
+
+Give a pin `at:[x,y,z]` to set its dot on that point of the part, in the shape's own units before `scale`, `rotate` and the part's `at`. The dot follows the camera, `apart` and poses. A point hidden at this angle falls back to the usual spot, and `problems` names the nearest point that shows.
+
+```
+const materials=[{name:"steel",finish:"steel"}];
+const parts=[{name:"Stator",material:"steel",shape:{kind:"cylinder",radius:20,bore:12,height:30,segments:64}}];
+const slide=insert({kind:"slide"});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials},parts,pins:[{on:"Stator",label:"Top face",at:[16,0,15]}]});
+```
