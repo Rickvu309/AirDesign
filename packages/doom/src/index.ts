@@ -132,7 +132,6 @@ export {
   measureWithLayout,
   outlineOf,
   pathFadeSteps,
-  pathRibbon,
   pathSegments,
   placeArrowheads,
   placeBox,

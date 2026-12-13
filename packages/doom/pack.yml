@@ -212,7 +212,6 @@ door:
         measureWithLayout,
         outlineOf,
         pathFadeSteps,
-        pathRibbon,
         pathSegments,
         placeArrowheads,
         placeBox,
