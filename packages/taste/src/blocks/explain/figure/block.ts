@@ -161,10 +161,7 @@ export const figure = defineBlock({
       {},
     ),
     camera: field<Angles>("{ azimuth: -360 to 360, elevation: 10 to 80 } in degrees", counts(viseCamera)),
-    pose: field<{ readonly apart: number }>(
-      "{ apart: 0 to 1, parts?: [{ on: a studio part or group, offset: [x, y, z], turn: [x, y, z] degrees, about?: [x, y, z] }] }",
-      { apart: 0 },
-    ),
+    pose: field<{ readonly apart: number }>("{ apart: 0 to 1, parts }", { apart: 0 }),
     groups: listed(list(item("{ name, apart: [x, y, z] }"), viseGroups, figureCaps.groups)),
     parts: listed(
       list(
