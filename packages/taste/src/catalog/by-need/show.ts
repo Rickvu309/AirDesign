@@ -23,6 +23,7 @@ import { pressMentions } from "../../blocks/show/press-mentions/block.js"
 import { profile } from "../../blocks/show/profile/block.js"
 import { quoteWall } from "../../blocks/show/quote-wall/block.js"
 import { screenshot } from "../../blocks/show/screenshot/block.js"
+import { soundEffect } from "../../blocks/show/sound-effect/block.js"
 import { storyboard } from "../../blocks/show/storyboard/block.js"
 import { teamGrid } from "../../blocks/show/team-grid/block.js"
 import { terminalOutput } from "../../blocks/show/terminal-output/block.js"
@@ -53,6 +54,7 @@ export const show = inNeed("show", [
   profile,
   quoteWall,
   screenshot,
+  soundEffect,
   storyboard,
   teamGrid,
   terminalOutput,

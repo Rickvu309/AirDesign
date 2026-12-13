@@ -1,0 +1,104 @@
+{
+  "name": "sound-effect",
+  "kind": "block",
+  "layout": "plot",
+  "job": "Letter the noise of a comic or manga panel as big ink letters drawn from real font outlines, sized to how loud it is and set near its source. Use a balloon for words a character says.",
+  "references": [
+    {
+      "title": "Nate Piekos, Blambot, Comic Book Grammar & Tradition",
+      "url": "https://blambot.com/pages/comic-book-grammar-tradition",
+      "what was measured": "Read in full, 2026-12-13. Sound effect lettering should convey the intensity and properties of the noise; hollow effects (an outline with a see-through centre) are kept for tight space or impact; a tangent, where lettering touches an ink line without overlapping it, is avoided at all costs."
+    },
+    {
+      "title": "Jim Campbell, Lettering In Adobe Illustrator: Six (sound effects)",
+      "url": "http://clintflickerlettering.blogspot.com/search/label/Illustrator%20Guide",
+      "what was measured": "Read in summary, 2026-12-13. A stroke under the fill holds only two or three points; a heavier outline is an offset path of the whole effect filled in black or a colour behind it, and an inline is a thinner stroke on a copy in front. Letters kept as separate shapes stay distinct instead of merging."
+    },
+    {
+      "title": "Mangaka, Manga Sound Effects Typography and Placement Guide",
+      "url": "https://www.mangaka.app/blogs/manga-sound-effects-typography-placement-guide-2026",
+      "what was measured": "Read in summary, 2026-12-13. Scale follows the volume of the sound; impacts sit at the point of contact and motion sounds run parallel to the movement; a knockout rim separates letters from dark or busy art; letters taper toward a vanishing point for echoes; the panel stays legible at 25% size."
+    }
+  ],
+  "rules": [
+    {
+      "id": "sound-effect-loud",
+      "rule": "Are the letters large, heavy display letters that read as a loud sound rather than as body text?",
+      "source": {
+        "id": "MANGAKA-SFX",
+        "section": "Size: lettering scale mirrors the volume and narrative stakes of the panel"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "sound-effect-rim",
+      "rule": "Does a paper rim with a thin ink edge surround every letter, so the sound would still read over busy art?",
+      "source": {
+        "id": "MANGAKA-SFX",
+        "section": "Knockout rim or outer stroke"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "sound-effect-no-tangent",
+      "rule": "Do neighbouring letters either overlap clearly or stand apart, never just touching at an edge?",
+      "source": {
+        "id": "BLAMBOT-GRAMMAR",
+        "section": "Tangents"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "sound-effect-distinct-letters",
+      "rule": "Does each letter stay readable on its own, with no letter swallowed by its neighbour's rim?",
+      "source": {
+        "id": "CAMPBELL-AI-SFX",
+        "section": "Keeping letters as separate shapes"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "sound-effect-marks-attached",
+      "rule": "Does every accent or mark sit on its own letter, none cut off or drifting onto a neighbour?",
+      "source": {
+        "id": "MANGAKA-SFX",
+        "section": "Readability: the sound remains instantly legible"
+      },
+      "basis": "measured, no published source"
+    },
+    {
+      "id": "sound-effect-legible-small",
+      "rule": "Is the sound still legible with the slide at a quarter of its size?",
+      "source": {
+        "id": "MANGAKA-SFX",
+        "section": "Readability: scale the panel down to 25%"
+      },
+      "basis": "convention"
+    }
+  ],
+  "range": [
+    {
+      "case": "The smallest box",
+      "expected": "Declared minimum 80 × 40 px. The letters keep their own shape and centre in any larger box."
+    },
+    {
+      "case": "A letter no face draws",
+      "expected": "Refused, naming each letter, with the letters that draw: Latin, Vietnamese, digits, kana and common marks."
+    },
+    {
+      "case": "A long sound",
+      "expected": "Up to 24 letters; a longer sound is refused with advice to split it in two."
+    }
+  ],
+  "measures": [
+    {
+      "id": "sound-effect-rim-share",
+      "what": "Paper rim against letter height",
+      "how": "Divide the first rim layer's stroke weight by twice the height of the letter layer drawn after it.",
+      "min": 0.05,
+      "max": 0.2,
+      "unit": "ratio",
+      "basis": "Measured on the contact sheet, 2026-12-13: rims below 0.05 vanish at a quarter size and rims above 0.2 swallow neighbouring letters."
+    }
+  ]
+}

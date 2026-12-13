@@ -1,0 +1,41 @@
+{
+  "block": "sound-effect",
+  "definition": "sha256:3c70d93697f413a548f95c4e179df2fff6a175b882c994205dc835b625328d8c",
+  "checklist": "sha256:fd2c65ab959c08d59182da96cca408356686895b64a8bc3e9d9798bcfe01945a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:7138483e613aff2e7aeb4024f50ec3ced103c7ebf4cc6e8eb157257788233446"
+  },
+  "answers": {
+    "house": {
+      "sound-effect-loud": {
+        "answer": "yes",
+        "evidence": "The word RẦM! (an accented A between R and M, then an exclamation mark) is set in heavy, slanted navy block capitals about 150px tall on the left of the slide, tilted up toward the exclamation mark, so it reads as a shout, not body copy."
+      },
+      "sound-effect-rim": {
+        "answer": "yes",
+        "evidence": "Each glyph (R, the accented A, M and !) sits inside a thick white rim traced by a thin dark navy outline, so each letter would stay separated from busy art behind it."
+      },
+      "sound-effect-no-tangent": {
+        "answer": "yes",
+        "evidence": "The rims overlap clearly rather than kissing: the accented A rim cuts across the foot of the R's leg rim, the M rim laps over the A's right foot, and the ! rim overlaps the M's top-right corner."
+      },
+      "sound-effect-distinct-letters": {
+        "answer": "yes",
+        "evidence": "Each glyph stays whole. The R's bowl and leg, the A's counter and crossbar, the M's four strokes, and the !'s bar and dot all show in full inside their own rims, and no overlap hides any stroke."
+      },
+      "sound-effect-marks-attached": {
+        "answer": "yes",
+        "evidence": "The dark slanted accent stroke above the A sits just over its apex inside a raised tab of the A's own rim, centred over the A rather than drifting toward the R or M, and the stroke is not clipped."
+      },
+      "sound-effect-legible-small": {
+        "answer": "yes",
+        "evidence": "The word fills roughly 640x260px of the 1920x1080 slide, so at quarter size the solid navy letters would still be about 35px tall on a plain white background and read as RẦM!, though the small accent would be only a few pixels."
+      }
+    }
+  }
+}

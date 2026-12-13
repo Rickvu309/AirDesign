@@ -11,6 +11,7 @@ const marker = "Zqxmarker"
 const notText = /color|icon|logo|form|style|shape|unit|align|kind|side|focus/i
 
 const droppedToday = new Set(["location-map.insetTitle"])
+const outlined = new Set(["sound-effect.text"])
 const droppedOnce = [
   "forest-plot.pooledMethod",
   "waffle.rest",
@@ -31,10 +32,20 @@ const drawnText = (node: doom.TreeNode): string[] => {
   return [...(chars ? [chars] : []), ...((node.children ?? []) as doom.TreeNode[]).flatMap(drawnText)]
 }
 
+const letterNames = (node: doom.TreeNode): string[] => [
+  ...(node.type === "shape" && node.name !== undefined && !/ (?:rim|edge)$/.test(node.name)
+    ? [node.name.split(" ")[0]!]
+    : []),
+  ...((node.children ?? []) as doom.TreeNode[]).flatMap(letterNames),
+]
+
 const given = (named: string) => {
   const [name, field] = named.split(".") as [string, string]
   try {
-    const drawn = drawnText(block(name, { [field]: marker }, { theme, size })).some((text) => text.includes(marker))
+    const tree = block(name, { [field]: marker }, { theme, size })
+    const drawn = outlined.has(named)
+      ? letterNames(tree).join("") === marker.toUpperCase()
+      : drawnText(tree).some((text) => text.includes(marker))
     return { field, drawn, refused: undefined }
   } catch (error) {
     if (error instanceof BlockPropertyError) return { field, drawn: false, refused: error.field }

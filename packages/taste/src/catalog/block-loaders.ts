@@ -237,6 +237,7 @@ export const blockLoaders = {
     profile: () => import("../blocks/show/profile/block.js"),
     "quote-wall": () => import("../blocks/show/quote-wall/block.js"),
     screenshot: () => import("../blocks/show/screenshot/block.js"),
+    "sound-effect": () => import("../blocks/show/sound-effect/block.js"),
     storyboard: () => import("../blocks/show/storyboard/block.js"),
     "team-grid": () => import("../blocks/show/team-grid/block.js"),
     "terminal-output": () => import("../blocks/show/terminal-output/block.js"),

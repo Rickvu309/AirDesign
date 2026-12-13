@@ -1,0 +1,41 @@
+{
+  "block": "sound-effect",
+  "definition": "sha256:3c70d93697f413a548f95c4e179df2fff6a175b882c994205dc835b625328d8c",
+  "checklist": "sha256:fd2c65ab959c08d59182da96cca408356686895b64a8bc3e9d9798bcfe01945a",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-5"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:7138483e613aff2e7aeb4024f50ec3ced103c7ebf4cc6e8eb157257788233446"
+  },
+  "answers": {
+    "house": {
+      "sound-effect-loud": {
+        "answer": "yes",
+        "evidence": "RÅM! is set in very heavy, wide dark-navy block capitals about 150px tall, tilted upward with a slanted exclamation mark, so it reads as a shouted sound effect rather than body text, though it sits small in the lower left of a mostly empty white slide."
+      },
+      "sound-effect-rim": {
+        "answer": "yes",
+        "evidence": "Each of R, Å, M and ! has a thick white paper rim around it with a thin dark navy outline on the outside edge, including around the ring of the Å and the full exclamation mark."
+      },
+      "sound-effect-no-tangent": {
+        "answer": "yes",
+        "evidence": "The rims of R and Å overlap clearly near the Å's left foot, Å overlaps M, and M overlaps the exclamation mark, so the neighbouring letters sit in merged rims and none just kisses at one point."
+      },
+      "sound-effect-distinct-letters": {
+        "answer": "yes",
+        "evidence": "R, Å, M and ! are each readable as separate navy glyphs; the overlapping white rims cut slightly into neighbours' edges, but no letter shape is lost, and the Å's counter and the M's strokes stay intact."
+      },
+      "sound-effect-marks-attached": {
+        "answer": "yes",
+        "evidence": "The ring accent of the Å sits directly above the Å's apex, inside the same white rim, and it does not touch the R or M; the exclamation mark's dot is on its own stem at the right end."
+      },
+      "sound-effect-legible-small": {
+        "answer": "yes",
+        "evidence": "The word spans about 630px of the 1920px slide with strong navy-on-white contrast and thick strokes, so at a quarter size it would still be about 160px wide and R-Å-M-! would still be readable."
+      }
+    }
+  }
+}

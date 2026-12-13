@@ -248,6 +248,16 @@
       "files": ["packages/taste/src/families/figures/LICENSE"]
     },
     {
+      "name": "Sound effect letter outlines, baked from the Dela Gothic One, Bangers and Anton fonts at the font catalog's revision",
+      "licence": "SIL Open Font License 1.1",
+      "files": [
+        "packages/taste/src/families/sound/LICENSE",
+        "packages/taste/src/families/sound/glyphs/anton.json",
+        "packages/taste/src/families/sound/glyphs/bangers.json",
+        "packages/taste/src/families/sound/glyphs/dela.json"
+      ]
+    },
+    {
       "name": "Preset shape geometry: the shape tables of the presetShapeDefinitions in ECMA-376, Office Open XML File Formats, Part 1 (https://ecma-international.org/publications-and-standards/standards/ecma-376/), reproduced so a shape matches its PowerPoint preset. Copyright Ecma International",
       "licence": "Ecma International's copyright terms (https://ecma-international.org/policies/by-ipr/ecma-text-copyright-policy/); which of them covers these tables is not settled",
       "files": [

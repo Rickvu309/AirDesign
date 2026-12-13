@@ -15,6 +15,7 @@
   "include": [
     "src",
     "src/blocks/*/*/block.json",
+    "src/families/sound/glyphs/*.json",
     "src/catalog/find-words.json",
     "src/catalog/find-purposes.json",
     "src/catalog/find-examples.json",
