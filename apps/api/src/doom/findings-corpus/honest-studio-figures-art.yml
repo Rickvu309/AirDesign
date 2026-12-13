@@ -1,0 +1,30 @@
+- name: a studio canister with its lid seated
+  script: |
+    const s = slide()
+    title(s, "The lid seals the canister")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Base","material":"Black","shape":{"kind":"cylinder","radius":40,"height":10,"segments":32},"at":[0,0,5]},{"name":"Body","material":"Steel","shape":{"kind":"cylinder","radius":34,"height":60,"segments":32},"at":[0,0,40]},{"name":"Lid","material":"Steel","shape":{"kind":"cylinder","radius":36,"height":4,"segments":32},"at":[0,0,72]},{"name":"Knob","material":"Black","shape":{"kind":"sphere","radius":5,"segments":24},"at":[0,0,78]}],"pins":[{"on":"Lid","label":"Lid"}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio bearing whose balls ride between the races
+  script: |
+    const s = slide()
+    title(s, "Eight balls carry the load")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Outer race","material":"Steel","shape":{"kind":"cylinder","radius":30,"bore":24,"height":8},"at":[0,0,4]},{"name":"Inner race","material":"Steel","shape":{"kind":"cylinder","radius":16,"bore":8,"height":8},"at":[0,0,4]},{"name":"Ball","material":"Black","shape":{"kind":"sphere","radius":4,"segments":24},"at":[20,0,4],"repeat":{"count":8,"turn":45}}],"pins":[{"on":"Ball","label":"Steel ball"}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio plant under a glass dome
+  script: |
+    const s = slide()
+    title(s, "The dome keeps the moisture in")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Plinth","material":"Black","shape":{"kind":"cylinder","radius":30,"height":6,"segments":32},"at":[0,0,3]},{"name":"Dome","material":"Glass","shape":{"kind":"sphere","radius":26,"sweep":180},"at":[0,0,6],"rotate":[-90,0,0]},{"name":"Stem","material":"Black","shape":{"kind":"cylinder","radius":1,"height":14,"segments":32},"at":[0,0,13]},{"name":"Leaf","material":"Steel","shape":{"kind":"sphere","radius":4,"segments":24},"at":[0,0,22]}],"pins":[{"on":"Leaf","label":"Leaf"}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio fish beside a flow arrow
+  script: |
+    const s = slide()
+    title(s, "The fish swims against the current")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Fish","material":"Steel","shape":{"kind":"sphere","radius":10,"segments":24},"scale":[3,1,1.2]},{"name":"Fin","material":"Black","shape":{"kind":"box","size":[8,1,6]},"at":[-4,0,14]},{"name":"Flow","material":"Black","shape":{"kind":"tube","points":[[-30,30,0],[30,30,0]],"radius":0.8}},{"name":"Flow tip","material":"Black","shape":{"kind":"lathe","profile":[[0,0],[0,2],[4,0]]},"at":[30,30,0],"rotate":[0,90,0]}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio canister taken apart
+  script: |
+    const s = slide()
+    title(s, "The lid lifts off the canister")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Base","material":"Black","shape":{"kind":"cylinder","radius":40,"height":10,"segments":32},"at":[0,0,5]},{"name":"Body","material":"Steel","shape":{"kind":"cylinder","radius":34,"height":60,"segments":32},"at":[0,0,40]},{"name":"Lid","material":"Steel","shape":{"kind":"cylinder","radius":36,"height":4,"segments":32},"at":[0,0,72],"group":"Top"},{"name":"Knob","material":"Black","shape":{"kind":"sphere","radius":5,"segments":24},"at":[0,0,78],"group":"Top"}],"groups":[{"name":"Top","apart":[0,0,40]}],"pose":{"apart":1}}, { w: width, h: v["layout.region.body.h"] })
+    source(s)

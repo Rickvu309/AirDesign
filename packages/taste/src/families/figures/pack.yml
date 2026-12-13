@@ -23,3 +23,4 @@ door:
     studio.ts: [liveStudio, paintStudio]
     checks.ts: [FigureProblem, figureProblems]
     studio-dimensions.ts: [Marked]
+    studio-checks.ts: [studioRead]

@@ -48,7 +48,11 @@ type Figure = {
   camera?: unknown
 }
 
-const figureOf = (script: string): Figure => JSON.parse(script.match(/block\(s, "figure", (\{.*\})\)/)![1]!) as Figure
+const figureOf = (script: string): Figure =>
+  JSON.parse(
+    (script.match(/block\(s, "figure", (\{.*\}), \{ w: [^}]*\}\)/) ??
+      script.match(/block\(s, "figure", (\{.*\})\)/))![1]!,
+  ) as Figure
 
 const figureMove = (said: Said, script: string) => {
   const found = said.note.match(/Move "(.+?)" (?:along ([+-])([xyz])|(up|down)) by ([\d.]+)/)
@@ -177,6 +181,20 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "figure-sunk": figureMove,
   "figure-unsupported": figureMove,
   "figure-near-miss": figureMove,
+  "figure-buried": figureMove,
+  "figure-floating": (said, script) => {
+    const found = said.note.match(
+      /^(.+?) (?:\(\d+ copies\) )?touch(?:es)? no other part.+Move (?:it|them) by \[([^\]]+)\]/,
+    )
+    if (found === null) return undefined
+    const names = new Set([...found[1]!.matchAll(/"(.+?)"/g)].map(([, each]) => each))
+    const move = found[2]!.split(", ").map(Number)
+    const figure = figureOf(script)
+    for (const part of figure.parts)
+      if (names.has(part.name))
+        part.at = [0, 1, 2].map((axis) => Number(((part.at?.[axis] ?? 0) + move[axis]!).toFixed(3)))
+    return `update({ target: "${said.node!}", props: { parts: ${JSON.stringify(figure.parts)} } })`
+  },
   "figure-hanging": figureMove,
   "figure-detail-off": (said, script) => {
     const [, name, length] = said.note.match(/: "([^"]+)" runs past the edge.+Shorten its length to ([\d.]+)/)!
@@ -229,6 +247,8 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "figure-slabs": "asks for the real machine's parts",
   "figure-title-part": "asks for a part drawn from the real machine or new title words",
   "figure-label-hidden": "asks to turn the camera, with no angle",
+  "figure-small": "offers a choice of a wider block, pins on one side or a turned camera",
+  "figure-pin-off": "asks for another material, a larger part or another pin",
   "figure-arrows-outside": "asks for a new arrow, with no place",
 }
 

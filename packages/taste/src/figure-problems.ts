@@ -9,6 +9,7 @@ import {
   printFallbacks,
   readScene,
 } from "./families/figures/index.js"
+import { studioProblems } from "./studio-problems.js"
 import { variablesOf } from "./variables/index.js"
 
 export type FigureProblem = { readonly node: NodeId; readonly code: Found["code"]; readonly says: string }
@@ -58,6 +59,13 @@ export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly 
     const given = propOf(node, "origin")!.props as Readonly<Record<string, unknown>>
     if (given.studio && typeof given.studio === "object" && Object.keys(given.studio).length)
       return [
+        ...studioProblems(
+          doom,
+          node,
+          { ...Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value])), ...given },
+          { w: Number(sizes["layout.slide.w"]), h: Number(sizes["layout.slide.h"]) },
+          Number(sizes["layout.region.body.w"]),
+        ).map(({ code, says }) => ({ node: node.id, code, says })),
         ...hiddenLabels(doom, node.id, given.pins),
         ...printFallbacks(given.parts).map(({ part, text, font, drawnIn }) => ({
           node: node.id,

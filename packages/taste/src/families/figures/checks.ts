@@ -24,6 +24,10 @@ export type FigureProblem = Found & {
     | "figure-stand"
     | "figure-arrows-outside"
     | "figure-print-font"
+    | "figure-floating"
+    | "figure-buried"
+    | "figure-small"
+    | "figure-pin-off"
 }
 
 type Body = SolidPart | RoundPart
