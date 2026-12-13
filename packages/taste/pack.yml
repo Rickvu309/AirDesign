@@ -43,6 +43,7 @@ dependencies:
     packages/taste/src/families/cloth,
     packages/taste/src/families/lettering,
     packages/taste/src/families/backdrops,
+    packages/taste/src/families/creatures,
   ]
 public:
   runtime: [src/index.ts]

@@ -91,7 +91,11 @@ describe("the shape registry", () => {
 
   it("finds by kind first, then by words in about and category", () => {
     expect(shapes("sweat").map(({ kind }) => kind)).toEqual(["sweat"])
-    expect(shapes("sleep")[0]?.kind).toBe("zzz")
+    expect(
+      shapes("sleep")
+        .map(({ kind }) => kind)
+        .slice(0, 2),
+    ).toEqual(["cat-sleep", "zzz"])
     expect(shapes("", "marks")).toHaveLength(12)
     expect(shapes("", "marks", 3)).toHaveLength(3)
     expect(shapes("no such thing")).toEqual([])

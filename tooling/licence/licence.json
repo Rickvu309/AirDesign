@@ -43,6 +43,10 @@
   ],
   "ownArtwork": [
     {
+      "file": "packages/taste/src/families/creatures/head.ts",
+      "reason": "cat heads, eyes, mouths and whiskers drawn by us with tapered ink paths"
+    },
+    {
       "file": "packages/taste/src/families/elements/air.ts",
       "reason": "rain, snow, smoke and dust drawn by us with tapered paths and branching arms"
     },
