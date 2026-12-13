@@ -4215,72 +4215,68 @@
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at estate": [
     "old words kept: System landscape/Heading shows Northwind Freight system landscape · Billing waits on the shipment tracker, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at finding": [
     "old words kept: System landscape/Heading shows Northwind Freight system landscape · Billing waits on the shipment tracker, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
     "old words kept: System landscape/System/Sales/Customer portal card/Customer portal text/Customer portal words shows SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.0.owner": [
-    "old words kept: System landscape/System/Sales/Customer portal card/Customer portal text/Customer portal words shows SOFTWARE SYSTEM Customer portal Takes bookings Owner: Digital team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team\",\"Warehouse system\",\"..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
     "old words kept: System landscape/System/Sales/Quote engine card/Quote engine text/Quote engine words shows SOFTWARE SYSTEM Quote engine Prices quotes Owner: Pricing team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.1.owner": [
-    "old words kept: System landscape/System/Sales/Quote engine card/Quote engine text/Quote engine words shows SOFTWARE SYSTEM Quote engine Prices quotes Owner: Pricing team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Shipment tracker\",\"Owner: Freight team\",\"Warehouse system\",\"..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
     "old words kept: System landscape/System/Operations/Shipment tracker card/Shipment tracker text/Shipment tracker words shows SOFTWARE SYSTEM Shipment tracker Tracks shipments Owner: Freight team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.2.owner": [
-    "old words kept: System landscape/System/Operations/Shipment tracker card/Shipment tracker text/Shipment tracker words shows SOFTWARE SYSTEM Shipment tracker Tracks shipments Owner: Freight team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Warehouse system\",\"..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.3.does": [
     "old words kept: System landscape/System/Operations/Warehouse system card/Warehouse system text/Warehouse system words shows SOFTWARE SYSTEM Warehouse system Plans picking Owner: Stock team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.3.owner": [
-    "old words kept: System landscape/System/Operations/Warehouse system card/Warehouse system text/Warehouse system words shows SOFTWARE SYSTEM Warehouse system Plans picking Owner: Stock team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.4.does": [
     "old words kept: System landscape/System/Finance/Billing system card/Billing system text/Billing system words shows SOFTWARE SYSTEM Billing system Issues invoices Owner: Finance team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at elements.5.does": [
     "old words kept: System landscape/System/Finance/General ledger card/General ledger text/General ledger words shows SOFTWARE SYSTEM General ledger Books revenue Owner: Finance team, expected \"New words\"",
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.0.says": [
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.0.protocolMeaning": [
-    "other words changed: lost [], gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\"]"
+    "other words changed: lost [], gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.1.says": [
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.2.says": [
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.2.protocolMeaning": [
-    "other words changed: lost [], gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\"]"
+    "other words changed: lost [], gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.3.says": [
-    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\",\"HTTPS: sec..."
+    "other words changed: lost [\"Key · Dashed frame: business domain · Icon: main technology · Arrow: flow Bold word: protocol · HTTPS: secure web ·..., gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: system-landscape, saved 2026-12-07-ce84cfeece, wide, at links.3.protocolMeaning": [
-    "other words changed: lost [], gained [\"Customer portal\",\"Quote engine\",\"Shipment tracker\",\"Warehouse system\",\"Billing system\",\"General ledger\"]"
+    "other words changed: lost [], gained [\"Customer portal\",\"Owner: Digital team\",\"Quote engine\",\"Owner: Pricing team\",\"Shipment tracker\",\"Owner: Freight team..."
   ],
   "data change: data-flow, saved 2026-12-07-ce84cfeece, wide, at heading": [
     "other words changed: lost [\"Parent diagram\",\"Rectangle · external entity Numbered oval · process Open parallel lines · store\",\"Arrow · named pa..., gained [\"Level 1\"]"
