@@ -252,6 +252,7 @@ test("a guest watching a figure loads no 3D code until a drag, a failed load say
   } finally {
     await guest.close()
   }
+})
 
 test("a studio figure seen through a lens keeps its lens, framing and focus through a turn and its undo", async ({
   page,
