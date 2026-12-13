@@ -215,8 +215,7 @@ function stack(
     )
     const tallestIn = (style: "body2" | "caption") =>
       Math.max(...chipWords.map((words) => Math.ceil(kit.labelSize(words, style, chipW - 2 * inset - iconRoom).h)))
-    const style =
-      roomy && tallestIn("body2") + 4 * size("chip.inset") <= bandH ? ("body2" as const) : ("caption" as const)
+    const style = roomy && tallestIn("body2") + size("chip.room") <= bandH ? ("body2" as const) : ("caption" as const)
     return { iconRoom, style, tallest: tallestIn(style) }
   }
   const marked = icons && list.some(({ chips }) => chips.some((chip) => iconOf(chip) !== ""))
