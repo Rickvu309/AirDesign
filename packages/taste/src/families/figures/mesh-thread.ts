@@ -60,6 +60,7 @@ export function threadRadius(along: number, pitch: number, major: number, intern
 type Helical = {
   readonly pitch: number
   readonly major: number
+  readonly phase?: number
   readonly internal: boolean
   readonly from: number
   readonly to: number
@@ -67,16 +68,16 @@ type Helical = {
   readonly segments: number
 }
 
-export function helical({ pitch, major, internal, from, to, ends, segments }: Helical, emit: Emit) {
+export function helical({ pitch, major, internal, from, to, ends, segments, phase = 0 }: Helical, emit: Emit) {
   if ((to - from) / pitch > threadFacts.mostTurns)
     refuse(`a thread can have at most ${String(threadFacts.mostTurns)} turns: shorten it or use a coarser pitch`)
   const rows: number[] = []
-  for (let turn = Math.floor(from / pitch) - 1; turn <= Math.ceil(to / pitch) + 1; turn++)
+  for (let turn = Math.floor(from / pitch + phase) - 1; turn <= Math.ceil(to / pitch + phase) + 1; turn++)
     for (const corner of corners) rows.push(turn + corner)
   const sign = internal ? -1 : 1
   const point = (column: number, row: number, slope: number): Vertex & { readonly held: boolean } => {
     const angle = (2 * Math.PI * column) / segments
-    const height = pitch * (column / segments + row)
+    const height = pitch * (column / segments + row - phase)
     const radius = threadRadius(pitch * row, pitch, major, internal)
     const c = Math.cos(angle)
     const s = Math.sin(angle)

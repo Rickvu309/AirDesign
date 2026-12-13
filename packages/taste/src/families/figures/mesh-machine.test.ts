@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { meshBudget, trianglesOf } from "./studio-geometry.js"
-import { readStudio } from "./studio-scene.js"
+import { readStudio, stride } from "./studio-scene.js"
 
 type Shape = Readonly<Record<string, unknown>>
 type P = readonly [number, number, number]
@@ -86,31 +86,43 @@ describe("machine parts in a studio scene", () => {
     expect(() => build({ kind: "gear", module: 1, teeth: 12.5, width: 4 })).toThrow(/whole number/)
   })
 
-  it("threads a nut onto its bolt with room between the flanks", () => {
-    const bolt = triangles({ kind: "fastener", form: "hex bolt", size: "M8", length: 30 }).flat()
-    const nut = triangles({ kind: "fastener", form: "hex nut", size: "M8" })
-      .flat()
-      .map(([x, y, z]): P => [x, y, z - 20])
+  it.each([
+    [0, -20, 0],
+    [4.3, -15.1, 0],
+    [3, -15.1, 25],
+  ])("fits a bolt at %s to a nut at %s turned %s degrees", (head, base, turn) => {
+    const placed = (shape: Shape, height: number) => {
+      const { faces } = readStudio({
+        camera: { azimuth: 90, elevation: 45 },
+        studio: { materials: [{ name: "Steel", finish: "steel" }] },
+        parts: [
+          { name: "Part", material: "Steel", shape, at: [0, 0, height], rotate: [0, 0, height === base ? turn : 0] },
+        ],
+      })
+      const points: P[] = []
+      for (let i = 0; i < faces.length; i += stride)
+        for (const j of [i, i + 6, i + 12]) {
+          const y = (faces[j + 1]! + faces[j + 2]!) * Math.SQRT1_2
+          const z = (faces[j + 2]! - faces[j + 1]!) * Math.SQRT1_2
+          if (z > base + 1 && z < base + 5.8) points.push([faces[j]!, y, z])
+        }
+      return points
+    }
+    const bolt = placed({ kind: "fastener", form: "hex bolt", size: "M8", length: 30 }, head)
+    const nut = placed({ kind: "fastener", form: "hex nut", size: "M8" }, base)
     const pitch = 1.25
     const phase = ([x, y, z]: P) => {
       const turn = Math.atan2(y, x) / (2 * Math.PI)
       const u = z / pitch - turn
-      return u - Math.floor(u)
+      return Math.round((u - Math.floor(u)) * 1e6) % 1e6
     }
-    const flank = nut
-      .filter(([x, y, z]) => Math.hypot(x, y) < 4.5 && z > -19 && z < -14.2)
-      .map((p) => [phase(p), Math.hypot(p[0], p[1])] as const)
-      .sort((a, b) => a[0] - b[0])
-    const nutAt = (u: number) =>
-      Math.min(
-        ...flank.filter(([v]) => Math.abs(v - u) < 0.02 || Math.abs(Math.abs(v - u) - 1) < 0.02).map(([, r]) => r),
-      )
-    const shared = bolt.filter(([, , z]) => z > -19 && z < -14.2)
-    expect(shared.length).toBeGreaterThan(100)
-    const tightest = Math.min(...shared.map((p) => nutAt(phase(p)) - Math.hypot(p[0], p[1])))
-    expect(tightest).toBeGreaterThan(-1e-9)
-    const reach = Math.max(...shared.map((p) => Math.hypot(p[0], p[1])))
-    expect(reach).toBeGreaterThan(Math.min(...flank.map(([, r]) => r)))
+    const flank = new Map(nut.map((p) => [phase(p), Math.hypot(p[0], p[1])]))
+    const gaps = bolt.map((p) => flank.get(phase(p))! - Math.hypot(p[0], p[1]))
+    expect(gaps.length).toBeGreaterThan(100)
+    expect(Math.min(...gaps)).toBeCloseTo(0.03 * pitch, 6)
+    expect(Math.max(...gaps)).toBeCloseTo(0.03 * pitch, 6)
+    const reach = Math.max(...bolt.map((p) => Math.hypot(p[0], p[1])))
+    expect(reach).toBeGreaterThan(Math.min(...flank.values()))
   })
 
   it.each([
