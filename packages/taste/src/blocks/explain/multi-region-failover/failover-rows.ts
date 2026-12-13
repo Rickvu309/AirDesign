@@ -221,7 +221,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
         return a !== undefined && b !== undefined && Math.min(a, b) === at && Math.max(a, b) === at + 1
       })
       const widest = Math.max(0, ...crossing.map(labelWidth))
-      return widest + 2 * sizes.clear + sizes.end + sizes.head + (at === 0 ? sizes.pad : 0)
+      return widest + 2 * sizes.clear + sizes.head + (at === 0 ? sizes.pad : 0)
     })
     const used = widths.reduce((sum, w) => sum + w, 0) + gaps.reduce((sum, w) => sum + w, 0) + sizes.pad
     const fieldH = 2 * sizes.pad + depth * rowHeight + (depth - 1) * sizes.pad

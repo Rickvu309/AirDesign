@@ -141,6 +141,5 @@
   ],
   "evidenceNotes": [
     "RIPE SEE 8 supplies one full-form map. CloudFront’s footprint map supports geography and role keys, and vendor network schematics support viewer-to-edge and origin-facing paths."
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }
