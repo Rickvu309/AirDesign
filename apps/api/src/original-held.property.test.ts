@@ -36,6 +36,7 @@ async function runSteps(steps: readonly Step[]): Promise<void> {
   const template = await stack.seedTemplate(deck, person)
   const painted = new Map<number, string[]>()
   const used: string[] = []
+  let useAttempts = 0
   let node = 0
   const ownedPrefix = `media/${createHash("sha256").update(person.email).digest("hex")}/`
   const held = async () =>
@@ -80,7 +81,9 @@ async function runSteps(steps: readonly Step[]): Promise<void> {
     } else if (each.kind === "use") {
       if (used.length >= 3) continue
       const made = await stack.post(templateRoutes.use.path, { template }, person)
-      if (made.ok === true) used.push(made.deck as string)
+      useAttempts += 1
+      if (useAttempts > 5) expect(made.refusal).toBe("rate")
+      else if (made.ok === true) used.push(made.deck as string)
       else expect(made.refusal).toBe("missing")
     } else if (each.kind === "deleteUsed") {
       const gone = used.shift()
@@ -101,6 +104,7 @@ it("never deletes a stored picture a deck or template still holds, and leaves no
   await fc.assert(fc.asyncProperty(fc.array(step, { minLength: 1, maxLength: 12 }), runSteps), {
     numRuns: 12,
     examples: [
+      [[...Array.from({ length: 6 }, () => ({ kind: "use" as const })), { kind: "publish" }]],
       [[{ kind: "failedCall", image: 0 }, { kind: "landedCall", image: 0 }, { kind: "drain" }]],
       [
         [
