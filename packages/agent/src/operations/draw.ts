@@ -1,9 +1,10 @@
 import * as doom from "@airdesign/doom"
-import { effectMark, placementRules } from "@airdesign/taste"
+import { placementRules, shape as shapeOf } from "@airdesign/taste"
 import { doomRefused, refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { defineOperation, type OperationContext } from "../operation.js"
 import { brushLayers, markLayers, pieces, segmentsOf } from "../vector-path.js"
+import { shapeLayers } from "../vector-shape.js"
 import { readTone, toneLayers } from "../vector-tone.js"
 import { traceLayers } from "../vector-trace.js"
 import { shapedLayers } from "../vector-ops.js"
@@ -45,44 +46,25 @@ function placement(at: OperationContext, viewBox: unknown, box: unknown) {
 }
 
 async function inkLayers(at: OperationContext, field: string, item: unknown, scale: number) {
-  if (!object(item)) return invalid(at, field, "Give a path with d, points, mark, marks or trace and its paint.")
-  const { d, points, mark, marks, between, tone, trace, target, ...look } = item
+  if (!object(item)) return invalid(at, field, "Give a path with d, points, shape, marks or trace and its paint.")
+  const { d, points, shape, marks, between, tone, trace, target, ...look } = item
   const extra = Object.keys(look).find((k) => !looks.has(k))
   if (extra)
     return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
-  if (mark !== undefined) {
-    const { kind, at: position, size, turn = 0 } = object(mark) ? mark : {}
+  if (shape !== undefined) {
+    const extra = Object.keys(item).find((k) => !["shape", "fill", "stroke", "name", "opacity"].includes(k))
+    if (extra) return invalid(at, field + "." + extra, "Give a shape with fill, stroke, opacity and name only.")
     if (
-      !object(mark) ||
-      Object.keys(mark).some((k) => !["kind", "at", "size", "turn"].includes(k)) ||
-      Object.keys(item).some((k) => !["mark", "fill", "name", "opacity"].includes(k)) ||
-      look.fill === "none" ||
-      typeof kind !== "string" ||
-      !Array.isArray(position) ||
-      position.length !== 2 ||
-      !position.every(Number.isFinite) ||
-      typeof size !== "number" ||
-      !Number.isFinite(size) ||
-      size <= 0 ||
-      typeof turn !== "number" ||
-      !Number.isFinite(turn)
+      [look.fill, look.stroke].some((paint) => paint === "none" || (paint !== undefined && typeof paint !== "string"))
     )
-      return invalid(
-        at,
-        field + ".mark",
-        "Give mark a kind, at: [x,y], positive size and optional turn in degrees. Use fill for the ink.",
-      )
-    const layers = effectMark(kind, [position[0], position[1]], size, turn).map((stroke) => {
-      const [layer] = markLayers([stroke.d])
-      if (!layer) return invalid(at, field + ".mark", "Give the mark a visible size.")
-      const paint =
-        stroke.fill === "ink"
-          ? { fill: look.fill === undefined ? "text" : look.fill }
-          : { fill: "background", stroke: "background", strokeWidth: stroke.width * scale }
-      return { ...layer, paint: { name: look.name === undefined ? stroke.name : look.name, ...paint } }
-    })
-    if (!layers.length) return invalid(at, field + ".mark", "Choose a mark kind from the manga guide.")
-    return { layers, look, target }
+      return invalid(at, field + ".fill", "Give fill and stroke as one color for the shape's ink.")
+    if (look.opacity !== undefined && (typeof look.opacity !== "number" || !(look.opacity >= 0 && look.opacity <= 1)))
+      return invalid(at, field + ".opacity", "Give opacity from 0 to 1.")
+    const drawn = shapeOf(shape)
+    if ("note" in drawn) return invalid(at, field + ".shape." + drawn.field, drawn.note)
+    const layers = shapeLayers(drawn, look, scale)
+    if (!layers) return invalid(at, field + ".shape", "Give the shape a visible size.")
+    return { layers, look: {}, target: undefined }
   }
   if (
     trace !== undefined &&

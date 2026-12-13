@@ -11,6 +11,10 @@ Mix a distant view to establish the setting, a gesture, an insert of the clue, a
 
 Read `manga-ink` for screentones, curved hatching, tracing art and ink detail.
 
+## Draw with shapes
+
+Reach for a shape before drawing coordinates. `shapes({query:"tree",category?})` lists detailed shapes and the parameters each one takes. Place one as a path: `{shape:{kind,at:[x,y],size,turn,flip,...params},fill:ink}`. `at` is its anchor, `size` its larger side, `turn` clockwise degrees, and `flip:true` mirrors it. `fill` recolours the ink and paper stays paper.
+
 ## A working panel
 
 Adapt this script in `airdesign_execute`. It adds a slide. Use an existing slide id instead when adding to a page. For a new portrait deck only, start with `variables({size:{w:pageWidth,h:pageHeight}});`. Size affects the whole deck. Put each panel in its own frame. Its paths and text use local coordinates. The last path outlines the panel.
@@ -81,7 +85,7 @@ scene;
 
 Pass a sixth argument to `burst`: burst (impact), flash (white star in black), shock (jagged rays), sparkle (stars) or gloom (hanging lines spanning twice the radius). The closed outline clips the rays. Radius keeps the centre clear and width sets the thick end. Leave quiet paper where the next balloon goes.
 
-Add `{mark:{kind:"sweat",at:[x,y],size:36,turn:10},fill:ink}` at its centre, turned clockwise in degrees. Other kinds: vein, blush, heart, note, steam, zzz, exclaim, question, tears, sparkle and spiral.
+Add `{shape:{kind:"sweat",at:[x,y],size:36,turn:10},fill:ink}` at its centre, turned clockwise in degrees. Other kinds: vein, blush, heart, note, steam, zzz, exclaim, question, tears, sparkle and spiral.
 
 ## Draw a recurring character
 

@@ -31,6 +31,7 @@ dependencies:
     packages/taste/src/families/effects,
     packages/taste/src/families/sound,
     packages/taste/src/families/manga,
+    packages/taste/src/families/shapes,
   ]
 public:
   runtime: [src/index.ts]
