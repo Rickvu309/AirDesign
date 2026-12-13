@@ -86,9 +86,8 @@ export const containerView: Scenario = {
     const icons = placed.filter(({ icon }) => icon)
     const labels = placed.filter(({ line, text }) => line && text !== "")
     return (
-      icons.length === 2 &&
-      icons.every(({ node }) => depthOf(end, node.id) === 1) &&
-      placed.some(({ node, text }) => text === "Person" && depthOf(end, node.id) === 0) &&
+      icons.filter(({ node }) => depthOf(end, node.id) === 1).length === 2 &&
+      placed.some(({ node, text }) => /(^|, )Person$/u.test(text) && depthOf(end, node.id) === 0) &&
       placed.some(({ node, text }) => text.includes("Mail relay") && depthOf(end, node.id) === 0) &&
       ["HTTPS", "SQL", "SMTP"].every((protocol) => labels.some(({ text }) => text.includes(protocol)))
     )

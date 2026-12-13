@@ -181,7 +181,11 @@ function fitted(given: RowsInput, plain: Kit, laying: Laying): Rows {
   if (last === undefined) {
     if (given.roomy === true && kit.number("{sizing.rows.level}") > 0)
       return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }), laying)
-    if ((failure instanceof NoGutter || failure instanceof LabelGutter) && given.above === true && !given.plainTab)
+    if (
+      (failure instanceof NoGutter || (failure instanceof LabelGutter && failure.searched)) &&
+      given.above === true &&
+      !given.plainTab
+    )
       return fitted({ ...given, plainTab: true }, plain, laying)
     throw failure
   }
@@ -336,6 +340,34 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
   }
 }
 
+const kitKeys = ["{sizing.rows.tile}", "{sizing.rows.text.w}", "{sizing.rows.level}", "{sizing.rows.short}"] as const
+
+function cached(): Laying["once"] {
+  const seen = new Map<string, { readonly laid: Rows } | { readonly failed: unknown }>()
+  return (input, kit) => {
+    const key = JSON.stringify([
+      input.gap,
+      input.limits,
+      input.plainTab === true,
+      kitKeys.map((reference) => kit.number(reference)),
+    ])
+    const known = seen.get(key)
+    if (known !== undefined) {
+      if ("laid" in known) return known.laid
+      throw known.failed
+    }
+    try {
+      const laid = rowsOnce(input, kit)
+      seen.set(key, { laid })
+      return laid
+    } catch (error) {
+      spent(error)
+      seen.set(key, { failed: error })
+      throw error
+    }
+  }
+}
+
 const measured = new WeakMap<Kit, Map<string, ReturnType<Kit["labelSize"]>>>()
 
 function remembered(kit: Kit): Kit {
@@ -369,7 +401,7 @@ export function rowsLayout(input: RowsInput, plain: Kit): Rows {
       })
     : given
   try {
-    return fitted(input, kit, { once: rowsOnce, word: longestWord })
+    return fitted(input, kit, { once: cached(), word: longestWord })
   } catch (caught) {
     let error = caught
     if (error instanceof LabelGutter)
