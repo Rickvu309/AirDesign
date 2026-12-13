@@ -4,7 +4,7 @@ import { type Child, drawBlock, type PartNode } from "../../tree/index.js"
 import { fixedFacts } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import type { CardText } from "../labels/index.js"
-import { linkLabel } from "./zone-link-label.js"
+import { linkLabel } from "./zone-link-room.js"
 import { spreadEnds } from "./zone-spread.js"
 export { linkRoom } from "./zone-link-room.js"
 
