@@ -33,9 +33,9 @@ describe("O2a blocks in the labelled card style", () => {
     expect(words.filter((each) => each.includes("DATABASE"))).toEqual([])
   })
 
-  it("sets edge network link protocols in bold", () => {
-    const links = drawn("edge-network", "consulting").filter(({ chars }) => chars === "HTTPS" && chars.length === 5)
-    const bold = links.filter(({ spans }) => spans.every(({ bold }) => bold === true))
-    expect(bold.length).toBeGreaterThan(0)
+  it("states the edge network protocol every leg shares once, not on each leg", () => {
+    const words = texts("edge-network", "consulting")
+    expect(words.filter((chars) => chars === "HTTPS")).toEqual([])
+    expect(words.some((chars) => chars.includes("HTTPS"))).toBe(true)
   })
 })

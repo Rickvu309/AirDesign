@@ -94,9 +94,14 @@ function dimension(kit: Kit, count: number) {
   const rows = Math.ceil(count / columns)
   const edge = kit.number("{sizing.stateMachine.edge}")
   const dense = rows > 2
-  const stateW = kit.number("{sizing.stateMachine.state.w}")
+  const frameW: Parameters<Kit["number"]>[0] =
+    columns === 2 ? "{sizing.stateMachine.two.w}" : "{sizing.stateMachine.three.w}"
   const stateH = kit.number(rows === 1 ? "{sizing.stateMachine.state.h.roomy}" : "{sizing.stateMachine.state.h}")
   const gapX = kit.number("{sizing.stateMachine.gap.x}")
+  const stateW = Math.min(
+    kit.number("{sizing.stateMachine.state.w}"),
+    Math.floor((kit.number(frameW) - 2 * edge - (columns - 1) * gapX) / columns),
+  )
   const gapY = kit.number(dense ? "{sizing.stateMachine.gap.y.dense}" : "{sizing.stateMachine.gap.y}")
   const top = kit.number(
     rows === 1
@@ -312,8 +317,8 @@ export const stateMachine = defineBlock({
     const shown = edges.map((edge) =>
       edge.name === lit ? { ...edge, words: edge.words.map((word) => `**${word}**`) } : edge,
     )
-    const routes =
-      routeEdges(shown, boxes, { x: 0, y: 0, w, h }, kit, {
+    const route = (list: readonly Edge[]) =>
+      routeEdges(list, boxes, { x: 0, y: 0, w, h }, kit, {
         lead: kit.number("{sizing.stateMachine.lead}"),
         gap: kit.number("{sizing.stateMachine.labelGap}"),
         clearance: kit.number("{sizing.stateMachine.labelClearance}"),
@@ -322,7 +327,11 @@ export const stateMachine = defineBlock({
         marker: mark,
         port: kit.number("{sizing.stateMachine.port}"),
         attempts: kit.number("{sizing.stateMachine.search}"),
-      }) ?? refuse("transitions", `these transitions cannot fit with clear labels and connectors. ${advice}`)
+      })
+    const routes =
+      route(shown) ??
+      route(edges) ??
+      refuse("transitions", `these transitions cannot fit with clear labels and connectors. ${advice}`)
     const drawNames = new Map(states.map(({ id }) => [id, `State: ${id}`]))
     const entryName = "Initial dot"
     const finalName = "Final ring"

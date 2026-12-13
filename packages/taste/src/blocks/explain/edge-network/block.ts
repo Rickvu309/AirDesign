@@ -7,7 +7,6 @@ import { clipMapRegions, worldCountriesFor } from "../../../map-outlines.js"
 import type { Kit } from "../../../parts/index.js"
 import { subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { linkKey } from "../../../families/labels/index.js"
-import { grownKits } from "../standalone-fill.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { keyOf, markOf, nextRoles, roles, serviceMark, type Role, type ServiceBadge } from "./edge-key.js"
 import { sampleLinks, sampleParts } from "./sample.js"
@@ -420,7 +419,6 @@ const guidance =
 export const edgeNetwork = defineBlock({
   name: "edge-network",
   evidence: ["Components and the calls between them"],
-  fill: (_props, kit) => grownKits(kit, ["{sizing.edgeNetwork.map.h}", "{sizing.edgeNetwork.compactMap.h}"]),
   family: "architecture-diagrams",
   partBindings: { "part.map-pin.width": "sizing.edgeNetwork.pin.w", "part.map-pin.height": "sizing.edgeNetwork.pin.h" },
   layout: "graph",
