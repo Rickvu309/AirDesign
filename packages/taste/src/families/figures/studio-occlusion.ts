@@ -10,20 +10,25 @@ const sky = counts({
   vertex: 6,
   resolution: 192,
   lowest: -0.2,
-  offset: 1.5,
+  push: 1.5,
   wrap: 0.1,
   share: 0.3,
   samples: 80_000,
   near: 0.02,
   lobe: 3,
   blur: 9,
+  turn: 3,
+  root: 5,
+  box: 8,
+  third: 4,
+  around: 4,
 })
 
 export type Occlusion = { strength: number; radius?: number | undefined }
 
 function directions(camera: Camera) {
   const view = viewOf(camera)
-  const golden = Math.PI * (3 - Math.sqrt(5))
+  const golden = Math.PI * (sky.turn - Math.sqrt(sky.root))
   return Array.from({ length: sky.directions }, (_, k) => {
     const up = 1 - ((k + pixelCenter) / sky.directions) * (1 - sky.lowest)
     const around = Math.sqrt(1 - up * up)
@@ -47,10 +52,10 @@ function box(faces: Faces) {
 
 function maps(faces: Faces, camera: Camera, clear?: Float32Array) {
   const [low, high] = box(faces)
-  const corners = Array.from({ length: 8 }, (_, k): Point => [
+  const corners = Array.from({ length: sky.box }, (_, k): Point => [
     k & 1 ? high[0]! : low[0]!,
     k & 2 ? high[1]! : low[1]!,
-    k & 4 ? high[2]! : low[2]!,
+    k & sky.third ? high[2]! : low[2]!,
   ])
   return directions(camera).map((w) => {
     const u = normalize(cross(w, Math.abs(w[1]) > sampling.parallel ? [1, 0, 0] : [0, 1, 0]))
@@ -59,7 +64,7 @@ function maps(faces: Faces, camera: Camera, clear?: Float32Array) {
       along = corners.map((c) => c[0] * v[0] + c[1] * v[1] + c[2] * v[2])
     const known = { x0: Math.min(...across), x1: Math.max(...across), y0: Math.min(...along), y1: Math.max(...along) }
     const map = sweep(faces, { u, v, direction: w }, sky.resolution, clear, undefined, undefined, undefined, known)
-    return { u, v, w, ...map, offset: sky.offset / map.scale }
+    return { u, v, w, ...map, push: sky.push / map.scale }
   })
 }
 
@@ -69,13 +74,13 @@ function probe(views: ReturnType<typeof maps>, strength: number, radius: number)
     let blocked = 0,
       total = 0
     for (let k = 0; k < views.length; k++) {
-      const { u, v, w, x0, y0, depth, width, height, scale, offset } = views[k]!
+      const { u, v, w, x0, y0, depth, width, height, scale, push } = views[k]!
       const facing = nx * w[0] + ny * w[1] + nz * w[2] + sky.wrap
       open[k] = 0
       if (facing <= 0) continue
-      const px = x + nx * offset,
-        py = y + ny * offset,
-        pz = z + nz * offset
+      const px = x + nx * push,
+        py = y + ny * push,
+        pz = z + nz * push
       const fx = (px * u[0] + py * u[1] + pz * u[2] - x0) * scale - pixelCenter
       const fy = (px * v[0] + py * v[1] + pz * v[2] - y0) * scale - pixelCenter
       const sx = Math.min(width - 1, Math.max(0, Math.floor(fx))),
@@ -199,7 +204,7 @@ export function occlusion(scene: { faces: Faces; camera: Camera }, pass: Pass, g
     let diffuse = 0,
       shine = 0,
       total = 0
-    for (let k = 0; k < 4; k++) {
+    for (let k = 0; k < sky.around; k++) {
       const cell = (r + (k >> 1)) * cols + c + (k & 1)
       if (owner[cell] !== ids[i] || Math.abs(level[cell]! - depth[i]!) > tolerance) continue
       const weight = (k & 1 ? tx : 1 - tx) * (k >> 1 ? ty : 1 - ty) + Number.EPSILON

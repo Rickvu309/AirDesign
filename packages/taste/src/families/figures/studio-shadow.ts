@@ -7,13 +7,13 @@ import { partAt } from "./studio-anchors.js"
 
 const key = counts({
   bias: 1,
-  offset: 1.5,
+  push: 1.5,
   tent: 2,
   search: 3,
   angle: 0.2,
   widest: 24,
   grid: 12,
-  gap: 2.5,
+  spacing: 2.5,
   passed: 0.9,
   id: 18,
   steepest: 4,
@@ -142,7 +142,7 @@ export function keyShadow(faces: Faces, light: Point, softness: number, clear?: 
     if (!found) return 1
     const reach = Math.min(key.widest, (gap / found) * spread * map.scale)
     if (reach <= key.tent) return map.tent(fx, fy, close)
-    const grid = Math.min(key.grid, Math.ceil((2 * reach) / key.gap))
+    const grid = Math.min(key.grid, Math.ceil((2 * reach) / key.spacing))
     const step = (2 * reach) / grid
     const lifted = level + slope * reach
     let lit = 0
@@ -156,7 +156,7 @@ export function keyShadow(faces: Faces, light: Point, softness: number, clear?: 
     nz = 0
   const probe = (map: typeof solid, x: number, y: number, z: number, cos: number) => {
     const lean = Math.sqrt(Math.max(0, 1 - cos * cos))
-    const push = (key.offset * lean) / map.scale
+    const push = (key.push * lean) / map.scale
     const { fx, fy, d } = map.place(x + nx * push, y + ny * push, z + nz * push)
     const slope = Math.min(key.steepest, lean / Math.max(cos, key.flattest)) / map.scale
     return soft(map, fx, fy, d + key.bias / map.scale, slope)
