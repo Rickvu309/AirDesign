@@ -46,7 +46,7 @@ Steps, with the reference they use.
 - `outline`: a brief becomes one row per slide.
 - `choose-style`: a deck starts in House and takes the sender's colours and fonts.
 - `kit`: a slide's job and evidence pick a block, then `kit/<block>` gives its properties.
-- `execute`: how to write an `airdesign_execute` script. `look`: every look field.
+- `execute`: how to write an `airdesign_execute` script. `look`: every look field. Read `manga` for comics, ink, tones and speech balloons.
 - `test-the-numbers`: test the material's figures before a slide relies on them.
 - `check-slide`: read the slide's problems after each block, and its picture once it is built, then fix them.
 - `final-check`: read the whole deck's problems and fix them before finishing.

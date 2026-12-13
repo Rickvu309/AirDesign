@@ -87,8 +87,8 @@ get({ target: s }).problems
   - `get()` returns `{ name, slides, style, theme, pictures, layers, problems }`. If given `next`, continue with `get({ cursor: next })`. An applied variant adds `variant`. Custom themes have null `style`. `theme` holds `{ colors, fonts, sizes }`.
   - `get({ find: "words" })` finds layers by line. `layers` lists id, kind, `@x,y`, size and look per line.
 - `screenshot({ target })` adds a screenshot of the slide holding `target`, taken once the edit lands, up to 4 slides a call.
-- `draw({ parent, paths, name?, viewBox?, box? })` returns `{id, paths, space}` (frame id, path ids, coordinates). Paths take name, fill, stroke and strokeWidth. Draw back to front in parent coordinates, or fit `viewBox: [x,y,w,h]` into `box` proportionally. Use SVG `d` for corners, smooth `points` of [x,y] for lines or [x,y,width] for tapered fills. Long lines can span layers. Redraw in original coordinates with `draw({...art.space, paths:[{target:art.paths[0], d}]})`.
-  - `draw({parent:slide, paths:[{d:"M0 50Q50 0 100 50Z",fill:"accent1"},{points:[[0,50,0],[50,25,8],[100,50,0]],fill:"text"}]})`
+- `draw({parent, paths, name?, viewBox?, box?})` returns `{id,paths,space}` (frame id, path ids, coordinates). Paint back to front in parent coordinates or fit `viewBox:[x,y,w,h]` into `box` proportionally. Each path takes name, fill, stroke, strokeWidth, dash, opacity and one of SVG `d`, smooth `points` ([x,y] or [x,y,width] for tapered fills), or nonoverlapping `marks:[d1,d2]` (see `manga`). Lines and marks can span layers. Redraw with `draw({...art.space,paths:[{target:art.paths[0],d}]})`.
+  - `draw({parent:slide,paths:[{d:"M0 0L10 10"},{points:[[0,5,0],[4,1,2],[9,5,0]]}]})`
 
 ## Look fields
 

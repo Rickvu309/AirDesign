@@ -3,7 +3,7 @@ import { placementRules } from "@airdesign/taste"
 import { doomRefused, refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { defineOperation, type OperationContext } from "../operation.js"
-import { pieces, segmentsOf } from "../vector-path.js"
+import { markLayers, pieces, segmentsOf } from "../vector-path.js"
 
 type Fields = Record<string, unknown>
 const object = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v)
@@ -63,23 +63,40 @@ export const draw = defineOperation({
       await handBackIfDrawn()
       const field = "paths[" + String(i) + "]"
       if (!object(item)) return invalid(at, field, "Give a path with d or points and its paint.")
-      const { d, points, target, ...look } = item
+      const { d, points, marks, target, ...look } = item
       const extra = Object.keys(look).find((k) => !looks.has(k))
       if (extra)
         return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
       if (
+        marks !== undefined &&
+        (target !== undefined ||
+          d !== undefined ||
+          points !== undefined ||
+          !Array.isArray(marks) ||
+          !marks.length ||
+          !marks.every((mark) => typeof mark === "string"))
+      )
+        return invalid(
+          at,
+          field + ".marks",
+          "Give independent SVG paths as an array of strings, without d, points or target.",
+        )
+      if (
         (typeof d === "string" && d.length > doom.limits.row) ||
+        (marks &&
+          (marks.length > doom.limits.svgElements ||
+            marks.reduce((total: number, mark: string) => total + mark.length, 0) > doom.limits.row)) ||
         (Array.isArray(points) && points.length > doom.limits.svgElements)
       )
         return at.refuse(refused("limit", { field, note: "Split this path into smaller sections." }))
-      const curve = segmentsOf(d, points)
-      if (!curve.length)
+      const curve = marks ? [] : segmentsOf(d, points)
+      if (!marks && !curve.length)
         return invalid(
           at,
           field,
           "Give either complete SVG path commands starting with M or at least two [x,y] or [x,y,width] points. Use nonnegative widths throughout.",
         )
-      const open = curve.at(-1)?.kind !== "close"
+      const open = marks ? !marks.every((mark: string) => /[zZ]\s*$/.test(mark)) : curve.at(-1)?.kind !== "close"
       if (target === undefined && look.fill === undefined && look.stroke === undefined) {
         if (open) look.stroke = "text"
         else look.fill = "text"
@@ -93,15 +110,19 @@ export const draw = defineOperation({
       if (look.stroke !== undefined && look.stroke !== "none" && look.strokeWidth === undefined && target === undefined)
         look.strokeWidth = 2
       if (typeof look.strokeWidth === "number") look.strokeWidth *= scale
-      const layers = pieces(
-        curve,
-        target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
-      )
+      const layers = marks
+        ? markLayers(marks)
+        : pieces(
+            curve,
+            target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
+          )
+      if (!layers.length && marks)
+        return invalid(at, field + ".marks", "Each mark must be a complete visible SVG path that fits one layer.")
       if (!layers.length)
         return invalid(
           at,
           field,
-          "Give a visible path. Split detailed fills or redraws into smaller shapes that fit " +
+          "Use marks for independent SVG paths. Split large fills or redraws into visible shapes that fit " +
             String(doom.pathLimit) +
             " normalized characters each.",
         )

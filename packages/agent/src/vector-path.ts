@@ -140,3 +140,19 @@ export function pieces(segments: readonly Segment[], split: boolean): Path[] {
   const b = pieces([{ kind: "move", to: end.to }, ...segments.slice(middle + 1)], true)
   return a.length && b.length ? [...a, ...b] : []
 }
+
+export function markLayers(marks: readonly string[]): Path[] {
+  const curves = marks.map((mark) => pathSegments(mark, true))
+  if (!curves.length || curves.some((curve) => !bounds(curve))) return []
+  function pack(start: number, end: number): Path[] {
+    const part = normalized(curves.slice(start, end).flat())
+    if (!part) return []
+    if (part.d.length <= pathLimit) return [part]
+    if (end - start === 1) return []
+    const middle = Math.floor((start + end) / 2)
+    const left = pack(start, middle)
+    const right = pack(middle, end)
+    return left.length && right.length ? [...left, ...right] : []
+  }
+  return pack(0, curves.length)
+}
