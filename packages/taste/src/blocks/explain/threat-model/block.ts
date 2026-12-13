@@ -1,5 +1,6 @@
 import { drawBlock, filled, items, keysOf, names } from "../../../tree/index.js"
 import type { LayoutFrame } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import {
   dfdBox,
@@ -34,13 +35,13 @@ const fixed = { w: "fixed", h: "fixed" } as const
 type Point = DfdWire["from"]
 type Rect = Point & { readonly w: number; readonly h: number }
 
-const tiers = [
-  { scale: 1, names: "body" },
-  { scale: 0.85, names: "body2" },
-  { scale: 0.7, names: "caption" },
-  { scale: 0.55, names: "caption" },
-] as const
-const floor = 0.78
+const tierNames = ["body", "body2", "caption", "caption"] as const
+type Tier = { readonly scale: number; readonly names: (typeof tierNames)[number] }
+const tiersOf = (kit: Kit): readonly Tier[] =>
+  tierNames.map((names, at) => ({
+    names,
+    scale: at === 0 ? 1 : kit.number(`{sizing.threatModel.tier.${String(at + 1)}}`),
+  }))
 
 const centerOf = ({ x, y, w, h }: Rect): Point => ({ x: x + w / 2, y: y + h / 2 })
 
@@ -142,7 +143,7 @@ export const threatModel = defineBlock({
       kit.labelSize(`**${heading}**`, "body", drawingWidth).h -
       kit.number("{sizing.threatModel.rowGap}") -
       kit.number("{space.200}")
-    const sketch = ({ scale, names }: (typeof tiers)[number]) => {
+    const sketch = ({ scale, names }: Tier) => {
       const sized = (reference: `{${string}}`) => Math.round(kit.number(reference) * scale)
       const cellW = kit.number("{sizing.threatModel.cell.w}")
       const { drawing, nodes, flows } = drawDfd(kit, {
@@ -161,7 +162,9 @@ export const threatModel = defineBlock({
           cellW,
           minimumCellH: sized("{sizing.threatModel.cell.h}"),
           top: kit.number("{sizing.threatModel.diagramTop}"),
-          entityHeight: Math.round(kit.number("{sizing.threatModel.entityHeight}") * Math.max(scale, floor)),
+          entityHeight: Math.round(
+            kit.number("{sizing.threatModel.entityHeight}") * Math.max(scale, kit.number("{sizing.threatModel.floor}")),
+          ),
           gapX: kit.number("{sizing.threatModel.gap.x}"),
           gapY: sized("{sizing.threatModel.gap.y}"),
           labelHeight: kit.number("{sizing.threatModel.labelHeight}"),
@@ -207,9 +210,10 @@ export const threatModel = defineBlock({
         const offset = pin / 2 + pinGap
         if (horizontal) {
           const x = crossing
-            ? crossingX(link, nodes) + (partner === undefined ? Math.sign(line.to.x - line.from.x) * offset : 0)
+            ? crossingX(link, nodes) + Math.sign(line.to.x - line.from.x) * (offset + pinGap)
             : middle.x
-          return { x, y: middle.y + (above || (crossing && partner === undefined) ? -offset : offset) }
+          const y = crossing && partner === undefined ? middle.y : middle.y + (above ? -offset : offset)
+          return { x, y }
         }
         const left = partner !== undefined && line.from.x < flows.get(dfdLinkName(partner))!.from.x
         const side = partner === undefined ? (line.labelLeft ? 1 : -1) : left ? -1 : 1
@@ -328,7 +332,7 @@ export const threatModel = defineBlock({
     }
     let chosen: ReturnType<typeof sketch> | undefined
     let failure: unknown
-    for (const tier of tiers) {
+    for (const tier of tiersOf(kit)) {
       try {
         chosen = sketch(tier)
         if (chosen.fits) break

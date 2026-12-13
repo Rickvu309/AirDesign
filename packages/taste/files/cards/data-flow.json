@@ -91,15 +91,6 @@
         "section": "§9.3 Leveled DFDs, items 4–6: higher-level scope, lower-level detail and local stores."
       },
       "basis": "standard"
-    },
-    {
-      "id": "data-flow-notation-key",
-      "rule": "Does the key explain the meaning of each connector, marker, border and colour used by this view?",
-      "source": {
-        "id": "C4C",
-        "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."
-      },
-      "basis": "standard"
     }
   ],
   "range": [

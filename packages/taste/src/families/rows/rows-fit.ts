@@ -127,10 +127,16 @@ function filled(input: RowsInput, kit: Kit, laying: Laying): Rows {
 
 function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows {
   const { fillHeight, gap } = input
-  if (fillHeight === undefined || laid.height === fillHeight || laid.rise <= 0) return laid
+  if (fillHeight === undefined || laid.height === fillHeight) return laid
   if (laid.height > fillHeight) {
     let best = laid
-    for (const keep of fillHeight === 0 ? [0.45, 0.55, 0.7, 0.85] : [0.85, 0.7, 0.55, 0.45]) {
+    const keeps = [
+      kit.number("{sizing.rows.squeeze.1}"),
+      kit.number("{sizing.rows.squeeze.2}"),
+      kit.number("{sizing.rows.squeeze.3}"),
+      kit.number("{sizing.rows.squeeze.4}"),
+    ]
+    for (const keep of fillHeight === 0 ? keeps.toReversed() : keeps) {
       const lower = (at: number) => Math.floor(at * keep)
       try {
         const short = once(
@@ -154,6 +160,7 @@ function taller(input: RowsInput, laid: Rows, kit: Kit, { once }: Laying): Rows 
     }
     return best
   }
+  if (laid.rise <= 0) return laid
   const grow = Math.min(spread.most, 1 + (fillHeight - laid.height) / laid.rise)
   const higher = (at: number) => Math.floor(at * grow)
   try {

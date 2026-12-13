@@ -1,4 +1,4 @@
-import { counts, drawBlock, type LayoutFrame, type Place, quote } from "../../tree/index.js"
+import { drawBlock, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { textLayer } from "../../parts/index.js"
 import type { ZonePart } from "../zones/index.js"
@@ -220,9 +220,7 @@ function drawNode(
   }
 }
 
-const { heavy } = counts({ heavy: 5 })
-
-function litArrow(arrow: ReturnType<Kit["part"]>, lit: boolean) {
+function litArrow(arrow: ReturnType<Kit["part"]>, lit: boolean, heavy: number) {
   const stroke = arrow.props?.stroke
   if (!lit || typeof stroke !== "object") return arrow
   return drawBlock({
@@ -376,7 +374,7 @@ export function drawDfd(
     if (labelH > spacing.labelHeight) refuse("links", `shorten the payload ${quote(says)} to two short lines`)
     const labelLeft = !horizontal && (offset < 0 || (offset === 0 && middle.x + inset + labelW > width))
     flows.set(name, { ...line, labelLeft })
-    const apart = inset + (lit?.(link) === true ? heavy * 2 : 0)
+    const apart = inset + (lit?.(link) === true ? kit.number("{sizing.rows.litWeight}") * 2 : 0)
     const labelRect = horizontal
       ? { x: middle.x - labelW / 2, y: offset > 0 ? middle.y + apart : middle.y - labelH - apart, w: labelW, h: labelH }
       : { x: labelLeft ? middle.x - labelW - apart : middle.x + apart, y: middle.y - labelH / 2, w: labelW, h: labelH }
@@ -403,6 +401,7 @@ export function drawDfd(
           ...(lit?.(link) === true ? { emphasis: "emphasised" as const } : {}),
         }),
         lit?.(link) === true,
+        kit.number("{sizing.rows.litWeight}"),
       ),
       label(
         kit,

@@ -167,7 +167,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       fillHeight:
         tall > 0
           ? tall -
-            5 * kit.number("{gap.related}") -
+            kit.number("{sizing.rows.headRoom}") -
             kit.labelSize(`**${input.product.trim()}: ${input.finding.trim()}**`, "body", fill).h -
             kit.number("{gap.related}")
           : undefined,
@@ -287,7 +287,7 @@ export const microservicesMap = defineBlock({
         {
           from: "Order service",
           to: "Charges",
-          says: "Charges cards",
+          says: "Calls /charges",
           over: "HTTPS",
           kind: "call",
         },

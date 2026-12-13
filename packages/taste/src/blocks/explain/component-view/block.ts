@@ -22,6 +22,9 @@ const refuse = (field: string, note: string): never => {
   throw new BlockPropertyError(field, `component-view: ${note}`)
 }
 
+const titled = (zones: readonly { readonly name: string }[], finding: string) =>
+  `Component view: ${zones[0]?.name.trim() ?? ""}. ${finding.trim()}`
+
 const isPerson = ({ type }: Component) => type.trim().toLowerCase() === "person"
 const isComponent = ({ type }: Component) => /\bcomponent\b/iu.test(type)
 
@@ -135,10 +138,9 @@ function drawing(
   const opened = input.zones[0]!
   const icons = kit.number("{sizing.componentView.icons}") > 0
   const shared = sharedTechnology(inside)
-  const kinds = new Set(inside.map(({ type }) => type.trim().toLowerCase()))
   const technologyOf = (part: Component) => {
     const own = part.layer.trim() === container
-    const kind = !own && !isPerson(part) && !kinds.has(part.type.trim().toLowerCase()) ? part.type.trim() : ""
+    const kind = part.type.trim()
     const technology = own && shared !== "" ? "" : part.technology.trim()
     const told = [kind, technology].filter(Boolean).join(", ")
     return [told, own ? interfaces(part) : ""].filter(Boolean).join("\n")
@@ -157,7 +159,7 @@ function drawing(
       fillHeight:
         tall > 0
           ? tall -
-            5 * kit.number("{gap.related}") -
+            kit.number("{sizing.rows.headRoom}") -
             kit.labelSize(`**${finding.trim()}**`, "body", fill).h -
             kit.number("{gap.related}")
           : undefined,
@@ -216,7 +218,7 @@ export const componentView = defineBlock({
     note: "Shorten component names and interface lines, or use up to four components on a 4:3 slide.",
   },
   minimum: ({ zones, elements, links, finding, path }, _form, kit) => {
-    return { w: drawing({ parts: elements, zones, links }, finding, path, 0, kit).width }
+    return { w: drawing({ parts: elements, zones, links }, titled(zones, finding), path, 0, kit).width }
   },
   variants: [],
   props: {
@@ -322,7 +324,7 @@ export const componentView = defineBlock({
     const region = Math.min(roomW ?? most, most)
     const { graph, heading, key, width, height, gap } = drawing(
       { parts: elements, zones, links },
-      finding,
+      titled(zones, finding),
       path,
       region,
       kit,

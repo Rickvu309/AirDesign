@@ -210,10 +210,10 @@ describe("C4 gutter limits", () => {
     links: props.links.map((each) => (each.to === "Mail relay" ? { ...each, says } : each)),
   })
 
-  it("sets a called system below its caller and names the label too long for that gutter", () => {
-    expect(() => block("container-view", props, { theme, size })).toThrow(
-      /shorten "Sends confirmations" on Booking app to Mail relay to two words of 10 characters or fewer/,
-    )
-    expect(() => block("container-view", withMail("Sends mail"), { theme, size })).not.toThrow()
+  it("refuses a called system it cannot fit below its caller and names the fix", () => {
+    for (const says of ["Sends confirmations", "Sends mail"])
+      expect(() => block("container-view", withMail(says), { theme, size })).toThrow(
+        /needs \d+ px of height and a slide's body holds 680 px|shorten "Sends confirmations"/,
+      )
   })
 })

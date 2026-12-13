@@ -135,8 +135,8 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       fillHeight:
         tall > 0
           ? tall -
-            5 * kit.number("{gap.related}") -
-            kit.labelSize(`**${input.estate.trim()}: ${input.finding.trim()}**`, "body", fill).h -
+            kit.number("{sizing.rows.headRoom}") -
+            kit.labelSize(`**System landscape: ${input.estate.trim()}. ${input.finding.trim()}**`, "body", fill).h -
             kit.number("{gap.related}")
           : undefined,
       limits: { across: 1, cardWidth: v("card.w") },
@@ -153,7 +153,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
     kit,
   )
   const key = protocolKey(input.links)
-  const heading = `${input.estate.trim()}: ${input.finding.trim()}`
+  const heading = `System landscape: ${input.estate.trim()}. ${input.finding.trim()}`
   const width = Math.max(graph.width, kit.number("{sizing.systemLandscape.minimum.w}"))
   const gap = kit.number("{gap.related}")
   const height = Math.ceil(
@@ -210,7 +210,7 @@ export const systemLandscape = defineBlock({
           layer: "Sales",
           does: "Prices quotes",
           owner: "Pricing team",
-          icon: "aws/lambda",
+          icon: "calculator",
         },
         {
           name: "Shipment tracker",
@@ -218,7 +218,7 @@ export const systemLandscape = defineBlock({
           layer: "Operations",
           does: "Tracks shipments",
           owner: "Freight team",
-          icon: "aws/ecs",
+          icon: "truck",
         },
         {
           name: "Warehouse system",
@@ -226,7 +226,7 @@ export const systemLandscape = defineBlock({
           layer: "Operations",
           does: "Plans picking",
           owner: "Stock team",
-          icon: "aws/ec2",
+          icon: "warehouse",
         },
         {
           name: "Billing system",

@@ -25,7 +25,7 @@
   "rules": [
     {
       "id": "auth-flow-trust-boundaries",
-      "rule": "Do the numbered token steps make the client, issuer and receiving party distinguishable, with each actual trust-domain change shown crossing a named boundary?",
+      "rule": "Do the numbered token steps make the client, issuer and receiving party distinguishable, with each participant inside one continuous outline named for its trust domain, so a step between domains visibly leaves one outline for another?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Other specialized diagrams, Identity & access flow diagram (\"Identify where token issuance occurs, where trust boundaries change\"). Diagramming practices, Label everything clearly."
@@ -89,15 +89,6 @@
       },
       "basis": "standard",
       "when": "OAuth token refresh is shown."
-    },
-    {
-      "id": "auth-flow-token-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
-      "source": {
-        "id": "FIELD-azure-well-architected-architecture-design-diagrams",
-        "section": "Diagramming practices / Provide a legend. Extending the key with token, issuer and audience is the AirDesign convention from A1."
-      },
-      "basis": "convention"
     }
   ],
   "range": [

@@ -83,15 +83,6 @@
         "section": "Relationships: be specific about direction and intent. The minimum of one shown cross-domain exchange is the AirDesign A1 convention."
       },
       "basis": "convention"
-    },
-    {
-      "id": "system-landscape-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
-      "source": {
-        "id": "C4C",
-        "section": "General, Elements and Relationships: key, border styles, arrowheads and line styles"
-      },
-      "basis": "standard"
     }
   ],
   "range": [

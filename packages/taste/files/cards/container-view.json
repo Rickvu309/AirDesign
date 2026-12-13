@@ -121,15 +121,6 @@
         "section": "Elements: explicit type and a short description of responsibility"
       },
       "basis": "standard"
-    },
-    {
-      "id": "container-view-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
-      "source": {
-        "id": "C4C",
-        "section": "General, Elements and Relationships: legend, visual encodings and line styles"
-      },
-      "basis": "standard"
     }
   ],
   "range": [
