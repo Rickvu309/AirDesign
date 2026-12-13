@@ -211,10 +211,7 @@ function formOf(input: Counts) {
 
 function keysOf(used: readonly Status[], kit: Kit): readonly Child[] {
   const hug = { sizing: { w: "hug", h: "hug" } } as const
-  const frames: LegendEntry[] = [
-    { part: "swatch", props: { mark: "group" }, words: "Dashed frame: state" },
-    { part: "text", key: "ID", words: "ID: one part in both states" },
-  ]
+  const frames: LegendEntry[] = [{ part: "text", key: "ID", words: "ID: one part in both states" }]
   return [
     kit.part("legend", { name: "Key", entries: frames, sampleSize: "diagram" }, hug),
     {
