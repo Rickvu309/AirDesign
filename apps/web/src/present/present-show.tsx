@@ -116,14 +116,13 @@ function GoTo({ typed }: { typed: string }) {
   )
 }
 
-function TurnFailed() {
+function TurnNotice({ message }: { message: string }) {
   return (
     <p
       role="status"
-      data-present-turn-failed
-      className="absolute top-4 left-1/2 flex h-9 -translate-x-1/2 items-center rounded-lg bg-ink px-3 text-[length:var(--type-dense)] text-[var(--white-80)] shadow-[0_0_0_1px_var(--stage-hover)]"
+      className="pointer-events-none absolute top-4 left-1/2 w-max max-w-[90%] -translate-x-1/2 rounded-lg bg-ink px-3 py-2 text-center text-[length:var(--type-dense)] text-[var(--white-80)] shadow-[0_0_0_1px_var(--stage-hover)]"
     >
-      {presentCopy.turnFailed}
+      {message}
     </p>
   )
 }
@@ -142,7 +141,7 @@ export function PresentShow(props: PresentShowProps) {
     stage.current = node
     focusOnOpen(node)
   }, [])
-  const turnFailed = usePresentTurns(stage, props.ended ? -1 : props.at, props.shownOf)
+  const notice = usePresentTurns(stage, props.ended ? -1 : props.at, props.shownOf)
   const step = props.ended ? props.onStop : props.onNext
   const onStage =
     step === undefined
@@ -181,7 +180,7 @@ export function PresentShow(props: PresentShowProps) {
         )}
       >
         {props.ended || props.typed === "" ? null : <GoTo typed={props.typed} />}
-        {props.ended || !turnFailed ? null : <TurnFailed />}
+        {props.ended || notice === null ? null : <TurnNotice message={notice} />}
         {props.ended ? null : <ShowControls {...props} />}
       </FittedSlide>
       {props.ended ? (
