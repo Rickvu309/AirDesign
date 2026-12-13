@@ -18,6 +18,7 @@ import {
 } from "./mesh-math.js"
 import { chamferedBox, edgedExtrude } from "./mesh-edge.js"
 import { loft } from "./mesh-loft.js"
+import { machineKinds } from "./mesh-machine.js"
 import { cylinderBands, helix, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
 import { smoothFields, smoothMesh, wantsSmooth } from "./mesh-subdivide.js"
 import { extrude, tube } from "./mesh-sweep.js"
@@ -328,7 +329,7 @@ export function triangulate(raw: unknown, emit: (a: Vertex, b: Vertex, c: Vertex
   if (!isShape(raw)) refuse("give each shape as an object with a kind")
   const kind = raw.kind
   const known = typeof kind === "string" && Object.hasOwn(fields, kind) ? fields[kind] : undefined
-  if (!known) refuse(`a shape's kind is one of ${Object.keys(fields).join(", ")}`)
+  if (!known) refuse(`a shape's kind is one of ${[...Object.keys(fields), ...machineKinds].join(", ")}`)
   const stray = Object.keys(raw).find((key) => key !== "kind" && !known.includes(key))
   if (stray !== undefined) refuse(`a ${String(kind)} takes ${known.join(", ")}, not ${stray}`)
   makers[kind as string]!(raw, emit)
