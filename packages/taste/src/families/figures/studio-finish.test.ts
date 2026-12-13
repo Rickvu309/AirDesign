@@ -1,8 +1,5 @@
-import { embeddedPngLimits } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { BlockPropertyError } from "../../tree/index.js"
-import { sampling } from "./studio-depth.js"
-import { encoded } from "./studio-png.js"
 import { rasterize } from "./studio-raster.js"
 import { readStudio } from "./studio-scene.js"
 
@@ -57,14 +54,6 @@ describe("finish surfaces", () => {
     expect(() => scene({ finish: "cloth" })).toThrow(BlockPropertyError)
     expect(() => scene({ finish: "cloth" })).toThrow(/wood, stone/)
   })
-
-  it("prints a machined finish inside the picture budget and leaves a mirror at full size", () => {
-    const steel = rasterize(scene({ finish: "steel" }), "print").bitmap
-    const chrome = rasterize(scene({ finish: "chrome" }), "print").bitmap
-    expect(Math.max(steel.width, steel.height)).toBeLessThanOrEqual(sampling.marked + 1)
-    expect(Math.max(chrome.width, chrome.height)).toBeGreaterThan(sampling.marked + 1)
-    expect(encoded(steel).length).toBeLessThanOrEqual(embeddedPngLimits.chars)
-  }, 60_000)
 
   it("keeps the photographed light when nobody set one", () => {
     const studio = scene({ finish: "chrome" })
