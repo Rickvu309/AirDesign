@@ -10,7 +10,7 @@ export const swatch = definePart({
   props: {
     name: text("Swatch"),
     mark: choice(
-      ["square", "part", "selected", "anchor", "path", "group", "highlighted-node", "near-critical-node"],
+      ["square", "part", "selected", "hollow", "anchor", "path", "group", "highlighted-node", "near-critical-node"],
       "square",
     ),
     color: choice(paletteColorVars, "accent1"),
@@ -20,10 +20,11 @@ export const swatch = definePart({
   settings: {
     size: "{part.swatch.size}",
     path: "{part.swatch.path}",
+    edge: "{stroke.thin}",
     group: "{part.swatch.group}",
     highlight: { opacity: "{part.swatch.highlight.opacity}", weight: "{part.swatch.highlight.weight}" },
   },
-  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight }) => {
+  build: ({ name, mark, color, emphasis }, { size, path: outlineWeight, group, highlight, edge }) => {
     if (mark === "anchor") return { type: "frame", name }
     if (mark === "square")
       return {
@@ -39,6 +40,16 @@ export const swatch = definePart({
               ...(emphasis === "muted" ? { opacity: highlight.opacity } : {}),
             },
           ],
+        },
+      }
+    if (mark === "hollow")
+      return {
+        type: "shape",
+        name,
+        props: {
+          fills: [],
+          strokes: [{ kind: "solid", color: { var: "text2" } }],
+          stroke: { weight: edge, align: "inside", dash: "solid" },
         },
       }
     if (mark === "group" || mark === "near-critical-node")

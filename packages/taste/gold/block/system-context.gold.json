@@ -3,163 +3,163 @@
   "unit": "block/system-context",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:31c44b6fd35046dede2a303e2824086c5617e5582725d26e4d42fab57ee2c05b",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:e5113e1490307d97f4ea05449efd601b704899bec5a7e1c03835a094b11a5a76",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:df5b181e67f923be028f3fe1591bf6dd86659f2fa3849afbc628248e4c6336d8",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:cd8a2665ea0702a3bbd599ff56823936565f058af5b00c19d23bcac0afce8102",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:f22cab5a44eaa436fa8f1587a0fae15d81dd85f20d3eda58513d40d927ea27e2",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:42f558896950025d2dcce0ba9085e32de8e5a099b1a3da9827594056f99e1c72",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:a47cd93fbabf9d79cb90cb8dd6a734e22feb27cace38493ceebb7612820371fa",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:b20b0624dbd04a233dac07d0dbbb3ebc95e10769a8d07ccd898b5bad1fa4248d",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:885ebe7b91ed0ee208706e3a89b789d5570d5f61f6cde8c0ec5d49efaa3c15b3",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:34814a903523d5b35ccedd22754fc20d8ed92692bf4d84835472642a2ae63295",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:b01cac3bb0058d1baeac8375b41ab83a462fba695bd64726ef2de48613ea8618",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:a06e63f8722239995aad03328c183d2b5495bbf2e056464f626c2816f4e3ccb7",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:26e512efca3dc5804fd162ba7d6c8343030d44b5aa7b397b1af7629e6907c631",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:62382d4740e79b48b47945326ed773fb06c01dd2463a49d7a13ea702d0d3a224",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:c6f35d57287c26e9636fee5cbe33cb3a9d199bf0424fd74cf9f1d42a921858ea",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:3c5b70adc2311c561b4c2bea29f5f4083666de0a97efe656a433843834886979",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:0a1344fdab6f65ee05ea0f79ac644095cee8f981fa2c538e14e7afc0dbc0e249",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:45ab6390ac7ad77e9db02028775484304e54b5a494b7194d8784d60c08578ac4",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:94c53ef91ec7b214027593e60460ec0c795ab8ec1bf9b4905152c89a21b97724",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:1306aebef22a32a202ca7abd14ec68332c08d60b7ed1ea09c6234c3e1d8c3432",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:605b37ee0c8ca69a7b2cfe6081c313175230fa644c9ec12280f54a9134132c89",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:c921d2636bc63092751a2bf1ce03404bf832850eea7c36c302f0340da4327e18",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:d9b60d9334969a228483b81718b36bbb9930f5be2f8adffc5b7a67787d706cd8",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:0338a5bfda6b199ba773b5bb802440b221999402877c1ed95356fdd741b296b1",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:46cf6eec669a911b9e0bfa0a4ad4b7ffa1a84a61c752209aae8065829bec1f2e",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:19caabfdba58b510e55ba2a6c046240e0896b29095ce76af4f39f364f02c6cfa",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:0e037348f1e0a3b41828798ffc7ed643b5a5ccd0f79b5803d7827bbe55f446aa",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:6b276af0688094a75fc8c483f4df2dd2478668df3668d52ea3ec1a814ef09cab",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:96173362ee58fad05c411dc73bac0ef70e464270995e74a234e6e13fe6f3218c",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:16e5452c608a38fa02421a3931e994e5fe3d939f341facb05536fee3a6af0949",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:b32b9ba1b724ca350ebc23b74f583091e552727bae0dbe9003b2eff5129a94fc",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:a027225860059e0c17e296a763d46bdf35b7e8779a6e55c0907f067e727caf21",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:5c3c8096de888cb6b682b6d7228eb080371c642c01c89f9d859b9c8af065bc66",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:0c81250c506742904f0e2fd65d59bcf184ca283ff67bddd2a37914c69d68b74a",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:0a9da493ffcf4715d54a3e2b8022cbdb0a758115a44cad747b94ad5900f2db0d",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:656440aeaee3fea4d27a0fd921a7a073832b2d0af752d14e80a9fb81d3ad904d",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:b03c52676e332122efffae716386acfe66db26608fc33b326aacb75c2039717a",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:6d37d1af20878a968cea133bba1fa69ef67bb128b51927fdc102b3b83ac8a979",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:4b9b10e8d65fab38b082df9f6d1adc4a91c6a39123eee20f763ccddc83804a15",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:8c212bc89f087bd1de60596612094bcd06004c3cb3c4fbbec747e84b684cbaa7",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:2fec12211a64ef4052d039c83c1f5b86888e84f6b0040785dfafc1cd5ae3fd55",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:882075ada5d89b29aac191120df75624937fb45eebcec13cb986d44e17dd2ef2",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:272322e8a411254a3604dea93fc0f2981d76ac0485636eb5bad079e85d2f3e6f",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:0261b57ef692a86db994af7c530bc6208acbc7860e51cea9dfa0bfae4770146e",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:a2c55cba6466c5b09b1eef0df6d0309b80e32c8e66b9ee82b2529a17dc7992b3",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:21abd53bc968992722104cb1effa66deb6bd688c903d6c20b516ecdaacb6451c",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:2f61bea91a211c4e93a31c721afdca330a9ba49271cd52ab1c87010cd7909ac2",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:9cc607f40edd93f4845bbec0ac895ea5b0fc7a141e5bfeeec6c2eaf8b1bfc163",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:2218f4fe038e1100a4497909019c8c0a2dce5814f11bdd242c75a561bbfddc2b",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:75ade8562ed4cc7cb503d64644c7d13130b9caa7f51ec5229d1696c3407824c9",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:2d2d029ff8f2fc8f344cfc1a78af6f840e662d8339cfb4f68e878a4be56df057",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:ea8c30870870c364fc12c2cacd0c5ee1160dd5399d1525f44f2f22fefc1769cc",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:a43d1e9eaaf51a78514b2a122e4382e8c3c2f0cead549ca08609191237e951da",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:1fe07e36cd0b71f7b44360aa812e19ad552618de73ea0afea7bcfbd1708a83a9",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:b901eeef378a0bf6a003fac909255d9d147dac24b7d4c7141082a77fc6463089",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:7eed475514542b8518b84809e471c45b589dcb38773ccf1a4aebbfdc6737a0c2",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:b1ea313b33694d35d70ffb85d7a0a1cce6d33a4e9c81e9ad857a6adee5157e08",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:4db4751516612b202d2a0b59cfcecf21cac19903b11d313baa75a764690cf17c",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:635fbf6f26add5a854382cbfea22c60ea588ecc48c2821d5fd84591ce1b62026",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:41f6916fe9f12527ca2c205e64103ec383a9540a9d7090408b8ac8d426f06d3a",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:989290183e8cdac6a5e9f66feebb3985143c47fc8a0a1479a2c4323f07e1fc9a",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:b1351446f2ecfa098200759fd612fc04a516c9375da46242a802f620a41ca35d",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:19f25c82d6f1af9b6e08bcaf6a1a520eaf1be81e9e46ecca7f83dbf462f13aa5",
-      "by": "Give the system in focus a solid fill and reverse the text",
+      "data": "sha256:279133ecef72e635c31e5f6ce13dd41e90b6fb287873647847f9b66024eb2d39",
+      "by": "Use a hollow outline for external people and systems in the diagram and its key",
       "at": "2026-12-13"
     }
   }

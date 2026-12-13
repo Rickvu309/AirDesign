@@ -138,6 +138,7 @@ export const systemContext = defineBlock({
           text: name,
           type: kind === "person" ? "Person" : systemType,
           detail: visual ? "service" : "description",
+          outline: visual ? "hollow" : "solid",
           icon: visual && kind === "person" ? "user-round" : "",
           does: description,
           size: "detail",
@@ -284,7 +285,7 @@ export const systemContext = defineBlock({
                 sampleSize: "diagram",
                 entries: [
                   { part: "swatch", props: { mark: "selected" }, words: "System in scope" },
-                  { part: "swatch", props: { mark: "part" }, words: "Outside the system" },
+                  { part: "swatch", props: { mark: "hollow" }, words: "Outside the system" },
                   { part: "arrow", words: "Direction of interaction" },
                 ],
               },
