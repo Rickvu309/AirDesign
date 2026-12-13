@@ -44,9 +44,11 @@ const target = insert({ kind: "block", block: "figure", parent: slide, ...bearin
 target
 ```
 
-- Give each part a unique `name`, a `material` name and a `shape`. Materials need a `name` and a six-digit hex `color` or a `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel or glass). Tune `color`, `metalness`, `roughness`, `coat` and `transmission` (0 to 1), or `emission` (0 to 8). Only the nearest glass surface shows. Put solid details behind it. Emission brightens the surface without lighting other parts.
+- Give each part a unique `name`, a `material` name and a `shape`. Materials need a `name` and a `pattern`, six-digit hex `color` or `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel or glass). Tune `color`, `metalness`, `roughness`, `coat` and `transmission` (0 to 1), or `emission` (0 to 8). Only the nearest glass surface shows. Put solid details behind it. Emission brightens the surface without lighting other parts.
 - `studio.light` points toward the source [right,down,toward viewer]. Try `exposure` 0.1 to 4 and `ground` 0 to 1 for a soft shadow under the lowest point.
 - Add `grain:{kind:"turned",pitch:0.24,strength:0.45}` to a material. `kind:"brushed"` draws along local x.
+- Try `{name:"Walnut",pattern:{kind:"wood",pitch:1.5}}`. Choose wood, stone, marble, carbon (fiber weave), knurl, grille, fabric, leather, frosted, sandblasted or galvanized. Each supplies a finish. Set `finish` or individual material values to override it. Add `grain` for tool marks.
+- Patterns turn and scale with each part. Set `pitch` in local units (0.01 to 5,000). Try 12 to 20 repeats across a face, fewer for marble. Lower `strength` for less color variation or `bump` for shallower relief (both 0 to 1). All three default to 1. Grille holes are shaded. Use an extrude with holes for openings you can see through.
 - Work in local coordinates, z up. Center a `box` with `size:[w,d,h]` or a `cylinder` with `radius,height` and optional `bore`. Both take `bevel` to round edges. A box takes `chamfer` instead for a flat cut. A `sphere` takes `radius`, a `torus` takes `radius,tube`. A `lathe` spins a closed `profile` of [z,radius]. A `tube` follows `points` with a `radius`. Use `smooth:false` for straight spans. Round shapes take 8 to 128 `segments`.
 - A `loft` joins 2 to 64 oval `sections` at z values rising by at least 0.01. Give [z,rx,ry], [z,rx,ry,cx,cy] or [z,rx,ry,cx,cy,twistDegrees]. Change twist by at most 90° per step. Raise `power` from 2 to 8 for rounded boxes.
 - An `extrude` lifts an `outline` of [x,y] by `height`. Keep `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]` apart and inside. Allow 768 points over 64 holes. Add `bevel` or `chamfer` to soften its top and bottom edges, under half its thinnest wall.
@@ -68,7 +70,7 @@ Start with this glass bottle. Add detail where light catches an edge.
 
 ```
 const slide = insert({kind:"slide"});
-const materials = [{name:"Ice",finish:"glass",color:"#abdfee"},{name:"Gold",finish:"brass"}];
+const materials = [{name:"Ice",finish:"glass",color:"#abdfee"},{name:"Gold",finish:"brass",pattern:{kind:"knurl",pitch:0.8,bump:0.7}}];
 const body = {kind:"loft",power:4,sections:[[0,13,8],[1,14,9],[29,14,9],[33,13,8],[38,5,5],[41,5,5]]};
 insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
   camera:{azimuth:65,elevation:18},parts:[
