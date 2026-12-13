@@ -86,7 +86,7 @@ export function tokenRoute(
     kit.number("{sizing.authFlow.cardGap}"),
     (width - sum(natural)) / Math.max(1, ranked.length - 1),
   )
-  const circle = kit.number("{part.marker-number.size}")
+  const circle = kit.number("{part.marker-number.step}")
   const head = kit.number("{space.150}") + kit.number("{space.300}")
   const rank = new Map(ranked.map(({ name }, at) => [name.trim(), at]))
   const stepRoom = (text: string) => kit.labelSize(text, "caption").w + circle / 2 + pad + head
@@ -255,7 +255,7 @@ export function tokenRoute(
     routes.push(
       kit.part(
         "marker-number",
-        { name: `${name} number`, number, emphasis: evidence.has(at) ? "emphasised" : "default" },
+        { name: `${name} number`, number, treatment: "step" },
         { box: box({ x: ringX - circle / 2, y: y - circle / 2, w: circle, h: circle }), sizing: fixed },
       ),
     )

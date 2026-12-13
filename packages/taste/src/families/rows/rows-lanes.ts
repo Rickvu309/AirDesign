@@ -389,7 +389,7 @@ function laneArrow(
   from: string,
   to: string,
   route: Route,
-  { dashed, emphasised, over }: { readonly dashed: boolean; readonly emphasised: boolean; readonly over: string },
+  { emphasised, over }: { readonly emphasised: boolean; readonly over: string },
   kit: Kit,
 ) {
   const { direction, label, departure, landing, channel, labelAt, segments, beside, plate } = route
@@ -431,7 +431,6 @@ function laneArrow(
         ? {
             stroke: {
               ...stroke,
-              ...(dashed ? { dash: "dash" as const } : {}),
               ...(emphasised ? { weight: kit.number("{sizing.rows.litWeight}") } : {}),
             },
           }
@@ -513,7 +512,7 @@ export function rowsLanes(
   const boxes = [...cardBoxes.values(), ...obstacles]
   const used: Route[] = []
   const lanes = new Map<string, readonly Channel[]>()
-  const arrows = links.flatMap(({ from: start, to: end, says = "", over, dashed = false, emphasised = false }) => {
+  const arrows = links.flatMap(({ from: start, to: end, says = "", over, emphasised = false }) => {
     const from = cardBoxes.get(start)!
     const to = cardBoxes.get(end)!
     const skeletons = skeletonsOf({
@@ -567,7 +566,7 @@ export function rowsLanes(
       route.wholeFrom ? wholes.get(start)!.name : key(start),
       route.wholeTo ? wholes.get(end)!.name : key(end),
       route,
-      { dashed, emphasised, over },
+      { emphasised, over },
       kit,
     )
   })

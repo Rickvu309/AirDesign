@@ -147,10 +147,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const facing = (index: number) => !stacked && (index === 0 || spines.top !== undefined)
   const order = pairs.flatMap(({ service, store }, index) => (facing(index) ? [store, service] : [service, store]))
   const ordered = [...order, ...input.elements.filter((part) => !order.includes(part))].map(inLane)
-  const { lit, links } = litPath<RowsLink>(
-    input.path,
-    input.links.map((link) => ({ ...link, dashed: link.kind.trim() === "event" })),
-  )
+  const { lit, links } = litPath<RowsLink>(input.path, input.links)
   const cut = (_: string, note: string): never => refuse("elements", `${note}. ${split}`)
   const graph = rowsLayout(
     {

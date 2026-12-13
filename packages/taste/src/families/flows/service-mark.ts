@@ -1,5 +1,5 @@
 import type { Box } from "@airdesign/doom"
-import { type Child, counts, drawBlock, type LayoutFrame } from "../../tree/index.js"
+import { type Child, drawBlock, type LayoutFrame } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { textLayer } from "../../parts/index.js"
 
@@ -14,14 +14,13 @@ export type ServiceWords = {
 }
 type ServiceLook = "path" | "plain"
 
-const symbolShare = counts({ lucide: 0.78 })
-
 const box = ({ x, y, w, h }: Rect) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
 
-export function serviceSizes(kit: Kit) {
+export function serviceSizes(kit: Kit, stacked = false) {
+  const tile = kit.number("{sizing.rows.tile}")
   return {
-    tile: kit.number("{sizing.rows.tile}"),
+    tile: stacked && tile > 0 ? kit.number("{sizing.rows.stackedTile}") : tile,
     gap: kit.number("{space.200}"),
     lines: kit.number("{space.050}"),
   }
@@ -45,7 +44,7 @@ function serviceText(words: ServiceWords, kit: Kit, width?: number) {
 }
 
 export function serviceFootprint(words: ServiceWords, kit: Kit, textWidth?: number, stacked = false) {
-  const { tile, gap } = serviceSizes(kit)
+  const { tile, gap } = serviceSizes(kit, stacked)
   const text = serviceText(words, kit, textWidth)
   if (stacked) return { w: Math.max(tile, text.w), h: (tile > 0 ? tile + gap : 0) + text.h }
   return { w: (tile > 0 ? tile + gap : 0) + text.w, h: Math.max(tile, text.h) }
@@ -54,10 +53,10 @@ export function serviceFootprint(words: ServiceWords, kit: Kit, textWidth?: numb
 function serviceTile(name: string, icon: string, look: ServiceLook, kit: Kit, side?: number, owns = false): Child {
   const sizes = serviceSizes(kit)
   const tile = side ?? sizes.tile
-  const symbol = Math.round(tile * symbolShare.lucide)
   const lit = look === "path"
   const glyph = icon.includes("/") ? icon : `lucide/${icon}`
   const packed = !glyph.startsWith("lucide/")
+  const symbol = Math.round(tile * kit.number(packed ? "{part.node.tile.pack}" : "{part.node.tile.symbol}"))
   return drawBlock({
     type: "frame",
     name: owns ? name : `${name} tile`,
@@ -87,9 +86,7 @@ function serviceTile(name: string, icon: string, look: ServiceLook, kit: Kit, si
           box: box({ x: 0, y: 0, w: symbol, h: symbol }),
           sizing: fixed,
           ...(packed
-            ? lit
-              ? { strokes: [{ kind: "solid", color: { var: "background" } }] }
-              : {}
+            ? { strokes: [{ kind: "solid", color: { var: lit ? "background" : "text" } }] }
             : {
                 strokes: [{ kind: "solid", color: { var: lit ? "background" : "text" } }],
                 stroke: { weight: "{stroke.thin}", align: "center", dash: "solid" },
@@ -142,7 +139,7 @@ export function serviceMark(
   },
   kit: Kit,
 ): Child {
-  const { gap, lines, tile } = serviceSizes(kit)
+  const { gap, lines, tile } = serviceSizes(kit, stacked)
   const inset = ground ? kit.number("{space.300}") : 0
   const align = stacked ? "center" : flip ? "right" : "left"
   const symbol = tile > 0 ? [serviceTile(name, icon, look, kit, tile, !ground)] : []
