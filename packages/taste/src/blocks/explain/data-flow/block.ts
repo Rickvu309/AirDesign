@@ -243,7 +243,8 @@ export const dataFlow = defineBlock({
     steps: unsupported("steps"),
   },
   variants: [],
-  build: ({ heading, elements, links, childLinks, expand, path }, kit) => {
+  fitWidth: true,
+  build: ({ heading, elements, links, childLinks, expand, path }, kit, _form, roomW) => {
     const focus = expand.trim()
     const { parts, parent, child, number } = partsOf(elements, focus)
     const allParentLinks = linksOf(links, "links", parts, focus)
@@ -252,7 +253,8 @@ export const dataFlow = defineBlock({
     unused(parent, allParentLinks, "links")
     unused(child, allChildLinks, "childLinks")
     const stack = compact(kit)
-    const width = kit.number("{sizing.dataFlow.panelWidth}")
+    const span = Math.max(kit.number("{sizing.dataFlow.minimum.w}"), roomW ?? kit.number("{layout.region.body.w}"))
+    const width = stack ? span : Math.floor((span - kit.number("{sizing.dataFlow.panelGap}")) / 2)
     const inset = kit.number("{sizing.dataFlow.panelInset}")
     const gap = kit.number("{sizing.dataFlow.panelGap}")
     const short = kit.number("{sizing.dataFlow.grid.compactSide}")
@@ -359,7 +361,7 @@ export const dataFlow = defineBlock({
       type: "frame",
       name: "Data flow diagram",
       props: {
-        box: { ...dfdBox(0, 0, 0, 0), w: "{layout.region.body.w}", h: minimumHeight(elements, kit) },
+        box: { ...dfdBox(0, 0, 0, 0), w: span, h: minimumHeight(elements, kit) },
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", padding: flat, gap: 0, align: "top-center" },
       },

@@ -181,6 +181,8 @@ function fitted(given: RowsInput, plain: Kit): Rows {
       return fitted({ ...given, plainTab: true }, plain)
     throw failure
   }
+  if (limit > 0 && last.width > limit && kit.number("{sizing.rows.level}") > 0)
+    return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }))
   const tall = input.fillHeight
   if (tall === undefined || last.height <= tall) return last
   const best = last
