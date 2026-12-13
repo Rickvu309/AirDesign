@@ -1,26 +1,44 @@
-import { limits, pathLimit, pathSegments, type Point, splinePath, taperedPath } from "@airdesign/doom"
+import { limits, pathLimit, pathRibbon, pathSegments, type Point, splinePath, taperedPath } from "@airdesign/doom"
 
 import { charged, handBackIfDrawn } from "./call-budget.js"
 
 export type Segment = ReturnType<typeof pathSegments>[number]
 type Box = { x: number; y: number; w: number; h: number }
 type Path = { box: Box; d: string }
-type Sample = Point & { width: number }
+type Sample = Point & { width: number | undefined }
 
-function ink(raw: unknown[]): Segment[] {
+function samplesOf(raw: unknown[], mixed: boolean) {
   const samples: Sample[] = []
   const size = Array.isArray(raw[0]) ? raw[0].length : 0
-  if (size !== 2 && size !== 3) return []
   for (const row of raw) {
-    if (!Array.isArray(row) || row.length !== size || !row.every(Number.isFinite)) return []
-    const [x, y, width = 0] = row
+    if (
+      !Array.isArray(row) ||
+      (!mixed && row.length !== size) ||
+      (row.length !== 2 && row.length !== 3) ||
+      !row.every(Number.isFinite)
+    )
+      return []
+    const [x, y, width] = row
     if (width < 0) return []
     const last = samples.at(-1)
     if (last && last.x === x && last.y === y) samples.pop()
     samples.push({ x, y, width })
   }
+  return samples
+}
+
+function centerLine(samples: Sample[]): Segment[] {
+  return [{ kind: "move", to: samples[0]! }, ...splinePath(samples)]
+}
+
+function weighted(p: Sample): p is Point & { width: number } {
+  return p.width !== undefined
+}
+
+function ink(raw: unknown[]): Segment[] {
+  const samples = samplesOf(raw, false)
   if (samples.length < 2) return []
-  if (size === 2) return [{ kind: "move", to: samples[0]! }, ...splinePath(samples)]
+  if (!samples.every(weighted)) return centerLine(samples)
   if (samples.every((p) => p.width === 0)) return []
   return taperedPath(samples)
 }
@@ -164,19 +182,25 @@ function packMarks(curves: readonly (readonly Segment[])[]): Path[] {
   return pack(0, curves.length)
 }
 
-type Guide = [number, number, number][]
+type Guide = ([number, number] | [number, number, number])[]
 
-function pressure(mark: unknown): mark is Guide {
+function pressure(mark: unknown, automatic: boolean): mark is Guide {
   return (
     Array.isArray(mark) &&
     mark.length >= 2 &&
-    mark.every((p) => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) && p[2] >= 0)
+    mark.every(
+      (p) =>
+        Array.isArray(p) &&
+        p.every(Number.isFinite) &&
+        ((automatic && p.length === 2) || (p.length === 3 && p[2] >= 0)),
+    )
   )
 }
 
 function blend(a: Guide, b: Guide, t: number): Guide {
   return a.map(([x, y, w], i) => {
     const [u, v, r] = b[i]!
+    if (w === undefined || r === undefined) return [x * (1 - t) + u * t, y * (1 - t) + v * t]
     return [x * (1 - t) + u * t, y * (1 - t) + v * t, w * (1 - t) + r * t]
   })
 }
@@ -206,6 +230,7 @@ function resample(guide: Guide, at: readonly number[], to: readonly number[]): G
     const t = span > 0 ? Math.min(Math.max((f - at[i]!) / span, 0), 1) : 0
     const [x, y, w] = guide[i]!
     const [u, v, r] = guide[i + 1]!
+    if (w === undefined || r === undefined) return [x + (u - x) * t, y + (v - y) * t]
     return [x + (u - x) * t, y + (v - y) * t, w + (r - w) * t]
   })
 }
@@ -228,31 +253,33 @@ function pair(a: Guide, b: Guide): [Guide, Guide] {
   return c === b && a.length === b.length ? [a, b] : matched(a, c)
 }
 
-function brushes(marks: unknown[], between: unknown) {
+function guides(marks: unknown[], between: unknown, automatic = false) {
   if (typeof between !== "number" || !Number.isSafeInteger(between) || between < 0 || (between > 0 && marks.length < 2))
     return
   let count = 0
-  const curves: Segment[][] = []
+  const curves: Guide[] = []
   let prev: Guide | undefined
   for (const mark of marks) {
     if (!Array.isArray(mark)) return
     count += mark.length
-    if (count > limits.svgElements || !pressure(mark)) return
+    if (count > limits.svgElements || !pressure(mark, automatic)) return
     if (prev && between) {
       const [a, b] = pair(prev, mark)
       count += a.length * between
       if (count > limits.svgElements) return
-      for (let j = 1; j <= between; j++) curves.push(ink(blend(a, b, j / (between + 1))))
+      for (let j = 1; j <= between; j++) curves.push(blend(a, b, j / (between + 1)))
     }
-    curves.push(ink(mark))
+    curves.push(mark)
     prev = mark
   }
-  if (curves.some((c) => !c.length || !bounds(c))) return
   return curves
 }
 
 export async function brushLayers(marks: unknown[], between: unknown = 0) {
-  const curves = charged(() => brushes(marks, between))
+  const curves = charged(() => {
+    const strokes = guides(marks, between)?.map((mark) => ink(mark))
+    if (strokes?.every((c) => c.length && bounds(c))) return strokes
+  })
   return curves && packPasses([curves])
 }
 
@@ -267,4 +294,52 @@ export async function packPasses(passes: Segment[][][]) {
     }
   }
   return layers
+}
+
+export async function penLayers(
+  d: unknown,
+  points: unknown,
+  marks: unknown[] | undefined,
+  between: unknown,
+  profile: Parameters<typeof pathRibbon>[1],
+  width: number,
+  seed: number,
+) {
+  if (
+    (points !== undefined && (!Array.isArray(points) || d !== undefined)) ||
+    (d !== undefined && typeof d !== "string")
+  )
+    return
+  const input = !marks
+    ? [points ?? d]
+    : Array.isArray(marks[0])
+      ? charged(() => guides(marks, between === undefined ? 0 : between, true))
+      : marks
+  if (!input) return
+  const curves: Segment[][] = []
+  let count = 0
+  for (const [i, mark] of input.entries()) {
+    if (i % 64 === 0) await handBackIfDrawn()
+    const parts = charged(() => {
+      if (typeof mark === "string") return pathRibbon(pathSegments(mark, true), profile, width, seed + i)
+      if (!Array.isArray(mark)) return []
+      const samples = samplesOf(mark, true)
+      if (samples.length < 2 || samples.every((p) => p.width === 0)) return []
+      if (!profile.bands.length && samples.every(weighted)) return [taperedPath(samples)]
+      return pathRibbon(
+        centerLine(samples),
+        profile,
+        width,
+        seed + i,
+        samples.map((p) => p.width),
+      )
+    })
+    if (!parts.length) return
+    for (const part of parts) {
+      count += part.length
+      if (count > limits.svgElements * 10 || !part.length || !bounds(part)) return
+      curves.push(part)
+    }
+  }
+  return packPasses([curves])
 }
