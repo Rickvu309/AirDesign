@@ -194,7 +194,6 @@ describe("the figure guide", () => {
         elevation: 42,
         lens: 85,
         target: "Balls",
-        zoom: 0.6,
         aperture: 4,
         focus: "Balls",
       })
