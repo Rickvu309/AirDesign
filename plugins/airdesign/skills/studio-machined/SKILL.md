@@ -1,6 +1,6 @@
 ---
 name: studio-machined
-description: "Run this to draw gears, threads, fasteners, holes and pockets in a studio figure."
+description: "Run this to draw gears (spur, bevel, ring and rack), threads, fasteners, holes and pockets in a studio figure."
 ---
 
 # Studio machined parts
@@ -22,6 +22,21 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 - Centre a `gear` on z 0. Give `width`, `module`, `teeth` 6 to 200, `bore` radius, `hub:[diameter,length]`, `pressure` 14.5 to 30°. Put its mate at x = module * (sum of teeth) / 2. If its tooth count is even, turn it (180 / teeth)°. Use opposite `helix` up to 45°.
 - A `thread` rises `length` from z 0. Give `size` (M3, M4, M5, M6, M8, M10, M12, M14, M16, M20, M24) or `diameter` and `pitch`. Try `internal:true` with `outside` radius or `hand:"left"`.
 - Give `fastener` a `size` and `form`. `hex nut` and `washer` rise from z 0. `hex bolt` and `socket screw` extend `length` below z 0. Threads align. `thread:false` saves triangles.
+
+## Planetary and bevel sets
+
+```
+const slide=insert({kind:"slide"});
+const gear=teeth=>({kind:"gear",module:2,teeth,width:10,bore:4});
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel",finish:"steel"}]},
+ parts:[{name:"Sun",material:"Steel",shape:gear(12),rotate:[0,0,15]},
+ {name:"Planets",material:"Steel",shape:gear(18),at:[30,0,0],repeat:{count:3,turn:120}},
+ {name:"Ring",material:"Steel",shape:{kind:"gear",form:"internal",module:2,teeth:48,width:10,outside:58}}]});
+```
+
+- `form:"internal"` cuts 20 to 200 teeth inside a ring of `outside` radius. Ring teeth = sun + 2 * planet. Repeat planets when sun and ring teeth divide by their count. If planet teeth are even, turn the sun (180 / its teeth)°.
+- `form:"bevel"` takes `cone` 5 to 85° and puts the cone tip at z 0, teeth below. For a 90° pair give both one `at`, `cone` = atan2(teeth, mate teeth) in degrees, the mate `rotate:[0,90,0]`. If the other has even teeth, turn it (180 / teeth)°. `width` is at most a third of the cone's slant length.
+- `form:"rack"` lies along x, teeth up, pitch line on y 0. With even teeth, put its gear at y = module * teeth / 2, turned -90°.
 
 ## Cut holes and pockets
 

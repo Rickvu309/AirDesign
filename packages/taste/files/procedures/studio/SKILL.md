@@ -9,7 +9,7 @@ See `figure` for technical drawings. Try `study` models. Read a topic with `aird
 
 - `studio-shapes`: boxes, cylinders, lathes, tubes, lofts, extrudes, sweeps, springs and hollow walls, with a glass bottle.
 - `studio-forms`: subdivided meshes and sculpted organic forms.
-- `studio-machined`: gears, threads, fasteners, holes and pockets.
+- `studio-machined`: spur, bevel, ring and rack gears, threads, fasteners, holes and pockets.
 - `studio-materials`: finishes, patterns, grain and printed text.
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
 - `studio-explain`: exploded groups and poses across slides.
