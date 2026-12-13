@@ -127,9 +127,9 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 
 ## Explain across slides
 
-Show a machine in steps, one slide each, with the same `studio`, `parts` and `groups`. Change only `camera`, `pose`, `highlight` and `pins`. Give each later slide `transition: { kind: "smartMove", ms: 900 }`. Present mode and the guest link then move the model from one slide's pose to the next, and every export shows each slide's own pose. Add one slide per call. This second slide pulls the rotor out.
+Keep `studio`, `parts` and `groups` the same. Change `camera`, `pose`, `highlight` or `pins`. Add one slide per call. With Smart Move, present mode and the guest link crossfade the finished poses. Exports show each slide's pose.
 
-`pose.parts` moves a part or group: `[{ on: "Rotor", offset: [0, 0, 30], turn: [0, 0, 90] }]`. `turn` is degrees about x, y and z through the group's centre, or through `about: [x, y, z]`.
+Set `pose.apart` from 0 to 1. In `pose.parts`, name a part or group with `on`. Give `offset` and `about` as [x, y, z] within ±5000. `turn` takes [x, y, z] degrees within ±360 around `about` or the mean of the part positions. This step pulls the rotor out.
 
 ```
 const materials = [{ name: "steel", finish: "steel" }, { name: "copper", finish: "copper" }];
@@ -137,7 +137,7 @@ const parts = [
   { name: "Stator", material: "steel", shape: { kind: "cylinder", radius: 20, bore: 12, height: 30, segments: 64 } },
   { name: "Rotor", material: "copper", shape: { kind: "cylinder", radius: 11, height: 30, segments: 64 } },
 ];
-const slide = insert({ kind: "slide", transition: { kind: "smartMove", ms: 900 } });
+const slide = insert({ kind: "slide", transition: { kind: "smartMove", ms: 400 } });
 const pose = { apart: 0, parts: [{ on: "Rotor", offset: [0, 0, 36] }] };
 insert({ kind: "block", block: "figure", parent: slide, studio: { materials }, parts, pose, highlight: "Rotor" });
 ```

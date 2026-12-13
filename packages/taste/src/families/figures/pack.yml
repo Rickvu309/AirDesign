@@ -14,5 +14,4 @@ door:
     scene.ts: [Scene, readScene]
     studio-scene.ts: [readStudio, Studio]
     studio.ts: [liveStudio, paintStudio]
-    studio-morph.ts: [studioBetween]
     checks.ts: [FigureProblem, figureProblems]

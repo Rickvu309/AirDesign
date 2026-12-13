@@ -179,14 +179,14 @@ describe("the figure guide", () => {
     })
   })
 
-  it("explains a machine across slides that present mode moves between", { timeout: scriptLimits.ms }, async () => {
+  it("shows two poses of a machine across slides with a crossfade", { timeout: scriptLimits.ms }, async () => {
     const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Explain across slides")[1] ?? "")?.[1]
     const send = await newDeck()
     const made = await send(script!)
     expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
     expect(made.fields.problems).toEqual([])
     const saved = await send(
-      `const b=get({target:${JSON.stringify(made.fields.result)}});[get().layers.includes("transition=smartMove/900"),b.origin.props.pose]`,
+      `const b=get({target:${JSON.stringify(made.fields.result)}});[get().layers.includes("transition=smartMove/400"),b.origin.props.pose]`,
     )
     expect(saved.fields.result, JSON.stringify(saved.fields).slice(0, 600)).toEqual([
       true,

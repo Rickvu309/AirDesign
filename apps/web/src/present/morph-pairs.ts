@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
-import { figureTween, type FigureTween } from "@/present/figure-morph"
 
-export type LayerPairs = readonly (readonly [string, string] | readonly [string, string, FigureTween])[]
+export type LayerPairs = readonly (readonly [string, string])[]
 
 type Named = readonly (readonly [string, doom.NodeId])[]
 
@@ -16,7 +15,10 @@ const named = (nodes: readonly doom.Node[]): Named =>
     return name === undefined ? [] : [[name, node.id] as const]
   })
 
-const isFigure = (view: doom.Doom, id: doom.NodeId) => doom.propOf(view.nodes.get(id), "origin")?.block === "figure"
+const figureOf = (view: doom.Doom, id: doom.NodeId) => {
+  const origin = doom.propOf(view.nodes.get(id), "origin")
+  return origin?.block === "figure" ? origin.props : undefined
+}
 
 const leavesOf = (view: doom.Doom, id: doom.NodeId) =>
   named(doom.descendantsOf(view, id).filter((node) => doom.childrenOf(view, node.id).length === 0))
@@ -35,15 +37,19 @@ function paired(from: Named, to: Named): [doom.NodeId, doom.NodeId][] {
 
 export function morphPairs(view: doom.Doom, from: doom.NodeId | undefined, to: doom.NodeId | undefined): LayerPairs {
   if (from === undefined || to === undefined) return []
-  return paired(named(doom.childrenOf(view, from)), named(doom.childrenOf(view, to))).flatMap(([left, right]) =>
-    isFigure(view, left) && isFigure(view, right) ? figurePairs(view, left, right) : [[left, right]],
-  )
-}
-
-function figurePairs(view: doom.Doom, left: doom.NodeId, right: doom.NodeId): LayerPairs {
-  const leaves = paired(leavesOf(view, left), leavesOf(view, right))
-  const moving = figureTween(view, left, right)
-  if (moving === undefined) return leaves
-  const [leaving, arriving] = moving.pair
-  return [...leaves.filter(([from]) => from !== leaving), [leaving, arriving, moving.tween]]
+  return paired(named(doom.childrenOf(view, from)), named(doom.childrenOf(view, to))).flatMap(([left, right]) => {
+    const before = figureOf(view, left)
+    const after = figureOf(view, right)
+    if (before === undefined || after === undefined) return [[left, right] as const]
+    const studio = before.studio
+    if (
+      typeof studio === "object" &&
+      studio !== null &&
+      Object.keys(studio).length > 0 &&
+      ["studio", "parts", "groups"].every((key) => doom.sameValue(before[key], after[key])) &&
+      ["camera", "pose", "highlight", "pins"].some((key) => !doom.sameValue(before[key], after[key]))
+    )
+      return []
+    return paired(leavesOf(view, left), leavesOf(view, right))
+  })
 }

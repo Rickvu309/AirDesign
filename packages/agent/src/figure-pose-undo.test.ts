@@ -14,7 +14,7 @@ const motor = {
   ],
 }
 
-it("takes back an agent's run that pulled a part out, in one step", { timeout: scriptLimits.ms * 3 }, async () => {
+it("undoes and redoes an agent's run that pulled a part out", { timeout: scriptLimits.ms * 4 }, async () => {
   const host = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [{ children: [] }] }).doom)
   let calls = 0
   const session: Session = { agent: "pose", mint: () => `pose-${String(++calls)}` }
@@ -41,4 +41,7 @@ it("takes back an agent's run that pulled a part out, in one step", { timeout: s
   const undone = await call("airdesign_undo_run", { deck, runId: pulled.fields.runId })
   expect(undone.ok, JSON.stringify(undone.fields).slice(0, 400)).toBe(true)
   expect(await read()).toEqual({ apart: 0 })
+  const redone = await call("airdesign_undo_run", { deck, runId: pulled.fields.runId, redo: true })
+  expect(redone.ok, JSON.stringify(redone.fields).slice(0, 400)).toBe(true)
+  expect(await read()).toEqual(pose)
 })
