@@ -252,4 +252,48 @@ test("a guest watching a figure loads no 3D code until a drag, a failed load say
   } finally {
     await guest.close()
   }
+
+test("a studio figure seen through a lens keeps its lens, framing and focus through a turn and its undo", async ({
+  page,
+  context,
+  stack,
+}) => {
+  covers("turn", "undo")
+  const opened = await openEditor(page, context, stack)
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
+  const { testTheme } = await packageBuild(process.cwd(), "@airdesign/doom", "testing/index.js")
+  const camera = { azimuth: 32, elevation: 20, lens: 35, target: "Collar", zoom: 0.6, aperture: 2.8, focus: "Collar" }
+  const props = {
+    studio: {
+      materials: [
+        { name: "Metal", color: testTheme.colors.accent1, metalness: 0.8 },
+        { name: "Paint", color: testTheme.colors.accent5 },
+      ],
+    },
+    parts: [
+      { name: "Collar", material: "Metal", shape: { kind: "cylinder", radius: 6, bore: 2, height: 3, bevel: 0.35 } },
+      { name: "Post", material: "Paint", at: [0, -20, 0], shape: { kind: "cylinder", radius: 2, height: 12 } },
+    ],
+    camera,
+  }
+  const figure = await placeFigure(stack, opened, props)
+  const box = await page.locator(`[data-slide-box] [data-node="${figure}"]`).boundingBox()
+  if (box === null) throw new Error("the figure is not painted")
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  const grip = await page.locator('[data-grip="turn"]').boundingBox()
+  if (grip === null) throw new Error("no turn grip on a selected figure")
+  const [x, y] = [grip.x + grip.width / 2, grip.y + grip.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  for (let step = 1; step <= 8; step += 1) await page.mouse.move(x + step * 8, y)
+  await expect(page.locator(`canvas[data-figure-live="${figure}"]`)).toBeVisible()
+  await page.mouse.up()
+  await expect
+    .poll(async () => ((await cameraOf(stack, opened, figure)) as { azimuth: number }).azimuth)
+    .not.toBe(camera.azimuth)
+  const turned = (await cameraOf(stack, opened, figure)) as typeof camera
+  expect(turned).toEqual({ ...camera, azimuth: turned.azimuth })
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+  await page.keyboard.press(`${mod}+z`)
+  await expect.poll(() => cameraOf(stack, opened, figure)).toEqual(camera)
 })
