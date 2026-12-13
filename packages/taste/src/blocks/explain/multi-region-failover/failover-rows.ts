@@ -85,10 +85,12 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
       ),
   )
   const baseGap = Math.max(sizes.regionGap, crossH + sizes.clear - sizes.tab)
+  const measures = new Map<number, ReadonlyMap<string, ReturnType<typeof measured>>>()
   const attempt = ([anatomy, tile, most, split]: readonly [Anatomy, number, number, boolean]) => {
-    const words = new Map(
-      spots.map(({ part }) => [part.name, measured(wordsOf(part), most, sizes.slack, sizes.share, kit)]),
-    )
+    const words =
+      measures.get(most) ??
+      new Map(spots.map(({ part }) => [part.name, measured(wordsOf(part), most, sizes.slack, sizes.share, kit)]))
+    measures.set(most, words)
     const footprint = (name: string) => {
       const text = words.get(name)!
       return anatomy === "beside"
@@ -124,17 +126,23 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
   }
   const tiles = (anatomy: Anatomy) =>
     anatomy === "beside" ? [sizes.tileMost, sizes.tileMid, sizes.tile, sizes.tileLeast] : [sizes.posterTile]
-  const tried = prefer.flatMap((anatomy) =>
+  const plans = prefer.flatMap((anatomy) =>
     tiles(anatomy).flatMap((tile) =>
-      [false, ...sizes.textSteps.map(() => true)].map((split, at) =>
-        attempt([anatomy, tile, at === 0 ? sizes.textMost : sizes.textSteps[at - 1]!, split] as const),
+      [false, ...sizes.textSteps.map(() => true)].map(
+        (split, at) => [anatomy, tile, at === 0 ? sizes.textMost : sizes.textSteps[at - 1]!, split] as const,
       ),
     ),
   )
+  const tried: ReturnType<typeof attempt>[] = []
+  const fitting = plans.find((plan) => {
+    const done = attempt(plan)
+    tried.push(done)
+    return done.used <= room.w && done.height <= room.h
+  })
   const narrowest = Math.ceil(Math.min(...tried.map(({ used }) => used)))
   const lowest = Math.ceil(Math.min(...tried.filter(({ used }) => used <= room.w).map(({ height }) => height)))
   const chosen =
-    tried.find(({ used, height }) => used <= room.w && height <= room.h) ??
+    (fitting === undefined ? undefined : tried.at(-1)) ??
     (narrowest > room.w
       ? refuse("box.w", `give the diagram a box at least ${String(narrowest)} px wide`)
       : refuse("box.h", `give the diagram a box at least ${String(lowest)} px tall`))

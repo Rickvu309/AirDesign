@@ -186,7 +186,7 @@ function checked(list: readonly Domain[], given: Status | null): Checked {
 }
 
 function tileHeight(list: readonly Domain[], width: number, kit: Kit) {
-  const inset = kit.number("{sizing.capabilityMap.inset}")
+  const inset = kit.number("{space.250}")
   const line = kit.labelSize("Ag", "caption").h
   const room = width - 2 * inset
   const tallest = Math.max(
@@ -211,7 +211,7 @@ function tileHeight(list: readonly Domain[], width: number, kit: Kit) {
     : { height: Math.ceil(tallest), size: "caption" }
 }
 
-const padding = (each: number) => ({ t: each, r: each, b: each, l: each })
+const padding = (each: `{${string}}`) => ({ t: each, r: each, b: each, l: each })
 
 function capabilityOf(
   capability: Capability,
@@ -219,10 +219,9 @@ function capabilityOf(
   tileKeys: readonly string[],
   status: { readonly name: string } | undefined,
   lit: boolean,
-  { height, size, big }: { readonly height: number; readonly size: string; readonly big: boolean },
+  { size, big }: { readonly height: number; readonly size: string; readonly big: boolean },
   kit: Kit,
 ): Child {
-  const inset = kit.number("{sizing.capabilityMap.inset}")
   const heading: LayoutFrame = {
     type: "frame",
     name: `Capability heading: ${key}`,
@@ -257,13 +256,18 @@ function capabilityOf(
     name: `Capability group: ${key}`,
     props: {
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: kit.number("{space.050}"), padding: padding(inset), align: "top-left" },
+      layout: {
+        mode: "column",
+        gap: "{space.050}",
+        padding: padding("{space.250}"),
+        align: "top-left",
+      },
       radius: "{radius.card}",
       fills: [{ kind: "solid", color: { var: "background2" } }],
       ...(lit
         ? {
             strokes: [{ kind: "solid", color: { var: "accent1" } }],
-            stroke: { weight: kit.number("{sizing.capabilityMap.lit}"), align: "inside", dash: "solid" },
+            stroke: { weight: "{stroke.regular}", align: "inside", dash: "solid" },
           }
         : {}),
     },
@@ -273,10 +277,10 @@ function capabilityOf(
         type: "shape",
         name: `Capability rule: ${key}`,
         props: {
-          box: { x: 0, y: 0, w: 0, h: kit.number("{stroke.thin}"), rotation: 0, flipH: false, flipV: false },
+          box: { x: 0, y: 0, w: 0, h: "{sizing.capabilityMap.rule}", rotation: 0, flipH: false, flipV: false },
           sizing: { w: "fill", h: "fixed" },
           geometry: { kind: "rect" },
-          fills: [{ kind: "solid", color: { var: "text2" }, opacity: kit.number("{sizing.capabilityMap.rule}") }],
+          fills: [{ kind: "solid", color: { var: "text2" }, opacity: "{opacity.200}" }],
         },
       }) as TemplateNode,
       ...capability.subcapabilities.map(
@@ -284,7 +288,7 @@ function capabilityOf(
           kit.part(
             "label",
             { name: `Subcapability: ${tileKeys[at]!}`, text: name.trim(), size },
-            { sizing: { w: "fill", h: "hug", minH: height } },
+            { sizing: { w: "fill", h: "hug" } },
           ) as TemplateNode,
       ),
     ],
@@ -335,7 +339,7 @@ function drawing(
     name: `Domain: ${domainKeys[at]!}`,
     props: {
       sizing: { w: "fill", h: "hug" },
-      layout: { mode: "column", gap: kit.number("{space.150}"), padding: flat, align: "top-left" },
+      layout: { mode: "column", gap: "{space.150}", padding: flat, align: "top-left" },
     },
     children: [
       kit.part(
@@ -415,7 +419,6 @@ export const capabilityMap = defineBlock({
   checkLines: true,
   checkInput,
   formOf,
-  fitWidth: true,
   minimum: ({ domains: list, size }, _form, kit) =>
     formOf({ size, domains: list }) === "poster"
       ? { w: "{sizing.zonePoster.w}", h: "{sizing.zonePoster.h}" }
@@ -430,7 +433,7 @@ export const capabilityMap = defineBlock({
   },
   variants: [],
   advice: "Split the map by domain over two slides.",
-  build: (input, kit, _form, roomW): LayoutFrame => {
+  build: (input, kit): LayoutFrame => {
     const { title, subtitle, domains: list, status: given, focus } = input
     const header = chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit)
     if (formOf(input) === "poster") {
@@ -456,11 +459,14 @@ export const capabilityMap = defineBlock({
       type: "frame",
       name: "Capability map",
       props: {
-        box: { ...origin, w: roomW ?? "{layout.region.body.w}" },
+        box: { ...origin, w: "{layout.region.body.w}" },
         sizing: { w: "fixed", h: "hug" },
         layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
-      children: [header, ...drawing(list, given, focus, Math.max(narrowest(list, kit), roomW ?? 0), kit)],
+      children: [
+        header,
+        ...drawing(list, given, focus, Math.max(narrowest(list, kit), kit.number("{layout.region.body.w}")), kit),
+      ],
     }
   },
 })

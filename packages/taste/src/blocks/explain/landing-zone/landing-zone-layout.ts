@@ -133,7 +133,7 @@ export function landingLayout(
       disc(`Guardrail mark: ${control.key}`, control.number, control === lit ? "lit" : "plain"),
       kit.part(
         "label",
-        { name: `Guardrail name: ${control.key}`, text: ruleWords(control), size: small ? "caption" : "secondary" },
+        { name: `Guardrail words: ${control.key}`, text: ruleWords(control), size: small ? "caption" : "secondary" },
         textPlace({ x: sizes.mark + sizes.markGap, y: 0, w: textW(box.w), h: 0 }),
       ),
     ])
