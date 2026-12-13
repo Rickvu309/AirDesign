@@ -13,12 +13,13 @@ import {
   verticalLinks,
   widerRoom,
 } from "./zone-bands.js"
-import { type Member, roomFor, type Row, type Sides, zoneBottoms } from "./zone-column-room.js"
+import { type Row, roomFor, type Sides, zoneBottoms } from "./zone-column-room.js"
+import { membersOf } from "./zone-members.js"
 import type { CardText } from "../labels/index.js"
 import { cardHeightOf, cardsFor } from "./zone-node-cards.js"
 import { serviceLook } from "./service-card.js"
 import { tabbedField } from "./zone-field.js"
-import { routeLook } from "./zone-route-look.js"
+import { litLines } from "./zone-route-look.js"
 import { layerClash } from "./layer-clash.js"
 import { type Dash, dashedLines, solidZone } from "./zone-dashes.js"
 import { posterLayout, type PosterOptions } from "./zone-poster.js"
@@ -129,29 +130,6 @@ const hugging = { w: "hug", h: "hug" } as const
 
 const box = (w: number, h = 0) => ({ x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false })
 const fixedWidth = (width: number): Place => ({ box: box(width), sizing: { w: "fixed", h: "hug" } })
-
-function membersOf({ within, ranks }: Zoned, zones: readonly Zone[], layers: readonly string[]): readonly Member[] {
-  const held = (owner: string): readonly Member[] => {
-    const members: Member[] = layers.flatMap((name, rank) =>
-      (owner === "" ? !within.has(name) : name === owner) ? [{ kind: "layer", name, low: rank, high: rank }] : [],
-    )
-    for (const { name: rawName, icon } of zones) {
-      const name = rawName.trim()
-      if (within.get(name) !== owner) continue
-      const heldRanks = ranks(name)
-      members.push({
-        kind: "zone",
-        name,
-        icon: icon.trim(),
-        low: heldRanks[0]!,
-        high: heldRanks.at(-1)!,
-        children: held(name),
-      })
-    }
-    return members.toSorted((one, two) => one.low - two.low)
-  }
-  return held("")
-}
 
 function zonedSystem(
   row: Row,
@@ -534,17 +512,10 @@ export function zoneLayout(
       return style === false ? [] : [[`${keyFor(link.from)} to ${keyFor(link.to)}`, style === true ? "dash" : style]]
     }),
   )
-  const downed = new Set(
-    links
-      .filter(({ from, to }) => offline.includes(from.trim()) || offline.includes(to.trim()))
-      .map(({ from, to }) => `${keyFor(from)} to ${keyFor(to)}`),
-  )
-  const litNames = new Set(
-    (emphasisePath ? path : []).slice(1).map((name, at) => `${keyFor(path[at]!)} to ${keyFor(name)}`),
-  )
-  const lines = dashedLines(laid.lines, dashes).map((line) =>
-    tiled || anatomy ? routeLook(line, litNames.has(line.name), downed.has(line.name)) : line,
-  )
+  const lines =
+    tiled || anatomy
+      ? litLines(dashedLines(laid.lines, dashes), { links, path: emphasisePath ? path : [], offline, keyFor })
+      : dashedLines(laid.lines, dashes)
   const frames =
     stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit)
   const upright =

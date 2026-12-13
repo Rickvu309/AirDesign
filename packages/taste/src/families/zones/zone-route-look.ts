@@ -1,4 +1,5 @@
 import { type Child, drawBlock } from "../../tree/index.js"
+import type { ZoneLink } from "./zone-links.js"
 
 const failedInk = 0.72
 const litWeight = 5
@@ -36,4 +37,26 @@ export function routeLook(line: Child, lit: boolean, failed = false): Child {
       ...(typeof text === "object" && spans !== undefined ? { text: { ...text, spans } } : {}),
     },
   } as Parameters<typeof drawBlock>[0])
+}
+
+export function litLines(
+  lines: readonly Child[],
+  {
+    links,
+    path,
+    offline,
+    keyFor,
+  }: {
+    readonly links: readonly ZoneLink[]
+    readonly path: readonly string[]
+    readonly offline: readonly string[]
+    readonly keyFor: (name: string) => string
+  },
+): readonly Child[] {
+  const named = ({ from, to }: { readonly from: string; readonly to: string }) => `${keyFor(from)} to ${keyFor(to)}`
+  const downed = new Set(
+    links.filter(({ from, to }) => offline.includes(from.trim()) || offline.includes(to.trim())).map(named),
+  )
+  const lit = new Set(path.slice(1).map((to, at) => named({ from: path[at]!, to })))
+  return lines.map((line) => routeLook(line, lit.has(line.name), downed.has(line.name)))
 }
