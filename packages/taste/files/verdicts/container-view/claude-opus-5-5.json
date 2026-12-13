@@ -1,6 +1,6 @@
 {
   "block": "container-view",
-  "definition": "sha256:ab906c78953dcf45199a7e62e1e82514a3bae21f4a245c926c9aabb2a32bfba6",
+  "definition": "sha256:92909542fa68655cd431e436817d58c0f28dcf2c06fceb717835dec9cdd77a34",
   "checklist": "sha256:9607f6de20418d5fd87aecf66c4fd4f4c702d749523340719a67f2b68ecd89d5",
   "judge": {
     "vendor": "anthropic",
@@ -8,49 +8,49 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:72a7f1287b8780c3719f6b7ea6738b579f395b5c725754c57ffc235eab3fd81a"
+    "house": "sha256:f50d0ed54270452935fb157153e16c963a9c02adba9042c7e798d99181adb588"
   },
   "answers": {
     "house": {
       "container-view-one-system": {
         "answer": "yes",
-        "evidence": "A single pale grey band tagged \"Trailwatch\" at its top right encloses Ranger app, Closure service, Alert worker and Closure store."
+        "evidence": "A pale grey band tabbed 'Trailwatch' at its top right encloses Ranger app, Closure service, Alert worker and Closure store."
       },
       "container-view-container-level": {
         "answer": "yes",
-        "evidence": "Each enclosed part is one icon tile (React atom, two Go tiles, MySQL dolphin) labelled Web app, Service, Worker or Database, with no internal components drawn."
+        "evidence": "The four enclosed parts are single icon tiles typed Web app, Service, Worker and Database, with no inner components drawn."
       },
       "container-view-external-context": {
         "answer": "yes",
-        "evidence": "Ranger (Person), Identity service and Email relay (Software system) sit above the Trailwatch band, wired by arrows to Ranger app, Closure service and Alert worker respectively."
+        "evidence": "Ranger (Person), Identity service and Email relay (Software system) sit above the band, wired to Ranger app, Closure service and Alert worker respectively."
       },
       "container-view-technology": {
         "answer": "yes",
-        "evidence": "Grey third lines read \"Web app, React\", \"Service, Go\", \"Worker, Go\" and \"Database, MySQL\" under the four enclosed containers."
+        "evidence": "Each container's last line names its stack: 'Web app, React', 'Service, Go', 'Worker, Go', 'Database, MySQL', echoed by React, Go and dolphin logos."
       },
       "container-view-protocol": {
         "answer": "yes",
-        "evidence": "The three container-to-container arrows carry protocols: Posts closures HTTPS, Runs job HTTP, Saves closures SQL."
+        "evidence": "The three container-to-container arrows carry HTTPS ('Posts closures'), HTTP ('Runs job') and SQL ('Saves closures')."
       },
       "container-view-no-layers": {
         "answer": "yes",
-        "evidence": "The four containers sit in one left-to-right row inside the single Trailwatch boundary; no presentation/logic/data layer bands divide them."
+        "evidence": "The four containers sit in one horizontal row inside a single system band; there are no presentation/logic/data layer stripes."
       },
       "container-view-scope-title": {
         "answer": "yes",
-        "evidence": "Title begins \"Container view: Trailwatch.\", naming the view type and the Trailwatch system matching the boundary tag."
+        "evidence": "Title 'Container view: Trailwatch. One worker saves every closure' names the view type and the Trailwatch system."
       },
       "container-view-type-and-role": {
         "answer": "yes",
-        "evidence": "Every node has a bold name, a role line (e.g. \"Checks logins\", \"Holds closures\") and a type line (Person, Software system, Web app, Worker, Database), plus inside/outside placement."
+        "evidence": "Every element shows a role ('Patrols park', 'Checks logins', 'Holds closures') above a type line such as Person, Software system or 'Worker, Go'."
       },
       "header-scope": {
         "answer": "yes",
-        "evidence": "The bold heading \"Container view: Trailwatch\" states the C4 level and the system in scope before the takeaway sentence."
+        "evidence": "'Container view: Trailwatch' gives the C4 diagram level and the software system it covers."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The heading is bold near-black on white; the grey technology lines such as \"Worker, Go\" are mid-dark grey on the very light grey band and read clearly, comfortably above 4.5:1 by eye."
+        "evidence": "The heading is large bold dark navy type set on white, clearly above the 3:1 large-text threshold."
       }
     }
   },
@@ -311,6 +311,58 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "The title is bold dark navy on white, clearly above 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ab906c78953dcf45199a7e62e1e82514a3bae21f4a245c926c9aabb2a32bfba6",
+      "checklist": "sha256:9607f6de20418d5fd87aecf66c4fd4f4c702d749523340719a67f2b68ecd89d5",
+      "images": {
+        "house": "sha256:72a7f1287b8780c3719f6b7ea6738b579f395b5c725754c57ffc235eab3fd81a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "container-view-one-system": {
+            "answer": "yes",
+            "evidence": "A single pale grey band tagged \"Trailwatch\" at its top right encloses Ranger app, Closure service, Alert worker and Closure store."
+          },
+          "container-view-container-level": {
+            "answer": "yes",
+            "evidence": "Each enclosed part is one icon tile (React atom, two Go tiles, MySQL dolphin) labelled Web app, Service, Worker or Database, with no internal components drawn."
+          },
+          "container-view-external-context": {
+            "answer": "yes",
+            "evidence": "Ranger (Person), Identity service and Email relay (Software system) sit above the Trailwatch band, wired by arrows to Ranger app, Closure service and Alert worker respectively."
+          },
+          "container-view-technology": {
+            "answer": "yes",
+            "evidence": "Grey third lines read \"Web app, React\", \"Service, Go\", \"Worker, Go\" and \"Database, MySQL\" under the four enclosed containers."
+          },
+          "container-view-protocol": {
+            "answer": "yes",
+            "evidence": "The three container-to-container arrows carry protocols: Posts closures HTTPS, Runs job HTTP, Saves closures SQL."
+          },
+          "container-view-no-layers": {
+            "answer": "yes",
+            "evidence": "The four containers sit in one left-to-right row inside the single Trailwatch boundary; no presentation/logic/data layer bands divide them."
+          },
+          "container-view-scope-title": {
+            "answer": "yes",
+            "evidence": "Title begins \"Container view: Trailwatch.\", naming the view type and the Trailwatch system matching the boundary tag."
+          },
+          "container-view-type-and-role": {
+            "answer": "yes",
+            "evidence": "Every node has a bold name, a role line (e.g. \"Checks logins\", \"Holds closures\") and a type line (Person, Software system, Web app, Worker, Database), plus inside/outside placement."
+          },
+          "header-scope": {
+            "answer": "yes",
+            "evidence": "The bold heading \"Container view: Trailwatch\" states the C4 level and the system in scope before the takeaway sentence."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The heading is bold near-black on white; the grey technology lines such as \"Worker, Go\" are mid-dark grey on the very light grey band and read clearly, comfortably above 4.5:1 by eye."
           }
         }
       }
