@@ -15,7 +15,9 @@ import { discardOpening } from "@/decks/discard-opening"
 import { clearOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 import { reloadOnce } from "@/lib/newer-build"
 import { loadDeckBlocks } from "./deck-blocks"
-import { toldDeck } from "./refusal-told"
+import { finishFigures } from "./figure-writes"
+import { tellDetach } from "./detach-told"
+import { tellRefusal, toldDeck } from "./refusal-told"
 
 export type EditorClient = Pick<
   DoomDeck,
@@ -127,7 +129,9 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       const unheard = opened.deck.subscribe(() => void loadDeckBlocks(opened.deck.view()).catch(() => undefined))
       stop.signal.addEventListener("abort", unheard)
       if (!current || gone) return
-      setOpening({ status: "ready", deck: toldDeck(opened.deck), id: deck })
+      const told = toldDeck(opened.deck, tellRefusal, tellDetach, finishFigures)
+      finishFigures(told)
+      setOpening({ status: "ready", deck: told, id: deck })
     })
     return () => {
       current = false

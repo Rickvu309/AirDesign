@@ -59,14 +59,38 @@ function compose(
   return { callouts, marks, x, y, right, bottom }
 }
 
-export function liveStudio(scene: Studio, room: Room, rough: boolean) {
-  const view = rasterize(scene, rough ? "drag" : "view")
-  const { x, y, right, bottom } = compose(view, room, scene.measures)
+type Quality = "drag" | "view" | "print"
+
+export function drawStudio(scene: Studio, quality: "drag" | "view"): ReturnType<typeof live>
+export function drawStudio(scene: Studio, quality: "print"): ReturnType<typeof printed>
+export function drawStudio(scene: Studio, quality: Quality): ReturnType<typeof live> | ReturnType<typeof printed>
+export function drawStudio(scene: Studio, quality: Quality) {
+  return quality === "print" ? printed(scene) : live(scene, quality)
+}
+
+function live(scene: Studio, quality: "drag" | "view") {
+  const { bitmap, pins, low, high } = rasterize(scene, quality)
   return {
-    pieces: [],
+    kind: "live" as const,
+    bitmap,
+    pins,
+    low,
+    high,
     camera: scene.camera,
     apart: scene.apart,
-    bitmap: { ...view.bitmap, x, y, w: right - x, h: bottom - y },
+    labels: scene.pins,
+    lit: scene.pins.flatMap(({ on }) => (scene.lit(on) ? [on] : [])),
+    measures: scene.measures,
+  }
+}
+
+export function placeStudio(drawn: ReturnType<typeof live>, room: Room) {
+  const { x, y, right, bottom } = compose(drawn, room, drawn.measures)
+  return {
+    pieces: [],
+    camera: drawn.camera,
+    apart: drawn.apart,
+    bitmap: { ...drawn.bitmap, x, y, w: right - x, h: bottom - y },
   }
 }
 
@@ -75,7 +99,19 @@ function print(scene: Studio) {
   return { asset: fitted(bitmap, embeddedPngLimits.chars, reduce), ...layout }
 }
 
-type Printed = ReturnType<typeof print>
+const printed = (scene: Studio) => ({
+  kind: "print" as const,
+  key: scene.key,
+  labels: scene.pins,
+  lit: scene.pins.flatMap(({ on }) => (scene.lit(on) ? [on] : [])),
+  measures: scene.measures,
+  ...print(scene),
+})
+
+const isPrint = (drawn: unknown): drawn is ReturnType<typeof printed> =>
+  typeof drawn === "object" && drawn !== null && "kind" in drawn && drawn.kind === "print"
+
+type Printed = Omit<ReturnType<typeof printed>, "kind" | "key">
 
 const saved = new Map<string, Printed>()
 const used = new Set<string>()
@@ -106,15 +142,24 @@ export const studioPrints = {
   },
 }
 
-export function paintStudio(scene: Studio, room: Room) {
-  let view = saved.get(scene.key)
-  if (!view) {
-    view = print(scene)
-    keep(scene.key, view)
-  }
+export function keepStudio(drawn: unknown) {
+  if (!isPrint(drawn)) return
+  const { kind: _kind, key, ...kept } = drawn
+  if (!saved.has(key)) keep(key, kept)
+}
+
+export function keptStudio(raw: Readonly<Record<string, unknown>>) {
+  const key = JSON.stringify(raw)
+  const kept = saved.get(key)
+  return kept && { key, pins: kept.labels, lit: (on: string) => kept.lit.includes(on), measures: kept.measures }
+}
+
+export function paintStudio(scene: Studio | NonNullable<ReturnType<typeof keptStudio>>, room: Room) {
+  if (!saved.has(scene.key) && "faces" in scene) keepStudio(printed(scene))
   use(scene.key)
+  const view = saved.get(scene.key)!
   const { asset } = view
-  const { callouts, marks, x, y, right, bottom } = compose(view, room, scene.measures)
+  const { callouts, marks, x, y, right, bottom } = compose(view, room, view.measures)
   const layer: TemplateNode = drawBlock({
     type: "shape",
     name: "Model",

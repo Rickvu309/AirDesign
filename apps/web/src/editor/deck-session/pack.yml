@@ -10,7 +10,7 @@ door:
     design-media.ts: [storePicture, useShownPicture]
     editor-intents.ts: [intentWrites, madeOf, removeIntents]
     editor-toast.tsx: [EditorToaster]
-    figure-writes.ts: [figureWrites, writeTurn]
+    figure-writes.ts: [figureWrites, finishFigures, writeTurn]
     grid-move.ts: [GridMoveSide, gridAnchor, gridMovePlacement, sameGroups]
     layer-menu.tsx: [LayerMenu]
     notes.tsx: [SlideNotes, notesOf]
@@ -32,4 +32,4 @@ door:
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]
 max_public_names: 70
-max_lines: 2260
+max_lines: 2580

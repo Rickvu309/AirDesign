@@ -4,14 +4,14 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "2c81a827cfdf",
-      "blob": "02b5a0b9f57d314cb913b1dd432e3ee3b8ae6ec3"
+      "digest": "30154df296cd",
+      "blob": "b6c87470fc86ef8842db59fa7bdfb426eae15296"
     },
     {
       "file": "packages/live/src/doom-steps.ts",
       "names": ["heldBySteps"],
       "digest": "efd2a145bff8",
-      "blob": "febe29006f9b423ad1b4c86aab6ef20108a1202d"
+      "blob": "09af7088a1060506a56b64484d6bb087d8fe85a1"
     },
     {
       "file": "packages/live/src/open-ask.ts",
@@ -47,7 +47,7 @@
       "file": "packages/doom/src/history/apply-edit.ts",
       "names": ["takesBackDelete", "write"],
       "digest": "9d597de4896a",
-      "blob": "5d9033e1748b46e25c182273b9b89df50436f5c0"
+      "blob": "5a3c7a1a4966bd1371c073becd682fad10a97c58"
     },
     {
       "file": "packages/live/src/doom-queue.ts",

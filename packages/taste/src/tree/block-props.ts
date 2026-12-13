@@ -313,11 +313,14 @@ const numberLimit =
 const unprintable = (value: number) =>
   !(Math.abs(value) <= fixedFacts.chartAxisLimit) || (value !== 0 && Math.abs(value) < fixedFacts.chartPrecisionFloor)
 
-function numbersIn(value: unknown): readonly number[] {
-  if (typeof value === "number") return [value]
-  if (Array.isArray(value)) return value.flatMap(numbersIn)
-  if (typeof value === "object" && value !== null) return Object.values(value).flatMap(numbersIn)
-  return []
+function oddIn(value: unknown, odd: (value: number) => boolean): number | undefined {
+  if (typeof value === "number") return odd(value) ? value : undefined
+  if (typeof value !== "object" || value === null) return undefined
+  for (const each of Array.isArray(value) ? value : Object.values(value)) {
+    const found = oddIn(each, odd)
+    if (found !== undefined) return found
+  }
+  return undefined
 }
 
 export function readProps<S extends Schema>(name: string, schema: S, props: unknown, sent = true): Values<S> {
@@ -330,7 +333,7 @@ export function readProps<S extends Schema>(name: string, schema: S, props: unkn
     Object.entries(schema).map(([key, property]) => {
       const value = Object.hasOwn(given, key) ? given[key] : property.default
       if (!property.accepts(value)) throw refusedValue(name, key, property, value)
-      const odd = numbersIn(value).find(sent ? unprintable : (each) => !(Math.abs(each) <= fixedFacts.chartAxisLimit))
+      const odd = oddIn(value, sent ? unprintable : (each) => !(Math.abs(each) <= fixedFacts.chartAxisLimit))
       if (odd !== undefined) throw new BlockPropertyError(key, `${name}: ${key} holds ${String(odd)}${numberLimit}`)
       return [key, value]
     }),

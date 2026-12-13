@@ -12,9 +12,18 @@ export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknow
 export function sketchAt(
   origin: Props["origin"],
   deck: { readonly theme: Theme; readonly size: Props["size"]; readonly values?: DeckValues | undefined },
-  frame: { readonly w: number; readonly h: number; readonly rough?: boolean },
+  frame: { readonly w: number; readonly h: number; readonly rough?: boolean; readonly drawn?: unknown },
 ) {
   const definition = definitionOf(origin.block)
   const kit = kitFor(definition, { theme: deck.theme, variables: variablesOf(deck.theme, deck.size, deck.values) })
   return definition.sketchOf?.(savedProps(definition, origin), kit, deck.theme, frame)
+}
+
+export function drawingAt(origin: Props["origin"], quality: "drag" | "view" | "print"): unknown {
+  const definition = definitionOf(origin.block)
+  return definition.drawOf?.(savedProps(definition, origin), quality)
+}
+
+export function keptDrawing(origin: Props["origin"], drawn: unknown): void {
+  definitionOf(origin.block).keep?.(drawn)
 }

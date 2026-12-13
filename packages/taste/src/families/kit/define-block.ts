@@ -44,7 +44,8 @@ export type Sketch = {
   readonly camera: { readonly azimuth: number; readonly elevation: number }
   readonly apart: number
 }
-type Frame = { readonly w: number; readonly h: number; readonly rough?: boolean }
+type Frame = { readonly w: number; readonly h: number; readonly rough?: boolean; readonly drawn?: unknown }
+type Quality = "drag" | "view" | "print"
 
 type VariantPreset = {
   readonly variant: string
@@ -99,13 +100,16 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly clash?: (laid: Laid) => string | undefined
   readonly spacing?: Spacing
   readonly sketch?: (props: Values<S>, kit: Kit, theme: Theme, frame: Frame) => Sketch
+  readonly draw?: (props: Values<S>, quality: Quality) => unknown
+  readonly keep?: (drawn: unknown) => void
 }
 
 export interface BlockDefinition<S extends Schema, F extends string> extends Omit<
   BlockSpec<S, F>,
-  "build" | "forms" | "sketch"
+  "build" | "forms" | "sketch" | "draw"
 > {
   sketchOf?(raw: unknown, kit: Kit, theme: Theme, frame: Frame): Sketch
+  drawOf?(raw: unknown, quality: Quality): unknown
   propsOf(raw: unknown): Values<S>
   readonly need: Need
   readonly forms: readonly string[]
@@ -164,6 +168,9 @@ export function defineBlock<const S extends Schema, const F extends string = "de
           sketchOf: (raw: unknown, kit: Kit, theme: Theme, frame: Frame) =>
             definition.sketch!(read(raw), kit, theme, frame),
         }),
+    ...(definition.draw === undefined
+      ? {}
+      : { drawOf: (raw: unknown, quality: Quality) => definition.draw!(read(raw), quality) }),
     propsOf: read,
     fillsOf(raw: unknown, kit: Kit): readonly Kit[] {
       return definition.fill === undefined ? [] : withinBudget(definition.name, () => definition.fill!(read(raw), kit))

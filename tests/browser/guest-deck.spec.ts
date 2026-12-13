@@ -131,7 +131,7 @@ test("a guest of a deck holding a picture that only opens with comments sees its
   expect((spent.user + spent.system) / 1e6).toBeLessThan(2)
 })
 
-test("a signed-out guest turns a figure with a title and pins by dragging it before its drawing code arrives", async ({
+test("a signed-out guest turns a studio figure with a title and pins on a worker, dragging before its code arrives", async ({
   page,
   context,
   stack,
@@ -139,11 +139,21 @@ test("a signed-out guest turns a figure with a title and pins by dragging it bef
   baseURL,
 }) => {
   const owner = await openEditor(page, context, stack)
+  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
+  const { testTheme } = await packageBuild(process.cwd(), "@airdesign/doom", "testing/index.js")
+  const studio = {
+    title: "Title words the guest reads",
+    studio: { materials: [{ name: "Metal", color: testTheme.colors.accent1, metalness: 0.8 }] },
+    parts: [
+      { name: "Collar", material: "Metal", shape: { kind: "cylinder", radius: 6, bore: 2, height: 3, bevel: 0.35 } },
+    ],
+    pins: [{ on: "Collar", label: "Collar" }],
+  }
   const blocks = await stack.toolBlocks(
     "airdesign_execute",
     {
       deck: owner.deck,
-      script: `const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "figure", parent: slide, title: "Title words the guest reads", pins: [{ on: "Bench plate", label: "Bench plate" }] })`,
+      script: `const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "figure", parent: slide, ...${JSON.stringify(studio)} })`,
     },
     owner.cookie,
   )
@@ -162,6 +172,8 @@ test("a signed-out guest turns a figure with a title and pins by dragging it bef
     await arrived
     await route.continue()
   })
+  const workers: string[] = []
+  visitor.on("worker", (worker) => workers.push(worker.url()))
   await visitor.goto(`/s/${owner.deck}`)
   const position = visitor.locator("[data-shared-position]")
   await expect(position).toHaveText(sharedDeckCopy.counter(1, 2))
@@ -171,12 +183,14 @@ test("a signed-out guest turns a figure with a title and pins by dragging it bef
   const shown = visitor.locator(`[data-present-show] [data-node="${figure}"]`)
   await expect(shown).toBeVisible()
   expect(asked).toBe(false)
+  expect(workers.some((url) => url.includes("figure-draw"))).toBe(false)
   const box = await shown.boundingBox()
   if (box === null) throw new Error("the figure is not shown")
   const [x, y] = [box.x + box.width / 2, box.y + (box.height * 2) / 3]
   await visitor.mouse.move(x, y)
   await visitor.mouse.down()
   await expect.poll(() => asked).toBe(true)
+  await expect.poll(() => workers.some((url) => url.includes("figure-draw"))).toBe(true)
   for (let step = 1; step <= 10; step += 1) await visitor.mouse.move(x + step * 10, y)
   await visitor.mouse.up()
   const loading = visitor.getByRole("status").filter({ hasText: presentCopy.turnLoading })

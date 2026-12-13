@@ -3,6 +3,8 @@ export {
   block,
   blockOf,
   blocks,
+  drawingAt,
+  keptDrawing,
   picturesOf,
   propsAt,
   rebuildOf,

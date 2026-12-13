@@ -434,4 +434,17 @@ export const scenarios = [
     ],
     expect: [{ kept: "parent", back: "box", onHeadTab: true }],
   },
+  {
+    name: "a picture that follows a turn lands after a nudge, then two undos take the nudge and the turn back",
+    steps: [
+      ["a", "turn"],
+      ["a", "move"],
+      ["b", "catchUp"],
+      ["a", "drawn"],
+      ["a", "undo"],
+      ["a", "undo"],
+      ["a", "redo"],
+      ["b", "catchUp"],
+    ],
+  },
 ]

@@ -9,8 +9,8 @@ dependencies:
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
-max_public_names: 20
-max_lines: 14010
+max_public_names: 23
+max_lines: 14200
 layout: ["*.ts", "LICENSE"]
 door:
   index.ts:
@@ -22,7 +22,7 @@ door:
     studio-scene.ts: [readStudio, Studio]
     studio-print.ts: [printFallbacks]
     studio-pin-point.ts: [pinPointNotes]
-    studio.ts: [liveStudio, paintStudio, studioPrints]
+    studio.ts: [drawStudio, keepStudio, keptStudio, paintStudio, placeStudio, studioPrints]
     checks.ts: [FigureProblem, figureProblems]
     studio-dimensions.ts: [Marked]
     studio-checks.ts: [studioRead]

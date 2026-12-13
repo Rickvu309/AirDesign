@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import { builtCommit, gitIn } from "./build-commit.ts"
 
 const root = path.resolve(import.meta.dirname, "../..")
@@ -14,6 +14,69 @@ const fullBlockList = /\/packages\/taste\/dist\/src\/catalog\/(block-list|block-
 const blockChunk =
   /\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.json$|\/packages\/taste\/dist\/src\/blocks\/[^/]+\/([^/]+)\/block\.js$/
 
+const chunkFileNames = ({ facadeModuleId }: { readonly facadeModuleId: string | null }) => {
+  const named = blockChunk.exec(facadeModuleId ?? "")
+  const block = named?.[1] ?? named?.[2]
+  return block === undefined ? "assets/[name]-[hash].js" : `assets/block-${block}-[hash].js`
+}
+
+const packageSourceMaps: Plugin = {
+  name: "package-source-maps",
+  apply: "build",
+  load(id) {
+    if (!id.startsWith(`${root}/packages/`) || !id.endsWith(".js") || !existsSync(`${id}.map`)) return
+    const map = JSON.parse(readFileSync(`${id}.map`, "utf8")) as { sources: string[] }
+    const sourcesContent = map.sources.map((source) => readFileSync(path.resolve(path.dirname(id), source), "utf8"))
+    return { code: readFileSync(id, "utf8"), map: JSON.stringify({ ...map, sourcesContent }) }
+  },
+}
+
+const figureOnly: Plugin = {
+  name: "figure-only-worker",
+  enforce: "pre",
+  resolveId(source, importer) {
+    if (source !== "./block-loaders.js" || importer?.startsWith(`${tasteCatalog}/`) !== true) return
+    return "\0figure-loaders"
+  },
+  load(id) {
+    if (id !== "\0figure-loaders") return
+    const figure = JSON.stringify(path.join(tasteCatalog, "../blocks/explain/figure/block.js"))
+    return `export const bundledBlocks = {}\nexport const blockLoaders = { explain: { figure: () => import(${figure}) } }\n`
+  },
+}
+
+const onDemand = (): Plugin[] => [
+  {
+    name: "blocks-on-demand",
+    enforce: "pre",
+    resolveId(source, importer) {
+      if (source !== "./block-names.js" || importer?.startsWith(`${tasteCatalog}/`) !== true) return
+      return path.join(tasteCatalog, "block-names-on-demand.js")
+    },
+    generateBundle(_options, bundle) {
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== "chunk") continue
+        const full = Object.keys(chunk.modules).find((id) => fullBlockList.test(id))
+        if (full !== undefined)
+          this.error(`${chunk.fileName} holds ${path.relative(root, full)}: the browser loads blocks on demand`)
+      }
+    },
+  },
+  {
+    name: "font-catalog-on-demand",
+    enforce: "pre",
+    resolveId(source, importer) {
+      if (source !== "./catalog.js" || importer?.startsWith(`${fontsDist}/`) !== true) return
+      return path.join(fontsDist, "catalog-on-demand.js")
+    },
+    generateBundle(_options, bundle) {
+      for (const chunk of Object.values(bundle))
+        if (chunk.type === "chunk" && fullFontCatalog in chunk.modules)
+          this.error(`${chunk.fileName} holds the full font catalog: the browser loads it on demand`)
+    },
+  },
+]
+
 export default defineConfig(({ command }) => ({
   define: {
     "import.meta.env.VITE_COMMIT": JSON.stringify(command === "build" ? builtCommit(gitIn(root)) : "unknown"),
@@ -21,45 +84,8 @@ export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     tailwindcss(),
-    {
-      name: "blocks-on-demand",
-      enforce: "pre",
-      resolveId(source, importer) {
-        if (source !== "./block-names.js" || importer?.startsWith(`${tasteCatalog}/`) !== true) return
-        return path.join(tasteCatalog, "block-names-on-demand.js")
-      },
-      generateBundle(_options, bundle) {
-        for (const chunk of Object.values(bundle)) {
-          if (chunk.type !== "chunk") continue
-          const full = Object.keys(chunk.modules).find((id) => fullBlockList.test(id))
-          if (full !== undefined)
-            this.error(`${chunk.fileName} holds ${path.relative(root, full)}: the browser loads blocks on demand`)
-        }
-      },
-    },
-    {
-      name: "font-catalog-on-demand",
-      enforce: "pre",
-      resolveId(source, importer) {
-        if (source !== "./catalog.js" || importer?.startsWith(`${fontsDist}/`) !== true) return
-        return path.join(fontsDist, "catalog-on-demand.js")
-      },
-      generateBundle(_options, bundle) {
-        for (const chunk of Object.values(bundle))
-          if (chunk.type === "chunk" && fullFontCatalog in chunk.modules)
-            this.error(`${chunk.fileName} holds the full font catalog: the browser loads it on demand`)
-      },
-    },
-    {
-      name: "package-source-maps",
-      apply: "build",
-      load(id) {
-        if (!id.startsWith(`${root}/packages/`) || !id.endsWith(".js") || !existsSync(`${id}.map`)) return
-        const map = JSON.parse(readFileSync(`${id}.map`, "utf8")) as { sources: string[] }
-        const sourcesContent = map.sources.map((source) => readFileSync(path.resolve(path.dirname(id), source), "utf8"))
-        return { code: readFileSync(id, "utf8"), map: JSON.stringify({ ...map, sourcesContent }) }
-      },
-    },
+    ...onDemand(),
+    packageSourceMaps,
     {
       name: "deck-view-bundle",
       generateBundle(_options, bundle) {
@@ -105,6 +131,11 @@ export default defineConfig(({ command }) => ({
       },
     },
   ],
+  worker: {
+    format: "es",
+    plugins: () => [figureOnly, ...onDemand(), packageSourceMaps],
+    rolldownOptions: { output: { chunkFileNames } },
+  },
   build: {
     sourcemap: true,
     rolldownOptions: {
@@ -113,10 +144,15 @@ export default defineConfig(({ command }) => ({
         "deck-view": deckView,
       },
       output: {
-        chunkFileNames: ({ facadeModuleId }) => {
-          const named = blockChunk.exec(facadeModuleId ?? "")
-          const block = named?.[1] ?? named?.[2]
-          return block === undefined ? "assets/[name]-[hash].js" : `assets/block-${block}-[hash].js`
+        chunkFileNames,
+        codeSplitting: {
+          groups: [
+            {
+              name: "axis-ticks",
+              test: /\/packages\/taste\/dist\/src\/tree\/(decimal-places|nice-ticks)\.js$/,
+              includeDependenciesRecursively: false,
+            },
+          ],
         },
       },
     },

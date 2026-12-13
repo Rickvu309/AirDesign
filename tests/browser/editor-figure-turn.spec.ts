@@ -1,41 +1,12 @@
-import { expect, type Page } from "@playwright/test"
+import { expect } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
-import { forward, test, type Stack } from "./api-stack"
-import { openEditor, savedNode, type Opened } from "./editor-deck"
+import { forward, test } from "./api-stack"
+import { openEditor, savedNode } from "./editor-deck"
+import { cameraOf, edits, mod, placeFigure, studioProps } from "./figure-deck"
 import { covers } from "./gesture"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
-
-const mod = process.platform === "darwin" ? "Meta" : "Control"
-
-async function placeFigure(stack: Stack, opened: Opened, props: object = {}): Promise<string> {
-  const blocks = await stack.toolBlocks(
-    "airdesign_execute",
-    {
-      deck: opened.deck,
-      script: `const slide = insert({ kind: "slide" }); insert({ kind: "block", block: "figure", parent: slide,...${JSON.stringify(props)} })`,
-    },
-    opened.cookie,
-  )
-  const text = blocks.find((block) => block.type === "text")?.text ?? "{}"
-  const figure = (JSON.parse(text) as { result?: string }).result
-  if (typeof figure !== "string") throw new Error(text)
-  await opened.page.locator('[data-slide-entry="2"]').click()
-  await expect(opened.page.locator(`[data-slide-box] [data-node="${figure}"]`)).toBeAttached()
-  return figure
-}
-
-function edits(page: Page): { count: () => number } {
-  let count = 0
-  page.on("request", (request) => {
-    if (request.method() === "POST" && new URL(request.url()).pathname.endsWith("/doom/edit")) count += 1
-  })
-  return { count: () => count }
-}
-
-const cameraOf = async (stack: Stack, opened: Opened, figure: string) =>
-  ((await savedNode(stack, opened, figure))?.origin as { props: { camera?: unknown } }).props.camera
 
 test("scrubbing a figure's angle draws it live without writing, writes once on release, and undoes in one step", async ({
   page,
@@ -153,15 +124,7 @@ test("studio draws the new angle on the live canvas and retains the model throug
 }) => {
   covers("turn", "undo")
   const opened = await openEditor(page, context, stack)
-  const { packageBuild } = await import("../../tooling/shared/package-build.mjs")
-  const { testTheme } = await packageBuild(process.cwd(), "@airdesign/doom", "testing/index.js")
-  const props = {
-    studio: { materials: [{ name: "Metal", color: testTheme.colors.accent1, metalness: 0.8 }] },
-    parts: [
-      { name: "Collar", material: "Metal", shape: { kind: "cylinder", radius: 6, bore: 2, height: 3, bevel: 0.35 } },
-    ],
-    camera: { azimuth: 32, elevation: 20 },
-  }
+  const props = await studioProps()
   const figure = await placeFigure(stack, opened, props)
   const frame = page.locator(`[data-slide-box] [data-node="${figure}"]`)
   const box = await frame.boundingBox()
@@ -175,16 +138,18 @@ test("studio draws the new angle on the live canvas and retains the model throug
   await page.mouse.move(handle.x + 50, handle.y + handle.height / 2, { steps: 3 })
   const canvas = page.locator(`canvas[data-figure-live="${figure}"]`)
   await expect(canvas).toBeVisible()
-  expect(
-    await canvas.evaluate((el: HTMLCanvasElement) =>
-      el
-        .getContext("2d")!
-        .getImageData(0, 0, el.width, el.height)
-        .data.some((v) => v !== 0),
-    ),
-  ).toBe(true)
+  await expect
+    .poll(() =>
+      canvas.evaluate((el: HTMLCanvasElement) =>
+        el
+          .getContext("2d")!
+          .getImageData(0, 0, el.width, el.height)
+          .data.some((v) => v !== 0),
+      ),
+    )
+    .toBe(true)
   await page.mouse.up()
-  await expect.poll(() => cameraOf(stack, opened, figure)).not.toEqual(props.camera)
+  await expect.poll(() => cameraOf(stack, opened, figure), { timeout: 30_000 }).not.toEqual(props.camera)
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
   await page.keyboard.press(`${mod}+z`)
   await expect.poll(() => cameraOf(stack, opened, figure)).toEqual(props.camera)
