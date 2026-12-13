@@ -168,8 +168,11 @@ function fitted(given: RowsInput, plain: Kit): Rows {
   for (const each of tiers(input, kit)) {
     try {
       const laid = filled(input, each)
-      last = limit > 0 || last === undefined || laid.width < last.width ? laid : last
-      if (limit > 0 && laid.width <= limit) break
+      if (limit > 0 && laid.width <= limit) {
+        last = laid
+        break
+      }
+      last = last === undefined || laid.width < last.width ? laid : last
     } catch (error) {
       failure = error
     }
