@@ -1,89 +1,151 @@
 {
   "block": "reference-stack",
-  "definition": "sha256:5623e0992a79042c89c75eee9d3f308db64253e2ee112662da43a092b8bd90f8",
-  "checklist": "sha256:4acac4c801e9227289ec55d860c8c5e0834dd2a285736ed5f1e6efec59086abe",
+  "definition": "sha256:122697677dbd44c7e641cecc250ebc1831bdeb8ed0defa70b1f1030f4c5d98b5",
+  "checklist": "sha256:21d3a8c89f5ad5b15a66c01fc4a587e1b4f7f48522ab7faa8e0b44bc398014ff",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:bf5a750a855362e67310cc01149b7ce60443f4292dd3959248c7a8b53d825341"
+    "house": "sha256:e828b90911587a2f47bd656806009146ff4465a3ffefa52ca6462b0122dae254"
   },
   "answers": {
     "house": {
       "reference-stack-band-levels": {
         "answer": "yes",
-        "evidence": "Five grey bands each name one platform level (Consumption, Analytics, Processing, Storage, Infrastructure) and hold two white chips, such as Dashboards/Notebooks and Clusters/Networks."
+        "evidence": "Five grey bands Consumption, Analytics, Processing, Storage and Infrastructure each hold two white chips like Dashboards/Notebooks and Clusters/Networks."
       },
       "reference-stack-two-concerns": {
         "answer": "yes",
-        "evidence": "Three separate blue-outlined rails, Security, Governance and Operations, stand to the right of the bands."
+        "evidence": "Three named blue vertical rails, Security, Governance and Operations, are headed above the bands at the right side."
       },
       "reference-stack-full-height": {
         "answer": "yes",
-        "evidence": "All three rails are parallel verticals running from the top edge of the Consumption band to the bottom edge of the Infrastructure band."
+        "evidence": "All three blue rails run parallel from a cap at the top of Consumption to a cap at the bottom of Infrastructure, with a tick in each band."
       },
       "reference-stack-levels-and-concerns": {
         "answer": "yes",
-        "evidence": "Capabilities are small white chips inside grey bands, while the concerns are tall pale-blue columns with blue borders. The key names them 'Band' and 'Rail'."
+        "evidence": "Capabilities are white rectangular chips inside bands, while concerns are thin blue vertical lines with square markers in a separate right-hand area."
       },
       "reference-stack-read-direction": {
         "answer": "yes",
-        "evidence": "The bands read top to bottom from the user-facing Consumption level (Dashboards, Notebooks) down to Infrastructure (Clusters, Networks), in the same order beside every rail."
+        "evidence": "Bands go top to bottom from user-facing Consumption through Analytics, Processing and Storage down to Infrastructure."
       },
       "reference-stack-key": {
         "answer": "yes",
-        "evidence": "Two styles carry meaning, and the key under the stack explains both: a grey swatch 'Band: one level, top to bottom' and a blue-outlined swatch 'Rail: every level, left to right'."
+        "evidence": "Blue capped rails crossing all five bands, each headed by its concern name, read as cross-cutting without any legend."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold near-black title 'Security, governance and operations span every level of the data platform' is on white."
+        "evidence": "Bold dark title 'Security, governance and operations span every level of the data platform' on white is high contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each band name sits at the left end of its own grey strip, and each chip and rail name is centred inside its shape."
+        "evidence": "Band names sit at the left of each grey band and rail names sit directly over each blue rail."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The rail labels Security, Governance and Operations repeat the title's words, and the key's 'level' matches the title's 'every level'."
+        "evidence": "Title words security, governance and operations match the rail headings Security, Governance, Operations."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "There are no horizontal chart bars: the grey strips are stack bands, with their names inside at the left."
+        "evidence": "No bar chart: band names are left-aligned row headers of a layered stack with chips, not bars."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Every label is a plain full word, such as Warehouse, Model store or Data lake. No abbreviations are used."
+        "evidence": "No abbreviations; chips read in full words such as 'Model store' and 'Stream jobs'."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "The bold black chip and band text sits on white and light grey, and the rail names are black on pale blue."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "All ten chips, five bands and three rails carry visible names, such as Batch jobs, Storage and Operations."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "The chip names are bold near-black on white boxes, which is very high contrast."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "The key has no stack-category entries to order. It has only two notation swatches, Band and Rail, and each band is named in place."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "The two key entries sit on white below the stack and rails, with no surrounding box."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "The band swatch is placed under the bands and the rail swatch under the rails. The rail swatch also repeats the blue outline, a border cue beyond fill colour."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "'Band: one level, top to bottom' and 'Rail: every level, left to right' are dark grey on white."
+        "evidence": "Dark chip text on white chips and bold band names on light grey bands are clearly legible."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:5623e0992a79042c89c75eee9d3f308db64253e2ee112662da43a092b8bd90f8",
+      "checklist": "sha256:4acac4c801e9227289ec55d860c8c5e0834dd2a285736ed5f1e6efec59086abe",
+      "images": {
+        "house": "sha256:bf5a750a855362e67310cc01149b7ce60443f4292dd3959248c7a8b53d825341"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "reference-stack-band-levels": {
+            "answer": "yes",
+            "evidence": "Five grey bands each name one platform level (Consumption, Analytics, Processing, Storage, Infrastructure) and hold two white chips, such as Dashboards/Notebooks and Clusters/Networks."
+          },
+          "reference-stack-two-concerns": {
+            "answer": "yes",
+            "evidence": "Three separate blue-outlined rails, Security, Governance and Operations, stand to the right of the bands."
+          },
+          "reference-stack-full-height": {
+            "answer": "yes",
+            "evidence": "All three rails are parallel verticals running from the top edge of the Consumption band to the bottom edge of the Infrastructure band."
+          },
+          "reference-stack-levels-and-concerns": {
+            "answer": "yes",
+            "evidence": "Capabilities are small white chips inside grey bands, while the concerns are tall pale-blue columns with blue borders. The key names them 'Band' and 'Rail'."
+          },
+          "reference-stack-read-direction": {
+            "answer": "yes",
+            "evidence": "The bands read top to bottom from the user-facing Consumption level (Dashboards, Notebooks) down to Infrastructure (Clusters, Networks), in the same order beside every rail."
+          },
+          "reference-stack-key": {
+            "answer": "yes",
+            "evidence": "Two styles carry meaning, and the key under the stack explains both: a grey swatch 'Band: one level, top to bottom' and a blue-outlined swatch 'Rail: every level, left to right'."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold near-black title 'Security, governance and operations span every level of the data platform' is on white."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each band name sits at the left end of its own grey strip, and each chip and rail name is centred inside its shape."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The rail labels Security, Governance and Operations repeat the title's words, and the key's 'level' matches the title's 'every level'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "There are no horizontal chart bars: the grey strips are stack bands, with their names inside at the left."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Every label is a plain full word, such as Warehouse, Model store or Data lake. No abbreviations are used."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "The bold black chip and band text sits on white and light grey, and the rail names are black on pale blue."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "All ten chips, five bands and three rails carry visible names, such as Batch jobs, Storage and Operations."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The chip names are bold near-black on white boxes, which is very high contrast."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "The key has no stack-category entries to order. It has only two notation swatches, Band and Rail, and each band is named in place."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The two key entries sit on white below the stack and rails, with no surrounding box."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The band swatch is placed under the bands and the rail swatch under the rails. The rail swatch also repeats the blue outline, a border cue beyond fill colour."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Band: one level, top to bottom' and 'Rail: every level, left to right' are dark grey on white."
+          }
+        }
+      }
+    }
+  ]
 }

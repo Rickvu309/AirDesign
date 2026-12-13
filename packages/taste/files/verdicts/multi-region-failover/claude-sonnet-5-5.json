@@ -1,92 +1,68 @@
 {
   "block": "multi-region-failover",
-  "definition": "sha256:128af85103fa1e655c8e09d83f38a7b5128245ff5347c859ab9ddb05405f7247",
-  "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+  "definition": "sha256:93ed263fdc8d4d145917f6567cbe476e8fe2a7fb17acebb5b9d4b3b7cddcd9ac",
+  "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:a1d06b32ad6741a870f70802788e5b08b4bb7615675e4162bbc6b64b4296b84a"
+    "house": "sha256:16511b99e80506bf12652632d1797f94b2f5fbb152f89628fe15460677098210"
   },
   "answers": {
     "house": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "Region frames 'East US 2' (Active until 3 failed probes) and 'West US 2' (Passive standby) state each role."
+        "evidence": "The upper grey region is tagged 'East US 2 primary offline after 3 failed probes' and the lower is tagged 'West US 2 passive standby now serving'."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "A grey arrow from Azure SQL East to Azure SQL West is labelled 'Copies writes delayed', separate from the traffic routes above."
+        "evidence": "A vertical arrow from Azure SQL East down to Azure SQL West is labelled 'Copies writes with a delay Before failover', separate from the Front Door lines."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "Title names East US 2 failing and the East frame says 'Active until 3 failed probes', the condition that triggers the switch."
+        "evidence": "The East US 2 header names the region with a crossed-circle icon and the condition 'offline after 3 failed probes'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Grey 'Shop traffic HTTPS' route goes from Front Door to Shop East and blue 'On failover HTTPS' goes to Shop West, both in the key."
+        "evidence": "A grey dashed line 'Shop traffic HTTPS' goes from Front Door to Shop East, and a solid blue line 'Routes to West HTTPS' goes to Shop West, which is marked now serving."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Subtitle reads 'Recovery time objective (RTO) 5 min; recovery point objective (RPO) 5 s'."
+        "evidence": "Subtitle states 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s'."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Only Front Door, one Kubernetes tier and one database per region appear, at the same level of detail."
+        "evidence": "Only Front Door, Shop East/West and Azure SQL East/West appear, all as same-size icon tiles, so the failover path dominates."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "Key explains grey normal route or link with protocol or delay, blue Failover route and dashed Region."
+        "evidence": "Every line carries its own label (Shop traffic HTTPS, SQL, Routes to West, Copies writes with a delay) and each region has a status line, so no legend exists."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Labels like 'SQL' and 'Copies writes delayed' sit on the arrows they describe."
+        "evidence": "Each icon has its name and type beside it, such as Shop West Kubernetes and Azure SQL West Database, and line labels sit on their lines."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'fails' ties to 'On failover' and 'failed probes', and 'Passive standby' matches the standby role."
+        "evidence": "Title and region tags use East US 2 and West US 2 consistently, and 'Routes to West' matches 'Shop traffic moves to West US 2'."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: service cards inside two dashed region frames."
+        "evidence": "No horizontal bars: the slide has icon tiles in two region boxes joined by dashed and solid arrows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are spelled out in the subtitle where they are introduced."
+        "evidence": "RTO and RPO are spelled out in the subtitle beside their abbreviations; SQL and HTTPS are standard terms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on white, and saturated blue 'On failover HTTPS' on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Each card has a bold name: Front Door, Shop East, Shop West, Azure SQL East, Azure SQL West."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Front Door, Shop East, Shop West and the two Azure SQL cards show dark text on pale grey fills."
+        "evidence": "Dark labels on white and blue labels on white or light grey; the greyed East text is intentionally dimmed but still legible on light grey."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title 'Shop traffic moves to West US 2 when East US 2 fails' and its RTO and RPO subtitle are dark on white."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key is three entries in a row (grey arrow, blue arrow, dashed region)."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key row sits under the regions with no surrounding frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Blue failover arrows also carry in-place 'On failover' text, and the dashed Region swatch differs by shape; grey arrow text says 'Shop traffic'."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "Near-black key text and a bold blue label on white."
+        "evidence": "Bold dark navy title with a dark subtitle on white; the blue standby header text is bold and large enough."
       }
     }
   },
@@ -175,6 +151,94 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key labels 'Normal route or link: when protocol or delay', 'Failover route' and 'Region' are dark navy on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:128af85103fa1e655c8e09d83f38a7b5128245ff5347c859ab9ddb05405f7247",
+      "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+      "images": {
+        "house": "sha256:a1d06b32ad6741a870f70802788e5b08b4bb7615675e4162bbc6b64b4296b84a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "Region frames 'East US 2' (Active until 3 failed probes) and 'West US 2' (Passive standby) state each role."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "A grey arrow from Azure SQL East to Azure SQL West is labelled 'Copies writes delayed', separate from the traffic routes above."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "Title names East US 2 failing and the East frame says 'Active until 3 failed probes', the condition that triggers the switch."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Grey 'Shop traffic HTTPS' route goes from Front Door to Shop East and blue 'On failover HTTPS' goes to Shop West, both in the key."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Subtitle reads 'Recovery time objective (RTO) 5 min; recovery point objective (RPO) 5 s'."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Only Front Door, one Kubernetes tier and one database per region appear, at the same level of detail."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "Key explains grey normal route or link with protocol or delay, blue Failover route and dashed Region."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Labels like 'SQL' and 'Copies writes delayed' sit on the arrows they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'fails' ties to 'On failover' and 'failed probes', and 'Passive standby' matches the standby role."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: service cards inside two dashed region frames."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are spelled out in the subtitle where they are introduced."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white, and saturated blue 'On failover HTTPS' on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Each card has a bold name: Front Door, Shop East, Shop West, Azure SQL East, Azure SQL West."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Front Door, Shop East, Shop West and the two Azure SQL cards show dark text on pale grey fills."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title 'Shop traffic moves to West US 2 when East US 2 fails' and its RTO and RPO subtitle are dark on white."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is three entries in a row (grey arrow, blue arrow, dashed region)."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row sits under the regions with no surrounding frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Blue failover arrows also carry in-place 'On failover' text, and the dashed Region swatch differs by shape; grey arrow text says 'Shop traffic'."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black key text and a bold blue label on white."
           }
         }
       }

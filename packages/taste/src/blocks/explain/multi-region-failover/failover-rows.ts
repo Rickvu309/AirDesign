@@ -81,7 +81,7 @@ type Words = { readonly name: string; readonly role: string; readonly tech: stri
 const wordsOf = ({ name, does, type, technology }: ZonePart): Words => ({
   name: name.trim(),
   role: does.trim(),
-  tech: technology.trim() === "" ? type.trim() : technology.trim(),
+  tech: [...new Set([type.trim(), technology.trim()].filter((word) => word !== ""))].join(", "),
 })
 
 type Measured = { readonly w: number; readonly h: number; readonly lines: readonly (readonly [string, number])[] }

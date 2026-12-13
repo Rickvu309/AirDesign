@@ -373,7 +373,23 @@ function drawing(
     },
     children: columns,
   }
-  return [map]
+  return [
+    map,
+    ...(marks === undefined || given === null
+      ? []
+      : [
+          kit.part(
+            "label",
+            {
+              name: "Status dimension",
+              text: `${given.dimension.trim()} beside each capability`,
+              size: "caption",
+              emphasis: "muted",
+            },
+            { sizing: { w: "fill", h: "hug" } },
+          ),
+        ]),
+  ]
 }
 
 const focusProp: Property<readonly string[] | null> = {
@@ -430,7 +446,7 @@ export const capabilityMap = defineBlock({
         props: {
           box: { ...origin, w, h: "{sizing.zonePoster.h}" },
           sizing: { w: "fixed", h: "fixed", minW: w, minH: "{sizing.zonePoster.h}" },
-          layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
+          layout: { mode: "column", gap: "{gap.related}", padding: flat, align: "center-center" },
         },
         children: [header, ...drawing(list, given, focus, w, kit)],
       }

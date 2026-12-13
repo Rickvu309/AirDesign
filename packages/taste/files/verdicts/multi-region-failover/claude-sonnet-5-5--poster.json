@@ -1,93 +1,69 @@
 {
   "block": "multi-region-failover",
   "variant": "poster",
-  "definition": "sha256:1f795f27cbcb5f8820afba47a05507af7002a7eb2d7fb93c766896074d5fa23a",
-  "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+  "definition": "sha256:7c1a0c029b57b2c587dec155142e547a20a55de9921fdb6501f2e4191e77b009",
+  "checklist": "sha256:24e117d4e1d5c825bf1da6f31a0ff20422f58d46c8846de38b00ab7ba3575b7d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:f31c772d863111b07ca4f8e5c2e2216b95127aed86d00246382bbf823e2c8882"
+    "house": "sha256:5486046c7766948075c58b4cb669f2e97aa9999382cfc5a1d470ef2a97a845c4"
   },
   "answers": {
     "house": {
       "multi-region-failover-regional-roles": {
         "answer": "yes",
-        "evidence": "Frames 'East US 2' (Active until 3 failed probes, Shop East 'Serves shoppers') and 'West US 2' (Passive standby, Shop West 'Takes over') name the roles."
+        "evidence": "The top grey boundary is labelled 'East US 2 primary offline after 3 failed probes' and the bottom one 'West US 2 passive standby now serving', with captions such as Normally takes writes and Promoted replica."
       },
       "multi-region-failover-replication": {
         "answer": "yes",
-        "evidence": "Grey arrow from Orders East ('Takes writes') to Orders West ('Holds a copy') labelled 'Copies writes delayed' runs between the regions, apart from traffic routes."
+        "evidence": "A grey downward arrow from Orders East to Orders West is labelled 'Copies writes with a delay Before failover', clearly apart from the HTTPS traffic lines."
       },
       "multi-region-failover-trigger": {
         "answer": "yes",
-        "evidence": "Title says East US 2 fails and the East frame states 'Active until 3 failed probes'; blue route reads 'Sends shop traffic west'."
+        "evidence": "The East US 2 boundary header, with a crossed-circle icon, names the region and the cause 'offline after 3 failed probes'."
       },
       "multi-region-failover-traffic-paths": {
         "answer": "yes",
-        "evidence": "Grey 'Shop traffic HTTPS' loops left to Shop East and blue 'Sends shop traffic west HTTPS' loops right to Shop West, both listed in the key."
+        "evidence": "Dashed grey 'Shop traffic HTTPS' reaches Shop East; solid blue 'Routes traffic west HTTPS' goes to Shop West, then 'Writes orders SQL' to Orders West."
       },
       "multi-region-failover-objectives": {
         "answer": "yes",
-        "evidence": "Subtitle states 'Recovery time objective (RTO) 5 min; recovery point objective (RPO) 5 s'."
+        "evidence": "The subtitle reads 'Recovery time objective (RTO) 5 min, recovery point objective (RPO) 5 s', each with a unit."
       },
       "multi-region-failover-scope": {
         "answer": "yes",
-        "evidence": "Front Door, a Kubernetes tier, an orders database and a backups store per region keep one card level, with the blue failover path standing out."
+        "evidence": "Front Door plus Shop, Orders and Backups tiles in each region use the same icon size and caption pattern, keeping the failover path central."
       },
       "multi-region-failover-key": {
         "answer": "yes",
-        "evidence": "Key explains the grey normal route or link, the blue Failover route and the dashed Region."
+        "evidence": "Lines are labelled in place (Shop traffic HTTPS, SQL, nightly, Writes orders SQL, Copies writes with a delay) and regions carry status text, so no key is drawn."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Arrow labels such as 'Promotes the copy SQL' and 'nightly' sit on the specific link they describe."
+        "evidence": "Names sit under each icon, for example Backups West with 'Keeps copies Storage', and 'nightly' sits on the dashed backup arrows."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Title's 'fails' and 'moves' match 'Active until 3 failed probes' and 'Sends shop traffic west'; Backups cards say 'Keeps copies'."
+        "evidence": "Region names East US 2 and West US 2 are the same in the title, boundaries and tile names such as Orders West."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars: cards stacked in two dashed region columns."
+        "evidence": "No horizontal bars: six icon tiles and Front Door are linked by arrows inside two grey region boxes."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "RTO and RPO are spelled out in the subtitle; other terms are product names."
+        "evidence": "RTO and RPO appear together with their full names in the subtitle; SQL and HTTPS are standard."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Near-black labels on white and saturated blue failover labels on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Cards are named: Front Door, Shop East, Shop West, Orders East, Orders West, Backups East, Backups West."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "The Front Door, Orders and Backups cards on both sides carry dark text on pale grey fills."
+        "evidence": "Dark navy names on white and light grey; the dimmed East captions are mid-grey on light grey and still readable; blue labels on white."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold title at top left and the RTO and RPO line under it are dark on the white slide."
-      },
-      "legend-stack-order": {
-        "answer": "n/a",
-        "evidence": "No stack: the key is a row of three marks."
-      },
-      "legend-unboxed": {
-        "answer": "yes",
-        "evidence": "Key row sits below the regions with no enclosing frame."
-      },
-      "legend-second-cue": {
-        "answer": "yes",
-        "evidence": "Blue failover arrows carry in-place 'Sends shop traffic west' text and the dashed Region swatch differs by shape."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "The key line 'Normal route or link: when protocol or delay', 'Failover route' and 'Region' is dark text on white at the foot of the slide."
+        "evidence": "Bold dark navy title and a dark subtitle on white background."
       }
     }
   },
@@ -176,6 +152,94 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Bottom key labels for the normal route, blue Failover route and Region frame are dark navy on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:1f795f27cbcb5f8820afba47a05507af7002a7eb2d7fb93c766896074d5fa23a",
+      "checklist": "sha256:d0f1ebbdfb9ab16bb693d279f1a103a5f56e111399d6b13bcf4daf687db239b0",
+      "images": {
+        "house": "sha256:f31c772d863111b07ca4f8e5c2e2216b95127aed86d00246382bbf823e2c8882"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "multi-region-failover-regional-roles": {
+            "answer": "yes",
+            "evidence": "Frames 'East US 2' (Active until 3 failed probes, Shop East 'Serves shoppers') and 'West US 2' (Passive standby, Shop West 'Takes over') name the roles."
+          },
+          "multi-region-failover-replication": {
+            "answer": "yes",
+            "evidence": "Grey arrow from Orders East ('Takes writes') to Orders West ('Holds a copy') labelled 'Copies writes delayed' runs between the regions, apart from traffic routes."
+          },
+          "multi-region-failover-trigger": {
+            "answer": "yes",
+            "evidence": "Title says East US 2 fails and the East frame states 'Active until 3 failed probes'; blue route reads 'Sends shop traffic west'."
+          },
+          "multi-region-failover-traffic-paths": {
+            "answer": "yes",
+            "evidence": "Grey 'Shop traffic HTTPS' loops left to Shop East and blue 'Sends shop traffic west HTTPS' loops right to Shop West, both listed in the key."
+          },
+          "multi-region-failover-objectives": {
+            "answer": "yes",
+            "evidence": "Subtitle states 'Recovery time objective (RTO) 5 min; recovery point objective (RPO) 5 s'."
+          },
+          "multi-region-failover-scope": {
+            "answer": "yes",
+            "evidence": "Front Door, a Kubernetes tier, an orders database and a backups store per region keep one card level, with the blue failover path standing out."
+          },
+          "multi-region-failover-key": {
+            "answer": "yes",
+            "evidence": "Key explains the grey normal route or link, the blue Failover route and the dashed Region."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Arrow labels such as 'Promotes the copy SQL' and 'nightly' sit on the specific link they describe."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Title's 'fails' and 'moves' match 'Active until 3 failed probes' and 'Sends shop traffic west'; Backups cards say 'Keeps copies'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: cards stacked in two dashed region columns."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "RTO and RPO are spelled out in the subtitle; other terms are product names."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black labels on white and saturated blue failover labels on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Cards are named: Front Door, Shop East, Shop West, Orders East, Orders West, Backups East, Backups West."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "The Front Door, Orders and Backups cards on both sides carry dark text on pale grey fills."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold title at top left and the RTO and RPO line under it are dark on the white slide."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack: the key is a row of three marks."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "Key row sits below the regions with no enclosing frame."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "Blue failover arrows carry in-place 'Sends shop traffic west' text and the dashed Region swatch differs by shape."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "The key line 'Normal route or link: when protocol or delay', 'Failover route' and 'Region' is dark text on white at the foot of the slide."
           }
         }
       }
