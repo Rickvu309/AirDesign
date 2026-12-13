@@ -1,5 +1,6 @@
 import { drawBlock, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
+import { textLayer } from "../../parts/index.js"
 import type { ZonePart } from "../zones/index.js"
 import type { ZoneLink } from "../zones/index.js"
 
@@ -142,23 +143,66 @@ function label(
 function drawNode(kit: Kit, part: DfdPart, rect: Rect, refuse: (field: string, note: string) => never): LayoutFrame {
   const { name, type, number = "" } = part
   const local = { ...rect, x: 0, y: 0 }
-  const inset = kit.number("{part.dfd-symbol.inset}")
-  const labelW = rect.w - inset * 2
-  const title = kit.labelSize(name, "caption", labelW)
+  const inset = kit.number("{space.150}")
+  const process = type === "process"
+  const labelW = process ? rect.w * Math.SQRT1_2 : rect.w - inset * 2
+  const title = kit.labelSize(`**${name}**`, "body", labelW)
   const numberH = number === "" ? 0 : kit.labelSize(number, "caption", labelW).h
-  if (numberH + title.h > rect.h) return refuse("elements", `shorten the name ${quote(name)} to fit its DFD symbol`)
-  const wordBox = { x: inset, y: (rect.h - title.h) / 2, w: labelW, h: title.h }
-  const children =
-    type === "entity"
-      ? [kit.part("classifier", { name: `Entity: ${name}` }, placed(local)), label(kit, `Name: ${name}`, name, wordBox)]
-      : [
-          kit.part(
-            "dfd-symbol",
-            { name: type === "process" ? `Process: ${name}` : `Store: ${name}`, type, text: name, number },
-            placed(local),
-          ),
+  if (numberH + title.h > (process ? rect.h * Math.SQRT1_2 + inset : rect.h))
+    return refuse("elements", `shorten the name ${quote(name)} to fit its DFD symbol`)
+  const said = textLayer(
+    {
+      name: `Name: ${name}`,
+      text: `${number === "" ? "" : `${number}\n`}**${name}**`,
+      emphasis: "default",
+      align: "center",
+    },
+    { style: "body", alignV: "center" },
+  )
+  const written = said.props?.text
+  const spans =
+    typeof written === "object" && number !== ""
+      ? [
+          { end: number.length, color: { var: "text2" as const }, size: "{size.24}" as const },
+          { end: written.chars.length, bold: true },
         ]
-  return { type: "frame", name: dfdNodeName(name), props: placed(rect), children }
+      : undefined
+  const ink = [{ kind: "solid" as const, color: { var: "text2" as const } }]
+  const edge = { weight: "{stroke.thin}" as const, align: "inside" as const, dash: "solid" as const }
+  const geometry =
+    type === "process"
+      ? { kind: "ellipse" as const }
+      : type === "store"
+        ? { kind: "path" as const, d: "M0 0H1 M0 1H1" }
+        : { kind: "rect" as const }
+  return {
+    type: "frame",
+    name: dfdNodeName(name),
+    props: placed(rect),
+    children: [
+      drawBlock({
+        ...said,
+        name: process ? `Process: ${name}` : type === "store" ? `Store: ${name}` : `Entity: ${name}`,
+        props: {
+          ...said.props,
+          ...placed(local),
+          geometry,
+          strokes: ink,
+          stroke: type === "store" ? { ...edge, align: "center" } : edge,
+          ...(typeof written === "object"
+            ? {
+                text: {
+                  ...written,
+                  ...(spans === undefined ? {} : { spans }),
+                  resize: "fixed",
+                  padding: process ? { t: 0, r: 0, b: 0, l: 0 } : { t: 0, r: inset, b: 0, l: inset },
+                },
+              }
+            : {}),
+        },
+      }),
+    ],
+  }
 }
 
 const center = ({ x, y, w, h }: Rect): Point => ({ x: x + w / 2, y: y + h / 2 })
@@ -234,7 +278,7 @@ export function drawDfd(
     spacing.minimumCellH,
     ...parts.flatMap(({ name, type, number = "" }) =>
       type === "process"
-        ? [Math.ceil(kit.labelSize(`${number}\n**${name}**`, "caption", cellW * Math.SQRT1_2).h / Math.SQRT1_2)]
+        ? [Math.ceil(kit.labelSize(`${number}\n**${name}**`, "body", cellW * Math.SQRT1_2).h / Math.SQRT1_2)]
         : [],
     ),
   )
@@ -258,13 +302,8 @@ export function drawDfd(
   const rects = new Map(
     parts.map((part): [string, Rect] => {
       const { column, row } = layout.get(part.name)!
-      const w = part.type === "store" ? kit.number("{part.dfd-symbol.width}") : cellW
-      const h =
-        part.type === "store"
-          ? kit.number("{part.dfd-symbol.storeHeight}")
-          : part.type === "entity"
-            ? spacing.entityHeight
-            : cellH
+      const w = cellW
+      const h = part.type === "process" ? cellH : spacing.entityHeight
       return [
         part.name,
         { x: left + column * (cellW + gapX) + (cellW - w) / 2, y: top + row * (cellH + gapY) + (cellH - h) / 2, w, h },
