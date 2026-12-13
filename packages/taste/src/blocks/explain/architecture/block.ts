@@ -139,7 +139,6 @@ function keyOf(
     notation,
   }: { readonly notation: string; readonly path: readonly string[]; readonly links: readonly ZoneLink[] },
   group?: string,
-  tiled = false,
 ): Child {
   if (notation === "classic") {
     const zoned = group === "Network zone"
@@ -156,18 +155,16 @@ function keyOf(
       })
     return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
   }
-  const treatment = tiled ? "path" : "connector"
-  const protocol = links.some(({ says = "", over }) => says.trim() !== "" && over.trim() !== "")
+  const treatment = "path"
   const all = links.every(({ from, to }) => onPath(path, from, to))
   const entries: LegendEntry[] = [
     {
       part: "arrow",
       props: { treatment, emphasis: all ? "emphasised" : "default" },
-      words: protocol ? "Action [protocol]" : "Call or data flow",
+      words: "Call or data flow",
     },
   ]
-  if (path.length > 0)
-    entries.push({ part: "swatch", props: { mark: tiled ? "selected" : "path" }, words: "Part on the path" })
+  if (path.length > 0) entries.push({ part: "swatch", props: { mark: "selected" }, words: "Part on the path" })
   if (!all && path.length > 1)
     entries.push({ part: "arrow", props: { treatment, emphasis: "emphasised" }, words: "Link on the path" })
   if (group) entries.push({ part: "swatch", props: { mark: "group" }, words: group })
@@ -391,7 +388,7 @@ export const architecture = defineBlock({
           gap: symbols ? "{gap.group}" : "{gap.related}",
           ...(symbols ? { align: "center-center" as const } : {}),
         },
-        [child, keyOf(kit, input, undefined, tiled)],
+        [child, keyOf(kit, input)],
       )
     }
     checkPath(path, links, refuse)
@@ -429,12 +426,13 @@ export const architecture = defineBlock({
         },
       ),
     )
-    const lines = links.map(({ from, to, says = "", over }) =>
+    const lines = connect(links, rankOf, cards).map(({ from, to, label }) =>
       kit.part("arrow", {
         name: `${keyFor(from)} to ${keyFor(to)}`,
         from: keyFor(from),
         to: keyFor(to),
-        label: over.trim() === "" ? says.trim() : `${says.trim()} [${over.trim()}]`,
+        label,
+        treatment: visual ? "path" : "connector",
         direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
         emphasis: onPath(shaded, from, to) ? "emphasised" : "default",
       }),

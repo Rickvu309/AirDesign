@@ -1,3 +1,4 @@
+import { architectureInk } from "../architecture-ink.js"
 import { choice, emphasis, emphases, text } from "../../tree/index.js"
 import { type TemplateNode, noPadding, originBox } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
@@ -12,7 +13,7 @@ export const flowTones = ["accent1", "accent2", "accent3", "accent4", "accent5",
 
 export const kinds = ["step", "decision", "start", "end"] as const
 
-const outlines = ["solid", "dashed", "hollow"] as const
+const outlines = ["solid", "dashed"] as const
 
 export const lightNode = { color: "accent1", opacity: "{part.node.done}", weight: "{part.node.weight}" } as const
 
@@ -39,7 +40,7 @@ export const node = definePart({
     detail: choice(["description", "duration", "service", "symbol", "compact-symbol"], "description"),
     textPart: choice(["node", "label"], "node"),
     detailPart: choice(["text", "tag", "value-label"], "text"),
-    treatment: choice(["shape", "card", "panel", "tile", "focus"], "shape"),
+    treatment: choice(["shape", "card", "panel", "tile"], "shape"),
     icon: text(""),
   },
   variants: [...emphases, ...kinds],
@@ -84,7 +85,7 @@ export const node = definePart({
       symbol: "{part.node.symbol}",
       title: "{part.node.title}",
       radius: "{radius.large}",
-      outline: "{stroke.thin}",
+      outline: architectureInk.outline,
       tileInset: "{space.250}",
       gap: "{part.node.icon.gap}",
       stroke: "{stroke.icon}",
@@ -175,8 +176,6 @@ export const node = definePart({
     const large = detailKind === "symbol"
     const serviceDetail = detailKind === "service" || symbol
     const tiled = treatment === "tile"
-    const selected = (tiled || treatment === "focus") && emphasis === "emphasised"
-    const reverse = selected && !tiled
     const kindOf = [type, technology].filter(Boolean).join(serviceDetail ? ", " : ": ")
     const separate = !serviceDetail && detailPart !== "text" && does.trim() !== ""
     const detail = [serviceDetail || kindOf === "" ? "" : `[${kindOf}]`, separate ? "" : does].filter(
@@ -216,11 +215,12 @@ export const node = definePart({
       : titleText
     const written = typeof detailText === "object" ? textAfter(title, detailText) : title
     const dashed = line === "dashed"
-    const hollow = line === "hollow"
     const ringed =
       emphasis === "emphasised"
-        ? { color: outline, weight }
-        : hollow
+        ? serviceDetail
+          ? { color: architectureInk.color, weight: architectureInk.weight }
+          : { color: outline, weight }
+        : serviceDetail
           ? { color: border, weight: service.outline }
           : !step
             ? { color: border, weight: borders[kind] }
@@ -234,19 +234,16 @@ export const node = definePart({
         ...(serviceDetail ? { radius: service.radius } : {}),
         text: {
           ...written,
-          ...(reverse
-            ? { spans: written.spans.map((span) => ({ ...span, color: { var: "background" as const } })) }
-            : {}),
           alignV: "center",
           ...(step && detailKind !== "duration" ? { padding: { t: padding, r: padding, b: padding, l: padding } } : {}),
         },
         ...(step ? {} : { geometry: shapes[kind] }),
-        fills: hollow
+        fills: serviceDetail
           ? []
           : [
               {
                 kind: "solid",
-                color: { var: selected ? "accent1" : fills[tone] },
+                color: { var: fills[tone] },
                 ...(tone === "light" ? { opacity: light } : tone === "soft" ? { opacity: soft } : {}),
               },
             ],
@@ -282,8 +279,8 @@ function serviceCard(
   const name = shaped.name ?? "Node"
   const mark = iconLayer(`${name} icon`, icon, {
     side,
-    weight: stroke,
-    color: accent ? (tileInset ? "background" : "accent1") : "text",
+    weight: accent ? architectureInk.weight : stroke,
+    color: accent ? architectureInk.color : "text",
   })
   const paint = {
     ...(radius === undefined ? {} : { radius }),
@@ -299,7 +296,6 @@ function serviceCard(
           name,
           props: {
             ...paint,
-            ...(!accent ? { fills: [{ kind: "solid", color: { var: "background" } }] } : {}),
             sizing: { w: "hug", h: "hug" },
             layout: {
               mode: "column",

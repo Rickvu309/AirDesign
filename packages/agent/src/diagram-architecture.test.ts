@@ -69,9 +69,9 @@ function systemDrawn(drawing: Drawing, system: System, columns = true) {
   )
   for (const { from, to, says, over } of system.links) {
     const line = links.find((each) => each.name === `${from} to ${to}`)!
-    expect(line.text.replaceAll("\n", " "), line.name).toBe(`${says} [${over}]`)
+    expect(line.text, line.name).toBe(columns ? `${says}\n${over}` : `${says} via ${over}`)
     const onPath = system.path.some((step, at) => step === from && system.path[at + 1] === to)
-    expect(line.stroke.includes("accent1"), line.name).toBe(onPath)
+    expect(line.stroke.includes("accent2"), line.name).toBe(onPath)
     const [start, end] = [line.points[0]!, line.points.at(-1)!]
     const [above, below] = [named.get(from)!.box, named.get(to)!.box]
     if (columns) {
@@ -90,7 +90,7 @@ function systemDrawn(drawing: Drawing, system: System, columns = true) {
   for (const { name, type, technology, does } of system.elements) {
     const box = named.get(name)!
     expect(box.text, name).toBe(`${name}\n${does}\n${type}, ${technology}`)
-    expect(box.stroke.includes("accent1"), name).toBe(system.path.includes(name))
+    expect(box.stroke.includes("accent2"), name).toBe(system.path.includes(name))
   }
   const layers = [...new Set(system.elements.map(({ layer }) => layer))]
   let reached = -Infinity
@@ -108,7 +108,7 @@ function systemDrawn(drawing: Drawing, system: System, columns = true) {
   expect(key.y).toBeGreaterThan(Math.max(...boxes.map(({ box }) => box.y + box.h)))
   const entries = drawing.layers.filter((layer) => layer.name.startsWith("Key: ") && layer.text !== "")
   expect(entries.map((entry) => entry.text)).toEqual([
-    "Action [protocol]",
+    "Call or data flow",
     ...(system.path.length > 1 ? ["Part on the path", "Link on the path"] : []),
     ...(columns ? [] : ["Layer"]),
   ])

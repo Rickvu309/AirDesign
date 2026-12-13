@@ -73,7 +73,7 @@ export const architectureIcons = [
 ].join("\n")
 
 export const architectureZones = [
-  "For a cloud or cluster, list `zones`, each with a `name`, a zone `icon` and the zone it sits `within`, left empty on the outermost. A layer named after a zone sits inside it, such as AWS Cloud, then VPC, then Public subnet. With zones, up to 4 layers run left to right and links show `says` followed by `over` in brackets. You can also give only `over`, such as HTTPS, gRPC or SQL.",
+  "For a cloud or cluster, list `zones`, each with a `name`, a zone `icon` and the zone it sits `within`, left empty on the outermost. A layer named after a zone sits inside it, such as AWS Cloud, then VPC, then Public subnet. With zones, up to 4 layers run left to right. Give the action in `says` and the protocol in `over`. You can also give only `over`, such as HTTPS, gRPC or SQL.",
   "- Zone icons: `aws/cloud`, `aws/vpc-group`, `aws/public-subnet`, `aws/private-subnet`; `k8s/control-plane` for a cluster, `k8s/namespace`.",
   "- Give each part one `icon`: its service's own, in its vendor colours.",
   '- On a slide, `path` highlights each part and thickens the arrows between consecutive parts. In a hand-built diagram, use `stroke: "text2"` on an icon layer to mute it.',

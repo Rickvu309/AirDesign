@@ -3,326 +3,326 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:b57937a35b5a108a0eac0ea01fbfd87bd63d4e11d1002d83457f6f1ef43a5e89",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:01d9dcf628a814391f95ef1d48d0edc7e50e9f704f7e07a356d53bbd3f233416",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:64ea92886df9d898b52dead70179210071c68bda9a106b1e5c77f7e52e665f9c",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:d28b22272e1cb81d264fb5352f22f1078c856d5ac3328a261e6ddd76ee2b45de",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:deffc8960e3e43a6c86ca58798be37f2e3d1a809e220bf3b3290661649a5c14a",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:c708dd19a3cb77234992720c4d24909d455d60ea17e366ca789960448df241a5",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:13bb79a0527c1b34690715ce51f140ecc0a226b30e3769d3408e087a7e4331cd",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:bbbc5be25f584ee7c506edbcb69cdb9ce597d78ece6111b5a4feea1e60ab2028",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:deffc8960e3e43a6c86ca58798be37f2e3d1a809e220bf3b3290661649a5c14a",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:c708dd19a3cb77234992720c4d24909d455d60ea17e366ca789960448df241a5",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:13bb79a0527c1b34690715ce51f140ecc0a226b30e3769d3408e087a7e4331cd",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:bbbc5be25f584ee7c506edbcb69cdb9ce597d78ece6111b5a4feea1e60ab2028",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:3840311d3c321ce691a0975b07e68ee5a35ed0fa79e0467109f7efa62489b418",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:89105412332e7f43136f6b2b1c87590fba0f4fe6f9a62e99ab1091c8105f73d1",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:d3062a5f3fccfa4c4947a1356d9b60ad5a82ebeab584451d469c23d0b9b640df",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:bb88627c1bc53d3736c8a1f6d2c43bb535b07b5b4a9a4f9a879bb6845ef99c98",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:3840311d3c321ce691a0975b07e68ee5a35ed0fa79e0467109f7efa62489b418",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:89105412332e7f43136f6b2b1c87590fba0f4fe6f9a62e99ab1091c8105f73d1",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:d3062a5f3fccfa4c4947a1356d9b60ad5a82ebeab584451d469c23d0b9b640df",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:bb88627c1bc53d3736c8a1f6d2c43bb535b07b5b4a9a4f9a879bb6845ef99c98",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:aa9dc610d662e183f6fb09a60f7875cd0071fb12915d6e93f934d948ce38b84e",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:d08ff91f893e0ac4dfddf0054d83077697998d694cc9484bf7a5aa13d5238556",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:856974eb5fceb0de6f57a7333cead4a2061795892db4006f5b2964e35a92d609",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:efe8aa4dedf7a40a6d363e169c4c10a2b30f45bc86b914c292e4ea4b92d59291",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:08013af5eaf72d5ece6adb8a11527dffafda0ea75288bcebaaefbcc3a162b4e5",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:d08ff91f893e0ac4dfddf0054d83077697998d694cc9484bf7a5aa13d5238556",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:f0fa184b747357bb5302945c0f4f5ef964a3deacb41cfe117e3db94b7ffd438e",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:efe8aa4dedf7a40a6d363e169c4c10a2b30f45bc86b914c292e4ea4b92d59291",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:c08485dc5db56e60b8f570dc77dc584ce5efed4e67ef19b013ce32fb9c1ca7a3",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:bffd334a06a672a240f44eacc645e2801b95a08aefa3ec618e470e78e6c4582d",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:1d62aea582f74c401baf83a75dfab530a020fe5eeaf158d800e36c1edac3aa9d",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:6970d65de2ac370c6a560d33b1008ee3d59096cfb574092d8b8685df4f84fc44",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:06cb03d1212b76ba49e62e860b86d04ba4c0f8444c9459a38acde56d9055465a",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:be0a5ad4698d033ef43a83367f6b805bd8f09b5a67ec6fa1715d0b0e6bd3c529",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:11e3ca6dd49c98cdf3c9c8302bed5f8ead227718497872297c45aea2be08e368",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:c8cdf76e280c10d47dec3c32df9646b7150a55c95ee8824c109da820fca53f9b",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:eac56574798ddfb54d623add8f707df8acd48c89bec05db55cda4d76c1ceef1e",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:93382ac01ff35610d1bd61da2d4f20a981a76cb4daef0e87cef58bce0d1183e4",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:f49c8be4db19464f64f2c5257aef814352b97b6eb1e1b2ef9b05ab2ef1a49c9c",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:48d7e00feaf45f02221f45ffd5c84800d538fe24b3fdf175fb53a1f216319d30",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:06cb03d1212b76ba49e62e860b86d04ba4c0f8444c9459a38acde56d9055465a",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:be0a5ad4698d033ef43a83367f6b805bd8f09b5a67ec6fa1715d0b0e6bd3c529",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:11e3ca6dd49c98cdf3c9c8302bed5f8ead227718497872297c45aea2be08e368",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:c8cdf76e280c10d47dec3c32df9646b7150a55c95ee8824c109da820fca53f9b",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:d38d16c4e63b47a51c8ffe5fe9173ad99197c602bb5bcb7db5d85c97a54aa1f5",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:fbf3641c5fb791f7aa15f34d45f463d40c0b2afaf59b81a50a2dbb751b33a2af",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:a3f108a919fb7fd65eb2282c1a560f1be17453a42734cb46153e6da514403a6f",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:d9892275295211838f337ac1b4966119e4507c76be8d91a349f3d2fa96209404",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:0caabb7028937e41a8a79bf68141cfed99137b2b9e37641288e2d18eff981be2",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:8b0321bdd963198032ec233b04f9214a1a5daf4e5edf9795be2e5fecf4194aaf",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:47edf9670737d949a4f2e5a2a07739ce6c7507c63c402ace3e0ff3258c9d1c6f",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:fe513d7d290a2f58707f4e4b34e4110384cafb72f7bf823e133828b5d618bf4e",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:0caabb7028937e41a8a79bf68141cfed99137b2b9e37641288e2d18eff981be2",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:8b0321bdd963198032ec233b04f9214a1a5daf4e5edf9795be2e5fecf4194aaf",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:47edf9670737d949a4f2e5a2a07739ce6c7507c63c402ace3e0ff3258c9d1c6f",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:fe513d7d290a2f58707f4e4b34e4110384cafb72f7bf823e133828b5d618bf4e",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:16665db5506bfd1c71d351879103c6664c1200f8d3c72edf5a0a1f0f1e49dd6e",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:61918f39166723b574b27ee6ac68fd9c79a0e422e488209ac39767cd585a602a",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:a5d0982778fb66da1e217649102d1460dbf8e5c169a4fdd7e0dfad143ea2054e",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:ecddbd2387220e1ab84d86097a3b489c130fcd1968ea89b8389671a05e4786e6",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:16665db5506bfd1c71d351879103c6664c1200f8d3c72edf5a0a1f0f1e49dd6e",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:61918f39166723b574b27ee6ac68fd9c79a0e422e488209ac39767cd585a602a",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:a5d0982778fb66da1e217649102d1460dbf8e5c169a4fdd7e0dfad143ea2054e",
-      "by": "Keep the mobile route within the body when a saved label wraps",
+      "data": "sha256:ecddbd2387220e1ab84d86097a3b489c130fcd1968ea89b8389671a05e4786e6",
+      "by": "Use paper, weighted outlines and plain protocol labels on the request path",
       "at": "2026-12-13"
     }
   },
   "cases": {
     "zoned": {
       "clinical.contrast.standard": {
-        "data": "sha256:ae7f85e5731237a2400c3c48a3b6acba239a8a8d18beb545d645dda34cb629e2",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:e00c13a3e6af802539818722adc0995f472151adac3af87cb6c10c9dc67bc39a",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "clinical.contrast.wide": {
-        "data": "sha256:5e3f6bfbfbfecce6eedc5f5f766eb1e8e36ca84a451aee32bcb20be2327bae1d",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:37c47d2dec707ede602decec674c0d9e48d60c6a9f134c042268576d6dfd0bd2",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "clinical.dense.standard": {
-        "data": "sha256:1a0b97887cfa4be1aa7a0e389531f683160183dfacf81c715568ffe7d4caa9a2",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:dbbfe3661f5eb0ad9b6305c73fa46d8db1a9b469fe159f396d86da70999b2680",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "clinical.dense.wide": {
-        "data": "sha256:4646e9fa64ae7f21f4cecc4773de4e21d6f5c85c940f57347494957372c984f0",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:62db11d0edaa2bb47041c927a6e026281c0a15605b82a71faf1f3ec3e56a30a4",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "clinical.standard": {
-        "data": "sha256:1a0b97887cfa4be1aa7a0e389531f683160183dfacf81c715568ffe7d4caa9a2",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:dbbfe3661f5eb0ad9b6305c73fa46d8db1a9b469fe159f396d86da70999b2680",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "clinical.wide": {
-        "data": "sha256:4646e9fa64ae7f21f4cecc4773de4e21d6f5c85c940f57347494957372c984f0",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:62db11d0edaa2bb47041c927a6e026281c0a15605b82a71faf1f3ec3e56a30a4",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "consulting.dense.standard": {
-        "data": "sha256:b4f540db6e0fc67505210d7a834006b4a7b22eb4a47ca9cd98094bdd88706e6d",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:55ff461cbc8acd3b7f88ac3689cb6d380a843670bf78554c59b168b4ba063798",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "consulting.dense.wide": {
-        "data": "sha256:3ad2ad5e7ea26017b73874e91b8b3f3a9dd4d7c74d03f9bfa7baaa27761a1bbf",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:801b8ea23acbfc377eed8a7b82aa3da6413f334a590b067b048141f7b3ded679",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "consulting.standard": {
-        "data": "sha256:b4f540db6e0fc67505210d7a834006b4a7b22eb4a47ca9cd98094bdd88706e6d",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:55ff461cbc8acd3b7f88ac3689cb6d380a843670bf78554c59b168b4ba063798",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "consulting.wide": {
-        "data": "sha256:3ad2ad5e7ea26017b73874e91b8b3f3a9dd4d7c74d03f9bfa7baaa27761a1bbf",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:801b8ea23acbfc377eed8a7b82aa3da6413f334a590b067b048141f7b3ded679",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "editorial.research.standard": {
-        "data": "sha256:1e7896bcfd3e611ef436b15b631cb4d80180b111bbbddbb9d984c5ac7a814464",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:53cb07ab1d5c700f991f688c087f47134a72deb6fb928abf3fa9c814ea07fc33",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "editorial.research.wide": {
-        "data": "sha256:224f552798bb886e6361b0fa541cb0d19cfc28c7f7b204573d591ca6c32a38e8",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:a8417c05331d055ba14c701ad108014703e51b38a3bbf104f487c027f18f4b73",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "editorial.standard": {
-        "data": "sha256:0776f11499252c266ad22ccea9c0dfc795d78cad6758f88d17308ebc648ca60c",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:53cb07ab1d5c700f991f688c087f47134a72deb6fb928abf3fa9c814ea07fc33",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "editorial.wide": {
-        "data": "sha256:60ae4bd0a815b9fffea7c03c4c4da0a2b216626ff19bd0a10307e41bb636dbdd",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:a8417c05331d055ba14c701ad108014703e51b38a3bbf104f487c027f18f4b73",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "house.standard": {
-        "data": "sha256:29afb7991e11fe23cd8c8a6350d93f048b3fda90e5abd265f2cb5a715e0003b4",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:ed7f98ea61f153d3188556596277cb2696d7b66d23161357dc424c4d8400dd02",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "house.wide": {
-        "data": "sha256:58d685856649f5a1471aa6b4efab1653f63f36e0fd3d1f534a22ebe9bf726186",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:1e57a8acaaaa3aa437bbe1c235b42cdf77674ecdc167828fa4a2b2678504e054",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "midnight.briefing.standard": {
-        "data": "sha256:0e4361360cb6ead3dd4fdf8f99a09747839a3332769b018744549acb24d03e3f",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:b9b678f01ee1b1085b83e3a895863b3fdd68aa3c3c47fdb1bf012ae9488692fa",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "midnight.briefing.wide": {
-        "data": "sha256:28deab6edef92e428b19d39485792c7061341c422433f5b582b43e4e52b56eef",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:3b75701dd1259fc800540ac6376dfdf0ec3a9fd20941303df171a5f92b1f74e6",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "midnight.growth.standard": {
-        "data": "sha256:469ea590f7e9961e447a475f62f5dd3e1f0358c3935588d146d566585d25d22a",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:108eabe439fe764a2cfce7293e50972351e5e463cf2ab40df574c113a31dfcee",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "midnight.growth.wide": {
-        "data": "sha256:ce249e62f92682c2e8daf9c9ee382a05aa177686e10c2756a91622411f776ee9",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:3acf8780ea906e89075def2851649c7d365a182a2dd5b64990d38946fdb6ddb3",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "midnight.standard": {
-        "data": "sha256:0e4361360cb6ead3dd4fdf8f99a09747839a3332769b018744549acb24d03e3f",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:b9b678f01ee1b1085b83e3a895863b3fdd68aa3c3c47fdb1bf012ae9488692fa",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "midnight.wide": {
-        "data": "sha256:28deab6edef92e428b19d39485792c7061341c422433f5b582b43e4e52b56eef",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:3b75701dd1259fc800540ac6376dfdf0ec3a9fd20941303df171a5f92b1f74e6",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "neutral.calm.standard": {
-        "data": "sha256:fe4dc505f417671aad2a8291135a48509979ab458a574a68786150dabbd7c46f",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:43a7aea6f9d5901bede33890b76af7c5f3020ea7015df9e7b1b3aecd4437b4d3",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "neutral.calm.wide": {
-        "data": "sha256:c46987f54e59916fc4cc91e338530626926b85b6f9b7bf2401b91fc12f46be25",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:4b57f35b6a03b6dfdf538a7ad072b49c4c15dfe8440302a95e32516117be18c2",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "neutral.dense.standard": {
-        "data": "sha256:40cd20cf21e8f76f51f9e4fe20ee8b190f3a53b52ce751d0033502c206418b9c",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:8c2a5a44a4897ee35949bddd9ec8abe40c800aed448e02bd8d40273834c2a676",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "neutral.dense.wide": {
-        "data": "sha256:e5accb033b3e3dfaf162b915b58f132c6cfd121f3708161020741d6e1d9029c6",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:95190fd59cd814dd6929cca77634af01cfd371fa540a6df327b5b9c868857ba9",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "neutral.standard": {
-        "data": "sha256:40cd20cf21e8f76f51f9e4fe20ee8b190f3a53b52ce751d0033502c206418b9c",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:8c2a5a44a4897ee35949bddd9ec8abe40c800aed448e02bd8d40273834c2a676",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "neutral.wide": {
-        "data": "sha256:e5accb033b3e3dfaf162b915b58f132c6cfd121f3708161020741d6e1d9029c6",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:95190fd59cd814dd6929cca77634af01cfd371fa540a6df327b5b9c868857ba9",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "technical.dense.standard": {
-        "data": "sha256:cfe7f188f8a8292ff1fac210be0defa1efe8de17f89bbe55b9353eadf88cd208",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:2fc3892d5cd177bc467332ac1be8888880fca13b04e31cdf2fc4c88de9d1db0b",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "technical.dense.wide": {
-        "data": "sha256:94c171feff2467072f900699ea76fd76f7c96957ed8896e72f8a37cb6fa97ee0",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:ce6807e6c3fcffc78b82d70c549ebdb7a90b5491b12f8a804969409a066cd888",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "technical.standard": {
-        "data": "sha256:cfe7f188f8a8292ff1fac210be0defa1efe8de17f89bbe55b9353eadf88cd208",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:2fc3892d5cd177bc467332ac1be8888880fca13b04e31cdf2fc4c88de9d1db0b",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       },
       "technical.wide": {
-        "data": "sha256:94c171feff2467072f900699ea76fd76f7c96957ed8896e72f8a37cb6fa97ee0",
-        "by": "Attach request arrows to the service icons and quiet the branches",
+        "data": "sha256:ce6807e6c3fcffc78b82d70c549ebdb7a90b5491b12f8a804969409a066cd888",
+        "by": "Use paper, weighted outlines and plain protocol labels on the request path",
         "at": "2026-12-13"
       }
     }

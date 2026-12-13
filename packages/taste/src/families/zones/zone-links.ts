@@ -51,7 +51,9 @@ export function connect(links: readonly ZoneLink[], rankOf: ReadonlyMap<string, 
       ? over.trim()
       : over.trim() === ""
         ? says.trim()
-        : `${says.trim()}${cards === "symbol" ? "\n" : " "}${protocolWord(over, cards)}`,
+        : cards === "symbol" || cards === "service"
+          ? `${says.trim()}${cards === "symbol" ? "\n" : " via "}${over.trim()}`
+          : `${says.trim()} ${protocolWord(over, cards)}`,
     start: rankOf.get(from)!,
     end: rankOf.get(to)!,
   }))
@@ -123,9 +125,11 @@ export function zoneArrows(
     emphasised = [],
     spread = false,
     tiled = false,
+    visual = false,
   }: {
     readonly spread?: boolean
     readonly tiled?: boolean
+    readonly visual?: boolean
     readonly cables: readonly Cable[]
     readonly parts: readonly { readonly name: string; readonly layer: string }[]
     readonly layers: readonly string[]
@@ -193,7 +197,7 @@ export function zoneArrows(
       to: keyFor(to),
       label,
       direction,
-      ...(tiled ? { treatment: "path" } : {}),
+      ...(visual ? { treatment: "path" } : {}),
       ...(emphasised.some((name, at) => name === to && emphasised[at - 1] === from) ? { emphasis: "emphasised" } : {}),
     })
     let channels = routed?.[index]

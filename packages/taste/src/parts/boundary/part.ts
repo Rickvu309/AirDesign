@@ -30,6 +30,8 @@ export const boundary = definePart({
       icon: "{part.boundary.zone.icon}",
       iconGap: "{part.boundary.zone.iconGap}",
       iconWeight: "{stroke.icon}",
+      rule: "{color.rule}",
+      thin: "{stroke.thin}",
     },
   },
   build: ({ name, emphasis, outline, icon }, { weight, inset, gap, title, zone }, content, _kit, owner) => {
@@ -79,7 +81,8 @@ export const boundary = definePart({
           props: {
             ...frame.props,
             radius: "{radius.xlarge}",
-            fills: [{ kind: "solid", color: { var: "background2" } }],
+            strokes: [{ kind: "solid", color: zone.rule }],
+            stroke: { weight: zone.thin, align: "inside", dash: "solid" },
           },
         }
       return framed ? { ...frame, props: { ...frame.props, strokes, stroke } } : frame
