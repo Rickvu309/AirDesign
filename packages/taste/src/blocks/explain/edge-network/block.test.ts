@@ -74,6 +74,25 @@ describe("geographic routes", () => {
     }
   })
 
+  it("keeps the shared protocol on each leg when the title and subtitle leave it out", () => {
+    const names = (node: { readonly name?: string; readonly children?: readonly unknown[] }): string[] => [
+      node.name ?? "",
+      ...(node.children ?? []).flatMap((child) => names(child as typeof node)),
+    ]
+    const draw = block(
+      "edge-network",
+      {
+        title: "A Paris request reaches Frankfurt",
+        subtitle: "Illustrative request",
+        parts: [endpoint("Lyon", "viewer"), endpoint("Paris", "pop"), endpoint("Frankfurt", "origin")],
+        coordinates: { Lyon: [4.84, 45.76], Paris: [2.35, 48.86], Frankfurt: [8.68, 50.11] },
+        links: [leg("Lyon", "Paris"), leg("Paris", "Frankfurt")],
+      },
+      deck,
+    )
+    expect(names(draw).filter((name) => name.startsWith("Protocol: "))).toHaveLength(2)
+  })
+
   it("draws a co-located viewer and point of presence as distinct marks", () => {
     const draw = block(
       "edge-network",

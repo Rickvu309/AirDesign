@@ -37,6 +37,7 @@ export function markedSites(
   centres: ReadonlyMap<string, Point>,
   room: Size,
   lit: ReadonlySet<Leg>,
+  stated: string,
   kit: Kit,
 ) {
   const markSize = kit.number("{sizing.edgeNetwork.mark}")
@@ -102,7 +103,10 @@ export function markedSites(
     }
   }
   const overs = new Set(legs.map(({ over }) => over.trim()))
-  const plain = overs.size === 1 && legs.every(({ says = "" }) => says.trim() === "")
+  const plain =
+    overs.size === 1 &&
+    stated.toLowerCase().includes([...overs][0]!.toLowerCase()) &&
+    legs.every(({ says = "" }) => says.trim() === "")
   const labelled = () => !plain
   for (const [index, { site, rect }] of markers.entries()) {
     if (markers.slice(index + 1).some(({ rect: other }) => overlaps(rect, other)))
