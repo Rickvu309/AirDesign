@@ -4,6 +4,7 @@ export const mangaFacts = counts({
   halfTurn: 180,
   thousandths: 1000,
   hundredths: 100,
+  tenths: 10,
   tangent: 0.16667,
   third: 3,
   quarter: 4,

@@ -145,7 +145,7 @@ export const character = defineBlock({
     }
     const refusal = poseRefusal(spec.pose.joints)
     if (refusal !== undefined) throw new BlockPropertyError("pose", `character: ${refusal}`)
-    const layers = characterLayers(drawCharacter(spec, { w, h }))
+    const layers = characterLayers(drawCharacter(spec, { w, h }), w, h)
     if (layers.length > characterCaps.layers)
       throw new BlockPropertyError(
         "look",

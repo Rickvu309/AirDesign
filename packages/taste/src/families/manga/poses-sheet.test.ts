@@ -3,7 +3,7 @@ import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { handShapes } from "./hands.js"
 import { poseNames } from "./poses.js"
-import { handCells, poseCells } from "./testing/poses.js"
+import { bodyCells, handCells, poseCells } from "./testing/poses.js"
 import { type Cell, sheetSvg } from "./testing/sheet.js"
 
 const out = process.env.MANGA_SHEET
@@ -26,6 +26,15 @@ describe("the pose and hand sheets", () => {
     expect(cells).toHaveLength(handShapes.length * 8)
     expect(cells.every((cell) => cell.strokes.length >= 6)).toBe(true)
     await save("hands", cells)
+  })
+
+  it("dresses both outfits in six poses at five turns, lit and flat", { timeout: 60_000 }, async () => {
+    for (const outfit of ["school", "casual"] as const)
+      for (const light of [45, undefined]) {
+        const cells = bodyCells(outfit, light)
+        expect(cells.every((cell) => cell.strokes.length > 30)).toBe(true)
+        await save(`body-${outfit}-${light === undefined ? "flat" : "lit"}`, cells)
+      }
   })
 
   it("draws every pose at five turns", { timeout: 60_000 }, async () => {

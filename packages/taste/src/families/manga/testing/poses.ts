@@ -54,3 +54,31 @@ export function poseCells(names: readonly PoseName[] = poseNames, cell = { w: 15
     })),
   )
 }
+
+const { light: _light, ...unlit } = sheetBase
+
+export const bodyPoses = ["stand", "run", "sit", "point", "punch", "armsCrossed"] as const
+
+export function bodyCells(
+  outfit: "school" | "casual",
+  light: number | undefined,
+  cell = { w: 150, h: 260 },
+): readonly Cell[] {
+  return bodyPoses.flatMap((name, i) =>
+    poseTurns.map((turn, t) => ({
+      x: t * cell.w,
+      y: i * cell.h,
+      ...cell,
+      strokes: drawCharacter(
+        {
+          ...unlit,
+          look: { ...sheetBase.look, outfit },
+          pose: { name, joints: {} },
+          view: { turn, tilt: 0, lean: 0 },
+          ...(light === undefined ? {} : { light }),
+        },
+        { w: cell.w - 10, h: cell.h - 10 },
+      ),
+    })),
+  )
+}

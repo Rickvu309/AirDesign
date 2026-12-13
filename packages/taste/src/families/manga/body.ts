@@ -1,6 +1,9 @@
+import { combinePaths } from "@airdesign/doom"
+import { counts } from "../../tree/index.js"
 import art from "./art.json" with { type: "json" }
 import { mangaFacts as f } from "./facts.js"
-import { type Paint, type Stroke, curve, evened, hull, loop } from "./ink.js"
+import { type Clothes, clothe } from "./garments.js"
+import { type Paint, type Piece, type Stroke, curve, evened, hull, loop, mapped } from "./ink.js"
 import { type Joint, type Skeleton, sides } from "./skeleton.js"
 import { type Flat, type Vec3, type View, apply, flat, plus, project, scaled } from "./view.js"
 
@@ -85,6 +88,9 @@ export function shapedLoft(loft: Loft, skeleton: Skeleton, view: View, girth: nu
       }),
     )
   })
+  if (loft.name === "Chest") {
+    for (const side of sides) points.push(flat(skeleton.joints[`${side}Shoulder`].at, view))
+  }
   const outline = evened(hull(points))
   const depthOf = (a: Joint, b: Joint) =>
     project(scaled(plus(skeleton.joints[a].at, skeleton.joints[b].at), f.middle), view)[2]
@@ -114,4 +120,159 @@ export function trimOf(trim: Trim, skeleton: Skeleton, view: View): readonly Str
   const seen = points.map((p): Flat => flat(plus(joint.at, apply(joint.turn, p)), view))
   if (trim.closed === true) return [{ name: trim.name, d: loop(seen), fill: trim.paint ?? "paper", stroke: "ink" }]
   return [{ name: trim.name, d: curve(seen), stroke: "ink" }]
+}
+
+const bare = (stroke: Stroke): Stroke => ({
+  name: stroke.name,
+  d: stroke.d,
+  ...(stroke.fill === undefined ? {} : { fill: stroke.fill }),
+})
+
+const titled = (piece: Piece) => piece.strokes[0]?.name ?? ""
+
+function opening(a: Vec3, b: Vec3, c: Vec3) {
+  const u: Vec3 = [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+  const v: Vec3 = [c[0] - b[0], c[1] - b[1], c[2] - b[2]]
+  const [lu, lv] = [Math.hypot(...u) || 1, Math.hypot(...v) || 1]
+  const d = (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (lu * lv)
+  return (Math.acos(Math.min(1, Math.max(-1, d))) * f.halfTurn) / Math.PI
+}
+
+function across(at: Flat, aim: Flat, girth: number, bow: number): readonly Flat[] {
+  const [dx, dy] = [aim[0] - at[0], aim[1] - at[1]]
+  const len = Math.hypot(dx, dy) || 1
+  const [nx, ny, half] = [-dy / len, dx / len, girth * b.crease]
+  return [
+    [at[0] - nx * half, at[1] - ny * half],
+    [at[0] + (dx / len) * bow, at[1] + (dy / len) * bow],
+    [at[0] + nx * half, at[1] + ny * half],
+  ]
+}
+
+const line = (name: string, points: readonly Flat[]): Stroke => ({ name, d: curve(points), stroke: "ink" })
+
+const b = counts({
+  crease: 0.12,
+  front: 110,
+  shoe: 0.03,
+  sock: 0.015,
+  bareSock: 0.02,
+  elbow: 150,
+  elbowBow: 0.04,
+  knee: 155,
+  kneeBow: 0.03,
+  shoeWide: 0.7,
+  shoeBow: 0.02,
+  sockTop: 0.3,
+  sockBelow: 0.18,
+  sockWide: 0.85,
+  sockBow: 0.01,
+  chinSide: 0.04,
+  chinDrop: 0.11,
+  traced: 8,
+})
+
+const facing = (turn: number) => {
+  const wrapped = ((turn % f.turn) + f.turn) % f.turn
+  return wrapped < b.front || wrapped > f.turn - b.front
+}
+
+export function embody(
+  pieces: readonly Piece[],
+  skeleton: Skeleton,
+  view: View,
+  light: number | undefined,
+  clothes: Clothes,
+): Piece[] {
+  const next = clothe(pieces, skeleton, view, light, clothes)
+  const at = (name: string) => next.findIndex((piece) => piece.strokes.some((stroke) => stroke.name === name))
+  const rewrite = (name: string, edit: (stroke: Stroke) => Stroke) => {
+    const index = at(name)
+    const piece = next[index]
+    if (piece === undefined) return
+    next[index] = { ...piece, strokes: piece.strokes.map((each) => (each.name === name ? edit(each) : each)) }
+  }
+  for (const side of ["Left", "Right"] as const) {
+    const lower = side.toLowerCase() as "left" | "right"
+    const sock = `${side} Sock`
+    rewrite(sock, bare)
+    const shin = at(`${side} shin`)
+    const shoe = at(`${side} shoe`)
+    if (shin >= 0 && shoe >= 0)
+      next[shoe] = { ...next[shoe]!, depth: Math.max(next[shoe]!.depth, next[shin]!.depth + b.shoe) }
+    const sockAt = at(sock)
+    if (shin >= 0 && sockAt >= 0)
+      next[sockAt] = { ...next[sockAt]!, depth: next[shin]!.depth + (shoe >= 0 ? b.sock : b.bareSock) }
+    const joints = skeleton.joints
+    const bend = (a: Joint, b: Joint, c: Joint) => opening(joints[a].at, joints[b].at, joints[c].at)
+    const host = at(`${side} forearm`)
+    if (host >= 0 && bend(`${lower}Shoulder`, `${lower}Elbow`, `${lower}Wrist`) < b.elbow) {
+      const elbow = flat(joints[`${lower}Elbow`].at, view)
+      const wrist = flat(joints[`${lower}Wrist`].at, view)
+      next[host] = {
+        ...next[host]!,
+        strokes: [...next[host]!.strokes, line("Elbow crease", across(elbow, wrist, skeleton.build.girth, b.elbowBow))],
+      }
+    }
+    const kneeHost = at(`${side} shin`)
+    if (kneeHost >= 0 && bend(`${lower}Hip`, `${lower}Knee`, `${lower}Ankle`) < b.knee) {
+      const knee = flat(joints[`${lower}Knee`].at, view)
+      const ankle = flat(joints[`${lower}Ankle`].at, view)
+      next[kneeHost] = {
+        ...next[kneeHost]!,
+        strokes: [...next[kneeHost]!.strokes, line("Knee line", across(knee, ankle, skeleton.build.girth, b.kneeBow))],
+      }
+    }
+    const shoeHost = at(`${side} shoe`)
+    if (shoeHost >= 0) {
+      const ankle = flat(joints[`${lower}Ankle`].at, view)
+      const toe = flat(joints[`${lower}Toe`].at, view)
+      next[shoeHost] = {
+        ...next[shoeHost]!,
+        strokes: [
+          ...next[shoeHost]!.strokes,
+          line("Shoe top", across(ankle, toe, skeleton.build.girth * b.shoeWide, b.shoeBow)),
+        ],
+      }
+    }
+    const sockHost = at(`${side} Sock`)
+    if (sockHost >= 0) {
+      const ankle = joints[`${lower}Ankle`].at
+      const knee = joints[`${lower}Knee`].at
+      const toward = (t: number): Vec3 => [
+        ankle[0] + (knee[0] - ankle[0]) * t,
+        ankle[1] + (knee[1] - ankle[1]) * t,
+        ankle[2] + (knee[2] - ankle[2]) * t,
+      ]
+      const [top, below] = [toward(b.sockTop), toward(b.sockBelow)]
+      next[sockHost] = {
+        ...next[sockHost]!,
+        strokes: [
+          ...next[sockHost]!.strokes,
+          line(
+            `${side} Sock`,
+            across(flat(top, view), flat(below, view), skeleton.build.girth * b.sockWide, b.sockBow),
+          ),
+        ],
+      }
+    }
+  }
+  if (light === undefined || !Number.isFinite(light)) return next.filter((piece) => titled(piece).length > 0)
+  if (facing(view.turn)) {
+    const rad = (light * Math.PI) / f.halfTurn
+    const face = next[at("Head")]?.strokes.find((each) => each.name === "Head")?.d ?? ""
+    const jaw = mapped(face, (x, y) => [x - Math.cos(rad) * b.chinSide, y + skeleton.build.girth * b.chinDrop])
+    const neck = at("Neck")
+    const shade = neck < 0 || face.length === 0 ? "" : combinePaths("intersect", [next[neck]!.strokes[0]!.d, jaw])
+    if (shade.length > b.traced)
+      next[neck] = {
+        ...next[neck]!,
+        strokes: [
+          next[neck]!.strokes[0]!,
+          { name: "Chin shadow", d: shade, fill: "shade" },
+          ...next[neck]!.strokes.slice(1),
+        ],
+      }
+  }
+  return next.filter((piece) => titled(piece).length > 0)
 }

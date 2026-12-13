@@ -135,3 +135,11 @@ describe("simplifyPath", () => {
     expect(pathArea(simplifyPath(square(0, 0, 10), 0.1))).toBeCloseTo(100)
   })
 })
+
+describe("offsetPath at a coarse tolerance", () => {
+  it.fails("keeps a torso outline when it grows it at a coarse tolerance", () => {
+    const torso =
+      "M0.27594 -4.93835L0.24323 -4.81415L0.26131 -4.60262L0.19694 -4.30063L0.20384 -4.15713L0.19214 -3.61592L0.31394 -3.08127L-0.32941 -3.06196L-0.25369 -3.5885L-0.29841 -4.11091L-0.30005 -4.28709L-0.37018 -4.57147C-0.39114 -4.69192 -0.35357 -4.76687 -0.44874 -4.85212C-0.26222 -4.88685 -0.2319 -5.06352 -0.10833 -5.08514C0.04694 -5.1123 0.12602 -4.93828 0.27594 -4.93835Z"
+    expect(offsetPath(torso, 0.09, { tolerance: 0.012 })).not.toBe("")
+  })
+})

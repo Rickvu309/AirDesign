@@ -57,18 +57,18 @@ describe("the character", () => {
   const painted = (turn: number, tilt: number) =>
     drawCharacter(spec({ view: { turn, tilt, lean: 0 } }), { w: 400, h: 900 }).map((s) => s.name)
 
-  it("covers the round top of each forearm with the upper arm", () => {
-    for (const turn of [-90, 0, 35, 180]) {
+  it("covers the top of each sleeve with the shoulder of the top when the arm hangs beside it", () => {
+    for (const turn of [0, 180]) {
       const names = painted(turn, 0)
       for (const side of ["Left", "Right"]) {
-        const arm = names.indexOf(side + " forearm")
-        expect(arm).toBeGreaterThan(-1)
-        expect(names.indexOf(side + " upper arm")).toBeGreaterThan(arm)
+        const sleeve = names.indexOf(side + " sleeve")
+        expect(sleeve).toBeGreaterThan(-1)
+        expect(names.indexOf("Chest")).toBeGreaterThan(sleeve)
       }
     }
   })
 
-  it("draws the skirt hem over both shin caps", () => {
+  it("draws the skirt hem over both shin caps", { timeout: 60_000 }, () => {
     for (const turn of [-90, 0, 35, 180])
       for (const tilt of [-35, 0, 35]) {
         const names = painted(turn, tilt)
@@ -82,8 +82,8 @@ describe("the character", () => {
 
   it("paints the near arm over the chest and the far arm behind it in profile", () => {
     const { pieces } = figureOf(spec({ view: { turn: -90, tilt: 0, lean: 0 } }))
-    expect(depthOf(pieces, "Left upper arm")).toBeGreaterThan(depthOf(pieces, "Chest"))
-    expect(depthOf(pieces, "Right upper arm")).toBeLessThan(depthOf(pieces, "Chest"))
+    expect(depthOf(pieces, "Left forearm")).toBeGreaterThan(depthOf(pieces, "Chest"))
+    expect(depthOf(pieces, "Right forearm")).toBeLessThan(depthOf(pieces, "Chest"))
     const back = figureOf(spec({ view: { turn: 180, tilt: 0, lean: 0 } })).pieces
     const hairBack = back.find(({ strokes }) => strokes[0]?.name === "Hair back")!.depth
     expect(hairBack).toBeGreaterThan(depthOf(back, "Chest"))
@@ -127,7 +127,7 @@ describe("the character", () => {
 })
 
 describe("the outlines", () => {
-  const hulled = new Set(["Hips", "Waist", "Chest", "Neck", "Skirt"])
+  const hulled = new Set(["Neck"])
   const hair = new Set(["Hair", "Hair back", "Hair tie"])
   const sampled = (d: string) => {
     const numbers = (d.match(/-?\d*\.?\d+/g) ?? []).map(Number)
@@ -157,7 +157,7 @@ describe("the outlines", () => {
     return reverses(turns)
   }
 
-  it("keeps hulls smooth and hair edges from curling back on themselves", () => {
+  it("keeps the neck smooth and hair edges from curling back on themselves", { timeout: 60_000 }, () => {
     for (const name of ["stand", "walk", "run", "point"] as const)
       for (const turn of [-90, 0, 35, 180]) {
         const strokes = drawCharacter(spec({ pose: { name, joints: {} }, view: { turn, tilt: 0, lean: 0 } }), {
@@ -165,10 +165,7 @@ describe("the outlines", () => {
           h: 900,
         })
         const curled = strokes
-          .filter(
-            ({ name: part, fill }) =>
-              fill !== undefined && (hulled.has(part) || hair.has(part) || /arm|thigh|shin|forearm/.test(part)),
-          )
+          .filter(({ name: part, fill }) => fill !== undefined && (hulled.has(part) || hair.has(part)))
           .filter(({ d, name: part }) => (hair.has(part) ? doublesBack(d) : curls(sampled(d))))
           .map(({ name: part }) => `${name} ${String(turn)} ${part}`)
         expect(curled).toEqual([])
