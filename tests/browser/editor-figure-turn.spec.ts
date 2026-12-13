@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
-import { test, type Stack } from "./api-stack"
+import { forward, test, type Stack } from "./api-stack"
 import { openEditor, savedNode, type Opened } from "./editor-deck"
 import { covers } from "./gesture"
 
@@ -189,4 +189,60 @@ test("studio draws the new angle on the live canvas and retains the model throug
   await page.keyboard.press(`${mod}+z`)
   await expect.poll(() => cameraOf(stack, opened, figure)).toEqual(props.camera)
   expect((await savedNode(stack, opened, figure))?.origin).toMatchObject({ props })
+})
+
+test("a guest watching a figure loads no 3D code until a drag, a failed load says so, and the next drag turns it", async ({
+  page,
+  context,
+  stack,
+  browser,
+  baseURL,
+}) => {
+  covers("turn")
+  const { presentRoutes } = await import("../../packages/catalog/src/index.ts")
+  const opened = await openEditor(page, context, stack)
+  const figure = await placeFigure(stack, opened)
+  const token = (await stack.post(presentRoutes.link.path, { deck: opened.deck, on: true }, opened.cookie)).json
+    .token as string
+  const guest = await browser.newContext({
+    ...(baseURL === undefined ? {} : { baseURL }),
+    viewport: { width: 1600, height: 1000 },
+  })
+  try {
+    const watcher = await guest.newPage()
+    await forward(watcher, stack)
+    const fetched: string[] = []
+    watcher.on("request", (request) => {
+      const file = new URL(request.url()).pathname
+      if (/\/assets\/block-figure-[\w-]{8}\.js$/.test(file)) fetched.push(file)
+    })
+    await watcher.goto(`/p/${token}`)
+    const at = watcher.locator("[data-present-show] [data-present-slide]")
+    await expect(at).toHaveAttribute("data-present-slide", "1")
+    await watcher.keyboard.press("ArrowRight")
+    await expect(at).toHaveAttribute("data-present-slide", "2")
+    const shown = watcher.locator(`[data-present-show] [data-node="${figure}"]`)
+    await expect(shown).toBeVisible()
+    await watcher.waitForLoadState("networkidle")
+    expect(fetched).toEqual([])
+    const box = await shown.boundingBox()
+    if (box === null) throw new Error("the figure is not shown")
+    const [x, y] = [box.x + box.width / 2, box.y + (box.height * 2) / 3]
+    const drag = async () => {
+      await watcher.mouse.move(x, y)
+      await watcher.mouse.down()
+      for (let step = 1; step <= 10; step += 1) await watcher.mouse.move(x + step * 10, y)
+      await watcher.mouse.up()
+    }
+    await watcher.route(/\/assets\/block-figure-[\w-]{8}\.js$/, (route) => route.abort())
+    await drag()
+    await expect(watcher.getByRole("status").filter({ hasText: presentCopy.turnFailed })).toBeVisible()
+    await expect(watcher.locator("[data-figure-live]")).toHaveCount(0)
+    await watcher.unroute(/\/assets\/block-figure-[\w-]{8}\.js$/)
+    await drag()
+    await expect(watcher.locator(`[data-present-show] [data-figure-live="${figure}"]`)).toHaveCount(1)
+    await expect(watcher.getByText(presentCopy.turnFailed)).toHaveCount(0)
+  } finally {
+    await guest.close()
+  }
 })
