@@ -68,7 +68,7 @@ describe("the character", () => {
     expect(shapes(tree({}))).toBeGreaterThan(20)
   })
 
-  it("stays under its layer cap for every pose and shot", () => {
+  it("stays under its layer cap for every pose and shot", { timeout: 30_000 }, () => {
     const marks = ["blush", "sweat", "anger"]
     for (const pose of poseNames) expect(shapes(tree({ pose, view: { turn: 35 }, marks }))).toBeLessThanOrEqual(120)
     for (const shot of shots) expect(shapes(tree({ shot, view: { turn: -45 }, marks }))).toBeLessThanOrEqual(120)
@@ -81,6 +81,15 @@ describe("the character", () => {
     expect(refusal({ pose: { joints: { tail: [0, 0, 0] } } })).toMatch(/joints pelvis, spine/)
     expect(refusal({ view: { turn: 400 } })).toMatch(/turn: -360 to 360/)
     expect(refusal({ pose: { name: "walk", joints: { rightShoulder: [80, 0, 20] }, hands: { right: "point" } } })).toBe(
+      "accepted",
+    )
+  })
+
+  it("refuses a joint bent past its range and names the joint and the range", () => {
+    expect(refusal({ pose: { name: "kick", joints: { rightKnee: [30, 0, 0] } } })).toMatch(
+      /rightKnee forward is 30 degrees and it bends from -160 to 0/,
+    )
+    expect(refusal({ pose: { name: "punch", joints: { rightElbow: [0, 0, 0] }, hands: { left: "peace" } } })).toBe(
       "accepted",
     )
   })

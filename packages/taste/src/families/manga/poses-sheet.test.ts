@@ -1,0 +1,38 @@
+import { mkdirSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { describe, expect, it } from "vitest"
+import { handShapes } from "./hands.js"
+import { poseNames } from "./poses.js"
+import { handCells, poseCells } from "./testing/poses.js"
+import { type Cell, sheetSvg } from "./testing/sheet.js"
+
+const out = process.env.MANGA_SHEET
+
+async function save(name: string, cells: readonly Cell[]) {
+  if (out === undefined) return
+  mkdirSync(out, { recursive: true })
+  const svg = sheetSvg(cells)
+  writeFileSync(join(out, `${name}.svg`), svg)
+  const { createCanvas, loadImage } = await import("@napi-rs/canvas")
+  const image = await loadImage(Buffer.from(svg))
+  const canvas = createCanvas(image.width, image.height)
+  canvas.getContext("2d").drawImage(image, 0, 0)
+  writeFileSync(join(out, `${name}.png`), canvas.toBuffer("image/png"))
+}
+
+describe("the pose and hand sheets", () => {
+  it("draws every hand shape at every view for both sides", async () => {
+    const cells = handCells()
+    expect(cells).toHaveLength(handShapes.length * 8)
+    expect(cells.every((cell) => cell.strokes.length >= 6)).toBe(true)
+    await save("hands", cells)
+  })
+
+  it("draws every pose at five turns", { timeout: 60_000 }, async () => {
+    for (let page = 0; page * 9 < poseNames.length; page++) {
+      const cells = poseCells(poseNames.slice(page * 9, page * 9 + 9))
+      expect(cells.every((cell) => cell.strokes.length > 40)).toBe(true)
+      await save(`poses-${String(page + 1)}`, cells)
+    }
+  })
+})

@@ -1,0 +1,28 @@
+{
+  "block": "character",
+  "definition": "sha256:2e667eaeb5b744b0e725169393fee49e9fe81ae1315ca6e6bd6cc94c03d9d4ba",
+  "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+  "judge": {
+    "vendor": "xai",
+    "model": "grok-4.7"
+  },
+  "date": "2026-12-13",
+  "images": {
+    "house": "sha256:cdb14217eff0286d30f913a9c10405a9403d925cf62a0777d466693b38cfb1f0"
+  },
+  "answers": {
+    "house": {
+      "character-limbs-joined": {
+        "answer": "yes",
+        "evidence": "Hair, both arms, the skirt and both legs are one continuous dark outline: each shoulder cap splits into that arm's two edges, both edges run past the elbow crease, and each leg's two edges leave the hem near y=810 and continue into the shoe."
+      }
+    }
+  },
+  "decisions": {
+    "character-limbs-joined": {
+      "decidedBy": "majority",
+      "judges": ["claude-opus-5-5", "claude-sonnet-5-5", "grok-4.7"],
+      "reason": "third vendor breaks the Opus/Sonnet split: interior overlap seams are the two-pass ink design; outline is closed with no gap or loose end"
+    }
+  }
+}

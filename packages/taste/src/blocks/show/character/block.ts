@@ -17,6 +17,7 @@ import {
   outfitNames,
   poseJoints,
   poseNames,
+  poseRefusal,
   shots,
 } from "../../../families/manga/index.js"
 
@@ -94,7 +95,7 @@ const gaze: Property<readonly number[]> = {
 const guidance = [
   'Draw a manga person in one line: insert({ kind: "block", block: "character", parent: panel, box, look: { build, hair, eyes, outfit, hairInk }, pose: "walk", view: { turn: 35, tilt: -10 }, shot: "full", expression: "smile" }). Every prop has a default, so the block alone draws a standing teen.',
   "Keep look the same in every panel and the same person appears. Change pose, view, shot, expression and gaze per panel. turn 0 faces the reader, 90 shows the profile, 180 the back; tilt above 0 looks down on the person. shot crops to face, bust, waist, knees or full.",
-  'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out from the named pose. marks adds blush, sweat or anger to the face.',
+  'Redraw in place with update({ target, props: { expression: "angry", pose: "point" } }). A pose is a name or { name, joints: { rightShoulder: [80, 0, 20] } } in degrees, forward, twist and out, replacing that joint of the named pose. Name a hand per side with hands: { right: "fist" }. marks adds blush, sweat or anger to the face.',
   "Set flow to sweep the hair tips in degrees from vertical. Negative angles sweep left and positive angles sweep right.",
 ].join("\n\n")
 
@@ -142,6 +143,8 @@ export const character = defineBlock({
       flow: props.flow,
       light: props.light,
     }
+    const refusal = poseRefusal(spec.pose.joints)
+    if (refusal !== undefined) throw new BlockPropertyError("pose", `character: ${refusal}`)
     const layers = characterLayers(drawCharacter(spec, { w, h }))
     if (layers.length > characterCaps.layers)
       throw new BlockPropertyError(

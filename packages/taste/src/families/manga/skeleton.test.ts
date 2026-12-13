@@ -94,7 +94,11 @@ describe("the character", () => {
     const contours = strokes.filter(({ name }) => name === "Contour")
     const firstOther = strokes.findIndex(({ name }) => name !== "Contour")
     expect(contours.length).toBeGreaterThan(20)
-    expect(strokes.slice(0, firstOther)).toHaveLength(contours.length)
+    const later = strokes.slice(firstOther).flatMap(({ name }, i) => (name === "Contour" ? [i + firstOther] : []))
+    for (const at of later) {
+      const next = strokes.slice(at).find(({ name }) => name !== "Contour")!
+      expect(next.name).toMatch(/forearm|palm|thumb|finger/)
+    }
     const chest = strokes.find(({ name }) => name === "Chest")!
     expect(chest.fill).toBe("paper")
     expect(contours[0]!.width! / 2).toBeGreaterThan(chest.width! * 2)

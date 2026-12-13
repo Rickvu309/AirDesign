@@ -1,41 +1,133 @@
-import art from "./art.json" with { type: "json" }
-import { type Stroke, curve, loop } from "./ink.js"
-import type { Side } from "./skeleton.js"
-import type { Flat } from "./view.js"
+import { mangaFacts as f } from "./facts.js"
+import data from "./hands.json" with { type: "json" }
+import { type Piece, type Stroke, curve, evened, hull, loop } from "./ink.js"
+import type { Placed, Side } from "./skeleton.js"
+import { type Flat, type Vec3, type View, apply, plus, project, scaled } from "./view.js"
 
-type Part =
-  | { readonly name: string; readonly shape: readonly (readonly number[])[] }
-  | { readonly name: string; readonly line: readonly (readonly number[])[] }
-  | { readonly name: string; readonly finger: readonly [readonly number[], readonly number[], number] }
+type Curl = readonly [number, number, number]
 
-const flats = (points: readonly (readonly number[])[]) => points.map(([a = 0, b = 0]): Flat => [a, b])
-const { side: sway, back, tip: reach } = art.fingers
+type Shape = {
+  readonly fingers: readonly Curl[]
+  readonly spread: readonly number[]
+  readonly thumb: readonly Vec3[]
+  readonly merged?: boolean
+}
+type Hands = {
+  readonly ring: number
+  readonly taper: readonly number[]
+  readonly thenar: readonly [number, number]
+  readonly crease: { readonly curl: number; readonly reach: number; readonly bow: number }
+  readonly split: readonly number[]
+  readonly knuckles: readonly (readonly [number, number, number, number])[]
+  readonly phalanges: readonly number[]
+  readonly thumb: readonly number[]
+  readonly palm: readonly Vec3[]
+  readonly shapes: Readonly<Record<keyof typeof data.shapes, Shape>>
+}
+const { knuckles, phalanges, palm, shapes, ...art } = data as unknown as Hands
 
-function finger([base0, tip0, girth]: readonly [readonly number[], readonly number[], number]): readonly Flat[] {
-  const [base, tip] = flats([base0, tip0]) as [Flat, Flat]
-  const [dx, dy] = [tip[0] - base[0], tip[1] - base[1]]
-  const length = Math.hypot(dx, dy) || 1
-  const [ux, uy] = [dx / length, dy / length]
-  const [nx, ny] = [-uy * girth, ux * girth]
-  return [
-    [base[0] + nx, base[1] + ny],
-    [tip[0] + nx * sway - ux * girth * back, tip[1] + ny * sway - uy * girth * back],
-    [tip[0] + ux * girth * reach, tip[1] + uy * girth * reach],
-    [tip[0] - nx * sway - ux * girth * back, tip[1] - ny * sway - uy * girth * back],
-    [base[0] - nx, base[1] - ny],
-  ]
+export type HandShape = keyof typeof shapes
+export const handShapes = Object.keys(shapes) as readonly HandShape[]
+
+const rad = (deg: number) => (deg * Math.PI) / f.halfTurn
+
+export function fingerChains(hand: HandShape): readonly (readonly Vec3[])[] {
+  const shape = shapes[hand]
+  const fingers = knuckles.map(([y, z, length], i) => {
+    const spread = rad(shape.spread[i] ?? 0)
+    let bend = 0
+    let at: Vec3 = [0, y, z]
+    const chain: Vec3[] = [at]
+    shape.fingers[i]!.forEach((curl, joint) => {
+      bend += rad(curl)
+      const step = length * phalanges[joint]!
+      const across = Math.cos(bend)
+      at = plus(at, [-Math.sin(bend) * step, -across * Math.cos(spread) * step, across * Math.sin(spread) * step])
+      chain.push(at)
+    })
+    return chain
+  })
+  return [...fingers, shape.thumb]
 }
 
-function strokeOf(part: Part): Stroke {
-  if ("shape" in part) return { name: part.name, d: loop(flats(part.shape)), fill: "paper", stroke: "ink" }
-  if ("finger" in part) return { name: part.name, d: loop(finger(part.finger)), fill: "paper", stroke: "ink" }
-  return { name: part.name, d: curve(flats(part.line)), stroke: "ink" }
+const radii = (i: number): readonly number[] => {
+  const knuckle = knuckles[i]
+  return knuckle === undefined ? art.thumb : art.taper.map((share) => share * knuckle.at(-1)!)
 }
 
-export type HandShape = keyof typeof art.hands
-export const handShapes = Object.keys(art.hands) as readonly HandShape[]
+const ring = Array.from({ length: art.ring }, (_, i) => (i / art.ring) * Math.PI * 2)
 
-export function drawHand(hand: HandShape, side: Side): { readonly strokes: readonly Stroke[]; readonly flip: boolean } {
-  const parts = art.hands[hand] as readonly Part[]
-  return { strokes: parts.map(strokeOf), flip: side === "right" }
+type HandPose = { readonly wrist: Placed; readonly size: number; readonly view: View }
+
+export function drawHand(hand: HandShape, side: Side, { wrist, size, view }: HandPose): Piece {
+  const mirror = side === "right" ? -1 : 1
+  const world = ([x, y, z]: Vec3): Vec3 => plus(wrist.at, apply(wrist.turn, scaled([x * mirror, y, z], size)))
+  const seen = (p: Vec3) => project(world(p), view)
+  const ball = (centre: Vec3, radius: number): readonly Flat[] => {
+    const [x, y] = seen(centre)
+    return ring.map((a): Flat => [x + Math.cos(a) * radius * size, y + Math.sin(a) * radius * size])
+  }
+  const chains = fingerChains(hand)
+  const thumb = chains[knuckles.length]!
+  const parts: { readonly depth: number; readonly stroke: Stroke }[] = []
+  const named = `${side.charAt(0).toUpperCase()}${side.slice(1)} `
+  const outline = (name: string, points: readonly Flat[], depth: number) =>
+    parts.push({
+      depth,
+      stroke: { name: named + name, d: loop(evened(hull(points))), fill: "paper", stroke: "ink" },
+    })
+  const mean = (points: readonly Vec3[]) => points.reduce((sum, p) => sum + seen(p)[2], 0) / points.length
+  const merged = shapes[hand].merged === true
+  const fingers = chains.slice(0, knuckles.length)
+  const fingerPoints = (chain: readonly Vec3[], i: number, from = 0) =>
+    chain.slice(from).flatMap((p, j) => ball(p, radii(i)[j + from]!))
+  outline(
+    "palm",
+    [
+      ...palm.map((p): Flat => [seen(p)[0], seen(p)[1]]),
+      ...ball(thumb[0]!, art.thenar[0]),
+      ...ball(thumb[1]!, art.thenar[1]),
+      ...(merged ? fingers.flatMap((chain, i) => fingerPoints(chain, i)) : []),
+    ],
+    mean(palm),
+  )
+  const names = ["index finger", "middle finger", "ring finger", "little finger", "thumb"]
+  chains.forEach((chain, i) => {
+    if (merged && i < knuckles.length) return
+    const from = i === knuckles.length ? 1 : 0
+    outline(names[i]!, fingerPoints(chain, i, from), mean(chain.slice(from + 1)))
+  })
+  const between: Stroke[] = merged
+    ? fingers.slice(1).map((chain, i) => {
+        const near = fingers[i]!
+        const gap = (j: number): Flat => {
+          const [a, b] = [seen(near[j]!), seen(chain[j]!)]
+          return [(a[0] + b[0]) * f.middle, (a[1] + b[1]) * f.middle]
+        }
+        return { name: `${named}finger line`, d: curve(art.split.map(gap)), stroke: "ink" }
+      })
+    : []
+  const lines: Stroke[] = chains.slice(0, knuckles.length).flatMap((chain, i) => {
+    const curl = shapes[hand].fingers[i]![1]
+    if (curl < art.crease.curl) return []
+    const [jx, jy] = seen(chain[2]!)
+    const [ax, ay] = seen(chain[1]!)
+    const [dx, dy] = [ax - jx, ay - jy]
+    const length = Math.hypot(dx, dy) || 1
+    const reach = radii(i)[2]! * size * art.crease.reach
+    const [nx, ny] = [(-dy / length) * reach, (dx / length) * reach]
+    return [
+      {
+        name: `${named}knuckle`,
+        d: curve([
+          [jx + nx, jy + ny],
+          [jx + dx * art.crease.bow, jy + dy * art.crease.bow],
+          [jx - nx, jy - ny],
+        ]),
+        stroke: "ink",
+      },
+    ]
+  })
+  const strokes = parts.toSorted((a, b) => a.depth - b.depth).map(({ stroke }) => stroke)
+  return { depth: mean(palm), strokes: [...strokes, ...between, ...lines] }
 }

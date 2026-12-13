@@ -1,6 +1,6 @@
 {
   "block": "character",
-  "definition": "sha256:f8502789c9e4199c3b3c587a1c27de16de26a2519c4e47e24d0d9af947f99328",
+  "definition": "sha256:2e667eaeb5b744b0e725169393fee49e9fe81ae1315ca6e6bd6cc94c03d9d4ba",
   "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
   "judge": {
     "vendor": "anthropic",
@@ -8,30 +8,64 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:a818ec621384fcce4b3bffa1c52607101e6949ed7ef0007d9606cb312fe36720"
+    "house": "sha256:cdb14217eff0286d30f913a9c10405a9403d925cf62a0777d466693b38cfb1f0"
   },
   "answers": {
     "house": {
       "character-head-count": {
         "answer": "yes",
-        "evidence": "Skull top (about y=307, hair excluded) to chin (y=405) is roughly 98px and the figure runs from the hair crown at y=297 to the shoe soles at y=948, about 650px, so about 6.6 heads, matching a teen in a bow-tie school uniform."
+        "evidence": "Chin sits at about y405 and the skull top at about y300, so the head is roughly 105 px; the figure runs from y297 to the shoe soles at y948, about 650 px, which is 6.2 heads and fits a teen schoolgirl in a bow-tie uniform at 6.5."
       },
       "character-head-unit": {
         "answer": "yes",
-        "evidence": "Elbow cuff marks sit at y=517 to 565, level with the blouse hem and skirt waistline at y=570, and the wrists meet the mitten hands at about y=645, close to the half-height line at y=622 of the 297 to 948 figure."
+        "evidence": "Arms hang straight down: the sleeve seams that mark the elbows sit at about y512 and y520, just above the skirt top at y570, and both wrists land at about y640, which is 53% of the 650 px height, so about halfway."
       },
       "character-joints-bend": {
         "answer": "yes",
-        "evidence": "Single standing pose with both arms hanging nearly straight and both legs straight down to the black shoes; no elbow or knee bends backwards or past straight."
+        "evidence": "Both arms hang nearly straight with no kink at the elbow seam, and both legs below the skirt are straight tapering columns; no joint is bent backward, so nothing goes past straight."
       },
       "character-line-weight": {
         "answer": "yes",
-        "evidence": "The outer contour of the arms, shoulders and skirt is a thick dark navy stroke (about 5px), while the neckline, sleeve cuff lines, bow tie, hair strands and face lines inside are visibly hairline thin."
+        "evidence": "The outer contour of the shoulders, arms, torso, skirt and legs is a thick dark stroke of about 6 px, while the bodice curve, sleeve seams, bow tie and hand details are thin hairlines of about 1.5 px, so the silhouette reads first."
       },
       "character-limbs-joined": {
         "answer": "yes",
-        "evidence": "Each arm is one closed shape from the rounded shoulder cap, over the mitten hand and back up the inner edge, overlapping the torso with no gap at the shoulder; the legs run up under the skirt hem and meet its thick outline, ending in filled shoes."
+        "evidence": "Zoomed in, each arm is a closed capsule whose rounded shoulder cap overlaps the torso edge, the upper arm and forearm share one continuous outer contour with only a short sleeve seam, and each hand closes at the wrist; the legs run into the skirt hem and the shoes with no open ends."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:f8502789c9e4199c3b3c587a1c27de16de26a2519c4e47e24d0d9af947f99328",
+      "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+      "images": {
+        "house": "sha256:a818ec621384fcce4b3bffa1c52607101e6949ed7ef0007d9606cb312fe36720"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "character-head-count": {
+            "answer": "yes",
+            "evidence": "Skull top (about y=307, hair excluded) to chin (y=405) is roughly 98px and the figure runs from the hair crown at y=297 to the shoe soles at y=948, about 650px, so about 6.6 heads, matching a teen in a bow-tie school uniform."
+          },
+          "character-head-unit": {
+            "answer": "yes",
+            "evidence": "Elbow cuff marks sit at y=517 to 565, level with the blouse hem and skirt waistline at y=570, and the wrists meet the mitten hands at about y=645, close to the half-height line at y=622 of the 297 to 948 figure."
+          },
+          "character-joints-bend": {
+            "answer": "yes",
+            "evidence": "Single standing pose with both arms hanging nearly straight and both legs straight down to the black shoes; no elbow or knee bends backwards or past straight."
+          },
+          "character-line-weight": {
+            "answer": "yes",
+            "evidence": "The outer contour of the arms, shoulders and skirt is a thick dark navy stroke (about 5px), while the neckline, sleeve cuff lines, bow tie, hair strands and face lines inside are visibly hairline thin."
+          },
+          "character-limbs-joined": {
+            "answer": "yes",
+            "evidence": "Each arm is one closed shape from the rounded shoulder cap, over the mitten hand and back up the inner edge, overlapping the torso with no gap at the shoulder; the legs run up under the skirt hem and meet its thick outline, ending in filled shoes."
+          }
+        }
+      }
+    }
+  ]
 }
