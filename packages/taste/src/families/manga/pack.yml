@@ -1,6 +1,6 @@
 dependencies: [packages/doom, packages/taste/src/tree, packages/taste/src/families/effects]
 enforce_folder_privacy: true
-visible_to: []
+visible_to: [packages/taste/src/families/face]
 public: [index.ts]
 max_public_names: 24
 max_lines: 1500
@@ -11,7 +11,7 @@ door:
     ink.ts: [Stroke]
     view.ts: [View, project]
     layers.ts: [characterLayers]
-    head.ts: [expressionNames, eyeStyles, markNames]
+    head.ts: [expressionNames, eyeStyles, faceArt, markNames]
     hair.ts: [hairInks, hairStyles]
     hands.ts: [handShapes]
     poses.ts: [poseNames]

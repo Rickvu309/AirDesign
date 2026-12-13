@@ -5,7 +5,7 @@ import type { Flat, View } from "./view.js"
 export const clamp = (n: number) => Math.max(0, Math.min(1, n))
 export const mix = (a: number, b: number, t: number) => a + (b - a) * t
 
-const landmarkAt =
+export const landmarkAt =
   (turn: number) =>
   ([a, b, c, d]: readonly number[]) =>
     turn < art.quarter
