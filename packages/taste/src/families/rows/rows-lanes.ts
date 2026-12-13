@@ -432,14 +432,23 @@ function laneArrow(
   ]
 }
 
-function noRoute(
-  from: string,
-  to: string,
-  note: string | undefined,
-  cards: ReadonlyMap<string, Rect>,
-  refuse: RowsInput["refuse"],
-): never {
-  if (note === undefined) throw new NoGutter(from, to, cards)
+export class LabelGutter extends Error {
+  readonly from: string
+  readonly to: string
+  readonly cards: ReadonlyMap<string, Rect>
+  readonly advise: () => string | undefined
+  constructor(from: string, to: string, cards: ReadonlyMap<string, Rect>, advise: () => string | undefined) {
+    super(`the label on ${quote(`${from} to ${to}`)} fits no clear gutter`)
+    this.from = from
+    this.to = to
+    this.cards = cards
+    this.advise = advise
+  }
+}
+
+export function refusedLabel(error: LabelGutter, refuse: RowsInput["refuse"]): never {
+  const note = error.advise()
+  if (note === undefined) throw new NoGutter(error.from, error.to, error.cards)
   try {
     return refuse("links", note)
   } catch (refusal) {
@@ -461,7 +470,9 @@ export function rowsLanes(
     padding,
     reach = Number.POSITIVE_INFINITY,
     refuse,
+    lazy = false,
   }: Pick<RowsInput, "links" | "refuse"> & {
+    readonly lazy?: boolean
     readonly borders: readonly Rect[]
     readonly cardBoxes: ReadonlyMap<string, Rect>
     readonly obstacles: readonly Rect[]
@@ -504,7 +515,13 @@ export function rowsLanes(
     const held = says.trim().length <= labelChars && over.trim().length <= labelChars
     const route =
       (held ? laneFor(says.trim(), over.trim()) : undefined) ??
-      noRoute(start, end, gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor), cardBoxes, refuse)
+      (() => {
+        const failed = new LabelGutter(start, end, cardBoxes, () =>
+          gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor),
+        )
+        if (lazy) throw failed
+        return refusedLabel(failed, refuse)
+      })()
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
     lanes.set(name, [route.channel])

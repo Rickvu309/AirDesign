@@ -175,10 +175,12 @@ function unsupported(block: string) {
 const tierNames = ["body", "body2", "caption", "caption"] as const
 type Tier = { readonly scale: number; readonly names: (typeof tierNames)[number] }
 const tiersOf = (kit: Kit): readonly Tier[] =>
-  tierNames.map((names, at) => ({
-    names,
-    scale: at === 0 ? 1 : kit.number(`{sizing.dataFlow.tier.${String(at + 1)}}`),
-  }))
+  [
+    1,
+    kit.number("{sizing.dataFlow.tier.2}"),
+    kit.number("{sizing.dataFlow.tier.3}"),
+    kit.number("{sizing.dataFlow.tier.4}"),
+  ].map((scale, at) => ({ names: tierNames[at]!, scale }))
 
 const compact = (kit: Kit) => kit.number("{sizing.dataFlow.stacked}") > 0
 

@@ -154,7 +154,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
   const cut = (_: string, note: string): never => refuse("elements", `${note}. ${split}`)
   const graph = rowsLayout(
     {
-      roomy: true,
+      roomy: false,
       parts: ordered,
       zones: input.zones.map((zone) => ({
         name: zone.name.trim(),
