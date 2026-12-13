@@ -6,7 +6,7 @@ import { exact, fail, isRecord } from "./scene-read.js"
 type Turn = (x: number, y: number, z: number) => Point
 export type Mover = { readonly turn: (rot: Turn) => Turn; readonly place: (at: Point) => Point }
 type Posed = { readonly on: string; readonly offset: Point; readonly turn: Point; readonly about?: Point }
-type Member = { readonly name: string; readonly group?: unknown; readonly at?: unknown }
+type Member = Readonly<Record<string, unknown>>
 
 const angle = Math.PI / figureFacts.halfTurn
 const origin: Point = [0, 0, 0]

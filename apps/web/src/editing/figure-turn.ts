@@ -7,8 +7,11 @@ export type FigurePose = {
   readonly azimuth: number
   readonly elevation: number
   readonly apart: number
-  readonly parts?: unknown
+  readonly parts?: Json
 }
+
+type Saved = doom.Props["origin"]["props"]
+type Json = Saved[string]
 
 export type LiveFigure = {
   readonly start: FigurePose
@@ -28,7 +31,10 @@ export function figureAbove(view: doom.Doom, id: doom.NodeId | undefined): doom.
 export function poseOf(view: doom.Doom, block: doom.NodeId): FigurePose | undefined {
   const origin = doom.propOf(view.nodes.get(block), "origin")
   if (origin === undefined || unloadedBlocks([origin.block]).length > 0) return undefined
-  const { camera, pose } = propsAt(origin) as { camera: Omit<FigurePose, "apart">; pose: { apart: number } }
+  const { camera, pose } = propsAt(origin) as {
+    camera: Omit<FigurePose, "apart">
+    pose: { apart: number; parts?: Json }
+  }
   return { azimuth: camera.azimuth, elevation: camera.elevation, ...pose }
 }
 
@@ -64,9 +70,9 @@ export function stepped(pose: FigurePose, key: string): FigurePose {
   }
 }
 
-const keptParts = (props: Readonly<Record<string, unknown>>) => {
-  const { pose } = props
-  return typeof pose === "object" && pose !== null && "parts" in pose ? { parts: pose.parts } : {}
+const keptParts = ({ pose }: Saved) => {
+  const parts = typeof pose === "object" && pose !== null && "parts" in pose ? pose.parts : undefined
+  return parts === undefined ? {} : { parts }
 }
 
 export const afterPaint = (done: () => void) => requestAnimationFrame(() => requestAnimationFrame(done))
