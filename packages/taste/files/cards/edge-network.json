@@ -66,7 +66,7 @@
     },
     {
       "id": "edge-network-role-key",
-      "rule": "Does the key explain each endpoint mark, with its groups (viewer requests, cache misses) telling which legs the highlighted ones are?",
+      "rule": "Does the key explain each endpoint mark (viewer, point of presence, regional cache and origin) once, grouped by viewer requests and cache misses?",
       "source": {
         "id": "C4C",
         "section": "General: 'Does the diagram have a key/legend?'; Elements: 'Do you understand the meaning of all shapes used?' and icons."

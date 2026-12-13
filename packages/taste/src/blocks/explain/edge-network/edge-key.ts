@@ -61,9 +61,8 @@ const listed = (names: readonly string[]) =>
 export function keyOf(
   sites: readonly { readonly name: string; readonly type: Role; readonly technology: string }[],
   services: ReadonlyMap<string, string>,
-  { side, width, lit }: { readonly side: SizeName; readonly width: SizeName; readonly lit: number },
+  { side, width }: { readonly side: SizeName; readonly width: SizeName },
   kit: Kit,
-  litInto: readonly string[] = [],
 ): LayoutFrame {
   const gap = "{space.100}"
   const of = (role: Role) => sites.filter(({ type }) => type === role)
@@ -128,46 +127,6 @@ export function keyOf(
     children: [
       ...group("Viewer requests", ["viewer", "pop"]),
       ...group("Cache misses", ["regional-cache", "origin"]),
-      ...(litInto.length === 0
-        ? []
-        : [
-            {
-              type: "frame",
-              name: "Key: lit legs",
-              props: {
-                sizing: { w: "fill", h: "hug" },
-                layout: { mode: "row", align: "center-left", gap, padding: flat },
-              },
-              children: [
-                {
-                  type: "frame",
-                  name: "Key line slot",
-                  props: {
-                    box: { ...box, w: side, h: side },
-                    sizing: { w: "fixed", h: "fixed" },
-                    layout: { mode: "none" },
-                  },
-                  children: [
-                    drawBlock({
-                      type: "shape",
-                      name: "Key lit line",
-                      props: {
-                        box: { ...box, y: kit.number(side) / 2 - lit / 2, w: side, h: lit },
-                        sizing: { w: "fixed", h: "fixed" },
-                        geometry: { kind: "rect" },
-                        fills: [{ kind: "solid", color: { var: "accent1" } }],
-                      },
-                    }),
-                  ],
-                },
-                kit.part(
-                  "label",
-                  { name: "Key words: lit legs", text: `Legs into ${listed(litInto)}`, size: "caption" },
-                  { sizing: { w: "fill", h: "hug" } },
-                ),
-              ],
-            } satisfies LayoutFrame,
-          ]),
       ...(badges.length === 0
         ? []
         : [

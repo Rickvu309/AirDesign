@@ -280,10 +280,8 @@ export const edgeNetwork = defineBlock({
         {
           side: "{sizing.edgeNetwork.mark}",
           width: "{sizing.edgeNetwork.key}",
-          lit: kit.number("{sizing.edgeNetwork.lit}"),
         },
         kit,
-        [...new Set([...litLegs(legs, focus)].map(({ to }) => to.trim()))],
       ),
       "countries",
       "",
