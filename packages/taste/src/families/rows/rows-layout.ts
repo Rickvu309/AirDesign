@@ -396,6 +396,7 @@ export function rowsOnce(
       wideLabel: gap.wideLabel,
       padding: gap.label ?? kit.number("{sizing.rows.labelPad}"),
       reach: graphWidth,
+      top: 0,
       refuse,
     },
     kit,
