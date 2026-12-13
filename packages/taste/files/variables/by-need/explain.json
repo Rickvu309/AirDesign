@@ -997,7 +997,7 @@
     "sizing.containerView.peopleGap": 96,
     "sizing.containerView.card.w": 180,
     "sizing.rows.tail": 24,
-    "sizing.rows.labelPad": 8,
+    "sizing.rows.labelPad": 10,
     "sizing.rows.row.text.w": 140,
     "sizing.rows.row.short": 1,
     "sizing.rows.text.w": 176,
