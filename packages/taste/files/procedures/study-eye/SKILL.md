@@ -64,5 +64,5 @@ const pins = [
   {on:"Sclera",label:"Sclera protects the eye"}
 ];
 insert({kind:"block",block:"figure",parent:slide,parts,pins,
-  camera:{azimuth:112,elevation:14},studio:{materials,shadows:{occlusion:0},exposure:1.1,ground:0}});
+  camera:{azimuth:112,elevation:26},studio:{materials,shadows:{occlusion:0},exposure:1.1,ground:0}});
 ```
