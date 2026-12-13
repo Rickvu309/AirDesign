@@ -145,7 +145,7 @@ function drawing(input: Input, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
       gap: {
         column: v("columnGap"),
         row: v("rowGap"),
-        rowLeast: kit.number("{sizing.systemLandscape.rowLeast}"),
+        rowLeast: form === "poster" ? 0 : kit.number("{sizing.systemLandscape.rowLeast}"),
         people: v("peopleGap"),
         side: v("rowGap"),
         pad: v("pad"),

@@ -75,7 +75,7 @@ describe.each(["system-landscape", "microservices-map"])("%s", (name) => {
 describe("system-landscape", () => {
   const owners = landscape.elements as readonly Record<string, string>[]
   const ownerLines = (words: readonly string[]) =>
-    words.filter((text) => owners.some(({ owner = "" }) => owner !== "" && text === owner))
+    words.filter((text) => owners.some(({ owner = "" }) => owner !== "" && text === `Owner: ${owner}`))
 
   it("names every owner in its sample in sentence case", () => {
     const { words } = drawn("system-landscape", {}, wide, deck.theme)

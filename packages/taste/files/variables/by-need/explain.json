@@ -703,7 +703,7 @@
     "sizing.systemLandscape.poster.card.w": 264,
     "sizing.systemLandscape.poster.columnGap": 180,
     "sizing.systemLandscape.poster.labelRoom": 180,
-    "sizing.systemLandscape.poster.rowGap": 20,
+    "sizing.systemLandscape.poster.rowGap": 12,
     "sizing.systemLandscape.poster.peopleGap": "{space.1200}",
     "sizing.systemLandscape.poster.pad": 0,
     "sizing.microservicesMap.slide.icons": 1,
