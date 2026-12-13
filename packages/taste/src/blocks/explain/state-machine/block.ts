@@ -155,10 +155,10 @@ function litEdge(edges: readonly Edge[], focus: readonly string[] | null): strin
       ?.name
   const [wanted] = focus
   if (wanted === undefined) return undefined
-  const found = transitionRef.exec(wanted)
+  const found = transitionRef(wanted)
   if (found === null)
     return refuse("focus", `write ${quote(wanted)} as "from -> to", with ": event" when two share both ends`)
-  const [, from, to, event] = found
+  const [from, to, event] = found
   const matching = edges.filter(
     (edge) => edge.from === from && edge.to === to && (event === undefined || edge.event === event),
   )
