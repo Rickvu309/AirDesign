@@ -79,7 +79,7 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials,ground:0.5},
 
 Draw one real mechanism of 30 to 80 parts, with every part the title names and what supports and drives each moving part.
 
-Tones: `base` floor, `structure` frames, `subject` mechanism, `lit` exactly one working part. Show it through a `ghost` wall or lift the lid with a group. Details take their solid's tone, or `structure` on a lit part.
+Use tone `base` for a floor, `structure` for frames, `subject` for the mechanism and `lit` for exactly one working part. Reveal it through a `ghost` wall or lift the lid with a group. Details inherit their solid's tone, except on a lit part where they take `structure`.
 
 Work in millimetres, z up. End shafts flush at housing faces. Space gear centres by the sum of their radii.
 
@@ -98,7 +98,7 @@ List each `group` in `groups` with the offset `apart` it travels at `pose.apart`
 Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 10 to 80, usually 30, 45 for a dial.
 
 1. Check `findings({ kind: 'block', block: 'figure', ...figure })`.
-2. After the cover, put the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`; it fills the free body.
+2. After the cover, insert a slide with the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`. It takes as much of the body as is free.
 3. Add `pins: [{ on: partName, label }]` for three to seven visible parts.
 4. Check `findings({ target: slide })` and `screenshot({ target: slide })`. Verify joints, label targets and the focus of the drawing.
 
