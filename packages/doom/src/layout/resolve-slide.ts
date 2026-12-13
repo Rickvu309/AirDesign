@@ -7,6 +7,7 @@ import { placeArrowheads, type PlacedArrowhead } from "./layout-arrowheads.js"
 import { windowOn } from "./layout-line-crossing.js"
 import { apply, artMatrix, boxMatrix, contentMatrix, identity, invert, multiply, type Matrix } from "../model/index.js"
 import { lineRoute, routeSpots, type LineRoute } from "./line-ends.js"
+import { bendRadius } from "./route-segments.js"
 import type { Measure } from "./measure.js"
 import { scalePath } from "../model/index.js"
 import { textArea } from "./preset-geometry.js"
@@ -59,6 +60,7 @@ function routeOf(context: Context, node: Node, geometry: Line): LineRoute {
 type StrokeSource = {
   readonly pair: string
   readonly curved: boolean
+  readonly radius: number
   readonly points: LineRoute["points"]
   readonly arrows: Line["arrows"]
   readonly weight: number
@@ -80,6 +82,7 @@ function strokeSources(context: Context, parent: NodeId, content: Matrix): Strok
     const source = {
       pair: pairOf(node.id, geometry),
       curved: geometry.route === "curve",
+      radius: bendRadius(prop(node, "radius")),
       points,
       arrows: geometry.arrows,
       weight: stroke.weight,
@@ -165,7 +168,9 @@ function labelSpot(
   const labelFrame = multiply(unturn, frame)
   const pathFrame = multiply(unturn, artMatrix(parent, box))
   const preferred = apply(labelFrame, local(route.label))
-  const spots = routeSpots(route.points, geometry.route === "curve").map((point) => apply(pathFrame, local(point)))
+  const spots = routeSpots(route.points, geometry.route === "curve", bendRadius(prop(node, "radius"))).map((point) =>
+    apply(pathFrame, local(point)),
+  )
   const blocks = context.placeLabels ? blocksFor(context, node, geometry, unturn, spots) : []
   const pair = pairOf(node.id, geometry)
   const bars = () => context.bars(unturn).flatMap((each) => (each.pair === pair ? [] : [each.bar]))
@@ -461,9 +466,9 @@ function contextOf(
       const previous = barsByAngle.get(key)
       if (previous !== undefined) return previous
       sources ??= strokeSources(context, slide, identity)
-      const bars = sources.flatMap(({ pair, curved, points, matrix }) => {
+      const bars = sources.flatMap(({ pair, curved, radius, points, matrix }) => {
         const inLabel = multiply(unturn, matrix)
-        const spots = routeSpots(points, curved).map((point) => apply(inLabel, point))
+        const spots = routeSpots(points, curved, radius).map((point) => apply(inLabel, point))
         return spots.slice(1).map((to, at) => barOf(pair, spots[at]!, to))
       })
       barsByAngle.set(key, bars)

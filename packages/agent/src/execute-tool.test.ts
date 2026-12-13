@@ -391,7 +391,7 @@ describe("refusal notes in the operation's own words", () => {
     })
     const note = String(answer.fields.note)
     expect(note).toContain("A line takes no fill. Its fields: parent, kind, box, name,")
-    expect(note).toContain("stroke, strokeWidth, dash, arrow")
+    expect(note).toContain("stroke, strokeWidth, radius, dash, arrow")
     expect(note).toContain("text, textStyle")
     expect(note).not.toMatch(/\b(fill|padding|slide|into)\b,/)
     expect(answer.fields).not.toHaveProperty("form")

@@ -24,7 +24,8 @@ export {
   measureWithLayout,
   textLooks,
 } from "./measure.js"
-export { type Outline, ellipsePath, outlineOf, roundedRectPath } from "./outline.js"
+export { type Outline, ellipsePath, outlineOf, roundedRectPath, segmentsPath } from "./outline.js"
+export { routeSegments } from "./route-segments.js"
 export { type FadeStep, pathFadeSteps } from "./path-fades.js"
 export { pathSegments } from "./path-segments.js"
 export { type Bounds, type PlacedBox, boundsOf, cornersOf, placeBox, placeBoxes, placeSlide } from "./place-slide.js"

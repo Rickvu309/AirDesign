@@ -290,11 +290,13 @@ rev
 revsToJson
 roundedRectPath
 routeDistance
+routeSegments
 routeSpots
 runsOf
 runsToJson
 sameColor
 sameValue
+segmentsPath
 shapeNames
 shapeProblems
 shownRaster

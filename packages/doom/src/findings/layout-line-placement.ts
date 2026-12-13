@@ -54,7 +54,7 @@ export function connectorStroke(
   const heads = placeArrowheads(geometry, stroke.weight, toSlide)
   const route = strokes.some((paint) => paint.opacity > 0)
     ? strokeRoute(
-        routeSpots(geometry.points, geometry.route === "curve").map(toSlide),
+        routeSpots(geometry.points, geometry.route === "curve", node.radius[0]).map(toSlide),
         stroke.weight / 2,
         strokeDash(stroke),
       )

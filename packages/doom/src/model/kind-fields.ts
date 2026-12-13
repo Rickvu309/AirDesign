@@ -69,6 +69,7 @@ const listed = {
     ...common,
     "stroke",
     "strokeWidth",
+    "radius",
     "dash",
     "arrow",
     "startArrow",

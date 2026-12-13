@@ -21,7 +21,7 @@ function bodyHit(placed: Placed, local: Point, reach: number): boolean {
     const plate = geometry.label
     if (plate !== undefined && within(plate, local)) return true
     return (
-      doom.routeDistance(geometry.points, geometry.route === "curve", local) <=
+      doom.routeDistance(geometry.points, geometry.route === "curve", local, node.radius[0]) <=
         Math.max(reach, weight / 2 + reach / 2) ||
       cardinalityHit(placed, {
         x: local.x - reach,

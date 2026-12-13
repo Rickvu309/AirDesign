@@ -32,6 +32,7 @@ function labelOf(doom: Doom, node: Resolved): PlacedLabel | null {
   const spots = routeSpots(
     geometry.points.map(({ x, y }) => ({ x: x + box.x, y: y + box.y })),
     curved,
+    node.radius[0],
   )
   const plate = { ...geometry.label, x: geometry.label.x + box.x, y: geometry.label.y + box.y }
   const center = { x: plate.x + plate.w / 2, y: plate.y + plate.h / 2 }

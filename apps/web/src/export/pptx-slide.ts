@@ -301,11 +301,10 @@ export function iconXml(node: Resolved, alpha: number, kit: SlideKit): string {
   )
 }
 
-const dOf = (points: readonly doom.Point[], curve: boolean) => {
+const dOf = (points: readonly doom.Point[]) => {
   const [first, ...rest] = points
   if (first === undefined) return ""
   const spot = (point: doom.Point) => `${point.x} ${point.y}`
-  if (curve && rest.length === 3) return `M${spot(first)}C${rest.map(spot).join(" ")}`
   return `M${spot(first)}${rest.map((point) => `L${spot(point)}`).join("")}`
 }
 
@@ -328,7 +327,7 @@ function headOutlines(kind: doom.Arrowhead, weight: number, at: doom.Point, from
     const y = point.y - head.ref.y
     return { x: at.x + cos * x - sin * y, y: at.y + sin * x + cos * y }
   }
-  const lines = head.paths.map((path) => ({ d: dOf(path.map(place), false), fill: false, stroke: true }))
+  const lines = head.paths.map((path) => ({ d: dOf(path.map(place)), fill: false, stroke: true }))
   if (head.ring === undefined) return lines
   const center = place(head.ring.center)
   const r = head.ring.radius
@@ -361,7 +360,13 @@ function lineXml(node: Resolved, alpha: number, kit: SlideKit): string {
     kit,
     node.id,
     frame,
-    customXml([{ d: dOf(points, curve), fill: false, stroke: true }], frame.w, frame.h, kit.emu, frame),
+    customXml(
+      [{ d: doom.segmentsPath(doom.routeSegments(points, curve, node.radius[0])), fill: false, stroke: true }],
+      frame.w,
+      frame.h,
+      kit.emu,
+      frame,
+    ),
     `<a:noFill/>${stroke}`,
   )
   const headFrame = heads.length === 0 ? undefined : boundsOf(heads.flatMap((outline) => outlinePoints(outline.d)))

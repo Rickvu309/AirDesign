@@ -5,7 +5,7 @@ export function blankLine(text: doom.Text, theme: doom.Theme, node: doom.Resolve
   const route = node.geometry?.kind === "line" ? node.geometry : undefined
   if (route !== undefined) {
     const h = style.size * style.lineHeight
-    const at = doom.spotAlong(doom.routeSpots(route.points, route.route === "curve"), 0.5)
+    const at = doom.spotAlong(doom.routeSpots(route.points, route.route === "curve", node.radius[0]), 0.5)
     return { start: 0, end: 0, x: at.x - 1, y: at.y - h / 2, w: 2, h, ink: 0, align: "center", runs: [] }
   }
   const area = doom.textArea(node.geometry, node.box.w, node.box.h)
