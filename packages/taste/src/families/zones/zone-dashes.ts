@@ -1,6 +1,6 @@
 import { type Child, drawBlock, type TemplateNode } from "../../tree/index.js"
 
-const zoneInk = 0.7
+const zoneInk = "{opacity.zoneService.boundary}"
 
 export type Dash = "dash" | "dot"
 

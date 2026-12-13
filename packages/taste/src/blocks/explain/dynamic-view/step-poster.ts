@@ -1,3 +1,4 @@
+import { fixedFacts } from "../../../tree/index.js"
 import { type Child, drawBlock, originBox, type TemplateNode } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import {
@@ -66,7 +67,7 @@ function placesOf(parts: readonly ZonePart[], steps: readonly Step[], most: numb
   }
   for (const [name, at] of column) {
     if (row.has(name)) continue
-    const spot = [0, 2, 3, 4].find((each) => !taken.has(`${String(at)}:${String(each)}`)) ?? 0
+    const spot = [0, ...parts.map((_, at) => at + 2)].find((each) => !taken.has(`${String(at)}:${String(each)}`)) ?? 0
     row.set(name, spot)
     taken.add(`${String(at)}:${String(spot)}`)
   }
@@ -88,7 +89,8 @@ function stepMarks(
   const reach = kit.number("{sizing.zoneService.stepWords}")
   const tall = Math.ceil(kit.labelSize("**Hg**", "caption").h) + 2
   const wide = (words: string, bold: boolean) =>
-    Math.ceil(kit.labelSize(bold ? `**${words}**` : words, "caption").w * 1.1) + 2
+    Math.ceil(kit.labelSize(bold ? `**${words}**` : words, "caption").w * kit.number("{sizing.zoneService.slack}")) +
+    kit.number("{space.025}")
   const words = (name: string, text: string, bold: boolean, y: number, color: `{${string}}`) => {
     const w = wide(text, bold)
     const x = upright ? center.x - side / 2 - kit.number("{space.200}") - w : center.x - w / 2
@@ -175,7 +177,7 @@ export function stepPoster(
     const own = Math.min(
       cardW,
       Math.ceil(
-        1.1 *
+        kit.number("{sizing.zoneService.slack}") *
           Math.max(
             tile,
             kit.labelSize(`**${words.name}**`, "body").w,
@@ -236,15 +238,15 @@ export function stepPoster(
     const sending = steps.filter((each) => each.from.trim() === from)
     const rowOf = (name: string) => spots.get(name)!.row
     const sameRow = (each: Step) => rowOf(each.to.trim()) === rowOf(from) && !(from === root && sending.length > 1)
-    const along = sameRow(step)
-      ? 0.5
-      : sending.length === 1
-        ? 0.5
+    const quarter = kit.number("{layout.zonePoster.badge.quarter}")
+    const along =
+      sameRow(step) || sending.length === 1
+        ? fixedFacts.half
         : sending.some(sameRow)
           ? rowOf(to) < rowOf(from)
-            ? 0.25
-            : 0.75
-          : 0.3 + (0.4 * sending.indexOf(step)) / (sending.length - 1)
+            ? quarter
+            : 1 - quarter
+          : quarter + (fixedFacts.half * sending.indexOf(step)) / (sending.length - 1)
     out.set(from, (out.get(from) ?? 0) + 1)
     if (upright) {
       const [y1, y2] = rising
@@ -252,7 +254,10 @@ export function stepPoster(
         : [boxes.get(from)!.y + boxes.get(from)!.h, b.y]
       const center = { x: a.x + a.w / 2, y: (y1 + y2) / 2 }
       marks.push(...stepMarks(kit, `${keyFor(from)} to ${keyFor(to)}`, index + 1, center, step.does.trim(), over, true))
-      return routeLook(laneArrow(arrow, [], { from: 0.5, to: 0.5, labelAt: 0.5 }), true)
+      return routeLook(
+        laneArrow(arrow, [], { from: fixedFacts.half, to: fixedFacts.half, labelAt: fixedFacts.half }),
+        true,
+      )
     }
     const startX = a.x + a.w
     const startY = a.y + along * a.h
@@ -269,7 +274,11 @@ export function stepPoster(
     const total = first + rise + last
     const labelAt = (first + rise + last / 2) / total
     const said = Math.max(
-      ...[`**${step.does.trim()}**`, over].map((words) => Math.ceil(kit.labelSize(words, "caption").w * 1.1) + 2),
+      ...[`**${step.does.trim()}**`, over].map(
+        (words) =>
+          Math.ceil(kit.labelSize(words, "caption").w * kit.number("{sizing.zoneService.slack}")) +
+          kit.number("{space.025}"),
+      ),
     )
     const clear = kit.number("{space.150}")
     const center = {
@@ -281,7 +290,7 @@ export function stepPoster(
     }
     marks.push(...stepMarks(kit, `${keyFor(from)} to ${keyFor(to)}`, index + 1, center, step.does.trim(), over, false))
     return routeLook(
-      laneArrow(arrow, level ? [] : [{ axis: "x", at: channel }], { from: along, to: 0.5, labelAt }),
+      laneArrow(arrow, level ? [] : [{ axis: "x", at: channel }], { from: along, to: fixedFacts.half, labelAt }),
       true,
     )
   })

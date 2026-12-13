@@ -26,7 +26,7 @@ import { bandedLayout, bandMarks, type Layout, type PosterNode, type Tile } from
 
 type KeyFor = (name: string) => string
 
-const boundaryInk = 0.7
+const boundaryInk = "{opacity.zoneService.boundary}"
 const fixed = { w: "fixed", h: "fixed" } as const
 const none = { mode: "none" } as const
 

@@ -21,8 +21,7 @@ type Look = {
   readonly gap: number
 }
 
-const shares = { lucide: 0.65, pack: 0.62 } as const
-const inks = { plain: 0.46, offline: 0.28 } as const
+const inks = { plain: "{opacity.zoneService.plain}", offline: "{opacity.zoneService.offline}" } as const
 
 export function serviceLook(kit: Kit, form: ServiceForm, width = Number.POSITIVE_INFINITY): Look {
   if (form === "spacious")
@@ -69,9 +68,11 @@ export function serviceHeight(kit: Kit, words: ServiceWords, form: ServiceForm, 
   return look.tile + look.gap + name + said
 }
 
-function tileOf(name: string, icon: string, state: ServiceState, side: number): TemplateNode {
+function tileOf(kit: Kit, name: string, icon: string, state: ServiceState, side: number): TemplateNode {
   const trimmed = icon.trim()
-  const symbol = Math.round(side * (packed(trimmed) ? shares.pack : shares.lucide))
+  const symbol = Math.round(
+    side * kit.number(packed(trimmed) ? "{sizing.zoneService.packSymbol}" : "{sizing.zoneService.symbol}"),
+  )
   const ink = state === "path" ? "background" : state === "offline" ? "text2" : "text"
   const mark: TemplateNode[] =
     trimmed === ""
@@ -145,7 +146,7 @@ export function serviceCard(
       ? []
       : [textLayer({ name: `${key} technology`, text: technology, emphasis: "muted", align }, { style: "caption" })]),
   ]
-  const tile = tileOf(attach === "tile" ? key : `${key} tile`, words.icon, state, look.tile)
+  const tile = tileOf(kit, attach === "tile" ? key : `${key} tile`, words.icon, state, look.tile)
   const outer = attach === "tile" ? `${key} component` : key
   if (beside)
     return drawBlock({

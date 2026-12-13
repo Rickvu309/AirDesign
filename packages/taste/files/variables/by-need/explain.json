@@ -764,7 +764,18 @@
     "color.zoneService.badge": "accent1",
     "sizing.zoneService.stepWords": 49,
     "color.zoneService.muted": "text2",
-    "sizing.zoneService.posterLook": 0
+    "sizing.zoneService.posterLook": 0,
+    "opacity.zoneService.plain": 0.46,
+    "opacity.zoneService.offline": 0.28,
+    "opacity.zoneService.failed": 0.72,
+    "opacity.zoneService.boundary": 0.7,
+    "opacity.zoneService.rule": 0.26,
+    "stroke.zoneService.route": 5,
+    "sizing.zoneService.symbol": 0.65,
+    "sizing.zoneService.packSymbol": 0.62,
+    "sizing.zoneService.slack": 1.1,
+    "sizing.zoneService.fill.most": 1.4,
+    "sizing.zoneService.fill.more": 1.2
   },
   "wide": {
     "sizing.edgeNetwork.default.w": 1680,

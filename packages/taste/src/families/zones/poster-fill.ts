@@ -63,5 +63,7 @@ const grownBy = (kit: Kit, scale: number): Kit => ({
 })
 
 export function slideFills(kit: Kit): readonly Kit[] {
-  return [1.4, 1.2].map((scale) => grownBy(kit, scale))
+  return ["{sizing.zoneService.fill.most}", "{sizing.zoneService.fill.more}"].map((scale) =>
+    grownBy(kit, kit.number(scale as `{${string}}`)),
+  )
 }

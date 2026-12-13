@@ -204,7 +204,13 @@ export function bandMarks(
 ): { readonly marks: readonly Child[]; readonly boundaries: readonly Boxed[]; readonly headings: readonly Rect[] } {
   const { inset, heading, iconSide, clearance, labelInset, text } = sizes
   const overhang = kit.number("{space.200}")
-  const strokes = [{ kind: "solid", color: { var: "text2" }, ...(sizes.flat ? { opacity: 0.7 } : {}) }] as const
+  const strokes = [
+    {
+      kind: "solid",
+      color: { var: "text2" },
+      ...(sizes.flat ? { opacity: "{opacity.zoneService.boundary}" as const } : {}),
+    },
+  ] as const
   const stroke = sizes.flat
     ? ({ weight: "{stroke.thin}", dash: "solid", align: "center" } as const)
     : ({ weight: "{stroke.hairline}", dash: "dash", align: "center" } as const)

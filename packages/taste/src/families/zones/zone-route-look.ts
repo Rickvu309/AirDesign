@@ -1,8 +1,8 @@
 import { type Child, drawBlock } from "../../tree/index.js"
 import type { ZoneLink } from "./zone-links.js"
 
-const failedInk = 0.72
-const litWeight = 5
+const failedInk = "{opacity.zoneService.failed}"
+const litWeight = "{stroke.zoneService.route}"
 
 export function routeLook(line: Child, lit: boolean, failed = false): Child {
   if (line.type !== "shape" || !("props" in line) || line.props === undefined) return line
