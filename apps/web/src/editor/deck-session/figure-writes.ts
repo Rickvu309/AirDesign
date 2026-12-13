@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { BlockPropertyError, keptDrawing, rebuildOf, redrawBlocks } from "@airdesign/taste"
+import { BlockPropertyError, keptDrawing, rebuildOf, redrawBlocks, waitingMeshesOf } from "@airdesign/taste"
 import { designCopy } from "@/copy/design-copy"
 import { drawingOf } from "@/editing/figure-draws"
 import { type FigurePose, type LiveFigure, afterPaint, isStudio, loadFigures, poseProps } from "@/editing/figure-turn"
@@ -23,7 +23,7 @@ export function figureWrites(view: doom.Doom, mint: () => doom.NodeId, block: do
     return intentWrites(view, [{ op: "rebuild", target: block, base, next }], { mint })
   } catch (error) {
     if (!(error instanceof BlockPropertyError)) throw error
-    tellRefusal(designCopy.figureRefused)
+    tellRefusal(waitingMeshesOf(origin.props).length > 0 ? designCopy.figureWaiting : designCopy.figureRefused)
     return null
   }
 }
@@ -135,6 +135,11 @@ export function writeTurn(client: EditorClient, block: doom.NodeId, pose: Figure
   if (origin === undefined || !isStudio(origin)) {
     const made = figureWrites(view, client.mint, block, pose)
     if (made !== null) client.push(made.writes)
+    if (live !== null) afterPaint(live.end)
+    return
+  }
+  if (waitingMeshesOf(origin.props).length > 0) {
+    tellRefusal(designCopy.figureWaiting)
     if (live !== null) afterPaint(live.end)
     return
   }

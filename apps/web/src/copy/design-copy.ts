@@ -18,6 +18,7 @@ export const designCopy = {
   figureAngle: "Angle",
   figureApart: "Apart",
   figureRefused: "The figure can't be drawn in this pose. Try another angle or apart.",
+  figureWaiting: "This figure's 3D model hasn't loaded, so it can't turn yet.",
   modelUnread: "Unable to read that model. Choose a .glb, .gltf with embedded data, .stl or .obj file.",
   modelRefused: "Unable to place that model on this slide. Try a simpler file.",
   modelSimplified: "The model was simplified to fit the slide. Ask your agent for the details.",

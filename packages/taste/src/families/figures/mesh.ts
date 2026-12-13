@@ -39,7 +39,7 @@ const fields: Readonly<Record<string, readonly string[]>> = {
   tube: ["points", "radius", "segments", "smooth", "wall"],
   extrude: ["outline", "height", "holes", "bevel", "chamfer"],
   loft: ["sections", "power", "segments"],
-  mesh: ["vertices", "faces", "normals", "data", ...smoothFields],
+  mesh: ["vertices", "faces", "normals", "data", "stored", ...smoothFields],
 }
 
 const isShape = (value: unknown): value is Shape => typeof value === "object" && value !== null && !Array.isArray(value)
@@ -235,7 +235,12 @@ function wired(raw: Shape, emit: Emit) {
   if (given?.some((n) => length(n) < figureFacts.smallest)) refuse("give each mesh normal a direction, not [0, 0, 0]")
   const normalOf = given
     ? (at: number) => unit(given[at]!)
-    : creased(vertices.length, corners, facing, raw.data === undefined ? undefined : angled(vertices, corners, facing))
+    : creased(
+        vertices.length,
+        corners,
+        facing,
+        raw.data === undefined && raw.stored === undefined ? undefined : angled(vertices, corners, facing),
+      )
   corners.forEach((corner, index) => {
     const [a, b, c] = corner.map((at, slot): Vertex => ({ p: vertices[at]!, n: normalOf(at, index, slot) }))
     emit(a!, b!, c!)

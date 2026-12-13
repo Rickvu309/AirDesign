@@ -1,9 +1,10 @@
 import { embeddedPngLimits } from "@airdesign/doom"
-import { type TemplateNode, drawBlock, fixedFacts } from "../../tree/index.js"
+import { BlockPropertyError, type TemplateNode, drawBlock, fixedFacts } from "../../tree/index.js"
 import { arrange, type Labels } from "./callouts.js"
 import { fitted } from "./studio-png.js"
 import { rasterize, reduce } from "./studio-raster.js"
 import type { Studio } from "./studio-scene.js"
+import { shortDigest } from "./stored-mesh.js"
 import type { Flat } from "./camera.js"
 import { type Reach, extremes, inside, markOut } from "./studio-dimensions.js"
 import type { Measure } from "./studio-measure.js"
@@ -61,11 +62,21 @@ function compose(
 
 type Quality = "drag" | "view" | "print"
 
+function loaded(scene: Studio): Studio {
+  const [lost] = scene.missing
+  if (lost)
+    throw new BlockPropertyError(
+      "parts",
+      `figure: ${lost.name}: its stored model ${shortDigest(lost.sha256)} is not loaded, so the figure keeps its last drawing. Give the mesh as data from importModel`,
+    )
+  return scene
+}
+
 export function drawStudio(scene: Studio, quality: "drag" | "view"): ReturnType<typeof live>
 export function drawStudio(scene: Studio, quality: "print"): ReturnType<typeof printed>
 export function drawStudio(scene: Studio, quality: Quality): ReturnType<typeof live> | ReturnType<typeof printed>
 export function drawStudio(scene: Studio, quality: Quality) {
-  return quality === "print" ? printed(scene) : live(scene, quality)
+  return quality === "print" ? printed(loaded(scene)) : live(scene, quality)
 }
 
 function live(scene: Studio, quality: "drag" | "view") {
@@ -155,6 +166,7 @@ export function keptStudio(raw: Readonly<Record<string, unknown>>) {
 }
 
 export function paintStudio(scene: Studio | NonNullable<ReturnType<typeof keptStudio>>, room: Room) {
+  if ("missing" in scene) loaded(scene)
   if (!saved.has(scene.key) && "faces" in scene) keepStudio(printed(scene))
   use(scene.key)
   const view = saved.get(scene.key)!

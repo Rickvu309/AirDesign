@@ -9,7 +9,7 @@ dependencies:
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
-max_public_names: 23
+max_public_names: 25
 max_lines: 14200
 layout: ["*.ts", "LICENSE"]
 door:
@@ -26,3 +26,4 @@ door:
     checks.ts: [FigureProblem, figureProblems]
     studio-dimensions.ts: [Marked]
     studio-checks.ts: [studioRead]
+    stored-mesh.ts: [keepStoredMesh, waitingMeshesOf]

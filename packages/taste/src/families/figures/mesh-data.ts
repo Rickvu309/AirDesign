@@ -1,16 +1,20 @@
-import { unpack } from "../packed/index.js"
+import { unpack, unpackBytes } from "../packed/index.js"
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import { dot3, length, refuse, scale, sub, unit } from "./mesh-math.js"
+import { storedMeshOf, waitingCube } from "./stored-mesh.js"
 
 type Shape = Readonly<Record<string, unknown>>
 
 export function unpacked(shape: Shape): Shape {
-  if (shape.data === undefined) return shape
+  if (shape.data === undefined && shape.stored === undefined) return shape
   if (shape.vertices !== undefined || shape.faces !== undefined || shape.normals !== undefined)
     refuse("a mesh takes data, or vertices and faces, not both")
-  const { data, ...rest } = shape
-  return { ...rest, ...unpack(data) }
+  if (shape.data !== undefined && shape.stored !== undefined) refuse("a mesh takes data or stored, not both")
+  const { data, stored, ...rest } = shape
+  if (stored === undefined) return { ...rest, ...unpack(data) }
+  const bytes = storedMeshOf(stored)
+  return { ...rest, ...(bytes === undefined ? unpack(waitingCube) : unpackBytes(bytes)) }
 }
 
 export function angled(

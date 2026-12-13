@@ -5,6 +5,7 @@ import { triangulate, type Vertex } from "./mesh.js"
 import { machined } from "./mesh-machine.js"
 import { isSculpt, sculpt } from "./mesh-sculpt.js"
 import { fail } from "./scene-read.js"
+import { waitsForStored } from "./stored-mesh.js"
 
 export const meshBudget = counts({
   triangles: 120_000,
@@ -47,7 +48,8 @@ function full(): never {
 
 export function trianglesOf(shape: unknown, room: number, phase = 0, budget = { used: 0 }): Float64Array {
   const json = keyOf(shape)
-  const key = json === undefined || !phase ? json : `${String(phase)}:${json}`
+  const kept = json === undefined || waitsForStored(json) ? undefined : json
+  const key = kept === undefined || !phase ? kept : `${String(phase)}:${kept}`
   const found = key === undefined ? undefined : entries.get(key)
   const limit = room * meshBudget.triangle
   if (found) {

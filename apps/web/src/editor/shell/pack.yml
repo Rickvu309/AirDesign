@@ -31,7 +31,7 @@ door:
     canvas-anchor.ts: [anchorOffset]
     canvas-roomed.tsx: [Roomed]
     canvas.tsx: [CanvasCommands, DoomCanvas]
-    deck-slices.ts: [useDeckAssetUrls, useDeckMeasure]
+    deck-slices.ts: [useDeckAssetUrls, useDeckMeasure, useDeckStoredMeshes]
     editor-notice.ts: [useEditorNotice]
     editor-routes.ts: [editorRoutes]
     editor-start.ts: [EditorStart]

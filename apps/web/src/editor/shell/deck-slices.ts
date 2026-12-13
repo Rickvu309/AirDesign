@@ -1,6 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import { deckLocale, useDoomMeasure } from "@airdesign/render"
 import { assetsIn, useAssetUrls } from "@/editing/use-asset-urls"
+import { meshesIn, useStoredMeshes } from "@/editing/stored-meshes"
 import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
 
 const wholeView = (view: doom.Doom) => view
@@ -17,4 +18,8 @@ const sameAssets = (held: WithAssets, next: WithAssets) => sameIds(held.assets, 
 
 export function useDeckAssetUrls(deck: string, client: LiveView) {
   return useAssetUrls(deck, useDoomSlice(client, withAssets, sameAssets).view)
+}
+
+export function useDeckStoredMeshes(deck: string, client: LiveView): void {
+  useStoredMeshes(deck, useDoomSlice(client, meshesIn, sameIds))
 }

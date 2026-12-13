@@ -21,8 +21,9 @@ public:
   - slide-layout.ts
   - slide-screenshot-report.ts
   - slide-screenshots.ts
+  - stored-meshes.ts
   - trace-spark.ts
   - use-asset-urls.ts
   - use-slide-screenshots.ts
 max_public_names: 138
-max_lines: 2350
+max_lines: 2630
