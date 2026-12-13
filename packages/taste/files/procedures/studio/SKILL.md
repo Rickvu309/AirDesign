@@ -146,13 +146,13 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Al",f
 
 ## Print on a part
 
-A part's `print` lists up to 48 lines of text on its surface. Each turns and hides with the part.
+A part's `print` lists up to 48 lines of text on its surface, 160 across the scene. Each turns and hides with the part.
 
-- `text` is 1 to 64 characters. `size` is the capital height and `at` the centre, both in the part's own units.
+- `text` is 1 to 64 characters. Use basic Latin letters, digits, punctuation and symbols such as ° or ±. `size` is the capital height and `at` the centre, both in the part's own units.
 - `facing` +x, -x, +y, -y, +z or -z names the printed side. Text reads upright from that side, top toward +z, or +y on a z face.
 - `wrap` x, y or z wraps a label round that axis, for a bottle or ring. Put `at` on the axis at the label's height.
-- `turn` rotates it in degrees. `font` is Geist (default), Source Serif 4 or Source Code Pro. `bold:true` works in Geist.
-- Give `color` for matte ink or `material` for a studio material such as foil.
+- `turn` rotates it in degrees. `font` is Geist (default), Source Serif 4 or Source Code Pro. `bold:true` works in Geist. Other catalog fonts fall back to one of these three. Check `findings` for the match.
+- Give a six-digit hex `color` for matte ink or `material` for a studio material such as foil.
 - Seen from above, clockwise runs from +y toward -x. Put hour h at [-r*sin(30h°), r*cos(30h°)].
 
 ```

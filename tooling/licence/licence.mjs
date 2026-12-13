@@ -143,6 +143,7 @@ export const noticeText = (root, config) =>
     "- libvips (@img/sharp-libvips-*), which sharp loads in the API as a shared library. Licence: LGPL-3.0-or-later. Pass on its licence and notice, offer its source, and leave it replaceable.",
     "- The Sentry command-line tool (sentry), installed with @sentry/node and never run by AirDesign. Licence: FSL-1.1-Apache-2.0, which allows any use except one that competes with Sentry.",
     "",
+    ...config.thirdParty.flatMap(({ notice }) => (notice ? [read(root, notice).trim(), ""] : [])),
     `This file is written by ${write} from ${configFile} and the source lists it names.`,
     "",
   ].join("\n")

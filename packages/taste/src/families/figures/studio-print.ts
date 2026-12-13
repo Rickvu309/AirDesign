@@ -64,7 +64,12 @@ const facings = ["+x", "-x", "+y", "-y", "+z", "-z"] as const
 const axes = ["x", "y", "z"] as const
 const glyphs = table as PrintGlyphs
 const known = new Map([...glyphs.chars].map((char, at) => [char, at]))
-const families = Object.keys(glyphs.faces).filter((key) => !key.includes("|"))
+const faceIds = new Map([
+  [standard, "sans"],
+  ["Source Serif 4", "serif"],
+  ["Source Code Pro", "mono"],
+])
+const families = [...faceIds.keys()]
 const rate = Math.PI / figureFacts.halfTurn
 
 type Facing = (typeof facings)[number]
@@ -102,7 +107,7 @@ function faceFor(font: string, bold: boolean, where: string) {
   if (family === undefined)
     return fail("parts", `${where} font is a family from the font catalog, such as ${listed(families)}`)
   const held = families.includes(family.family) ? family.family : (fallbacks[family.category] ?? standard)
-  const key = bold && glyphs.faces[`${held}|bold`] ? `${held}|bold` : held
+  const key = bold && held === standard ? "sansBold" : faceIds.get(held)!
   return { face: key, font: family.family, drawnIn: held }
 }
 

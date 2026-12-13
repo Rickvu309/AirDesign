@@ -2,7 +2,7 @@
   "scale": 1000,
   "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u00b0\u00b1\u00b5\u00d7\u00f7\u00a9\u00ae\u2122\u20ac\u2212\u2013\u00bd\u00bc\u00be\u00b2\u00b3",
   "faces": {
-    "Geist": {
+    "sans": {
       "a": 1005,
       "d": 295,
       "g": [
@@ -183,7 +183,7 @@
         -26, -26, -50, -26
       ]
     },
-    "Geist|bold": {
+    "sansBold": {
       "a": 1005,
       "d": 295,
       "g": [
@@ -357,7 +357,7 @@
         -37, -50, -37, -22
       ]
     },
-    "Source Serif 4": {
+    "serif": {
       "a": 1036,
       "d": 335,
       "g": [
@@ -523,7 +523,7 @@
         -20, -20, -20, -20, -20, -20, -20, -20, -20, -60, -50, -51
       ]
     },
-    "Source Code Pro": {
+    "mono": {
       "a": 984,
       "d": 273,
       "g": [
