@@ -46,3 +46,21 @@ export function ownedRoute(
     .every((name, at) => links.some(({ from, to }) => from.trim() === route[at] && to.trim() === name))
   return route.every((name) => name !== "") && linked ? route : []
 }
+
+export function routeIn(
+  given: readonly string[],
+  route: { readonly given: readonly string[]; readonly sample: readonly string[] } | undefined,
+  parts: readonly { readonly name: string }[],
+  links: readonly ZoneLink[],
+  offline: readonly string[],
+  rankOf: ReadonlyMap<string, number>,
+): readonly string[] {
+  if (route === undefined) return given
+  const up = links.filter(({ from, to }) => !offline.includes(from.trim()) && !offline.includes(to.trim()))
+  return chosenRoute(
+    route.given.map((name) => name.trim()),
+    route.sample,
+    parts.map(({ name }) => name.trim()),
+    () => longestRoute(up, rankOf),
+  )
+}

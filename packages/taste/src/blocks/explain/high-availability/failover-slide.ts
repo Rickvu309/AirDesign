@@ -179,7 +179,7 @@ export function failoverSlide(
   for (const part of zoned) {
     const w = Math.min(wideOf(part), Math.floor(column) - pad)
     const y = zoneTop(zoneOf(part)) + tab + Math.round((zoneH - tab - cardH) / 2)
-    const center = fieldX + Math.round(column * (roles.indexOf(part.layer.trim()) + fixedFacts.half))
+    const center = fieldX + Math.round(column * roles.indexOf(part.layer.trim()) + column / 2)
     const left = center - Math.round(w / 2)
     boxes.set(part.name.trim(), { x: left, y, w, h: cardH })
     tiles.set(part.name.trim(), { x: center - memberTile / 2, y, w: memberTile, h: memberTile })

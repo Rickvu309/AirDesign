@@ -162,10 +162,11 @@ export function hubSlide(
     })
     const sourceAlone = lone(byName.get(from)!)
     const [sent, met] = [cards.get(from)!, cards.get(to)!]
+    const room = Math.ceil(said) + pad + pad
     const channel = sourceAlone
-      ? Math.max(startX + clear, sent.x + sent.w + pad)
+      ? Math.max(startX + pad, Math.min(Math.max(startX + clear, sent.x + sent.w + pad), fieldOf(toRank).left - room))
       : lone(byName.get(to)!)
-        ? Math.min(endX - clear, met.x - pad)
+        ? Math.min(endX - pad, Math.max(Math.min(endX - clear, met.x - pad), fieldOf(fromRank).right + room))
         : (fieldOf(fromRank).right + fieldOf(toRank).left) / 2
     const level = Math.abs(startY - endY) < 1
     const first = level ? endX - startX : channel - startX
