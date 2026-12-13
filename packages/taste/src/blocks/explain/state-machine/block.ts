@@ -137,7 +137,17 @@ const focusProp: Property<readonly string[] | null> = {
     value === null || (Array.isArray(value) && value.length <= 1 && value.every((each) => typeof each === "string")),
 }
 
-const transitionRef = /^\s*(.+?)\s*(?:->|→)\s*(.+?)\s*(?::\s*(.+?)\s*)?$/u
+function transitionRef(wanted: string): readonly [string, string, string | undefined] | null {
+  const arrow = wanted.includes("→") ? "→" : "->"
+  const at = wanted.indexOf(arrow)
+  if (at < 0) return null
+  const from = wanted.slice(0, at).trim()
+  const rest = wanted.slice(at + arrow.length)
+  const colon = rest.indexOf(":")
+  const to = (colon < 0 ? rest : rest.slice(0, colon)).trim()
+  const event = colon < 0 ? undefined : rest.slice(colon + 1).trim()
+  return from === "" || to === "" ? null : [from, to, event === "" ? undefined : event]
+}
 
 function litEdge(edges: readonly Edge[], focus: readonly string[] | null): string | undefined {
   if (focus === null)
