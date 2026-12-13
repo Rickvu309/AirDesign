@@ -49,6 +49,7 @@ export type RowsInput = {
   readonly snake?: boolean
   readonly upright?: boolean
   readonly plainTab?: boolean
+  readonly roomy?: boolean
   readonly spines?: { readonly top?: string; readonly bottom?: string; readonly middle?: string }
   readonly refuse: (field: string, note: string) => never
 }
@@ -153,39 +154,58 @@ function tiers(input: RowsInput, kit: Kit): readonly Kit[] {
   ]
 }
 
-function fitted(given: RowsInput, kit: Kit): Rows {
+const leveled = (kit: Kit, values: Readonly<Record<string, number>>): Kit =>
+  Object.assign(Object.create(kit) as Kit, {
+    number: (reference: `{${string}}`) => values[reference] ?? kit.number(reference),
+  })
+
+function fitted(given: RowsInput, plain: Kit): Rows {
   const limit = given.fill || 0
+  const kit = limit === 0 ? leveled(plain, { "{sizing.rows.level}": 0 }) : plain
   const input = limit === 0 && given.fillHeight === undefined ? { ...given, fillHeight: 0 } : given
   let last: Rows | undefined
   let failure: unknown
   for (const each of tiers(input, kit)) {
     try {
       const laid = filled(input, each)
-      if (limit > 0 && laid.width <= limit) return laid
       last = limit > 0 || last === undefined || laid.width < last.width ? laid : last
+      if (limit > 0 && laid.width <= limit) break
     } catch (error) {
       failure = error
     }
   }
   if (last === undefined) {
+    if (given.roomy === true && kit.number("{sizing.rows.level}") > 0)
+      return fitted(given, leveled(plain, { "{sizing.rows.level}": 0 }))
     if (failure instanceof NoGutter && given.above === true && !given.plainTab)
-      return fitted({ ...given, plainTab: true }, kit)
+      return fitted({ ...given, plainTab: true }, plain)
     throw failure
   }
   const tall = input.fillHeight
   if (tall === undefined || last.height <= tall) return last
-  try {
-    const short = Object.assign(Object.create(kit) as Kit, {
-      number: (reference: `{${string}}`) => (reference === "{sizing.rows.short}" ? 1 : kit.number(reference)),
-    })
-    for (const each of tiers(input, short)) {
-      const laid = filled(input, each)
-      if (laid.width <= limit) return laid.height < last.height ? laid : last
+  const best = last
+  const smaller = [
+    ...(kit.number("{sizing.rows.level}") > 0 ? [leveled(kit, { "{sizing.rows.level}": 0 })] : []),
+    leveled(kit, { "{sizing.rows.level}": 0, "{sizing.rows.short}": 1 }),
+  ]
+  let least = best
+  for (const each of smaller)
+    for (const tier of tiers(input, each)) {
+      const laid = attempt(() => filled(input, tier))
+      if (laid === undefined || laid.width > limit) continue
+      if (laid.height <= tall) return laid
+      if (laid.height < least.height) least = laid
+      break
     }
+  return least
+}
+
+function attempt(lay: () => Rows): Rows | undefined {
+  try {
+    return lay()
   } catch {
-    return last
+    return undefined
   }
-  return last
 }
 
 function filled(input: RowsInput, kit: Kit): Rows {
@@ -281,7 +301,7 @@ function remembered(kit: Kit): Kit {
 
 export function rowsLayout(input: RowsInput, plain: Kit): Rows {
   const row = input.above === true
-  const given = remembered(plain)
+  const given = input.roomy === true ? remembered(plain) : leveled(remembered(plain), { "{sizing.rows.level}": 0 })
   const kit: Kit = row
     ? Object.assign(Object.create(given) as Kit, {
         number: (reference: `{${string}}`) =>

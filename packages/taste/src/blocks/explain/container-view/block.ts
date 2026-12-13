@@ -109,6 +109,7 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
       above: single,
       snake: chain !== undefined,
       upright: single,
+      roomy: single,
       gap: {
         column: kit.number("{sizing.containerView.columnGap}"),
         row: kit.tight("{sizing.containerView.rowGap}"),

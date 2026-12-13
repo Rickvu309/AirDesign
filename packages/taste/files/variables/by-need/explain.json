@@ -61,7 +61,7 @@
     "sizing.edgeNetwork.colocated": 128,
     "sizing.edgeNetwork.minSpan": 0.05,
     "sizing.rows.icons": 1,
-    "sizing.rows.level": 0,
+    "sizing.rows.level": 1,
     "sizing.rows.short": 0,
     "sizing.rows.text.w": 288,
     "sizing.rows.tile": "{size.72}",

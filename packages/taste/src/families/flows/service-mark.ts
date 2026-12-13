@@ -15,7 +15,7 @@ export type ServiceWords = {
 export type ServiceLook = "path" | "plain"
 
 const ink = counts({ ring: 0.46, field: 1 })
-const symbolShare = counts({ lucide: 0.65 })
+const symbolShare = counts({ lucide: 0.78 })
 
 const box = ({ x, y, w, h }: Rect) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 const fixed = { w: "fixed", h: "fixed" } as const
@@ -28,8 +28,8 @@ export function serviceSizes(kit: Kit) {
   }
 }
 
-const nameStyle = ({ short, level = 0 }: ServiceWords) => (short === true ? "body2" : level > 0 ? "heading" : "body")
-const roleStyle = ({ level = 0 }: ServiceWords) => (level > 1 ? "body2" : "caption")
+const nameStyle = ({ short, level = 0 }: ServiceWords) => (short === true ? "body2" : level > 1 ? "heading" : "body")
+const roleStyle = ({ short, level = 0 }: ServiceWords) => (short !== true && level > 0 ? "body2" : "caption")
 
 export function serviceText(words: ServiceWords, kit: Kit, width?: number) {
   const name = kit.labelSize(`**${words.name.trim()}**`, nameStyle(words), width)
