@@ -163,9 +163,9 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
   }
 })
 
-it("keeps the studio guide and each of its topic pages at most half full", async () => {
+it("keeps the studio guide, its topic pages and each product and mechanism recipe at most half full", async () => {
   const decks = memoryDecks(() => suite[0]!.task.deck())
-  const pages = guides().filter(({ name }) => name === "studio" || name.startsWith("studio-"))
+  const pages = guides().filter(({ name }) => /^(studio|products?|mechanisms?)(-|$)/.test(name))
   expect(pages.length).toBeGreaterThan(1)
   for (const { name } of pages) {
     const answer = await callTool("airdesign_read_skill", { name }, { agent: "eval", mint: () => "studio" }, decks)
