@@ -1,4 +1,5 @@
 import { counts } from "../../tree/index.js"
+import { solidFacts } from "./solids/index.js"
 
 export const figureCaps = counts({
   parts: 200,
@@ -17,7 +18,7 @@ export const figureCaps = counts({
 })
 
 export const figureFacts = counts({
-  reach: 5000,
+  ...solidFacts,
   smallest: 0.01,
   nameLength: 40,
   labelLength: 60,
@@ -32,10 +33,7 @@ export const figureFacts = counts({
   highestElevation: 80,
   startAzimuth: 40,
   startElevation: 30,
-  triple: 3,
-  halfTurn: 180,
   quarterTurn: 90,
-  half: 0.5,
   cornerSteps: 3,
   circleSteps: 16,
   shades: 4,

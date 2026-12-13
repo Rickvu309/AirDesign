@@ -1,8 +1,6 @@
-import { counts } from "../../tree/index.js"
-import type { Point } from "./camera.js"
-import { figureFacts } from "./facts.js"
+import { counts } from "../../../tree/index.js"
 import { edgeOf, numbering } from "./mesh-boolean-faces.js"
-import { type Vertex, add, cross, dot3, length, scale, sub, unit } from "./mesh-math.js"
+import { type Point, solidFacts, type Vertex, add, cross, dot3, length, scale, sub, unit } from "./vectors.js"
 
 type Flat = { readonly v: readonly Vertex[]; readonly n: Point }
 
@@ -24,7 +22,7 @@ function lineOf(from: Point, to: Point) {
 }
 
 function thin(loop: readonly Point[], n: Point) {
-  if (loop.length < figureFacts.triple) return true
+  if (loop.length < solidFacts.triple) return true
   let area = 0,
     rim = 0
   loop.forEach((p, at) => {

@@ -1,9 +1,21 @@
-import { counts } from "../../tree/index.js"
-import type { Point } from "./camera.js"
-import { figureFacts } from "./facts.js"
+import { counts } from "../../../tree/index.js"
 import { faces } from "./mesh-boolean-faces.js"
 import { between, welded } from "./mesh-boolean-weld.js"
-import { type Emit, type Vertex, add, cross, dot3, length, radiansPer, refuse, scale, sub, unit } from "./mesh-math.js"
+import {
+  type Point,
+  solidFacts,
+  type Emit,
+  type Vertex,
+  add,
+  cross,
+  dot3,
+  length,
+  radiansPer,
+  refuse,
+  scale,
+  sub,
+  unit,
+} from "./vectors.js"
 
 type Shape = Readonly<Record<string, unknown>>
 type Polygon = { readonly v: readonly Vertex[]; readonly n: Point; readonly w: number; readonly from?: Source }
@@ -51,7 +63,7 @@ function spend(units: number) {
 function triple(raw: unknown, field: string, least: number, most: number): Point {
   if (
     !Array.isArray(raw) ||
-    raw.length !== figureFacts.triple ||
+    raw.length !== solidFacts.triple ||
     !raw.every(
       (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= least && value <= most,
     )
@@ -145,8 +157,8 @@ function split(
         behind.push(cut)
       }
     })
-    if (ahead.length >= figureFacts.triple) front.push({ ...polygon, v: ahead })
-    if (behind.length >= figureFacts.triple) back.push({ ...polygon, v: behind })
+    if (ahead.length >= solidFacts.triple) front.push({ ...polygon, v: ahead })
+    if (behind.length >= solidFacts.triple) back.push({ ...polygon, v: behind })
   }
 }
 
@@ -183,7 +195,7 @@ function splitter(polygons: readonly Polygon[]): Polygon {
 function separation(list: readonly Polygon[]): { n: Point; w: number } | undefined {
   let best: { n: Point; w: number } | undefined
   let balance = Number.POSITIVE_INFINITY
-  for (let axis = 0; axis < figureFacts.triple; axis++) {
+  for (let axis = 0; axis < solidFacts.triple; axis++) {
     const spans = list.map(({ v }) => {
       let low = Infinity,
         high = -Infinity
@@ -300,7 +312,7 @@ function boundsOf(polygons: readonly Polygon[]): Bounds {
   const high: [number, number, number] = [-Infinity, -Infinity, -Infinity]
   for (const { v } of polygons)
     for (const { p } of v)
-      for (let axis = 0; axis < figureFacts.triple; axis++) {
+      for (let axis = 0; axis < solidFacts.triple; axis++) {
         low[axis] = Math.min(low[axis]!, p[axis]!)
         high[axis] = Math.max(high[axis]!, p[axis]!)
       }
@@ -376,9 +388,9 @@ function together(op: Op, groups: Polygon[][]): Polygon[] {
 }
 
 function placed(raw: Shape): (vertex: Vertex) => Vertex {
-  const at = raw.at === undefined ? ([0, 0, 0] as Point) : triple(raw.at, "at", -figureFacts.reach, figureFacts.reach)
+  const at = raw.at === undefined ? ([0, 0, 0] as Point) : triple(raw.at, "at", -solidFacts.reach, solidFacts.reach)
   const turn =
-    raw.rotate === undefined ? undefined : rotation(triple(raw.rotate, "rotate", -figureFacts.reach, figureFacts.reach))
+    raw.rotate === undefined ? undefined : rotation(triple(raw.rotate, "rotate", -solidFacts.reach, solidFacts.reach))
   const size =
     raw.scale === undefined ? undefined : triple(raw.scale, "scale", booleanFacts.leastScale, booleanFacts.mostScale)
   return ({ p, n }) => {
@@ -403,7 +415,7 @@ function solid(raw: unknown, draw: Draw, depth: number, total: { triangles: numb
   if (isBoolean(bare)) return combined(bare, draw, depth + 1, total).map((polygon) => moved(polygon, move))
   const polygons: Polygon[] = []
   draw(bare, (a, b, c) => {
-    spend(figureFacts.triple)
+    spend(solidFacts.triple)
     total.triangles += 1
     if (total.triangles > booleanFacts.mostTriangles)
       refuse(
@@ -425,9 +437,9 @@ function joinedOf(last: Polygon, next: Polygon): Polygon | undefined {
   for (let at = 0; at < last.v.length; at++) {
     const from = last.v[at]!
     const to = last.v[(at + 1) % last.v.length]!
-    for (let side = 0; side < figureFacts.triple; side++) {
-      if (!same(next.v[side]!, to) || !same(next.v[(side + 1) % figureFacts.triple]!, from)) continue
-      const v = [...last.v.slice(0, at + 1), next.v[(side + 2) % figureFacts.triple]!, ...last.v.slice(at + 1)]
+    for (let side = 0; side < solidFacts.triple; side++) {
+      if (!same(next.v[side]!, to) || !same(next.v[(side + 1) % solidFacts.triple]!, from)) continue
+      const v = [...last.v.slice(0, at + 1), next.v[(side + 2) % solidFacts.triple]!, ...last.v.slice(at + 1)]
       const convex = v.every((here, index) => {
         const before = v[(index + v.length - 1) % v.length]!
         const after = v[(index + 1) % v.length]!

@@ -1,6 +1,6 @@
 import { counts } from "../../tree/index.js"
 import { figureCaps } from "./facts.js"
-import { boolean, checkBooleanWork, isBoolean } from "./mesh-boolean.js"
+import { boolean, checkBooleanWork, isBoolean } from "./solids/index.js"
 import { triangulate, type Vertex } from "./mesh.js"
 import { machined } from "./mesh-machine.js"
 import { isSculpt, sculpt } from "./mesh-sculpt.js"
