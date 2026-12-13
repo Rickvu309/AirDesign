@@ -118,7 +118,7 @@ function thingOf(raw: Readonly<Record<string, unknown>>, at: number, field: stri
     refuse(`${where}.size`, `give size as [width, depth, height] in metres from 0 to ${String(caps.reach)}`)
   const size: Point = [given[0], given[1], flatKinds.includes(kind) ? 0 : (given[2] ?? sizes.get(kind)![2])]
   const empty =
-    kind === "fence"
+    kind === "fence" || kind === "lanterns"
       ? size[0] + size[1] < f.smallest || size[2] < f.smallest
       : flatKinds.includes(kind)
         ? size[0] < f.smallest || size[1] < f.smallest

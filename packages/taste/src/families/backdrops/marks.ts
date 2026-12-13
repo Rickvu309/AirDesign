@@ -23,8 +23,26 @@ export type Line = {
 }
 export type Mark = Face | Line
 
-export const solidKinds = ["building", "box", "shelf", "desk", "chair", "bed"] as const
-export const kinds = [...solidKinds, "stairs", "fence", "pole", "road", "tiles", "tracks", "lights", "room"] as const
+export const solidKinds = ["building", "box", "shelf", "desk", "chair", "bed", "cabinet", "stool", "screen"] as const
+export const kinds = [
+  ...solidKinds,
+  "stairs",
+  "fence",
+  "pole",
+  "road",
+  "tiles",
+  "tracks",
+  "lights",
+  "room",
+  "roof",
+  "awning",
+  "pot",
+  "lantern",
+  "lamp",
+  "lanterns",
+  "beams",
+  "gate",
+] as const
 export type Kind = (typeof kinds)[number]
 
 export type Thing = {

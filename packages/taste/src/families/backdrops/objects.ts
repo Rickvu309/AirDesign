@@ -1,5 +1,6 @@
 import { type Flat, type Point, type View, facing } from "./camera.js"
 import { backdropFacts as f } from "./facts.js"
+import { fittingOf } from "./fittings.js"
 import { flat } from "./ground.js"
 import {
   type Mark,
@@ -127,10 +128,10 @@ function boxPiece(thing: Thing, lo: Point, hi: Point, index: number, details = t
       for (const wall of seen) {
         const shaded = turnedAway(wall, light)
         const lit = wall === half ? "haze" : "paper"
-        marks.push(
-          face(rectOn(wall, 0, wall.run, 0, height), shaded ? (night ? "shade" : "mist") : night ? "tone" : lit),
-        )
+        const paint = shaded ? (night ? "shade" : "mist") : night ? "tone" : lit
+        marks.push(face(rectOn(wall, 0, wall.run, 0, height), paint))
         if (!details) continue
+        if ((thing.front ?? "near") === wall.side) marks.push(...frontOf(thing, wall, height, paint))
         const glazed = thing.windows !== undefined && (thing.front === undefined || thing.front === wall.side)
         if (glazed) {
           const lit = (i: number, j: number): Paint =>
@@ -160,6 +161,36 @@ function boxPiece(thing: Thing, lo: Point, hi: Point, index: number, details = t
       return [marks]
     },
   }
+}
+
+function frontOf(thing: Thing, wall: Wall, height: number, paint: Paint): readonly Mark[] {
+  const on = (u: number, v: number) => plus(plus(wall.origin, wall.along, u), up, v)
+  if (thing.kind === "cabinet") {
+    const [columns, rows] = [Math.max(1, Math.round(wall.run / f.doorCell)), height > f.doorTall ? 2 : 1]
+    const [cw, ch, inset] = [wall.run / columns, height / rows, f.shelfLip]
+    return Array.from({ length: columns * rows }, (_, at) => {
+      const [i, j] = [at % columns, Math.floor(at / columns)]
+      return face(
+        rectOn(wall, cw * i + inset, cw * (i + 1) - inset, ch * j + inset, ch * (j + 1) - inset),
+        paint,
+        "ring",
+        "thin",
+      )
+    })
+  }
+  if (thing.kind !== "screen") return []
+  const [columns, rows] = thing.grid ?? [
+    Math.max(1, Math.round(wall.run / f.lattice)),
+    Math.max(1, Math.round(height / f.lattice)),
+  ]
+  return [
+    ...Array.from({ length: columns - 1 }, (_, i) =>
+      fineLine([on((wall.run * (i + 1)) / columns, 0), on((wall.run * (i + 1)) / columns, height)]),
+    ),
+    ...Array.from({ length: rows - 1 }, (_, j) =>
+      fineLine([on(0, (height * (j + 1)) / rows), on(wall.run, (height * (j + 1)) / rows)]),
+    ),
+  ]
 }
 
 const part = (thing: Thing, suffix: string, lo: Point, hi: Point, index: number) =>
@@ -398,7 +429,9 @@ export function piecesOf(things: readonly Thing[]): readonly Piece[] {
   return things.flatMap((thing, index): readonly Piece[] => {
     const hi = plus(thing.at, thing.size)
     if (thing.kind === "room") return [room(thing)]
-    if (thing.kind === "desk" || thing.kind === "chair") return furniture(thing, index)
+    if (thing.kind === "desk" || thing.kind === "chair" || thing.kind === "stool") return furniture(thing, index)
+    const fitting = fittingOf(thing, (whole, suffix, lo, top) => part(whole, suffix, lo, top, index))
+    if (fitting !== undefined) return fitting
     if (thing.kind === "bed") return bed(thing, index)
     if (thing.kind === "stairs") return [stairs(thing)]
     if (thing.kind === "fence") return [fence(thing)]
