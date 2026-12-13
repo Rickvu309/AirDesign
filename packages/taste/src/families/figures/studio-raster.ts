@@ -161,6 +161,7 @@ function rigOf(key: Point) {
 
 function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear?: Float32Array) {
   const { width, height, ids, depth, normals, x0, y0, scale, front, glassDepth, glassNormals } = pass
+  const patterns = new Map([...scene.patterns].filter(([, pattern]) => pattern.visible(scale)))
   const output = new Uint8ClampedArray(width * height * pixel.channels)
   const tolerance = quick ? sampling.dragNormal : sampling.sameNormal
   const rowChannels = normals.length / height
@@ -223,7 +224,14 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
   let vx = 0,
     vy = 0,
     vz = 1
-  const lit = (part: number, nx: number, ny: number, nz: number, wx: number, wy: number, wz: number, ao: number) => {
+  const lit = (id: number, nx: number, ny: number, nz: number, wx: number, wy: number, wz: number, ao: number) => {
+    const part = partAt(id)
+    const detail = patterns.size ? patterns.get(id)?.sample(wx, wy, wz, scale, nx, ny, nz) : undefined
+    if (detail) {
+      nx = detail.x
+      ny = detail.y
+      nz = detail.z
+    }
     const { color, emission, roughness, f0, albedo, blur, power, coat } = finishes[part]!
     const along = nx * vx + ny * vy + nz * vz
     const cosV = Math.max(surface.minimumCos, along)
@@ -248,7 +256,7 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
       const f = f0[j]!
       const spec =
         reflected * (f * scaleTerm + biasTerm) * (1 + f * ((scaleTerm + biasTerm) ** -1 - 1)) * specularOcclusion
-      body[j] = scene.exposure * (albedo[j]! * diffuse + spec) * under
+      body[j] = scene.exposure * (albedo[j]! * diffuse + spec) * under * (detail?.tone ?? 1)
       shine[j] = scene.exposure * (coatLight + color[j]! * emission)
     }
     return cosV
@@ -265,7 +273,7 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
         nz = normals[i * pixel.rgb + 2]!
       const texture = grain?.(wx, wy, depth[i]!, scale, nx, ny, nz) ?? 1
       const pair = (x - (x % 2)) * pixel.rgb
-      if (sample && (x % 2 || y % 2)) {
+      if (sample && (x % 2 || y % 2) && !(patterns.size && (patterns.has(ids[i]!) || (glass && patterns.has(glass))))) {
         const ref = i - (x % 2) - (y % 2) * width
         if (
           ids[ref] === ids[i] &&
@@ -294,7 +302,7 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
       vy = -py * toEye
       vz = toEye
       if (ids[i]) {
-        lit(partAt(ids[i]!), nx, ny, nz, wx, wy, depth[i]!, occlusion?.(x, y, i, nx, ny, nz) ?? 1)
+        lit(ids[i]!, nx, ny, nz, wx, wy, depth[i]!, occlusion?.(x, y, i, nx, ny, nz) ?? 1)
         for (let j = 0; j < pixel.rgb; j++) {
           if (grain && base && gloss && !(x % 2 || y % 2)) {
             base[pair + j] = body[j]!
@@ -310,7 +318,7 @@ function shade(scene: Studio, pass: Pass, quick: boolean, sample: boolean, clear
         through = clear![part]!,
         { color, tint, darkest } = finishes[part]!
       const cosV = lit(
-        part,
+        glass,
         glassNormals[i * pixel.rgb]!,
         glassNormals[i * pixel.rgb + 1]!,
         glassNormals[i * pixel.rgb + 2]!,

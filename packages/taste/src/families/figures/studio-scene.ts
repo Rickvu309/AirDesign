@@ -7,6 +7,7 @@ import { number, triple, place, nameOf, readCamera, readPose, readGroups, type P
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import { grainOf, type Grain } from "./studio-grain.js"
+import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
 import { faceId } from "./studio-anchors.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
@@ -46,6 +47,7 @@ export type Surface = {
   transmission: number
   emission: number
   grain?: Grain
+  pattern?: Pattern
 }
 
 type Finish = Pick<Surface, "metalness" | "roughness" | "coat"> & {
@@ -99,24 +101,28 @@ function surfaces(raw: unknown) {
       "transmission",
       "emission",
       "grain",
+      "pattern",
     ])
     const name = nameOf(mat.name, "material name")
     if (byName.has(name)) return fail("studio", "two materials named " + name)
+    const pattern = mat.pattern === undefined ? undefined : patternSpec(mat.pattern, name)
     const finish =
       typeof mat.finish === "string" && Object.hasOwn(finishes, mat.finish) ? finishes[mat.finish] : undefined
     if (mat.finish !== undefined && !finish)
       return fail("studio", name + " finish is one of " + Object.keys(finishes).join(", "))
+    const base = finish ?? (pattern && patternFinish(pattern))
     byName.set(name, {
+      ...(pattern && { pattern }),
       ...(mat.grain === undefined ? {} : { grain: grainSpec(mat.grain, name) }),
-      color: mat.color === undefined && finish ? [finish.red, finish.green, finish.blue] : colorOf(mat.color, name),
-      metalness: mat.metalness === undefined ? (finish?.metalness ?? 0) : unit(mat.metalness, name + " metalness"),
+      color: mat.color === undefined && base ? [base.red, base.green, base.blue] : colorOf(mat.color, name),
+      metalness: mat.metalness === undefined ? (base?.metalness ?? 0) : unit(mat.metalness, name + " metalness"),
       roughness:
         mat.roughness === undefined
-          ? (finish?.roughness ?? lighting.roughness)
+          ? (base?.roughness ?? lighting.roughness)
           : unit(mat.roughness, name + " roughness"),
       transmission:
-        mat.transmission === undefined ? (finish?.transmission ?? 0) : unit(mat.transmission, name + " transmission"),
-      coat: mat.coat === undefined ? (finish?.coat ?? 0) : unit(mat.coat, name + " coat"),
+        mat.transmission === undefined ? (base?.transmission ?? 0) : unit(mat.transmission, name + " transmission"),
+      coat: mat.coat === undefined ? (base?.coat ?? 0) : unit(mat.coat, name + " coat"),
       emission: number(0, lighting.maxEmission)(mat.emission === undefined ? 0 : mat.emission, name + " emission"),
     })
   }
@@ -131,6 +137,7 @@ export type Studio = {
   apart: number
   faces: Faces
   surfaces: Surface[]
+  patterns: ReadonlyMap<number, ReturnType<typeof patternOf>>
   grains: ReadonlyMap<number, ReturnType<typeof grainOf>>
   names: string[]
   pins: readonly Pin[]
@@ -193,6 +200,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   let buffer = new Float64Array(stride * model.initialFaces),
     used = 0
   const paints: Surface[] = []
+  const patterns = new Map<number, ReturnType<typeof patternOf>>()
   const grains = new Map<number, ReturnType<typeof grainOf>>()
   const view = viewOf(camera)
   for (const [id, p] of parts.entries()) {
@@ -235,21 +243,19 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         [b0, b1, b2] = screen(rot(0, 1, 0)),
         [c0, c1, c2] = screen(rot(0, 0, 1))
       const [mx, my, mz] = screen([tx, ty, tz])
-      const grain = paints[id]!.grain
-      if (grain?.strength)
-        grains.set(
-          faceId(id, i) + 1,
-          grainOf(
-            grain,
-            [mx, my, mz],
-            [
-              [a0, a1, a2],
-              [b0, b1, b2],
-              [c0, c1, c2],
-            ],
-            [sx, sy, sz],
-          ),
-        )
+      const { grain, pattern } = paints[id]!
+      if (grain?.strength || pattern) {
+        const center: Point = [mx, my, mz]
+        const axes = [
+          [a0, a1, a2],
+          [b0, b1, b2],
+          [c0, c1, c2],
+        ] as const
+        const size: Point = [sx, sy, sz]
+        const pixel = faceId(id, i) + 1
+        if (grain?.strength) grains.set(pixel, grainOf(grain, center, axes, size))
+        if (pattern && (pattern.strength || pattern.bump)) patterns.set(pixel, patternOf(pattern, center, axes, size))
+      }
       return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
     })
     try {
@@ -295,6 +301,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     faces: buffer.subarray(0, used),
     surfaces: paints,
     grains,
+    patterns,
     lit,
     light,
     exposure,
