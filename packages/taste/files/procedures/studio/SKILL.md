@@ -5,7 +5,7 @@ description: "Run this to render realistic 3D products and detailed components w
 
 # Studio
 
-See `figure` for technical drawings.
+See `figure` for technical drawings. Try `study` models.
 
 ## Draw a detailed component
 

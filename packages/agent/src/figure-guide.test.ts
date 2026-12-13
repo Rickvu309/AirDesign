@@ -309,6 +309,20 @@ describe("the figure guide", () => {
     },
   )
 
+  it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
+    const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
+    expect(example, "the worked example holds a code block").toBeDefined()
+    const answer = await run(
+      `${example!}\n;[figure.parts.length, figure.parts.filter((each) => each.tone === "lit" && each.kind !== "arrow").length]`,
+    )
+    expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
+    expect(answer.fields.problems).toEqual([])
+    const [parts, litParts] = answer.fields.result as readonly number[]
+    expect(parts).toBeGreaterThanOrEqual(30)
+    expect(litParts).toBe(1)
+  })
+
+  const study = guide("study")?.markdown ?? ""
   const models = [
     "heart",
     "brain",
@@ -324,7 +338,8 @@ describe("the figure guide", () => {
   ]
   it.each(models)("draws every label in the %s study recipe", { timeout: scriptLimits.ms }, async (model) => {
     const name = `study-${model}`
-    expect(studio).toContain(name)
+    expect(studio).toContain("`study`")
+    expect(study).toContain(name)
     const page = guide(name)
     expect(page?.listed).toBe(false)
     expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
@@ -343,19 +358,6 @@ describe("the figure guide", () => {
     const [labels, visible] = saved.fields.result as string[][]
     expect(labels!.length).toBeGreaterThanOrEqual(3)
     expect(visible).toEqual(labels)
-  })
-
-  it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
-    const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
-    expect(example, "the worked example holds a code block").toBeDefined()
-    const answer = await run(
-      `${example!}\n;[figure.parts.length, figure.parts.filter((each) => each.tone === "lit" && each.kind !== "arrow").length]`,
-    )
-    expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
-    expect(answer.fields.problems).toEqual([])
-    const [parts, litParts] = answer.fields.result as readonly number[]
-    expect(parts).toBeGreaterThanOrEqual(30)
-    expect(litParts).toBe(1)
   })
 
   const section = markdown.split("## When it refuses")[1]?.split("\n## ")[0] ?? ""
