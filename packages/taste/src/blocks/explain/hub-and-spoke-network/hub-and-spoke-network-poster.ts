@@ -41,6 +41,7 @@ export function hubPoster(
     )
   const shared = sharedTransport(links)
   const marks: readonly PosterMark[] = [
+    { mark: "frame", words: "Dashed frame: virtual network (VNet)" },
     ...(shared === undefined ? [] : [{ mark: "line" as const, words: `Unlabelled line: ${shared}` }]),
     { mark: "route", words: "Thick line: the route" },
   ]
