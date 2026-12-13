@@ -3,6 +3,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { guide } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
+import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
@@ -146,7 +147,7 @@ describe("the figure guide", () => {
       expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
       expect(made.fields.problems).toEqual([])
       inspect = (script) => send(`const target = ${JSON.stringify(made.fields.result)};\n${script}`)
-    })
+    }, scriptLimits.ms)
 
     it("keeps both labels on the saved figure", async () => {
       const answer = await inspect("get({target}).origin.props.pins")
@@ -156,7 +157,7 @@ describe("the figure guide", () => {
       ])
     })
 
-    it("cuts open only the outer race in a later agent call", async () => {
+    it("cuts open only the outer race in a later agent call", { timeout: scriptLimits.ms }, async () => {
       const answer = await inspect(`${examples[1]}
 ;get({target}).origin.props.parts.map(p=>[p.name,p.shape.sweep??360])`)
       expect(answer.ok, JSON.stringify(answer.fields).slice(0, 600)).toBe(true)
@@ -169,18 +170,22 @@ describe("the figure guide", () => {
     })
   })
 
-  it("draws the glass bottle from the guide with a shaped body and ground shadow", async () => {
-    const script = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Render a product")[1] ?? "")?.[1]
-    expect(script).toBeDefined()
-    const send = await newDeck()
-    const made = await send(script!)
-    expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
-    expect(made.fields.problems).toEqual([])
-    const saved = await send(
-      `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground]`,
-    )
-    expect(saved.fields.result).toEqual(["loft", "glass", 0.5])
-  })
+  it(
+    "draws the glass bottle from the guide with a shaped body and ground shadow",
+    { timeout: scriptLimits.ms },
+    async () => {
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## Render a product")[1] ?? "")?.[1]
+      expect(script).toBeDefined()
+      const send = await newDeck()
+      const made = await send(script!)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+      expect(made.fields.problems).toEqual([])
+      const saved = await send(
+        `const p = get({target:${JSON.stringify(made.fields.result)}}).origin.props; [p.parts[0].shape.kind,p.studio.materials[0].finish,p.studio.ground]`,
+      )
+      expect(saved.fields.result).toEqual(["loft", "glass", 0.5])
+    },
+  )
 
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
