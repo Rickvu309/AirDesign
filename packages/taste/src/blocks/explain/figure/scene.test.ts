@@ -111,7 +111,7 @@ describe("figure scene", () => {
       "figure: camera takes azimuth and elevation in degrees; drop script",
     )
     expect(refusal({ ...sample(), pose: { apart: 0, html: "<b>x</b>" } })).toBe(
-      "figure: pose takes apart, a number from 0 to 1; drop html",
+      "figure: pose takes apart, a number from 0 to 1, and parts; drop html",
     )
   })
 
