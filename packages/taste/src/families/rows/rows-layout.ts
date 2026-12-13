@@ -75,14 +75,16 @@ function bands(parts: readonly ZonePart[], zones: readonly Zone[], refuse: RowsI
   return { enclosed, people: outside.filter(person), side: outside.filter((part) => !person(part)) }
 }
 
-const wordsOf = ({ name, does, technology }: ZonePart): ServiceWords => ({
-  name,
-  role: does.split("\n")[0] ?? "",
-  technology: [...does.split("\n").slice(1), technology]
+function wordsOf({ name, does, technology }: ZonePart, kit: Kit): ServiceWords {
+  const role = does.split("\n")[0]?.trim() ?? ""
+  const told = [...does.split("\n").slice(1), technology]
     .map((line) => line.trim())
     .filter(Boolean)
-    .join(", "),
-})
+    .join(", ")
+  return kit.number("{sizing.rows.short}") > 0
+    ? { name, role: [role, told].filter(Boolean).join(", "), technology: "", short: true }
+    : { name, role, technology: told }
+}
 
 const besideTile = (kit: Kit) => {
   const { tile, gap } = serviceSizes(kit)
@@ -90,7 +92,7 @@ const besideTile = (kit: Kit) => {
 }
 
 function cardHeight(part: ZonePart, width: number, kit: Kit) {
-  return serviceFootprint(wordsOf(part), kit, Math.max(1, width - besideTile(kit))).h
+  return serviceFootprint(wordsOf(part, kit), kit, Math.max(1, width - besideTile(kit) - kit.number("{space.050}"))).h
 }
 
 function longestWord(parts: readonly ZonePart[], kit: Kit) {
@@ -107,7 +109,7 @@ function longestWord(parts: readonly ZonePart[], kit: Kit) {
 export function cardWidthOf(parts: readonly ZonePart[], kit: Kit) {
   const most = besideTile(kit) + Math.max(kit.number("{sizing.rows.text.w}"), longestWord(parts, kit))
   const slack = 0
-  return Math.min(most, slack + Math.max(...parts.map((part) => serviceFootprint(wordsOf(part), kit).w)))
+  return Math.min(most, slack + Math.max(...parts.map((part) => serviceFootprint(wordsOf(part, kit), kit).w)))
 }
 
 type Rows = {
@@ -152,6 +154,19 @@ function fitted(input: RowsInput, kit: Kit): Rows {
     }
   }
   if (last === undefined) throw failure
+  const tall = input.fillHeight
+  if (tall === undefined || last.height <= tall) return last
+  try {
+    const short = Object.assign(Object.create(kit) as Kit, {
+      number: (reference: `{${string}}`) => (reference === "{sizing.rows.short}" ? 1 : kit.number(reference)),
+    })
+    for (const each of tiers(input, short)) {
+      const laid = filled(input, each)
+      if (laid.width <= limit) return laid.height < last.height ? laid : last
+    }
+  } catch {
+    return last
+  }
   return last
 }
 
@@ -273,7 +288,7 @@ function rowsOnce(
       serviceMark(
         {
           name: key(name),
-          words: wordsOf(part),
+          words: wordsOf(part, kit),
           icon: functionalSymbol(icon, type, name, part.does, technology),
           look: lit.has(name.trim()) ? "path" : "plain",
           rect: local,

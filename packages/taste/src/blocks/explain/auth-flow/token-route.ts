@@ -52,21 +52,24 @@ export function tokenRoute(
     readonly caption: string
     readonly refuse: Refuse
   },
-  kit: Kit,
+  given: Kit,
 ): LayoutFrame {
+  const kit = given
+  const tiled = Object.assign(Object.create(given) as Kit, {
+    number: (reference: `{${string}}`) => given.number(reference === "{sizing.rows.tile}" ? "{size.72}" : reference),
+  })
   const width = kit.number("{layout.region.body.w}")
   const height = kit.number("{layout.region.body.h}")
   const key = keysFor(parts, [], zones)
   const order = zones.map(({ name }) => name.trim())
   const ranked = parts.toSorted((a, b) => order.indexOf(a.layer.trim()) - order.indexOf(b.layer.trim()))
-  const tile = serviceSizes(kit).tile
+  const tile = serviceSizes(tiled).tile
   const shown = (part: ZonePart) => ({
     name: part.name,
     role: [part.does.trim(), part.technology.trim()].filter(Boolean).join(", "),
     technology: "",
   })
-  const last = serviceFootprint(shown(ranked.at(-1)!), kit).w + kit.number("{space.200}")
-  const column = (width - last) / Math.max(1, ranked.length - 1)
+  const column = (width - tile) / Math.max(1, ranked.length - 1)
   const centre = new Map(ranked.map(({ name }, at) => [name.trim(), tile / 2 + column * at]))
   const gap = kit.number("{space.300}")
   const titleH = kit.labelSize(`**${title}**`, "body", width).h
@@ -77,13 +80,15 @@ export function tokenRoute(
   const pad = kit.number("{space.300}")
   const marks = ranked.map((part) => {
     const said = shown(part)
-    const size = serviceFootprint(said, kit, column - tile - 2 * pad)
-    const w = Math.min(serviceFootprint(said, kit).w + kit.number("{space.100}"), column - pad)
-    return { part, said, rect: { x: centre.get(part.name.trim())! - tile / 2, y: top + gap / 2, w, h: size.h } }
+    const size = serviceFootprint(said, tiled, column - tile - 2 * pad)
+    const w = Math.min(serviceFootprint(said, tiled).w + kit.number("{space.100}"), column - pad)
+    const flip = part === ranked.at(-1) && ranked.length > 1
+    const x = centre.get(part.name.trim())! + (flip ? tile / 2 - w : -tile / 2)
+    return { part, said, flip, rect: { x, y: top + gap / 2, w, h: size.h } }
   })
   const headH = Math.max(...marks.map(({ rect }) => rect.h))
-  const lane = top + gap / 2 + headH + gap
-  const bottom = height - kit.number("{space.100}")
+  const lane = top + gap / 2 + headH + gap / 2
+  const bottom = height
   const pitch = (bottom - lane) / Math.max(1, steps.length)
   const circle = kit.number("{part.marker-number.size}")
   const lineH = kit.labelSize("Ag", "caption").h
@@ -125,19 +130,19 @@ export function tokenRoute(
     const name = `Step ${String(number)}`
     const self = from.trim() === to.trim()
     const sign = Math.sign(end - start) || 1
-    const ringX = self ? start : start + sign * (pad + circle / 2)
+    const ringX = start
     const head = kit.number("{space.150}") + kit.number("{space.300}")
     const leftward = self && start + column > width
     const left = self
       ? leftward
         ? Math.max(0, start - column + pad)
         : start + circle / 2 + pad
-      : Math.min(start, end) + pad + (sign > 0 ? circle + pad : head)
+      : Math.min(start, end) + (sign > 0 ? circle / 2 + pad : head)
     const right = self
       ? leftward
         ? start - circle / 2 - pad
         : Math.min(width, start + column) - pad
-      : Math.max(start, end) - pad - (sign < 0 ? circle + pad : head)
+      : Math.max(start, end) - (sign < 0 ? circle / 2 + pad : head)
     const room = right - left
     const below = pitch - 2 * near - lineH
     const detailH = kit.labelSize(does.trim(), "caption", room).h
@@ -188,7 +193,7 @@ export function tokenRoute(
     )
   }
   const lit = new Set(steps.flatMap(({ from, to }) => [from.trim(), to.trim()]))
-  const heads = marks.map(({ part, said, rect }) =>
+  const heads = marks.map(({ part, said, flip, rect }) =>
     serviceMark(
       {
         name: key(part.name),
@@ -196,8 +201,9 @@ export function tokenRoute(
         icon: functionalSymbol(part.icon ?? "", part.type, part.name, part.technology, part.does),
         look: lit.has(part.name.trim()) ? "path" : "plain",
         rect,
+        flip,
       },
-      kit,
+      tiled,
     ),
   )
   const lifelines = ranked.map(({ name }) =>
@@ -211,12 +217,20 @@ export function tokenRoute(
   const fences = zones.flatMap((zone) => {
     const members = ranked.filter(({ layer }) => layer.trim() === zone.name.trim())
     if (members.length === 0) return []
-    const left = Math.min(...members.map(({ name }) => centre.get(name.trim())!)) - tile / 2
-    const right = Math.min(width, Math.max(...members.map(({ name }) => centre.get(name.trim())!)) + column - pad)
+    const last = members.includes(ranked.at(-1)!) && ranked.length > 1
+    const first = Math.min(...members.map(({ name }) => centre.get(name.trim())!)) - tile / 2
+    const left = last && members.length === 1 ? width - column + pad : first
+    const right = last ? width : Math.max(...members.map(({ name }) => centre.get(name.trim())!)) + column - pad
     return [
       kit.part(
         "label",
-        { name: key(zone.name), text: zone.name.trim(), size: "small", align: "left", emphasis: "muted" },
+        {
+          name: key(zone.name),
+          text: zone.name.trim(),
+          size: "small",
+          align: last && members.length === 1 ? "right" : "left",
+          emphasis: "muted",
+        },
         { box: box({ x: left, y: fenceTop, w: right - left, h: label }), sizing: fixed },
       ),
     ]

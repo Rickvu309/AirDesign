@@ -427,9 +427,12 @@ export function rowsLanes(
       findLane({
         from,
         to,
-        labels: [labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width) =>
-          labelOf(what, how, width - padding * 2, kit),
-        ),
+        labels: [
+          ...[labelWidth, ...(wideLabel === undefined ? [] : [wideLabel])].map((width) =>
+            labelOf(what, how, width - padding * 2, kit),
+          ),
+          ...(what === "" || how.trim() === "" ? [] : [`${what} ${how.trim()}`]),
+        ],
         gutters,
         boxes: [...boxes, ...borders],
         used,

@@ -147,7 +147,10 @@ function drawing(
       fill: regionWidth,
       fillHeight:
         tall > 0
-          ? tall - kit.labelSize(`**${finding.trim()}**`, "body", fill).h - kit.number("{gap.related}")
+          ? tall -
+            3 * kit.number("{gap.related}") -
+            kit.labelSize(`**${finding.trim()}**`, "body", fill).h -
+            kit.number("{gap.related}")
           : undefined,
       zones: [
         {
