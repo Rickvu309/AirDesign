@@ -104,7 +104,7 @@ it("finds shapes by words in their kind, about and category, without a deck", as
   const found = async (script: string) => (await run(script)).fields
   expect(await found('shapes({ query: "sweat" })')).toMatchObject({ result: [{ kind: "sweat", category: "marks" }] })
   const sleep = (await found('shapes({ query: "sleep" })')).result as { kind: string; params: unknown }[]
-  expect(sleep[0]).toMatchObject({ kind: "zzz", params: {} })
+  expect(sleep.slice(0, 2)).toMatchObject([{ kind: "cat-sleep" }, { kind: "zzz", params: {} }])
   const guides = (await found('shapes({ query: "", category: "construction" })')).result as { kind: string }[]
   expect(guides.map(({ kind }) => kind)).toEqual(["ellipse-guide", "tapered-line", "contour-guide"])
   expect((await found('shapes({ query: "guide" })')).result).toHaveLength(2)
