@@ -44,7 +44,7 @@ import { keepTableSlots } from "./table-rebuild.js"
 import { fresh } from "./drawn-fresh.js"
 import { filled, fillSortOf, keepsType, leftOf } from "./block-fill.js"
 import { fillStops } from "./fill-stops.js"
-import { definitionOf } from "./block-lookup.js"
+import { definitionOf, savedProps } from "./block-lookup.js"
 import { sentWords } from "./sent-words.js"
 import { drawnOnce } from "./drawn-once.js"
 export { propsAt, sketchAt } from "./block-sketch.js"
@@ -234,7 +234,7 @@ function plainAt(origin: Props["origin"], deck: Deck, room: Room) {
   const definition = definitionOf(origin.block)
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
   const width = definition.fitWidth === true ? room.w : undefined
-  const draw = drawing(definition, origin.props, deck)
+  const draw = drawing(definition, savedProps(definition, origin), deck)
   const level = definition.clash && chooser(definition, draw, deck)(room).level
   return { definition, plain: draw(form, width, level, heightOf(definition, room)) }
 }
@@ -413,7 +413,8 @@ export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck 
 
 export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck }: Deck & { readonly room: Room }) {
   const definition = definitionOf(origin.block)
-  const given = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...origin.props, ...raw } : raw
+  const given =
+    typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...savedProps(definition, origin), ...raw } : raw
   givenProps(definition.name, given)
   return sentWords(
     definition.name,
@@ -438,7 +439,8 @@ export function widthToHold(
 ): number | undefined {
   const definition = definitionOf(origin.block)
   const variables = variablesOf(deck.theme, deck.size, deck.values)
-  const holds = (at: number) => fitsAs(definition, origin.props, { w: at, h }, deck) === "fits"
+  const props = savedProps(definition, origin)
+  const holds = (at: number) => fitsAs(definition, props, { w: at, h }, deck) === "fits"
   return unlessSpent(
     () =>
       withinBudget(definition.name, () =>

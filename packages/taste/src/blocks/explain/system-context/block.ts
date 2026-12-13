@@ -1,4 +1,4 @@
-import { filled, items, text, counts, quote } from "../../../tree/index.js"
+import { choice, filled, items, text, counts, quote } from "../../../tree/index.js"
 import { type Child, columnFrame, gridFrame, originBox } from "../../../tree/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { flat, gridTrack, networkRules } from "../../../families/graphs/index.js"
@@ -40,7 +40,9 @@ export const systemContext = defineBlock({
     h: "{sizing.systemContext.minimum.h}",
   }),
   variants: [],
+  savedDefaults: { notation: "classic" },
   props: {
+    notation: choice(["visual", "classic"], "visual"),
     system: filled("Library Loans"),
     description: filled("Tracks book loans"),
     neighbours: items(
@@ -81,7 +83,9 @@ export const systemContext = defineBlock({
     ),
     abbreviations: text(""),
   },
-  build: ({ system, description, neighbours, abbreviations }, kit, _form, width) => {
+  build: ({ notation, system, description, neighbours, abbreviations }, kit, _form, width) => {
+    const visual = notation === "visual"
+    const systemType = visual ? "Software system" : "Software System"
     const all = named("neighbours", neighbours)
     const big = neighbours.length > limits.standard
     const pair = neighbours.length === 2
@@ -103,6 +107,15 @@ export const systemContext = defineBlock({
       : pair
         ? [slots.left, slots.right]
         : [slots.left, slots.top, slots.bottom, slots.right]
+    const badgeSpace = (key: string) =>
+      gridTrack(
+        `Badge space: ${key}`,
+        { row: 0, col: 0 },
+        {
+          w: 0,
+          h: "{part.avatar.size.badge}",
+        },
+      )
     const cards: Child[] = []
     const arrows: Child[] = []
     for (const [at, neighbour] of [...all.values()].entries()) {
@@ -123,13 +136,13 @@ export const systemContext = defineBlock({
         {
           name: `Neighbour: ${key}`,
           text: name,
-          type: kind === "person" ? "Person" : "Software system",
-          detail: "service",
-          icon: kind === "person" ? "user-round" : "",
+          type: kind === "person" ? "Person" : systemType,
+          detail: visual ? "service" : "description",
+          icon: visual && kind === "person" ? "user-round" : "",
           does: description,
           size: "detail",
           inset: "compact",
-          align: kind === "person" ? "left" : "center",
+          align: visual && kind === "person" ? "left" : "center",
         },
         { sizing: { w: "fill", h: row === slots.left.row ? "fill" : "hug" } },
       )
@@ -142,7 +155,23 @@ export const systemContext = defineBlock({
             padding: col === slots.top.col ? { ...flat, l: "{space.150}", r: "{space.150}" } : flat,
             align: "center-center",
           },
-          [body],
+          visual
+            ? [body]
+            : [
+                ...(kind === "person"
+                  ? [
+                      kit.part("avatar", {
+                        name: `Person icon: ${key}`,
+                        person: name,
+                        appearance: "person",
+                        size: "badge",
+                      }),
+                    ]
+                  : row === slots.left.row
+                    ? [badgeSpace(key)]
+                    : []),
+                body,
+              ],
         ),
       )
       const focus = "System in scope"
@@ -171,7 +200,11 @@ export const systemContext = defineBlock({
         padding: flat,
       },
       [
-        kit.part("header", { name: "Heading", text: `${system.trim()} system context`, size: "small" }),
+        kit.part("header", {
+          name: "Heading",
+          text: visual ? `${system.trim()} system context` : `System Context diagram for ${system.trim()}`,
+          size: "small",
+        }),
         gridFrame(
           "Context",
           {
@@ -213,16 +246,17 @@ export const systemContext = defineBlock({
                 sizing: { w: "fill", h: "fill" },
                 layout: { mode: "column", gap: 0, padding: flat, align: "top-center" },
                 children: [
+                  ...(visual ? [] : [badgeSpace("Focus")]),
                   kit.part(
                     "node",
                     {
                       name: "System in scope",
                       text: system,
-                      type: "Software system",
-                      detail: "service",
+                      type: systemType,
+                      detail: visual ? "service" : "description",
                       does: description,
-                      tone: "light",
-                      emphasis: "emphasised",
+                      tone: visual ? "light" : "soft",
+                      emphasis: visual ? "emphasised" : "default",
                       size: "detail",
                       inset: "compact",
                       align: "center",
@@ -236,19 +270,25 @@ export const systemContext = defineBlock({
             ...arrows,
           ],
         ),
-        kit.part(
-          "legend",
-          {
-            name: "Key",
-            sampleSize: "diagram",
-            entries: [
-              { part: "swatch", props: { mark: "highlighted-node" }, words: "System in scope" },
-              { part: "swatch", props: { mark: "part" }, words: "Outside the system" },
-              { part: "arrow", words: "Direction of interaction" },
-            ],
-          },
-          { sizing: { w: "fill", h: "hug" } },
-        ),
+        !visual
+          ? kit.part("label", {
+              name: "Key",
+              text: "**Key:** Tinted box: system in scope; Plain box: external system\nPerson icon: person; Arrow: direction of interaction",
+              size: "caption",
+            })
+          : kit.part(
+              "legend",
+              {
+                name: "Key",
+                sampleSize: "diagram",
+                entries: [
+                  { part: "swatch", props: { mark: "highlighted-node" }, words: "System in scope" },
+                  { part: "swatch", props: { mark: "part" }, words: "Outside the system" },
+                  { part: "arrow", words: "Direction of interaction" },
+                ],
+              },
+              { sizing: { w: "fill", h: "hug" } },
+            ),
         ...(abbreviations.trim()
           ? [kit.part("label", { name: "Abbreviations", text: abbreviations, size: "caption" })]
           : []),

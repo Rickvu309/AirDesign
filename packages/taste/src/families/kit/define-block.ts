@@ -72,6 +72,7 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly minimum: Minimum | Readonly<Record<F, Minimum>> | ((props: Values<S>, form: F, kit: Kit) => Minimum)
   readonly props: S
   readonly checkInput?: (raw: unknown) => void
+  readonly savedDefaults?: Partial<Values<S>>
   readonly renamed?: Readonly<Record<string, keyof S & string>>
   readonly partBindings?: Readonly<Partial<Record<`part.${string}`, string>>>
   readonly variants: readonly string[]

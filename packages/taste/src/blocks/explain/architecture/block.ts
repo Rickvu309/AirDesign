@@ -109,9 +109,28 @@ const onPath = (path: readonly string[], from: string, to: string) =>
 
 function keyOf(
   kit: Kit,
-  { path, links }: { readonly path: readonly string[]; readonly links: readonly ZoneLink[] },
+  {
+    path,
+    links,
+    notation,
+  }: { readonly notation: string; readonly path: readonly string[]; readonly links: readonly ZoneLink[] },
   group?: string,
 ): Child {
+  if (notation === "classic") {
+    const zoned = group === "Network zone"
+    const how = zoned || links.some(({ over }) => over.trim() !== "")
+    const entries: LegendEntry[] = [
+      { part: "arrow", words: how ? "Call or data flow: what [how]" : "Call or data flow" },
+    ]
+    if (path.length > 1) entries.push({ part: "swatch", props: { mark: "path" }, words: "Highlighted path" })
+    if (group)
+      entries.push({
+        part: "swatch",
+        props: { mark: "group" },
+        words: zoned ? "Where parts run (cloud, network or subnet)" : group,
+      })
+    return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "fill", h: "hug" } })
+  }
   const protocol = links.some(({ says = "", over }) => says.trim() !== "" && over.trim() !== "")
   const all = links.every(({ from, to }) => onPath(path, from, to))
   const entries: LegendEntry[] = [
@@ -149,7 +168,9 @@ export const architecture = defineBlock({
         ? "{layout.region.body.w}"
         : "{sizing.architecture.minimum.w}",
   }),
+  savedDefaults: { notation: "classic" },
   props: {
+    notation: choice(["visual", "classic"], "visual"),
     size: choice(sizes, "auto"),
     elements: items(
       ["name", "layer", "type", "technology", "does"],
@@ -229,6 +250,9 @@ export const architecture = defineBlock({
     const links = given.links.map((link) => ({ ...link, over: link.over ?? "" }))
     const input = { ...given, links }
     const { elements, path, zones } = input
+    const visual = given.notation === "visual"
+    const cards = visual ? "service" : "bracketed"
+    const shaded = visual ? path : []
     if (formOf(input) === "poster") {
       const split = (field: string, note: string): never => {
         const middle = Math.floor(elements.length / 2)
@@ -270,10 +294,10 @@ export const architecture = defineBlock({
           growth: kit.number("{sizing.architecture.growth}"),
           neighboursOnly: true,
           routing: "lanes",
-          headRoom: path.length > 1 ? kit.number("{space.500}") : 0,
-          emphasisePath: true,
-          shaded: path,
-          cards: "bracketed",
+          headRoom: shaded.length > 1 ? kit.number("{space.500}") : 0,
+          emphasisePath: visual,
+          shaded,
+          cards,
           needsOver: false,
           refuse,
         },
@@ -287,7 +311,7 @@ export const architecture = defineBlock({
           gap: "{gap.group}",
           align: "center-center",
         },
-        [child, ...(path.length === 0 ? [] : [keyOf(kit, input, "Network zone")])],
+        [child, ...(path.length < (visual ? 1 : 2) ? [] : [keyOf(kit, input, "Network zone")])],
       )
     }
     const layers = layersOf(elements, { most: rules.layers, across: rules.across }, refuse)
@@ -301,11 +325,11 @@ export const architecture = defineBlock({
           path,
           limits: { most: rules.layers, across: rules.across },
           growth: kit.number("{sizing.architecture.growth}"),
-          emphasisePath: true,
-          shaded: path,
-          cards: "bracketed",
+          emphasisePath: visual,
+          shaded,
+          cards,
           needsOver: false,
-          headRoom: kit.number(path.length > 1 ? "{space.500}" : "{space.200}"),
+          headRoom: kit.number(shaded.length > 1 ? "{space.500}" : "{space.200}"),
           spreadPorts: true,
           refuse,
         },
@@ -320,7 +344,7 @@ export const architecture = defineBlock({
     checkLinks(links, rankOf, { zoned: false, neighboursOnly: true, refuse, needsOver: false })
     checkPath(path, links, refuse)
     const keyFor = keysFor(elements, layers)
-    const height = cardHeightOf(elements, kit.number("{sizing.serviceCard.w}"), kit, true, "bracketed")
+    const height = cardHeightOf(elements, kit.number("{sizing.serviceCard.w}"), kit, true, cards)
     const cardsIn = cardsFor(
       elements,
       path,
@@ -328,8 +352,8 @@ export const architecture = defineBlock({
       { sizing: { w: "fill", h: "fill", maxW: "{sizing.node}" } },
       kit,
       undefined,
-      path,
-      "bracketed",
+      shaded,
+      cards,
     )
     const bands = layers.map((layer, rank) =>
       kit.part(
@@ -360,7 +384,7 @@ export const architecture = defineBlock({
         to: keyFor(to),
         label: over.trim() === "" ? says.trim() : `${says.trim()} [${over.trim()}]`,
         direction: rankOf.get(to)! > rankOf.get(from)! ? "down" : "up",
-        emphasis: onPath(path, from, to) ? "emphasised" : "default",
+        emphasis: onPath(shaded, from, to) ? "emphasised" : "default",
       }),
     )
     return columnFrame(
