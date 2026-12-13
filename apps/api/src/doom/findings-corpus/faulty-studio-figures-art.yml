@@ -1,0 +1,48 @@
+- name: a studio ring whose bar hovers 6 above it
+  finds:
+    - figure-floating
+  script: |
+    const s = slide()
+    title(s, "The bar braces the ring")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5}]},"parts":[{"name":"Ring","material":"Steel","shape":{"kind":"torus","radius":40,"tube":6,"segments":48},"at":[0,0,6]},{"name":"Bar","material":"Black","shape":{"kind":"box","size":[92,8,4]},"at":[0,0,20]}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio ring whose locking pin sits inside its tube
+  finds:
+    - figure-buried
+  script: |
+    const s = slide()
+    title(s, "The pin locks the ring")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5}]},"parts":[{"name":"Ring","material":"Steel","shape":{"kind":"torus","radius":40,"tube":3,"segments":32},"at":[0,0,3]},{"name":"Pin","material":"Black","shape":{"kind":"cylinder","radius":1,"height":14,"segments":12},"at":[40,0,3],"rotate":[90,0,0]}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio ring pinning an LED smaller than the leader's dot
+  finds:
+    - figure-pin-off
+  script: |
+    const s = slide()
+    title(s, "The LED shows the ring is live")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5}]},"parts":[{"name":"Ring","material":"Steel","shape":{"kind":"torus","radius":40,"tube":6,"segments":48},"at":[0,0,6]},{"name":"LED","material":"Black","shape":{"kind":"sphere","radius":0.15,"segments":12},"at":[40,0,12.15]}],"pins":[{"on":"LED","label":"Status light"}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio rail drawn as a thin strip between two label columns
+  finds:
+    - figure-small
+  script: |
+    const s = slide()
+    title(s, "Six carriages ride one rail")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Plate","material":"Steel","shape":{"kind":"box","size":[200,40,4]},"at":[0,0,2]},{"name":"Block 0","material":"Black","shape":{"kind":"box","size":[12,12,6]},"at":[-80,0,7]},{"name":"Block 1","material":"Black","shape":{"kind":"box","size":[12,12,6]},"at":[-48,0,7]},{"name":"Block 2","material":"Black","shape":{"kind":"box","size":[12,12,6]},"at":[-16,0,7]},{"name":"Block 3","material":"Black","shape":{"kind":"box","size":[12,12,6]},"at":[16,0,7]},{"name":"Block 4","material":"Black","shape":{"kind":"box","size":[12,12,6]},"at":[48,0,7]},{"name":"Block 5","material":"Black","shape":{"kind":"box","size":[12,12,6]},"at":[80,0,7]}],"pins":[{"on":"Block 0","label":"First carriage"},{"on":"Block 5","label":"Last carriage"}]}, { w: 1100, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio glass sleeve whose pin lands on the core inside it
+  finds:
+    - figure-pin-off
+  script: |
+    const s = slide()
+    title(s, "The sleeve shows the core")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Sleeve","material":"Glass","shape":{"kind":"torus","radius":40,"tube":6,"segments":48},"at":[0,0,6]},{"name":"Core","material":"Steel","shape":{"kind":"torus","radius":40,"tube":5.9,"segments":48},"at":[0,0,6]}],"pins":[{"on":"Sleeve","label":"Glass sleeve"}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)
+- name: a studio canister whose lid hovers 6 above it
+  finds:
+    - figure-floating
+  script: |
+    const s = slide()
+    title(s, "The lid seals the canister")
+    block(s, "figure", {"title":"","subtitle":"","camera":{"azimuth":35,"elevation":25},"studio":{"materials":[{"name":"Steel","finish":"steel"},{"name":"Black","color":"#202020","roughness":0.5},{"name":"Glass","finish":"glass"}]},"parts":[{"name":"Base","material":"Black","shape":{"kind":"cylinder","radius":40,"height":10,"segments":32},"at":[0,0,5]},{"name":"Body","material":"Steel","shape":{"kind":"cylinder","radius":34,"height":60,"segments":32},"at":[0,0,40]},{"name":"Lid","material":"Steel","shape":{"kind":"cylinder","radius":36,"height":4,"segments":32},"at":[0,0,78]},{"name":"Knob","material":"Black","shape":{"kind":"sphere","radius":5,"segments":24},"at":[0,0,84]}]}, { w: width, h: v["layout.region.body.h"] })
+    source(s)

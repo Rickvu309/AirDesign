@@ -1,0 +1,50 @@
+import { counts } from "../../tree/index.js"
+import { camera as front, sampling, sweep } from "./studio-depth.js"
+import { contact, floorBasis } from "./studio-floor.js"
+import { anchors, partAt } from "./studio-anchors.js"
+import type { Studio } from "./studio-scene.js"
+
+const grid = counts({ view: 400 })
+
+export type StudioView = {
+  readonly cover: number
+  readonly width: number
+  readonly pins: readonly { readonly on: string; readonly across: number; readonly behind?: string }[]
+}
+
+export function studioView(scene: Studio): StudioView {
+  const clear = scene.surfaces.some((s) => s.transmission > 0)
+    ? Float32Array.from(scene.surfaces, (s) => s.transmission)
+    : undefined
+  const floor = scene.ground
+    ? contact(sweep(scene.faces, floorBasis(scene.camera), sampling.drag), scene.camera, scene.ground)?.bounds
+    : undefined
+  const pass = sweep(scene.faces, front, grid.view, clear, floor)
+  const { ids, front: glass, width, height } = pass
+  const seen = new Map<number, number>()
+  let drawn = 0
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i]! || glass[i] || 0
+    if (!id) continue
+    drawn++
+    seen.set(id, (seen.get(id) ?? 0) + 1)
+  }
+  const pins = scene.pins.map(({ on }) => {
+    const part = scene.names.indexOf(on)
+    let largest = 0
+    for (const [id, count] of seen) if (partAt(id) === part) largest = Math.max(largest, count)
+    const across = (2 * Math.sqrt(largest / Math.PI)) / width
+    if (!clear?.[part]) return { on, across }
+    const under = new Map<number, number>()
+    const open = new Uint32Array(ids.length)
+    for (let i = 0; i < ids.length; i++) {
+      if (!glass[i] || partAt(glass[i]!) !== part) continue
+      if (ids[i]) under.set(partAt(ids[i]!), (under.get(partAt(ids[i]!)) ?? 0) + 1)
+      else open[i] = glass[i]!
+    }
+    const most = [...under.entries()].toSorted((a, b) => b[1] - a[1])[0]
+    const rim = anchors({ ids: open, width, height }, [part]).size
+    return { on, across, ...(most && !rim ? { behind: scene.names[most[0]]! } : {}) }
+  })
+  return { cover: drawn / (width * height), width, pins }
+}
