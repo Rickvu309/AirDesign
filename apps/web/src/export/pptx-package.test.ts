@@ -186,3 +186,35 @@ describe("writePptx text placement", () => {
     expect(flipped[1]).toContain("<a:t>Note</a:t>")
   })
 })
+
+describe("writePptx ink", () => {
+  const { theme } = doom.deckOf(pictureDeck.doom)
+  const inked = doom.doomFromTree({
+    theme,
+    slides: [
+      {
+        children: [
+          {
+            type: "shape",
+            name: "zigzag",
+            props: {
+              box: { x: 100, y: 100, w: 200, h: 120, rotation: 0, flipH: false, flipV: false },
+              geometry: { kind: "path", d: "M0 0L.1 1L.2 0L.3 1L.4 0" },
+              fills: [],
+              strokes: [{ kind: "solid", color: { var: "text" } }],
+              stroke: { weight: 6, align: "center", dash: "solid" },
+            },
+          },
+        ],
+      },
+    ],
+  })
+  const slide = opened(deckOf(inked.doom))["ppt/slides/slide1.xml"]!
+
+  it("ends and bends drawn paths round, as the canvas paints them", () => {
+    const zigzag = slide.split("<p:sp>").find((shape) => shape.includes(`name="zigzag"`))!
+    expect(zigzag).toMatch(/<a:ln w="\d+" cap="rnd">/)
+    expect(zigzag).toContain("<a:round/>")
+    expect(zigzag).not.toContain("<a:miter")
+  })
+})

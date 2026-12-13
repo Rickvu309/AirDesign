@@ -10,7 +10,6 @@ import type { FontSource } from "../platform/font-source.js"
 import type { Asked, FromPainter, Made, ToPainter } from "./picture-wire.js"
 
 export const pictureLimits = {
-  layers: 1_500,
   ms: 5_000,
   heapMb: 512,
   memoryMb: 1_024,
@@ -117,9 +116,6 @@ export class ServerPictures {
       this.held.set(key, held)
       return Promise.resolve(held)
     }
-    const layers = doom.descendantsOf(fold, slide).length
-    if (layers > this.limits.layers)
-      return Promise.resolve(heavy(slide, `${counted(layers)} layers, at most ${counted(this.limits.layers)}`))
     const mine = this.waiting.filter((job) => job.account === account).length
     if (mine >= this.limits.waitingPerAccount || (mine > 0 && this.waiting.length >= this.limits.waiting))
       return Promise.resolve(busy(slide))

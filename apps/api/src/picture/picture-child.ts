@@ -67,6 +67,20 @@ function loaded() {
 }
 
 const qualities = [85, 60] as const
+
+function seen(nodes: readonly doom.Resolved[], pixel: number): readonly doom.Resolved[] {
+  return nodes.map((node) => {
+    const children = seen(node.children, pixel)
+    const weight = node.stroke?.weight ?? pixel
+    if (node.stroke === null || weight >= pixel) return { ...node, children }
+    return {
+      ...node,
+      children,
+      stroke: { ...node.stroke, weight: pixel },
+      strokes: node.strokes.map((paint) => ({ ...paint, opacity: (paint.opacity * weight) / pixel })),
+    }
+  })
+}
 let held: doom.Doom | undefined
 
 async function paint(job: PaintJob): Promise<Made> {
@@ -89,7 +103,9 @@ async function paint(job: PaintJob): Promise<Made> {
   const pdf = await writePdf({
     title: "",
     size,
-    slides: [{ id: slide, name: "", nodes, background: doom.slideBackground(fold, slide) }],
+    slides: [
+      { id: slide, name: "", nodes: seen(nodes, size.w / job.width), background: doom.slideBackground(fold, slide) },
+    ],
     asset: (name) => ask<Uint8Array | undefined>({ kind: "asset", name }),
     icon: paintedIcon,
     decode: decodePicture,

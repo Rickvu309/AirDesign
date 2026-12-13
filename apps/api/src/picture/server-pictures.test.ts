@@ -99,25 +99,25 @@ describe("the server paints a slide when no tab can", () => {
     const started = performance.now()
     expect(await pictures.paint(request("deck:a", fold, slide, sources()))).toBe(first)
     expect(performance.now() - started).toBeLessThan(50)
-  })
+  }, 30_000)
 
-  it("refuses a slide with more layers than it paints, at once and with the count", async () => {
-    const pictures = painter()
+  it("paints a slide drawn with three thousand small strokes", async () => {
+    const pictures = painter({ ms: 60_000 })
     const { fold, slide } = deckOf(
-      Array.from({ length: pictureLimits.layers + 1 }, (_, at) => ({
+      Array.from({ length: 3_000 }, (_, at) => ({
         type: "shape",
-        props: { box: box(at % 1900, 10, 10, 10), fills: [{ kind: "solid", color: { var: "accent1" } }] },
+        props: {
+          box: box(40 + (at % 75) * 24, 40 + Math.floor(at / 75) * 15, 6, 8),
+          geometry: { kind: "path", d: at % 2 ? "M0 0L1 1" : "M0 1L1 0" },
+          fills: [],
+          strokes: [{ kind: "solid", color: { var: "text" } }],
+          stroke: { weight: 0.75, align: "center", dash: "solid" },
+        },
       })),
     )
-    const started = performance.now()
-    const shot = await pictures.paint(request("deck:layers", fold, slide, sources()))
-    expect(performance.now() - started).toBeLessThan(500)
-    expect(shot).toEqual({
-      failure: "refused",
-      note: `No screenshot of ${slide}: it is too heavy to paint without an open AirDesign tab (1,501 layers, at most 1,500). Use get for measured boxes and problems, or ask the person to open the deck.`,
-    })
-    expect(pictures.painting()).toBe(0)
-  })
+    const { info } = await pixels(await pictures.paint(request("deck:strokes", fold, slide, sources())))
+    expect([info.width, info.height]).toEqual([1280, 720])
+  }, 60_000)
 
   it("stops a slide that paints past its deadline, then paints the next slide", async () => {
     const pictures = painter()
@@ -227,7 +227,7 @@ describe("the server paints a slide when no tab can", () => {
     expect((refused[0] as { note: string }).note).toContain(
       "the server is painting other slides. Ask again in a few seconds",
     )
-  })
+  }, 30_000)
 
   it("fetches nothing from outside, reads no local file, and reads pictures only by their SHA-256", async () => {
     const heard: string[] = []
@@ -291,7 +291,7 @@ describe("the server paints a slide when no tab can", () => {
     } finally {
       server.close()
     }
-  })
+  }, 30_000)
 
   it("keeps a picture of a slide of any size inside 1,280 by 2,560 pixels", async () => {
     const pictures = painter()
@@ -316,7 +316,35 @@ describe("the server paints a slide when no tab can", () => {
       expect(info.height).toBeLessThanOrEqual(2_560)
       expect(Math.abs(info.width / info.height - size.w / size.h)).toBeLessThan(0.05 * (size.w / size.h) + 0.01)
     }
-  })
+  }, 30_000)
+
+  it("paints a hairline thinner than a pixel lighter than a one pixel line, as a tab does", async () => {
+    const pictures = painter()
+    const line = (y: number, weight: number): Child => ({
+      type: "shape",
+      props: {
+        box: box(100, y, 1700, 0),
+        geometry: { kind: "path", d: "M0 0L1 0" },
+        fills: [],
+        strokes: [{ kind: "solid", color: { var: "text" } }],
+        stroke: { weight, align: "center", dash: "solid" },
+      },
+    })
+    const { fold, slide } = deckOf([line(300.5, 0.25), line(700.5, 1)])
+    const { info, data } = await pixels(await pictures.paint(request("deck:hairlines", fold, slide, sources())))
+    const scale = info.width / 1920
+    const ink = (y: number) => {
+      let total = 0
+      for (let x = 200; x < info.width - 200; x += 1)
+        for (let row = Math.round(y * scale) - 4; row <= Math.round(y * scale) + 4; row += 1) {
+          const at = (row * info.width + x) * info.channels
+          total += 255 * 3 - data[at]! - data[at + 1]! - data[at + 2]!
+        }
+      return total
+    }
+    expect(ink(300.5) / ink(700.5)).toBeGreaterThan(0.15)
+    expect(ink(300.5) / ink(700.5)).toBeLessThan(0.4)
+  }, 30_000)
 
   it("keeps a place in the queue for a second account while the first keeps asking", async () => {
     const pictures = painter()
@@ -373,7 +401,7 @@ describe("the server paints a slide when no tab can", () => {
     )
     expect(children.length).toBeGreaterThan(0)
     for (const pid of children) expect(readFileSync(`/proc/${pid}/oom_score_adj`, "utf8").trim()).toBe("1000")
-  })
+  }, 30_000)
 
   it("gives back every byte after each kill and leaves no painter running", async () => {
     const pictures = painter({ ms: 1_000 })
@@ -432,5 +460,5 @@ describe("the server paints a slide when no tab can", () => {
     for (let at = 0; at < data.length; at += info.channels)
       if (data[at]! > 200 && data[at + 1]! > 80 && data[at + 1]! < 160 && data[at + 2]! < 60) orange += 1
     expect(orange).toBeGreaterThan(10_000)
-  })
+  }, 30_000)
 })

@@ -377,3 +377,40 @@ it("paints the two directions of a translucent crosshatch separately across the 
   }
   expect([horizontal, vertical]).toEqual([100, 100])
 })
+
+it("splits a long compound path between its separate shapes and keeps each hole with its outline", async () => {
+  const { draw } = await canvas()
+  const stipple = Array.from(
+    { length: 2000 },
+    (_, k) => `M${40 + (k % 80) * 10.5} ${Math.floor(k / 80) * 10.5}h1.2v1.2h-1.2Z`,
+  )
+  const rings = Array.from({ length: 300 }, (_, k) => {
+    const x = (k % 30) * 40
+    const y = 300 + Math.floor(k / 30) * 40
+    return `M${x} ${y}h30v30h-30Z M${x + 14.5} ${y + 4}v22h1v-22Z`
+  })
+  for (const [d, shapes, outlines] of [
+    [stipple.join(""), 2000, 1],
+    [rings.join(""), 300, 2],
+  ] as const) {
+    const layers = await draw([{ d, fill: "text" }])
+    expect(layers.length).toBeGreaterThan(1)
+    let count = 0
+    for (const layer of layers) {
+      if (layer.type !== "shape" || layer.geometry?.kind !== "path") throw Error("expected a path")
+      expect(layer.geometry.d.length).toBeLessThanOrEqual(doom.pathLimit)
+      const moves = doom.pathSegments(layer.geometry.d).filter((s) => s.kind === "move").length
+      expect(moves % outlines).toBe(0)
+      count += moves / outlines
+    }
+    expect(count).toBe(shapes)
+  }
+  const { run, view } = await canvas()
+  const before = view()
+  const shaded = { d: stipple.join(""), fill: { gradient: ["accent1", "accent2"], angle: 90 } }
+  expect((await run("draw({parent,paths:[" + JSON.stringify(shaded) + "]})")).fields).toMatchObject({
+    ok: false,
+    field: "paths[0]",
+  })
+  expect(view()).toBe(before)
+})

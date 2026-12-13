@@ -173,6 +173,7 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
   const layers = pieces(
     curve,
     target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
+    target === undefined && !object(look.fill) && !object(look.stroke),
   )
   if (!layers.length)
     return invalid(
