@@ -1,0 +1,124 @@
+{
+  "block": "backdrop",
+  "definition": "sha256:476ca85ba66d0087f9e6c1470fb652b806cf949ec790d18077ff2db94f0a224d",
+  "checklist": "sha256:4306469f412c255680f78770122b1a95aba9351c1b3e1576b247ad18201c15d0",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "date": "2026-12-13",
+  "images": {},
+  "answers": {},
+  "history": [
+    {
+      "definition": "sha256:2faecf58ca5650e3467d061814ef7fd8c7861ee2fa2ec63e1bc5bcae6b6f8a6a",
+      "checklist": "sha256:4306469f412c255680f78770122b1a95aba9351c1b3e1576b247ad18201c15d0",
+      "images": {
+        "house": "sha256:50bd1c3eb979a823a9fd101072e3e3adf737c5c207f85ae25498c0c116d3fd72"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "backdrop-converge": {
+            "answer": "yes",
+            "evidence": "The two curb lines and the bases of both building rows aim toward the same point just above the end of the road, while the door jambs and utility poles stay vertical."
+          },
+          "backdrop-scale": {
+            "answer": "yes",
+            "evidence": "The near right doorway has headroom for a 1.6 m figure and sits beside a raised ground-floor window. Doors, window bays and utility poles all get smaller toward the end of the street."
+          },
+          "backdrop-near-heavy": {
+            "answer": "yes",
+            "evidence": "The closest building corners and bases have thick ink, while the far facade seams and the last utility pole use visibly thinner strokes."
+          },
+          "backdrop-solid": {
+            "answer": "yes",
+            "evidence": "The right-hand building baseline disappears behind each foreground utility pole and resumes beside it. The stepped facade edges in the distance meet cleanly."
+          },
+          "backdrop-one-light": {
+            "answer": "yes",
+            "evidence": "The left facades are darker than the right facades and cast stepped shadows rightward into the road. The nearest pole has a shaded right face, and the pale daytime sky sits above flat window tones."
+          },
+          "backdrop-quiet": {
+            "answer": "yes",
+            "evidence": "Pale gray facades and road shadows leave the foreground street open for figures. Dark ink stays in narrow strokes, distant lines are thin, and the wordless drawing stops at the panel edges."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:476ca85ba66d0087f9e6c1470fb652b806cf949ec790d18077ff2db94f0a224d",
+      "checklist": "sha256:4306469f412c255680f78770122b1a95aba9351c1b3e1576b247ad18201c15d0",
+      "images": {
+        "house": "sha256:bed2bacdbdef3081930dfad6f51889e568719a35983f5a8ba7ce6c2fc78c3417"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "backdrop-converge": {
+            "answer": "yes",
+            "evidence": "Both curb pairs, the foot of each row of buildings, and the long sides of the crosswalk stripes aim toward the same point at the center of the street. Door jambs and utility poles stay upright."
+          },
+          "backdrop-scale": {
+            "answer": "yes",
+            "evidence": "The tall foreground doorways on both sidewalks give way to progressively shorter doors and smaller windows toward the center. The street horizon crosses the doorways at about three quarters of their height, consistent with a 1.6 m person's eye level below their lintels."
+          },
+          "backdrop-near-heavy": {
+            "answer": "yes",
+            "evidence": "The two bold curb lines on each side of the foreground crosswalk taper to fine strokes at the far end, and the heavy outline of the nearest right utility pole steps down across the smaller poles."
+          },
+          "backdrop-solid": {
+            "answer": "yes",
+            "evidence": "The building base on the right disappears behind the filled utility poles and resumes cleanly on their other sides. The distant windows stop at their own facade edges, and the wall-to-sidewalk joins are clean single edges."
+          },
+          "backdrop-one-light": {
+            "answer": "yes",
+            "evidence": "The left row of facades is shaded a darker gray than the right row, and its shadows extend from the left curb across the pale road. The poles have a narrow light side facing left, and the white daytime sky sits above flat gray windows."
+          },
+          "backdrop-quiet": {
+            "answer": "yes",
+            "evidence": "Pale gray facades frame a broad open roadway, with fine lines and faint windows in the distance. The dark ink is confined to outlines, and the street has no lettering or marks beyond the panel."
+          }
+        }
+      },
+      "retired": [
+        {
+          "style": "house",
+          "rule": "backdrop-converge",
+          "reasons": ["Owner 2026-12-13: Codex judges use only gpt-6.3-astra; replaced by Claude Sonnet 5.5"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "backdrop-scale",
+          "reasons": ["Owner 2026-12-13: Codex judges use only gpt-6.3-astra; replaced by Claude Sonnet 5.5"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "backdrop-near-heavy",
+          "reasons": ["Owner 2026-12-13: Codex judges use only gpt-6.3-astra; replaced by Claude Sonnet 5.5"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "backdrop-solid",
+          "reasons": ["Owner 2026-12-13: Codex judges use only gpt-6.3-astra; replaced by Claude Sonnet 5.5"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "backdrop-one-light",
+          "reasons": ["Owner 2026-12-13: Codex judges use only gpt-6.3-astra; replaced by Claude Sonnet 5.5"],
+          "settledBy": []
+        },
+        {
+          "style": "house",
+          "rule": "backdrop-quiet",
+          "reasons": ["Owner 2026-12-13: Codex judges use only gpt-6.3-astra; replaced by Claude Sonnet 5.5"],
+          "settledBy": []
+        }
+      ]
+    }
+  ]
+}

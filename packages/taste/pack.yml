@@ -35,6 +35,7 @@ dependencies:
     packages/taste/src/families/shapes,
     packages/taste/src/families/cloth,
     packages/taste/src/families/lettering,
+    packages/taste/src/families/backdrops,
   ]
 public:
   runtime: [src/index.ts]

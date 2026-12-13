@@ -44,6 +44,11 @@
     "Trace sign-in tokens from the identity provider to the API that validates them",
     "Which trust domain ever sees the refresh token in our login setup"
   ],
+  "backdrop": [
+    "A manga street at night behind the hero, seen from a low angle",
+    "Draw a school classroom background in perspective for a comic panel",
+    "Rooftop with a fence and the city skyline behind two characters"
+  ],
   "balloon": [
     "Letter a manga panel: the girl says she waited an hour",
     "Words a character says, pointing at their mouth on a comic page",
