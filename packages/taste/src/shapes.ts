@@ -1,3 +1,4 @@
+import { shapes as city } from "./families/city/index.js"
 import { shapes as cloth } from "./families/cloth/index.js"
 import { shapes as elements } from "./families/elements/index.js"
 import { shapes as marks } from "./families/effects/index.js"
@@ -19,7 +20,7 @@ export function joinedShapes(...packs: readonly Registry[]): Registry {
   return all
 }
 
-const registry = joinedShapes(construction, marks, cloth, face, nature, elements)
+const registry = joinedShapes(construction, marks, cloth, face, nature, elements, city)
 
 export const shape = (asked: unknown, from: Registry = registry) => placed(from, asked)
 
