@@ -163,6 +163,8 @@ doomFaces
 doomFromTree
 duplicateWrites
 ellipsePath
+embeddedPng
+embeddedPngLimits
 emptyDoom
 expand
 familyOf
