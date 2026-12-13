@@ -1019,6 +1019,11 @@
     "Monthly signups per country, one little panel each, same axes",
     "Grid of tiny line charts for every product's weekly sales"
   ],
+  "sound-effect": [
+    "Letter the BOOM of an explosion over a manga panel",
+    "Big RẦM! sound for a door slamming in a comic page",
+    "Rumbling ゴゴゴ running down the side of a tense panel"
+  ],
   "sparkline-table": [
     "Rows of service measures, each with its latest value and a tiny trend",
     "Twenty operating metrics listed with mini trend lines and targets",
