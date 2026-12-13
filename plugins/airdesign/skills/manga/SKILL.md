@@ -91,7 +91,7 @@ Choose pitch (row spacing) and width (line thickness or dot diameter) in the sam
 | Deep folds          | `coat,"crosshatch",5,1.4,0.5,30`     |
 | Wind pointing left  | `gust,"speed",6,3,1,180`             |
 
-Use `burst(d,center,radius,count,width,kind)` for burst (impact), flash (white star in black), shock (jagged rays), sparkle (stars) or gloom (hanging lines spanning twice the radius).
+Pass a sixth argument to the `burst` helper above. Use burst (impact), flash (white star in black), shock (jagged rays), sparkle (stars) or gloom (hanging lines spanning twice the radius).
 
 Add `{mark:{kind:"sweat",at:[x,y],size:36,turn:10},fill:ink}` at its centre. Turn clockwise in degrees. Also vein, blush, heart, note, steam, zzz, exclaim, question, tears, sparkle or spiral.
 
