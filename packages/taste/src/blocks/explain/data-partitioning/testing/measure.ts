@@ -11,7 +11,7 @@ export const dataPartitioning = {
   "data-partitioning-name-ink": (layers: readonly Layer[], slide: { readonly h: number }) => {
     const name = layers.find(({ name }) => name === "Shard 1 name")
     if (name === undefined || !isText(name)) return []
-    const band = shardNameInk.get(name.fontFamily ?? "")
+    const band = shardNameInk.get(name.fontFamily ?? "") ?? shardNameInk.get(`${name.fontFamily ?? ""} SemiBold`)
     return band === undefined ? [] : [name.fontSize * band * (1080 / slide.h)]
   },
   "data-partitioning-assignment-gap": (layers: readonly Layer[]) => {

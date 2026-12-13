@@ -13,7 +13,7 @@ export const landingZone = {
   "landing-zone-element-name-size": (layers: readonly Layer[], slide: { readonly w: number; readonly h: number }) =>
     layers.filter(isText).flatMap(({ name, fontSize, fontFamily, lines }) => {
       const ratio = fontFamily === undefined ? undefined : nameInkEm.get(fontFamily)
-      return name === "Account: Network title" && lines === 1 && ratio !== undefined
+      return name === "Account name: Network" && lines === 1 && ratio !== undefined
         ? [fontSize * ratio * scale(slide)]
         : []
     }),
@@ -21,10 +21,5 @@ export const landingZone = {
     const first = boxOf(layers, "Group: Security")
     const next = boxOf(layers, "Group: Infrastructure")
     return first === undefined || next === undefined ? [] : [(next.x - first.x - first.w) * scale(slide)]
-  },
-  "landing-zone-zone-inset": (layers: readonly Layer[], slide: { readonly w: number; readonly h: number }) => {
-    const group = boxOf(layers, "Group: Security")
-    const account = boxOf(layers, "Account: Log Archive")
-    return group === undefined || account === undefined ? [] : [(account.x - group.x) * scale(slide)]
   },
 }

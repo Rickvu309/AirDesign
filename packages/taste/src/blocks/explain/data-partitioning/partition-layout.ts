@@ -74,7 +74,7 @@ function shard({ name, key, rows, load }: Shard, right: number, kit: Kit) {
       },
     },
     children: [
-      kit.part("label", { name: `${key} name`, text: name, size: "heading-compact" }, { sizing: flow }),
+      kit.part("label", { name: `${key} name`, text: name, size: "subheading" }, { sizing: flow }),
       ...rows.map((text, index) =>
         kit.part(
           "label",

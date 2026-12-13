@@ -232,8 +232,12 @@ export const multiRegionFailover = defineBlock({
     checkLinks(links, ranksOf(elements, layers), { zoned: true, neighboursOnly: true, next, refuse })
     checkPath(path, links, refuse)
     const objectives = `Recovery time objective (RTO) ${rto.trim()}, recovery point objective (RPO) ${rpo.trim()}`
-    const w = onPoster ? kit.number("{sizing.zonePoster.w}") : (roomW ?? kit.number("{layout.region.body.w}"))
-    const h = onPoster ? kit.number("{sizing.rowsPoster.h}") : (roomH ?? kit.number("{layout.region.body.h}"))
+    const w = onPoster
+      ? kit.number("{sizing.zonePoster.w}")
+      : Math.max(roomW ?? kit.number("{layout.region.body.w}"), kit.number("{sizing.multiRegionFailover.minimum.w}"))
+    const h = onPoster
+      ? kit.number("{sizing.rowsPoster.h}")
+      : Math.max(roomH ?? kit.number("{layout.region.body.h}"), kit.number("{sizing.multiRegionFailover.minimum.h}"))
     const heading =
       (title.trim() === "" ? 0 : kit.labelSize(`**${title.trim()}**`, "body", w).h + kit.number("{gap.related}")) +
       kit.labelSize(objectives, "caption", w).h

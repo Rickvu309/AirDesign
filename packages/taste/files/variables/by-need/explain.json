@@ -812,7 +812,7 @@
     "sizing.referenceStack.gap": "{space.150}",
     "sizing.referenceStack.inset": "{space.150}",
     "sizing.referenceStack.railGap": 16,
-    "sizing.referenceStack.gutter": 8,
+    "sizing.referenceStack.gutter": 12,
     "sizing.referenceStack.chip.most": 336,
     "sizing.referenceStack.poster.chip.most": 220,
     "sizing.referenceStack.chip.h": 44,

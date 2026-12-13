@@ -210,7 +210,7 @@ export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
         {
           name: `${key} ${row}`,
           text: row === "name" ? shown.name : row === "role" ? shown.role : shown.tech,
-          size: row === "name" ? "heading-compact" : "caption",
+          size: row === "name" ? "subheading" : "caption",
           align: anatomy === "beside" ? "left" : "center",
           emphasis: row === "tech" || state === "lost" ? "muted" : "default",
         },
