@@ -33,8 +33,6 @@ export const boundary = definePart({
     },
     band: {
       radius: "{part.boundary.band.radius}",
-      rule: "{part.boundary.band.rule}",
-      opacity: "{part.boundary.band.opacity}",
       inset: "{part.boundary.band.inset}",
     },
   },
@@ -85,7 +83,7 @@ export const boundary = definePart({
           props: {
             ...frame.props,
             radius: band.radius,
-            fills: [{ kind: "solid", color: band.rule, opacity: band.opacity }],
+            fills: [{ kind: "solid", color: { var: "background2" } }],
           },
         }
       return framed ? { ...frame, props: { ...frame.props, strokes, stroke } } : frame

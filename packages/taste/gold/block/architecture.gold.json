@@ -3,163 +3,163 @@
   "unit": "block/architecture",
   "looks": {
     "clinical.contrast.standard": {
-      "data": "sha256:8133927e9040524ae2bd9f29b9ea2c73a5eee175f298a55ee3c4e69ac47ba6da",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:893257de35b096fbe9f2d8ea8de62083e337298d3d6a1203d71dc191e9ed8ab0",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.contrast.wide": {
-      "data": "sha256:9549e2711684bc3ce3f024bba2cbc84d00ae3bf451d3fd1c30ab76e9939cd6fe",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:b63378e1d6b13ef0ec6edf857b51a05b7074bd6adb5c3a684c20defbbcdcb88d",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.dense.standard": {
-      "data": "sha256:4d48b8dba9247ff5b0f87b33ea0a951b8b0f7c9aed7ec189582ac890d61f8a43",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:e7d1b86bb03ef820f50c965fd5d898e35e9084825fb31d352fca5069113766fb",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.dense.wide": {
-      "data": "sha256:d659414adacad2c28e2a435b6931e4dc8dae558c52e60ea42fa839e663a6566a",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:4868105ea2bfc210c0fbbdabbfcdd719842e502283f1adb54ab4874adbddb6be",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.standard": {
-      "data": "sha256:4d48b8dba9247ff5b0f87b33ea0a951b8b0f7c9aed7ec189582ac890d61f8a43",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:e7d1b86bb03ef820f50c965fd5d898e35e9084825fb31d352fca5069113766fb",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "clinical.wide": {
-      "data": "sha256:d659414adacad2c28e2a435b6931e4dc8dae558c52e60ea42fa839e663a6566a",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:4868105ea2bfc210c0fbbdabbfcdd719842e502283f1adb54ab4874adbddb6be",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.dense.standard": {
-      "data": "sha256:4ee0c506a5f653cfdc8d40d0c049fe4ce1c5fc29b2ff825d4f33ec4de3a05f17",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:7de79039222c0167e7cb43c4fa09bb19fcb97dd502a85301f83e10909663cf28",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.dense.wide": {
-      "data": "sha256:e1683f9ebfe315b1c4b01b1dc8191e7f765742f494e94cf0de50ffe4353f2753",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:8ded35220b9964480b8de1e99a3419c5c9bef704ebdafcbd445a58e0a8f62f1b",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.standard": {
-      "data": "sha256:4ee0c506a5f653cfdc8d40d0c049fe4ce1c5fc29b2ff825d4f33ec4de3a05f17",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:7de79039222c0167e7cb43c4fa09bb19fcb97dd502a85301f83e10909663cf28",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "consulting.wide": {
-      "data": "sha256:e1683f9ebfe315b1c4b01b1dc8191e7f765742f494e94cf0de50ffe4353f2753",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:8ded35220b9964480b8de1e99a3419c5c9bef704ebdafcbd445a58e0a8f62f1b",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.research.standard": {
-      "data": "sha256:2abbc9a350c4a6571a2156ce737dc28bbbc2c2b1dc46091455ffa4dbba5bd3e1",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:0d8e68ca413bb2fe3d9f007eec98fa03e5bf27a0da37d63659a56c452f653ee7",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.research.wide": {
-      "data": "sha256:3146dddd714ea0afc5888c673a93b24b73e2c74eaf736a5f24de605f52a39f93",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:16e4c711958605f3d2751ec24e48940a617d9276e555c044afe92a1e3ef24f91",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.standard": {
-      "data": "sha256:2abbc9a350c4a6571a2156ce737dc28bbbc2c2b1dc46091455ffa4dbba5bd3e1",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:0d8e68ca413bb2fe3d9f007eec98fa03e5bf27a0da37d63659a56c452f653ee7",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "editorial.wide": {
-      "data": "sha256:3146dddd714ea0afc5888c673a93b24b73e2c74eaf736a5f24de605f52a39f93",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:16e4c711958605f3d2751ec24e48940a617d9276e555c044afe92a1e3ef24f91",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "house.standard": {
-      "data": "sha256:ea7731fc754f6d719fb7d7b8a43de2e9812758c6d8c886915e98ead772547434",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:1c929a04fc8007d2b95ce7a2d1a51a5b3f362ba27d4ea7b0e5b0164dca041c1b",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "house.wide": {
-      "data": "sha256:1122cb03df8e01a7ef8035bf1b1129a837b4e415d844808e433ca0b919d5d14f",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:3c819b9d4e8afc2976be32cfdbe7a832fd5dcbec62b09116196305a9e65e7b04",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.briefing.standard": {
-      "data": "sha256:4df306357a78058f18dd83941cce053f98c791ad01e7c36dfd8130e417c4117b",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:5bc85c57ad203fd057d022209b998bcb2ccbc1b302347e1fac76c1cfa5374d98",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.briefing.wide": {
-      "data": "sha256:c033e989208fb256bee4d0a232ae4763b24be79468c8e761cca3f80407f7d0fb",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:450f7033c6c53694e3bd336884ff0f8b2ac4bfcea127c9580c7814de69942abb",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.growth.standard": {
-      "data": "sha256:947f849b824aa99e176d23beda0a5ca06ede7f75ccc213751bbba8ff0ec67801",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:2087033f56293c97a3894f06e681eed74cdc1b07db4d88db0dea45f3452c0ad9",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.growth.wide": {
-      "data": "sha256:d6ee353878e032c80a546eab8df7c2018a2bef83949cc5aede7f543f7a5c0deb",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:dac11c48195f823ee689042dd71d734b3669a4ee7c52a8b80d93b048f9511a2b",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.standard": {
-      "data": "sha256:4df306357a78058f18dd83941cce053f98c791ad01e7c36dfd8130e417c4117b",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:5bc85c57ad203fd057d022209b998bcb2ccbc1b302347e1fac76c1cfa5374d98",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "midnight.wide": {
-      "data": "sha256:c033e989208fb256bee4d0a232ae4763b24be79468c8e761cca3f80407f7d0fb",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:450f7033c6c53694e3bd336884ff0f8b2ac4bfcea127c9580c7814de69942abb",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.calm.standard": {
-      "data": "sha256:0e22fb0066d0eded6e669fda6b8fe4a7854d6867797a11b973c12c3fdf80591b",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:036fcc6833b7b1dee4b5ec74bbb9b865d5c52f1339f06dcc62e6565b5c38ebef",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.calm.wide": {
-      "data": "sha256:da3771c1a74cceb4abde13ff8b96171e81f4f43ca0b062bdb047f9bfb9879e88",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:16a9d1a4b93fefc725dd1031b4a449dd58679c43027868fb5c389a8e269fc541",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.dense.standard": {
-      "data": "sha256:b042e35cd4f707cdb2aa4e3f142efd1213c526dac391a97899263a218a3211e3",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:d4323eee2107490205191b8e4c730c5b7f4fdcd6e79063564e71cb5cf77016ad",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.dense.wide": {
-      "data": "sha256:f39b6bbcd01d35ca3803da86439ee8b9025aabe5578ebf5e0caca02ecb81dde0",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:c95c2e7c813f9dee9d9642c7cf9d1ad588b52f33012f270bb790607238437574",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.standard": {
-      "data": "sha256:b042e35cd4f707cdb2aa4e3f142efd1213c526dac391a97899263a218a3211e3",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:d4323eee2107490205191b8e4c730c5b7f4fdcd6e79063564e71cb5cf77016ad",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "neutral.wide": {
-      "data": "sha256:f39b6bbcd01d35ca3803da86439ee8b9025aabe5578ebf5e0caca02ecb81dde0",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:c95c2e7c813f9dee9d9642c7cf9d1ad588b52f33012f270bb790607238437574",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.dense.standard": {
-      "data": "sha256:4c8057e1a356f2ec57d7cf1913bcc970d833a531c01ebd78ea6e22db8c96cf48",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:4feaf78939070a5b2e30d087c3a8da4ea02953e4b3ab7567b070ae7754104a66",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.dense.wide": {
-      "data": "sha256:5f1d0d900992cb89ae6c4345084a7bad4cb1b60484d5d0d9ae774997a3123359",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:3db5d246253a1e0f8319dd2c7103e7bd0da85c0d15fd79307792db2d8cf1fe77",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.standard": {
-      "data": "sha256:4c8057e1a356f2ec57d7cf1913bcc970d833a531c01ebd78ea6e22db8c96cf48",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:4feaf78939070a5b2e30d087c3a8da4ea02953e4b3ab7567b070ae7754104a66",
+      "by": "no judge",
       "at": "2026-12-13"
     },
     "technical.wide": {
-      "data": "sha256:5f1d0d900992cb89ae6c4345084a7bad4cb1b60484d5d0d9ae774997a3123359",
-      "by": "Show the path arrow and layer outline in the key",
+      "data": "sha256:3db5d246253a1e0f8319dd2c7103e7bd0da85c0d15fd79307792db2d8cf1fe77",
+      "by": "no judge",
       "at": "2026-12-13"
     }
   },

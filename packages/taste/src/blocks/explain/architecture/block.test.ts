@@ -212,7 +212,7 @@ describe("the architecture block", () => {
   it("groups clients and stores in quiet bands and saves dashed borders for zones", () => {
     const drawing = layers({})
     for (const name of ["Clients", "Services", "Data"]) {
-      expect(drawing.look(name).fills).toHaveLength(1)
+      expect(drawing.look(name).fills).toEqual([{ kind: "solid", color: { var: "background2" } }])
       expect(drawing.look(name).strokes ?? []).toEqual([])
       expect(drawing.look(name).stroke?.dash).not.toBe("dash")
     }
