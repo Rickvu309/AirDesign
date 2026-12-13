@@ -71,6 +71,14 @@
       "reason": "a fractured rock facet and a cloud puff drawn by us with ink paths and paper highlights"
     },
     {
+      "file": "packages/taste/src/families/city/masonry.ts",
+      "reason": "bricks and curved roof tiles drawn by us with ink outlines and chipped edges"
+    },
+    {
+      "file": "packages/taste/src/families/city/panes.ts",
+      "reason": "window reflections, curtain folds and shoji lattice drawn by us for manga backgrounds"
+    },
+    {
       "file": "packages/taste/src/families/effects/marks.ts",
       "reason": "twelve manga reactions drawn by us with tapered ink shapes on a 100 unit grid"
     },
