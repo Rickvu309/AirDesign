@@ -143,7 +143,7 @@ export function failoverSlide(
   const tile = serviceLook(kit, "spacious").tile
   const fronts = links.filter(({ from }) => entries.some((part) => part.name.trim() === from.trim()))
   const clear = kit.number("{space.600}")
-  const lane = Math.round(entryW + clear * fixedFacts.half)
+  const lane = Math.round(entryW + kit.number("{space.300}"))
   const said = Math.max(
     0,
     ...fronts
@@ -159,37 +159,30 @@ export function failoverSlide(
   const lostZone = (part: ZonePart | undefined) => part !== undefined && zoneOf(part) === lost
   const byName = new Map(parts.map((part) => [part.name.trim(), part]))
   const inner = width - fieldX - pad - pad
-  const roleCenter = (role: string) => fieldX + pad + ((roles.indexOf(role) + fixedFacts.half) * inner) / roles.length
+  const edge = kit.number("{space.600}")
+  const roleCount = new Set(roles).size
+  const share = Math.floor(inner / roleCount) - pad
   const widest = roles.map((role) =>
     Math.max(
       ...parts
         .filter((part) => zoneOf(part) !== "" && part.layer.trim() === role)
-        .map((part) => Math.min(besideWidth(kit, part), Math.floor(inner / roles.length) - pad)),
+        .map((part) => Math.min(besideWidth(kit, part), share)),
     ),
   )
   const zoned = parts.filter((part) => zoneOf(part) !== "")
   const cardH = Math.max(
-    ...zoned.map((part) =>
-      serviceHeight(
-        kit,
-        wordsOf(part),
-        "beside",
-        Math.min(besideWidth(kit, part), Math.floor(inner / roles.length) - pad),
-      ),
-    ),
+    ...zoned.map((part) => serviceHeight(kit, wordsOf(part), "beside", Math.min(besideWidth(kit, part), share))),
   )
   const cards: Child[] = []
   const held = new Map<string, Child[]>()
   const boxes = new Map<string, { x: number; y: number; w: number; h: number }>()
   for (const part of parts.filter((each) => zoneOf(each) !== "")) {
-    const w = Math.min(besideWidth(kit, part), Math.floor(inner / roles.length) - pad)
+    const w = Math.min(besideWidth(kit, part), share)
     const h = cardH
-    const y = zoneTop(zoneOf(part)) + tab + Math.round((zoneH - tab - h) * fixedFacts.half)
+    const y = zoneTop(zoneOf(part)) + tab + Math.round((zoneH - tab - h) / 2)
     const rank = roles.indexOf(part.layer.trim())
     const left =
-      roles.length === 1
-        ? Math.round(roleCenter(part.layer.trim()) - w * fixedFacts.half)
-        : Math.round(fieldX + pad + pad + ((inner - pad - pad - widest[rank]!) * rank) / (roles.length - 1))
+      fieldX + edge + (roleCount === 1 ? 0 : Math.round(((inner - edge - widest[rank]!) * rank) / (roleCount - 1)))
     boxes.set(part.name.trim(), { x: left, y, w, h })
     const inZone = held.get(zoneOf(part)) ?? []
     inZone.push(
@@ -206,7 +199,7 @@ export function failoverSlide(
   }
   const entryHeights = entries.map((part) => serviceHeight(kit, wordsOf(part), "spacious", entryW))
   const entryTotal = entryHeights.reduce((sum, h) => sum + h, 0) + zoneGap * (entries.length - 1)
-  let entryY = top + Math.round((height - top - entryTotal) * fixedFacts.half)
+  let entryY = top + Math.round((height - top - entryTotal) / 2)
   entries.forEach((part, index) => {
     const h = entryHeights[index]!
     boxes.set(part.name.trim(), { x: 0, y: entryY, w: entryW, h })
