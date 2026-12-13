@@ -6,6 +6,8 @@ import { triangulate, type Vertex } from "./mesh.js"
 import { number, triple, place, nameOf, readCamera, readPose, readGroups, type Pin } from "./scene.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
+import { grainOf, type Grain } from "./studio-grain.js"
+import { faceId } from "./studio-anchors.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -36,29 +38,80 @@ const record = (raw: unknown, label: string, fields: string[]) => {
   return raw
 }
 
+export type Surface = {
+  color: Point
+  metalness: number
+  roughness: number
+  coat: number
+  emission: number
+  grain?: Grain
+}
+
+const finishes: Readonly<Record<string, Omit<Surface, "emission">>> = {
+  steel: { color: [0.51, 0.55, 0.61], metalness: 1, roughness: 0.29, coat: 0 },
+  chrome: { color: [0.78, 0.8, 0.82], metalness: 1, roughness: 0.09, coat: 0 },
+  aluminum: { color: [0.86, 0.89, 0.92], metalness: 1, roughness: 0.38, coat: 0 },
+  copper: { color: [0.95, 0.43, 0.21], metalness: 1, roughness: 0.24, coat: 0 },
+  brass: { color: [0.91, 0.61, 0.22], metalness: 1, roughness: 0.25, coat: 0 },
+  rubber: { color: [0.012, 0.014, 0.018], metalness: 0, roughness: 0.8, coat: 0 },
+  plastic: { color: [0.58, 0.6, 0.62], metalness: 0, roughness: 0.42, coat: 0 },
+  enamel: { color: [0.025, 0.12, 0.21], metalness: 0, roughness: 0.34, coat: 1 },
+}
+
+function colorOf(hex: unknown, name: string): Point {
+  if (typeof hex !== "string" || !/^#[a-f\d]{6}$/i.test(hex))
+    return fail("studio", name + " needs a finish or a six-digit hex color")
+  const linear = (start: number) => (parseInt(hex.slice(start, start + 2), rgb.radix) / rgb.max) ** rgb.gamma
+  return [linear(1), linear(rgb.green), linear(rgb.blue)]
+}
+
+function grainSpec(raw: unknown, name: string): Grain {
+  const grain = record(raw, name + " grain", ["kind", "pitch", "strength"])
+  if (grain.kind !== "brushed" && grain.kind !== "turned")
+    return fail("studio", name + " grain kind is brushed or turned")
+  return {
+    kind: grain.kind,
+    pitch: number(figureFacts.smallest, figureFacts.reach)(grain.pitch, name + " grain pitch"),
+    strength: grain.strength === undefined ? figureFacts.half : unit(grain.strength, name + " grain strength"),
+  }
+}
+
 function surfaces(raw: unknown) {
   if (!Array.isArray(raw) || !raw.length || raw.length > caps.materials)
     return fail("studio", "give studio 1 to 64 named materials")
   const byName = new Map<string, Surface>()
   for (const item of raw) {
-    const mat = record(item, "material", ["name", "color", "metalness", "roughness", "emission"])
+    const mat = record(item, "material", [
+      "name",
+      "finish",
+      "color",
+      "metalness",
+      "roughness",
+      "coat",
+      "emission",
+      "grain",
+    ])
     const name = nameOf(mat.name, "material name")
     if (byName.has(name)) return fail("studio", "two materials named " + name)
-    const hex = mat.color
-    if (typeof hex !== "string" || !/^#[a-f\d]{6}$/i.test(hex))
-      return fail("studio", name + " needs a six-digit hex color")
-    const linear = (start: number) => (parseInt(hex.slice(start, start + 2), rgb.radix) / rgb.max) ** rgb.gamma
+    const finish =
+      typeof mat.finish === "string" && Object.hasOwn(finishes, mat.finish) ? finishes[mat.finish] : undefined
+    if (mat.finish !== undefined && !finish)
+      return fail("studio", name + " finish is one of " + Object.keys(finishes).join(", "))
     byName.set(name, {
-      color: [linear(1), linear(rgb.green), linear(rgb.blue)],
-      metalness: unit(mat.metalness === undefined ? 0 : mat.metalness, name + " metalness"),
-      roughness: unit(mat.roughness === undefined ? lighting.roughness : mat.roughness, name + " roughness"),
+      ...(mat.grain === undefined ? {} : { grain: grainSpec(mat.grain, name) }),
+      color: mat.color === undefined && finish ? finish.color : colorOf(mat.color, name),
+      metalness: mat.metalness === undefined ? (finish?.metalness ?? 0) : unit(mat.metalness, name + " metalness"),
+      roughness:
+        mat.roughness === undefined
+          ? (finish?.roughness ?? lighting.roughness)
+          : unit(mat.roughness, name + " roughness"),
+      coat: mat.coat === undefined ? (finish?.coat ?? 0) : unit(mat.coat, name + " coat"),
       emission: number(0, lighting.maxEmission)(mat.emission === undefined ? 0 : mat.emission, name + " emission"),
     })
   }
   return byName
 }
 
-export type Surface = { color: Point; metalness: number; roughness: number; emission: number }
 export const stride = model.faceStride
 export type Faces = Float64Array
 export type Studio = {
@@ -67,6 +120,7 @@ export type Studio = {
   apart: number
   faces: Faces
   surfaces: Surface[]
+  grains: ReadonlyMap<number, ReturnType<typeof grainOf>>
   names: string[]
   pins: readonly Pin[]
   lit: (on: string) => boolean
@@ -122,6 +176,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   let buffer = new Float64Array(stride * model.initialFaces),
     used = 0
   const paints: Surface[] = []
+  const grains = new Map<number, ReturnType<typeof grainOf>>()
   const view = viewOf(camera)
   for (const [id, p] of parts.entries()) {
     const name = names[id]!
@@ -138,6 +193,7 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
             metalness: 0,
             roughness: lighting.mutedRoughness,
             emission: 0,
+            coat: 0,
           },
     )
     const [x, y, z] = p.at === undefined ? origin : place(p.at, name + " at")
@@ -161,6 +217,21 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         [b0, b1, b2] = screen(rot(0, 1, 0)),
         [c0, c1, c2] = screen(rot(0, 0, 1))
       const [mx, my, mz] = screen([tx, ty, tz])
+      const grain = paints[id]!.grain
+      if (grain?.strength)
+        grains.set(
+          faceId(id, i) + 1,
+          grainOf(
+            grain,
+            [mx, my, mz],
+            [
+              [a0, a1, a2],
+              [b0, b1, b2],
+              [c0, c1, c2],
+            ],
+            [sx, sy, sz],
+          ),
+        )
       return ({ p, n }: Vertex) => {
         const x = p[0] * sx,
           y = p[1] * sy,
@@ -185,13 +256,25 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
         grown.set(buffer)
         buffer = grown
       }
-      for (const apply of copies) {
+      for (const [copy, apply] of copies.entries()) {
         apply(a)
         apply(b)
         apply(c)
-        buffer[used++] = id
+        buffer[used++] = faceId(id, copy)
       }
     })
   }
-  return { key, camera, apart, names, pins, faces: buffer.subarray(0, used), surfaces: paints, lit, light, exposure }
+  return {
+    key,
+    camera,
+    apart,
+    names,
+    pins,
+    faces: buffer.subarray(0, used),
+    surfaces: paints,
+    grains,
+    lit,
+    light,
+    exposure,
+  }
 }

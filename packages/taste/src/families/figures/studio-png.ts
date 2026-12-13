@@ -11,6 +11,7 @@ const png = counts({
   headerBytes: 13,
   mask: 255,
   rgba: 6,
+  paeth: 4,
   batch: 8192,
 })
 
@@ -22,15 +23,25 @@ const table = Uint32Array.from({ length: png.alphabet }, (_, i) => {
 
 export type Raster = { width: number; height: number; pixels: Uint8ClampedArray }
 
+function predict(left: number, above: number, corner: number) {
+  const dl = Math.abs(above - corner),
+    da = Math.abs(left - corner)
+  const dc = Math.abs(left + above - 2 * corner)
+  return dl <= da && dl <= dc ? left : da <= dc ? above : corner
+}
+
 export function encoded({ width, height, pixels }: Raster) {
   const stride = pixels.length / height
   const scan = new Uint8Array((stride + 1) * height)
   for (let y = 0; y < height; y++) {
     let to = y * (stride + 1)
-    scan[to++] = 1
+    scan[to++] = png.paeth
     for (let x = 0; x < stride; x++) {
       const i = y * stride + x
-      scan[to++] = pixels[i]! - (x < png.word ? 0 : pixels[i - png.word]!)
+      const left = x >= png.word ? pixels[i - png.word]! : 0
+      const above = y ? pixels[i - stride]! : 0
+      const corner = y && x >= png.word ? pixels[i - stride - png.word]! : 0
+      scan[to++] = pixels[i]! - predict(left, above, corner)
     }
   }
   const zip = zlibSync(scan, { level: 2 })
