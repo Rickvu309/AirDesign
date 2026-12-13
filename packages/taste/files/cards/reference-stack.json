@@ -3,7 +3,6 @@
   "kind": "block",
   "exhibits": ["architecture-diagram", "technical-figure"],
   "layout": "grid",
-  "instead": ["legend-only-if-needed"],
   "job": "Use a reference stack to explain reusable levels of capability or technology and at least two named concerns that apply to every band. Draw each concern as a separate parallel full-height rail. Use layers for bands, chips or a single bracket.",
   "references": [
     {
@@ -73,7 +72,7 @@
     },
     {
       "id": "reference-stack-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Do the rails read as concerns that span every band from their outline and position alone, so the stack needs no key?",
       "source": {
         "id": "C4C",
         "section": "General: 'Does the diagram have a key/legend?'; Elements: meaning of colours, shapes and border styles."

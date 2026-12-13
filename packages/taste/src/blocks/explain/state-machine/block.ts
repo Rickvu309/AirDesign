@@ -1,5 +1,5 @@
 import { BlockPropertyError, counts, filled, items, type Item, quote } from "../../../tree/index.js"
-import type { Child, LayoutFrame, Place } from "../../../tree/index.js"
+import { drawBlock, type Child, type LayoutFrame, type Place, type TemplateNode } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { routeEdges, type Edge, type Rect } from "./state-machine-routes.js"
@@ -117,6 +117,13 @@ function dimension(kit: Kit, count: number) {
   }
 }
 
+function heavier<T extends TemplateNode>(lit: boolean, weight: number, line: T): T | Child {
+  const stroke = line.props?.stroke
+  return lit && typeof stroke === "object"
+    ? drawBlock({ type: line.type, name: line.name, props: { ...line.props, stroke: { ...stroke, weight } } })
+    : line
+}
+
 const place = (box: Rect): Place => ({ absolute: true, box: { ...origin, ...box }, sizing: fixed })
 
 function wrapId(id: string, w: number, kit: Kit) {
@@ -135,7 +142,9 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
   const stateId = wrapId(plain(id), w, kit)
   const stateName = plain(name)
   const { h: idHeight } = kit.labelSize(stateId)
-  const { h: nameHeight } = kit.labelSize(stateName, "body2", w)
+  const line = kit.labelSize("**Ag**", "body").h
+  const big = kit.labelSize(`**${stateName}**`, "body", w).h <= line
+  const { h: nameHeight } = big ? kit.labelSize(`**${stateName}**`, "body", w) : kit.labelSize(stateName, "body2", w)
   const firstLineY = Math.max(0, (box.h - idHeight - nameHeight) / 2)
   const label = (row: string, text: string, y: number, size: string, emphasis = "default") =>
     kit.part(
@@ -145,12 +154,12 @@ function statePanel(kit: Kit, { id, name }: State, box: Rect) {
     )
   return kit.part(
     "state-outline",
-    { name: `State: ${id}`, emphasis: "emphasised" },
+    { name: `State: ${id}` },
     {
       ...place(box),
       children: [
         label("ID", stateId, firstLineY, "caption", "muted"),
-        label("name", stateName, firstLineY + idHeight, "subheading"),
+        label("name", stateName, firstLineY + idHeight, big ? "heading-compact" : "subheading"),
       ],
     },
   )
@@ -244,8 +253,26 @@ export const stateMachine = defineBlock({
     boxes.set(initial, initialBox)
     boxes.set(final, finalBox)
 
+    const stems = (words: string) =>
+      new Set((words.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []).map((word) => word.slice(0, 5)))
+    const heading = stems(props.heading)
+    const nameOf = new Map(states.map(({ id, name }) => [id, name]))
+    const scored = edges
+      .filter(({ from, to }) => from !== to && nameOf.has(from) && nameOf.has(to))
+      .map((edge) => ({
+        edge,
+        score: [...stems([nameOf.get(edge.from), ...edge.words, nameOf.get(edge.to)].join(" "))].filter((stem) =>
+          heading.has(stem),
+        ).length,
+      }))
+    const best = Math.max(0, ...scored.map(({ score }) => score))
+    const lit = best < 2 ? undefined : scored.find(({ score }) => score === best)!.edge.name
+    const litWeight = kit.number("{sizing.stateMachine.lit}")
+    const shown = edges.map((edge) =>
+      edge.name === lit ? { ...edge, words: edge.words.map((word) => `**${word}**`) } : edge,
+    )
     const routes =
-      routeEdges(edges, boxes, { x: 0, y: 0, w, h }, kit, {
+      routeEdges(shown, boxes, { x: 0, y: 0, w, h }, kit, {
         lead: kit.number("{sizing.stateMachine.lead}"),
         gap: kit.number("{sizing.stateMachine.labelGap}"),
         clearance: kit.number("{sizing.stateMachine.labelClearance}"),
@@ -271,29 +298,40 @@ export const stateMachine = defineBlock({
         kit.part("state-notation", { name: "Initial", treatment: "initial" }, place(initialBox)),
         kit.part("state-notation", { name: "Final", treatment: "final" }, place(finalBox)),
         ...routes.flatMap(({ name, from, to, axis, lane, start, end, label }): Child[] => [
-          kit.part("state-transition", {
-            name: `Transition: ${name}`,
-            from: drawNames.get(from),
-            to: drawNames.get(to),
-            fromSite: start.side,
-            toSite: end.side,
-            departure: start.along,
-            landing: end.along,
-            axis,
-            lane,
-            turn:
-              lane === null ||
-              start.side === end.side ||
-              (axis === "x" ? end.side === "l" || end.side === "r" : end.side === "t" || end.side === "b")
-                ? null
-                : start.point[axis === "x" ? "y" : "x"],
-          }),
+          heavier(
+            name === lit,
+            litWeight,
+            kit.part("state-transition", {
+              name: `Transition: ${name}`,
+              emphasis: name === lit ? "emphasised" : "default",
+              from: drawNames.get(from),
+              to: drawNames.get(to),
+              fromSite: start.side,
+              toSite: end.side,
+              departure: start.along,
+              landing: end.along,
+              axis,
+              lane,
+              turn:
+                lane === null ||
+                start.side === end.side ||
+                (axis === "x" ? end.side === "l" || end.side === "r" : end.side === "t" || end.side === "b")
+                  ? null
+                  : start.point[axis === "x" ? "y" : "x"],
+            }),
+          ),
           ...(label === undefined
             ? []
             : [
                 kit.part(
                   "label",
-                  { name: `Transition label: ${name}`, text: label.text, size: "caption", align: label.align },
+                  {
+                    name: `Transition label: ${name}`,
+                    text: label.text,
+                    size: "caption",
+                    align: label.align,
+                    emphasis: name === lit ? "emphasised" : "default",
+                  },
                   {
                     ...place({
                       ...label.box,
@@ -331,7 +369,6 @@ export const stateMachine = defineBlock({
           ],
         },
         chart,
-        kit.part("state-notation"),
       ],
     }
     return {

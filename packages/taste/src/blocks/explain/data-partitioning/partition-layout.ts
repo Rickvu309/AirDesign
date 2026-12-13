@@ -27,7 +27,6 @@ type Partition = {
   readonly width: number
   readonly axis: readonly Cell[]
   readonly groups: readonly Shard[]
-  readonly marked: boolean
 }
 type PartitionSizes = {
   readonly side: number
@@ -52,61 +51,44 @@ function endOf(label: string, side: "left" | "right", room: number, kit: Kit) {
       : "End"
 }
 
-function shard({ name, key, icon, rows, load }: Shard, right: number, kit: Kit) {
-  const group = kit.part(
-    "boundary",
-    { name, outline: "zone", icon, emphasis: load === "" ? "default" : "emphasised" },
-    {
+function shard({ name, key, rows, load }: Shard, right: number, kit: Kit) {
+  const inset = kit.number("{part.boundary.zone.inset}")
+  return drawBlock({
+    type: "frame",
+    name,
+    props: {
       sizing: flow,
-      children: [
-        ...rows.map((text, index) =>
-          kit.part(
-            "label",
-            {
-              name: `${key} replica row ${String(index + 1)}`,
-              text,
-              size: "caption",
-            },
-            { sizing: flow },
-          ),
-        ),
-        ...(load === ""
-          ? []
-          : [
-              kit.part(
-                "label",
-                {
-                  name: "Hot shard",
-                  text: `**Hot:** ${load}`,
-                  size: "caption",
-                  emphasis: "emphasised",
-                },
-                { sizing: flow },
-              ),
-            ]),
-      ],
+      radius: "{radius.card}",
+      fills: [{ kind: "solid", color: { var: "background2" } }],
+      ...(load === ""
+        ? {}
+        : {
+            strokes: [{ kind: "solid", color: { var: "accent1" } }],
+            stroke: { weight: kit.number("{sizing.dataPartitioning.lit}"), align: "inside", dash: "solid" },
+          }),
+      layout: {
+        mode: "column",
+        gap: kit.number("{space.050}"),
+        padding: { t: inset, r: inset + right, b: inset, l: inset },
+        align: "top-left",
+      },
     },
-  )
-  return {
-    ...group,
-    children: (group.children ?? []).map((child) =>
-      child.name === `${name} parts`
-        ? {
-            ...child,
-            props: {
-              ...child.props,
-              sizing: flow,
-              layout: {
-                mode: "column" as const,
-                gap: 0,
-                padding: { ...noPadding, r: right },
-                align: "top-left" as const,
-              },
-            },
-          }
-        : child,
-    ),
-  }
+    children: [
+      kit.part("label", { name: `${key} name`, text: name, size: "heading-compact" }, { sizing: flow }),
+      ...rows.map((text, index) =>
+        kit.part("label", { name: `${key} replica row ${String(index + 1)}`, text, size: "caption" }, { sizing: flow }),
+      ),
+      ...(load === ""
+        ? []
+        : [
+            kit.part(
+              "label",
+              { name: "Hot shard", text: `**Hot:** ${load}`, size: "caption", emphasis: "emphasised" },
+              { sizing: flow },
+            ),
+          ]),
+    ],
+  })
 }
 
 function assignment(
@@ -117,15 +99,17 @@ function assignment(
     to,
     port,
     lane,
+    lit,
   }: {
     name: string
     from: string
     to: string
     port: number
     lane: number
+    lit: boolean
   },
 ) {
-  const mark = kit.part("arrow", { name, from, to, direction: "down", emphasis: "emphasised" })
+  const mark = kit.part("arrow", { name, from, to, direction: "down", emphasis: lit ? "emphasised" : "default" })
   const geometry = mark.props?.geometry
   if (
     typeof geometry !== "object" ||
@@ -141,12 +125,15 @@ function assignment(
     props: {
       ...mark.props,
       geometry: { ...geometry, end: { ...geometry.end, along: port }, channels: [{ axis: "y", at: lane }] },
+      ...(lit && typeof mark.props?.stroke === "object"
+        ? { stroke: { ...mark.props.stroke, weight: kit.number("{sizing.dataPartitioning.lit}") } }
+        : {}),
     },
   })
 }
 
 export function partitionLayout(
-  { title, scope, keyWords, width, axis, groups, marked }: Partition,
+  { title, scope, keyWords, width, axis, groups }: Partition,
   { side, captionH, cellH, gap, divider, right, laneStart, laneStep, titleH, bandH }: PartitionSizes,
   kit: Kit,
 ): LayoutFrame {
@@ -240,6 +227,7 @@ export function partitionLayout(
           to: groups[cell.group]!.name,
           port,
           lane: cellH + laneStart + level * laneStep,
+          lit: cell.load !== "" || groups[cell.group]!.load !== "",
         })
       }),
     ],
@@ -254,39 +242,18 @@ export function partitionLayout(
       padding: { ...noPadding, l: side, r: side },
     },
     [
-      columnFrame("Heading", { sizing: flow, align: "top-center" }, [
-        ...(title === ""
-          ? []
-          : [kit.part("label", { name: "Finding", text: title, size: "heading", align: "center" }, band(titleH))]),
+      columnFrame("Heading", { sizing: flow, align: "top-left" }, [
+        ...(title === "" ? [] : [kit.part("label", { name: "Finding", text: title, size: "heading" }, band(titleH))]),
         ...(scope === ""
           ? []
-          : [
-              kit.part(
-                "label",
-                { name: "Scope", text: scope, size: "caption", align: "center", emphasis: "muted" },
-                band(captionH),
-              ),
-            ]),
+          : [kit.part("label", { name: "Scope", text: scope, size: "caption", emphasis: "muted" }, band(captionH))]),
         kit.part(
           "label",
-          { name: "Partition key and strategy", text: keyWords, size: "caption", align: "center" },
+          { name: "Partition key and strategy", text: keyWords, size: "caption" },
           band(Math.max(captionH, kit.labelSize(keyWords, "caption", width).h)),
         ),
       ]),
       keySpace,
-      kit.part(
-        "legend",
-        {
-          name: "Mapping and replica key",
-          entries: [
-            { part: "arrow", words: "Key-to-shard assignment", props: { emphasis: "emphasised" } },
-            { part: "swatch", words: "Shard and its replicas", props: { mark: "group" } },
-            ...(marked ? [{ part: "swatch", words: "Hot spot", props: { mark: "path" } }] : []),
-          ],
-          sampleSize: "diagram",
-        },
-        band(captionH),
-      ),
     ],
   )
 }

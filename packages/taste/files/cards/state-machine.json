@@ -71,7 +71,7 @@
     },
     {
       "id": "state-machine-notation-key",
-      "rule": "Does the key explain the meaning of each connector, marker, border and colour used by this view?",
+      "rule": "Do the state boxes, transitions and the entry and completion markers read as standard UML state notation, so the view needs no key?",
       "source": {
         "id": "C4C",
         "section": "Review checklist / General, Elements and Relationships: key, colours, borders, arrowheads and line styles. Applied as diagram guidance."

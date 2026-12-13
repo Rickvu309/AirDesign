@@ -49,4 +49,18 @@ describe("data partitioning", () => {
       /shard order/,
     )
   })
+
+  it("lights only the hot bucket's assignment and draws no dashed frame", () => {
+    const tree = block(name, {}, { theme, size })
+    const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
+    const nodes = [...drawn.nodes.values()]
+    expect(nodes.filter((node) => doom.propOf(node, "stroke")?.dash === "dash")).toEqual([])
+    const lit = nodes.filter(
+      (node) =>
+        doom.propOf(node, "name")?.startsWith("Assign ") === true &&
+        JSON.stringify(doom.propOf(node, "strokes")).includes("accent1"),
+    )
+    expect(lit.map((node) => doom.propOf(node, "name"))).toEqual(["Assign Bucket 020–039"])
+    expect(nodes.some((node) => doom.propOf(node, "name") === "Mapping and replica key")).toBe(false)
+  })
 })

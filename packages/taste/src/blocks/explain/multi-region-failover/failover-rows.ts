@@ -1,0 +1,460 @@
+import { type ColorVar, type NodeId, type TextStyleName, textFromMarkdown } from "@airdesign/doom"
+import type { Child, LayoutFrame, Place, TemplateNode, TemplateProps } from "../../../tree/index.js"
+import { drawBlock, keysOf } from "../../../tree/index.js"
+import type { Kit } from "../../../parts/index.js"
+import type { ZoneLink, ZonePart } from "../../../families/zones/index.js"
+
+type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+type State = "path" | "plain" | "lost"
+type Anatomy = "beside" | "below"
+
+export type FailoverSizes = {
+  readonly tile: number
+  readonly tileMost: number
+  readonly tileLeast: number
+  readonly posterTile: number
+  readonly textGap: number
+  readonly textMost: number
+  readonly clear: number
+  readonly pad: number
+  readonly tab: number
+  readonly status: number
+  readonly regionGap: number
+  readonly ordinary: number
+  readonly lit: number
+  readonly end: number
+}
+
+const fixed = { w: "fixed", h: "fixed" } as const
+const place = (box: Rect): Place => ({ box: { ...box, rotation: 0, flipH: false, flipV: false }, sizing: fixed })
+const zoneOf = ({ zone }: ZonePart) => zone?.trim() ?? ""
+
+const symbols: readonly (readonly [RegExp, string])[] = [
+  [/front-door|balanc|gateway|cdn|cloudfront|route-?53|dns|traffic|elb|nginx/iu, "network"],
+  [/aks|eks|gke|kubernetes|k8s|container|ecs|fargate|cloud-run/iu, "container"],
+  [/sql|database|rds|aurora|cosmos|dynamo|postgres|mysql|spanner|mongo|redis|cache/iu, "database"],
+  [/blob|storage|s3|backup|archive|bucket/iu, "archive"],
+  [/queue|bus|sqs|sns|kafka|pubsub|event|rabbit/iu, "mail"],
+  [/vm|compute|ec2|server|function|lambda|virtual/iu, "server"],
+]
+
+export function symbolOf({ icon = "", type }: ZonePart): string {
+  const given = icon.trim()
+  if (given !== "" && !given.includes("/")) return given
+  if (given.startsWith("lucide/")) return given.slice("lucide/".length)
+  return symbols.find(([pattern]) => pattern.test(`${given} ${type}`))?.[1] ?? "box"
+}
+
+const paint = (color: ColorVar, opacity = 1) => ({ kind: "solid" as const, color: { var: color }, opacity })
+
+function surface(name: string, box: Rect, look: TemplateProps, children: readonly Child[]): Child {
+  const props: TemplateProps = { ...place(box), layout: { mode: "none" }, ...look }
+  return drawBlock({ type: "frame", name, props, children: children as readonly TemplateNode[] })
+}
+
+function icon(name: string, symbol: string, box: Rect, color: ColorVar, weight: number): Child {
+  const props: TemplateProps = {
+    ...place(box),
+    geometry: { kind: "icon", name: `lucide/${symbol}` },
+    strokes: [paint(color)],
+    stroke: { weight, align: "center", dash: "solid" },
+  }
+  return drawBlock({ type: "shape", name, props })
+}
+
+type Words = { readonly name: string; readonly role: string; readonly tech: string }
+
+const wordsOf = ({ name, does, type, technology }: ZonePart): Words => ({
+  name: name.trim(),
+  role: does.trim(),
+  tech: technology.trim() === "" ? type.trim() : technology.trim(),
+})
+
+type Measured = { readonly w: number; readonly h: number; readonly lines: readonly (readonly [string, number])[] }
+
+function measured(words: Words, most: number, kit: Kit): Measured {
+  const rows: (readonly [string, string, TextStyleName])[] = [
+    ["name", `**${words.name}**`, "body"],
+    ...(words.role === "" ? [] : [["role", words.role, "caption"] as const]),
+    ...(words.tech === "" ? [] : [["tech", words.tech, "caption"] as const]),
+  ]
+  const sizes = rows.map(([, text, style]) => {
+    const wide = kit.labelSize(text, style)
+    return wide.w <= most ? wide : kit.labelSize(text, style, most)
+  })
+  return {
+    w: Math.ceil(Math.max(...sizes.map(({ w }) => w))) + 4,
+    h: Math.ceil(sizes.reduce((sum, { h }) => sum + h, 0)),
+    lines: rows.map(([row], at) => [row, Math.ceil(sizes[at]!.h)] as const),
+  }
+}
+
+type Spot = {
+  readonly part: ZonePart
+  readonly key: string
+  readonly column: number
+  readonly region: number
+  readonly row: number
+}
+
+export type FailoverInput = {
+  readonly parts: readonly ZonePart[]
+  readonly regions: readonly [string, string]
+  readonly status: readonly [string, string]
+  readonly links: readonly ZoneLink[]
+  readonly path: readonly string[]
+  readonly room: { readonly w: number; readonly h: number }
+  readonly prefer: readonly Anatomy[]
+  readonly sizes: FailoverSizes
+  readonly refuse: (field: string, note: string) => never
+}
+
+function saysLines(says: string, split: boolean): readonly string[] {
+  const words = says
+    .trim()
+    .split(/\s+/u)
+    .filter((word) => word !== "")
+  if (words.length === 0) return []
+  if (!split || words.length < 3) return [words.join(" ")]
+  const half = words.join(" ").length / 2
+  const cut = words
+    .map((_, at) => at)
+    .slice(1)
+    .reduce((best, at) =>
+      Math.abs(words.slice(0, at).join(" ").length - half) < Math.abs(words.slice(0, best).join(" ").length - half)
+        ? at
+        : best,
+    )
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")]
+}
+
+export function failoverRows(input: FailoverInput, kit: Kit): LayoutFrame {
+  const { parts, regions, links, path, room, prefer, sizes, refuse } = input
+  const global = parts.filter((part) => zoneOf(part) === "")
+  const regional = parts.filter((part) => zoneOf(part) !== "")
+  const tiers = [...new Set(regional.map(({ layer }) => layer.trim()))]
+  const keys = new Map(parts.map(({ name }, at) => [name, keysOf(parts.map((each) => each.name))[at]!]))
+  const rowsIn = (region: string) =>
+    Math.max(
+      1,
+      ...tiers.map((tier) => regional.filter((part) => zoneOf(part) === region && part.layer.trim() === tier).length),
+    )
+  const depth = Math.max(...regions.map(rowsIn))
+  const spots: Spot[] = regions.flatMap((region, at) =>
+    tiers.flatMap((tier, column) =>
+      regional
+        .filter((part) => zoneOf(part) === region && part.layer.trim() === tier)
+        .sort((a, b) => Number(path.includes(b.name)) - Number(path.includes(a.name)))
+        .map((part, row) => ({ part, key: keys.get(part.name)!, column: column + 1, region: at, row })),
+    ),
+  )
+  const switchFirst = [...global].sort((a, b) => Number(path.includes(b.name)) - Number(path.includes(a.name)))
+  const lanes = Array.from({ length: depth }, (_, row) => [
+    [1, row],
+    [0, row],
+  ]).flat() as [number, number][]
+  for (const [at, part] of switchFirst.entries()) {
+    const [region, row] =
+      lanes[at] ?? refuse("elements", `put at most ${String(2 * depth)} traffic switches outside the regions`)
+    spots.push({ part, key: keys.get(part.name)!, column: 0, region, row })
+  }
+  const lost = new Set(regional.filter((part) => zoneOf(part) === regions[0]).map(({ name }) => name))
+  const onPath = ({ from, to }: ZoneLink) => path.some((name, at) => name === to && path[at - 1] === from)
+  const stateOf = (name: string): State => (path.includes(name) ? "path" : lost.has(name) ? "lost" : "plain")
+  const lineState = (link: ZoneLink): State =>
+    onPath(link) ? "path" : lost.has(link.from) || lost.has(link.to) ? "lost" : "plain"
+
+  const attempt = ([anatomy, tile, most, split]: readonly [Anatomy, number, number, boolean]) => {
+    const words = new Map(spots.map(({ part }) => [part.name, measured(wordsOf(part), most, kit)]))
+    const footprint = (name: string) => {
+      const text = words.get(name)!
+      return anatomy === "beside"
+        ? { w: tile + sizes.textGap + text.w, h: Math.max(tile, text.h) }
+        : { w: Math.max(tile, text.w), h: tile + sizes.textGap + text.h }
+    }
+    const columns = tiers.length + 1
+    const widths = Array.from({ length: columns }, (_, column) =>
+      Math.max(0, ...spots.filter((spot) => spot.column === column).map(({ part }) => footprint(part.name).w)),
+    )
+    const rowHeight = Math.max(...spots.map(({ part }) => footprint(part.name).h))
+    const columnOf = new Map(spots.map((spot) => [spot.part.name, spot]))
+    const labelWidth = ({ says = "", over }: ZoneLink) =>
+      Math.ceil(
+        Math.max(
+          ...saysLines(says, split).map((line) => kit.labelSize(`**${line}**`, "caption").w),
+          over.trim() === "" ? 0 : kit.labelSize(over.trim(), "caption").w,
+        ),
+      )
+    const gaps = Array.from({ length: columns - 1 }, (_, at) => {
+      const crossing = links.filter(({ from, to }) => {
+        const a = columnOf.get(from)?.column
+        const b = columnOf.get(to)?.column
+        return a !== undefined && b !== undefined && Math.min(a, b) === at && Math.max(a, b) === at + 1
+      })
+      const widest = Math.max(0, ...crossing.map(labelWidth))
+      return widest + 2 * sizes.clear + sizes.end + 4 * sizes.lit + (at === 0 ? sizes.pad : 0)
+    })
+    const used = widths.reduce((sum, w) => sum + w, 0) + gaps.reduce((sum, w) => sum + w, 0) + sizes.pad
+    const fieldH = 2 * sizes.pad + depth * rowHeight + (depth - 1) * sizes.pad
+    const height = 2 * (sizes.tab + fieldH) + sizes.regionGap
+    return { anatomy, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height }
+  }
+  const tiles = (anatomy: Anatomy) =>
+    anatomy === "beside"
+      ? [sizes.tileMost, (sizes.tileMost + sizes.tile) / 2, sizes.tile, sizes.tileLeast]
+      : [sizes.posterTile]
+  const tried = prefer.flatMap((anatomy) =>
+    tiles(anatomy).flatMap((tile) =>
+      [
+        [1, false],
+        [1, true],
+        [0.75, true],
+        [0.6, true],
+        [0.5, true],
+      ].map(([share, split]) =>
+        attempt([anatomy, tile, Math.round(sizes.textMost * Number(share)), Boolean(split)] as const),
+      ),
+    ),
+  )
+  const chosen =
+    tried.find(({ used, height }) => used <= room.w && height <= room.h) ??
+    refuse(
+      "elements",
+      "the regions do not fit. Shorten the says and names, use fewer parts, or split it into two diagrams and repeat the traffic switch in both",
+    )
+  const { anatomy, tile, split, words, footprint, widths, rowHeight, gaps, used, fieldH, height } = chosen
+  const spare = (room.w - used) / gaps.length
+  const xs: number[] = []
+  widths.reduce((x, w, at) => {
+    xs.push(x)
+    return x + w + (gaps[at] ?? 0) + spare
+  }, 0)
+  const fieldX = xs[1]! - sizes.pad
+  const width = room.w
+  const regionGap = Math.min(2 * sizes.regionGap, sizes.regionGap + (room.h - height))
+  const regionTop = (region: number) => region * (sizes.tab + fieldH + regionGap)
+  const centreY = (region: number, row: number) =>
+    regionTop(region) + sizes.tab + sizes.pad + row * (rowHeight + sizes.pad) + rowHeight / 2
+
+  const service = (spot: Spot, origin: { readonly x: number; readonly y: number }): Child => {
+    const { part, key, column, region, row } = spot
+    const state = stateOf(part.name)
+    const size = footprint(part.name)
+    const text = words.get(part.name)!
+    const cy = centreY(region, row)
+    const x = xs[column]! + (anatomy === "below" ? (widths[column]! - size.w) / 2 : 0)
+    const box = {
+      x: x - origin.x,
+      y: (anatomy === "beside" ? cy - size.h / 2 : cy - rowHeight / 2) - origin.y,
+      w: size.w,
+      h: size.h,
+    }
+    const tileBox =
+      anatomy === "beside"
+        ? { x: 0, y: (size.h - tile) / 2, w: tile, h: tile }
+        : { x: (size.w - tile) / 2, y: 0, w: tile, h: tile }
+    const glyph = Math.round(tile * 0.65)
+    const ink: ColorVar = state === "path" ? "background" : state === "lost" ? "text2" : "text"
+    const textX = anatomy === "beside" ? tile + sizes.textGap : 0
+    const textY = anatomy === "beside" ? (size.h - text.h) / 2 : tile + sizes.textGap
+    const shown = wordsOf(part)
+    const lines = text.lines.map(([row]) =>
+      kit.part(
+        "label",
+        {
+          name: `${key} ${row}`,
+          text: row === "name" ? shown.name : row === "role" ? shown.role : shown.tech,
+          size: row === "name" ? "heading-compact" : "caption",
+          align: anatomy === "beside" ? "left" : "center",
+          emphasis: row === "tech" || state === "lost" ? "muted" : "default",
+        },
+        { sizing: { w: "fill", h: "hug" } },
+      ),
+    )
+    const textW = anatomy === "beside" ? text.w : size.w
+    return {
+      type: "frame",
+      name: key,
+      props: { ...place(box), layout: { mode: "none" } },
+      children: [
+        surface(
+          `${key} tile`,
+          tileBox,
+          {
+            radius: "{radius.card}",
+            fills: [paint(state === "path" ? "text" : "background")],
+            ...(state === "path"
+              ? {}
+              : {
+                  strokes: [paint("text2", state === "lost" ? 0.28 : 0.46)],
+                  stroke: { weight: 2, align: "inside", dash: "solid" },
+                }),
+          },
+          [
+            icon(
+              `${key} symbol`,
+              symbolOf(part),
+              { x: (tile - glyph) / 2, y: (tile - glyph) / 2, w: glyph, h: glyph },
+              ink,
+              Math.max(2, Math.round((glyph / 24) * 1.55 * 10) / 10),
+            ),
+          ],
+        ),
+        {
+          type: "frame",
+          name: `${key} words`,
+          props: {
+            box: { x: textX, y: textY, w: textW, h: text.h, rotation: 0, flipH: false, flipV: false },
+            sizing: { w: "fixed", h: "hug" },
+            layout: {
+              mode: "column",
+              gap: 0,
+              padding: { t: 0, r: 0, b: 0, l: 0 },
+              align: anatomy === "beside" ? "top-left" : "top-center",
+            },
+          },
+          children: lines,
+        },
+      ],
+    }
+  }
+
+  const fields = regions.map((region, at) => {
+    const top = regionTop(at)
+    const alive = at === 1
+    const tabOf = (said: string) => {
+      const words = kit.labelSize(said, "label")
+      return { said, words, tabW: Math.ceil((sizes.status + 32 + words.w + sizes.clear) / 4) * 4 }
+    }
+    const crossed = Math.min(
+      Infinity,
+      ...links
+        .filter(({ from, to }) => {
+          const a = spots.find((spot) => spot.part.name === from)
+          const b = spots.find((spot) => spot.part.name === to)
+          return a !== undefined && b !== undefined && a.column > 0 && a.column === b.column && a.region !== b.region
+        })
+        .map(({ to }) => xs[spots.find((spot) => spot.part.name === to)!.column]! - fieldX - sizes.clear),
+    )
+    const full = tabOf(input.status[at]!)
+    const { said, words, tabW } = at === 1 && full.tabW > crossed ? tabOf(region) : full
+    const fieldW = width - fieldX
+    if (tabW > fieldW) refuse("primary", `give ${region} a shorter region name`)
+    const origin = { x: fieldX, y: top + sizes.tab }
+    const headingX = sizes.clear - 4 + sizes.status + 8
+    return [
+      surface(
+        `${region} tab`,
+        { x: fieldX, y: top, w: tabW, h: sizes.tab },
+        { radius: "{radius.card}", fills: [paint("background2")] },
+        [
+          icon(
+            `${region} status`,
+            alive ? "circle-check" : "circle-x",
+            { x: sizes.clear - 4, y: (sizes.tab - sizes.status) / 2, w: sizes.status, h: sizes.status },
+            alive ? "accent1" : "text2",
+            2,
+          ),
+          kit.part(
+            "label",
+            { name: `${region} heading`, text: said, size: "small", emphasis: alive ? "emphasised" : "muted" },
+            {
+              box: {
+                x: headingX,
+                y: (sizes.tab - words.h) / 2,
+                w: tabW - headingX,
+                h: words.h,
+                rotation: 0,
+                flipH: false,
+                flipV: false,
+              },
+              sizing: { w: "fixed", h: "hug" },
+            },
+          ),
+        ],
+      ),
+      surface(
+        region,
+        { x: fieldX, y: top + sizes.tab, w: fieldW, h: fieldH },
+        { radius: "{radius.card}", fills: [paint("background2")] },
+        spots.filter((spot) => spot.column > 0 && spot.region === at).map((spot) => service(spot, origin)),
+      ),
+    ]
+  })
+
+  const spotOf = new Map(spots.map((spot) => [spot.part.name, spot]))
+  const tileCentre = ({ column, region, row }: Spot) => ({
+    x: xs[column]! + (anatomy === "beside" ? tile / 2 : widths[column]! / 2),
+    y: anatomy === "beside" ? centreY(region, row) : centreY(region, row) - rowHeight / 2 + tile / 2,
+  })
+  const alongBend = (from: Spot, to: Spot) => {
+    const a = tileCentre(from)
+    const b = tileCentre(to)
+    const rise = Math.abs(a.y - b.y) - tile / 2
+    const run = Math.max(0, b.x - tile / 2 - sizes.end - a.x)
+    return Math.round(((rise + run / 2) / (rise + run)) * 1000) / 1000
+  }
+  const lineKeys = keysOf(links.map(({ from, to }) => `${from} to ${to}`))
+  const arrows = links.map((link, at): Child => {
+    const from = spotOf.get(link.from)!
+    const to = spotOf.get(link.to)!
+    const state = lineState(link)
+    const across = from.column === to.column
+    const level = from.region === to.region && from.row === to.row
+    const rising = to.region < from.region || (to.region === from.region && to.row < from.row)
+    const end = (name: string, site: "t" | "r" | "b" | "l") => ({ node: name as NodeId, site })
+    const below = (key: string) => (anatomy === "beside" ? `${key} tile` : key)
+    const [start, finish] = across
+      ? rising
+        ? [end(`${from.key} tile`, "t"), end(below(to.key), "b")]
+        : [end(below(from.key), "b"), end(`${to.key} tile`, "t")]
+      : level
+        ? [end(anatomy === "beside" ? from.key : `${from.key} tile`, "r"), end(`${to.key} tile`, "l")]
+        : [end(rising ? `${from.key} tile` : below(from.key), rising ? "t" : "b"), end(`${to.key} tile`, "l")]
+    const says = saysLines(link.says ?? "", split).join("\n")
+    const over = link.over.trim()
+    const chars = [says, over].filter((line) => line !== "").join("\n")
+    const lit = state === "path"
+    const color: ColorVar = lit ? "accent1" : "text2"
+    const words = textFromMarkdown(chars, "caption")
+    const props: TemplateProps = {
+      ...(chars === ""
+        ? {}
+        : {
+            text: {
+              ...words,
+              spans: [
+                ...(says === "" ? [] : [{ end: says.length, bold: lit, color: { var: color } }]),
+                ...(over === "" ? [] : [{ end: chars.length, color: { var: "text2" as const } }]),
+              ],
+              paras: words.paras.map(() => ({ align: "center" as const })),
+              resize: "widthAndHeight" as const,
+            },
+          }),
+      strokes: [paint(color, state === "lost" ? 0.72 : 1)],
+      stroke: { weight: lit ? sizes.lit : sizes.ordinary, align: "center", dash: state === "lost" ? "dash" : "solid" },
+      geometry: {
+        kind: "line",
+        start,
+        end: finish,
+        route: "elbow",
+        arrows: ["none", "triangle"],
+        gap: sizes.end,
+        ...(across || level ? {} : { labelAt: alongBend(from, to) }),
+      },
+    }
+    return drawBlock({ type: "shape", name: `Link ${lineKeys[at]!}`, props })
+  })
+
+  const drawn: Child[] = [
+    ...fields.flat(),
+    ...spots.filter(({ column }) => column === 0).map((spot) => service(spot, { x: 0, y: 0 })),
+    ...arrows,
+  ]
+  return {
+    type: "frame",
+    name: "System",
+    props: { ...place({ x: 0, y: 0, w: width, h: height - sizes.regionGap + regionGap }), layout: { mode: "none" } },
+    children: drawn,
+  }
+}

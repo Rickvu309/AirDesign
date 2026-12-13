@@ -9,7 +9,7 @@ import {
   type Property,
   quote,
 } from "../../../tree/index.js"
-import { columnFrame, gridFrame, noPadding, type Child, type LayoutFrame, type Place } from "../../../tree/index.js"
+import { columnFrame, drawBlock, gridFrame, noPadding, type Child, type LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { besideHeight, iconBeside } from "../../../families/labels/index.js"
 import { chartHeader, titleMeaning } from "../../../families/charts/index.js"
@@ -179,19 +179,9 @@ function checked({ bands: list, rails }: Input, limits: Limits, form: "slide" | 
   }
 }
 
-const keyBand = "Band: one level, top to bottom"
-const keyRail = "Rail: every level, left to right"
-
-const keyReach = (kit: Kit, words: string) =>
-  Math.ceil(
-    kit.labelSize(words, "caption").w +
-      kit.number("{sizing.referenceStack.key.rail}") +
-      kit.number("{part.legend.near}") +
-      kit.number("{sizing.referenceStack.wordSlack}"),
-  )
-
 type Room = {
   readonly name: number
+  readonly big: boolean
   readonly chip: number
   readonly rail: number
   readonly gap: number
@@ -200,7 +190,7 @@ type Room = {
   readonly iconInset: number
 }
 
-const widestWord = (names: readonly string[], kit: Kit, style: "body2" | "caption" = "body2") =>
+const widestWord = (names: readonly string[], kit: Kit, style: "body" | "body2" | "caption" = "body") =>
   Math.ceil(
     Math.max(
       0,
@@ -218,6 +208,9 @@ function roomOf(kit: Kit, form: "slide" | "poster", { bands: list, rails }: Pick
     rail: kit.number(slideForm ? "{sizing.referenceStack.rail}" : "{sizing.referenceStack.poster.rail}"),
     gap: kit.number(slideForm ? "{sizing.referenceStack.gap}" : "{sizing.referenceStack.poster.gap}"),
   }
+  const names = list.map(({ name }) => name)
+  const bigWord = widestWord(names, kit)
+  const bigNames = bigWord <= own.name
   const railInset = kit.number("{part.node.inset.compact}")
   const mark =
     kit.number("{part.node.icon}") +
@@ -228,13 +221,8 @@ function roomOf(kit: Kit, form: "slide" | "poster", { bands: list, rails }: Pick
   const chipWords = list.flatMap(({ chips }) => chips.filter((chip) => iconOf(chip) !== "").map(nameOf))
   const chipMark = iconsOn(kit) && chipWords.length > 0 ? mark : 0
   return {
-    name: Math.max(
-      own.name,
-      widestWord(
-        list.map(({ name }) => name),
-        kit,
-      ),
-    ),
+    name: Math.max(own.name, bigNames ? bigWord : widestWord(names, kit, "body2")),
+    big: bigNames,
     chip:
       chipMark === 0
         ? own.chip
@@ -244,7 +232,6 @@ function roomOf(kit: Kit, form: "slide" | "poster", { bands: list, rails }: Pick
           ),
     rail: Math.max(
       own.rail,
-      Math.ceil((keyReach(kit, keyRail) - (rails.length - 1) * own.gap) / rails.length),
       widestWord(
         rails.map(({ name }) => name),
         kit,
@@ -273,7 +260,7 @@ function bandHeight(list: readonly Band[], room: Room, chipWidth: number, kit: K
   const beside = { inset: chipInset, icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") }
   const tallest = Math.max(
     ...list.flatMap(({ name, chips }) => [
-      kit.labelSize(`**${name.trim()}**`, "body2", room.name).h,
+      kit.labelSize(`**${name.trim()}**`, room.big ? "body" : "body2", room.name).h,
       ...chips.map((chip) =>
         icons && iconOf(chip) !== ""
           ? besideHeight(`**${nameOf(chip).trim()}**`, chipWidth, beside, kit)
@@ -314,7 +301,13 @@ function band(
         columnFrame(
           `Name: ${key}`,
           { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: 0 }, align: "center-left" },
-          [kit.part("label", { name: `Band name: ${key}`, text: name.trim(), size: "subheading" })],
+          [
+            kit.part("label", {
+              name: `Band name: ${key}`,
+              text: name.trim(),
+              size: room.big ? "heading-compact" : "subheading",
+            }),
+          ],
         ),
         columnFrame(
           `Held: ${key}`,
@@ -383,77 +376,32 @@ function stack(input: Input, kit: Kit, form: "slide" | "poster"): LayoutFrame {
       }),
       ...rails.map(({ name, icon = "" }, at) => {
         const mark = iconsOn(kit) ? icon.trim() : ""
-        return iconBeside(
-          kit.part(
-            "node",
-            {
-              name: `Rail: ${railKeys[at]!}`,
-              text: name.trim(),
-              icon: mark,
-              tone: "light",
-              emphasis: "emphasised",
-              size: "detail",
-              inset: "compact",
-              align: mark === "" ? "center" : "left",
-            },
-            { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: at + 1, rowSpan: list.length } },
-          ),
-        )
-      }),
-    ],
-  )
-}
-
-const tall = (w: `{${string}}`) => ({ box: { ...origin, w }, sizing: { w: "fixed", h: "fill" } }) as const
-
-const keyEntry = (
-  kit: Kit,
-  name: string,
-  mark: "part" | "highlighted-node",
-  words: string,
-  sample: Child,
-  cell: Place,
-) =>
-  kit.part("legend", { name, entries: [{ part: "swatch", props: { mark }, words }] }, { ...cell, children: [sample] })
-
-function key(kit: Kit, rails: number, room: Room): Child {
-  const place = { sizing: { w: "hug", h: "fill" } } as const
-  return gridFrame(
-    "Key",
-    {
-      sizing: { w: "fill", h: "hug" },
-      columns: [{ fr: 1 }, ...Array.from({ length: rails }, () => ({ px: room.rail }))],
-      rows: ["hug"],
-      gap: room.gap,
-    },
-    [
-      keyEntry(
-        kit,
-        "Key: bands",
-        "part",
-        keyBand,
-        kit.part("card", { name: "Key: band sample" }, { ...tall("{sizing.referenceStack.key.band}"), children: [] }),
-        { ...place, cell: { row: 0, col: 0 } },
-      ),
-      keyEntry(
-        kit,
-        "Key: rails",
-        "highlighted-node",
-        keyRail,
-        kit.part(
+        const rail = kit.part(
           "node",
           {
-            name: "Key: rail sample",
-            text: "",
-            tone: "light",
+            name: `Rail: ${railKeys[at]!}`,
+            text: name.trim(),
+            icon: mark,
+            tone: "plain",
             emphasis: "emphasised",
             size: "detail",
             inset: "compact",
+            align: mark === "" ? "center" : "left",
           },
-          tall("{sizing.referenceStack.key.rail}"),
-        ),
-        { ...place, cell: { row: 0, col: 1, colSpan: rails } },
-      ),
+          { sizing: { w: "fill", h: "fill" }, cell: { row: 0, col: at + 1, rowSpan: list.length } },
+        )
+        const stroke = rail.props?.stroke
+        return iconBeside(
+          typeof stroke === "object"
+            ? drawBlock({
+                type: rail.type,
+                name: rail.name,
+                props: { ...rail.props, stroke: { ...stroke, weight: kit.number("{sizing.referenceStack.lit}") } },
+                ...(rail.children === undefined ? {} : { children: rail.children }),
+              })
+            : rail,
+        )
+      }),
     ],
   )
 }
@@ -479,9 +427,7 @@ export const referenceStack = defineBlock({
       : (() => {
           const room = roomOf(kit, "slide", input)
           const rails = input.rails.length
-          return {
-            w: Math.max(narrowest(input.bands, rails, room), keyReach(kit, keyBand) + rails * (room.gap + room.rail)),
-          }
+          return { w: narrowest(input.bands, rails, room) }
         })(),
   props: {
     size: choice(sizes, "auto"),
@@ -504,7 +450,7 @@ export const referenceStack = defineBlock({
           sizing: { w: "fixed", h: "fixed", minW: w, minH: h },
           layout: { mode: "column", gap: "{gap.group}", padding: noPadding, align: "top-center" },
         },
-        children: [header, stack(input, kit, "poster"), key(kit, input.rails.length, roomOf(kit, "poster", input))],
+        children: [header, stack(input, kit, "poster")],
       }
     }
     if (!fits(input, limitsOf("slide", input.rails.length)))
@@ -517,7 +463,7 @@ export const referenceStack = defineBlock({
         sizing: { w: "fixed", h: "fixed" },
         layout: { mode: "column", gap: "{gap.group}", padding: noPadding, align: "top-center" },
       },
-      children: [header, stack(input, kit, "slide"), key(kit, input.rails.length, roomOf(kit, "slide", input))],
+      children: [header, stack(input, kit, "slide")],
     }
   },
 })

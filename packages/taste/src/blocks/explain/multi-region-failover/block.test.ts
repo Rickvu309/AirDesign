@@ -23,17 +23,17 @@ it.each(looks)("draws the default at its minimum box and in the full body on %s"
   for (const room of [smallest, {}]) expect(drawn(name, {}, theme, size, room).problems).toEqual([])
 })
 
-it("puts the regions side by side under global routing, with replication straight across", () => {
+it("stacks the lost region over the standby and runs the failover route straight across", () => {
   const { named } = drawn(name, {}, deck.theme, deck.size)
-  const primary = named("Azure SQL East")
-  const standby = named("Azure SQL West")
+  const middle = (layer: string) => named(layer).y + named(layer).h / 2
   const east = named("East US 2")
   const west = named("West US 2")
-  expect(primary.y).toBe(standby.y)
-  expect(primary.x).toBeLessThan(standby.x)
-  expect(east.y).toBe(west.y)
-  expect(east.x + east.w).toBeLessThan(west.x)
-  expect(named("Front Door").y + named("Front Door").h).toBeLessThan(east.y)
+  expect(east.x).toBe(west.x)
+  expect(east.y + east.h).toBeLessThan(west.y)
+  expect(middle("Shop West tile")).toBe(middle("Front Door tile"))
+  expect(middle("Azure SQL West tile")).toBe(middle("Front Door tile"))
+  expect(named("Front Door").x + named("Front Door").w).toBeLessThan(west.x)
+  expect(named("Azure SQL East tile").x).toBe(named("Azure SQL West tile").x)
 })
 
 it("asks for the trigger and both objectives with units", () => {

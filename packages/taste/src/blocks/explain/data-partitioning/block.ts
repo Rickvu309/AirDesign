@@ -206,7 +206,7 @@ const block = defineBlock({
     const side = kit.number(sideSize)
     const gap = kit.number(shardGap)
     const right = kit.number("{sizing.dataPartitioning.replica.right}")
-    const width = least - 2 * side
+    const width = Math.max(least, kit.number("{layout.region.body.w}")) - 2 * side
     const replicaW =
       (width - (shards.length - 1) * gap) / shards.length - 2 * kit.number("{part.boundary.zone.inset}") - right
     const keyFor = keysFor(parts, [], zones)
@@ -240,7 +240,7 @@ const block = defineBlock({
     const kind = strategy === "range" ? "Range" : "Hash"
     const keyWords = `**Partition key:** ${key}. **Strategy:** ${kind}${strategy === "range" ? `\n${bounds}` : ""}`
     return partitionLayout(
-      { title, scope, keyWords, width, axis, groups, marked: hotspot !== undefined },
+      { title, scope, keyWords, width, axis, groups },
       {
         side,
         gap,

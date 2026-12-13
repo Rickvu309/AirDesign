@@ -57,7 +57,7 @@
     },
     {
       "id": "edge-network-path-direction",
-      "rule": "Can the reader follow the chosen traffic direction using route marks or a path key?",
+      "rule": "Can the reader follow the chosen traffic direction from the arrowheads along the lit route?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Avoid ambiguous lines: 'Lines without arrows make relationships unclear. Always use arrows'."
@@ -66,7 +66,7 @@
     },
     {
       "id": "edge-network-role-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place?",
+      "rule": "Does the key explain each endpoint mark, while the lit route and its labels explain themselves on the map?",
       "source": {
         "id": "C4C",
         "section": "General: 'Does the diagram have a key/legend?'; Elements: 'Do you understand the meaning of all shapes used?' and icons."

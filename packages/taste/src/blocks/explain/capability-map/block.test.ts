@@ -54,12 +54,23 @@ describe("capability-map", () => {
         expect(new Set(tiles.map(({ box }) => Math.round(box.h))).size).toBe(1)
       })
 
-  it("keys every status it marks and nothing else", () => {
-    const { named, texts } = laid({})
+  it("names each status in place, outlines only the lit category and draws no key", () => {
+    const { grown, named, texts } = laid({})
     expect(named("Status: ")).toHaveLength(8)
-    expect(named("Key")).not.toHaveLength(0)
-    for (const words of ["Investment priority", "Invest", "Maintain", "Retire", "Unassessed"])
-      expect(texts.some((runs) => runs.map(({ text }) => text).join("") === words)).toBe(true)
+    expect(named("Key")).toEqual([])
+    expect(
+      texts.some(
+        (runs) => runs.map(({ text }) => text).join("") === "Investment priority: Invest, Maintain, Retire, Unassessed",
+      ),
+    ).toBe(true)
+    const outlined = named("Capability group: ").filter(
+      ({ id }) => (doom.propOf(grown.doom.nodes.get(doom.readNodeId(id)!), "strokes") ?? []).length > 0,
+    )
+    expect(outlined.map(({ id }) => doom.propOf(grown.doom.nodes.get(doom.readNodeId(id)!), "name"))).toEqual([
+      "Capability group: Lend money",
+      "Capability group: Manage capital",
+      "Capability group: Fight fraud",
+    ])
   })
 
   it("draws the hierarchy alone without a status", () => {

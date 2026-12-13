@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { block, blockOf, formats, styles } from "../../../index.js"
@@ -67,6 +68,16 @@ describe(name, () => {
       expect(drawn(name, four, theme, wide.size).problems).toEqual([])
     },
   )
+
+  it("draws the rails as outlines with no key under the stack", () => {
+    const tree = block(name, {}, deck)
+    const { doom: drawn } = doom.doomFromTree({ ...deck, slides: [{ children: [tree] }] })
+    const nodes = [...drawn.nodes.values()]
+    expect(nodes.filter((node) => doom.propOf(node, "name")?.startsWith("Key") === true)).toEqual([])
+    const rail = nodes.find((node) => doom.propOf(node, "name") === "Rail: Security")!
+    expect(JSON.stringify(doom.propOf(rail, "fills"))).not.toContain("accent1")
+    expect(JSON.stringify(doom.propOf(rail, "strokes"))).toContain("accent1")
+  })
 
   it("draws every rail beside the bands from the top band to the bottom one", () => {
     const { named } = drawn(name, {}, deck.theme, deck.size)

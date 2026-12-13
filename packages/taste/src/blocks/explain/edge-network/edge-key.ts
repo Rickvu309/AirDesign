@@ -22,10 +22,10 @@ export const nextRoles = {
 } satisfies Record<Role, readonly Role[]>
 
 export const roleMarks = {
-  viewer: { part: "map-pin", props: { label: "" } },
-  pop: { part: "point", props: { shape: "circle", fill: "ring" } },
+  viewer: { part: "map-pin", props: { label: "", emphasis: "muted" } },
+  pop: { part: "point", props: { shape: "circle", fill: "ring", tone: "ink" } },
   "regional-cache": { part: "point", props: { shape: "square", tone: "ink" } },
-  origin: { part: "point", props: { shape: "diamond" } },
+  origin: { part: "point", props: { shape: "diamond", tone: "ink" } },
 } satisfies Record<Role, Pick<Exclude<LegendEntry, { part: "text" }>, "part" | "props">>
 
 type SizeName = `{${string}}`
@@ -51,7 +51,6 @@ export function serviceMark(name: string, glyph: string, side: SizeName): Return
 
 export function keyOf(
   present: ReadonlySet<Role>,
-  fetch: boolean,
   services: ReadonlyMap<string, string>,
   { side, width }: { readonly side: SizeName; readonly width: SizeName },
   kit: Kit,
@@ -59,8 +58,6 @@ export function keyOf(
   const gap = "{space.100}"
   const entryOf = (role: Role): LegendEntry => ({ ...roleMarks[role], words: roleNames[role], key: `Key: ${role}` })
   const endpoints = roles.filter((role) => role !== "viewer" && present.has(role)).map(entryOf)
-  const paths: LegendEntry[] = [{ part: "arrow", words: "Viewer request", props: { emphasis: "emphasised" } }]
-  if (fetch) paths.push({ part: "arrow", words: "Cache-miss fetch", props: { message: "reply" } })
   const badges = [...services].map(([glyph, name]): LayoutFrame => ({
     type: "frame",
     name: `Key service: ${glyph}`,
@@ -91,17 +88,6 @@ export function keyOf(
       kit.part(
         "legend",
         { name: "Endpoint key", entries: endpoints, flow: "column", sampleSize: "cell", spacing: "chart" },
-        { sizing: hug },
-      ),
-      kit.part(
-        "legend",
-        {
-          name: "Path key",
-          entries: paths,
-          flow: "column",
-          sampleSize: "diagram",
-          spacing: "chart",
-        },
         { sizing: hug },
       ),
       ...(badges.length === 0

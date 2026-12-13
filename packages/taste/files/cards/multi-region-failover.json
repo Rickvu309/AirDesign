@@ -52,7 +52,7 @@
     },
     {
       "id": "multi-region-failover-traffic-paths",
-      "rule": "Can the reader follow the normal route to the active region and the failover route to the standby, with both named in the key and the latter shown serving after the trigger?",
+      "rule": "Can the reader follow the normal route to the active region and the failover route to the standby, each labelled where it runs, with the failover route shown serving after the trigger?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Additional specialized diagrams / Availability & resilience map; C4N / Diagrams / Diagram key; A1 requires distinct normal and failover paths"
@@ -79,7 +79,7 @@
     },
     {
       "id": "multi-region-failover-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Does every line style, field and mark explain itself through a label or status next to it, so the slide needs no key?",
       "source": {
         "id": "C4C",
         "section": "Elements and Relationships (meaning of visual encodings), and Notation / Diagrams (key or legend) in C4N"
@@ -132,6 +132,5 @@
       "unit": "px",
       "basis": "Observed min–max from 3 of 3 references, rounded outward. The bounds describe the sampled spans."
     }
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

@@ -1,12 +1,9 @@
 import { BlockPropertyError, choice, counts, items, names, text, quote } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
-import { linkKey } from "../../../families/labels/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { posterFills } from "../../../families/zones/index.js"
-import { type RegionSizes, regionColumns } from "./region-columns.js"
+import { type FailoverSizes, failoverRows } from "./failover-rows.js"
 import { checkLinks, layersOf, ranksOf, type ZonePart } from "../../../families/zones/index.js"
 import { checkPath } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -109,30 +106,23 @@ function formOf(input: Counts) {
   return input.size === "auto" && !fitsSlide(input) ? "poster" : undefined
 }
 
-function keyOf(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "arrow", words: linkKey("Normal route or link: when", "protocol or delay") },
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Failover route" },
-    { part: "swatch", props: { mark: "group" }, words: "Region" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
-}
-
-function sizesOf(kit: Kit, onPoster: boolean): RegionSizes {
+function sizesOf(kit: Kit): FailoverSizes {
+  const size = (name: string) => kit.number(`{sizing.multiRegionFailover.${name}}`)
   return {
-    card: onPoster
-      ? kit.number("{sizing.multiRegionFailover.poster.card.w}")
-      : kit.number("{sizing.multiRegionFailover.card.w}"),
-    column: kit.number("{gap.group}"),
-    between: onPoster
-      ? kit.number("{sizing.multiRegionFailover.poster.between}")
-      : kit.number("{sizing.multiRegionFailover.between}"),
-    row: onPoster
-      ? kit.number("{sizing.multiRegionFailover.poster.row}")
-      : kit.number("{sizing.multiRegionFailover.row}"),
-    spine: kit.number("{sizing.multiRegionFailover.spine}"),
-    outer: kit.number("{sizing.multiRegionFailover.outer}"),
-    pad: 0,
+    tile: size("tile"),
+    tileMost: size("tile.most"),
+    tileLeast: size("tile.least"),
+    posterTile: size("poster.tile"),
+    textGap: size("textGap"),
+    textMost: size("textMost"),
+    clear: size("clear"),
+    pad: size("pad"),
+    tab: size("tab"),
+    status: size("status"),
+    regionGap: size("regionGap"),
+    ordinary: kit.number("{stroke.regular}"),
+    lit: size("lit"),
+    end: size("end"),
   }
 }
 
@@ -141,6 +131,8 @@ export const multiRegionFailover = defineBlock({
   evidence: ["Components and the calls between them"],
   family: "architecture-diagrams",
   checkLines: true,
+  fitWidth: true,
+  fitHeight: true,
   purpose: "Show how traffic fails over from a primary region to a standby region.",
   guidance: [
     "Use `high-availability` for zones in one region and `architecture` for regions with no failover case.",
@@ -173,7 +165,7 @@ export const multiRegionFailover = defineBlock({
   },
   variants: [],
   advice: "Use shorter link labels, fewer parts, or split it across slides.",
-  build: (input, kit) => {
+  build: (input, kit, _form, roomW, roomH) => {
     const { title, primary, standby, elements, links, path, trigger, rto, rpo } = input
     const regions = [primary.trim(), standby.trim()] as const
     const onPoster = formOf(input) === "poster"
@@ -221,21 +213,26 @@ export const multiRegionFailover = defineBlock({
     )
     checkLinks(links, ranksOf(elements, layers), { zoned: true, neighboursOnly: true, next, refuse })
     checkPath(path, links, refuse)
-    const { child } = regionColumns(
+    const objectives = `Recovery time objective (RTO) ${rto.trim()}, recovery point objective (RPO) ${rpo.trim()}`
+    const w = onPoster ? kit.number("{sizing.zonePoster.w}") : (roomW ?? kit.number("{layout.region.body.w}"))
+    const h = onPoster ? kit.number("{sizing.rowsPoster.h}") : (roomH ?? kit.number("{layout.region.body.h}"))
+    const heading =
+      (title.trim() === "" ? 0 : kit.labelSize(`**${title.trim()}**`, "body", w).h + kit.number("{gap.related}")) +
+      kit.labelSize(objectives, "caption", w).h
+    const child = failoverRows(
       {
         parts: elements,
-        regions: [
-          { name: regions[0], role: `Active until ${trigger.trim()}` },
-          { name: regions[1], role: "Passive standby" },
-        ],
+        regions,
+        status: [`${regions[0]} is offline after ${trigger.trim()}`, `${regions[1]} serves traffic`],
         links,
         path,
-        sizes: sizesOf(kit, onPoster),
+        room: { w, h: Math.floor(h - heading - kit.number("{gap.group}")) },
+        prefer: onPoster ? ["below", "beside"] : ["beside", "below"],
+        sizes: sizesOf(kit),
         refuse,
       },
       kit,
     )
-    const objectives = `Recovery time objective (RTO) ${rto.trim()}; recovery point objective (RPO) ${rpo.trim()}`
     return {
       type: "frame",
       name: "Multi-region failover",
@@ -243,14 +240,14 @@ export const multiRegionFailover = defineBlock({
         box: {
           x: 0,
           y: 0,
-          w: onPoster ? "{sizing.zonePoster.w}" : "{layout.region.body.w}",
-          h: onPoster ? "{sizing.rowsPoster.h}" : "{layout.region.body.h}",
+          w,
+          h,
           rotation: 0,
           flipH: false,
           flipV: false,
         },
         sizing: { w: "fixed", h: "fixed" },
-        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "center-center" },
+        layout: { mode: "column", gap: "{gap.group}", padding: flat, align: "top-left" },
       },
       children: [
         {
@@ -270,7 +267,6 @@ export const multiRegionFailover = defineBlock({
           ],
         },
         child,
-        keyOf(kit),
       ],
     }
   },
