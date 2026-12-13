@@ -1,90 +1,87 @@
 ---
 name: product-camera
-description: "Run this to draw a rangefinder with a leather body and a machined top plate."
+description: "Run this to draw a rangefinder with a leather body, a machined top plate and a 50 mm lens."
 ---
 
 # Rangefinder
 
-`colour` tints the leather. `finish` is the top plate. `angle` is the azimuth. Read `studio` to change a shape.
+`colour` tints the leather. `finish` is the top plate and the dials: steel, chrome, aluminum, copper or brass. `angle` is the azimuth in degrees. Keep that angle for the first render, then read `studio` to change a shape.
 
 ```
-const colour = "#2a2118";
+const colour = "#24211e";
 const finish = "aluminum";
-const angle = 34;
+const angle = 62;
 const slide = insert({kind:"slide"});
-insert({kind:"text",parent:slide,textStyle:"title",text:"A leather body and a machined top plate"});
-const round = (n) => { const v = Math.round(n * 1000) / 1000; return Math.abs(v) < 1e-12 ? 0 : v; };
-const rrect = (w,d,r,n = 4) => {
-  const hw = w / 2 - r,hd = d / 2 - r,out = [];
-  for (const [cx,cy,a0] of [[hw,hd,0],[-hw,hd,90],[-hw,-hd,180],[hw,-hd,270]]) {
-    for (let i = 0; i < n; i++) {
-      const a = (a0 + (90 * i) / n) * Math.PI / 180;
-      out.push([round(cx + r * Math.cos(a)),round(cy + r * Math.sin(a))]);
-    }
-  }
+insert({kind:"text",parent:slide,textStyle:"title",text:"A leather body under a machined top plate"});
+const r = (v) => Math.round(v*100)/100 || 0;
+const rrect = (w,d,c,n = 8) => {
+  const out = [];
+  for (const [sx,sy,a0] of [[1,1,0],[-1,1,90],[-1,-1,180],[1,-1,270]])
+    for (let i = 0; i < n; i++) { const a = (a0+90*i/n)*Math.PI/180; out.push([r(sx*(w/2 - c)+c*Math.cos(a)),r(sy*(d/2 - c)+c*Math.sin(a))]); }
   return out;
 };
 const flutes = (count,outer,inner) => {
   const out = [];
-  for (let f = 0; f < count; f++) {
-    for (let i = 0; i <= 2; i++) {
-      const g = i / 2,a = ((f + g * 0.58) / count) * Math.PI * 2;
-      const radius = outer - (outer - inner) * Math.sin(g * Math.PI);
-      out.push([round(radius * Math.cos(a)),round(radius * Math.sin(a))]);
-    }
+  for (let f = 0; f < count; f++) for (let i = 0; i < 3; i++) {
+    const a = (f+i*0.28)/count*2*Math.PI,d = outer - (outer - inner)*Math.sin(i/2*Math.PI);
+    out.push([r(d*Math.cos(a)),r(d*Math.sin(a))]);
   }
   return out;
 };
 const materials = [
-  {name:"Hide",color:colour,roughness:0.66,pattern:{kind:"leather",pitch:6,strength:0.1,bump:0.04}},
-  {name:"Plate",finish,roughness:0.28,grain:{kind:"brushed",pitch:0.45,strength:0.5}},
+  {name:"Hide",color:colour,roughness:0.7,pattern:{kind:"leather",pitch:1.6,strength:0.2,bump:0.5}},
+  {name:"Plate",finish,roughness:0.3,grain:{kind:"brushed",pitch:0.12,strength:0.4}},
+  {name:"Turned",finish,roughness:0.26,grain:{kind:"turned",pitch:0.18,strength:0.5}},
   {name:"Bright",finish:"chrome",roughness:0.1},
-  {name:"Ink",finish:"enamel",color:"#141516",roughness:0.38,coat:0.3},
-  {name:"Dial",finish,roughness:0.32,pattern:{kind:"knurl",pitch:1.35,strength:0.85,bump:0.55}},
-  {name:"Glass",finish:"glass",color:"#b7e4f2",transmission:0.66,roughness:0.03},
-  {name:"Optic",finish:"enamel",color:"#0c3c48",roughness:0.08,metalness:0.2,coat:0.75},
-  {name:"Amber",finish:"enamel",color:"#e08a28",roughness:0.2,coat:0.9},
-  {name:"Frost",color:"#d7e6ec",roughness:0.32,pattern:{kind:"frosted",pitch:1.4,strength:0.45,bump:0.2}}
+  {name:"Black",finish:"plastic",color:"#151617",roughness:0.4,metalness:0.2},
+  {name:"Glass",finish:"glass",color:"#a5ebfc",transmission:0.85},
+  {name:"Frost",color:"#e9ece8",roughness:0.5},
+  {name:"Amber",finish:"enamel",color:"#e0801c",coat:0.9}
 ];
 const parts = [];
-const add = (name,material,shape,at = [0,0,0],options = {}) => { parts.push({name,material,shape,at,...options}); };
-const slab = (name,material,w,d,r,z,h) => {
-  add(name,material,{kind:"extrude",outline:rrect(w,d,r),height:h,bevel:0.35},[0,0,round(z + h / 2)]);
+const add = (name,material,shape,at,more = {}) => parts.push({name,material,shape,at,...more});
+const slab = (name,material,w,d,c,z,h) => add(name,material,{kind:"extrude",outline:rrect(w,d,c),height:h,bevel:0.4},[0,0,z+h/2]);
+slab("Base plate","Plate",138,32,13,0,5.6);
+slab("Body","Hide",138.4,32.4,13.2,5.6,48);
+slab("Top plate","Plate",138,32,13,53.6,22);
+const lens = (name,material,profile,more = {}) => add(name,material,{kind:"lathe",segments:80,profile},[-6,16,30.5],{rotate:[-90,0,0],...more});
+lens("Mount","Bright",[[0,23.4],[1.6,23.4],[2.2,22.8],[2.2,19],[0,19]]);
+lens("Aperture ring","Turned",[[2.2,19.6],[7.4,19.6],[7.8,19.2],[7.8,16.6],[2.2,16.6]],{print:[{text:"16  11  8  5.6  4  2.8  2",size:1.5,at:[0,0,5],facing:"-y",wrap:"z",color:"#16171a"}]});
+add("Focus grip","Black",{kind:"extrude",outline:flutes(24,20.2,18.6),height:8,holes:[{center:[0,0],radius:15,segments:48}]},[-6,28.8,30.5],{rotate:[-90,0,0]});
+lens("Barrel","Bright",[[18.4,16.8],[24,16.8],[24.6,16.2],[24.6,14.6],[25.2,14.2],[25.2,12],[18.4,12]]);
+lens("Front element","Glass",[[21.4,0],...Array.from({length:9},(_,i) => [r(22.2+2.4*Math.cos(i*Math.PI/16)),r(10.8*Math.sin(i*Math.PI/16))]),[21.4,10.8]]);
+const dial = (name,x,y,rad,h) => {
+  add(name+" base","Bright",{kind:"cylinder",radius:rad+0.6,height:1.6,bevel:0.5,segments:64},[x,y,77]);
+  add(name,"Turned",{kind:"extrude",outline:flutes(48,rad,rad - 0.7),height:h},[x,y,77.8+h/2]);
+  add(name+" cap","Bright",{kind:"cylinder",radius:rad - 0.8,height:1.2,bevel:0.4,segments:64},[x,y,78.4+h]);
 };
-const axis = [-90,0,0];
-slab("Base","Bright",142,38,8,0,3.4);
-slab("Body","Hide",134,31.5,6.4,3.4,55.4);
-slab("Seam","Ink",136,32.6,6.6,58.8,1);
-slab("Top plate","Plate",138,34,7,59.8,11.2);
-add("Mount","Bright",{kind:"cylinder",radius:23.5,bore:18,height:5.2,bevel:0.3,segments:40},[-30,19.2,34],{rotate:axis});
-add("Focus ring","Ink",{kind:"extrude",outline:flutes(36,21.6,19.7),height:7.4,holes:[{center:[0,0],radius:15.4,segments:40}]},[-30,25.6,34],{rotate:axis});
-add("Step","Plate",{kind:"cylinder",radius:18.6,bore:15.2,height:2.8,bevel:0.2,segments:40},[-30,30.4,34],{rotate:axis});
-add("Front ring","Bright",{kind:"cylinder",radius:16.6,bore:13.6,height:4.6,bevel:0.25,segments:40},[-30,34.2,34],{rotate:axis,print:[{text:"50",font:"Source Serif 4",size:3,at:[0,0,0.2],facing:"+x",wrap:"z",color:"#1a1c1e"}]});
-add("Glass","Glass",{kind:"cylinder",radius:12.4,height:1.2,bevel:0.12,segments:36},[-30,35.2,34],{rotate:axis});
-add("Optic","Optic",{kind:"cylinder",radius:11.4,height:0.8,segments:48},[-30,27.4,34],{rotate:axis});
-add("Shutter dial","Dial",{kind:"cylinder",radius:8.4,height:5.6,bevel:0.35,segments:48},[34,-1,74.6]);
-add("Release","Ink",{kind:"cylinder",radius:2.5,height:1.7,bevel:0.25,segments:28},[34,-1,78.2]);
-add("Advance","Plate",{kind:"box",size:[15,3.1,1.5],bevel:0.25},[52,3,73.4],{rotate:[0,0,-16]});
-add("Rewind","Dial",{kind:"cylinder",radius:5.8,height:4.2,bevel:0.3,segments:40},[-52,0,73.6]);
-add("Shoe","Ink",{kind:"box",size:[18,4,2.2],bevel:0.2},[0,-7,74.2]);
-add("Window plate","Plate",{kind:"box",size:[36,1.5,13],bevel:0.2},[26,17.4,64.2]);
-add("Viewfinder","Frost",{kind:"box",size:[15,1.1,9],bevel:0.15},[17,17.8,64.4]);
-add("Rangefinder","Frost",{kind:"box",size:[8.5,1.1,8],bevel:0.15},[34,17.8,64.4]);
-add("Meter","Amber",{kind:"box",size:[7,1.1,5],bevel:0.15},[48,16.2,28]);
-add("Left lug","Bright",{kind:"torus",radius:3.5,tube:0.9,segments:24},[-67.7,0,32],{rotate:[0,90,0]});
-add("Right lug","Bright",{kind:"torus",radius:3.5,tube:0.9,segments:24},[67.7,0,32],{rotate:[0,90,0]});
-add("Left screw","Bright",{kind:"fastener",form:"socket screw",size:"M3",length:5,thread:false},[-18,9,71]);
-add("Right screw","Bright",{kind:"fastener",form:"socket screw",size:"M3",length:5,thread:false},[20,9,71]);
+dial("Speed dial",36,-1.5,12,5.4);
+dial("Rewind knob",-49,-1,9.8,6.4);
+add("Speed marks","Black",{kind:"box",size:[2.6,0.5,0.3]},[45.6,-1.5,84.5],{repeat:{count:10,turn:24,center:[36,-1.5,0]}});
+add("Rewind crank","Plate",{kind:"extrude",outline:[[-1.4,-2.2],[12.4,-1.6],[13.6,0],[12.4,1.6],[-1.4,2.2]],height:0.9},[-49,-1,86.6],{rotate:[0,0,132]});
+add("Crank knob","Black",{kind:"cylinder",radius:1.6,height:3.4,bevel:0.5},[-57.1,8.1,88.6]);
+add("Focus tab","Black",{kind:"box",size:[7,6,8],bevel:2},[-16.6,34.4,13]);
+lens("Lens well","Black",[[17.5,0],[17.5,12],[21.4,12],[21.4,11],[18.5,11],[18.5,0]]);
+add("Advance lever","Plate",{kind:"extrude",outline:[[0,-3.4],[20,-4],[22.6,-2.8],[22.2,1.6],[0,3.4],[-5.4,0]],height:1.4},[56,2,80],{rotate:[0,0,245]});
+add("Shutter release","Amber",{kind:"lathe",segments:48,profile:[[0,0],[0,3.3],[2.2,3.3],[3.2,2.9],[3.6,2],[3.75,0]]},[56,2,81]);
+add("Hot shoe","Bright",{kind:"box",size:[18,17,1.6],bevel:0.5},[8,-0.5,77.8]);
+const win = (name,x,z,w,h,material) => {
+  add(name+" bezel","Bright",{kind:"box",size:[w+2.4,1.2,h+2.4],bevel:0.5},[x,16,z]);
+  add(name,material,{kind:"box",size:[w,1.1,h],bevel:0.25},[x,16.4,z]);
+};
+win("Finder window",44,66,19,10.5,"Glass");
+win("Frame window",18,66.4,12,7.2,"Frost");
+win("Range window",-52,66.2,10,8.4,"Glass");
+add("Strap lugs","Bright",{kind:"cylinder",radius:2.4,height:3,bevel:0.6},[69.6,0,66],{rotate:[0,90,0],repeat:{count:2,turn:180}});
 const pins = [
   {on:"Body",label:"Leather body"},
   {on:"Top plate",label:"Machined top plate"},
-  {on:"Focus ring",label:"Focus ring"},
-  {on:"Front ring",label:"Front ring"},
-  {on:"Shutter dial",label:"Shutter dial"},
-  {on:"Window plate",label:"Viewfinder"}
+  {on:"Focus grip",label:"Focus ring"},
+  {on:"Barrel",label:"Prime lens"},
+  {on:"Speed dial",label:"Shutter speed dial"},
+  {on:"Finder window bezel",label:"Viewfinder"}
 ];
-insert({kind:"block",block:"figure",parent:slide,parts,pins,camera:{azimuth:angle,elevation:20},
-  studio:{materials,ground:0.82,exposure:1.14,light:[-0.48,-0.92,0.58],
-    environment:{preset:"softbox",rotation:22,intensity:1.25},
-    shadows:{softness:0.36,occlusion:0.92,radius:32}}});
+insert({kind:"block",block:"figure",parent:slide,parts,pins,camera:{azimuth:angle,elevation:24},
+  studio:{materials,ground:0.5,exposure:1.08,light:[-0.55,-0.8,0.7],
+    environment:{preset:"softbox",rotation:24,intensity:1.2},shadows:{softness:0.4,occlusion:0.85,radius:30}}});
 ```
