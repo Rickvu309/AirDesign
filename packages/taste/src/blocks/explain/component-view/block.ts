@@ -109,15 +109,6 @@ function slotOf(inside: readonly Component[], dense: boolean, kit: Kit) {
   return long
 }
 
-function ranked<T>(lay: () => T): T | undefined {
-  try {
-    return lay()
-  } catch (error) {
-    if (!(error instanceof BlockPropertyError)) throw error
-    return undefined
-  }
-}
-
 const interfaces = ({ provides, requires }: Component) =>
   [provides?.trim() ? `Provides ${provides.trim()}` : "", requires?.trim() ? `Requires ${requires.trim()}` : ""]
     .filter(Boolean)
@@ -198,7 +189,7 @@ function drawing(
           column: kit.number("{sizing.componentView.columnGap}"),
           row: kit.tight("{sizing.componentView.rowGap}"),
           people,
-          ...(people === rank && rank !== loose ? { most: rank } : {}),
+          ...(rank !== loose ? { most: rank } : {}),
           side: kit.number("{sizing.componentView.sideGap}"),
         },
         above: single,
@@ -209,7 +200,7 @@ function drawing(
       },
       kit,
     )
-  const graph = rank === loose ? laid(loose) : (ranked(() => laid(rank)) ?? laid(loose))
+  const graph = laid(rank)
   const heading = finding.trim()
   const key = protocolKey(input.links)
   const gap = kit.number("{gap.related}")

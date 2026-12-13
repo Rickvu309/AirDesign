@@ -1,7 +1,7 @@
 import type { Box, Point } from "@airdesign/doom"
 import { type Child, type LayoutFrame, type Place, quote } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
-import { type Gutter, rowsLanes } from "./rows-lanes.js"
+import { type Gutter, rowsLanes, type Whole } from "./rows-lanes.js"
 import { bands, cardHeight, cardWidthOf, person, type Rows, type RowsInput, wordsOf } from "./rows-fit.js"
 import { functionalSymbol, serviceFootprint, serviceMark, serviceSizes, tabSize, tabbedField } from "../flows/index.js"
 import { checkLinks, keysFor, type ZonePart } from "../zones/index.js"
@@ -61,6 +61,7 @@ export function rowsOnce(
   checkLinks(keyedLinks, ranks, { zoned: false, neighboursOnly: false, refuse })
   const key = keysFor(parts, [], zones)
   const cardBoxes = new Map<string, Rect>()
+  const wholes = new Map<string, Whole>()
   const obstacles: Rect[] = []
   const borders: Rect[] = []
   const gutters: Gutter[] = []
@@ -121,7 +122,9 @@ export function rowsOnce(
     else if (upright) {
       borders.push(rect)
       cardBoxes.set(name.trim(), { x: rect.x + (rect.w - tileSide) / 2, y: rect.y, w: tileSide, h: tileSide })
-      obstacles.push({ x: rect.x, y: rect.y + tileSide + tileGap, w: rect.w, h: rect.h - tileSide - tileGap })
+      const text = { x: rect.x, y: rect.y + tileSide + tileGap, w: rect.w, h: rect.h - tileSide - tileGap }
+      obstacles.push(text)
+      wholes.set(name.trim(), { card: rect, text, name: `${key(name)} card` })
     } else {
       borders.push(rect)
       const tileX = flip ? rect.x + rect.w - tileSide : rect.x
@@ -384,6 +387,7 @@ export function rowsOnce(
       lazy: true,
       links: keyedLinks,
       cardBoxes,
+      wholes,
       obstacles,
       borders,
       gutters,

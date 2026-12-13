@@ -11,6 +11,8 @@ export type Channel = NonNullable<Line["channels"]>[number]
 type Rect = Pick<Box, "x" | "y" | "w" | "h">
 type Direction = "right" | "right-right" | "left" | "left-left" | "down" | "down-down" | "up" | "up-up"
 type Segment = { readonly from: Point; readonly to: Point; readonly axis: Channel["axis"]; readonly length: number }
+export type Whole = { readonly card: Rect; readonly text: Rect; readonly name: string }
+
 type Route = {
   readonly channel: Channel
   readonly direction: Direction
@@ -21,6 +23,8 @@ type Route = {
   readonly labelAt: number
   readonly plate: Rect
   readonly beside?: "left" | "right"
+  readonly wholeFrom: boolean
+  readonly wholeTo: boolean
 }
 
 export type Gutter = { readonly axis: Channel["axis"]; readonly low: number; readonly high: number }
@@ -269,8 +273,9 @@ function sidesOf({ axis, at }: Channel, from: Rect, to: Rect) {
 }
 
 function findLane({
-  from,
-  to,
+  from: fromTile,
+  to: toTile,
+  wholes,
   labels,
   gutters,
   obstacles,
@@ -284,6 +289,7 @@ function findLane({
 }: {
   readonly from: Rect
   readonly to: Rect
+  readonly wholes: { readonly from?: Whole | undefined; readonly to?: Whole | undefined }
   readonly labels: readonly string[]
   readonly gutters: readonly Gutter[]
   readonly obstacles: readonly Rect[]
@@ -296,15 +302,25 @@ function findLane({
   readonly kit: Kit
 }): Route | undefined {
   const sized = labels.map((label) => ({ label, words: kit.labelSize(label) }))
+  const sides = (axis: Channel["axis"]) => ({
+    from: axis === "y" && wholes.from !== undefined ? wholes.from.card : fromTile,
+    to: axis === "y" && wholes.to !== undefined ? wholes.to.card : toTile,
+  })
   const choices = gutters
     .flatMap((gutter) => gutterLanes(gutter, step))
     .flatMap((channel) => {
+      const { from, to } = sides(channel.axis)
       const ends = sidesOf(channel, from, to)
       return ends === undefined ? [] : [{ channel, ...ends }]
     })
   choices.sort((one, two) => Number(one.forward === one.back) - Number(two.forward === two.back))
   for (const { channel, forward, back, direction } of choices) {
     const { axis } = channel
+    const { from, to } = sides(axis)
+    const own = new Set(
+      axis === "y" ? [wholes.from?.text, wholes.to?.text].filter((box): box is Rect => box !== undefined) : [],
+    )
+    const blocking = own.size === 0 ? obstacles : obstacles.filter((box) => !own.has(box))
     for (const [departure, landing] of endpoints(from, to, axis, step)) {
       const a = anchor(from, axis, forward, departure)
       const b = anchor(to, axis, back, landing)
@@ -312,7 +328,7 @@ function findLane({
       if (forward === back && Math.abs(a[cross] - b[cross]) < fixedFacts.connectorTolerance) continue
       const segments = segmentsOf([a, { ...a, [axis]: channel.at }, { ...b, [axis]: channel.at }, b])
       spendBuild(segments.length * (obstacles.length + used.length * 2))
-      if (segments.some((segment) => obstacles.some((box) => touches(segment, box)))) continue
+      if (segments.some((segment) => blocking.some((box) => touches(segment, box)))) continue
       if (
         used.some(({ segments: other, plate }) =>
           segments.some((segment) => touches(segment, plate) || other.some((bar) => touches(segment, stripe(bar)))),
@@ -332,7 +348,17 @@ function findLane({
         )
         if (spot !== undefined) {
           const { carrier: _, ...placed } = spot
-          return { channel, direction, departure, landing, segments, label, ...placed }
+          return {
+            channel,
+            direction,
+            departure,
+            landing,
+            segments,
+            label,
+            ...placed,
+            wholeFrom: from !== fromTile,
+            wholeTo: to !== toTile,
+          }
         }
       }
     }
@@ -437,12 +463,20 @@ export class LabelGutter extends Error {
   readonly to: string
   readonly cards: ReadonlyMap<string, Rect>
   readonly advise: () => string | undefined
-  constructor(from: string, to: string, cards: ReadonlyMap<string, Rect>, advise: () => string | undefined) {
+  readonly searched: boolean
+  constructor(
+    from: string,
+    to: string,
+    cards: ReadonlyMap<string, Rect>,
+    advise: () => string | undefined,
+    searched: boolean,
+  ) {
     super(`the label on ${quote(`${from} to ${to}`)} fits no clear gutter`)
     this.from = from
     this.to = to
     this.cards = cards
     this.advise = advise
+    this.searched = searched
   }
 }
 
@@ -461,6 +495,7 @@ export function rowsLanes(
   {
     links,
     cardBoxes,
+    wholes = new Map(),
     obstacles,
     borders,
     gutters,
@@ -475,6 +510,7 @@ export function rowsLanes(
     readonly lazy?: boolean
     readonly borders: readonly Rect[]
     readonly cardBoxes: ReadonlyMap<string, Rect>
+    readonly wholes?: ReadonlyMap<string, Whole>
     readonly obstacles: readonly Rect[]
     readonly gutters: readonly Gutter[]
     readonly key: (name: string) => string
@@ -496,6 +532,7 @@ export function rowsLanes(
       findLane({
         from,
         to,
+        wholes: { from: wholes.get(start), to: wholes.get(end) },
         labels: [
           ...[labelWidth, ...(wideLabel === undefined ? [] : [wideLabel]), labelWidth / 2].map((width) =>
             labelOf(what, how, width - padding * 2, kit),
@@ -516,8 +553,12 @@ export function rowsLanes(
     const route =
       (held ? laneFor(says.trim(), over.trim()) : undefined) ??
       (() => {
-        const failed = new LabelGutter(start, end, cardBoxes, () =>
-          gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor),
+        const failed = new LabelGutter(
+          start,
+          end,
+          cardBoxes,
+          () => gutterLimit(`${start} to ${end}`, says.trim(), over.trim(), laneFor),
+          held,
         )
         if (lazy) throw failed
         return refusedLabel(failed, refuse)
@@ -525,7 +566,14 @@ export function rowsLanes(
     used.push(route)
     const name = `${key(start)} to ${key(end)}`
     lanes.set(name, [route.channel])
-    return laneArrow(name, key(start), key(end), route, { dashed, emphasised, over }, kit)
+    return laneArrow(
+      name,
+      route.wholeFrom ? wholes.get(start)!.name : key(start),
+      route.wholeTo ? wholes.get(end)!.name : key(end),
+      route,
+      { dashed, emphasised, over },
+      kit,
+    )
   })
   return { arrows, lanes }
 }
