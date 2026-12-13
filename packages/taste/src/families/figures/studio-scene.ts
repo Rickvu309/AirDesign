@@ -14,6 +14,8 @@ import { faceId } from "./studio-anchors.js"
 import { readShadows, type Shadows } from "./studio-shadows.js"
 import { partMovers, rotation } from "./studio-pose.js"
 import { inkOf, printCaps, printOf, readPrints } from "./studio-print.js"
+import { type Measure, readDimensions } from "./studio-measure.js"
+import { type Cut, planeOf, readSection } from "./studio-section.js"
 
 const model = counts({ minScale: 0.0001, maxScale: 1000, faceStride: 19, initialFaces: 1024, turn: 360 })
 
@@ -138,6 +140,8 @@ export type Studio = {
   prints: ReadonlyMap<number, ReturnType<typeof printOf>>
   names: string[]
   pins: readonly Pin[]
+  measures: readonly Measure[]
+  cut?: Cut
   lit: (on: string) => boolean
   light: Point
   environment: ReturnType<typeof readEnvironment>
@@ -158,7 +162,16 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
     pose = readPose(raw.pose),
     { apart } = pose,
     groups = readGroups(raw.groups)
-  const studio = record(raw.studio, "studio", ["materials", "light", "environment", "exposure", "ground", "shadows"])
+  const studio = record(raw.studio, "studio", [
+    "materials",
+    "light",
+    "environment",
+    "exposure",
+    "ground",
+    "shadows",
+    "dimensions",
+    "section",
+  ])
   const materials = surfaces(studio.materials)
   const ground = studio.ground === undefined ? 0 : unit(studio.ground, "studio ground")
   const shadows = readShadows(studio.shadows)
@@ -183,6 +196,8 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const highlight = readHighlight(raw.highlight, all)
   const pins = readPins(raw.pins, names)
   const moverOf = partMovers(pose.parts, parts, names, groups, apart)
+  const dimensions = readDimensions(studio.dimensions, names)
+  const section = readSection(studio.section, all)
   const lit = (on: string) =>
     highlight !== undefined && (on === highlight || parts[names.indexOf(on)]?.group === highlight)
   let buffer = new Float64Array(stride * model.initialFaces),
@@ -194,6 +209,8 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
   const prints = new Map<number, ReturnType<typeof printOf>>()
   const inks: Surface[] = []
   const view = viewOf(camera)
+  const screen = (v: Point): Point => [...project(v, view), depthOf(v, view)]
+  const placed: { at: (v: Point) => Point }[] = []
   for (const [id, p] of parts.entries()) {
     const name = names[id]!
     const material = materials.get(nameOf(p.material, name + " material"))
@@ -239,7 +256,6 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       const tx = ox + (x - ox) * Math.cos(a) - (y - oy) * Math.sin(a) + i * dx + offset[0] * apart
       const ty = oy + (x - ox) * Math.sin(a) + (y - oy) * Math.cos(a) + i * dy + offset[1] * apart
       const tz = z + i * dz + offset[2] * apart
-      const screen = (v: Point): Point => [...project(v, view), depthOf(v, view)]
       const [a0, a1, a2] = screen(rot(1, 0, 0)),
         [b0, b1, b2] = screen(rot(0, 1, 0)),
         [c0, c1, c2] = screen(rot(0, 0, 1))
@@ -273,6 +289,14 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
           ),
         )
       return { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz, pixel: faceId(id, i) }
+    })
+    const { a0, a1, a2, b0, b1, b2, c0, c1, c2, mx, my, mz } = copies[0]!
+    placed.push({
+      at: ([px, py, pz]) => [
+        a0 * px * sx + b0 * py * sy + c0 * pz * sz + mx,
+        a1 * px * sx + b1 * py * sy + c1 * pz * sz + my,
+        a2 * px * sx + b2 * py * sy + c2 * pz * sz + mz,
+      ],
     })
     try {
       const shape = p.shape
@@ -321,12 +345,22 @@ export function readStudio(raw: Readonly<Record<string, unknown>>): Studio {
       return fail(error.field, name + ": " + error.message.replace(/^figure: /, ""))
     }
   }
+  const uncut = (name: string) =>
+    section?.whole.some((each) => each === name || parts[names.indexOf(name)]?.group === each) === true
   return {
     key,
     camera,
     apart,
     names,
     pins,
+    measures: dimensions.map(({ spots, ...rest }) => ({
+      ...rest,
+      points: spots.map(({ on, at }) => {
+        const [x, y] = placed[names.indexOf(on)]!.at(at)
+        return [x, y] as const
+      }),
+    })),
+    ...(section ? { cut: planeOf(section, screen, uncut, names) } : {}),
     faces: buffer.subarray(0, used),
     surfaces: [...paints, ...inks],
     grains,

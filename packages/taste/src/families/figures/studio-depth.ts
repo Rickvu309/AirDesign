@@ -5,6 +5,7 @@ import { type Faces, stride } from "./studio-scene.js"
 import { fail } from "./scene-read.js"
 import { partAt } from "./studio-anchors.js"
 import { type Bounds, cover } from "./studio-floor.js"
+import { type Cut, capped, clipper, gone, kept } from "./studio-section.js"
 
 const layout = counts({ id: 18, vertex: 6, nx: 3, ny: 4, nz: 5 })
 
@@ -33,20 +34,23 @@ function component(faces: Faces, i: number, direction: Point) {
   return faces[i]! * direction[0] + faces[i + 1]! * direction[1] + faces[i + 2]! * direction[2]
 }
 
-function extent(faces: Faces, { u, v }: Basis) {
+function extent(faces: Faces, { u, v }: Basis, cut?: Cut) {
   let x0 = Infinity,
     y0 = Infinity,
     x1 = -Infinity,
     y1 = -Infinity
+  const take = (px: number, py: number, pz: number) => {
+    const x = px * u[0] + py * u[1] + pz * u[2],
+      y = px * v[0] + py * v[1] + pz * v[2]
+    x0 = Math.min(x, x0)
+    x1 = Math.max(x, x1)
+    y0 = Math.min(y, y0)
+    y1 = Math.max(y, y1)
+  }
   for (let at = 0; at < faces.length; at += stride) {
-    for (let i = at; i < at + layout.id; i += layout.vertex) {
-      const x = component(faces, i, u),
-        y = component(faces, i, v)
-      x0 = Math.min(x, x0)
-      x1 = Math.max(x, x1)
-      y0 = Math.min(y, y0)
-      y1 = Math.max(y, y1)
-    }
+    if (!cut || cut.whole[partAt(faces[at + layout.id]! + 1)])
+      for (let i = at; i < at + layout.id; i += layout.vertex) take(faces[i]!, faces[i + 1]!, faces[i + 2]!)
+    else kept(faces, at, layout.vertex, cut, take)
   }
   return { x0, y0, x1, y1 }
 }
@@ -60,12 +64,16 @@ export function sweep(
   shift: readonly [number, number] = [0, 0],
   seam?: Uint8Array,
   known?: Bounds,
+  cut?: Cut,
 ) {
   const { u, v, direction: w } = basis
-  const bounds = cover(known ?? extent(faces, basis), around)
+  const bounds = cover(known ?? extent(faces, basis, cut), around)
   const { x1, y1 } = bounds
   const span = Math.max(x1 - bounds.x0, y1 - bounds.y0)
-  if (!(span > 0)) return fail("parts", "the studio model has no visible extent")
+  if (!(span > 0))
+    return cut
+      ? fail("studio", "the section removes the whole figure: move at or point toward the other way")
+      : fail("parts", "the studio model has no visible extent")
   const scale =
       (resolution === 0
         ? Math.min(
@@ -86,6 +94,9 @@ export function sweep(
   const glassDepth = new Float32Array(seen).fill(-Infinity)
   const glassIds = new Uint32Array(seen)
   const glassNormals = new Float32Array(pixel.rgb * seen)
+  const plane = cut && clipper(cut, u, v, w, x0, y0, scale)
+  const caps = new Uint8Array(visible && plane ? sampleCount : 0)
+  const { a: pa, b: pb, c: pc, k: pk } = plane ?? { a: 0, b: 0, c: 0, k: 0 }
   let work = 0
   for (let a = 0; a < faces.length; a += stride) {
     const b = a + layout.vertex,
@@ -111,6 +122,9 @@ export function sweep(
       ey = cy - y
     const det = dx * ey - dy * ex
     if (Math.abs(det) < sampling.minArea) continue
+    const open = cut !== undefined && !cut.whole[partAt(id + 1)]
+    if (open && gone(faces, a, cut) && gone(faces, b, cut) && gone(faces, c, cut)) continue
+    const back = open && !see && det < 0 ? 1 : 0
     const left = Math.max(0, Math.ceil(Math.min(x, bx, cx))),
       right = Math.min(width - 1, Math.floor(Math.max(x, bx, cx)))
     const top = Math.max(0, Math.ceil(Math.min(y, by, cy))),
@@ -146,9 +160,11 @@ export function sweep(
         if (s < -sampling.slack || t < -sampling.slack || r < -sampling.slack) continue
         const d = z + s * bz + t * cz
         if (d <= near[i]!) continue
+        if (open && pa * col + pb * row + pc * d > pk) continue
         near[i] = d
         if (!visible) continue
         owner[i] = id + 1
+        if (plane && !see) caps[i] = back
         const nx = r * faces[a + layout.nx]! + s * faces[b + layout.nx]! + t * faces[c + layout.nx]!,
           ny = r * faces[a + layout.ny]! + s * faces[b + layout.ny]! + t * faces[c + layout.ny]!,
           nz = r * faces[a + layout.nz]! + s * faces[b + layout.nz]! + t * faces[c + layout.nz]!
@@ -159,8 +175,9 @@ export function sweep(
       }
     }
   }
+  if (plane) capped({ caps, depth, normals, width }, plane, cut.normal)
   for (let i = 0; i < seen; i++) if (glassDepth[i]! <= depth[i]!) glassIds[i] = 0
-  return { width, height, x0, y0, x1, y1, depth, ids, normals, scale, front: glassIds, glassDepth, glassNormals }
+  return { width, height, x0, y0, x1, y1, depth, ids, normals, scale, front: glassIds, glassDepth, glassNormals, caps }
 }
 
 export type Pass = ReturnType<typeof sweep>

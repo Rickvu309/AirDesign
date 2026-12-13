@@ -8,7 +8,7 @@ export const leaderProps = {
   to: text(""),
   fromSite: sites,
   toSite: sites,
-  start: choice(["none", "dot"], "none"),
+  start: choice(["none", "dot", "arrow"], "none"),
   end: choice(["none", "arrow"], "none"),
   backing: choice(["none", "photo", "drawing"], "none"),
   emphasis,

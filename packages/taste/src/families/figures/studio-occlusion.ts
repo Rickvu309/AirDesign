@@ -2,6 +2,7 @@ import { counts } from "../../tree/index.js"
 import { type Camera, type Point, depthOf, project, viewOf } from "./camera.js"
 import { cross, unit as normalize } from "./mesh-math.js"
 import { type Faces, stride } from "./studio-scene.js"
+import type { Cut } from "./studio-section.js"
 import { type Pass, pixel, pixelCenter, sampling, sweep } from "./studio-depth.js"
 
 const sky = counts({
@@ -50,7 +51,7 @@ function box(faces: Faces) {
   return [low, high] as const
 }
 
-function maps(faces: Faces, camera: Camera, clear?: Float32Array) {
+function maps(faces: Faces, camera: Camera, clear?: Float32Array, cut?: Cut) {
   const [low, high] = box(faces)
   const corners = Array.from({ length: sky.box }, (_, k): Point => [
     k & 1 ? high[0]! : low[0]!,
@@ -63,7 +64,7 @@ function maps(faces: Faces, camera: Camera, clear?: Float32Array) {
     const across = corners.map((c) => c[0] * u[0] + c[1] * u[1] + c[2] * u[2]),
       along = corners.map((c) => c[0] * v[0] + c[1] * v[1] + c[2] * v[2])
     const known = { x0: Math.min(...across), x1: Math.max(...across), y0: Math.min(...along), y1: Math.max(...along) }
-    const map = sweep(faces, { u, v, direction: w }, sky.resolution, clear, undefined, undefined, undefined, known)
+    const map = sweep(faces, { u, v, direction: w }, sky.resolution, clear, undefined, undefined, undefined, known, cut)
     return { u, v, w, ...map, push: sky.push / map.scale }
   })
 }
@@ -156,9 +157,14 @@ function smooth(
   pass(rows, cols, (c, r) => r * cols + c)
 }
 
-export function occlusion(scene: { faces: Faces; camera: Camera }, pass: Pass, given: Occlusion, clear?: Float32Array) {
+export function occlusion(
+  scene: { faces: Faces; camera: Camera; cut?: Cut },
+  pass: Pass,
+  given: Occlusion,
+  clear?: Float32Array,
+) {
   if (!given.strength) return undefined
-  const views = maps(scene.faces, scene.camera, clear)
+  const views = maps(scene.faces, scene.camera, clear, scene.cut)
   const span = Math.max(...views.map(({ x0, x1, y0, y1 }) => Math.max(x1 - x0, y1 - y0)))
   const radius = given.radius ?? span * sky.share
   const sample = probe(views, given.strength, radius)

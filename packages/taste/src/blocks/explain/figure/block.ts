@@ -28,6 +28,7 @@ import {
   seenAs,
 } from "../../../families/figures/index.js"
 import { viseCamera, viseGroups, viseParts } from "./sample.js"
+import { dimensionLayers } from "./dimension-layers.js"
 
 type Fields = Readonly<Record<string, string | number | readonly number[]>>
 type Angles = { readonly azimuth: number; readonly elevation: number }
@@ -94,7 +95,26 @@ const leastOf = (
   return { w, h: Math.ceil(labels + headerOf(title.trim(), subtitle.trim(), kit, w)) }
 }
 
+const marksOf = (kit: Kit, scene: Scene | Studio) =>
+  "measures" in scene && scene.measures.length
+    ? {
+        dimensions: {
+          sizes: scene.measures.map(({ text }) => {
+            const { w, h } = kit.labelSize(text, "body2")
+            return [Math.ceil(w), Math.ceil(h)] as const
+          }),
+          reach: {
+            offset: kit.number("{space.500}"),
+            gap: kit.number("{space.100}"),
+            over: kit.number("{space.200}"),
+            edge: kit.number("{part.leader-line.weight}"),
+          },
+        },
+      }
+    : {}
+
 const looks = (kit: Kit, scene: Scene | Studio) => ({
+  ...marksOf(kit, scene),
   labels: labelsOf(kit, scene),
   pad: kit.number("{sizing.figure.pad}"),
   shade: [
@@ -239,7 +259,10 @@ export const figure = defineBlock({
         }),
       ]
     })
-    const drawing = drawBlock(plotFrame("Figure", plot, [...painted.layers, ...named]))
+    const measured = ("marks" in painted ? painted.marks : []).flatMap((mark, at) =>
+      dimensionLayers(kit, mark, `${String(at + 1)} ${mark.text}`, painted.h),
+    )
+    const drawing = drawBlock(plotFrame("Figure", plot, [...painted.layers, ...named, ...measured]))
     return columnFrame(
       "Figure block",
       { box: originBox(w, 0), sizing: { w: "fixed", h: "hug" }, gap, align: "top-center" },
