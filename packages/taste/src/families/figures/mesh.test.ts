@@ -215,6 +215,112 @@ describe("triangulate", () => {
     expect(volume(run({ kind: "extrude", outline: [...outline].reverse(), height: 2 }))).toBeCloseTo(12, 9)
   })
 
+  it("bores holes through an extrude with walls facing into each hole", () => {
+    const square = [
+      [0, 0],
+      [10, 0],
+      [10, 10],
+      [0, 10],
+    ]
+    const slot = [
+      [6, 6],
+      [8, 6],
+      [8, 8],
+      [6, 8],
+    ]
+    const ring = (n: number) => (n / 2) * Math.sin((2 * Math.PI) / n)
+    for (const [outline, window] of [
+      [square, slot],
+      [[...square].reverse(), [...slot].reverse()],
+    ]) {
+      const triangles = run({
+        kind: "extrude",
+        outline,
+        height: 2,
+        holes: [{ outline: window }, { center: [3, 3], radius: 1, segments: 16 }],
+      })
+      expectClosed(triangles, (100 - 4 - ring(16)) * 2, 1e-9)
+      const walls = triangles.flat().filter((v) => v.n[2] === 0 && Math.hypot(v.p[0] - 3, v.p[1] - 3) < 1.01)
+      expect(walls.length).toBeGreaterThan(0)
+      for (const v of walls) expect(v.n[0] * (3 - v.p[0]) + v.n[1] * (3 - v.p[1])).toBeGreaterThan(0.9)
+    }
+  })
+
+  it("bores the nine holes of a motor mounting plate", () => {
+    const outline = [
+      [7.21, 14.28],
+      [2.48, 15.81],
+      [-2.48, 15.81],
+      [-7.21, 14.28],
+      [-16.97, 24.04],
+      [-18.59, 25.13],
+      [-20.51, 25.51],
+      [-22.42, 25.13],
+      [-24.04, 24.04],
+      [-25.13, 22.42],
+      [-25.51, 20.51],
+      [-25.13, 18.59],
+      [-24.04, 16.97],
+      [-14.28, 7.21],
+      [-15.81, 2.48],
+      [-15.81, -2.48],
+      [-14.28, -7.21],
+      [-24.04, -16.97],
+      [-25.13, -18.59],
+      [-25.51, -20.51],
+      [-25.13, -22.42],
+      [-24.04, -24.04],
+      [-22.42, -25.13],
+      [-20.51, -25.51],
+      [-18.59, -25.13],
+      [-16.97, -24.04],
+      [-7.21, -14.28],
+      [-2.48, -15.81],
+      [2.48, -15.81],
+      [7.21, -14.28],
+      [16.97, -24.04],
+      [18.59, -25.13],
+      [20.51, -25.51],
+      [22.42, -25.13],
+      [24.04, -24.04],
+      [25.13, -22.42],
+      [25.51, -20.51],
+      [25.13, -18.59],
+      [24.04, -16.97],
+      [14.28, -7.21],
+      [15.81, -2.48],
+      [15.81, 2.48],
+      [14.28, 7.21],
+      [24.04, 16.97],
+      [25.13, 18.59],
+      [25.51, 20.51],
+      [25.13, 22.42],
+      [24.04, 24.04],
+      [22.42, 25.13],
+      [20.51, 25.51],
+      [18.59, 25.13],
+      [16.97, 24.04],
+    ]
+    const holes = [
+      { center: [0, 0], radius: 6.5, segments: 40 },
+      ...[7.42, 20.51].flatMap((at) =>
+        [
+          [1, 1],
+          [-1, 1],
+          [-1, -1],
+          [1, -1],
+        ].map(([x, y]) => ({ center: [x! * at, y! * at], radius: 1.7, segments: 16 })),
+      ),
+    ]
+    const solid = volume(run({ kind: "extrude", outline, height: 3 }))
+    const bored = run({ kind: "extrude", outline, height: 3, holes })
+    expectClosed(
+      bored,
+      solid - 3 * (20 * 6.5 ** 2 * Math.sin(Math.PI / 20) + 8 * 8 * 1.7 ** 2 * Math.sin(Math.PI / 8)),
+      1e-9,
+    )
+  })
+
   it("draws a raw mesh with creased normals unless normals are given", () => {
     const vertices = [
       [0, 0, 0],
@@ -345,6 +451,49 @@ describe("triangulate", () => {
     expect(
       refusal({ kind: "extrude", outline: Array.from({ length: 300 }, (_, at) => [at, at % 2]), height: 1 }),
     ).toMatch(/3 to 256 entries/)
+  })
+
+  it("refuses extrude holes that touch, nest, overlap, leave or vanish", () => {
+    const outline = [
+      [0, 0],
+      [10, 0],
+      [10, 10],
+      [0, 10],
+    ]
+    const bored = (...holes: unknown[]) => refusal({ kind: "extrude", outline, height: 1, holes })
+    const disc = (x: number, y: number, radius: number) => ({ center: [x, y], radius, segments: 16 })
+    expect(bored(disc(5, 5, 5))).toMatch(/hole 1 touches the outline/)
+    expect(bored(disc(9.995, 5, 1))).toMatch(/hole 1 touches the outline/)
+    expect(bored(disc(20, 20, 1))).toMatch(/hole 1 lies outside the outline/)
+    expect(bored(disc(3, 3, 1), disc(4, 3, 1))).toMatch(/hole 2 touches hole 1/)
+    expect(bored(disc(5, 5, 3), disc(5, 5, 1))).toMatch(/hole 2 sits inside hole 1/)
+    expect(bored(disc(5, 5, 1), disc(5, 5, 3))).toMatch(/hole 1 sits inside hole 2/)
+    expect(
+      bored({
+        outline: [
+          [2, 2],
+          [3, 2],
+          [4, 2],
+        ],
+      }),
+    ).toMatch(/extrude hole 1 (doubles back|encloses no area)/)
+    expect(bored(disc(5, 5, 0.001))).toMatch(/radius as a number from 0.01/)
+    expect(bored({ center: [5, 5] })).toMatch(/give each extrude hole as/)
+    expect(bored({ center: [5, 5], radius: 1, outline })).toMatch(/give each extrude hole as/)
+    expect(bored()).toMatch(/holes as a list of 1 to 64 entries/)
+    expect(
+      refusal({
+        kind: "extrude",
+        outline: [
+          [0, 0],
+          [1000, 0],
+          [1000, 1000],
+          [0, 1000],
+        ],
+        height: 1,
+        holes: Array.from({ length: 7 }, (_, at) => ({ center: [100 + at * 120, 500], radius: 50, segments: 128 })),
+      }),
+    ).toMatch(/at most 768 points in all, here 896/)
   })
 
   it("stops at the caller's triangle limit without finishing the shape", () => {

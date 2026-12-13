@@ -1,3 +1,5 @@
+import earcut from "earcut"
+
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import {
@@ -8,7 +10,6 @@ import {
   cross,
   dot3,
   edgeNormals,
-  earClip,
   face,
   length,
   meshFacts,
@@ -16,7 +17,8 @@ import {
   radiansPer,
   refuse,
   scale,
-  simpleLoop,
+  side,
+  solidLoops,
   smoothed,
   sub,
   unit,
@@ -95,17 +97,27 @@ export function tube(path: readonly Point[], radius: number, segments: number, e
   }
 }
 
-export function extrude(outline: readonly Pair[], height: number, emit: Emit) {
-  const loop = simpleLoop(outline, "this extrude outline")
+export function extrude(outline: readonly Pair[], holes: readonly (readonly Pair[])[], height: number, emit: Emit) {
+  const loops = solidLoops(outline, holes)
+  const flat = loops.flat()
+  const starts = loops.slice(0, -1).map((_, at) => loops.slice(0, at + 1).reduce((sum, loop) => sum + loop.length, 0))
+  const caps = earcut(flat.flat(), starts)
   const top = height / 2
   for (const [z, nz] of [
     [top, 1],
     [-top, -1],
   ] as const) {
     const n: Point = [0, 0, nz]
-    const at = (index: number): Vertex => ({ p: [loop[index]![0], loop[index]![1], z], n })
-    earClip(loop, (a, b, c) => face(emit, at(a), at(b), at(c)))
+    const at = (index: number): Vertex => ({ p: [flat[index]![0], flat[index]![1], z], n })
+    for (let k = 0; k < caps.length; k += figureFacts.triple) {
+      const [a, b, c] = [caps[k]!, caps[k + 1]!, caps[k + 2]!]
+      if (side(flat[a]!, flat[b]!, flat[c]!) !== 0) face(emit, at(a), at(b), at(c))
+    }
   }
+  for (const loop of loops) wall(loop, top, emit)
+}
+
+function wall(loop: readonly Pair[], top: number, emit: Emit) {
   const normals = edgeNormals(loop)
   const count = loop.length
   for (let at = 0; at < count; at++) {
