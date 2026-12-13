@@ -1,43 +1,13 @@
 import { type ColorVar, type NodeId, textFromMarkdown } from "@airdesign/doom"
 import type { Child, LayoutFrame, Place, TemplateProps } from "../../../tree/index.js"
 import { drawBlock, keysOf } from "../../../tree/index.js"
-import { icon, measured, paint, saysLines, surface, symbolOf, wordsOf } from "./failover-marks.js"
+import { type FailoverSizes, icon, measured, paint, saysLines, surface, symbolOf, wordsOf } from "./failover-marks.js"
 import type { Kit } from "../../../parts/index.js"
 import type { ZoneLink, ZonePart } from "../../../families/zones/index.js"
 
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type State = "path" | "plain" | "lost"
 type Anatomy = "beside" | "below"
-
-export type FailoverSizes = {
-  readonly tile: number
-  readonly tileMost: number
-  readonly tileMid: number
-  readonly tileLeast: number
-  readonly posterTile: number
-  readonly textGap: number
-  readonly textMost: number
-  readonly textSteps: readonly number[]
-  readonly slack: number
-  readonly share: number
-  readonly head: number
-  readonly symbol: number
-  readonly symbolWeight: number
-  readonly outline: number
-  readonly lostOutline: number
-  readonly outlineWeight: number
-  readonly failed: number
-  readonly statusInset: number
-  readonly statusGap: number
-  readonly clear: number
-  readonly pad: number
-  readonly tab: number
-  readonly status: number
-  readonly regionGap: number
-  readonly ordinary: number
-  readonly lit: number
-  readonly end: number
-}
 
 const fixed = { w: "fixed", h: "fixed" } as const
 const place = (box: Rect): Place => ({ box: { ...box, rotation: 0, flipH: false, flipV: false }, sizing: fixed })

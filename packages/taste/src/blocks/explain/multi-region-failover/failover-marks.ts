@@ -93,3 +93,33 @@ export function saysLines(says: string, split: boolean): readonly string[] {
     )
   return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")]
 }
+
+export type FailoverSizes = {
+  readonly tile: number
+  readonly tileMost: number
+  readonly tileMid: number
+  readonly tileLeast: number
+  readonly posterTile: number
+  readonly textGap: number
+  readonly textMost: number
+  readonly textSteps: readonly number[]
+  readonly slack: number
+  readonly share: number
+  readonly head: number
+  readonly symbol: number
+  readonly symbolWeight: number
+  readonly outline: number
+  readonly lostOutline: number
+  readonly outlineWeight: number
+  readonly failed: number
+  readonly statusInset: number
+  readonly statusGap: number
+  readonly clear: number
+  readonly pad: number
+  readonly tab: number
+  readonly status: number
+  readonly regionGap: number
+  readonly ordinary: number
+  readonly lit: number
+  readonly end: number
+}
