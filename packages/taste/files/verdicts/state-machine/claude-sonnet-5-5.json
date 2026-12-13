@@ -1,64 +1,64 @@
 {
   "block": "state-machine",
-  "definition": "sha256:6f9ed07135887bac674ec95cf35859c29ec10330123e90cb146946cef14ca92c",
-  "checklist": "sha256:a34cc2dcf1a397d92c0200cc237320dfff063d4db46a4363abfdb8ceb71cb83e",
+  "definition": "sha256:eb7baa503021e077eaf8a75cd43b98f00febae737b25e6b82c60088a5e01f97d",
+  "checklist": "sha256:2c2b419c2d2fb2938e885db924793f8edb6c29f83153aed30fccec11de13db95",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:bb4c6f4947b6aa774c2273c8078cee7c35924b8b66c31a75d9e88fec2a253a7a"
+    "house": "sha256:3acbd64f821ac837ad1723882e22a955c3bdc9ad127be607cbc21723b6112eac"
   },
   "answers": {
     "house": {
       "state-machine-one-lifecycle": {
         "answer": "yes",
-        "evidence": "Title 'Card refunds start after capture' frames one card payment; five boxes (Awaiting card, Authorized, Captured, Refund pending, Refunded) read as that payment's successive states from entry dot to final bullseye."
+        "evidence": "The title and subtitle describe one card payment, and the boxes Awaiting card, Authorized, Captured, Refund pending and Refunded are its states in order."
       },
       "state-machine-state-ids": {
         "answer": "yes",
-        "evidence": "Each of the five grey boxes has a bold name plus a grey snake_case ID beneath it, e.g. 'Awaiting card' / awaiting_card and 'Refund pending' / refund_pending."
+        "evidence": "Each grey state box shows a bold name above a lighter snake_case ID: awaiting_card, authorized, captured, refund_pending, refunded."
       },
       "state-machine-transition-syntax": {
         "answer": "yes",
-        "evidence": "Self-loop is labelled 'Decline [can retry] / Request card' (event, bracketed guard, slash effect); others use the same pattern, e.g. 'Authorize [issuer approves]' and 'Capture [hold valid]', while 'Confirm refund' has just an event."
+        "evidence": "The loop reads 'Decline if can retry / Request card' (event, if guard, slash effect), and the other arrows follow event-if-guard such as 'Capture if hold valid' and 'Authorize if issuer approves'."
       },
       "state-machine-markers": {
         "answer": "yes",
-        "evidence": "A filled black dot with an arrow enters Awaiting card at left; a bullseye at the far left end of the arrow from Refunded marks completion, and no arrow leaves the bullseye."
+        "evidence": "A filled dot with an arrow enters Awaiting card, and a bullseye at the left end of the Refunded arrow marks completion, with no arrow leaving the bullseye."
       },
       "state-machine-self-transition": {
         "answer": "yes",
-        "evidence": "The bracket-shaped loop above Awaiting card leaves the top-left of that box and returns with an arrowhead at its top-right, labelled 'Decline [can retry] / Request card'."
+        "evidence": "The bracket loop above Awaiting card leaves the top of that box and returns with an arrowhead to the same box, labelled Decline."
       },
       "state-machine-notation-key": {
         "answer": "yes",
-        "evidence": "Square-cornered named state boxes, open-arrow transitions labelled event [guard] / effect, a filled initial dot and a bullseye final node match standard UML, so no key is shown or needed."
+        "evidence": "Square-cornered grey state boxes, open-arrow transitions, a filled entry dot and a bullseye final mark are all standard UML, and no legend is shown."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Each label sits right beside its arrow (e.g. 'Capture [hold valid]' above the Authorized-to-Captured arrow, 'Confirm refund' above the Refund pending-to-Refunded arrow), and state names are inside their boxes."
+        "evidence": "Transition labels sit next to their arrows (Confirm refund over the Refund pending to Refunded arrow), and each state name is inside its box."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Labels use plain words matching the subtitle's 'card payment', 'capture' and 'pending refund': Captured, Refund pending, 'Request refund', with IDs mirroring the names."
+        "evidence": "The title's 'capture' and 'refund' match the states Captured and Refund pending and the transitions Capture and Confirm refund."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars or category labels beside bars; the image is a state diagram of five boxes joined by arrows."
+        "evidence": "No horizontal bars; the slide shows five state boxes joined by arrows in two rows."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "No abbreviations appear; all labels are full words such as 'Awaiting card', 'issuer approves', 'hold valid' and 'balance too low'."
+        "evidence": "Labels are plain words, and the IDs such as refund_pending are just the state names in snake_case, with no invented short forms."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Black state names and transition labels on white or light grey, grey ID text on light grey, and the bold blue 'Request refund [balance too low]' on white all read clearly, comfortably above 4.5:1."
+        "evidence": "Dark guard and event text on white, grey ID text on pale grey boxes and bold blue 'Request refund if balance too low' on white all look above 4.5:1."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title 'Card refunds start after capture' on white is very high contrast; the medium grey subtitle on white is still legible at roughly 5:1 or more."
+        "evidence": "Bold near-black state names on light grey boxes and the dark bold title with a mid-grey subtitle on white read clearly."
       }
     }
   },
@@ -511,6 +511,66 @@
           "header-contrast": {
             "answer": "yes",
             "evidence": "Near-black bold title on white; the grey subtitle on white is dark enough for 4.5:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:6f9ed07135887bac674ec95cf35859c29ec10330123e90cb146946cef14ca92c",
+      "checklist": "sha256:a34cc2dcf1a397d92c0200cc237320dfff063d4db46a4363abfdb8ceb71cb83e",
+      "images": {
+        "house": "sha256:bb4c6f4947b6aa774c2273c8078cee7c35924b8b66c31a75d9e88fec2a253a7a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "state-machine-one-lifecycle": {
+            "answer": "yes",
+            "evidence": "Title 'Card refunds start after capture' frames one card payment; five boxes (Awaiting card, Authorized, Captured, Refund pending, Refunded) read as that payment's successive states from entry dot to final bullseye."
+          },
+          "state-machine-state-ids": {
+            "answer": "yes",
+            "evidence": "Each of the five grey boxes has a bold name plus a grey snake_case ID beneath it, e.g. 'Awaiting card' / awaiting_card and 'Refund pending' / refund_pending."
+          },
+          "state-machine-transition-syntax": {
+            "answer": "yes",
+            "evidence": "Self-loop is labelled 'Decline [can retry] / Request card' (event, bracketed guard, slash effect); others use the same pattern, e.g. 'Authorize [issuer approves]' and 'Capture [hold valid]', while 'Confirm refund' has just an event."
+          },
+          "state-machine-markers": {
+            "answer": "yes",
+            "evidence": "A filled black dot with an arrow enters Awaiting card at left; a bullseye at the far left end of the arrow from Refunded marks completion, and no arrow leaves the bullseye."
+          },
+          "state-machine-self-transition": {
+            "answer": "yes",
+            "evidence": "The bracket-shaped loop above Awaiting card leaves the top-left of that box and returns with an arrowhead at its top-right, labelled 'Decline [can retry] / Request card'."
+          },
+          "state-machine-notation-key": {
+            "answer": "yes",
+            "evidence": "Square-cornered named state boxes, open-arrow transitions labelled event [guard] / effect, a filled initial dot and a bullseye final node match standard UML, so no key is shown or needed."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each label sits right beside its arrow (e.g. 'Capture [hold valid]' above the Authorized-to-Captured arrow, 'Confirm refund' above the Refund pending-to-Refunded arrow), and state names are inside their boxes."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Labels use plain words matching the subtitle's 'card payment', 'capture' and 'pending refund': Captured, Refund pending, 'Request refund', with IDs mirroring the names."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars or category labels beside bars; the image is a state diagram of five boxes joined by arrows."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "No abbreviations appear; all labels are full words such as 'Awaiting card', 'issuer approves', 'hold valid' and 'balance too low'."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Black state names and transition labels on white or light grey, grey ID text on light grey, and the bold blue 'Request refund [balance too low]' on white all read clearly, comfortably above 4.5:1."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title 'Card refunds start after capture' on white is very high contrast; the medium grey subtitle on white is still legible at roughly 5:1 or more."
           }
         }
       }
