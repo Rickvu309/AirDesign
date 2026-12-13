@@ -54,7 +54,7 @@ function smooth(planes: Float32Array, width: number, height: number, radius: num
     sum.fill(0)
     for (let k = -radius; k <= radius; k++) {
       const at = Math.min(count - 1, Math.max(0, k)) * blur.channels
-      for (let c = 0; c < blur.channels; c++) sum[c] += line[at + c]!
+      for (let c = 0; c < blur.channels; c++) sum[c] = sum[c]! + line[at + c]!
     }
     for (let k = 0; k < count; k++) {
       const to = (start + k * step) * blur.channels
@@ -62,7 +62,7 @@ function smooth(planes: Float32Array, width: number, height: number, radius: num
         leave = Math.max(0, k - radius) * blur.channels
       for (let c = 0; c < blur.channels; c++) {
         planes[to + c] = sum[c]! * share
-        sum[c] += line[enter + c]! - line[leave + c]!
+        sum[c] = sum[c]! + line[enter + c]! - line[leave + c]!
       }
     }
   }
@@ -124,7 +124,8 @@ export function defocus(bitmap: Raster, pass: Pass, lens: Lens) {
     for (let i = 0; i < count; i++) {
       const weight = Math.max(0, 1 - Math.abs(position[i]! - step))
       if (!weight) continue
-      for (let c = 0; c < blur.channels; c++) total[i * blur.channels + c] += weight * level[i * blur.channels + c]!
+      for (let c = 0; c < blur.channels; c++)
+        total[i * blur.channels + c] = total[i * blur.channels + c]! + weight * level[i * blur.channels + c]!
     }
   }
   gather(0)
