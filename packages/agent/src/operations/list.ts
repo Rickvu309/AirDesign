@@ -17,6 +17,7 @@ import { publishTemplate } from "./publish-template.js"
 import { remove } from "./remove.js"
 import { replace } from "./replace.js"
 import { screenshot } from "./screenshot.js"
+import { shapes } from "./shapes.js"
 import { share } from "./share.js"
 import { shareLink } from "./share-link.js"
 import { template } from "./template.js"
@@ -48,6 +49,7 @@ export const operations = {
   remove,
   replace,
   screenshot,
+  shapes,
   share,
   shareLink,
   template,

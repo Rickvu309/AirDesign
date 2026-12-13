@@ -1,3 +1,5 @@
+import type { ShapeDef } from "../shapes/index.js"
+
 const ink: Record<string, string> = {
   sweat:
     "M57 1C55 26 83 53 78 76C73 105 26 106 23 76C20 53 45 30 57 1ZM54 23C44 47 28 61 33 78C38 95 67 92 69 73C71 59 59 44 54 23ZM60 55Q73 79 51 83Q62 75 60 55Z",
@@ -21,19 +23,42 @@ const ink: Record<string, string> = {
     "M95 58C101 2 17 -4 15 52C14 93 77 97 78 52C78 23 37 23 36 51C35 65 59 67 58 49Q54 55 49 52C41 42 67 35 68 52C68 80 24 77 25 51C26 10 90 15 89 53C88 109 1 111 3 51C5 -18 116 -10 95 58Z",
 }
 
-export function effectMark(kind: string, [x, y]: readonly [number, number], size: number, turn = 0) {
-  if (!Object.hasOwn(ink, kind)) return []
-  const radians = ((turn % 360) * Math.PI) / 180
-  const c = (Math.cos(radians) * size) / 100,
-    s = (Math.sin(radians) * size) / 100
-  const d = ink[kind]!.replace(/(-?\d{1,3}) (-?\d{1,3})/g, (_, a: string, b: string) => {
-    const u = Number(a) - 50,
-      v = Number(b) - 50
-    return String(x + u * c - v * s) + " " + String(y + v * c + u * s)
-  })
-  const edge = kind === "sweat" || kind === "heart" ? d.slice(0, d.indexOf("Z") + 1) : d
-  return [
-    { name: kind + " edge", d: edge, fill: "paper" as const, stroke: "paper" as const, width: size * 0.1 },
-    { name: kind, d, fill: "ink" as const },
-  ]
+const moved = (d: string) =>
+  d.replace(
+    /(-?\d{1,3}) (-?\d{1,3})/g,
+    (_, a: string, b: string) => String(Number(a) - 50) + " " + String(Number(b) - 50),
+  )
+
+const about: Record<string, string> = {
+  sweat: "A sweat drop with a highlight, for nerves or embarrassment",
+  vein: "A cross-popping vein, the anger mark on a forehead or temple",
+  blush: "Diagonal blush strokes across a cheek",
+  heart: "A heart with a highlight, for love or delight",
+  note: "A music note, for humming or a cheerful mood",
+  steam: "Three rising steam puffs, for anger or heat",
+  zzz: "Three Zs drifting up, for sleep",
+  exclaim: "Three surprise strokes bursting from a head",
+  question: "A question mark, for confusion",
+  tears: "Streaming tears with highlights, for crying",
+  sparkle: "A four-point sparkle with a small twin, for shine or charm",
+  spiral: "A dizzy spiral, for confusion or a daze",
 }
+
+const mark = (kind: string, art: string): ShapeDef => {
+  const d = moved(art)
+  const edge = kind === "sweat" || kind === "heart" ? d.slice(0, d.indexOf("Z") + 1) : d
+  return {
+    about: about[kind]!,
+    category: "marks",
+    box: [100, 100],
+    params: {},
+    draw: () => [
+      { name: kind + " edge", d: edge, fill: "paper", stroke: "paper", width: 10 },
+      { name: kind, d, fill: "ink" },
+    ],
+  }
+}
+
+export const shapes: Readonly<Record<string, ShapeDef>> = Object.fromEntries(
+  Object.entries(ink).map(([kind, art]) => [kind, mark(kind, art)]),
+)

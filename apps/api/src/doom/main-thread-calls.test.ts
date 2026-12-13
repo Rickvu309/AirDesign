@@ -170,6 +170,7 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   findings: () => `findings({ target: slide })`,
   find: own,
   icons: own,
+  shapes: own,
   people: own,
   screenshot: own,
   template: own,

@@ -20,6 +20,7 @@
     "storm": "node tooling/storm/storm.mjs",
     "trial": "node tooling/trial/src/main.ts",
     "rules": "node tooling/rules/rules.mjs",
+    "shape-sheet": "node tooling/shapes/sheet.mjs",
     "sweep": "node tooling/worktrees/sweep.mjs",
     "where": "node tooling/where/where.mjs",
     "older-clients": "node tooling/older-clients/older-clients.mjs",
