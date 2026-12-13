@@ -253,6 +253,23 @@ describe("the figure guide", () => {
     expect(saved.fields.result).toEqual(["gear", "gear", "hex bolt", "hex nut"])
   })
 
+  it(
+    "cuts the machined plate from the guide with a pocket, four holes and a cross bore",
+    { timeout: scriptLimits.ms },
+    async () => {
+      const script = /\n```\n([\s\S]*?)\n```\n/.exec(studio.split("## Cut holes and pockets")[1] ?? "")?.[1]
+      expect(script).toBeDefined()
+      const send = await newDeck()
+      const made = await send(script!)
+      expect(made.ok, JSON.stringify(made.fields).slice(0, 600)).toBe(true)
+      expect(made.fields.problems).toEqual([])
+      const saved = await send(
+        `const s = get({target:${JSON.stringify(made.fields.result)}}).origin.props.parts[0].shape; [s.kind,s.op,s.shapes.length]`,
+      )
+      expect(saved.fields.result).toEqual(["boolean", "subtract", 7])
+    },
+  )
+
   it("draws its worked example as sent, a machine of 30 or more parts with one lit", async () => {
     const example = /\n```\n([\s\S]*?)\n```\n/.exec(markdown.split("## A worked example")[1] ?? "")?.[1]
     expect(example, "the worked example holds a code block").toBeDefined()

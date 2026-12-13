@@ -142,6 +142,23 @@ const pose = { apart: 0, parts: [{ on: "Rotor", offset: [0, 0, 36] }] };
 insert({ kind: "block", block: "figure", parent: slide, studio: { materials }, parts, pose, highlight: "Rotor" });
 ```
 
+## Cut holes and pockets
+
+A `boolean` shape cuts or joins solid shapes. `op:"subtract"` removes every later shape from the first, `union` joins them and `intersect` keeps what they share. Each entry in `shapes` takes its own `at`, `rotate` and `scale` and may be another boolean, up to 4 deep. Use 2 to 64 shapes. Let a cutter pass right through the wall it crosses. Give round cutters 24 to 48 segments: a boolean holds 60,000 triangles and refuses work past its budget.
+
+```
+const slide = insert({kind:"slide"});
+const hole = (x, y) => ({kind:"cylinder",radius:3,height:20,segments:32,at:[x,y,0]});
+const plate = {kind:"boolean",op:"subtract",shapes:[
+  {kind:"box",size:[60,40,10],bevel:1},
+  {kind:"box",size:[30,16,6],at:[0,0,5]},
+  ...[[-22,-12],[-22,12],[22,-12],[22,12]].map(([x,y]) => hole(x,y)),
+  {kind:"cylinder",radius:2,height:70,segments:32,rotate:[0,90,0],at:[0,0,-1]}
+]};
+insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Alu",finish:"aluminum"}]},
+  parts:[{name:"Plate",material:"Alu",shape:plate}]});
+```
+
 ## Frame and check
 
 List each `group` in `groups` with the offset `apart` it travels at `pose.apart` 1, in its real direction of removal. Change `pose`, `camera` or `highlight` across slides.
