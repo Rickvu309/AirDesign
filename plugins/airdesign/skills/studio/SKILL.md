@@ -14,12 +14,13 @@ See `figure` for technical drawings. Read a topic with `airdesign_read_skill({ n
 - `studio-light`: light direction, exposure, shadows, environment presets and light panels.
 - `studio-explain`: exploded groups, poses across slides, dimensions and section cuts.
 - `products`: a camera, a watch, a phone, earbuds, a shoe, a chair, an espresso machine and a desk lamp.
+- `mechanisms`: a differential, a gearbox, an engine cylinder, a pump, a disc brake and a ball bearing.
 
 ## Reach a figure worth shipping
 
 Do these steps in order. Rename Shell to the shell that hides the action, and Tooth to the part a reader must recognise with no label. The bearing below is a field sample: do not start a slide from it.
 
-1. Start from the closest recipe on `study` (a lesson) or `products` (a launch slide). Run its script and keep its shapes. If that read is missing, or no recipe is close, read `studio-machined` for a machine or `studio-shapes` for a product.
+1. Start from the closest recipe on `study` (a lesson), `products` (a launch slide) or `mechanisms` (a working machine). Run its script and keep its shapes. If that read is missing, or no recipe is close, read `studio-machined` for a machine or `studio-shapes` for a product.
 2. Choose the view around what the reader must see. Cut through every shell: `sweep` under 360, or `{kind:"boolean",op:"subtract",shapes:[shell,{kind:"box",size:[80,40,80],at:[40,0,0]}]}` on a loft or sculpt. Enlarge the decisive part with `scale`. Omit figure `title` and `box`.
 3. Give each part its distinguishing detail before its finish: gear `teeth`, a spout or vessel `{kind:"tube",points:[[0,0,0],[0,0,16],[14,0,24]],radius:3.5,wall:0.5}`, folds, or chloroplast spheres. Then set `finish`, `grain` or `pattern`. A word on a product is `print:[{text:"1.7 L",size:3.5,at:[0,0,12],facing:"+y"}]`.
 4. After every insert, read `problems` and apply each `note` before the next insert.
