@@ -53,6 +53,10 @@ describe("sharp studio prints", () => {
     const scene = readStudio({
       camera: { azimuth: 66, elevation: 26 },
       studio: {
+        environment: {
+          intensity: 0,
+          lights: [{ direction: [-0.5, -0.8, 0.65], size: 0.7, color: testTheme.colors.background, intensity: 7 }],
+        },
         materials: [
           { name: "Dark", finish: "rubber" },
           { name: "Window", finish: "glass" },
