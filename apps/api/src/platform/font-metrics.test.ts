@@ -362,12 +362,13 @@ it("lays out a slide measured on its own exactly as when the whole deck is measu
 
 it("hands the thread back while it reads the letters of a deck at the layer limit and samples their pairs", async () => {
   const words = "revenue grew in every region ".repeat(276).slice(0, 7_990)
+  const body = doom.textFromMarkdown(words, "body")
   const texts = Array.from({ length: 400 }, (_, at): doom.TreeNode => ({
     type: "shape",
     name: `t${String(at)}`,
     props: {
       box: { x: at, y: 10, w: 400, h: 60, rotation: 0, flipH: false, flipV: false },
-      text: doom.textFromMarkdown(`${String(at)} ${words}`.slice(0, 7_990), "body"),
+      text: { ...body, chars: `${String(at)} ${words}`.slice(0, words.length) },
     },
   }))
   const grown = doom.doomFromTree({
