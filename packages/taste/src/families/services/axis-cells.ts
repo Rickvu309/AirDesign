@@ -1,4 +1,5 @@
-import { BlockPropertyError } from "../../tree/index.js"
+import { textFromMarkdown, type TextStyleName } from "@airdesign/doom"
+import { BlockPropertyError, drawBlock } from "../../tree/index.js"
 import type { Child, LayoutFrame } from "../../tree/index.js"
 import type { Kit } from "../../parts/index.js"
 import { rowBox, rowPlace } from "./service-row.js"
@@ -78,4 +79,90 @@ export function distinct(names: readonly string[], what: string, refuse: (note: 
     if (seen.has(said)) refuse(`name each ${what} once: ${name.trim()} appears twice`)
     seen.add(said)
   }
+}
+
+export type CellLook = "plain" | "quiet" | "ink" | "focus" | "open" | "bare" | "lit"
+
+const inks = {
+  plain: "text",
+  quiet: "text",
+  ink: "background",
+  focus: "accent1",
+  open: "text2",
+  bare: "text",
+  lit: "accent1",
+} as const
+
+export function gridCell(
+  name: string,
+  words: string,
+  { x, y, w, h }: Box,
+  look: CellLook,
+  {
+    style = "caption",
+    align = "center",
+    alignV = "center",
+    lead,
+  }: {
+    readonly lead?: `{${string}}`
+    readonly style?: TextStyleName
+    readonly align?: "left" | "center"
+    readonly alignV?: "top" | "center"
+  } = {},
+): Child {
+  const parsed = textFromMarkdown(words, style)
+  const firstLine = parsed.chars.indexOf("\n")
+  const plain = parsed.spans.length === 0 ? [{ end: parsed.chars.length }] : parsed.spans
+  const runs =
+    lead === undefined || firstLine < 0
+      ? plain
+      : [{ ...plain[0], end: firstLine, bold: true, size: lead }, { end: parsed.chars.length }]
+  const stroke =
+    look === "plain"
+      ? {
+          color: "text2" as const,
+          opacity: "{opacity.400}" as const,
+          weight: "{stroke.thin}" as const,
+        }
+      : look === "focus"
+        ? { color: "accent1" as const, opacity: undefined, weight: "{stroke.regular}" as const }
+        : undefined
+  return drawBlock({
+    type: "shape",
+    name,
+    props: {
+      geometry: { kind: "rect" },
+      box: rowBox(Math.round(w), Math.round(h), Math.round(x), Math.round(y)),
+      sizing: { w: "fixed", h: "fixed" },
+      absolute: true,
+      radius: "{radius.card}",
+      fills:
+        look === "quiet"
+          ? [{ kind: "solid" as const, color: { var: "background2" as const } }]
+          : look === "ink"
+            ? [{ kind: "solid" as const, color: { var: "text" as const } }]
+            : [],
+      ...(stroke === undefined
+        ? {}
+        : {
+            strokes: [
+              {
+                kind: "solid",
+                color: { var: stroke.color },
+                ...(stroke.opacity === undefined ? {} : { opacity: stroke.opacity }),
+              },
+            ],
+            stroke: { weight: stroke.weight, align: "inside", dash: "solid" },
+          }),
+      text: {
+        ...parsed,
+        spans: parsed.chars.length === 0 ? [] : runs.map((span) => ({ ...span, color: { var: inks[look] } })),
+        paras: parsed.paras.map((para) => ({ ...para, ...(align === "left" ? {} : { align }), wrap: "pretty" })),
+        alignV,
+        wrap: "words",
+        resize: "fixed",
+        padding: { t: 0, r: "{space.150}", b: 0, l: "{space.150}" },
+      },
+    },
+  })
 }

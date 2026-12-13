@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
+import { laidBlock } from "../../../testing/laid-block.js"
 
 import { block } from "../../../catalog/index.js"
 import { retailConsumers, retailElements, retailLinks, retailPoster, retailProducts, retailZones } from "./sample.js"
@@ -63,10 +64,11 @@ describe("data-mesh", () => {
       expect(Math.min(...texts.flat().map(({ size }) => size))).toBeGreaterThanOrEqual(24)
     })
 
-  it("draws registration and consumption as different lines", () => {
-    const tree = JSON.stringify(block("data-mesh", sample, deck))
-    expect(tree).toContain("Reads through a port")
-    expect(tree).toContain("Registers in the catalogue")
+  it("draws the read and each registration as lines and keeps no key", () => {
+    const { names } = laidBlock("data-mesh", sample)
+    expect(names).toContain("Orders port to Marketing analytics")
+    expect(names).toContain("Orders registers")
+    expect(names).not.toContain("Key")
   })
 
   it.each([

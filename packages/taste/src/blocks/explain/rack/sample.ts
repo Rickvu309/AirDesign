@@ -23,7 +23,7 @@ export const edgeDevices: readonly Device[] = [
   { name: "Dell PowerEdge R760", role: "Server 01", start: 33, units: 2, kind: "device" },
   { name: "Filler panel", role: "", start: 32, units: 1, kind: "filler" },
   { name: "Dell PowerVault ME5084", role: "Storage shelf", start: 27, units: 5, kind: "device" },
-  { name: "Reserved for expansion", role: "", start: 5, units: 12, kind: "reserved" },
+  { name: "Expansion", role: "", start: 5, units: 12, kind: "reserved" },
   { name: "APC Smart-UPS SRT 3000", role: "UPS 02", start: 3, units: 2, kind: "device" },
   { name: "APC Smart-UPS SRT 3000", role: "UPS 01", start: 1, units: 2, kind: "device" },
 ]

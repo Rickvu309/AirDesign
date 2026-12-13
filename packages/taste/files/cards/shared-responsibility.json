@@ -33,7 +33,7 @@
     },
     {
       "id": "shared-responsibility-owner-key",
-      "rule": "Does the key explain every line style, border and mark the diagram uses, and repeat nothing already labelled in place? An icon inside a card that names its service is labelled by that card.",
+      "rule": "Does every line style, border and fill the diagram uses explain itself, by a label in place, by the heading's claim for the one lit route or range, or by a key kept only for notation a label cannot settle, and does any key repeat nothing labelled in place?",
       "source": {
         "id": "G4-ARC-AZ-RESP",
         "section": "Division of responsibility figure and Responsibility matrix: each cell is Customer, Microsoft or Shared."
@@ -125,6 +125,5 @@
   ],
   "evidenceNotes": [
     "Google Cloud supplies the stepped transfer geometry with two ownership states. Azure supplies explicit shared ownership, and AWS verifies the split for one provider stack. No examined figure used a continuous stepped line plus a distinct shared region across all three models."
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

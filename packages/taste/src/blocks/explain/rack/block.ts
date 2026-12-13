@@ -1,15 +1,14 @@
 import { filled, keysOf, text, whole, type Point } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import { type Device, edgeFace, edgeHeight, edgeSubtitle, edgeTitle } from "./sample.js"
-import { type Box, cellsFrame, placed, roomOf } from "../../../families/services/index.js"
+import { type Box, cellsFrame, gridCell, placed, roomOf } from "../../../families/services/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { fixedFacts } from "../../../tree/index.js"
 import { type Run, checkInput, checked, devices, emptyRuns, most, refuse, spanWords, spread } from "./rack-model.js"
 import { leaderLines } from "./rack-leaders.js"
-import { rowBox, rowPlace } from "../../../families/services/index.js"
+import { rowBox } from "../../../families/services/index.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 const looks = {
@@ -17,7 +16,13 @@ const looks = {
   filler: { fill: "empty" },
 } as const
 type Look = keyof typeof looks | "reserved" | "empty"
-type Item = Run & { readonly look: Look; readonly name: string; readonly words: string; readonly key: string }
+type Item = Run & {
+  readonly look: Look
+  readonly name: string
+  readonly words: string
+  readonly key: string
+  readonly label: string
+}
 
 function sizesOf(kit: Kit, height: number, room: number) {
   const inset = kit.number("{sizing.rack.inset}")
@@ -67,6 +72,7 @@ function sizesOf(kit: Kit, height: number, room: number) {
 }
 type Sizes = ReturnType<typeof sizesOf>
 
+const shortSpan = spanWords
 const deviceWords = (item: Device) => `**${item.name.trim()}**\n${item.role.trim()}, ${spanWords(item)}`
 
 function itemsOf(height: number, list: readonly Device[]): readonly Item[] {
@@ -81,13 +87,15 @@ function itemsOf(height: number, list: readonly Device[]): readonly Item[] {
         : `${item.kind === "filler" ? "Filler" : "Reserved"}: ${spanWords(item)}`,
     words: item.kind === "device" ? deviceWords(item) : `${item.name.trim()}, ${spanWords(item)}`,
     key: keys[at]!,
+    label: item.name.trim(),
   }))
   const empty = emptyRuns(height, list).map((run) => ({
     ...run,
     look: "empty" as const,
     name: `Empty: ${spanWords(run)}`,
-    words: `Empty, ${spanWords(run)}`,
+    words: `**${String(run.units)}U empty**\n${shortSpan(run)}`,
     key: spanWords(run),
+    label: "",
   }))
   return [...mounted, ...empty].sort((a, b) => b.start - a.start)
 }
@@ -104,7 +112,7 @@ const mountedBox = (item: Run, height: number, sizes: Sizes): Box => {
   return { ...box, y: box.y + sizes.apart / 2, h: box.h - sizes.apart }
 }
 
-function itemOf(item: Item, height: number, sizes: Sizes, inside: boolean, kit: Kit): readonly Child[] {
+function itemOf(item: Item, height: number, sizes: Sizes, inside: boolean, kit: Kit, lit: boolean): readonly Child[] {
   if (item.look === "empty")
     return inside
       ? [
@@ -114,7 +122,7 @@ function itemOf(item: Item, height: number, sizes: Sizes, inside: boolean, kit: 
             {
               name: item.name,
               text: item.words,
-              size: "caption",
+              size: "body2",
               align: "center",
               alignV: "center",
               emphasis: "muted",
@@ -125,8 +133,18 @@ function itemOf(item: Item, height: number, sizes: Sizes, inside: boolean, kit: 
       : []
   const box = mountedBox(item, height, sizes)
   if (item.look === "reserved")
-    return [kit.part("boundary", { name: item.words, outline: "dashed" }, { ...rowPlace(box.w, box.h, box.x, box.y) })]
-  return [placed(kit, "heat-cell", { name: item.name, value: inside ? item.words : "", ...looks[item.look] }, box)]
+    return [
+      gridCell(
+        `Reserved: ${item.label}`,
+        `**${String(item.units)}U reserved**\n${item.label}, ${shortSpan(item)}`,
+        box,
+        lit ? "focus" : "plain",
+        {
+          lead: "{size.32}",
+        },
+      ),
+    ]
+  return [gridCell(item.name, inside ? item.words : "", box, lit ? "focus" : item.look === "device" ? "ink" : "plain")]
 }
 
 function frameLines(height: number, sizes: Sizes, kit: Kit): readonly Child[] {
@@ -180,9 +198,27 @@ function scale(height: number, sizes: Sizes, kit: Kit): readonly Child[] {
   })
 }
 
-function drawing(height: number, list: readonly Device[], room: number, kit: Kit) {
+function litOf(items: readonly Item[], focus: string): (item: Item) => boolean {
+  const named = focus.trim().toLowerCase()
+  if (named === "") return (item) => item.look === "reserved"
+  if (named === "none") return () => false
+  const said = (item: Item) => [item.label, item.key].map((each) => each.trim().toLowerCase())
+  if (!items.some((item) => said(item).includes(named)))
+    refuse(
+      "focus",
+      `light one mounted item by its role or name, such as ${items
+        .filter(({ look }) => look !== "empty")
+        .slice(0, 2)
+        .map(({ key }) => `"${key}"`)
+        .join(" or ")}, or none`,
+    )
+  return (item) => said(item).includes(named)
+}
+
+function drawing(height: number, list: readonly Device[], room: number, kit: Kit, focus: string) {
   const sizes = sizesOf(kit, height, room)
   const items = itemsOf(height, list)
+  const lit = litOf(items, focus)
   const inside = (item: Item) =>
     kit.labelSize(item.words, "caption", sizes.faceW - 2 * sizes.pad).h +
       (item.look === "reserved" ? 2 * sizes.pad + sizes.apart + sizes.line : 0) <=
@@ -208,7 +244,7 @@ function drawing(height: number, list: readonly Device[], room: number, kit: Kit
   const children: Child[] = [
     ...frameLines(height, sizes, kit),
     ...scale(height, sizes, kit),
-    ...items.flatMap((item) => itemOf(item, height, sizes, inside(item), kit)),
+    ...items.flatMap((item) => itemOf(item, height, sizes, inside(item), kit, lit(item))),
     ...called.map((item, at) =>
       placed(
         kit,
@@ -239,11 +275,6 @@ function drawing(height: number, list: readonly Device[], room: number, kit: Kit
   }
 }
 
-const keyEntries: Readonly<Record<"filler" | "empty", LegendEntry>> = {
-  filler: { part: "heat-cell", props: looks.filler, words: "Filler panel" },
-  empty: { part: "text", key: "Blank", words: "Empty units" },
-}
-
 const guidance = [
   "Use `layers` for stacked conceptual bands and `hpc-cluster` for compute roles.",
   `Name the face and its height in units (up to ${String(most.units)}U on a slide). Give every mounted item its name, role, start (its lowest unit) and units (its height), with kind device, filler or reserved; unlisted units are drawn empty. Devices too short to label are named in up to ${String(most.callouts)} callouts beside the rack. Write the model as the name, such as "Dell PowerEdge R760", and tell copies apart by role, such as "Server 01".`,
@@ -266,27 +297,32 @@ export const rack = defineBlock({
     face: filled(edgeFace, "the rack face drawn, such as Front or Rear"),
     height: whole(edgeHeight, most.units),
     devices,
+    focus: text(
+      "",
+      "the mounted item to outline, by its role or name; empty outlines the reserved units, none outlines nothing",
+    ),
   },
   variants: [],
   advice: "Split the elevation by unit range over two slides.",
   fitWidth: true,
-  build: ({ title, subtitle, face, height, devices: list }, kit, _form, width): LayoutFrame => {
+  build: ({ title, subtitle, face, height, devices: list, focus }, kit, _form, width): LayoutFrame => {
     checked(height, face, list)
     const room = roomOf(kit, width, "{sizing.rack.minimum.w}")
-    const { frame, side: sideW, looks: used } = drawing(height, list, room, kit)
+    const { frame, side: sideW } = drawing(height, list, room, kit, focus)
+    const fillers = list.filter(({ kind }) => kind === "filler").map(shortSpan)
     const side = [
       chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit),
       kit.part("header", { name: "Rack face", text: `${face.trim()} face, ${String(height)}U`, size: "smaller" }),
-      kit.part(
-        "legend",
-        {
-          name: "Key",
-          entries: (["filler", "empty"] as const).filter((look) => used.has(look)).map((look) => keyEntries[look]),
-          flow: "column",
-          sampleSize: "cell",
-        },
-        { sizing: { w: "hug", h: "hug" } },
-      ),
+      ...(fillers.length === 0
+        ? []
+        : [
+            kit.part("label", {
+              name: "Filler panels",
+              text: `Filler panels at ${fillers.join(" and ")}`,
+              size: "caption",
+              emphasis: "muted",
+            }),
+          ]),
     ]
     return {
       type: "frame",

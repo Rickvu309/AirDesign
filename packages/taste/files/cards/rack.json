@@ -128,6 +128,5 @@
   ],
   "evidenceNotes": [
     "Three elevations: Oracle (tier 1) and Railyard number every unit, Loughborough labels unit spans. The Cisco validated design returned Access Denied on 2026-12-05 and was replaced by the Oracle X9M-2 layout. NetBox (tool documentation, tier 2) supplies the start-unit wording."
-  ],
-  "instead": ["legend-only-if-needed"]
+  ]
 }

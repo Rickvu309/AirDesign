@@ -1,65 +1,179 @@
 {
   "block": "shared-responsibility",
-  "definition": "sha256:473644e50197fb0a85e63b08664ac57576359cab29b0791a56fdb1db03bcfe9d",
-  "checklist": "sha256:1cbd51a03002c931f007c8a927515a85f7021435246f1cc0420b0cc90d99544f",
+  "definition": "sha256:0baa742e4d0f3f214ee4ec9ea695b39fd9536304036493e8d1943b862a1a956e",
+  "checklist": "sha256:3869e3a4542ddffdc80763e5fec41d81d359c5eea8913bacd025c89c949141ea",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:b8c994d98430ee05872b28b61d2d4636dc906834eaa82c6cc643ae2461ae862a"
+    "house": "sha256:e93c89784ec3ec6ea2431579935e67437fb0ae203932c6941f33b454a9f30529"
   },
   "answers": {
     "house": {
       "shared-responsibility-same-layers": {
         "answer": "yes",
-        "evidence": "The IaaS, PaaS and SaaS columns all read across the same eight rows, from Customer data down to Physical infrastructure, in one shared order."
+        "evidence": "One row header column from Customer data down to Physical infrastructure serves all three IaaS, PaaS and SaaS columns, so the eight layers match in order."
       },
       "shared-responsibility-owner-key": {
         "answer": "yes",
-        "evidence": "The only unlabelled mark, the blue stepped line, is keyed as 'Below the line: Microsoft only'. Owner fills are named in each cell (Customer, Shared, Microsoft), so nothing needs repeating."
+        "evidence": "Pale grey fill holds the word 'Microsoft', white outlined cells hold 'Shared', plain cells hold 'Customer', and the blue frame round the top three rows is titled 'Customer in every model'."
       },
       "shared-responsibility-boundary": {
         "answer": "yes",
-        "evidence": "A blue stepped line sits above Physical infrastructure under IaaS, rises above Operating system under PaaS and above Network controls under SaaS, tracing the provider boundary across models."
+        "evidence": "A grey stepped line rises from above Physical infrastructure in IaaS, to below Network controls in PaaS, to above Network controls in SaaS, separating customer cells from Microsoft cells."
       },
       "shared-responsibility-shared-duties": {
         "answer": "yes",
-        "evidence": "Periwinkle cells reading 'Shared' sit at PaaS Applications and Network controls, and at SaaS Client devices and Applications."
+        "evidence": "Outlined bold 'Shared' cells mark Applications and Network controls in PaaS and Client devices and Applications in SaaS."
       },
       "shared-responsibility-reported-scope": {
         "answer": "yes",
-        "evidence": "The subtitle begins 'Azure:', and the cells name Microsoft as the provider."
+        "evidence": "Subtitle starts 'Azure:' and provider cells read 'Microsoft'."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The bold black title 'Customers always own their data and identities' and the column heads IaaS, PaaS and SaaS are on white."
+        "evidence": "Bold near-black heading on white; grey subtitle about IaaS/PaaS/SaaS is a dark-enough grey on white."
       },
-      "node-name": {
+      "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Every layer row is named in bold (for example 'Identities and users'), and every cell names its owner."
+        "evidence": "Row labels sit at the left of each aligned row and column labels IaaS/PaaS/SaaS head each column, so every cell's subject is clear."
       },
-      "node-contrast": {
+      "label-plain-terms": {
         "answer": "yes",
-        "evidence": "'Microsoft' is white on royal blue, 'Shared' is dark on periwinkle, and 'Customer' is mid-grey on white, all readable at AA."
+        "evidence": "Heading's 'customers', 'data' and 'identities' match the row names 'Customer data' and 'Identities and users' and the cell word 'Customer'."
       },
-      "legend-stack-order": {
+      "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No stack with a separate category key: owner fills are named inside each cell (Customer, Shared, Microsoft), and the only key entry is the blue 'Below the line: Microsoft only' line."
+        "evidence": "No horizontal bars: a responsibility table of text cells, some grey-filled or outlined."
       },
-      "legend-unboxed": {
+      "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The single key entry sits unframed above the layer labels, beside the IaaS heading."
+        "evidence": "IaaS, PaaS and SaaS are each expanded in the subtitle before heading the columns; no other abbreviations appear."
       },
-      "legend-second-cue": {
+      "label-contrast": {
         "answer": "yes",
-        "evidence": "The key swatch is a short horizontal line, the same shape as the stepped boundary line in the grid, so it matches by form."
-      },
-      "legend-contrast": {
-        "answer": "yes",
-        "evidence": "'Below the line: Microsoft only' is dark text on white."
+        "evidence": "Black 'Microsoft' on pale grey fill, black 'Shared' on white and black 'Customer' on white; the blue 'Customer in every model' label is strong blue on white."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:473644e50197fb0a85e63b08664ac57576359cab29b0791a56fdb1db03bcfe9d",
+      "checklist": "sha256:1cbd51a03002c931f007c8a927515a85f7021435246f1cc0420b0cc90d99544f",
+      "images": {
+        "house": "sha256:b8c994d98430ee05872b28b61d2d4636dc906834eaa82c6cc643ae2461ae862a"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "shared-responsibility-same-layers": {
+            "answer": "yes",
+            "evidence": "The IaaS, PaaS and SaaS columns all read across the same eight rows, from Customer data down to Physical infrastructure, in one shared order."
+          },
+          "shared-responsibility-owner-key": {
+            "answer": "yes",
+            "evidence": "The only unlabelled mark, the blue stepped line, is keyed as 'Below the line: Microsoft only'. Owner fills are named in each cell (Customer, Shared, Microsoft), so nothing needs repeating."
+          },
+          "shared-responsibility-boundary": {
+            "answer": "yes",
+            "evidence": "A blue stepped line sits above Physical infrastructure under IaaS, rises above Operating system under PaaS and above Network controls under SaaS, tracing the provider boundary across models."
+          },
+          "shared-responsibility-shared-duties": {
+            "answer": "yes",
+            "evidence": "Periwinkle cells reading 'Shared' sit at PaaS Applications and Network controls, and at SaaS Client devices and Applications."
+          },
+          "shared-responsibility-reported-scope": {
+            "answer": "yes",
+            "evidence": "The subtitle begins 'Azure:', and the cells name Microsoft as the provider."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The bold black title 'Customers always own their data and identities' and the column heads IaaS, PaaS and SaaS are on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every layer row is named in bold (for example 'Identities and users'), and every cell names its owner."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "'Microsoft' is white on royal blue, 'Shared' is dark on periwinkle, and 'Customer' is mid-grey on white, all readable at AA."
+          },
+          "legend-stack-order": {
+            "answer": "n/a",
+            "evidence": "No stack with a separate category key: owner fills are named inside each cell (Customer, Shared, Microsoft), and the only key entry is the blue 'Below the line: Microsoft only' line."
+          },
+          "legend-unboxed": {
+            "answer": "yes",
+            "evidence": "The single key entry sits unframed above the layer labels, beside the IaaS heading."
+          },
+          "legend-second-cue": {
+            "answer": "yes",
+            "evidence": "The key swatch is a short horizontal line, the same shape as the stepped boundary line in the grid, so it matches by form."
+          },
+          "legend-contrast": {
+            "answer": "yes",
+            "evidence": "'Below the line: Microsoft only' is dark text on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:e785fe662d3bf3e58e17b1b1c37482a7d448fcf8e24152988498f1851a881f61",
+      "checklist": "sha256:3869e3a4542ddffdc80763e5fec41d81d359c5eea8913bacd025c89c949141ea",
+      "images": {
+        "house": "sha256:05cccb87b6479f61826d43a9f58583e4f0ca6230095545d8ed33557353c1ffe1"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "shared-responsibility-same-layers": {
+            "answer": "yes",
+            "evidence": "IaaS, PaaS and SaaS columns share the same seven rows from Customer data down to Physical infrastructure."
+          },
+          "shared-responsibility-owner-key": {
+            "answer": "yes",
+            "evidence": "Every cell says Customer, Shared or Microsoft in text; the blue frame is labelled 'Customer in every model' and backs the heading's claim."
+          },
+          "shared-responsibility-boundary": {
+            "answer": "yes",
+            "evidence": "A grey stepped line separates Microsoft cells: above Physical infrastructure in IaaS, above Operating system in PaaS, above Network controls in SaaS."
+          },
+          "shared-responsibility-shared-duties": {
+            "answer": "yes",
+            "evidence": "Outlined 'Shared' cells mark Applications and Network controls under PaaS and Client devices and Applications under SaaS."
+          },
+          "shared-responsibility-reported-scope": {
+            "answer": "yes",
+            "evidence": "Subtitle begins 'Azure:' and provider cells read Microsoft."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Navy bold heading on white; column heads IaaS/PaaS/SaaS are large dark text."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Bold row labels at left align with each row of owner cells; column heads sit over each stack."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Heading's 'data and identities' matches row labels 'Customer data' and 'Identities and users'."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: a responsibility table with left-aligned row labels and text cells."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "IaaS, PaaS and SaaS are expanded in the subtitle; no other abbreviations appear."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bold 'Microsoft' sits dark on very pale grey fill, and blue 'Customer in every model' is strong blue on white."
+          }
+        }
+      }
+    }
+  ]
 }

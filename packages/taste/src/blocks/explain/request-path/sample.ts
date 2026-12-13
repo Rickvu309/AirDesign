@@ -33,24 +33,24 @@ const edge = {
   type: "Edge",
   technology: "CloudFront",
   does: "Receives checkout",
-  icon: "aws/cloudfront",
+  icon: "globe",
 }
 const parts = [
   {
     name: "Load balancer",
     layer: "Ingress",
     type: "Ingress",
-    technology: "AWS load balancer",
+    technology: "Elastic Load Balancing",
     does: "Routes checkout",
-    icon: "aws/elb",
+    icon: "split",
   },
   {
     name: "Checkout API",
     layer: "Compute",
     type: "Service",
-    technology: "AWS Fargate",
+    technology: "Fargate",
     does: "Prices the cart",
-    icon: "aws/fargate",
+    icon: "server",
   },
   {
     name: "Orders store",
@@ -58,7 +58,7 @@ const parts = [
     type: "Database",
     technology: "Aurora",
     does: "Reads order data",
-    icon: "aws/aurora",
+    icon: "database",
   },
 ]
 const links: readonly ZoneLink[] = [

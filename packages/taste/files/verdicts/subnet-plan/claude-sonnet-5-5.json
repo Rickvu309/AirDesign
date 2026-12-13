@@ -1,73 +1,195 @@
 {
   "block": "subnet-plan",
-  "definition": "sha256:ea934e6a0ac7e78bdb6a796cad1b38cced0efd93608ecdda4af0e19715cdee88",
-  "checklist": "sha256:46584215514a0ba105da77dccde70e6d1907b10001ff2960c373860834ac7f79",
+  "definition": "sha256:fa4f275950bc283cb8215cd2043c8e46b04864a6fe070fbf68326dd4a5279504",
+  "checklist": "sha256:aa3beee6693b9d9357fd459584a938037cd5329ce287a91f2847d8367a0a3477",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
   },
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "images": {
-    "house": "sha256:7411e74a6237f689800051a470567b2120f0adf1d38942ddaf9a45eeb74d77c7"
+    "house": "sha256:2329caa5761293eae039fffa917be72851cf75caeb2683d51cd70b66c9d79b87"
   },
   "answers": {
     "house": {
       "subnet-plan-allocation-scope": {
         "answer": "yes",
-        "evidence": "The outer dashed frame reads 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16' and each cell shows a name and CIDR such as app-1b 10.0.32.0/20."
+        "evidence": "The frame is titled 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16' and cells carry names and CIDRs such as app-1b 10.0.32.0/20 and data-1c 10.0.72.0/22."
       },
       "subnet-plan-zone-tier": {
         "answer": "yes",
-        "evidence": "Three dashed zone columns eu-west-1a, 1b, 1c cross three tier rows Public, App, Data, giving nine cells."
+        "evidence": "Columns eu-west-1a/1b/1c and rows Public, App, Data make each cell one zone-by-tier subnet, e.g. public-1c at the Public row in eu-west-1c."
       },
       "subnet-plan-route-attachment": {
-        "answer": "yes",
-        "evidence": "Each subnet has a dark numbered pin 1 to 4 that matches the 'Route tables, by number' list (public, private-1a, private-1b, private-1c)."
+        "answer": "no",
+        "evidence": "The public row sits in the blue 'public' table box, but app and data subnets are not tied to private-1a/1b/1c, which appear in a separate 'Route table per zone' row with no association drawn and no main table mentioned."
       },
       "subnet-plan-tier-meaning": {
         "answer": "yes",
-        "evidence": "Route table 1 'public' shows 0.0.0.0/0 to internet gateway, while the private tables show 0.0.0.0/0 to NAT gateway."
+        "evidence": "The public table reads '0.0.0.0/0 to internet gateway' and the private tables read '0.0.0.0/0 to NAT gateway', matching the public and private tiers."
       },
       "subnet-plan-grid-meaning": {
         "answer": "yes",
-        "evidence": "All nine cells are the same size though prefixes range from /24 to /20 and /22; the prefix appears only in the CIDR text."
+        "evidence": "All nine subnet cells are equal-sized boxes even though prefixes vary (/24, /20, /22), with the prefix written in the CIDR text."
       },
       "subnet-plan-key": {
-        "answer": "n/a",
-        "evidence": "Only one association style: numbered dark circles tied to the route-table list; tiers are distinguished by row names, not by fills or borders."
+        "answer": "yes",
+        "evidence": "No key is drawn; the blue outline is labelled 'Public route table' and echoed by the heading, and grey fill cells are named by the App and Data row labels."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Bold near-black title 'Only the public tier routes straight to the internet gateway' on white."
-      },
-      "node-name": {
-        "answer": "yes",
-        "evidence": "Every subnet cell shows a bold name: public-1a, app-1a, data-1a and so on to data-1c."
-      },
-      "node-contrast": {
-        "answer": "yes",
-        "evidence": "Dark text on pale grey cells, and white numerals in dark circles, are above 4.5:1."
+        "evidence": "Bold dark heading and grey subtitle on white give strong contrast."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "Row names Public, App, Data and zone headings label their rows and columns, and pins sit beside the subnet they tag."
+        "evidence": "Each subnet shows its own name over its CIDR, and the route tables name themselves, e.g. 'private-1b 0.0.0.0/0 to NAT gateway'."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "Route-table entries use 'internet gateway' and 'NAT gateway', matching the title and subtitle wording."
+        "evidence": "'internet gateway', 'NAT gateway' and 'route table' match the heading and subtitle wording."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No bar chart: a grid of subnet cells with row labels at the left."
+        "evidence": "No bars; subnets are grey tiles in a zone-by-tier grid with row labels at left."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "The subtitle spells out 'network address translation (NAT)' and the frame spells out 'Amazon virtual private cloud', before NAT and CIDR numbers are used."
+        "evidence": "NAT is expanded in the subtitle and VPC is written out as 'Amazon virtual private cloud'; the -1a/-1b suffixes follow the zone names."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Dark text on white and light cells across row, zone and route-table labels."
+        "evidence": "Black text on pale grey tiles and blue text on white in the public box are both above 4.5:1."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:ea934e6a0ac7e78bdb6a796cad1b38cced0efd93608ecdda4af0e19715cdee88",
+      "checklist": "sha256:46584215514a0ba105da77dccde70e6d1907b10001ff2960c373860834ac7f79",
+      "images": {
+        "house": "sha256:7411e74a6237f689800051a470567b2120f0adf1d38942ddaf9a45eeb74d77c7"
+      },
+      "date": "2026-12-09",
+      "answers": {
+        "house": {
+          "subnet-plan-allocation-scope": {
+            "answer": "yes",
+            "evidence": "The outer dashed frame reads 'Amazon virtual private cloud prod-vpc, 10.0.0.0/16' and each cell shows a name and CIDR such as app-1b 10.0.32.0/20."
+          },
+          "subnet-plan-zone-tier": {
+            "answer": "yes",
+            "evidence": "Three dashed zone columns eu-west-1a, 1b, 1c cross three tier rows Public, App, Data, giving nine cells."
+          },
+          "subnet-plan-route-attachment": {
+            "answer": "yes",
+            "evidence": "Each subnet has a dark numbered pin 1 to 4 that matches the 'Route tables, by number' list (public, private-1a, private-1b, private-1c)."
+          },
+          "subnet-plan-tier-meaning": {
+            "answer": "yes",
+            "evidence": "Route table 1 'public' shows 0.0.0.0/0 to internet gateway, while the private tables show 0.0.0.0/0 to NAT gateway."
+          },
+          "subnet-plan-grid-meaning": {
+            "answer": "yes",
+            "evidence": "All nine cells are the same size though prefixes range from /24 to /20 and /22; the prefix appears only in the CIDR text."
+          },
+          "subnet-plan-key": {
+            "answer": "n/a",
+            "evidence": "Only one association style: numbered dark circles tied to the route-table list; tiers are distinguished by row names, not by fills or borders."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near-black title 'Only the public tier routes straight to the internet gateway' on white."
+          },
+          "node-name": {
+            "answer": "yes",
+            "evidence": "Every subnet cell shows a bold name: public-1a, app-1a, data-1a and so on to data-1c."
+          },
+          "node-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey cells, and white numerals in dark circles, are above 4.5:1."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Row names Public, App, Data and zone headings label their rows and columns, and pins sit beside the subnet they tag."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "Route-table entries use 'internet gateway' and 'NAT gateway', matching the title and subtitle wording."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No bar chart: a grid of subnet cells with row labels at the left."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "The subtitle spells out 'network address translation (NAT)' and the frame spells out 'Amazon virtual private cloud', before NAT and CIDR numbers are used."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on white and light cells across row, zone and route-table labels."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:fc042739d624ea91a4750a4e0b0be4d7f8791be59b2d9bcd6477a065dbbcc016",
+      "checklist": "sha256:aa3beee6693b9d9357fd459584a938037cd5329ce287a91f2847d8367a0a3477",
+      "images": {
+        "house": "sha256:2accb92d1368e9a33d5257bff09496d3c083ac369cd9f66189c12ba3a479a58d"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "subnet-plan-allocation-scope": {
+            "answer": "yes",
+            "evidence": "The frame is titled Amazon virtual private cloud prod-vpc, 10.0.0.0/16, and every cell has a name and CIDR such as app-1b 10.0.32.0/20."
+          },
+          "subnet-plan-zone-tier": {
+            "answer": "yes",
+            "evidence": "Columns are eu-west-1a, 1b and 1c and rows are Public, App and Data, so each subnet like data-1c sits at one zone and one tier."
+          },
+          "subnet-plan-route-attachment": {
+            "answer": "yes",
+            "evidence": "The Public row sits inside a box with the public table, and a Route table per zone row lists private-1a, 1b and 1c under each zone column for the app and data subnets."
+          },
+          "subnet-plan-tier-meaning": {
+            "answer": "yes",
+            "evidence": "The public table shows 0.0.0.0/0 to internet gateway, and each private table shows 0.0.0.0/0 to NAT gateway, so only the public tier has the gateway route."
+          },
+          "subnet-plan-grid-meaning": {
+            "answer": "yes",
+            "evidence": "The /24, /20 and /22 subnets are drawn as equal width and height cells, and the prefix is only in the CIDR text."
+          },
+          "subnet-plan-key": {
+            "answer": "yes",
+            "evidence": "Both tier styles are explained in place: the blue outlined band is labelled Public route table and the grey tiles sit in the labelled App and Data rows; no key is drawn."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Bold near black title and grey subtitle on white, plus dark zone headings, are readable."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "Each cell names itself (public-1a) with its CIDR beneath, and rows and columns carry bold headings at the left and top."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The heading's public tier and internet gateway and the NAT gateway match the labels in the route lines."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars: the image is a grid of subnet cells with row labels at the left."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "NAT is expanded in the subtitle as network address translation, and VPC is spelled out as Amazon virtual private cloud."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Dark text on pale grey cells and blue text on white in the public band are clearly readable."
+          }
+        }
+      }
+    }
+  ]
 }

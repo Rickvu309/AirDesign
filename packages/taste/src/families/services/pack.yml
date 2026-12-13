@@ -2,11 +2,27 @@ dependencies: [packages/taste/src/families/zones, packages/taste/src/parts, pack
 enforce_folder_privacy: true
 visible_to: [packages/taste/src/families/flows, packages/taste/src/families/rows]
 public: [index.ts]
-max_public_names: 28
-max_lines: 310
+max_public_names: 31
+max_lines: 670
 layout: ["*.ts"]
 door:
   index.ts:
-    axis-cells.ts: [Box, boxOf, cellsFrame, distinct, end, heading, isRecord, isWords, placed, refuser, roomOf, spans]
+    axis-cells.ts:
+      [
+        Box,
+        boxOf,
+        CellLook,
+        cellsFrame,
+        distinct,
+        end,
+        gridCell,
+        heading,
+        isRecord,
+        isWords,
+        placed,
+        refuser,
+        roomOf,
+        spans,
+      ]
     host-frames.ts: [beside, bodyFrame, hostFrame, narrowed, posterPage, stacked, trimmed, within]
-    service-row.ts: [rowBox, rowFrame, rowPlace, rowRoute, serviceRow]
+    service-row.ts: [grownKits, rowBox, rowFrame, rowPlace, rowRoute, serviceRow]

@@ -98,18 +98,18 @@
       "what": "Representative hop-name ink height",
       "how": "Fit the whole source slide or figure inside 1920 × 1080 without cropping or stretching. Measure the ink height of a representative participant-name line, using the capital or ascender band where the source crop isolates it. For laid-out text use the corresponding glyph bounds of the chosen name line. Raster ink height is separate from the nominal font size.",
       "min": 10,
-      "max": 29,
+      "max": 32,
       "unit": "px",
-      "basis": "Measured from the named source labels after fitting to 1920 × 1080, rounded out. Where the source exposes font size, that size is recorded separately in the reference note."
+      "basis": "Measured from the named source labels after fitting to 1920 × 1080, rounded out. Where the source exposes font size, that size is recorded separately in the reference note. Raised for the architecture spec (2026-12-13): service names take the heading style and four 128-unit tiles span the 1680-unit body."
     },
     {
       "id": "request-path-hop-gap",
       "what": "Clear distance between consecutive hops",
       "how": "Measure the horizontal separation of the chosen pair of node outlines in a horizontal chain or the equivalent distance on the main path axis. For an elbow link, use the projection on the main path axis.",
       "min": 181,
-      "max": 247,
+      "max": 344,
       "unit": "px",
-      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed. The references draw two- and three-hop chains; a five-hop chain at the 1680 px body leaves about 112 px gaps, so the floor binds chains of up to four hops (see the longest slide case)."
+      "basis": "Measured on the named pairs in the references after contain-fitting to 1920 × 1080. The limits round out from the observations and apply to the matched layout, with room to place other parts as needed. The references draw two- and three-hop chains; a five-hop chain at the 1680 px body leaves about 112 px gaps, so the floor binds chains of up to four hops (see the longest slide case). Raised for the architecture spec (2026-12-13): service names take the heading style and four 128-unit tiles span the 1680-unit body."
     }
   ]
 }

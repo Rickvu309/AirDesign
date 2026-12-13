@@ -1,17 +1,9 @@
 import { type Child, drawBlock, type LayoutFrame, type Place } from "../../../tree/index.js"
 import type { MeshElement } from "./sample.js"
 import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
-import {
-  besideHeight,
-  cardRoom,
-  iconBeside,
-  labelledCaption,
-  labelledWords,
-  marked,
-} from "../../../families/labels/index.js"
+import { cardRoom, labelledCaption, labelledWords, marked } from "../../../families/labels/index.js"
 import type { Domain } from "./data-mesh-model.js"
-import { rowBox, rowPlace } from "../../../families/services/index.js"
+import { gridCell, rowBox, rowPlace } from "../../../families/services/index.js"
 import { laneArrow } from "../../../families/zones/index.js"
 
 export type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -45,7 +37,7 @@ type Given = Readonly<
 >
 export type Sizes = ReturnType<typeof sizesOf>
 
-export function sizesOf(kit: Kit, given: Given) {
+export function sizesOf(kit: Kit, given: Given, named: "body2" | "label" = "body2") {
   const inset = kit.number("{part.boundary.zone.inset}")
   const heading = Math.max(kit.number("{part.boundary.zone.icon}"), kit.labelSize("Domain", "label").h)
   return {
@@ -53,6 +45,8 @@ export function sizesOf(kit: Kit, given: Given) {
     inset,
     top: inset + heading + kit.number("{part.boundary.zone.gap}"),
     textInset: kit.number("{part.node.inset.detail}"),
+    named,
+    lead: named === "body2" ? ("{size.28}" as const) : ("{size.24}" as const),
   }
 }
 
@@ -61,7 +55,7 @@ export function headingWidth(name: string, icon: string, kit: Kit, sizes: Sizes)
     icon === "" || kit.icons === "none"
       ? 0
       : kit.number("{part.boundary.zone.icon}") + kit.number("{part.boundary.zone.iconGap}")
-  return Math.ceil(kit.labelSize(name, "label").w) + mark + 2 * sizes.inset
+  return Math.ceil(kit.labelSize(name, "label").w) + mark + 2 * sizes.inset + kit.number("{space.100}")
 }
 
 const lines = (...each: readonly string[]) => each.filter((line) => line.trim() !== "").join("\n")
@@ -71,12 +65,16 @@ const iconSide = (kit: Kit, props: Readonly<Record<string, string>>) =>
     ? { icon: kit.number("{part.node.icon}"), gap: kit.number("{part.node.icon.gap}") }
     : { icon: 0, gap: 0 }
 
+const ownedBy = (does: string) => does.split("\n").filter((line) => line.startsWith("Owner: "))
+
+const restOf = (props: Readonly<Record<string, string>>) => lines(props.does!, props.technology!)
+
 const kindOf = (props: Readonly<Record<string, string>>) => ({
   name: props.text!,
-  type: props.type!,
-  technology: props.technology!,
-  does: props.does!,
-  icon: props.icon,
+  type: "",
+  technology: "",
+  does: restOf(props),
+  icon: "",
 })
 
 const plain = (props: Readonly<Record<string, string>>) =>
@@ -88,7 +86,7 @@ export function cardProps(part: MeshElement): Readonly<Record<string, string>> {
     type: part.type.trim(),
     technology: part.technology.trim(),
     does: part.does.trim(),
-    icon: (part.icon ?? "").trim(),
+    icon: "",
   }
 }
 
@@ -97,7 +95,7 @@ export const productProps = (domain: Domain) => ({
   type: "",
   technology: "",
   does: lines(`Owner: ${domain.owner}`, domain.product.does),
-  icon: (domain.product.icon ?? "").trim(),
+  icon: "",
 })
 export const portProps = (domain: Domain) => ({
   text: `Port: ${domain.port}`,
@@ -123,17 +121,29 @@ export function wordRoom(kit: Kit, parts: readonly MeshElement[], sizes: Sizes) 
             .map((word) => (bold ? `**${word}**` : word))
         })
       const widest = Math.max(...words.map((word) => kit.labelSize(word, "caption").w))
-      return Math.ceil(sizes.slack * widest) + side.icon + side.gap + 2 * sizes.textInset + sizes.textInset
+      const owned =
+        kit.number("{sizing.dataMesh.owner}") === 0
+          ? 0
+          : Math.max(0, ...ownedBy(props.does!).map((line) => kit.labelSize(line, "caption").w))
+      return (
+        Math.ceil(Math.max(sizes.slack * widest, owned + kit.number("{sizing.dataMesh.owner}"))) +
+        side.icon +
+        side.gap +
+        2 * sizes.textInset +
+        sizes.textInset
+      )
     }),
   )
 }
 
 export function heightOf(props: Readonly<Record<string, string>>, width: number, kit: Kit, sizes: Sizes) {
-  if (plain(props))
-    return Math.ceil(kit.labelSize(props.text!, "caption", width - 2 * sizes.textInset).h + 2 * sizes.textInset)
-  const side = iconSide(kit, props)
-  const room = { ...cardRoom(kit, width, side.icon + side.gap, sizes.textInset), slack: 0 }
-  return Math.ceil(besideHeight(labelledCaption(kindOf(props), room), width, { inset: sizes.textInset, ...side }, kit))
+  const room = width - 2 * sizes.textInset
+  const rest = plain(props) ? "" : restOf(props)
+  return Math.ceil(
+    kit.labelSize(`**${props.text!}**`, sizes.named, room).h +
+      (rest === "" ? 0 : kit.labelSize(rest, "caption", room).h) +
+      2 * sizes.textInset,
+  )
 }
 
 export const card = (name: string, props: Readonly<Record<string, string>>, box: Box): Card => ({ name, props, ...box })
@@ -171,28 +181,43 @@ function cardNode(
         ...words,
         size: "detail",
         align: plain(props) ? "center" : "left",
-        icon: (props.icon ?? "").trim(),
+        icon: "",
         ...tone,
       },
       place,
     ),
   )
-  return marked(props.icon) ? iconBeside(node) : node
+  return node
 }
 
-function drawCard(kit: Kit, { name, props, x, y, w, h }: Card, origin: { x: number; y: number }): Child {
+function drawCard(
+  { name, props, x, y, w, h }: Card,
+  origin: { x: number; y: number },
+  lit: ReadonlySet<string>,
+  lead: `{${string}}`,
+): Child {
   const port = name.endsWith(" port") && props.text!.startsWith("Port: ")
-  return cardNode(
-    kit,
+  const rest = plain(props) ? "" : restOf(props)
+  return gridCell(
     name,
-    props,
-    w,
-    rowPlace(w, h, x - origin.x, y - origin.y),
-    port ? { tone: "light", weight: "regular" } : {},
+    port ? props.text! : rest === "" ? `**${props.text!}**` : `**${props.text!}**\n${rest}`,
+    { x: x - origin.x, y: y - origin.y, w, h },
+    lit.has(name) ? "focus" : port ? "plain" : "bare",
+    { lead, align: port ? "center" : "left" },
   )
 }
 
-export function drawZone(kit: Kit, zone: Zone, sizes: Sizes): Child {
+function field(node: ReturnType<Kit["part"]>): Child {
+  const { strokes: _strokes, stroke: _stroke, ...props } = node.props ?? {}
+  return drawBlock({
+    type: node.type,
+    name: node.name,
+    props: { ...props, radius: "{radius.card}", fills: [{ kind: "solid", color: { var: "background2" } }] },
+    ...("children" in node ? { children: node.children } : {}),
+  } as Parameters<typeof drawBlock>[0])
+}
+
+export function drawZone(kit: Kit, zone: Zone, sizes: Sizes, lit: ReadonlySet<string>): Child {
   const origin = { x: zone.x + sizes.inset, y: zone.y + sizes.top }
   const holds: LayoutFrame = {
     type: "frame",
@@ -202,12 +227,14 @@ export function drawZone(kit: Kit, zone: Zone, sizes: Sizes): Child {
       sizing: { w: "fixed", h: "fixed" },
       layout: { mode: "none" },
     },
-    children: zone.cards.map((each) => drawCard(kit, each, origin)),
+    children: zone.cards.map((each) => drawCard(each, origin, lit, sizes.lead)),
   }
-  return kit.part(
-    "boundary",
-    { name: zone.name, outline: "zone", icon: kit.icons === "none" ? "" : zone.icon },
-    { ...rowPlace(zone.w, zone.h, zone.x, zone.y), children: [holds] },
+  return field(
+    kit.part(
+      "boundary",
+      { name: zone.name, outline: "zone", icon: kit.icons === "none" ? "" : zone.icon },
+      { ...rowPlace(zone.w, zone.h, zone.x, zone.y), children: [holds] },
+    ),
   )
 }
 
@@ -233,17 +260,35 @@ export function drawBand(
       sizes.textInset
     return { part, props, w: Math.max(cardW, Math.min(words, most)) }
   })
-  const cardH = Math.max(...cards.map(({ props, w }) => heightOf(props, w, kit, sizes)))
+  const cardH = Math.max(
+    ...cards.map(
+      ({ props, w }) =>
+        Math.ceil(kit.labelSize(labelledCaption(kindOf(props)), "caption", w - 2 * sizes.textInset).h) +
+        2 * sizes.textInset +
+        kit.number("{space.100}"),
+    ),
+  )
   const h = 2 * inset + Math.max(cardH, Math.ceil(kit.labelSize(name, "label", titleW).h))
-  const child = kit.part(
-    "boundary",
-    { name, outline: "dashed" },
-    {
-      ...rowPlace(width, h, 0, y),
-      children: cards.map(({ part, props, w }) =>
-        cardNode(kit, part.name.trim(), props, w, { box: rowBox(w, cardH), sizing: { w: "fixed", h: "fixed" } }, {}),
-      ),
-    },
+  const child = field(
+    kit.part(
+      "boundary",
+      { name, outline: "dashed" },
+      {
+        ...rowPlace(width, h, 0, y),
+        children: cards.map(({ part, props, w }) =>
+          cardNode(
+            kit,
+            part.name.trim(),
+            props,
+            w,
+            { box: rowBox(w, cardH), sizing: { w: "fixed", h: "fixed" } },
+            {
+              tone: "plain",
+            },
+          ),
+        ),
+      },
+    ),
   )
   return { child, h }
 }
@@ -267,6 +312,8 @@ export function drawWires(
   wires: readonly Wire[],
   gutters: ReadonlyMap<Wire, Box>,
   { edge }: Sizes,
+  lit: number,
+  isLit: (wire: Wire) => boolean,
 ): readonly Child[] {
   const fromAlong = new Map<Wire, number>()
   const toAlong = new Map<Wire, number>()
@@ -310,22 +357,33 @@ export function drawWires(
       from: wire.from.name,
       to: wire.to.name,
       direction: wire.fromSide === "left" ? "right" : "left",
-      emphasis: wire.reads ? "emphasised" : "default",
-      ...(wire.reads ? {} : { message: "reply" }),
+      emphasis: isLit(wire) ? "emphasised" : "default",
+      ends: "clear",
     })
-    return laneArrow(elbow(arrow), [{ axis: "x", at: lanes.get(wire)! }], {
+    const stroke = arrow.props?.stroke
+    const words = arrow.props?.text
+    const weighted =
+      isLit(wire) && typeof stroke === "object"
+        ? {
+            ...arrow,
+            props: {
+              ...arrow.props,
+              stroke: { ...stroke, weight: lit },
+              ...(typeof words === "object"
+                ? {
+                    text: {
+                      ...words,
+                      spans: [{ end: words.chars.length, bold: true, color: { var: "accent1" as const } }],
+                    },
+                  }
+                : {}),
+            },
+          }
+        : arrow
+    return laneArrow(elbow(weighted), [{ axis: "x", at: lanes.get(wire)! }], {
       from: fromAlong.get(wire)!,
       to: toAlong.get(wire)!,
       labelAt: undefined,
     })
   })
-}
-
-export function keyOf(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "arrow", props: { emphasis: "emphasised" }, words: "Reads through a port" },
-    { part: "arrow", props: { message: "reply" }, words: "Registers in the catalogue" },
-    { part: "swatch", props: { mark: "group" }, words: "Domain or shared zone" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }

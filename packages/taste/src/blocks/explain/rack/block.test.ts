@@ -47,7 +47,7 @@ describe("rack", () => {
 
   it("labels reserved units in place and keys only the unlabelled filler panels", () => {
     const { names } = laidBlock("rack", {})
-    expect(names).toContain("Reserved for expansion, units 5 to 16")
+    expect(names).toContain("Reserved: Expansion")
     expect(names.some((name) => name.includes("Reserved units"))).toBe(false)
     expect(names.some((name) => name.includes("Installed device"))).toBe(false)
     expect(names.some((name) => name.includes("Filler panel"))).toBe(true)

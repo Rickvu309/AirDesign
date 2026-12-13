@@ -1,4 +1,5 @@
-import { BlockPropertyError, choice, items, type Item, text } from "../../../tree/index.js"
+import { grownKits } from "../../../families/services/index.js"
+import { BlockPropertyError, choice, fixedFacts, items, type Item, text } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowBox, rowFrame, rowPlace, rowRoute, serviceRow } from "../../../families/services/index.js"
@@ -17,23 +18,23 @@ const parts = [
     type: "Web app",
     technology: "App Service",
     does: "Serves product pages",
-    icon: "azure/app-service",
+    icon: "app-window",
   },
   {
     name: "Redis",
     layer: "cache",
     type: "Cache",
-    technology: "Azure Redis",
-    does: "Keeps product data",
-    icon: "azure/cache-for-redis",
+    technology: "Azure Cache for Redis",
+    does: "Caches product rows",
+    icon: "zap",
   },
   {
     name: "Product store",
     layer: "store",
     type: "Store",
     technology: "PostgreSQL",
-    does: "Holds product data",
-    icon: "azure/postgresql",
+    does: "Keeps product records",
+    icon: "database",
   },
 ]
 
@@ -48,13 +49,13 @@ const routes: Record<Policy, readonly Route[]> = {
   ],
   "read-through": [
     hit,
-    { kind: "miss", from: "Redis", to: "Product store", says: "requests product row" },
-    { kind: "fill", from: "Product store", to: "Redis", says: "caches product row" },
-    { kind: "fill", from: "Redis", to: "Catalogue", says: "returns product row" },
+    { kind: "miss", from: "Redis", to: "Product store", says: "requests missing row" },
+    { kind: "fill", from: "Product store", to: "Redis", says: "returns row to Redis" },
+    { kind: "fill", from: "Redis", to: "Catalogue", says: "serves fetched product" },
   ],
   "write-behind": [
     { kind: "write", from: "Catalogue", to: "Redis", says: "caches new price" },
-    { kind: "persist", from: "Redis", to: "Product store", says: "saves price later" },
+    { kind: "persist", from: "Redis", to: "Product store", says: "saves to PostgreSQL" },
   ],
 }
 
@@ -73,30 +74,30 @@ type Leg = {
   readonly from: Role
   readonly to: Role
   readonly title: string
-  readonly dashed: boolean
+  readonly lit: boolean
 }
 
-const hitLeg: Leg = { kind: "hit", from: "cache", to: "application", title: "Hit", dashed: false }
-const readLegs: readonly Leg[] = [
+const hitLeg: Leg = { kind: "hit", from: "cache", to: "application", title: "Hit", lit: false }
+const readLegs = (fetches: boolean): readonly Leg[] => [
   hitLeg,
-  { kind: "miss", from: "cache", to: "store", title: "Miss", dashed: true },
-  { kind: "fill", from: "store", to: "cache", title: "Fill", dashed: true },
-  { kind: "fill", from: "cache", to: "application", title: "Filled", dashed: true },
+  { kind: "miss", from: "cache", to: "store", title: "Miss", lit: fetches },
+  { kind: "fill", from: "store", to: "cache", title: "Fill", lit: fetches },
+  { kind: "fill", from: "cache", to: "application", title: "Filled", lit: false },
 ]
 const legs: Record<Policy, readonly Leg[]> = {
   "cache-aside": [
-    hitLeg,
-    { kind: "miss", from: "application", to: "store", title: "Miss", dashed: true },
-    { kind: "miss", from: "store", to: "application", title: "Miss", dashed: true },
-    { kind: "fill", from: "application", to: "cache", title: "Fill", dashed: true },
-    { kind: "write", from: "application", to: "store", title: "Write 1", dashed: true },
-    { kind: "write", from: "application", to: "cache", title: "Write 2", dashed: true },
+    { ...hitLeg, lit: true },
+    { kind: "miss", from: "application", to: "store", title: "Miss", lit: false },
+    { kind: "miss", from: "store", to: "application", title: "Miss", lit: false },
+    { kind: "fill", from: "application", to: "cache", title: "Fill", lit: false },
+    { kind: "write", from: "application", to: "store", title: "Write 1", lit: false },
+    { kind: "write", from: "application", to: "cache", title: "Write 2", lit: false },
   ],
-  "read-through": readLegs,
+  "read-through": readLegs(true),
   "write-behind": [
-    ...readLegs,
-    { kind: "write", from: "application", to: "cache", title: "Write", dashed: false },
-    { kind: "persist", from: "cache", to: "store", title: "Persist", dashed: true },
+    ...readLegs(false),
+    { kind: "write", from: "application", to: "cache", title: "Write", lit: true },
+    { kind: "persist", from: "cache", to: "store", title: "Persist", lit: true },
   ],
 }
 
@@ -140,25 +141,98 @@ function checkRoutes(policy: Policy, input: readonly Route[], roleOf: ReadonlyMa
 
 type Form = "spread" | "compact"
 
-function dimensions(elements: readonly ZonePart[], routes: readonly Route[], form: Form, kit: Kit) {
+const bypassOf = (from: Role, to: Role) => Math.abs(roles.indexOf(from) - roles.indexOf(to)) > 1
+
+function dimensions(
+  elements: readonly ZonePart[],
+  bypasses: number,
+  gutters: readonly (readonly string[])[],
+  form: Form,
+  kit: Kit,
+  strict = false,
+) {
   const width: `{${string}}` = form === "spread" ? "{sizing.cachePattern.spreadWidth}" : "{sizing.cachePattern.width}"
-  const inset = kit.number("{sizing.cachePattern.inset}")
-  const gap =
-    (kit.number(width) - 2 * inset - elements.length * kit.number("{sizing.serviceCard.w}")) / (elements.length - 1)
-  const row = serviceRow(elements, gap, kit, kit.number("{sizing.cachePattern.cardHeight}"))
-  const heading = kit.number("{sizing.cachePattern.heading}")
-  const band = kit.number("{sizing.cachePattern.band}")
-  const key = kit.number("{sizing.cachePattern.key}")
-  const rolesByName = new Map(elements.map(({ name, layer }) => [name, layer.trim().toLowerCase()]))
-  const bypass = routes.filter(({ from, to }) => {
-    const ends = [rolesByName.get(from), rolesByName.get(to)]
-    return ends.includes("application") && ends.includes("store")
+  const w = kit.number(width)
+  const hub = kit.number("{sizing.cachePattern.hub}")
+  const clear = kit.number("{space.200}")
+  const lineGap = kit.number("{space.100}")
+  const text = kit.number(form === "spread" ? "{sizing.cachePattern.text}" : "{sizing.cachePattern.compactText}")
+  const least = text + kit.number("{space.300}")
+  const wanted = gutters.map((labels) =>
+    labels.length === 0
+      ? hub + 2 * clear
+      : hub +
+        2 * clear +
+        Math.max(kit.number("{sizing.cachePattern.lane}"), ...labels.map((label) => kit.labelSize(label).w)),
+  )
+  const span = w - text
+  const share = gutters[0]!.length === gutters[1]!.length ? fixedFacts.half : wanted[0]! / (wanted[0]! + wanted[1]!)
+  const first = Math.min(span - least, Math.max(least, span * share))
+  const centers = [text / 2, text / 2 + first, w - text / 2]
+  const sized = (side: number) => {
+    const rooms = [0, 1].map((gutter) => centers[gutter + 1]! - centers[gutter]! - side - 2 * clear)
+    const heights = gutters.map((labels, gutter) =>
+      labels.map((label) => Math.ceil(kit.labelSize(label, "caption", rooms[gutter]).h)),
+    )
+    const stacks = heights.map((each) => each.reduce((sum, h) => sum + h + lineGap + clear, 0) - clear)
+    return { rooms, heights, stacks }
+  }
+  const grow = (side: number): number => {
+    const next = Math.max(hub, ...sized(side).stacks.map((stack) => stack + 2 * clear))
+    return next <= side || next > hub * kit.number("{sizing.zonePoster.fill.widest}") ? side : grow(next)
+  }
+  const tile = grow(hub)
+  const { rooms, heights, stacks } = sized(tile)
+  if (strict && stacks.some((stack) => stack + 2 * clear > tile))
+    refuse("routes", "shorten the says of the routes between two neighbours so their labels fit beside the tiles")
+  const row = serviceRow(elements, kit, {
+    width: w,
+    anatomy: "spacious",
+    tile,
+    inset: kit.number("{sizing.cachePattern.symbolInset}"),
+    centers,
+    text,
   })
-  const topBand = bypass.some(({ kind }) => kind === "miss") ? band : 0
-  const bottomBand = bypass.some(({ kind }) => kind === "write") ? band : 0
-  const cardTop = heading + topBand
-  const cardBottom = cardTop + row.cardH
-  return { row, width, gap, heading, topBand, bottomBand, key, cardTop, cardBottom, h: cardBottom + bottomBand + key }
+  const ports = heights.map((each, gutter) =>
+    each.map(
+      (_h, at) =>
+        (row.tile - stacks[gutter]!) / 2 +
+        each.slice(0, at + 1).reduce((sum, h) => sum + h + lineGap + clear, 0) -
+        clear,
+    ),
+  )
+  const heading = kit.labelSize("**Cache**", "body").h + kit.number("{space.300}")
+  const band = kit.number("{sizing.cachePattern.band}")
+  const top = heading + bypasses * band + (bypasses > 0 ? kit.number("{space.300}") : 0)
+  const content = top + row.tile + row.h
+  const h = Math.max(content, kit.number("{sizing.serviceTile.body}"))
+  return {
+    row,
+    width,
+    heading,
+    band,
+    rooms,
+    heights,
+    ports,
+    top: top + (h - content) / 2,
+    lift: (h - content) / 2 + kit.number("{space.100}"),
+    h,
+  }
+}
+
+function sketch(elements: readonly ZonePart[], routes: readonly Route[]) {
+  const rank = new Map(elements.map(({ name, layer }) => [name, roles.indexOf(layer.trim().toLowerCase() as Role)]))
+  const spans = routes.map(({ from, to, says }) => ({
+    low: Math.min(rank.get(from) ?? 0, rank.get(to) ?? 0),
+    high: Math.max(rank.get(from) ?? 0, rank.get(to) ?? 0),
+    label: `Write 2: ${says.trim()}`,
+  }))
+  return {
+    bypasses: spans.filter(({ low, high }) => high - low > 1).length,
+    gutters: [0, 1].map((gutter) =>
+      spans.filter(({ low, high }) => high - low <= 1 && low === gutter).map(({ label }) => label),
+    ),
+  }
 }
 
 export const cachePattern = defineBlock({
@@ -183,8 +257,18 @@ export const cachePattern = defineBlock({
     zones: items(["name", "icon"], [], { min: 0, max: 0 }, ["within"]),
     policy: choice(policies, "cache-aside"),
     routes: items(["kind", "from", "to", "says"], routes["cache-aside"], { min: 0, max: 6 }),
+    focus: text(
+      "",
+      "the route kind to light: hit, miss, fill, write or persist; empty lights the policy's defining routes, none lights nothing",
+    ),
   },
   forms: ["spread", "compact"],
+  fill: (_props, kit) =>
+    grownKits(
+      kit,
+      ["{sizing.cachePattern.hub}", "{sizing.cachePattern.band}", "{sizing.cachePattern.symbolInset}"],
+      ["wider"],
+    ),
   variants: ["read-through", "write-behind"],
   variantDefaults: {
     "read-through": { routes: routes["read-through"] },
@@ -199,10 +283,11 @@ export const cachePattern = defineBlock({
       refuse("routes", "a message list: use sequence-diagram")
   },
   minimum: ({ elements, routes }, form, kit) => {
-    const { width, h } = dimensions(elements, routes, form, kit)
+    const { bypasses, gutters } = sketch(elements, routes)
+    const { width, h } = dimensions(elements, bypasses, gutters, form, kit)
     return { w: width, h }
   },
-  build: ({ title, elements, policy, routes }, kit, form) => {
+  build: ({ title, elements, policy, routes, focus }, kit, form) => {
     layersOf(elements, { most: roles.length, across: 1 }, refuse)
     const ordered = roles.map(
       (role) =>
@@ -211,100 +296,156 @@ export const cachePattern = defineBlock({
     )
     const roleOf = new Map(ordered.map(({ name }, at) => [name, roles[at]!]))
     const checked = checkRoutes(policy, routes, roleOf)
-    const { row, width, gap, heading, topBand, bottomBand, key, cardTop, cardBottom, h } = dimensions(
-      ordered,
-      routes,
-      form,
-      kit,
-    )
-    const labelHeight = kit.number("{sizing.cachePattern.routeLabel}")
-    const labelGap = kit.number("{space.100}")
-    const slot = labelHeight + 2 * labelGap
+    const labelOf = ({ leg, says }: (typeof checked)[number]) =>
+      `${leg.title === "Filled" ? "Fill" : leg.title}: ${says.trim()}`
+    const order = (leg: Leg) =>
+      legs[policy].findIndex((each) => each.title === leg.title && each.from === leg.from && each.to === leg.to)
+    const named = focus.trim().toLowerCase()
+    if (named !== "" && named !== "none" && !checked.some(({ kind }) => kind.trim().toLowerCase() === named))
+      refuse(
+        "focus",
+        `light one route kind drawn here: ${[...new Set(checked.map(({ kind }) => kind))].join(", ")}, or none`,
+      )
     const routed = checked.map((route) => {
       const start = roles.indexOf(route.leg.from)
       const end = roles.indexOf(route.leg.to)
-      return { ...route, start, end, gutter: Math.min(start, end), bypass: Math.abs(start - end) > 1 }
+      const lit = named === "" ? route.leg.lit : route.kind.trim().toLowerCase() === named
+      return {
+        ...route,
+        leg: { ...route.leg, lit },
+        start,
+        end,
+        gutter: Math.min(start, end),
+        bypass: bypassOf(route.leg.from, route.leg.to),
+      }
     })
+    const bypasses = routed.filter(({ bypass }) => bypass)
+    const gutters = [0, 1].map((gutter) =>
+      routed.filter((each) => !each.bypass && each.gutter === gutter).toSorted((a, b) => order(a.leg) - order(b.leg)),
+    )
+    const { row, width, heading, band, rooms, heights, ports, top, lift, h } = dimensions(
+      ordered,
+      bypasses.length,
+      gutters.map((each) => each.map(labelOf)),
+      form,
+      kit,
+      true,
+    )
+    const clear = kit.number("{space.200}")
+    const lineGap = kit.number("{space.100}")
+    const litWeight = kit.number("{sizing.cachePattern.lit}")
+    const wordOf = ({ leg }: (typeof checked)[number]) =>
+      policy === "write-behind"
+        ? leg.kind === "write"
+          ? "Now"
+          : leg.kind === "persist"
+            ? "Later"
+            : leg.title
+        : leg.title
+    const capitalised = (says: string) => says.trim().charAt(0).toUpperCase() + says.trim().slice(1)
+    const lit = new Set(routed.filter(({ leg }) => leg.lit).flatMap(({ from, to }) => [from, to]))
     const lines = routed.flatMap((route) => {
-      const { from, to, says, leg, start, end, gutter, bypass } = route
-      const acrossTop = leg.kind === "miss"
-      const neighbours = routed
-        .filter((each) => !each.bypass && each.gutter === gutter)
-        .toSorted((a, b) => legs[policy].indexOf(a.leg) - legs[policy].indexOf(b.leg))
-      const port = (row.cardH - neighbours.length * slot) / 2 + (neighbours.indexOf(route) + 1) * slot - labelGap
-      const left = row.x(gutter) + row.cardW
-      const label = `${leg.title === "Filled" ? "Fill" : leg.title}: ${says.trim()}`
-      const arrow = rowRoute(
-        kit,
-        {
-          name: `${leg.title} route`,
-          from: row.name(from),
-          to: row.name(to),
-          label: bypass ? label : "",
-          direction: bypass ? (acrossTop ? "up-up" : "down-down") : start < end ? "right" : "left",
-        },
-        [
-          bypass
-            ? { axis: "y", at: acrossTop ? cardTop - topBand / 2 : cardBottom + bottomBand / 2 }
-            : { axis: "x", at: left + gap / 2 },
-        ],
-        { dashed: leg.dashed, ...(bypass ? {} : { along: port / row.cardH }) },
-      )
-      return bypass
-        ? [arrow]
+      const { from, to, leg, start, end, gutter, bypass } = route
+      const label = labelOf(route)
+      const emphasis = leg.lit ? "emphasised" : "default"
+      if (bypass) {
+        const at = bypasses.indexOf(route)
+        const outer = bypasses.length - 1 - at
+        const fromApp = start < end
+        const along =
+          kit.number("{sizing.cachePattern.port}") +
+          (kit.number("{sizing.cachePattern.portSpread}") * at) / Math.max(1, bypasses.length - 1)
+        const away = 1 - along
+        return [
+          rowRoute(
+            kit,
+            { name: `${leg.title} route`, from: row.name(from), to: row.name(to), label, direction: "up-up", emphasis },
+            [{ axis: "y", at: top - kit.number("{space.300}") - (outer + fixedFacts.half) * band }],
+            { along: fromApp ? [along, away] : [away, along], lit: litWeight },
+          ),
+        ]
+      }
+      const inGutter = gutters[gutter]!
+      const index = inGutter.indexOf(route)
+      const room = rooms[gutter]!
+      const x = row.right(gutter) + clear
+      const center = row.tile / 2
+      const arrowOf = (port: number) =>
+        rowRoute(
+          kit,
+          {
+            name: `${leg.title} route`,
+            from: row.name(from),
+            to: row.name(to),
+            label: "",
+            direction: start < end ? "right" : "left",
+            emphasis,
+          },
+          [],
+          { along: port / row.tile, lit: litWeight },
+        )
+      const words = (name: string, text: string, size: string, lit: boolean, y: number, below: boolean) => {
+        const style = size === "heading-compact" ? "body" : size === "small" ? "label" : size
+        const height = Math.ceil(
+          kit.labelSize(size === "heading-compact" ? `**${text}**` : text, style as "body", room).h,
+        )
+        return kit.part(
+          "label",
+          { name, text, size, align: "center", ...(lit ? { emphasis: "emphasised" } : {}) },
+          rowPlace(room, height, x, top + (below ? y + clear : y - height - clear)),
+        )
+      }
+      if (inGutter.length === 1)
+        return [
+          arrowOf(center),
+          words(`${leg.title} label`, wordOf(route), "heading-compact", leg.lit, center, false),
+          words(`${leg.title} action`, capitalised(route.says), "body2", false, center, true),
+        ]
+      if (inGutter.length === 2) {
+        const port = center + (index === 0 ? -1 : 1) * clear * 2
+        return [
+          arrowOf(port),
+          words(`${leg.title} label`, labelOf(route), leg.lit ? "small" : "caption", leg.lit, port, index === 1),
+        ]
+      }
+      const port = ports[gutter]![index]!
+      const height = heights[gutter]![index]!
+      return [
+        arrowOf(port),
+        kit.part(
+          "label",
+          {
+            name: `${leg.title} label`,
+            text: label,
+            size: leg.lit ? "small" : "caption",
+            align: "center",
+            emphasis: leg.lit ? "emphasised" : "default",
+          },
+          rowPlace(room, height, x, top + port - height - lineGap),
+        ),
+      ]
+    })
+    const policyW = Math.ceil(kit.labelSize(`**${names[policy]}**`, "label").w) + kit.number("{space.100}")
+    const drawing = rowFrame("Cache routes", row.w, h, [
+      ...(title.trim() === ""
+        ? []
         : [
-            arrow,
             kit.part(
               "label",
-              {
-                name: `${leg.title} label`,
-                text: label,
-                size: "caption",
-                align: "center",
-                alignV: "center",
-              },
-              rowPlace(gap - 2 * labelGap, labelHeight, left + labelGap, cardTop + port - labelHeight - labelGap),
+              { name: "Claim", text: title.trim(), size: "heading-compact", align: "left" },
+              rowPlace(row.w - policyW - kit.number("{space.300}"), heading - kit.number("{space.300}"), 0, lift),
             ),
-          ]
-    })
-    const showsReads = checked.some(({ leg }) => leg.kind === "hit")
-    const showsWrites = checked.some(({ leg }) => leg.kind === "write")
-    const entries = [
-      {
-        part: "arrow",
-        words: policy === "write-behind" ? (showsReads ? "Hit or cache write" : "Write to cache") : "Cache hit",
-      },
-      {
-        part: "arrow",
-        props: { message: "reply" },
-        words:
-          policy === "write-behind"
-            ? showsReads
-              ? "On a miss or saved later"
-              : "Saved later by the cache"
-            : showsWrites
-              ? "On a miss or update"
-              : "On a cache miss",
-      },
-    ]
-    const drawing = rowFrame("Cache routes", row.w, h, [
+          ]),
       kit.part(
         "label",
-        {
-          name: "Policy",
-          text: title.trim() === "" ? names[policy] : `**${title.trim()}**\n${names[policy]}`,
-          size: "small",
-          align: "center",
-        },
-        rowPlace(row.w, heading, 0, 0),
+        { name: "Policy", text: names[policy], size: "small", align: "right", emphasis: "muted", alignV: "center" },
+        rowPlace(policyW, heading - kit.number("{space.300}"), row.w - policyW, lift),
       ),
-      ...row.cards(cardTop),
+      ...row.stacks(
+        top,
+        ordered.filter(({ name }) => lit.has(name)).map(({ name }) => name),
+      ),
       ...lines,
-      kit.part(
-        "legend",
-        { name: "Route key", entries, sampleSize: "message" },
-        rowPlace(row.w, key, 0, cardBottom + bottomBand + kit.number("{space.200}")),
-      ),
     ])
     return {
       type: "frame",

@@ -88,7 +88,7 @@ export const cachePatternScenario: Scenario = {
   landed: (end) => {
     const lines = textsOf(end)
     return (
-      iconsIn(end, "azure").length === 3 &&
+      iconsIn(end, "lucide").length === 3 &&
       ["Hit", "Miss", "Fill", "Write 1", "Write 2"].every((kind) => lines.some((line) => line.startsWith(`${kind}:`)))
     )
   },
@@ -108,7 +108,7 @@ export const requestPathScenario: Scenario = {
   landed: (end) =>
     iconsIn(end, "aws").length === 4 &&
     textsOf(end).some((text) => text.includes("Checkout budget (99th percentile): 300 ms")) &&
-    textsOf(end).some((text) => text.includes("Network transit: 30 ms")),
+    textsOf(end).some((text) => text.includes("Network transit 30 ms")),
   wrong: (slide) => {
     const { hops: _hops, ...untimed } = checkoutPath
     return centeredBlockScript(slide, "request-path", untimed)

@@ -1,18 +1,29 @@
+import { grownKits } from "../../../families/services/index.js"
 import { filled, items, keysOf, names, text } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { type RouteTable, vpcName, vpcRange, vpcSubnets, vpcSubtitle, vpcTiers, vpcTitle, vpcZones } from "./sample.js"
-import { type Box, cellsFrame, heading, placed, roomOf } from "../../../families/services/index.js"
+import {
+  type Box,
+  type CellLook,
+  cellsFrame,
+  gridCell,
+  heading,
+  placed,
+  roomOf,
+} from "../../../families/services/index.js"
+import { drawBlock } from "../../../tree/index.js"
 import { chartHeader, subtitleMeaning, titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { rowBox, rowPlace } from "../../../families/services/index.js"
+import { rowBox } from "../../../families/services/index.js"
+import { alignedPlan } from "./subnet-plan-aligned.js"
 import { type Plan, cellKey, checkInput, most, planOf, refuse, routeTables } from "./subnet-plan-model.js"
 
 const flat = { t: 0, r: 0, b: 0, l: 0 } as const
 
 function sizesOf(kit: Kit, zones: number, room: number) {
-  const inset = kit.number("{part.boundary.zone.inset}")
-  const headingH = Math.ceil(Math.max(kit.number("{part.boundary.zone.icon}"), kit.labelSize("Ag", "label").h))
+  const inset = kit.number("{space.200}")
+  const headingH = Math.ceil(Math.max(kit.number("{sizing.icon.zone}"), kit.labelSize("Ag", "label").h))
   const gapX = kit.number("{sizing.subnetPlan.gutter}")
   const tierW = kit.number("{sizing.subnetPlan.tier}")
   const tableW = kit.number("{sizing.subnetPlan.table}")
@@ -22,7 +33,7 @@ function sizesOf(kit: Kit, zones: number, room: number) {
   const beside = zoneWith(holdsW - tableW - gapX) >= kit.number("{sizing.subnetPlan.zone.least}")
   return {
     inset,
-    top: inset + headingH + kit.number("{part.boundary.zone.gap}"),
+    top: inset + headingH + kit.number("{space.150}"),
     headingH,
     gapX,
     gapY: kit.number("{sizing.subnetPlan.gap}"),
@@ -35,9 +46,25 @@ function sizesOf(kit: Kit, zones: number, room: number) {
     markerGap: kit.number("{space.100}"),
     pad: kit.number("{sizing.subnetPlan.pad}"),
     zoneW: zoneWith(beside ? holdsW - tableW - gapX : holdsW),
+    style: room >= kit.number("{sizing.serviceTile.roomy}") ? ("body2" as const) : ("caption" as const),
   }
 }
 type Sizes = ReturnType<typeof sizesOf>
+
+const opens = (table: RouteTable) => table.routes.some((route) => /internet gateway/iu.test(route))
+
+function litTables(tables: readonly RouteTable[], focus: string): ReadonlySet<string> {
+  const named = focus.trim()
+  if (named === "") return new Set(tables.filter(opens).map(({ name }) => name.trim()))
+  if (named.toLowerCase() === "none") return new Set()
+  const found = tables.find(({ name }) => name.trim() === named)
+  return found === undefined
+    ? refuse(
+        "focus",
+        `light one route table by its name: ${tables.map(({ name }) => `"${name.trim()}"`).join(", ")}, or none`,
+      )
+    : new Set([named])
+}
 
 const cellWords = (name: string, cidr: string) => `**${name.trim()}**\n${cidr.trim()}`
 const tableWords = (table: RouteTable) =>
@@ -47,7 +74,7 @@ const tableWords = (table: RouteTable) =>
   ].join("\n")
 
 function heightOf(words: string, width: number, kit: Kit, sizes: Sizes) {
-  return Math.ceil(Math.max(kit.labelSize(words, "caption", width - 2 * sizes.pad).h + 2 * sizes.pad, sizes.marker))
+  return Math.ceil(Math.max(kit.labelSize(words, sizes.style, width - 2 * sizes.pad).h + 2 * sizes.pad, sizes.marker))
 }
 
 function marked(
@@ -57,7 +84,7 @@ function marked(
   number: number,
   box: Box,
   sizes: Sizes,
-  cell: boolean,
+  look: CellLook,
 ): readonly Child[] {
   const textX = box.x + sizes.marker + sizes.markerGap
   const textBox = { x: textX, y: box.y, w: box.w - (textX - box.x), h: box.h }
@@ -68,25 +95,21 @@ function marked(
       { name: `${name} route table`, number },
       { x: box.x, y: box.y + (box.h - sizes.marker) / 2, w: sizes.marker, h: sizes.marker },
     ),
-    placed(
-      kit,
-      "node",
-      {
-        name,
-        text: words,
-        tone: cell ? "quiet" : "plain",
-        size: "detail",
-        inset: "compact",
-        weight: "regular",
-        align: cell ? "center" : "left",
-      },
-      textBox,
-    ),
+    gridCell(name, words, textBox, look, {
+      style: sizes.style,
+      align: name.startsWith("Subnet: ") ? "center" : "left",
+    }),
   ]
 }
 
 function drawing(
-  props: { readonly vpc: string; readonly range: string; readonly zones: readonly string[]; readonly room: number },
+  props: {
+    readonly vpc: string
+    readonly range: string
+    readonly zones: readonly string[]
+    readonly room: number
+    readonly lit: ReadonlySet<string>
+  },
   tiers: readonly string[],
   plan: Plan,
   kit: Kit,
@@ -95,7 +118,7 @@ function drawing(
   const sizes = sizesOf(kit, zones.length, props.room)
   if (sizes.zoneW < kit.number("{sizing.subnetPlan.zone.narrowest}"))
     refuse("zones", "the zones need a wider box: give fewer zones or a wider slide")
-  const cellW = sizes.zoneW - 2 * sizes.inset - 2 * sizes.extra
+  const cellW = sizes.zoneW - 2 * sizes.extra
   const cellText = cellW - sizes.marker - sizes.markerGap
   const cellH = Math.max(
     ...[...plan.cells.values()].map(({ subnet }) =>
@@ -120,17 +143,27 @@ function drawing(
         cell.table + 1,
         box,
         sizes,
-        true,
+        props.lit.has(plan.tables[cell.table]!.name.trim()) ? "focus" : "quiet",
       )
     })
-    return kit.part(
-      "boundary",
-      { name: zone.trim(), outline: "zone", icon: "" },
+    return [
+      heading(
+        kit,
+        zone.trim(),
+        zone.trim(),
+        { x: zoneX(at) + sizes.extra, y: 0, w: cellW, h: sizes.headingH },
+        {
+          align: "center",
+        },
+      ),
       {
-        ...rowPlace(sizes.zoneW, zoneH, zoneX(at), 0),
-        children: [cellsFrame(`Zone cells: ${zoneKeys[at]!}`, sizes.zoneW - 2 * sizes.inset, rowsH, cells)],
-      },
-    )
+        ...cellsFrame(`Zone cells: ${zoneKeys[at]!}`, sizes.zoneW, rowsH, cells),
+        props: {
+          ...cellsFrame("", sizes.zoneW, rowsH, []).props,
+          box: rowBox(sizes.zoneW, rowsH, zoneX(at), sizes.top),
+        },
+      } as Child,
+    ]
   })
   const zonesW = zoneX(zones.length) - sizes.gapX
   const across = sizes.beside ? 1 : plan.tables.length
@@ -149,7 +182,15 @@ function drawing(
           h: heights[at]!,
         }
       : { x: tableX + at * (tableW + sizes.gapX), y: tableTop, w: tableW, h: rowH }
-    return marked(kit, `Route table: ${table.name.trim()}`, tableWords(table), at + 1, box, sizes, false)
+    return marked(
+      kit,
+      `Route table: ${table.name.trim()}`,
+      tableWords(table),
+      at + 1,
+      box,
+      sizes,
+      props.lit.has(table.name.trim()) ? "focus" : "plain",
+    )
   })
   const tablesEnd = sizes.beside
     ? tableTop + heights.reduce((sum, h) => sum + h, 0) + (heights.length - 1) * sizes.gapY
@@ -160,12 +201,12 @@ function drawing(
     ...tiers.map((tier, at) =>
       heading(kit, `Tier: ${tierKeys[at]!}`, tier.trim(), { x: 0, y: rowY(at), w: sizes.tierW, h: cellH }),
     ),
-    ...zoneBoxes,
+    ...zoneBoxes.flat(),
     ...(sizes.beside
       ? [
           heading(kit, "Route tables heading", "Route tables, by number", {
             x: tableX,
-            y: sizes.inset,
+            y: 0,
             w: sizes.tableW,
             h: sizes.headingH,
           }),
@@ -174,16 +215,37 @@ function drawing(
     ...tables,
   ]
   const w = holdsW + 2 * sizes.inset
-  const h = sizes.top + holdsH + sizes.inset
-  return kit.part(
-    "boundary",
-    { name: `Amazon virtual private cloud ${props.vpc.trim()}, ${props.range.trim()}`, outline: "zone", icon: "" },
+  const label = `Amazon virtual private cloud ${props.vpc.trim()}, ${props.range.trim()}`
+  const labelH = sizes.headingH
+  const innerY = labelH + sizes.inset
+  const h = innerY + holdsH + sizes.inset
+  const labelW = Math.min(w - 2 * sizes.inset, Math.ceil(kit.labelSize(`**${label}**`, "label").w) + 2 * sizes.pad)
+  return cellsFrame("VPC", w, h, [
+    placed(
+      kit,
+      "label",
+      { name: "VPC name", text: label, size: "small", align: "left", alignV: "center" },
+      { x: 0, y: 0, w: labelW, h: labelH },
+    ),
+    drawBlock({
+      type: "shape",
+      name: label,
+      props: {
+        geometry: { kind: "rect" },
+        box: rowBox(w, h - labelH, 0, labelH),
+        sizing: { w: "fixed", h: "fixed" },
+        absolute: true,
+        radius: "{radius.card}",
+        fills: [],
+        strokes: [{ kind: "solid", color: { var: "text2" }, opacity: "{opacity.650}" }],
+        stroke: { weight: "{stroke.thin}", align: "inside", dash: "solid" },
+      },
+    }),
     {
-      box: rowBox(w, h),
-      sizing: { w: "fixed", h: "fixed" },
-      children: [cellsFrame("VPC cells", holdsW, holdsH, children)],
-    },
-  )
+      ...cellsFrame("VPC cells", holdsW, holdsH, children),
+      props: { ...cellsFrame("", holdsW, holdsH, []).props, box: rowBox(holdsW, holdsH, sizes.inset, innerY) },
+    } as Child,
+  ])
 }
 
 const guidance = [
@@ -211,12 +273,18 @@ export const subnetPlan = defineBlock({
     tiers: names(vpcTiers, { min: 1, max: most.tiers }, "tiers from top to bottom"),
     subnets: items(["name", "zone", "tier", "cidr", "routeTable"], vpcSubnets, { min: 0, max: most.subnets }),
     routeTables,
+    focus: text(
+      "",
+      "the route table to light with the subnets it serves, by name; empty lights each table with an internet gateway route, none lights nothing",
+    ),
   },
   variants: [],
+  fill: (_props, kit) =>
+    grownKits(kit, ["{sizing.subnetPlan.cell}", "{sizing.subnetPlan.cell.compact}", "{sizing.subnetPlan.gap}"]),
   advice: "Split the plan by tier or by VPC over two slides.",
   fitWidth: true,
   build: (
-    { title, subtitle, vpc, range, zones, tiers, subnets, routeTables: tables },
+    { title, subtitle, vpc, range, zones, tiers, subnets, routeTables: tables, focus },
     kit,
     _form,
     width,
@@ -232,7 +300,13 @@ export const subnetPlan = defineBlock({
       },
       children: [
         chartHeader({ title: title.trim(), subtitle: subtitle.trim() }, kit),
-        drawing({ vpc, range, zones, room }, tiers, planOf(range, zones, tiers, subnets, tables), kit),
+        ((plan) => {
+          const lit = litTables(plan.tables, focus)
+          return (
+            alignedPlan({ vpc, range, zones, room, lit }, tiers, plan, kit) ??
+            drawing({ vpc, range, zones, room, lit }, tiers, plan, kit)
+          )
+        })(planOf(range, zones, tiers, subnets, tables)),
       ],
     }
   },

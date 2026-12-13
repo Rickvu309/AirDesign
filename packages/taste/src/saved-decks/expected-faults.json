@@ -1487,94 +1487,94 @@
     "other words changed: lost [], gained [\"Share of target\",\"Actual\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.0.name": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.0.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.1.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.10.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.11.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.2.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.4.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.5.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.6.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.8.name": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.8.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at devices.9.name": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\"], gained [\"Filler panels at unit 39 and unit 32\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at face": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, standard, at title": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.0.name": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.0.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.1.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.10.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.11.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.2.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.4.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.5.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.6.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.8.name": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.8.role": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at devices.9.name": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\"], gained [\"Filler panels at unit 39 and unit 32\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at face": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: rack, saved 2026-12-07-ce84cfeece, wide, at title": [
-    "other words changed: lost [\"Installed device\",\"Reserved units\"], gained []"
+    "other words changed: lost [\"Installed device\",\"Filler panel\",\"Reserved units\",\"Reserved for expansion, units 5 to 16\"], gained [\"Filler panels at unit 39 and unit 32\",\"12U reserved Reserved for expansion, units 5 to 16\"]"
   ],
   "data change: radar, saved 2026-12-04-a47bd72236, standard, at criteria.0": [
     "other words changed: lost [], gained [\"50\",\"100\"]"
@@ -2280,7 +2280,7 @@
     "old words kept: Numbered topology/Scenario/Token key/Credential 1 shows JWT access token · Cognito → Orders API · JWKS, expected \"New words\""
   ],
   "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at consumers.0.owner": [
-    "old words kept: Data mesh/Mesh/Marketing domain/Marketing domain parts/Marketing domain holds/Marketing analytics/Marketing analytics words shows CONSUMER REDSHIFT Marketing analytics Owner: Marketing team, expected \"New words\""
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Storage S3\",\"Pipelines Glue\"]"
   ],
   "data change: data-partitioning, saved 2026-12-07-ce84cfeece, wide, at key": [
     "old words kept: Data partitioning/Heading/Partition key and strategy shows Partition key customerId · Strategy Hash, expected \"New words\""
@@ -3022,5 +3022,332 @@
   ],
   "data change: resource-plan, saved 2026-12-07-ce84cfeece, standard, at rows.2.0": [
     "other words changed: lost [\"—\",\"—\"], gained [\"\",\"\"]"
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product data\",\"Postgr..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.0.does": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product d..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.1.does": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Cache, Azure Redis\",\"Holds product..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.2.technology": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at elements.2.does": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product data\",\"Postgr..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.0.does": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure Redis\",\"Holds product d..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.0.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.1.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.1.does": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Cache, Azure Redis\",\"Holds product..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.2.technology": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.2.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at elements.2.does": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.3.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.0.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, wide, at routes.4.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.1.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.2.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.3.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: cache-pattern, saved 2026-12-07-ce84cfeece, standard, at routes.4.says": [
+    "other words changed: lost [\"Cache hit\",\"On a miss or update\"], gained [\"A catalogue hit skips PostgreSQL\",\"Serves product pages\",\"Web app, App Service\",\"Keeps product data\",\"Cache, Azure ..."
+  ],
+  "data change: request-path, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"Edge · 20 ms\",\"Load balancer · 20 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Receives checkout\",\"CloudFront\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Far..."
+  ],
+  "data change: request-path, saved 2026-12-07-ce84cfeece, wide, at budget.name": [
+    "other words changed: lost [\"Edge · 20 ms\",\"Load balancer · 20 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Receives checkout\",\"CloudFront\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Far..."
+  ],
+  "data change: request-path, saved 2026-12-07-ce84cfeece, wide, at budget.allowance.name": [
+    "other words changed: lost [\"Edge · 20 ms\",\"Load balancer · 20 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Receives checkout\",\"CloudFront\",\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Far..."
+  ],
+  "data change: request-path, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"Load balancer · 40 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Fargate\",\"Reads order data\",\"Databas..."
+  ],
+  "data change: request-path, saved 2026-12-07-ce84cfeece, standard, at budget.name": [
+    "other words changed: lost [\"Load balancer · 40 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Fargate\",\"Reads order data\",\"Databas..."
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: request-path, saved 2026-12-07-ce84cfeece, standard, at budget.allowance.name": [
+    "other words changed: lost [\"Load balancer · 40 ms\",\"Checkout API · 80 ms\",\"Orders store · 150 ms\"], gained [\"Routes checkout\",\"Ingress, Elastic Load Balancing\",\"Prices the cart\",\"Service, Fargate\",\"Reads order data\",\"Databas..."
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.0.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.1.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.2.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.0.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.3.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.1.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.4.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.2.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.5.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.3.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.6.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.4.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, wide, at layers.7.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.0.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.5.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.1.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.0.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.6.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: shared-responsibility, saved 2026-12-07-ce84cfeece, standard, at layers.7.name": [
+    "other words changed: lost [\"Below the line: Microsoft only\"], gained [\"Customer in every model\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.2.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.1.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.3.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.2.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at vpc": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.4.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.3.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.0.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, standard, at contexts.5.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.4.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at vpc": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.1.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at title": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at subtitle": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: context-map, saved 2026-12-07-ce84cfeece, wide, at contexts.5.does": [
+    "other words changed: lost [\"Relationship between contexts\",\"Upstream (U), downstream (D)\"], gained [\"Upstream (U)\",\"Downstream (D)\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.0.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.2.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.0.name": [
+    "other words changed: lost [\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUMER REDSHIFT Marketing analy..., gained [\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team Redshift\",\"Storage ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.2.name": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUMER REDSHIFT Marketing anal..., gained [\"Order log Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team Redshift\",\"Storage..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.1.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.3.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.5.name": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"CATALOGUE GLUE Catalogue\",\"CONSUMER REDSHIFT Marketing analytics..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team Redshift\",\"Storage ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at title": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.6.name": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.2.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.4.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.6.technology": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at subtitle": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at elements.7.name": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at elements.0.name": [
+    "other words changed: lost [\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",\"CONSUMER REDSHIFT Marketing..., gained [\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team Redshift\",\"Storage ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.3.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.5.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at products.0.owner": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at elements.2.name": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",\"CONSUMER REDSHIFT Marketin..., gained [\"Order log Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team Redshift\",\"Storage..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at products.1.owner": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.4.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at elements.5.name": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"CATALOGUE · GLUE Catalogue\",\"CONSUMER REDSHIFT Marketing ana..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team Redshift\",\"Storage ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.6.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at products.1.port": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"CONSUME..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, standard, at consumers.0.owner": [
+    "other words changed: lost [\"SOURCE AURORA Order log\",\"SOURCE AURORA Accounts\",\"GOVERNANCE IAM Access rules\",\"CATALOGUE GLUE Catalogue\",\"PLATFOR..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Storage S3\",\"Pipelines Glue\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at elements.6.name": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.5.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.7.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at elements.6.technology": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at elements.7.name": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.6.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, wide, at subnets.8.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"Route tables, by number\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at products.0.owner": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.7.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at products.1.owner": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: data-mesh, saved 2026-12-07-ce84cfeece, wide, at products.1.port": [
+    "other words changed: lost [\"SOURCE · AURORA Order log\",\"SOURCE · AURORA Accounts\",\"GOVERNANCE · IAM Access rules\",\"CATALOGUE · GLUE Catalogue\",..., gained [\"Order log Aurora\",\"Accounts Aurora\",\"Access rules IAM\",\"Catalogue Glue\",\"Marketing analytics Owner: Marketing team ..."
+  ],
+  "data change: subnet-plan, saved 2026-12-07-ce84cfeece, standard, at subnets.8.name": [
+    "other words changed: lost [\"1\",\"2\",\"2\",\"1\",\"3\",\"3\",\"1\",\"4\",\"4\",\"1\",\"2\",\"3\",\"4\"], gained [\"Public route table\",\"Route table per zone\"]"
   ]
 }

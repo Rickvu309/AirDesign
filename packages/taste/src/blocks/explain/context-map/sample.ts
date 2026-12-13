@@ -9,13 +9,13 @@ export type Relationship = {
 }
 
 export const insurerTitle = "An anticorruption layer shields Claims from Policy"
-export const insurerSubtitle = "Domain-driven design (DDD) map of a home insurer; Policy is its legacy system"
+export const insurerSubtitle = "Domain-driven design map of a home insurer; Policy is its legacy system"
 
 export const insurerContexts: readonly Context[] = [
-  { name: "Pricing", does: "Rates each quote by risk" },
-  { name: "Policy", does: "Legacy record of policies" },
+  { name: "Pricing", does: "Rates quotes by risk" },
+  { name: "Policy", does: "Legacy policy record" },
   { name: "Claims", does: "Registers and settles claims" },
-  { name: "Customer", does: "Identifies each policyholder" },
+  { name: "Customer", does: "Identifies policyholders" },
   { name: "Billing", does: "Collects premiums" },
   { name: "Payments", does: "External Stripe gateway" },
 ]

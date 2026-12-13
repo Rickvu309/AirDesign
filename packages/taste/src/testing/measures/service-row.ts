@@ -5,6 +5,7 @@ export const capitalInk: Readonly<Record<string, Readonly<Record<"L" | "C", numb
   Inter: { L: 0.7275390625, C: 0.7509765625 },
   "Source Sans 3": { L: 0.6517601465, C: 0.6757601465 },
   "IBM Plex Sans": { L: 0.698, C: 0.722 },
+  "Source Serif 4": { L: 0.67, C: 0.694 },
 }
 
 export function serviceNameInk(
@@ -16,7 +17,8 @@ export function serviceNameInk(
   const label = layers
     .filter(isText)
     .find((layer) => (layer.name === name || layer.name === `${name} words`) && layer.chars.split("\n").includes(name))
-  const ink = capitalInk[label?.fontFamily ?? ""]?.[capital]
+  const family = (label?.fontFamily ?? "").replace(/ (?:Medium|SemiBold|Bold)$/u, "")
+  const ink = capitalInk[family]?.[capital]
   return label === undefined || ink === undefined
     ? []
     : [label.fontSize * ink * Math.min(1920 / slide.w, 1080 / slide.h)]
