@@ -42,6 +42,7 @@ describe("the scripts the guides show", () => {
       "studio",
       "studio",
       "studio",
+      "studio",
     ])
   })
 
