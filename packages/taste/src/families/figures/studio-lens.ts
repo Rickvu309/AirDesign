@@ -20,7 +20,10 @@ const optics = counts({
   vertex: 6,
   id: 18,
   normal: 3,
+  corners: 4,
 })
+
+const axes = figureFacts.triple
 
 const fields = ["azimuth", "elevation", "lens", "target", "zoom", "focus", "aperture"]
 const shape =
@@ -86,13 +89,13 @@ export function readFraming(raw: unknown): { camera: Camera; framing?: Framing }
 type Box = { low: Point; high: Point }
 
 function boxesOf(faces: Float64Array, parts: number) {
-  const low = new Float64Array(3 * (parts + 1)).fill(Infinity),
-    high = new Float64Array(3 * (parts + 1)).fill(-Infinity)
-  const whole = 3 * parts
+  const low = new Float64Array(axes * (parts + 1)).fill(Infinity),
+    high = new Float64Array(axes * (parts + 1)).fill(-Infinity)
+  const whole = axes * parts
   for (let at = 0; at < faces.length; at += optics.stride) {
-    const slot = 3 * partAt(faces[at + optics.id]! + 1)
+    const slot = axes * partAt(faces[at + optics.id]! + 1)
     for (let v = at; v < at + optics.id; v += optics.vertex)
-      for (let k = 0; k < 3; k++) {
+      for (let k = 0; k < axes; k++) {
         const value = faces[v + k]!
         if (value < low[slot + k]!) low[slot + k] = value
         if (value > high[slot + k]!) high[slot + k] = value
@@ -101,10 +104,10 @@ function boxesOf(faces: Float64Array, parts: number) {
       }
   }
   const box = (slot: number): Box | undefined =>
-    low[3 * slot]! <= high[3 * slot]!
+    low[axes * slot]! <= high[axes * slot]!
       ? {
-          low: [low[3 * slot]!, low[3 * slot + 1]!, low[3 * slot + 2]!],
-          high: [high[3 * slot]!, high[3 * slot + 1]!, high[3 * slot + 2]!],
+          low: [low[axes * slot]!, low[axes * slot + 1]!, low[axes * slot + 2]!],
+          high: [high[axes * slot]!, high[axes * slot + 1]!, high[axes * slot + 2]!],
         }
       : undefined
   return { boxes: Array.from({ length: parts }, (_, at) => box(at)), all: box(parts) }
@@ -201,7 +204,7 @@ export function projected(faces: Float64Array, lens: Lens): Float64Array {
   const [cx, cy, cz] = center
   const near = cz + distance * (1 - optics.near)
   const out = new Float64Array(2 * faces.length)
-  const corner = new Float64Array(4 * optics.vertex)
+  const corner = new Float64Array(optics.corners * optics.vertex)
   let used = 0
   const put = (from: Float64Array, at: number) => {
     const k = distance / (distance - (from[at + 2]! - cz))
@@ -218,18 +221,18 @@ export function projected(faces: Float64Array, lens: Lens): Float64Array {
       b = faces[at + optics.vertex + 2]! <= near,
       c = faces[at + 2 * optics.vertex + 2]! <= near
     if (a && b && c) {
-      for (let v = 0; v < 3; v++) put(faces, at + v * optics.vertex)
+      for (let v = 0; v < axes; v++) put(faces, at + v * optics.vertex)
       out[used++] = id
       continue
     }
     if (!a && !b && !c) continue
     const inside = [a, b, c]
     let count = 0
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < axes; k++) {
       const from = at + k * optics.vertex,
-        to = at + ((k + 1) % 3) * optics.vertex
+        to = at + ((k + 1) % axes) * optics.vertex
       if (inside[k]) corner.set(faces.subarray(from, from + optics.vertex), optics.vertex * count++)
-      if (inside[k] !== inside[(k + 1) % 3]) {
+      if (inside[k] !== inside[(k + 1) % axes]) {
         const t = (near - faces[from + 2]!) / (faces[to + 2]! - faces[from + 2]!)
         for (let n = 0; n < optics.vertex; n++)
           corner[optics.vertex * count + n] = faces[from + n]! + (faces[to + n]! - faces[from + n]!) * t
