@@ -1,0 +1,186 @@
+import { limits, type Point } from "@airdesign/doom"
+import { charged, handBackIfDrawn } from "./call-budget.js"
+import { packMarks, type Segment } from "./vector-path.js"
+
+const kinds = ["dots", "diamonds", "stipple", "dashes", "hatch", "crosshatch", "speed"]
+const keys = ["kind", "pitch", "width", "endWidth", "angle"]
+type Tone = { kind: string; pitch: number; width: number; endWidth: number; angle: number }
+type Edge = { a: Point; b: Point; margin: number }
+
+export function readTone(raw: unknown): Tone | undefined {
+  if (typeof raw !== "object" || !raw || Object.keys(raw).some((k) => !keys.includes(k))) return
+  const { kind, pitch, width, endWidth = width, angle = 0 } = raw as Tone
+  if (
+    kinds.includes(kind) &&
+    [pitch, width, endWidth, angle].every(Number.isFinite) &&
+    Math.min(width, endWidth) >= 0 &&
+    Math.max(width, endWidth) > 0 &&
+    Math.max(width, endWidth) < pitch
+  )
+    return { kind, pitch, width, endWidth, angle }
+}
+
+const mid = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
+
+function outline(curve: readonly Segment[], tolerance: number) {
+  const edges: Edge[] = []
+  let start: Point | undefined
+  let prev: Point | undefined
+  function flatten(a: Point, b: Point, c: Point, d: Point, depth: number): boolean {
+    if (edges.length >= limits.svgElements) return false
+    const error = (p: Point, q: Point, r: Point) => Math.hypot(3 * q.x - 2 * p.x - r.x, 3 * q.y - 2 * p.y - r.y) / 3
+    if (Math.max(error(a, b, d), error(d, c, a)) <= tolerance) {
+      edges.push({ a, b: d, margin: tolerance })
+      return true
+    }
+    if (depth === 0) return false
+    const ab = mid(a, b),
+      bc = mid(b, c),
+      cd = mid(c, d)
+    const l = mid(ab, bc),
+      r = mid(bc, cd),
+      m = mid(l, r)
+    return flatten(a, ab, l, m, depth - 1) && flatten(m, r, cd, d, depth - 1)
+  }
+  for (const s of curve) {
+    if (edges.length >= limits.svgElements) return
+    if (s.kind === "move") {
+      if (start) return
+      start = prev = s.to
+      continue
+    }
+    if (!start || !prev) return
+    if (s.kind === "close") {
+      edges.push({ a: prev, b: start, margin: 0 })
+      start = undefined
+    } else {
+      if (s.kind === "cubic") {
+        if (!flatten(prev, s.c1, s.c2, s.to, 16)) return
+      } else edges.push({ a: prev, b: s.to, margin: 0 })
+      prev = s.to
+    }
+  }
+  if (!start && edges.length) return edges
+}
+
+function spans(edges: Edge[], y: number, r: number) {
+  const cuts = []
+  for (const { a, b, margin } of edges) {
+    const [lo, hi] = a.y <= b.y ? [a, b] : [b, a]
+    if (hi.y < y - r - margin || lo.y > y + r + margin) continue
+    const at = (t: number) => lo.x + (hi.x - lo.x) * ((t - lo.y) / (hi.y - lo.y))
+    const x1 = lo.y >= y - r - margin ? lo.x : at(y - r - margin)
+    const x2 = hi.y <= y + r + margin ? hi.x : at(y + r + margin)
+    const turn = lo.y <= y && hi.y > y ? (lo === a ? 1 : -1) : 0
+    cuts.push({ left: Math.min(x1, x2) - margin, right: Math.max(x1, x2) + margin, turn })
+  }
+  const inside = []
+  let winding = 0,
+    right = -Infinity
+  for (const cut of cuts.sort((a, b) => a.left - b.left)) {
+    if (winding && cut.left > right) inside.push({ left: right, right: cut.left })
+    right = Math.max(right, cut.right)
+    winding += cut.turn
+  }
+  return inside
+}
+
+function polygon(...points: Point[]): Segment[] {
+  return [
+    { kind: "move", to: points[0]! },
+    ...points.slice(1).map((to) => ({ kind: "line" as const, to })),
+    { kind: "close" },
+  ]
+}
+
+function dot({ x, y }: Point, r: number): Segment[] {
+  const k = 0.55228475 * r
+  const arc = (a: number, b: number, c: number, d: number, u: number, v: number): Segment => ({
+    kind: "cubic",
+    c1: { x: x + a, y: y + b },
+    c2: { x: x + c, y: y + d },
+    to: { x: x + u, y: y + v },
+  })
+  return [
+    { kind: "move", to: { x: x + r, y } },
+    arc(r, k, k, r, 0, r),
+    arc(-k, r, -r, k, -r, 0),
+    arc(-r, -k, -k, -r, 0, -r),
+    arc(k, -r, r, -k, r, 0),
+    { kind: "close" },
+  ]
+}
+
+function screen(out: Segment[][], outline: Edge[], { kind, angle, pitch, width, endWidth }: Tone) {
+  const radians = ((angle % 360) * Math.PI) / 180
+  const c = Math.cos(radians),
+    s = Math.sin(radians)
+  const rotate = ({ x, y }: Point) => ({ x: c * x + s * y, y: c * y - s * x })
+  const p = (x: number, y: number) => ({ x: c * x - s * y, y: c * y + s * x })
+  const edges = outline.map(({ a, b, margin }) => ({ a: rotate(a), b: rotate(b), margin }))
+  const left = Math.min(...edges.map((e) => e.a.x))
+  const top = Math.min(...edges.map((e) => e.a.y))
+  const height = Math.max(...edges.map((e) => e.a.y)) - top
+  const rows = Math.max(1, Math.floor(height / pitch))
+  if (!Number.isFinite(left + top + height + rows) || rows > limits.svgElements || rows * edges.length > 2_000_000)
+    return false
+  let seed = 1
+  const noise = () => {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  for (let i = 0; i < rows; i++) {
+    const y = top + height / 2 + (i - (rows - 1) / 2) * pitch
+    const r = (width + (endWidth - width) * (rows === 1 ? 0.5 : i / (rows - 1))) / 2
+    if (!r) continue
+    const spread = kind === "stipple" ? (pitch - 2 * r) * 0.36 : 0
+    for (const { left: from, right: to } of spans(edges, y, r + spread)) {
+      if (out.length >= limits.svgElements) return false
+      if (kind === "speed") out.push(polygon(p(from, y - r), p(to, y), p(from, y + r)))
+      else if (kind === "hatch" || kind === "crosshatch")
+        out.push(polygon(p(from, y - r), p(to, y - r), p(to, y + r), p(from, y + r)))
+      else {
+        const half = kind === "dashes" ? Math.max(r, pitch * 0.36) : r + spread
+        const first = Math.ceil((from + half - left) / pitch - 0.5)
+        const last = Math.floor((to - half - left) / pitch - 0.5)
+        if (
+          !Number.isSafeInteger(first) ||
+          !Number.isSafeInteger(last) ||
+          last - first + 1 > limits.svgElements - out.length
+        )
+          return false
+        for (let j = first; j <= last; j++) {
+          const x = left + (j + 0.5) * pitch
+          if (kind === "diamonds") out.push(polygon(p(x - r, y), p(x, y - r), p(x + r, y), p(x, y + r)))
+          else if (kind === "dashes")
+            out.push(polygon(p(x - half, y - r), p(x + half, y - r), p(x + half, y + r), p(x - half, y + r)))
+          else if (kind === "stipple")
+            out.push(dot(p(x + (2 * noise() - 1) * spread, y + (2 * noise() - 1) * spread), r * (0.5 + noise() * 0.5)))
+          else out.push(dot(p(x, y), r))
+        }
+      }
+    }
+  }
+  return true
+}
+
+export async function toneLayers(curve: readonly Segment[], tone: Tone) {
+  const marks: Segment[][] = []
+  const ok = charged(() => {
+    const edges = outline(curve, Math.min(0.05, tone.pitch / 100))
+    return (
+      edges &&
+      screen(marks, edges, tone) &&
+      (tone.kind !== "crosshatch" || screen(marks, edges, { ...tone, angle: tone.angle + 90 }))
+    )
+  })
+  if (!ok) return
+  const layers = []
+  for (let i = 0; i < marks.length; i += 128) {
+    await handBackIfDrawn()
+    const parts = charged(() => packMarks(marks.slice(i, i + 128)))
+    if (!parts.length) return
+    layers.push(...parts)
+  }
+  return layers
+}

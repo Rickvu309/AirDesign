@@ -4,6 +4,7 @@ import { doomRefused, refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { defineOperation, type OperationContext } from "../operation.js"
 import { markLayers, pieces, segmentsOf } from "../vector-path.js"
+import { readTone, toneLayers } from "../vector-tone.js"
 
 type Fields = Record<string, unknown>
 const object = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v)
@@ -63,7 +64,7 @@ export const draw = defineOperation({
       await handBackIfDrawn()
       const field = "paths[" + String(i) + "]"
       if (!object(item)) return invalid(at, field, "Give a path with d or points and its paint.")
-      const { d, points, marks, target, ...look } = item
+      const { d, points, marks, tone, target, ...look } = item
       const extra = Object.keys(look).find((k) => !looks.has(k))
       if (extra)
         return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
@@ -96,9 +97,22 @@ export const draw = defineOperation({
           field,
           "Give either complete SVG path commands starting with M or at least two [x,y] or [x,y,width] points. Use nonnegative widths throughout.",
         )
+      const pattern = readTone(tone)
+      if (
+        tone !== undefined &&
+        (!pattern ||
+          typeof d !== "string" ||
+          target !== undefined ||
+          Object.keys(look).some((k) => !["fill", "name", "opacity"].includes(k)))
+      )
+        return invalid(
+          at,
+          field + ".tone",
+          "Use a closed d, fill and tone with kind, pitch, width and optional endWidth and angle. Keep widths below the pitch. See manga.",
+        )
       const open = marks ? !marks.every((mark: string) => /[zZ]\s*$/.test(mark)) : curve.at(-1)?.kind !== "close"
       if (target === undefined && look.fill === undefined && look.stroke === undefined) {
-        if (open) look.stroke = "text"
+        if (open && !pattern) look.stroke = "text"
         else look.fill = "text"
       }
       if (
@@ -110,12 +124,22 @@ export const draw = defineOperation({
       if (look.stroke !== undefined && look.stroke !== "none" && look.strokeWidth === undefined && target === undefined)
         look.strokeWidth = 2
       if (typeof look.strokeWidth === "number") look.strokeWidth *= scale
-      const layers = marks
-        ? markLayers(marks)
-        : pieces(
-            curve,
-            target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
-          )
+      const layers = pattern
+        ? await toneLayers(curve, pattern)
+        : marks
+          ? markLayers(marks)
+          : pieces(
+              curve,
+              target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
+            )
+      if (!layers)
+        return invalid(
+          at,
+          field + ".tone",
+          "Close each contour with Z and simplify the outline or increase pitch to stay within 10000 marks.",
+        )
+      if (pattern && !layers.length)
+        return invalid(at, field + ".tone", "No marks fit inside the outline. Reduce pitch or width.")
       if (!layers.length && marks)
         return invalid(at, field + ".marks", "Each mark must be a complete visible SVG path that fits one layer.")
       if (!layers.length)
