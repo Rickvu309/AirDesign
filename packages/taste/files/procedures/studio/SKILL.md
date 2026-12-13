@@ -29,14 +29,14 @@ insert({kind:"block",block:"figure",parent:slide,camera:{azimuth:35,elevation:42
 - Give parts a unique `name`, `material` and `shape`. Materials need a `name` and `pattern`, hex `color` (6 digits) or `finish` (steel, chrome, aluminum, copper, brass, rubber, plastic, enamel, glass). Tune `metalness`, `roughness`, `coat`, `transmission` (0 to 1). Only the nearest glass shows. Put solids behind it. `emission` (0 to 8) brightens the surface alone.
 - `studio.light` points to the source [right,down,toward viewer]. Set `exposure` 0.1 to 4 and `ground` 0 to 1 for a soft floor shadow.
 - In `studio.shadows`, `softness` blurs edges (0 to 1, default 0.4). `occlusion` darkens creases (0 to 1, default 1) within `radius` model units (about a third of the model by default). Glass casts faint shadows.
-- Add `grain:{kind:"turned",pitch:0.24,strength:0.45}` to a material. `kind:"brushed"` draws along local x.
+- Try `grain:{kind:"turned",pitch:0.24,strength:0.45}` on materials. `kind:"brushed"` draws along local x.
 - Try `{name:"Walnut",pattern:{kind:"wood",pitch:1.5}}`. Choose wood, stone, marble, carbon (fiber weave), knurl, grille, fabric, leather, frosted, sandblasted or galvanized. Override a pattern’s finish with `finish` or material values.
-- Patterns follow the part. Set local `pitch` (0.01 to 5,000), `strength` for color variation and `bump` for relief (both 0 to 1). All default to 1. Try 12 to 20 repeats per face, fewer for marble. Grille holes are shaded. For openings use an extrude with holes.
-- Local z points up. Center a `box` (`size:[w,d,h]`) or `cylinder` (`radius,height`, optional `bore`). Round either with `bevel` or cut flat box edges with `chamfer`. Use `sphere` (`radius`), `torus` (`radius,tube`), `lathe` (closed `profile` of [z,radius]) or `tube` (`points,radius`, `smooth:false` for straight spans). Round shapes take 8 to 128 `segments`.
+- Set local `pitch` (0.01 to 5,000), `strength` for color variation and `bump` for relief (both 0 to 1). All default to 1. Try 12 to 20 repeats. Grille holes are shaded. For openings use an extrude with holes.
+- Local z points up. Center a `box` (`size:[w,d,h]`) or `cylinder` (`radius,height`, optional `bore`). Round either with `bevel` or cut flat box edges with `chamfer`. Use `sphere` (`radius`), `torus` (`radius,tube`), `lathe` (closed `profile` of [z,radius]) or `tube` (`points,radius`, `smooth:false` for straight spans). Use 8 to 128 `segments` on curves.
 - `wall` opens a `tube` or `lathe` inward. Keep radius below bend radius. Try `{kind:"tube",points:[[0,0,0],[3,0,2],[5,0,5]],radius:0.6,wall:0.12}`. Give the outer lathe `profile` only. Start on axis to close the base.
 - A `loft` joins 2 to 64 oval `sections` rising ≥0.01 per step. Give [z,rx,ry], optionally adding cx,cy then twist in degrees (≤90° change per step). Raise `power` from 2 to 8 for rounded boxes.
 - An `extrude` raises an [x,y] `outline` by `height`. Keep `holes:[{center:[0,0],radius:3,segments:24},{outline:[[6,0],[8,0],[8,2],[6,2]]}]` separate and inside (64 holes, 768 points total). Keep `bevel` or `chamfer` below half the thinnest wall.
-- On a cylinder, sphere, torus or lathe, `sweep` keeps 1 to 360 degrees counterclockwise from local +x. For a spring use `{kind:"helix",radius:4,tube:0.35,height:12,turns:10,segments:24}`. Space turns a wire diameter apart.
+- On a cylinder, sphere, torus or lathe, `sweep` keeps 1 to 360 degrees counterclockwise from local +x. Try `{kind:"helix",radius:4,tube:0.35,height:12,turns:10,segments:24}`. Space turns a wire diameter apart.
 - For `{kind:"mesh",vertices:[[x,y,z],...],faces:[[0,1,2],...]}` share seam vertices. List 3 or 4 indices per face counterclockwise from outside. `subdivide` 1 to 4 rounds the cage (Loop for triangles alone, Catmull-Clark otherwise). Try 2 (32 triangles per quad). Sharpen with `creases:[[0,1],...]`. `smooth` sets the shading angle (0 to 180°, default 40). Unit `normals` per vertex require triangles without `subdivide`, `creases` or `smooth`.
 - Apply `scale`, `rotate` (x,y,z degrees), then `at`. `repeat:{count,turn,center,step}` rotates around world z at `center` and adds `step`. Count includes the first.
 - `highlight` mutes all but one part or group. Stay under 65,536 bytes, with up to 200 parts, 64 materials and 120,000 triangles.
@@ -110,7 +110,7 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Steel
 
 Reuse `studio`, `parts`, `groups`. Vary `camera`, `pose`, `highlight` or `pins`. One slide per call. Smart Move crossfades poses in present mode and guest links. Exports keep each pose.
 
-Set `pose.apart` from 0 to 1. In `pose.parts`, name a part or group with `on`. Give `offset` and `about` as [x,y,z] within ±5000. `turn` takes [x,y,z] degrees within ±360 around `about` or the mean part position.
+Set `pose.apart` from 0 to 1. In `pose.parts`, name a part or group with `on`. `offset` and `about` take [x,y,z] within ±5000. `turn` takes [x,y,z] degrees within ±360 around `about` or the mean part position.
 
 ```
 const materials=["steel","copper"].map(finish=>({name:finish,finish}));
@@ -142,7 +142,7 @@ insert({kind:"block",block:"figure",parent:slide,studio:{materials:[{name:"Al",f
 
 ## Print on a part
 
-`print` takes up to 48 lines per part, 160 per scene. Give `text` (1 to 64 basic Latin characters), cap height `size`, local centre `at` and `facing` (±x, ±y or ±z). For `wrap` x, y or z put `at` on that axis. Optional `turn` in degrees, hex `color` or ink `material`. Use Geist (default, supports `bold:true`), Source Serif 4 or Source Code Pro. Check `findings` for substitutions. On +z place hour h at [-r*sin(30h°), r*cos(30h°), z].
+`print` takes up to 48 lines per part, 160 per scene. Give `text` (1 to 64 basic Latin characters), cap height `size`, local centre `at` and `facing` (±x, ±y or ±z). For `wrap` x, y or z put `at` on that axis. Optional `turn` in degrees, hex `color` or ink `material`. Use Geist (default, supports `bold:true`), Source Serif 4 or Source Code Pro. Check `findings` for substitutions.
 
 ```
 const slide=insert({kind:"slide"});
