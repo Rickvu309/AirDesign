@@ -322,6 +322,11 @@
       "files": ["tests/browser/font-layout/unicode/LICENSE.txt"]
     },
     {
+      "name": "Glyph outlines of Geist, Source Serif 4 and Source Code Pro, read from the served fonts so studio figures print text",
+      "licence": "OFL-1.1",
+      "files": ["packages/taste/files/fonts/print-glyphs.json", "packages/taste/files/fonts/print-glyphs-OFL.txt"]
+    },
+    {
       "name": "Geist font, bundled with the API for painting slides",
       "licence": "OFL-1.1",
       "files": ["apps/api/fonts/Geist-OFL.txt"]
