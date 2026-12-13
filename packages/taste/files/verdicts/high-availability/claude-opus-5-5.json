@@ -1,7 +1,7 @@
 {
   "block": "high-availability",
   "definition": "sha256:308a6eb301df3664abb28c178217542fb5f0eb2f57e635004d7db45a50e87340",
-  "checklist": "sha256:fb59f0eadf543ac48102bde5efcc6829f8c9239a01e3a3c833e4c2815f12dfe6",
+  "checklist": "sha256:3b3ed21dd020219cb5bcb54b6c8808b48b9285d220b5563bed31ff26a8f1b275",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-opus-5-5"
@@ -14,31 +14,31 @@
     "house": {
       "high-availability-one-region": {
         "answer": "yes",
-        "evidence": "Header 'AWS Region eu-west-1 (Ireland)' sits over two zone bands, eu-west-1a and eu-west-1b. A note under the ALB says 'Normally both zones serve traffic'."
+        "evidence": "Heading 'AWS Region eu-west-1 (Ireland)' contains bands eu-west-1a and eu-west-1b, and a note under Checkout ALB says 'Normally both zones serve traffic'."
       },
       "high-availability-mirrored-roles": {
         "answer": "yes",
-        "evidence": "EC2 1a and EC2 1b are both 'Web server' in the same column, and Old primary and New primary (promoted RDS standby) pair in the database column."
+        "evidence": "EC2 1a pairs with EC2 1b as Web server in the same column, and Old primary pairs with New primary as RDS database in the right column."
       },
       "high-availability-shared-group": {
-        "answer": "no",
-        "evidence": "The Auto Scaling group and RDS Multi-AZ appear only in a right-aligned text note ('span both zones'). No drawn boundary or band spans the two zone rows, and the ALB's scope is shown only by its two lines."
+        "answer": "yes",
+        "evidence": "The region heading line states 'Auto Scaling group and RDS Multi-AZ span both zones'; Checkout ALB sits once outside both zone bands and feeds each."
       },
       "high-availability-health-and-route": {
         "answer": "yes",
-        "evidence": "The 1a band is headed with an X icon and 'eu-west-1a is offline', and its link is a grey dashed 'Check failed HTTP' line. The blue 'Check passed HTTP' line continues to EC2 1b and then over SQL to New primary."
+        "evidence": "eu-west-1a is marked with an X and 'is offline'; the ALB's dashed 'Check failed HTTP' goes to EC2 1a while the blue 'Check passed HTTP' continues to EC2 1b and on via SQL to New primary."
       },
       "high-availability-scoped-path": {
         "answer": "yes",
-        "evidence": "Only the ALB, the web servers and the database replicas are shown. The single data-role difference, Old primary versus Promoted RDS standby, is exactly what the surviving 1b path depends on."
+        "evidence": "Only web servers and the database pair are drawn; the data difference shown (Old primary versus Promoted RDS standby) is exactly what the surviving SQL route needs."
       },
       "high-availability-key": {
         "answer": "yes",
-        "evidence": "The dashed grey versus solid blue difference is explained in place by 'Check failed' / 'Check passed' and the zone headers 'is offline' / 'serves traffic', so no separate key is needed."
+        "evidence": "Dashed grey lines are labelled Check failed and the thick blue ones Check passed, the zone bands carry offline and serves-traffic captions, so the blue surviving route reads without any key."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "The title and the region header are near-black bold on white. The grey note and the greyed 1a labels are mid-dark grey on white or very light grey, well above 4.5:1."
+        "evidence": "The title and region heading are near-black on white; the blue 'eu-west-1b serves traffic' caption on the pale grey band is a saturated dark blue well above 4.5:1."
       }
     }
   },
@@ -167,6 +167,46 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text like 'Region, zone or group' is dark grey on white, clearly readable."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:308a6eb301df3664abb28c178217542fb5f0eb2f57e635004d7db45a50e87340",
+      "checklist": "sha256:fb59f0eadf543ac48102bde5efcc6829f8c9239a01e3a3c833e4c2815f12dfe6",
+      "images": {
+        "house": "sha256:dab8db96de447293973f18160b632b170b5144faf1551d550c765838cd1d1d0e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "high-availability-one-region": {
+            "answer": "yes",
+            "evidence": "Header 'AWS Region eu-west-1 (Ireland)' sits over two zone bands, eu-west-1a and eu-west-1b. A note under the ALB says 'Normally both zones serve traffic'."
+          },
+          "high-availability-mirrored-roles": {
+            "answer": "yes",
+            "evidence": "EC2 1a and EC2 1b are both 'Web server' in the same column, and Old primary and New primary (promoted RDS standby) pair in the database column."
+          },
+          "high-availability-shared-group": {
+            "answer": "no",
+            "evidence": "The Auto Scaling group and RDS Multi-AZ appear only in a right-aligned text note ('span both zones'). No drawn boundary or band spans the two zone rows, and the ALB's scope is shown only by its two lines."
+          },
+          "high-availability-health-and-route": {
+            "answer": "yes",
+            "evidence": "The 1a band is headed with an X icon and 'eu-west-1a is offline', and its link is a grey dashed 'Check failed HTTP' line. The blue 'Check passed HTTP' line continues to EC2 1b and then over SQL to New primary."
+          },
+          "high-availability-scoped-path": {
+            "answer": "yes",
+            "evidence": "Only the ALB, the web servers and the database replicas are shown. The single data-role difference, Old primary versus Promoted RDS standby, is exactly what the surviving 1b path depends on."
+          },
+          "high-availability-key": {
+            "answer": "yes",
+            "evidence": "The dashed grey versus solid blue difference is explained in place by 'Check failed' / 'Check passed' and the zone headers 'is offline' / 'serves traffic', so no separate key is needed."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "The title and the region header are near-black bold on white. The grey note and the greyed 1a labels are mid-dark grey on white or very light grey, well above 4.5:1."
           }
         }
       }

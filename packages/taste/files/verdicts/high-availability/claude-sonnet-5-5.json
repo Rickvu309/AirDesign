@@ -1,7 +1,7 @@
 {
   "block": "high-availability",
   "definition": "sha256:308a6eb301df3664abb28c178217542fb5f0eb2f57e635004d7db45a50e87340",
-  "checklist": "sha256:fb59f0eadf543ac48102bde5efcc6829f8c9239a01e3a3c833e4c2815f12dfe6",
+  "checklist": "sha256:3b3ed21dd020219cb5bcb54b6c8808b48b9285d220b5563bed31ff26a8f1b275",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -13,32 +13,32 @@
   "answers": {
     "house": {
       "high-availability-one-region": {
-        "answer": "no",
-        "evidence": "Region eu-west-1 (Ireland) and zones eu-west-1a and 1b are named, but 1a is drawn offline with a dashed failed link; normal-state traffic in both zones is only a caption under Checkout ALB, not shown."
+        "answer": "yes",
+        "evidence": "Heading AWS Region eu-west-1 (Ireland) holds zones eu-west-1a and eu-west-1b, and the note under Checkout ALB says Normally both zones serve traffic."
       },
       "high-availability-mirrored-roles": {
         "answer": "yes",
-        "evidence": "EC2 1a pairs with EC2 1b (Web server) and Old primary with New primary (RDS database/Promoted RDS standby), stacked in matching positions."
+        "evidence": "EC2 1a pairs with EC2 1b (both Web server) and Old primary pairs with New primary (RDS), stacked in matching positions in each zone."
       },
       "high-availability-shared-group": {
-        "answer": "no",
-        "evidence": "The Auto Scaling group and RDS Multi-AZ spanning both zones appears only as a grey caption at the top right; no band or boundary visibly spans the two zones."
+        "answer": "yes",
+        "evidence": "The region heading right side says Auto Scaling group and RDS Multi-AZ span both zones, and the Checkout ALB sits outside both zones with lines reaching each."
       },
       "high-availability-health-and-route": {
         "answer": "yes",
-        "evidence": "eu-west-1a is offline with dashed Check failed HTTP from Checkout ALB, while the blue Check passed HTTP line continues through EC2 1b to the New primary."
+        "evidence": "eu-west-1a is offline with an X icon and a dashed Check failed line; the blue Check passed line goes through eu-west-1b to EC2 1b and New primary."
       },
       "high-availability-scoped-path": {
         "answer": "yes",
-        "evidence": "Only the load balancer, web server and database tiers are shown, and the Old primary versus Promoted RDS standby difference matters because it decides the surviving SQL route."
+        "evidence": "Only the web server and database replicas per zone are drawn; the data role is called out as Old primary versus Promoted RDS standby because it affects the surviving route."
       },
       "high-availability-key": {
         "answer": "yes",
-        "evidence": "The dashed grey route is labelled Check failed HTTP and ends in the grey zone tab 'eu-west-1a is offline' with a cross icon; the solid blue route is labelled Check passed HTTP and ends in the blue tab 'eu-west-1b serves traffic' with a tick icon."
+        "evidence": "Dashed grey lines are labelled Check failed and the zone header says offline; the heavy blue route is labelled Check passed and serves traffic; no key drawn."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Dark navy headline and region title on white, and the grey zone tab text on light grey exceeds 4.5:1."
+        "evidence": "The dark navy title and region heading are on white, and the grey subtitle text on the right is a mid-dark grey on white well above 4.5:1."
       }
     }
   },
@@ -167,6 +167,46 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Dark key text on white."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:308a6eb301df3664abb28c178217542fb5f0eb2f57e635004d7db45a50e87340",
+      "checklist": "sha256:fb59f0eadf543ac48102bde5efcc6829f8c9239a01e3a3c833e4c2815f12dfe6",
+      "images": {
+        "house": "sha256:dab8db96de447293973f18160b632b170b5144faf1551d550c765838cd1d1d0e"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "high-availability-one-region": {
+            "answer": "no",
+            "evidence": "Region eu-west-1 (Ireland) and zones eu-west-1a and 1b are named, but 1a is drawn offline with a dashed failed link; normal-state traffic in both zones is only a caption under Checkout ALB, not shown."
+          },
+          "high-availability-mirrored-roles": {
+            "answer": "yes",
+            "evidence": "EC2 1a pairs with EC2 1b (Web server) and Old primary with New primary (RDS database/Promoted RDS standby), stacked in matching positions."
+          },
+          "high-availability-shared-group": {
+            "answer": "no",
+            "evidence": "The Auto Scaling group and RDS Multi-AZ spanning both zones appears only as a grey caption at the top right; no band or boundary visibly spans the two zones."
+          },
+          "high-availability-health-and-route": {
+            "answer": "yes",
+            "evidence": "eu-west-1a is offline with dashed Check failed HTTP from Checkout ALB, while the blue Check passed HTTP line continues through EC2 1b to the New primary."
+          },
+          "high-availability-scoped-path": {
+            "answer": "yes",
+            "evidence": "Only the load balancer, web server and database tiers are shown, and the Old primary versus Promoted RDS standby difference matters because it decides the surviving SQL route."
+          },
+          "high-availability-key": {
+            "answer": "yes",
+            "evidence": "The dashed grey route is labelled Check failed HTTP and ends in the grey zone tab 'eu-west-1a is offline' with a cross icon; the solid blue route is labelled Check passed HTTP and ends in the blue tab 'eu-west-1b serves traffic' with a tick icon."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Dark navy headline and region title on white, and the grey zone tab text on light grey exceeds 4.5:1."
           }
         }
       }

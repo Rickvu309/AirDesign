@@ -20,7 +20,8 @@ export function routeLook(line: Child, lit: boolean, failed = false): Child {
         })()
       : undefined
   return drawBlock({
-    ...line,
+    type: line.type,
+    name: line.name,
     props: {
       ...line.props,
       ...(Array.isArray(strokes)

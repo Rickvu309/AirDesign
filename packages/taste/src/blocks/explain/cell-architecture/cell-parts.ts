@@ -1,7 +1,4 @@
 import type { Item } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 import { quote } from "../../../tree/index.js"
@@ -121,11 +118,4 @@ export function cellParts(
     links,
     failed: roles.map(({ name }) => roleIn(name, failed)),
   }
-}
-
-export function cellKey(kit: Kit): Child {
-  const entries: LegendEntry[] = [
-    { part: "swatch", props: { mark: "highlighted-node" }, words: "Shaded: part of the failed cell" },
-  ]
-  return kit.part("legend", { name: "Key", entries, sampleSize: "diagram" }, { sizing: { w: "hug", h: "hug" } })
 }

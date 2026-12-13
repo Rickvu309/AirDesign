@@ -1,7 +1,7 @@
 {
   "block": "tenancy-model",
   "definition": "sha256:696b1ddf7d40d4c978134582b32cf6d6c8702ea06e7dff169d6b58ccc9e165e5",
-  "checklist": "sha256:f40e4f4a340bd0ef91c1ca68c8c21a3b223634f5c8d1e11ded72b7e1a0e9b866",
+  "checklist": "sha256:cb44088e396dbadcb5be1bfdb3f2c8a3f4bebf90b11be7b79445820a0d5d0c48",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,31 +14,31 @@
     "house": {
       "tenancy-model-assignment": {
         "answer": "yes",
-        "evidence": "Acme and Birch lines go to Shop app and on to Shared orders (box titled Acme, Birch); the thick blue Cobalt line goes to Shop app and on to Cobalt orders."
+        "evidence": "Acme and Birch arrows (grey) and Cobalt arrow (blue) all enter Shop app, then Acme and Birch go to Shared orders and Cobalt goes to Cobalt orders."
       },
       "tenancy-model-tier-model": {
         "answer": "yes",
-        "evidence": "Frames read App tier (pooled) and Storage tier (bridged)."
+        "evidence": "Headings say App tier (pooled) and Storage tier (bridged), so each tier names its assignment model."
       },
       "tenancy-model-silo-owner": {
         "answer": "yes",
-        "evidence": "The Cobalt orders database sits in a frame labelled Cobalt only, naming its single tenant."
+        "evidence": "The siloed Cobalt orders database sits in a box titled Cobalt only, tied to the Cobalt Premium plan tenant by the blue route."
       },
       "tenancy-model-shared-zone": {
         "answer": "yes",
-        "evidence": "Shared orders sits in a box titled Acme, Birch, naming its tenants; the pooled Shop app takes HTTPS from all three tenants."
+        "evidence": "Shared orders sits in a box titled Acme, Birch, and the pooled App tier box holds Shop app, reached by lines from Acme, Birch and Cobalt."
       },
       "tenancy-model-bridge-mapping": {
         "answer": "yes",
-        "evidence": "The bridged Storage tier shows the shared Acme, Birch database and the separate Cobalt only database side by side."
+        "evidence": "The bridged storage tier shows both the shared Shared orders Aurora database and the tenant-specific Cobalt orders Aurora database."
       },
       "tenancy-model-sharing-key": {
         "answer": "yes",
-        "evidence": "Grey arrows from Acme and Birch and the blue arrows from Cobalt are labelled HTTPS and PostgreSQL in place; frames are titled App tier (pooled), Storage tier (bridged), 'Acme, Birch' and 'Cobalt only', and the blue path matches the headline's premium tenant."
+        "evidence": "Lines are labelled HTTPS and PostgreSQL in place; the heavy blue route is the Cobalt premium tenant path the title is about; no key is drawn."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline on white and slate tier labels such as Tenants and Storage tier (bridged) pass 4.5:1."
+        "evidence": "Bold dark navy title on white; the grey tier headings above the boxes are dark enough on white."
       }
     }
   },
@@ -183,6 +183,46 @@
           "tenancy-model-sharing-key": {
             "answer": "yes",
             "evidence": "The only line style is the dashed frame (around the app tier and the two storage groups), and the key explains it ('Dashed frame: the tenants it serves, or every tenant for a tier') and defines the 'Bridged' term. HTTPS and PostgreSQL arrows are labelled on the lines, and the orange and magenta icons sit inside cards that name their service (CONTAINERS, DATABASE, AURORA), so nothing is repeated."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:696b1ddf7d40d4c978134582b32cf6d6c8702ea06e7dff169d6b58ccc9e165e5",
+      "checklist": "sha256:f40e4f4a340bd0ef91c1ca68c8c21a3b223634f5c8d1e11ded72b7e1a0e9b866",
+      "images": {
+        "house": "sha256:c53155e15b24be622d99a705a5de56c5239e516cbe0113af11f011ab11dbe86c"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "tenancy-model-assignment": {
+            "answer": "yes",
+            "evidence": "Acme and Birch lines go to Shop app and on to Shared orders (box titled Acme, Birch); the thick blue Cobalt line goes to Shop app and on to Cobalt orders."
+          },
+          "tenancy-model-tier-model": {
+            "answer": "yes",
+            "evidence": "Frames read App tier (pooled) and Storage tier (bridged)."
+          },
+          "tenancy-model-silo-owner": {
+            "answer": "yes",
+            "evidence": "The Cobalt orders database sits in a frame labelled Cobalt only, naming its single tenant."
+          },
+          "tenancy-model-shared-zone": {
+            "answer": "yes",
+            "evidence": "Shared orders sits in a box titled Acme, Birch, naming its tenants; the pooled Shop app takes HTTPS from all three tenants."
+          },
+          "tenancy-model-bridge-mapping": {
+            "answer": "yes",
+            "evidence": "The bridged Storage tier shows the shared Acme, Birch database and the separate Cobalt only database side by side."
+          },
+          "tenancy-model-sharing-key": {
+            "answer": "yes",
+            "evidence": "Grey arrows from Acme and Birch and the blue arrows from Cobalt are labelled HTTPS and PostgreSQL in place; frames are titled App tier (pooled), Storage tier (bridged), 'Acme, Birch' and 'Cobalt only', and the blue path matches the headline's premium tenant."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headline on white and slate tier labels such as Tenants and Storage tier (bridged) pass 4.5:1."
           }
         }
       }

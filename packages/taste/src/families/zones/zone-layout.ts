@@ -512,18 +512,19 @@ export function zoneLayout(
       return style === false ? [] : [[`${keyFor(link.from)} to ${keyFor(link.to)}`, style === true ? "dash" : style]]
     }),
   )
-  const lines =
-    tiled || anatomy
-      ? litLines(dashedLines(laid.lines, dashes), { links, path: emphasisePath ? path : [], offline, keyFor })
-      : dashedLines(laid.lines, dashes)
+  const lightUp = (drawn: readonly Child[]) =>
+    tiled || anatomy ? litLines(drawn, { links, path: emphasisePath ? path : [], offline, keyFor }) : drawn
+  const lines = lightUp(dashedLines(laid.lines, dashes))
   const frames =
     stacks === undefined ? [] : bandFrames(stacks.bands, columns, zoneSides, ancestors, cardTop, keyFor, kit)
   const upright =
     stacks === undefined
       ? []
-      : dashedLines(
-          verticalLinks(stacks.links, columns, cardTop, keyFor, kit, plainLabels, emphasisePath ? path : [], visual),
-          dashes,
+      : lightUp(
+          dashedLines(
+            verticalLinks(stacks.links, columns, cardTop, keyFor, kit, plainLabels, emphasisePath ? path : [], visual),
+            dashes,
+          ),
         )
   const drawing: LayoutFrame =
     bands.length === 0

@@ -77,7 +77,7 @@
     },
     {
       "id": "tenancy-model-sharing-key",
-      "rule": "Can a reader tell every line style, border and mark from a label in place, read the one heavier coloured route as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
+      "rule": "Can a reader tell every line style, border and mark from a label in place, read any heavier coloured route as the relationship the slide is about, and find a key only for a mark that has two plausible readings, repeating nothing already labelled?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Diagramming practices / Provide a legend and Design for accessibility."

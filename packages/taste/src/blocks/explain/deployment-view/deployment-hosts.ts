@@ -1,7 +1,4 @@
 import type { Item } from "../../../tree/index.js"
-import type { Child } from "../../../tree/index.js"
-import type { Kit } from "../../../parts/index.js"
-import type { LegendEntry } from "../../../parts/index.js"
 import type { Refuse, Zone, ZonePart } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
 import { quote } from "../../../tree/index.js"
@@ -94,22 +91,5 @@ export function deploymentParts(
       ...(within.trim() === "" ? {} : { within: heading(within) }),
     })),
     links,
-  }
-}
-
-const keyEntries: readonly LegendEntry[] = [
-  { part: "swatch", props: { mark: "group" }, words: "Dashed frame: deployment node (×n = instance count)" },
-  { part: "swatch", props: { mark: "part" }, words: "Card: container instance" },
-]
-
-export function deploymentKey(kit: Kit): { readonly child: Child; readonly height: number } {
-  const lines = keyEntries.map(({ words }) => Math.ceil(kit.labelSize(words, "caption").h))
-  return {
-    child: kit.part(
-      "legend",
-      { name: "Key", entries: [...keyEntries], sampleSize: "diagram" },
-      { sizing: { w: "hug", h: "hug" } },
-    ),
-    height: Math.max(...lines) + kit.number("{space.100}"),
   }
 }

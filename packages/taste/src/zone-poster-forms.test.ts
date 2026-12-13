@@ -77,7 +77,7 @@ describe("posters that trace a route", () => {
     const laid = laidBlock("high-availability", twoZones)
     expect(laid.problems).toEqual([])
     expect(laid.names).not.toContain("Steps")
-    expect(laid.names).toContain("Key mark 2")
+    expect(laid.names).not.toContain("Key mark 1")
     expect(largest(laid.texts)).toBeGreaterThan(24)
   })
 })

@@ -283,7 +283,6 @@ export const migrationCurrentTarget = defineBlock({
       if (current.length > poster.panel) cut("current", `the poster takes up to ${String(poster.panel)} parts a panel`)
       if (target.length > poster.panel) cut("target", `the poster takes up to ${String(poster.panel)} parts a panel`)
       const marks: readonly PosterMark[] = [
-        { mark: "frame", words: "Dashed frame: state" },
         { mark: "words", words: "ID: one part in both states" },
         ...used.map((status) => ({ mark: "words" as const, words: `${status}: ${meaning[status]}` })),
       ]

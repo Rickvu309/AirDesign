@@ -1,7 +1,7 @@
 {
   "block": "hub-and-spoke-network",
   "definition": "sha256:99bd25ca1cb7618034f5082c4d7e033d08f4385a7fea814cee4cdc71883d34c8",
-  "checklist": "sha256:3b244412454143790d53d67b4722e0e991ffd739bd0c47a425ebfa32cd3e1339",
+  "checklist": "sha256:0a422933e4f417f700476d0b4c29af6f781807a3381ca3cf8cd9d54f8a89b02d",
   "judge": {
     "vendor": "anthropic",
     "model": "claude-sonnet-5-5"
@@ -14,51 +14,51 @@
     "house": {
       "hub-and-spoke-network-peer-networks": {
         "answer": "yes",
-        "evidence": "Spokes Web, Admin, Shop and Data each link to the Hub 10.0.0.0/16, and every link is labelled VNet peering."
+        "evidence": "Spokes Web, Admin, Shop and Data each connect to the Hub 10.0.0.0/16 box by lines labelled VNet peering."
       },
       "hub-and-spoke-network-transit-policy": {
         "answer": "yes",
-        "evidence": "The subtitle states Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall, giving destination and next hop."
+        "evidence": "The subtitle states Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall, naming destination prefix and next hop."
       },
       "hub-and-spoke-network-traced-path": {
         "answer": "yes",
-        "evidence": "The headline names Web reaching Shop and a blue path runs Web app to Azure Firewall in the hub to Shop API."
+        "evidence": "The blue route runs Web app to Azure Firewall in the hub, then on to Shop API in the Shop spoke, matching the title."
       },
       "hub-and-spoke-network-data-versus-attachment": {
         "answer": "yes",
-        "evidence": "Blue highlighted lines mark the selected route through Azure Firewall while the thin grey lines are the other VNet peerings, and Firewall is the hub component that sits on the route."
+        "evidence": "Blue arrows with bold labels set the Web-to-Shop route apart from thin grey Admin and Data peering lines, and the Azure Firewall card is the hub component on it."
       },
       "hub-and-spoke-network-steps": {
         "answer": "n/a",
-        "evidence": "No numbered hops; the Web to Shop route is shown by blue arrows with VNet peering labels and no step circles."
+        "evidence": "No numbered hops: the blue route has two unnumbered VNet peering arrows, Web app to Azure Firewall and Azure Firewall to Shop API."
       },
       "hub-and-spoke-network-key": {
         "answer": "yes",
-        "evidence": "Each of the four lines is labelled VNet peering in place; the two blue ones (Web app to Azure Firewall to Shop API) match the headline's Web to Shop path, and the VNet frames are titled with their address ranges."
+        "evidence": "All lines carry a VNet peering label in place and the one heavy blue route is explained by the title; no key is drawn."
       },
       "header-contrast": {
         "answer": "yes",
-        "evidence": "Near-black headline and subtitle on white, and slate column headers Front end, Hub and Back end."
+        "evidence": "Bold navy title and navy subtitle on white; the grey Front end, Hub, Back end headings remain dark enough."
       },
       "label-identifies-target": {
         "answer": "yes",
-        "evidence": "VNet peering sits on each line, for example on the blue line into Azure Firewall and on the vertical grey line from Admin portal."
+        "evidence": "Spoke boxes are named with CIDR (Web 10.1.0.0/16, Admin 10.3.0.0/16) and each card names the service, such as Azure Firewall / Firewall."
       },
       "label-plain-terms": {
         "answer": "yes",
-        "evidence": "The VNet peering label matches the subtitle's route wording and node captions such as Firewall and App service."
+        "evidence": "Title and subtitle say Azure Firewall and Web, Shop, matching card names and box titles."
       },
       "label-bar-category-alignment": {
         "answer": "n/a",
-        "evidence": "No horizontal bars; network boxes joined by peering lines."
+        "evidence": "No horizontal bars with category labels: five boxes joined by peering lines."
       },
       "label-new-abbreviations": {
         "answer": "yes",
-        "evidence": "Only standard Azure terms such as VNet and CIDR ranges appear; nothing newly coined."
+        "evidence": "VNet and CIDR ranges are the only short forms, standard Azure terms used on the line labels; none invented to fit."
       },
       "label-contrast": {
         "answer": "yes",
-        "evidence": "Bright blue and slate-grey VNet peering labels on white are above 4.5:1."
+        "evidence": "Blue VNet peering labels and grey VNet peering labels sit on white and are legible; card text is dark navy."
       }
     }
   },
@@ -143,6 +143,66 @@
           "legend-contrast": {
             "answer": "yes",
             "evidence": "Key text is dark navy on white, about 14:1."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:99bd25ca1cb7618034f5082c4d7e033d08f4385a7fea814cee4cdc71883d34c8",
+      "checklist": "sha256:3b244412454143790d53d67b4722e0e991ffd739bd0c47a425ebfa32cd3e1339",
+      "images": {
+        "house": "sha256:5a5c3199c42bfd35e6396441032407d0c25801691c4bb66ca2a27137c0d06232"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "hub-and-spoke-network-peer-networks": {
+            "answer": "yes",
+            "evidence": "Spokes Web, Admin, Shop and Data each link to the Hub 10.0.0.0/16, and every link is labelled VNet peering."
+          },
+          "hub-and-spoke-network-transit-policy": {
+            "answer": "yes",
+            "evidence": "The subtitle states Route table of Web 10.1.0.0/16: 10.2.0.0/16 via Azure Firewall, giving destination and next hop."
+          },
+          "hub-and-spoke-network-traced-path": {
+            "answer": "yes",
+            "evidence": "The headline names Web reaching Shop and a blue path runs Web app to Azure Firewall in the hub to Shop API."
+          },
+          "hub-and-spoke-network-data-versus-attachment": {
+            "answer": "yes",
+            "evidence": "Blue highlighted lines mark the selected route through Azure Firewall while the thin grey lines are the other VNet peerings, and Firewall is the hub component that sits on the route."
+          },
+          "hub-and-spoke-network-steps": {
+            "answer": "n/a",
+            "evidence": "No numbered hops; the Web to Shop route is shown by blue arrows with VNet peering labels and no step circles."
+          },
+          "hub-and-spoke-network-key": {
+            "answer": "yes",
+            "evidence": "Each of the four lines is labelled VNet peering in place; the two blue ones (Web app to Azure Firewall to Shop API) match the headline's Web to Shop path, and the VNet frames are titled with their address ranges."
+          },
+          "header-contrast": {
+            "answer": "yes",
+            "evidence": "Near-black headline and subtitle on white, and slate column headers Front end, Hub and Back end."
+          },
+          "label-identifies-target": {
+            "answer": "yes",
+            "evidence": "VNet peering sits on each line, for example on the blue line into Azure Firewall and on the vertical grey line from Admin portal."
+          },
+          "label-plain-terms": {
+            "answer": "yes",
+            "evidence": "The VNet peering label matches the subtitle's route wording and node captions such as Firewall and App service."
+          },
+          "label-bar-category-alignment": {
+            "answer": "n/a",
+            "evidence": "No horizontal bars; network boxes joined by peering lines."
+          },
+          "label-new-abbreviations": {
+            "answer": "yes",
+            "evidence": "Only standard Azure terms such as VNet and CIDR ranges appear; nothing newly coined."
+          },
+          "label-contrast": {
+            "answer": "yes",
+            "evidence": "Bright blue and slate-grey VNet peering labels on white are above 4.5:1."
           }
         }
       }

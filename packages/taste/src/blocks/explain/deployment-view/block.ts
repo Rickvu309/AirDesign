@@ -1,7 +1,7 @@
 import { BlockPropertyError, choice, counts, items, text, names } from "../../../tree/index.js"
 import { titleMeaning } from "../../../families/charts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
-import { deploymentKey, deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
+import { deploymentParts, type Host, type Instance } from "./deployment-hosts.js"
 import { bodyFrame, posterPage } from "../../../families/services/index.js"
 import { zoneLayout } from "../../../families/zones/index.js"
 import type { ZoneLink } from "../../../families/zones/index.js"
@@ -146,7 +146,6 @@ export const deploymentView = defineBlock({
             },
             page,
           ).child,
-        deploymentKey(kit),
       )
     const { child } = zoneLayout(
       {
