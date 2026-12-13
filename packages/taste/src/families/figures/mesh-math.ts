@@ -1,9 +1,20 @@
-import { BlockPropertyError, counts } from "../../tree/index.js"
-import type { Point } from "./camera.js"
+import { counts } from "../../tree/index.js"
 import { figureFacts } from "./facts.js"
+import { type Emit, type Vertex, add, cross, dot3, radiansPer, refuse, sub } from "./solids/index.js"
 
-export type Vertex = { readonly p: Point; readonly n: Point }
-export type Emit = (a: Vertex, b: Vertex, c: Vertex) => void
+export {
+  type Emit,
+  type Vertex,
+  add,
+  cross,
+  dot3,
+  length,
+  radiansPer,
+  refuse,
+  scale,
+  sub,
+  unit,
+} from "./solids/index.js"
 export type Pair = readonly [number, number]
 
 export const meshFacts = counts({
@@ -26,27 +37,7 @@ export const meshFacts = counts({
   reversal: 175,
 })
 
-export const radiansPer = Math.PI / figureFacts.halfTurn
 export const creaseCos = Math.cos(meshFacts.creaseTurn * radiansPer)
-
-export function refuse(note: string): never {
-  throw new BlockPropertyError("parts", `figure: ${note}`)
-}
-
-export const sub = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
-export const add = (a: Point, b: Point): Point => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
-export const scale = (a: Point, by: number): Point => [a[0] * by, a[1] * by, a[2] * by]
-export const dot3 = (a: Point, b: Point) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-export const cross = (a: Point, b: Point): Point => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-]
-export const length = (a: Point) => Math.hypot(a[0], a[1], a[2])
-export function unit(a: Point): Point {
-  const size = length(a)
-  return size > 0 ? scale(a, 1 / size) : [0, 0, 1]
-}
 
 export function face(emit: Emit, a: Vertex, b: Vertex, c: Vertex) {
   const facing = dot3(cross(sub(b.p, a.p), sub(c.p, a.p)), add(add(a.n, b.n), c.n))

@@ -1,9 +1,7 @@
 import earcut from "earcut"
 
-import { counts } from "../../tree/index.js"
-import type { Point } from "./camera.js"
-import { figureFacts } from "./facts.js"
-import { type Emit, type Vertex, add, cross, dot3, scale, sub, unit } from "./mesh-math.js"
+import { counts } from "../../../tree/index.js"
+import { type Point, solidFacts, type Emit, type Vertex, add, cross, dot3, scale, sub, unit } from "./vectors.js"
 
 export type Face = { readonly loop: readonly Vertex[]; readonly n: Point; readonly w: number }
 
@@ -27,7 +25,7 @@ export function numbering() {
 export const edgeOf = (from: number, to: number) => from * edgeSpan + to
 
 function basis(n: Point) {
-  const helper: Point = Math.abs(n[0]) < figureFacts.half ? [1, 0, 0] : [0, 1, 0]
+  const helper: Point = Math.abs(n[0]) < solidFacts.half ? [1, 0, 0] : [0, 1, 0]
   const u = unit(cross(helper, n))
   return { u, v: cross(n, u) }
 }
@@ -51,7 +49,7 @@ function inside([x, y]: readonly [number, number], loop: readonly (readonly [num
 }
 
 function fan(loop: readonly Vertex[], emit: Emit) {
-  if (loop.length < figureFacts.triple) return
+  if (loop.length < solidFacts.triple) return
   const size = loop.length
   const facing = loop.reduce((sum, { n }) => add(sum, n), [0, 0, 0] as Point)
   for (let start = 0; start < size; start++) {
@@ -123,7 +121,7 @@ function straight(loop: readonly Vertex[], n: Point): Run[] {
   const kept: Run[] = loop.map((vertex) => ({ vertex, after: [] }))
   let at = 0
   let still = 0
-  while (kept.length > figureFacts.triple && still < kept.length) {
+  while (kept.length > solidFacts.triple && still < kept.length) {
     const before = kept[(at + kept.length - 1) % kept.length]!
     const here = kept[at % kept.length]!
     const after = kept[(at + 1) % kept.length]!
@@ -182,7 +180,7 @@ function flatGroup(group: readonly Face[], emit: Emit, idOf: (p: Point) => numbe
     }
     const triangles = earcut(coords, starts)
     const placed: [Vertex, Vertex, Vertex][] = []
-    for (let at = 0; at < triangles.length; at += figureFacts.triple) {
+    for (let at = 0; at < triangles.length; at += solidFacts.triple) {
       const [a, b, c] = [corners[triangles[at]!]!, corners[triangles[at + 1]!]!, corners[triangles[at + 2]!]!]
       const facing = dot3(cross(sub(b.p, a.p), sub(c.p, a.p)), n)
       if (Math.abs(facing) <= flatFacts.area * flatFacts.area) return false
@@ -200,9 +198,9 @@ function flatGroup(group: readonly Face[], emit: Emit, idOf: (p: Point) => numbe
     }
     const rim = triangle.flatMap((corner, side) => [
       corner,
-      ...(gaps.get(edgeOf(idOf(corner.p), idOf(triangle[(side + 1) % figureFacts.triple]!.p))) ?? []),
+      ...(gaps.get(edgeOf(idOf(corner.p), idOf(triangle[(side + 1) % solidFacts.triple]!.p))) ?? []),
     ])
-    if (rim.length === figureFacts.triple) emit(triangle[0], triangle[1], triangle[2])
+    if (rim.length === solidFacts.triple) emit(triangle[0], triangle[1], triangle[2])
     else fan(rim, emit)
   }
   return true

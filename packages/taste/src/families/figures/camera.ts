@@ -1,6 +1,7 @@
 import { figureFacts as f } from "./facts.js"
+import type { Point } from "./solids/index.js"
 export type Flat = readonly [number, number]
-export type Point = readonly [number, number, number]
+export type { Point } from "./solids/index.js"
 export type Camera = { readonly azimuth: number; readonly elevation: number }
 
 export type View = {
