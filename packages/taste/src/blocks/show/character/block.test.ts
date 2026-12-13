@@ -63,6 +63,25 @@ describe("the character's framing", () => {
     })
 })
 
+describe("the character's smallest box", () => {
+  const sizing = (props: object, room: { readonly w: number; readonly h: number }) =>
+    (block("character", props, { theme: neutral, size, room }).props as { sizing: { minW: number; minH: number } })
+      .sizing
+
+  it.each(["face", "bust"] as const)("draws a %s shot in a box 100 px tall and keeps the head round", (shot) => {
+    const room = { w: 90, h: 100 }
+    expect(sizing({ shot }, room).minH).toBeLessThanOrEqual(room.h)
+    expect(sizing({ shot }, room).minW).toBeLessThanOrEqual(room.w)
+    const head = laid({ shot }, room).get("Head")!
+    expect(head.w / head.h).toBeGreaterThan(0.7)
+    expect(head.h).toBeGreaterThan(room.h * 0.3)
+  })
+
+  it("keeps a full figure at least 200 px tall", () => {
+    expect(sizing({ shot: "full" }, { w: 220, h: 400 }).minH).toBe(200)
+  })
+})
+
 describe("the character", () => {
   it("draws a standing teen from no props", () => {
     expect(shapes(tree({}))).toBeGreaterThan(20)

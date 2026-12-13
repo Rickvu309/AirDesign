@@ -1,6 +1,6 @@
 {
   "block": "balloon",
-  "definition": "sha256:58d6a32dfd5f4abe9377204a21ed7a6c6741258c7f746b2175c600c17e03541c",
+  "definition": "sha256:a2b4b316fec2458d434970bc7ce6731702473298d232badc8bb680c5119c1e83",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -8,42 +8,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:aad775edaea5be0ef7515326af6f8fbb2fc2f30dd578e2e29e729aa722e51853"
+    "house": "sha256:4a4fb3e86c3d62503532f23ed767e6fdcee5a19fb5a3356c8bc4a36f5fd6f314"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "yes",
-        "evidence": "One curved wedge tail leaves the lower right of the oval through a clean break in the outline and narrows to a single sharp point at about x 400, y 730, down and right, away from the balloon."
+        "evidence": "The single wedge tail leaves the smooth oval's lower-right edge at two clean joins (about x573,y892 and x595,y872) and narrows to one sharp point at about x647,y925, outside the oval and pointing down-right toward an off-panel speaker."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: this is a smooth navy oval speech balloon with a pointed wedge tail, and there are no trailing circles anywhere."
+        "evidence": "No thought cloud: this is a smooth thin-lined speech oval reading 'Anh đến muộn rồi. / Em đợi lâu chưa?' with a pointed wedge tail, and no trailing circles anywhere."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whisper: the line 'Anh đến muộn rồi. Em đợi lâu chưa?' sits in a plain oval with a continuous solid thin outline."
+        "evidence": "No whisper: the line is ordinary conversation ('Anh đến muộn rồi.') drawn with a continuous solid thin navy outline, not a hushed line."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: the balloon is a smooth ellipse with a thin even stroke, mixed case text, and no spikes."
+        "evidence": "No shout: the line 'Em đợi lâu chưa?' is a calm sentence-case question set in a smooth rounded oval with a thin navy outline and a curved wedge tail at lower right."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: a smooth oval with a curved, unbroken wedge tail rather than a jagged outline or lightning tail."
+        "evidence": "No radio or phone voice: the oval is a direct in-person line with a smooth curved wedge tail, not a jagged electronic outline."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: the slide holds a single rounded oval speech balloon with a tail, not a rectangle."
+        "evidence": "No narration box: the only element is a tailed speech oval in the lower-left of the slide; there is no rectangular caption."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "No two joined balloons: both sentences share one oval, two centred lines inside a single outline."
+        "evidence": "No joined pair: both sentences sit together as two lines inside one single oval, with no second connected balloon."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "Two lines break after 'rồi.' between sentences: 'Anh đến muộn rồi.' over 'Em đợi lâu chưa?', with no hyphen anywhere."
+        "evidence": "The two centred lines break after the full stop of 'rồi.' and start 'Em đợi lâu chưa?'; no word is split and no hyphen appears."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:58d6a32dfd5f4abe9377204a21ed7a6c6741258c7f746b2175c600c17e03541c",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:aad775edaea5be0ef7515326af6f8fbb2fc2f30dd578e2e29e729aa722e51853"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "One curved wedge tail leaves the lower right of the oval through a clean break in the outline and narrows to a single sharp point at about x 400, y 730, down and right, away from the balloon."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: this is a smooth navy oval speech balloon with a pointed wedge tail, and there are no trailing circles anywhere."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the line 'Anh đến muộn rồi. Em đợi lâu chưa?' sits in a plain oval with a continuous solid thin outline."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the balloon is a smooth ellipse with a thin even stroke, mixed case text, and no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: a smooth oval with a curved, unbroken wedge tail rather than a jagged outline or lightning tail."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the slide holds a single rounded oval speech balloon with a tail, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No two joined balloons: both sentences share one oval, two centred lines inside a single outline."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "Two lines break after 'rồi.' between sentences: 'Anh đến muộn rồi.' over 'Em đợi lâu chưa?', with no hyphen anywhere."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:5655b614f96eb858b53018ad2f692c7878baba02039384906c7ca0378c459038",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:ed2604fc2f4b1079cbe4209815f28f56eaa839db596b2e29ea7d6fa183b617ff"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "The single curved tail opens from a gap in the ellipse's lower-right outline near (575-595, 870-890) and its two thin edges converge to one sharp tip at about (647, 925), outside the oval and pointing down-right."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: this is a smooth thin-lined speech ellipse with a pointed curved tail, and no trailing circles anywhere."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the line 'Anh đến muộn rồi. Em đợi lâu chưa?' is ordinary speech in a solid continuous ellipse outline."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the balloon is a smooth rounded ellipse with a thin uniform stroke, no spikes, and sentence-case text."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the outline is a smooth oval with a curved pointed tail, not a jagged electronic edge."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the only shape is a large rounded speech oval with a tail at lower right."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No joined pair: a single oval holds both sentences on two lines; there is no second connected balloon."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "The two lines break after 'rồi.' between whole sentences: 'Anh đến muộn rồi.' / 'Em đợi lâu chưa?', with no hyphen."
+          }
+        }
+      }
+    }
+  ]
 }

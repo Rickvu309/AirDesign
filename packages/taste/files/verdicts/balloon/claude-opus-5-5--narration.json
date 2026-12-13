@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "narration",
-  "definition": "sha256:6b9d62d8eb6f8375a7bd29ff25bddb5200d2ba3628d02da40232e09c052b7bb2",
+  "definition": "sha256:d0a87b98cf556f05ad94257d888b73ff6fd111ac71685780d8d326bc1a601af9",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:94edaccfb8b90d2c709a1b8714ac6f347de93fdd32e901edc92ef7a9e99acd03"
+    "house": "sha256:4d331bc944d2e22a3e9d08d1b87005c0c36c5741f289c382091c9a0de79b9030"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "n/a",
-        "evidence": "No tail: a plain rectangle with straight sides and square corners, nothing pointing out of it."
+        "evidence": "No tail: the narration is a closed tall rectangle with four straight sides and nothing projecting from any edge."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: the slide shows a square cornered navy bordered rectangle about 168 by 88 px holding narration."
+        "evidence": "No thought cloud: the element is a square-cornered caption box reading 'Mỗi năm, vào đêm này...', with no lobes or bubbles."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whisper: the caption 'Mỗi năm, vào đêm này...' is narration in a solid bordered box."
+        "evidence": "No whisper: this is narrator text in a box drawn with a continuous solid thin border, not a character's whispered line."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: a calm rectangle with a medium solid border and mixed case text ending in an ellipsis."
+        "evidence": "No shout: the calm narrator phrase ends with an ellipsis inside a plain straight-edged box, no spikes."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: the text is a narrator's caption inside a straight sided rectangle with a solid navy border."
+        "evidence": "No radio or phone voice: the caption is narration with smooth straight borders, not a jagged transmitted voice."
       },
       "balloon-caption-box": {
         "answer": "yes",
-        "evidence": "The narration sits in a crisp rectangle about 168 by 88 px with square corners and a solid navy border, and no tail on any side."
+        "evidence": "The narration 'Mỗi năm, vào / đêm này...' sits in a tall narrow rectangle (about 225px wide by 675px high) with right-angled corners and no tail at all."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "No two joined balloons: a single caption box holds both lines of narration."
+        "evidence": "No joined balloons: there is one lone caption rectangle on the slide, not two connected speech balloons."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "'Mỗi năm, vào' breaks to 'đêm này...' at a space after 'vào', with no hyphen."
+        "evidence": "The caption breaks after 'vào' and continues 'đêm này...'; both lines end on whole words and no hyphen is used."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:6b9d62d8eb6f8375a7bd29ff25bddb5200d2ba3628d02da40232e09c052b7bb2",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:94edaccfb8b90d2c709a1b8714ac6f347de93fdd32e901edc92ef7a9e99acd03"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tail: a plain rectangle with straight sides and square corners, nothing pointing out of it."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the slide shows a square cornered navy bordered rectangle about 168 by 88 px holding narration."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the caption 'Mỗi năm, vào đêm này...' is narration in a solid bordered box."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: a calm rectangle with a medium solid border and mixed case text ending in an ellipsis."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the text is a narrator's caption inside a straight sided rectangle with a solid navy border."
+          },
+          "balloon-caption-box": {
+            "answer": "yes",
+            "evidence": "The narration sits in a crisp rectangle about 168 by 88 px with square corners and a solid navy border, and no tail on any side."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No two joined balloons: a single caption box holds both lines of narration."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'Mỗi năm, vào' breaks to 'đêm này...' at a space after 'vào', with no hyphen."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:2e74e5a09568a16bb147afcf320fb2c2f338c92598d13149b8f2938d1f27b9de",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:a904be2c8d0bc0b8ec83e838b633eba5c6a5b63c2fdaaffd5687759f6aff9c3b"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tail: the caption is a closed upright rectangle from about (123, 283) to (347, 956) with four straight sides and nothing projecting from it."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud here: the narration 'Mỗi năm, vào đêm này...' sits in a tall square-cornered rectangle drawn with four straight thin lines."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: 'Mỗi năm, vào đêm này...' is narrator text in a solid-lined rectangle, not a whispered line."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the box has straight thin sides and sentence-case text ending in an ellipsis, no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the border is four smooth straight lines, not a jagged edge."
+          },
+          "balloon-caption-box": {
+            "answer": "yes",
+            "evidence": "The narration sits in a tall, narrow rectangle with square corners and no tail, about 225px wide by 675px high, with the text centred vertically."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No joined pair: one caption box holds the single narration line; there is no second connected container."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "The caption breaks after the whole word 'vào': 'Mỗi năm, vào' / 'đêm này...', with no hyphen."
+          }
+        }
+      }
+    }
+  ]
 }

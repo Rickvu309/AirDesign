@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "thought",
-  "definition": "sha256:8d048f63a1900f345c9b244e0066615639cf0925b7565a52f6329fd5e4e3c4a0",
+  "definition": "sha256:db4c17ee1b4a813d83111dfe476695f11dce54774d41ef37c6220c7af9338219",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:0b5bf319ca2468b70b14fbdd54e2c82c844b19cc668b7119830907e06a047212"
+    "house": "sha256:8d187d07d28043bb1dadf2588bcd9a7e2388735e8a6265ea1f75d9fa211007ed"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "n/a",
-        "evidence": "No tail: the scalloped cloud has no wedge tail; it trails three separate small circles from its lower right instead."
+        "evidence": "No tail: the scalloped cloud has no pointed wedge; instead three separate small circles float off its lower-right side."
       },
       "balloon-thought-bubbles": {
         "answer": "yes",
-        "evidence": "Three detached circles trail from the cloud's lower right, shrinking from about 24 px to 16 px to 11 px across as they step down and right toward the thinker."
+        "evidence": "Three circles trail from the cloud's lower-right, shrinking from about 24px to 16px to 11px across (x640,y901 to x665,y918 to x685,y934), heading down-right toward the thinker."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whisper: the scalloped cloud and its three circles all have solid, unbroken thin outlines."
+        "evidence": "No whisper: 'Liệu cô ấy có nhớ mình không?' is an unspoken thought inside a solid-lined scalloped cloud, not a whispered line."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: the outline is a soft cloud of round lobes with a thin stroke, and the line ends in a question mark."
+        "evidence": "No shout: the cloud has soft round lobes and a thin outline, holding a quiet wondering question rather than a yell."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: the line is an inner thought, drawn as eight rounded cloud lobes with three small circles trailing down and right."
+        "evidence": "No radio or phone voice: the outline is a ring of rounded bumps with a bubble trail, an inner thought, not a device voice."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: the shape is an eight lobed thought cloud, not a rectangle."
+        "evidence": "No narration box: only a lobed thought cloud with three trailing circles is shown; there is no rectangle."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "No two joined balloons: one cloud holds the whole thought on two lines."
+        "evidence": "No joined balloons: the whole thought fills one cloud as two lines, with no second connected cloud."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "'Liệu cô ấy có' breaks to 'nhớ mình không?' at the space after 'có', with no hyphen."
+        "evidence": "Lines break between whole words, 'Liệu cô ấy có' then 'nhớ mình không?', with no hyphen inside any word."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:8d048f63a1900f345c9b244e0066615639cf0925b7565a52f6329fd5e4e3c4a0",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:0b5bf319ca2468b70b14fbdd54e2c82c844b19cc668b7119830907e06a047212"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tail: the scalloped cloud has no wedge tail; it trails three separate small circles from its lower right instead."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "yes",
+            "evidence": "Three detached circles trail from the cloud's lower right, shrinking from about 24 px to 16 px to 11 px across as they step down and right toward the thinker."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the scalloped cloud and its three circles all have solid, unbroken thin outlines."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the outline is a soft cloud of round lobes with a thin stroke, and the line ends in a question mark."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the line is an inner thought, drawn as eight rounded cloud lobes with three small circles trailing down and right."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the shape is an eight lobed thought cloud, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No two joined balloons: one cloud holds the whole thought on two lines."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'Liệu cô ấy có' breaks to 'nhớ mình không?' at the space after 'có', with no hyphen."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:4a9cade1bc513d1fd832ef2bd856e501c58f8459931eb4fb2eae4d27446e9007",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:e16519bef37546f8c5fcfc008da6c018a5f2ade46d09718c9aaabd5a152d2cf7"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "n/a",
+            "evidence": "No tail: the scalloped thought cloud has no pointed tail; it is linked to the thinker only by three small detached circles at lower right."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "yes",
+            "evidence": "Three separate circles trail from the cloud's lower-right edge toward (686, 935), shrinking from about 24px to 17px to 11px across as they move away from the cloud."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: 'Liệu cô ấy có nhớ mình không?' is an inner thought in a solid scalloped cloud outline."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the outline is made of about 20 soft rounded scallops in a thin stroke, with no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the edge is a puffy bumpy cloud rather than a jagged zigzag."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the only shape is a round scalloped thought cloud with a trail of bubbles."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No joined pair: a single cloud carries the one question; there is no second linked balloon."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "The question breaks after the whole word 'có': 'Liệu cô ấy có' / 'nhớ mình không?', with no hyphen."
+          }
+        }
+      }
+    }
+  ]
 }

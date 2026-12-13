@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "whisper",
-  "definition": "sha256:ffa9a76053fc50ac8b7d4c1c4a890ffd5d8d6123f8414dd305f3a922ca48826e",
+  "definition": "sha256:1d3ede78eb4bc91ef69adc4f85d90176819922760c4085ad76795f5fed0b59d1",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:6f9e6b742b42ed8798ccef27f6ee1a57cd25c473bb8b6b11953b823d38f65a4a"
+    "house": "sha256:7422b0cada1c51610fc05d950b57f64cc00c9becc6ca270fb70ac27fdc336606"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "yes",
-        "evidence": "A dashed curved wedge tail leaves the upper left of the oval through a clean gap and narrows to one point near x 333, y 520, up and left, away from the balloon."
+        "evidence": "A dashed wedge tail leaves the upper-left of the oval at two joins (about x193,y340 and x217,y322) and closes to one point at about x152,y284, outside the oval and aimed up-left at the speaker."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: a dashed smooth oval with a pointed wedge tail, no circles trailing from it."
+        "evidence": "No thought cloud: the shape is a smooth dashed speech oval with a pointed tail and no trailing circles."
       },
       "balloon-whisper-dashed": {
         "answer": "yes",
-        "evidence": "The whisper 'Suỵt, nhỏ thôi.' has an outline of short even dashes all around the oval, and the tail is dashed the same way."
+        "evidence": "The hushed line 'Suỵt, nhỏ thôi. Họ đang ngủ.' is enclosed by an outline made of short evenly spaced dashes, continued along the tail too."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: a light dashed oval with a hairline stroke and a hushing line."
+        "evidence": "No shout: 'Suỵt' is a shushing whisper in a rounded, thin dashed oval with no spikes."
       },
       "balloon-radio-spiky": {
         "answer": "n/a",
-        "evidence": "No radio or phone voice: a speaker whispers in person, shown by a smooth dashed ellipse with a dashed curved wedge tail pointing up and left."
+        "evidence": "No radio or phone voice: the speaker is present and murmuring; the outline is a soft dashed curve, not a zigzag."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: a dashed oval with a tail that holds spoken words, not a rectangle."
+        "evidence": "No narration box: the only element is a tailed dashed oval near the top-left; there is no rectangle."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "No two joined balloons: both short sentences sit in one dashed oval."
+        "evidence": "No joined pair: both short sentences share one dashed oval on two lines, with no linked second balloon."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "'Suỵt, nhỏ thôi.' over 'Họ đang ngủ.' breaks between sentences, with no hyphen in either line."
+        "evidence": "The break falls after 'thôi.' so line two begins 'Họ đang ngủ.'; no word is broken with a hyphen."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:ffa9a76053fc50ac8b7d4c1c4a890ffd5d8d6123f8414dd305f3a922ca48826e",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:6f9e6b742b42ed8798ccef27f6ee1a57cd25c473bb8b6b11953b823d38f65a4a"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "A dashed curved wedge tail leaves the upper left of the oval through a clean gap and narrows to one point near x 333, y 520, up and left, away from the balloon."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: a dashed smooth oval with a pointed wedge tail, no circles trailing from it."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "yes",
+            "evidence": "The whisper 'Suỵt, nhỏ thôi.' has an outline of short even dashes all around the oval, and the tail is dashed the same way."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: a light dashed oval with a hairline stroke and a hushing line."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: a speaker whispers in person, shown by a smooth dashed ellipse with a dashed curved wedge tail pointing up and left."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: a dashed oval with a tail that holds spoken words, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No two joined balloons: both short sentences sit in one dashed oval."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'Suỵt, nhỏ thôi.' over 'Họ đang ngủ.' breaks between sentences, with no hyphen in either line."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:ede706abfb55efeb7add967e685c8f0abe0311c377cd6c64b555980adf9cee51",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:d7d8ef2e9089ec5d62096b8327c1fb4851026a06e05e7654ab0d8b5fb636f8e7"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "The dashed tail leaves a gap in the oval's upper-left outline between about (193, 340) and (217, 322) and its two curved dashed edges meet at one tip near (152, 284), outside the oval and aimed up-left."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the balloon is a smooth dashed ellipse with a pointed tail and no trailing circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "yes",
+            "evidence": "The whispered 'Suỵt, nhỏ thôi. Họ đang ngủ.' is enclosed by a fine evenly broken dashed line around the whole ellipse and its tail."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the outline is a thin dashed smooth oval, quieter than speech, with no spikes."
+          },
+          "balloon-radio-spiky": {
+            "answer": "n/a",
+            "evidence": "No radio or phone voice: the edge is a smooth dashed curve, not a zigzag."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the only container is a dashed speech oval with a tail at upper left."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No joined pair: both whispered sentences share one dashed oval; there is no second balloon."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "The break falls between the two sentences: 'Suỵt, nhỏ thôi.' / 'Họ đang ngủ.', with no hyphen."
+          }
+        }
+      }
+    }
+  ]
 }

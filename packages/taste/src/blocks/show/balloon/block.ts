@@ -14,6 +14,7 @@ import {
   type Look,
   type Stroke,
   balloonStyles,
+  leastBox,
   letterBalloon,
   letteringFace,
   letteringFacts,
@@ -41,10 +42,11 @@ const looks = {
   radioReach: "{sizing.balloon.radioReach}",
   slack: "{sizing.balloon.slack}",
   textHeight: "{sizing.balloon.textHeight}",
-  tailShare: "{sizing.balloon.tailShare}",
   tailLeast: "{sizing.balloon.tailLeast}",
   thoughtLeast: "{sizing.balloon.thoughtLeast}",
-  tailMost: "{sizing.balloon.tailMost}",
+  tailGap: "{sizing.balloon.tailGap}",
+  wideMost: "{sizing.balloon.wideMost}",
+  tallMost: "{sizing.balloon.tallMost}",
   tailRoom: "{sizing.balloon.tailRoom}",
   tailBase: "{sizing.balloon.tailBase}",
   tailBend: "{sizing.balloon.tailBend}",
@@ -79,6 +81,7 @@ const looks = {
 
 const letterAlias = (style: string) => (style === "shout" ? "{part.balloon.shoutLetter}" : "{part.balloon.letter}")
 const letterOf = (style: string, kit: Kit) => kit.number(letterAlias(style))
+const leastOf = (kit: Kit) => kit.number("{part.balloon.leastLetter}")
 
 const mouthOf = (tail: readonly number[]) => (tail.length === 2 ? ([tail[0]!, tail[1]!] as const) : undefined)
 
@@ -101,15 +104,17 @@ const point: Property<readonly number[]> = {
 
 const paint = { paper: { var: "background" }, ink: { var: "text" } } as const
 
+const advice = "Or shorten the line."
+
 const guidance = [
-  "One balloon per line of dialogue. Give the box the balloon and its tail may fill, and the text: the balloon fits itself around the words, centred, with balanced lines and room for Vietnamese marks, and grows past a box too small for them.",
+  "One balloon per line of dialogue. Give the box and the text: the outline fills the box, and the words are set as large as fit, down to a smaller size, centred in balanced lines with room for Vietnamese marks. Only a box too small even then is refused, naming the size it needs.",
   "Style speech is a soft oval, thought a cloud with shrinking bubbles, shout a spiky burst in capitals, whisper a dashed oval, radio a jagged outline for a phone or speaker, narration a square caption box with no tail.",
-  "tail is the speaker's mouth as [x, y] from the box's top left, and may lie outside the box. The tail stops halfway to it, inside the box, so leave room on the speaker's side. Leave tail [] for no tail; point it past the panel edge for a voice off panel.",
+  "tail is the speaker's mouth as [x, y] from the box's top left. The tail runs to just short of the mouth and stays inside the box, so stretch the box toward the speaker until it reaches the mouth; a mouth outside the box ends the tail at the box edge. Leave tail [] for no tail. For a voice off panel, let the box touch the panel edge and point past it.",
   "then adds a second beat for the same speaker: a second balloon joined by a neck, below the first.",
   "To reletter, update props text; the balloon refits.",
 ].join("\n\n")
 
-const layer = (stroke: Stroke, height: number, letter: Letter | undefined, style: string) => {
+const layer = (stroke: Stroke, height: number, letter: Letter | undefined, style: string, house: number) => {
   const { x, y, w, h } = stroke.bounds
   const chars = letter?.lines.join("\n") ?? ""
   return drawBlock({
@@ -131,7 +136,7 @@ const layer = (stroke: Stroke, height: number, letter: Letter | undefined, style
                   end: chars.length,
                   font: letteringFace,
                   bold: true,
-                  size: letterAlias(style),
+                  size: letter.size === house ? letterAlias(style) : letter.size,
                   color: paint.ink,
                   ...(letter.upper ? { case: "upper" as const } : {}),
                 },
@@ -159,8 +164,12 @@ export const balloon = defineBlock({
   layout: "plot",
   purpose: "Letter one line of manga or comic dialogue in a balloon that points at its speaker.",
   guidance,
-  minimum: ({ text: words, then, style, tail }, _form, kit) =>
-    naturalSize({ text: words, then, size: letterOf(style, kit), style, tail: mouthOf(tail) }, lookOf(kit)),
+  advice,
+  minimum: ({ text: words, then, style }, _form, kit) =>
+    leastBox(
+      { text: words, then, size: letterOf(style, kit), least: leastOf(kit), style, tail: undefined },
+      lookOf(kit),
+    ),
   props: {
     text: text("Anh đến muộn rồi.", "the words in the balloon"),
     then: text("", "a second beat for the same speaker in a joined balloon, or empty"),
@@ -182,15 +191,17 @@ export const balloon = defineBlock({
           `balloon: a balloon holds up to ${String(letteringFacts.mostCharacters)} characters and this has ${String([...value].length)}. Split the words into two balloons.`,
         )
     const look = lookOf(kit)
-    const mouth = mouthOf(tail)
-    const least = naturalSize({ text: words, then, size, style, tail: mouth }, look)
-    const natural = width === undefined ? stretched(least, kit) : least
-    const room = { w: Math.max(width ?? 0, natural.w), h: Math.max(height ?? 0, natural.h) }
-    const lettered = letterBalloon({ text: words, then, style, tail: mouth, size }, room, look)
+    const ask = { text: words, then, size, least: leastOf(kit), style, tail: mouthOf(tail) }
+    const natural = width === undefined ? stretched(naturalSize(ask, look), kit) : naturalSize(ask, look)
+    const { places } = letteringFacts
+    const even = (value: number) => Math.round(value * places) / places
+    const need = leastBox(ask, look)
+    const room = { w: Math.max(even(width ?? natural.w), need.w), h: Math.max(even(height ?? natural.h), need.h) }
+    const lettered = letterBalloon(ask, room, look)
     if ("refused" in lettered)
       throw new BlockPropertyError(
-        lettered.refused,
-        `balloon: this box holds ${String(lettered.fits)} of the ${String(lettered.of)} characters. Give the balloon a larger box or split the words into two balloons.`,
+        "box",
+        `balloon: these words need a box at least ${String(lettered.need.w)} x ${String(lettered.need.h)} px. ${advice}`,
       )
     const plot = {
       box: originBox(room.w, room.h),
@@ -207,6 +218,7 @@ export const balloon = defineBlock({
           room.h,
           lettered.letters.find(({ on }) => on === stroke.name),
           style,
+          size,
         ),
       ),
     )

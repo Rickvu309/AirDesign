@@ -1,7 +1,7 @@
 {
   "block": "balloon",
   "variant": "radio",
-  "definition": "sha256:5e4fc4137b7a17fdf592fd725a0fabd547ca0aa8b7d3294fedd625e94944df44",
+  "definition": "sha256:535b5971f1293ecfc0451c50d4c1d2631fd342fcad0e0444564dea3b27e700f0",
   "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
   "judge": {
     "vendor": "anthropic",
@@ -9,42 +9,132 @@
   },
   "date": "2026-12-13",
   "images": {
-    "house": "sha256:3c4825f3073d917d7cc97a7b0da72bf2a460f4ae01a228dc56cfbb1bb3c10a3f"
+    "house": "sha256:cbfa6b37fc93b4c2f209b5ac1adc000f763b91d15d7d94a802db5783feba9cc9"
   },
   "answers": {
     "house": {
       "balloon-tail-to-speaker": {
         "answer": "yes",
-        "evidence": "At 6x zoom the stepped tail leaves the top right of the jagged outline where its two edges meet it cleanly, and closes into one narrow point at about x 347, y 532, up and right."
+        "evidence": "The tail leaves the jagged outline at the upper-right (near x487,y343 and x512,y345), steps up-right in a narrow lightning shape, and ends in one point at about x571,y300 outside the balloon, aimed toward an off-panel device."
       },
       "balloon-thought-bubbles": {
         "answer": "n/a",
-        "evidence": "No thought cloud: a jagged radio outline with a lightning tail, with no trailing circles."
+        "evidence": "No thought cloud: the balloon is a small-toothed saw-edged oval with a lightning tail and no bubble trail."
       },
       "balloon-whisper-dashed": {
         "answer": "n/a",
-        "evidence": "No whisper: the call 'Alo? Nghe rõ không?' has a solid continuous outline, not dashes."
+        "evidence": "No whisper: 'Alo? Nghe rõ không?' is a phone check spoken normally, drawn with a solid jagged line rather than dashes."
       },
       "balloon-shout-burst": {
         "answer": "n/a",
-        "evidence": "No shout: the jagged edge is shallow and drawn with a thin stroke, signalling a phone voice rather than a heavy burst."
+        "evidence": "No shout: the teeth are small and even with a thin stroke, carrying a routine phone question, not a yell."
       },
       "balloon-radio-spiky": {
         "answer": "yes",
-        "evidence": "The whole outline is made of small, even, shallow zigzag teeth all round, and the tail runs to its source as a stepped lightning bolt with three sharp turns."
+        "evidence": "'Alo? Nghe rõ không?' sits in an oval rimmed by small evenly sized sawtooth spikes all the way round, with a stepped zigzag lightning tail running to the source at upper right."
       },
       "balloon-caption-box": {
         "answer": "n/a",
-        "evidence": "No narration box: an irregular jagged balloon with a lightning tail, not a rectangle."
+        "evidence": "No narration box: the slide shows only the saw-edged phone balloon with its zigzag tail; no rectangle appears."
       },
       "balloon-stacked-beats": {
         "answer": "n/a",
-        "evidence": "No two joined balloons: one jagged balloon carries both phone lines."
+        "evidence": "No joined balloons: one jagged balloon contains the whole two-line phone line."
       },
       "balloon-no-hyphens": {
         "answer": "yes",
-        "evidence": "'Alo? Nghe' breaks to 'rõ không?' at the space after 'Nghe', with no hyphen."
+        "evidence": "Text breaks between words as 'Alo? Nghe' over 'rõ không?'; 'Nghe' and 'không' stay whole with no hyphen."
       }
     }
-  }
+  },
+  "history": [
+    {
+      "definition": "sha256:5e4fc4137b7a17fdf592fd725a0fabd547ca0aa8b7d3294fedd625e94944df44",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:3c4825f3073d917d7cc97a7b0da72bf2a460f4ae01a228dc56cfbb1bb3c10a3f"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "At 6x zoom the stepped tail leaves the top right of the jagged outline where its two edges meet it cleanly, and closes into one narrow point at about x 347, y 532, up and right."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: a jagged radio outline with a lightning tail, with no trailing circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: the call 'Alo? Nghe rõ không?' has a solid continuous outline, not dashes."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the jagged edge is shallow and drawn with a thin stroke, signalling a phone voice rather than a heavy burst."
+          },
+          "balloon-radio-spiky": {
+            "answer": "yes",
+            "evidence": "The whole outline is made of small, even, shallow zigzag teeth all round, and the tail runs to its source as a stepped lightning bolt with three sharp turns."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: an irregular jagged balloon with a lightning tail, not a rectangle."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No two joined balloons: one jagged balloon carries both phone lines."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "'Alo? Nghe' breaks to 'rõ không?' at the space after 'Nghe', with no hyphen."
+          }
+        }
+      }
+    },
+    {
+      "definition": "sha256:7b87e11dd66edc2df2a1b3e4b9a8724d707c905e21e0ee428059c69a228cb3b8",
+      "checklist": "sha256:6bbdb55677a5c380ece4d910c325bf305f8d03e3226146aadaec98348ffeb92c",
+      "images": {
+        "house": "sha256:8f482c93391d1259a1df677ac0c832dcccb166b77db70816bc0aaa28d7f6f4d8"
+      },
+      "date": "2026-12-13",
+      "answers": {
+        "house": {
+          "balloon-tail-to-speaker": {
+            "answer": "yes",
+            "evidence": "The zigzag tail opens from the sawtooth edge at the upper-right near (487, 343) and (510, 360), jogs outward twice and ends in one point at about (571, 300), outside the oval and aimed up-right toward an off-panel source."
+          },
+          "balloon-thought-bubbles": {
+            "answer": "n/a",
+            "evidence": "No thought cloud: the balloon has a sawtooth radio edge and a zigzag tail, with no cloud scallops or circles."
+          },
+          "balloon-whisper-dashed": {
+            "answer": "n/a",
+            "evidence": "No whisper: 'Alo? Nghe rõ không?' is a phone call in a solid continuous zigzag outline."
+          },
+          "balloon-shout-burst": {
+            "answer": "n/a",
+            "evidence": "No shout: the jagged edge uses many small, even teeth in a thin stroke, not a heavy large-spiked burst."
+          },
+          "balloon-radio-spiky": {
+            "answer": "yes",
+            "evidence": "The whole oval edge is a regular sawtooth of about 40 small, evenly sized teeth in a thin stroke, and a short zigzag tail with two jogs runs out from the upper-right to a point."
+          },
+          "balloon-caption-box": {
+            "answer": "n/a",
+            "evidence": "No narration box: the only shape is a toothed oval phone balloon with a zigzag tail."
+          },
+          "balloon-stacked-beats": {
+            "answer": "n/a",
+            "evidence": "No joined pair: a single jagged balloon holds the phone line; there is no second linked balloon."
+          },
+          "balloon-no-hyphens": {
+            "answer": "yes",
+            "evidence": "The line breaks after the whole word 'Nghe': 'Alo? Nghe' / 'rõ không?', with no hyphen."
+          }
+        }
+      }
+    }
+  ]
 }

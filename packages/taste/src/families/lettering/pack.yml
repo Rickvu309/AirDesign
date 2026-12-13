@@ -7,7 +7,7 @@ max_lines: 780
 layout: ["*.ts"]
 door:
   index.ts:
-    balloon.ts: [Ask, Letter, Lettered, Stroke, letterBalloon, naturalSize]
+    balloon.ts: [Ask, Letter, Lettered, Stroke, leastBox, letterBalloon, naturalSize]
     fit.ts: [BalloonStyle, balloonStyles]
     face.ts: [letteringFace]
     facts.ts: [Look, letteringFacts, lookNames]

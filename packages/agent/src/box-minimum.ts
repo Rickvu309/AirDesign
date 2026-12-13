@@ -10,6 +10,11 @@ const sides = [
   { side: "h", limit: "minH", word: "tall" },
 ] as const
 
+function adviceOf(block: string, variables: doom.Variables): string {
+  const advice = blockOf(block, variables)?.advice
+  return advice === undefined ? "" : ` ${advice}`
+}
+
 function narrowerLayout(block: string, least: number, variables: doom.Variables): string {
   const listed = blockOf(block, variables)
   const smallest = listed !== undefined && listed.forms.length > 1 ? listed.minimum.w : undefined
@@ -30,7 +35,7 @@ export function belowMinimum(
     if (least !== undefined && given !== undefined && given < least)
       return refused("field", {
         field: `box.${side}`,
-        note: `${name} is at least ${String(least)} px ${word}. Give box.${side} of ${String(least)} or more.${side === "w" && layout !== undefined ? narrowerLayout(layout.block, least, layout.variables) : ""}`,
+        note: `${name} is at least ${String(least)} px ${word}. Give box.${side} of ${String(least)} or more.${layout === undefined ? "" : adviceOf(layout.block, layout.variables)}${side === "w" && layout !== undefined ? narrowerLayout(layout.block, least, layout.variables) : ""}`,
       })
   }
   return undefined

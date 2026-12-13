@@ -120,21 +120,24 @@ const scoreOf = (style: BalloonStyle, broken: Broken, { rx, ry }: { rx: number; 
   )
 }
 
+function breakingsOf(text: string, size: number, upper: boolean) {
+  const sentences = text.replace(/([.?!…])\s+/gu, "$1\n")
+  return sentences === text
+    ? breaksOf(text, size, upper)
+    : [...breaksOf(text, size, upper), ...breaksOf(sentences, size, upper)]
+}
+
+const shapesOf = (style: BalloonStyle, broken: Broken, size: number, look: Look) =>
+  isBox(style) ? [boxOf(broken, size, look)] : squashesOf(look).map((squash) => ellipseOf(broken, size, look, squash))
+
 export function fitLines(text: string, size: number, style: BalloonStyle, room: Room, look: Look): Fitted | undefined {
   const upper = isUpper(style)
   const reach = reachOf(style, look)
   const edge = size * look.edge
-  const sentences = text.replace(/([.?!…])\s+/gu, "$1\n")
-  const options =
-    sentences === text
-      ? breaksOf(text, size, upper)
-      : [...breaksOf(text, size, upper), ...breaksOf(sentences, size, upper)]
+  const options = breakingsOf(text, size, upper)
   let found: { fitted: Fitted; score: number } | undefined
   for (const broken of options) {
-    const shapes = isBox(style)
-      ? [boxOf(broken, size, look)]
-      : squashesOf(look).map((squash) => ellipseOf(broken, size, look, squash))
-    for (const shape of shapes) {
+    for (const shape of shapesOf(style, broken, size, look)) {
       if (2 * (shape.rx * reach + edge) > room.w || 2 * (shape.ry * reach + edge) > room.h) continue
       const score = scoreOf(style, broken, shape, look)
       if (found === undefined || score < found.score)
@@ -142,16 +145,4 @@ export function fitLines(text: string, size: number, style: BalloonStyle, room: 
     }
   }
   return found?.fitted
-}
-
-export function charactersThatFit(text: string, size: number, style: BalloonStyle, room: Room, look: Look): number {
-  const words = text.trim().split(/\s+/)
-  const fits = (count: number) => fitLines(words.slice(0, count).join(" "), size, style, room, look) !== undefined
-  let [low, high] = [0, words.length]
-  while (low < high) {
-    const middle = Math.ceil((low + high) / 2)
-    if (fits(middle)) low = middle
-    else high = middle - 1
-  }
-  return [...words.slice(0, low).join(" ")].length
 }
