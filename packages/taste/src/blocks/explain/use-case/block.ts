@@ -184,6 +184,7 @@ export const useCase = defineBlock({
   checkLines: true,
   layout: "graph",
   fitWidth: true,
+  fitHeight: true,
   minimum: ({ actors, cases, associations, relations }, _form, kit) => {
     const wide = wideActors(kit)
     return {
@@ -229,6 +230,7 @@ export const useCase = defineBlock({
     kit,
     _form,
     room,
+    tall,
   ) => {
     if (
       subject.trim() !== sample.subject &&
@@ -290,9 +292,9 @@ export const useCase = defineBlock({
     const goalText = goalWidth - kit.number("{sizing.useCase.goal.inset}")
     const figureWidth = kit.number("{part.uml-actor.w}")
     const figureHeight = kit.number("{part.uml-actor.h}")
-    const rowGap = kit.number("{sizing.useCase.rowGap}")
-    const top = kit.number("{sizing.useCase.subject.top}")
-    const bottom = kit.number("{sizing.useCase.subject.bottom}")
+    const baseGap = kit.number("{sizing.useCase.rowGap}")
+    const baseTop = kit.number("{sizing.useCase.subject.top}")
+    const baseBottom = kit.number("{sizing.useCase.subject.bottom}")
     const actorLabelGap = kit.number("{sizing.useCase.actor.labelGap}")
 
     const hasCondition = relations.some(({ condition }) => condition !== "")
@@ -301,7 +303,7 @@ export const useCase = defineBlock({
     const subjectX = placementActors.some(({ column }) => column === 0) ? actorColumnWidth : 0
     const subjectWidth = inset * 2 + goalWidth * 2 + bay
     const width = subjectWidth + subjectX + (placementActors.some(({ column }) => column === 1) ? actorColumnWidth : 0)
-    const pitch = goalHeight + rowGap
+    const pitch = goalHeight + baseGap
     const goalRight = inset + goalWidth
     const oppositeLeft = goalRight + bay
     const hand = (actorWidth + figureWidth) / 2 - actorColumnWidth
@@ -326,6 +328,34 @@ export const useCase = defineBlock({
     )
     const actorStyle = roomy ? stepped : "caption"
     const actorMeasure = !roomy ? "caption" : actorStyle === "subheading" ? "body2" : "body"
+    const short = rows === slide.shortRows
+    const blockGap = kit.number(short ? "{sizing.useCase.blockCompactGap}" : "{sizing.useCase.blockGap}")
+    const labelHeight = (name: string) =>
+      kit.labelSize(`**${splitLabel(kit, "actors", name, actorWidth, actorMeasure)}**`, actorMeasure, actorWidth).h
+    const below = Math.max(
+      0,
+      ...[...layout.actors].map(
+        ([name, { row }]) =>
+          (row - rows + 1) * (goalHeight + baseGap) +
+          (goalHeight + figureHeight) / 2 +
+          actorLabelGap +
+          labelHeight(name) -
+          goalHeight -
+          baseBottom -
+          noteExtra,
+      ),
+    )
+    const natural = baseTop + rows * goalHeight + (rows - 1) * baseGap + baseBottom + noteExtra + below
+    const headingHeight = kit.labelSize(`**${heading.trim()}**`, short ? "body2" : "body", width).h
+    const spare =
+      tall === undefined
+        ? 0
+        : Math.max(0, Math.floor(tall - headingHeight - blockGap - natural - kit.number("{space.050}")))
+    const widen = rows > 1 ? Math.min(goalHeight, spare / (rows - 1)) : 0
+    const rest = spare - widen * (rows - 1)
+    const rowGap = baseGap + widen
+    const top = baseTop + rest / 2
+    const bottom = baseBottom + (spare > 0 ? below : 0) + rest / 2
     const rowY = (row: number) => top + row * (goalHeight + rowGap)
     const subjectHeight = rowY(rows - 1) + goalHeight + bottom + noteExtra
     const goalLayer = (name: string) => `Goal: ${goalNames.get(name)!.key}`
@@ -435,7 +465,7 @@ export const useCase = defineBlock({
       {
         box: originBox("{layout.region.body.w}", minimumHeight(rows, hasCondition)),
         sizing: { w: "fixed", h: "hug" },
-        gap: kit.number(rows === slide.shortRows ? "{sizing.useCase.blockCompactGap}" : "{sizing.useCase.blockGap}"),
+        gap: blockGap,
         padding: flat,
         align: "top-left",
       },

@@ -43,7 +43,7 @@
     },
     {
       "id": "state-machine-transition-syntax",
-      "rule": "Can the reader find an event with a bracketed guard and a slash-prefixed effect, and interpret any other guards and effects using the same event [guard] / effect notation?",
+      "rule": "Can the reader find an event with its guard written after \"if\" and a slash-prefixed effect, and interpret any other guards and effects using the same event if guard / effect form?",
       "source": {
         "id": "G4-NOTATION-UML",
         "section": "§14.2.4.8 defines transition syntax and optional fields. One visible event, guard and effect is the A1 signature."
@@ -94,7 +94,7 @@
     },
     {
       "case": "Long state name or transition label",
-      "expected": "Wrap the state name so its ID remains visible. Wrap a long edge label at a semantic boundary such as before the bracketed guard or slash-prefixed effect."
+      "expected": "Wrap the state name so its ID remains visible. Wrap a long edge label at a semantic boundary such as before the guard or slash-prefixed effect."
     },
     {
       "case": "Missing trigger, guard or effect",

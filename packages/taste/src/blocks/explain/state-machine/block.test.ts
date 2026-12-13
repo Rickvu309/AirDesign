@@ -31,7 +31,8 @@ it.each(formats)("centers the five-state payment lifecycle and its retry loop in
   expect(loop.box.x).toBeGreaterThan(state.box.x)
   expect(loop.box.y + loop.box.h).toBeCloseTo(state.box.y)
   const label = layers.find(({ name }) => name === `Transition label: ${awaitingCard} → ${awaitingCard}`)!
-  expect(label.chars).toMatch(/Decline\s+\[can retry\]\s+\/ Request card/u)
+  expect(label.chars).toMatch(/Decline\s+if can retry\s+\/ Request card/u)
+  expect(label.chars).not.toMatch(/[[\]]/u)
   const labelGap = loop.box.y - (label.box.y + label.box.h)
   expect(labelGap).toBeGreaterThanOrEqual(0)
   expect(labelGap).toBeLessThan(12)

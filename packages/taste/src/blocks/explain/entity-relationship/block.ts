@@ -38,7 +38,7 @@ export const entityRelationship = defineBlock({
   fitWidth: true,
   minimum: { w: "{sizing.entityRelationship.minimum.w}", h: "{sizing.entityRelationship.minimum.h}" },
   variants: [],
-  savedDefaults: { path: [] },
+  savedDefaults: { path: [], note: "PK primary key, FK foreign key, UK unique key" },
   fill: (_, kit) => graphFills(kit, ["{sizing.entityRelationship.rankGap}"], growth),
   props: {
     heading: filled("Customers place orders made up of order lines"),
@@ -86,7 +86,7 @@ export const entityRelationship = defineBlock({
       [],
       advice,
     ),
-    note: text("PK primary key, FK foreign key, UK unique key"),
+    note: text(""),
     path: names(
       ["Customer", "Order", "Order line"],
       { min: 0, max: limits.entities },
@@ -238,8 +238,8 @@ export const entityRelationship = defineBlock({
       const emphasis = lit.has(pair) ? "emphasised" : "default"
       const line = kit.part("branch", {
         name: `Relationship: ${name}`,
-        from: `Entity: ${start.key}`,
-        to: `Entity: ${end.key}`,
+        from: horizontal ? `Entity: ${start.key} title` : `Entity: ${start.key}`,
+        to: horizontal ? `Entity: ${end.key} title` : `Entity: ${end.key}`,
         direction: horizontal ? (reverse ? "left" : "right") : reverse ? "up" : "down",
         dash: identity === "identifying" ? "solid" : "dash",
         weight: "cardinality",
@@ -266,8 +266,8 @@ export const entityRelationship = defineBlock({
             {
               cell: { row: start.row, col: (start.col + end.col) / 2 },
               sizing: { w: "fill", h: "fill" },
-              padding: { ...flat, b: "{space.900}" },
-              align: "center-center",
+              padding: { ...flat, t: title + kit.number("{space.100}") },
+              align: "top-center",
             },
             [words],
           ) satisfies LayoutFrame,

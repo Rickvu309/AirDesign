@@ -76,7 +76,10 @@ export const arrow = definePart({
     kit,
   ) => {
     if (treatment === "route")
-      return routeLayer({ ...props, heads: heads === "both" ? "both" : "one", route }, routeLook)
+      return routeLayer(
+        { ...props, heads: heads === "both" ? "both" : "one", route },
+        { ...routeLook, landing: look.landing },
+      )
     if (treatment === "axis-corner" || treatment === "axis-head") {
       const { size, path, color, stem } = axisHead
       const d =

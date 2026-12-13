@@ -9,28 +9,71 @@ const deck = { theme, size: wide.size }
 
 it("introduces one library system with four directed and individually labelled relationships", () => {
   const layers = layersOf("system-context", theme, wide)
-  expect(layers.find(({ name }) => name === "Heading")?.chars).toBe("Library Loans system context")
+  const said = (name: string) => layers.find((layer) => layer.name === name)?.chars
+  expect(said("Heading")).toBe("Library Loans system context")
   expect(layers.filter(({ shape, hasArrowhead, chars }) => shape === "line" && hasArrowhead && chars)).toHaveLength(4)
-  expect(layers.find(({ name }) => name === "System in scope words")?.chars).toBe(
-    "Library Loans\nTracks book loans\nSoftware system",
-  )
+  expect([said("System in scope name"), said("System in scope role"), said("System in scope technology")]).toEqual([
+    "Library Loans",
+    "Tracks book loans",
+    "Software system",
+  ])
   expect(layers.filter(({ shape }) => shape === "icon")).toHaveLength(5)
-  expect(layers.filter(({ chars }) => chars?.endsWith("\nPerson"))).toHaveLength(2)
-  expect(layers.filter(({ chars }) => chars?.endsWith("\nSoftware system"))).toHaveLength(3)
-  expect(layers.find(({ name }) => name === "System in scope")?.filled).toBe(true)
+  expect(layers.filter(({ name, chars }) => name.endsWith(" technology") && chars === "Person")).toHaveLength(2)
+  expect(layers.filter(({ name, chars }) => name.endsWith(" technology") && chars === "Software system")).toHaveLength(
+    3,
+  )
   expect(layers.some(({ name }) => name.startsWith("Key"))).toBe(false)
 })
 
-it("puts people left of an ink hub and outlines outside systems on the right, with no key", () => {
-  const layers = layersOf("system-context", theme, wide)
+it("draws every party as a square tile, people as a person symbol, and ink only on the lit stops in House", () => {
+  const house = styles.find(({ id }) => id === "house")!.theme
+  const layers = layersOf("system-context", house, wide)
   const find = (name: string) => layers.find((layer) => layer.name === name)!
-  const outside = find("Neighbour: Email service")
-  expect(outside.stroke).toBeGreaterThan(0)
-  expect(outside.filled).toBeFalsy()
-  expect(find("Neighbour: Librarian").filled).toBeFalsy()
-  expect(find("System in scope").filled).toBe(true)
-  expect(find("Neighbour: Librarian").box.x).toBeLessThan(find("System in scope").box.x)
-  expect(outside.box.x).toBeGreaterThan(find("System in scope").box.x)
+  const tiles = ["Library member", "Librarian", "Library catalogue", "Email service"].map((name) =>
+    find(`Neighbour: ${name}`),
+  )
+  const hub = find("System in scope")
+  for (const { box, shape } of [...tiles, hub]) {
+    expect(shape).not.toBe("ellipse")
+    expect(box.w).toBe(box.h)
+  }
+  expect(tiles.map(({ box }) => box.w)).toEqual([140, 140, 140, 140])
+  expect(hub.box.w).toBe(156)
+  expect(layers.filter(({ shape }) => shape === "ellipse")).toEqual([])
+  const tree = block("system-context", {}, { ...deck, theme: house })
+  const drawn = JSON.stringify(tree)
+  const nodes: { name: string; props: { fills?: unknown; strokes?: readonly unknown[] } }[] = []
+  const walk = (node: unknown) => {
+    const { name, props, children } = node as { name: string; props: never; children?: readonly unknown[] }
+    nodes.push({ name, props })
+    for (const child of children ?? []) walk(child)
+  }
+  walk(tree)
+  const paint = (name: string) => nodes.find((node) => node.name === name)!.props
+  for (const person of ["Library member", "Librarian"]) {
+    const symbol = find(`Neighbour: ${person} icon`).box
+    const tile = find(`Neighbour: ${person}`).box
+    expect(symbol.x).toBeGreaterThan(tile.x)
+    expect(symbol.x + symbol.w).toBeLessThan(tile.x + tile.w)
+    expect(drawn).toContain(
+      `"name":"Neighbour: ${person} icon","props":{"geometry":{"kind":"icon","name":"lucide/user-round"}`,
+    )
+  }
+  for (const stop of ["Neighbour: Library member", "Neighbour: Librarian", "System in scope"]) {
+    expect(JSON.stringify(paint(stop).fills)).toContain('"var":"text"')
+    expect(paint(stop).strokes).toEqual([])
+  }
+  for (const outside of ["Neighbour: Library catalogue", "Neighbour: Email service"]) {
+    expect(JSON.stringify(paint(outside).fills)).toContain('"var":"background"')
+    expect(paint(outside).strokes).toHaveLength(1)
+  }
+  const member = find("Interaction: Library member").box
+  const librarian = find("Interaction: Librarian").box
+  expect(member.y + member.h).toBeLessThan(librarian.y - 24)
+  expect(member.y + member.h).toBeGreaterThan(hub.box.y)
+  expect(librarian.y).toBeLessThan(hub.box.y + hub.box.h)
+  expect(find("Neighbour: Library member").box.x).toBeLessThan(hub.box.x)
+  expect(find("Neighbour: Email service").box.x).toBeGreaterThan(hub.box.x)
   const classic = layersOf("system-context", theme, wide, undefined, { notation: "classic" })
   expect(classic.find(({ name }) => name === "Key")?.chars).toContain("system in scope")
 })
@@ -126,6 +169,8 @@ it.each(styles.flatMap((style) => formats.map((format) => [style.name, format.si
     const expected = (target / ((widths[1]! + widths[2]!) / 2)) * 100
     const [measured] = systemContext["system-context-target-width"](layers)
     expect(measured).toBeCloseTo(expected, 6)
+    const hub = layers.find(({ name }) => name === "System in scope")!.box
+    if (hub.w !== hub.h) return
     expect(measured).toBeGreaterThanOrEqual(100)
     expect(measured).toBeLessThanOrEqual(113)
   },

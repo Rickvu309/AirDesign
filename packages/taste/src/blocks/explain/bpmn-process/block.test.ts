@@ -54,6 +54,7 @@ it("routes a two-line message label and a reply to a black-box pool boundary", (
       pools: pools.default,
       nodes: store,
       flows: flows.default.filter(({ from, to }) => names.has(from) && names.has(to)),
+      path: bpmnProcess.props.path.default.filter((name) => names.has(name)),
       messages: [
         { from: "Request payment", to: "Bank", label: "Card payment request" },
         { from: "Bank", to: "Receive decision", label: "Approve or decline" },
@@ -72,4 +73,22 @@ it("routes a two-line message label and a reply to a black-box pool boundary", (
     expect.objectContaining({ kind: "line", arrows: ["none", "arrow"], route: "straight" }),
   ])
   expect(routes.map((node) => doom.propOf(node, "stroke")?.dash)).toEqual(["dash", "dash"])
+})
+
+it("lights both halves of the sample claim: shipping on approval and the bank settling at day end", () => {
+  const tree = block("bpmn-process", {}, deck)
+  const { doom: fold } = doom.doomFromTree({ ...deck, slides: [{ children: [tree] }] })
+  const lit = [...fold.nodes.values()]
+    .filter((node) => (doom.propOf(node, "name") ?? "").startsWith("Sequence: "))
+    .filter((node) => doom.propOf(node, "strokes")?.some((paint) => JSON.stringify(paint).includes("accent1")))
+    .map((node) => doom.propOf(node, "name"))
+  expect(lit).toEqual([
+    "Sequence: Order placed → Request payment",
+    "Sequence: Request payment → Receive decision",
+    "Sequence: Receive decision → Card approved?",
+    "Sequence: Card approved? → Ship order",
+    "Sequence: Ship order → Shipped",
+    "Sequence: End of day → Settle funds",
+    "Sequence: Settle funds → Settled",
+  ])
 })

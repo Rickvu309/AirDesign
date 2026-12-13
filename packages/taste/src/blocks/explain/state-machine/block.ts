@@ -10,7 +10,7 @@ const final = "$final"
 const bounds = counts({ states: 6, transitions: 8 })
 const advice = "Split a larger lifecycle into named state details."
 const signature =
-  "show an event [guard] / effect and initial and final markers. Use flowchart for branching steps without states or cycle for repeating stages."
+  "show an event, its guard and a slash-prefixed effect, and initial and final markers. Use flowchart for branching steps without states or cycle for repeating stages."
 const flat = { t: 0, r: 0, b: 0, l: 0 }
 const origin = { x: 0, y: 0, w: 0, h: 0, rotation: 0, flipH: false, flipV: false }
 const fixed = { w: "fixed", h: "fixed" } as const
@@ -60,7 +60,7 @@ function checkedEdges(transitions: readonly Transition[], states: readonly State
     if (source === initial && (target === final || trigger !== "" || condition !== "" || action !== ""))
       refuse("transitions", "connect the initial marker to an ordinary state with an unlabelled edge.")
     hasSyntax ||= trigger !== "" && condition !== "" && action !== ""
-    const words = [trigger, condition === "" ? "" : `[${condition}]`, action === "" ? "" : `/ ${action}`]
+    const words = [trigger, condition === "" ? "" : `if ${condition}`, action === "" ? "" : `/ ${action}`]
       .filter((word) => word !== "")
       .map(plain)
     const pair = `${source} → ${target}`

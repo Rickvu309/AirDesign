@@ -2,7 +2,7 @@ import { drawBlock, columnFrame, gridFrame, originBox, rowFrame, quote } from ".
 import { propOf, readNodeId } from "@airdesign/doom"
 import { filled, items, keysOf, names, text, counts } from "../../../tree/index.js"
 import type { LayoutFrame, LayoutProps } from "../../../tree/index.js"
-import { messageKinds } from "../../../parts/index.js"
+import { messageKinds, textLayer } from "../../../parts/index.js"
 import { defineBlock, type Laid } from "../../../families/kit/index.js"
 import { flat, graphFills, networkRules, routeOf } from "../../../families/graphs/index.js"
 
@@ -12,7 +12,7 @@ const limit = counts({
   participants: 5,
   messages: 10,
   headLines: 2,
-  roomyMessages: 6,
+  roomyMessages: 4,
   tracksPerActor: 2,
   bodyLabels: 4,
 })
@@ -60,6 +60,25 @@ function lifeline(name: string) {
       strokes: [{ kind: "solid", color: { var: "text2" }, opacity: "{opacity.650}" }],
       stroke: { weight, align: "center", dash: "dash" },
     },
+  })
+}
+
+function head(name: string, text: string) {
+  return drawBlock({
+    type: "frame",
+    name,
+    props: {
+      fills: [{ kind: "solid", color: { var: "background2" } }],
+      box: originBox(0, "{part.lifeline.alignedHead}"),
+      sizing: { w: "fill", h: "fixed", maxW: "{sizing.sequenceDiagram.head}" },
+      layout: { mode: "column", gap: 0, padding: flat, align: "center-center" },
+    },
+    children: [
+      textLayer(
+        { name: `${name} label`, text, align: "center", emphasis: "default" },
+        { style: "heading", size: "{size.32}", inset: "{part.lifeline.alignedInset}" },
+      ),
+    ],
   })
 }
 
@@ -243,15 +262,7 @@ export const sequenceDiagram = defineBlock({
                   padding: flat,
                   align: "top-center",
                 },
-                [
-                  kit.part(
-                    "node",
-                    { name: `Lifeline: ${key} head`, text: name, size: "participant" },
-                    {
-                      sizing: { w: "fill", h: "fixed", maxW: "{sizing.sequenceDiagram.head}" },
-                    },
-                  ),
-                ],
+                [head(`Lifeline: ${key} head`, name)],
               ),
               rowFrame(
                 `Lifeline placement: ${key}`,

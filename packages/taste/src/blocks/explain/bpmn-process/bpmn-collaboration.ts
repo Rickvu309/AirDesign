@@ -49,7 +49,17 @@ export const processProps = {
   flows: items(["from", "to"], sampleFlows, { min: 0, max: limits.flows }, ["label"]),
   messages: items(["from", "to", "label"], sampleMessages, { min: 0, max: limits.messages }),
   path: names(
-    ["Order placed", "Request payment", "Receive decision", "Card approved?", "Ship order", "Shipped"],
+    [
+      "Order placed",
+      "Request payment",
+      "Receive decision",
+      "Card approved?",
+      "Ship order",
+      "Shipped",
+      "End of day",
+      "Settle funds",
+      "Settled",
+    ],
     { min: 0, max: limits.objects },
     "node names along the sequence to light, or none",
   ),

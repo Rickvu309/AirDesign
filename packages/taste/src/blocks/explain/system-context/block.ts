@@ -369,6 +369,7 @@ function sides(
 ) {
   const focus = "System in scope"
   const rows = 2 * Math.max(people.length, others.length) - 1
+  const tileSize = Math.max(people.length, others.length) < limits.side ? "spacious" : "row"
   const ports = (count: number) =>
     count === 1
       ? (["middle"] as const)
@@ -381,20 +382,21 @@ function sides(
       const left = col === 0
       const inward = direction === "in"
       const on = lit.has(name)
+      const tile = `Neighbour: ${key}`
       const body = kit.part(
         "node",
         {
-          name: `Neighbour: ${key}`,
+          name: tile,
           text: name,
-          type: kind === "person" ? "Person" : "Software system",
-          treatment: "tile",
-          detail: "symbol",
+          treatment: "service",
+          technology: kind === "person" ? "Person" : "Software system",
           icon: neighbour.icon?.trim() || (kind === "person" ? "user-round" : "app-window"),
           does,
-          emphasis: "default",
-          align: "center",
+          category: kind === "person" ? "people" : "execution",
+          emphasis: on ? "emphasised" : "default",
+          tile: tileSize,
         },
-        { sizing: { w: "fill", h: "hug" } },
+        { sizing: { w: "hug", h: "hug" } },
       )
       const port = ports(side.length)[at]!
       const words = interaction
@@ -410,14 +412,14 @@ function sides(
         ),
         kit.part("arrow", {
           name: `Interaction: ${key}`,
-          from: inward ? body.name : focus,
-          to: inward ? focus : body.name,
+          from: inward ? tile : focus,
+          to: inward ? focus : tile,
           direction: inward === left ? "right" : "left",
           departure: inward ? "middle" : port,
           landing: inward ? port : "middle",
-          ends: "touch",
+          treatment: "route",
           emphasis: on ? "emphasised" : "default",
-          label: on ? `**${words}**` : words,
+          label: words,
         }),
       ]
     })
@@ -436,7 +438,13 @@ function sides(
         {
           sizing: { w: "fill", h: "hug" },
           padding: flat,
-          columns: Array.from({ length: tracks.edge + 1 }, () => ({ fr: 1 })),
+          columns: [
+            { fr: "{layout.region.systemContext.sideShare}" },
+            { fr: 1 },
+            { fr: "{layout.region.systemContext.sideShare}" },
+            { fr: 1 },
+            { fr: "{layout.region.systemContext.sideShare}" },
+          ],
           rows: Array.from({ length: rows }, () => "hug" as const),
         },
         [
@@ -461,15 +469,14 @@ function sides(
                 {
                   name: focus,
                   text: system,
-                  type: "Software system",
-                  treatment: "tile",
-                  detail: "symbol",
+                  treatment: "service",
+                  technology: "Software system",
                   icon: icon.trim() || "layers",
                   does: description,
                   emphasis: "emphasised",
-                  align: "center",
+                  tile: "hub",
                 },
-                { sizing: { w: "fill", h: "hug" } },
+                { sizing: { w: "hug", h: "hug" } },
               ),
             ],
           ),
