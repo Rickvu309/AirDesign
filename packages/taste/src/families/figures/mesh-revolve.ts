@@ -1,15 +1,19 @@
+import earcut from "earcut"
+
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
 import {
   type Emit,
   type Pair,
   type Vertex,
+  add,
   creaseCos,
   edgeNormals,
   face,
   meshFacts,
   quad,
   radiansPer,
+  scale,
   simpleLoop,
   smoothed,
 } from "./mesh-math.js"
@@ -17,12 +21,16 @@ import {
 type Ring = { readonly r: number; readonly z: number; readonly nr: number; readonly nz: number }
 type Band = readonly [Ring, Ring]
 
+const fullTurn = 2 * figureFacts.halfTurn
+
 const ring = (r: number, z: number, nr: number, nz: number): Ring => ({ r, z, nr, nz })
 
-export function revolve(bands: readonly Band[], segments: number, emit: Emit) {
-  const turn = (2 * Math.PI) / segments
-  const cosines = Array.from({ length: segments + 1 }, (_, at) => Math.cos(at * turn))
-  const sines = Array.from({ length: segments + 1 }, (_, at) => Math.sin(at * turn))
+export function revolve(bands: readonly Band[], segments: number, emit: Emit, sweep: number = fullTurn) {
+  const whole = sweep >= fullTurn
+  const steps = whole ? segments : Math.max(1, Math.ceil((segments * sweep) / fullTurn))
+  const turn = ((whole ? fullTurn : sweep) * radiansPer) / steps
+  const cosines = Array.from({ length: steps + 1 }, (_, at) => Math.cos(at * turn))
+  const sines = Array.from({ length: steps + 1 }, (_, at) => Math.sin(at * turn))
   const at = ({ r, z, nr, nz }: Ring, c: number, s: number): Vertex => ({
     p: [r * c, r * s, z] as Point,
     n: [nr * c, nr * s, nz] as Point,
@@ -31,7 +39,7 @@ export function revolve(bands: readonly Band[], segments: number, emit: Emit) {
     const onAxisA = a.r <= 0
     const onAxisB = b.r <= 0
     if (onAxisA && onAxisB) continue
-    for (let step = 0; step < segments; step++) {
+    for (let step = 0; step < steps; step++) {
       const c0 = cosines[step]!
       const s0 = sines[step]!
       const c1 = cosines[step + 1]!
@@ -43,6 +51,64 @@ export function revolve(bands: readonly Band[], segments: number, emit: Emit) {
       else if (onAxisB) face(emit, at(a, c0, s0), at(a, c1, s1), at(b, cm, sm))
       else quad(emit, at(a, c0, s0), at(a, c1, s1), at(b, c1, s1), at(b, c0, s0))
     }
+  }
+  if (!whole)
+    for (const [c, s, sign] of [
+      [1, 0, -1],
+      [cosines[steps]!, sines[steps]!, 1],
+    ] as const)
+      cap(bands, c, s, sign, emit)
+}
+
+function cap(bands: readonly Band[], c: number, s: number, sign: number, emit: Emit) {
+  const loop: Pair[] = []
+  const same = (p: Pair, q: Pair) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < figureFacts.level
+  for (const point of bands.flatMap(([a, b]): Pair[] => [
+    [Math.max(0, a.r), a.z],
+    [Math.max(0, b.r), b.z],
+  ]))
+    if (!loop.length || !same(loop[loop.length - 1]!, point)) loop.push(point)
+  while (loop.length > 1 && same(loop[0]!, loop[loop.length - 1]!)) loop.pop()
+  const n: Point = [-s * sign, c * sign, 0]
+  const at = (index: number): Vertex => ({ p: [loop[index]![0] * c, loop[index]![0] * s, loop[index]![1]], n })
+  const corners = earcut(loop.flat())
+  for (let k = 0; k + 2 < corners.length; k += figureFacts.triple)
+    face(emit, at(corners[k]!), at(corners[k + 1]!), at(corners[k + 2]!))
+}
+
+export function helix(radius: number, tubeRadius: number, height: number, turns: number, segments: number, emit: Emit) {
+  const steps = Math.max(1, Math.ceil(turns * segments))
+  const sweep = 2 * Math.PI * turns
+  const rise = height / sweep
+  const long = Math.hypot(radius, rise)
+  const around = (2 * Math.PI) / meshFacts.tubeSegments
+  const frames = Array.from({ length: steps + 1 }, (_, at) => {
+    const angle = (sweep * at) / steps
+    const c = Math.cos(angle)
+    const s = Math.sin(angle)
+    const centre: Point = [radius * c, radius * s, height * (at / steps - figureFacts.half)]
+    const along: Point = [(-radius * s) / long, (radius * c) / long, rise / long]
+    const ring = Array.from({ length: meshFacts.tubeSegments + 1 }, (_, step): Vertex => {
+      const k = Math.cos(step * around)
+      const j = Math.sin(step * around) / long
+      const n: Point = [-c * k + rise * s * j, -s * k - rise * c * j, radius * j]
+      return { p: add(centre, scale(n, tubeRadius)), n }
+    })
+    return { centre, along, ring }
+  })
+  for (let at = 0; at < steps; at++)
+    for (let step = 0; step < meshFacts.tubeSegments; step++) {
+      const a = frames[at]!.ring
+      const b = frames[at + 1]!.ring
+      quad(emit, a[step]!, a[step + 1]!, b[step + 1]!, b[step]!)
+    }
+  for (const [{ centre, along, ring }, sign] of [
+    [frames[0]!, -1],
+    [frames[steps]!, 1],
+  ] as const) {
+    const n = scale(along, sign)
+    for (let step = 0; step < meshFacts.tubeSegments; step++)
+      face(emit, { p: centre, n }, { p: ring[step]!.p, n }, { p: ring[step + 1]!.p, n })
   }
 }
 

@@ -16,7 +16,7 @@ import {
   sub,
   unit,
 } from "./mesh-math.js"
-import { cylinderBands, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
+import { cylinderBands, helix, latheBands, revolve, sphereBands, torusBands } from "./mesh-revolve.js"
 import { extrude, tube } from "./mesh-sweep.js"
 
 export type { Vertex } from "./mesh-math.js"
@@ -25,12 +25,13 @@ type Shape = Readonly<Record<string, unknown>>
 
 const fields: Readonly<Record<string, readonly string[]>> = {
   box: ["size", "bevel"],
-  cylinder: ["radius", "height", "bore", "bevel", "segments"],
-  sphere: ["radius", "segments"],
-  torus: ["radius", "tube", "segments"],
-  lathe: ["profile", "segments"],
+  cylinder: ["radius", "height", "bore", "bevel", "segments", "sweep"],
+  sphere: ["radius", "segments", "sweep"],
+  torus: ["radius", "tube", "segments", "sweep"],
+  lathe: ["profile", "segments", "sweep"],
+  helix: ["radius", "tube", "height", "turns", "segments"],
   tube: ["points", "radius", "segments", "smooth"],
-  extrude: ["outline", "height"],
+  extrude: ["outline", "height", "holes"],
   mesh: ["vertices", "faces", "normals"],
 }
 
@@ -135,6 +136,24 @@ function box(shape: Shape, emit: Emit) {
   }
 }
 
+const fullTurn = figureFacts.halfTurn * 2
+
+function sweepOf(shape: Shape) {
+  const sweep = shape.sweep === undefined ? fullTurn : measure(shape, "sweep", 1)
+  if (sweep > fullTurn) refuse("sweep cannot exceed one full turn")
+  return sweep
+}
+
+function coil(shape: Shape, emit: Emit) {
+  const radius = measure(shape, "radius")
+  const wire = measure(shape, "tube")
+  const height = measure(shape, "height")
+  const turns = measure(shape, "turns")
+  if (turns > meshFacts.mostTurns) refuse(`a helix takes up to ${String(meshFacts.mostTurns)} turns`)
+  if (wire >= radius) refuse("a helix needs its tube thinner than its radius")
+  helix(radius, wire, height, turns, segmentsOf(shape, meshFacts.roundSegments), emit)
+}
+
 function cylinder(shape: Shape, emit: Emit) {
   const radius = measure(shape, "radius")
   const height = measure(shape, "height")
@@ -143,13 +162,13 @@ function cylinder(shape: Shape, emit: Emit) {
   if (bore >= radius - figureFacts.smallest) refuse("a cylinder's bore must be narrower than its radius")
   const room = Math.min(height / 2, bore > 0 ? (radius - bore) / 2 : radius)
   if (bevel > room) refuse(`a cylinder's bevel can be at most half its height and half its wall, here ${String(room)}`)
-  revolve(cylinderBands(radius, height, bore, bevel), segmentsOf(shape, meshFacts.roundSegments), emit)
+  revolve(cylinderBands(radius, height, bore, bevel), segmentsOf(shape, meshFacts.roundSegments), emit, sweepOf(shape))
 }
 
 function lathe(shape: Shape, emit: Emit) {
   const profile = pairs(list(shape, "profile", figureFacts.triple, meshFacts.mostOutline, 2))
   if (profile.some(([, r]) => r < 0)) refuse("a lathe profile gives each point as [z, r] with r at least 0")
-  revolve(latheBands(profile), segmentsOf(shape, meshFacts.roundSegments), emit)
+  revolve(latheBands(profile), segmentsOf(shape, meshFacts.roundSegments), emit, sweepOf(shape))
 }
 
 function torus(shape: Shape, emit: Emit) {
@@ -157,7 +176,7 @@ function torus(shape: Shape, emit: Emit) {
   const thickness = measure(shape, "tube")
   if (thickness >= radius) refuse("a torus needs its tube thinner than its radius")
   const segments = segmentsOf(shape, meshFacts.roundSegments)
-  revolve(torusBands(radius, thickness, segments), segments, emit)
+  revolve(torusBands(radius, thickness, segments), segments, emit, sweepOf(shape))
 }
 
 function wired(shape: Shape, emit: Emit) {
@@ -211,15 +230,51 @@ function creased(count: number, corners: readonly (readonly number[])[], facing:
   return (_: number, index: number, slot: number) => unit(chosen[index]![slot]!.sum)
 }
 
+function holesOf(shape: Shape): readonly (readonly Pair[])[] {
+  if (shape.holes === undefined) return []
+  const given = shape.holes
+  if (!Array.isArray(given) || given.length < 1 || given.length > meshFacts.mostHoles)
+    refuse(`an extrude needs holes as a list of 1 to ${String(meshFacts.mostHoles)} entries`)
+  const loops = given.map((raw: unknown): readonly Pair[] => {
+    if (!isShape(raw)) refuse("give each hole as an object")
+    const keys = Object.keys(raw)
+    const hole: Shape = { ...raw, kind: "hole" }
+    if (keys.length === 1 && keys[0] === "outline")
+      return pairs(list(hole, "outline", figureFacts.triple, meshFacts.mostOutline, 2))
+    if (
+      !keys.includes("center") ||
+      !keys.includes("radius") ||
+      keys.some((key) => !["center", "radius", "segments"].includes(key))
+    )
+      refuse("give each extrude hole as { center: [x, y], radius, segments } or { outline: [[x, y], ...] }")
+    const center = hole.center
+    if (!Array.isArray(center) || center.length !== 2) refuse("a hole needs center as [x, y]")
+    const [x, y] = center.map(coordinate)
+    const radius = measure(hole, "radius")
+    const count = segmentsOf(hole, meshFacts.roundSegments)
+    return Array.from({ length: count }, (_, at): Pair => {
+      const turn = (2 * Math.PI * at) / count
+      return [x! + radius * Math.cos(turn), y! + radius * Math.sin(turn)]
+    })
+  })
+  const total = loops.reduce((sum, loop) => sum + loop.length, 0)
+  if (total > meshFacts.mostHolePoints)
+    refuse(
+      `an extrude's holes can have at most ${String(meshFacts.mostHolePoints)} points in all, here ${String(total)}: use fewer segments`,
+    )
+  return loops
+}
+
 const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
   box,
   cylinder,
   lathe,
   torus,
   mesh: wired,
+  helix: coil,
   sphere: (shape, emit) => {
     const segments = segmentsOf(shape, meshFacts.roundSegments)
-    revolve(sphereBands(measure(shape, "radius"), segments), segments, emit)
+    revolve(sphereBands(measure(shape, "radius"), segments), segments, emit, sweepOf(shape))
   },
   tube: (shape, emit) =>
     tube(
@@ -236,6 +291,7 @@ const makers: Readonly<Record<string, (shape: Shape, emit: Emit) => void>> = {
   extrude: (shape, emit) =>
     extrude(
       pairs(list(shape, "outline", figureFacts.triple, meshFacts.mostOutline, 2)),
+      holesOf(shape),
       measure(shape, "height"),
       emit,
     ),

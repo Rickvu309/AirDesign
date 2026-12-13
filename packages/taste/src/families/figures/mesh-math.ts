@@ -13,6 +13,8 @@ export const meshFacts = counts({
   roundSegments: 48,
   tubeSegments: 16,
   mostOutline: 256,
+  mostHoles: 64,
+  mostHolePoints: 768,
   mostPath: 256,
   mostVertices: 30_000,
   mostFaces: 60_000,
@@ -20,6 +22,7 @@ export const meshFacts = counts({
   creaseTurn: 40,
   bendStep: 12,
   mostBends: 8,
+  mostTurns: 64,
   reversal: 175,
 })
 
@@ -83,7 +86,7 @@ const signedArea = (loop: readonly Pair[]) =>
     return sum + x * ny - nx * y
   }, 0) / 2
 
-const side = (a: Pair, b: Pair, c: Pair) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+export const side = (a: Pair, b: Pair, c: Pair) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
 function crosses(a: Pair, b: Pair, c: Pair, d: Pair) {
   const abc = side(a, b, c)
@@ -121,29 +124,58 @@ export function simpleLoop(loop: readonly Pair[], what: string): readonly Pair[]
   return area > 0 ? loop : [...loop].reverse()
 }
 
-export function earClip(loop: readonly Pair[], take: (a: number, b: number, c: number) => void) {
-  const left = loop.map((_, at) => at)
-  const inside = (p: Pair, a: Pair, b: Pair, c: Pair) => side(a, b, p) >= 0 && side(b, c, p) >= 0 && side(c, a, p) >= 0
-  let guard = left.length * left.length
-  while (left.length > figureFacts.triple && guard-- > 0) {
-    let clipped = false
-    for (let at = 0; at < left.length; at++) {
-      const ia = left[(at + left.length - 1) % left.length]!
-      const ib = left[at]!
-      const ic = left[(at + 1) % left.length]!
-      const a = loop[ia]!
-      const b = loop[ib]!
-      const c = loop[ic]!
-      const turn = side(a, b, c)
-      if (turn < 0) continue
-      if (turn > 0 && left.some((ip) => ip !== ia && ip !== ib && ip !== ic && inside(loop[ip]!, a, b, c))) continue
-      if (turn > 0) take(ia, ib, ic)
-      left.splice(at, 1)
-      clipped = true
-      break
+function reach(p: Pair, a: Pair, b: Pair) {
+  const dx = b[0] - a[0]
+  const dy = b[1] - a[1]
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+}
+
+function apart(one: readonly Pair[], other: readonly Pair[]) {
+  for (let i = 0; i < one.length; i++) {
+    const a = one[i]!
+    const b = one[(i + 1) % one.length]!
+    for (let j = 0; j < other.length; j++) {
+      const c = other[j]!
+      const d = other[(j + 1) % other.length]!
+      if (
+        crosses(a, b, c, d) ||
+        Math.min(reach(a, c, d), reach(b, c, d), reach(c, a, b), reach(d, a, b)) < figureFacts.smallest
+      )
+        return false
     }
-    if (!clipped) break
   }
-  if (left.length === figureFacts.triple && side(loop[left[0]!]!, loop[left[1]!]!, loop[left[2]!]!) > 0)
-    take(left[0]!, left[1]!, left[2]!)
+  return true
+}
+
+function within(p: Pair, loop: readonly Pair[]) {
+  let inside = false
+  for (let at = 0, before = loop.length - 1; at < loop.length; before = at++) {
+    const [ax, ay] = loop[at]!
+    const [bx, by] = loop[before]!
+    if (ay > p[1] !== by > p[1] && p[0] < ((bx - ax) * (p[1] - ay)) / (by - ay) + ax) inside = !inside
+  }
+  return inside
+}
+
+export function solidLoops(
+  outline: readonly Pair[],
+  holes: readonly (readonly Pair[])[],
+): readonly (readonly Pair[])[] {
+  const outer = simpleLoop(outline, "this extrude outline")
+  const inner = holes.map((hole, at) => [...simpleLoop(hole, `extrude hole ${String(at + 1)}`)].reverse())
+  const loops = [outer, ...inner]
+  const name = (at: number) => (at === 0 ? "the outline" : `hole ${String(at)}`)
+  for (let at = 1; at < loops.length; at++)
+    for (let other = 0; other < at; other++)
+      if (!apart(loops[at]!, loops[other]!))
+        refuse(
+          `extrude hole ${String(at)} touches ${name(other)}: leave at least ${String(figureFacts.smallest)} of wall between them`,
+        )
+  for (let at = 1; at < loops.length; at++) {
+    if (!within(loops[at]![0]!, outer)) refuse(`extrude hole ${String(at)} lies outside the outline`)
+    const host = loops.findIndex((loop, other) => other > 0 && other !== at && within(loops[at]![0]!, loop))
+    if (host > 0) refuse(`extrude hole ${String(at)} sits inside hole ${String(host)}: holes cannot nest`)
+  }
+  return loops
 }
