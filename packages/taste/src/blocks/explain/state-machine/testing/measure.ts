@@ -5,7 +5,7 @@ const capHeight = 0.71
 
 export const stateMachine = {
   "state-machine-name-ink": (layers: readonly Layer[], slide: { readonly w: number; readonly h: number }) => {
-    const sample = layers.find(({ name }) => name === "State name: requires_capture")
+    const sample = layers.find(({ name }) => name === "State name: authorized")
     return sample === undefined || !isText(sample)
       ? []
       : [sample.fontSize * capHeight * Math.min(slideFit.w / slide.w, slideFit.h / slide.h)]

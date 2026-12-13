@@ -7,7 +7,7 @@ const bandsOf = (layers: readonly Layer[]) =>
 
 export const referenceStack = {
   "reference-stack-element-name-ink": (layers: readonly Layer[], slide: { readonly w: number; readonly h: number }) => {
-    const chip = layers.filter(isText).find(({ name }) => name.startsWith("Chip: "))
+    const chip = layers.filter(isText).find(({ name }) => name.startsWith("Chip name: "))
     const ink = capitalInk[chip?.fontFamily ?? ""]?.L
     return chip === undefined || ink === undefined ? [] : [chip.fontSize * ink * scale(slide)]
   },

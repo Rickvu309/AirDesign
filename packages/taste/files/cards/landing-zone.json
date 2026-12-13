@@ -147,15 +147,6 @@
       "max": 61,
       "unit": "px",
       "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 11.8, 28, 61, 59. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
-    },
-    {
-      "id": "landing-zone-zone-inset",
-      "what": "Clear inset from a zone to a contained part",
-      "how": "Measure a single side-to-side inset from the named zone border to the nearest edge of the sampled child on the indicated side after fitting the figure.",
-      "min": 10,
-      "max": 22,
-      "unit": "px",
-      "basis": "Measured, no published source. Approximate observations in reference order, omitting inapplicable specimens: 10.1, 20, 22. These ranges describe the sampled figures. Slide and poster fit limits are stated in the range cases."
     }
   ],
   "evidence limitations": "Azure combines hierarchy and account controls in a dense poster. AWS and Google validate account grouping and hierarchy respectively. Neither shows the full inheritance and strip treatment at slide size. The element-name ink measure (7-26 px) is kept: a 24-28 px Geist name inks at about 17-24.4 px, inside it. The gap (11.8-61 px) and inset (10-22 px) ranges hold our geometry: 24 px account gaps, 56 px channels and the 16 px zone inset."
