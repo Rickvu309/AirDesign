@@ -25,7 +25,7 @@
   "rules": [
     {
       "id": "auth-flow-trust-boundaries",
-      "rule": "Do the numbered token steps make the client, issuer and receiving party distinguishable, with each participant inside one continuous outline named for its trust domain, so a step between domains visibly leaves one outline for another?",
+      "rule": "Do the numbered token steps make the client, issuer and receiving party distinguishable, with each participant inside one continuous outline named for its trust domain, so the reader can tell which domain sends and which receives each step?",
       "source": {
         "id": "FIELD-azure-well-architected-architecture-design-diagrams",
         "section": "Other specialized diagrams, Identity & access flow diagram (\"Identify where token issuance occurs, where trust boundaries change\"). Diagramming practices, Label everything clearly."
