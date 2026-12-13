@@ -23,12 +23,14 @@ door:
     rows-poster.ts: [RowsForm, RowsSize, fitPoster, rowsFormOf, rowsSize]
     rows-view.ts:
       [
+        chainFirst,
         chainOf,
         fittingKey,
         keyLines,
         keySeparator,
         kindAndTechnology,
         litPath,
+        oneRow,
         protocolKey,
         rowsView,
         sharedTechnology,

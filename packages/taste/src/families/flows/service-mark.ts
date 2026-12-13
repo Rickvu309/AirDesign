@@ -146,7 +146,7 @@ export function serviceMark(
   const symbol = tile > 0 ? [serviceTile(name, icon, look, kit, tile, !ground)] : []
   const frame: LayoutFrame = {
     type: "frame",
-    name: ground || tile === 0 ? name : `${name} card`,
+    name: ground ? name : `${name} card`,
     props: {
       box: box(rect),
       sizing: fixed,
@@ -161,14 +161,25 @@ export function serviceMark(
       ...(flip ? [] : symbol),
       {
         type: "frame",
-        name: `${name} text`,
+        name: ground || tile > 0 ? `${name} text` : name,
         props: {
-          sizing: { w: "fill", h: "hug" },
+          sizing: { w: "fill", h: ground || tile > 0 ? "hug" : "fill" },
           layout: {
             mode: "column",
             gap: lines,
             padding: { t: 0, r: 0, b: 0, l: 0 },
-            align: stacked ? "top-center" : flip ? "top-right" : "top-left",
+            align:
+              ground || tile > 0
+                ? stacked
+                  ? "top-center"
+                  : flip
+                    ? "top-right"
+                    : "top-left"
+                : stacked
+                  ? "center-center"
+                  : flip
+                    ? "center-right"
+                    : "center-left",
           },
         },
         children: serviceWords(name, words, align),

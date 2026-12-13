@@ -78,10 +78,13 @@ export function tokenRoute(
   const fenceTop = titleH + captionH + kit.number("{space.200}")
   const top = fenceTop + label
   const pad = kit.number("{space.300}")
-  const marks = ranked.map((part) => {
-    const said = shown(part)
-    const size = serviceFootprint(said, tiled, column - tile - 2 * pad)
-    const w = Math.min(serviceFootprint(said, tiled).w + kit.number("{space.100}"), column - pad)
+  const natural = ranked.map((part) => serviceFootprint(shown(part), tiled).w + kit.number("{space.100}"))
+  const facing = column + tile - pad
+  const crowded = ranked.length > 3 && natural.at(-1)! + natural.at(-2)! > facing
+  const marks = ranked.map((part, at) => {
+    const said = crowded ? { ...shown(part), short: true } : shown(part)
+    const w = Math.min(natural[at]!, crowded && at >= ranked.length - 2 ? facing / 2 : column - pad)
+    const size = serviceFootprint(said, tiled, w - tile - serviceSizes(tiled).gap)
     const flip = part === ranked.at(-1) && ranked.length > 1
     const x = centre.get(part.name.trim())! + (flip ? tile / 2 - w : -tile / 2)
     return { part, said, flip, rect: { x, y: top + gap / 2, w, h: size.h } }
@@ -95,6 +98,18 @@ export function tokenRoute(
   const near = kit.number("{space.050}")
   if (pitch < 2 * (lineH + near))
     refuse("steps", `use up to ${String(Math.floor((bottom - lane) / (2 * (lineH + near))))} steps on one slide`)
+  for (const [at, { from, to }] of steps.entries())
+    for (const end of [from, to])
+      if (!centre.has(end.trim())) refuse("steps", `step ${String(at + 1)} names ${quote(end)}, which is not in parts`)
+  const reaches = steps.map(({ from, to }) => {
+    const [one, two] = [centre.get(from.trim())!, centre.get(to.trim())!]
+    const wide = one === two ? column : circle / 2
+    return { low: Math.min(one, two) - wide, high: Math.max(one, two) + wide }
+  })
+  const freeRows = (at: number, left: number, right: number) => {
+    const next = reaches.findIndex(({ low, high }, later) => later > at && low < right && high > left)
+    return Math.max(1, next === -1 ? steps.length - at - 1 / 2 : next - at)
+  }
   const routes: Child[] = []
   const said = (
     name: string,
@@ -144,7 +159,7 @@ export function tokenRoute(
         : Math.min(width, start + column) - pad
       : Math.max(start, end) - (sign < 0 ? circle / 2 + pad : head)
     const room = right - left
-    const below = pitch - 2 * near - lineH
+    const below = pitch * freeRows(at, left, right) - 2 * near - lineH
     const detailH = kit.labelSize(does.trim(), "caption", room).h
     if (kit.labelSize(`**${action.trim()}**`, "caption").w > room || detailH > below)
       refuse("steps", `shorten step ${String(number)} so ${quote(does.trim())} fits beside its arrow`)

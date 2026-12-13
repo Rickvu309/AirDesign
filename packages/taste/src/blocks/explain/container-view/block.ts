@@ -4,7 +4,7 @@ import type { Kit } from "../../../parts/index.js"
 import { defineBlock } from "../../../families/kit/index.js"
 import { rowsLayout, type RowsInput } from "../../../families/rows/index.js"
 import { fitPoster, rowsFormOf, rowsSize, type RowsForm, type RowsSize } from "../../../families/rows/index.js"
-import { chainOf, kindAndTechnology, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
+import { chainFirst, kindAndTechnology, oneRow, litPath, protocolKey, rowsView } from "../../../families/rows/index.js"
 
 type ContainerInput = Pick<RowsInput, "parts" | "zones" | "links"> & { readonly path: readonly string[] }
 type Props = { readonly size: RowsSize; readonly zones: RowsInput["zones"]; readonly elements: RowsInput["parts"] }
@@ -67,15 +67,17 @@ function scope({ parts, zones, links }: ContainerInput, form: RowsForm, kit: Kit
       refuse("links", `Link ${quote(name)} directly to a container. ${neighbours}`)
   }
   const row = kit.number("{sizing.rows.row}")
-  const chain = form === "slide" && inside.length <= row ? chainOf(inside, links) : undefined
-  return { system, across: chain === undefined ? limit : inside.length, chain }
+  const lined = form === "slide" ? oneRow(inside, links, row) : undefined
+  const chain = lined ?? chainFirst(inside, links)
+  const single = lined !== undefined
+  return { system, across: single ? inside.length : limit, single, chain }
 }
 
 const drawnParts = ({ parts }: ContainerInput, icons: boolean) =>
   parts.map((part) => ({ ...part, technology: kindAndTechnology(part), icon: icons ? (part.icon ?? "") : "" }))
 
 function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Kit, fill = 0, tall = 0) {
-  const { across, chain } = scope(input, form, kit)
+  const { across, single, chain } = scope(input, form, kit)
   if (form === "poster") return posterDrawing(input, finding, kit, fill)
   const protocols = protocolKey(input.links)
   const icons = kit.number("{sizing.containerView.icons}") > 0
@@ -100,13 +102,13 @@ function drawing(input: ContainerInput, finding: string, form: RowsForm, kit: Ki
       limits: {
         across,
         cardWidth:
-          chain !== undefined && chain.length > 2
+          single && across > 2
             ? Math.min(kit.number("{sizing.containerView.card.w}"), kit.number("{sizing.rows.row.text.w}"))
             : kit.number("{sizing.containerView.card.w}"),
       },
-      above: chain !== undefined,
+      above: single,
       snake: chain !== undefined,
-      upright: chain !== undefined,
+      upright: single,
       gap: {
         column: kit.number("{sizing.containerView.columnGap}"),
         row: kit.tight("{sizing.containerView.rowGap}"),
@@ -229,20 +231,20 @@ export const containerView = defineBlock({
           icon: "tech/go",
         },
         {
-          name: "Closure store",
-          layer: "Trailwatch",
-          type: "Database",
-          technology: "MySQL",
-          does: "Holds closures",
-          icon: "tech/mysql",
-        },
-        {
           name: "Alert worker",
           layer: "Trailwatch",
           type: "Worker",
           technology: "Go",
           does: "Saves closures",
           icon: "tech/go",
+        },
+        {
+          name: "Closure store",
+          layer: "Trailwatch",
+          type: "Database",
+          technology: "MySQL",
+          does: "Holds closures",
+          icon: "tech/mysql",
         },
         { name: "Ranger", layer: "", type: "Person", technology: "", does: "Patrols park" },
         {
