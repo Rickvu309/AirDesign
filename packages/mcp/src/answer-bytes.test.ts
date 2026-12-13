@@ -162,6 +162,16 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
   }
 })
 
+it("keeps the studio guide and each of its topic pages at most half full", async () => {
+  const decks = memoryDecks(() => suite[0]!.task.deck())
+  const pages = guides().filter(({ name }) => name === "studio" || name.startsWith("studio-"))
+  expect(pages.length).toBeGreaterThan(1)
+  for (const { name } of pages) {
+    const answer = await callTool("airdesign_read_skill", { name }, { agent: "eval", mint: () => "studio" }, decks)
+    expect(sizeOf(answer), name).toBeLessThanOrEqual(statedBytes.airdesign_read_skill / 2)
+  }
+})
+
 it("keeps every style answer at least 20% under its cap", () => {
   const cap = statedBytes.airdesign_get_style
   console.log(
